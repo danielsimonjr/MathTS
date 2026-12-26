@@ -38,8 +38,7 @@ An inequality constraint pulls the result onto the allowed edge:
 ```ts
 fminSlsqp((x) => (x[0] - 1) ** 2 + (x[1] - 1) ** 2, [0, 0], {
   ieqcons: [(x) => 1 - Math.abs(x[0] - x[1])],
-}).x;
-// => [0.9999999999868854, 0.9999999999868854]
+}).x; // => [0.9999999999868854, 0.9999999999868854]
 ```
 
 ## See Also

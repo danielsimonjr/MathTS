@@ -21,9 +21,8 @@ Initialize the shared worker pool behind the parallel matrix operations.
 
 ## Details
 
-- Returns `Promise<void>`; it calls the `initialize` of the shared `computePool`, so the first parallel dispatch afterwards reuses warm workers.
-- Optional: every `parallelMatrix*` operation starts its own pool when called without the initialization.
-- The matching shutdown is [`terminateParallelMatrix`](../t/terminateParallelMatrix.md).
+- Await initialization once before a group of operations. The functions share one pool and can also initialize it lazily on first use.
+- After [`terminateParallelMatrix`](../t/terminateParallelMatrix.md), initialize explicitly before the next pooled operation.
 
 ## Examples
 
@@ -31,7 +30,13 @@ Initialize the shared worker pool behind the parallel matrix operations.
 
 ```ts
 await initializeParallelMatrix();
-await terminateParallelMatrix();
+let result;
+try {
+  result = await parallelMatrixSum(Float64Array.of(2, 4));
+} finally {
+  await terminateParallelMatrix();
+}
+result; // => 6
 ```
 
 ## See Also

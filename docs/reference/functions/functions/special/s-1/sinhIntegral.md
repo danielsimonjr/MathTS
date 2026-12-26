@@ -25,6 +25,8 @@ Sinh integral `Shi(x) = integral_0^x sinh(t)/t dt`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 sinhIntegral(1); // => 1.0572508753757286
 ```

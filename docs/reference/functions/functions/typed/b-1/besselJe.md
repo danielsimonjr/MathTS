@@ -29,7 +29,7 @@ Exponentially scaled first-kind Bessel `exp(-|Im(x)|) J_v(x)` (SciPy [`jve`](../
 
 ## Details
 
-- `v`, `x` — Order and argument.
+- Scaling depends only on the imaginary component of the argument. For real `x` the scale factor is one and the result equals `Jᵥ(x)`.
 
 ## Examples
 

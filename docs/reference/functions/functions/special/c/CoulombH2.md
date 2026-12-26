@@ -24,6 +24,8 @@ Incoming Coulomb wave function `H-_L(eta, rho) = G - i F`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 CoulombH2(0, 0, 1).re; // => 0.5403023058681399
 CoulombH2(0, 0, 1).im; // => -0.8414709848078965

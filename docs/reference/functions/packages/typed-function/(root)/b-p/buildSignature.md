@@ -24,7 +24,7 @@ Joins type names into a typed-function signature string.
 - The names join with `, ` in the order given: `buildSignature('number', 'Matrix')` returns `'number, Matrix'`.
 - With no arguments the result is the empty string, the signature shape of a no-argument function.
 - The names pass through unvalidated: the function joins whatever strings it receives and invents nothing.
-- [`parseSignature`](parseSignature.md) is the inverse and splits a signature string back into names.
+- [`parseSignature`](parseSignature.md) splits on commas, trims each name and drops empty entries. Supply one nonempty name per argument for a round trip.
 
 ## Examples
 
@@ -33,6 +33,13 @@ Joins type names into a typed-function signature string.
 ```ts
 buildSignature('number', 'Complex', 'Matrix'); // => 'number, Complex, Matrix'
 buildSignature(); // => ''
+```
+
+### Possible Issues
+
+```ts
+const signature = buildSignature('number', '', ' Matrix ');
+parseSignature(signature); // => ['number', 'Matrix']
 ```
 
 ## See Also

@@ -21,7 +21,7 @@ Generalized Pareto random numbers: `gprnd(k, sigma, theta, ...size)`.
 
 ## Details
 
-- `theta` is the threshold; the draws sit at or above it.
+- The draws start at `theta`. A negative shape `k` bounds them above by `theta - sigma / k`, while a positive shape gives an unbounded heavy tail.
 
 ## Examples
 

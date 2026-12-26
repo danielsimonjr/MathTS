@@ -25,6 +25,8 @@ Derivative with respect to `z` of the Mathieu function of a general characterist
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 mathieuCPrime(1, 1, 0.5); // => 0.6009386576112316
 ```

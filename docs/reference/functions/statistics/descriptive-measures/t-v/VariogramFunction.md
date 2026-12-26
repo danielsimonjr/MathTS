@@ -39,3 +39,7 @@ VariogramFunction('Exponential').evaluate(1); // => 0.6321205588285577
 ```ts
 VariogramFunction('Linear').evaluate(3.5); // => 3.5
 ```
+
+## See Also
+
+[`BinnedVariogramList`](../../statistical-models/a-c/BinnedVariogramList.md) summarizes observed semivariances by lag. [`EstimatedVariogramModel`](../../statistical-models/d-e/EstimatedVariogramModel.md) fits a model to data.

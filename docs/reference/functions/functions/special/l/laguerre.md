@@ -25,6 +25,8 @@ Laguerre polynomial `L_n` as a `Poly1d`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 laguerre(2).coeffs; // => [0.5, -2, 1]
 ```

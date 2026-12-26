@@ -35,7 +35,7 @@ expectile([1, 2, 3, 4, 5], 0.5); // => 3
 expectile([1, 2, 3, 4, 5], 0.9); // => 4.230769230769232
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 An `alpha` above 0.5 pulls the expectile above the mean, like an upper quantile does.
 

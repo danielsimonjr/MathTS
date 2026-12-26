@@ -32,7 +32,7 @@ WeierstrassEta1(g2: WeierstrassScalar, g3: WeierstrassScalar): WeierstrassScalar
 WeierstrassEta1([1, 0]); // => 0.4236065423969896
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 WeierstrassEta2([1, 0]).re; // => -0.4236065423969896

@@ -14,8 +14,6 @@
 solveODE(f: ForcingFunction, tspan: unknown[], y0: unknown[] | number | BigNumber | Unit, options?: ODEOptions): SolveODESolution
 solveODE(f: ForcingFunction, tspan: Matrix, y0: unknown[] | Matrix | number | BigNumber | Unit, options?: ODEOptions): ODEMatrixSolution
 solveODE(f: ForcingFunction, tspan: unknown[] | Matrix, y0: Matrix, options?: ODEOptions): ODEMatrixSolution
-solveODE(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-solveODE(...args: unknown[]): unknown
 ```
 
 **See Also:** [`column`](../a-c/column.md) · [`cross`](../a-c/cross.md) · [`csChol`](../a-c/csChol.md) · [`csLu`](../a-c/csLu.md) · [`csSpsolve`](../a-c/csSpsolve.md) · [`diff`](../d-h/diff.md) · [`freqz`](../d-h/freqz.md) · [`indexFn`](../i-l/indexFn.md)
@@ -34,11 +32,21 @@ Solve a first-order ordinary differential equation, or a system, by Runge–Kutt
 
 ### Basic Examples
 
-In a caller that reads the returned object directly:
+For `y′ = y` with `y(0) = 1`, compare the final value to `e`.
 
 ```ts
-// const solution = solveODE((t, y) => y, [0, 1], 1);
-// solution.t holds the accepted time points, solution.y the states at them.
+const solution = solveODE((t, y) => y, [0, 1], 1);
+solution.t.at(-1); // => 1
+Math.abs(solution.y.at(-1) - Math.E) < 1e-4; // => true
+```
+
+### Options
+
+Use the lower-order Runge–Kutta method with a tighter tolerance.
+
+```ts
+const decay = solveODE((t, y) => -y, [0, 1], 1, { method: 'RK23', tol: 1e-7 });
+Math.abs(decay.y.at(-1) - Math.exp(-1)) < 1e-6; // => true
 ```
 
 ## See Also

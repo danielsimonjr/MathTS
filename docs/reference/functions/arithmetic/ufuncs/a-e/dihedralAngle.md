@@ -39,7 +39,7 @@ dihedralAngle([1, 0, 0], [0, 1, 0]); // => 1.5707963267948966
 dihedralAngle([0, 0, 0], [0, 0, 1], [1, 0, 0], [0, 1, 0]); // => 1.5707963267948966
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 dihedralAngle([1, 0, 0], [1, 0, 0]); // => 0

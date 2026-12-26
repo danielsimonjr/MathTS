@@ -45,7 +45,7 @@ square(3); // => 9
 square([1, 2, 3]); // => [1, 4, 9]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 square(5n); // => 25n

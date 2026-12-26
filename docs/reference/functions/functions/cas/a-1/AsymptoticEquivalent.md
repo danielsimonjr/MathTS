@@ -33,7 +33,7 @@ AsymptoticEquivalent('factorial(n)', 'sqrt(2*pi*n)*(n/e)^n', 'n'); // => true
 AsymptoticEquivalent('sin(x)', 'x', 'x', 0); // => true
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 AsymptoticEquivalent('2*x', 'x', 'x'); // => false

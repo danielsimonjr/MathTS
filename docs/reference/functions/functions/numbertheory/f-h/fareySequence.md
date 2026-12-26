@@ -34,7 +34,7 @@ fareySequence(3); // => [[0, 1], [1, 3], [1, 2], [2, 3], [1, 1]]
 fareySequence(4); // => [[0, 1], [1, 4], [1, 3], [1, 2], [2, 3], [3, 4], [1, 1]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 fareySequence(1); // => [[0, 1], [1, 1]]

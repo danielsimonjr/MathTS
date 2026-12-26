@@ -25,6 +25,8 @@ Derivative `d/dx se_n(x, q)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 mathieuSePrime(1, 1, 0.5); // => 0.8321194134593429
 ```

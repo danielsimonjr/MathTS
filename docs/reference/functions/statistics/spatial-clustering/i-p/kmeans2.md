@@ -38,13 +38,11 @@ const X = [
   [5, 5],
   [6, 5],
 ];
-kmeans2(X, 2, { minit: 'points', seed: 1 });
-// => { centroids: [[0, 0.5], [5.5, 5]], labels: [0, 0, 1, 1] }
+kmeans2(X, 2, { minit: 'points', seed: 1 }); // => { centroids: [[0, 0.5], [5.5, 5]], labels: [0, 0, 1, 1] }
 kmeans2(X, [
   [0, 0],
   [5, 5],
-]);
-// => { centroids: [[0, 0.5], [5.5, 5]], labels: [0, 0, 1, 1] }
+]); // => { centroids: [[0, 0.5], [5.5, 5]], labels: [0, 0, 1, 1] }
 ```
 
 ## See Also

@@ -27,7 +27,7 @@ Solve `A·X = B` page by page (left division).
 
 ## Options
 
-- `opts.pageOrder` — page-axis selection.
+- `opts.pageOrder` — `'last'` (default) treats the final two axes as matrix rows and columns. Use `'first'` for arrays shaped `(rows, columns, ...batch)`.
 
 ## Examples
 

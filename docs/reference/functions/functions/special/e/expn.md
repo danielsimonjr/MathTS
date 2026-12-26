@@ -25,6 +25,8 @@ Generalised exponential integral `E_n(x) = integral_1^Infinity exp(-x t)/t^n dt`
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 expn(2, 1); // => 0.14849550677592183
 ```

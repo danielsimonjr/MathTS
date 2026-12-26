@@ -40,7 +40,7 @@ smithNormalForm([
 ]); // => {"D":[[1n,0n],[0n,1n]],"invariants":[1n,1n]}
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 smithNormalForm([

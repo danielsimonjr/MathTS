@@ -27,6 +27,8 @@ Shifted Jacobi polynomial on `[0, 1]`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 evalShJacobi(1, 3, 2, 0.5); // => 0
 ```

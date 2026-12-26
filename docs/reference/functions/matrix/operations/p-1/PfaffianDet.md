@@ -25,10 +25,6 @@ Pfaffian of an antisymmetric matrix.
 - `PfaffianDet(A)` returns the Pfaffian of a square antisymmetric matrix: the square root (conventionally) of the determinant, computed exactly for integer/rational inputs and in floats otherwise; the input must be antisymmetric or the call throws.
 - A `Complex`-entry input returns a `Complex` value.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

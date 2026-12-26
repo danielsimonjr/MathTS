@@ -18,29 +18,11 @@ vander(x: VectorMatrix, n?: number | VanderOptions, increasing?: boolean): Outpu
 **See Also:** [`circulant`](../c-1/circulant.md) · [`companion`](../c-1/companion.md) · [`generalizedEig`](../g-h/generalizedEig.md) · [`logdet`](../l-1/logdet.md) · [`qz`](../q/qz.md)
 <!-- END GENERATED -->
 
-Vandermonde matrix of a sample vector.
+Build a Vandermonde matrix from a vector of sample points.
 
 ## Details
 
-- `vander(v, N?)` returns the `length(v) x N` matrix whose rows are the powers of each sample highest-first by default (NumPy `np.vander` convention; `opts.increasing` flips it).
-
-## Examples
-
-### Basic Examples
-
-```ts
-vander([1, 2, 3]); // => [[1, 1, 1], [4, 2, 1], [9, 3, 1]]
-```
-
-## See Also
-
-[`companion`](../c-1/companion.md) and [`circulant`](../c-1/circulant.md) are the other structured matrices of the module.
-
-Vandermonde matrix of a sample vector.
-
-## Details
-
-- `vander(v, N?)` returns the `length(v) x N` matrix whose rows are the powers of each sample, highest power first (NumPy `np.vander` convention, `opts.increasing` flips it).
+- Each row contains powers of one sample point. With `N` columns the exponents run from `N − 1` down to zero by default. Set `increasing: true` to place the constant term first.
 
 ## Examples
 

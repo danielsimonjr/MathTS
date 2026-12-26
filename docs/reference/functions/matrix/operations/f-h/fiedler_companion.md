@@ -23,10 +23,6 @@ Snake-case spelling of `fiedlerCompanion`.
 
 - `fiedler_companion(a)` is identical to [`fiedlerCompanion`](fiedlerCompanion.md); see that page for details.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

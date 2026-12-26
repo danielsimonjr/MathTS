@@ -28,10 +28,6 @@ The shared typed-function instance with the MathTS types.
 - The instance methods are typed-function's: `find` reads the implementation of a signature, `resolve` reports which signature would run, `convert` converts a value to a registered target type, and `referTo` / `referToSelf` share implementations between signatures.
 - `mathTyped('add', {...})` with only a signature map builds an anonymous typed function.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples
@@ -57,11 +53,12 @@ add(1, new Complex(2, 3)).re; // => 3
 add(1, new Complex(2, 3)).im; // => 3
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
-mathTyped.isTypedFunction(add); // => true
-typeof mathTyped.find(add, 'number, number'); // => 'function'
+const diff = mathTyped('difference', { 'number, number': (x, y) => x - y });
+mathTyped.isTypedFunction(diff); // => true
+mathTyped.find(diff, 'number, number')(8, 3); // => 5
 ```
 
 ## See Also

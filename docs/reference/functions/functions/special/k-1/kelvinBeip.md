@@ -27,6 +27,8 @@ Derivative `bei'(x)`, or `bei'_nu(x)` at an arbitrary order.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 kelvinBeip(1); // => 0.4973965114680977
 ```

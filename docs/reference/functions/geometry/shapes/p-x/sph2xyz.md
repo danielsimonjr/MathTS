@@ -43,7 +43,7 @@ sph2xyz(1, 0, Math.PI / 2); // => [1, 0, 6.123233995736766e-17]
 sph2xyz(Math.SQRT2, Math.PI / 4, Math.PI / 2); // => [1.0000000000000002, 1, 8.659560562354934e-17]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 `xyz2sph` inverts the conversion (see its page).
 

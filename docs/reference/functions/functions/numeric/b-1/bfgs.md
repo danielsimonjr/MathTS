@@ -45,4 +45,4 @@ bfgs((x) => x[0] * x[0] + x[0] + 5, [-10], { bounds: [[-3, 3]] }).x; // => [-0.5
 
 ## See Also
 
-[`gradientDescent`](../g-h/gradientDescent.md) is the first-order method, [`broyden1`](broyden1.md) targets nonlinear systems rather than objectives, and [`findMinimum`(../f-1/findMinimum.md) dispatches elementwise minimization.
+[`gradientDescent`](../g-h/gradientDescent.md) is the first-order method, [`broyden1`](broyden1.md) targets nonlinear systems rather than objectives, and [`findMinimum`](../f-1/findMinimum.md) dispatches elementwise minimization.

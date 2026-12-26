@@ -33,4 +33,4 @@ WorkingPrecision(); // => { kind: 'WorkingPrecision', precision: 'MachinePrecisi
 
 ## See Also
 
-The IVP and quadrature option sets name where the handle goes.
+[`solveODE`](../../factories/s-t/solveODE.md) accepts a working precision when integrating an initial value problem.

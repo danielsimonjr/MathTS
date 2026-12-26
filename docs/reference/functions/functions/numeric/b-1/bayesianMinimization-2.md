@@ -59,6 +59,19 @@ const r = bayesianMinimization(
 r.predictor([0, 0]).mean; // => 0.010144259048146864
 ```
 
+### Options
+
+Budget five objective evaluations by combining three initial samples with two search iterations.
+
+```ts
+const fit = bayesianMinimization((x) => x[0] ** 2, [[-1, 1]], {
+  initialPoints: 3,
+  maxIterations: 2,
+  seed: 1,
+});
+fit.evaluationValues.length; // => 5
+```
+
 ## See Also
 
 [`bayesianMaximization`](bayesianMaximization-2.md) is the maximization mirror; [`basinhopping`](basinhopping.md) and [`dualAnnealing`](../d/dualAnnealing.md) search without surrogate models.

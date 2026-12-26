@@ -37,7 +37,7 @@ dwdMarginLoss().value(0.5, 1); // => 0.5
 dwdMarginLoss().value(2, 1); // => 0.125
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 dwdMarginLoss().deriv(1.2, 1); // => -0.17361111111111113

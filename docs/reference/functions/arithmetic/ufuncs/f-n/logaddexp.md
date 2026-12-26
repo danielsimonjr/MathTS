@@ -45,7 +45,7 @@ logaddexp(1, 2); // => 2.313261687518223
 logaddexp([0, 1], [0, 1]); // => [0.6931471805599453, 1.6931471805599454]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 logaddexp(1000, 1000) === 1000 + Math.LN2; // => true

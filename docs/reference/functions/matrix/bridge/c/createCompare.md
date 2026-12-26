@@ -29,6 +29,8 @@ Factory that creates the `compare` typed function (returns `1`, `-1`, or `0`).
 ### Basic Examples
 
 ```ts
+const config = { relTol: 1e-12, absTol: 1e-15 };
+const compare = createCompare({ typed, config, matrix, BigNumber, Fraction, DenseMatrix });
 compare(6, 1); // => 1
 compare(2, 3); // => -1
 compare(7, 7); // => 0

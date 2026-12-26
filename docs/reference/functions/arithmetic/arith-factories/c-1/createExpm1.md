@@ -41,7 +41,7 @@ const expm1 = createExpm1({ typed, Complex });
 expm1(0); // => 0
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const expm1 = createExpm1({ typed, Complex });

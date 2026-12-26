@@ -31,8 +31,7 @@ Closest points between two 3-D line segments.
 ### Basic Examples
 
 ```ts
-segmentSegmentClosest([0, 0, 0], [1, 1, 0], [0, 1, 0], [1, 0, 0]);
-// => { point1: [0.5, 0.5, 0], point2: [0.5, 0.5, 0], distance: 0 }
+segmentSegmentClosest([0, 0, 0], [1, 1, 0], [0, 1, 0], [1, 0, 0]); // => { point1: [0.5, 0.5, 0], point2: [0.5, 0.5, 0], distance: 0 }
 ```
 
 The segments cross at `[0.5, 0.5, 0]`.
@@ -40,8 +39,7 @@ The segments cross at `[0.5, 0.5, 0]`.
 ### Scope
 
 ```ts
-segmentSegmentClosest([0, 0, 0], [2, 0, 0], [1, 1, 1], [1, 1, 5]);
-// => { point1: [1, 0, 0], point2: [1, 1, 1], distance: 1.4142135623730951 }
+segmentSegmentClosest([0, 0, 0], [2, 0, 0], [1, 1, 1], [1, 1, 5]); // => { point1: [1, 0, 0], point2: [1, 1, 1], distance: 1.4142135623730951 }
 ```
 
 ## See Also

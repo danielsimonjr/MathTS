@@ -38,7 +38,7 @@ c.yp0; // => [0]
 c.converged; // => true
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 An oscillator residual with several free components:
 

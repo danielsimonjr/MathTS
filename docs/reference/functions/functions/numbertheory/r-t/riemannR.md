@@ -41,7 +41,7 @@ riemannR(1000); // => 168.35944628116727
 riemannR(0); // => 0
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 riemannR(Infinity); // => Infinity

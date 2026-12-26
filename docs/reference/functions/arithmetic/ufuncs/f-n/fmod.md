@@ -48,7 +48,7 @@ fmod(7, -3); // => 1
 fmod([-7, 7], 3); // => [-1, 1]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 fmod(-7n, 3n); // => -1n

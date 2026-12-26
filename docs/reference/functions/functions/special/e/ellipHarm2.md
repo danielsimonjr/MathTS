@@ -25,6 +25,8 @@ Ellipsoidal harmonic function of the second kind `F^p_n(s)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 ellipHarm2(5, 8, 2, 1, 10); // => 0.0010805685338243058
 ```

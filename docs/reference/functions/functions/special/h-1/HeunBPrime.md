@@ -25,6 +25,8 @@ Derivative with respect to `z` of the biconfluent Heun function `HeunB`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 HeunBPrime(1, 1, 2, 3, 0.5, 0.3); // => 0.3206576866416191
 ```

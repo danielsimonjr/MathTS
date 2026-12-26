@@ -25,10 +25,6 @@ Hermite (row-reduced echelon over the integers) form of an integer matrix.
 - The arithmetic is exact big-int, so rounding never touches the result and the entries read as `bigint`.
 - The input must hold only integers.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

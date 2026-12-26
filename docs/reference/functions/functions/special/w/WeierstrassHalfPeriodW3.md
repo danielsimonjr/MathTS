@@ -26,6 +26,8 @@ Third half-period `w3`, with `Im(w3/w1) > 0`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 WeierstrassHalfPeriodW3([1, 0]).im; // => 1.8540746773013717
 WeierstrassHalfPeriodW3([1, 0]).re; // => 0

@@ -8,11 +8,39 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-identity(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-identity(...args: unknown[]): unknown
+```text
+identity()
+identity(string)
+identity(number)
+identity(bigint)
+identity(BigNumber)
+identity(number, string)
+identity(bigint, string)
+identity(BigNumber, string)
+identity(number, number)
+identity(number, bigint)
+identity(number, BigNumber)
+identity(bigint, number)
+identity(bigint, bigint)
+identity(bigint, BigNumber)
+identity(BigNumber, number)
+identity(BigNumber, bigint)
+identity(BigNumber, BigNumber)
+identity(number, number, string)
+identity(number, bigint, string)
+identity(number, BigNumber, string)
+identity(bigint, number, string)
+identity(bigint, bigint, string)
+identity(bigint, BigNumber, string)
+identity(BigNumber, number, string)
+identity(BigNumber, bigint, string)
+identity(BigNumber, BigNumber, string)
+identity(Array)
+identity(Array, string)
+identity(Matrix)
+identity(Matrix, string)
 ```
 
 **See Also:** [`count`](../a-c/count.md) · [`det`](../d-h/det.md) · [`diag`](../d-h/diag.md) · [`kron`](kron.md) · [`matrixFromColumns`](../m-r/matrixFromColumns.md) · [`matrixFromFunction`](../m-r/matrixFromFunction.md) · [`matrixFromRows`](../m-r/matrixFromRows.md) · [`ones`](../m-r/ones.md)

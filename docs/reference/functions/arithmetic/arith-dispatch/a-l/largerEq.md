@@ -44,7 +44,7 @@ largerEq(1, 2); // => false
 largerEq([1, 2], [2, 1]); // => [false, true]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 largerEq(1 + 1e-13, 1); // => true

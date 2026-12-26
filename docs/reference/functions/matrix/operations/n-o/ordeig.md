@@ -24,10 +24,6 @@ Eigenvalues of a (quasi-)triangular matrix pair from the diagonal blocks.
 - `ordeig(T, BB?)` reads the eigenvalues straight off the (quasi-)triangular blocks of `T` (and `BB` for the generalized problem), without an iteration; a 2 × 2 block contributes its complex pair and a generalized zero diagonal entry gives `Infinity` or `NaN` as the pair convention requires.
 - Returns `{ re, im }` values in block order.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

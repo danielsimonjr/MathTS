@@ -40,7 +40,7 @@ const sinh = createSinh({ typed });
 sinh(0); // => 0
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const sinh = createSinh({ typed });

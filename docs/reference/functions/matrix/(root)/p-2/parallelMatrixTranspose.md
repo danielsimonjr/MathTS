@@ -28,8 +28,19 @@ Transpose of a matrix through the worker pool.
 ### Basic Examples
 
 ```ts
-// const T = await parallelMatrixTranspose(parallelMatrix([[1, 2], [3, 4]]));
-// T.toArray(); // [[1, 3], [2, 4]]
+await initializeParallelMatrix();
+let result;
+try {
+  result = await parallelMatrixTranspose(
+    parallelMatrix([
+      [1, 2, 3],
+      [4, 5, 6],
+    ])
+  );
+} finally {
+  await terminateParallelMatrix();
+}
+result.toArray(); // => [[1, 4], [2, 5], [3, 6]]
 ```
 
 ## See Also

@@ -17,7 +17,7 @@ uniquetol(a: SortableOrScalarInput, tolOrOptions?: number | UniquetolOptions, op
 **See Also:** [`unique`](unique.md) · [`uniqueAll`](uniqueAll.md) · [`uniqueCounts`](uniqueCounts.md) · [`uniqueInverse`](uniqueInverse.md) · [`uniqueValues`](uniqueValues.md)
 <!-- END GENERATED -->
 
-Unique elements within a tolerance (MATLAB [`uniquetol`](uniquetol.md)).
+Unique elements within a tolerance (MATLAB `uniquetol`).
 
 ## Details
 

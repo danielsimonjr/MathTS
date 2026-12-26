@@ -21,7 +21,7 @@ Negative log-likelihood `-sum_i log f(x_i)` (the SciPy name).
 
 ## Details
 
-- `nnlf(dist, data)` is the value `mle` minimizes for a fixed `dist`.
+- The score adds the negative log-density or negative log-mass over the observations. Compare candidate parameters on the same sample. A lower score means a larger likelihood.
 
 ## Examples
 

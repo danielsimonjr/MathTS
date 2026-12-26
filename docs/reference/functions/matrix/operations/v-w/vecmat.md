@@ -24,10 +24,6 @@ Vector-matrix product `xᴴ·A` (conjugating the vector).
 
 - `vecmat(x, A)` computes the row-vector product with `x` conjugated: `(..., m)` vector over `(..., m, n)` matrix gives `(..., n)`, with the batch axes broadcasting; a length mismatch throws.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

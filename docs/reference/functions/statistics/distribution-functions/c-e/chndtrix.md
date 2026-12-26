@@ -23,8 +23,7 @@ Inverse of the noncentral chi-squared CDF with respect to the evaluation point: 
 
 ## Details
 
-- Arguments in the scipy order `(p, df, nc)`.
-- No solution gives NaN.
+- The first argument is the lower-tail probability. The degrees of freedom must be positive and the noncentrality nonnegative. At zero noncentrality this is an ordinary chi-square quantile.
 
 ## Examples
 

@@ -21,7 +21,7 @@ Inverse of the noncentral F CDF with respect to the first degrees of freedom: so
 
 ## Details
 
-- Arguments in the scipy order `(p, dfd, nc, f)`.
+- Supply `p` first, followed by the denominator degrees of freedom, noncentrality and observed ratio. The CDF need not be monotone in the numerator degrees of freedom, so the solution can be nonunique.
 
 ## Examples
 

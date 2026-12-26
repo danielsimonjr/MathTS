@@ -26,7 +26,7 @@ Convert any accepted decomposition input to a `DenseMatrix`.
 
 ## Examples
 
-Basic Examples
+### Basic Examples
 
 ```ts
 decompositionInputToDenseMatrix([

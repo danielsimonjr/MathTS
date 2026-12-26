@@ -29,9 +29,17 @@ Terminates the worker pool the parallel statistics functions run on.
 
 ### Basic Examples
 
+Wait for the summary to finish before shutting down. The `finally` block also releases workers if the computation fails.
+
 ```ts
 await initializeStatistics();
-await terminateStatistics();
+let total;
+try {
+  total = await parallelStatSum([2, 4, 6]);
+} finally {
+  await terminateStatistics();
+}
+total; // => 12
 ```
 
 ## See Also

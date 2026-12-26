@@ -33,4 +33,4 @@ optknt([0, 1, 2, 3, 4], 4); // => [0, 0, 0, 0, 2, 4, 4, 4, 4]
 
 ## See Also
 
-[`spapi`(../s-2/spapi.md) consumes the knots, and [`chbpnt`](../c-1/chbpnt.md) computes the related Chebyshev-Demko sites.
+[`spapi`](../s-2/spapi.md) consumes the knots, and [`chbpnt`](../c-1/chbpnt.md) computes the related Chebyshev-Demko sites.

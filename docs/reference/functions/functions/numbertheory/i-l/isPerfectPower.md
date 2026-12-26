@@ -34,7 +34,7 @@ isPerfectPower(64); // => {"base":2,"exp":6}
 isPerfectPower(12); // => null
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 isPerfectPower(81); // => {"base":3,"exp":4}

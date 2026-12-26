@@ -33,7 +33,7 @@ Adds two 3-vectors component-wise, writing the sum into a caller-supplied output
 vec3Add([0, 0, 0], [1, 2, 3], [10, 20, 30]); // => [11, 22, 33]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 Adding then subtracting the same vector restores the original:
 

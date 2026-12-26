@@ -23,7 +23,7 @@ quiver(x: Layer2D['x'], y: Layer2D['y'], u: Layer2D['u'], v: Layer2D['v'], opts?
 
 - `quiver(x, y, u, v, opts?)` draws one arrow per `(x, y, u, v)` entry: a line from `(x, y)` to `(x + u, y + v)` plus a two-line arrowhead at the tip.
 - The four coordinate arrays are aligned by original index, and an entry is dropped only when at least one of its four components is non-finite. The remaining entries never shift onto a wrong vector.
-- The series data accepts number arrays, `Float64Array` and `Matrix` inputs, and `Unit` value arrays. When `x` is omitted, the arrow positions come from `y` and the default index axis.
+- The series data accepts number arrays, `Float64Array` and `Matrix` inputs, and `Unit` value arrays. Pass `undefined` for `x` to use the zero-based sample indices.
 - The output is SVG text (default) or TikZ (`format: 'tikz'`).
 
 ## Examples

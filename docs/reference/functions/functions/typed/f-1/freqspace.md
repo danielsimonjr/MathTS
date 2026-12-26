@@ -23,7 +23,7 @@ freqspace(n: number | readonly [number, number], flag?: FreqspaceFlag): number[]
 **See Also:** [`arange`](../a-1/arange.md) · [`geomspace`](../g/geomspace.md) · [`linspace`](../l-3/linspace.md) · [`logpts`](../l-4/logpts.md) · [`logspace`](../l-4/logspace.md)
 <!-- END GENERATED -->
 
-Normalized frequency spacing vectors or 2-D grids (MATLAB [`freqspace`](freqspace.md)).
+Normalized frequency spacing vectors or 2-D grids (MATLAB `freqspace`).
 
 ## Details
 

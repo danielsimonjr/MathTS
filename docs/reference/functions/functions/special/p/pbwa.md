@@ -25,6 +25,12 @@ Weber parabolic cylinder function `W(a, x)` with its derivative.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 pbwa(0.5, 1)[0]; // => 0.47413985718436147
 ```
+
+## See Also
+
+[`pbdv`](pbdv.md) evaluates the parabolic cylinder function `Dᵥ` with its derivative.

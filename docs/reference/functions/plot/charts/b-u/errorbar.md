@@ -23,7 +23,7 @@ Vertical error bars for one or many series.
 
 - `errorbar(x, y, yerr, opts?)` draws one whisker and one point marker per `(x, y)` pair: a vertical line from `y - yerr` to `y + yerr`, with end caps 6 pixels wide at both ends.
 - `yerr` is a per-point error aligned by original index. A non-finite `yerr` entry falls back to 0 instead of dropping the point, and a point with a non-finite `x` or `y` coordinate is dropped.
-- The series data accepts number arrays, `Float64Array`, `Matrix` inputs and `Unit` value arrays. When `x` is omitted, the series index supplies the x-coordinates.
+- The series data accepts number arrays, `Float64Array`, `Matrix` inputs and `Unit` value arrays. Pass `undefined` for `x` to use the zero-based sample indices.
 - The output is SVG text (default) or TikZ (`format: 'tikz'`).
 
 ## Examples

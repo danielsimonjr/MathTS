@@ -33,8 +33,7 @@ const r = barnardExact([
   [8, 2],
   [1, 5],
 ]);
-[Math.round(r.statistic * 1e12) / 1e12, Math.round(r.pValue * 1e12) / 1e12];
-// => [2.472280184803, 0.021270751953]
+[Math.round(r.statistic * 1e12) / 1e12, Math.round(r.pValue * 1e12) / 1e12]; // => [2.472280184803, 0.021270751953]
 ```
 
 ## See Also

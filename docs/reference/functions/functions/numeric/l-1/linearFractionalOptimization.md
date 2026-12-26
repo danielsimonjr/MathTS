@@ -36,8 +36,7 @@ Minimize `(x + 1) / (x + 2)` for `0 <= x <= 3`, which bottoms at `x = 0`:
 linearFractionalOptimization(
   { alpha: [1], beta: 1, gamma: [1], delta: 2 },
   { a: [[1], [-1]], b: [0, 3] }
-);
-// => { x: [0], fun: 0.5, success: true, status: 'optimal' }
+); // => { x: [0], fun: 0.5, success: true, status: 'optimal' }
 ```
 
 ## See Also

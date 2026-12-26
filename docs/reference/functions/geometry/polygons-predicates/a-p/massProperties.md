@@ -39,8 +39,7 @@ massProperties({ type: 'box', halfExtents: [1, 2, 3] }).volume; // => 48
 ### Scope
 
 ```ts
-massProperties({ type: 'box', halfExtents: [1, 2, 3] }).inertia;
-// => [[208, 0, 0], [0, 160, 0], [0, 0, 80]]
+massProperties({ type: 'box', halfExtents: [1, 2, 3] }).inertia; // => [[208, 0, 0], [0, 160, 0], [0, 0, 80]]
 massProperties({
   type: 'polygon',
   vertices: [
@@ -49,11 +48,10 @@ massProperties({
     [4, 3],
     [0, 3],
   ],
-});
-// => { dims: 2, volume: 12, mass: 12, centroid: [2, 1.5], inertia: 25 }
+}); // => { dims: 2, volume: 12, mass: 12, centroid: [2, 1.5], inertia: 25 }
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 The density scales the mass only:
 

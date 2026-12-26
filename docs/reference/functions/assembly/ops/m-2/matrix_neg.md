@@ -22,7 +22,7 @@ Negates a matrix, element-wise.
 ## Details
 
 - `matrix_neg(a, result)` negates each flat slot; the kernel writes `min(a.length, result.length)` slots.
-- Negation is exact and never overflows, and the sign of a zero slot stays.
+- Negation flips the sign of zero. The kernel processes the shorter of the input and output lengths.
 
 ## Examples
 
@@ -32,6 +32,17 @@ Negates a matrix, element-wise.
 const r = new Float64Array(6);
 matrix_neg(new Float64Array([1, 2, 3, 4, 5, 6]), r);
 Array.from(r); // => [-1, -2, -3, -4, -5, -6]
+```
+
+### Possible Issues
+
+Use `Object.is` to distinguish the two zeros after negation.
+
+```ts
+const out = new Float64Array(2);
+matrix_neg(Float64Array.of(0, -0), out);
+Object.is(out[0], -0); // => true
+Object.is(out[1], 0); // => true
 ```
 
 ## See Also

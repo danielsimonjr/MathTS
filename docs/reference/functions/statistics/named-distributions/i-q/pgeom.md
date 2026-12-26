@@ -21,7 +21,7 @@ Geometric distribution function (Mathcad): the probability of at most `k` failur
 
 ## Details
 
-- `pgeom(k, p)` is `1 - (1 - p)^(k + 1)` for `k = 0, 1, ...`.
+- For an integer `k >= 0` the cumulative probability is `1 - (1 - p)^(k + 1)`. Success on the very first trial corresponds to `k = 0` failures.
 
 ## Examples
 

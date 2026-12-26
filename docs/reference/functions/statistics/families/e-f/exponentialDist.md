@@ -44,7 +44,7 @@ exponentialDist(2).median(); // => 0.34657359027997264
 exponentialDist(2).variance; // => 0.25
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 exponentialDist(2).skewness; // => 2

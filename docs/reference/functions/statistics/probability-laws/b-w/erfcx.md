@@ -43,6 +43,15 @@ erfcx(1) * Math.exp(-1); // => 0.15729920705028505
 erfc(1); // => 0.15729920705028513
 ```
 
+### Possible Issues
+
+At 30 the unscaled tail rounds to zero. Evaluating the scaled function directly still gives a finite positive value.
+
+```ts
+erfc(30); // => 0
+erfcx(30); // => 0.018795888861416754
+```
+
 ## See Also
 
 [`erfcinv`](erfcinv.md) iterates on this function; [`erfc`](erfc.md) is the unscaled form.

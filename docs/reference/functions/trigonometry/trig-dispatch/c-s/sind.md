@@ -44,7 +44,7 @@ sind(30); // => 0.5
 sind(90); // => 1
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 sind(-30) === -sind(30); // => true

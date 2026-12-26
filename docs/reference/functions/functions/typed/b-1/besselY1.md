@@ -27,7 +27,7 @@ Bessel `Y_1(x)`.
 
 ## Details
 
-- `x` — Positive argument.
+- For small positive `x`, the leading term is `−2/(πx)`. The function is singular at the origin.
 
 ## Examples
 

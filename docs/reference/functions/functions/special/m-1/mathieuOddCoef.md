@@ -25,6 +25,8 @@ Fourier coefficients of the odd Mathieu function `se_m(z, q)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 mathieuOddCoef(1, 1)[0]; // => 0.9939679613989343
 ```

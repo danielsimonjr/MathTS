@@ -28,8 +28,14 @@ Mean of all elements of a matrix or array.
 ### Basic Examples
 
 ```ts
-// const m = await parallelMatrixMean(parallelMatrix([[2, 4]]));
-// m; // 3
+await initializeParallelMatrix();
+let result;
+try {
+  result = await parallelMatrixMean(parallelMatrix([[2, 4]]));
+} finally {
+  await terminateParallelMatrix();
+}
+result; // => 3
 ```
 
 ## See Also

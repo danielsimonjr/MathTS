@@ -50,7 +50,7 @@ const needConfig = factory('need', ['config'], () => 1);
 needConfig.dependencies; // => ['config']
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const withMeta = factory('m', [], () => 1, { lazy: true });

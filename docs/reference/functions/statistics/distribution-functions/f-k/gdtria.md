@@ -23,8 +23,7 @@ Inverse of the gamma CDF with respect to the rate: solves `P(b, a·x) = p` for `
 
 ## Details
 
-- Arguments in the scipy order `(p, b, x)`.
-- No solution gives NaN.
+- With shape `b` and observation `x` fixed, the result is a rate. Take its reciprocal when passing the answer to an API that expects the gamma scale.
 
 ## Examples
 

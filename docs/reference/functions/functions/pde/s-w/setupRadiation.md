@@ -21,22 +21,39 @@ Attaches thermal radiation settings to a physics model.
 
 ## Details
 
-- `setupRadiation(model, options)` requires an `FEModel` or `PDEModel`; any other first argument throws `TypeError: setupRadiation: first argument must be an FEModel or PDEModel`.
-- The options carry `Emissivity`, `AmbientTemperature` (Kelvin) and the surface-to-surface knobs of [`surfaceToSurfaceSettings`](surfaceToSurfaceSettings.md); the settings ride on the model for the radiation solve.
-- The radiating surfaces come from `Edge`/`Face` IDs on the options, or from every boundary face of an attached `Geometry`; with neither, the call throws `setupRadiation: specify Edge or Face IDs (or attach Geometry to model)`.
+- `setupRadiation(model, options)` returns the radiation settings and stores them on `model.RadiationSettings`.
+- Select surfaces with `Edge` or `Face` IDs. With no selection, the function uses all edges of an attached 2-D geometry or all faces of a 3-D geometry. A model without geometry needs an explicit selection.
+
+## Options
+
+- `Emissivity` accepts one value in `(0, 1]` for all surfaces or one value per surface. The default is `1`.
+- `ViewFactors` supplies a square matrix with one row and column per surface. `OpenToAmbient` defaults to `true`.
 
 ## Examples
+
+### Basic Examples
+
+Set the same emissivity for two edges.
+
+```ts
+const model = femodel();
+const settings = setupRadiation(model, { Edge: [1, 3], Emissivity: 0.8 });
+settings.Emissivity; // => [0.8, 0.8]
+model.RadiationSettings === settings; // => true
+```
 
 ### Possible Issues
 
 ```ts
+let rejected = false;
 try {
   setupRadiation(null, {});
 } catch (e) {
-  e instanceof TypeError; // => true
+  rejected = e instanceof TypeError;
 }
+rejected; // => true
 ```
 
 ## See Also
 
-[`surfaceToSurfaceSettings`](surfaceToSurfaceSettings.md) validates the solver knobs, and [`femodel`](../e-f/femodel.md).
+[`surfaceToSurfaceSettings`](surfaceToSurfaceSettings.md) validates the solver settings, and [`femodel`](../e-f/femodel.md) creates the model.

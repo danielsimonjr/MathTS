@@ -41,6 +41,17 @@ const mapped = await parallelMap([1, 2, 3], (x) => x * x);
 mapped.result; // => [1, 4, 9]
 ```
 
+### Options
+
+Force sequential execution when the callback reads a local variable. The result reports how the call ran.
+
+```ts
+const offset = 10;
+const mapped = await parallelMap([1, 2], (x) => x + offset, { forceSequential: true });
+mapped.result; // => [11, 12]
+mapped.parallelized; // => false
+```
+
 ## See Also
 
 [`parallelFilter`](parallelFilter.md) keeps the elements a predicate keeps, and [`parallelForEach`](parallelForEach.md) runs the same loop for side effects only.

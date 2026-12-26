@@ -21,9 +21,8 @@ Euclidean length of a 2-vector.
 
 ## Details
 
-- Returns `sqrt(a0² + a1²)`, read at `aOff` (default `0`).
-- For a plain sum of squares in `> SQUARES_SAFE_MIN` and `< SUM_SQ_MAX` the kernel uses one `Math.sqrt`; otherwise (extreme magnitudes) it falls back to `Math.hypot`, which never overflows or underflows.
-- A vector with components around `1e-200` still returns the exact length because of that fallback — a plain `sqrt(x²)` implementation would lose it.
+- Read 2 components starting at `aOff` (default `0`) and return the square root of their sum of squares.
+- For very small or large components the kernel uses `Math.hypot` to avoid losing the result when intermediate squares underflow or overflow. A length beyond the finite range still gives `Infinity`.
 
 ## Examples
 
@@ -36,14 +35,15 @@ vec2Length([3, 4]); // => 5
 ### Scope
 
 ```ts
-vec2Length([1e-200, 0]); // => 1e-200
+vec2Length([1e-200, 0]) / 1e-200; // => 1
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const v = [3, 4];
-vec2Dot(v, v); // equals vec2Length(v) squared: 25
+vec2Dot(v, v); // => 25
+vec2Length(v) ** 2; // => 25
 ```
 
 ## See Also

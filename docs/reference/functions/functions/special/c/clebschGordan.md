@@ -25,6 +25,8 @@ Clebsch-Gordan coefficient `<j1 m1; j2 m2 | J M>`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 clebschGordan(1, 0, 1, 0, 2, 0); // => 0.816496580927726
 ```

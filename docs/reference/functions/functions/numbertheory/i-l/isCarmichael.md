@@ -34,7 +34,7 @@ isCarmichael(561); // => true
 isCarmichael(560); // => false
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 isCarmichael(7); // => false

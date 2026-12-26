@@ -17,13 +17,12 @@ isComplex(x: unknown): x is Complex
 **See Also:** [`isNumber`](isNumber.md)
 <!-- END GENERATED -->
 
-True when the value is a `Complex` instance.
+Test whether a value carries the `Complex` prototype flag.
 
 ## Details
 
-- The guard reads `Object.getPrototypeOf(x).isComplex === true`, the prototype flag that the `Complex` class sets, so a plain `{ re, im }` object literal is rejected.
-- Numeric values, numeric strings and the other boxed numbers (`BigNumber`, `Fraction`) return `false`. An instance of the class narrows, so a `true` branch may read `re` and `im`.
-- The guard is defined locally in `functions/src/shared/is.ts` together with [`isNumber`](isNumber.md); the two run inside hot numerical loops where a cross-module re-export of the guard measured about 40% slower.
+- The guard checks `Object.getPrototypeOf(x).isComplex === true` for objects. A successful test narrows the value to `Complex` so TypeScript accepts access to `re` and `im`.
+- Real numbers and plain objects with `re` and `im` fields fail the test. A `Complex` with zero imaginary part still passes.
 
 ## Examples
 
@@ -33,6 +32,15 @@ True when the value is a `Complex` instance.
 isComplex(new Complex(2, 3)); // => true
 isComplex({ re: 1, im: 2 }); // => false
 isComplex(4); // => false
+```
+
+### Possible Issues
+
+Setting a flag on an object itself leaves its prototype unchanged.
+
+```ts
+isComplex({ re: 2, im: 0, isComplex: true }); // => false
+isComplex(new Complex(2, 0)); // => true
 ```
 
 ## See Also

@@ -8,11 +8,11 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-reshape(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-reshape(...args: unknown[]): unknown
+```text
+reshape(Matrix, Array)
+reshape(Array, Array)
 ```
 
 **See Also:** [`count`](../a-c/count.md) · [`det`](../d-h/det.md) · [`diag`](../d-h/diag.md) · [`identity`](../i-l/identity.md) · [`kron`](../i-l/kron.md) · [`matrixFromColumns`](matrixFromColumns.md) · [`matrixFromFunction`](matrixFromFunction.md) · [`matrixFromRows`](matrixFromRows.md)

@@ -43,7 +43,7 @@ projectVector([1, 1], [1, -1]); // => [0, 0]
 
 Perpendicular inputs project to the zero vector.
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 projectVector([3, 0], [2, 0]); // => [3, 0]

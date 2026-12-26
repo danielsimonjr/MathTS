@@ -21,7 +21,7 @@ Whether the multiplicities of `a` fit inside `b`.
 
 ## Details
 
-- `a`, `b` — Two arrays.
+- Every occurrence in the first multiset needs a matching occurrence in the second. A single matching value cannot cover two copies.
 
 ## Examples
 
@@ -29,6 +29,12 @@ Whether the multiplicities of `a` fit inside `b`.
 
 ```ts
 setIsSubset([1], [1, 2]); // => true
+```
+
+### Scope
+
+```ts
+setIsSubset([2, 2], [1, 2]); // => false
 ```
 
 ## See Also

@@ -25,6 +25,8 @@ Inverse Jacobi elliptic function `dn^-1(v | m)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 InverseJacobiDN(0.5, 0.3).re; // => 1.7138894481787907
 ```

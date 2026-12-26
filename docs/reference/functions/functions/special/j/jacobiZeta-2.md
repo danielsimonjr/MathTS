@@ -31,7 +31,7 @@ Jacobi zeta function `Z(u | m)`, the MATLAB name.
 jacobiZeta(0.5, 0.3); // => 0.0666080512158658
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 JacobiZeta(jacobiAM(0.5, 0.3), 0.3); // => 0.06660805121586583

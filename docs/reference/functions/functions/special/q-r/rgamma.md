@@ -29,7 +29,13 @@ Reciprocal gamma function `1 / Gamma(z)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 rgamma(5); // => 0.041666666666666664
 rgamma(-3); // => 0
 ```
+
+## See Also
+
+[`gamma`](../../../statistics/api-bindings/b-s/gamma.md) evaluates the function whose reciprocal is taken.

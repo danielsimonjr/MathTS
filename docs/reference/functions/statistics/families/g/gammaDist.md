@@ -43,7 +43,7 @@ gammaDist(2, { scale: 2 }).mean; // => 4
 gammaDist(2, { scale: 2 }).pdf(1); // => 0.15163266492815836
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 gammaDist(2, 2).variance; // => 0.5

@@ -21,7 +21,7 @@ Logistic CDF with location `mu` (default `0`) and scale `s` (default `1`).
 
 ## Details
 
-- A non-positive scale returns NaN.
+- The log odds of the cumulative probability are `(x - mu) / s`. Thus `mu` is the median, and increasing `s` flattens the curve. A nonpositive scale gives NaN.
 
 ## Examples
 

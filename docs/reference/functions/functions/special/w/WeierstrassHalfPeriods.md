@@ -25,6 +25,8 @@ The pair of half-periods `[w1, w3]` of the lattice.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 WeierstrassHalfPeriods(1, 0)[0]; // => 1.8540746773013717
 WeierstrassHalfPeriods(1, 0)[1].im; // => 1.8540746773013717

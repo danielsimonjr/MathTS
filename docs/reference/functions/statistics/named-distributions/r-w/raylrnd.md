@@ -21,15 +21,16 @@ Rayleigh random numbers: `raylrnd(b, ...size)`.
 
 ## Details
 
-- `b` is the scale.
+- The positive scale `b` is the standard deviation of each of two independent centered normal components. Their Euclidean length has this Rayleigh law. The mean length is `b * sqrt(π / 2)`.
 
 ## Examples
 
 ### Basic Examples
 
+Draw a row of three magnitudes with scale 2. The local seed makes the row reproducible without changing the shared stream.
+
 ```ts
-rng('default');
-raylrnd(1); // => 1.8362499727061583
+raylrnd(2, 1, 3, { seed: 1 }); // => [[2.07770226405842, 3.192648120934475, 0.030249807753846756]]
 ```
 
 ## See Also

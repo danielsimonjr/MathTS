@@ -25,10 +25,6 @@ Map the 7-component SI dimension tuple onto the length-10 unit vector.
 - Fractions are converted with `Fraction.toNumber` for the `number[]` storage of `Unit.dimensions`.
 - A component other than a finite `number` or `Fraction` throws a `TypeError` naming its index; a tuple of the wrong length throws.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

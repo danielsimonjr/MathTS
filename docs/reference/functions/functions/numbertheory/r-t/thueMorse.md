@@ -41,7 +41,7 @@ thueMorse(2); // => 1
 thueMorse(3); // => 0
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 thueMorse((1n << 65n) - 1n); // => 1

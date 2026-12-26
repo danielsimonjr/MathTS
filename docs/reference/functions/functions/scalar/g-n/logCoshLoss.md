@@ -36,7 +36,7 @@ logCoshLoss().value(1, 0); // => 0.43378083048302724
 logCoshLoss().value(0, 0); // => 0
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 logCoshLoss().deriv(1, 0); // => 0.7615941559557649

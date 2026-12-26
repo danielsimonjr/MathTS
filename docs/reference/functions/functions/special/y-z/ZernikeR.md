@@ -28,7 +28,13 @@ Radial Zernike polynomial `R_n^m(r)`, normalised to `R_n^m(1) = 1`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 ZernikeR(2, 0, 0.5); // => -0.5
 ZernikeR(2, 2, 0.5); // => 0.25
 ```
+
+## See Also
+
+[`jacobiP`](../j/jacobiP.md) evaluates the Jacobi polynomial in the radial formula.

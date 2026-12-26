@@ -17,7 +17,7 @@ repmat(a: ArrayCreationInput, ...reps: readonly (number | readonly number[])[]):
 **See Also:** [`block`](../b-2/block.md) · [`diagMatrix`](../d-1/diagMatrix.md) · [`diagflat`](../d-1/diagflat.md) · [`repelem`](repelem.md) · [`tri`](../t-1/tri.md)
 <!-- END GENERATED -->
 
-Tile an array across dimensions (MATLAB [`repmat`](repmat.md)).
+Tile an array across dimensions (MATLAB `repmat`).
 
 ## Details
 

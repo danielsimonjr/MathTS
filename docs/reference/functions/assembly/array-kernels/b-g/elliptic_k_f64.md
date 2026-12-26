@@ -21,8 +21,9 @@ Complete elliptic integral of the first kind over an array.
 
 ## Details
 
-- `elliptic_k_f64(ms)` returns a fresh `Float64Array` with `K(m) = π / (2 · agm(1, √(1-m)))` for every parameter `m` in `[0, 1)`, computed by the quadratic AGM of the file header.
-- `K(0)` gives `π/2`, `K(1)` gives `Infinity`, and an `m` above `1` gives `NaN`; negative `m` takes the scaled form of the file.
+- `elliptic_k_f64(ms)` computes the complete integral `K(m)` for each parameter. If the input is a modulus `k`, pass `m = k²`.
+- The arithmetic–geometric mean gives `K(m) = π / (2 · agm(1, √(1-m)))` for finite `m < 1`, including negative values.
+- `K(0)` is `π/2`. At `m = 1` the integral diverges to `Infinity`, and an entry above one gives `NaN`.
 
 ## Examples
 

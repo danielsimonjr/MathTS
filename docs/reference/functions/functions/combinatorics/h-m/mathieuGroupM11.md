@@ -41,7 +41,7 @@ groupOrder(groupStabilizer(mathieuGroupM11(), [0, 1, 2])); // => 8n
 mathieuGroupM11().atlasName; // => "M11"
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 mathieuGroupM11().minimalBrauerDegree; // => 5

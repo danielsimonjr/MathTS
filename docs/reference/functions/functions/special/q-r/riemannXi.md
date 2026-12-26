@@ -27,6 +27,8 @@ Riemann xi function `xi(s) = s(s-1)/2 pi^(-s/2) Gamma(s/2) zeta(s)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 riemannXi(2); // => 0.5235987755982987
 ```

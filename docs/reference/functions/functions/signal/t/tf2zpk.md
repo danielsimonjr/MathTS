@@ -27,9 +27,13 @@ Transfer function to zeros, poles and gain.
 
 ### Basic Examples
 
+Factor `(2z − 2) / (z − 0.5)`. The zero at 1 suppresses a constant input.
+
 ```ts
-const f = tf2zpk([1, 2, 1], [1, 0.5, 0.25]);
-f.z.length; // => 2
+const f = tf2zpk([2, -2], [1, -0.5]);
+f.z; // => [{ re: 1, im: 0 }]
+f.p; // => [{ re: 0.5, im: 0 }]
+f.k; // => 2
 ```
 
 ## See Also

@@ -26,6 +26,8 @@ Lommel function `s_{mu, nu}(z)`, the series solution of `z^2 w'' + z w' + (z^2 -
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 LommelS1(1, 1, 2); // => 1.0159340886919919
 ```

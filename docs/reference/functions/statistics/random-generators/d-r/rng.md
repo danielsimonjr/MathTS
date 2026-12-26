@@ -34,6 +34,20 @@ rand(); // => 0.8147236863931789
 rng(prev);
 ```
 
+### Applications
+
+Save the stream partway through a simulation and replay the next draw. Restore the caller’s stream afterward.
+
+```ts
+const original = rng(42);
+rand();
+const checkpoint = rng();
+const next = rand();
+rng(checkpoint);
+rand() === next; // => true
+rng(original);
+```
+
 ## See Also
 
-[`rand`](rand.md) draws on the stream; [`randperm`](randperm.md) permutates; [`defaultRng`](defaultRng.md) is the NumPy surface with its own stream.
+[`rand`](rand.md) draws on the stream; [`randperm`](randperm.md) permutes; [`defaultRng`](defaultRng.md) is the NumPy surface with its own stream.

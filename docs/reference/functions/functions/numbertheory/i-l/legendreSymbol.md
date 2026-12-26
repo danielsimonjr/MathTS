@@ -34,7 +34,7 @@ legendreSymbol(2, 7); // => 1
 legendreSymbol(3, 7); // => -1
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 legendreSymbol(7, 7); // => 0

@@ -13,8 +13,6 @@
 ```ts
 freqz(b: FrequencyVector, a?: FrequencyVector): FrequencyResponse
 freqz(b: FrequencyVector, a: FrequencyVector, wOrOpts?: FrequencyVector | number | FreqzOptions | "whole" | "half", wholeOrFsOrOpts?: boolean | "whole" | "half" | number | FreqzOptions, fs?: number): FrequencyResponse
-freqz(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-freqz(...args: unknown[]): unknown
 ```
 
 **See Also:** [`column`](../a-c/column.md) · [`cross`](../a-c/cross.md) · [`csChol`](../a-c/csChol.md) · [`csLu`](../a-c/csLu.md) · [`csSpsolve`](../a-c/csSpsolve.md) · [`diff`](diff.md) · [`indexFn`](../i-l/indexFn.md) · [`intersect`](../i-l/intersect.md)

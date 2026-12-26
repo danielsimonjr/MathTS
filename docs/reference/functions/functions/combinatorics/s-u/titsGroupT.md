@@ -41,7 +41,7 @@ titsGroupT().family; // => "Tits"
 titsGroupT().atlasName; // => "2F4(2)'"
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 titsGroupT().minimalBrauerDegree; // => 26

@@ -37,7 +37,7 @@ g.x; // => [0, 1, 2, 3]
 g.y[3]; // => [0, 1]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 Truncation keeps the nodes up to `xnew` plus the endpoint state at it:
 

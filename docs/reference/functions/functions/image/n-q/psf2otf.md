@@ -46,7 +46,7 @@ A wider `outSize` zero-pads the PSF before the transform.
 psf2otf([[-1, 1]], [1, 3]).real; // => [[0,1.5,1.5]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 [`otf2psf`](otf2psf.md) inverts the transform exactly.
 

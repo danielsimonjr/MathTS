@@ -42,7 +42,7 @@ fromPolarCoordinates([
 ]); // => [[1, 0], [6.123233995736766e-17, 1]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const p = fromPolarCoordinates([2, 1]);

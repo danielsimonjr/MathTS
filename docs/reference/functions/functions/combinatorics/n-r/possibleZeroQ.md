@@ -41,7 +41,7 @@ possibleZeroQ(1e-20, { tolerance: 1e-12 }); // => true
 possibleZeroQ('1/2 + 1/3 - 5/6'); // => true
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 possibleZeroQ(new Fraction(0, 5)); // => true

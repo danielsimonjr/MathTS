@@ -24,10 +24,6 @@ Multi-axis inner product over the last axes of two arrays.
 - `innerProduct(a, b)` sums the products over the matching last axes: vectors give a scalar, a scalar operand scales the other, and arrays of any rank contract their last axis pairwise, so a `(I, K)·(K, L)` pair returns the matrix of row-dot-row products with shape `I × L`.
 - The last axes must agree in length; otherwise the call throws.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

@@ -43,7 +43,7 @@ realsqrt(9); // => 3
 realsqrt([4, 9]); // => [2, 3]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 realsqrt(2) ** 2; // => 2.0000000000000004

@@ -30,8 +30,7 @@ Cohort relative risk with its Katz confidence interval.
 
 ```ts
 const r = relativeRisk(8, 10, 2, 10);
-[r.relativeRisk, r.confidenceInterval().low, r.confidenceInterval().high];
-// => [4, 1.1146652871038165, 14.354084750922908]
+[r.relativeRisk, r.confidenceInterval().low, r.confidenceInterval().high]; // => [4, 1.1146652871038165, 14.354084750922908]
 ```
 
 ## See Also

@@ -39,7 +39,7 @@ derivativeAt((x) => multiply(sin(x), x), 2); // => 0.0770037537313969
 derivativeAt((x) => add(x, 1), 2); // => 1
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 valueAndDerivativeAt((x) => multiply(x, x), 3); // => { value: 9, deriv: 6 }

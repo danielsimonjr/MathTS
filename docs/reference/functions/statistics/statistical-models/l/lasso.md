@@ -31,8 +31,7 @@ L1-penalized regression, alone or along a cross-validated path.
 
 ```ts
 const r = lasso([[1], [2], [3], [4]], [2, 3.9, 6, 8.2], 0.1);
-[Math.round(r.coefficients[0] * 1e12) / 1e12, Math.round(r.intercept * 1e12) / 1e12];
-// => [2.047639320225, -0.0940983005625]
+[Math.round(r.coefficients[0] * 1e12) / 1e12, Math.round(r.intercept * 1e12) / 1e12]; // => [2.047639320225, -0.0940983005625]
 ```
 
 ## See Also

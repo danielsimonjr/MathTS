@@ -41,10 +41,19 @@ ordering([30, 10, 40, 20], 2); // => [1, 3]
 ordering([30, 10, 40, 20], -2); // => [0, 2]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 ordering([NaN, Infinity, -Infinity, 0]); // => [2, 3, 1, 0]
+```
+
+### Applications
+
+Sort labels by their corresponding measurements. Tied labels retain their original order.
+
+```ts
+const labels = ['east', 'west', 'north'];
+ordering([18, 12, 12]).map((i) => labels[i]); // => ['west', 'north', 'east']
 ```
 
 ## See Also

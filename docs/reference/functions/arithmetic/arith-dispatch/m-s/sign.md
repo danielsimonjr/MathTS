@@ -47,7 +47,7 @@ sign(3); // => 1
 sign([-1, 0, 2]); // => [-1, 0, 1]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const z = sign(new Complex(3, 4));

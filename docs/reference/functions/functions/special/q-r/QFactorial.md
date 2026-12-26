@@ -33,7 +33,7 @@ q-factorial `[n]_q! = prod_{k=1..n} (1 - q^k)/(1 - q)`.
 QFactorial(3, 2); // => 21
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 QFactorial(3, 1); // => 6

@@ -25,6 +25,8 @@ Huber function: quadratic for `|r| <= delta`, linear above.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 huber(1, 2); // => 1.5
 ```

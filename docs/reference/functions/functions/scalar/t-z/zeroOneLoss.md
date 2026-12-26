@@ -38,7 +38,7 @@ zeroOneLoss().value(0.5, 1); // => 0
 zeroOneLoss().value(-0.5, 1); // => 1
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 zeroOneLoss().value(2, 1); // => 0

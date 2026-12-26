@@ -24,6 +24,8 @@ Generalised Marcum Q-function `Q_m(a, b)`, the Wolfram argument order.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 MarcumQ(1, 0.5, 1); // => 0.6427142302725561
 ```

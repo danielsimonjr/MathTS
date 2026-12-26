@@ -42,7 +42,7 @@ spacing(-1); // => -2.220446049250313e-16
 spacing([1, -1]); // => [2.220446049250313e-16, -2.220446049250313e-16]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 spacing(0) === Number.MIN_VALUE; // => true

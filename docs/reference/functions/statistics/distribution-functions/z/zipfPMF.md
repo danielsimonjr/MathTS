@@ -31,3 +31,7 @@ Zipf probability mass on `{1..n}` with exponent `s`: `k^(−s)/H_{n,s}`.
 ```ts
 zipfPMF(2, 1.07, 10); // => 0.17316364035162465
 ```
+
+## See Also
+
+[`zipfianDist`](../../families/w-z/zipfianDist.md) builds the finite law. [`zipfDist`](../../families/w-z/zipfDist.md) uses infinitely many ranks and requires an exponent above 1.

@@ -17,7 +17,7 @@ match(z: LookupKey, a: ArrayOpsInput, options?: LookupOptions): number[] | [row:
 **See Also:** [`hlookup`](../h-3/hlookup.md) · [`lookup`](../l-4/lookup.md) · [`vlookup`](../u-v/vlookup.md)
 <!-- END GENERATED -->
 
-Positions of a value in a vector or matrix (Mathcad [`match`](match.md)).
+Positions of a value in a vector or matrix (Mathcad `match`).
 
 ## Details
 

@@ -31,6 +31,14 @@ Mean of every element.
 matrix_mean(new Float64Array([1, 2, 3, 4, 5, 6])); // => 3.5
 ```
 
+### Possible Issues
+
+A single empty buffer represents zero observations. Check the returned value before using it to center a matrix.
+
+```ts
+Number.isNaN(matrix_mean(new Float64Array(0))); // => true
+```
+
 ## See Also
 
 [matrix_sum](../m-2/matrix_sum.md) gives the numerator, and [matrix_norm_frobenius](../m-2/matrix_norm_frobenius.md) measures the scale.

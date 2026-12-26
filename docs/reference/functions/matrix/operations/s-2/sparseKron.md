@@ -23,10 +23,6 @@ Sparse Kronecker product of two matrices.
 
 - `sparseKron(A, B)` builds the block matrix `A ⊗ B` (each entry of `A` times the whole `B`), keeping the nonzero structure only where both factors are nonzero; an empty factor gives the zero matrix of the product shape.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

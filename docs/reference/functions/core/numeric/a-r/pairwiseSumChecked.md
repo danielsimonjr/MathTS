@@ -26,10 +26,6 @@ pairwiseSumChecked(xs: ArrayLike<unknown>): number | undefined
 - An array hole reads as `undefined` and gives `undefined` like any other non-number element.
 - An input that is not array-like throws a `TypeError` that names the caller.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

@@ -25,6 +25,8 @@ Modified spherical Bessel function of the second kind `k_n(x) = sqrt(pi/(2x)) K_
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 sphericalBesselK(0, 1); // => 0.5778636748954609
 sphericalBesselK(1, 1); // => 1.1557273497909217

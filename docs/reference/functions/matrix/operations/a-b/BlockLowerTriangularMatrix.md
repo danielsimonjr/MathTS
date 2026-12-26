@@ -25,10 +25,6 @@ Assemble a block lower-triangular matrix from a grid of blocks.
 - Diagonal blocks are required; every block's row count must equal that block row's diagonal height, and its column count that block column's diagonal width.
 - Real blocks give a real result; any complex block promotes the whole result to `Complex` entries.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

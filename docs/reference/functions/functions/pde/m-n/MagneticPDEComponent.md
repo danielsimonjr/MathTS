@@ -21,7 +21,7 @@ Wolfram-style magnetic field component for 2-D/3-D magnetic simulations.
 
 ## Details
 
-- `MagneticPDEComponent(vars, pars?)` builds a frozen `PDEComponentDescriptor` with `kind: 'MagneticPDEComponent'`.
+- `MagneticPDEComponent(vars, pars?)` builds a `PDEComponentDescriptor` with `kind: 'MagneticPDEComponent'`.
 - Parameters: `RelativePermeability` `μr` (default `1`), `VacuumPermeability` `μ₀` (H/m, default `1.25663706212e-6`), `ExternalCurrentSource` (`J_z` in 2-D, `[Jx, Jy, Jz]` in 3-D, default `0`), `ElectricalConductivity` `σ` (default `1`, needs a time variable or `Frequency`) and the time-harmonic `Frequency` `ω`.
 - A magnetostatic current-free region is the special case [`MagnetostaticPDEComponent`](MagnetostaticPDEComponent.md) covers.
 

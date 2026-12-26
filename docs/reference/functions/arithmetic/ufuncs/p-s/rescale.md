@@ -43,7 +43,7 @@ rescale(5, [0, 10], [-1, 1]); // => 0
 rescale([0, 5, 10]); // => [0, 0.5, 1]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 rescale(5, [5, 5], [2, 6]); // => 4

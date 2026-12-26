@@ -34,7 +34,7 @@ femodel().AnalysisType; // => 'thermalSteady'
 femodel({ AnalysisType: 'structuralStatic' }).AnalysisType; // => 'structuralStatic'
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 femodel({ AnalysisType: 'structuralStatic' }).kind; // => 'FEModel'

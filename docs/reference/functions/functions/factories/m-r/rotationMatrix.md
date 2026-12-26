@@ -8,11 +8,35 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-rotationMatrix(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-rotationMatrix(...args: unknown[]): unknown
+```text
+rotationMatrix()
+rotationMatrix(string)
+rotationMatrix(number)
+rotationMatrix(BigNumber)
+rotationMatrix(Complex)
+rotationMatrix(Unit)
+rotationMatrix(number, string)
+rotationMatrix(BigNumber, string)
+rotationMatrix(Complex, string)
+rotationMatrix(Unit, string)
+rotationMatrix(number, Array)
+rotationMatrix(BigNumber, Array)
+rotationMatrix(Complex, Array)
+rotationMatrix(Unit, Array)
+rotationMatrix(number, Matrix)
+rotationMatrix(BigNumber, Matrix)
+rotationMatrix(Complex, Matrix)
+rotationMatrix(Unit, Matrix)
+rotationMatrix(number, Array, string)
+rotationMatrix(BigNumber, Array, string)
+rotationMatrix(Complex, Array, string)
+rotationMatrix(Unit, Array, string)
+rotationMatrix(number, Matrix, string)
+rotationMatrix(BigNumber, Matrix, string)
+rotationMatrix(Complex, Matrix, string)
+rotationMatrix(Unit, Matrix, string)
 ```
 
 **See Also:** [`schur`](../s-t/schur.md)

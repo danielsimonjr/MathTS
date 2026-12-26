@@ -44,7 +44,7 @@ mixedFractionParts(-2.75); // => [-2, -0.75]
 mixedFractionParts([2.75, -2.75]); // => [[2, 0.75], [-2, -0.75]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 mixedFractionParts(5n); // => [5n, 0n]

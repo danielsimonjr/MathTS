@@ -25,6 +25,8 @@ Irregular Coulomb wave function `G_L(eta, rho)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 coulombG(0, 0, 1); // => 0.5403023058681399
 ```

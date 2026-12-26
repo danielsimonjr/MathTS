@@ -26,6 +26,8 @@ SciPy name of Carlson's `RG` integral.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 elliprg(0, 0, 2); // => 0.7071067811865476
 ```

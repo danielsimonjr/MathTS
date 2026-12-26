@@ -21,8 +21,8 @@ Bessel function `Y_0` over an array.
 
 ## Details
 
-- `bessel_y0_f64(xs)` returns a fresh `Float64Array` with `Y_0(x)` for every element, through the same three regimes of the file header; `Y_0` diverges like `log(x)` at the origin.
-- `Y_0` is defined for positive entries, and the kernel computes the negative values of the log form there.
+- `bessel_y0_f64(xs)` returns a fresh `Float64Array` with `Y_0(x)` for every element. `Y_0` diverges like `log(x)` at the origin.
+- The real-valued kernel accepts positive arguments. Nonpositive entries give `NaN`.
 
 ## Examples
 

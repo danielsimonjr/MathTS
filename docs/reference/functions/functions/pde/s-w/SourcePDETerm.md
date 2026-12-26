@@ -21,7 +21,7 @@ Wolfram-style source term descriptor with `coefficient` = `f`.
 
 ## Details
 
-- `SourcePDETerm(vars, source)` builds a frozen descriptor with `kind: 'SourcePDETerm'`; the term stands on the operator side as `-∇·(c ∇u) + a u - f = 0`, so the `symbolicForm` is `-(f)`.
+- `SourcePDETerm(vars, source)` builds a descriptor with `kind: 'SourcePDETerm'`; the term stands on the operator side as `-∇·(c ∇u) + a u - f = 0`, so the `symbolicForm` is `-(f)`.
 - `source` is required: a number, a non-empty array, or a callback; anything else throws.
 - `vars` accepts the `{ dependent, independent, time? }` object or the Wolfram tuple.
 

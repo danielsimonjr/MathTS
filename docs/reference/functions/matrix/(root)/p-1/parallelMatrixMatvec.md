@@ -29,8 +29,20 @@ Matrix-vector product through the worker pool.
 ### Basic Examples
 
 ```ts
-// const y = await parallelMatrixMatvec(parallelMatrix([[2, 0], [0, 3]]), parallelMatrix([[1], [1]]));
-// y.toArray(); // [[2], [3]]
+await initializeParallelMatrix();
+let result;
+try {
+  result = await parallelMatrixMatvec(
+    parallelMatrix([
+      [2, 0],
+      [0, 3],
+    ]),
+    parallelMatrix([[1], [1]])
+  );
+} finally {
+  await terminateParallelMatrix();
+}
+result.toArray(); // => [[2], [3]]
 ```
 
 ## See Also

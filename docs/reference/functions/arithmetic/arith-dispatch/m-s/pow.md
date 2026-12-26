@@ -59,7 +59,7 @@ pow(
 ); // => [[9, 8], [16, 17]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 pow(4, 0.5); // => 2

@@ -21,6 +21,7 @@ ff2n(n: number, opts?: Ff2nOptions): number[][]
 
 ## Details
 
+- The integer `n` must be between 1 and 20. Each additional factor doubles the number of runs.
 - Rows follow the standard binary counting order (the first column is the most significant bit, the last varies fastest); values are 0 and 1 by default, or -1 and +1 with `{ coded: true }`.
 
 ## Examples
@@ -30,6 +31,14 @@ ff2n(n: number, opts?: Ff2nOptions): number[][]
 ```ts
 ff2n(2); // => [[0, 0], [0, 1], [1, 0], [1, 1]]
 ff2n(2, { coded: true }); // => [[-1, -1], [-1, 1], [1, -1], [1, 1]]
+```
+
+### Applications
+
+Translate the binary levels to a temperature of 80 or 100 degrees and a duration of 5 or 10 minutes for each run.
+
+```ts
+ff2n(2).map(([heat, time]) => [80 + 20 * heat, 5 + 5 * time]); // => [[80, 5], [80, 10], [100, 5], [100, 10]]
 ```
 
 ## See Also

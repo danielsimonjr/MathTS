@@ -57,7 +57,7 @@ const round = createRound({
 round([3.2, 3.8, -4.7]); // => [3, 4, -5]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const round = createRound({

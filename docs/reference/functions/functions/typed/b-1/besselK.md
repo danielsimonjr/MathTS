@@ -34,7 +34,7 @@ Modified Bessel function of the second kind `K_v(x)`.
 
 ## Details
 
-- `v`, `x` — Order and positive argument.
+- For fixed order `v`, this function decays exponentially for large positive `x`. A third argument of `true` scales the result by `exp(x)`.
 
 ## Examples
 

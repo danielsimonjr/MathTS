@@ -36,6 +36,14 @@ gradientAt((pts) => add(pts[0], pts[1]), [3, 2]); // => [1, 1]
 gradientAt((pts) => add(multiply(pts[0], pts[0]), pts[0]), [3, 2]); // => [7, 0]
 ```
 
+### Applications
+
+Find the sensitivity of a rectangle’s area to its width and height.
+
+```ts
+gradientAt(([w, h]) => multiply(w, h), [3, 5]); // => [5, 3]
+```
+
 ## See Also
 
 [`derivativeAt`](../a-f/derivativeAt.md) for `R -> R`, and [`compileScalarVariableGradient`](../a-f/compileScalarVariableGradient.md) for batch gradients over columns.

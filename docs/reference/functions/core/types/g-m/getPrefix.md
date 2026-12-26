@@ -24,10 +24,6 @@ Look up one SI prefix multiplier.
 - The table covers the full SI range q through Q plus the ASCII and Unicode micro spellings.
 - An unknown name returns `undefined`, which a caller reads as not-a-prefix.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

@@ -31,8 +31,7 @@ Kuiper's test of fit (the circular variant of Kolmogorov-Smirnov).
 
 ```ts
 const r = kuiperTest([1, 2, 3, 4, 5]);
-[Math.round(r.statistic * 1e10) / 1e10, Math.round(r.pValue * 1e10) / 1e10];
-// => [0.8413450327, 0.0048443119]
+[Math.round(r.statistic * 1e10) / 1e10, Math.round(r.pValue * 1e10) / 1e10]; // => [0.8413450327, 0.0048443119]
 kuiperTest([1, 2, 3], [1, 2, 3]); // => { statistic: 0, pValue: 1 }
 ```
 

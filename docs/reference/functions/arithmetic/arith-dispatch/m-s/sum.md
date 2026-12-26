@@ -45,7 +45,7 @@ sum([
 ]); // => 10
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 sum(

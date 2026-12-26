@@ -21,8 +21,7 @@ Quantiles with `NaN` left out (`numpy.nanquantile`).
 
 ## Details
 
-- `a` — Array input.
-- `q` — Probabilities in `[0, 1]`.
+- The probability `q` ranges from 0 to 1. A probability of 0.5 selects the median of the observed values. Missing entries are excluded before interpolation.
 
 ## Examples
 
@@ -30,6 +29,12 @@ Quantiles with `NaN` left out (`numpy.nanquantile`).
 
 ```ts
 nanquantile([1, 2, 3], 0.5); // => 2
+```
+
+### Scope
+
+```ts
+nanquantile([1, NaN, 3], 0.25); // => 1.5
 ```
 
 ## See Also

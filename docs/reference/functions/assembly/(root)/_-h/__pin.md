@@ -17,14 +17,13 @@ __pin(ptr: number): number
 **See Also:** [`__collect`](__collect.md) · [`__new`](__new.md) · [`__unpin`](__unpin.md)
 <!-- END GENERATED -->
 
-Pins an AssemblyScript managed allocation and returns its byte pointer.
+Mark an AssemblyScript pointer as in use and return its byte address.
 
 ## Details
 
-- `__pin(ptr)` holds a reference count on the allocation at `ptr`, so `heap_reset` cannot return the heap start while the caller holds the pointer.
-- The stub runtime does not move blocks, so `__pin(ptr)` returns `ptr` unchanged; callers read it as `mod.__pin(mod.__new(size, 1))`.
-- Pin and unpin in pairs: a pinned block counts as live, and the JS entry wrapper keeps the automatic `heap_reset` off while refs are outstanding.
-- `__pin` accepts the pointer as a plain number and returns it as a number; the entry converts with `>>> 0` at the host.
+- The stub runtime returns `ptr` unchanged. Its allocator never moves individual objects.
+- Calling `__pin` through the JavaScript wrapper disables automatic heap resets. The wrapper keeps that setting even after `__unpin`.
+- Pair each pin with an unpin for compatibility with collecting runtimes. An explicit `heap_reset` invalidates every pointer, including pinned pointers.
 
 ## Examples
 

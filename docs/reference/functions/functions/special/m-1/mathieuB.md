@@ -25,6 +25,8 @@ Characteristic value `b_n(q)` of the odd Mathieu solutions.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 mathieuB(1, 1); // => -0.11024881699209518
 ```

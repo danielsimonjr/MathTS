@@ -44,7 +44,7 @@ asind(0.5); // => 30
 asind(1); // => 90
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 asind(-0.5) === -asind(0.5); // => true

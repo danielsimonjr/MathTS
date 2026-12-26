@@ -21,7 +21,8 @@ Create a `rows x cols` matrix of ones.
 
 ## Details
 
-- A dense matrix of the requested shape with every entry `1`.
+- `parallelOnes(rows, cols)` creates a `DenseMatrix` synchronously. Both dimensions must be nonnegative integers.
+- Use `parallelOnes(n, 1)` for a column vector or `parallelOnes(1, n)` for a row vector. Both results remain two-dimensional.
 
 ## Examples
 
@@ -29,6 +30,14 @@ Create a `rows x cols` matrix of ones.
 
 ```ts
 parallelOnes(1, 2).toArray(); // => [[1, 1]]
+```
+
+### Applications
+
+Construct an intercept column for three observations.
+
+```ts
+parallelOnes(3, 1).toArray(); // => [[1], [1], [1]]
 ```
 
 ## See Also

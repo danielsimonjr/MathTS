@@ -27,6 +27,8 @@ The first `nt` zeros of all the functions `J_n` and `J'_n` for `n = 0, 1, 2, ...
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 jnjnpZeros(3).zo; // => [0, 1.8411837813406593, 2.404825557695773]
 jnjnpZeros(3).t; // => [1, 1, 0]

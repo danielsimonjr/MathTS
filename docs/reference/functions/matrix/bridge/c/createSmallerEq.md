@@ -28,6 +28,8 @@ Factory that creates the `smallerEq` typed function (less-than-or-equal test).
 ### Basic Examples
 
 ```ts
+const config = { relTol: 1e-12, absTol: 1e-15 };
+const smallerEq = createSmallerEq({ typed, config, matrix, DenseMatrix, SparseMatrix });
 smallerEq(7, 7); // => true
 smallerEq(8, 7); // => false
 ```

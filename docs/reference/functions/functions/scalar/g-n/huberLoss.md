@@ -38,11 +38,20 @@ huberLoss().value(0.5, 0); // => 0.125
 huberLoss(2).value(3, 0); // => 4
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 huberLoss().deriv(1.5, 0); // => 1
 huberLoss().deriv(0.5, 0); // => 0.5
+```
+
+### Applications
+
+Compare equal increments in a residual on each side of the transition. Beyond the transition the penalty grows linearly.
+
+```ts
+const loss = huberLoss(1);
+[0, 0.5, 1, 1.5, 2].map((r) => loss.value(r, 0)); // => [0, 0.125, 0.5, 1, 1.5]
 ```
 
 ## See Also

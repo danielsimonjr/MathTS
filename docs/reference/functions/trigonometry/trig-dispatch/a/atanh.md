@@ -47,7 +47,7 @@ atanh(0); // => 0
 atanh(0.5); // => 0.5493061443340548
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 Math.atanh(0.5) === atanh(0.5); // => true

@@ -33,7 +33,7 @@ prevPrime(10); // => 7
 prevPrime(3); // => 2
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 prevPrime(20); // => 19

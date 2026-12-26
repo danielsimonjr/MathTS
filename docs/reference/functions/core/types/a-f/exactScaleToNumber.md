@@ -26,10 +26,6 @@ The scale as a double, rounded once.
 - Repeated calls reuse a memoized result keyed by the scale's value, bounded at 4096 entries with the oldest leaving first; the rounding step itself is also memoized per scale object.
 - The rounding of the true value can differ from a double rounding of the true value only within about 1e-118 relative.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

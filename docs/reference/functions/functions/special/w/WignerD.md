@@ -28,6 +28,8 @@ Wigner D-function `<j m1| exp(-i theta J_y) |j m2>`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 WignerD([1, 0, 0], 0.5); // => 0.8775825618903728
 ```

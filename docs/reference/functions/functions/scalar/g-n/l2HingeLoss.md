@@ -36,7 +36,7 @@ l2HingeLoss().value(0.5, 1); // => 0.25
 l2HingeLoss().value(2, 1); // => 0
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 l2HingeLoss().deriv(0.5, 1); // => -1

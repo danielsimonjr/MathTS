@@ -25,6 +25,8 @@ Cosh integral `Chi(x) = gamma + ln x + integral_0^x (cosh(t) - 1)/t dt`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 coshIntegral(1); // => 0.8378669409802082
 ```

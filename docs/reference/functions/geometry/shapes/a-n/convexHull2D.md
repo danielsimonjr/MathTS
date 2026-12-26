@@ -50,7 +50,7 @@ convexHull2D([[1, 1]]); // => [[1, 1]]
 
 A single point is returned unchanged.
 
-### Properties & Relations
+### Properties and Relations
 
 The hull output is in counter-clockwise order, which `polygonArea` consumes directly:
 

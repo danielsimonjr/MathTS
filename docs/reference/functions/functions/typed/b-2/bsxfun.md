@@ -17,7 +17,7 @@ bsxfun<TResult = unknown>(func: (a: unknown, b: unknown) => TResult, a: ArrayMan
 **See Also:** [`broadcastArrays`](broadcastArrays.md) · [`broadcastShapes`](broadcastShapes.md) · [`broadcastTo`](broadcastTo.md) · [`copyto`](../c-3/copyto.md)
 <!-- END GENERATED -->
 
-Apply a binary elementwise function to two arrays with implicit singleton expansion (MATLAB [`bsxfun`](bsxfun.md)).
+Apply a binary elementwise function to two arrays with implicit singleton expansion (MATLAB `bsxfun`).
 
 ## Details
 

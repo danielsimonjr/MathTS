@@ -48,7 +48,7 @@ cosh(0.5); // => 1.1276259652063807
 cosh([0, 1]); // => [1, 1.5430806348152437]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 cosh(0); // => 1

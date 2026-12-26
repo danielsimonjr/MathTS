@@ -21,7 +21,7 @@ Fits free parameters of a scalar expression to columnar data.
 ## Details
 
 - Compiles the tree with gradients and drives `Levenberg–Marquardt`, `bfgs` and `nelderMead` over the residual; loss sums use core `pairwiseSum`/`pairwiseDot` for deterministic order.
-- `options.loss` accepts a loss name, a parameterized specification object, a [`ScalarLossDescriptor`](../g-n/huberLoss.md), or a custom `(pred, obs, weight) => number`; `'l2'` is the default. `rowWeights` re-weights rows, `reduction` aggregates `'sum'` (default) or `'mean'`.
+- `options.loss` accepts a loss name, a parameterized specification object, a `ScalarLossDescriptor`, or a custom `(pred, obs, weight) => number`; `'l2'` is the default. `rowWeights` re-weights rows, `reduction` aggregates `'sum'` (default) or `'mean'`.
 - `restarts` (default 2) seeds restarts; `initial` supplies a starting vector; `algorithm` pins one optimizer; `maxIterations` (default 8) and `maxEvaluations` bound each fit.
 - `invalidRows: 'reject'` scores every invalid row at `+Infinity`; `'penalize'` adds a fixed per-row penalty instead. Returns `{ node, parameters, loss, ... }` on the fitted tree.
 
@@ -37,7 +37,7 @@ const { parameters } = fitScalarParameters(node, [x], y, ['x'], { parameters: ['
 parameters[0]; // => 2
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const node = scalar.op('*', [scalar.symbol('a'), scalar.symbol('x')]);

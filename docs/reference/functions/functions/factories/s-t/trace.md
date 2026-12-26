@@ -8,11 +8,13 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-trace(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-trace(...args: unknown[]): unknown
+```text
+trace(Array)
+trace(SparseMatrix)
+trace(DenseMatrix)
+trace(any)
 ```
 
 **See Also:** [`count`](../a-c/count.md) · [`det`](../d-h/det.md) · [`diag`](../d-h/diag.md) · [`identity`](../i-l/identity.md) · [`kron`](../i-l/kron.md) · [`matrixFromColumns`](../m-r/matrixFromColumns.md) · [`matrixFromFunction`](../m-r/matrixFromFunction.md) · [`matrixFromRows`](../m-r/matrixFromRows.md)
@@ -22,7 +24,7 @@ Trace of a square matrix: the sum of its diagonal.
 
 ## Details
 
-- A square matrix sums its main diagonal; the storage and the datatype of the entries carry over, so a `BigNumber` matrix sums exactly.
+- `trace(A)` adds the diagonal entries of a square matrix and returns a scalar. With `BigNumber` entries, the sum uses `BigNumber` arithmetic.
 
 ## Examples
 
@@ -35,6 +37,18 @@ trace([
 ]); // => 5
 ```
 
+### Properties and Relations
+
+Transposing a square matrix preserves its diagonal and hence its trace.
+
+```ts
+const A = [
+  [1, 5],
+  [3, 2],
+];
+trace(transpose(A)) === trace(A); // => true
+```
+
 ## See Also
 
-[`det`](../d-h/det.md) and [`diag`](../d-h/diag.md) read the same diagonal as a product and as a vector.
+[`diag`](../d-h/diag.md) extracts the diagonal as a vector. For a triangular matrix, [`det`](../d-h/det.md) gives the product of the diagonal entries.

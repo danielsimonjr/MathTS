@@ -25,10 +25,6 @@ The transpose of the cofactor (classical adjoint) of a square numeric matrix.
 - The adjugate is the transpose of the matrix of cofactors, so `A·adj(A) = det(A)·I` holds up to roundoff. A 0 × 0 input returns `[]`; a 1 × 1 input returns `[[1]]`.
 - The input must be square and hold only finite entries; otherwise the call throws. The cost is one determinant of size n-1 per entry, so O(n⁴) in the order n.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples
@@ -40,7 +36,7 @@ Adjugate([
 ]); // => [[4, -1], [-3, 2]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 Adjugate([

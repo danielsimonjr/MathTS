@@ -21,7 +21,7 @@ Percentiles with `NaN` left out (`numpy.nanpercentile`).
 
 ## Details
 
-- `a` — Array input; an all-`NaN` slice gives `NaN`.
+- Specify a percentile between 0 and 100. The calculation excludes missing observations before interpolation. A slice containing only `NaN` gives `NaN`.
 
 ## Examples
 
@@ -29,6 +29,12 @@ Percentiles with `NaN` left out (`numpy.nanpercentile`).
 
 ```ts
 nanpercentile([1, NaN, 3], 50); // => 2
+```
+
+### Scope
+
+```ts
+nanpercentile([1, NaN, 3], 25); // => 1.5
 ```
 
 ## See Also

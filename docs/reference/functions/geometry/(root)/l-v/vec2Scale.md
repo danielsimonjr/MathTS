@@ -33,7 +33,7 @@ Scales a 2-vector component-wise by a scalar, with an out-first kernel signature
 vec2Scale([0, 0], [3, -2], 2); // => [6, -4]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const scaled = vec2Scale([0, 0], [3, 4], 2);

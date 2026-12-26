@@ -40,7 +40,7 @@ wave2d(
 ).length; // => 2
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 [`iwave2d`](../i-5/iwave2d.md) inverts the transform to float rounding.
 

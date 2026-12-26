@@ -21,7 +21,7 @@ Noncentral chi-square quantile: `ncx2inv(p, nu, delta)`.
 
 ## Details
 
-- `delta` is the non-centrality.
+- Supply the cumulative probability first, then positive degrees of freedom and nonnegative noncentrality. At `delta = 0` this is the ordinary chi-square quantile.
 
 ## Examples
 

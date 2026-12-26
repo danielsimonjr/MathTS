@@ -33,7 +33,7 @@ atan2xy(1, 2); // => 1.1071487177940904
 atan2xy(0, 0); // => 0
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 atan2xy(1, 2) === atan2(2, 1); // => true

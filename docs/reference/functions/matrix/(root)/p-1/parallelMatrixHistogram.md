@@ -21,7 +21,7 @@ Histogram of the matrix entries over equal-width bins.
 
 ## Details
 
-- Resolves to `number[]`, one count per bin. `bins` sets the bin count; the three-argument form receives explicit `min` and `max` bounds, and the two-argument form reads them from the data.
+- Resolves to `number[]`, one count per bin. `bins` sets the bin count; with two arguments the range comes from the data. For a `Float64Array`, pass `min` and `max` as the third and fourth arguments to fix the range.
 - Vector (`Float64Array`) input and matrix (`DenseMatrix`) input share the pooled kernel.
 
 ## Examples
@@ -29,8 +29,14 @@ Histogram of the matrix entries over equal-width bins.
 ### Basic Examples
 
 ```ts
-// const counts = await parallelMatrixHistogram(Float64Array.of(1, 2, 3, 4), 2);
-// counts.join(','); // '2,2' over the range [1, 4]
+await initializeParallelMatrix();
+let result;
+try {
+  result = await parallelMatrixHistogram(Float64Array.of(1, 2, 3, 4), 2, 1, 4);
+} finally {
+  await terminateParallelMatrix();
+}
+result; // => [2, 2]
 ```
 
 ## See Also

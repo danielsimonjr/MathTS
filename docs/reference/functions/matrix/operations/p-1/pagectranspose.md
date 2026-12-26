@@ -27,7 +27,7 @@ Conjugate-transpose the 2-D pages of a stacked array.
 
 ## Options
 
-- `opts.pageOrder` — which trailing axes count as pages (see the source type `PageOrderOptions`).
+- `opts.pageOrder` — `'last'` (default) transposes the final two axes. Choose `'first'` for an input of shape `(rows, columns, ...batch)`.
 
 ## Examples
 

@@ -44,7 +44,7 @@ acosd(0.5); // => 60
 acosd(-1); // => 180
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 acosd(1) === 0; // => true

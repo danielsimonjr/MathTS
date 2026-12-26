@@ -25,10 +25,6 @@ The exact decimal a finite number was meant as.
 - A safe integer returns an exact `n/1`; a non-finite input throws a `RangeError`.
 - `binaryExactScale(x)` reads the held bits instead, for a computed value whose decimal does not round-trip to the same bits.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

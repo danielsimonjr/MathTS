@@ -39,7 +39,7 @@ r.x; // => [-0.19506755235628703]
 r.fun; // => -1.0008761844426555
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 A zero temperature keeps only downhill moves:
 

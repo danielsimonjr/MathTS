@@ -33,7 +33,7 @@ The Fourier transform of an expression.
 FourierTransform('exp(-abs(t))', 't', 'w'); // => 'sqrt(2)/((w^2 + 1)*sqrt(pi))'
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 InverseFourierTransform(FourierTransform('exp(-abs(t))', 't', 'w'), 'w', 't'); // => 'exp(-abs(t))'

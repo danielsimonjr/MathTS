@@ -33,7 +33,7 @@ Multiple zeta value `zeta(s1, ..., sk) = sum_{n1 > n2 > ... > nk > 0} prod_j nj^
 MultipleZeta([2]); // => 1.6449340668482266
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 MultipleZeta([2, 1]); // => 1.2020569031595945

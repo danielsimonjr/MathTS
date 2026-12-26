@@ -24,10 +24,6 @@ Build the Householder-like reflection across the hyperplane normal to a vector.
 - `ReflectionMatrix(v)` returns `I - 2·v·v† / (v†·v)` for a nonzero finite vector `v`; complex entries promote the result to `Complex` entries.
 - A zero vector or an empty one throws.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

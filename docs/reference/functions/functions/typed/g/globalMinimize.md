@@ -17,20 +17,21 @@ globalMinimize<T extends OptimizerBounds>(objective: Objective, input: T, opts?:
 **See Also:** [`leastSquares`](../l-2/leastSquares.md) · [`maximize`](../m-1/maximize.md) · [`minimize`](../m-1/minimize.md) · [`parallelGlobalMinimize`](../p-1/parallelGlobalMinimize.md)
 <!-- END GENERATED -->
 
-Global minimization by basin-hopping (random perturbation plus local minimum).
+Search for a minimum by running a local solver from random starting points.
 
 ## Details
 
-- `f` — Objective.
-- [`bounds`](../../../statistics/descriptive-measures/_-c/bounds.md) — Box bounds per coordinate.
-- `opts` — Minimize options plus `{ nHops }`.
+- Each row `[lo, hi]` in `bounds` sets the sampling interval for one coordinate. The local search can leave these intervals.
+- `nHops` sets the number of local searches (default `20`). Other options pass to the local solver, with a default of `200` iterations per search.
+- The result gives the best coordinates found. Runs can differ, and the search cannot certify global optimality.
 
 ## Examples
 
 ### Basic Examples
 
 ```ts
-// globalMinimize((x) => (x[0] - 1) ** 2, [[-5, 5]], { nHops: 8 }) finds the basin near 1.
+const point = globalMinimize((x) => (x[0] - 1) ** 2, [[-5, 5]], { nHops: 4 });
+Math.abs(point[0] - 1) < 1e-5; // => true
 ```
 
 ## See Also

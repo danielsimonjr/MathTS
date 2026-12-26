@@ -25,6 +25,8 @@ Normalised spherical harmonic `Y_l^m(theta, phi)` with the Condon-Shortley phase
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 sphericalHarmonic(0, 0, Math.PI / 2, 0).re; // => 0.28209479177387814
 ```

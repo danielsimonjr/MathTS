@@ -25,9 +25,9 @@ Inverse of a square matrix (or reciprocal of a scalar).
 
 ## Details
 
-- A scalar input gives its reciprocal, `inv(4)` is `0.25`; a square matrix gives the inverse in the storage of its input.
-- A singular matrix throws `NumericError: Cannot calculate inverse, determinant is zero`.
-- Large numeric square matrices take an accelerated native `Float64Array` LU path; small, non-numeric and singular-shaped inputs run the pure factory path, so a `BigNumber` matrix inverts exactly.
+- A scalar input gives its reciprocal. For a square matrix, the inverse has the same storage format as the input.
+- A singular matrix throws `NumericError`. An almost singular matrix can amplify small rounding errors even when the calculation succeeds.
+- `BigNumber` entries use the configured precision, so a reciprocal with a nonterminating decimal expansion still requires rounding.
 
 ## Examples
 
@@ -39,6 +39,18 @@ inv([
   [3, 4],
 ]); // => [[-2,1],[1.5,-0.5]]
 inv(4); // => 0.25
+```
+
+### Properties and Relations
+
+Multiply by the inverse to recover the identity matrix.
+
+```ts
+const A = [
+  [2, 1],
+  [1, 1],
+];
+multiply(A, inv(A)); // => [[1, 0], [0, 1]]
 ```
 
 ## See Also

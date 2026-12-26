@@ -24,10 +24,6 @@ Matrix hyperbolic tangent, `tanh(A)`.
 
 - `tanhm(A)` computes `tanh(A) = (exp(A) - exp(-A)) / (exp(A) + exp(-A))` as the rational quotient of the two exponential means, through the real form (like `coshm`), real or complex.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

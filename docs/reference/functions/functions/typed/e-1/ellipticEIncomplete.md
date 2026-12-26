@@ -23,7 +23,7 @@ Incomplete elliptic integral of the second kind `E(phi, m)`.
 
 ## Details
 
-- `phi`, `m` — Amplitude and parameter.
+- Pass the amplitude in radians followed by the parameter `m = k²`. The complete integral uses amplitude `π/2`. When `m = 0` the integral equals the amplitude.
 
 ## Examples
 
@@ -31,6 +31,14 @@ Incomplete elliptic integral of the second kind `E(phi, m)`.
 
 ```ts
 ellipticEIncomplete(0.5, 0.5); // => 0.48991095979251725
+```
+
+### Properties and Relations
+
+Recover the complete integral at amplitude `π/2`.
+
+```ts
+ellipticEIncomplete(Math.PI / 2, 0.5) - ellipticE(0.5); // => 0
 ```
 
 ## See Also

@@ -31,8 +31,7 @@ Exact nonparametric test of a population quantile, with a confidence interval.
 
 ```ts
 const r = quantileTest([1, 2, 3, 4, 5, 6, 7, 8], { q: 0, p: 0.5 });
-[Math.round(r.statistic * 1e12) / 1e12, r.statisticType, Math.round(r.pValue * 1e12) / 1e12];
-// => [0, 1, 0.0078125]
+[Math.round(r.statistic * 1e12) / 1e12, r.statisticType, Math.round(r.pValue * 1e12) / 1e12]; // => [0, 1, 0.0078125]
 ```
 
 ## See Also

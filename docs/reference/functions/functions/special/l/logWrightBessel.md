@@ -33,7 +33,7 @@ Natural logarithm of Wright's generalized Bessel function.
 logWrightBessel(1, 1.1, 2); // => 1.409505845344209
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 logWrightBessel(0, 2, 3); // => 3

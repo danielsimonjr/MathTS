@@ -27,6 +27,8 @@ Complete elliptic integral of the third kind in Carlson's form, `RM(x, y, rho) =
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 carlsonRM(1, 1, 1); // => 1
 ```

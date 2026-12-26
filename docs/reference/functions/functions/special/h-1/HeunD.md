@@ -25,6 +25,8 @@ Double-confluent Heun function, the solution with `y(1) = 1` and `y'(1) = 0`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 HeunD(1, 1, 2, 0.5, 1, 1.3); // => 0.9972239443310427
 ```

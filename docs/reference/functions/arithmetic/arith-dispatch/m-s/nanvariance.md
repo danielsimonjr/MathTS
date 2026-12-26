@@ -46,7 +46,7 @@ nanvariance(
 ); // => [1, 0]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 nanvariance([1, NaN, 3], 0); // => 1

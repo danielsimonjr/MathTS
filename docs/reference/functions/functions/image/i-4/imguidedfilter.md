@@ -22,15 +22,19 @@ Guided image filter (He, Sun & Tang 2013, MATLAB `imguidedfilter`).
 
 ## Details
 
-- `imguidedfilter(image, guidance?, options?)` runs the He-Sun-Tang guided box-mean system in O(N) time independent of window size; self-guided when `guidance` is omitted.
-- `options.neighborhoodSize` (default `[5, 5]`) must be odd in each axis; `options.degreeOfSmoothing` is the regularization epsilon (default built into the implementation — small values track the guidance, larger flatten toward the mean).
-- Grayscale and color images work; a color image guides per channel.
+- `imguidedfilter(image, guidance?, options?)` smooths a grayscale or color image using local linear models of the guidance image. The input itself supplies the guidance when omitted.
+- The guidance must have the same height and width as the input. A single grayscale guide can serve all color channels. A color guide is applied channel by channel.
+
+## Options
+
+- `neighborhoodSize` gives the window height and width as positive integers. The default is `[5, 5]`.
+- `degreeOfSmoothing` is a positive regularization parameter. Larger values reduce the influence of edges in the guide. The default is `0.01` times the square of the guidance range, with a range of `1` for a constant guide.
 
 ## Examples
 
 ### Basic Examples
 
-Self-guided smoothing of a 2x2.
+Smooth a small grayscale image using its own edges.
 
 ```ts
 imguidedfilter([
@@ -41,7 +45,7 @@ imguidedfilter([
 
 ### Options
 
-A constant guidance flattens the output toward the local guidance mean.
+A constant guide leaves only local averages of the input to determine the output.
 
 ```ts
 imguidedfilter(

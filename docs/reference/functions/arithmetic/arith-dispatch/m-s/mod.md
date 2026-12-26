@@ -47,7 +47,7 @@ mod(-8, 3); // => 1
 mod([10, 20], 0); // => [10, 20]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 mod(8, -3); // => -1

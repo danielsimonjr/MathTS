@@ -45,7 +45,7 @@ polygonalNumber(5, 4); // => 22
 polygonalNumber(5, -2); // => 7
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 polygonalNumber(4n, 5n); // => 25n

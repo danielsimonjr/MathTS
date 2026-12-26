@@ -27,8 +27,13 @@ Bandpass FIR filter by the MATLAB one-call design.
 
 ### Basic Examples
 
+The center of the band is at 0.3 times Nyquist. Evaluate the response around the middle tap to check that this frequency has unit gain.
+
 ```ts
-designBandpassFIR({ cutoffFrequency: [0.2, 0.4] }).length; // => 51
+const taps = designBandpassFIR({ cutoffFrequency: [0.2, 0.4] });
+const middle = (taps.length - 1) / 2;
+const gain = taps.reduce((sum, t, i) => sum + t * Math.cos(0.3 * Math.PI * (i - middle)), 0);
+gain; // => 1
 ```
 
 ## See Also

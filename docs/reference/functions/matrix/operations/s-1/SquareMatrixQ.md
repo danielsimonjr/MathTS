@@ -24,10 +24,6 @@ Test whether a value is a nonempty square 2-D array or matrix.
 - `SquareMatrixQ(expr)` returns `true` for a nonempty 2-D array whose rows all have the row count as their length — matrices of the package (`DenseMatrix`, `SparseMatrix`, boxed descriptors) included — and `false` otherwise.
 - Nested containers inside the rows disqualify the input.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

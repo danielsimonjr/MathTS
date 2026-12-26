@@ -34,7 +34,7 @@ Multilevel discrete wavelet decomposition as a plain list of bands.
 wavedec([1, 2, 3, 4], 'haar', 2); // => [[5], [-2], [-1 / Math.sqrt(2), -1 / Math.sqrt(2)]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 waverec(wavedec([1, 2, 3, 4], 'haar', 2), 'haar'); // => [1, 2, 3, 4]

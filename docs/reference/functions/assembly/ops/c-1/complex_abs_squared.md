@@ -21,8 +21,8 @@ Squared magnitude of a complex value.
 
 ## Details
 
-- `complex_abs_squared(a)` computes `re*re + im*im` without the square root, so it never overflows when the components stay representable.
-- Compare magnitudes through the squared form when the scale matters more than the root.
+- `complex_abs_squared(a)` computes `re*re + im*im`. For values of moderate size this lets you compare squared distances without taking square roots.
+- Large finite components can overflow when squared. Very small components can round to zero at the same step.
 
 ## Examples
 
@@ -31,6 +31,15 @@ Squared magnitude of a complex value.
 ```ts
 const z = wasm.complexFromPolar(5, Math.atan2(4, 3));
 wasm.complex_abs_squared(z); // => 25
+```
+
+### Possible Issues
+
+The magnitude fits in a double here, but its square exceeds the largest finite value.
+
+```ts
+const z = wasm.complex_from_real(1e200);
+wasm.complex_abs_squared(z); // => Infinity
 ```
 
 ## See Also

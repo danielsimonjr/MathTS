@@ -40,7 +40,7 @@ The full output reports the iteration count of the bisection:
 bisect((x) => x * x - 2, 0, 2, { fullOutput: true }).results.iterations; // => 40
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 The tighter [`brenth`](brenth.md) interpolation usually converges in far fewer iterations:
 

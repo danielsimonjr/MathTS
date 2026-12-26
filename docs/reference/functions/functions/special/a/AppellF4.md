@@ -25,6 +25,8 @@ Appell hypergeometric function `F4(a, b; c1, c2; x, y)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 AppellF4(1, 1, 1, 1, 0.05, 0.05); // => 1.1180339887498925
 ```

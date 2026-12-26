@@ -46,7 +46,7 @@ bitget(13, 2); // => 0
 bitget(13, [1, 2, 3, 4]); // => [1, 0, 1, 1]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 bitget(13n, 3n); // => 1n

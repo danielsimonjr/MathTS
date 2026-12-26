@@ -35,8 +35,7 @@ const r = baringhausHenzeTest([
   [1.5, 1.5],
   [5, 5],
 ]);
-[Math.round(r.statistic * 1e12) / 1e12, Math.round(r.pValue * 1e12) / 1e12];
-// => [0.514685777452, 0.03530885557]
+[Math.round(r.statistic * 1e12) / 1e12, Math.round(r.pValue * 1e12) / 1e12]; // => [0.514685777452, 0.03530885557]
 ```
 
 ## See Also

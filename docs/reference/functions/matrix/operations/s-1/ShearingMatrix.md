@@ -24,10 +24,6 @@ Build a shear transformation by an angle along a direction.
 - `ShearingMatrix(theta, v, n)` builds the `n × n` shear `I + tan(theta) · v̂·n̂ᵀ` with `v̂` the normalized direction and `n̂` the normal (`v̂·n̂ = 0`), matching the Wolfram `ShearingMatrix[theta, v, n]` call.
 - `theta` is a finite number, `v` and `n` nonzero finite vectors with an orthogonal product, and `n` a positive integer at least their length.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

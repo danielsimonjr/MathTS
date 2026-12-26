@@ -8,11 +8,31 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-dotPow(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-dotPow(...args: unknown[]): unknown
+```text
+dotPow(DenseMatrix, DenseMatrix)
+dotPow(Array, Array)
+dotPow(Array, DenseMatrix)
+dotPow(DenseMatrix, Array)
+dotPow(SparseMatrix, SparseMatrix)
+dotPow(DenseMatrix, SparseMatrix)
+dotPow(Array, SparseMatrix)
+dotPow(SparseMatrix, DenseMatrix)
+dotPow(SparseMatrix, Array)
+dotPow(DenseMatrix, any)
+dotPow(any, DenseMatrix)
+dotPow(Array, any)
+dotPow(any, Array)
+dotPow(SparseMatrix, any)
+dotPow(any, SparseMatrix)
+dotPow(number, number)
+dotPow(Complex, Complex)
+dotPow(BigNumber, BigNumber)
+dotPow(bigint, bigint)
+dotPow(Fraction, Fraction)
+dotPow(Unit, number)
+dotPow(Unit, BigNumber)
 ```
 
 **See Also:** [`distance`](distance.md) · [`partitionSelect`](../m-r/partitionSelect.md) · [`qr`](../m-r/qr.md) · [`range`](../m-r/range.md)

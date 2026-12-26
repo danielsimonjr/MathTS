@@ -21,7 +21,7 @@ Inverse of the negative binomial CDF with respect to the success probability: so
 
 ## Details
 
-- Follows the shared cdflib NaN contract.
+- The failure cutoff `k` is rounded down. The target probability `y` must lie in `[0, 1]` and the required number of successes `n` must be positive. Invalid values give NaN.
 
 ## Examples
 

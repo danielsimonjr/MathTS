@@ -39,11 +39,12 @@ vec3Dot([1, 2, 3], [4, 5, 6]); // => 32
 vec3Dot([1, 0, 0], [0, 1, 0]); // => 0
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const v = [2, 3, 6];
-vec3Dot(v, v); // equals vec3Length(v) squared: 49
+vec3Dot(v, v); // => 49
+vec3Length(v) ** 2; // => 49
 ```
 
 ## See Also

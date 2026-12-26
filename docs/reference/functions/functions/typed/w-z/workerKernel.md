@@ -34,4 +34,4 @@ workerKernel('besselK', 1).length > 0; // => true
 
 ## See Also
 
-`registerWorkerKernels` registers custom kernels.
+[`besselK`](../b-1/besselK.md) evaluates the function used in the kernel example.

@@ -21,7 +21,7 @@ Inverse of the noncentral t CDF with respect to the degrees of freedom: solves `
 
 ## Details
 
-- An equation without a positive solution returns NaN.
+- Keep the noncentrality and threshold fixed while varying the positive degrees of freedom. A solution can be nonunique. An equation without a positive solution gives NaN.
 
 ## Examples
 

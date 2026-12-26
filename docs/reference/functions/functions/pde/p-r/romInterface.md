@@ -20,17 +20,34 @@ Reduced-order model interface for one structural region.
 
 ## Details
 
-- `romInterface(model, regionType, regionID)` builds a `PDEROMInterface` over the listed region of a structural model, the handle `reducePDEModel` uses for the Craig–Bampton component-mode synthesis.
-- The interface fixes the region's interior degrees of freedom and exposes the reduced matrices to the caller.
+- `romInterface(model, regionType, regionID)` selects mesh nodes for a Craig–Bampton reduction. Pass an `FEMesh` directly or generate the model’s mesh before calling.
+- Supply one region ID or a list of IDs. The returned `Nodes` array contains the sorted, unique node indices across the selected regions.
+- A selection with no mesh nodes raises a `RangeError`.
 
 ## Examples
 
+### Basic Examples
+
+Collect the shared corner of two edges only once.
+
 ```ts
+const model = femodel({ Geometry: { shape: 'rectangle', x: [0, 1], y: [0, 1] } });
+model.generateMesh({ Hmax: 0.5 });
+const joint = romInterface(model, 'Edge', [1, 2]);
+joint.RegionID; // => [1, 2]
+joint.Nodes.length > 0 && new Set(joint.Nodes).size === joint.Nodes.length; // => true
+```
+
+### Possible Issues
+
+```ts
+let rejected = false;
 try {
   romInterface(null, 'Cell', 1);
 } catch (e) {
-  e instanceof TypeError; // => true
+  rejected = e instanceof TypeError;
 }
+rejected; // => true
 ```
 
 ## See Also

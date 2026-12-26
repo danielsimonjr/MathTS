@@ -23,10 +23,6 @@ Frobenius (Euclidean) norm of a vector or matrix.
 
 - `norme(x)` returns the square root of the sum of squared entries over the whole input (vectors included); a `Unit` input keeps its unit.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

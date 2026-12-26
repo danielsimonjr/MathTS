@@ -48,11 +48,10 @@ VectorAround(
 VectorAround([Around(1, 0.1), Around(2, 0.2)]).uncertainty; // => [0.1, 0.2]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
-AroundReplace((x, y) => x + y, VectorAround([1, 2], [0.1, 0.2])).uncertainty;
-// => 0.22360679775284875
+AroundReplace((x, y) => x + y, VectorAround([1, 2], [0.1, 0.2])).uncertainty; // => 0.22360679775284875
 ```
 
 ## See Also

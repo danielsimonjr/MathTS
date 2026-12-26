@@ -26,6 +26,8 @@ First half-period `w1` of the lattice.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 WeierstrassHalfPeriodW1([1, 0]); // => 1.8540746773013717
 ```

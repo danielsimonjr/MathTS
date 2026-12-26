@@ -32,6 +32,14 @@ Window-method FIR design (MATLAB form).
 fir1(10, 0.4).length; // => 11
 ```
 
+### Possible Issues
+
+This highpass must pass the Nyquist frequency. Requesting order 5 gives order 6 and therefore seven coefficients.
+
+```ts
+fir1(5, 0.4, 'high').length; // => 7
+```
+
 ## See Also
 
 [`firwin`](firwin.md) is the SciPy form of the same method.

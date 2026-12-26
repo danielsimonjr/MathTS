@@ -41,11 +41,10 @@ prepareUnitAxis([Quantity(1, 'm'), Quantity(200, 'cm')]).unit; // => "m"
 prepareUnitAxis(QuantityArray([1, 2, 3], 'm'), 'ft').unit; // => "ft"
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
-prepareUnitAxis([Quantity(1, 'm'), Quantity(200, 'cm')]).formatLabel('distance');
-// => "distance (m)"
+prepareUnitAxis([Quantity(1, 'm'), Quantity(200, 'cm')]).formatLabel('distance'); // => "distance (m)"
 ```
 
 ## See Also

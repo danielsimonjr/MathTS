@@ -41,7 +41,7 @@ An array `x` evaluates elementwise:
 BernsteinBasis(3, 1, [0, 0.5]); // => [0, 0.375]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 The bases of one degree sum to `1` on `[0, 1]`:
 

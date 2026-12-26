@@ -25,10 +25,6 @@ Set the mathjs duck-typing markers on the native class prototypes.
 - The values are the strings `'Complex'`, `'Fraction'` and `'BigNumber'` — the markers the mathjs factory code checks as `x.isComplex === true && x.type === 'Complex'` and its siblings, so mathjs-style duck typing works against the native classes.
 - The first call does the work; later calls do nothing.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples
@@ -39,7 +35,7 @@ new Complex(1, 2).type; // => 'Complex'
 new Fraction(1, 2).type; // => 'Fraction'
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 registerNativeTypes();

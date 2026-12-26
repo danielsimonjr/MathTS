@@ -34,3 +34,15 @@ result.numChunks; // => 2
 result.chunks[1][0] = 9;
 data[2]; // => 9
 ```
+
+### Applications
+
+Copy a chunk before changing it to preserve the original samples.
+
+```ts
+const data = Float64Array.of(1, 2, 3, 4);
+const parts = chunkFloat64Array(data, { targetChunkSize: 2, minChunkSize: 1, maxChunks: 2 });
+const local = parts.chunks[1].slice();
+local[0] = 0;
+data[2]; // => 3
+```

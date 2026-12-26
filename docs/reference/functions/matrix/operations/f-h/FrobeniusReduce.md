@@ -26,10 +26,6 @@ Return the block diagonal companion (Frobenius) form of a rational matrix.
 - Companion blocks hold the polynomial coefficients down the first column and superdiagonal `1`s; see [`FrobeniusDecomposition`](FrobeniusDecomposition.md) for the similarity `S`.
 - Integer and rational inputs factor exactly.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

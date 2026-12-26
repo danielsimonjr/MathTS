@@ -21,8 +21,8 @@ Bessel function `Y_1` over an array.
 
 ## Details
 
-- `bessel_y1_f64(xs)` returns a fresh `Float64Array` with `Y_1(x)` for every element, through the same three regimes of the file header; `Y_1` diverges like `-2/(πx)` at the origin.
-- `Y_1` is defined for positive entries, and the first positive zero sits at about `3.8317`.
+- `bessel_y1_f64(xs)` returns a fresh `Float64Array` with `Y_1(x)` for every element. `Y_1` diverges like `-2/(πx)` at the origin.
+- The real-valued kernel accepts positive arguments. Nonpositive entries give `NaN`.
 
 ## Examples
 
@@ -30,6 +30,15 @@ Bessel function `Y_1` over an array.
 
 ```ts
 Array.from(bessel_y1_f64(new Float64Array([1, 2]))); // => [-0.7812128213002888, -0.10703243154093743]
+```
+
+### Scope
+
+The function changes sign between 2 and 3. Values at and below zero fall outside the real domain.
+
+```ts
+const y = bessel_y1_f64(Float64Array.of(-1, 0, 2, 3));
+Array.from(y, Math.sign); // => [NaN, NaN, -1, 1]
 ```
 
 ## See Also

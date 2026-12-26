@@ -8,11 +8,15 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-isInteger(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-isInteger(...args: unknown[]): unknown
+```text
+isInteger(number)
+isInteger(BigNumber)
+isInteger(bigint)
+isInteger(Fraction)
+isInteger(Array)
+isInteger(Matrix)
 ```
 
 **See Also:** [`concat`](../a-c/concat.md) · [`csAmd`](../a-c/csAmd.md) · [`csCounts`](../a-c/csCounts.md) · [`csSqr`](../a-c/csSqr.md) · [`csSymperm`](../a-c/csSymperm.md) · [`inv`](inv.md) · [`lsolve`](lsolve.md) · [`lsolveAll`](lsolveAll.md)

@@ -27,6 +27,8 @@ Kelvin function `bei(x)`, or `bei_nu(x)` at an arbitrary order.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 kelvinBei(1); // => 0.24956604003665972
 ```

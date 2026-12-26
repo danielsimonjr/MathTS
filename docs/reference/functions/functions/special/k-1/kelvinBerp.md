@@ -27,6 +27,8 @@ Derivative `ber'(x)`, or `ber'_nu(x)` at an arbitrary order.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 kelvinBerp(1); // => -0.06244575217903101
 ```

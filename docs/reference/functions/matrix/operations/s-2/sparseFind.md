@@ -23,10 +23,6 @@ List the stored nonzero triples of a sparse matrix.
 
 - `sparseFind(A)` returns `{ rows, cols, values }` — parallel arrays of the stored nonzero entries in CSR row-major order (the MATLAB `find` triple form), with stored zeros dropped.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

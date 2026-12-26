@@ -25,6 +25,8 @@ Struve function `H_v(z)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 struveH(0, 1); // => 0.5686566270482879
 ```

@@ -44,7 +44,7 @@ fabs(-3.5); // => 3.5
 fabs([-1, 2]); // => [1, 2]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 fabs(-5) === Math.abs(-5); // => true

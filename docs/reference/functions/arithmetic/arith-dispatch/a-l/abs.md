@@ -54,7 +54,7 @@ abs(new Complex(3, 4)); // => 5
 abs([-1, 2]); // => [1, 2]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 abs(new Fraction(-3, 4)).toString(); // => '0.75'

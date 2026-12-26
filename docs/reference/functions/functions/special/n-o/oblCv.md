@@ -25,6 +25,8 @@ Characteristic value of the oblate spheroidal angular equation.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 oblCv(0, 0, 1); // => -0.34860239947026905
 ```

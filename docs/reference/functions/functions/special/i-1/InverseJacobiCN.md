@@ -25,6 +25,8 @@ Inverse Jacobi elliptic function `cn^-1(v | m)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 InverseJacobiCN(0.5, 0.3); // => 1.0991352230920433
 ```

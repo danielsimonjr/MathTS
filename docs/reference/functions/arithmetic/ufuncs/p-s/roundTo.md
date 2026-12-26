@@ -50,7 +50,7 @@ roundTo(5.7, 0.5); // => 5.5
 roundTo([1.2, 1.8], 1); // => [1, 2]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 roundTo(-5.7, 0.5); // => -5.5

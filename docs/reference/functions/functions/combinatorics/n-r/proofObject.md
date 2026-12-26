@@ -29,9 +29,10 @@ Wrap an equational proof with a checker and its metadata.
 ### Basic Examples
 
 ```ts
-proofObject(findEquationalProof('mul(e, mul(a, e)) == a', axiomaticTheory('GroupTheory'))).verify(); // => true
-proofObject(findEquationalProof('mul(e, mul(a, e)) == a', axiomaticTheory('GroupTheory')))
-  .proofLength; // => 2
+const group = axiomaticTheory('GroupTheory');
+const proof = proofObject(findEquationalProof('mul(e, mul(a, e)) == a', group));
+proof.verify(); // => true
+proof.proofLength; // => 2
 ```
 
 ### Scope

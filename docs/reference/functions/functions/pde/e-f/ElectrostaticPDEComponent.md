@@ -21,7 +21,7 @@ Wolfram-style electrostatic potential component `-∇·(ε₀ ε_r ∇V) = ρ_f`
 
 ## Details
 
-- `ElectrostaticPDEComponent(vars, pars?)` builds a frozen `PDEComponentDescriptor` with `kind: 'ElectrostaticPDEComponent'`.
+- `ElectrostaticPDEComponent(vars, pars?)` builds a `PDEComponentDescriptor` with `kind: 'ElectrostaticPDEComponent'`.
 - Parameters: `RelativePermittivity` `ε_r` (default `1`), `ElectricConstant` `ε₀` (default `8.8541878128e-12`, pass `1` for normalized units) and the free `ChargeDensity` `ρ_f` (default `0`).
 
 ## Examples

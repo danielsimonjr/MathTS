@@ -23,7 +23,7 @@ Complemented gamma CDF: `Q(b, a·x) = 1 − gdtr(a, b, x)` (`scipy.special.gdtrc
 
 ## Details
 
-- The tail form keeps far-tail digits where `1 − gdtr` rounds to 0.
+- The gamma law has rate `a`, shape `b` and mean `b / a`. Direct upper-tail evaluation keeps digits where subtracting the lower tail from 1 would round to zero.
 
 ## Examples
 

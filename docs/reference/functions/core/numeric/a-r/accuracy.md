@@ -42,7 +42,7 @@ accuracy(1e-10); // => 25.954589770191003
 accuracy(new Complex(123.456, 0)); // => 13.86307756856323
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 accuracy(0); // => 307.6526555685887

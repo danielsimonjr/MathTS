@@ -40,7 +40,7 @@ An interior multiplicity lowers the smoothness across that breakpoint:
 augknt([0, 1, 2], 4, 2); // => [0, 0, 0, 0, 1, 1, 2, 2, 2, 2]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 A full-length multiplicity array is forwarded to [`brk2knt`](../b-1/brk2knt.md):
 
@@ -50,4 +50,4 @@ augknt([0, 1, 2], 4, [4, 1, 4]); // => [0, 0, 0, 0, 1, 2, 2, 2, 2]
 
 ## See Also
 
-[`brk2knt`(../j-k/knt2brk.md) expands a breakpoint/multiplicity pair directly, [`aptknt`](aptknt.md) builds interpolation knots instead, and [`aveknt`](aveknt.md) reads knot averages back.
+[`brk2knt`](../b-1/brk2knt.md) expands a breakpoint/multiplicity pair directly, [`aptknt`](aptknt.md) builds interpolation knots instead, and [`aveknt`](aveknt.md) reads knot averages back.

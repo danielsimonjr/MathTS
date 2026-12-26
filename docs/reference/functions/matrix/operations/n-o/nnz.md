@@ -23,10 +23,6 @@ Count the nonzero entries of a matrix.
 
 - `nnz(A)` counts stored nonzeros: a `DenseMatrix` input scans every entry, a sparse input its stored structure (stored values equal to 0 also drop out).
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

@@ -23,7 +23,7 @@ Complementary complete elliptic integral of the first kind, `K(1 - m)` (MATLAB `
 
 ## Details
 
-- `m` — Parameter of the complementary integral.
+- The parameter is `m = k²` for modulus `k`. The complementary integral diverges at `m = 0` and takes the value `π/2` at `m = 1`.
 
 ## Examples
 

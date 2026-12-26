@@ -21,7 +21,7 @@ betaln(...args: unknown[]): number | Float64Array<ArrayBufferLike>
 **See Also:** [`ChebyshevU`](../c-1/ChebyshevU.md) · [`DAi`](../d-1/DAi.md) · [`DBi`](../d-1/DBi.md) · [`InverseEllipticNomeQ`](../i-1/InverseEllipticNomeQ.md) · [`Ucheb`](../u-v/Ucheb.md) · [`binom`](binom.md) · [`ellipticCE`](../e-1/ellipticCE.md) · [`ellipticCK`](../e-1/ellipticCK.md)
 <!-- END GENERATED -->
 
-Natural logarithm of the Beta function, `ln |B(a, b)|` (SciPy [`betaln`](betaln.md)).
+Natural logarithm of the Beta function, `ln |B(a, b)|` (SciPy `betaln`).
 
 ## Details
 

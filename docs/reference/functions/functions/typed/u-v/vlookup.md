@@ -17,7 +17,7 @@ vlookup(z: LookupKey, a: ArrayOpsInput, column: number, options?: LookupOptions)
 **See Also:** [`hlookup`](../h-3/hlookup.md) · [`lookup`](../l-4/lookup.md) · [`match`](../m-1/match.md)
 <!-- END GENERATED -->
 
-Search the first column of a matrix and return another column in the same rows (Mathcad [`vlookup`](vlookup.md)).
+Search the first column of a matrix and return another column in the same rows (Mathcad `vlookup`).
 
 ## Details
 

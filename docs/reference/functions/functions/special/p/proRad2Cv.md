@@ -25,6 +25,8 @@ Prolate radial function of the second kind for a precomputed characteristic valu
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 proRad2Cv(0, 0, 1, spheroidalLambda(0, 0, 1), 2)[0]; // => 0.13356117654632765
 ```

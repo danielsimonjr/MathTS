@@ -50,7 +50,7 @@ atan(1); // => 0.7853981633974483
 atan([0, 1]); // => [0, 0.7853981633974483]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 Math.atan(1) === atan(1); // => true

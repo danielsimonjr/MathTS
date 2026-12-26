@@ -51,7 +51,7 @@ sqrt(25); // => 5
 sqrt([4, 9]); // => [2, 3]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 sqrt(-4).im; // => 2

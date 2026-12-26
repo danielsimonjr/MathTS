@@ -24,10 +24,6 @@ Two-sided diagonal (Smith) form of an integer matrix.
 - `SmithDecomposition(A)` returns `{ U, S, V }` with `U·A·V = S` diagonal over the integers: `U` and `V` unimodular and `S` holding the invariant factors (each dividing the next) with big-int entries.
 - Integer input required; the exact big-int arithmetic never rounds.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

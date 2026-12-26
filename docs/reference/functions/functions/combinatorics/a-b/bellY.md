@@ -46,7 +46,7 @@ bellY(4, 2, [1n, 1n, 1n, 1n]); // => 7n
 bellY(4, [1n, 1n, 1n, 1n]); // => 15n
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 bellY(4, 2, [1, 1, 1]) === stirlingS2(4, 2); // => true

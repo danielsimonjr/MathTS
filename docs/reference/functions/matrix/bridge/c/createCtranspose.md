@@ -28,6 +28,7 @@ Factory that creates the `ctranspose` typed function (conjugate transpose).
 ### Basic Examples
 
 ```ts
+const ctranspose = createCtranspose({ typed, transpose, conj });
 ctranspose([
   [1, 2],
   [3, 4],

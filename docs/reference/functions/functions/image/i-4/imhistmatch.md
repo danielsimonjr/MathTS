@@ -34,7 +34,7 @@ Matches an image's histogram to a reference image's histogram (MATLAB `imhistmat
 imhistmatch([[0, 0.5, 1]], [[0, 0.25, 1]], 4); // => [[0,0.3333333333333333,1]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 An image matched against itself comes back with every level `v` mapped by the source CDF.
 

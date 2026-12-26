@@ -42,6 +42,26 @@ cdist(
 cdist([[0], [1]], [[2]], 'cityblock'); // => [[2], [1]]
 ```
 
+### Applications
+
+Find the closest depot for each delivery by minimizing each row. The result gives zero-based indices into the depot list.
+
+```ts
+const depots = [
+  [0, 0],
+  [5, 5],
+];
+const distances = cdist(
+  [
+    [4, 5],
+    [1, 0],
+    [2, 1],
+  ],
+  depots
+);
+distances.map((row) => row.indexOf(Math.min(...row))); // => [1, 0, 0]
+```
+
 ## See Also
 
 [`pdist`](../i-p/pdist.md) condenses one matrix's own pairwise distances, and [`squareform`](../r-y/squareform.md) converts shapes.

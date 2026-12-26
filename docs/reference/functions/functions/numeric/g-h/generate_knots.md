@@ -22,7 +22,7 @@ Knot vectors of an adaptive least-squares spline fit (SciPy `generate_knots`).
 ## Details
 
 - `generate_knots(x, y, options?)` grows the interior knots of a least-squares spline where the residual is largest and returns every knot vector tried, in order, until the residual reaches `s` or the spline interpolates.
-- SciPy exposes a generator; this entry returns the array of all knot vectors, each usable with [`spap2`(../s-2/spap2.md).
+- SciPy exposes a generator; this entry returns the array of all knot vectors, each usable with [`spap2`](../s-2/spap2.md).
 - `options` carries the weights `w`, the interval `xb`/`xe`, the degree `k`, the target `s`, the knot cap `nest` and the boundary conditions `bc_type`.
 
 ## Examples
@@ -37,4 +37,4 @@ generate_knots([0, 1, 2, 3, 4], [0, 1, 4, 9, 16]); // => [[0, 0, 0, 0, 2, 4, 4, 
 
 ## See Also
 
-[`spap2`(../s-2/spap2.md) fits the least-squares spline on these knots, and [`newknt`](../n/newknt.md) refines from a single fit.
+[`spap2`](../s-2/spap2.md) fits the least-squares spline on these knots, and [`newknt`](../n/newknt.md) refines from a single fit.

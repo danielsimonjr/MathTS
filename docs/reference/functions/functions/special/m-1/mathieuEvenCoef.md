@@ -25,6 +25,8 @@ Fourier coefficients of the even Mathieu function `ce_m(z, q)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 mathieuEvenCoef(2, 1)[0]; // => 0.2169279467522646
 mathieuEvenCoef(2, 1).length; // => 10

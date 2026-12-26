@@ -38,11 +38,13 @@ createFormConnectionMutation(0.5, { maxSharedNodes: 4 }).maxSharedNodes; // => 4
 ### Possible Issues
 
 ```ts
+let rejected = false;
 try {
   createFormConnectionMutation(1, { maxSharedNodes: 0 });
 } catch (e) {
-  e instanceof RangeError; // => true
+  rejected = e instanceof RangeError;
 }
+rejected; // => true
 ```
 
 ## See Also

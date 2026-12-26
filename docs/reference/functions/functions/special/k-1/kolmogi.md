@@ -25,6 +25,8 @@ Inverse of the Kolmogorov-Smirnov survival function.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 kolmogi(0.5); // => 0.8275735551899077
 ```

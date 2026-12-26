@@ -28,7 +28,13 @@ Base-10 exponential `10^x`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 exp10(3); // => 1000
 exp10(0.5); // => 3.1622776601683795
 ```
+
+## See Also
+
+[`log10`](../../../arithmetic/arith-dispatch/a-l/log10.md) reverses a base-ten exponential for positive finite results.

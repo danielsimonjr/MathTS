@@ -44,7 +44,7 @@ exp2(-1); // => 0.5
 exp2([0, 1, 2]); // => [1, 2, 4]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 exp2(10) === 2 ** 10; // => true

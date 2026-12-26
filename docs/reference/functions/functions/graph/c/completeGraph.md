@@ -44,7 +44,7 @@ numNodes(k); // => 5
 numEdges(k); // => 6
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 A directed complete graph holds both orientations of each pair:
 

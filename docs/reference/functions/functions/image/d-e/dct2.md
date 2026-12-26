@@ -37,7 +37,7 @@ dct2([
 ]); // => [[10,0],[0,0]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 [`idct2`](../i-1/idct2.md) inverts the transform to float rounding.
 

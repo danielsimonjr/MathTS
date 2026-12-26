@@ -27,7 +27,7 @@ Derivative of `Ai` (SciPy [`airy`](airy.md) prime column).
 
 ## Details
 
-- `x` — Real argument.
+- The result is the slope of `Ai(x)` with respect to the real argument `x`. Its zeros locate extrema of `Ai`.
 
 ## Examples
 

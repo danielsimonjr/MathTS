@@ -27,6 +27,8 @@ Shifted Legendre polynomial on `[0, 1]`: `P_n(2x - 1)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 evalShLegendre(2, 0.25); // => -0.125
 ```

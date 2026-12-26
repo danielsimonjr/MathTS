@@ -29,7 +29,13 @@ Complete elliptic integral of the first kind around `m = 1`: `K(1 - p)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 ellipkm1(1); // => 1.5707963267948966
 ellipkm1(1e-300); // => 346.77405831022674
 ```
+
+## See Also
+
+[`ellipticK`](../../typed/e-1/ellipticK.md) takes the parameter directly.

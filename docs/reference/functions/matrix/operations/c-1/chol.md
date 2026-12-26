@@ -29,7 +29,7 @@ MATLAB-style Cholesky factor of a symmetric positive-definite matrix.
 
 ## Examples
 
-Basic Examples
+### Basic Examples
 
 ```ts
 chol(

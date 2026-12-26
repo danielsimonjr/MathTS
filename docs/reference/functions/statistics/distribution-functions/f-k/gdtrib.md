@@ -23,8 +23,7 @@ Inverse of the gamma CDF with respect to the shape: solves `P(b, a·x) = p` for 
 
 ## Details
 
-- Arguments in the scipy order `(a, p, x)`.
-- No solution gives NaN.
+- For fixed rate `a` and observation `x`, increasing the shape moves mass to the right and decreases the CDF. The second argument is the target lower-tail probability.
 
 ## Examples
 

@@ -26,10 +26,6 @@ Create a new isolated typed-function instance.
 - Two `create()` calls return distinct instances, so one instance's `addType` and `addConversion` calls never leak into another.
 - The instance carries the full typed-function surface: `addType`, `addConversions`, `find`, `findSignature`, `resolve`, `convert`, `isTypedFunction`, `referTo`, `referToSelf`, `createError` and the rest.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

@@ -31,7 +31,7 @@ Jacobi amplitude `am(u | m)`.
 jacobiAM(0.5, 0.3); // => 0.49407289371104723
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 jacobiSN(0.5, 0.3) === Math.sin(jacobiAM(0.5, 0.3)); // => true

@@ -18,11 +18,11 @@ inverseCDF(dist: Distribution, p: readonly f64[] | Float64Array): f64[]
 **See Also:** [`ccdf`](ccdf.md) · [`cdf`](cdf.md) · [`centralMomentGeneratingFunction`](centralMomentGeneratingFunction.md) · [`characteristicFunction`](characteristicFunction.md) · [`cumulant`](cumulant.md) · [`cumulantGeneratingFunction`](cumulantGeneratingFunction.md) · [`factorialMomentGeneratingFunction`](factorialMomentGeneratingFunction.md) · [`hazardFunction`](hazardFunction.md)
 <!-- END GENERATED -->
 
-Quantile `x` with `P(X <= x) = p` (Wolfram `InverseCDF`).
+Finds a quantile of a distribution at cumulative probability `p`.
 
 ## Details
 
-- `inverseCDF(dist, p)` inverts the cdf; `p` outside [0, 1] gives NaN.
+- For a discrete law the cumulative probability can jump past `p`. An interior probability selects the smallest supported value whose CDF is at least `p`. Probabilities outside `[0, 1]` give NaN.
 
 ## Examples
 

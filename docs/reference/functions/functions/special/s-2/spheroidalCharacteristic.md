@@ -25,6 +25,8 @@ Alias of `spheroidalLambda` matching the DLMF notation.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 spheroidalCharacteristic(0, 0, 1); // => 0.31900005514689267
 ```

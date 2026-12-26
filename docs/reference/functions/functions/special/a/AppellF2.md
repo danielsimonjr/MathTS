@@ -26,6 +26,8 @@ Appell hypergeometric function `F2(a; b1, b2; c1, c2; x, y)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 AppellF2(1, 1, 1, 1, 1, 0.05, 0.05); // => 1.1111111111111103
 ```

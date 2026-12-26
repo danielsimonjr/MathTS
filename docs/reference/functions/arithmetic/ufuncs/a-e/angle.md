@@ -50,7 +50,7 @@ angle(-1, true); // => 180
 angle(1, 1); // => 0.7853981633974483
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 angle([1, -1]); // => [0, 3.141592653589793]

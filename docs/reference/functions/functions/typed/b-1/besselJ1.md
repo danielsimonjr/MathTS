@@ -27,7 +27,7 @@ Bessel `J_1(x)`.
 
 ## Details
 
-- `x` — Argument.
+- The order-one function is odd and vanishes at the origin. Its negative equals the derivative of the order-zero Bessel function.
 
 ## Examples
 
@@ -35,6 +35,15 @@ Bessel `J_1(x)`.
 
 ```ts
 besselJ1(1); // => 0.44005058574493355
+```
+
+### Properties and Relations
+
+Reflecting the argument reverses the sign.
+
+```ts
+besselJ1(0); // => 0
+besselJ1(-1) + besselJ1(1); // => 0
 ```
 
 ## See Also

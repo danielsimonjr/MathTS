@@ -23,8 +23,7 @@ Incomplete elliptic integral of the first kind `F(phi, m)` in radians.
 
 ## Details
 
-- `phi` — Amplitude in radians.
-- `m` — Parameter.
+- The amplitude `phi` is in radians. When the parameter `m = k²` is zero the integral equals the amplitude. At `phi = π/2` it gives the complete integral `K(m)`.
 
 ## Examples
 
@@ -32,6 +31,14 @@ Incomplete elliptic integral of the first kind `F(phi, m)` in radians.
 
 ```ts
 ellipticF(0.5, 0.5); // => 0.5104671356280048
+```
+
+### Properties and Relations
+
+Set the amplitude to a right angle.
+
+```ts
+ellipticF(Math.PI / 2, 0.5) - ellipticK(0.5); // => 0
 ```
 
 ## See Also

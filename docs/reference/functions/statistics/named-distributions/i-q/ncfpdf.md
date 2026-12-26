@@ -21,7 +21,7 @@ Noncentral F density: `ncfpdf(x, nu1, nu2, delta)`.
 
 ## Details
 
-- `delta` is the non-centrality; an array of `x` evaluates element-wise.
+- The nonnegative parameter `delta` is the noncentrality of the numerator chi-square variable. An array of evaluation points `x` gives one density per point.
 
 ## Examples
 

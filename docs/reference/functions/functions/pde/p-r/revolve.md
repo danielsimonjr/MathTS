@@ -41,11 +41,13 @@ geometryVolume(r).toFixed(4); // => '39.4784'
 
 ```ts
 const g = fegeometry({ shape: 'circle', radius: 1 });
+let rejected = false;
 try {
   revolve(g);
 } catch (e) {
-  e instanceof RangeError; // => true
+  rejected = e instanceof RangeError;
 }
+rejected; // => true
 ```
 
 ## See Also

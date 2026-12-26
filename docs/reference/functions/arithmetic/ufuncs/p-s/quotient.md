@@ -51,7 +51,7 @@ quotient(17, 5, 3); // => 2
 quotient(-17, 5); // => -4
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 quotient(17n, 5n, 3n); // => 2n

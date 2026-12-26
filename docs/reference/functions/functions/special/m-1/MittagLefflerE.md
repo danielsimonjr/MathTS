@@ -28,6 +28,8 @@ Mittag-Leffler function `E_alpha(z)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 MittagLefflerE(0.5, 1); // => 5.008980080762281
 ```

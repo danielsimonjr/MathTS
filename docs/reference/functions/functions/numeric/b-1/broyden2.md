@@ -36,7 +36,7 @@ A diagonal linear system has the exact root, found directly:
 broyden2((x) => [2 * x[0] - 4, 3 * x[1] - 6], [0, 0], { fTol: 1e-12 }); // => [2, 2]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 Good Broyden's first method solves the same system through the forward Jacobian:
 
@@ -46,4 +46,4 @@ broyden1((x) => [2 * x[0] - 4, 3 * x[1] - 6], [0, 0], { fTol: 1e-12 }); // => [2
 
 ## See Also
 
-[`broyden1`](broyden1.md) is the forward-Jacobian sibling, [`anderson`(../a/anderson.md) accelerates least-squares mixing instead, and [`newtonKrylov`](../n/newtonKrylov.md) scales to Jacobian-free systems.
+[`broyden1`](broyden1.md) is the forward-Jacobian sibling, [`anderson`](../a/anderson.md) accelerates least-squares mixing instead, and [`newtonKrylov`](../n/newtonKrylov.md) scales to Jacobian-free systems.

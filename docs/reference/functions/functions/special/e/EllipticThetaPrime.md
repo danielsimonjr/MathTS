@@ -27,6 +27,8 @@ Derivative with respect to `u` of the Jacobi theta function.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 EllipticThetaPrime(1, 0.5, 0.3); // => 1.2663806017958978
 ```

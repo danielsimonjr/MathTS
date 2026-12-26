@@ -33,6 +33,14 @@ dftMatrix(2)[0][0].re; // => 1
 dftMatrix(2)[1][1].re; // => -1
 ```
 
+### Options
+
+Set the zero-frequency row to averaging weights with `scale: 'n'`.
+
+```ts
+dftMatrix(4, { scale: 'n' })[0].map((z) => z.re); // => [0.25, 0.25, 0.25, 0.25]
+```
+
 ## See Also
 
 [`hadamardMatrix`](hadamardMatrix-2.md), [`helmertMatrix`](helmertMatrix.md), and [`hankelMatrix`](hankelMatrix.md).

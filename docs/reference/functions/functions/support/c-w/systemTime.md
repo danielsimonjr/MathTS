@@ -32,6 +32,18 @@ The system clock time in seconds, to measure how long a calculation takes.
 typeof systemTime(); // => 'number'
 ```
 
+### Applications
+
+Measure an interval with two readings from the same clock.
+
+```ts
+const start = systemTime();
+const total = [3, 4, 5].reduce((sum, x) => sum + x, 0);
+const elapsed = systemTime() - start;
+total; // => 12
+elapsed >= 0; // => true
+```
+
 ## See Also
 
 [`formatClockTime`](formatClockTime.md), [`parseClockTime`](parseClockTime.md), and [`config`](config.md).

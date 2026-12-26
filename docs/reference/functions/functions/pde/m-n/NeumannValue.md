@@ -21,7 +21,7 @@ Wolfram-style `NeumannValue[g, predicate]` flux boundary descriptor.
 
 ## Details
 
-- `NeumannValue(value, predicate?, robinCoeff?, equationIndex?)` builds a frozen descriptor with `kind: 'NeumannValue'`, representing the natural flux `g` on the boundary subset where the predicate holds.
+- `NeumannValue(value, predicate?, robinCoeff?, equationIndex?)` builds a descriptor with `kind: 'NeumannValue'`, representing the natural flux `g` on the boundary subset where the predicate holds.
 - `robinCoeff` adds the generalized Robin stiffness `q` of `n · (c ∇u) + q u = g`; with `q = 0` it is the plain Neumann condition.
 - `value` may be a scalar, a vector, or a callback; the predicate defaults to `'all'`.
 

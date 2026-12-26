@@ -43,7 +43,7 @@ mat3Inverse(m, m); // in place: out is the input array
 m; // => [-0.6666666666666666, -1.3333333333333333, 1, -0.6666666666666666, 3.6666666666666665, -2, 1, -2, 1]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const a = [1, 2, 3, 4, 5, 6, 7, 8, 10];

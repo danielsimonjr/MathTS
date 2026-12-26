@@ -37,7 +37,7 @@ sigmoidLoss().value(2, 1); // => 0.03597241992418312
 sigmoidLoss().value(0, 1); // => 1
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 sigmoidLoss().deriv(0.5, 1); // => -0.7864477329659275

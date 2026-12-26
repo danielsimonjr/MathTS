@@ -27,6 +27,8 @@ Kelvin function `ker(x)`, or `ker_nu(x)` at an arbitrary order.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 kelvinKer(1); // => 0.2867062087283159
 ```

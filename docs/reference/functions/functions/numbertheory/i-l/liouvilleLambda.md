@@ -34,7 +34,7 @@ liouvilleLambda(12); // => -1
 liouvilleLambda(30); // => -1
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 liouvilleLambda(1); // => 1

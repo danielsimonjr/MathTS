@@ -44,7 +44,7 @@ digitCount(121212, 10, [1, 2]); // => 3
 digitCount(0); // => [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 digitCount(-112233, 10, 2); // => 2

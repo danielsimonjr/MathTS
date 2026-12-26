@@ -29,6 +29,8 @@ Dirac delta as a pointwise value: `Infinity` at 0, `0` elsewhere.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 diracDelta(0); // => Infinity
 diracDelta(0.5); // => 0

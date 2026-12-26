@@ -26,6 +26,8 @@ First `nt` positive zeros of the derivative `J'_n(x)`, in increasing order.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 jnpZeros(1, 2)[0]; // => 1.8411837813406593
 jnpZeros(1, 2)[1]; // => 5.3314427735250325

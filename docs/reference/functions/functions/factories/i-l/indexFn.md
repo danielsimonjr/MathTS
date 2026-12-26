@@ -8,11 +8,10 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-indexFn(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-indexFn(...args: unknown[]): unknown
+```text
+indexFn(...number|string|BigNumber|Range|Array|Matrix)
 ```
 
 **Aliases:** `index`

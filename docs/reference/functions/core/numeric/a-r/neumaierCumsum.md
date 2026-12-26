@@ -22,13 +22,8 @@ Neumaier-compensated running prefix sums.
 ## Details
 
 - `neumaierCumsum(xs, out)` writes the compensated prefix sums of `xs` into `out`, which may be a `number[]` or a `Float64Array`.
-- Every prefix is exact for practical purposes: plain `cumsum` accumulates naively, so its tail drifts by O(n)·ε over long inputs, while the running Neumaier compensation keeps every prefix correct.
-- The final prefix equals `neumaierSum(xs)`.
-- The cost is a few extra flops per element and no extra memory.
-
-## Options
-
-- None.
+- Each output is the current sum plus its running correction. Both can incur rounding error. For nonempty inputs, the final prefix agrees with `neumaierSum(xs)` when stored at full precision.
+- For a typed output buffer, allocate at least `xs.length` slots so the last prefixes fit.
 
 ## Examples
 
@@ -40,12 +35,14 @@ neumaierCumsum([0.1, 0.2, 0.3], partials);
 partials[2]; // => 0.6
 ```
 
-### Into a Typed Array
+### Scope
+
+Use a typed output buffer to retain the unit term after cancellation.
 
 ```ts
 const cells = new Float64Array(3);
 neumaierCumsum([1e16, 1, -1e16], cells);
-cells[2]; // => 1
+Array.from(cells); // => [1e16, 1e16, 1]
 ```
 
 ## See Also

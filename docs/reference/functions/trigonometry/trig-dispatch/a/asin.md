@@ -50,7 +50,7 @@ asin(0.5); // => 0.5235987755982989
 asin(2).im; // => -1.3169578969248166
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 Math.asin(0.5) === asin(0.5); // => true

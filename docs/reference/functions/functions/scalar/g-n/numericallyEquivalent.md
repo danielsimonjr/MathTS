@@ -43,7 +43,7 @@ numericallyEquivalent(
 ).verdict; // => 'counterexample'
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const r0 = numericallyEquivalent(scalar.number(1), scalar.number(1), {

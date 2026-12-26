@@ -26,10 +26,6 @@ Expand a symbolic array expression into distributive normal form.
 - Zero nodes absorb; a lone surviving term replaces a sum, and a scalar factor of 1 is dropped. Dimensions are preserved so later checks still hold.
 - Pair it with [`ArraySimplify`](ArraySimplify.md), which adds symmetry rules and collects like terms.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

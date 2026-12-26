@@ -26,20 +26,17 @@ Turn deterministic mode on or off.
 - The switch is per module instance: each thread or worker that loads `@danielsimonjr/mathts-core` holds its own value, and it starts as `false`.
 - Named entry points are not gated — `gpuMatmul`, `gpuMatrixBackend`, the direct `wasmBackend` calls and the named `computePool` methods run exactly as the caller named them.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples
 
 ```ts
+const previous = isDeterministic();
 setDeterministic(true);
 isDeterministic(); // => true
 
-setDeterministic(false);
-isDeterministic(); // => false
+setDeterministic(previous);
+isDeterministic() === previous; // => true
 ```
 
 ## See Also

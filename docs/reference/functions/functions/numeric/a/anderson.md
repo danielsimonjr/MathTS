@@ -53,4 +53,4 @@ r.nit >= 1; // => true
 
 ## See Also
 
-[`broyden1`(../b-1/broyden1.md) and [`broyden2`(../b-1/broyden2.md) are the rank-1 Broyden alternatives, [`diagbroyden`](../d/diagbroyden.md), [`linearmixing`](../l-1/linearmixing.md) and [`excitingmixing`](../e/excitingmixing.md) are cheaper diagonal mixings, and [`newtonKrylov`](../n/newtonKrylov.md) handles larger systems.
+[`broyden1`](../b-1/broyden1.md) and [`broyden2`](../b-1/broyden2.md) are the rank-1 Broyden alternatives, [`diagbroyden`](../d/diagbroyden.md), [`linearmixing`](../l-1/linearmixing.md) and [`excitingmixing`](../e/excitingmixing.md) are cheaper diagonal mixings, and [`newtonKrylov`](../n/newtonKrylov.md) handles larger systems.

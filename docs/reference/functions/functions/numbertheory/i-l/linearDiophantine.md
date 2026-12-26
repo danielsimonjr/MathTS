@@ -34,7 +34,7 @@ linearDiophantine(0, 5, 10); // => {"x":0,"y":2,"stepX":1,"stepY":0}
 linearDiophantine(4, 6, 3); // => null
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 linearDiophantine(4, 6, 8); // => {"x":-4,"y":4,"stepX":3,"stepY":-2}

@@ -32,7 +32,7 @@ True when f grows at most as fast as g, f = O(g).
 AsymptoticLessEqual('x*sin(x)', 'x', 'x'); // => true
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 AsymptoticLessEqual('x^2*exp(x)', 'exp(x)', 'x'); // => false

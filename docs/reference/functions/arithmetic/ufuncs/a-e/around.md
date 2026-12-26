@@ -52,7 +52,7 @@ around(125, -1); // => 120
 around([1.5, 2.5]); // => [2, 2]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 around(2.5) === rint(2.5); // => true

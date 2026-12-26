@@ -27,6 +27,8 @@ Values of the rescaled Chebyshev polynomial `S_n(x) = U_n(x/2)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 evalChebys(3, 5); // => 115
 ```

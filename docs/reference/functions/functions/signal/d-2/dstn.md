@@ -33,7 +33,7 @@ N-D discrete sine transform.
 dstn([1, 2, 3, 4]).length; // => 4
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 idstn(dstn([1, 2, 3, 4])); // => [1, 2, 3, 4]

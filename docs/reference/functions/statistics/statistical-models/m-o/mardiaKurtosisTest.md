@@ -34,8 +34,7 @@ const r = mardiaKurtosisTest([
   [3, 3],
   [4, 4],
 ]);
-[Math.round(r.kurtosis * 1e12) / 1e12, Math.round(r.statistic * 1e12) / 1e12];
-// => [1.64, -1.59]
+[Math.round(r.kurtosis * 1e12) / 1e12, Math.round(r.statistic * 1e12) / 1e12]; // => [1.64, -1.59]
 ```
 
 ## See Also

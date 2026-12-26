@@ -25,10 +25,6 @@ One named irrational as a scale.
 - The names are the two entries of the registry `NAMED_IRRATIONALS`: `pi` and `ln2`, each carried as a decimal truncated to 120 places, so the rounding of a scale happens once, at the end.
 - The values are taken as algebraically independent over the rationals, so scales with different irrational powers never compare equal or add.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

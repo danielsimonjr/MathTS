@@ -8,11 +8,33 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-rotate(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-rotate(...args: unknown[]): unknown
+```text
+rotate(Array, number)
+rotate(Array, BigNumber)
+rotate(Array, Complex)
+rotate(Array, Unit)
+rotate(Matrix, number)
+rotate(Matrix, BigNumber)
+rotate(Matrix, Complex)
+rotate(Matrix, Unit)
+rotate(Array, number, Array)
+rotate(Array, number, Matrix)
+rotate(Array, BigNumber, Array)
+rotate(Array, BigNumber, Matrix)
+rotate(Array, Complex, Array)
+rotate(Array, Complex, Matrix)
+rotate(Array, Unit, Array)
+rotate(Array, Unit, Matrix)
+rotate(Matrix, number, Array)
+rotate(Matrix, number, Matrix)
+rotate(Matrix, BigNumber, Array)
+rotate(Matrix, BigNumber, Matrix)
+rotate(Matrix, Complex, Array)
+rotate(Matrix, Complex, Matrix)
+rotate(Matrix, Unit, Array)
+rotate(Matrix, Unit, Matrix)
 ```
 
 **See Also:** [`sylvester`](../s-t/sylvester.md)

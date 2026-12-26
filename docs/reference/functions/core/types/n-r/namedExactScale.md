@@ -25,10 +25,6 @@ The exact value of a named scale.
 - The result is parsed once through `readScaleExpression` and memoized; an unknown name returns `undefined`.
 - A name may itself cite other names (`foot` says `12*inch`), and the parse resolves them recursively with no hand-rounded decimal anywhere.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples
@@ -38,7 +34,7 @@ formatExactScale(namedExactScale('inch')); // => '127/5000'
 formatExactScale(namedExactScale('foot')); // => '381/1250'
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 namedExactScale('nope') === undefined; // => true

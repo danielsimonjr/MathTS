@@ -27,7 +27,7 @@ Airy function of the first kind `Ai(x)`.
 
 ## Details
 
-- `x` — Real argument (arrays supported).
+- For positive `x`, this solution of `y″ = x y` decays toward zero. On the negative real axis it oscillates.
 
 ## Examples
 

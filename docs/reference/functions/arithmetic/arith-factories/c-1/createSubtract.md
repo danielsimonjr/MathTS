@@ -40,7 +40,7 @@ const subtract = createSubtract({ typed, matrix, subtractScalar, DenseMatrix });
 subtract([5, 7, 4], 4); // => [1, 3, 0]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const subtract = createSubtract({ typed, matrix, subtractScalar, DenseMatrix });

@@ -26,6 +26,8 @@ Appell hypergeometric function `F3(a1, a2; b1, b2; c; x, y)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 AppellF3(1, 1, 1, 1, 1, 0.2, 0.3); // => 1.7219036068522986
 ```

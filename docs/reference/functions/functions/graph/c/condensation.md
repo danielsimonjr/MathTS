@@ -38,7 +38,7 @@ numEdges(c); // => 1
 isDAG(c); // => true
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const c = condensation(digraph([0, 1, 2, 2], [1, 2, 0, 3]));

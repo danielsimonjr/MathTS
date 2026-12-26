@@ -43,7 +43,7 @@ bitwiseCount(-7); // => 3
 bitwiseCount([0, 1, 15]); // => [0, 1, 4]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 bitwiseCount(-255n); // => 8

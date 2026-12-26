@@ -34,13 +34,12 @@ Unit quaternion for ZYX intrinsic Euler angles `[roll, pitch, yaw]` in radians.
 quaternionFromEuler([0, 0, Math.PI / 2]); // => [0.7071067811865476, 0, 0, 0.7071067811865475]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 The round trip holds:
 
 ```ts
-quaternionToEuler(quaternionFromEuler([0.1, 0.2, 0.3]));
-// => [0.1, 0.20000000000000004, 0.30000000000000004]
+quaternionToEuler(quaternionFromEuler([0.1, 0.2, 0.3])); // => [0.1, 0.20000000000000004, 0.30000000000000004]
 ```
 
 ## See Also

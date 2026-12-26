@@ -21,20 +21,17 @@ Reports whether the current runtime looks like a browser.
 
 ## Details
 
-- Returns true when both `window` and `navigator` exist as globals. Node exposes neither, so a Node runner gets `false`.
+- Returns `true` when both `window` and `navigator` exist as globals. A Node process can have `navigator` but still lack `window`.
 - A Web Worker has `navigator` but no `window`, so a worker also reports `false`.
-- The check reads no cache and requests no adapter, so the answer cannot change during the life of one runtime.
-
-## Options
-
-- None.
+- Each call checks the current globals without requesting a GPU adapter.
 
 ## Examples
 
 ### Basic Examples
 
 ```ts
-isBrowser(); // => false
+const hasGlobals = typeof window !== 'undefined' && typeof navigator !== 'undefined';
+isBrowser() === hasGlobals; // => true
 ```
 
 ## See Also

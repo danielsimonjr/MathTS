@@ -8,21 +8,30 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-corr(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-corr(...args: unknown[]): unknown
+```text
+corr(Array, Array)
+corr(Array, Matrix)
+corr(Matrix, Array)
+corr(Float64Array, Float64Array)
+corr(Float32Array, Float32Array)
+corr(Matrix, Matrix)
 ```
 
 **See Also:** [`gamma`](gamma.md) · [`kldivergence`](kldivergence.md) · [`mad`](mad.md) · [`median`](median.md) · [`mode`](mode.md) · [`prod`](prod.md) · [`quantileSeq`](quantileSeq.md)
 <!-- END GENERATED -->
 
-Pearson correlation of two samples, or the correlation matrix of the columns of one sample.
+Computes a correlation coefficient for two vectors or a correlation matrix for the columns of a data table.
 
 ## Details
 
-- `corr(x, y)` gives the Pearson correlation of two equal-length samples; `corr(M)` gives the correlation matrix of one sample's variables.
+- `corr(x, y)` gives the Pearson correlation of two equal-length samples. In `corr(M)`, each row is an observation and each column a variable.
+
+## Options
+
+- Set `type` to `'Spearman'` or `'Kendall'` to measure rank association. The default is `'Pearson'`.
+- The default `rows: 'all'` keeps every observation. Use `'complete'` to drop any row containing NaN, or `'pairwise'` to drop rows separately for each pair of columns.
 
 ## Examples
 
@@ -30,6 +39,26 @@ Pearson correlation of two samples, or the correlation matrix of the columns of 
 
 ```ts
 corr([1, 2, 3], [2, 4, 5]); // => 0.9819805060619659
+```
+
+### Scope
+
+As the first column increases, the second decreases linearly.
+
+```ts
+corr([
+  [1, 4],
+  [2, 2],
+  [3, 0],
+]); // => [[1, -1], [-1, 1]]
+```
+
+### Options
+
+Squaring these positive measurements preserves their ranks, so the Spearman correlation is one.
+
+```ts
+corr([1, 2, 3], [1, 4, 9], { type: 'Spearman' }); // => 1
 ```
 
 ## See Also

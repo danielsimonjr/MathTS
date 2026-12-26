@@ -23,10 +23,6 @@ Build the classic 8 × 8 Rosser test matrix.
 
 - `rosser()` returns the symmetric Willoughby-Rosser matrix with its notoriously clustered spectrum (one double eigenvalue and near-degenerate pairs), a standard check for eigenvalue solvers.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

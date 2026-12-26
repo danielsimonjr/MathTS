@@ -25,6 +25,8 @@ Shifted Chebyshev polynomial of the first kind `T_n(2x - 1)` as a `Poly1d`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 shChebyt(3).coeffs; // => [32, -48, 18, -1]
 ```

@@ -25,6 +25,8 @@ Odd modified Mathieu function of the first kind with its derivative.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 mathieuModsem1(1, 1, 1)[0]; // => 0.45715696649855064
 ```

@@ -21,7 +21,7 @@ Face initial condition descriptor for an `FEModel` (MATLAB `faceIC`).
 
 ## Details
 
-- `faceIC(options)` builds a frozen descriptor with `kind: 'faceIC'`; a plain number or number array is read as the value (`Value`), and an object form carries `Temperature` or a function of the location.
+- `faceIC(options)` builds a descriptor with `kind: 'faceIC'`; a plain number or number array is read as the value (`Value`), and an object form carries `Temperature` or a function of the location.
 
 ## Examples
 

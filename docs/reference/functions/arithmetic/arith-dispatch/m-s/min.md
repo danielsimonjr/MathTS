@@ -58,7 +58,7 @@ min(
 ); // => [1, 2]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 min([5, 1, 4]); // => 1

@@ -28,17 +28,20 @@ Returns the WASM feature status of the worker task queue.
 
 ### Basic Examples
 
-Before any initialization the status is `null`:
+The feature probe is optional. Check for `null` before accessing the cached record.
 
 ```ts
-getWasmFeatures() === null; // => true
+const status = getWasmFeatures();
+status === null || typeof status.hasWebAssembly === 'boolean'; // => true
 ```
 
-In a caller that awaits the initialization first:
+### Properties and Relations
+
+After initialization both calls refer to the same record.
 
 ```ts
-// const features = await initWorkerWasm();
-// features.hasWebAssembly === getWasmFeatures().hasWebAssembly;
+const features = await initWorkerWasm();
+getWasmFeatures() === features; // => true
 ```
 
 ## See Also

@@ -25,6 +25,8 @@ Lommel function `S_{mu, nu}(z)`, the large-`z` solution.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 LommelS2(1, 1, 2); // => 1.1840602390044226
 ```

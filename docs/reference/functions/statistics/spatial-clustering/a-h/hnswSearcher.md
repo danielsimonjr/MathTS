@@ -39,8 +39,7 @@ const s = hnswSearcher(
   ],
   { seed: 1 }
 );
-s.knnsearch([[0, 0.2]], { k: 2 });
-// => { idx: [[0, 1]], dist: [[0.2, 0.8]] }
+s.knnsearch([[0, 0.2]], { k: 2 }); // => { idx: [[0, 1]], dist: [[0.2, 0.8]] }
 ```
 
 ## See Also

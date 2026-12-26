@@ -37,10 +37,11 @@ atan2(2, 2) / Math.PI; // => 0.25
 
 ```ts
 const atan2 = createAtan2({ typed, matrix, BigNumber, DenseMatrix });
-atan2(1, 1); // => 0.7853981633974483
+atan2(1, -1) / Math.PI; // => 0.75
+atan2(-1, -1) / Math.PI; // => -0.75
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const atan2 = createAtan2({ typed, matrix, BigNumber, DenseMatrix });

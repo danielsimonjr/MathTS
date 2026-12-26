@@ -40,6 +40,16 @@ isIndependentEdgeSet(cycleGraph(4), [
 ]); // => false
 ```
 
+### Possible Issues
+
+A loop uses the same vertex twice. It fails the matching test even when it is the only candidate.
+
+```ts
+const g = graph([0, 0], [0, 1]);
+isIndependentEdgeSet(g, [0, 0]); // => false
+isIndependentEdgeSet(g, [0, 1]); // => true
+```
+
 ## See Also
 
 [`findIndependentEdgeSet`](../f-1/findIndependentEdgeSet.md), [`maximumBipartiteMatching`](../m-o/maximumBipartiteMatching.md), [`isIndependentVertexSet`](isIndependentVertexSet.md).

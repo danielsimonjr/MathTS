@@ -24,10 +24,6 @@ Build a Jordan block or a block-diagonal Jordan matrix.
 - `JordanMatrix(lambda, size)` returns the `size × size` Jordan block with eigenvalue `lambda` on the diagonal and `1` on the superdiagonal.
 - `JordanMatrix([[lambda1, size1], [lambda2, size2], ...])` stacks the blocks down the diagonal; a total size of `0` gives `[]`; any complex eigenvalue promotes the whole result to `Complex` entries.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

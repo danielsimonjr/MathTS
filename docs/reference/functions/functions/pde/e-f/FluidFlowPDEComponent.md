@@ -21,7 +21,7 @@ Wolfram-style fluid-flow component for Stokes and Navier-Stokes flow.
 
 ## Details
 
-- `FluidFlowPDEComponent(vars, pars?)` builds a frozen `PDEComponentDescriptor` with `kind: 'FluidFlowPDEComponent'` for incompressible flow `ρ (∂u/∂t + (u·∇)u) - ∇·(μ ∇u) + ∇p = f`, `∇·u = 0`.
+- `FluidFlowPDEComponent(vars, pars?)` builds a `PDEComponentDescriptor` with `kind: 'FluidFlowPDEComponent'` for incompressible flow `ρ (∂u/∂t + (u·∇)u) - ∇·(μ ∇u) + ∇p = f`, `∇·u = 0`.
 - Parameters: `DynamicViscosity` `μ > 0` (default `1`), `MassDensity` `ρ > 0` (default `1`), `FlowModel` (`'Stokes'` default, `'NavierStokes'`), the volumetric `BodyForce` `[fx, fy, fz?]` and `IncompressibilityPenalty` `γ` for the pressure elimination.
 - The dependent `vars` carry the velocity components; the `p` pressure appears through the incompressibility term of the descriptor.
 

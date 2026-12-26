@@ -25,6 +25,8 @@ Jacobi polynomial `P_n^(alpha, beta)` as a `Poly1d`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 jacobi(2, 0.5, 0.5).coeffs; // => [2.5, 0, -0.625]
 ```

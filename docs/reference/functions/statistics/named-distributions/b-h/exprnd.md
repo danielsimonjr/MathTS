@@ -21,7 +21,7 @@ Exponential random numbers with the mean `mu`: `exprnd(mu, ...size)`.
 
 ## Details
 
-- `mu` is the mean (not the rate).
+- Use the positive mean waiting time `mu`. For an event rate of `lambda` per hour, set `mu = 1 / lambda` to get waiting times in hours.
 
 ## Examples
 

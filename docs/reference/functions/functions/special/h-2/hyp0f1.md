@@ -27,6 +27,8 @@ Confluent hypergeometric limit function `0F1(; b; z)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 hyp0f1(1, 0.5); // => 1.5660829297563503
 ```

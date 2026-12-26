@@ -56,7 +56,7 @@ idivide(-7, 2, 'round'); // => -4
 idivide(5, 2, 'round'); // => 3
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 idivide(7n, 2n, 'ceil'); // => 4n

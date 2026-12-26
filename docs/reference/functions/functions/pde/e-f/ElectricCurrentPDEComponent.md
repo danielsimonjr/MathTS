@@ -21,7 +21,7 @@ Wolfram-style DC conduction component `-∇·(σ ∇V) = Q_j`.
 
 ## Details
 
-- `ElectricCurrentPDEComponent(vars, pars?)` builds a frozen `PDEComponentDescriptor` with `kind: 'ElectricCurrentPDEComponent'`.
+- `ElectricCurrentPDEComponent(vars, pars?)` builds a `PDEComponentDescriptor` with `kind: 'ElectricCurrentPDEComponent'`.
 - Parameters: `ElectricConductivity` `σ` (default `1`) and the volumetric `CurrentSource` `Q_j` (default `0`).
 - The mapped assembly coefficients are `m: 0, d: 0, c: σ, a: 0, f: Q_j`.
 

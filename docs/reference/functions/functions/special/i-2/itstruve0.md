@@ -27,6 +27,8 @@ Integral of the Struve function of order 0: `\u222b_0^x H_0(t) dt`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 itstruve0(1); // => 0.3010904267080555
 ```

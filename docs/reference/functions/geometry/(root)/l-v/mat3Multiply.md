@@ -44,7 +44,7 @@ const b = [1, 2, 3, 4, 5, 6, 7, 8, 10];
 mat3Multiply([0, 0, 0, 0, 0, 0, 0, 0, 0], s, b); // => [2, 4, 6, 8, 10, 12, 14, 16, 20]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const a = [1, 2, 3, 4, 5, 6, 7, 8, 10];

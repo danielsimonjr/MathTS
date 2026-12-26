@@ -21,7 +21,7 @@ Inverse of the Poisson CDF with respect to a continuous event count: solves `P(X
 
 ## Details
 
-- A probability outside `[0, 1]` gives NaN.
+- The solver extends the event count to a real variable. For a positive mean `m`, the result is zero when `p <= exp(-m)` and Infinity at `p = 1`.
 
 ## Examples
 

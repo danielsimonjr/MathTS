@@ -22,11 +22,11 @@ airy(...args: unknown[]): [number, number, number, number] | [Complex, Complex, 
 **See Also:** [`airyAi`](airyAi.md) · [`airyAiPrime`](airyAiPrime.md) · [`airyBi`](airyBi.md) · [`airyBiPrime`](airyBiPrime.md) · [`airye`](airye.md) · [`cosIntegral`](../c-4/cosIntegral.md) · [`expIntegralEi`](../e-1/expIntegralEi.md) · [`fresnelC`](../f-1/fresnelC.md)
 <!-- END GENERATED -->
 
-Airy functions in one call: `[Ai(x), Ai'(x), Bi(x), Bi'(x)]`.
+Evaluate the two Airy functions and their first derivatives together.
 
 ## Details
 
-- `x` — Real argument.
+- For a real argument `x`, the result is `[Ai(x), Ai′(x), Bi(x), Bi′(x)]`. The first and third entries are independent solutions of `y″ = x y`.
 
 ## Examples
 
@@ -35,6 +35,15 @@ Airy functions in one call: `[Ai(x), Ai'(x), Bi(x), Bi'(x)]`.
 ```ts
 airy(0).length; // => 4
 airy(0)[0]; // => 0.3550280538878172
+```
+
+### Properties and Relations
+
+The Wronskian of the two solutions is constant and equals `1/π`.
+
+```ts
+const [ai, dai, bi, dbi] = airy(0);
+ai * dbi - dai * bi; // => 0.3183098861837907
 ```
 
 ## See Also

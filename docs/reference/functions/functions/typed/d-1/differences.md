@@ -39,4 +39,4 @@ differences([1, 2, 4, 7], { prepend: 0, append: 10 }); // => [1, 1, 2, 3, 3]
 
 ## See Also
 
-`gradient` computes derivatives of sampled data.
+[`diff`](../../factories/d-h/diff.md) computes first differences along a chosen dimension.

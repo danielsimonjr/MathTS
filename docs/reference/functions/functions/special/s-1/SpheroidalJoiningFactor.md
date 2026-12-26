@@ -25,6 +25,8 @@ Spheroidal joining factor `K_n^m(gamma)` of DLMF 30.11.8-30.11.10.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 SpheroidalJoiningFactor(2, 0, 1); // => 0.0442724412730145
 ```

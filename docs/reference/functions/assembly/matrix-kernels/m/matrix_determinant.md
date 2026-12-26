@@ -22,7 +22,7 @@ Determinant of a square matrix through LU.
 ## Details
 
 - `matrix_determinant(a, n, work)` factors the `n*n` row-major `a` in the scratch buffer `work` and returns `(-1)^swaps` times the scaled product of the diagonal of `U`.
-- A pivot of steps `0 … n-2` that is zero by the rule of the file header returns `0.0`; the last pivot is multiplied in without a test, so the determinant of a rank-deficient matrix is a rounding residue, not exactly `0`.
+- Before the final step, a pivot whose magnitude is at most `1e-14` times the sum of the absolute elimination terms gives a zero determinant. The last pivot enters the product without this check, so a singular matrix can give a small rounding residue.
 - The exponent of the product is tracked separately, so differently scaled pivots can cancel.
 
 ## Examples

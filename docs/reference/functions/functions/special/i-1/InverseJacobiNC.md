@@ -25,6 +25,8 @@ Inverse Jacobi elliptic function `nc^-1(v | m)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 InverseJacobiNC(0.5, 0.3).re; // => 0
 ```

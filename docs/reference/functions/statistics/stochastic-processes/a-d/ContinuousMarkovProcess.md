@@ -22,8 +22,8 @@ Spec object of a finite-state continuous-time Markov chain.
 ## Details
 
 - `ContinuousMarkovProcess(init, generatorOrJumpMatrix, ratesOrStateValues?, stateValuesArg?)` takes either a generator matrix `Q` (rows sum to `0`, off-diagonals are non-negative rates) or an embedded jump matrix plus an exit-rate vector `rates`; the four-argument form also names `stateValues`.
-- `init` is a state index (a non-negative integer) or an initial distribution vector of the length of the matrix.
-- The spec exposes `numStates`, `initialDistribution`, `generatorMatrix`, `rateMatrix`, `stateValues` (default `1..n`), `stateDistribution(t)` (transition probabilities times the initial distribution), `mean(t)`, `variance(t)`, `covariance(s, t)` and `transitionProbabilityMatrix(t)`.
+- `init` is a zero-based state index or an initial distribution vector of the length of the matrix.
+- The spec exposes `numStates`, `initialDistribution`, `generatorMatrix`, `rateMatrix`, `stateValues` (default `0..n-1`), `stateDistribution(t)` (transition probabilities times the initial distribution), `mean(t)`, `variance(t)`, `covariance(s, t)` and `transitionProbabilityMatrix(t)`.
 
 ## Examples
 
@@ -39,6 +39,19 @@ const p = ContinuousMarkovProcess(
   [1, -1]
 );
 [p.generatorMatrix[0][1], p.stateValues[0]]; // => [1, 1]
+```
+
+### Scope
+
+With no custom values the two states have the same values as their indices.
+
+```ts
+const chain = ContinuousMarkovProcess(1, [
+  [-1, 1],
+  [1, -1],
+]);
+chain.stateValues; // => [0, 1]
+chain.mean(0); // => 1
 ```
 
 ## See Also

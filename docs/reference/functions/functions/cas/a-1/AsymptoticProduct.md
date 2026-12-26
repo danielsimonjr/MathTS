@@ -34,7 +34,7 @@ Asymptotic expansion of a finite product for a large bound.
 AsymptoticProduct('k', 'k', 1, 'n', 'n', 1); // => 'n^n*exp(-n)*(sqrt(n)*sqrt(pi)*sqrt(2) + sqrt(pi)*sqrt(2)/(12*sqrt(n)))'
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 `AsymptoticProduct('k', 'k', 1, 'n', 'n', 1)` is Stirling's formula for n!.
 

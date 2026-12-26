@@ -25,6 +25,8 @@ Inverse of the Box-Cox transform of `1 + x`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 invBoxcox1p(1.5, 2); // => 1
 ```

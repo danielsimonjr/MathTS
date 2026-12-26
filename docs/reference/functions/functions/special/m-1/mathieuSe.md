@@ -25,6 +25,8 @@ Odd angular Mathieu function `se_n(x, q)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 mathieuSe(1, 1, 0.5); // => 0.36986839755591117
 ```

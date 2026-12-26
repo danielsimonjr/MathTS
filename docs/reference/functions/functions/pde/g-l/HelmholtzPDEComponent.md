@@ -21,7 +21,7 @@ Wolfram-style Helmholtz component `-∇·(c ∇u) - k² u = f`.
 
 ## Details
 
-- `HelmholtzPDEComponent(vars, pars?)` builds a frozen `PDEComponentDescriptor` with `kind: 'HelmholtzPDEComponent'`.
+- `HelmholtzPDEComponent(vars, pars?)` builds a `PDEComponentDescriptor` with `kind: 'HelmholtzPDEComponent'`.
 - Parameters: `DiffusionCoefficient` `c` (default `1`), `WaveNumber` `k` (default `1`), an explicit `ReactionCoefficient` `a` that overrides the `-k²` mapping, and the `Source` `f` (default `0`).
 - The mapped assembly coefficients are `m: 0, d: 1, c, a: -k²`, so [`solvepde`](../s-w/solvepde.md) solves it steady-state.
 

@@ -25,6 +25,8 @@ Prolate radial function of the first kind for a precomputed characteristic value
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 proRad1Cv(0, 0, 1, spheroidalLambda(0, 0, 1), 1)[0]; // => 0.9483719511961998
 ```

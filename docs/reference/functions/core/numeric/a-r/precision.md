@@ -42,7 +42,7 @@ precision(2n); // => Infinity
 precision([1.5, setPrecision(2.5, 6)]); // => 6
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 precision(setPrecision(7, 3)); // => 3

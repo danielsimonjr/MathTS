@@ -25,6 +25,8 @@ Alias for `HypergeometricU` (MATLAB name).
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 kummerU(1, 1, 1); // => 0.596347362323195
 ```

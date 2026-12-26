@@ -40,7 +40,7 @@ vec3Cross([0, 0, 0], [1, 0, 0], [0, 1, 0]); // => [0, 0, 1]
 vec3Cross([0, 0, 0], [1, 2, 3], [4, 5, 6]); // => [-3, 6, -3]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const cross = vec3Cross([0, 0, 0], [1, 0, 0], [0, 1, 0]);

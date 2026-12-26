@@ -27,6 +27,8 @@ Generalized Laguerre polynomial with the SciPy argument order `assoc_laguerre(x,
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 assocLaguerre(0.5, 2, 1); // => 1.625
 ```

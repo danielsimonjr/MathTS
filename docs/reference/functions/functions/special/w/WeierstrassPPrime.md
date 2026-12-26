@@ -28,6 +28,8 @@ Derivative `P'(z; g2, g3)` of the Weierstrass elliptic function.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 WeierstrassPPrime(1.5, 1, 0); // => -0.4020252970041974
 ```

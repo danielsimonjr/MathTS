@@ -45,7 +45,7 @@ equal(1, 2); // => false
 equal([1, 2], [1, 2]); // => [true, true]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 equal(new Fraction(1, 2), new Fraction(2, 4)); // => true

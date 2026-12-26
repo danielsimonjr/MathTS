@@ -18,24 +18,22 @@ parallelStatMode(...args: unknown[]): number[]
 **See Also:** [`parallelStatMax`](parallelStatMax.md) · [`parallelStatMedian`](parallelStatMedian.md) · [`parallelStatMin`](parallelStatMin.md) · [`parallelStatMinMax`](parallelStatMinMax.md) · [`parallelStatProd`](parallelStatProd.md)
 <!-- END GENERATED -->
 
-Parallel mode of a sample.
+Returns all values tied for the greatest frequency in a sample.
 
 ## Details
 
-- `parallelStatMode(data)` finds the most frequent value through the pool; the result is a promise for the mode value.
+- For arrays and `Float64Array` inputs the function counts occurrences synchronously and returns the modes in ascending order. An empty input gives an empty array.
 
 ## Examples
 
 ### Basic Examples
 
-In a caller that awaits the promise:
-
 ```ts
-// const mode = await parallelStatMode([1, 2, 2, 3]);
+parallelStatMode([1, 2, 2, 3]); // => [2]
+parallelStatMode(new Float64Array([3, 1, 1, 3])); // => [1, 3]
+parallelStatMode([]); // => []
 ```
-
-The mode of that sample is 2.
 
 ## See Also
 
-[`mode`](../../api-bindings/b-s/mode.md) is the synchronous name.
+[`mode`](../../api-bindings/b-s/mode.md) also accepts multiple arguments.

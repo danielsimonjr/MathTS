@@ -42,7 +42,7 @@ modf(-2.5); // => [-0.5, -2]
 modf([2.5, -2.5]); // => [[0.5, -0.5], [2, -2]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const [f, i] = modf(3.75);

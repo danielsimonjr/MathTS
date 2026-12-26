@@ -31,6 +31,14 @@ Fiedler matrix of a vector, with entries `F_ij = |a_i − a_j|`.
 fiedlerMatrix([1, 3, 6]); // => [[0, 2, 5], [2, 0, 3], [5, 3, 0]]
 ```
 
+### Applications
+
+Compute pairwise travel times between stops marked in minutes along a route.
+
+```ts
+fiedlerMatrix([0, 7, 11])[1]; // => [7, 0, 4]
+```
+
 ## See Also
 
 [`hankelMatrix`](hankelMatrix.md), [`hilbertMatrix`](hilbertMatrix.md), and [`pascalMatrix`](pascalMatrix.md).

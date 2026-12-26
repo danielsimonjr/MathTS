@@ -28,7 +28,7 @@ Compute the Drazin inverse of a matrix.
 
 ## Options
 
-- `options.tolerance` or `options.relTol` — rank tolerance of the core-nilpotent split (see `RankToleranceOptions` in the source).
+- `options.tolerance` sets a relative rank threshold for floating-point data. The default is `max(rows, columns) * 2^-52`. Exact inputs ignore this threshold.
 
 ## Examples
 
@@ -41,7 +41,7 @@ DrazinInverse([
 ]); // => [[0.5, 0], [0, 0]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 DrazinInverse([

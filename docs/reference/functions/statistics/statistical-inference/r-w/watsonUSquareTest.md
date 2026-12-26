@@ -30,8 +30,7 @@ Watson's U-squared test of fit.
 
 ```ts
 const r = watsonUSquareTest([1, 2, 3, 4, 5]);
-[Math.round(r.statistic * 1e12) / 1e12, Math.round(r.pValue * 1e12) / 1e12];
-// => [0.299663954738, 0.005396621269]
+[Math.round(r.statistic * 1e12) / 1e12, Math.round(r.pValue * 1e12) / 1e12]; // => [0.299663954738, 0.005396621269]
 watsonUSquareTest([1, 2, 3], [1, 2, 3]).statistic; // => 0.041666666667
 ```
 

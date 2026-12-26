@@ -38,7 +38,7 @@ hingeLoss().value(0.5, 1); // => 0.5
 hingeLoss().value(2, 1); // => 0
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 hingeLoss().deriv(0.5, 1); // => -1

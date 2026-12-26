@@ -21,7 +21,7 @@ Edge initial condition descriptor for an `FEModel` (MATLAB `edgeIC`).
 
 ## Details
 
-- `edgeIC(options)` builds a frozen descriptor with `kind: 'edgeIC'`; a plain number or number array is read as the value (`Value`), and an object form carries `Temperature` or a function of the location.
+- `edgeIC(options)` builds a descriptor with `kind: 'edgeIC'`; a plain number or number array is read as the value (`Value`), and an object form carries `Temperature` or a function of the location.
 - The sibling descriptors [`faceIC`](faceIC.md), [`cellIC`](../a-d/cellIC.md) and [`vertexIC`](../s-w/vertexIC.md) validate the same inputs for their region type.
 
 ## Examples

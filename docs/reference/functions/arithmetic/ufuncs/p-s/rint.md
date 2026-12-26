@@ -45,7 +45,7 @@ rint([0.5, 1.5, 2.5, 3.5]); // => [0, 2, 2, 4]
 rint([-1.5, -2.5]); // => [-2, -2]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 rint(new BigNumber('2.5')).toString(); // => '2'

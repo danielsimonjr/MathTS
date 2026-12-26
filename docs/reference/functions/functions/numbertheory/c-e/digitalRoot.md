@@ -34,7 +34,7 @@ digitalRoot(12345); // => 6
 digitalRoot(0); // => 0
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 digitalRoot(999); // => 9

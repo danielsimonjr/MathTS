@@ -27,10 +27,6 @@ The minimum and the maximum of a range, with the index of each.
 - An empty range gives `Infinity`, `-Infinity` and index `-1` for both.
 - An input that is not array-like throws a `TypeError` that names the caller.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

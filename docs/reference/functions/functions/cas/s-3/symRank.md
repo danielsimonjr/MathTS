@@ -17,11 +17,11 @@ symRank(A: SymMatrixInput): number
 **See Also:** [`adjoint`](../a-1/adjoint.md) · [`colspace`](../c-1/colspace.md) · [`jordan`](../j-l/jordan.md) · [`logm`](../j-l/logm.md) · [`lu`](../j-l/lu.md) · [`symChol`](../s-2/symChol.md) · [`symColspace`](../s-2/symColspace.md) · [`symCond`](../s-2/symCond.md)
 <!-- END GENERATED -->
 
-The rank of a symbolic matrix.
+Find the rank of a symbolic matrix.
 
 ## Details
 
-- `symRank(A)` returns the non-negative rank from the exact row reduction.
+- The rank counts the pivots in exact row reduction. Duplicate rows or columns contribute only once to the dimension of the span.
 
 ## Examples
 
@@ -31,6 +31,17 @@ The rank of a symbolic matrix.
 symRank([
   [1, 2],
   [2, 4],
+]); // => 1
+```
+
+### Scope
+
+The two columns agree for every value of `a`.
+
+```ts
+symRank([
+  ['a', 'a'],
+  [1, 1],
 ]); // => 1
 ```
 

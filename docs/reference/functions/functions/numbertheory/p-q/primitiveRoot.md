@@ -34,7 +34,7 @@ primitiveRoot(7); // => 3
 primitiveRoot(9); // => 2
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 primitiveRoot(2); // => 1

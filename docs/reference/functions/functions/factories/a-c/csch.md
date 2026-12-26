@@ -8,11 +8,12 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-csch(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-csch(...args: unknown[]): unknown
+```text
+csch(number)
+csch(Complex)
+csch(BigNumber)
 ```
 
 **See Also:** [`acoth`](acoth.md) · [`acsch`](acsch.md) · [`addScalar`](addScalar.md) · [`asech`](asech.md) · [`clone`](clone.md) · [`coth`](coth.md) · [`erf`](../d-h/erf.md) · [`filter`](../d-h/filter.md)

@@ -24,10 +24,6 @@ Order the columns of a sparse matrix by the approximate minimum-degree heuristic
 - `colamd(A)` returns a permutation of the columns that keeps fill-in small in a later factorization, computed from the symmetrized adjacency pattern of the nonzero structure.
 - Dense rows (more entries than `10·sqrt(n)` or 16, whichever is larger) are ignored when building the adjacency.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

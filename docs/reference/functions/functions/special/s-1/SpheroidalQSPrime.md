@@ -25,6 +25,8 @@ Derivative with respect to `z` of `SpheroidalQS`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 SpheroidalQSPrime(2, 0, 1, 0.5); // => -0.7521287679480875
 ```

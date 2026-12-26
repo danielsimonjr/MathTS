@@ -25,6 +25,8 @@ Derivative with respect to `z` of the double-confluent Heun function `HeunD`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 HeunDPrime(1, 1, 2, 0.5, 1, 1.3); // => -0.02386832937131555
 ```

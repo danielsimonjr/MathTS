@@ -45,7 +45,7 @@ anglePath(
 ); // => [[2, 3], [3, 3], [3, 4]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 anglePath([0, Math.PI / 2, Math.PI / 2, Math.PI / 2]).length; // => 5

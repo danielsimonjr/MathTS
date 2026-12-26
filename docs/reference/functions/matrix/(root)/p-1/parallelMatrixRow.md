@@ -21,7 +21,8 @@ One row of a matrix as a row matrix.
 
 ## Details
 
-- `parallelMatrixRow(A, index)` returns a `1 x n` `DenseMatrix` holding the selected row.
+- `parallelMatrixRow(A, index)` gives a `1 × A.cols` view that shares the storage of `A`. Use `toArray()` to copy the values into nested arrays.
+- Rows are numbered from zero. An index outside the row range raises a `RangeError`.
 
 ## Examples
 

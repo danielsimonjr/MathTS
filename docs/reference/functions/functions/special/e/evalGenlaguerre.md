@@ -27,6 +27,8 @@ Generalized Laguerre polynomial value `L_n^(alpha)(x)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 evalGenlaguerre(2, 1, 0.5); // => 1.625
 ```

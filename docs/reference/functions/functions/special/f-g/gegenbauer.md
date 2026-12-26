@@ -25,6 +25,8 @@ Gegenbauer polynomial `C_n^(alpha)` as a `Poly1d`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 gegenbauer(2, 0.5).coeffs; // => [1.5, 0, -0.5]
 ```

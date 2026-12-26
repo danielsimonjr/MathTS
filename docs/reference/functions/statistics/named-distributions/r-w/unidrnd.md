@@ -21,7 +21,7 @@ Random integers of `1 ... N` with equal probability: `unidrnd(N, ...size)`.
 
 ## Details
 
-- `N` is the inclusive upper end.
+- The positive integer `N` is included in the range. Subtract one from each draw for a zero-based index into an array of length `N`. A single size argument requests a square matrix.
 
 ## Examples
 
@@ -30,6 +30,14 @@ Random integers of `1 ... N` with equal probability: `unidrnd(N, ...size)`.
 ```ts
 rng('default');
 unidrnd(10); // => 9
+```
+
+### Scope
+
+Generate a two-by-two matrix of labels from 1 through 3.
+
+```ts
+unidrnd(3, 2, { seed: 1 }); // => [[2, 1], [3, 1]]
 ```
 
 ## See Also

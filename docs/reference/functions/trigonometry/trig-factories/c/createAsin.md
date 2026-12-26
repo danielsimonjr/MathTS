@@ -40,7 +40,7 @@ const asin = createAsin({ typed, config: config(), Complex });
 asin(2).im; // => -1.3169578969248166
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const asin = createAsin({ typed, config: config(), Complex });

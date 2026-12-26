@@ -21,7 +21,8 @@ Index of the largest value with `NaN` ignored (`numpy.nanargmax`).
 
 ## Details
 
-- `a` — Array input.
+- The zero-based index refers to the original positions, including gaps left by `NaN`. Ties select the first largest value. Without an axis the index refers to the flattened array.
+- A slice containing only `NaN` has no valid index and raises a `RangeError`.
 
 ## Examples
 
@@ -29,6 +30,20 @@ Index of the largest value with `NaN` ignored (`numpy.nanargmax`).
 
 ```ts
 nanargmax([1, NaN, 3]); // => 2
+```
+
+### Scope
+
+Read the column index in each row. The tie in the first row goes to column one.
+
+```ts
+nanargmax(
+  [
+    [NaN, 3, 3],
+    [4, NaN, 2],
+  ],
+  1
+); // => [1, 0]
 ```
 
 ## See Also

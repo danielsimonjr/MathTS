@@ -21,7 +21,7 @@ The numerator of a rational expression.
 
 ## Details
 
-- `numer(expr)` returns the numerator of the rational expression as text.
+- `numer(expr)` returns the numerator as text after reducing the rational expression. Use `numden` to retrieve both parts together.
 
 ## Examples
 
@@ -29,6 +29,15 @@ The numerator of a rational expression.
 
 ```ts
 numer('x^2/(x + 1)'); // => 'x^2'
+```
+
+### Properties and Relations
+
+Adding two fractions can produce a numerator smaller than their unreduced sum.
+
+```ts
+numer('1/3 + 1/6'); // => '1'
+numden('1/3 + 1/6'); // => ['1', '2']
 ```
 
 ## See Also

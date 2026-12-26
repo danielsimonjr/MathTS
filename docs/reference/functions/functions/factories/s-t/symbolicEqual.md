@@ -8,11 +8,13 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-symbolicEqual(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-symbolicEqual(...args: unknown[]): unknown
+```text
+symbolicEqual(string, string)
+symbolicEqual(string, string, Object)
+symbolicEqual(Node, Node)
+symbolicEqual(Node, Node, Object)
 ```
 
 **See Also:** [`derivative`](../d-h/derivative.md) · [`rationalize`](../m-r/rationalize.md)

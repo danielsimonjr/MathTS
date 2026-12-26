@@ -27,7 +27,7 @@ Bessel `J_0(x)`, order 0 of the first kind.
 
 ## Details
 
-- `x` — Argument.
+- This order-zero function is even in its real argument. Its value at the origin is one, making it useful for radially symmetric solutions in a disk.
 
 ## Examples
 
@@ -35,6 +35,15 @@ Bessel `J_0(x)`, order 0 of the first kind.
 
 ```ts
 besselJ0(1); // => 0.7651976865579666
+```
+
+### Properties and Relations
+
+Reflecting the argument leaves the value unchanged.
+
+```ts
+besselJ0(0); // => 1
+besselJ0(-1) - besselJ0(1); // => 0
 ```
 
 ## See Also

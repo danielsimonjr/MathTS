@@ -39,8 +39,7 @@ stmak(
   ],
   [0, 0, 0, 1, 2, 3],
   'tp00'
-);
-// => { form: 'st', centers: [[0, 0], [1, 0], [0, 1]], coefs: [0, 0, 0, 1, 2, 3], ncenters: 3, number: 6, dim: 1, type: 'tp00', interv: [[0, 1], [0, 1]] }
+); // => { form: 'st', centers: [[0, 0], [1, 0], [0, 1]], coefs: [0, 0, 0, 1, 2, 3], ncenters: 3, number: 6, dim: 1, type: 'tp00', interv: [[0, 1], [0, 1]] }
 ```
 
 ## See Also

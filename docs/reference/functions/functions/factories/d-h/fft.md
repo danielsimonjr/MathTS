@@ -8,11 +8,27 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-fft(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-fft(...args: unknown[]): unknown
+```text
+fft(Array)
+fft(Matrix)
+fft(Float64Array)
+fft(Array, number)
+fft(Array, Object)
+fft(Matrix, number)
+fft(Matrix, Object)
+fft(Float64Array, number)
+fft(Float64Array, Object)
+fft(Array, number, number)
+fft(Array, number, Object)
+fft(Matrix, number, number)
+fft(Matrix, number, Object)
+fft(Float64Array, number, number)
+fft(Float64Array, number, Object)
+fft(Array, number, number, string)
+fft(Matrix, number, number, string)
+fft(Float64Array, number, number, string)
 ```
 
 **See Also:** [`leafCount`](../i-l/leafCount.md) · [`resolve`](../m-r/resolve.md) · [`simplifyConstant`](../s-t/simplifyConstant.md) · [`splitUnit`](../s-t/splitUnit.md) · [`substitute`](../s-t/substitute.md)

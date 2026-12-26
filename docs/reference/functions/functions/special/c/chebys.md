@@ -25,6 +25,8 @@ Rescaled Chebyshev polynomial `S_n(x) = U_n(x/2)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 chebys(3).coeffs; // => [1, 0, -2, 0]
 ```

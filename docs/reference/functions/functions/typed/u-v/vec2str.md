@@ -17,7 +17,7 @@ vec2str(vec: ArrayOpsInput): string
 **See Also:** [`getVariables`](../g/getVariables.md) · [`hasVariables`](../h-1/hasVariables.md) · [`num2str`](../n-2/num2str.md) · [`search`](../s-1/search.md) · [`str2num`](../s-2/str2num.md) · [`str2vec`](../s-2/str2vec.md) · [`strConcat`](../s-2/strConcat.md) · [`strlen`](../s-2/strlen.md)
 <!-- END GENERATED -->
 
-Vector of character codes `0..65535` as a string (PTC Mathcad [`vec2str`](vec2str.md)).
+Vector of character codes `0..65535` as a string (PTC Mathcad `vec2str`).
 
 ## Details
 

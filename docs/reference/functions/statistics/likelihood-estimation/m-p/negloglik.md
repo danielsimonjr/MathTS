@@ -34,6 +34,15 @@ negloglik(pd); // => 8.885419495708751
 negloglik(normalDist(0, 1), [0]); // => 0.9189385332046727
 ```
 
+### Applications
+
+Compare two fixed models on the same measurements. At equal spread, moving the mean closer to these observations lowers the negative log-likelihood.
+
+```ts
+const data = [9, 10, 11];
+negloglik(normalDist(10, 1), data) < negloglik(normalDist(8, 1), data); // => true
+```
+
 ## See Also
 
 [`mle`](mle.md) minimizes this quantity; [`mlecov`](mlecov.md) inverts its Hessian; [`proflik`](proflik.md) plots it along one parameter.

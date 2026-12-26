@@ -27,7 +27,7 @@ Derivative of `Bi`.
 
 ## Details
 
-- `x` — Real argument.
+- The result is the slope of `Bi(x)` with respect to the real argument `x`. Its zeros locate extrema of `Bi`.
 
 ## Examples
 

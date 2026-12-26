@@ -21,7 +21,7 @@ Kendall's tau-b test with the SciPy auto p-value rule.
 
 ## Details
 
-- `kendalltau(x, y)` returns `{ coefficient, pValue }`: the exact enumeration to 33 observations without ties, the normal approximation otherwise.
+- `kendalltau(x, y)` returns the tie-adjusted rank `coefficient` and a two-sided `pValue` for independence. The test uses exact enumeration for up to 33 observations without ties and a normal approximation otherwise.
 
 ## Examples
 
@@ -29,6 +29,14 @@ Kendall's tau-b test with the SciPy auto p-value rule.
 
 ```ts
 kendalltau([1, 2, 3, 4, 5], [2, 4, 5, 8, 10]); // => { coefficient: 1, pValue: 0.016666666666666666 }
+```
+
+### Possible Issues
+
+Tying the first two observations in only one sample reduces tau-b even though no pair reverses order.
+
+```ts
+kendalltau([1, 1, 2], [1, 2, 3]).coefficient; // => 0.8164965809277261
 ```
 
 ## See Also

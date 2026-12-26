@@ -24,10 +24,6 @@ Convert a real Schur form to its complex Schur form.
 - `rsf2csf(U, T?)` converts the real quasi-triangular Schur matrix `T` (and the orthogonal factor `U`) so the complex conjugate 2 × 2 blocks become plain complex diagonal entries; returns `{ U, UIm, T, TIm }` with the real and imaginary parts of the unitary factor and the upper triangular matrix.
 - A single-matrix call reads `U = I`; both matrices must be square of one order.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

@@ -24,10 +24,6 @@ Build the Fiedler companion matrix of a polynomial.
 - `fiedlerCompanion(a)` returns the Fiedler companion matrix whose characteristic polynomial matches the coefficient vector `a` (leading coefficient first, `a[0] != 0`). The layout keeps the two diagonal staircase directions balanced rather than banded to one corner.
 - A vector of one coefficient (the constant polynomial) gives the empty matrix `[]`.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

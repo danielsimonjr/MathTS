@@ -23,8 +23,7 @@ Inverse of the noncentral chi-squared CDF with respect to the noncentrality para
 
 ## Details
 
-- Arguments in the scipy order `(x, df, p)`.
-- No solution gives NaN.
+- Keep the threshold `x` and degrees of freedom `df` fixed. Increasing the noncentrality reduces the probability below the threshold. A probability above the central CDF has no nonnegative solution and gives NaN.
 
 ## Examples
 

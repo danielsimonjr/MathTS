@@ -27,6 +27,8 @@ Probabilists' Hermite polynomial value `He_n(x)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 evalHermitenorm(3, 2); // => 2
 ```

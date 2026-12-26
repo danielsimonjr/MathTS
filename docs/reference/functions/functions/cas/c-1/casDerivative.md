@@ -35,7 +35,7 @@ casDerivative('x^3 + x', 'x'); // => '3 * x ^ 2 + 1'
 await casDerivative(['x^3 + x'], 'x'); // => ['3 * x ^ 2 + 1']
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 The list form resolves to an array of expressions.
 

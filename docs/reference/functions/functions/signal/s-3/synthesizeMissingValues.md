@@ -21,14 +21,15 @@ Impute missing entries.
 
 ## Details
 
-- `synthesizeMissingValues(data)` replaces the missing entries (`Missing`, `null`, `undefined`, `NaN`) of a 1-D numeric sequence by linear interpolations between the known neighbours, matching Wolfram `SynthesizeMissingValues`.
+- `synthesizeMissingValues(data)` replaces the missing entries (`Missing`, `null`, `undefined`, `NaN`) of a 1-D numeric sequence using linear interpolation between known neighbors by default. Before the first observation and after the last, linear interpolation extends the nearest observed value.
+- Other `method` choices are `'nearest'`, `'mean'`, `'median'` and `'spline'`.
 
 ## Examples
 
 ### Basic Examples
 
 ```ts
-synthesizeMissingValues([1, null, 3]).length; // => 3
+synthesizeMissingValues([null, 1, null, 3, null]); // => [1, 1, 2, 3, 3]
 ```
 
 ## See Also

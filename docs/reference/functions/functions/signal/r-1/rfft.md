@@ -34,7 +34,7 @@ Real FFT.
 rfft([1, 2, 2, 1]); // => { re: [6, -1, 0], im: [0, -1, 0] }
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 irfft(rfft([1, 2, 2, 1])); // => [1, 2, 2, 1]

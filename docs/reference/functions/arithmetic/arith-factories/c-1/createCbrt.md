@@ -59,7 +59,7 @@ const cbrt = createCbrt({
 cbrt(8, true).toArray().length; // => 3
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const cbrt = createCbrt({

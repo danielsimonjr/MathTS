@@ -35,7 +35,7 @@ FourierCosCoefficient('t', 't', 1); // => '-4/pi'
 FourierCosCoefficient('t^2', 't', 2); // => '1'
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 FourierCosSeries('abs(t)', 't', 2); // => 'pi/2 - 4*cos(t)/pi'

@@ -21,7 +21,7 @@ Wolfram-style acoustic pressure component.
 
 ## Details
 
-- `AcousticPDEComponent(vars, pars?)` builds a frozen `PDEComponentDescriptor` with `kind: 'AcousticPDEComponent'`.
+- `AcousticPDEComponent(vars, pars?)` builds a `PDEComponentDescriptor` with `kind: 'AcousticPDEComponent'`.
 - Parameters: `SoundSpeed` `c_s` (m/s, default `343`, the medium default of air), `MassDensity` `ρ` (kg/m³, default `1.225`), `Frequency` `ω` and the acoustic source `Q` (default `0`).
 - Time domain (a time variable present): `(1/(ρ c²)) ∂²p/∂t² - ∇·((1/ρ) ∇p) = Q`. Frequency domain (no time variable): `-∇·((1/ρ) ∇p) - (ω²/(ρ c²)) p = Q`, the Helmholtz form.
 

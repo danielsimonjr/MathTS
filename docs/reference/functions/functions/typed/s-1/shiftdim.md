@@ -20,7 +20,7 @@ shiftdim(a: ArrayManipulationInput, n?: number): ShiftdimResult | ArrayManipulat
 **See Also:** [`atleast1d`](../a-2/atleast1d.md) · [`atleast2d`](../a-2/atleast2d.md) · [`atleast3d`](../a-2/atleast3d.md) · [`expandDims`](../e-1/expandDims.md) · [`ipermute`](../i-1/ipermute.md) · [`matrixTranspose`](../m-1/matrixTranspose.md) · [`moveaxis`](../m-1/moveaxis.md) · [`permuteArray`](../p-1/permuteArray.md)
 <!-- END GENERATED -->
 
-Shift dimensions left, prepend singleton axes, or strip leading singleton axes (MATLAB [`shiftdim`](shiftdim.md)).
+Shift dimensions left, prepend singleton axes, or strip leading singleton axes (MATLAB `shiftdim`).
 
 ## Details
 

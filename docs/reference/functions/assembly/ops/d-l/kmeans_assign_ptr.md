@@ -22,7 +22,7 @@ Fused k-means assignment step over raw linear memory (pointer ABI).
 ## Details
 
 - `kmeans_assign_ptr(xPtr, cPtr, labelsPtr, n, k, d)` assigns each of the `n × d` rows at `xPtr` to the nearest of the `k × d` centroids at `cPtr`, stores the `i32` cluster index of each point at `labelsPtr`, and returns the total squared-distance inertia of the assignment.
-- The distance reads the `f64x2` SIMD row kernel of the file header, so the whole step runs with zero managed allocations.
+- The distance calculation processes pairs of doubles using `f64x2` SIMD instructions and needs no managed allocations.
 - The label is the first centroid on ties, and the caller owns all three buffers.
 
 ## Examples

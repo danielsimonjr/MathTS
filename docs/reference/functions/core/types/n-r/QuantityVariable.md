@@ -39,8 +39,7 @@ QuantityVariablePhysicalQuantity(QuantityVariable('v', 'Speed')); // => "Speed"
 
 ```ts
 QuantityVariableCanonicalUnit(QuantityVariable('F', 'Force')); // => "N"
-QuantityVariableDimensions(QuantityVariable('F', 'Force'));
-// => [["LengthUnit", 1], ["MassUnit", 1], ["TimeUnit", -2]]
+QuantityVariableDimensions(QuantityVariable('F', 'Force')); // => [["LengthUnit", 1], ["MassUnit", 1], ["TimeUnit", -2]]
 ```
 
 ## See Also

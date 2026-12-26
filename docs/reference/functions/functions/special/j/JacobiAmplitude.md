@@ -25,6 +25,8 @@ The Mathematica name of the Jacobi amplitude.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 JacobiAmplitude(0.5, 0.3); // => 0.49407289371104723
 ```

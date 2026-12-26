@@ -25,6 +25,8 @@ Exponential integral `E1(x) = -Ei(-x)` for `x > 0`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 expIntegralE1(1); // => 0.2193839343955205
 ```

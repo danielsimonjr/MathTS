@@ -23,10 +23,6 @@ Reciprocal condition number estimate (1-norm) of a square matrix.
 
 - `rcond(A)` returns an estimate of `1 / cond(A)` (a nonnegative number at most 1) from the `condest` estimator; `0` marks an (numerically) singular or non-finite-but-not-NaN input, `NaN` a `NaN` entry, and an empty matrix `Infinity`.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

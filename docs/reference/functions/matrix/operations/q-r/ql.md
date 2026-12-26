@@ -26,7 +26,7 @@ QL decomposition: `A = Q · L` with orthonormal-column `Q` and lower-triangular 
 
 ## Examples
 
-Basic Examples
+### Basic Examples
 
 ```ts
 (() => {

@@ -25,6 +25,8 @@ Even angular Mathieu function and its derivative `[ce_n, ce'_n]`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 mathieuCem(2, 1, 0.5)[0]; // => 0.7607684421678567
 mathieuCem(2, 1, 0.5)[1]; // => -1.300908416039995

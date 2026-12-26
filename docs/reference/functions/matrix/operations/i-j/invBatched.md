@@ -26,10 +26,6 @@ Invert every matrix page in a stack.
 - `invBatched(A)` inverts the last two square axes of `A` page by page; every leading axis is a batch dimension. It is `pageinv` with the last-page order.
 - Input forms: nested arrays, `DenseMatrix`, or `Tensor`-like boxes; the return keeps the input's batch shape.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

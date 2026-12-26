@@ -21,7 +21,7 @@ Cumulative sum with `NaN` counted as 0 (`numpy.nancumsum`); flat data without an
 
 ## Details
 
-- `a` — Array input.
+- A missing value leaves the running total unchanged, so leading missing values give zero. The default scan flattens the input. Supply an axis to start a separate total along each slice.
 
 ## Examples
 
@@ -29,6 +29,18 @@ Cumulative sum with `NaN` counted as 0 (`numpy.nancumsum`); flat data without an
 
 ```ts
 nancumsum([1, NaN, 3]); // => [1, 1, 4]
+```
+
+### Options
+
+```ts
+nancumsum(
+  [
+    [1, NaN],
+    [2, 3],
+  ],
+  1
+); // => [[1, 1], [2, 5]]
 ```
 
 ## See Also

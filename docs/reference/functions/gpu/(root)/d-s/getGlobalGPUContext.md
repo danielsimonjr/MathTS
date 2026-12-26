@@ -26,10 +26,6 @@ Returns the process-wide GPU context.
 - The context owns the adapter, the device and the capabilities record; the awaitable entry points [`initializeGlobalGPU`](initializeGlobalGPU.md) and [`initializeGlobalGPUWithReason`](initializeGlobalGPUWithReason.md) drive it.
 - `lastError` holds the error of an initialization failure, when the failure was an exception.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

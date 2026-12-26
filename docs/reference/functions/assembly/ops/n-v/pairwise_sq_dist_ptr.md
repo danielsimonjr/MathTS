@@ -22,7 +22,7 @@ Pairwise squared Euclidean distance matrix over raw linear memory (pointer ABI).
 ## Details
 
 - `pairwise_sq_dist_ptr(aPtr, bPtr, outPtr, nA, nB, d)` writes the row-major `nA × nB` matrix of squared distances between every row of `A` (at `aPtr`, `nA × d`) and every row of `B` (at `bPtr`, `nB × d`); the pointers are byte offsets into linear memory and the caller owns all three buffers.
-- The row loop uses the `f64x2` SIMD of the file header, and the squared form skips the square root, which the neighbor search of `kmeans` and `dbscan` reads directly.
+- The row loop uses `f64x2` SIMD instructions. Compare the result with `r * r` when searching for neighbors within a radius `r`.
 
 ## Examples
 

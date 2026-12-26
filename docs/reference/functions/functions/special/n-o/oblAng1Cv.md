@@ -25,6 +25,8 @@ Oblate angular function of the first kind for a precomputed characteristic value
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 oblAng1Cv(0, 0, 1, oblCv(0, 0, 1), 0.5)[0]; // => 1.044133696954228
 ```

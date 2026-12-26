@@ -40,7 +40,7 @@ oddQ(-7n); // => true
 oddQ(3.5); // => false
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 oddQ(0); // => false

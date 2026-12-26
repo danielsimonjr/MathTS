@@ -25,6 +25,8 @@ Hankel function of the second kind `H2_nu(x) = J_nu(x) - i Y_nu(x)`, real order 
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 hankelH2(0, 1).re; // => 0.7651976865579666
 hankelH2(0, 1).im; // => -0.088256964215677

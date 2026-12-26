@@ -25,6 +25,8 @@ Derivative with respect to `z` of `SpheroidalS2`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 SpheroidalS2Prime(2, 0, 1, 2); // => 1.074079139877773
 ```

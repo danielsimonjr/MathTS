@@ -60,7 +60,7 @@ const gcd = createGcd({
 gcd([8, -4], [12, 6]); // => [4, 2]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const gcd = createGcd({

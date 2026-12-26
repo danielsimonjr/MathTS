@@ -17,7 +17,7 @@ stationaryDist(process: SliceableProcess): Distribution
 **See Also:** [`sliceDist`](sliceDist.md)
 <!-- END GENERATED -->
 
-Stationary (long-run) distribution of a stochastic process.
+Finds a probability law that stays unchanged under the evolution of a stochastic process.
 
 ## Details
 
@@ -40,6 +40,20 @@ stationaryDist(chain).pmf(0); // => 0.75
 const ou = OrnsteinUhlenbeckProcess(2, 1, 1);
 stationaryDist(ou).mean; // => 2
 stationaryDist(ou).std; // => 0.7071067811865476
+```
+
+### Possible Issues
+
+The stationary law of an alternating chain gives each state probability one half. Starting in state 0, the chain returns there at every even step, so the finite-time distributions never converge.
+
+```ts
+const chain = DiscreteMarkovProcess(0, [
+  [0, 1],
+  [1, 0],
+]);
+stationaryDist(chain).pmf(0); // => 0.5
+sliceDist(chain, 1).pmf(0); // => 0
+sliceDist(chain, 2).pmf(0); // => 1
 ```
 
 ## See Also

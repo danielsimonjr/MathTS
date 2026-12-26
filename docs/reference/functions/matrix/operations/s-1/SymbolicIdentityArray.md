@@ -23,10 +23,6 @@ Build the symbolic identity (index-equal) array for paired axes.
 
 - `SymbolicIdentityArray(dims)` returns the delta node with `dims = [d..., d...]`, holding `1` exactly where the paired axes agree — the algebraic identity matrix generalized to any rank.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

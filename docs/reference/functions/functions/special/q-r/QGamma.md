@@ -27,6 +27,8 @@ q-gamma function `Gamma_q(z)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 QGamma(2, 0.5); // => 1
 ```

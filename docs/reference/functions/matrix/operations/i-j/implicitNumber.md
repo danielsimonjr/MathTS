@@ -27,7 +27,7 @@ Read one matrix entry with the implicit to-number rule of mathjs.
 
 ## Examples
 
-Basic Examples
+### Basic Examples
 
 ```ts
 implicitNumber('2.5'); // => 2.5

@@ -37,7 +37,7 @@ The zero of cos near 1 is `pi/2`:
 fzero(Math.cos, 1); // => 1.5707963267948966
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 A bracket pins the search directly:
 

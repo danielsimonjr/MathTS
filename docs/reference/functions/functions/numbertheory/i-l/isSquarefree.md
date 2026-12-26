@@ -34,7 +34,7 @@ isSquarefree(30); // => true
 isSquarefree(12); // => false
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 isSquarefree(1); // => true

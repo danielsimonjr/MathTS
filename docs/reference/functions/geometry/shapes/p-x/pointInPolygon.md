@@ -41,7 +41,7 @@ pointInPolygon([2, 1], square); // => true
 pointInPolygon([5, 1], square); // => false
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 Concave outlines behave like the even-odd rule dictates:
 

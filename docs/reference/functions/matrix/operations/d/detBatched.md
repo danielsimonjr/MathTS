@@ -24,10 +24,6 @@ Determinant of every matrix page in a stack.
 - `detBatched(A)` computes the determinant page by page for the last two axes of `A`, which must be square; every leading axis is a batch dimension.
 - Returns a nested array of the batch shape (or a `Tensor` for a `Tensor` input).
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

@@ -28,20 +28,13 @@ Return the shared `ComputePool` instance.
 
 ### Basic Examples
 
-```ts
-getComputePool() !== undefined; // => true
-```
-
-### Scope
+Read the threshold from the shared pool and compare both dispatch checks.
 
 ```ts
-typeof getComputePool().shouldParallelize; // => 'function'
-```
-
-### Properties & Relations
-
-```ts
-getComputePool() === getComputePool(); // => true
+const pool = getComputePool();
+const n = pool.getConfig().thresholdElements;
+pool.shouldParallelize(n) === shouldParallelize(n); // => true
+pool === getComputePool(); // => true
 ```
 
 ## See Also

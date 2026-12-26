@@ -21,7 +21,7 @@ Wolfram-style boundary load condition for solid mechanics.
 
 ## Details
 
-- `SolidBoundaryLoadValue(predicate, vars, pars)` builds a frozen `PDENeumannDescriptor` implementing the boundary traction `σ · n = t - p n + F / A` as a [`NeumannValue`](../m-n/NeumannValue.md) with one component per axis.
+- `SolidBoundaryLoadValue(predicate, vars, pars)` builds a `PDENeumannDescriptor` implementing the boundary traction `σ · n = t - p n + F / A` as a [`NeumannValue`](../m-n/NeumannValue.md) with one component per axis.
 - Parameters: `Pressure` `p` (positive pushes against the surface, i.e. `-p n`), `Traction` `t` (force per boundary area, one component per axis), `Force` `F` (total force, needs `BoundaryArea`) and `BoundaryArea` (3-D area, or 2-D length times thickness).
 - Unknown parameter names throw; a `Force` without `BoundaryArea` is rejected.
 

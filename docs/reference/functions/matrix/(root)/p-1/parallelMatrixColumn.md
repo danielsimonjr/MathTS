@@ -21,7 +21,8 @@ One column of a matrix as a column matrix.
 
 ## Details
 
-- `parallelMatrixColumn(A, index)` returns a `rows x 1` `DenseMatrix` holding the selected column.
+- `parallelMatrixColumn(A, index)` copies the selected entries into a new `A.rows × 1` dense matrix. Each row of the result holds one value.
+- Columns are numbered from zero. An index outside the column range raises a `RangeError`.
 
 ## Examples
 

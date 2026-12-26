@@ -42,7 +42,7 @@ anglePath3D([
 anglePath3D([[2, 0, 0, 0]], { origin: [1, 1, 1] }); // => [[1, 1, 1], [3, 1, 1]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 anglePath3D([[0, 0, 0]]).length; // => 2

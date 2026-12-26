@@ -23,15 +23,19 @@ Downsample by an integer factor.
 ## Details
 
 - `decimate(x, q, opts?)` applies an anti-alias lowpass (Butterworth of order 4 at `min(0.8 / q, 0.99)` of Nyquist by default) and keeps every `q`-th sample (`scipy.signal.decimate`).
-- `{ ftype: 'fir' }` designs an FIR anti-alias instead, and `{ n }` sets its order.
+- `q` must be a positive integer. At input sample rate `fs`, the output rate is `fs / q`. Filtering suppresses frequencies above the new Nyquist limit to reduce aliasing.
+- `ftype: 'iir'` selects a Chebyshev type I filter of order 8. `ftype: 'fir'` selects a Hamming-windowed filter of order `20 * q`. Set `n` to override the order.
+- `zeroPhase` defaults to true. The IIR paths filter in both directions and need enough samples for the selected padding.
 
 ## Examples
 
 ### Basic Examples
 
+Reduce the rate by a factor of three while preserving a constant level.
+
 ```ts
-decimate([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24], 2)
-  .length; // => 12
+const samples = Array(18).fill(1);
+decimate(samples, 3); // => [1, 1, 1, 1, 1, 1]
 ```
 
 ## See Also

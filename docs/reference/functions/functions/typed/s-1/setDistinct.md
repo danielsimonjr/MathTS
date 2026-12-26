@@ -21,7 +21,7 @@ Distinct elements of the multiset, one copy each.
 
 ## Details
 
-- `a` — Array input.
+- The result contains one copy of each value in natural order. Repeated values need not be adjacent in the input.
 
 ## Examples
 
@@ -29,6 +29,12 @@ Distinct elements of the multiset, one copy each.
 
 ```ts
 setDistinct([1, 2, 2]); // => [1, 2]
+```
+
+### Scope
+
+```ts
+setDistinct([3, 3, 1, 4, 1]); // => [1, 3, 4]
 ```
 
 ## See Also

@@ -28,8 +28,12 @@ Drop the cached GPU device resources of the FFT path.
 
 ### Basic Examples
 
+A reset leaves the size threshold in effect. A small input still signals a CPU fallback, even with GPU dispatch enabled.
+
 ```ts
 resetGpuFft();
+const pair = Float64Array.of(1, 0);
+await fftGpuDispatch(pair, new Float64Array(2), false, { gpu: true }); // => null
 ```
 
 ## See Also

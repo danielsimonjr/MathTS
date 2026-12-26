@@ -34,7 +34,7 @@ HyperHarmonicNumber(4, 2); // => 6.416666666666666
 HyperHarmonicNumber(4); // => 2.0833333333333335
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 HyperHarmonicNumber(0, 3); // => 0

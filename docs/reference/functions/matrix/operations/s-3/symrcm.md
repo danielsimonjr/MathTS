@@ -24,10 +24,6 @@ Reverse Cuthill-McKee ordering of a symmetric pattern.
 - `symrcm(A)` returns the node permutation of the reverse Cuthill-McKee ordering: a breadth-first walk from pseudo-peripheral seeds keeps each block's bandwidth narrow, which cuts sparse factorization fill.
 - The input must be square; disconnected components order independently.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

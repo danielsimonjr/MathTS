@@ -29,7 +29,11 @@ Test whether a value is an `ObjectWrappingMap`: a `Map` facade over a plain obje
 ### Basic Examples
 
 ```ts
-isObjectWrappingMap(new ObjectWrappingMap({ a: 1 })); // => true
+const data = { a: 1 };
+const wrapped = new ObjectWrappingMap(data);
+isObjectWrappingMap(wrapped); // => true
+wrapped.set('a', 2);
+data.a; // => 2
 isObjectWrappingMap(new Map()); // => false
 ```
 

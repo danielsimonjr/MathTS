@@ -33,7 +33,7 @@ Scales a 3-vector component-wise by a scalar, with an out-first kernel signature
 vec3Scale([0, 0, 0], [1, -2, 4], 0.5); // => [0.5, -1, 2]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const scaled = vec3Scale([0, 0, 0], [2, 3, 6], 2);

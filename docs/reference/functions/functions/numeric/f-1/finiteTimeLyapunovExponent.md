@@ -35,3 +35,7 @@ finiteTimeLyapunovExponent(
   10
 ); // => 0.6931471805599453
 ```
+
+## See Also
+
+[`dFixedPoints`](../d/dFixedPoints.md) finds states that stay fixed under a discrete map.

@@ -40,7 +40,7 @@ const lcm = createLcm({ typed, matrix });
 lcm([4, 6], [6, 21]); // => [12, 42]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const lcm = createLcm({ typed, matrix });

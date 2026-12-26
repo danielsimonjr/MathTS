@@ -22,7 +22,7 @@ Negates every element, written to `result`.
 ## Details
 
 - `array_neg(a, result)` stores `-a[i]` in `result[i]`; `a` keeps its values.
-- Negation is exact and never overflows; a `NaN` element stays `NaN`, and `-0` stays `-0`.
+- Negation flips the sign of zero. The kernel processes the shorter of the input and output lengths.
 
 ## Examples
 
@@ -32,6 +32,17 @@ Negates every element, written to `result`.
 const r = new Float64Array(2);
 array_neg(new Float64Array([1, -2]), r);
 Array.from(r); // => [-1, 2]
+```
+
+### Possible Issues
+
+Use `Object.is` to distinguish the two zeros after negation.
+
+```ts
+const out = new Float64Array(2);
+array_neg(Float64Array.of(0, -0), out);
+Object.is(out[0], -0); // => true
+Object.is(out[1], 0); // => true
 ```
 
 ## See Also

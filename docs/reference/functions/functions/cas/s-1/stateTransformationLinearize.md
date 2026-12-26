@@ -28,8 +28,8 @@ Linearizing state coordinates.
 ### Basic Examples
 
 ```ts
-stateTransformationLinearize(affineStateSpaceModel({ a: ['x'], b: [['1']], c: ['x'] }, ['x']))
-  .coordinates; // => ['x']
+const model = affineStateSpaceModel({ a: ['x'], b: [['1']], c: ['x'] }, ['x']);
+stateTransformationLinearize(model).coordinates; // => ['x']
 ```
 
 ## See Also

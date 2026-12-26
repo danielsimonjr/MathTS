@@ -25,7 +25,22 @@ Convert degrees, arcminutes and arcseconds to radians.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 radian(180, 0, 0); // => 3.141592653589793
 radian(1, 2, 3); // => 0.018049613347708025
 ```
+
+### Applications
+
+Convert a right angle in degrees and a half degree in arcminutes.
+
+```ts
+radian(90); // => 1.5707963267948966
+radian(0, 30); // => 0.008726646259971648
+```
+
+## See Also
+
+[`formatDMS`](../../support/c-w/formatDMS.md) formats an angle in degrees, minutes and seconds.

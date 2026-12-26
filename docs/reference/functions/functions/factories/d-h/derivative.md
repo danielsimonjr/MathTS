@@ -8,11 +8,13 @@
 
 **Surfaces:** functions export
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-derivative(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-derivative(...args: unknown[]): unknown
+```text
+derivative(Node, SymbolNode)
+derivative(Node, SymbolNode, Object)
+derivative(Node, string)
+derivative(Node, string, Object)
 ```
 
 **See Also:** [`rationalize`](../m-r/rationalize.md) · [`symbolicEqual`](../s-t/symbolicEqual.md)

@@ -8,11 +8,24 @@
 
 **Surfaces:** functions export
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-resolve(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-resolve(...args: unknown[]): unknown
+```text
+resolve(Node)
+resolve(Node, Map)
+resolve(Node, null)
+resolve(Node, undefined)
+resolve(Node, Object)
+resolve(Array)
+resolve(Matrix)
+resolve(Array, null)
+resolve(Array, undefined)
+resolve(Matrix, null)
+resolve(Matrix, undefined)
+resolve(Array, Object)
+resolve(Matrix, Object)
+resolve(Array, Map)
+resolve(Matrix, Map)
 ```
 
 **See Also:** [`fft`](../d-h/fft.md) · [`leafCount`](../i-l/leafCount.md) · [`simplifyConstant`](../s-t/simplifyConstant.md) · [`splitUnit`](../s-t/splitUnit.md) · [`substitute`](../s-t/substitute.md)
@@ -36,4 +49,4 @@ resolve(parse('x + 1'), { x: 2 }).toString(); // => "2 + 1"
 
 ## See Also
 
-[`substitute`](../s-t/substitute.md) replaces one named node with a value, and [`evaluate`](../../support/c-w/evaluate.md) computes what [`resolve`](resolve.md) leaves unevaluated.
+[`substitute`](../s-t/substitute.md) replaces one named node with a value. [`evaluate`](../../support/c-w/evaluate.md) computes the resulting expression.

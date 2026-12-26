@@ -67,7 +67,7 @@ deconvreg(
 ).lagra; // => 0.030668402389269482
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 The default operator is the Laplacian; pass any kernel no larger than the image as `regOp`.
 

@@ -41,7 +41,7 @@ schroder(0); // => 1
 schroder(1); // => 2
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 schroder(5); // => 394

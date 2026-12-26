@@ -21,9 +21,11 @@ Jacobi elliptic function `dc(u, m) = dn(u, m) / cn(u, m)`.
 
 ## Details
 
-- MATLAB `jacobiDC`. `+-Infinity` at the poles where `cn = 0`.
+- The parameter is `m = k²` for modulus `k`. The function has a pole where `cn` vanishes. At `m = 0`, the ratio reduces to `1 / cos(u)`.
 
 ## Examples
+
+### Basic Examples
 
 ```ts
 jacobiDC(0.5, 0.3); // => 1.0968530011021889

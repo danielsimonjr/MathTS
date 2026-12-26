@@ -25,6 +25,8 @@ First `nt` positive zeros of `ker'`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 kerpZeros(1)[0]; // => 2.6658397930175566
 ```

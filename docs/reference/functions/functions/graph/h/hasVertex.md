@@ -34,6 +34,23 @@ hasVertex(cycleGraph(4), 2); // => true
 hasVertex(cycleGraph(4), 9); // => false
 ```
 
+### Scope
+
+Look up a vertex by its label or by its zero-based index.
+
+```ts
+const g = graph(
+  [
+    [0, 1],
+    [1, 0],
+  ],
+  ['east', 'west']
+);
+hasVertex(g, 'west'); // => true
+hasVertex(g, 1); // => true
+hasVertex(g, 'north'); // => false
+```
+
 ## See Also
 
 [`findNode`](../f-1/findNode.md), [`vertexList`](../v-1/vertexList.md), [`hasEdge`](hasEdge.md).

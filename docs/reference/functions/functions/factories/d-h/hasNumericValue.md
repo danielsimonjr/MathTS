@@ -8,11 +8,12 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-hasNumericValue(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-hasNumericValue(...args: unknown[]): unknown
+```text
+hasNumericValue(boolean)
+hasNumericValue(string)
+hasNumericValue(any)
 ```
 
 **See Also:** [`divideScalar`](divideScalar.md) · [`isFinite`](../i-l/isFinite.md) · [`isZero`](../i-l/isZero.md) · [`parseNumberWithConfig`](../m-r/parseNumberWithConfig.md)

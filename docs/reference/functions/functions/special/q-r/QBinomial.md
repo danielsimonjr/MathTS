@@ -27,6 +27,8 @@ Gaussian binomial coefficient `binom(n, m)_q`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 QBinomial(4, 2, 0.5); // => 2.1875
 ```

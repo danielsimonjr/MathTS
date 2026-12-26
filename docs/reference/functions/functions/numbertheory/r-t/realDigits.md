@@ -42,7 +42,7 @@ realDigits(12.75, 2); // => {"digits":[1,1,0,0,1,1],"exponent":4}
 realDigits(0); // => {"digits":[0],"exponent":0}
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 realDigits(new Fraction(1n, 3n), 10, 5); // => {"digits":[3,3,3,3,3],"exponent":0}

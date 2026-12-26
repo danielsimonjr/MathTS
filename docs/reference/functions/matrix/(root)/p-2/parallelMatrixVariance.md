@@ -28,10 +28,21 @@ Variance of all elements of a matrix, with the mean and deviation alongside.
 ### Basic Examples
 
 ```ts
-// const v = await parallelMatrixVariance(parallelMatrix([[1, 2], [3, 4]]));
-// v.mean;      // 2.5
-// v.variance;  // 1.25
-// v.std;       // sqrt(1.25)
+await initializeParallelMatrix();
+let result;
+try {
+  result = await parallelMatrixVariance(
+    parallelMatrix([
+      [1, 2],
+      [3, 4],
+    ])
+  );
+} finally {
+  await terminateParallelMatrix();
+}
+result.mean; // => 2.5
+result.variance; // => 1.25
+result.std; // => 1.118033988749895
 ```
 
 ## See Also

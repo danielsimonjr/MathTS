@@ -29,6 +29,8 @@ Auxiliary Fresnel function `f(z)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 FresnelF(0); // => 0.5
 FresnelF(1); // => 0.27989340037682287

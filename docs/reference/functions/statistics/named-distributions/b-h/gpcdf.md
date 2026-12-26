@@ -21,7 +21,7 @@ Generalized Pareto distribution function: `gpcdf(x, k, sigma, theta)`, optionall
 
 ## Details
 
-- `k` is the tail index and `theta` the threshold (the default is 0).
+- The threshold `theta` (default 0) is the lower endpoint. For shape `k = 0` the excess above the threshold has an exponential distribution with mean `sigma`.
 
 ## Examples
 

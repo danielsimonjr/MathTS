@@ -25,6 +25,8 @@ Modified Lommel function `T1_{mu, nu}(z)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 LommelT1(1, 1, 2); // => 1.7322110233343293
 ```

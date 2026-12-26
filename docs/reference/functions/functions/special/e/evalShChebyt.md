@@ -27,6 +27,8 @@ Shifted Chebyshev polynomial of the first kind on `[0, 1]`: `T_n(2x - 1)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 evalShChebyt(2, 0.25); // => -0.5
 ```

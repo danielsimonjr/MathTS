@@ -23,10 +23,6 @@ Assemble a sparse matrix from a 2-D grid of blocks.
 
 - `sparseBmat(blocks)` concatenates the block grid (row-major): a `null` or missing cell contributes a zero block, and every block in one block row must share its row count and one block column its column count.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

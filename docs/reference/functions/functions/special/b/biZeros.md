@@ -27,6 +27,8 @@ First `nt` real zeros of the Airy function `Bi` and of its derivative, with cros
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 biZeros(2).b[0]; // => -1.173713222709128
 biZeros(2).bp[1]; // => -4.073155089071828

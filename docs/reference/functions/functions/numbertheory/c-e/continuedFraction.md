@@ -35,11 +35,21 @@ continuedFraction(3.245, 5); // => [3, 4, 12, 4]
 continuedFraction(2); // => [2]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 continuedFraction(4 / 3); // => [1, 3]
 continuedFraction(Math.PI, 5); // => [3, 7, 15, 1, 292]
+```
+
+### Applications
+
+Reconstruct the familiar approximation `22/7` to `π` from its first two terms.
+
+```ts
+const terms = continuedFraction(Math.PI, 2);
+terms; // => [3, 7]
+fromContinuedFraction(terms).valueOf(); // => 3.142857142857143
 ```
 
 ## See Also

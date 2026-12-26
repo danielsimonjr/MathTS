@@ -42,7 +42,7 @@ asec(2); // => 1.0471975511965979
 asec(1); // => 0
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 acos(1 / 2) === asec(2); // => true

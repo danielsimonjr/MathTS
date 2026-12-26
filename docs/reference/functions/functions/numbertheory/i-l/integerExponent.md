@@ -41,7 +41,7 @@ integerExponent(-54, 3); // => 3
 integerExponent(0, 10); // => Infinity
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 integerExponent(1n << 80n, 2); // => 80

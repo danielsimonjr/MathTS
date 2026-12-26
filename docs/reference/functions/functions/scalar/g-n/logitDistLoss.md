@@ -36,7 +36,7 @@ logitDistLoss().value(1, 0); // => 0.24022901391655505
 logitDistLoss().value(0, 0); // => 0
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 logitDistLoss().deriv(1, 0); // => 0.46211715726000974

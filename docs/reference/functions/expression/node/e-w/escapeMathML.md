@@ -21,7 +21,7 @@ Escape text for a MathML or HTML text node.
 
 ## Details
 
-- Replaces `&` with `&amp;`, `<` with `&lt;` and `>` with `&gt;`. Quotes stay unescaped: the helpers write attribute-free text nodes.
+- Replaces `&` with `&amp;`, `<` with `&lt;` and `>` with `&gt;`. Quotes pass through unchanged. Use the result for element text only. Attribute values require separate escaping.
 - The MathML serializers run every symbol name, number spelling and error text through this before they place it in an element, so a symbol name holding `<` renders literally.
 
 ## Examples
@@ -30,6 +30,7 @@ Escape text for a MathML or HTML text node.
 
 ```ts
 escapeMathML('<a & b>'); // => '&lt;a &amp; b&gt;'
+escapeMathML('"x"'); // => '"x"'
 ```
 
 ## See Also

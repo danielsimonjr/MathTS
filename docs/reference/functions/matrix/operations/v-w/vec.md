@@ -27,10 +27,6 @@ Vectorize a list, flatten a matrix, or build a numeric range.
 - `vec(start, stop)` and `vec(start, step, stop)` build the list `start, start+step, ...` reaching `stop` inclusively when the step points at it (a missing sign flips the step to head toward `stop`).
 - `vec(list)` copies a 1-D list and `vec(matrix)` column-major-flattens a 2-D one (the transpose-flat).
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

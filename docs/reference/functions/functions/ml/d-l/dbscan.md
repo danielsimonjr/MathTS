@@ -55,6 +55,14 @@ dbscan(
 ); // => [0,0,1,1,-1]
 ```
 
+### Possible Issues
+
+The middle point sees both neighbors exactly at the radius and counts itself. The two endpoints join its cluster as border points, while the isolated point remains noise.
+
+```ts
+dbscan([[0], [1], [2], [6]], 1, 3); // => [0, 0, 0, -1]
+```
+
 ## See Also
 
 [`knnClassify`](knnClassify.md) and [`knnRegress`](knnRegress.md) share the same brute-force neighbor search for supervised prediction.

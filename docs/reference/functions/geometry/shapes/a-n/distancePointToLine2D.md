@@ -41,7 +41,7 @@ distancePointToLine2D([5, 0], [0, 0], [4, 0]); // => 1
 
 The point past the segment end measures to the endpoint `[4, 0]`.
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 distancePointToLine2D([1, 2], [0, 0], [4, 0]); // => 2

@@ -26,6 +26,8 @@ Spherical Bessel function of the second kind `y_n(x) = sqrt(pi/(2x)) Y_{n+1/2}(x
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 sphericalBesselY(0, 1); // => -0.5403023058681398
 sphericalBesselY(1, 1); // => -1.3817732906760363

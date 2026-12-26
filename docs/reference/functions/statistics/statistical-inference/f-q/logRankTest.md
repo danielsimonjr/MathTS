@@ -34,8 +34,7 @@ const r = logRankTest([
   { times: [1, 2, 3], events: [1, 1, 0] },
   { times: [2, 4, 6], events: [1, 0, 1] },
 ]);
-[Math.round(r.statistic * 1e12) / 1e12, Math.round(r.pValue * 1e12) / 1e12];
-// => [0.803278688525, 0.370114899917]
+[Math.round(r.statistic * 1e12) / 1e12, Math.round(r.pValue * 1e12) / 1e12]; // => [0.803278688525, 0.370114899917]
 ```
 
 ## See Also

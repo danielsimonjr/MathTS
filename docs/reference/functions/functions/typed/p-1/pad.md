@@ -17,7 +17,7 @@ pad(array: ArrayManipulationInput, padWidth: number | readonly number[] | readon
 **See Also:** [`paddata`](paddata.md) · [`resizeArray`](../r-1/resizeArray.md) · [`trimZeros`](../t-2/trimZeros.md) · [`trimdata`](../t-2/trimdata.md)
 <!-- END GENERATED -->
 
-Pad an array with the NumPy [`pad`](pad.md) modes (`constant`, `edge`, `reflect`, and the other NumPy modes).
+Pad an array with the NumPy `pad` modes (`constant`, `edge`, `reflect`, and the other NumPy modes).
 
 ## Details
 

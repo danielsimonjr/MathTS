@@ -27,7 +27,7 @@ Estimate the 1-norm condition number of a square matrix.
 
 ## Examples
 
-Basic Examples
+### Basic Examples
 
 ```ts
 condest(

@@ -26,10 +26,6 @@ Measure the lower and upper half-bandwidth of a matrix.
 - A `SparseMatrix` input reads its stored structure; a dense input scans entries directly. A 0 × 0 input returns `{ lower: 0, upper: 0 }`.
 - The input must be rectangular and hold only finite entries.
 
-## Options
-
-- None; `type` is a positional argument (`'lower'` or `'upper'`).
-
 ## Examples
 
 ### Basic Examples

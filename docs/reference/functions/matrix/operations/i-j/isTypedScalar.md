@@ -26,7 +26,7 @@ Tell whether a value is a `BigNumber`, `Fraction` or `Complex` scalar.
 
 ## Examples
 
-Basic Examples
+### Basic Examples
 
 ```ts
 isTypedScalar(new Complex(1, 2)); // => true

@@ -27,7 +27,7 @@ Row and column count of a rectangular nested matrix.
 
 ## Examples
 
-Basic Examples
+### Basic Examples
 
 ```ts
 nestedMatrixShape([

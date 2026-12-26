@@ -27,6 +27,8 @@ Dirac comb: `Infinity` at each integer, `0` elsewhere.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 diracComb(0); // => Infinity
 diracComb(0.5); // => 0

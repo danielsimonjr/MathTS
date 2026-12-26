@@ -46,7 +46,7 @@ integerPart(2.9); // => 2
 integerPart([-2.4, 2.9]); // => [-2, 2]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 integerPart(new Fraction(7, 3)).toString(); // => '2'

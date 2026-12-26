@@ -43,7 +43,7 @@ sinpi(1); // => 0
 sinpi(0.5); // => 1
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 sinpi(0.5) === Math.sin(Math.PI * 0.5); // => true

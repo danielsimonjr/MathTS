@@ -39,7 +39,7 @@ integralImage3([
 ]); // => [[[0,0,0],[0,0,0],[0,0,0],[0,0,0]],[[0,0,0],[0,1,3],[0,4,10],[0,9,21]]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 The last corner of the output is the total sum of the volume.
 

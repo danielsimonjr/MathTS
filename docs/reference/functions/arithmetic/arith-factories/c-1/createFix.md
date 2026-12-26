@@ -41,7 +41,7 @@ const fix = createFix({ typed, Complex, matrix, ceil, floor, isZero, zeros, Dens
 fix([-3.7, 3.7]); // => [-3, 3]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const fix = createFix({ typed, Complex, matrix, ceil, floor, isZero, zeros, DenseMatrix });

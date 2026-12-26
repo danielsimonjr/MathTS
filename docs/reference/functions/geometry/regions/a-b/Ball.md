@@ -43,7 +43,7 @@ Ball([1, 1, 1], 1).contains([1, 1, 2]); // => true
 Ball([1, 1, 1], 1).signedDistance([1, 1, 1]); // => -1
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 surfaceArea(Ball([0, 0, 0], 1)); // => 12.566370614359174

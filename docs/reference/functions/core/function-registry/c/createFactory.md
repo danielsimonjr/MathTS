@@ -24,10 +24,6 @@ Create a factory function definition for the function registry.
 - It builds only the record: nothing runs and no dependency is touched until the registry (or a caller) invokes `factory` with a dependency scope.
 - The scope passed to `factory` carries the built configuration, the typed-function instance and the already-registered functions, so a factory body can reference its cross-function dependencies by name.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples
@@ -38,7 +34,8 @@ const def = createFactory('add', ['typed'], ({ typed }) =>
 );
 def.name; // => 'add'
 def.dependencies; // => ['typed']
-typeof def.factory; // => 'function'
+const addTwo = def.factory({ typed });
+addTwo(2, 3); // => 5
 ```
 
 ## See Also

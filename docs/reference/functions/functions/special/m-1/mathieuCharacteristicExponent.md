@@ -25,6 +25,8 @@ Characteristic exponent `nu` of the Mathieu equation for a characteristic value 
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 mathieuCharacteristicExponent(1, 1).re; // => 1
 mathieuCharacteristicExponent(1, 1).im; // => 0.453453534347483

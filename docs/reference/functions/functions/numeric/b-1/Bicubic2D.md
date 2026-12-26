@@ -66,4 +66,4 @@ spl.evaluate(1.5, 1); // => 2.5
 
 ## See Also
 
-[`bisplev`](bisplev.md) evaluates a FITPACK-style scattered fit, [`spapi`(../s-2/spapi.md) interpolates a 1-D spline, and [`interpn`](../i/interpn.md) interpolates on N-D grids.
+[`bisplev`](bisplev.md) evaluates a FITPACK-style scattered fit, [`spapi`](../s-2/spapi.md) interpolates a 1-D spline, and [`interpn`](../i/interpn.md) interpolates on N-D grids.

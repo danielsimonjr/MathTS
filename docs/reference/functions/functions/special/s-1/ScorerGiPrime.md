@@ -29,6 +29,8 @@ Derivative `Gi'(z)` of the Scorer function.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 ScorerGiPrime(0); // => 0.14942945245127554
 ```

@@ -8,11 +8,18 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-qr(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-qr(...args: unknown[]): unknown
+```text
+qr(DenseMatrix)
+qr(DenseMatrix, string)
+qr(DenseMatrix, Object)
+qr(SparseMatrix)
+qr(SparseMatrix, string)
+qr(SparseMatrix, Object)
+qr(Array)
+qr(Array, string)
+qr(Array, Object)
 ```
 
 **See Also:** [`distance`](../d-h/distance.md) · [`dotPow`](../d-h/dotPow.md) · [`partitionSelect`](partitionSelect.md) · [`range`](range.md)

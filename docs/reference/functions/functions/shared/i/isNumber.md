@@ -17,13 +17,12 @@ isNumber(x: unknown): x is number
 **See Also:** [`isComplex`](isComplex.md)
 <!-- END GENERATED -->
 
-True when the value is a primitive `number`.
+Test whether a value is a primitive JavaScript number.
 
 ## Details
 
-- The guard is `typeof x === 'number'`: it accepts `NaN`, `Infinity` and `-0`, and rejects numeric strings, booleans and the boxed numeric objects (`Complex`, `BigNumber`, `Fraction`).
-- The guard is defined locally in `functions/src/shared/is.ts` on purpose. It runs inside hot numerical loops where V8 will not inline a cross-module re-export, and a consolidated shim measured about 40% slower on one such path, so the definition stays where it is.
-- The guard narrows its input, so a `true` branch can use the value in arithmetic without a cast.
+- The test uses `typeof x === 'number'`. It accepts `NaN`, infinities and signed zero. Numeric strings, booleans, boxed numbers and instances of `Complex`, `BigNumber` and `Fraction` fail the test.
+- In TypeScript, a successful test narrows the value to `number`. Use `Number.isFinite` as well when a calculation needs finite inputs.
 
 ## Examples
 
@@ -35,6 +34,15 @@ isNumber(NaN); // => true
 isNumber('4'); // => false
 isNumber(true); // => false
 isNumber(new Complex(1, 0)); // => false
+```
+
+### Applications
+
+Select finite measurements from mixed input without converting strings.
+
+```ts
+const samples = [3, '4', NaN, 5, Infinity];
+samples.filter(isNumber).filter(Number.isFinite); // => [3, 5]
 ```
 
 ## See Also

@@ -21,7 +21,8 @@ Create an `n x n` identity matrix.
 
 ## Details
 
-- `parallelIdentity(n)` builds the identity of order `n`.
+- `parallelIdentity(n)` returns a dense square matrix with ones on the main diagonal and zeros elsewhere. Construction is synchronous.
+- Choose a nonnegative integer order. The dense storage limit of 100 million entries permits an order of at most 10,000.
 
 ## Examples
 
@@ -29,6 +30,14 @@ Create an `n x n` identity matrix.
 
 ```ts
 parallelIdentity(2).toArray(); // => [[1, 0], [0, 1]]
+```
+
+### Properties and Relations
+
+The diagonal sum of an identity matrix equals its order.
+
+```ts
+parallelMatrixTrace(parallelIdentity(3)); // => 3
 ```
 
 ## See Also

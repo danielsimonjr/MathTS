@@ -25,6 +25,8 @@ Modified Mathieu function of the second kind `Mc_m^(2)(x, q)` with its derivativ
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 mathieuModcem2(0, 1, 1)[0]; // => 0.460137709343638
 ```

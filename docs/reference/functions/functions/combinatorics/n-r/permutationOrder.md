@@ -45,6 +45,19 @@ permutationOrder([]); // => 1n
 permutationOrder([1, 0]); // => 2n
 ```
 
+### Applications
+
+A pair of independent rotations of lengths two and three first return together after six steps.
+
+```ts
+permutationOrder(
+  cycles([
+    [0, 1],
+    [2, 3, 4],
+  ])
+); // => 6n
+```
+
 ## See Also
 
 [`permutationPower`](permutationPower.md) for applying a power and [`permutationCycles`](permutationCycles.md) for the cycle lengths.

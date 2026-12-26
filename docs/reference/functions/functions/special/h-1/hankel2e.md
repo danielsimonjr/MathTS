@@ -26,6 +26,8 @@ Exponentially scaled Hankel function of the second kind: `exp(iz) H2_nu(z)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 hankel2e(0, 2).re; // => 0.3709118463831391
 hankel2e(0, 2).im; // => 0.4159745309869341

@@ -8,11 +8,15 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-addScalar(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-addScalar(...args: unknown[]): unknown
+```text
+addScalar(number, number)
+addScalar(Complex, Complex)
+addScalar(BigNumber, BigNumber)
+addScalar(bigint, bigint)
+addScalar(Fraction, Fraction)
+addScalar(Unit, Unit)
 ```
 
 **See Also:** [`acoth`](acoth.md) · [`acsch`](acsch.md) · [`asech`](asech.md) · [`clone`](clone.md) · [`coth`](coth.md) · [`csch`](csch.md) · [`erf`](../d-h/erf.md) · [`filter`](../d-h/filter.md)

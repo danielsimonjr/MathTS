@@ -8,11 +8,13 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-kldivergence(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-kldivergence(...args: unknown[]): unknown
+```text
+kldivergence(Array, Array)
+kldivergence(Matrix, Array)
+kldivergence(Array, Matrix)
+kldivergence(Matrix, Matrix)
 ```
 
 **See Also:** [`corr`](corr.md) · [`gamma`](gamma.md) · [`mad`](mad.md) · [`median`](median.md) · [`mode`](mode.md) · [`prod`](prod.md) · [`quantileSeq`](quantileSeq.md)

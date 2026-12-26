@@ -21,7 +21,7 @@ Student-t CDF with `df` degrees of freedom.
 
 ## Details
 
-- Delegates to the Student-t distribution's `cdf`.
+- The degrees of freedom `df` must be positive. The law is symmetric about zero, so the CDF there is one half. As `df` grows the CDF approaches the standard normal CDF.
 
 ## Examples
 

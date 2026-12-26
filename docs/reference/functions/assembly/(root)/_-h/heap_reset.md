@@ -20,10 +20,9 @@ Returns the bump pointer of the stub-heap to its start.
 
 ## Details
 
-- The binary is built with `--runtime stub`: a bump allocator that never frees, so every managed allocation grows linear memory for good. `heap_reset` returns the bump pointer to the heap start, which bounds memory by the largest single call.
-- The reset is safe because nothing persistent lives on the heap: every module-level binding is a scalar, and no bridge holds an AssemblyScript pointer across calls.
-- The JS entry wrapper calls `heap_reset` automatically after a guarded call that allocated no raw pointer and holds no outstanding pin, so plain JS-side calls need no manual reset.
-- A caller that manages the heap (`__new`, `__pin`) keeps the flag set until it calls `heap_reset` itself.
+- The stub runtime allocates successive blocks in linear memory. Resetting lets later calls reuse those bytes without shrinking the WebAssembly memory.
+- A reset invalidates every outstanding pointer and managed reference. Finish using the objects and copy results to JavaScript first.
+- The JavaScript wrapper normally resets automatically after the outermost adapted call when no managed references are live. Direct calls to `__new` or `__pin` suspend automatic resets until the next explicit `heap_reset`.
 
 ## Examples
 

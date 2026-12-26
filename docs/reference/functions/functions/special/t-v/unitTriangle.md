@@ -28,6 +28,8 @@ Unit triangle `1 - abs(x)` for `abs(x) <= 1`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 unitTriangle(0.5); // => 0.5
 unitTriangle(1); // => 0

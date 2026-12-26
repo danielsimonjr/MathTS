@@ -17,11 +17,13 @@ setPowerset(...args: unknown[]): unknown[][]
 **See Also:** [`setCartesian`](setCartesian.md) · [`setDifference`](setDifference.md) · [`setDisjoint`](setDisjoint.md) · [`setDistinct`](setDistinct.md) · [`setEqual`](setEqual.md) · [`setIntersect`](setIntersect.md) · [`setIsSubset`](setIsSubset.md) · [`setIsSuperset`](setIsSuperset.md)
 <!-- END GENERATED -->
 
-Powerset of the multiset: all sub-multisets.
+Enumerate subsets of the input positions, ordered by size.
 
 ## Details
 
-- `a` — Array input.
+- The function flattens and sorts the input before choosing subsets. Equal entries occupy separate positions, so identical subsets can occur more than once.
+- For small nonempty inputs of length `n`, the output contains `2ⁿ` arrays. Use small inputs because storage grows exponentially and the implementation uses a 32-bit bit mask.
+- Empty input returns an empty array.
 
 ## Examples
 
@@ -29,6 +31,16 @@ Powerset of the multiset: all sub-multisets.
 
 ```ts
 setPowerset([1, 2]); // => [[], [1], [2], [1, 2]]
+```
+
+### Possible Issues
+
+Remove repeated entries before enumeration to get distinct subsets.
+
+```ts
+setPowerset([1, 1]); // => [[], [1], [1], [1, 1]]
+setPowerset(setDistinct([1, 1])); // => [[], [1]]
+setPowerset([]); // => []
 ```
 
 ## See Also

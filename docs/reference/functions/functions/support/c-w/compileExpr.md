@@ -22,7 +22,7 @@ compileExpr(expr: string | NestedExpressions | BridgeMatrix, options?: PhysicsEv
 **See Also:** [`createInstanceEvaluator`](createInstanceEvaluator.md) · [`evaluate`](evaluate.md) · [`parse`](parse.md) · [`parser`](parser.md) · [`physicsScope`](physicsScope.md) · [`reviver`](reviver.md)
 <!-- END GENERATED -->
 
-Compile a math expression into a reusable compiled expression.
+Compile a math expression once for repeated evaluation.
 
 ## Details
 
@@ -35,6 +35,15 @@ Compile a math expression into a reusable compiled expression.
 
 ```ts
 compileExpr('x^2 + y').evaluate({ x: 2, y: 1 }); // => 5
+```
+
+### Applications
+
+Convert several temperatures from Celsius to Fahrenheit using one compiled formula.
+
+```ts
+const fahrenheit = compileExpr('9 * c / 5 + 32');
+[0, 20, 100].map((c) => fahrenheit.evaluate({ c })); // => [32, 68, 212]
 ```
 
 ## See Also

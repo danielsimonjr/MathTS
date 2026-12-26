@@ -25,6 +25,8 @@ Even angular Mathieu function `ce_n(x, q)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 mathieuCe(0, 1, 0.5); // => 0.5002352024610974
 ```

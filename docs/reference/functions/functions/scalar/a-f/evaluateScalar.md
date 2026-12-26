@@ -37,11 +37,13 @@ scalarToEquationString(scalar.call('ln', scalar.symbol('x'))); // => 'log(x)'
 ### Possible Issues
 
 ```ts
+let rejected = false;
 try {
   evaluateScalar(scalar.call('sqrt', scalar.symbol('x')), { x: -1 });
 } catch (e) {
-  e instanceof ScalarEvalError; // => true
+  rejected = e instanceof ScalarEvalError;
 }
+rejected; // => true
 ```
 
 ## See Also

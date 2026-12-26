@@ -29,7 +29,7 @@ Real (default) or complex Schur decomposition `A = Q · T · Qᵀ`.
 
 ## Examples
 
-Basic Examples
+### Basic Examples
 
 ```ts
 const s = matrixSchur(

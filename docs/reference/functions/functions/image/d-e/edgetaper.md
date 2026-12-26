@@ -50,7 +50,7 @@ edgetaper(
 
 Hmm, the -0 literals: parseExpected on `-0` works (returns -0), and approxEqual(−1.8e-16, −0) → both zero-ish: a===0 && b===0 → true branch handles only a===b... -0 === -0 true. but actual -1.83e-16 vs -0: not ===; a===0? no. scale max 1 → diff 1.8e-16 <= 1e-12 → true. OK.
 
-### Properties & Relations
+### Properties and Relations
 
 A constant image is its own edge taper.
 

@@ -31,8 +31,7 @@ quaternionToRotationMatrix(q: VectorMatrix): OutputMatrix
 ### Basic Examples
 
 ```ts
-quaternionToRotationMatrix([Math.SQRT1_2, 0, 0, Math.SQRT1_2]);
-// => [[-2.220446049250313e-16, -1.0000000000000002, 0], [1.0000000000000002, -2.220446049250313e-16, 0], [0, 0, 1]]
+quaternionToRotationMatrix([Math.SQRT1_2, 0, 0, Math.SQRT1_2]); // => [[-2.220446049250313e-16, -1.0000000000000002, 0], [1.0000000000000002, -2.220446049250313e-16, 0], [0, 0, 1]]
 ```
 
 ### Scope

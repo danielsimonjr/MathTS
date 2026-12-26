@@ -21,7 +21,7 @@ Wolfram-style reaction term descriptor `a u`.
 
 ## Details
 
-- `ReactionPDETerm(vars, reactionCoeff)` builds a frozen descriptor with `kind: 'ReactionPDETerm'`; `reactionCoeff` is required and may be a number, a non-empty array, or a callback.
+- `ReactionPDETerm(vars, reactionCoeff)` builds a descriptor with `kind: 'ReactionPDETerm'`; `reactionCoeff` is required and may be a number, a non-empty array, or a callback.
 - The `symbolicForm` renders as `1 * u` for a reaction coefficient of `1`.
 - `vars` accepts the `{ dependent, independent, time? }` object or the Wolfram tuple.
 

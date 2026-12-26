@@ -21,7 +21,7 @@ Product with `NaN` counted as 1 (`numpy.nanprod`).
 
 ## Details
 
-- `a` — Array input; the options are those of [`nansum`](nansum.md).
+- The empty product is one, so a slice containing only `NaN` also gives one. A zero among the finite factors still gives a product of zero.
 
 ## Examples
 
@@ -29,6 +29,13 @@ Product with `NaN` counted as 1 (`numpy.nanprod`).
 
 ```ts
 nanprod([2, NaN, 3]); // => 6
+```
+
+### Scope
+
+```ts
+nanprod([NaN, NaN]); // => 1
+nanprod([2, NaN, 0]); // => 0
 ```
 
 ## See Also

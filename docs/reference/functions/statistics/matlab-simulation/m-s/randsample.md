@@ -21,14 +21,22 @@ Random sample of a population, with or without replacement and weights.
 
 ## Details
 
-- `randsample(population, k, options?)` takes the items (or an integer `n` for `1..n`); `replacement` (default false) allows repeats and `weights` biases the draw.
+- Pass items directly or use an integer `n` for the population `1..n`. By default the draw selects distinct positions, so `k` cannot exceed the population size.
+- `weights` requires `replacement: true`. Supply one finite, nonnegative weight per item with a positive total. A zero weight excludes that item.
 
 ## Examples
 
 ### Basic Examples
 
 ```ts
-randsample(10, 3, { seed: 1 }).length; // => 3
+randsample(10, 3, { seed: 1 }); // => [5, 8, 3]
+```
+
+### Options
+
+The second item has nine times the chance of the first on every draw. Use a seed to repeat the sequence.
+
+```ts
 randsample(['a', 'b'], 5, { replacement: true, weights: [1, 9], seed: 1 }).join(''); // => 'bbabb'
 ```
 

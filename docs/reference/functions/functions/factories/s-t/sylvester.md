@@ -8,11 +8,17 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-sylvester(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-sylvester(...args: unknown[]): unknown
+```text
+sylvester(Matrix, Matrix, Matrix)
+sylvester(Array, Matrix, Matrix)
+sylvester(Array, Array, Matrix)
+sylvester(Array, Matrix, Array)
+sylvester(Matrix, Array, Matrix)
+sylvester(Matrix, Array, Array)
+sylvester(Matrix, Matrix, Array)
+sylvester(Array, Array, Array)
 ```
 
 **See Also:** [`rotate`](../m-r/rotate.md)

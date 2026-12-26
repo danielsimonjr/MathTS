@@ -35,7 +35,7 @@ The orbit of `f(x) = 1 - x^2` from `1.1` cycles between `0` and `1`:
 fixedPointList((x) => 1 - x * x, 1.1, 20).slice(-4); // => [0, 1, 0, 1]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 A contraction ends at the fixed point this trace reveals:
 

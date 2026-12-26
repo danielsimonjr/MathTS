@@ -28,9 +28,19 @@ Solves an `FEModel` or `PDEModelView` (MATLAB `solve`).
 
 ### Basic Examples
 
+Hold the left and right edges of a unit square at 0 and 10 volts. The potential varies linearly across the square, so its center is at 5 volts.
+
 ```ts
-const f = femodel();
-f.AnalysisType; // => 'thermalSteady'
+const model = femodel({
+  AnalysisType: 'electrostatic',
+  Geometry: { shape: 'rectangle', x: [0, 1], y: [0, 1] },
+  MaterialProperties: materialProperties({ RelativePermittivity: 2, VacuumPermittivity: 1 }),
+});
+model.EdgeBC[4] = edgeBC({ ElectricPotential: 0 });
+model.EdgeBC[2] = edgeBC({ ElectricPotential: 10 });
+model.generateMesh({ Hmax: 0.25 });
+const solution = solveFEModel(model);
+solution.interpolateSolution(0.5, 0.5); // => 5
 ```
 
 ## See Also

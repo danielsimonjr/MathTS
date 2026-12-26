@@ -31,8 +31,9 @@ Express a group element as a signed generator word.
 
 ```ts
 groupElementToWord(symmetricGroup(3), cycles([[0, 1]])); // => [1]
-groupElementFromWord(symmetricGroup(3), groupElementToWord(symmetricGroup(3), cycles([[0, 1, 2]])))
-  .cycles; // => [[0, 1, 2]]
+const group = symmetricGroup(3);
+const word = groupElementToWord(group, cycles([[0, 1, 2]]));
+groupElementFromWord(group, word).cycles; // => [[0, 1, 2]]
 ```
 
 ### Scope

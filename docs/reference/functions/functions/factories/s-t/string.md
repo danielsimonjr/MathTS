@@ -40,4 +40,4 @@ string(unit(2, 'm')); // => "2 m"
 
 ## See Also
 
-[`number`](../m-r/number.md) is the inverse conversion for numeric text, and [`parse`](../../../expression/scalar-tree/index.md) reads text back into an expression tree.
+[`number`](../m-r/number.md) is the inverse conversion for numeric text, and [`parse`](../../support/c-w/parse.md) reads text back into an expression tree.

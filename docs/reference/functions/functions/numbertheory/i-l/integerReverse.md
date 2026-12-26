@@ -43,7 +43,7 @@ integerReverse(-123); // => -321
 integerReverse(10, 2); // => 5
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 integerReverse(123456789012345678901n); // => 109876543210987654321n

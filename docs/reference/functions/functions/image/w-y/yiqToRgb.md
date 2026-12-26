@@ -32,7 +32,7 @@ YIQ to RGB, the matrix inverse of [`rgbToYiq`](../r/rgbToYiq.md) (Mathcad `yiq_t
 yiqToRgb(rgbToYiq([0.2, 0.55, 0.9])); // => [0.20000000000000012,0.55,0.9]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 The luma row of the RGB-to-YIQ matrix is `[0.299, 0.587, 0.114]`, so a gray pixel keeps `y = r` and I/Q of 0.
 

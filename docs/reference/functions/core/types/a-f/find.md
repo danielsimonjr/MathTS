@@ -26,10 +26,6 @@ Search the CODATA physical-constant key names.
 - A non-string, non-null argument throws a `TypeError`.
 - The top-level name `findConstant` holds the same function.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

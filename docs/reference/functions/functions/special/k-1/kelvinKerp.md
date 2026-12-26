@@ -27,6 +27,8 @@ Derivative `ker'(x)`, or `ker'_nu(x)` at an arbitrary order.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 kelvinKerp(1); // => -0.6946038911006903
 ```

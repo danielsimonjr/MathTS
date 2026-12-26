@@ -23,10 +23,6 @@ Symmetric approximate minimum-degree ordering.
 
 - `symamd(A)` returns the column permutation for a symmetric factorization, from the minimum-degree heuristic on the symmetrized adjacency of the square pattern `A`.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

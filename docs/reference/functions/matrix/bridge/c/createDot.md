@@ -29,6 +29,7 @@ Factory that creates the `dot` typed function (dot product of two vectors).
 ### Basic Examples
 
 ```ts
+const dot = createDot({ typed, addScalar, multiplyScalar, conj, size });
 dot([2, 4, 1], [2, 2, 3]); // => 15
 ```
 

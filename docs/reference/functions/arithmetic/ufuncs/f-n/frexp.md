@@ -42,7 +42,7 @@ frexp(0); // => [0, 0]
 frexp([8, 4]); // => [[0.5, 0.5], [4, 3]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const [m, e] = frexp(12);

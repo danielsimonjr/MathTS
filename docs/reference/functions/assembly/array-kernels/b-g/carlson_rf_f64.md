@@ -21,8 +21,8 @@ Carlson symmetric integral `RF` over arrays.
 
 ## Details
 
-- `carlson_rf_f64(xs, ys, zs)` returns a fresh `Float64Array` with `RF(x, y, z)` for each triple, the base symmetric form, computed by the duplication theorem of the file header to at most 50 steps.
-- A negative argument gives `NaN`.
+- `carlson_rf_f64(xs, ys, zs)` evaluates the symmetric integral of the first kind `RF(x, y, z)` at matching indices. Supply arrays of equal length.
+- Each result goes into a fresh `Float64Array`. An entry is `NaN` if any argument is negative.
 
 ## Examples
 
@@ -30,6 +30,15 @@ Carlson symmetric integral `RF` over arrays.
 
 ```ts
 Array.from(carlson_rf_f64(new Float64Array([1]), new Float64Array([2]), new Float64Array([3]))); // => [0.7269459354689083]
+```
+
+### Properties and Relations
+
+With all three arguments equal and positive, `RF(x, x, x) = 1/√x`.
+
+```ts
+const x = Float64Array.of(1, 4, 9);
+Array.from(carlson_rf_f64(x, x, x)); // => [1, 0.5, 0.3333333333333333]
 ```
 
 ## See Also

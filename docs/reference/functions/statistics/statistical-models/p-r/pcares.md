@@ -36,8 +36,7 @@ const r = pcares(
   ],
   1
 );
-[Math.round(r.reconstructed[0][1] * 1e12) / 1e12, Math.round(r.residuals[1][0] * 1e12) / 1e12];
-// => [2, 0]
+[Math.round(r.reconstructed[0][1] * 1e12) / 1e12, Math.round(r.residuals[1][0] * 1e12) / 1e12]; // => [2, 0]
 ```
 
 ## See Also

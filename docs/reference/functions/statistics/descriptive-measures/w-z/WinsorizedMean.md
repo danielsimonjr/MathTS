@@ -33,7 +33,7 @@ Winsorized mean of a sample (`WinsorizedMean` parity).
 WinsorizedMean([1, 2, 3, 4, 5, 100], 0.2); // => 3.5
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 Winsorizing clamps the tails; [`TrimmedVariance`](../t-v/TrimmedVariance.md) drops them.
 

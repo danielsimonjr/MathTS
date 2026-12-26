@@ -23,10 +23,6 @@ Sparse Kronecker sum `A ⊗ I + I ⊗ B`.
 
 - `sparseKronsum(A, B)` returns `I_B ⊗ A + B ⊗ I_A` for square `A`, `B`; a non-square input throws.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

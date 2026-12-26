@@ -45,7 +45,7 @@ convexHull3D(cube).length; // => 12
 
 A cube's hull is its 12 surface triangles.
 
-### Properties & Relations
+### Properties and Relations
 
 Every hull face indices stay within the input range:
 

@@ -43,7 +43,7 @@ log2(16); // => 4
 log2([1, 8]); // => [0, 3]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 log2(0.5); // => -1

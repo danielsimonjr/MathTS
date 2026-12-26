@@ -40,8 +40,7 @@ checkUnits(Quantity(1, 'm'), 'km').compatible; // => true
 ```ts
 checkUnits('m / s == km / h').compatible; // => true
 checkUnits('m / s == km').compatible; // => false
-checkUnits('m / s == km').reason;
-// => 'Equation sides have incompatible dimensions: "m / s" vs "km"'
+checkUnits('m / s == km').reason; // => 'Equation sides have incompatible dimensions: "m / s" vs "km"'
 ```
 
 ## See Also

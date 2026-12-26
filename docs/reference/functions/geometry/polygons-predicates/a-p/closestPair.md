@@ -22,7 +22,7 @@ Closest pair among a 2-D point set.
 ## Details
 
 - `closestPair(points)` returns `{ i, j, distance }` — the indices of the two nearest points and their Euclidean distance.
-- Fewer than two points (or a non-array) throw.
+- Pass an array of at least two coordinate pairs. A non-array raises a `TypeError`, and fewer than two points raise a `RangeError`.
 - The index-based divide-and-conquer keeps the input order; the returned `i` and `j` point into the original array.
 
 ## Examples
@@ -35,6 +35,20 @@ closestPair([
   [3, 4],
   [0.1, 0],
 ]); // => { i: 0, j: 2, distance: 0.1 }
+```
+
+### Applications
+
+Find duplicate coordinates before triangulating. The returned zero-based indices identify both copies in the original list.
+
+```ts
+const points = [
+  [8, 0],
+  [1, 2],
+  [5, 6],
+  [1, 2],
+];
+closestPair(points); // => { i: 1, j: 3, distance: 0 }
 ```
 
 ## See Also

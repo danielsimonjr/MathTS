@@ -32,6 +32,14 @@ Write a time in hours, minutes, and seconds.
 formatClockTime(unit(1.5, 'hour')); // => '1:30:00'
 ```
 
+### Options
+
+Rounded seconds can carry into the next minute.
+
+```ts
+formatClockTime(59.99, { digits: 1 }); // => '0:01:00'
+```
+
 ## See Also
 
 [`parseClockTime`](parseClockTime.md), [`formatDMS`](formatDMS.md), and [`formatFeetInches`](formatFeetInches.md).

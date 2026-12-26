@@ -40,7 +40,7 @@ const sin = createSin({ typed });
 sin(Math.PI / 2); // => 1
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const sin = createSin({ typed });

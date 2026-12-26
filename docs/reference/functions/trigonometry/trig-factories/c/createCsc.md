@@ -40,7 +40,7 @@ const csc = createCsc({ typed, BigNumber });
 csc(1); // => 1.1883951057781212
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const csc = createCsc({ typed, BigNumber });

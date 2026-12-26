@@ -26,6 +26,8 @@ The first `nt` positive zeros of `Y_n(x)`, in ascending order.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 ynZeros(3, 2)[0]; // => 4.527024661149644
 ynZeros(3, 2)[1]; // => 8.09755376286049

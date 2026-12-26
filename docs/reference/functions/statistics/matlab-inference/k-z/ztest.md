@@ -22,7 +22,7 @@ z test of a mean with a known standard deviation.
 ## Details
 
 - `ztest(x, m, sigma, options)` standardizes with the known `sigma`; `tail` is 'both' (default), 'left' or 'right', and `alpha` (default 0.05) is the level; NaN values are left out.
-- The result carries `h`, `pValue`, `statistic` (the z value) and the simultaneous `confidenceInterval` of the mean.
+- The result carries `pValue`, `statistic` (the z value) and a `confidenceInterval` for the mean. The decision `h` is true when the test rejects a mean of `m` at the chosen level.
 
 ## Examples
 
@@ -32,6 +32,17 @@ z test of a mean with a known standard deviation.
 ztest([1, 2, 3], 0, 1).statistic; // => 3.4641016151377544
 ```
 
+### Applications
+
+Test whether the mean fill exceeds 100 g, given a known standard deviation of 2 g. Choose the right tail before examining the sample.
+
+```ts
+const test = ztest([101, 102, 103, 102], 100, 2, { tail: 'right' });
+test.statistic; // => 2
+test.pValue; // => 0.02275013194817932
+test.h; // => true
+```
+
 ## See Also
 
-[`ttest2`](../../matlab-procedures/a-t/ttest2.md) estimates the standard deviation instead; [`proportionZTest`](../../tests-of-significance/a-p/proportionZTest.md) tests a share; [`sampsizepwr`](sampsizepwr.md) sizes the test.
+[`ttest`](../../matlab-procedures/a-t/ttest.md) estimates the standard deviation from the sample. [`proportionZTest`](../../tests-of-significance/a-p/proportionZTest.md) tests a share; [`sampsizepwr`](sampsizepwr.md) sizes the test.

@@ -21,9 +21,11 @@ Jacobi elliptic function `ds(u, m) = dn(u, m) / sn(u, m)`.
 
 ## Details
 
-- MATLAB `jacobiDS`. `+-Infinity` at the poles where `sn = 0`.
+- The parameter is `m = k²` for modulus `k`. Zeros of `sn` produce poles. At `m = 0`, the numerator is one and the ratio reduces to `1 / sin(u)`.
 
 ## Examples
+
+### Basic Examples
 
 ```ts
 jacobiDS(0.5, 0.3); // => 2.0363710483085273

@@ -17,7 +17,7 @@ block(arrays: unknown): unknown
 **See Also:** [`diagMatrix`](../d-1/diagMatrix.md) · [`diagflat`](../d-1/diagflat.md) · [`repelem`](../r-1/repelem.md) · [`repmat`](../r-1/repmat.md) · [`tri`](../t-1/tri.md)
 <!-- END GENERATED -->
 
-Assemble a block matrix from nested block arrays (NumPy [`block`](block.md)).
+Assemble a block matrix from nested block arrays (NumPy `block`).
 
 ## Details
 

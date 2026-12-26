@@ -21,17 +21,28 @@ Lists the parameter conditions of a stochastic process kind.
 
 ## Details
 
-- `ProcessParameterAssumptions(procOrKind)` accepts a process object or a process kind string and returns `{ kind, conditions, valid }`: `conditions` lists the required parameter constraints as strings and `valid` states whether the inspected object meets them (for a kind string it is `true`).
+- `ProcessParameterAssumptions(process)` returns the process `kind`, a list of `conditions`, a `check(params)` function for testing candidate parameters and a `valid` flag for the supplied object.
+- Passing a kind name alone omits the `valid` flag because there is no object to inspect. An unknown kind raises a `TypeError`.
 
 ## Examples
 
 ### Basic Examples
 
 ```ts
-ProcessParameterAssumptions(WhiteNoiseProcess());
-// => { kind: 'WhiteNoiseProcess', conditions: ['sigma > 0', 'the distribution has mean 0 and a finite variance'], valid: true }
-ProcessParameterAssumptions(ARMAProcess([0.5], [0.3], 1));
-// => { kind: 'ARMAProcess', conditions: ['a, b are finite vectors', 'v > 0', 'c is finite'], valid: true }
+const noise = ProcessParameterAssumptions(WhiteNoiseProcess());
+noise.valid; // => true
+noise.conditions; // => ['sigma > 0', 'the distribution has mean 0 and a finite variance']
+```
+
+### Applications
+
+For an ARMA process, test the coefficient vectors and innovation variance before construction.
+
+```ts
+const rule = ProcessParameterAssumptions('ARMAProcess');
+rule.conditions; // => ['a, b are finite vectors', 'v > 0', 'c is finite']
+rule.check({ a: [0.5], b: [0.3], v: 1 }); // => true
+rule.check({ a: [0.5], b: [0.3], v: 0 }); // => false
 ```
 
 ## See Also

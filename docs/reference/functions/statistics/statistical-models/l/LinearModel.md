@@ -30,8 +30,7 @@ Mathematica-style linear regression model object.
 
 ```ts
 const m = LinearModel([[1], [2], [3], [4]], [2, 3.9, 6, 8.2]);
-[Math.round(m.coefficients[1] * 1e12) / 1e12, Math.round(m.r2 * 1e12) / 1e12];
-// => [2.07, 0.998927613941]
+[Math.round(m.coefficients[1] * 1e12) / 1e12, Math.round(m.r2 * 1e12) / 1e12]; // => [2.07, 0.998927613941]
 Math.round(m.predict([[2.5]])[0] * 1e12) / 1e12; // => 5.025
 ```
 

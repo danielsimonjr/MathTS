@@ -40,7 +40,7 @@ angleVector(2, 0); // => [2, 0]
 angleVector([1, 2], 0); // => [2, 2]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 angleVector([1, 2], [3, Math.PI / 2]); // => [1.0000000000000002, 5]

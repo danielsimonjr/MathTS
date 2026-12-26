@@ -41,7 +41,7 @@ groupOrder(groupStabilizer(mcLaughlinGroupMcL(), 0)); // => 3265920n
 mcLaughlinGroupMcL().atlasName; // => "McL"
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 mcLaughlinGroupMcL().minimalBrauerDegree; // => 21

@@ -8,11 +8,13 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-cross(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-cross(...args: unknown[]): unknown
+```text
+cross(Matrix, Matrix)
+cross(Matrix, Array)
+cross(Array, Matrix)
+cross(Array, Array)
 ```
 
 **See Also:** [`column`](column.md) · [`csChol`](csChol.md) · [`csLu`](csLu.md) · [`csSpsolve`](csSpsolve.md) · [`diff`](../d-h/diff.md) · [`freqz`](../d-h/freqz.md) · [`indexFn`](../i-l/indexFn.md) · [`intersect`](../i-l/intersect.md)

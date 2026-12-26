@@ -27,6 +27,8 @@ Derivative of the elliptic exponential with respect to `u`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 EllipticExpPrime(-0.5, [1, 2])[0]; // => 16.284564792588174
 EllipticExpPrime(-0.5, [1, 2])[1]; // => 47.82480632698961

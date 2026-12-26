@@ -21,9 +21,11 @@ Jacobi elliptic function `sd(u, m) = sn(u, m) / dn(u, m)`.
 
 ## Details
 
-- MATLAB `jacobiSD`.
+- The parameter is `m = k²` for modulus `k`. The function is odd in `u`. It reduces to `sin(u)` at `m = 0` and to `sinh(u)` at `m = 1`.
 
 ## Examples
+
+### Basic Examples
 
 ```ts
 jacobiSD(0.5, 0.3); // => 0.4910696411789152

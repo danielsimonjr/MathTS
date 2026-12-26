@@ -34,7 +34,7 @@ Spearman's ρ rank correlation of two paired samples: the Pearson correlation of
 spearman([1, 2, 3, 4, 5], [2, 1, 4, 3, 5]); // => 0.8
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 spearman([1, 2, 3, 4], [1, 4, 9, 16]); // => 1

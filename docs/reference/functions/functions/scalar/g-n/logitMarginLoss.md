@@ -37,7 +37,7 @@ logitMarginLoss().value(2, 1); // => 0.1269280110429725
 logitMarginLoss().value(0, 1); // => Math.LN2
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 logitMarginLoss().deriv(0.5, 1); // => -0.37754066879814546

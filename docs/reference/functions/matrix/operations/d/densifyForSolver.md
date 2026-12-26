@@ -26,7 +26,7 @@ Densify a sparse matrix for a dense solver under an element limit.
 
 ## Examples
 
-Basic Examples
+### Basic Examples
 
 ```ts
 (() => {

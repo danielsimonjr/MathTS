@@ -21,7 +21,7 @@ Inverse of the noncentral t CDF with respect to the evaluation point: solves `CD
 
 ## Details
 
-- Arguments in the scipy order `(df, nc, p)`.
+- The probability comes last, after the positive degrees of freedom and signed noncentrality. Probabilities 0 and 1 give negative and positive infinity respectively.
 
 ## Examples
 

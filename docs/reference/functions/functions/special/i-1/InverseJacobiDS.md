@@ -21,12 +21,22 @@ Inverse Jacobi elliptic function `ds^-1(v | m)`.
 
 ## Details
 
-- Wolfram `InverseJacobiDS`.
+- The result solves `dn(u, m) / sn(u, m) = v`. The parameter is `m = k²`. Because the forward function is periodic, the inverse selects one branch and can return a complex value.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 InverseJacobiDS(0.5, 0.3).re; // => 1.7138894481787912
+```
+
+### Properties and Relations
+
+Recover an argument on the principal branch.
+
+```ts
+InverseJacobiDS(jacobiDS(0.5, 0.3), 0.3); // => 0.5
 ```
 
 ## See Also

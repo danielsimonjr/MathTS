@@ -56,7 +56,7 @@ round(3.82); // => 4
 round([3.2, 3.8, -4.7]); // => [3, 4, -5]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 round(Math.PI, 3); // => 3.142

@@ -25,6 +25,8 @@ Klein's absolute invariant `J(tau) = j(tau)/1728`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 KleinInvariantJ(new Complex(0, 1)).re; // => 1.0000000000000024
 KleinInvariantJ(new Complex(0, 1)).im; // => 0

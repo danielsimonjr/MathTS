@@ -28,6 +28,8 @@ Weierstrass zeta function `zeta(z; g2, g3)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 WeierstrassZeta(1.5, 1, 0); // => 0.6083308063263997
 ```

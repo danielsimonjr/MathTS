@@ -24,10 +24,6 @@ Matrix tangent, `tan(A)`.
 
 - `tanm(A)` computes the matrix tangent through the real form of `i·A`: the block exponential of `[[0, -A], [A, 0]]` gives `[[cos, -sin], [sin, cos]]`, and the sine over cosine blocks returns the result (real or complex).
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

@@ -32,13 +32,14 @@ Dot product of two 3-D vectors.
 dot3D([1, 2, 3], [4, 5, 6]); // => 32
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const c = dot3D([2, 3, 6], [2, 3, 6]);
-c; // equals vec3Length([2, 3, 6]) squared: 49
+c; // => 49
+vec3Length([2, 3, 6]) ** 2; // => 49
 ```
 
 ## See Also
 
-[`cross3D`](cross3D.md) completes the vector product pair; [`vec3Dot`](<../../(root)/l-v/vec3Dot.md>) (root category) is the out-first kernel form.
+[`cross3D`](cross3D.md) completes the vector product pair; [`vec3Dot`](<../../(root)/l-v/vec3Dot.md>) also supports offsets into flat arrays.

@@ -23,10 +23,6 @@ Wrap a value to protect it from list threading.
 
 - `NonThreadable(value)` returns the frozen `{ kind: 'NonThreadable', value }` wrapper; routines that map over list arguments leave a wrapped value whole.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

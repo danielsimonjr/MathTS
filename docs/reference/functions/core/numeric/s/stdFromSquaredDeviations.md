@@ -26,10 +26,6 @@ The digit-safe root of a sum of squared deviations.
 - Constant data gives an exact `0`; a NaN or an infinite value in `xs` has no scale and gives the plain result.
 - Passing `n`, `n − 1` or `n + 1` as `divisor` selects the uncorrected, unbiased or biased standard deviation.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

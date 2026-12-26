@@ -41,7 +41,7 @@ functionSign(() => 0); // => 0
 functionSign((x) => x, [-1, 1]); // => null
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 functionSign(() => NaN, [0, 1]); // => null

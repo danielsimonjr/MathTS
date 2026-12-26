@@ -25,19 +25,18 @@ Parallel product; an empty input gives 1.
 
 ## Details
 
-- Two to four numbers multiply inline, short arrays run inline too (the pool decides by its threshold), and an empty input gives 1.
-- The array form can return a promise.
+- Two to four scalar arguments or a plain array give the product synchronously.
+- A `Float64Array` returns a promise. The pool chooses whether to distribute the work based on its length.
 
 ## Examples
 
 ### Basic Examples
 
 ```ts
-const product = await parallelStatProd([1, 2, 3, 4]);
+parallelStatProd([]); // => 1
+const product = await parallelStatProd(new Float64Array([1, 2, 3, 4]));
 product; // => 24
 ```
-
-The product of that sample is 24.
 
 ## See Also
 

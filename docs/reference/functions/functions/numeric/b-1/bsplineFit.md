@@ -37,7 +37,7 @@ bsplineEval(bsplineFit([0, 1, 2, 3], [0, 1, 4, 9]), 0.5); // => 0.25
 bsplineFit([0, 1, 2, 3], [0, 1, 4, 9]).k; // => 3
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 A smoothing request returns fewer knots than the interpolating fit:
 
@@ -50,4 +50,4 @@ bsplineFit(xs, ys).t.length; // => 14
 
 ## See Also
 
-[`bsplineEval`](bsplineEval.md) evaluates the tuple, [`spline`](../s-2/spline.md) is the MATLAB-shaped wrapper, and [`spaps`(../s-2/spaps.md) smooths with a target residual as well.
+[`bsplineEval`](bsplineEval.md) evaluates the tuple, [`spline`](../s-2/spline.md) is the MATLAB-shaped wrapper, and [`spaps`](../s-2/spaps.md) smooths with a target residual as well.

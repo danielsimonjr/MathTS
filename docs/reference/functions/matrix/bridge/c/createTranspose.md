@@ -28,6 +28,7 @@ Factory that creates the `transpose` typed function (matrix transpose).
 ### Basic Examples
 
 ```ts
+const transpose = createTranspose({ typed, matrix });
 transpose([
   [1, 2, 3],
   [4, 5, 6],

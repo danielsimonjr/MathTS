@@ -24,10 +24,6 @@ Build the diagonal scaling matrix of a vector of factors.
 - `ScalingMatrix([s1, ..., sn])` returns the diagonal matrix `diag(s1, ..., sn)`; `ScalingMatrix(s, v)` scales by the factor `s` along the nonzero direction `v` and fixes its orthogonal complement, as `I + (s-1)·v·vᵀ / (vᵀ·v)`.
 - A scalar `s` without `v` throws (the single-argument form requires the factor list).
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

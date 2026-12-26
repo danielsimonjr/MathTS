@@ -21,7 +21,7 @@ One-dimensional polynomial object holding ascending coefficients and its variabl
 ## Details
 
 - [`coeffs`](../../cas/c-1/coeffs.md) — Ascending coefficient array.
-- The result carries `.coeffs` and `.variable`; [`poly1d`](poly1d.md) instances evaluate and derive.
+- The result carries `.coeffs` and `.variable`; `poly1d` instances evaluate and derive.
 
 ## Examples
 
@@ -33,4 +33,4 @@ poly1d([1, 2]).coeffs; // => [1, 2]
 
 ## See Also
 
-[`polyfit`](polyFit.md) builds coefficients directly.
+[`polyfit`](polyfit-2.md) builds coefficients directly.

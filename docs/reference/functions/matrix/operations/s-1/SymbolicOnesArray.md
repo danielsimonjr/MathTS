@@ -23,10 +23,6 @@ Build the symbolic all-ones array of given dimensions.
 
 - `SymbolicOnesArray(dims)` returns the `{ kind: 'ArrayDelta', groups: [] }` node — an all-ones array that carries no equality pattern.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

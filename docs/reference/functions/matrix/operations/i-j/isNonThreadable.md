@@ -23,10 +23,6 @@ Test whether a value is a `NonThreadable` wrapper.
 
 - `isNonThreadable(value)` returns `true` for the frozen `{ kind: 'NonThreadable', value }` wrappers that protect a value from list threading in a function call.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

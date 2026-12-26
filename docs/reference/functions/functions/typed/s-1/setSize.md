@@ -21,7 +21,7 @@ Element count of the multiset.
 
 ## Details
 
-- `a` — Array input (duplicates count).
+- Nested arrays are flattened before counting. By default each occurrence counts separately. Pass `true` as the second argument to count distinct values only.
 
 ## Examples
 
@@ -29,6 +29,12 @@ Element count of the multiset.
 
 ```ts
 setSize([1, 2, 2]); // => 3
+```
+
+### Options
+
+```ts
+setSize([1, 2, 2], true); // => 2
 ```
 
 ## See Also

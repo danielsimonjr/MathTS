@@ -33,7 +33,7 @@ RGB to HLS with hue in `[0, 1)` and component order `[h, l, s]` (Mathcad `rgb_to
 rgbToHls([1, 0, 0]); // => [0,0.5,1]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 The round trip back is exact.
 

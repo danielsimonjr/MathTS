@@ -42,7 +42,7 @@ toRadians(180); // => 3.141592653589793
 toRadians(90); // => 1.5707963267948966
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 toRadians(180) === Math.PI; // => true

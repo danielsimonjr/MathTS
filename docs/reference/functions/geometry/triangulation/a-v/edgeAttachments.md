@@ -43,9 +43,14 @@ const tr = triangulation(
   ]
 );
 edgeAttachments(tr, [0, 2]); // => [[0, 1]]
+edgeAttachments(tr, [
+  [2, 0],
+  [0, 1],
+  [1, 3],
+]); // => [[0, 1], [0], []]
 ```
 
-The shared diagonal attaches to both simplices.
+Both triangles use the diagonal from 0 to 2. The reversed pair gives the same two indices, a boundary edge has one triangle, and the other diagonal has none.
 
 ## See Also
 

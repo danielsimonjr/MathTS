@@ -21,7 +21,7 @@ Vertex load descriptor for an `FEModel` (MATLAB `vertexLoad`).
 
 ## Details
 
-- `vertexLoad(options)` builds a frozen descriptor with `kind: 'vertexLoad'`; the load fields are `Heat`, `Pressure`, `SurfaceTraction`, `Force`, `Gravity`, `ChargeDensity`, `CurrentSource` and `Value`.
+- `vertexLoad(options)` builds a descriptor with `kind: 'vertexLoad'`; the load fields are `Heat`, `Pressure`, `SurfaceTraction`, `Force`, `Gravity`, `ChargeDensity`, `CurrentSource` and `Value`.
 - On a `PDEModel` the assembly reads vertex loads from `model.PointLoads` as `[vertexID, equationIndex(1-based), value]`.
 
 ## Examples

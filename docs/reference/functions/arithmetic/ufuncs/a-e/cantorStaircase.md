@@ -41,7 +41,7 @@ cantorStaircase(0.5); // => 0.5
 cantorStaircase([0, 0.5, 1]); // => [0, 0.5, 1]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 cantorStaircase(0.25); // => 0.3333333333333333

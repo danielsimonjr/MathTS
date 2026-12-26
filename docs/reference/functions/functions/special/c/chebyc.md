@@ -25,6 +25,8 @@ Rescaled Chebyshev polynomial `C_n(x) = 2 T_n(x/2)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 chebyc(3).coeffs; // => [1, 0, -3, 0]
 ```

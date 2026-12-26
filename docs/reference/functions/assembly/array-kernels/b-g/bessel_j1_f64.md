@@ -21,7 +21,7 @@ Bessel function `J_1` over an array.
 
 ## Details
 
-- `bessel_j1_f64(xs)` returns a fresh `Float64Array` with `J_1(x)` for every element, through the same three regimes of the file header: the ascending series, the Steed continued fraction, and the Hankel expansion above `17`.
+- `bessel_j1_f64(xs)` returns a fresh `Float64Array` with `J_1(x)` for every element. Above `17` the kernel uses a Hankel expansion.
 - `J_1` is odd, and its first positive zero sits at about `3.8317`.
 
 ## Examples

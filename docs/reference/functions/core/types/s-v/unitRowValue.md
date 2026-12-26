@@ -25,10 +25,6 @@ The double a built-in unit's scale rounds to.
 - The rounding happens once, from the exact rational, so a row's double cannot drift from its defining expression.
 - `unitRowValue('inch')` is `0.0254`; a row scale that carries an irrational factor (the parsec) still rounds to one double.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

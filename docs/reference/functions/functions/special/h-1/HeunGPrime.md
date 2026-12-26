@@ -25,6 +25,8 @@ Derivative with respect to `z` of the general Heun function `HeunG`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 HeunGPrime(0.4, 0.2, 1, 1, 2, 2, 0.3); // => -0.11134120229991762
 ```

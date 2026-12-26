@@ -31,7 +31,7 @@ Derivative of a polynomial in ascending power order, with optional order, scale,
 
 - `c` — Coefficient array in ascending order, as `numpy.polynomial.polynomial.polyder`.
 - `m`, `scl` — Differentiate `m` times (default 1) and scale each step by `scl`: `polyder(c, m, scl)`.
-- `options` — `{ m, scl, axis, order }`; `order: 'descending'` reads the legacy `numpy.polyder` / MATLAB [`polyder`](polyder.md) convention.
+- `options` — `{ m, scl, axis, order }`; `order: 'descending'` reads the legacy `numpy.polyder` / MATLAB `polyder` convention.
 - Two polynomial arguments give the derivative of the product; `{ quotient: true }` returns `{ numerator, denominator }` for the quotient rule.
 
 ## Examples
@@ -46,4 +46,4 @@ polyder([1, 1], [2, 3]); // => [5, 6]
 
 ## See Also
 
-[`polyval`](../p-3/polyval.md) evaluates, [`polymul`](polymul.md) multiplies, [`polyder`](polyder.md) with two arguments differentiates a product.
+[`polyval`](../p-3/polyval.md) evaluates, [`polymul`](polymul.md) multiplies.

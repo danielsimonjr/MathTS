@@ -17,7 +17,7 @@ ismember(a: SortableOrScalarInput, b: SortableOrScalarInput, flagOrOptions?: 'ro
 **See Also:** [`intersect1d`](../i-1/intersect1d.md) · [`intersectSet`](../i-1/intersectSet.md) · [`isin`](isin.md) · [`ismembertol`](ismembertol.md) · [`setdiff`](../s-1/setdiff.md) · [`setxor`](../s-1/setxor.md) · [`union`](../u-v/union.md) · [`union1d`](../u-v/union1d.md)
 <!-- END GENERATED -->
 
-Element-wise membership test (MATLAB [`ismember`](ismember.md)).
+Element-wise membership test (MATLAB `ismember`).
 
 ## Details
 

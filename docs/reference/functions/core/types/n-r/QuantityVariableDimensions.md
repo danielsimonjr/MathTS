@@ -37,8 +37,7 @@ dims; // => [["LengthUnit", 1], ["MassUnit", 1], ["TimeUnit", -2]]
 ### Scope
 
 ```ts
-QuantityVariableDimensions(QuantityVariable('v', 'Speed'));
-// => [["LengthUnit", 1], ["TimeUnit", -1]]
+QuantityVariableDimensions(QuantityVariable('v', 'Speed')); // => [["LengthUnit", 1], ["TimeUnit", -1]]
 ```
 
 ## See Also

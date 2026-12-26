@@ -23,10 +23,6 @@ List the nonzero entries of a sparse matrix in storage order.
 
 - `nonzeros(A)` returns the stored values that differ from `0`, in CSR row-major order of the stored structure.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

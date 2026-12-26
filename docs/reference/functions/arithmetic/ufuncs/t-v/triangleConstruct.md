@@ -61,7 +61,7 @@ triangleConstruct(
 ); // => [1, 1]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 triangleConstruct(

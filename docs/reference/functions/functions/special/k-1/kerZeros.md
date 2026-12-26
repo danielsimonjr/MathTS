@@ -25,6 +25,8 @@ First `nt` positive zeros of the Kelvin function `ker`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 kerZeros(1)[0]; // => 1.7185429596232318
 ```

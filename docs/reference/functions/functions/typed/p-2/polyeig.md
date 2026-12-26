@@ -17,20 +17,41 @@ polyeig(...matrices: [readonly NativeMatrixInput<readonly number[][]>[]] | Nativ
 **See Also:** [`poly`](../p-1/poly.md) · [`polyfromroots`](polyfromroots.md) · [`polyroots`](../p-3/polyroots.md) · [`roots`](../r-2/roots.md)
 <!-- END GENERATED -->
 
-Generalized eigenvalues and eigenvectors of a matrix pencil.
+Find the eigenvalues and eigenvectors of a matrix polynomial.
 
 ## Details
 
-- `A`, `B` — Square matrices of the same size (degree >= 1 needs at least two matrices).
-- Returns `{ values, vectors, conditionNumbers }` with per-eigenvalue condition numbers.
+- Supply two or more real square matrices of the same size, as separate arguments or in a single list. Their order follows increasing powers of `λ` in `(A₀ + λ A₁ + … + λᵖ Aₚ) x = 0`.
+- A regular degree-`p` problem of size `n` has `p n` eigenvalues, counting multiplicity. A singular leading matrix can give infinite eigenvalues.
+- The result contains complex `values`, the corresponding columns of `vectors`, and one entry in `conditionNumbers` per eigenvalue.
 
 ## Examples
 
 ### Basic Examples
 
+The pencil `A + λI` has the negatives of the eigenvalues of `A`.
+
 ```ts
-// polyeig([[2, 1], [1, 2]], [[1, 0], [0, 1]]) gives values and 2-norm eigenvector columns.
-// Its values are (-1, -3) up to ordering: the pencil A - lambda*B.
+const pencil = polyeig(
+  [
+    [2, 1],
+    [1, 2],
+  ],
+  [
+    [1, 0],
+    [0, 1],
+  ]
+);
+pencil.values.map((z) => z.re).sort((a, b) => a - b); // => [-3, -1]
+```
+
+### Scope
+
+A scalar quadratic `λ² − 4` uses three one-by-one matrices.
+
+```ts
+const roots = polyeig([[-4]], [[0]], [[1]]);
+roots.values.map((z) => z.re).sort((a, b) => a - b); // => [-2, 2]
 ```
 
 ## See Also

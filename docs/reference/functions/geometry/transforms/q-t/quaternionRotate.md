@@ -37,7 +37,7 @@ quaternionRotate([Math.SQRT1_2, 0, 0, Math.SQRT1_2], [1, 0, 0]); // => [0, 1.000
 
 The 90°-about-`z` quaternion rotates `+x` onto `+y`.
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const qz = quaternionFromAxisAngle([0, 0, 1], Math.PI / 2);

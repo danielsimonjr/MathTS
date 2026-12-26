@@ -48,7 +48,7 @@ numericalOrder(3, 2); // => -1
 numericalOrder(new Complex(1, 2), new Complex(1, 3)); // => 1
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 numericalOrder(1n, 2n); // => 1

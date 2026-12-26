@@ -21,9 +21,9 @@ Releases one pin of an AssemblyScript managed allocation.
 
 ## Details
 
-- `__unpin(ptr)` drops the reference count that `__pin` took on the block at `ptr` and returns nothing.
-- The stub runtime never frees on `__unpin` — the block stays allocated until `heap_reset` returns the bump pointer to the heap start.
-- Keep pairs balanced: an outstanding pin keeps `refcounts` non-empty, and the JS entry wrapper then holds the automatic `heap_reset` back.
+- Call `__unpin(ptr)` once for each call to `__pin(ptr)`.
+- In the stub runtime this operation returns nothing and leaves the allocation in place. Automatic resets stay disabled after a raw allocation or pin.
+- Once all raw pointers and managed references are out of use, `heap_reset` lets the allocator reuse the space.
 
 ## Examples
 

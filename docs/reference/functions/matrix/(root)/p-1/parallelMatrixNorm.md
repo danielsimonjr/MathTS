@@ -28,8 +28,14 @@ Frobenius norm of a matrix (the flat 2-norm).
 ### Basic Examples
 
 ```ts
-// const nrm = await parallelMatrixNorm(parallelMatrix([[3], [4]]));
-// nrm; // 5
+await initializeParallelMatrix();
+let result;
+try {
+  result = await parallelMatrixNorm(parallelMatrix([[3], [4]]));
+} finally {
+  await terminateParallelMatrix();
+}
+result; // => 5
 ```
 
 ## See Also

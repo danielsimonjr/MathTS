@@ -40,7 +40,7 @@ ratios([1, 2, 6, 24], 2); // => [1.5, 1.3333333333333333]
 ratios([1, 2, 3], 0); // => [1, 2, 3]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 ratios([5]); // => []

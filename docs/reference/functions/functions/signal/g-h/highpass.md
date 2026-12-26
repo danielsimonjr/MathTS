@@ -25,15 +25,18 @@ Zero-phase highpass filter from one call.
 ## Details
 
 - `highpass(x, fpass, fs?, opts?)` filters the signal with a steepness-controlled highpass and undoes the phase, matching MATLAB `highpass`.
-- `fpass` is the passband edge in Hz, between 0 and `fs / 2`.
+- Specify `fpass` in Hz between 0 and `fs / 2` when supplying a sample rate. Without `fs`, use a fraction of Nyquist in `(0, 1)`.
 - Options: `impulseResponse`, `steepness`, `stopbandAttenuation` and `returnFilter` as for `lowpass`.
 
 ## Examples
 
 ### Basic Examples
 
+A highpass suppresses a constant offset. Check the residual at the center of the record.
+
 ```ts
-highpass([0, 1, 0, -1], 0.6, 2).length; // => 4
+const dc = Array(256).fill(1);
+Math.abs(highpass(dc, 0.3)[128]) < 0.001; // => true
 ```
 
 ## See Also

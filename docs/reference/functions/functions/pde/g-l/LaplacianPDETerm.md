@@ -21,7 +21,7 @@ Wolfram-style Laplacian term descriptor `∇²u`.
 
 ## Details
 
-- `LaplacianPDETerm(vars)` builds a frozen descriptor with `kind: 'LaplacianPDETerm'`; the sign is the operator itself, so `LaplacianPDETerm(vars)` equals `DiffusionPDETerm(vars, -1)` with the coefficient sign folded in.
+- `LaplacianPDETerm(vars)` builds a descriptor with `kind: 'LaplacianPDETerm'`; the sign is the operator itself, so `LaplacianPDETerm(vars)` equals `DiffusionPDETerm(vars, -1)` with the coefficient sign folded in.
 - The `symbolicForm` is `Inactive[Div][Inactive[Grad][u, {x, y}], {x, y}]` in 2-D.
 
 ## Examples

@@ -21,7 +21,7 @@ Kolmogorov distribution, the limit law of `sqrt(n) D_n`.
 
 ## Details
 
-- The survival function is `2 sum (-1)^(k-1) exp(-2 k^2 x^2)`.
+- This is the limiting null distribution for the two-sided, one-sample Kolmogorov–Smirnov statistic against a fully specified continuous CDF. Its survival function is `2 sum (-1)^(k-1) exp(-2 k^2 x^2)` for positive `x`.
 
 ## Examples
 

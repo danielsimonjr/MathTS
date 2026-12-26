@@ -52,7 +52,7 @@ polygonAngle([
 ]); // => [1.5707963267948966, 1.5707963267948966, 1.5707963267948966, 1.5707963267948966]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 polygonAngle(

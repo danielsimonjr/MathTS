@@ -40,7 +40,7 @@ const ceil = createCeil({ typed, config: config(), round, matrix, isZero, zeros,
 ceil([3.2, 3.8, -4.7]); // => [4, 4, -4]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const ceil = createCeil({ typed, config: config(), round, matrix, isZero, zeros, DenseMatrix });

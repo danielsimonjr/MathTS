@@ -25,10 +25,6 @@ Build the Range class through the factory pattern.
 - Endpoints and step may be given as `number`, `bigint` or `BigNumber`, but they demote to numbers: a Range only holds numbers, because Matrix objects are only indexed with numbers.
 - A constructor call without `new` throws.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

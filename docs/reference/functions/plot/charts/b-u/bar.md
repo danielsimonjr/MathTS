@@ -23,7 +23,7 @@ Bar chart of one or many series.
 
 - `bar(x, y, opts?)` draws one rectangle per `(x, y)` pair. The bar is centred on `x` and grows from the y-value 0 (or the lower axis bound when all values are positive).
 - The bar width is 70 percent of the spacing between neighbouring bar centres, and 20 pixels for a single-point series.
-- The series data accepts number arrays, `Float64Array`, `Matrix` inputs and `Unit` value arrays. When `x` is omitted, the series index supplies the x-coordinates.
+- The series data accepts number arrays, `Float64Array`, `Matrix` inputs and `Unit` value arrays. Pass `undefined` for `x` to use the zero-based sample indices.
 - The output is SVG text (default) or TikZ (`format: 'tikz'`).
 
 ## Examples

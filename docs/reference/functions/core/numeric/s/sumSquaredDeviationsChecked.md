@@ -25,10 +25,6 @@ sumSquaredDeviationsChecked(xs: ArrayLike<unknown>): number | undefined
 - The bits equal `sumSquaredDeviations(xs)` for number input.
 - Fewer than two numbers still give `0`; a length of 2 or more with one non-number element gives `undefined`.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

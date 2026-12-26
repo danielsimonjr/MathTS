@@ -44,7 +44,7 @@ gcd(25, 15, -10); // => 5
 gcd([8, -4], [12, 6]); // => [4, 2]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 gcd(8n, 12n); // => 4n

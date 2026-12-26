@@ -27,6 +27,8 @@ One-sided Kolmogorov-Smirnov survival function `Q_KS(n, d)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 smirnov(3, 0.5); // => 0.1666666666666667
 ```

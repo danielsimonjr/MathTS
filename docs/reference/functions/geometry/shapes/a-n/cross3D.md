@@ -35,7 +35,7 @@ Cross product of two 3-D vectors.
 cross3D([1, 0, 0], [0, 1, 0]); // => [0, 0, 1]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const c = cross3D([1, 0, 0], [0, 1, 0]);

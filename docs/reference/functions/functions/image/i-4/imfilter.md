@@ -78,7 +78,7 @@ imfilter(
 ); // => [[1,3,2],[3,7,4]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 `method: 'conv'` flips the kernel; on a symmetric impulse row the shifted row shows the kernel in order.
 

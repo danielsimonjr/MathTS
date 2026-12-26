@@ -21,7 +21,7 @@ Sorted elements of the first array missing from the second (`numpy.setdiff1d`).
 
 ## Details
 
-- `a`, `b` — Input arrays.
+- The default result contains each surviving value once and in sorted order. One occurrence in the second input excludes every copy in the first.
 
 ## Examples
 
@@ -29,6 +29,12 @@ Sorted elements of the first array missing from the second (`numpy.setdiff1d`).
 
 ```ts
 setdiff([1, 2, 3], [2]); // => [1, 3]
+```
+
+### Scope
+
+```ts
+setdiff([3, 3, 2, 1], [1]); // => [2, 3]
 ```
 
 ## See Also

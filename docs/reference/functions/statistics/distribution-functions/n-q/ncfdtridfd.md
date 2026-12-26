@@ -21,7 +21,7 @@ Inverse of the noncentral F CDF with respect to the second degrees of freedom: s
 
 ## Details
 
-- Arguments in the scipy order `(dfn, p, nc, f)`.
+- Keep the numerator degrees of freedom, noncentrality and observed ratio fixed. The CDF can be nonmonotone in the denominator degrees of freedom, so the returned root may be one of several.
 
 ## Examples
 

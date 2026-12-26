@@ -27,7 +27,7 @@ Orthonormal basis of the column space (range) of a matrix.
 
 ## Options
 
-- `options.tolerance` / `options.relTol` — rank threshold of the basis selection.
+- `options.tolerance` sets a relative rank threshold for floating-point data. The default is `max(rows, columns) * 2^-52`. Exact inputs ignore this threshold.
 
 ## Examples
 

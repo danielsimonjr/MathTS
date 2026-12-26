@@ -24,7 +24,7 @@ Query or update the global arbitrary-precision decimal digit count (MATLAB `digi
 - `digits()` returns the current `BigNumber` working precision. The default is `64`.
 - `digits(n)` sets both `BigNumber.config({ precision: n })` and the core default configuration precision, and returns the **previous** precision so a caller can restore it.
 - `n` must be an integer in `[minPrecision, maxPrecision]`; anything else throws `RangeError`, and a non-number throws `TypeError`.
-- The change is global and persistent: every later `BigNumber` operation in the process uses the new digit count.
+- The change is global and persistent: every later `BigNumber` operation using this configuration uses the new digit count.
 
 ## Examples
 
@@ -37,8 +37,10 @@ digits(); // => 64
 ### Scope
 
 ```ts
-const prev = digits(50); // sets the working precision and returns the old value
-digits(prev); // restores it
+const previous = digits(50);
+digits(); // => 50
+digits(previous); // => 50
+digits() === previous; // => true
 ```
 
 ## See Also

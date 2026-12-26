@@ -42,7 +42,7 @@ typeof setPrecision(1.5, 6); // => "object"
 precision(setPrecision(0.5, 20)); // => 20
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 numeratorDenominator(setPrecision(0.75, 4)); // => [3n, 4n]

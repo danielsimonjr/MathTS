@@ -44,6 +44,14 @@ integerSqrt(12345678901234567890n); // => 3513641828n
 
 - The result is always the floor. `integerSqrt(10n) ** 2n` is exactly `9n`, one step below the argument, so callers that need a rounded root must round themselves.
 
+### Properties and Relations
+
+```ts
+const n = 10n ** 40n - 1n;
+const r = integerSqrt(n);
+r * r <= n && n < (r + 1n) * (r + 1n); // => true
+```
+
 ## See Also
 
 [`numeratorDenominator`](../../numeric/a-r/numeratorDenominator.md), [`realExponent`](../../numeric/a-r/realExponent.md), and [`setPrecision`](../../numeric/s/setPrecision.md).

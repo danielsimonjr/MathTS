@@ -17,11 +17,11 @@ reverse(a: SortableInput, axisOrOptions?: number | null | ReverseOptions): Neste
 **See Also:** [`csort`](../c-4/csort.md) · [`issorted`](../i-2/issorted.md) · [`issortedrows`](../i-2/issortedrows.md) · [`order`](../o/order.md) · [`rsort`](../r-2/rsort.md) · [`sortrows`](../s-2/sortrows.md)
 <!-- END GENERATED -->
 
-Reverse a 1-D array.
+Reverse elements along one axis or all axes.
 
 ## Details
 
-- `a` — 1-D array.
+- The default axis `0` reverses a vector or the rows of a matrix. Axis `1` reverses the entries within each row. A null axis reverses all axes. The input stays unchanged.
 
 ## Examples
 
@@ -29,6 +29,19 @@ Reverse a 1-D array.
 
 ```ts
 reverse([1, 2, 3]); // => [3, 2, 1]
+```
+
+### Scope
+
+Compare swapping rows with swapping columns.
+
+```ts
+const table = [
+  [1, 2],
+  [3, 4],
+];
+reverse(table); // => [[3, 4], [1, 2]]
+reverse(table, 1); // => [[2, 1], [4, 3]]
 ```
 
 ## See Also

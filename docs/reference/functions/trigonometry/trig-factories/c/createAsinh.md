@@ -40,7 +40,7 @@ const asinh = createAsinh({ typed });
 asinh(0); // => 0
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const asinh = createAsinh({ typed });

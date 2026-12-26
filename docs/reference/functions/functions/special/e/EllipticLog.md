@@ -25,6 +25,8 @@ Elliptic logarithm of a point of the curve `y^2 = x^3 + a x^2 + b x`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 EllipticLog([1, 2], [1, 2]); // => -0.814337566398499
 ```

@@ -25,6 +25,8 @@ The invariants `[g2, g3]` of a lattice given by its half-periods `[w1, w3]`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 WeierstrassInvariants([WeierstrassHalfPeriodW1([1, 0]), WeierstrassHalfPeriodW3([1, 0])])[0]; // => 1.0000000000000004
 ```

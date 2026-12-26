@@ -39,7 +39,7 @@ eulerMatrix([0, 0, 0]); // => [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
 eulerMatrix([0, 0, Math.PI / 2]); // => [[6.123233995736766e-17, -1, 0], [1, 6.123233995736766e-17, 0], [0, 0, 1]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 eulerMatrix([0.1, 0.2, 0.3], [3, 2, 1]).length; // => 3

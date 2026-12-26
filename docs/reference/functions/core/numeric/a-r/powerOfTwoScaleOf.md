@@ -26,10 +26,6 @@ The exact power-of-2 scale of a dataset.
 - A non-finite value (NaN or Infinity) or an all-zero dataset returns `1`: a NaN or an infinite value keeps its plain result, and 0 needs no scale.
 - Several arrays share one scale on purpose — the statistics of one unit are computed on one scaled copy.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

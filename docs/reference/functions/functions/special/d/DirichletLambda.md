@@ -28,6 +28,8 @@ Dirichlet lambda function `lambda(s) = sum_{k>=0} 1/(2k+1)^s = (1 - 2^-s) zeta(s
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 DirichletLambda(2); // => 1.2337005501361695
 ```

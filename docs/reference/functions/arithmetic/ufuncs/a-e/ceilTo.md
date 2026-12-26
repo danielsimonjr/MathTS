@@ -49,7 +49,7 @@ ceilTo(5.6, 0.5); // => 6
 ceilTo([1.2, 1.8], 1); // => [2, 2]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 ceilTo(5.2) === Math.ceil(5.2); // => true

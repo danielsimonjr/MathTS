@@ -25,10 +25,7 @@ Reads a capabilities record into one boolean, synchronously.
 - Every gate reads the record it is given. The function requests no adapter and touches no device, so the answer is a pure function of the record.
 - Omitted capabilities default to the unsupported sentinel, so a zero-argument call returns `false`, not an exception. A record with `supported: false` also returns `false` before the other gates run.
 - Pass the record from [`detectGPUCapabilities`](detectGPUCapabilities.md), or a fabricated record with the same shape in a test.
-
-## Options
-
-- None. The second argument `minBufferSize` is one number, not an options object (default `256 * 1024 * 1024`).
+- The second argument `minBufferSize` is a number (default `256 * 1024 * 1024`).
 
 ## Examples
 

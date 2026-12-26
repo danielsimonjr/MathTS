@@ -32,6 +32,14 @@ Hankel matrix from a first column `c` and an optional last row `r`.
 hankelMatrix([1, 2, 3]); // => [[1, 2, 3], [2, 3, 0], [3, 0, 0]]
 ```
 
+### Scope
+
+A rectangular Hankel matrix keeps the last entry of the column at the shared corner.
+
+```ts
+hankelMatrix([1, 2], [99, 3, 4]); // => [[1, 2, 3], [2, 3, 4]]
+```
+
 ## See Also
 
 [`hilbertMatrix`](hilbertMatrix.md), [`fiedlerMatrix`](fiedlerMatrix.md), and [`toeplitz`](../../../matrix/operations/t-u/toeplitz.md).

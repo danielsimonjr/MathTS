@@ -37,8 +37,7 @@ pointInRingsStatus(1, 1, [
     [4, 3],
     [0, 3],
   ],
-]);
-// => { inPolygon: true, onBoundary: false }
+]); // => { inPolygon: true, onBoundary: false }
 ```
 
 ### Scope
@@ -51,8 +50,7 @@ pointInRingsStatus(9, 9, [
     [4, 3],
     [0, 3],
   ],
-]);
-// => { inPolygon: false, onBoundary: false }
+]); // => { inPolygon: false, onBoundary: false }
 ```
 
 ## See Also

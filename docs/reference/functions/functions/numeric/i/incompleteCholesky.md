@@ -33,8 +33,7 @@ Incomplete Cholesky (IC(0)) preconditioner of a SPD matrix.
 incompleteCholesky([
   [4, 1],
   [1, 3],
-]);
-// => { L: [[2, 0], [0.5, 1.6583123951777]] }
+]); // => { L: [[2, 0], [0.5, 1.6583123951777]] }
 ```
 
 ## See Also

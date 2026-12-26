@@ -48,4 +48,4 @@ csaps([0, 1, 2, 3], [0, 1, 4, 9], 0.5, 2.5); // => 6.455882352941177
 
 ## See Also
 
-[`spaps`(../s-2/spaps.md) smooths to a residual tolerance instead, [`csape`](csape.md) interpolates with end conditions, and [`EstimatedBackground`](../e/EstimatedBackground.md) is an application of the same idea.
+[`spaps`](../s-2/spaps.md) smooths to a residual tolerance instead, [`csape`](csape.md) interpolates with end conditions, and [`EstimatedBackground`](../e/EstimatedBackground.md) is an application of the same idea.

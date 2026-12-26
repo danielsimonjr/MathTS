@@ -32,7 +32,7 @@ modfresnelp(0)[0].re; // => 0.6266570686577502
 modfresnelp(0)[0].im; // => 0.6266570686577502
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 modfresnelp(0)[0].im === -modfresnelm(0)[0].im; // => true

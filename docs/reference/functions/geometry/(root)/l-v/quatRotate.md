@@ -37,13 +37,13 @@ quatRotate([0, 0, 0], qz, [1, 0, 0]); // => [0, 1.0000000000000002, 0]
 ### Scope
 
 ```ts
-quatRotate([0, 0, 0], [1, 0, 0, 0], [1, 2, 3]); // identity rotation
-// => [1, 2, 3]
+// identity rotation
+quatRotate([0, 0, 0], [1, 0, 0, 0], [1, 2, 3]); // => [1, 2, 3]
 ```
 
 The identity quaternion is `[1, 0, 0, 0]`; an unnormalized scale of it (for example `[2, 0, 0, 0]`) rotates just the same because the kernel normalizes first.
 
-### Properties & Relations
+### Properties and Relations
 
 Rotation preserves length:
 

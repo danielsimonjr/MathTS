@@ -21,7 +21,7 @@ Decide equality of two words in the same braid group.
 
 ## Details
 
-The comparison uses classical Garside normal forms and throws if their computation exceeds the work budget. Equality of closures is a separate question.
+The comparison uses classical Garside normal forms and throws if their computation exceeds the work budget. Generators are numbered from 1 through `strands - 1`. A negative index denotes the inverse crossing. Two unequal braids can still have equivalent closures.
 
 ## Examples
 
@@ -30,6 +30,7 @@ The comparison uses classical Garside normal forms and throws if their computati
 ```ts
 braidEqual(3, [1, 2, 1], [2, 1, 2]); // => true
 braidEqual(3, [1, 1], []); // => false
+braidEqual(3, [1, -1], []); // => true
 ```
 
 ### Properties and Relations

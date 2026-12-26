@@ -21,7 +21,7 @@ Sorted names of every family that `cdf`, `pdf`, `icdf`, `randomFromDist` and `di
 
 ## Details
 
-- `distributionNames()` takes no arguments; the list is sorted.
+- The function takes no arguments. Use the sorted result to populate a family selector, then pass the selected name and its parameters to `distributionByName`.
 
 ## Examples
 

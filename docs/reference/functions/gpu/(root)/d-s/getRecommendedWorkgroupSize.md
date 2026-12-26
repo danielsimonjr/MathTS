@@ -26,10 +26,6 @@ Chooses the compute workgroup shape for one capabilities record.
 - With a supported record, each axis is clamped to its limit field, and when `x·y` exceeds `maxComputeInvocationsPerWorkgroup` the larger axis is halved until the product fits.
 - The limit fields come from a [`detectGPUCapabilities`](detectGPUCapabilities.md) resolution (or a fabricated record of the same shape); the function is synchronous and requests nothing.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

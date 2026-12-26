@@ -21,8 +21,8 @@ Compile a parsed expression tree against an explicit math scope.
 ## Details
 
 - `compile(node, mathScope)` takes a parsed AST node, not text; call [`parse`](../../../functions/support/c-w/parse.md) first to get one.
-- The result is `{ evaluate(scope?) }`. A missing scope compiles against an empty one, a scope object is wrapped, and a scope with `has`/`get`/`set` is used as it stands.
-- The symbols and functions of the expression resolve against `mathScope` at compile time; operator functions bind at compile time, so a namespace mutated after a compile is not picked up by the compiled body.
+- Supply a math namespace when compiling. The returned object has an `evaluate(scope?)` method. Each evaluation can use different variable bindings. Omitting the evaluation scope gives an empty one.
+- Operator implementations bind at compile time. For a named symbol, a binding supplied at evaluation time takes precedence over a value in the math namespace.
 
 ## Examples
 
@@ -34,6 +34,7 @@ const compiled = expr.compile(node, defaultMathScope);
 compiled.evaluate(); // => 5
 const quad = expr.compile(parse('x^2 + 1'), defaultMathScope);
 quad.evaluate({ x: 3 }); // => 10
+quad.evaluate({ x: -2 }); // => 5
 ```
 
 ## See Also

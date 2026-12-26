@@ -62,7 +62,7 @@ padarray(
 ); // => [[7,7,7],[7,1,2],[7,3,4]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 - `'symmetric'` aliases `'reflect'`: the first and last edge pixels repeat, so `a b c` pads as `c b a | a b c | c b a`.
 - `'mirror'` does not repeat the edge pixel: `a b c` pads as `b a | a b c | c b`.

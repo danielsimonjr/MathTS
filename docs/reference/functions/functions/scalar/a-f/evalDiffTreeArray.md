@@ -43,7 +43,7 @@ res.values[0]; // => 7
 [...res.grad]; // => [4, 8]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const node = scalar.op('+', [

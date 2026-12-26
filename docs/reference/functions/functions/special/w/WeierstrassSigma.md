@@ -28,6 +28,8 @@ Weierstrass sigma function `sigma(z; g2, g3)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 WeierstrassSigma(0.5, 1, 0); // => 0.4998697795566857
 ```

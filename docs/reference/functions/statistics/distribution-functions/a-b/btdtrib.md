@@ -23,7 +23,7 @@ Inverse of the incomplete beta with respect to the second shape parameter: solve
 
 ## Details
 
-- Bracketed root finding over positive parameters; no solution gives NaN.
+- Hold the first shape `a` and the evaluation point `x` fixed. The search varies the positive second shape `b` until the cumulative probability reaches `p`. An unsolvable equation gives NaN.
 
 ## Examples
 

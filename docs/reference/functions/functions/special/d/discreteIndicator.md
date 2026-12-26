@@ -25,7 +25,13 @@ Indicator of one point of a finite set.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 discreteIndicator(1, 1, [0, 1, 2]); // => 1
 discreteIndicator(1, 2, [0, 1, 2]); // => 0
 ```
+
+## See Also
+
+[`kroneckerDelta`](../k-1/kroneckerDelta.md) tests equality of two arguments.

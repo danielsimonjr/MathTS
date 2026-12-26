@@ -23,10 +23,6 @@ Build the Givens plane rotation zeroing the second entry of a 2-vector.
 
 - `planerot(x)` returns `{ G, y }` for a 2-element input: `G` is the `2 × 2` Givens rotation with `G·x = y = [r, 0]` (`r = hypot(x0, x1)`), and it is the identity when `x1 = 0`.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

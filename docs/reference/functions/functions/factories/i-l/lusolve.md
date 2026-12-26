@@ -8,11 +8,21 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-lusolve(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-lusolve(...args: unknown[]): unknown
+```text
+lusolve(Array, Array)
+lusolve(Array, Matrix)
+lusolve(Float64Array, Array)
+lusolve(Float64Array, Matrix)
+lusolve(DenseMatrix, Array)
+lusolve(DenseMatrix, Matrix)
+lusolve(SparseMatrix, Array)
+lusolve(SparseMatrix, Matrix)
+lusolve(SparseMatrix, Array, number, number)
+lusolve(SparseMatrix, Matrix, number, number)
+lusolve(Object, Array)
+lusolve(Object, Matrix)
 ```
 
 **See Also:** [`eigs`](../d-h/eigs.md) · [`nodeToScalar`](../m-r/nodeToScalar.md) · [`scalarToNode`](../s-t/scalarToNode.md) · [`scalarToTex`](../s-t/scalarToTex.md) · [`simplify`](../s-t/simplify.md) · [`simplifyScalar`](../s-t/simplifyScalar.md)

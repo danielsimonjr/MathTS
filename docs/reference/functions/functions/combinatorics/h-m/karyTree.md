@@ -41,7 +41,7 @@ karyTree(7, 2).height; // => 2
 karyTree(0, 2).root; // => null
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 karyTree(7, 2).children(1); // => [3, 4]

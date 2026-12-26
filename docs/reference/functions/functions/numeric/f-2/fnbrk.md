@@ -33,7 +33,7 @@ Read or address a part of a spline form (MATLAB `fnbrk`).
 fnbrk(spline([0, 1, 2, 3], [0, 1, 4, 9]), 'breaks'); // => [0, 1, 2, 3]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 Order and coefficient count travel with the form:
 

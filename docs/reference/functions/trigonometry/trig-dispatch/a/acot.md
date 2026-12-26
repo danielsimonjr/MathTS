@@ -42,7 +42,7 @@ acot(1); // => 0.7853981633974483
 acot(0); // => 1.5707963267948966
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 atan(1 / 1) === acot(1); // => true

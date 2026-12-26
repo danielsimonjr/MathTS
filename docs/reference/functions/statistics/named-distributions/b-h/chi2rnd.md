@@ -21,7 +21,7 @@ Chi-square random numbers for any real `nu > 0`: `chi2rnd(nu, ...size)`.
 
 ## Details
 
-- The degrees of freedom may be fractional.
+- Positive fractional degrees of freedom are allowed. For integer `nu` the law is that of the sum of squares of `nu` independent standard normal draws.
 
 ## Examples
 

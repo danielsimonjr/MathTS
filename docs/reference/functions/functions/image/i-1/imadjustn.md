@@ -42,7 +42,7 @@ imadjustn(
 ); // => [[[0,0.5],[1,0]]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 Without explicit ranges the 1% tails of the volume itself set the limits.
 

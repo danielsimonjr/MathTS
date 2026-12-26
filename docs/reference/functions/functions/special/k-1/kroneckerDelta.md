@@ -24,6 +24,8 @@ Kronecker delta: `1` when the two arguments are equal, `0` otherwise.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 kroneckerDelta(1, 1); // => 1
 kroneckerDelta(1, 2); // => 0

@@ -8,11 +8,15 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-diff(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-diff(...args: unknown[]): unknown
+```text
+diff(Array)
+diff(Matrix)
+diff(Array, number)
+diff(Matrix, number)
+diff(Array, BigNumber)
+diff(Matrix, BigNumber)
 ```
 
 **See Also:** [`column`](../a-c/column.md) · [`cross`](../a-c/cross.md) · [`csChol`](../a-c/csChol.md) · [`csLu`](../a-c/csLu.md) · [`csSpsolve`](../a-c/csSpsolve.md) · [`freqz`](freqz.md) · [`indexFn`](../i-l/indexFn.md) · [`intersect`](../i-l/intersect.md)
@@ -40,4 +44,4 @@ diff([
 
 ## See Also
 
-[`cumsum`](../a-c/cumsum.md) is the operation [`diff`](diff.md) undoes, and [`mapSlices`](../m-r/mapSlices.md) applies any reduction along a dimension.
+[`cumsum`](../a-c/cumsum.md) accumulates entries along a dimension. [`mapSlices`](../m-r/mapSlices.md) applies a function to each slice.

@@ -25,6 +25,8 @@ First `nt` positive zeros of the Kelvin function `ber`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 berZeros(1)[0]; // => 2.848917820795139
 ```

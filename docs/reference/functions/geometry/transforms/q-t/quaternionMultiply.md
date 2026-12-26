@@ -37,7 +37,7 @@ quaternionMultiply([0, 1, 0, 0], [0, 0, 1, 0]); // => [0, 0, 0, 1]
 
 `i·j = k` in Hamilton order.
 
-### Properties & Relations
+### Properties and Relations
 
 For unit quaternions the product composes rotations (`q2` first, then `q1`):
 

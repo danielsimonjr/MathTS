@@ -40,7 +40,7 @@ const sec = createSec({ typed, BigNumber });
 sec(1); // => 1.8508157176809255
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const sec = createSec({ typed, BigNumber });

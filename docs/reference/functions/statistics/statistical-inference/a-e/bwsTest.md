@@ -29,8 +29,7 @@ Baumgartner-Weiss-Schindler test of equal distributions.
 
 ```ts
 const r = bwsTest([1, 2, 3, 4], [5, 6, 7, 8]);
-[Math.round(r.statistic * 1e12) / 1e12, Math.round(r.pValue * 1e12) / 1e12];
-// => [3.7109375, 0.028571428571]
+[Math.round(r.statistic * 1e12) / 1e12, Math.round(r.pValue * 1e12) / 1e12]; // => [3.7109375, 0.028571428571]
 ```
 
 ## See Also

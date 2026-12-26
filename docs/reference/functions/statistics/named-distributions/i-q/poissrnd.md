@@ -21,7 +21,7 @@ Poisson random numbers: `poissrnd(lambda, ...size)`.
 
 ## Details
 
-- `lambda = 0` gives 0.
+- The nonnegative parameter `lambda` is the expected count for the observation interval. Multiply a rate by the duration of that interval to get `lambda`. A zero mean always gives zero events.
 
 ## Examples
 

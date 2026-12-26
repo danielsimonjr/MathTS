@@ -25,6 +25,8 @@ Jacobi's epsilon function `epsilon(u | m) = E(am(u | m) | m)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 JacobiEpsilon(0.5, 0.3); // => 0.48826974764224074
 ```

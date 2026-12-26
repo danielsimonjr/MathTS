@@ -57,6 +57,21 @@ const graph = buildDependencyGraph([{ id: 'a', type: 'code', content: '1' }]);
 getAncestors(graph, 'z'); // => []
 ```
 
+### Applications
+
+Build a partial run for a cell that uses two results from the same input. The shared input appears once, and the unrelated cell is omitted.
+
+```ts
+const graph = buildDependencyGraph([
+  { id: 'base', type: 'code', content: '2' },
+  { id: 'left', type: 'code', content: 'base + 1', dependsOn: ['base'] },
+  { id: 'right', type: 'code', content: 'base * 2', dependsOn: ['base'] },
+  { id: 'unused', type: 'code', content: '0' },
+  { id: 'total', type: 'code', content: 'left + right', dependsOn: ['left', 'right'] },
+]);
+getAncestors(graph, 'total'); // => ['base', 'left', 'right', 'total']
+```
+
 ## See Also
 
 [`getDependents`](getDependents.md) walks the graph in the other direction. [`buildDependencyGraph`](buildDependencyGraph.md) builds the graph the walk reads.

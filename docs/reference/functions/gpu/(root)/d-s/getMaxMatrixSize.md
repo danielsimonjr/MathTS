@@ -25,10 +25,7 @@ Computes the largest square matrix dimension the GPU can hold.
 - The default `bytesPerElement` is 4, the f32 element size the GPU tier computes in (WGSL has no f64).
 - A record with `supported: false` returns `0`, before the limit fields are read.
 - A malformed record — one whose `supported` is not a boolean — throws `TypeError`, so a caller cannot silently size from garbage.
-
-## Options
-
-- None. The second argument `bytesPerElement` is one number, not an options object (default `4`).
+- The second argument `bytesPerElement` is a number (default `4`).
 
 ## Examples
 

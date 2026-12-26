@@ -35,7 +35,7 @@ ArcCurvature(['a*cos(t)', 'a*sin(t)', 'b*t'], 't'); // => 'abs(a) / (a^2 + b^2)'
 ArcCurvature('x^2', 'x'); // => '2 / (4 * x^2 + 1)^(3 / 2)'
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 ArcCurvature(['cos(t)', 'sin(t)'], 't'); // => '1'

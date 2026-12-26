@@ -33,7 +33,7 @@ RGB to HSV with hue in `[0, 1)` and component order `[h, s, v]` (Mathcad `rgb_to
 rgbToHsv([0, 1, 0]); // => [0.3333333333333333,1,1]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 Gray pixels collapse to hue and saturation 0.
 

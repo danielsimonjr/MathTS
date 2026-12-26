@@ -36,7 +36,7 @@ r.t; // => [0, 0.25, 0.5, 0.75, 1]
 r.table[2]; // => [0.5, 1.6487211727109705]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 A fast-decay problem integrates on the BDF branch, where the decaying state stays small:
 

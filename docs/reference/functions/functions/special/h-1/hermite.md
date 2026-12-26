@@ -25,6 +25,8 @@ Physicist's Hermite polynomial `H_n` as a `Poly1d`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 hermite(3).coeffs; // => [8, 0, -12, 0]
 ```

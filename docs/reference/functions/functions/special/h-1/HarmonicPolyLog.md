@@ -30,7 +30,7 @@ Harmonic polylogarithm `H(a1, ..., an; x)`, the iterated integral.
 HarmonicPolyLog([0, 1], 0.5); // => 0.5822405264650125
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 MultiplePolyLog([1], [0.5]); // => 0.6931471805599453

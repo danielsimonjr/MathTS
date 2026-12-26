@@ -32,8 +32,7 @@ Predict at `x = 1.5` from the line fit:
 
 ```ts
 const r = nlinfit([0, 1, 2, 3], [0, 1, 4, 9], (b, x) => b[0] * x + b[1], [1, 0]);
-nlpredci((b, x) => b[0] * x + b[1], [1.5], r.beta, r.R, { covar: r.CovB, predOpt: 'observation' });
-// => { ypred: [3.5000000000008207], delta: [6.803091303375511] }
+nlpredci((b, x) => b[0] * x + b[1], [1.5], r.beta, r.R, { covar: r.CovB, predOpt: 'observation' }); // => { ypred: [3.5000000000008207], delta: [6.803091303375511] }
 ```
 
 ## See Also

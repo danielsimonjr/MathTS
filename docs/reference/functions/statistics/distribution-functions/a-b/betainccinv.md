@@ -23,7 +23,7 @@ Inverse of the regularized complemented incomplete beta: solves `I_x(a, b) = 1 â
 
 ## Details
 
-- A `y` outside `[0, 1]` or non-positive parameters give NaN.
+- Pass the upper-tail probability `y` directly to preserve small tails. For positive shapes the endpoints `y = 0` and `y = 1` give 1 and 0 respectively. An invalid probability or shape gives NaN.
 
 ## Examples
 

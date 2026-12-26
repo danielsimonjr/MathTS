@@ -21,8 +21,8 @@ Carlson symmetric integral `RJ` over arrays.
 
 ## Details
 
-- `carlson_rj_f64(xs, ys, zs, ps)` returns a fresh `Float64Array` with `RJ(x, y, z, p)` for each quadruple, the form with the fourth argument; computed by the duplication theorem of the file header.
-- A negative argument gives `NaN`.
+- `carlson_rj_f64(xs, ys, zs, ps)` evaluates the symmetric integral of the third kind `RJ(x, y, z, p)` at matching indices. Supply arrays of equal length.
+- Each result goes into a fresh `Float64Array`. An entry is `NaN` if any of `x`, `y` and `z` is negative or `p <= 0`.
 
 ## Examples
 

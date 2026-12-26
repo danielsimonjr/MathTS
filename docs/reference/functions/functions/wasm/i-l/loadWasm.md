@@ -30,9 +30,12 @@ Opt in to the AssemblyScript WASM tier by loading the package's WebAssembly bina
 
 ### Basic Examples
 
+Check the recorded state after loading. An unavailable binary leaves the JavaScript path active.
+
 ```ts
 const ready = await loadWasm();
 typeof ready; // => 'boolean'
+isWasmLoaded() === ready; // => true
 ```
 
 ## See Also

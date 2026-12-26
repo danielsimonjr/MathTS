@@ -32,6 +32,27 @@ Matrix product or scale, through the worker pool.
 parallelMatrixMultiply(4, 5); // => 20
 ```
 
+### Applications
+
+Use a two-by-three matrix and a column vector with three entries. The result has one row per input row.
+
+```ts
+await initializeParallelMatrix();
+let result;
+try {
+  result = await parallelMatrixMultiply(
+    parallelMatrix([
+      [1, 2, 3],
+      [4, 5, 6],
+    ]),
+    parallelMatrix([[1], [0], [-1]])
+  );
+} finally {
+  await terminateParallelMatrix();
+}
+result.toArray(); // => [[-2], [-2]]
+```
+
 ## See Also
 
 [`parallelDotMultiply`](../p-1/parallelDotMultiply.md), [`parallelMatrixMatvec`](../p-1/parallelMatrixMatvec.md), [`parallelMatrixTranspose`](../p-2/parallelMatrixTranspose.md).

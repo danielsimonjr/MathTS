@@ -20,7 +20,7 @@ Resolves a per-op threshold alias to its numeric form.
 
 ## Details
 
-- An `OpThreshold` is a number, `'never'` or `'always'`. The alias `'never'` resolves to `Number.MAX_SAFE_INTEGER` (never parallelize) and `'always'` to 0 (always parallelize when the pool is ready); a number passes through unchanged.
+- An `OpThreshold` is a number, `'never'` or `'always'`. The alias `'never'` resolves to `Number.MAX_SAFE_INTEGER` (never parallelize) and `'always'` to 0 (no minimum size for nonempty inputs); a number passes through unchanged.
 - The numeric result is what `ComputePool.shouldParallelize` compares an element count against. Configure per-op thresholds in the `thresholdByOp` map of the pool config; this helper converts one value of that map.
 - The benchmark-tuned defaults live in `DEFAULT_THRESHOLD_BY_OP`; the entries measured as memory-bound with no reliable speedup carry the string `'never'`.
 
@@ -32,6 +32,15 @@ Resolves a per-op threshold alias to its numeric form.
 resolveOpThreshold('never'); // => 9007199254740991
 resolveOpThreshold('always'); // => 0
 resolveOpThreshold(8192); // => 8192
+```
+
+### Applications
+
+A nonempty batch reaches the size cutoff at equality. Pool settings and deterministic execution can still keep the operation sequential.
+
+```ts
+const cutoff = resolveOpThreshold(8192);
+[8191, 8192].map((size) => size >= cutoff); // => [false, true]
 ```
 
 ## See Also

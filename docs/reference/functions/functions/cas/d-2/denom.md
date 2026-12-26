@@ -21,7 +21,7 @@ The denominator of a rational expression.
 
 ## Details
 
-- `denom(expr)` returns the denominator of the rational expression as text.
+- `denom(expr)` returns the denominator as symbolic text. A polynomial with integer coefficients has denominator `'1'`.
 
 ## Examples
 
@@ -29,6 +29,14 @@ The denominator of a rational expression.
 
 ```ts
 denom('(x^2 + 1)/(x - 1)'); // => 'x - 1'
+```
+
+### Scope
+
+An expression can have an implicit denominator.
+
+```ts
+denom('x + 2'); // => '1'
 ```
 
 ## See Also

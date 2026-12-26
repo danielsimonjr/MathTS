@@ -32,3 +32,12 @@ const slope = grad((x) => x.mul(x).sum());
 Array.from(slope([2, -3])); // => [4,-6]
 slope(5)[0]; // => 10
 ```
+
+### Properties and Relations
+
+A vector of squares needs a scalar reduction. Taking the mean divides every component of the gradient of the sum by the input length.
+
+```ts
+const slope = grad((x) => x.mul(x).mean());
+Array.from(slope([2, -3])); // => [2, -3]
+```

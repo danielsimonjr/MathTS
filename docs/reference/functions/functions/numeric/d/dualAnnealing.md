@@ -36,7 +36,7 @@ r.x; // => [1.9999999999966476]
 r.success; // => true
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 The Rastrigin benchmark lands at the global minimum:
 

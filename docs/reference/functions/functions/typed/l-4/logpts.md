@@ -17,7 +17,7 @@ logpts(start: number, stop: number, n = 50): number[]
 **See Also:** [`arange`](../a-1/arange.md) · [`freqspace`](../f-1/freqspace.md) · [`geomspace`](../g/geomspace.md) · [`linspace`](../l-3/linspace.md) · [`logspace`](logspace.md)
 <!-- END GENERATED -->
 
-`n` logarithmically spaced points between positive bounds, inclusive (PTC Mathcad [`logpts`](logpts.md)).
+`n` logarithmically spaced points between positive bounds, inclusive (PTC Mathcad `logpts`).
 
 ## Details
 

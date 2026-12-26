@@ -27,7 +27,7 @@ Airy function of the second kind `Bi(x)`.
 
 ## Details
 
-- `x` — Real argument.
+- This solution of `y″ = x y` grows rapidly for positive `x`. On the negative real axis it oscillates.
 
 ## Examples
 

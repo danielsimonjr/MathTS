@@ -26,6 +26,8 @@ Polylogarithm `Li_s(z)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 polylog(2, 0.5); // => 0.5822405264650125
 ```

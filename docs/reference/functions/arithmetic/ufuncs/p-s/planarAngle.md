@@ -40,7 +40,7 @@ planarAngle([0, 0], [1, 0], [0, -1], 'counterclockwise'); // => 4.71238898038469
 planarAngle([0, 0], [1, 0], [0, -1], 'clockwise'); // => 1.5707963267948966
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 planarAngle([0, 0], [1, 0], [1, 0], 'counterclockwise'); // => 0

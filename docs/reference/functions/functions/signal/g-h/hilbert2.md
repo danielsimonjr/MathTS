@@ -22,17 +22,19 @@ Analytic signal of a real 2-D array.
 ## Details
 
 - `hilbert2(x, nOrOpts?)` keeps the quadrant of the spectrum where both frequencies are non-negative: the positive frequencies double per axis and the negative and Nyquist frequencies clear, matching `scipy.signal.hilbert2`.
-- The shape of the input is kept; `n` (a number or `[rows, columns]`) zero-pads the transform, and `axes` picks the axes.
+- The default uses the input shape. Pass a length or `[rows, columns]` to pad or truncate the transformed axes. The options form accepts `{ N, axes }`, with `axes` defaulting to the last two dimensions.
 
 ## Examples
 
 ### Basic Examples
 
 ```ts
-hilbert2([
+const analytic = hilbert2([
   [0, 1, 0, -1],
   [0, 1, 0, -1],
-]).length; // => 2
+]);
+analytic[0].map((z) => z.re); // => [0, 1, 0, -1]
+analytic[0].map((z) => z.im); // => [-1, 0, 1, 0]
 ```
 
 ## See Also

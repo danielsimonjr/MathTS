@@ -36,7 +36,7 @@ Transitive reduction of a directed graph (MATLAB `transreduction`).
 numEdges(transReduction(digraph([0, 1, 0], [1, 2, 2]))); // => 2
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 A reduction followed by a closure restores the reachability of the original graph:
 

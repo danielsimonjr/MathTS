@@ -20,7 +20,7 @@ Singular value decomposition `A = U·diag(S)·Vᵀ`.
 
 ## Details
 
-- `svd(A, options?)` returns `{ U, S, V }` (or `{ U, S, Vh? ... }` — see the source type `SvdResult` for the exact keys) for dense 2-D input; `fullMatrices` (default `false`) pads the factors to full size and `computeUv: false` returns only `S`.
+- `svd(A)` returns `{ U, S, V, rank }`. The columns of `U` and `V` hold the left and right singular vectors. The estimated rank counts numerically significant singular values.
 - `S` comes out in descending order.
 
 ## Options
@@ -38,6 +38,21 @@ const r = svd([
   [0, 4],
 ]);
 r.S; // => [4, 3]
+```
+
+### Options
+
+When only the singular values are needed, request the array directly.
+
+```ts
+svd(
+  [
+    [3, 0],
+    [0, 4],
+    [0, 0],
+  ],
+  { computeUv: false }
+); // => [4, 3]
 ```
 
 ## See Also

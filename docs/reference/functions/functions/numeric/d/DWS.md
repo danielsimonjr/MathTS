@@ -33,7 +33,7 @@ Durbin-Watson statistic of a Mathcad spline fit.
 DWS(Spline2([0, 1, 2, 3, 4, 5, 6], [0, 1, 3.8, 9.2, 15.9, 25.2, 36.1], 2)); // => 3.6257142857142917
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 The result object carries the same statistic:
 

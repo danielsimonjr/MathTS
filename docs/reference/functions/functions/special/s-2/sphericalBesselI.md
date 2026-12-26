@@ -26,6 +26,8 @@ Modified spherical Bessel function of the first kind `i_n(x) = sqrt(pi/(2x)) I_{
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 sphericalBesselI(0, 1); // => 1.1752011936438014
 sphericalBesselI(1, 1); // => 0.3678794411714422

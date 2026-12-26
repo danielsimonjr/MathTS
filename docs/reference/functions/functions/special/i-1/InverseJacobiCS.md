@@ -21,12 +21,22 @@ Inverse Jacobi elliptic function `cs^-1(v | m)`.
 
 ## Details
 
-- Wolfram `InverseJacobiCS`.
+- The result solves `cn(u, m) / sn(u, m) = v`. The parameter is `m = k²`. Because the forward function is periodic, the inverse selects one branch and can return a complex value.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 InverseJacobiCS(0.5, 0.3); // => 1.1675723297817957
+```
+
+### Properties and Relations
+
+Recover an argument on the principal branch.
+
+```ts
+InverseJacobiCS(jacobiCS(0.5, 0.3), 0.3); // => 0.5
 ```
 
 ## See Also

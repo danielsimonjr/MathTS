@@ -48,7 +48,7 @@ centerOfMass([1, 2, 6]); // => [1.5555555555555556]
 centerOfMass([0, 1, 3], [0, 1, 1], 1); // => [1.75]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 A list of indices returns one tuple per label, in the order asked.
 

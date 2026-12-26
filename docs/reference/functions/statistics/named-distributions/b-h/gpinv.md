@@ -21,7 +21,7 @@ Generalized Pareto quantile: `gpinv(p, k, sigma, theta)`.
 
 ## Details
 
-- `theta` is the threshold (default 0).
+- The threshold `theta` defaults to 0. For shape `k = 0`, the quantile is `theta - sigma * log(1 - p)`. The scale `sigma` must be positive.
 
 ## Examples
 

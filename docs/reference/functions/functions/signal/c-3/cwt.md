@@ -39,7 +39,7 @@ const w = cwt([1, 3, 2, 5], [0.5, 1, 2]);
 w.length; // => 3
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 icwt(cwt([1, 3, 2, 5], [0.5, 1, 2]), [0.5, 1, 2]); // => [1, 3, 2, 5]

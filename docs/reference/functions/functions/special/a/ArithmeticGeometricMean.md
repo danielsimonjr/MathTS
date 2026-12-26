@@ -29,6 +29,8 @@ Arithmetic-geometric mean, the Wolfram name of `agm`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 ArithmeticGeometricMean(1, 2); // => 1.4567910310469068
 ```

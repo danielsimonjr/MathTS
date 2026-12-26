@@ -58,7 +58,7 @@ const divide = createDivide({
 divide([1, 2], 2); // => [0.5, 1]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const divide = createDivide({

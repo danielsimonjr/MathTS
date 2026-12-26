@@ -55,7 +55,7 @@ AffineTransform([
 
 The Mathematica `[matrix, vector]` tuple form matches the two-argument call.
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const t = AffineTransform(

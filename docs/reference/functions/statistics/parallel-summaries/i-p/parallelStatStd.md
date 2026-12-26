@@ -24,7 +24,7 @@ Parallel standard deviation, scaling the pool's population value instead of root
 ## Details
 
 - The standard deviation is the pool's population value times the degree-1 factor `sqrt(n / (n - k))`, because the squares of data of order 1e-160 are subnormal and a root of the variance would lose digits.
-- The second argument is the normalization: 'unbiased' (default), 'uncorrected' or 'biased'; the result is a promise for a number.
+- For `n > 1`, `k` is 1 for `'unbiased'` (default), 0 for `'uncorrected'` and −1 for `'biased'`. The array form returns a promise.
 
 ## Examples
 
@@ -35,7 +35,13 @@ const std = await parallelStatStd([1, 2, 3, 4]);
 std; // => 1.2909944487358056
 ```
 
-The default gives the sample standard deviation about 1.29 of that sample.
+### Options
+
+The population standard deviation uses the divisor `n`.
+
+```ts
+await parallelStatStd(new Float64Array([1, 2, 3, 4]), 'uncorrected'); // => 1.118033988749895
+```
 
 ## See Also
 

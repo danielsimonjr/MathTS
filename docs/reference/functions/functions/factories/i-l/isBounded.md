@@ -8,11 +8,19 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-isBounded(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-isBounded(...args: unknown[]): unknown
+```text
+isBounded(number)
+isBounded(BigNumber)
+isBounded(Complex)
+isBounded(bigint)
+isBounded(Fraction)
+isBounded(null)
+isBounded(undefined)
+isBounded(Unit)
+isBounded(Array)
+isBounded(Matrix)
 ```
 
 **See Also:** [`acoth`](../a-c/acoth.md) · [`acsch`](../a-c/acsch.md) · [`addScalar`](../a-c/addScalar.md) · [`asech`](../a-c/asech.md) · [`clone`](../a-c/clone.md) · [`coth`](../a-c/coth.md) · [`csch`](../a-c/csch.md) · [`erf`](../d-h/erf.md)

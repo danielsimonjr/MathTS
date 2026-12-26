@@ -27,7 +27,7 @@ Factor a matrix as `C·F` with the rank in between.
 
 ## Options
 
-- `options.tolerance` / `options.relTol` — rank threshold.
+- `options.tolerance` sets a relative rank threshold for floating-point data. The default is `max(rows, columns) * 2^-52`. Exact inputs ignore this threshold.
 
 ## Examples
 

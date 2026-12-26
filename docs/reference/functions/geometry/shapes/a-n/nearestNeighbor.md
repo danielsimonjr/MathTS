@@ -38,8 +38,7 @@ nearestNeighbor(
     [7, 8],
   ],
   [6.5, 7.5]
-);
-// => { point: [7, 8], index: 3, distance: 0.7071067811865476 }
+); // => { point: [7, 8], index: 3, distance: 0.7071067811865476 }
 ```
 
 ### Scope

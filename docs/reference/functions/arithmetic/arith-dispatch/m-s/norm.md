@@ -46,7 +46,7 @@ norm([1, 2, -3], Infinity); // => 3
 norm([1, 2, -3], -Infinity); // => 1
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 norm(

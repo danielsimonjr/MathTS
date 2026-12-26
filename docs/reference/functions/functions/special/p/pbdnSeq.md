@@ -25,6 +25,8 @@ Parabolic cylinder functions `D_k` of integer order with their derivatives.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 pbdnSeq(2, 1)[0].map((z) => z.re); // => [0.7788007830714049, 0.7788007830714049, 0]
 ```

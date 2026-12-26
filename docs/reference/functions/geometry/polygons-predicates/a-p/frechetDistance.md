@@ -44,7 +44,7 @@ frechetDistance(
 
 Two parallel unit segments two units apart.
 
-### Properties & Relations
+### Properties and Relations
 
 Reversing one curve changes the coupling order and the result:
 

@@ -17,7 +17,7 @@ ndgrid(...arrays: readonly ArrayCreationInput[]): NestedValues<number>[]
 **See Also:** [`fromfunction`](../f-2/fromfunction.md) · [`indices`](../i-1/indices.md) · [`meshgrid`](../m-1/meshgrid.md)
 <!-- END GENERATED -->
 
-N-D rectangular coordinate grids in matrix (`'ij'`) indexing order (MATLAB [`ndgrid`](ndgrid.md)).
+N-D rectangular coordinate grids in matrix (`'ij'`) indexing order (MATLAB `ndgrid`).
 
 ## Details
 

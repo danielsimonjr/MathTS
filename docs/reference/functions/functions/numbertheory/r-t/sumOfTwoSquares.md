@@ -34,7 +34,7 @@ sumOfTwoSquares(25); // => [[0, 5], [3, 4]]
 sumOfTwoSquares(3); // => []
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 sumOfTwoSquares(50); // => [[1, 7], [5, 5]]

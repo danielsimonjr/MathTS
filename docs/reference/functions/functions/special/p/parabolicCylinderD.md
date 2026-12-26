@@ -25,6 +25,8 @@ Parabolic cylinder function `D_nu(x)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 parabolicCylinderD(0.5, 1); // => 0.8422032440698394
 ```

@@ -47,6 +47,18 @@ const s = lfilter([1], [1, -1], [1, 1, 1], { zi: [1] });
 s.y; // => [2, 3, 4]
 ```
 
+### Applications
+
+Continue a running sum across blocks. Pass the first block’s final state to the second block to keep the accumulated value.
+
+```ts
+const first = lfilter([1], [1, -1], [1, 2], { zi: [0] });
+const next = lfilter([1], [1, -1], [3, 4], { zi: first.zf });
+first.y; // => [1, 3]
+next.y; // => [6, 10]
+lfilter([1], [1, -1], [1, 2, 3, 4]); // => [1, 3, 6, 10]
+```
+
 ## See Also
 
 [`filtic`](../f-1/filtic.md) computes the initial state, and [`firwin`](../f-2/firwin.md) designs a filter for it.

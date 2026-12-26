@@ -44,7 +44,7 @@ nextafter(0, 1); // => 5e-324
 nextafter([1, 2], 3); // => [1.0000000000000002, 2.0000000000000004]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 nextafter(1, 2) - 1 === Number.EPSILON; // => true

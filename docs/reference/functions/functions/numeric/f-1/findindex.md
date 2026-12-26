@@ -34,7 +34,7 @@ A two-dimensional variable:
 findindex(optimvar('x', ['north', 'south'], 3), 'south', 2); // => [1, 2]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 A one-dimensional variable resolves to one position:
 

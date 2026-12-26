@@ -23,10 +23,6 @@ Outer product of two (nested) numeric arrays.
 
 - `outer2d(a, b)` flattens both operands to vectors and returns the `|a| × |b|` matrix of pairwise products.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

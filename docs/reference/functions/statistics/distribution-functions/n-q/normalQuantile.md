@@ -21,7 +21,7 @@ Standard (or general) normal quantile (inverse CDF) with location `mu` (default 
 
 ## Details
 
-- Delegates to the normal distribution's `quantile`.
+- For an interior probability `p`, multiply the standard normal quantile by `sigma` and add `mu`. The median is always `mu`, regardless of the positive standard deviation.
 
 ## Examples
 
@@ -34,4 +34,4 @@ normalQuantile(0.5, 2, 3); // => 2
 
 ## See Also
 
-[`studentTQuantile`](../r-w/studentTQuantile.md) adds heavy tails, and `normalDist().quantile` the object form.
+[`studentTQuantile`](../r-w/studentTQuantile.md) adds heavy tails. [`normalDist`](../../families/n-o/normalDist.md) provides a quantile method on the distribution object.

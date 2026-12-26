@@ -38,7 +38,7 @@ Interpolate `f(x) = x^2` through its integer values and evaluate at `0.5`:
 barycentric_interpolate([0, 1, 2, 3], [0, 1, 4, 9], 0.5); // => 0.25
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 The interpolant passes through the data nodes:
 

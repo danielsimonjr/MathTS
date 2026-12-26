@@ -25,6 +25,8 @@ Trigamma function `psi'(x)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 trigamma(2); // => 0.6449340668482265
 ```

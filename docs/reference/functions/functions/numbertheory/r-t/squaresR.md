@@ -43,7 +43,7 @@ squaresR(3, 7); // => 0
 squaresR(4, 1); // => 8
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 squaresR(2, 5n); // => 8n

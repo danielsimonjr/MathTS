@@ -28,7 +28,7 @@ Invert the 2-D pages of a stacked array.
 
 ## Options
 
-- `opts.pageOrder` — page-axis selection.
+- `opts.pageOrder` — `'last'` (default) treats the final two axes as matrix rows and columns. Use `'first'` for arrays shaped `(rows, columns, ...batch)`.
 
 ## Examples
 

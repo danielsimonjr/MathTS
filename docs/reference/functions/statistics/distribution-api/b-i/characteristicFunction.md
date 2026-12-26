@@ -21,7 +21,7 @@ Characteristic function `E[exp(i t X)]` of `dist` (Wolfram).
 
 ## Details
 
-- `characteristicFunction(dist, t)` returns a `Complex` value.
+- The real and imaginary parts of the returned `Complex` value are the expectations of `cos(t X)` and `sin(t X)`. At `t = 0` every probability law gives 1.
 
 ## Examples
 

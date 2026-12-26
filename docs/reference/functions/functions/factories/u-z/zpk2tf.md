@@ -16,8 +16,6 @@ zpk2tf(z: (bigint | Fraction)[], p: (bigint | Fraction)[], k?: bigint | number |
 zpk2tf(z: (bigint | BigNumber)[], p: (bigint | BigNumber)[], k?: bigint | number | BigNumber): ExactTransferFunction<BigNumber>
 zpk2tf(z: ZPKValue[], p: ZPKValue[], k?: number): TransferFunction
 zpk2tf(z: ZPKValue[] | Matrix, p: ZPKValue[] | Matrix, k?: number): TransferFunction
-zpk2tf(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-zpk2tf(...args: unknown[]): unknown
 ```
 
 **See Also:** [`concat`](../a-c/concat.md) · [`csAmd`](../a-c/csAmd.md) · [`csCounts`](../a-c/csCounts.md) · [`csSqr`](../a-c/csSqr.md) · [`csSymperm`](../a-c/csSymperm.md) · [`inv`](../i-l/inv.md) · [`isInteger`](../i-l/isInteger.md) · [`lsolve`](../i-l/lsolve.md)

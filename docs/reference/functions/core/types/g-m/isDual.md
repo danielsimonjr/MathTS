@@ -24,10 +24,6 @@ Test whether a value is a Dual.
 - The `instanceof` test is the fast path; the brand test decides for every other value, so the guard survives multiple package copies loaded in one process.
 - A plain object, a number or any other value fails the test.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples
@@ -36,7 +32,7 @@ Test whether a value is a Dual.
 isDual(new Dual(1, 0)); // => true
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 isDual({ value: 2, deriv: 1 }); // => false

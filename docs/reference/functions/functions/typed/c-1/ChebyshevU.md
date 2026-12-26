@@ -20,20 +20,20 @@ ChebyshevU(...args: unknown[]): string | number | number[] | Float64Array<ArrayB
 **See Also:** [`DAi`](../d-1/DAi.md) · [`DBi`](../d-1/DBi.md) · [`InverseEllipticNomeQ`](../i-1/InverseEllipticNomeQ.md) · [`Ucheb`](../u-v/Ucheb.md) · [`betaln`](../b-1/betaln.md) · [`binom`](../b-1/binom.md) · [`ellipticCE`](../e-1/ellipticCE.md) · [`ellipticCK`](../e-1/ellipticCK.md)
 <!-- END GENERATED -->
 
-Chebyshev polynomial of the second kind `U_n(x)`.
+Evaluate the Chebyshev polynomial of the second kind with the capitalized spelling.
 
 ## Details
 
-- `n`, `x` — Degree and evaluation point.
+- `ChebyshevU(n, x)` evaluates `Uₙ(x)` at degree `n`. For example, `U₂(x) = 4x² − 1`.
 
 ## Examples
 
 ### Basic Examples
 
 ```ts
-chebyshevU(2, 0.5); // => 0
+ChebyshevU(2, 0.5); // => 0
 ```
 
 ## See Also
 
-[`chebyshevT`](../c-2/chebyshevT.md).
+Use [`chebyshevU`](../c-2/chebyshevU-2.md) for the lowercase spelling.

@@ -34,7 +34,7 @@ discreteLog(2, 3, 5); // => 3
 discreteLog(2, 3, 7); // => -1
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 discreteLog(2, 1, 5); // => 0

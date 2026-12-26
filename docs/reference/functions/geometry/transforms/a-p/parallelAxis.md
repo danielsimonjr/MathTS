@@ -31,8 +31,8 @@ Shifts an inertia tensor from the centre of mass to a point at offset `d` (Stein
 
 ```ts
 const i = [1, 0, 0, 0, 2, 0, 0, 0, 3];
-parallelAxis([0, 0, 0, 0, 0, 0, 0, 0, 0], i, 2, [1, 0, 0]); // 2 units along x
-// => [1, 0, 0, 0, 4, 0, 0, 0, 5]
+// 2 units along x
+parallelAxis([0, 0, 0, 0, 0, 0, 0, 0, 0], i, 2, [1, 0, 0]); // => [1, 0, 0, 0, 4, 0, 0, 0, 5]
 ```
 
 Offsetting along `x` adds `m·d² = 8` to the `y` and `z` axes and leaves the `x` axis.

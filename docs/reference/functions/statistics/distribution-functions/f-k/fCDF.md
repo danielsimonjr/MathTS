@@ -21,7 +21,7 @@ F-distribution CDF with `d1` and `d2` degrees of freedom.
 
 ## Details
 
-- Delegates to the Fisher F distribution's `cdf`.
+- For a ratio of independent chi-square variables each divided by its degrees of freedom, `d1` belongs to the numerator and `d2` to the denominator. Both must be positive.
 
 ## Examples
 

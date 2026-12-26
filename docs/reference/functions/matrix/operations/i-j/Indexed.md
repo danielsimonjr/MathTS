@@ -24,10 +24,6 @@ Read one entry of an array, or build the indexed symbolic label.
 - `Indexed(array, index)` returns the concrete entry for a numeric index — bounds-checked and rank-checked — or an `Indexed` symbolic node when the array or an index is symbolic.
 - An index is a single position or a list; symbolic positions are non-empty strings. Symbolic reads of `ArrayZero` return `0`, and `ArrayDelta` returns `1` exactly when the read position satisfies the delta groups (an antisymmetric matrix's diagonal reads `0`).
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples

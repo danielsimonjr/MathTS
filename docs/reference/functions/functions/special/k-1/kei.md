@@ -25,6 +25,8 @@ Kelvin function `kei(x)` of order 0.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 kei(1); // => -0.49499463651871983
 ```

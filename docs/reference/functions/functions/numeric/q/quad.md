@@ -39,7 +39,7 @@ The unit integral of `x^2`:
 quad((x) => x * x, 0, 1).value; // => 0.3333333333333323
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 `definiteIntegral` wraps this rule as its default method:
 

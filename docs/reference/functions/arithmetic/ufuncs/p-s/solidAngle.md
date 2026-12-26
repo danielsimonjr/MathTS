@@ -54,7 +54,7 @@ const octant = solidAngle(
 octant / (4 * Math.PI); // => 0.125
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 solidAngle(

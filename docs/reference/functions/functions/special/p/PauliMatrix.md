@@ -24,6 +24,8 @@ Pauli matrix `sigma_k` as a 2x2 matrix of `Complex` entries.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 PauliMatrix(1)[0][1].re; // => 1
 PauliMatrix(1)[0][0].re; // => 0

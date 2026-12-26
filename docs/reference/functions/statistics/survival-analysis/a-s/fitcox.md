@@ -22,7 +22,8 @@ Cox proportional hazards fit returning a model object.
 ## Details
 
 - `fitcox(X, times, opts)` maximizes the partial log-likelihood by Newton steps; the `CoxModel` carries `coefficients`, `se`, `zStat`, `pValues`, `covb`, `logLikelihood`, `baselineHazard` and `distfcn` support.
-- `opts` takes `censoring` or `event`, `ties` ('efron' or 'breslow'), `predictorNames`, `maxIter` and `tol`; the times must be non-negative and at least one event must be observed.
+- Use at most one indicator vector. A 1 in `event` marks an observed event, while a 1 in `censoring` marks a right-censored time.
+- Other options include `ties` ('efron' or 'breslow'), `predictorNames`, `maxIter` and `tol`. The times must be non-negative and at least one event must be observed.
 
 ## Examples
 

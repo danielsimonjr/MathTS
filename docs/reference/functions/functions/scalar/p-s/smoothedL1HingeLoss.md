@@ -37,7 +37,7 @@ smoothedL1HingeLoss().value(-0.5, 1); // => 1
 smoothedL1HingeLoss().value(1, 1); // => 0
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 smoothedL1HingeLoss().deriv(0.5, 1); // => -0.5

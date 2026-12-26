@@ -25,6 +25,8 @@ Ferrers (type-3-continued) Legendre function on `x >= 1`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 ferrersP(2, 0, 1.5); // => 2.875
 ```

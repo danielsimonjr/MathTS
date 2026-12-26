@@ -41,7 +41,7 @@ const z = atanh(2);
 [z.re, z.im]; // => [0.5493061443340549, -1.5707963267948966]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const atanh = createAtanh({ typed, config: config(), Complex });

@@ -21,7 +21,7 @@ Noncentral F random numbers: `ncfrnd(nu1, nu2, delta, ...size)`.
 
 ## Details
 
-- `delta` is the non-centrality.
+- The numerator chi-square variable has `nu1` degrees of freedom and nonnegative noncentrality `delta`. The denominator has `nu2` degrees of freedom and is central.
 
 ## Examples
 

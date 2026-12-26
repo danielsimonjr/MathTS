@@ -27,7 +27,7 @@ Register the constructor that wraps batched-operation outputs back as `Tensor`.
 
 ## Examples
 
-Basic Examples
+### Basic Examples
 
 ```ts
 registerPageTensorBoxer({ createReal: (shape, data) => ({ shape, data }) }); // => undefined

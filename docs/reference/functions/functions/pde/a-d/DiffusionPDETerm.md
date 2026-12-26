@@ -21,7 +21,7 @@ Wolfram-style diffusion term descriptor `-∇·(c ∇u)`.
 
 ## Details
 
-- `DiffusionPDETerm(vars, diffusionCoeff?)` builds a frozen descriptor with `kind: 'DiffusionPDETerm'`; `vars` accepts the `{ dependent, independent, time? }` object or the Wolfram tuple `['u', ['x', 'y'], 't']`.
+- `DiffusionPDETerm(vars, diffusionCoeff?)` builds a descriptor with `kind: 'DiffusionPDETerm'`; `vars` accepts the `{ dependent, independent, time? }` object or the Wolfram tuple `['u', ['x', 'y'], 't']`.
 - The descriptor carries the normalized `variables`, the `coefficient` (default `1`) and the `symbolicForm` `Inactive[Div][-1 * Inactive[Grad][u, {x, y}], {x, y}]` for a coefficient of `1`.
 - The coefficient may be a constant, a function of the location, or an interpolation handle.
 

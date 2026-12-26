@@ -40,7 +40,7 @@ const log = createLog({ typed, config: config(), typeOf, divideScalar, Complex }
 log(1024, 2); // => 10
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const log = createLog({ typed, config: config(), typeOf, divideScalar, Complex });

@@ -21,7 +21,7 @@ Wolfram-style `DirichletCondition[u == value, predicate]` descriptor.
 
 ## Details
 
-- `DirichletCondition(value, predicate?, equationIndex?)` builds a frozen descriptor with `kind: 'DirichletCondition'`; the predicate is a boundary selector `(x, y, z?) => boolean` or the default `'all'`.
+- `DirichletCondition(value, predicate?, equationIndex?)` builds a descriptor with `kind: 'DirichletCondition'`; the predicate is a boundary selector `(x, y, z?) => boolean` or the default `'all'`.
 - `value` may be a number, a vector, or a callback `(location, state) => ...`.
 - `equationIndex` (1-based) binds the condition to one equation of a coupled system.
 

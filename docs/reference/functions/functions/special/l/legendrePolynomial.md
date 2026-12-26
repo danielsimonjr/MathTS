@@ -25,6 +25,8 @@ Legendre polynomial `P_n` as a `Poly1d`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 legendrePolynomial(3).coeffs; // => [2.5, 0, -1.5, 0]
 ```

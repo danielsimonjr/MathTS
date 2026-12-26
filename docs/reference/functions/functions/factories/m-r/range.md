@@ -8,11 +8,45 @@
 
 **Surfaces:** functions export · expression scope
 
-**Usage**
+**Usage** (registered argument types)
 
-```ts
-range(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
-range(...args: unknown[]): unknown
+```text
+range(string)
+range(string, boolean)
+range(number)
+range(boolean)
+range(number, number)
+range(number, number, number)
+range(number, number, boolean)
+range(number, number, number, boolean)
+range(bigint, bigint)
+range(bigint, number)
+range(number, bigint)
+range(bigint, bigint, bigint)
+range(bigint, bigint, number)
+range(bigint, number, bigint)
+range(bigint, number, number)
+range(number, bigint, bigint)
+range(number, bigint, number)
+range(bigint, bigint, boolean)
+range(bigint, number, boolean)
+range(number, bigint, boolean)
+range(bigint, bigint, bigint, boolean)
+range(bigint, bigint, number, boolean)
+range(bigint, number, bigint, boolean)
+range(bigint, number, number, boolean)
+range(number, bigint, bigint, boolean)
+range(number, bigint, number, boolean)
+range(BigNumber, BigNumber)
+range(BigNumber, BigNumber, BigNumber)
+range(BigNumber, BigNumber, boolean)
+range(BigNumber, BigNumber, BigNumber, boolean)
+range(Fraction, Fraction)
+range(Fraction, Fraction, Fraction)
+range(Fraction, Fraction, boolean)
+range(Fraction, Fraction, Fraction, boolean)
+range(Unit, Unit, Unit)
+range(Unit, Unit, Unit, boolean)
 ```
 
 **See Also:** [`distance`](../d-h/distance.md) · [`dotPow`](../d-h/dotPow.md) · [`partitionSelect`](partitionSelect.md) · [`qr`](qr.md)

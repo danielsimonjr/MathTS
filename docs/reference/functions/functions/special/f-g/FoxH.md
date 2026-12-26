@@ -26,6 +26,8 @@ Fox H-function `H_{p,q}^{m,n}(z)`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 FoxH([[[1, 1]], []], [[[1, 1]], []], 2); // => 0.666666666666667
 ```

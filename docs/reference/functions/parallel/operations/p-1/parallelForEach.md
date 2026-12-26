@@ -27,8 +27,8 @@ Runs a function over every element, for side effects only.
 
 ## Details
 
-- `parallelForEach(data, fn, options?)` returns `Promise<ParallelResult<void[]>>`: one `undefined` per element, because the loop runs as a map over a wrapper that discards its input.
-- Workers receive the source of `fn`, so the callback must be self-contained. Force sequential execution when the callback depends on a local variable.
+- `parallelForEach(data, fn, options?)` returns `Promise<ParallelResult<void[]>>`: one `undefined` per element, because the loop runs as a map that discards the callback’s return value.
+- Workers receive the source of `fn`, so the callback must be self-contained. Side effects on a worker stay on that worker. To update a local array in the calling thread, force sequential execution.
 - `options` accepts `pool`, `forceParallel` and `forceSequential`.
 
 ## Examples

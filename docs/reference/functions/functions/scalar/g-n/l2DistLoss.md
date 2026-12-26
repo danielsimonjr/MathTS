@@ -36,7 +36,7 @@ l2DistLoss().value(3, 1); // => 4
 l2DistLoss().value(1, 1); // => 0
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 l2DistLoss().deriv(3, 1); // => 4

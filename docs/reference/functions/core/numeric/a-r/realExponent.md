@@ -42,7 +42,7 @@ realExponent(1024n, 2); // => 10
 realExponent(new Complex(3, 4), 10); // => 0.6989700043360189
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 realExponent(0); // => -Infinity

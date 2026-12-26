@@ -35,4 +35,4 @@ eliminate(['x^2 + y^2 = 4', 'y = x'], 'y'); // => ['x^2 - 2 = 0']
 
 ## See Also
 
-[`solve`](../../cas/s-1/Solve.md) of the numeric solvers.
+[`solve`](../../cas/s-1/solve-2.md) of the numeric solvers.

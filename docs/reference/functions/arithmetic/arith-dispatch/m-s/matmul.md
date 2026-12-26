@@ -41,7 +41,7 @@ Array.from(matmul(new Float64Array([1, 2, 3, 4]), 2, 2, new Float64Array([1, 0, 
 Array.from(matmul(new Float64Array([1, 2]), 1, 2, new Float64Array([3, 4]), 1)); // => [11]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 matmul(new Float64Array([1, 2, 3, 4]), 2, 2, new Float64Array([1, 0, 0, 1]), 2).length; // => 4

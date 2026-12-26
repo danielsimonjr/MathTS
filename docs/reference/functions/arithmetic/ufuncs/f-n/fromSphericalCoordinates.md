@@ -42,7 +42,7 @@ fromSphericalCoordinates([
 ]); // => [[0, 0, 1], [1.2246467991473532e-16, 0, -1]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const p = fromSphericalCoordinates([2, 1, 0.5]);

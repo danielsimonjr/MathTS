@@ -39,7 +39,7 @@ Array.from(outer([1, 2], [3, 4])); // => [3, 4, 6, 8]
 outer([1, 2], [3, 4], { shape: '2d' }); // => [[3, 4], [6, 8]]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 outer([1, 2], [1, 0], { shape: '2d' }); // => [[1, 0], [2, 0]]

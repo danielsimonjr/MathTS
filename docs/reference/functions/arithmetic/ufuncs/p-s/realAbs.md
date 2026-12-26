@@ -46,7 +46,7 @@ realAbs(new Complex(-3, 0)); // => 3
 realAbs([-1, 2]); // => [1, 2]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 realAbs(-7n); // => 7n

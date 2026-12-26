@@ -21,7 +21,7 @@ Wolfram-style derivative term descriptor `coeff · ∂^|orders| u / ∂x₁^orde
 
 ## Details
 
-- `DerivativePDETerm(vars, orders, coeff?)` builds a frozen descriptor with `kind: 'DerivativePDETerm'`; `orders` is one non-negative integer per independent variable, and `coeff` (default `1`) multiplies the mixed partial.
+- `DerivativePDETerm(vars, orders, coeff?)` builds a descriptor with `kind: 'DerivativePDETerm'`; `orders` is one non-negative integer per independent variable, and `coeff` (default `1`) multiplies the mixed partial.
 - The `symbolicForm` renders as `1 * D[u, {x^2}]` for a second `x`-derivative of `u` with coefficient `1`.
 - An empty `orders` array throws; `vars` accepts the object or the Wolfram tuple.
 

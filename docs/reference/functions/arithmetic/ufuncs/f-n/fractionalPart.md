@@ -46,7 +46,7 @@ fractionalPart(2.75); // => 0.75
 fractionalPart([-2.4, 2.75]); // => [-0.3999999999999999, 0.75]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 fractionalPart(5n); // => 0n

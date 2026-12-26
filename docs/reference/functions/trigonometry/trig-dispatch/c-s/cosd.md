@@ -44,7 +44,7 @@ cosd(0); // => 1
 cosd(60); // => 0.5
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 cosd(90); // => 0

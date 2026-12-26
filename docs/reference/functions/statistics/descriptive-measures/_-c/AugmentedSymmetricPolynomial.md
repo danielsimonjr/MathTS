@@ -34,7 +34,7 @@ AugmentedSymmetricPolynomial([1, 1], [1, 2, 3]); // => 22
 AugmentedSymmetricPolynomial([2], [1, 2, 3]); // => 14
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 `AugmentedSymmetricPolynomial([1, 1], x)` equals `(Σx)² − Σx²`.
 

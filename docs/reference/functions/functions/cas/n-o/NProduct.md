@@ -36,7 +36,7 @@ The numerical value of a finite or infinite product.
 NProduct('1 + 1/k^2', 'k', 1, Infinity); // => 3.6760779103749783
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 `NProduct('1 + 1/k^2', 'k', 1, Infinity)` is sinh(pi)/pi.
 

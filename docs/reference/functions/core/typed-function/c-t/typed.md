@@ -28,10 +28,6 @@ The default typed-function instance of the vendored package.
 - The basic JavaScript types are registered, not the MathTS numeric types — `mathTyped` is the instance that dispatches on `Complex`, `BigNumber` and `Fraction`.
 - `typed === mathTyped` is `false`; build a MathTS-configured copy with `createMathTSTyped`.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples
@@ -41,10 +37,11 @@ const double = typed('double', { number: (x) => x * 2 });
 double(21); // => 42
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
-typeof typed('sq', { number: (x) => x * x }); // => 'function'
+const sq = typed('sq', { number: (x) => x * x });
+sq(3); // => 9
 create() !== typed; // => true
 ```
 

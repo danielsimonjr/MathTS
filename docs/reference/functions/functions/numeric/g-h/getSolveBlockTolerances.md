@@ -21,7 +21,7 @@ Tolerances in effect for `solveBlock`, `find` and `minerr`.
 
 ## Details
 
-- `getSolveBlockTolerances()` returns the current `{ TOL, CTOL }` — both default `1e-8` until [`setSolveBlockTolerances`(../s-1/setSolveBlockTolerances.md) changes them.
+- `getSolveBlockTolerances()` returns the current `{ TOL, CTOL }` — both default `1e-8` until [`setSolveBlockTolerances`](../s-1/setSolveBlockTolerances.md) changes them.
 - The values apply to every later call of those three solvers that passes none of its own.
 
 ## Examples

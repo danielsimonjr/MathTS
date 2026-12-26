@@ -17,12 +17,12 @@ function terminatePool(): Promise<void>;
 **See Also:** [`getComputePool`](../a-l/getComputePool.md) · [`initializePool`](../a-l/initializePool.md) · [`shouldParallelize`](../m-s/shouldParallelize.md)
 <!-- END GENERATED -->
 
-Terminate the shared compute pool.
+Shut down the shared compute pool after the last task finishes.
 
 ## Details
 
-- `terminatePool()` asynchronously calls `computePool.terminate()`.
-- Call it when parallel work is finished so worker resources are released.
+- Await `terminatePool()` to release workers. The pool stops accepting parallel dispatch until you call `initializePool()` again.
+- All callers share the pool. Shutting it down after each individual operation also affects other callers.
 
 ## Examples
 
@@ -30,20 +30,10 @@ Terminate the shared compute pool.
 
 ```ts
 await initializePool();
-await terminatePool();
-```
-
-### Scope
-
-```ts
 const pool = getComputePool();
-pool !== undefined; // => true
-```
-
-### Properties & Relations
-
-```ts
-terminatePool.constructor.name; // => 'AsyncFunction'
+await terminatePool();
+pool.stats().totalWorkers; // => 0
+shouldParallelize(pool.getConfig().thresholdElements); // => false
 ```
 
 ## See Also

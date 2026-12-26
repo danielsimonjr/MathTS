@@ -26,10 +26,6 @@ Whether deterministic mode is on.
 - Named entry points such as `gpuMatmul` and the direct `wasmBackend` calls are not gated; only implicit routing is.
 - The guarantee is bit-level identity within one engine and version, never across engines.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples
@@ -41,10 +37,11 @@ isDeterministic(); // => false
 ### Turning It On and Off
 
 ```ts
+const previous = isDeterministic();
 setDeterministic(true);
 isDeterministic(); // => true
-setDeterministic(false);
-isDeterministic(); // => false
+setDeterministic(previous);
+isDeterministic() === previous; // => true
 ```
 
 ## See Also

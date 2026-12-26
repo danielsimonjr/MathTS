@@ -41,7 +41,7 @@ tribonacci(0); // => 0
 tribonacci(1); // => 0
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 tribonacci(10); // => 81

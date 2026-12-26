@@ -47,7 +47,7 @@ xgcd(8, 12); // => [4, -1, 1]
 xgcd(36163, 21199); // => [1247, -7, 12]
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 xgcd(0, 0); // => [0, 0, 0]

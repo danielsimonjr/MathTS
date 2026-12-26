@@ -26,10 +26,6 @@ Exact rational powers of fractions.
 - The power of a negative base stays real only for an odd root denominator: `(-8)^(2/3)` is exactly `4`, while an even root of a negative base returns `null`.
 - An irrational power (such as `2^(1/2)`) returns `null`.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples
@@ -39,7 +35,7 @@ rationalPow(new Fraction(8n), new Fraction(2n, 3n)).toNumber(); // => 4
 rationalPow(new Fraction(2n), new Fraction(3n)).toNumber(); // => 8
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 rationalPow(new Fraction(2n), new Fraction(1n, 2n)) === null; // => true

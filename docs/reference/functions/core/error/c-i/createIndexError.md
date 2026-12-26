@@ -26,10 +26,6 @@ Create an `IndexError` without the `new` operator.
 - The instance carries the `isMathError` brand, so `isMathError(e)` accepts it like every other error of the framework.
 - Call sites across `concat`, `subset`, `cumsum` and `mapSlices` throw this same class.
 
-## Options
-
-- None.
-
 ## Examples
 
 ### Basic Examples
@@ -48,7 +44,7 @@ e.message; // => 'Index out of range (5 > 2)'
 e.max; // => 3
 ```
 
-### Properties & Relations
+### Properties and Relations
 
 ```ts
 const e = createIndexError(2, 0, 3);

@@ -25,6 +25,8 @@ Alias for `siegelZ`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 riemannSiegelZ(1); // => -0.736305462867318
 ```

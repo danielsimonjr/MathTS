@@ -25,6 +25,8 @@ First `nt` positive zeros of `ber'`.
 
 ## Examples
 
+### Basic Examples
+
 ```ts
 berpZeros(1)[0]; // => 6.038710806721278
 ```

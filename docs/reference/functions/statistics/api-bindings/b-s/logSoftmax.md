@@ -47,4 +47,4 @@ logSoftmax([
 
 ## See Also
 
-The probability form `logSoftmax(x)[i] = log(softmax(x)[i])` — `softmax` is the same dispatcher under the probability transform, and `logsumexp` is the reduction the subtraction pivots on; both ship under their snake_case names.
+`log_softmax` is another name for this function. Use `softmax` to return probabilities. For two inputs, [`logaddexp`](../../../arithmetic/ufuncs/f-n/logaddexp.md) computes the log of the sum of their exponentials.
