@@ -27,7 +27,7 @@ code { background: var(--code-bg); padding: 0.2em 0.4em; border-radius: 0.8em; f
 .search-box:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
 header { border-bottom: 1px solid var(--border); }
 footer { margin-top: 3rem; padding: 1rem 0; border-top: 1px solid var(--border); color: var(--text2); font-size: 0.85rem; text-align: center; }
-.container { max-width: 960px; margin: 0 auto; padding: 2rem 16px; }
+.container { max-width: 960px; margin: 0 auto; padding: 2rem 16px; overflow-wrap: anywhere; }
 h1 { font-size: 1.75rem; font-weight: 600; }
 a { color: var(--accent); }
 .nav { font-size: 0.9rem; margin-top: 0.5rem; }
@@ -42,19 +42,14 @@ ul { list-style: none; }
 <body>
 <div class="container">
 <header>
-  <h1>MathTS API Index</h1>
-  <p class="nav"><a href="../API.html">MathTS API index</a> · <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/getting-started.md">Getting started</a></p>
-  <p class="intro">Per-package API reference for the public MathTS packages. Each entry opens the page in the repository, where the export lists and usage notes are kept.</p>
+  <h1>MathTS package guides</h1>
+  <nav class="nav" aria-label="Reference"><a href="../index.html">MathTS Reference</a> · <a href="../API.html">Public API index</a> · <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/API.md">API index on GitHub</a> · <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/getting-started.md">Getting started</a></nav>
+  <p class="intro">Open a guide on GitHub for installation instructions, export lists and usage notes.</p>
 </header>
 <ul>
   <li class="entry">
-    <a class="title" href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/API.md">MathTS public API index</a>
-    <p class="summary">Totals: **12,940** entries across 31 indexed surfaces. Excluded: 546 create* DI factories, 24 namespace aggregates, 1 default re-exports.</p>
-    <span class="file">docs/api/API.md</span>
-  </li>
-  <li class="entry">
     <a class="title" href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/algebra.md">Algebra</a>
-    <p class="summary">Import from @danielsimonjr/mathts-algebra. Coefficients are exact. For rationals, use Fraction from @danielsimonjr/mathts-core.</p>
+    <p class="summary">Import from <code>@danielsimonjr/mathts-algebra</code>. Coefficients are exact. For rationals, use <code>Fraction</code> from <code>@danielsimonjr/mathts-core</code>.</p>
     <span class="file">docs/api/algebra.md</span> · <a href="../functions/algebra.html">Browse descriptions</a>
   </li>
   <li class="entry">
@@ -65,11 +60,11 @@ ul { list-style: none; }
   <li class="entry">
     <a class="title" href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/ast.md">@danielsimonjr/mathts-ast API Reference</a>
     <p class="summary">Standalone AST node constructors for MathTS expressions, re-exported as a focused package from @danielsimonjr/mathts-expression.</p>
-    <span class="file">docs/api/ast.md</span> · <a href="../functions/ast.html">Browse descriptions</a>
+    <span class="file">docs/api/ast.md</span> · <a href="../functions/ast.html">About this package</a>
   </li>
   <li class="entry">
     <a class="title" href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/autograd.md">@danielsimonjr/mathts-autograd API Reference</a>
-    <p class="summary">Automatic differentiation over @danielsimonjr/mathts-tensor's Tensor — **forward-mode** (dual numbers, DualTensor) and **reverse-mode** (tape-based, Tape / TapedTensor) — plus a JAX-style grad / valueAndGrad / derivative / jacobian…</p>
+    <p class="summary">Automatic differentiation over <code>@danielsimonjr/mathts-tensor</code>'s <code>Tensor</code> — <strong>forward-mode</strong> (dual numbers, <code>DualTensor</code>) and <strong>reverse-mode</strong> (tape-based, <code>Tape</code> / <code>TapedTensor</code>) — plus a JAX-style <code>grad</code> / <code>valueAndGrad</code> / <code>derivative</code> / <code>jacobian</code> convenience layer.</p>
     <span class="file">docs/api/autograd.md</span> · <a href="../functions/autograd.html">Browse descriptions</a>
   </li>
   <li class="entry">
@@ -89,17 +84,17 @@ ul { list-style: none; }
   </li>
   <li class="entry">
     <a class="title" href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/expression.md">@danielsimonjr/mathts-expression API Reference</a>
-    <p class="summary">Expression parsing, AST, compilation, and evaluation for MathTS — a mathjs-lineage parser plus a standalone tree-walking compiler/evaluator and a security-validating high-level evaluate.</p>
+    <p class="summary">Expression parsing, AST, compilation, and evaluation for MathTS — a mathjs-lineage parser plus a standalone tree-walking compiler/evaluator and a security-validating high-level <code>evaluate</code>.</p>
     <span class="file">docs/api/expression.md</span> · <a href="../functions/expression.html">Browse descriptions</a>
   </li>
   <li class="entry">
     <a class="title" href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/functions.md">@danielsimonjr/mathts-functions API Reference</a>
-    <p class="summary">Mathematical functions with automatic type dispatch. The domain tables below are a **curated highlight** of commonly-used functions with signatures and examples; for the **complete, always-current list of every export**, see the…</p>
+    <p class="summary">Mathematical functions with automatic type dispatch. The domain tables below are a <strong>curated highlight</strong> of commonly-used functions with signatures and examples; for the <strong>complete, always-current list of every export</strong>, see the generated <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/functions.md#complete-export-index">Complete export index</a> at the end of this document (kept in sync by <code>bun run docs:functions</code>).</p>
     <span class="file">docs/api/functions.md</span> · <a href="../functions/functions.html">Browse descriptions</a>
   </li>
   <li class="entry">
     <a class="title" href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/fusion.md">Fusion rings and modular categories</a>
-    <p class="summary">Import from @danielsimonjr/mathts-fusion. Simple objects are indexed from zero. Object zero is the tensor unit.</p>
+    <p class="summary">Import from <code>@danielsimonjr/mathts-fusion</code>. Simple objects are indexed from zero. Object zero is the tensor unit.</p>
     <span class="file">docs/api/fusion.md</span> · <a href="../functions/fusion.html">Browse descriptions</a>
   </li>
   <li class="entry">
@@ -114,22 +109,22 @@ ul { list-style: none; }
   </li>
   <li class="entry">
     <a class="title" href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/image.md">@danielsimonjr/mathts-image API reference</a>
-    <p class="summary">Install @danielsimonjr/mathts-image to use image processing on its own. Importing the same operations from @danielsimonjr/mathts-functions preserves their signatures and behavior.</p>
+    <p class="summary">Install <code>@danielsimonjr/mathts-image</code> to use image processing on its own. Importing the same operations from <code>@danielsimonjr/mathts-functions</code> preserves their signatures and behavior.</p>
     <span class="file">docs/api/image.md</span> · <a href="../functions/image.html">Browse descriptions</a>
   </li>
   <li class="entry">
     <a class="title" href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/knots.md">Oriented diagrams and link polynomials</a>
-    <p class="summary">See the [package guide](../../knots/README.md) for examples, conventions and limits.</p>
+    <p class="summary">See the <a href="https://github.com/danielsimonjr/mathts/blob/main/knots/README.md">package guide</a> for examples, conventions and limits.</p>
     <span class="file">docs/api/knots.md</span> · <a href="../functions/knots.html">Browse descriptions</a>
   </li>
   <li class="entry">
     <a class="title" href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/lean.md">Lean integration</a>
-    <p class="summary">**Live extraction compiles and runs outside code.** Only grant consent for reviewed sources in an isolated environment. The private [0.1.x function reference](../reference/lean.md) identifies which calls remain compatible across patch…</p>
+    <p class="summary"><strong>Live extraction compiles and runs outside code.</strong> Only grant consent for reviewed sources in an isolated environment. The private <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/reference/lean.md">0.1.x function reference</a> identifies which calls remain compatible across patch releases.</p>
     <span class="file">docs/api/lean.md</span>
   </li>
   <li class="entry">
     <a class="title" href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/lie.md">Root systems and exact Lie characters</a>
-    <p class="summary">See the [package guide](../../lie/README.md) for examples, conventions and limits.</p>
+    <p class="summary">See the <a href="https://github.com/danielsimonjr/mathts/blob/main/lie/README.md">package guide</a> for examples, conventions and limits.</p>
     <span class="file">docs/api/lie.md</span> · <a href="../functions/lie.html">Browse descriptions</a>
   </li>
   <li class="entry">
@@ -174,17 +169,17 @@ ul { list-style: none; }
   </li>
   <li class="entry">
     <a class="title" href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/statistics.md">@danielsimonjr/mathts-statistics API Reference</a>
-    <p class="summary">Import descriptive statistics, probability distributions, inference, sampling, selection and native reduction kernels from the package root. Migrate imports from the former ./kernels subpath by removing that suffix. The exported names…</p>
+    <p class="summary">Import descriptive statistics, probability distributions, inference, sampling, selection and native reduction kernels from the package root. Migrate imports from the former <code>./kernels</code> subpath by removing that suffix. The exported names are unchanged.</p>
     <span class="file">docs/api/statistics.md</span> · <a href="../functions/statistics.html">Browse descriptions</a>
   </li>
   <li class="entry">
     <a class="title" href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/tensor.md">@danielsimonjr/mathts-tensor API Reference</a>
-    <p class="summary">Rank-N, row-major dense tensors supporting 14 NumPy 2.5.5-aligned dtypes ('float64' default, 'float32', 'float16', 'int8'–'int64', 'uint8'–'uint64', 'bool', 'complex64', 'complex128') with einsum/broadcasting, decompositions routed…</p>
+    <p class="summary">Rank-N, row-major dense tensors supporting 14 NumPy 2.5.5-aligned dtypes (<code>'float64'</code> default, <code>'float32'</code>, <code>'float16'</code>, <code>'int8'</code>–<code>'int64'</code>, <code>'uint8'</code>–<code>'uint64'</code>, <code>'bool'</code>, <code>'complex64'</code>, <code>'complex128'</code>) with einsum/broadcasting, decompositions routed through <code>matrix</code>, and an ITensor-inspired named-index labelling system for tensor-network-style contraction.</p>
     <span class="file">docs/api/tensor.md</span> · <a href="../functions/tensor.html">Browse descriptions</a>
   </li>
   <li class="entry">
     <a class="title" href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/topology.md">Finite complexes, homology and persistence</a>
-    <p class="summary">See the [package guide](../../topology/README.md) for examples, conventions and limits.</p>
+    <p class="summary">See the <a href="https://github.com/danielsimonjr/mathts/blob/main/topology/README.md">package guide</a> for examples, conventions and limits.</p>
     <span class="file">docs/api/topology.md</span> · <a href="../functions/topology.html">Browse descriptions</a>
   </li>
   <li class="entry">
@@ -209,12 +204,12 @@ ul { list-style: none; }
   </li>
   <li class="entry">
     <a class="title" href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/workbook.md">@danielsimonjr/mathts-workbook API Reference</a>
-    <p class="summary">Headless runtime + CLI for .mtsw reactive YAML notebooks. Code and test cells are evaluated as **MathTS expressions** (via the evaluate of @danielsimonjr/mathts-functions, which runs on the expression evaluator) — **not** TypeScript or…</p>
+    <p class="summary">Headless runtime + CLI for <code>.mtsw</code> reactive YAML notebooks. Code and test cells are evaluated as <strong>MathTS expressions</strong> (via the <code>evaluate</code> of <code>@danielsimonjr/mathts-functions</code>, which runs on the expression evaluator) — <strong>not</strong> TypeScript or JavaScript.</p>
     <span class="file">docs/api/workbook.md</span> · <a href="../functions/workbook.html">Browse descriptions</a>
   </li>
 </ul>
 <footer>
-  <p>Generated from <a href="https://github.com/danielsimonjr/mathts/tree/main/docs/api">docs/api</a> · 33 packages</p>
+  <p>Generated from <a href="https://github.com/danielsimonjr/mathts/tree/main/docs/api">docs/api</a> · 32 guides</p>
 </footer>
 </div>
 </body>
