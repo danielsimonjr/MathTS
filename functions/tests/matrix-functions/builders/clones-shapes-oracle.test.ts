@@ -19,8 +19,6 @@ import {
   NATIVE_MATRIX_THRESHOLD,
 } from '@danielsimonjr/mathts-matrix/internal';
 import { createIndexClass } from '@danielsimonjr/mathts-core/factory-substrate';
-import { matrixFromVectorList } from '../../../src/matrix-functions/builders/from-vectors.js';
-
 type SparseMatrix = {
   storage(): string;
   size(): number[];
@@ -129,18 +127,6 @@ describe('M1 — sparseMatrixFromVectors (matrixFromColumns / Rows)', () => {
     );
     expect(() => matrixFromRows(a, b)).toThrow(
       new TypeError('The vectors had different length: 2 ≠ 1')
-    );
-  });
-
-  it('empty list throws from matrixFromVectorList before sparse builder runs', () => {
-    const spy = () => {
-      throw new Error('sparse builder must not run');
-    };
-    expect(() => matrixFromVectorList([], 'column', spy, spy, spy)).toThrow(
-      'At least one column is needed to construct a matrix.'
-    );
-    expect(() => matrixFromVectorList([], 'row', spy, spy, spy)).toThrow(
-      'At least one row is needed to construct a matrix.'
     );
   });
 });

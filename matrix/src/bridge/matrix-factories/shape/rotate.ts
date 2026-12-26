@@ -1,7 +1,15 @@
-import { factory, arraySize } from '@danielsimonjr/mathts-core/internal';
-import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
+import { type Unit, factory, arraySize } from '@danielsimonjr/mathts-core/internal';
+import {
+  type Decimal as BigNumber,
+  type TypedFunction,
+} from '@danielsimonjr/mathts-core/factory-substrate';
 
-import type { Matrix, BigNumber, Complex, Unit } from '../../shared/types.js';
+import type { Complex } from '@danielsimonjr/mathts-core';
+
+interface Matrix {
+  toArray(): unknown[];
+  size(): number[];
+}
 
 const name = 'rotate';
 const dependencies = ['typed', 'multiply', 'rotationMatrix'];

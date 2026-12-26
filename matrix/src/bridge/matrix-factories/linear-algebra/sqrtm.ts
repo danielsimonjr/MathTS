@@ -12,8 +12,8 @@ import {
   type EntryRange,
   notSquareError,
 } from '@danielsimonjr/mathts-core/internal';
-import { isMatrix } from '../../shared/is.js';
-import { DenseMatrix, matrixSqrtm } from '@danielsimonjr/mathts-matrix';
+import { factoryIsMatrix as isMatrix } from '@danielsimonjr/mathts-core/factory-substrate';
+import { DenseMatrix, matrixSqrtm } from '../../../index.js';
 
 // Type definitions
 import type { BigNumber, Complex } from '@danielsimonjr/mathts-core';

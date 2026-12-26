@@ -1,6 +1,8 @@
 import { arraySize, squeeze, factory } from '@danielsimonjr/mathts-core/internal';
 import { type TypedFunction } from '@danielsimonjr/mathts-core/factory-substrate';
-import type { Matrix } from '../../shared/types.js';
+interface Matrix {
+  toArray(): unknown[];
+}
 
 const name = 'cross';
 const dependencies = ['typed', 'matrix', 'subtract', 'multiply'];

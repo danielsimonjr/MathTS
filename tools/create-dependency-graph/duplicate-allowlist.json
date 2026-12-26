@@ -122,7 +122,7 @@
     {
       "names": ["Matrix"],
       "filesGlob": [
-        "functions/src/matrix-functions/linear-algebra/sqrtm.ts",
+        "matrix/src/bridge/matrix-factories/linear-algebra/sqrtm.ts",
         "matrix/src/bridge/matrix-factories/zeros-and-ones.ts"
       ],
       "reason": "additional minimal per-consumer structural views of Matrix beyond the is.ts guard pair \u2014 each file declares only the fields/methods it actually reads (sqrtm.ts's spectral helpers; zeros-and-ones.ts's construction path). 2026-07 type-dedup pass."

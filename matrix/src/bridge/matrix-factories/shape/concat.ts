@@ -1,4 +1,5 @@
 import {
+  isNumber,
   clone,
   validateDimension,
   arraySize,
@@ -8,12 +9,12 @@ import {
   factory,
 } from '@danielsimonjr/mathts-core/internal';
 import {
+  factoryIsMatrix as isMatrix,
   factoryIsBigNumber as isBigNumber,
   type TypedFunction,
 } from '@danielsimonjr/mathts-core/factory-substrate';
-import { isMatrix, isNumber } from '../../shared/is.js';
-import { assertAllocSize } from '../../shared/limits.js';
-import type { Matrix } from '../../shared/types.js';
+import { assertAllocSize } from '../../allocation.js';
+import type { BridgeMatrix as Matrix } from '../../bridge-matrix.js';
 
 /** Shape used only for the allocation precheck. Unknown shapes fall through to the existing errors. */
 function concatOperandShape(arg: unknown): number[] | undefined {

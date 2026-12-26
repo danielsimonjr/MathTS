@@ -1,10 +1,17 @@
-import { factory, type ConfigOptions } from '@danielsimonjr/mathts-core/internal';
+import { type Unit, factory, type ConfigOptions } from '@danielsimonjr/mathts-core/internal';
 import {
+  type Decimal as BigNumber,
   factoryIsBigNumber as isBigNumber,
   type TypedFunction,
 } from '@danielsimonjr/mathts-core/factory-substrate';
 
-import type { Matrix, BigNumber, Complex, Unit } from '../../shared/types.js';
+import type { Complex } from '@danielsimonjr/mathts-core';
+
+interface Matrix {
+  get(index: number[]): number;
+  size(): number[];
+  storage(): string;
+}
 
 /** Rotation angle scalar */
 type Scalar = number | BigNumber | Complex | Unit;

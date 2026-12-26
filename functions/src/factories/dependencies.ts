@@ -164,25 +164,53 @@ export {
   boxForScalarConversion,
   BridgeDenseMatrix,
   BridgeSparseMatrix,
+  createColumn,
   createCompatMapSlices,
+  createCompatResize,
+  createConcat,
+  createConcatForCompat,
+  createCount,
+  createCross,
   createCtranspose,
   createDet,
   createDiag,
   createDiagForCompat,
+  createDiff,
   createDot,
   createEigs,
+  createFilter,
   createFlatten,
+  createForEach,
+  createGetMatrixDataType,
   createIdentity,
   createInv,
   createInvForCompat,
+  createKron,
+  createMap,
+  createMapWithSparseResult,
+  createMatrixFromColumns,
+  createMatrixFromFunction,
+  createMatrixFromRows,
+  createOnes,
+  createPinv,
   createQr,
   createQrForCompat,
+  createRange,
   createReshape,
+  createResize,
+  createRotate,
+  createRotationMatrix,
+  createRow,
   createSize,
+  createSqrtm,
+  createSqrtmForCompat,
+  createSqueeze,
+  createTrace,
   createTranspose,
   createUsolve,
   createZeros,
   createZerosAndOnes,
+  rankFactorizationPinv,
   type BridgeMatrix,
   unscaledDet,
   registerUnaryDispatch,
@@ -283,11 +311,6 @@ export type {
 export { createBitNot } from '../bitwise/bitNot.js';
 export { createArg } from './complex-arg.js';
 export { createNot } from '../logical/not.js';
-export { createFilter } from '../matrix-functions/iteration/filter.js';
-export { createForEach } from '../matrix-functions/iteration/forEach.js';
-export { createGetMatrixDataType } from '../matrix-functions/shape/getMatrixDataType.js';
-export { createMap, createMapWithSparseResult } from '../matrix-functions/iteration/map.js';
-export { createSqueeze } from '../matrix-functions/shape/squeeze.js';
 export {
   combinations as typedCombinations,
   combinationsWithRep as typedCombinationsWithRep,
@@ -336,13 +359,6 @@ export { createCompatProd, createProd } from '../statistics/reductions/prod.js';
 export { createBin } from '../string/bin.js';
 export { createHex } from '../string/hex.js';
 export { createOct } from '../string/oct.js';
-export { createOnes } from '../matrix-functions/builders/ones.js';
-export { createKron } from '../matrix-functions/linear-algebra/kron.js';
-export { createMatrixFromFunction } from '../matrix-functions/builders/matrixFromFunction.js';
-export { createMatrixFromColumns } from '../matrix-functions/builders/matrixFromColumns.js';
-export { createMatrixFromRows } from '../matrix-functions/builders/matrixFromRows.js';
-export { createCount } from '../matrix-functions/iteration/count.js';
-export { createTrace } from '../matrix-functions/linear-algebra/trace.js';
 export {
   acceleratedDet,
   correctEigs,
@@ -356,8 +372,6 @@ export { createLsolve, createLsolveForCompat } from '../algebra/solver/lsolve.js
 export { createLsolveAll } from '../algebra/solver/lsolveAll.js';
 export { createUsolveAll } from '../algebra/solver/usolveAll.js';
 export { createCatalan } from '../combinatorics/catalan.js';
-export { createConcatForCompat, createConcat } from '../matrix-functions/shape/concat.js';
-export { createCompatResize, createResize } from '../matrix-functions/shape/resize.js';
 export { createSubset } from '../matrix-functions/shape/subset.js';
 export { createBernoulli } from '../probability/bernoulli.js';
 export { createZpk2tf } from '../signal/systems/zpk2tf.js';
@@ -379,8 +393,6 @@ export {
   createPartitionSelect,
   partitionSelectInPlace,
 } from '../matrix-functions/iteration/partitionSelect.js';
-export { createPinv, rankFactorizationPinv } from '../matrix-functions/linear-algebra/pinv.js';
-export { createRange } from '../matrix-functions/builders/range.js';
 export { createGamma, createSelectedGamma } from '../probability/gamma.js';
 export { createCompareNatural } from '../relational/compareNatural.js';
 export { createEqualText } from '../relational/equalText.js';
@@ -441,11 +453,6 @@ export {
   mathTyped as coreTyped,
   createMathTSTyped,
 } from '@danielsimonjr/mathts-core';
-export { createColumn } from '../matrix-functions/shape/column.js';
-export { createRow } from '../matrix-functions/shape/row.js';
-export { createCross } from '../matrix-functions/linear-algebra/cross.js';
-export { createDiff } from '../matrix-functions/iteration/diff.js';
-export { createSqrtm, createSqrtmForCompat } from '../matrix-functions/linear-algebra/sqrtm.js';
 export { createLup } from '../algebra/decomposition/lup.js';
 export { createSlu } from '../algebra/decomposition/slu.js';
 export { createCsChol } from '../algebra/sparse/csChol.js';
@@ -488,9 +495,7 @@ export { createDerivative, createReferenceDerivative } from '../algebra/symbolic
 export { createRationalize, createRuleEngineRationalize } from '../algebra/symbolic/rationalize.js';
 export { createSetUnion } from '../set/setUnion.js';
 export { createSymbolicEqual } from '../algebra/symbolic/symbolicEqual.js';
-export { createRotationMatrix } from '../matrix-functions/builders/rotationMatrix.js';
 export { createSchur, createSchurForCompat } from '../algebra/decomposition/schur.js';
-export { createRotate } from '../matrix-functions/shape/rotate.js';
 export { createSylvester } from '../algebra/matrix-equations/sylvester.js';
 export { createLyap } from '../algebra/matrix-equations/lyap.js';
 export {

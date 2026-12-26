@@ -1,5 +1,5 @@
 import { validateIndex } from '@danielsimonjr/mathts-core/internal';
-import { isMatrix } from '../../shared/is.js';
+import { factoryIsMatrix as isMatrix } from '@danielsimonjr/mathts-core/factory-substrate';
 
 interface MatrixLike {
   size(): number[];

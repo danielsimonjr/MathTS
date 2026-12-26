@@ -63,6 +63,7 @@ export {
   isIndexNode,
   isObjectNode,
   isAccessorNode,
+  isMatrix as factoryIsMatrix,
   isDenseMatrix as factoryIsDenseMatrix,
   isSparseMatrix as factoryIsSparseMatrix,
   isUnit as factoryIsUnit,

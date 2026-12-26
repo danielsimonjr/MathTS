@@ -9,11 +9,11 @@ import {
   type ConfigOptions,
 } from '@danielsimonjr/mathts-core/internal';
 import {
+  factoryIsMatrix as isMatrix,
   factoryIsBigNumber as isBigNumber,
   type TypedFunction,
 } from '@danielsimonjr/mathts-core/factory-substrate';
-import { isMatrix } from '../../shared/is.js';
-import { assertAllocSize } from '../../shared/limits.js';
+import { assertAllocSize } from '../../allocation.js';
 
 interface MatrixType {
   valueOf(): unknown[];

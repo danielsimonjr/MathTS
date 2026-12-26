@@ -1,6 +1,6 @@
 import { arraySize as size, factory } from '@danielsimonjr/mathts-core/internal';
-import { assertAllocSize } from '../../shared/limits.js';
-import { createKronArrayKernel } from '../kron-arrays.js';
+import { assertAllocSize } from '../../allocation.js';
+import { createKronArrayKernel } from './kron-arrays.js';
 
 /** Reject a Kronecker result larger than the dense allocation cap. */
 function assertKronSize(sx: readonly number[], sy: readonly number[]): void {

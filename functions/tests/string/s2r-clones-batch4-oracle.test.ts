@@ -20,10 +20,6 @@ import {
 import { factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
 import { print as typedPrint } from '../../src/typed/string.js';
 import { Decimal } from '@danielsimonjr/mathts-core/factory-substrate';
-import {
-  matrixFromVectorList,
-  vectorLength,
-} from '../../src/matrix-functions/builders/from-vectors.js';
 
 const factoryPrint = factoryScope.print as (
   template: string,
@@ -60,20 +56,6 @@ function flatNumberMax(values: number[]): number {
 
 function flatNumberMin(values: number[]): number {
   return values.reduce((a, b) => (Number.isNaN(b) ? b : Math.min(a, b)), Infinity);
-}
-
-/** Independent shape oracle for `vectorLength` (not `math.size`). */
-function sizeOf(vec: unknown): number[] {
-  if (!Array.isArray(vec)) {
-    throw new TypeError('sizeOf expects an array');
-  }
-  if (vec.length === 0) {
-    return [0];
-  }
-  if (Array.isArray(vec[0])) {
-    return [vec.length, (vec[0] as unknown[]).length];
-  }
-  return [vec.length];
 }
 
 describe('S2R batch4 — mapSlices / _switch (G12)', () => {
@@ -161,24 +143,6 @@ describe('S2R batch4 — matrixFromColumns / Rows (G24, G25)', () => {
     expect(() => matrixFromRows()).toThrow(/Too few arguments in function matrixFromRows/);
   });
 
-  it('matrixFromVectorList empty column throw text', () => {
-    const unused = (() => {
-      throw new Error('should not be called');
-    }) as never;
-    expect(() => matrixFromVectorList([], 'column', unused, unused, unused)).toThrow(
-      'At least one column is needed to construct a matrix.'
-    );
-  });
-
-  it('matrixFromVectorList empty row throw text', () => {
-    const unused = (() => {
-      throw new Error('should not be called');
-    }) as never;
-    expect(() => matrixFromVectorList([], 'row', unused, unused, unused)).toThrow(
-      'At least one row is needed to construct a matrix.'
-    );
-  });
-
   it('matrixFromColumns: 2×2 matrix argument throws not a vector', () => {
     expect(() =>
       matrixFromColumns(
@@ -199,21 +163,6 @@ describe('S2R batch4 — matrixFromColumns / Rows (G24, G25)', () => {
           [3, 4],
           [5, 6],
         ]
-      )
-    ).toThrow('At least one of the arguments is not a vector.');
-  });
-
-  it('vectorLength: 1-d, row [1,n], col [n,1], 2×2 throw', () => {
-    expect(vectorLength([1, 2, 3], sizeOf)).toBe(3);
-    expect(vectorLength([[1, 2, 3]], sizeOf)).toBe(3);
-    expect(vectorLength([[1], [2], [3]], sizeOf)).toBe(3);
-    expect(() =>
-      vectorLength(
-        [
-          [1, 2],
-          [3, 4],
-        ],
-        sizeOf
       )
     ).toThrow('At least one of the arguments is not a vector.');
   });

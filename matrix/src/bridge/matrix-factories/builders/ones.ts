@@ -1,5 +1,5 @@
 import { factory } from '@danielsimonjr/mathts-core/internal';
-import { createZerosAndOnes, Dependencies } from '@danielsimonjr/mathts-matrix/internal';
+import { createZerosAndOnes, Dependencies } from '../zeros-and-ones.js';
 
 const name = 'ones';
 const dependencies = ['typed', 'config', 'matrix', 'BigNumber'];

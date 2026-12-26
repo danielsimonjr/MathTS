@@ -1,4 +1,4 @@
-import { isMatrix } from '../../shared/is.js';
+import { factoryIsMatrix as isMatrix } from '@danielsimonjr/mathts-core/factory-substrate';
 import {
   arraySize,
   factory,

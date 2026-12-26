@@ -4,7 +4,7 @@ import {
   noMatrix,
   type TypedFunction,
 } from '@danielsimonjr/mathts-core/factory-substrate';
-import { assertAllocSize } from '../../shared/limits.js';
+import { assertAllocSize } from '../../allocation.js';
 
 // Type definitions for range
 interface MatrixType {
