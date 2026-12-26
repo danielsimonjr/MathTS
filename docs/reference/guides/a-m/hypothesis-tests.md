@@ -1,6 +1,6 @@
 # Hypothesis Tests
 
-Choose a test for paired or independent samples and check its distributional assumptions. Interpret the p-value relative to the stated null hypothesis.
+Use [`ttest`](../../functions/statistics/matlab-procedures/a-t/ttest.md) to compare one sample to a reference mean or to compare paired observations. Preserve the pairing when measuring the same subjects twice. Use [`ttest2`](../../functions/statistics/matlab-procedures/a-t/ttest2.md) for two independent samples and check the variance assumption.
 
 [All guides](../../functions.md#domain-guides) · [Export signatures](../../functions.md#complete-export-index)
 
@@ -27,12 +27,14 @@ Choose a test for paired or independent samples and check its distributional ass
 - [`chiSquareTest`](../../functions/statistics/tests-of-significance/a-p/chiSquareTest.md)
 - [`cochranQ`](../../functions/statistics/statistical-inference/a-e/cochranQ.md)
 - [`coeftest`](../../functions/statistics/statistical-models/a-c/coeftest-2.md)
+- [`coefTest`](../../functions/statistics/statistical-models/a-c/coefTest.md)
 - [`cohensKappa`](../../functions/statistics/statistical-inference/a-e/cohensKappa.md)
 - [`combinePvalues`](../../functions/statistics/statistical-inference/a-e/combinePvalues.md)
 - [`conoverTest`](../../functions/statistics/statistical-inference/a-e/conoverTest.md)
 - [`cramerVonMises`](../../functions/statistics/statistical-inference/a-e/cramerVonMises.md)
 - [`cramerVonMises2Samp`](../../functions/statistics/statistical-inference/a-e/cramerVonMises2Samp.md)
 - [`dagostinoTest`](../../functions/statistics/tests-of-significance/a-p/dagostinoTest.md)
+- [`devianceTest`](../../functions/statistics/statistical-models/d-e/devianceTest.md)
 - [`dunnett`](../../functions/statistics/statistical-inference/a-e/dunnett.md)
 - [`eppsSingleton2Samp`](../../functions/statistics/statistical-inference/a-e/eppsSingleton2Samp.md)
 - [`fisherExact`](../../functions/statistics/statistical-inference/f-q/fisherExact.md)
@@ -55,6 +57,8 @@ Choose a test for paired or independent samples and check its distributional ass
 - [`kuiperTest`](../../functions/statistics/statistical-inference/f-q/kuiperTest.md)
 - [`kurtosistest`](../../functions/statistics/tests-of-significance/a-p/kurtosistest.md)
 - [`leveneTest`](../../functions/statistics/tests-of-significance/a-p/leveneTest.md)
+- [`linhyptest`](../../functions/statistics/statistical-models/l/linhyptest.md)
+- [`locationEquivalenceTest`](../../functions/statistics/distribution-api/l-t/locationEquivalenceTest.md)
 - [`logrank`](../../functions/statistics/distribution-functions/l-m/logrank.md)
 - [`logRankTest`](../../functions/statistics/statistical-inference/f-q/logRankTest.md)
 - [`mannWhitneyTest`](../../functions/statistics/tests-of-significance/a-p/mannWhitneyTest.md)
@@ -79,6 +83,7 @@ Choose a test for paired or independent samples and check its distributional ass
 - [`permutationTest`](../../functions/statistics/tests-of-significance/a-p/permutationTest.md)
 - [`pillaiTraceTest`](../../functions/statistics/statistical-models/p-r/pillaiTraceTest.md)
 - [`pointbiserialr`](../../functions/statistics/correlation-measures/p-x/pointbiserialr.md)
+- [`PointProcessFitTest`](../../functions/statistics/stochastic-processes/i-p/PointProcessFitTest.md)
 - [`poissonMeansTest`](../../functions/statistics/statistical-inference/f-q/poissonMeansTest.md)
 - [`powerDivergence`](../../functions/statistics/statistical-inference/f-q/powerDivergence.md)
 - [`principalComponentAnalysis`](../../functions/statistics/tests-of-significance/a-p/principalComponentAnalysis.md)
@@ -93,12 +98,14 @@ Choose a test for paired or independent samples and check its distributional ass
 - [`signTest`](../../functions/statistics/statistical-inference/r-w/signTest.md)
 - [`skewtest`](../../functions/statistics/tests-of-significance/s-t/skewtest.md)
 - [`somersd`](../../functions/statistics/correlation-measures/p-x/somersd.md)
+- [`spatialRandomnessTest`](../../functions/statistics/spatial-statistics/c-s/spatialRandomnessTest.md)
 - [`spearmanRankTest`](../../functions/statistics/correlation-measures/p-x/spearmanRankTest.md)
 - [`spearmanrho`](../../functions/statistics/correlation-measures/p-x/spearmanrho.md)
 - [`sphericityEpsilon`](../../functions/statistics/statistical-models/s/sphericityEpsilon.md)
 - [`statisticalPower`](../../functions/statistics/statistical-inference/r-w/statisticalPower.md)
 - [`studentTTest`](../../functions/statistics/tests-of-significance/s-t/studentTTest.md)
 - [`studentTTestPaired`](../../functions/statistics/tests-of-significance/s-t/studentTTestPaired.md)
+- [`testDeviance`](../../functions/statistics/statistical-models/t-x/testDeviance.md)
 - [`ThreeSigma`](../../functions/functions/numeric/t-w/ThreeSigma.md)
 - [`ttestIndFromStats`](../../functions/statistics/tests-of-significance/s-t/ttestIndFromStats.md)
 - [`tukeyHSD`](../../functions/statistics/statistical-inference/r-w/tukeyHSD.md)

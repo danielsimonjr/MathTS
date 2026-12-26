@@ -1,6 +1,6 @@
 # Parallel Execution Model
 
-Review worker-pool setup, dispatch thresholds and cleanup. Read each signature to distinguish immediate results from promises.
+Await [`initializePool`](../../functions/arithmetic/arith-dispatch/a-l/initializePool.md) before a batch. Use [`shouldParallelize`](../../functions/arithmetic/arith-dispatch/m-s/shouldParallelize.md) to check eligibility at the global threshold. Await outstanding tasks before calling [`terminatePool`](../../functions/arithmetic/arith-dispatch/t-v/terminatePool.md). After shutdown, initialize the pool again before starting another batch.
 
 [All guides](../../functions.md#domain-guides) · [Export signatures](../../functions.md#complete-export-index)
 

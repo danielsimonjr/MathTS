@@ -1,12 +1,34 @@
 # Set Operations
 
-Combine collections by membership. Check how duplicates and element order affect the result.
+Multiset operations account for repeated elements. If an item occurs twice in one input and three times in the other, [`setIntersect`](../../functions/functions/typed/s-1/setIntersect.md) keeps two copies and [`setUnion`](../../functions/functions/typed/s-1/setUnion.md) keeps three. Use [`setDistinct`](../../functions/functions/typed/s-1/setDistinct.md) when each value should appear only once.
 
 [All guides](../../functions.md#domain-guides) · [Export signatures](../../functions.md#complete-export-index)
 
 ## Functions
 
+- [`allunique`](../../functions/functions/typed/a-1/allunique.md)
+- [`containsAll`](../../functions/functions/combinatorics/c-e/containsAll.md)
+- [`containsAny`](../../functions/functions/combinatorics/c-e/containsAny.md)
+- [`containsExactly`](../../functions/functions/combinatorics/c-e/containsExactly.md)
+- [`containsNone`](../../functions/functions/combinatorics/c-e/containsNone.md)
+- [`containsOnly`](../../functions/functions/combinatorics/c-e/containsOnly.md)
+- [`deleteAdjacentDuplicates`](../../functions/functions/combinatorics/c-e/deleteAdjacentDuplicates.md)
+- [`deleteDuplicates`](../../functions/functions/combinatorics/c-e/deleteDuplicates.md)
+- [`deleteDuplicatesBy`](../../functions/functions/typed/d-1/deleteDuplicatesBy.md)
+- [`disjointQ`](../../functions/functions/combinatorics/c-e/disjointQ.md)
+- [`duplicateFreeQ`](../../functions/functions/combinatorics/c-e/duplicateFreeQ.md)
+- [`intersect1d`](../../functions/functions/typed/i-1/intersect1d.md)
+- [`intersectingQ`](../../functions/functions/combinatorics/h-m/intersectingQ.md)
+- [`intersectSet`](../../functions/functions/typed/i-1/intersectSet.md)
+- [`intervalIntersection`](../../functions/functions/numeric/i/intervalIntersection.md)
+- [`intervalMemberQ`](../../functions/functions/numeric/i/intervalMemberQ.md)
+- [`intervalUnion`](../../functions/functions/numeric/i/intervalUnion.md)
+- [`isin`](../../functions/functions/typed/i-2/isin.md)
+- [`ismember`](../../functions/functions/typed/i-2/ismember.md)
+- [`ismembertol`](../../functions/functions/typed/i-2/ismembertol.md)
+- [`numunique`](../../functions/functions/typed/n-2/numunique.md)
 - [`setCartesian`](../../functions/functions/typed/s-1/setCartesian.md)
+- [`setdiff`](../../functions/functions/typed/s-1/setdiff.md)
 - [`setDifference`](../../functions/functions/typed/s-1/setDifference.md)
 - [`setDisjoint`](../../functions/functions/typed/s-1/setDisjoint.md)
 - [`setDistinct`](../../functions/functions/typed/s-1/setDistinct.md)
@@ -19,3 +41,12 @@ Combine collections by membership. Check how duplicates and element order affect
 - [`setSize`](../../functions/functions/typed/s-1/setSize.md)
 - [`setSymDifference`](../../functions/functions/typed/s-1/setSymDifference.md)
 - [`setUnion`](../../functions/functions/typed/s-1/setUnion.md)
+- [`setxor`](../../functions/functions/typed/s-1/setxor.md)
+- [`union`](../../functions/functions/typed/u-v/union.md)
+- [`union1d`](../../functions/functions/typed/u-v/union1d.md)
+- [`unique`](../../functions/functions/typed/u-v/unique.md)
+- [`uniqueAll`](../../functions/functions/typed/u-v/uniqueAll.md)
+- [`uniqueCounts`](../../functions/functions/typed/u-v/uniqueCounts.md)
+- [`uniqueInverse`](../../functions/functions/typed/u-v/uniqueInverse.md)
+- [`uniquetol`](../../functions/functions/typed/u-v/uniquetol.md)
+- [`uniqueValues`](../../functions/functions/typed/u-v/uniqueValues.md)
