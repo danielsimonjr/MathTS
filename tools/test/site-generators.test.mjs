@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { UNCATEGORIZED, parseReferenceIndex } from '../reference-index.mjs';
 import {
+  escapeHtml,
   listFunctionPages,
   pageHtmlPath,
   renderInline,
@@ -567,12 +568,49 @@ test('a package page lists one card per API index entry and links its reference 
         /<div class="func-name"><a href="\.\.\/(reference\/functions\/[^"]+)">([^<]+)<\/a><\/div>/g
       ),
     ];
-    assert.ok(relLinks.length > 10, 'core page links its public reference pages');
+    assert.equal(
+      relLinks.length,
+      core.match(/class="func-card"/g).length,
+      'every core card has a detail page'
+    );
+    assert.match(core, /href="..\/reference\/functions\/core\/exports\/VERSION.html">VERSION<\/a>/);
+    assert.doesNotMatch(core, /VERSION\(…\)|See the API index and the package docs/);
     for (const [, href, name] of relLinks) {
+      if (href.startsWith('reference/functions/core/exports/')) {
+        const page = readFileSync(join(out, href), 'utf8');
+        assert.ok(page.includes(`<h1>${name}</h1>`), href);
+        assert.ok(page.includes(`import { ${name} } from '@danielsimonjr/mathts-core'`), href);
+        continue;
+      }
       const mdTarget = href.replace(/^reference\/functions\//, '').replace(/\.html$/, '.md');
       assert.ok(publicPages.has(mdTarget), `${name} links a page the API index links`);
       assert.ok(href.endsWith(`/${name}.html`), `${name} links the page named after it`);
     }
+    const detail = (pkg, name) =>
+      readFileSync(join(out, 'reference', 'functions', pkg, 'exports', name + '.html'), 'utf8');
+    assert.match(
+      detail('assembly', 'fft'),
+      /fft\(data: Float64Array, n: number, inverse: number\): void/
+    );
+    assert.match(detail('assembly', 'PI'), /PI\.value +\/\/ 3\.14159/);
+    assert.doesNotMatch(detail('matrix', 'Matrix'), /new Matrix/);
+    assert.match(detail('statistics', 'Covariance'), /Covariance\.fromDiagonal/);
+    assert.match(detail('geometry', 'Rotation'), /Rotation\.identity/);
+    assert.match(
+      detail('parallel-worker', 'MathWorkerPool'),
+      /from '@danielsimonjr\/mathts-parallel'/
+    );
+    assert.match(detail('compat', 'addDependencies'), /createAdd/);
+    assert.match(detail('core', 'Complex'), /new Complex\(re: number, im\?: number\)/);
+    assert.match(detail('core', 'ObjectWrappingMap'), /plain object/);
+
+    assert.match(detail('compat', 'factory'), /factory\(name, dependencies, create, meta\?\)/);
+    assert.doesNotMatch(detail('compat', 'FunctionNode'), /evaluate\(scope/);
+    assert.match(detail('compat', 'transpose'), /transpose\(x\)/);
+    assert.match(detail('compat', 'dot'), /dot\(Array, Array\)/);
+    assert.doesNotMatch(detail('compat', 'config'), /config\(options\)/);
+    assert.match(detail('compat', 'config'), /config\(\)/);
+
     // No create* DI factory name in any package page (the audit examples at least).
     const banned = ['createAbs', 'createSin', 'createPow', 'createTranspose', 'createConstantNode'];
     const allPages = readdirSync(join(out, 'functions'));
@@ -587,7 +625,7 @@ test('a package page lists one card per API index entry and links its reference 
   }
 });
 
-test('the site publishes only the pages the API index links, plus their category indexes', () => {
+test('the site publishes only public function pages, category indexes and linked export descriptions', () => {
   const out = scratch();
   try {
     assert.equal(run(LANDING, [`--out=${out}`]).status, 0);
@@ -601,7 +639,44 @@ test('the site publishes only the pages the API index links, plus their category
       }
     };
     walk('');
-    const renderedSet = new Set(rendered.map((f) => f.replace(/\.html$/, '.md')));
+    const dedicated = new Set();
+    for (const file of readdirSync(join(out, 'functions'))) {
+      const page = readFileSync(join(out, 'functions', file), 'utf8');
+      for (const match of page.matchAll(
+        /class="func-name"><a href="\.\.\/reference\/functions\/([^"]+\/exports\/[^"]+\.html)"/g
+      )) {
+        assert.ok(match[1].startsWith(file.slice(0, -5) + '/exports/'), match[1]);
+        dedicated.add(match[1]);
+      }
+    }
+    assert.ok(dedicated.size > 0);
+    assert.deepEqual(new Set(rendered.filter((f) => f.includes('/exports/'))), dedicated);
+    assert.equal(new Set([...dedicated].map((f) => f.toLowerCase())).size, dedicated.size);
+    // Check the descriptions against the actual page identity. Catch a misspelled
+    // key, an unused entry or a shared name hiding a package-specific definition.
+    const descriptions = JSON.parse(
+      readFileSync(join(REPO, 'tools/function-pages/export-descriptions.json'), 'utf8')
+    );
+    const used = new Set();
+    for (const file of dedicated) {
+      const html = readFileSync(join(root, file), 'utf8');
+      const name = html.match(/<h1>([^<]+)<\/h1>/)?.[1];
+      assert.ok(name, file);
+      const scoped = file.split('/')[0] + '/' + name;
+      const key = Object.hasOwn(descriptions, scoped) ? scoped : name;
+      if (!Object.hasOwn(descriptions, key)) continue; // Embedded help and dependency bundles.
+      const text = descriptions[key];
+      assert.ok(typeof text === 'string' && text.trim(), key);
+      assert.ok(html.includes(`<p>${escapeHtml(text)}</p>`), file);
+      used.add(key);
+    }
+    assert.deepEqual(
+      Object.keys(descriptions).filter((key) => !used.has(key)),
+      []
+    );
+    const renderedSet = new Set(
+      rendered.filter((f) => !dedicated.has(f)).map((f) => f.replace(/\.html$/, '.md'))
+    );
     const expected = publishedPagesFromApiIndex();
     // Every API-index-linked page renders, with the ancestor indexes its breadcrumb needs.
     assert.equal(renderedSet.size, expected.size);

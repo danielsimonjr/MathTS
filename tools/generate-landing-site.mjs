@@ -14,10 +14,9 @@
  * `create*` dependency-injection factory, no internal-only export.
  *
  * The curated reference (`docs/reference/functions.md`, the COMPLETE maintainer
- * inventory) still contributes the per-name descriptions, signatures, types and
- * acceleration tier when it carries a name, read through the same table walk as before.
- * It contributes NAMES to nothing on the site. A file without its import block still
- * renders (descriptions alone are optional).
+ * inventory) supplies optional type and acceleration metadata. Each listing gets
+ * its description and syntax from its own detail page. The public API determines
+ * which names belong on the site.
  *
  * Inputs (read-only):
  *   assembleData()                 the public API index data (imports the built packages)
@@ -44,6 +43,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assembleData } from './generate-public-api-index.mjs';
 import { renderFunctionPages, listFunctionPages } from './site-function-pages.mjs';
+import { renderExportPages, surfaceSlug } from './site-export-pages.mjs';
 import { THEME_CSS } from './site-theme.mjs';
 import {
   DEFAULT_REF,
@@ -84,9 +84,9 @@ async function runMain() {
   });
 
   // ---------------------------------------------------------------------------
-  // 2. Curated signatures / descriptions / columns (names only; no listing source).
+  // 2. Optional type and acceleration metadata from the curated tables.
   // ---------------------------------------------------------------------------
-  /** @type {Map<string, {sigs: string[], desc: string, extra: Record<string,string>, domain: string}>} */
+  /** @type {Map<string, Record<string, string>>} */
   const info = new Map();
 
   const curatedText = readFileSync(REFERENCE, 'utf8');
@@ -124,56 +124,17 @@ async function runMain() {
         header = cells.map((c) => c.toLowerCase());
         continue;
       }
+      if (!header.includes('description')) continue;
       const sigs = [...cells[0].matchAll(/`([^`]+)`/g)].map((m) => m[1]);
       if (!sigs.length) continue;
       const extra = {};
       header.forEach((h, i) => {
         if (i >= 2 && cells[i]) extra[h] = cells[i];
       });
-      const desc = cells[1] ?? '';
       for (const sig of sigs) {
         const name = sig.match(/^([A-Za-z_$][\w$]*)/)?.[1];
         if (!name) continue;
-        const cur = info.get(name);
-        if (cur) {
-          if (!cur.sigs.includes(sig)) cur.sigs.push(sig);
-        } else info.set(name, { sigs: [sig], desc, extra, domain: section });
-      }
-      continue;
-    }
-  }
-
-  // 2b. Prose fallback: for a name with no table row, the first paragraph of the
-  // curated text that mentions it in backticks (outside code fences and tables).
-  /** @type {Map<string, string>} */
-  const prose = new Map();
-  {
-    const paras = [];
-    let buf = [];
-    let fence = false;
-    for (const line of curatedText.split('\n')) {
-      if (line.trimStart().startsWith('```')) {
-        fence = !fence;
-        continue;
-      }
-      if (fence || line.startsWith('|') || line.startsWith('#') || line.startsWith('<!--')) {
-        if (buf.length) paras.push(buf.join(' '));
-        buf = [];
-        continue;
-      }
-      if (line.trim() === '') {
-        if (buf.length) paras.push(buf.join(' '));
-        buf = [];
-      } else buf.push(line.trim().replace(/^[-*]\s+/, ''));
-    }
-    if (buf.length) paras.push(buf.join(' '));
-    for (const para of paras) {
-      for (const m of para.matchAll(/`([A-Za-z_$][\w$]*)(?:\([^`]*\))?`/g)) {
-        if (!prose.has(m[1]))
-          prose.set(
-            m[1],
-            para.length > 320 ? para.slice(0, 317).replace(/\s+\S*$/, '') + '…' : para
-          );
+        if (!info.has(name)) info.set(name, extra);
       }
     }
   }
@@ -196,10 +157,6 @@ async function runMain() {
       .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, t, u) =>
         /^https?:/.test(u) ? `<a href="${u}">${t}</a>` : t
       );
-  /** The URL slug of an indexed surface (workspace key + subpath leaf; lowercase). */
-  const slug = (pkgKey, subpath) =>
-    pkgKey.toLowerCase() + (subpath ? `-${subpath.replace(/^\.\//, '')}` : '');
-
   const today = new Date().toISOString().slice(0, 10);
   /** The footer HTML for a page `depth` directory levels under the site root. */
   const footer = (depth) => {
@@ -238,7 +195,8 @@ async function runMain() {
 
   // The public reference pages, rendered first: the package pages below link names to
   // them through the API index data.
-  const { pages: renderedPages } = renderFunctionPages(OUT, publicPages);
+  const { pages: renderedPages, cards } = renderFunctionPages(OUT, publicPages);
+  const exportsRendered = renderExportPages(OUT, data, cards);
 
   const INDEX_CSS = `${THEME_CSS}
 .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
@@ -286,58 +244,40 @@ h1 span { color: var(--accent); }
 .types { color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
 .accel { color: var(--orange); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
 .undocumented { color: var(--text2); font-style: italic; }
-.prose { color: var(--text2); }
+.func-name, .example { overflow-wrap: anywhere; }
 h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--border); }`;
 
   // ---------------------------------------------------------------------------
   // 5. Package pages: one page per indexed surface, entries grouped by category.
   // ---------------------------------------------------------------------------
   const surfaces = [];
-  let documentedFns = 0;
-  const curatedCounted = new Set(); // count curated coverage once per (surface, name)
   for (const pkg of data.packages) {
     const heading = pkg.subpath ? `${pkg.npmName}${pkg.subpath.replace(/^\./, '')}` : pkg.npmName;
-    const file = `${slug(pkg.key, pkg.subpath)}.html`;
+    const file = `${surfaceSlug(pkg)}.html`;
     const catBlocks = pkg.categories
       .map((cat) => {
         const catCards = cat.names
           .map((n) => {
-            const dedupeKey = `${pkg.key}|${n.name}`;
-            if (!curatedCounted.has(dedupeKey)) {
-              curatedCounted.add(dedupeKey);
-              if (info.get(n.name) || prose.has(n.name)) documentedFns++;
+            const card = cards.get(n.htmlHref);
+            if (!card?.description || !card.syntax) {
+              throw new Error(`Missing detail for ${heading}.${n.name} (${n.htmlHref})`);
             }
-            const f = info.get(n.name);
-            const fromProse = !f && prose.get(n.name);
-            const desc = f
-              ? md(f.desc)
-              : fromProse
-                ? `<span class="prose">${md(fromProse)}</span>`
-                : '<span class="undocumented">See the API index and the package docs for details.</span>';
-            const sigs = f?.sigs ?? [n.summary || `${n.name}(…)`];
+            const extra = n.detail ? undefined : info.get(n.name);
             const meta = [];
-            if (f?.extra.types)
+            if (extra?.types)
               meta.push(
-                `<span><span class="k">Types</span><span class="types">${md(f.extra.types)}</span></span>`
+                `<span><span class="k">Types</span><span class="types">${md(extra.types)}</span></span>`
               );
-            if (f?.extra.accel && f.extra.accel !== '—')
+            if (extra?.accel && extra.accel !== '—')
               meta.push(
-                `<span><span class="k">Accel</span><span class="accel">${md(f.extra.accel)}</span></span>`
+                `<span><span class="k">Accel</span><span class="accel">${md(extra.accel)}</span></span>`
               );
-            // The index href (docs/api-relative, `../reference/functions/…`) resolves the
-            // same from site/functions/, one level under the site root.
-            const pageHref = n.href.startsWith(FUNCTION_PAGE_PREFIX)
-              ? n.href.replace(/\.md$/, '.html')
-              : null;
-            const funcName = pageHref
-              ? `<a href="${esc(pageHref)}">${esc(n.name)}</a>`
-              : esc(n.name);
             return `<div class="func-card" id="${esc(n.name)}" data-name="${esc(n.name.toLowerCase())}">
-  <div class="func-name">${funcName}</div>
-  <div class="func-desc">${desc}</div>
+  <div class="func-name"><a href="../${esc(n.htmlHref)}">${esc(n.name)}</a></div>
+  <div class="func-desc">${card.description}</div>
   <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">${sigs.map(esc).join('\n')}</div>
+    <div class="func-section-title">${card.label}</div>
+    <div class="example">${esc(card.syntax)}</div>
   </div>${meta.length ? `\n  <div class="meta">${meta.join('')}</div>` : ''}
 </div>`;
           })
@@ -363,7 +303,8 @@ ${PAGE_CSS}
 <div class="container">
 <header>
   <div class="breadcrumb"><a href="../index.html">MathTS Reference</a> &rsaquo; ${esc(heading)}</div>
-  <h1><span>${esc(pkg.npmName)}</span>${pkg.subpath ? `<code>${esc(pkg.subpath)}</code>` : ''} (${pkg.entryCount})</h1>
+  <h1><span>${esc(heading)}</span> (${pkg.entryCount})</h1>
+  <p><a href="../API.html">Public API index</a> · <a href="${esc(GITHUB)}/blob/${esc(REF)}/docs/api/${esc(pkg.docPage)}">Package guide</a></p>
   ${pkg.description ? `<p class="cat-desc">${esc(pkg.description)}</p>` : ''}
 </header>
 
@@ -467,7 +408,7 @@ function filterCards() {
   writeFileSync(resolve(OUT, 'index.html'), index);
 
   console.log(
-    `landing site: ${totals.packages} indexed surfaces, ${totals.entries} public exports (${documentedFns} with curated reference rows), ` +
+    `landing site: ${totals.packages} indexed surfaces, ${totals.entries} public exports (${exportsRendered} dedicated export pages), ` +
       `${renderedPages} public reference pages (${publicPages.size} index-linked) → ${OUT}`
   );
 }

@@ -335,7 +335,7 @@ function bodyLinkFilter(htmlDir, published) {
   };
 }
 
-const FUNCTION_PAGE_CSS = `${THEME_CSS}
+export const FUNCTION_PAGE_CSS = `${THEME_CSS}
 .container { max-width: 960px; margin: 0 auto; padding: 2rem 16px; }
 header { padding-bottom: 1rem; margin-bottom: 2rem; }
 .breadcrumb { font-size: 0.85rem; color: var(--text2); margin-bottom: 0.5rem; }
@@ -366,7 +366,7 @@ th { background: var(--surface); }`;
  *
  * @param {string} outDir - The site output directory (the landing site's `--out`).
  * @param {Set<string>|null} [published] - Pages-root relative `.md` paths to publish.
- * @returns {{ nameToHtml: Map<string, string>, pages: number }}
+ * @returns {{ nameToHtml: Map<string, string>, pages: number, cards: Map<string, object> }}
  */
 export function renderFunctionPages(outDir, published = null) {
   const files = listFunctionPages();
@@ -377,6 +377,7 @@ export function renderFunctionPages(outDir, published = null) {
   mkdirSync(destRoot, { recursive: true });
 
   const nameToHtml = new Map();
+  const cards = new Map();
   let pages = 0;
 
   for (const rel of files) {
@@ -427,10 +428,25 @@ ${body}
     mkdirSync(dirname(outPath), { recursive: true });
     writeFileSync(outPath, html);
     pages++;
-    if (!isIndex) nameToHtml.set(name, htmlRel);
+    if (!isIndex) {
+      nameToHtml.set(name, htmlRel);
+      // Use the introduction and usage from the page the reader will actually visit.
+      // A name alone can describe several different functions across packages.
+      const intro = md
+        .split('<!-- END GENERATED -->')[1]
+        ?.trim()
+        .split(/\r?\n\s*\r?\n/)[0];
+      const syntax = md.match(/\*\*Usage\*\*[^\n]*\s+```(?:ts|text)\r?\n([^\r\n]+)/)?.[1];
+      if (intro)
+        cards.set(htmlRel, {
+          description: renderInline(intro.replace(/\r?\n/g, ' '), () => null),
+          syntax,
+          label: 'Syntax',
+        });
+    }
   }
 
-  return { nameToHtml, pages };
+  return { nameToHtml, pages, cards };
 }
 
 // Command entry point: render under an explicit --out.

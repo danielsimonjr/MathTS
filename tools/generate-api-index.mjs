@@ -14,7 +14,7 @@
  * directory holds no page, when a page has no level-one heading, or when the package
  * file has no https repository URL.
  */
-import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { THEME_CSS } from './site-theme.mjs';
 import { dirname, basename, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -84,7 +84,14 @@ const entries = pages.map((file) => {
   if (h1 < 0) {
     throw new Error(`api-index: ${file} has no level-one heading`);
   }
+  // The stand-alone docs index can be built without the public package listings.
+  // When built as part of the site, expose those listings beside the guides.
+  const slug =
+    { 'wasm.md': 'assembly', 'parallel-workerpool.md': 'parallel-worker' }[file] ??
+    basename(file, '.md');
+  const listing = '../functions/' + slug + '.html';
   return {
+    listing: existsSync(resolve(OUT, listing)) ? listing : null,
     file,
     title: lines[h1].replace(/^# /, '').trim(),
     summary: summarize(lines.slice(h1 + 1)),
@@ -96,7 +103,7 @@ const items = entries
     (e) => `  <li class="entry">
     <a class="title" href="${GITHUB_BLOB}/${esc(e.file)}">${esc(e.title)}</a>
     <p class="summary">${esc(e.summary)}</p>
-    <span class="file">${esc(API_PATH)}/${esc(e.file)}</span>
+    <span class="file">${esc(API_PATH)}/${esc(e.file)}</span>${e.listing ? ` · <a href="${esc(e.listing)}">Browse descriptions</a>` : ''}
   </li>`
   )
   .join('\n');
