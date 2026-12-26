@@ -2313,7 +2313,7 @@ export function generateMarkdown(
     )
     .slice(0, 40); // Top 40 by connectivity
   for (const [filePath, deps] of matrixEntries) {
-    // Use relative path (e.g., "core/src/typed-function/mathts-typed") instead of just basename
+    // Use relative path (e.g., "typed-function/src/mathts-typed") instead of just basename
     const shortPath = filePath.replace(/\.ts$/, '');
     const importsCount = deps.importsFrom.length;
     const exportsCount = deps.exportsTo.length;

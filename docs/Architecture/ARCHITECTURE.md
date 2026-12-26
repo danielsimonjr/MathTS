@@ -23,7 +23,7 @@ The figures in this section come from `docs/Architecture/dependency-graph.json` 
 ## Package Dependency Graph
 
 ```
-typed-function (npm alias) --> core
+typed-function (workspace) --> core
 workerpool (npm alias) --> parallel --> core
 gpu, parallel --> matrix
 core --> expression
@@ -131,7 +131,9 @@ Each tier reads the shared scope after the previous tier updates it.
 The functions build combines these modules in the same order to preserve the registry namespace and chunk bindings.
 Matrix and unit factories live in
 `matrix/src/bridge/matrix-factories/` and `units/src/conversion/`.
-Core adapts typed-function in `core/src/typed-function/`. The expression
+`typed-function/src/mathts-typed.ts` owns dispatch, conversion order and the type registry.
+`core/src/typed.ts` binds the numeric classes and guards once for core and its function registry.
+The expression
 package exports `createParser` from `expression/src/parsing/parser-factory.ts`.
 
 Clone-merge batch 4 (Sprint 2R) shares internals across those factories without

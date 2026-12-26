@@ -13,8 +13,8 @@
 ```ts
 pinv(args_0: number): number
 pinv(args_0: Complex): Complex
-pinv(args_0: BigNumber): BigNumber
 pinv(args_0: Fraction): Fraction
+pinv(args_0: BigNumber): BigNumber
 pinv(...args: unknown[]): unknown
 ```
 

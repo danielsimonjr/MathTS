@@ -4,7 +4,7 @@
     "peerDependencies": {},
     "optionalDependencies": {}
   },
-  "packages/typed-function/package.json": {
+  "typed-function/package.json": {
     "dependencies": {},
     "peerDependencies": {},
     "optionalDependencies": {}

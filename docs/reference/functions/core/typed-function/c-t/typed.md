@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-core`](https://www.npmjs.com/package/@danielsimonjr/mathts-core)
 
-**Source:** [`core/src/typed-function/mathts-typed.ts`](https://github.com/danielsimonjr/MathTS/blob/main/core/src/typed-function/mathts-typed.ts)
+**Source:** [`typed-function/src/mathts-typed.ts`](https://github.com/danielsimonjr/MathTS/blob/main/typed-function/src/mathts-typed.ts)
 
 **Surfaces:** package root
 
@@ -16,7 +16,7 @@ typed(signatures: Record<string, SignatureImpl | ReferTo | ReferToSelf>): TypedF
 typed(...args: Array<string | Record<string, SignatureImpl | ReferTo | ReferToSelf> | TypedFunction | (SignatureImpl & { signature: string; })>): TypedFunction
 ```
 
-**See Also:** [`create`](create.md) · [`createMathTSTyped`](createMathTSTyped.md) · [`createTypedFunction`](createTypedFunction.md) · [`initTypedWasm`](initTypedWasm.md) · [`isTypedWasmAvailable`](isTypedWasmAvailable.md) · [`mathTyped`](mathTyped.md)
+**See Also:** [`create`](create.md) · [`initTypedWasm`](initTypedWasm.md) · [`isTypedWasmAvailable`](isTypedWasmAvailable.md)
 <!-- END GENERATED -->
 
 The default typed-function instance of the vendored package.

@@ -29,16 +29,10 @@ EXCLUDE_DIRS = {
 }
 
 PACKAGES = [
-    "core",
-    "matrix",
-    "functions",
-    "parallel",
-    "expression",
-    "workbook",
-    "compat",
-    "assembly",
-    "packages/typed-function",
-    "parallel/src/workerpool",
+    directory.relative_to(ROOT).as_posix()
+    for pattern in json.loads((ROOT / "package.json").read_text(encoding="utf-8"))["workspaces"]
+    for directory in sorted(ROOT.glob(pattern))
+    if (directory / "package.json").is_file()
 ]
 
 
@@ -451,8 +445,12 @@ def build_dependency_graph(synced_factories):
 
 
 def build_cross_package_deps():
-    """Analyze @mathts/* imports across packages."""
+    """Count imports of MathTS workspaces, including their subpath exports."""
     result = {}
+    workspaces = {
+        json.loads((ROOT / pkg / "package.json").read_text(encoding="utf-8"))["name"]: pkg
+        for pkg in PACKAGES
+    }
     for pkg in PACKAGES:
         src_dir = ROOT / pkg / "src"
         if not src_dir.exists():
@@ -462,8 +460,10 @@ def build_cross_package_deps():
             if "node_modules" in str(f):
                 continue
             content = f.read_text(encoding="utf-8", errors="replace")
-            for m in re.finditer(r"from\s+['\"](@mathts/\w+)['\"]", content):
-                imports[m.group(1)] += 1
+            for m in re.finditer(r"from\s+['\"](@[^/'\"]+/[^/'\"]+)(?:/[^'\"]+)?['\"]", content):
+                name = m.group(1)
+                if name in workspaces and workspaces[name] != pkg:
+                    imports[name] += 1
         if imports:
             result[pkg] = dict(imports)
     return result

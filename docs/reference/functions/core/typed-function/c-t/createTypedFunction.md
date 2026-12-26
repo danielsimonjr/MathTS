@@ -4,17 +4,17 @@
 
 **Package:** [`@danielsimonjr/mathts-core`](https://www.npmjs.com/package/@danielsimonjr/mathts-core)
 
-**Source:** [`core/src/typed-function/mathts-typed.ts`](https://github.com/danielsimonjr/MathTS/blob/main/core/src/typed-function/mathts-typed.ts)
+**Source:** [`core/src/typed.ts`](https://github.com/danielsimonjr/MathTS/blob/main/core/src/typed.ts)
 
 **Surfaces:** package root
 
 **Usage**
 
 ```ts
-createTypedFunction<T>(name: string, signatures: { [signature: string]: (...args: never[]) => T; }, typedInstance?: TypedInstance): (...args: unknown[]) => T
+createTypedFunction<T>(name: string, signatures: { [signature: string]: (...args: never[]) => T; }, typedInstance?: TypedInstance) => (...args: unknown[]) => T
 ```
 
-**See Also:** [`create`](create.md) · [`createMathTSTyped`](createMathTSTyped.md) · [`initTypedWasm`](initTypedWasm.md) · [`isTypedWasmAvailable`](isTypedWasmAvailable.md) · [`mathTyped`](mathTyped.md) · [`typed`](typed.md)
+**See Also:** [`createMathTSTyped`](createMathTSTyped.md) · [`mathTyped`](mathTyped.md) · [`registerNativeTypes`](registerNativeTypes.md)
 <!-- END GENERATED -->
 
 Create a typed function on the shared MathTS instance.

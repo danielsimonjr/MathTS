@@ -15,7 +15,7 @@
     "src/types/fraction/fraction.ts",
     "src/types/bignumber/bignumber.ts",
     "src/types/interfaces.ts",
-    "src/typed-function/**/*.ts",
+    "src/typed.ts",
     "src/function-registry/**/*.ts"
   ],
   "exclude": ["node_modules", "dist", "tests"]

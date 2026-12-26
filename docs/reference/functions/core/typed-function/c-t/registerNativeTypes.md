@@ -4,16 +4,17 @@
 
 **Package:** [`@danielsimonjr/mathts-core`](https://www.npmjs.com/package/@danielsimonjr/mathts-core)
 
-**Source:** [`core/src/typed-function/type-bridge.ts`](https://github.com/danielsimonjr/MathTS/blob/main/core/src/typed-function/type-bridge.ts)
+**Source:** [`core/src/typed.ts`](https://github.com/danielsimonjr/MathTS/blob/main/core/src/typed.ts)
 
 **Surfaces:** package root
 
 **Usage**
 
 ```ts
-registerNativeTypes(): void
+registerNativeTypes() => void
 ```
 
+**See Also:** [`createMathTSTyped`](createMathTSTyped.md) · [`createTypedFunction`](createTypedFunction.md) · [`mathTyped`](mathTyped.md)
 <!-- END GENERATED -->
 
 Set the mathjs duck-typing markers on the native class prototypes.

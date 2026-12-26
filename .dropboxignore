@@ -91,7 +91,7 @@ docs/.docusaurus/
 # Turbo
 .turbo/
 
-# Note: packages/typed-function/ and packages/workerpool/ are now included in this repo
+# The vendored typed-function and workerpool sources are tracked.
 .mcp.txt
 CUsersdanieAppDataLocalTempclaudecoverage.txt
 .npmrc

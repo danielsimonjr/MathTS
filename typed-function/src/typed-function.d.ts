@@ -1,6 +1,6 @@
 /**
  * Ambient module declaration for the vendored `@danielsimonjr/typed-function`
- * 5.0.0-alpha.4 ESM bundle (`packages/typed-function/vendor/typed-function.mjs`).
+ * 5.0.0-alpha.4 ESM bundle (`typed-function/vendor/typed-function.mjs`).
  */
 
 declare module '*/vendor/typed-function.mjs' {

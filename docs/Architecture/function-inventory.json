@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "note": "One record per (name, sourceFile, canonicalName) on any user surface. signatures holds at most 8 rendered call/constructor signatures (each capped at 240 chars); a constant has none. sourceFile is null when the checker cannot tie a name to a declaration (the kind then comes from runtime typeof). surfaces.packageRoot is true when a public entry point that docs/api/README.md lists exports the name. Classification: function = a callable whose surface name is its own declaration name; alias = a re-export of a differently named declaration; helper = a class, constant or unresolved name.",
   "summary": {
-    "records": 8990,
+    "records": 8981,
     "surfaces": {
       "functionsExport": 6998,
       "expressionScope": 1441,
@@ -10,7 +10,7 @@
       "packageRoot": 8226
     },
     "byClassification": {
-      "function": 7515,
+      "function": 7506,
       "alias": 461,
       "helper": 1014
     },
@@ -18,7 +18,7 @@
       "function": 7754,
       "class": 334,
       "constant": 770,
-      "type-guard": 132
+      "type-guard": 123
     },
     "byPackage": {
       "(unresolved)": 27,
@@ -26,19 +26,19 @@
       "assembly": 335,
       "autograd": 10,
       "compat": 792,
-      "core": 364,
+      "core": 346,
       "expression": 84,
       "functions": 3793,
       "geometry": 440,
       "gpu": 30,
       "matrix": 474,
-      "packages/typed-function": 35,
       "parallel": 98,
       "plot": 25,
       "signal": 681,
       "statistics": 1418,
       "tensor": 118,
       "trigonometry": 66,
+      "typed-function": 44,
       "workbook": 28
     },
     "byPackageAndCategory": [
@@ -315,11 +315,11 @@
       {
         "package": "core",
         "category": "(root)",
-        "total": 1,
+        "total": 7,
         "byClassification": {
-          "function": 0,
+          "function": 4,
           "alias": 0,
-          "helper": 1
+          "helper": 3
         }
       },
       {
@@ -420,16 +420,6 @@
           "function": 32,
           "alias": 1,
           "helper": 0
-        }
-      },
-      {
-        "package": "core",
-        "category": "typed-function",
-        "total": 24,
-        "byClassification": {
-          "function": 21,
-          "alias": 0,
-          "helper": 3
         }
       },
       {
@@ -900,16 +890,6 @@
           "function": 14,
           "alias": 0,
           "helper": 11
-        }
-      },
-      {
-        "package": "packages/typed-function",
-        "category": "(root)",
-        "total": 35,
-        "byClassification": {
-          "function": 32,
-          "alias": 0,
-          "helper": 3
         }
       },
       {
@@ -1420,6 +1400,16 @@
           "function": 19,
           "alias": 0,
           "helper": 0
+        }
+      },
+      {
+        "package": "typed-function",
+        "category": "(root)",
+        "total": 44,
+        "byClassification": {
+          "function": 40,
+          "alias": 0,
+          "helper": 4
         }
       },
       {
@@ -20784,8 +20774,8 @@
     {
       "name": "MATHTS_CONVERSIONS",
       "package": "core",
-      "category": "typed-function",
-      "sourceFile": "core/src/typed-function/mathts-typed.ts",
+      "category": "(root)",
+      "sourceFile": "core/src/typed.ts",
       "kind": "constant",
       "canonicalName": "MATHTS_CONVERSIONS",
       "aliasOf": null,
@@ -20801,8 +20791,8 @@
     {
       "name": "MATHTS_TYPES",
       "package": "core",
-      "category": "typed-function",
-      "sourceFile": "core/src/typed-function/mathts-typed.ts",
+      "category": "(root)",
+      "sourceFile": "core/src/typed.ts",
       "kind": "constant",
       "canonicalName": "MATHTS_TYPES",
       "aliasOf": null,
@@ -22779,9 +22769,9 @@
     },
     {
       "name": "NoMatchingSignatureError",
-      "package": "packages/typed-function",
+      "package": "typed-function",
       "category": "(root)",
-      "sourceFile": "packages/typed-function/src/index.ts",
+      "sourceFile": "typed-function/src/index.ts",
       "kind": "class",
       "canonicalName": "NoMatchingSignatureError",
       "aliasOf": null,
@@ -26476,8 +26466,8 @@
         "(args_0: number): [number, number]",
         "(args_0: bigint): [bigint, number]",
         "(args_0: Complex): [number, number]",
-        "(args_0: BigNumber): [BigNumber, BigNumber]",
         "(args_0: Fraction): [Fraction, Fraction]",
+        "(args_0: BigNumber): [BigNumber, BigNumber]",
         "(...args: unknown[]): unknown"
       ],
       "surfaces": {
@@ -30562,9 +30552,9 @@
     },
     {
       "name": "TYPED_FUNCTION_TYPE",
-      "package": "packages/typed-function",
+      "package": "typed-function",
       "category": "(root)",
-      "sourceFile": "packages/typed-function/src/index.ts",
+      "sourceFile": "typed-function/src/index.ts",
       "kind": "constant",
       "canonicalName": "TYPED_FUNCTION_TYPE",
       "aliasOf": null,
@@ -31627,9 +31617,9 @@
     },
     {
       "name": "TypeConversionError",
-      "package": "packages/typed-function",
+      "package": "typed-function",
       "category": "(root)",
-      "sourceFile": "packages/typed-function/src/index.ts",
+      "sourceFile": "typed-function/src/index.ts",
       "kind": "class",
       "canonicalName": "TypeConversionError",
       "aliasOf": null,
@@ -31646,9 +31636,9 @@
     },
     {
       "name": "TypeRegistry",
-      "package": "core",
-      "category": "typed-function",
-      "sourceFile": "core/src/typed-function/mathts-typed.ts",
+      "package": "typed-function",
+      "category": "(root)",
+      "sourceFile": "typed-function/src/mathts-typed.ts",
       "kind": "class",
       "canonicalName": "TypeRegistry",
       "aliasOf": null,
@@ -35352,8 +35342,8 @@
         "(args_0: number): [number, number, number, number]",
         "(args_0: bigint): [number, number, number, number]",
         "(args_0: Complex): [Complex, Complex, Complex, Complex]",
-        "(args_0: BigNumber): [number, number, number, number]",
         "(args_0: Fraction): [number, number, number, number]",
+        "(args_0: BigNumber): [number, number, number, number]",
         "(...args: unknown[]): [number, number, number, number] | [Complex, Complex, Complex, Complex]"
       ],
       "surfaces": {
@@ -35375,10 +35365,10 @@
       "signatures": [
         "(args_0: number): number",
         "(args_0: bigint): number",
-        "(args_0: Complex): Complex",
-        "(args_0: BigNumber): number",
-        "(args_0: Fraction): number",
         "(args_0: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>",
+        "(args_0: Complex): Complex",
+        "(args_0: Fraction): number",
+        "(args_0: BigNumber): number",
         "(...args: unknown[]): number | Float64Array<ArrayBufferLike> | Complex"
       ],
       "surfaces": {
@@ -35400,10 +35390,10 @@
       "signatures": [
         "(args_0: number): number",
         "(args_0: bigint): number",
-        "(args_0: Complex): Complex",
-        "(args_0: BigNumber): number",
-        "(args_0: Fraction): number",
         "(args_0: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>",
+        "(args_0: Complex): Complex",
+        "(args_0: Fraction): number",
+        "(args_0: BigNumber): number",
         "(...args: unknown[]): number | Float64Array<ArrayBufferLike> | Complex"
       ],
       "surfaces": {
@@ -35425,10 +35415,10 @@
       "signatures": [
         "(args_0: number): number",
         "(args_0: bigint): number",
-        "(args_0: Complex): Complex",
-        "(args_0: BigNumber): number",
-        "(args_0: Fraction): number",
         "(args_0: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>",
+        "(args_0: Complex): Complex",
+        "(args_0: Fraction): number",
+        "(args_0: BigNumber): number",
         "(...args: unknown[]): number | Float64Array<ArrayBufferLike> | Complex"
       ],
       "surfaces": {
@@ -35450,10 +35440,10 @@
       "signatures": [
         "(args_0: number): number",
         "(args_0: bigint): number",
-        "(args_0: Complex): Complex",
-        "(args_0: BigNumber): number",
-        "(args_0: Fraction): number",
         "(args_0: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>",
+        "(args_0: Complex): Complex",
+        "(args_0: Fraction): number",
+        "(args_0: BigNumber): number",
         "(...args: unknown[]): number | Float64Array<ArrayBufferLike> | Complex"
       ],
       "surfaces": {
@@ -35514,8 +35504,8 @@
         "(args_0: number): [number, number, number, number]",
         "(args_0: bigint): [number, number, number, number]",
         "(args_0: Complex): [Complex, Complex, Complex, Complex]",
-        "(args_0: BigNumber): [number, number, number, number]",
         "(args_0: Fraction): [number, number, number, number]",
+        "(args_0: BigNumber): [number, number, number, number]",
         "(...args: unknown[]): [number, number, number, number] | [Complex, Complex, Complex, Complex]"
       ],
       "surfaces": {
@@ -42061,10 +42051,10 @@
       "signatures": [
         "(args_0: number): number",
         "(args_0: bigint): number",
-        "(args_0: Complex): Complex",
-        "(args_0: BigNumber): number",
-        "(args_0: Fraction): number",
         "(args_0: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>",
+        "(args_0: Complex): Complex",
+        "(args_0: Fraction): number",
+        "(args_0: BigNumber): number",
         "(...args: unknown[]): number | Float64Array<ArrayBufferLike> | Complex"
       ],
       "surfaces": {
@@ -42086,10 +42076,10 @@
       "signatures": [
         "(args_0: number): number",
         "(args_0: bigint): number",
-        "(args_0: Complex): Complex",
-        "(args_0: BigNumber): number",
-        "(args_0: Fraction): number",
         "(args_0: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>",
+        "(args_0: Complex): Complex",
+        "(args_0: Fraction): number",
+        "(args_0: BigNumber): number",
         "(...args: unknown[]): number | Float64Array<ArrayBufferLike> | Complex"
       ],
       "surfaces": {
@@ -42234,10 +42224,10 @@
       "signatures": [
         "(args_0: number): number",
         "(args_0: bigint): number",
-        "(args_0: Complex): Complex",
-        "(args_0: BigNumber): number",
-        "(args_0: Fraction): number",
         "(args_0: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>",
+        "(args_0: Complex): Complex",
+        "(args_0: Fraction): number",
+        "(args_0: BigNumber): number",
         "(...args: unknown[]): number | Float64Array<ArrayBufferLike> | Complex"
       ],
       "surfaces": {
@@ -42259,10 +42249,10 @@
       "signatures": [
         "(args_0: number): number",
         "(args_0: bigint): number",
-        "(args_0: Complex): Complex",
-        "(args_0: BigNumber): number",
-        "(args_0: Fraction): number",
         "(args_0: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>",
+        "(args_0: Complex): Complex",
+        "(args_0: Fraction): number",
+        "(args_0: BigNumber): number",
         "(...args: unknown[]): number | Float64Array<ArrayBufferLike> | Complex"
       ],
       "surfaces": {
@@ -44132,8 +44122,8 @@
       "signatures": [
         "(args_0: number): number",
         "(args_0: bigint): bigint",
-        "(args_0: BigNumber): BigNumber",
         "(args_0: Int32Array<ArrayBufferLike>): Int32Array<ArrayBufferLike>",
+        "(args_0: BigNumber): BigNumber",
         "(...args: unknown[]): unknown"
       ],
       "surfaces": {
@@ -46418,9 +46408,9 @@
     },
     {
       "name": "buildSignature",
-      "package": "packages/typed-function",
+      "package": "typed-function",
       "category": "(root)",
-      "sourceFile": "packages/typed-function/src/index.ts",
+      "sourceFile": "typed-function/src/index.ts",
       "kind": "function",
       "canonicalName": "buildSignature",
       "aliasOf": null,
@@ -59113,9 +59103,9 @@
     },
     {
       "name": "create",
-      "package": "core",
-      "category": "typed-function",
-      "sourceFile": "core/src/typed-function/mathts-typed.ts",
+      "package": "typed-function",
+      "category": "(root)",
+      "sourceFile": "typed-function/src/mathts-typed.ts",
       "kind": "function",
       "canonicalName": "create",
       "aliasOf": null,
@@ -59132,9 +59122,9 @@
     },
     {
       "name": "create",
-      "package": "packages/typed-function",
+      "package": "typed-function",
       "category": "(root)",
-      "sourceFile": "packages/typed-function/src/index.ts",
+      "sourceFile": "typed-function/src/index.ts",
       "kind": "function",
       "canonicalName": "create",
       "aliasOf": null,
@@ -60044,13 +60034,13 @@
     {
       "name": "createMathTSTyped",
       "package": "core",
-      "category": "typed-function",
-      "sourceFile": "core/src/typed-function/mathts-typed.ts",
+      "category": "(root)",
+      "sourceFile": "core/src/typed.ts",
       "kind": "function",
       "canonicalName": "createMathTSTyped",
       "aliasOf": null,
       "signatures": [
-        "(): TypedInstance"
+        "() => import(\"@danielsimonjr/mathts-typed-function/internal\").TypedInstance"
       ],
       "surfaces": {
         "functionsExport": false,
@@ -60292,9 +60282,9 @@
     },
     {
       "name": "createRobustSubtypeTest",
-      "package": "packages/typed-function",
+      "package": "typed-function",
       "category": "(root)",
-      "sourceFile": "packages/typed-function/src/index.ts",
+      "sourceFile": "typed-function/src/index.ts",
       "kind": "function",
       "canonicalName": "createRobustSubtypeTest",
       "aliasOf": null,
@@ -60311,9 +60301,9 @@
     },
     {
       "name": "createRobustTypeDef",
-      "package": "packages/typed-function",
+      "package": "typed-function",
       "category": "(root)",
-      "sourceFile": "packages/typed-function/src/index.ts",
+      "sourceFile": "typed-function/src/index.ts",
       "kind": "function",
       "canonicalName": "createRobustTypeDef",
       "aliasOf": null,
@@ -60330,9 +60320,9 @@
     },
     {
       "name": "createRobustTypeTest",
-      "package": "packages/typed-function",
+      "package": "typed-function",
       "category": "(root)",
-      "sourceFile": "packages/typed-function/src/index.ts",
+      "sourceFile": "typed-function/src/index.ts",
       "kind": "function",
       "canonicalName": "createRobustTypeTest",
       "aliasOf": null,
@@ -60368,9 +60358,9 @@
     },
     {
       "name": "createSafeConversion",
-      "package": "packages/typed-function",
+      "package": "typed-function",
       "category": "(root)",
-      "sourceFile": "packages/typed-function/src/index.ts",
+      "sourceFile": "typed-function/src/index.ts",
       "kind": "function",
       "canonicalName": "createSafeConversion",
       "aliasOf": null,
@@ -60387,9 +60377,9 @@
     },
     {
       "name": "createSafeConversionDef",
-      "package": "packages/typed-function",
+      "package": "typed-function",
       "category": "(root)",
-      "sourceFile": "packages/typed-function/src/index.ts",
+      "sourceFile": "typed-function/src/index.ts",
       "kind": "function",
       "canonicalName": "createSafeConversionDef",
       "aliasOf": null,
@@ -60731,9 +60721,9 @@
     },
     {
       "name": "createSymbolTypeDef",
-      "package": "packages/typed-function",
+      "package": "typed-function",
       "category": "(root)",
-      "sourceFile": "packages/typed-function/src/index.ts",
+      "sourceFile": "typed-function/src/index.ts",
       "kind": "function",
       "canonicalName": "createSymbolTypeDef",
       "aliasOf": null,
@@ -60750,9 +60740,9 @@
     },
     {
       "name": "createSymbolTypeTest",
-      "package": "packages/typed-function",
+      "package": "typed-function",
       "category": "(root)",
-      "sourceFile": "packages/typed-function/src/index.ts",
+      "sourceFile": "typed-function/src/index.ts",
       "kind": "function",
       "canonicalName": "createSymbolTypeTest",
       "aliasOf": null,
@@ -60846,13 +60836,13 @@
     {
       "name": "createTypedFunction",
       "package": "core",
-      "category": "typed-function",
-      "sourceFile": "core/src/typed-function/mathts-typed.ts",
+      "category": "(root)",
+      "sourceFile": "core/src/typed.ts",
       "kind": "function",
       "canonicalName": "createTypedFunction",
       "aliasOf": null,
       "signatures": [
-        "<T>(name: string, signatures: { [signature: string]: (...args: never[]) => T; }, typedInstance?: TypedInstance): (...args: unknown[]) => T"
+        "<T>(name: string, signatures: { [signature: string]: (...args: never[]) => T; }, typedInstance?: import(\"@danielsimonjr/mathts-typed-function/internal\").TypedInstance) => (...args: unknown[]) => T"
       ],
       "surfaces": {
         "functionsExport": false,
@@ -64605,8 +64595,8 @@
       "aliasOf": null,
       "signatures": [
         "(args_0: boolean): bigint",
-        "(args_0: import(\"@danielsimonjr/mathts-core\").BigNumber): bigint",
         "(args_0: import(\"@danielsimonjr/mathts-core\").Fraction): bigint",
+        "(args_0: import(\"@danielsimonjr/mathts-core\").BigNumber): bigint",
         "(...args: unknown[]): unknown"
       ],
       "surfaces": {
@@ -71033,10 +71023,10 @@
         "(args_0: number): number",
         "(args_0: bigint): number",
         "(args_0: number, args_1: number): number",
-        "(args_0: Complex): Complex",
-        "(args_0: BigNumber): number",
-        "(args_0: Fraction): number",
         "(args_0: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>",
+        "(args_0: Complex): Complex",
+        "(args_0: Fraction): number",
+        "(args_0: BigNumber): number",
         "(...args: unknown[]): number | Float64Array<ArrayBufferLike> | Complex"
       ],
       "surfaces": {
@@ -71100,10 +71090,10 @@
       "signatures": [
         "(args_0: number): number",
         "(args_0: bigint): number",
-        "(args_0: Complex): Complex",
-        "(args_0: BigNumber): number",
-        "(args_0: Fraction): number",
         "(args_0: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>",
+        "(args_0: Complex): Complex",
+        "(args_0: Fraction): number",
+        "(args_0: BigNumber): number",
         "(...args: unknown[]): number | Float64Array<ArrayBufferLike> | Complex"
       ],
       "surfaces": {
@@ -80870,9 +80860,9 @@
         "(args_0: string): string",
         "(args_0: number): number",
         "(args_0: bigint): bigint",
-        "(args_0: BigNumber): BigNumber",
-        "(args_0: Fraction): Fraction",
         "(args_0: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>",
+        "(args_0: Fraction): Fraction",
+        "(args_0: BigNumber): BigNumber",
         "(...args: unknown[]): unknown"
       ],
       "surfaces": {
@@ -81612,10 +81602,10 @@
       "signatures": [
         "(args_0: number): number",
         "(args_0: bigint): number",
-        "(args_0: Complex): Complex",
-        "(args_0: BigNumber): number",
-        "(args_0: Fraction): number",
         "(args_0: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>",
+        "(args_0: Complex): Complex",
+        "(args_0: Fraction): number",
+        "(args_0: BigNumber): number",
         "(...args: unknown[]): number | Float64Array<ArrayBufferLike> | Complex"
       ],
       "surfaces": {
@@ -81637,10 +81627,10 @@
       "signatures": [
         "(args_0: number): number",
         "(args_0: bigint): number",
-        "(args_0: Complex): Complex",
-        "(args_0: BigNumber): number",
-        "(args_0: Fraction): number",
         "(args_0: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>",
+        "(args_0: Complex): Complex",
+        "(args_0: Fraction): number",
+        "(args_0: BigNumber): number",
         "(...args: unknown[]): number | Float64Array<ArrayBufferLike> | Complex"
       ],
       "surfaces": {
@@ -94697,8 +94687,8 @@
         "(args_0: number): number",
         "(args_0: bigint): number",
         "(args_0: Complex): number",
-        "(args_0: BigNumber): BigNumber",
         "(args_0: Fraction): Fraction",
+        "(args_0: BigNumber): BigNumber",
         "(...args: unknown[]): unknown"
       ],
       "surfaces": {
@@ -97575,9 +97565,9 @@
     },
     {
       "name": "initTypedWasm",
-      "package": "core",
-      "category": "typed-function",
-      "sourceFile": "core/src/typed-function/mathts-typed.ts",
+      "package": "typed-function",
+      "category": "(root)",
+      "sourceFile": "typed-function/src/mathts-typed.ts",
       "kind": "function",
       "canonicalName": "initTypedWasm",
       "aliasOf": null,
@@ -100212,28 +100202,9 @@
     },
     {
       "name": "isArray",
-      "package": "core",
-      "category": "typed-function",
-      "sourceFile": "core/src/typed-function/mathts-typed.ts",
-      "kind": "type-guard",
-      "canonicalName": "isArray",
-      "aliasOf": null,
-      "signatures": [
-        "(x: unknown) => x is unknown[]"
-      ],
-      "surfaces": {
-        "functionsExport": false,
-        "expressionScope": false,
-        "compatAll": false,
-        "packageRoot": true
-      },
-      "classification": "function"
-    },
-    {
-      "name": "isArray",
-      "package": "packages/typed-function",
+      "package": "typed-function",
       "category": "(root)",
-      "sourceFile": "packages/typed-function/src/index.ts",
+      "sourceFile": "typed-function/src/index.ts",
       "kind": "type-guard",
       "canonicalName": "isArray",
       "aliasOf": null,
@@ -100250,9 +100221,9 @@
     },
     {
       "name": "isArrayBuffer",
-      "package": "packages/typed-function",
+      "package": "typed-function",
       "category": "(root)",
-      "sourceFile": "packages/typed-function/src/index.ts",
+      "sourceFile": "typed-function/src/index.ts",
       "kind": "type-guard",
       "canonicalName": "isArrayBuffer",
       "aliasOf": null,
@@ -100421,28 +100392,9 @@
     },
     {
       "name": "isBigInt",
-      "package": "core",
-      "category": "typed-function",
-      "sourceFile": "core/src/typed-function/mathts-typed.ts",
-      "kind": "type-guard",
-      "canonicalName": "isBigInt",
-      "aliasOf": null,
-      "signatures": [
-        "(x: unknown) => x is bigint"
-      ],
-      "surfaces": {
-        "functionsExport": false,
-        "expressionScope": false,
-        "compatAll": false,
-        "packageRoot": true
-      },
-      "classification": "function"
-    },
-    {
-      "name": "isBigInt",
-      "package": "packages/typed-function",
+      "package": "typed-function",
       "category": "(root)",
-      "sourceFile": "packages/typed-function/src/index.ts",
+      "sourceFile": "typed-function/src/index.ts",
       "kind": "type-guard",
       "canonicalName": "isBigInt",
       "aliasOf": null,
@@ -100611,28 +100563,9 @@
     },
     {
       "name": "isBoolean",
-      "package": "core",
-      "category": "typed-function",
-      "sourceFile": "core/src/typed-function/mathts-typed.ts",
-      "kind": "type-guard",
-      "canonicalName": "isBoolean",
-      "aliasOf": null,
-      "signatures": [
-        "(x: unknown) => x is boolean"
-      ],
-      "surfaces": {
-        "functionsExport": false,
-        "expressionScope": false,
-        "compatAll": false,
-        "packageRoot": true
-      },
-      "classification": "function"
-    },
-    {
-      "name": "isBoolean",
-      "package": "packages/typed-function",
+      "package": "typed-function",
       "category": "(root)",
-      "sourceFile": "packages/typed-function/src/index.ts",
+      "sourceFile": "typed-function/src/index.ts",
       "kind": "type-guard",
       "canonicalName": "isBoolean",
       "aliasOf": null,
@@ -101219,25 +101152,6 @@
     },
     {
       "name": "isDenseMatrix",
-      "package": "core",
-      "category": "typed-function",
-      "sourceFile": "core/src/typed-function/mathts-typed.ts",
-      "kind": "function",
-      "canonicalName": "isDenseMatrix",
-      "aliasOf": null,
-      "signatures": [
-        "(x: unknown) => boolean"
-      ],
-      "surfaces": {
-        "functionsExport": false,
-        "expressionScope": false,
-        "compatAll": false,
-        "packageRoot": true
-      },
-      "classification": "function"
-    },
-    {
-      "name": "isDenseMatrix",
       "package": "functions",
       "category": "matrix-functions",
       "sourceFile": "functions/src/matrix-functions/shape/matrix-predicates.ts",
@@ -101265,6 +101179,25 @@
       "aliasOf": null,
       "signatures": [
         "(value: unknown): value is DenseMatrix"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "isDenseMatrix",
+      "package": "typed-function",
+      "category": "(root)",
+      "sourceFile": "typed-function/src/mathts-typed.ts",
+      "kind": "function",
+      "canonicalName": "isDenseMatrix",
+      "aliasOf": null,
+      "signatures": [
+        "(x: unknown) => boolean"
       ],
       "surfaces": {
         "functionsExport": false,
@@ -101561,9 +101494,9 @@
     },
     {
       "name": "isFiniteNumber",
-      "package": "packages/typed-function",
+      "package": "typed-function",
       "category": "(root)",
-      "sourceFile": "packages/typed-function/src/index.ts",
+      "sourceFile": "typed-function/src/index.ts",
       "kind": "type-guard",
       "canonicalName": "isFiniteNumber",
       "aliasOf": null,
@@ -101599,9 +101532,9 @@
     },
     {
       "name": "isFloat32Array",
-      "package": "packages/typed-function",
+      "package": "typed-function",
       "category": "(root)",
-      "sourceFile": "packages/typed-function/src/index.ts",
+      "sourceFile": "typed-function/src/index.ts",
       "kind": "type-guard",
       "canonicalName": "isFloat32Array",
       "aliasOf": null,
@@ -101618,9 +101551,9 @@
     },
     {
       "name": "isFloat64Array",
-      "package": "packages/typed-function",
+      "package": "typed-function",
       "category": "(root)",
-      "sourceFile": "packages/typed-function/src/index.ts",
+      "sourceFile": "typed-function/src/index.ts",
       "kind": "type-guard",
       "canonicalName": "isFloat64Array",
       "aliasOf": null,
@@ -101751,28 +101684,9 @@
     },
     {
       "name": "isFunction",
-      "package": "core",
-      "category": "typed-function",
-      "sourceFile": "core/src/typed-function/mathts-typed.ts",
-      "kind": "type-guard",
-      "canonicalName": "isFunction",
-      "aliasOf": null,
-      "signatures": [
-        "(x: unknown) => x is (...args: unknown[]) => unknown"
-      ],
-      "surfaces": {
-        "functionsExport": false,
-        "expressionScope": false,
-        "compatAll": false,
-        "packageRoot": true
-      },
-      "classification": "function"
-    },
-    {
-      "name": "isFunction",
-      "package": "packages/typed-function",
+      "package": "typed-function",
       "category": "(root)",
-      "sourceFile": "packages/typed-function/src/index.ts",
+      "sourceFile": "typed-function/src/index.ts",
       "kind": "type-guard",
       "canonicalName": "isFunction",
       "aliasOf": null,
@@ -102169,9 +102083,9 @@
     },
     {
       "name": "isInt32Array",
-      "package": "packages/typed-function",
+      "package": "typed-function",
       "category": "(root)",
-      "sourceFile": "packages/typed-function/src/index.ts",
+      "sourceFile": "typed-function/src/index.ts",
       "kind": "type-guard",
       "canonicalName": "isInt32Array",
       "aliasOf": null,
@@ -102227,9 +102141,9 @@
     },
     {
       "name": "isInteger",
-      "package": "packages/typed-function",
+      "package": "typed-function",
       "category": "(root)",
-      "sourceFile": "packages/typed-function/src/index.ts",
+      "sourceFile": "typed-function/src/index.ts",
       "kind": "type-guard",
       "canonicalName": "isInteger",
       "aliasOf": null,
@@ -102568,25 +102482,6 @@
     },
     {
       "name": "isMatrix",
-      "package": "core",
-      "category": "typed-function",
-      "sourceFile": "core/src/typed-function/mathts-typed.ts",
-      "kind": "function",
-      "canonicalName": "isMatrix",
-      "aliasOf": null,
-      "signatures": [
-        "(x: unknown) => boolean"
-      ],
-      "surfaces": {
-        "functionsExport": false,
-        "expressionScope": false,
-        "compatAll": false,
-        "packageRoot": true
-      },
-      "classification": "function"
-    },
-    {
-      "name": "isMatrix",
       "package": "functions",
       "category": "matrix-functions",
       "sourceFile": "functions/src/matrix-functions/shape/matrix-predicates.ts",
@@ -102614,6 +102509,25 @@
       "aliasOf": null,
       "signatures": [
         "<T = number>(value: unknown): value is Matrix<T>"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "isMatrix",
+      "package": "typed-function",
+      "category": "(root)",
+      "sourceFile": "typed-function/src/mathts-typed.ts",
+      "kind": "function",
+      "canonicalName": "isMatrix",
+      "aliasOf": null,
+      "signatures": [
+        "(x: unknown) => boolean"
       ],
       "surfaces": {
         "functionsExport": false,
@@ -102741,9 +102655,9 @@
     },
     {
       "name": "isNaN",
-      "package": "packages/typed-function",
+      "package": "typed-function",
       "category": "(root)",
-      "sourceFile": "packages/typed-function/src/index.ts",
+      "sourceFile": "typed-function/src/index.ts",
       "kind": "type-guard",
       "canonicalName": "isNaN",
       "aliasOf": null,
@@ -102909,9 +102823,9 @@
     },
     {
       "name": "isNonNegativeInteger",
-      "package": "packages/typed-function",
+      "package": "typed-function",
       "category": "(root)",
-      "sourceFile": "packages/typed-function/src/index.ts",
+      "sourceFile": "typed-function/src/index.ts",
       "kind": "type-guard",
       "canonicalName": "isNonNegativeInteger",
       "aliasOf": null,
@@ -103004,28 +102918,9 @@
     },
     {
       "name": "isNull",
-      "package": "core",
-      "category": "typed-function",
-      "sourceFile": "core/src/typed-function/mathts-typed.ts",
-      "kind": "type-guard",
-      "canonicalName": "isNull",
-      "aliasOf": null,
-      "signatures": [
-        "(x: unknown) => x is null"
-      ],
-      "surfaces": {
-        "functionsExport": false,
-        "expressionScope": false,
-        "compatAll": false,
-        "packageRoot": true
-      },
-      "classification": "function"
-    },
-    {
-      "name": "isNull",
-      "package": "packages/typed-function",
+      "package": "typed-function",
       "category": "(root)",
-      "sourceFile": "packages/typed-function/src/index.ts",
+      "sourceFile": "typed-function/src/index.ts",
       "kind": "type-guard",
       "canonicalName": "isNull",
       "aliasOf": null,
@@ -103042,9 +102937,9 @@
     },
     {
       "name": "isNullOrUndefined",
-      "package": "packages/typed-function",
+      "package": "typed-function",
       "category": "(root)",
-      "sourceFile": "packages/typed-function/src/index.ts",
+      "sourceFile": "typed-function/src/index.ts",
       "kind": "type-guard",
       "canonicalName": "isNullOrUndefined",
       "aliasOf": null,
@@ -103055,25 +102950,6 @@
         "functionsExport": false,
         "expressionScope": false,
         "compatAll": false,
-        "packageRoot": true
-      },
-      "classification": "function"
-    },
-    {
-      "name": "isNumber",
-      "package": "core",
-      "category": "typed-function",
-      "sourceFile": "core/src/typed-function/mathts-typed.ts",
-      "kind": "type-guard",
-      "canonicalName": "isNumber",
-      "aliasOf": null,
-      "signatures": [
-        "(x: unknown) => x is number"
-      ],
-      "surfaces": {
-        "functionsExport": false,
-        "expressionScope": false,
-        "compatAll": true,
         "packageRoot": true
       },
       "classification": "function"
@@ -103099,9 +102975,9 @@
     },
     {
       "name": "isNumber",
-      "package": "packages/typed-function",
+      "package": "typed-function",
       "category": "(root)",
-      "sourceFile": "packages/typed-function/src/index.ts",
+      "sourceFile": "typed-function/src/index.ts",
       "kind": "type-guard",
       "canonicalName": "isNumber",
       "aliasOf": null,
@@ -103111,7 +102987,7 @@
       "surfaces": {
         "functionsExport": false,
         "expressionScope": false,
-        "compatAll": false,
+        "compatAll": true,
         "packageRoot": true
       },
       "classification": "function"
@@ -103270,28 +103146,9 @@
     },
     {
       "name": "isObject",
-      "package": "core",
-      "category": "typed-function",
-      "sourceFile": "core/src/typed-function/mathts-typed.ts",
-      "kind": "type-guard",
-      "canonicalName": "isObject",
-      "aliasOf": null,
-      "signatures": [
-        "(x: unknown) => x is object"
-      ],
-      "surfaces": {
-        "functionsExport": false,
-        "expressionScope": false,
-        "compatAll": false,
-        "packageRoot": true
-      },
-      "classification": "function"
-    },
-    {
-      "name": "isObject",
-      "package": "packages/typed-function",
+      "package": "typed-function",
       "category": "(root)",
-      "sourceFile": "packages/typed-function/src/index.ts",
+      "sourceFile": "typed-function/src/index.ts",
       "kind": "type-guard",
       "canonicalName": "isObject",
       "aliasOf": null,
@@ -103687,9 +103544,9 @@
     },
     {
       "name": "isPositiveInteger",
-      "package": "packages/typed-function",
+      "package": "typed-function",
       "category": "(root)",
-      "sourceFile": "packages/typed-function/src/index.ts",
+      "sourceFile": "typed-function/src/index.ts",
       "kind": "type-guard",
       "canonicalName": "isPositiveInteger",
       "aliasOf": null,
@@ -104142,25 +103999,6 @@
     },
     {
       "name": "isSparseMatrix",
-      "package": "core",
-      "category": "typed-function",
-      "sourceFile": "core/src/typed-function/mathts-typed.ts",
-      "kind": "function",
-      "canonicalName": "isSparseMatrix",
-      "aliasOf": null,
-      "signatures": [
-        "(x: unknown) => boolean"
-      ],
-      "surfaces": {
-        "functionsExport": false,
-        "expressionScope": false,
-        "compatAll": false,
-        "packageRoot": true
-      },
-      "classification": "function"
-    },
-    {
-      "name": "isSparseMatrix",
       "package": "functions",
       "category": "matrix-functions",
       "sourceFile": "functions/src/matrix-functions/shape/matrix-predicates.ts",
@@ -104188,6 +104026,25 @@
       "aliasOf": null,
       "signatures": [
         "(value: unknown): value is SparseMatrix"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "isSparseMatrix",
+      "package": "typed-function",
+      "category": "(root)",
+      "sourceFile": "typed-function/src/mathts-typed.ts",
+      "kind": "function",
+      "canonicalName": "isSparseMatrix",
+      "aliasOf": null,
+      "signatures": [
+        "(x: unknown) => boolean"
       ],
       "surfaces": {
         "functionsExport": false,
@@ -104332,28 +104189,9 @@
     },
     {
       "name": "isString",
-      "package": "core",
-      "category": "typed-function",
-      "sourceFile": "core/src/typed-function/mathts-typed.ts",
-      "kind": "type-guard",
-      "canonicalName": "isString",
-      "aliasOf": null,
-      "signatures": [
-        "(x: unknown) => x is string"
-      ],
-      "surfaces": {
-        "functionsExport": false,
-        "expressionScope": false,
-        "compatAll": false,
-        "packageRoot": true
-      },
-      "classification": "function"
-    },
-    {
-      "name": "isString",
-      "package": "packages/typed-function",
+      "package": "typed-function",
       "category": "(root)",
-      "sourceFile": "packages/typed-function/src/index.ts",
+      "sourceFile": "typed-function/src/index.ts",
       "kind": "type-guard",
       "canonicalName": "isString",
       "aliasOf": null,
@@ -104484,9 +104322,9 @@
     },
     {
       "name": "isTypedArray",
-      "package": "packages/typed-function",
+      "package": "typed-function",
       "category": "(root)",
-      "sourceFile": "packages/typed-function/src/index.ts",
+      "sourceFile": "typed-function/src/index.ts",
       "kind": "type-guard",
       "canonicalName": "isTypedArray",
       "aliasOf": null,
@@ -104522,9 +104360,9 @@
     },
     {
       "name": "isTypedWasmAvailable",
-      "package": "core",
-      "category": "typed-function",
-      "sourceFile": "core/src/typed-function/mathts-typed.ts",
+      "package": "typed-function",
+      "category": "(root)",
+      "sourceFile": "typed-function/src/mathts-typed.ts",
       "kind": "function",
       "canonicalName": "isTypedWasmAvailable",
       "aliasOf": null,
@@ -104541,9 +104379,9 @@
     },
     {
       "name": "isUint32Array",
-      "package": "packages/typed-function",
+      "package": "typed-function",
       "category": "(root)",
-      "sourceFile": "packages/typed-function/src/index.ts",
+      "sourceFile": "typed-function/src/index.ts",
       "kind": "type-guard",
       "canonicalName": "isUint32Array",
       "aliasOf": null,
@@ -104598,28 +104436,9 @@
     },
     {
       "name": "isUndefined",
-      "package": "core",
-      "category": "typed-function",
-      "sourceFile": "core/src/typed-function/mathts-typed.ts",
-      "kind": "type-guard",
-      "canonicalName": "isUndefined",
-      "aliasOf": null,
-      "signatures": [
-        "(x: unknown) => x is undefined"
-      ],
-      "surfaces": {
-        "functionsExport": false,
-        "expressionScope": false,
-        "compatAll": false,
-        "packageRoot": true
-      },
-      "classification": "function"
-    },
-    {
-      "name": "isUndefined",
-      "package": "packages/typed-function",
+      "package": "typed-function",
       "category": "(root)",
-      "sourceFile": "packages/typed-function/src/index.ts",
+      "sourceFile": "typed-function/src/index.ts",
       "kind": "type-guard",
       "canonicalName": "isUndefined",
       "aliasOf": null,
@@ -104693,9 +104512,9 @@
     },
     {
       "name": "isUnit",
-      "package": "core",
-      "category": "typed-function",
-      "sourceFile": "core/src/typed-function/mathts-typed.ts",
+      "package": "typed-function",
+      "category": "(root)",
+      "sourceFile": "typed-function/src/mathts-typed.ts",
       "kind": "function",
       "canonicalName": "isUnit",
       "aliasOf": null,
@@ -110739,10 +110558,10 @@
         "(args_0: number): number",
         "(args_0: bigint): number",
         "(args_0: number, args_1: number): number",
-        "(args_0: Complex): Complex",
-        "(args_0: BigNumber): number",
-        "(args_0: Fraction): number",
         "(args_0: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>",
+        "(args_0: Complex): Complex",
+        "(args_0: Fraction): number",
+        "(args_0: BigNumber): number",
         "(args_0: Complex, args_1: number): Complex"
       ],
       "surfaces": {
@@ -118665,15 +118484,15 @@
     {
       "name": "mathTyped",
       "package": "core",
-      "category": "typed-function",
-      "sourceFile": "core/src/typed-function/mathts-typed.ts",
+      "category": "(root)",
+      "sourceFile": "core/src/typed.ts",
       "kind": "function",
       "canonicalName": "mathTyped",
       "aliasOf": null,
       "signatures": [
-        "<Signatures extends SignatureRecord>(name: string, signatures: Signatures): TypedResult<Signatures>",
-        "<Signatures extends SignatureRecord>(signatures: Signatures): TypedResult<Signatures>",
-        "(...args: Array<string | SignatureRecord | TypedFunction | (SignatureImpl & { signature: string; })>): TypedFunction"
+        "<Signatures extends import(\"@danielsimonjr/mathts-typed-function/internal\").SignatureRecord>(name: string, signatures: Signatures): Omit<import(\"@danielsimonjr/mathts-typed-function\").TypedFunction, never> & (({ [Key in keyof Signatures ...",
+        "<Signatures extends import(\"@danielsimonjr/mathts-typed-function/internal\").SignatureRecord>(signatures: Signatures): Omit<import(\"@danielsimonjr/mathts-typed-function\").TypedFunction, never> & (({ [Key in keyof Signatures & string]: (Ke...",
+        "(...args: Array<string | import(\"@danielsimonjr/mathts-typed-function/internal\").SignatureRecord | import(\"@danielsimonjr/mathts-typed-function\").TypedFunction | (import(\"@danielsimonjr/mathts-typed-function/internal\").SignatureImpl & { ..."
       ],
       "surfaces": {
         "functionsExport": false,
@@ -129402,8 +129221,8 @@
         "(args_0: number): boolean",
         "(args_0: bigint): boolean",
         "(args_0: Complex): boolean",
-        "(args_0: BigNumber): boolean",
         "(args_0: Fraction): boolean",
+        "(args_0: BigNumber): boolean",
         "(...args: unknown[]): unknown"
       ],
       "surfaces": {
@@ -130031,8 +129850,8 @@
       "aliasOf": null,
       "signatures": [
         "(args_0: boolean): bigint",
-        "(args_0: import(\"@danielsimonjr/mathts-core\").BigNumber): bigint",
         "(args_0: import(\"@danielsimonjr/mathts-core\").Fraction): bigint",
+        "(args_0: import(\"@danielsimonjr/mathts-core\").BigNumber): bigint",
         "(...args: unknown[]): unknown"
       ],
       "surfaces": {
@@ -136183,9 +136002,9 @@
     },
     {
       "name": "parseSignature",
-      "package": "packages/typed-function",
+      "package": "typed-function",
       "category": "(root)",
-      "sourceFile": "packages/typed-function/src/index.ts",
+      "sourceFile": "typed-function/src/index.ts",
       "kind": "function",
       "canonicalName": "parseSignature",
       "aliasOf": null,
@@ -139024,8 +138843,8 @@
       "signatures": [
         "(args_0: number): number",
         "(args_0: Complex): Complex",
-        "(args_0: BigNumber): BigNumber",
         "(args_0: Fraction): Fraction",
+        "(args_0: BigNumber): BigNumber",
         "(...args: unknown[]): unknown"
       ],
       "surfaces": {
@@ -147658,8 +147477,8 @@
         "(args_0: number): number",
         "(args_0: bigint): bigint",
         "(args_0: Complex): number",
-        "(args_0: BigNumber): BigNumber",
         "(args_0: Fraction): Fraction",
+        "(args_0: BigNumber): BigNumber",
         "(...args: unknown[]): unknown"
       ],
       "surfaces": {
@@ -149181,13 +149000,13 @@
     {
       "name": "registerNativeTypes",
       "package": "core",
-      "category": "typed-function",
-      "sourceFile": "core/src/typed-function/type-bridge.ts",
+      "category": "(root)",
+      "sourceFile": "core/src/typed.ts",
       "kind": "function",
       "canonicalName": "registerNativeTypes",
       "aliasOf": null,
       "signatures": [
-        "(): void"
+        "() => void"
       ],
       "surfaces": {
         "functionsExport": false,
@@ -157644,8 +157463,8 @@
         "(args_0: number): number",
         "(args_0: bigint): number",
         "(args_0: Complex): number",
-        "(args_0: BigNumber): number",
         "(args_0: Fraction): number",
+        "(args_0: BigNumber): number",
         "(...args: unknown[]): unknown"
       ],
       "surfaces": {
@@ -173395,9 +173214,9 @@
       "canonicalName": "defaultTyped",
       "aliasOf": "defaultTyped",
       "signatures": [
-        "<Signatures extends import(\"../../../node_modules/@danielsimonjr/mathts-core/dist/typed-function/mathts-typed.js\").SignatureRecord>(name: string, signatures: Signatures): Omit<...> & ... 1 more ... & ((...args: unknown[]) => Signatures[k...",
-        "<Signatures extends import(\"../../../node_modules/@danielsimonjr/mathts-core/dist/typed-function/mathts-typed.js\").SignatureRecord>(signatures: Signatures): Omit<...> & ... 1 more ... & ((...args: unknown[]) => Signatures[keyof Signature...",
-        "(...args: Array<string | import(\"../../../node_modules/@danielsimonjr/mathts-core/dist/typed-function/mathts-typed.js\").SignatureRecord | import(\"@danielsimonjr/mathts-typed-function\").TypedFunction | (import(\"../../../node_modules/@dani..."
+        "<Signatures extends import(\"@danielsimonjr/mathts-typed-function/internal\").SignatureRecord>(name: string, signatures: Signatures): Omit<import(\"@danielsimonjr/mathts-typed-function\").TypedFunction, never> & (({ [Key in keyof Signatures ...",
+        "<Signatures extends import(\"@danielsimonjr/mathts-typed-function/internal\").SignatureRecord>(signatures: Signatures): Omit<import(\"@danielsimonjr/mathts-typed-function\").TypedFunction, never> & (({ [Key in keyof Signatures & string]: (Ke...",
+        "(...args: Array<string | import(\"@danielsimonjr/mathts-typed-function/internal\").SignatureRecord | import(\"@danielsimonjr/mathts-typed-function\").TypedFunction | (import(\"@danielsimonjr/mathts-typed-function/internal\").SignatureImpl & { ..."
       ],
       "surfaces": {
         "functionsExport": false,
@@ -173409,9 +173228,9 @@
     },
     {
       "name": "typed",
-      "package": "core",
-      "category": "typed-function",
-      "sourceFile": "core/src/typed-function/mathts-typed.ts",
+      "package": "typed-function",
+      "category": "(root)",
+      "sourceFile": "typed-function/src/mathts-typed.ts",
       "kind": "function",
       "canonicalName": "typed",
       "aliasOf": null,
@@ -173430,9 +173249,9 @@
     },
     {
       "name": "typed",
-      "package": "packages/typed-function",
+      "package": "typed-function",
       "category": "(root)",
-      "sourceFile": "packages/typed-function/src/index.ts",
+      "sourceFile": "typed-function/src/index.ts",
       "kind": "function",
       "canonicalName": "typed",
       "aliasOf": null,

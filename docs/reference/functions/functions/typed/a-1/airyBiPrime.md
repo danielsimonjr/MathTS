@@ -13,10 +13,10 @@
 ```ts
 airyBiPrime(args_0: number): number
 airyBiPrime(args_0: bigint): number
-airyBiPrime(args_0: Complex): Complex
-airyBiPrime(args_0: BigNumber): number
-airyBiPrime(args_0: Fraction): number
 airyBiPrime(args_0: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>
+airyBiPrime(args_0: Complex): Complex
+airyBiPrime(args_0: Fraction): number
+airyBiPrime(args_0: BigNumber): number
 airyBiPrime(...args: unknown[]): number | Float64Array<ArrayBufferLike> | Complex
 ```
 

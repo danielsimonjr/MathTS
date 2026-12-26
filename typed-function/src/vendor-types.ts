@@ -1,6 +1,6 @@
 /**
  * Internal TypeScript declarations for the vendored `@danielsimonjr/typed-function`
- * 5.0.0-alpha.4 dispatcher (`packages/typed-function/vendor/typed-function.mjs`).
+ * 5.0.0-alpha.4 dispatcher (`typed-function/vendor/typed-function.mjs`).
  *
  * Only `TypedFunction` is exported at the package root; all method parameter and
  * return types on `VendorTypedInstance` are written structurally inline so

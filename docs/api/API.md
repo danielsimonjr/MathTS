@@ -48,11 +48,10 @@ Root exports: 320. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`NumericError`](core.md) · class · `new (messageOrParams: string | NumericErrorParams, options?: { cause?: unknown; })`
 - [`ParseError`](core.md) · class · `new (message: string, options?: ParseErrorOptions)`
 
-### factory-substrate (3)
+### factory-substrate (2)
 
 - [`factory`](../reference/functions/core/factory-substrate/c-r/factory.md) · function · `<TDeps extends Record<string, unknown> = Record<string, unknown>, TResult = unknown>(name: string, dependencies: readonly DependencyName[], create: CreateFunction<TDeps, TResult>, meta?: FactoryMeta): FactoryFunction<TResult>`
 - [`isBigNumber`](../reference/functions/core/factory-substrate/c-r/isBigNumber.md) · type-guard · `(x: unknown): x is BigNumber & { toNumber(): number; }`
-- [`isUnit`](../reference/functions/core/factory-substrate/c-r/isUnit.md) · type-guard · `(x: unknown): x is Unit`
 
 ### function-registry (5)
 
@@ -137,34 +136,35 @@ Root exports: 320. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`round`](../reference/functions/arithmetic/arith-dispatch/m-s/round.md) · function · `(x: NumericScalar, decimals?: number): NumericScalar`
 - [`subtractScalar`](../reference/functions/functions/factories/s-t/subtractScalar.md) · function · `(x: NumericScalar, y: NumericScalar): NumericScalar`
 
-### type-guards (10)
+### type-guards (2)
 
-- [`isArray`](../reference/functions/core/type-guards/i-1/isArray.md) · type-guard · `(arg: any) => arg is any[]`
-- [`isBigInt`](../reference/functions/core/type-guards/i-1/isBigInt.md) · type-guard · `(x: unknown): x is bigint`
-- [`isBoolean`](../reference/functions/core/type-guards/i-1/isBoolean.md) · type-guard · `(x: unknown): x is boolean`
 - [`isFraction`](../reference/functions/core/type-guards/i-1/isFraction.md) · type-guard · `(x: unknown): x is Fraction`
-- [`isFunction`](../reference/functions/core/type-guards/i-1/isFunction.md) · type-guard · `(x: unknown): x is (...args: unknown[]) => unknown`
-- [`isNull`](../reference/functions/core/type-guards/i-1/isNull.md) · type-guard · `(x: unknown): x is null`
-- [`isObject`](../reference/functions/core/type-guards/i-1/isObject.md) · type-guard · `(x: unknown): x is Record<string, unknown>`
-- [`isString`](../reference/functions/core/type-guards/i-2/isString.md) · type-guard · `(x: unknown): x is string`
-- [`isUndefined`](../reference/functions/core/type-guards/i-2/isUndefined.md) · type-guard · `(x: unknown): x is undefined`
 - [`isUnitValue`](core.md) · alias · `(x: unknown): x is Unit`
 
-### typed-function (15)
+### typed-function (24)
 
 - [`create`](../reference/functions/core/typed-function/c-t/create.md) · function · `() => TypedInstance`
-- [`createMathTSTyped`](../reference/functions/core/typed-function/c-t/createMathTSTyped.md) · function · `(): TypedInstance`
-- [`createTypedFunction`](../reference/functions/core/typed-function/c-t/createTypedFunction.md) · function · `<T>(name: string, signatures: { [signature: string]: (...args: never[]) => T; }, typedInstance?: TypedInstance): (...args: unknown[]) => T`
+- [`createMathTSTyped`](../reference/functions/core/typed-function/c-t/createMathTSTyped.md) · function · `() => TypedInstance`
+- [`createTypedFunction`](../reference/functions/core/typed-function/c-t/createTypedFunction.md) · function · `<T>(name: string, signatures: { [signature: string]: (...args: never[]) => T; }, typedInstance?: TypedInstance) => (...args: unknown[]) => T`
 - [`initTypedWasm`](../reference/functions/core/typed-function/c-t/initTypedWasm.md) · function · `(options?: { preferWasm?: boolean; }): Promise<boolean>`
+- [`isArray`](../reference/functions/core/type-guards/i-1/isArray.md) · type-guard · `(x: unknown) => x is unknown[]`
+- [`isBigInt`](../reference/functions/core/type-guards/i-1/isBigInt.md) · type-guard · `(x: unknown) => x is bigint`
+- [`isBoolean`](../reference/functions/core/type-guards/i-1/isBoolean.md) · type-guard · `(x: unknown) => x is boolean`
 - [`isDenseMatrix`](../reference/functions/functions/matrix-functions/i-t/isDenseMatrix.md) · function · `(x: unknown) => boolean`
+- [`isFunction`](../reference/functions/core/type-guards/i-1/isFunction.md) · type-guard · `(x: unknown) => x is (...args: unknown[]) => unknown`
 - [`isMatrix`](../reference/functions/functions/matrix-functions/i-t/isMatrix.md) · function · `(x: unknown) => boolean`
+- [`isNull`](../reference/functions/core/type-guards/i-1/isNull.md) · type-guard · `(x: unknown) => x is null`
 - [`isNumber`](../reference/functions/functions/shared/i/isNumber.md) · type-guard · `(x: unknown) => x is number`
+- [`isObject`](../reference/functions/core/type-guards/i-1/isObject.md) · type-guard · `(x: unknown) => x is object`
 - [`isSparseMatrix`](../reference/functions/functions/matrix-functions/i-t/isSparseMatrix.md) · function · `(x: unknown) => boolean`
+- [`isString`](../reference/functions/core/type-guards/i-2/isString.md) · type-guard · `(x: unknown) => x is string`
 - [`isTypedWasmAvailable`](../reference/functions/core/typed-function/c-t/isTypedWasmAvailable.md) · function · `(): boolean`
+- [`isUndefined`](../reference/functions/core/type-guards/i-2/isUndefined.md) · type-guard · `(x: unknown) => x is undefined`
+- [`isUnit`](../reference/functions/core/factory-substrate/c-r/isUnit.md) · function · `(x: unknown) => boolean`
 - [`MATHTS_CONVERSIONS`](core.md) · constant
 - [`MATHTS_TYPES`](core.md) · constant
-- [`mathTyped`](../reference/functions/core/typed-function/c-t/mathTyped.md) · function · `<Signatures extends SignatureRecord>(name: string, signatures: Signatures): TypedResult<Signatures>`
-- [`registerNativeTypes`](../reference/functions/core/typed-function/c-t/registerNativeTypes.md) · function · `(): void`
+- [`mathTyped`](../reference/functions/core/typed-function/c-t/mathTyped.md) · function · `<Signatures extends SignatureRecord>(name: string, signatures: Signatures): Omit<TypedFunction, never> & (({ [Key in keyof Signatures ...`
+- [`registerNativeTypes`](../reference/functions/core/typed-function/c-t/registerNativeTypes.md) · function · `() => void`
 - [`typed`](../reference/functions/core/typed-function/c-t/typed.md) · function · `(name: string, signatures: Record<string, SignatureImpl | ReferTo | ReferToSelf>): TypedFunction`
 - [`TypeRegistry`](core.md) · class · `new (): TypeRegistry`
 
@@ -2235,8 +2235,8 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 ### gpu-kernels (3)
 
 - [`elementwiseChainGpuDispatch`](../reference/functions/functions/gpu-kernels/e-r/elementwiseChainGpuDispatch.md) · function · `(ops: readonly string[], xs: Float32Array<ArrayBufferLike> | Float64Array<ArrayBufferLike>, options?: GpuChainOptions | undefined): Promise<Float32Array<ArrayBufferLike> | null>`
-- [`elementwiseChainReduceGpuDispatch`](../reference/functions/functions/gpu-kernels/e-r/elementwiseChainReduceGpuDispatch.md) · function · `(ops: readonly string[], xs: Float32Array<ArrayBufferLike> | Float64Array<ArrayBufferLike>, reduce: GpuReduceOp, options?: GpuChainOptions | undefi...`
-- [`fftGpuDispatch`](../reference/functions/functions/gpu-kernels/e-r/fftGpuDispatch.md) · function · `(real: Float64Array<ArrayBufferLike>, imag: Float64Array<ArrayBufferLike>, inverse?: boolean | undefined, options?: GpuFftOptions | undefined): Promise<import("@danielsimonjr/mathts-gpu/intern...`
+- [`elementwiseChainReduceGpuDispatch`](../reference/functions/functions/gpu-kernels/e-r/elementwiseChainReduceGpuDispatch.md) · function · `(ops: readonly string[], xs: Float32Array<ArrayBufferLike> | Float64Array<ArrayBufferLike>, reduce: GpuReduceOp, options?: GpuChainOptions | undefined): Promise<number | null>`
+- [`fftGpuDispatch`](../reference/functions/functions/gpu-kernels/e-r/fftGpuDispatch.md) · function · `(real: Float64Array<ArrayBufferLike>, imag: Float64Array<ArrayBufferLike>, inverse?: boolean | undefined, options?: GpuFftOptions | undefined): Promise<GpuFftResult | null>`
 
 ### graph (293)
 
@@ -6580,7 +6580,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`ChebyshevU`](../reference/functions/functions/typed/c-1/ChebyshevU.md) · function · `(args_0: number, args_1: number): number`
 - [`chineseRemainder`](../reference/functions/functions/typed/c-2/chineseRemainder.md) · function · `(...args: unknown[]): number | bigint`
 - [`chirpZTransform`](../reference/functions/functions/typed/c-2/chirpZTransform.md) · alias · `(samples: number[], m: number, phiStart?: number, phiStep?: number): { re: number[]; im: number[]; }`
-- [`chiSquareTest`](../reference/functions/statistics/tests-of-significance/a-p/chiSquareTest.md) · alias · `(observed: NativeMatrixInput<f64[] | import("../../../node_modules/@danielsimonjr/mat...`
+- [`chiSquareTest`](../reference/functions/statistics/tests-of-significance/a-p/chiSquareTest.md) · alias · `(observed: NativeMatrixInput<f64[] | f64[][]>, expected?: f64[] | VectorMatrix, opts?: NoBootstrap): Promise<ChiSquareResult>`
 - [`choose`](../reference/functions/functions/typed/c-2/choose.md) · function · `(a: ArrayOpsInput, choices: readonly ArrayOpsInput[] | ArrayOpsInput, options?: ArrayChooseOptions): NestedValues<unknown>`
 - [`circshift`](../reference/functions/functions/typed/c-2/circshift.md) · function · `(a: ArrayManipulationInput, k: number | readonly number[] | NumericTypedArray, dim?: number): ArrayManipulationOutput`
 - [`clip`](../reference/functions/functions/typed/c-2/clip.md) · function · `(a: ArrayOpsInput, aMin: ArrayOpsInput | null | undefined, aMax: ArrayOpsInput | null | undefined): NestedValues<number>`
@@ -9218,7 +9218,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`traceDependencies`](compat.md) · constant
 - [`transposeDependencies`](compat.md) · constant
 - [`trueDependencies`](compat.md) · constant
-- [`typed`](../reference/functions/core/typed-function/c-t/typed.md) · alias · `<Signatures extends SignatureRecord>(name: string, signatures: Signatures): Omit<...> & ... 1 more ... & ((...args: unknown[]) => Signatures[k...`
+- [`typed`](../reference/functions/core/typed-function/c-t/typed.md) · alias · `<Signatures extends SignatureRecord>(name: string, signatures: Signatures): Omit<TypedFunction, never> & (({ [Key in keyof Signatures ...`
 - [`typeOf`](../reference/functions/functions/factories/s-t/typeOf.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`typeOfDependencies`](compat.md) · constant
 - [`unaryMinus`](../reference/functions/arithmetic/arith-dispatch/t-v/unaryMinus.md) · alias · `(args_0: BigNumber): BigNumber`

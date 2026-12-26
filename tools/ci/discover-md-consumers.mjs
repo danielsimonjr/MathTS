@@ -4,7 +4,7 @@
  */
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { repoRoot } from '../test/workspaces.mjs';
+import { repoRoot, workspaceDirs } from '../test/workspaces.mjs';
 
 /** @typedef {{ file: string, reasons: string[] }} Consumer */
 
@@ -23,7 +23,7 @@ const RUNTIME_PATTERNS = [
   { re: /resolve\([^)]*docs[^)]*\.md/, reason: 'resolve(docs/*.md)' },
 ];
 
-const SCAN_ROOTS = ['tests', 'core/tests', 'functions/tests', 'expression/tests', 'compat/tests', 'matrix/tests', 'parallel/tests', 'evaluator/tests', 'parser/tests', 'units/tests', 'workbook/tests', 'plot/tests', 'tensor/tests', 'autograd/tests', 'gpu/tests', 'packages'];
+const SCAN_ROOTS = ['tests', ...workspaceDirs().map((dir) => `${dir}/tests`)];
 
 const IGNORE = new Set([
   'tools/test/docs-only-ci-guard.test.mjs',

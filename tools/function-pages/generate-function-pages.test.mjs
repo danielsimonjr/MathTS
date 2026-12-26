@@ -25,6 +25,8 @@ import {
   CREATE_FACTORY_EXCLUDED_CATEGORIES,
   fileStems,
   pagePairIndex,
+  pagePath,
+  renderIndex,
   loadInventory,
   loadPackageRootPagedNames,
   loadPublicApiNames,
@@ -168,7 +170,7 @@ const EXPECTED_PER_CATEGORY = {
   'functions/wasm': 2,
   'gpu/(root)': 21,
   'autograd/(root)': 5,
-  'packages/typed-function/(root)': 19,
+  'typed-function/(root)': 19,
   'statistics/(root)': 22,
   'parallel/workerpool': 24,
   'assembly/(root)': 10,
@@ -780,7 +782,7 @@ test('a public-API-only category pages the functions-export surface only', () =>
   // are the gpu package root, the five assembly pairs, the seven core pairs, the four
   // matrix pairs, the four parallel pairs of the parallel lane, the five expression pairs
   // of the expression lane, the three plot pairs, the autograd package root, the
-  // packages/typed-function package root, the two statistics kernels pairs and the four
+  // typed-function package root, the two statistics kernels pairs and the four
   // workbook pairs, which page the package-root surface only.
   equal(PUBLIC_API_ONLY_CATEGORIES.size, 30);
   for (const pair of PUBLIC_API_ONLY_CATEGORIES) ok(pair.startsWith('statistics/'), pair);
@@ -814,7 +816,6 @@ test('a public-API-only category pages the functions-export surface only', () =>
     'matrix/backends',
     'matrix/operations',
     'matrix/types',
-    'packages/typed-function/(root)',
     'parallel/(root)',
     'parallel/operations',
     'parallel/strategies',
@@ -824,6 +825,7 @@ test('a public-API-only category pages the functions-export surface only', () =>
     'plot/three',
     'statistics/(root)',
     'statistics/descriptive-measures',
+    'typed-function/(root)',
     'workbook/(root)',
     'workbook/document',
     'workbook/execution',
@@ -840,7 +842,7 @@ test('a package-root pair pages only the names another package does not already 
   // name would repoint the API row away from the page that serves it.
   const inventory = loadInventory();
   const rootPairs = selectedFunctions(inventory).filter(
-    (r) => `${r.package}/${r.category}` === 'packages/typed-function/(root)'
+    (r) => `${r.package}/${r.category}` === 'typed-function/(root)'
   );
   const names = rootPairs.map((r) => r.name);
   for (const already of [
@@ -886,6 +888,45 @@ test('a package-root pair pages only the names another package does not already 
   equal(names.length, 19);
 });
 
+test('typed-function keeps the published reference paths after moving the workspace', () => {
+  const rootRecord = (name, sourceFile = 'typed-function/src/index.ts') => ({
+    ...packageRootRecord({ name, pkg: 'typed-function', cat: '(root)' }),
+    sourceFile,
+  });
+  const pair = 'typed-function/(root)';
+  const pairs = pagePairIndex();
+  deepEqual(pairs.get('buildSignature'), new Set([pair]));
+  const records = [
+    rootRecord('buildSignature'),
+    { ...rootRecord('isArray'), surfaces: { packageRoot: true, functionsExport: true } },
+    { ...rootRecord('createMathTSTyped', 'core/src/typed.ts'), package: 'core' },
+    rootRecord('typed'),
+    rootRecord('typed', 'typed-function/src/mathts-typed.ts'),
+  ];
+  const api = new Map([
+    ['@danielsimonjr/mathts-typed-function', new Set(['buildSignature', 'isArray', 'typed'])],
+    ['@danielsimonjr/mathts-core', new Set(['isArray', 'createMathTSTyped', 'typed'])],
+  ]);
+  const selected = selectedFunctions({ records }, api, pairs);
+  deepEqual(selected.map((r) => `${r.package}/${r.category}/${r.name}`).sort(), [
+    'core/type-guards/isArray',
+    'core/typed-function/createMathTSTyped',
+    'core/typed-function/typed',
+    'typed-function/(root)/buildSignature',
+  ]);
+  const ctx = {
+    category: pair,
+    buckets: [],
+    nameToDir: new Map([['buildSignature', 'b-p']]),
+    stemBy: new Map([['buildSignature', 'buildSignature']]),
+  };
+  equal(
+    pagePath(records[0], ctx).replaceAll('\\', '/'),
+    'packages/typed-function/(root)/b-p/buildSignature.md'
+  );
+  ok(renderIndex(ctx).includes('[Function Reference](../../../../functions.md)'));
+});
+
 test('a package-root pair skips a name a functions-export surface of another pair pages', () => {
   // Synthetic: `isEven` is paged by core/type-guards through its functions-export surface;
   // `isOdd` is not paged anywhere else. The package-root pair pages only `isOdd`, and a
@@ -893,10 +934,10 @@ test('a package-root pair skips a name a functions-export surface of another pai
   // its page.
   const inventory = {
     records: [
-      packageRootRecord({ name: 'isEven', pkg: 'packages/typed-function', cat: '(root)' }),
-      packageRootRecord({ name: 'isOdd', pkg: 'packages/typed-function', cat: '(root)' }),
+      packageRootRecord({ name: 'isEven', pkg: 'typed-function', cat: '(root)' }),
+      packageRootRecord({ name: 'isOdd', pkg: 'typed-function', cat: '(root)' }),
       {
-        ...packageRootRecord({ name: 'typed', pkg: 'packages/typed-function', cat: '(root)' }),
+        ...packageRootRecord({ name: 'typed', pkg: 'typed-function', cat: '(root)' }),
         signatures: ['(name: string, signatures: object): FunctionObject'],
       },
       makeRecord({ name: 'isEven', pkg: 'core', cat: 'type-guards', file: 'c.ts' }),
@@ -1189,7 +1230,7 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
     // record of the category keeps its page. A record whose sole surface is the package
     // root (`functionsExport` false) is a wave-7 inventory addition: the wave-7 pairs in
     // PACKAGE_ROOT_PAGED_CATEGORIES are gpu/(root), the seven core pairs and
-    // packages/typed-function/(root), so such a record pages nothing outside them (the
+    // typed-function/(root), so such a record pages nothing outside them (the
     // `polyFit` record of
     // `statistics/statistical-models`).
     for (const record of inventoryCategory) {

@@ -14,8 +14,8 @@
 signIm(args_0: number): number
 signIm(args_0: bigint): number
 signIm(args_0: Complex): number
-signIm(args_0: BigNumber): number
 signIm(args_0: Fraction): number
+signIm(args_0: BigNumber): number
 signIm(...args: unknown[]): unknown
 ```
 

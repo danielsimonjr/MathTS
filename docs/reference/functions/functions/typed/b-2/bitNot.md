@@ -13,8 +13,8 @@
 ```ts
 bitNot(args_0: number): number
 bitNot(args_0: bigint): bigint
-bitNot(args_0: BigNumber): BigNumber
 bitNot(args_0: Int32Array<ArrayBufferLike>): Int32Array<ArrayBufferLike>
+bitNot(args_0: BigNumber): BigNumber
 bitNot(...args: unknown[]): unknown
 ```
 

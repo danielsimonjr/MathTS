@@ -92,7 +92,7 @@ export default defineConfig({
         'tensor/src/**',
         'autograd/src/**',
         'plot/src/**',
-        'packages/typed-function/src/**',
+        'typed-function/src/**',
       ],
       exclude: ['node_modules/', 'dist/', '**/*.d.ts', '**/*.config.*', '**/index.ts'],
     },

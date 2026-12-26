@@ -44,7 +44,7 @@
         "expression/src/guards/is.ts",
         "functions/src/shared/is.ts",
         "core/src/factory-substrate/predicates/factory-guards.ts",
-        "packages/typed-function/src/index.ts"
+        "typed-function/src/index.ts"
       ],
       "reason": "hot-path, V8 inlining, kept local per project-all-libraries-build-on-core"
     },
@@ -279,11 +279,8 @@
     },
     {
       "names": ["TypeTest"],
-      "filesGlob": [
-        "core/src/factory-substrate/runtime/typed.ts",
-        "packages/typed-function/src/index.ts"
-      ],
-      "reason": "functions' is a plain (value: unknown) => boolean; typed-function's is generic (x: unknown) => x is T (a type predicate) \u2014 different signatures. 2026-07 type-dedup pass."
+      "filesGlob": ["core/src/factory-substrate/runtime/typed.ts", "typed-function/src/index.ts"],
+      "reason": "Core uses (value: unknown) => boolean. The typed-function predicate (x: unknown) => x is T also narrows the input type."
     },
     {
       "names": ["SparseMatrixData"],
@@ -297,14 +294,6 @@
         "functions/src/algebra/sparse/csSymperm.ts"
       ],
       "reason": "DIVERGED, deliberately not merged: csLu/csChol/csSpsolve require _values: unknown[] (numeric decomposition results), while csAmd/csCounts/csSqr/csSymperm declare _values?: unknown[] optional (structural/symbolic-only analyses that may run without values). Merging to one shape would either weaken the 3 numeric call sites' null-safety or wrongly force values on the 4 symbolic-only ones. 2026-07 type-dedup pass."
-    },
-    {
-      "names": ["TypeDef", "ConversionDef"],
-      "filesGlob": [
-        "core/src/typed-function/mathts-typed.ts",
-        "packages/typed-function/src/index.ts"
-      ],
-      "reason": "no valid import path exists: core depends on the external typed-function fork (npm alias of @danielsimonjr/typed-function), NOT on the workspace's @danielsimonjr/mathts-typed-function package \u2014 these are declarations for two independently-versioned type systems that coincide in shape today but could diverge; core has no dependency edge to add without introducing an unrelated coupling. 2026-07 type-dedup pass."
     },
     {
       "names": ["det", "conj", "re", "im", "arg", "acos", "asin", "atan", "atan2"],
@@ -404,7 +393,7 @@
     {
       "names": ["is*"],
       "filesGlob": [
-        "core/src/typed-function/mathts-typed.ts",
+        "typed-function/src/mathts-typed.ts",
         "core/src/types/bignumber/bignumber.ts",
         "core/src/types/complex/complex.ts",
         "core/src/types/fraction/fraction.ts",
@@ -413,7 +402,7 @@
         "matrix/src/types/SparseMatrix.ts",
         "compat/src/factories/shims.ts"
       ],
-      "reason": "hot-path type guards, kept local for V8 inlining (is.ts policy, project-all-libraries-build-on-core). These are the class-adjacent / dispatch-adjacent `isX(v): v is X` predicates: core/src/types/*.ts define the guard next to each numeric class; core/src/typed-function/mathts-typed.ts wraps them for typed-function dispatch; matrix/src/types/*.ts define the DenseMatrix/SparseMatrix/Matrix guards; compat/src/factories/shims.ts re-pins isMatrix for its mathjs-compat surface. Guards, not logic to consolidate. 2026-07 dedup campaign, closing tail slice."
+      "reason": "hot-path type guards, kept local for V8 inlining (is.ts policy, project-all-libraries-build-on-core). These are the class-adjacent / dispatch-adjacent `isX(v): v is X` predicates: core/src/types/*.ts define the guard next to each numeric class; typed-function/src/mathts-typed.ts tests matrix and unit values during dispatch; matrix/src/types/*.ts define the DenseMatrix/SparseMatrix/Matrix guards; compat/src/factories/shims.ts re-pins isMatrix for its mathjs-compat surface. Guards, not logic to consolidate. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["typeOf"],
@@ -458,11 +447,6 @@
       "names": ["createMap"],
       "filesGlob": ["matrix/src/bridge/matrix-factories/collection-ops/map.ts"],
       "reason": "same name, different function: matrix/src/bridge/matrix-factories/collection-ops/map.ts's createMap is the mathjs `map` factory (element-wise map over Matrix/array); core/src/collections/map.ts's createMap builds a JS Map from entries. Distinct-by-domain; core stays canonical. 2026-07 dedup campaign, closing tail slice."
-    },
-    {
-      "names": ["createTypedFunction"],
-      "filesGlob": ["core/src/typed-function/mathts-typed.ts"],
-      "reason": "two distinct core subsystems (mirrors the already-allowlisted DEFAULT_CONFIG / FactoryFunction core-internal splits): core/src/typed-function/mathts-typed.ts's createTypedFunction builds a MathTSTyped dispatch instance; core/src/function-registry/registry.ts's is the factory-registry helper. Different shapes for different subsystems. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["reduce"],
@@ -537,9 +521,9 @@
       "filesGlob": [
         "compat/src/index.ts",
         "core/src/factory-substrate/runtime/create.ts",
-        "packages/typed-function/src/index.ts"
+        "typed-function/src/index.ts"
       ],
-      "reason": "distinct instance-creators: compat/src/index.ts's create builds a mathjs-compat MathInstance; core/src/factory-substrate/runtime/create.ts's builds a MathTSInstance from factories; core/src/factory-substrate/runtime/factory.ts's create (left canonical) is the core factory-registry constructor; packages/typed-function/src/index.ts's create returns an isolated vendored typed-function dispatcher instance (DR-9)."
+      "reason": "distinct instance-creators: compat/src/index.ts's create builds a mathjs-compat MathInstance; core/src/factory-substrate/runtime/create.ts's builds a MathTSInstance from factories; core/src/factory-substrate/runtime/factory.ts's create (left canonical) is the core factory-registry constructor; typed-function/src/index.ts's create returns an isolated vendored typed-function dispatcher instance (DR-9)."
     },
     {
       "names": ["createChain"],

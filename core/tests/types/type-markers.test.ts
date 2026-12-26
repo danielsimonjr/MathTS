@@ -18,7 +18,7 @@ import {
   isComplex as typedIsComplex,
   isFraction as typedIsFraction,
   isBigNumber as typedIsBigNumber,
-} from '../../src/typed-function/mathts-typed.js';
+} from '../../src/typed.js';
 
 /** The registry keys are part of the contract between copies of core: a copy reads the other's brand. */
 const BRANDS = {

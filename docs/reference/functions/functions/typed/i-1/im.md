@@ -14,8 +14,8 @@
 im(args_0: number): number
 im(args_0: bigint): number
 im(args_0: Complex): number
-im(args_0: BigNumber): BigNumber
 im(args_0: Fraction): Fraction
+im(args_0: BigNumber): BigNumber
 im(...args: unknown[]): unknown
 ```
 

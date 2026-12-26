@@ -97,7 +97,7 @@ input-position param types). Trust the **export surface in
 | Statistical kernels, distributions, inference and regression                               | `statistics/src/` and `core/src/special-functions/` via `@danielsimonjr/mathts-core/special`    |
 | Vector transforms and fraction parts                                                       | `functions/src/shared/`                                                                         |
 | Shared factory loader, matrix algorithms, config view and BigNumber helpers                | `core/src/factory-substrate` via `@danielsimonjr/mathts-core/factory-substrate`                 |
-| Numeric types (Complex/Fraction/BigNumber), typed-function, factory                        | `core/src/`                                                                                     |
+| Numeric types (Complex/Fraction/BigNumber), dispatch bindings, factory                     | `core/src/`                                                                                     |
 | Native decimal helpers (`integerSqrt`, BigNumber pow/trig kernels)                         | `core/src/decimal/` via `@danielsimonjr/mathts-core/internal`                                   |
 | Typed arithmetic, factory scope and arithmetic promotion                                   | `arithmetic/src/` and `arithmetic/src/arith-factories/` via the package root and `/internal`    |
 | Typed trigonometry and leaf factories                                                      | `trigonometry/src/` and `trigonometry/src/trig-factories/` via the package root and `/internal` |
@@ -113,7 +113,7 @@ input-position param types). Trust the **export surface in
 | `.mtsw` notebook runtime (parser, graph, executor)                                         | `workbook/src/`                                                                                 |
 | mathjs-compat shim (`create(all)`)                                                         | `compat/src/`                                                                                   |
 | AssemblyScript WASM source (the sole WASM backend — functions + matrix)                    | `assembly/src/`                                                                                 |
-| Forked typed-function                                                                      | `packages/typed-function/`                                                                      |
+| Typed dispatch, conversions and vendored typed-function                                    | `typed-function/`                                                                               |
 | Thin re-export packages (parser, ast, units, linalg, …)                                    | top-level dirs; they re-export, no impl                                                         |
 | Architecture / API / inventory docs                                                        | `docs/Architecture/`, `docs/api/`, `docs/archive/inventory/`                                    |
 | Roadmaps, gap analyses, WASM plans                                                         | `docs/roadmap/` (active); dated one-off plans archived in `docs/archive/plans/`                 |

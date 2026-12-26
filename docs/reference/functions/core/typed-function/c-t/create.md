@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-core`](https://www.npmjs.com/package/@danielsimonjr/mathts-core)
 
-**Source:** [`core/src/typed-function/mathts-typed.ts`](https://github.com/danielsimonjr/MathTS/blob/main/core/src/typed-function/mathts-typed.ts)
+**Source:** [`typed-function/src/mathts-typed.ts`](https://github.com/danielsimonjr/MathTS/blob/main/typed-function/src/mathts-typed.ts)
 
 **Surfaces:** package root
 
@@ -14,7 +14,7 @@
 create() => TypedInstance
 ```
 
-**See Also:** [`createMathTSTyped`](createMathTSTyped.md) · [`createTypedFunction`](createTypedFunction.md) · [`initTypedWasm`](initTypedWasm.md) · [`isTypedWasmAvailable`](isTypedWasmAvailable.md) · [`mathTyped`](mathTyped.md) · [`typed`](typed.md)
+**See Also:** [`initTypedWasm`](initTypedWasm.md) · [`isTypedWasmAvailable`](isTypedWasmAvailable.md) · [`typed`](typed.md)
 <!-- END GENERATED -->
 
 Create a new isolated typed-function instance.

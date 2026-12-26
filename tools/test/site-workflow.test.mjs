@@ -235,7 +235,7 @@ bashTest('allowlist: accepts the three kinds of file', () => {
   }
 });
 
-bashTest('allowlist: accepts the nested typed-function reference bucket', () => {
+bashTest('allowlist: accepts the legacy typed-function reference bucket', () => {
   const sb = sandbox();
   try {
     writeSite(sb.dir, {
@@ -249,6 +249,11 @@ bashTest('allowlist: accepts the nested typed-function reference bucket', () => 
 });
 
 for (const [label, rel, pattern] of [
+  [
+    'another typed-function bucket',
+    'reference/functions/packages/typed-function/(root)/other/page.html',
+    /unexpected directory: \.\/reference\/functions\/packages\/typed-function\/\(root\)\/other/,
+  ],
   [
     'an unrelated fourth-level reference directory',
     'reference/functions/packages/other/(root)/b-p/page.html',

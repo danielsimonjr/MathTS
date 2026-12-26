@@ -16,7 +16,7 @@ import {
   MATHTS_CONVERSIONS,
   TypeRegistry,
   type ConversionDef,
-} from '../../src/typed-function/mathts-typed';
+} from '../../src/typed.js';
 import { Complex } from '../../src/types/complex/complex';
 import { Fraction } from '../../src/types/fraction/fraction';
 import { BigNumber } from '../../src/types/bignumber/bignumber';

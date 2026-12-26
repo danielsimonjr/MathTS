@@ -14,10 +14,10 @@
 lambertW(args_0: number): number
 lambertW(args_0: bigint): number
 lambertW(args_0: number, args_1: number): number
-lambertW(args_0: Complex): Complex
-lambertW(args_0: BigNumber): number
-lambertW(args_0: Fraction): number
 lambertW(args_0: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>
+lambertW(args_0: Complex): Complex
+lambertW(args_0: Fraction): number
+lambertW(args_0: BigNumber): number
 lambertW(args_0: Complex, args_1: number): Complex
 ```
 

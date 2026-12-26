@@ -8,6 +8,13 @@ This package vendors the ESM runtime of `@danielsimonjr/typed-function@5.0.0-alp
 
 In addition to `typed` and `create`, this package exports MathTS-specific helpers (signature parsing, safe conversions, robust type tests, and shared guards).
 
+## Core integration
+
+The internal entry point owns the MathTS dispatch table, numeric conversions, type registry,
+prototype bridge and collection callback markers. Core passes its constructors and type guards
+to `createTypedIntegration` once. Import `mathTyped` from `@danielsimonjr/mathts-core` for that
+configured dispatcher, or use this package's `create` for an independent instance.
+
 ## Install
 
 ```sh

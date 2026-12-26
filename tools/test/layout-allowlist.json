@@ -1406,10 +1406,6 @@
         "docs/reference/functions/statistics/correlation-measures/p-x"
       ]
     },
-    "packages": {
-      "reason": "The typed-function reference pages live under the nested workspace's directory name, so the function-pages tree adds a second `packages` directory beside the workspace root (#3020 wave 7).",
-      "paths": ["packages", "docs/reference/functions/packages"]
-    },
     "parallel": {
       "reason": "The parallel package, benchmarks, tests and its wave-7 reference pages share the execution model (#3020 wave 7).",
       "paths": [
@@ -2021,11 +2017,10 @@
       ]
     },
     "typed-function": {
-      "reason": "Core adapts the typed-function package and mirrors its adapter directory in tests. Core adapts the typed-function package and mirrors its adapter directory in tests; the wave-7 reference pages of the core/typed-function category live under docs/reference/functions/core/typed-function and those of the package root under docs/reference/functions/packages/typed-function (#3020 wave 7).",
+      "reason": "Core tests the numeric bindings of the typed-function workspace. Reference pages retain their published URLs for both entry points.",
       "paths": [
-        "core/src/typed-function",
         "core/tests/typed-function",
-        "packages/typed-function",
+        "typed-function",
         "docs/reference/functions/core/typed-function",
         "docs/reference/functions/packages/typed-function"
       ]

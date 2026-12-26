@@ -31,9 +31,12 @@ test('classify tests and exclude generated and vendored paths', () => {
     'core/a.generated.ts',
     'assembly/src/a.ts',
     'packages/workerpool/src/x.ts',
+    'typed-function/vendor/src/x.ts',
     'core/a.d.ts',
   ])
     assert.equal(classify(path), null);
+  assert.equal(classify('typed-function/src/index.ts'), 'source');
+  assert.equal(classify('typed-function/tests/create.test.ts'), 'tests');
   assert.equal(classify('core/src/a.ts'), 'source');
   assert.equal(classify('core/tests/a.ts'), 'tests');
   assert.equal(classify('core/src/a.test.ts'), 'tests');

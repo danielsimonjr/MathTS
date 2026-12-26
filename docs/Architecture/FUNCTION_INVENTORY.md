@@ -17,13 +17,13 @@ Classification: **function** = a callable whose surface name is its own declarat
 | expressionScope | 1441 |
 | compatAll | 402 |
 | packageRoot | 8226 |
-| **records** | **8990** |
+| **records** | **8981** |
 
 ## Counts by classification
 
 | Classification | Records |
 | --- | ---: |
-| function | 7515 |
+| function | 7506 |
 | alias | 461 |
 | helper | 1014 |
 
@@ -34,7 +34,7 @@ Classification: **function** = a callable whose surface name is its own declarat
 | function | 7754 |
 | class | 334 |
 | constant | 770 |
-| type-guard | 132 |
+| type-guard | 123 |
 
 ## Counts by package and category
 
@@ -67,7 +67,7 @@ Classification: **function** = a callable whose surface name is its own declarat
 | compat | parity | 0 | 10 | 0 | 10 |
 | compat | serialization | 1 | 0 | 0 | 1 |
 | compat | units | 0 | 52 | 0 | 52 |
-| core | (root) | 0 | 0 | 1 | 1 |
+| core | (root) | 4 | 0 | 3 | 7 |
 | core | collections | 1 | 0 | 2 | 3 |
 | core | config | 2 | 0 | 0 | 2 |
 | core | decimal | 1 | 0 | 0 | 1 |
@@ -78,7 +78,6 @@ Classification: **function** = a callable whose surface name is its own declarat
 | core | scalar-arithmetic | 11 | 0 | 0 | 11 |
 | core | special-functions | 1 | 0 | 0 | 1 |
 | core | type-guards | 32 | 1 | 0 | 33 |
-| core | typed-function | 21 | 0 | 3 | 24 |
 | core | types | 97 | 1 | 105 | 203 |
 | expression | compiler | 1 | 0 | 0 | 1 |
 | expression | embeddedDocs | 0 | 1 | 1 | 2 |
@@ -126,7 +125,6 @@ Classification: **function** = a callable whose surface name is its own declarat
 | matrix | bridge | 8 | 3 | 0 | 11 |
 | matrix | operations | 326 | 2 | 6 | 334 |
 | matrix | types | 14 | 0 | 11 | 25 |
-| packages/typed-function | (root) | 32 | 0 | 3 | 35 |
 | parallel | (root) | 1 | 0 | 5 | 6 |
 | parallel | operations | 47 | 0 | 0 | 47 |
 | parallel | strategies | 10 | 1 | 3 | 14 |
@@ -178,6 +176,7 @@ Classification: **function** = a callable whose surface name is its own declarat
 | tensor | operations | 65 | 0 | 5 | 70 |
 | trigonometry | trig-dispatch | 46 | 0 | 1 | 47 |
 | trigonometry | trig-factories | 19 | 0 | 0 | 19 |
+| typed-function | (root) | 40 | 0 | 4 | 44 |
 | workbook | (root) | 1 | 0 | 1 | 2 |
 | workbook | document | 17 | 0 | 2 | 19 |
 | workbook | execution | 2 | 0 | 2 | 4 |

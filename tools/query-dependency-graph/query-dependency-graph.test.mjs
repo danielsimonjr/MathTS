@@ -74,14 +74,14 @@ test('browserSafePackages = main entries minus Node runtimes (workbook)', () => 
       { file: 'plot/src/index.ts', type: 'main' },
       { file: 'core/src/index.ts', type: 'main' },
       { file: 'workbook/src/index.ts', type: 'main' },
-      { file: 'packages/typed-function/src/index.ts', type: 'main' },
+      { file: 'typed-function/src/index.ts', type: 'main' },
       { file: 'plot/src/render/render-file.ts', type: 'subpath' }, // non-main → ignored
     ],
   };
   const bsp = browserSafePackages(graph);
   assert.ok(bsp.includes('plot'));
   assert.ok(bsp.includes('core'));
-  assert.ok(bsp.includes('packages/typed-function'));
+  assert.ok(bsp.includes('typed-function'));
   assert.ok(!bsp.includes('workbook')); // Node runtime excluded
   assert.ok(!bsp.includes('plot/src/render-file')); // non-main entry not a package
 });

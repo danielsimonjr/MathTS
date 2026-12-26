@@ -67,7 +67,7 @@ export interface PackageRootEntry {
   npmName: string;
   /** Documented subpath (`./kernels`), or `null` for the package's `.` entry. */
   subpath: string | null;
-  /** Workspace directory of the package (`tensor`, `packages/typed-function`). */
+  /** Workspace directory of the package (`tensor`, `typed-function`). */
   package: string;
   /** Repo-relative declaration file the checker reads for this entry, or `null`. */
   declarationFile: string | null;
@@ -79,7 +79,7 @@ export interface PackageRootEntry {
 export interface FunctionRecord {
   /** The name a user sees on the surface. */
   name: string;
-  /** Workspace directory of the declaring file (e.g. `functions`, `core`, `packages/typed-function`). */
+  /** Workspace directory of the declaring file (e.g. `functions`, `core`, `typed-function`). */
   package: string;
   /** First source directory under `<package>/src/` (e.g. `signal`, `typed`, `factories`). */
   category: string;
