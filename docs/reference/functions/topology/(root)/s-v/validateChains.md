@@ -1,0 +1,31 @@
+# validateChains
+
+<!-- BEGIN GENERATED (tools/function-pages/generate-function-pages.mjs) -->
+
+**Package:** [`@danielsimonjr/mathts-topology`](https://www.npmjs.com/package/@danielsimonjr/mathts-topology)
+
+**Source:** [`topology/src/homology.ts`](https://github.com/danielsimonjr/MathTS/blob/main/topology/src/homology.ts)
+
+**Surfaces:** package root
+
+**Usage**
+
+```ts
+validateChains(chains: FiniteChains, coefficients?: Coefficients): void
+```
+
+**See Also:** [`chainCohomology`](../a-r/chainCohomology.md) · [`chainHomology`](../a-r/chainHomology.md) · [`simplicialChains`](simplicialChains.md) · [`simplicialHomology`](simplicialHomology.md)
+<!-- END GENERATED -->
+
+Check that consecutive boundary maps compose to zero in the selected coefficient ring. Invalid inputs throw.
+
+## Examples
+
+### Basic Examples
+
+```ts
+validateChains([
+  { columns: 1, matrix: [] },
+  { columns: 1, matrix: [[2n]] },
+]) === undefined; // => true
+```

@@ -243,5 +243,36 @@
       "@resvg/resvg-wasm": "^2.6.2"
     },
     "optionalDependencies": {}
+  },
+  "topology/package.json": {
+    "dependencies": {
+      "@danielsimonjr/mathts-algebra": "^0.1.0",
+      "@danielsimonjr/mathts-geometry": "^0.3.0",
+      "@danielsimonjr/mathts-matrix": "^0.16.0"
+    },
+    "peerDependencies": {},
+    "optionalDependencies": {}
+  },
+  "lie/package.json": {
+    "dependencies": {
+      "@danielsimonjr/mathts-algebra": "^0.1.0",
+      "@danielsimonjr/mathts-core": "^0.33.1"
+    },
+    "peerDependencies": {},
+    "optionalDependencies": {}
+  },
+  "knots/package.json": {
+    "dependencies": {
+      "@danielsimonjr/mathts-algebra": "^0.1.0"
+    },
+    "peerDependencies": {},
+    "optionalDependencies": {}
+  },
+  "fusion/package.json": {
+    "dependencies": {
+      "@danielsimonjr/mathts-algebra": "^0.1.0"
+    },
+    "peerDependencies": {},
+    "optionalDependencies": {}
   }
 }

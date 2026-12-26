@@ -16,14 +16,14 @@ Classification: **function** = a callable whose surface name is its own declarat
 | functionsExport | 7004 |
 | expressionScope | 1441 |
 | compatAll | 402 |
-| packageRoot | 8268 |
-| **records** | **9023** |
+| packageRoot | 8370 |
+| **records** | **9125** |
 
 ## Counts by classification
 
 | Classification | Records |
 | --- | ---: |
-| function | 7547 |
+| function | 7649 |
 | alias | 461 |
 | helper | 1015 |
 
@@ -31,7 +31,7 @@ Classification: **function** = a callable whose surface name is its own declarat
 
 | Kind | Records |
 | --- | ---: |
-| function | 7795 |
+| function | 7897 |
 | class | 335 |
 | constant | 770 |
 | type-guard | 123 |
@@ -108,6 +108,7 @@ Classification: **function** = a callable whose surface name is its own declarat
 | functions | support | 24 | 2 | 4 | 30 |
 | functions | typed | 727 | 70 | 38 | 835 |
 | functions | wasm | 2 | 0 | 1 | 3 |
+| fusion | (root) | 19 | 0 | 0 | 19 |
 | geometry | (root) | 25 | 0 | 0 | 25 |
 | geometry | hulls-tessellation | 9 | 0 | 0 | 9 |
 | geometry | intersections | 8 | 0 | 0 | 8 |
@@ -137,6 +138,8 @@ Classification: **function** = a callable whose surface name is its own declarat
 | image | img-spatial | 15 | 0 | 0 | 15 |
 | image | img-transform | 19 | 0 | 0 | 19 |
 | image | img-wolfram | 7 | 0 | 0 | 7 |
+| knots | (root) | 35 | 0 | 0 | 35 |
+| lie | (root) | 13 | 0 | 0 | 13 |
 | matrix | (root) | 71 | 0 | 1 | 72 |
 | matrix | backends | 14 | 0 | 18 | 32 |
 | matrix | bridge | 8 | 3 | 0 | 11 |
@@ -191,6 +194,7 @@ Classification: **function** = a callable whose surface name is its own declarat
 | statistics | tests-of-significance | 30 | 0 | 0 | 30 |
 | tensor | (root) | 46 | 0 | 2 | 48 |
 | tensor | operations | 65 | 0 | 5 | 70 |
+| topology | (root) | 35 | 0 | 0 | 35 |
 | trigonometry | trig-dispatch | 46 | 0 | 1 | 47 |
 | trigonometry | trig-factories | 19 | 0 | 0 | 19 |
 | typed-function | (root) | 40 | 0 | 4 | 44 |

@@ -106,6 +106,10 @@ const END = '<!-- END GENERATED -->';
  * joined to this list, whose records carry the package-root surface only (#3020).
  */
 export const CATEGORIES = [
+  'topology/(root)',
+  'lie/(root)',
+  'knots/(root)',
+  'fusion/(root)',
   'algebra/(root)',
   'trigonometry/trig-dispatch',
   'geometry/regions',
@@ -366,6 +370,10 @@ export const PLOT_PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
 ]);
 
 export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
+  'topology/(root)',
+  'lie/(root)',
+  'knots/(root)',
+  'fusion/(root)',
   'algebra/(root)',
   'expression/scalar-tree',
   'expression/compiler',

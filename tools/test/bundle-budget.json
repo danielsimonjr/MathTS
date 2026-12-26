@@ -84,7 +84,15 @@
     "plot/dist/render-file.js": 6656,
     "plot/package.json": 2560,
     "algebra/dist/index.js": 39936,
-    "algebra/package.json": 2304
+    "algebra/package.json": 2304,
+    "topology/package.json": 2560,
+    "topology/dist/index.js": 40960,
+    "lie/package.json": 2560,
+    "lie/dist/index.js": 40960,
+    "knots/package.json": 2560,
+    "knots/dist/index.js": 40960,
+    "fusion/package.json": 2560,
+    "fusion/dist/index.js": 40960
   },
   "entries": {
     "typed-function/dist/index.js": {
@@ -299,6 +307,22 @@
     },
     "algebra/dist/index.js": {
       "export": "addLaurent",
+      "treeShake": true
+    },
+    "topology/dist/index.js": {
+      "export": "eulerCharacteristic",
+      "treeShake": true
+    },
+    "lie/dist/index.js": {
+      "export": "weylDimension",
+      "treeShake": true
+    },
+    "knots/dist/index.js": {
+      "export": "writhe",
+      "treeShake": true
+    },
+    "fusion/dist/index.js": {
+      "export": "checkModularData",
       "treeShake": true
     }
   },

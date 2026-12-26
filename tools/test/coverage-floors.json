@@ -111,6 +111,22 @@
     "algebra": {
       "runner": "bun",
       "floor": 99
+    },
+    "topology": {
+      "runner": "bun",
+      "floor": 99
+    },
+    "lie": {
+      "runner": "bun",
+      "floor": 99
+    },
+    "knots": {
+      "runner": "bun",
+      "floor": 99
+    },
+    "fusion": {
+      "runner": "bun",
+      "floor": 99
     }
   }
 }

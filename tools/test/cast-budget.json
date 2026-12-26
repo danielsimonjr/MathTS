@@ -106,5 +106,21 @@
   "algebra": {
     "source": 0,
     "tests": 0
+  },
+  "topology": {
+    "source": 0,
+    "tests": 0
+  },
+  "lie": {
+    "source": 0,
+    "tests": 0
+  },
+  "knots": {
+    "source": 0,
+    "tests": 0
+  },
+  "fusion": {
+    "source": 0,
+    "tests": 0
   }
 }

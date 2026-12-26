@@ -1,0 +1,41 @@
+# lensSpaceWRT
+
+<!-- BEGIN GENERATED (tools/function-pages/generate-function-pages.mjs) -->
+
+**Package:** [`@danielsimonjr/mathts-fusion`](https://www.npmjs.com/package/@danielsimonjr/mathts-fusion)
+
+**Source:** [`fusion/src/invariants.ts`](https://github.com/danielsimonjr/MathTS/blob/main/fusion/src/invariants.ts)
+
+**Surfaces:** package root
+
+**Usage**
+
+```ts
+lensSpaceWRT(m: ModularCategory, p: number, q?: number): C
+```
+
+**See Also:** [`braidRepresentation`](braidRepresentation.md) · [`pairedTuraevViro`](pairedTuraevViro.md) · [`turaevViro`](turaevViro.md)
+<!-- END GENERATED -->
+
+Compute the Witten–Reshetikhin–Turaev invariant of an oriented lens space.
+
+## Details
+
+Use positive p/q surgery with q defaulting to one. The coprime parameters satisfy 1 ≤ q ≤ p ≤ 10,000, with the extra case L(0,1). The negative continued fraction has at most 128 terms.
+
+## Examples
+
+### Basic Examples
+
+```ts
+lensSpaceWRT(isingCategory(), 0).equals(1n); // => true
+```
+
+### Properties and Relations
+
+The invariant of L(1,1), the three-sphere, equals the reciprocal total dimension.
+
+```ts
+const m = fibonacciCategory();
+lensSpaceWRT(m, 1).mul(m.D).equals(1n); // => true
+```

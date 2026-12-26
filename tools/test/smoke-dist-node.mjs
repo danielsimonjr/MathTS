@@ -31,6 +31,11 @@ function assert(condition, message) {
 
 /** One representative call per published package, keyed by the package directory. */
 const CHECKS = {
+  topology: (m) =>
+    assert(m.simplicialEulerCharacteristic(m.sphereComplex(2)) === 2, 'topology smoke'),
+  lie: (m) => assert(m.weylDimension('A1', [1]) === 2n, 'lie smoke'),
+  knots: (m) => assert(m.writhe(m.torusLink(2, 3)) === 3, 'knots smoke'),
+  fusion: (m) => assert(m.checkModularData(m.fibonacciCategory()), 'fusion smoke'),
   algebra: (m) => assert(m.formatLaurent(m.quantumInteger(2)) === 'q + q^-1', 'quantumInteger'),
   'typed-function': (m) => {
     const typed = m.create();

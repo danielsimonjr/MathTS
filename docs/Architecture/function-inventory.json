@@ -2,20 +2,20 @@
   "schemaVersion": 1,
   "note": "One record per (name, sourceFile, canonicalName) on any user surface. signatures holds at most 8 rendered call/constructor signatures (each capped at 240 chars); a constant has none. sourceFile is null when the checker cannot tie a name to a declaration (the kind then comes from runtime typeof). surfaces.packageRoot is true when a public entry point that docs/api/README.md lists exports the name. Classification: function = a callable whose surface name is its own declaration name; alias = a re-export of a differently named declaration; helper = a class, constant or unresolved name.",
   "summary": {
-    "records": 9023,
+    "records": 9125,
     "surfaces": {
       "functionsExport": 7004,
       "expressionScope": 1441,
       "compatAll": 402,
-      "packageRoot": 8268
+      "packageRoot": 8370
     },
     "byClassification": {
-      "function": 7547,
+      "function": 7649,
       "alias": 461,
       "helper": 1015
     },
     "byKind": {
-      "function": 7795,
+      "function": 7897,
       "class": 335,
       "constant": 770,
       "type-guard": 123
@@ -30,15 +30,19 @@
       "core": 346,
       "expression": 84,
       "functions": 3427,
+      "fusion": 19,
       "geometry": 440,
       "gpu": 30,
       "image": 372,
+      "knots": 35,
+      "lie": 13,
       "matrix": 474,
       "parallel": 98,
       "plot": 25,
       "signal": 681,
       "statistics": 1418,
       "tensor": 118,
+      "topology": 35,
       "trigonometry": 66,
       "typed-function": 44,
       "workbook": 28
@@ -725,6 +729,16 @@
         }
       },
       {
+        "package": "fusion",
+        "category": "(root)",
+        "total": 19,
+        "byClassification": {
+          "function": 19,
+          "alias": 0,
+          "helper": 0
+        }
+      },
+      {
         "package": "geometry",
         "category": "(root)",
         "total": 25,
@@ -1010,6 +1024,26 @@
         "total": 7,
         "byClassification": {
           "function": 7,
+          "alias": 0,
+          "helper": 0
+        }
+      },
+      {
+        "package": "knots",
+        "category": "(root)",
+        "total": 35,
+        "byClassification": {
+          "function": 35,
+          "alias": 0,
+          "helper": 0
+        }
+      },
+      {
+        "package": "lie",
+        "category": "(root)",
+        "total": 13,
+        "byClassification": {
+          "function": 13,
           "alias": 0,
           "helper": 0
         }
@@ -1552,6 +1586,16 @@
           "function": 65,
           "alias": 0,
           "helper": 5
+        }
+      },
+      {
+        "package": "topology",
+        "category": "(root)",
+        "total": 35,
+        "byClassification": {
+          "function": 35,
+          "alias": 0,
+          "helper": 0
         }
       },
       {
@@ -35746,6 +35790,25 @@
       "classification": "function"
     },
     {
+      "name": "alexanderPolynomial",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/homfly.ts",
+      "kind": "function",
+      "canonicalName": "alexanderPolynomial",
+      "aliasOf": null,
+      "signatures": [
+        "(strands: number, word: readonly number[]): LaurentPolynomial"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "alexandergovern",
       "package": "statistics",
       "category": "statistical-inference",
@@ -36471,6 +36534,25 @@
       "classification": "function"
     },
     {
+      "name": "alphaFiltration",
+      "package": "topology",
+      "category": "(root)",
+      "sourceFile": "topology/src/alpha.ts",
+      "kind": "function",
+      "canonicalName": "alphaFiltration",
+      "aliasOf": null,
+      "signatures": [
+        "(points: readonly (readonly number[])[]): FilteredFace[]"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "alphaShape",
       "package": "geometry",
       "category": "hulls-tessellation",
@@ -36616,6 +36698,44 @@
         "packageRoot": true
       },
       "classification": "alias"
+    },
+    {
+      "name": "analyzeDiagram",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/diagram.ts",
+      "kind": "function",
+      "canonicalName": "analyzeDiagram",
+      "aliasOf": null,
+      "signatures": [
+        "(diagram: PlanarDiagram): DiagramAnalysis"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "analyzeLieAlgebra",
+      "package": "lie",
+      "category": "(root)",
+      "sourceFile": "lie/src/matrices.ts",
+      "kind": "function",
+      "canonicalName": "analyzeLieAlgebra",
+      "aliasOf": null,
+      "signatures": [
+        "(matrices: readonly LieMatrix[]): LieAnalysis"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
     },
     {
       "name": "and",
@@ -41301,6 +41421,25 @@
       "classification": "function"
     },
     {
+      "name": "barycentricSubdivision",
+      "package": "topology",
+      "category": "(root)",
+      "sourceFile": "topology/src/complex.ts",
+      "kind": "function",
+      "canonicalName": "barycentricSubdivision",
+      "aliasOf": null,
+      "signatures": [
+        "(complex: SimplicialComplex): SimplicialComplex"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "barycentricToCartesian",
       "package": "geometry",
       "category": "triangulation",
@@ -45758,6 +45897,25 @@
       "classification": "function"
     },
     {
+      "name": "boundaryFaces",
+      "package": "topology",
+      "category": "(root)",
+      "sourceFile": "topology/src/complex.ts",
+      "kind": "function",
+      "canonicalName": "boundaryFaces",
+      "aliasOf": null,
+      "signatures": [
+        "(face: Simplex): Simplex[]"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "boundaryFacets",
       "package": "geometry",
       "category": "triangulation",
@@ -46178,6 +46336,82 @@
       ],
       "surfaces": {
         "functionsExport": true,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "braidClosure",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/diagram.ts",
+      "kind": "function",
+      "canonicalName": "braidClosure",
+      "aliasOf": null,
+      "signatures": [
+        "(strands: number, word: readonly number[]): PlanarDiagram"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "braidEqual",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/braids.ts",
+      "kind": "function",
+      "canonicalName": "braidEqual",
+      "aliasOf": null,
+      "signatures": [
+        "(strands: number, left: readonly number[], right: readonly number[]): boolean"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "braidRepresentation",
+      "package": "fusion",
+      "category": "(root)",
+      "sourceFile": "fusion/src/invariants.ts",
+      "kind": "function",
+      "canonicalName": "braidRepresentation",
+      "aliasOf": null,
+      "signatures": [
+        "(m: ModularCategory, particle: number, strands: number, total: number, word: readonly number[]): { paths: number[][]; matrix: C[][]; }"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "branchCharacter",
+      "package": "lie",
+      "category": "(root)",
+      "sourceFile": "lie/src/representations.ts",
+      "kind": "function",
+      "canonicalName": "branchCharacter",
+      "aliasOf": null,
+      "signatures": [
+        "(type: string, highest: Weight, target: string, nodes: Weight): WeightTerm[]"
+      ],
+      "surfaces": {
+        "functionsExport": false,
         "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
@@ -48079,6 +48313,25 @@
       "classification": "function"
     },
     {
+      "name": "cartanData",
+      "package": "lie",
+      "category": "(root)",
+      "sourceFile": "lie/src/roots.ts",
+      "kind": "function",
+      "canonicalName": "cartanData",
+      "aliasOf": null,
+      "signatures": [
+        "(type: string): CartanData"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "casDerivative",
       "package": "functions",
       "category": "cas",
@@ -48196,6 +48449,25 @@
       ],
       "surfaces": {
         "functionsExport": true,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "casimirEigenvalue",
+      "package": "lie",
+      "category": "(root)",
+      "sourceFile": "lie/src/representations.ts",
+      "kind": "function",
+      "canonicalName": "casimirEigenvalue",
+      "aliasOf": null,
+      "signatures": [
+        "(type: string, highest: Weight): Fraction"
+      ],
+      "surfaces": {
+        "functionsExport": false,
         "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
@@ -49014,6 +49286,44 @@
       "classification": "helper"
     },
     {
+      "name": "centralCharge",
+      "package": "fusion",
+      "category": "(root)",
+      "sourceFile": "fusion/src/checks.ts",
+      "kind": "function",
+      "canonicalName": "centralCharge",
+      "aliasOf": null,
+      "signatures": [
+        "(m: ModularCategory): { numerator: number; denominator: number; }"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "centralChargePhase",
+      "package": "fusion",
+      "category": "(root)",
+      "sourceFile": "fusion/src/checks.ts",
+      "kind": "function",
+      "canonicalName": "centralChargePhase",
+      "aliasOf": null,
+      "signatures": [
+        "(m: ModularCategory): C"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "centralMoment",
       "package": "statistics",
       "category": "descriptive-measures",
@@ -49277,6 +49587,25 @@
       "classification": "alias"
     },
     {
+      "name": "chainCohomology",
+      "package": "topology",
+      "category": "(root)",
+      "sourceFile": "topology/src/homology.ts",
+      "kind": "function",
+      "canonicalName": "chainCohomology",
+      "aliasOf": null,
+      "signatures": [
+        "(chains: FiniteChains, coefficients?: Coefficients): AbelianInvariants[]"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "chainDependencies",
       "package": "compat",
       "category": "factories",
@@ -49292,6 +49621,25 @@
         "packageRoot": true
       },
       "classification": "helper"
+    },
+    {
+      "name": "chainHomology",
+      "package": "topology",
+      "category": "(root)",
+      "sourceFile": "topology/src/homology.ts",
+      "kind": "function",
+      "canonicalName": "chainHomology",
+      "aliasOf": null,
+      "signatures": [
+        "(chains: FiniteChains, coefficients?: Coefficients): AbelianInvariants[]"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
     },
     {
       "name": "champernowneNumber",
@@ -50580,6 +50928,44 @@
       "classification": "function"
     },
     {
+      "name": "checkHexagon",
+      "package": "fusion",
+      "category": "(root)",
+      "sourceFile": "fusion/src/checks.ts",
+      "kind": "function",
+      "canonicalName": "checkHexagon",
+      "aliasOf": null,
+      "signatures": [
+        "(m: ModularCategory): boolean"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "checkModularData",
+      "package": "fusion",
+      "category": "(root)",
+      "sourceFile": "fusion/src/checks.ts",
+      "kind": "function",
+      "canonicalName": "checkModularData",
+      "aliasOf": null,
+      "signatures": [
+        "(m: ModularCategory): boolean"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "checkNOLA",
       "package": "signal",
       "category": "signal",
@@ -50592,6 +50978,25 @@
       ],
       "surfaces": {
         "functionsExport": true,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "checkPentagon",
+      "package": "fusion",
+      "category": "(root)",
+      "sourceFile": "fusion/src/checks.ts",
+      "kind": "function",
+      "canonicalName": "checkPentagon",
+      "aliasOf": null,
+      "signatures": [
+        "(m: ModularCategory): boolean"
+      ],
+      "surfaces": {
+        "functionsExport": false,
         "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
@@ -51984,6 +52389,25 @@
       "classification": "helper"
     },
     {
+      "name": "classifySurface",
+      "package": "topology",
+      "category": "(root)",
+      "sourceFile": "topology/src/surfaces.ts",
+      "kind": "function",
+      "canonicalName": "classifySurface",
+      "aliasOf": null,
+      "signatures": [
+        "(complex: SimplicialComplex): SurfaceType"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "clearAssumptions",
       "package": "functions",
       "category": "cas",
@@ -52185,6 +52609,25 @@
       "signatures": [
         "(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor",
         "(re: number, im: number): Tensor"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "closedStar",
+      "package": "topology",
+      "category": "(root)",
+      "sourceFile": "topology/src/complex.ts",
+      "kind": "function",
+      "canonicalName": "closedStar",
+      "aliasOf": null,
+      "signatures": [
+        "(complex: SimplicialComplex, face: Simplex): SimplicialComplex"
       ],
       "surfaces": {
         "functionsExport": false,
@@ -52748,6 +53191,25 @@
       ],
       "surfaces": {
         "functionsExport": true,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "colouredJonesPolynomial",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/coloured.ts",
+      "kind": "function",
+      "canonicalName": "colouredJonesPolynomial",
+      "aliasOf": null,
+      "signatures": [
+        "(diagram: PlanarDiagram, colour: number): LaurentPolynomial"
+      ],
+      "surfaces": {
+        "functionsExport": false,
         "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
@@ -56498,6 +56960,25 @@
       "classification": "function"
     },
     {
+      "name": "connectedSum",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/diagram.ts",
+      "kind": "function",
+      "canonicalName": "connectedSum",
+      "aliasOf": null,
+      "signatures": [
+        "(a: PlanarDiagram, b: PlanarDiagram): PlanarDiagram"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "connesWindow",
       "package": "signal",
       "category": "signal",
@@ -57418,6 +57899,25 @@
       "surfaces": {
         "functionsExport": true,
         "expressionScope": true,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "conwayPolynomial",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/homfly.ts",
+      "kind": "function",
+      "canonicalName": "conwayPolynomial",
+      "aliasOf": null,
+      "signatures": [
+        "(strands: number, word: readonly number[]): LaurentPolynomial"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
       },
@@ -61541,6 +62041,25 @@
       "classification": "function"
     },
     {
+      "name": "crystalOperator",
+      "package": "lie",
+      "category": "(root)",
+      "sourceFile": "lie/src/crystals.ts",
+      "kind": "function",
+      "canonicalName": "crystalOperator",
+      "aliasOf": null,
+      "signatures": [
+        "(tableau: readonly (readonly number[])[], i: number, operator: 'e' | 'f'): number[][] | null"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "csAmd",
       "package": "functions",
       "category": "factories",
@@ -62497,6 +63016,44 @@
       "classification": "function"
     },
     {
+      "name": "cubicalChains",
+      "package": "topology",
+      "category": "(root)",
+      "sourceFile": "topology/src/cubical.ts",
+      "kind": "function",
+      "canonicalName": "cubicalChains",
+      "aliasOf": null,
+      "signatures": [
+        "(complex: CubicalComplex): FiniteChains"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "cubicalComplex",
+      "package": "topology",
+      "category": "(root)",
+      "sourceFile": "topology/src/cubical.ts",
+      "kind": "function",
+      "canonicalName": "cubicalComplex",
+      "aliasOf": null,
+      "signatures": [
+        "(occupied: readonly (readonly number[])[]): CubicalComplex"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "cuboid",
       "package": "geometry",
       "category": "regions",
@@ -63121,6 +63678,25 @@
       "surfaces": {
         "functionsExport": true,
         "expressionScope": true,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "cyclicCategory",
+      "package": "fusion",
+      "category": "(root)",
+      "sourceFile": "fusion/src/models.ts",
+      "kind": "function",
+      "canonicalName": "cyclicCategory",
+      "aliasOf": null,
+      "signatures": [
+        "(n: number, m?: number): ModularCategory"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
       },
@@ -66118,6 +66694,82 @@
       "classification": "function"
     },
     {
+      "name": "diagramBottleneckDistance",
+      "package": "topology",
+      "category": "(root)",
+      "sourceFile": "topology/src/distances.ts",
+      "kind": "function",
+      "canonicalName": "diagramBottleneckDistance",
+      "aliasOf": null,
+      "signatures": [
+        "(a: Diagram, b: Diagram): number"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "diagramFromDowker",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/codes.ts",
+      "kind": "function",
+      "canonicalName": "diagramFromDowker",
+      "aliasOf": null,
+      "signatures": [
+        "(code: DowkerCode): PlanarDiagram"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "diagramFromGauss",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/codes.ts",
+      "kind": "function",
+      "canonicalName": "diagramFromGauss",
+      "aliasOf": null,
+      "signatures": [
+        "(code: GaussCode): PlanarDiagram"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "diagramWassersteinDistance",
+      "package": "topology",
+      "category": "(root)",
+      "sourceFile": "topology/src/distances.ts",
+      "kind": "function",
+      "canonicalName": "diagramWassersteinDistance",
+      "aliasOf": null,
+      "signatures": [
+        "(a: Diagram, b: Diagram, order?: number): number"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "diags",
       "package": "matrix",
       "category": "operations",
@@ -69032,6 +69684,25 @@
       ],
       "surfaces": {
         "functionsExport": true,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "dowkerCode",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/codes.ts",
+      "kind": "function",
+      "canonicalName": "dowkerCode",
+      "aliasOf": null,
+      "signatures": [
+        "(diagram: PlanarDiagram): DowkerCode"
+      ],
+      "surfaces": {
+        "functionsExport": false,
         "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
@@ -75164,6 +75835,25 @@
       "classification": "function"
     },
     {
+      "name": "facetsOf",
+      "package": "topology",
+      "category": "(root)",
+      "sourceFile": "topology/src/complex.ts",
+      "kind": "function",
+      "canonicalName": "facetsOf",
+      "aliasOf": null,
+      "signatures": [
+        "(complex: SimplicialComplex): Simplex[]"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "factor",
       "package": "functions",
       "category": "typed",
@@ -76349,6 +77039,25 @@
       "surfaces": {
         "functionsExport": true,
         "expressionScope": true,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "fibonacciCategory",
+      "package": "fusion",
+      "category": "(root)",
+      "sourceFile": "fusion/src/models.ts",
+      "kind": "function",
+      "canonicalName": "fibonacciCategory",
+      "aliasOf": null,
+      "signatures": [
+        "(): ModularCategory"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
       },
@@ -81185,6 +81894,25 @@
       "classification": "function"
     },
     {
+      "name": "foxColourings",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/colourings.ts",
+      "kind": "function",
+      "canonicalName": "foxColourings",
+      "aliasOf": null,
+      "signatures": [
+        "(diagram: PlanarDiagram, p: number): bigint"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "foxHReduce",
       "package": "functions",
       "category": "cas",
@@ -82151,6 +82879,25 @@
       "classification": "function"
     },
     {
+      "name": "frobeniusPerronDimensions",
+      "package": "fusion",
+      "category": "(root)",
+      "sourceFile": "fusion/src/ring.ts",
+      "kind": "function",
+      "canonicalName": "frobeniusPerronDimensions",
+      "aliasOf": null,
+      "signatures": [
+        "(ring: FusionRing, tolerance?: number): number[]"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "fromCharacterCode",
       "package": "functions",
       "category": "numbertheory",
@@ -83093,6 +83840,25 @@
       "classification": "function"
     },
     {
+      "name": "fundamentalPresentation",
+      "package": "topology",
+      "category": "(root)",
+      "sourceFile": "topology/src/surfaces.ts",
+      "kind": "function",
+      "canonicalName": "fundamentalPresentation",
+      "aliasOf": null,
+      "signatures": [
+        "(complex: SimplicialComplex): GroupPresentation"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "funm",
       "package": "functions",
       "category": "numeric",
@@ -83204,6 +83970,63 @@
       "surfaces": {
         "functionsExport": true,
         "expressionScope": true,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "fusionProduct",
+      "package": "fusion",
+      "category": "(root)",
+      "sourceFile": "fusion/src/ring.ts",
+      "kind": "function",
+      "canonicalName": "fusionProduct",
+      "aliasOf": null,
+      "signatures": [
+        "(ring: FusionRing, left: readonly bigint[], right: readonly bigint[]): bigint[]"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "fusionRing",
+      "package": "fusion",
+      "category": "(root)",
+      "sourceFile": "fusion/src/ring.ts",
+      "kind": "function",
+      "canonicalName": "fusionRing",
+      "aliasOf": null,
+      "signatures": [
+        "(N: FusionRing['N']): FusionRing"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "fusionRingProduct",
+      "package": "fusion",
+      "category": "(root)",
+      "sourceFile": "fusion/src/ring.ts",
+      "kind": "function",
+      "canonicalName": "fusionRingProduct",
+      "aliasOf": null,
+      "signatures": [
+        "(a: FusionRing, b: FusionRing): FusionRing"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
       },
@@ -83900,6 +84723,25 @@
       "classification": "function"
     },
     {
+      "name": "garsideNormalForm",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/braids.ts",
+      "kind": "function",
+      "canonicalName": "garsideNormalForm",
+      "aliasOf": null,
+      "signatures": [
+        "(strands: number, word: readonly number[]): GarsideForm"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "gasConstant",
       "package": "compat",
       "category": "units",
@@ -84023,6 +84865,25 @@
       ],
       "surfaces": {
         "functionsExport": true,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "gaussCode",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/codes.ts",
+      "kind": "function",
+      "canonicalName": "gaussCode",
+      "aliasOf": null,
+      "signatures": [
+        "(diagram: PlanarDiagram): GaussCode"
+      ],
+      "surfaces": {
+        "functionsExport": false,
         "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
@@ -87193,6 +88054,25 @@
       "surfaces": {
         "functionsExport": true,
         "expressionScope": true,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "goeritzMatrix",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/surfaces.ts",
+      "kind": "function",
+      "canonicalName": "goeritzMatrix",
+      "aliasOf": null,
+      "signatures": [
+        "(diagram: PlanarDiagram): GoeritzForm"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
       },
@@ -92796,6 +93676,25 @@
       "classification": "function"
     },
     {
+      "name": "homflyPolynomial",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/homfly.ts",
+      "kind": "function",
+      "canonicalName": "homflyPolynomial",
+      "aliasOf": null,
+      "signatures": [
+        "(strands: number, word: readonly number[]): LaurentPolynomial"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "hookLengths",
       "package": "algebra",
       "category": "(root)",
@@ -97962,6 +98861,44 @@
       ],
       "surfaces": {
         "functionsExport": true,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "inducedCohomologyMap",
+      "package": "topology",
+      "category": "(root)",
+      "sourceFile": "topology/src/induced.ts",
+      "kind": "function",
+      "canonicalName": "inducedCohomologyMap",
+      "aliasOf": null,
+      "signatures": [
+        "(source: SimplicialComplex, target: SimplicialComplex, map: (vertex: number) => number, degree: number): InducedMap"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "inducedHomologyMap",
+      "package": "topology",
+      "category": "(root)",
+      "sourceFile": "topology/src/induced.ts",
+      "kind": "function",
+      "canonicalName": "inducedHomologyMap",
+      "aliasOf": null,
+      "signatures": [
+        "(source: SimplicialComplex, target: SimplicialComplex, map: (vertex: number) => number, degree: number): InducedMap"
+      ],
+      "surfaces": {
+        "functionsExport": false,
         "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
@@ -105861,6 +106798,25 @@
       "classification": "function"
     },
     {
+      "name": "isingCategory",
+      "package": "fusion",
+      "category": "(root)",
+      "sourceFile": "fusion/src/models.ts",
+      "kind": "function",
+      "canonicalName": "isingCategory",
+      "aliasOf": null,
+      "signatures": [
+        "(): ModularCategory"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "isinteger",
       "package": "tensor",
       "category": "(root)",
@@ -107722,6 +108678,25 @@
       "classification": "function"
     },
     {
+      "name": "jonesPolynomial",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/polynomials.ts",
+      "kind": "function",
+      "canonicalName": "jonesPolynomial",
+      "aliasOf": null,
+      "signatures": [
+        "(diagram: PlanarDiagram, method?: BracketMethod): LaurentPolynomial"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "jonesWenzl",
       "package": "algebra",
       "category": "(root)",
@@ -108331,6 +109306,25 @@
       "surfaces": {
         "functionsExport": true,
         "expressionScope": true,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "kauffmanBracket",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/polynomials.ts",
+      "kind": "function",
+      "canonicalName": "kauffmanBracket",
+      "aliasOf": null,
+      "signatures": [
+        "(diagram: PlanarDiagram, method?: BracketMethod): LaurentPolynomial"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
       },
@@ -109056,6 +110050,25 @@
         "packageRoot": true
       },
       "classification": "helper"
+    },
+    {
+      "name": "khovanovHomology",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/khovanov.ts",
+      "kind": "function",
+      "canonicalName": "khovanovHomology",
+      "aliasOf": null,
+      "signatures": [
+        "(diagram: PlanarDiagram, coefficients?: 'Z' | 'Q'): KhovanovGroup[]"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
     },
     {
       "name": "kibi",
@@ -112828,6 +113841,82 @@
       "classification": "function"
     },
     {
+      "name": "lensSpaceHomology",
+      "package": "topology",
+      "category": "(root)",
+      "sourceFile": "topology/src/manifolds.ts",
+      "kind": "function",
+      "canonicalName": "lensSpaceHomology",
+      "aliasOf": null,
+      "signatures": [
+        "(p: number, q?: number): AbelianInvariants[]"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "lensSpaceTriangulation",
+      "package": "topology",
+      "category": "(root)",
+      "sourceFile": "topology/src/manifolds.ts",
+      "kind": "function",
+      "canonicalName": "lensSpaceTriangulation",
+      "aliasOf": null,
+      "signatures": [
+        "(p: number, q?: number): PairedTriangulation"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "lensSpaceWRT",
+      "package": "fusion",
+      "category": "(root)",
+      "sourceFile": "fusion/src/invariants.ts",
+      "kind": "function",
+      "canonicalName": "lensSpaceWRT",
+      "aliasOf": null,
+      "signatures": [
+        "(m: ModularCategory, p: number, q?: number): C"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "lensSpacesHomeomorphic",
+      "package": "topology",
+      "category": "(root)",
+      "sourceFile": "topology/src/manifolds.ts",
+      "kind": "function",
+      "canonicalName": "lensSpacesHomeomorphic",
+      "aliasOf": null,
+      "signatures": [
+        "(p: number, q: number, qPrime: number, oriented?: boolean): boolean"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "lerchPhi",
       "package": "functions",
       "category": "special",
@@ -112994,6 +114083,25 @@
       "aliasOf": null,
       "signatures": [
         "(d: number, opts?: LeviCivitaOptions): Tensor"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "levineTristramSignature",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/seifert.ts",
+      "kind": "function",
+      "canonicalName": "levineTristramSignature",
+      "aliasOf": null,
+      "signatures": [
+        "(strands: number, word: readonly number[], order: number, power?: number): number"
       ],
       "surfaces": {
         "functionsExport": false,
@@ -113342,6 +114450,25 @@
       "classification": "function"
     },
     {
+      "name": "lieCharacter",
+      "package": "lie",
+      "category": "(root)",
+      "sourceFile": "lie/src/representations.ts",
+      "kind": "function",
+      "canonicalName": "lieCharacter",
+      "aliasOf": null,
+      "signatures": [
+        "(type: string, highest: Weight): WeightTerm[]"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "lighter",
       "package": "image",
       "category": "img-objects",
@@ -113669,6 +114796,25 @@
       "classification": "function"
     },
     {
+      "name": "linkDeterminant",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/colourings.ts",
+      "kind": "function",
+      "canonicalName": "linkDeterminant",
+      "aliasOf": null,
+      "signatures": [
+        "(diagram: PlanarDiagram): bigint"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "linkRankCentrality",
       "package": "functions",
       "category": "graph",
@@ -113688,6 +114834,25 @@
       "classification": "function"
     },
     {
+      "name": "linkSignature",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/surfaces.ts",
+      "kind": "function",
+      "canonicalName": "linkSignature",
+      "aliasOf": null,
+      "signatures": [
+        "(diagram: PlanarDiagram): number"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "linkage",
       "package": "statistics",
       "category": "spatial-clustering",
@@ -113700,6 +114865,25 @@
       ],
       "surfaces": {
         "functionsExport": true,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "linkingNumber",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/diagram.ts",
+      "kind": "function",
+      "canonicalName": "linkingNumber",
+      "aliasOf": null,
+      "signatures": [
+        "(diagram: PlanarDiagram, first?: number, second?: number): number"
+      ],
+      "surfaces": {
+        "functionsExport": false,
         "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
@@ -119986,6 +121170,25 @@
       "classification": "helper"
     },
     {
+      "name": "matrixLieBracket",
+      "package": "lie",
+      "category": "(root)",
+      "sourceFile": "lie/src/matrices.ts",
+      "kind": "function",
+      "canonicalName": "matrixLieBracket",
+      "aliasOf": null,
+      "signatures": [
+        "(x: LieMatrix, y: LieMatrix): bigint[][]"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "matrixLog",
       "package": "functions",
       "category": "typed",
@@ -123861,6 +125064,25 @@
       ],
       "surfaces": {
         "functionsExport": true,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "mirrorDiagram",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/diagram.ts",
+      "kind": "function",
+      "canonicalName": "mirrorDiagram",
+      "aliasOf": null,
+      "signatures": [
+        "(diagram: PlanarDiagram): PlanarDiagram"
+      ],
+      "surfaces": {
+        "functionsExport": false,
         "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
@@ -133877,6 +135099,44 @@
       "classification": "function"
     },
     {
+      "name": "pairedTriangulation",
+      "package": "topology",
+      "category": "(root)",
+      "sourceFile": "topology/src/manifolds.ts",
+      "kind": "function",
+      "canonicalName": "pairedTriangulation",
+      "aliasOf": null,
+      "signatures": [
+        "(pairs: readonly FacePairing[]): PairedTriangulation"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "pairedTuraevViro",
+      "package": "fusion",
+      "category": "(root)",
+      "sourceFile": "fusion/src/invariants.ts",
+      "kind": "function",
+      "canonicalName": "pairedTuraevViro",
+      "aliasOf": null,
+      "signatures": [
+        "(m: ModularCategory, triangulation: BranchedTriangulation, maxStates?: number): C"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "pairedZTest",
       "package": "statistics",
       "category": "tests-of-significance",
@@ -138846,6 +140106,25 @@
       "classification": "function"
     },
     {
+      "name": "persistenceBarcode",
+      "package": "topology",
+      "category": "(root)",
+      "sourceFile": "topology/src/persistence.ts",
+      "kind": "function",
+      "canonicalName": "persistenceBarcode",
+      "aliasOf": null,
+      "signatures": [
+        "(filtration: readonly FilteredFace[], prime: number): PersistenceBar[]"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "pertDist",
       "package": "statistics",
       "category": "families",
@@ -140340,6 +141619,25 @@
       ],
       "surfaces": {
         "functionsExport": true,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "poincareSphere",
+      "package": "topology",
+      "category": "(root)",
+      "sourceFile": "topology/src/manifolds.ts",
+      "kind": "function",
+      "canonicalName": "poincareSphere",
+      "aliasOf": null,
+      "signatures": [
+        "(): PairedTriangulation"
+      ],
+      "surfaces": {
+        "functionsExport": false,
         "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
@@ -143543,6 +144841,25 @@
       "classification": "function"
     },
     {
+      "name": "pretzelLink",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/families.ts",
+      "kind": "function",
+      "canonicalName": "pretzelLink",
+      "aliasOf": null,
+      "signatures": [
+        "(twists: readonly number[]): PlanarDiagram"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "prevFastLen",
       "package": "signal",
       "category": "signal",
@@ -144267,6 +145584,25 @@
       "surfaces": {
         "functionsExport": true,
         "expressionScope": true,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "projectivePlaneComplex",
+      "package": "topology",
+      "category": "(root)",
+      "sourceFile": "topology/src/surfaces.ts",
+      "kind": "function",
+      "canonicalName": "projectivePlaneComplex",
+      "aliasOf": null,
+      "signatures": [
+        "(): SimplicialComplex"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
       },
@@ -145528,6 +146864,25 @@
       "classification": "function"
     },
     {
+      "name": "quandleColourings",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/colourings.ts",
+      "kind": "function",
+      "canonicalName": "quandleColourings",
+      "aliasOf": null,
+      "signatures": [
+        "(diagram: PlanarDiagram, table: readonly (readonly number[])[]): bigint"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "quantfilt",
       "package": "image",
       "category": "img-ndimage",
@@ -145808,6 +147163,25 @@
       "aliasOf": null,
       "signatures": [
         "(n: number, k: number): LaurentPolynomial"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "quantumDimension",
+      "package": "lie",
+      "category": "(root)",
+      "sourceFile": "lie/src/representations.ts",
+      "kind": "function",
+      "canonicalName": "quantumDimension",
+      "aliasOf": null,
+      "signatures": [
+        "(type: string, highest: Weight): LaurentPolynomial"
       ],
       "surfaces": {
         "functionsExport": false,
@@ -148869,6 +150243,25 @@
       "classification": "function"
     },
     {
+      "name": "reduceBraidWord",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/diagram.ts",
+      "kind": "function",
+      "canonicalName": "reduceBraidWord",
+      "aliasOf": null,
+      "signatures": [
+        "(strands: number, word: readonly number[]): number[]"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "reduceDAEIndex",
       "package": "functions",
       "category": "cas",
@@ -148976,6 +150369,25 @@
       ],
       "surfaces": {
         "functionsExport": true,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "reducedBurau",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/braids.ts",
+      "kind": "function",
+      "canonicalName": "reducedBurau",
+      "aliasOf": null,
+      "signatures": [
+        "(strands: number, word: readonly number[]): LaurentPolynomial[][]"
+      ],
+      "surfaces": {
+        "functionsExport": false,
         "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
@@ -149829,6 +151241,25 @@
       ],
       "surfaces": {
         "functionsExport": true,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "reidemeisterMove",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/moves.ts",
+      "kind": "function",
+      "canonicalName": "reidemeisterMove",
+      "aliasOf": null,
+      "signatures": [
+        "(diagram: PlanarDiagram, crossings: readonly number[]): PlanarDiagram"
+      ],
+      "surfaces": {
+        "functionsExport": false,
         "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
@@ -152122,6 +153553,25 @@
       ],
       "surfaces": {
         "functionsExport": true,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "ripsFiltration",
+      "package": "topology",
+      "category": "(root)",
+      "sourceFile": "topology/src/persistence.ts",
+      "kind": "function",
+      "canonicalName": "ripsFiltration",
+      "aliasOf": null,
+      "signatures": [
+        "(points: readonly (readonly number[])[], dimension: number, diameter?: number): FilteredFace[]"
+      ],
+      "surfaces": {
+        "functionsExport": false,
         "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
@@ -155812,6 +157262,63 @@
       "classification": "function"
     },
     {
+      "name": "seifertCircles",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/surfaces.ts",
+      "kind": "function",
+      "canonicalName": "seifertCircles",
+      "aliasOf": null,
+      "signatures": [
+        "(diagram: PlanarDiagram): number[][]"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "seifertGenusBound",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/surfaces.ts",
+      "kind": "function",
+      "canonicalName": "seifertGenusBound",
+      "aliasOf": null,
+      "signatures": [
+        "(diagram: PlanarDiagram): number"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "seifertMatrix",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/seifert.ts",
+      "kind": "function",
+      "canonicalName": "seifertMatrix",
+      "aliasOf": null,
+      "signatures": [
+        "(strands: number, word: readonly number[]): bigint[][]"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "select",
       "package": "functions",
       "category": "typed",
@@ -158472,6 +159979,158 @@
       "classification": "function"
     },
     {
+      "name": "simplexCone",
+      "package": "topology",
+      "category": "(root)",
+      "sourceFile": "topology/src/complex.ts",
+      "kind": "function",
+      "canonicalName": "simplexCone",
+      "aliasOf": null,
+      "signatures": [
+        "(complex: SimplicialComplex, apex: number): SimplicialComplex"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "simplexLink",
+      "package": "topology",
+      "category": "(root)",
+      "sourceFile": "topology/src/complex.ts",
+      "kind": "function",
+      "canonicalName": "simplexLink",
+      "aliasOf": null,
+      "signatures": [
+        "(complex: SimplicialComplex, face: Simplex): SimplicialComplex"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "simplicialChains",
+      "package": "topology",
+      "category": "(root)",
+      "sourceFile": "topology/src/homology.ts",
+      "kind": "function",
+      "canonicalName": "simplicialChains",
+      "aliasOf": null,
+      "signatures": [
+        "(complex: SimplicialComplex, relative?: SimplicialComplex): FiniteChains"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "simplicialComplex",
+      "package": "topology",
+      "category": "(root)",
+      "sourceFile": "topology/src/complex.ts",
+      "kind": "function",
+      "canonicalName": "simplicialComplex",
+      "aliasOf": null,
+      "signatures": [
+        "(facets: Iterable<Simplex>): SimplicialComplex"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "simplicialEulerCharacteristic",
+      "package": "topology",
+      "category": "(root)",
+      "sourceFile": "topology/src/complex.ts",
+      "kind": "function",
+      "canonicalName": "simplicialEulerCharacteristic",
+      "aliasOf": null,
+      "signatures": [
+        "(complex: SimplicialComplex): number"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "simplicialHomology",
+      "package": "topology",
+      "category": "(root)",
+      "sourceFile": "topology/src/homology.ts",
+      "kind": "function",
+      "canonicalName": "simplicialHomology",
+      "aliasOf": null,
+      "signatures": [
+        "(complex: SimplicialComplex, coefficients?: Coefficients, relative?: SimplicialComplex): AbelianInvariants[]"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "simplicialJoin",
+      "package": "topology",
+      "category": "(root)",
+      "sourceFile": "topology/src/complex.ts",
+      "kind": "function",
+      "canonicalName": "simplicialJoin",
+      "aliasOf": null,
+      "signatures": [
+        "(a: SimplicialComplex, b: SimplicialComplex): SimplicialComplex"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "simplicialSuspension",
+      "package": "topology",
+      "category": "(root)",
+      "sourceFile": "topology/src/complex.ts",
+      "kind": "function",
+      "canonicalName": "simplicialSuspension",
+      "aliasOf": null,
+      "signatures": [
+        "(complex: SimplicialComplex, a: number, b: number): SimplicialComplex"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "simplify",
       "package": "compat",
       "category": "expression",
@@ -159463,6 +161122,25 @@
         "packageRoot": true
       },
       "classification": "helper"
+    },
+    {
+      "name": "skeleton",
+      "package": "topology",
+      "category": "(root)",
+      "sourceFile": "topology/src/complex.ts",
+      "kind": "function",
+      "canonicalName": "skeleton",
+      "aliasOf": null,
+      "signatures": [
+        "(complex: SimplicialComplex, k: number): SimplicialComplex"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
     },
     {
       "name": "skeletonTransform",
@@ -162396,6 +164074,25 @@
       "classification": "function"
     },
     {
+      "name": "sphereComplex",
+      "package": "topology",
+      "category": "(root)",
+      "sourceFile": "topology/src/complex.ts",
+      "kind": "function",
+      "canonicalName": "sphereComplex",
+      "aliasOf": null,
+      "signatures": [
+        "(n: number): SimplicialComplex"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "spherePoints",
       "package": "functions",
       "category": "numeric",
@@ -163569,6 +165266,25 @@
       "aliasOf": null,
       "signatures": [
         "(saa: number, sbb: number): boolean"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "squareSurface",
+      "package": "topology",
+      "category": "(root)",
+      "sourceFile": "topology/src/surfaces.ts",
+      "kind": "function",
+      "canonicalName": "squareSurface",
+      "aliasOf": null,
+      "signatures": [
+        "(kind: 'torus' | 'klein'): SimplicialComplex"
       ],
       "surfaces": {
         "functionsExport": false,
@@ -165519,6 +167235,25 @@
         "packageRoot": false
       },
       "classification": "alias"
+    },
+    {
+      "name": "su2Category",
+      "package": "fusion",
+      "category": "(root)",
+      "sourceFile": "fusion/src/models.ts",
+      "kind": "function",
+      "canonicalName": "su2Category",
+      "aliasOf": null,
+      "signatures": [
+        "(level: number): ModularCategory"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
     },
     {
       "name": "sub2ind",
@@ -169660,6 +171395,25 @@
       "classification": "function"
     },
     {
+      "name": "tensorDecomposition",
+      "package": "lie",
+      "category": "(root)",
+      "sourceFile": "lie/src/representations.ts",
+      "kind": "function",
+      "canonicalName": "tensorDecomposition",
+      "aliasOf": null,
+      "signatures": [
+        "(type: string, left: Weight, right: Weight): WeightTerm[]"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "tensorDimensions",
       "package": "tensor",
       "category": "operations",
@@ -171969,6 +173723,25 @@
       "classification": "function"
     },
     {
+      "name": "torusLink",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/diagram.ts",
+      "kind": "function",
+      "canonicalName": "torusLink",
+      "aliasOf": null,
+      "signatures": [
+        "(p: number, q: number): PlanarDiagram"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "totaldelay",
       "package": "functions",
       "category": "control",
@@ -173926,6 +175699,25 @@
       "classification": "function"
     },
     {
+      "name": "turaevViro",
+      "package": "fusion",
+      "category": "(root)",
+      "sourceFile": "fusion/src/invariants.ts",
+      "kind": "function",
+      "canonicalName": "turaevViro",
+      "aliasOf": null,
+      "signatures": [
+        "(m: ModularCategory, tetrahedra: readonly Tet[], maxStates?: number): C"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "turanGraph",
       "package": "functions",
       "category": "graph",
@@ -174035,6 +175827,25 @@
       ],
       "surfaces": {
         "functionsExport": true,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "twoBridgeLink",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/families.ts",
+      "kind": "function",
+      "canonicalName": "twoBridgeLink",
+      "aliasOf": null,
+      "signatures": [
+        "(twists: readonly number[]): PlanarDiagram"
+      ],
+      "surfaces": {
+        "functionsExport": false,
         "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
@@ -175693,6 +177504,25 @@
       "classification": "function"
     },
     {
+      "name": "universalGrading",
+      "package": "fusion",
+      "category": "(root)",
+      "sourceFile": "fusion/src/ring.ts",
+      "kind": "function",
+      "canonicalName": "universalGrading",
+      "aliasOf": null,
+      "signatures": [
+        "(ring: FusionRing): { degrees: number[]; table: number[][]; }"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "unmesh",
       "package": "matrix",
       "category": "operations",
@@ -176126,6 +177956,25 @@
         "packageRoot": true
       },
       "classification": "helper"
+    },
+    {
+      "name": "validateChains",
+      "package": "topology",
+      "category": "(root)",
+      "sourceFile": "topology/src/homology.ts",
+      "kind": "function",
+      "canonicalName": "validateChains",
+      "aliasOf": null,
+      "signatures": [
+        "(chains: FiniteChains, coefficients?: Coefficients): void"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
     },
     {
       "name": "validateClosureSource",
@@ -176948,6 +178797,25 @@
       "classification": "function"
     },
     {
+      "name": "vectorRMatrix",
+      "package": "lie",
+      "category": "(root)",
+      "sourceFile": "lie/src/crystals.ts",
+      "kind": "function",
+      "canonicalName": "vectorRMatrix",
+      "aliasOf": null,
+      "signatures": [
+        "(n: number, normalization?: 'gl' | 'sl'): VectorR"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "vector_matrix_multiply",
       "package": "assembly",
       "category": "ops",
@@ -177075,6 +178943,25 @@
       ],
       "surfaces": {
         "functionsExport": true,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "verlindeDimension",
+      "package": "fusion",
+      "category": "(root)",
+      "sourceFile": "fusion/src/checks.ts",
+      "kind": "function",
+      "canonicalName": "verlindeDimension",
+      "aliasOf": null,
+      "signatures": [
+        "(m: ModularCategory, genus: number, points?: readonly number[]): bigint"
+      ],
+      "surfaces": {
+        "functionsExport": false,
         "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
@@ -179022,6 +180909,63 @@
       "classification": "function"
     },
     {
+      "name": "weylDimension",
+      "package": "lie",
+      "category": "(root)",
+      "sourceFile": "lie/src/representations.ts",
+      "kind": "function",
+      "canonicalName": "weylDimension",
+      "aliasOf": null,
+      "signatures": [
+        "(type: string, highest: Weight): bigint"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "weylElement",
+      "package": "lie",
+      "category": "(root)",
+      "sourceFile": "lie/src/roots.ts",
+      "kind": "function",
+      "canonicalName": "weylElement",
+      "aliasOf": null,
+      "signatures": [
+        "(type: string, word: Weight | 'longest'): WeylElement"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "weylOrbit",
+      "package": "lie",
+      "category": "(root)",
+      "sourceFile": "lie/src/roots.ts",
+      "kind": "function",
+      "canonicalName": "weylOrbit",
+      "aliasOf": null,
+      "signatures": [
+        "(type: string, weight: Weight): number[][]"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "wgeom",
       "package": "functions",
       "category": "pde",
@@ -179514,6 +181458,25 @@
       "classification": "function"
     },
     {
+      "name": "wirtingerPresentation",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/colourings.ts",
+      "kind": "function",
+      "canonicalName": "wirtingerPresentation",
+      "aliasOf": null,
+      "signatures": [
+        "(diagram: PlanarDiagram): WirtingerPresentation"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "wishartDist",
       "package": "statistics",
       "category": "families",
@@ -179824,6 +181787,25 @@
       ],
       "surfaces": {
         "functionsExport": true,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "writhe",
+      "package": "knots",
+      "category": "(root)",
+      "sourceFile": "knots/src/diagram.ts",
+      "kind": "function",
+      "canonicalName": "writhe",
+      "aliasOf": null,
+      "signatures": [
+        "(diagram: PlanarDiagram): number"
+      ],
+      "surfaces": {
+        "functionsExport": false,
         "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
