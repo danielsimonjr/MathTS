@@ -6,6 +6,7 @@
  * functions/tests/fixtures/fft-completeness/fft-completeness-1695-ref.json (no live Python at test time).
  */
 import { describe, it, expect } from 'vitest';
+import * as standalone from '@danielsimonjr/mathts-signal';
 import { readFileSync } from 'node:fs';
 import {
   fft,
@@ -264,10 +265,12 @@ describe('#1695 FFT completeness (SIG-1)', () => {
     it('rfft and irfft match NumPy 2.5.5 across n, axis, and norm', () => {
       for (const c of fixture.rfft1d) {
         const opts = { n: c.n ?? undefined, axis: c.axis, norm: c.norm };
-        const spec = rfft(c.x, opts);
-        expectSplitClose(spec, c.rfft, 1e-12);
-        const back = irfft(spec, { n: c.irfft_n, axis: c.axis, norm: c.norm });
-        expectNestedClose(back, c.irfft, 1e-12);
+        for (const api of [{ rfft, irfft }, standalone]) {
+          const spec = api.rfft(c.x, opts);
+          expectSplitClose(spec, c.rfft, 1e-12);
+          const back = api.irfft(spec, { n: c.irfft_n, axis: c.axis, norm: c.norm });
+          expectNestedClose(back, c.irfft, 1e-12);
+        }
       }
     });
   });

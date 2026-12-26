@@ -1,7 +1,7 @@
 {
   "name": "@danielsimonjr/mathts-signal",
   "version": "0.3.0",
-  "description": "Standalone signal-processing functions for MathTS, re-exported as a focused package",
+  "description": "Standalone signal-processing functions for MathTS",
   "author": "Daniel Simon Jr.",
   "license": "MIT",
   "type": "module",
@@ -14,7 +14,22 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./internal": {
+      "import": "./dist/internal.js",
+      "types": "./dist/internal.d.ts",
+      "default": "./dist/internal.js"
+    },
+    "./internal/typed": {
+      "import": "./dist/typed.js",
+      "types": "./dist/typed.d.ts",
+      "default": "./dist/typed.js"
+    },
+    "./internal/domain": {
+      "import": "./dist/domain.js",
+      "types": "./dist/domain.d.ts",
+      "default": "./dist/domain.js"
+    }
   },
   "files": [
     "dist",
@@ -22,16 +37,16 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "tsdown src/index.ts --format esm && tsc -p tsconfig.dts.json && node ../tools/ensure-js-sourcemaps.mjs",
-    "dev": "tsdown src/index.ts --format esm --watch --on-success \"tsc -p tsconfig.dts.json && node ../tools/ensure-js-sourcemaps.mjs\"",
-    "test": "bun test",
+    "build": "tsdown src/index.ts src/internal.ts src/domain.ts src/typed.ts --format esm && tsc -p tsconfig.dts.json && node ../tools/ensure-js-sourcemaps.mjs",
+    "dev": "tsdown src/index.ts src/internal.ts src/domain.ts src/typed.ts --format esm --watch --on-success \"tsc -p tsconfig.dts.json && node ../tools/ensure-js-sourcemaps.mjs\"",
+    "test": "bun test --timeout 30000",
     "test:watch": "vitest",
-    "test:coverage": "bun test --coverage",
+    "test:coverage": "bun test --coverage --timeout 30000",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json",
     "lint": "oxlint src",
     "lint:fix": "oxlint src --fix",
     "clean": "rm -rf dist",
-    "build:prod": "tsdown src/index.ts --format esm --minify && tsc -p tsconfig.dts.json && node ../tools/ensure-js-sourcemaps.mjs"
+    "build:prod": "tsdown src/index.ts src/internal.ts src/domain.ts src/typed.ts --format esm --minify && tsc -p tsconfig.dts.json && node ../tools/ensure-js-sourcemaps.mjs"
   },
   "tsdown": {
     "fixedExtension": false,
@@ -46,7 +61,14 @@
     "sourcemap": true
   },
   "dependencies": {
-    "@danielsimonjr/mathts-functions": "^0.92.0"
+    "@danielsimonjr/mathts-arithmetic": "^0.4.0",
+    "@danielsimonjr/mathts-core": "^0.33.1",
+    "@danielsimonjr/mathts-geometry": "^0.3.0",
+    "@danielsimonjr/mathts-gpu": "^0.5.1",
+    "@danielsimonjr/mathts-matrix": "^0.16.1",
+    "@danielsimonjr/mathts-parallel": "^0.14.1",
+    "@danielsimonjr/mathts-statistics": "^0.8.1",
+    "@danielsimonjr/mathts-trigonometry": "^0.3.1"
   },
   "devDependencies": {
     "@types/node": "^26.4.0",

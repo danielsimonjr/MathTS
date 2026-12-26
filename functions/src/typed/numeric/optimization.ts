@@ -4,7 +4,7 @@ import {
   mathTyped,
   type UnitInstance,
 } from '@danielsimonjr/mathts-core';
-import { DimensionError, NumericError } from '@danielsimonjr/mathts-core/internal';
+import { DimensionError } from '@danielsimonjr/mathts-core/internal';
 import { computePool } from '@danielsimonjr/mathts-parallel';
 import {
   nativeMatrixRows,
@@ -46,7 +46,7 @@ import type { HessianUpdateStrategy } from '../../numeric/optimize/hessian-updat
 import type { ConstraintInput } from '../../numeric/optimize/constraint-objects.js';
 import { OptimizeResult } from '../../numeric/optimize/results.js';
 import { assertKnownOptions, type BoxBoundsInput } from '../../numeric/optimize/validation.js';
-import { solvePivoted } from '../../numeric/matrix-numerics/solve-pivoted.js';
+
 import { validateClosureSource } from '../integration.js';
 type f64 = number;
 type i32 = number;
@@ -510,7 +510,7 @@ export async function parallelGlobalMinimize(
  * The diagonal of the scaled AᵀA is 1, and a pivot is compared with the largest term that
  * cancelled in it, so the limit is relative to the column scale.
  */
-const LEAST_SQUARES_PIVOT_TOL = 1e-13;
+import { solveLeastSquaresRows } from '@danielsimonjr/mathts-signal/internal';
 
 /**
  * Least squares solution: minimize ||Ax - b||^2 via normal equations.
@@ -553,44 +553,6 @@ function leastSquaresValue(
   const rhs = rhsUnit as ScientificVector;
   const b = vectorCoordinates('leastSquares', rhs);
   const A: number[][] = nativeMatrixRows(AInput);
-  const m = A.length;
-  const n = A[0].length;
-
-  // Equilibrate columns so the pivot test is scale-free; the solution is unscaled at the end.
-  const norms: number[] = new Array(n);
-  for (let i = 0; i < n; i++) {
-    // Scaled sum of squares: no overflow, no underflow, no argument spread over m rows.
-    let big = 0;
-    for (let k = 0; k < m; k++) big = Math.max(big, Math.abs(A[k][i]));
-    let s = 0;
-    if (big > 0) for (let k = 0; k < m; k++) s += (A[k][i] / big) ** 2;
-    norms[i] = big * Math.sqrt(s);
-    if (norms[i] === 0)
-      throw new NumericError({
-        reason: 'singular',
-        fn: 'linsolve',
-        message: 'linsolve: singular matrix',
-      });
-  }
-
-  // (A D^-1)^T (A D^-1) and (A D^-1)^T b, with D = diag(norms)
-  const AtA: number[][] = Array.from({ length: n }, () => new Array(n).fill(0));
-  for (let i = 0; i < n; i++) {
-    for (let j = 0; j < n; j++) {
-      let s = 0;
-      for (let k = 0; k < m; k++) s += (A[k][i] / norms[i]) * (A[k][j] / norms[j]);
-      AtA[i][j] = s;
-    }
-  }
-
-  const Atb: number[] = new Array(n).fill(0);
-  for (let i = 0; i < n; i++) {
-    let s = 0;
-    for (let k = 0; k < m; k++) s += (A[k][i] / norms[i]) * b[k];
-    Atb[i] = s;
-  }
-
-  const y = solvePivoted(AtA, Atb, LEAST_SQUARES_PIVOT_TOL);
-  const solution = y.map((v, i) => v / norms[i]);
+  const solution = solveLeastSquaresRows(A, b);
   return matrixVector(rhs) ? vectorResult(rhs, solution) : solution;
 }

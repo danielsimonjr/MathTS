@@ -25,13 +25,7 @@ export function isMatrix(x: unknown): x is Matrix {
 
 export { isFlatNumberArray } from '@danielsimonjr/mathts-matrix/internal';
 
-/** Check for an array of numeric rows. */
-export function isNumberRows(value: unknown): value is number[][] {
-  return (
-    Array.isArray(value) &&
-    value.every((row) => Array.isArray(row) && row.every((v) => typeof v === 'number'))
-  );
-}
+export { isNumberRows } from '@danielsimonjr/mathts-signal/internal';
 
 /** Check whether every matrix entry is a primitive number. */
 export function isPlainNumberMatrix(matrix: unknown[][]): boolean {

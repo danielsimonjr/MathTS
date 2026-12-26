@@ -3,6 +3,7 @@ import {
   createEqual,
   createIsInteger,
   factoryScope,
+  signal_zpk2tf,
   createConcat,
   arithmeticFactories,
   createResize,
@@ -15,7 +16,6 @@ import {
   createXgcd,
   createCatalan,
   createBernoulli,
-  createZpk2tf,
   createSum,
   createCsCounts,
   createCsSymperm,
@@ -85,7 +85,7 @@ const bernoulli_factory = createBernoulli(factoryScope as Parameters<typeof crea
 factoryScope.bernoulli = bernoulli_factory;
 
 // signal
-export const zpk2tf = createZpk2tf(factoryScope as Parameters<typeof createZpk2tf>[0]);
+export const zpk2tf = signal_zpk2tf;
 factoryScope.zpk2tf = zpk2tf;
 
 export const factory_sum = activate(createSum);

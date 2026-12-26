@@ -57,42 +57,8 @@ export const WASM_INTERP_THRESHOLD = 256;
  * @param rhs   - right-hand side, length n
  * @returns solution x, length n
  */
-export function tridiagSolveJS(
-  diag: Float64Array,
-  lower: Float64Array,
-  upper: Float64Array,
-  rhs: Float64Array
-): Float64Array {
-  const n = diag.length;
-  if (n === 0) return new Float64Array(0);
-  if (n === 1) {
-    const out = new Float64Array(1);
-    out[0] = rhs[0] / diag[0];
-    return out;
-  }
-
-  const c = new Float64Array(n - 1); // modified super-diagonal
-  const d = new Float64Array(n); //     modified rhs
-
-  c[0] = upper[0] / diag[0];
-  d[0] = rhs[0] / diag[0];
-
-  for (let i = 1; i < n - 1; i++) {
-    const m = diag[i] - lower[i - 1] * c[i - 1];
-    c[i] = upper[i] / m;
-    d[i] = (rhs[i] - lower[i - 1] * d[i - 1]) / m;
-  }
-
-  const mLast = diag[n - 1] - lower[n - 2] * c[n - 2];
-  d[n - 1] = (rhs[n - 1] - lower[n - 2] * d[n - 2]) / mLast;
-
-  const x = new Float64Array(n);
-  x[n - 1] = d[n - 1];
-  for (let i = n - 2; i >= 0; i--) {
-    x[i] = d[i] - c[i] * x[i + 1];
-  }
-  return x;
-}
+import { tridiagSolveJS } from '@danielsimonjr/mathts-signal/internal';
+export { tridiagSolveJS } from '@danielsimonjr/mathts-signal/internal';
 
 // ---------------------------------------------------------------------------
 // Public dispatch helper

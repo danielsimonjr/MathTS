@@ -548,3 +548,4 @@ export {
   mad,
   corr,
 } from '@danielsimonjr/mathts-statistics/internal/analysis';
+export { freqz as signal_freqz, zpk2tf as signal_zpk2tf } from '@danielsimonjr/mathts-signal';

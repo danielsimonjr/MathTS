@@ -2,6 +2,7 @@ import { median, quantileSeq, kldivergence } from '../dependencies.js';
 import {
   createSpaClass,
   factoryScope,
+  signal_freqz,
   createColumn,
   createRow,
   createCross,
@@ -20,7 +21,6 @@ import {
   exactReductions,
   createVarianceDdof,
   typedMultinomial,
-  createFreqz,
   createSetCartesian,
   createSetDifference,
   createSetDistinct,
@@ -134,7 +134,7 @@ factoryScope.kldivergence = kldivergence;
 
 factoryScope.multinomial = typedMultinomial;
 
-export const freqz = createFreqz(factoryScope as Parameters<typeof createFreqz>[0]);
+export const freqz = signal_freqz;
 factoryScope.freqz = freqz;
 
 // setCartesian (activated factory — superseded by typed/set; kept internal for factoryScope wiring)
