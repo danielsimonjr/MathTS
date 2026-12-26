@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-resolve(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...
+resolve(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
 resolve(...args: unknown[]): unknown
 ```
 

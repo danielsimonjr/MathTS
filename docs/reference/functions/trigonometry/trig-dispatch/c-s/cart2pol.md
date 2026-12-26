@@ -19,6 +19,15 @@ cart2pol(x: Float64Array | number, y: Float64Array | number, z: Float64Array | n
 cart2pol(x: number[], y: number[] | number): Polar2DCoordinates<number[]>
 cart2pol(x: number, y: number[]): Polar2DCoordinates<number[]>
 cart2pol(x: number[] | number, y: number[] | number, z: number[] | number): CylindricalCoordinates<number[] | number>
+cart2pol(x: number[][], y: number[][] | number): Polar2DCoordinates<number[][]>
+cart2pol(x: number, y: number[][]): Polar2DCoordinates<number[][]>
+cart2pol(x: DenseMatrix, y: DenseMatrix | number): Polar2DCoordinates<DenseMatrix>
+cart2pol(x: number, y: DenseMatrix): Polar2DCoordinates<DenseMatrix>
+cart2pol(x: SparseMatrix, y: SparseMatrix | number): Polar2DCoordinates<SparseMatrix>
+cart2pol(x: number, y: SparseMatrix): Polar2DCoordinates<SparseMatrix>
+cart2pol(x: TrigMatrix, y: TrigMatrix | number): Polar2DCoordinates<TrigMatrix>
+cart2pol(x: NumericCollection, y: NumericCollection): Polar2DCoordinates<NumericCollection>
+cart2pol(x: NumericCollection, y: NumericCollection, z: NumericCollection): CylindricalCoordinates<NumericCollection>
 ```
 
 **See Also:** [`cart2sph`](cart2sph.md) · [`pol2cart`](pol2cart.md) · [`sph2cart`](sph2cart.md)

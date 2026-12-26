@@ -19,6 +19,9 @@ fix(args_0: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>
 fix(args_0: Fraction): Fraction
 fix(args_0: bigint): bigint
 fix(args_0: bigint, args_1: number | BigNumber): bigint
+fix(args_0: number): number
+fix(args_0: number, args_1: number): number
+fix(...args: unknown[]): unknown
 ```
 
 **See Also:** [`ceil`](ceil.md) · [`floor`](floor.md) · [`floorDivide`](floorDivide.md) · [`gcd`](gcd.md) · [`lcm`](lcm.md) · [`mod`](../m-s/mod.md) · [`norm`](../m-s/norm.md) · [`round`](../m-s/round.md)

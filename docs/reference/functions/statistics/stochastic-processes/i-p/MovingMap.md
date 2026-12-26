@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-MovingMap<V = number, R = number>(fn: ((windowValues: readonly V[], windowTimestamps: readonly number[]) => R) | Readonly<Record<string, (windowValues: readonly V[], windowTimestamps: readonly number[]) => R>>, series: SeriesInput<V>, windowSpec:...
+MovingMap<V = number, R = number>(fn: ((windowValues: readonly V[], windowTimestamps: readonly number[]) => R) | Readonly<Record<string, (windowValues: readonly V[], windowTimestamps: readonly number[]) => R>>, series: SeriesInput<V>, windowSpec: MovingMapWindowSpec, padding?: MovingMapPadding<V>): TimeSeriesData<R> | TimeSeriesData<Readonly<Record<string, R>>>
 ```
 
 **See Also:** [`AdjustTimeSeriesForecast`](../a-d/AdjustTimeSeriesForecast.md) · [`CastColumns`](../a-d/CastColumns.md) · [`Databin`](../a-d/Databin.md) · [`EventSeriesAccumulate`](../e-h/EventSeriesAccumulate.md) · [`EventSeriesLookup`](../e-h/EventSeriesLookup.md) · [`EventSeriesQ`](../e-h/EventSeriesQ.md) · [`FindAstroEvent`](../e-h/FindAstroEvent.md) · [`HolidayCalendar`](../e-h/HolidayCalendar.md)

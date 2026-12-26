@@ -19,6 +19,10 @@ fundamentalPresentation(complex: SimplicialComplex): GroupPresentation
 
 Collapse a spanning tree and read oriented triangle relations. Short relations can eliminate generators.
 
+## Details
+
+The input must be connected. Each oriented edge outside the spanning tree initially contributes a generator. A negative generator index denotes an inverse. Different triangulations can yield different presentations of the same group.
+
 ## Examples
 
 ### Basic Examples

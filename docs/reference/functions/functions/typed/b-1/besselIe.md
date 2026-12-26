@@ -11,14 +11,15 @@
 **Usage**
 
 ```ts
-besselIe(args_0: number, args_1: number): number
-besselIe(args_0: number, args_1: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>
 besselIe(args_0: Complex, args_1: Complex): Complex
-besselIe(args_0: bigint | Fraction | BigNumber, args_1: number): number
-besselIe(args_0: number, args_1: bigint | Fraction | BigNumber): number
-besselIe(args_0: bigint | Fraction | BigNumber, args_1: bigint | Fraction | BigNumber): number
-besselIe(args_0: number, args_1: Complex): Complex
 besselIe(args_0: Complex, args_1: number): Complex
+besselIe(args_0: bigint | BigNumber | Fraction, args_1: bigint | BigNumber | Fraction): number
+besselIe(args_0: bigint | BigNumber | Fraction, args_1: number): number
+besselIe(args_0: number, args_1: Complex): Complex
+besselIe(args_0: number, args_1: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>
+besselIe(args_0: number, args_1: bigint | BigNumber | Fraction): number
+besselIe(args_0: number, args_1: number): number
+besselIe(...args: unknown[]): number | Complex | Float64Array<ArrayBufferLike>
 ```
 
 **See Also:** [`besselI`](besselI.md) · [`besselJ`](besselJ.md) · [`besselJ0`](besselJ0.md) · [`besselJ1`](besselJ1.md) · [`besselJe`](besselJe.md) · [`besselK`](besselK.md) · [`besselKe`](besselKe.md) · [`besselY`](besselY.md)

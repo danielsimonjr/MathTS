@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-sort(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...
+sort(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
 sort(...args: unknown[]): unknown
 ```
 

@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-odeSensitivity(fun: (t: number, y: number[], p: number[]) => number[] | number, tSpan: readonly number[], y0: number | readonly number[] | ((p: number[]) => number[] | number), parameters: readonly number[], options: OdeSensitivityOptions = {}): OdeSe...
+odeSensitivity(fun: (t: number, y: number[], p: number[]) => number[] | number, tSpan: readonly number[], y0: number | readonly number[] | ((p: number[]) => number[] | number), parameters: readonly number[], options?: OdeSensitivityOptions): OdeSensitivityResult
 ```
 
 <!-- END GENERATED -->

@@ -19,6 +19,9 @@ sincUnnormalized(x: number[]): number[]
 sincUnnormalized(x: number[][]): number[][]
 sincUnnormalized(x: readonly ElementwiseLeaf[]): unknown[]
 sincUnnormalized(x: DenseMatrix): DenseMatrix
+sincUnnormalized(x: SparseMatrix): SparseMatrix
+sincUnnormalized(x: TrigMatrix): TrigMatrix
+sincUnnormalized(x: unknown): unknown
 ```
 
 **See Also:** [`dmsList`](dmsList.md) · [`fromDMS`](fromDMS.md) · [`gudermannian`](gudermannian.md) · [`haversineFn`](haversineFn.md) · [`inverseGudermannian`](inverseGudermannian.md) · [`inverseHaversine`](inverseHaversine.md)

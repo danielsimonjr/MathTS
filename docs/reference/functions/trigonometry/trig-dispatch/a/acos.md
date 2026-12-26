@@ -19,6 +19,9 @@ acos(a: number[]): (number | Complex)[]
 acos(a: number[][]): (number | Complex)[][]
 acos(a: readonly ElementwiseLeaf[]): unknown[]
 acos(a: DenseMatrix): DenseMatrix | (number | Complex)[][]
+acos(a: SparseMatrix): SparseMatrix | (number | Complex)[][]
+acos(a: Fraction): number | Complex
+acos(a: unknown): unknown
 ```
 
 **See Also:** [`acosh`](acosh.md) · [`acot`](acot.md) · [`acsc`](acsc.md) · [`asec`](asec.md) · [`asin`](asin.md) · [`asinh`](asinh.md) · [`atan`](atan.md) · [`atan2`](atan2.md)

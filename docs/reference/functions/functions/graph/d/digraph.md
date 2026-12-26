@@ -18,7 +18,6 @@ digraph(edges: readonly GraphEdgeInput[], options?: GraphConstructOptions): Digr
 digraph(adj: NativeMatrixInput<number[][]>, optionsOrNames?: GraphConstructOptions | readonly string[]): Digraph
 digraph(s: readonly GraphNodeRef[], t: readonly GraphNodeRef[], weights?: number | readonly number[], numNodesOrNames?: number | readonly string[] | GraphConstructOptions, options?: GraphConstructOptions): Digraph
 digraph(existing: GraphLike): Digraph
-digraph(...args: unknown[]): Digraph
 ```
 
 **See Also:** [`directedEdge`](directedEdge.md) · [`graph`](../g-1/graph.md)

@@ -11,14 +11,17 @@
 **Usage**
 
 ```ts
-mad(a: readonly number[] | readonly (readonly number[])[] | (DenseMatrix | SparseMatrix)): number
+mad(a: readonly number[] | readonly (readonly number[])[] | Matrix): number
 mad(a: NumberTypedArray | Float32Array): number
-mad(a: readonly number[] | readonly (readonly number[])[] | (DenseMatrix | SparseMatrix), b: StatReduceOptions): n...
+mad(a: readonly number[] | readonly (readonly number[])[] | Matrix, b: StatReduceOptions): number
 mad(a: NumberTypedArray | Float32Array, b: StatReduceOptions): number
 mad<T extends Fraction | BigNumber>(a: ExactData<T>): T
 mad(a: ExactData<bigint>): bigint | Fraction
 mad(first: bigint, ...rest: bigint[]): bigint | Fraction
 mad(first: number, ...rest: number[]): number
+mad<T extends Fraction | BigNumber>(first: T, ...rest: T[]): T
+mad(a: readonly unknown[] | Matrix | MatrixValue): unknown
+mad(a: readonly number[] | readonly (readonly number[])[] | Float64Array | Float32Array, opts: MadOptions): number
 ```
 
 **See Also:** [`corr`](corr.md) · [`gamma`](gamma.md) · [`kldivergence`](kldivergence.md) · [`median`](median.md) · [`mode`](mode.md) · [`prod`](prod.md) · [`quantileSeq`](quantileSeq.md)

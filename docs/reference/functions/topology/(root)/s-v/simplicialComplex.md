@@ -19,6 +19,10 @@ simplicialComplex(facets: Iterable<Simplex>): SimplicialComplex
 
 Build every nonempty subface of a finite collection of facets. The vertex order is canonical.
 
+## Details
+
+Vertex labels must be distinct nonnegative safe integers within each facet. The construction sorts labels and removes duplicate faces. Entry k of `levels` contains faces with k + 1 vertices. Each facet may have at most 14 vertices.
+
 ## Examples
 
 ### Basic Examples

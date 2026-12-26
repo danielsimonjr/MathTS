@@ -46,3 +46,7 @@ integerModuleMap([
   [0, 3],
 ]).cokernel.torsion; // => [6n]
 ```
+
+## See Also
+
+[`abelianization`](abelianization.md) · [`chainHomology`](../../../topology/%28root%29/a-r/chainHomology.md)

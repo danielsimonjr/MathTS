@@ -48,3 +48,7 @@ const hole = persistenceBarcode(f, 3).find((x) => x.dimension === 1);
 hole.birth; // => 0.25
 hole.death; // => 0.5
 ```
+
+## See Also
+
+[`ripsFiltration`](ripsFiltration.md) · [`persistenceBarcode`](persistenceBarcode.md)

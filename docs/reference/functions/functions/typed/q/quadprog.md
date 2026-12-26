@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-quadprog<V extends ScientificVector>(H: NativeMatrixInput<number[][]>, objective: V, A?: OptionalMatrix, b?: OptionalVector, Aeq?: OptionalMatrix, beq?: OptionalVector, lb?: OptionalVector | (number | null)[], ub?: OptionalVector | (number | nul...
+quadprog<V extends ScientificVector>(H: NativeMatrixInput<number[][]>, objective: V, A?: OptionalMatrix, b?: OptionalVector, Aeq?: OptionalMatrix, beq?: OptionalVector, lb?: OptionalVector | (number | null)[], ub?: OptionalVector | (number | null)[], x0?: OptionalVector): ProgramSolution<V>
 quadprog(H: unknown, f: unknown, opts?: QuadprogOptions): QuadprogResult
 ```
 

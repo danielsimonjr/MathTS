@@ -11,10 +11,10 @@
 **Usage**
 
 ```ts
-solveODE(f: ForcingFunction, tspan: unknown[], y0: unknown[] | number | BigNumber | Unit, options?: ODEOptions): import("../../inde...
-solveODE(f: ForcingFunction, tspan: Matrix, y0: unknown[] | Matrix | number | BigNumber | Un...
+solveODE(f: ForcingFunction, tspan: unknown[], y0: unknown[] | number | BigNumber | Unit, options?: ODEOptions): SolveODESolution
+solveODE(f: ForcingFunction, tspan: Matrix, y0: unknown[] | Matrix | number | BigNumber | Unit, options?: ODEOptions): ODEMatrixSolution
 solveODE(f: ForcingFunction, tspan: unknown[] | Matrix, y0: Matrix, options?: ODEOptions): ODEMatrixSolution
-solveODE(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...
+solveODE(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
 solveODE(...args: unknown[]): unknown
 ```
 

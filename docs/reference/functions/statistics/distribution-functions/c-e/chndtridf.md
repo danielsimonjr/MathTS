@@ -12,7 +12,7 @@
 
 ```ts
 chndtridf(x: number, p: number, nc: number): number
-chndtridf(x: number | Float64Array<ArrayBufferLike>, p: number | Float64Array<ArrayBufferLike>, nc: number | Float64Array<...>): Float64Array
+chndtridf(x: number | Float64Array<ArrayBufferLike>, p: number | Float64Array<ArrayBufferLike>, nc: number | Float64Array<ArrayBufferLike>): Float64Array
 chndtridf(x: RealUfuncArg, p: RealUfuncArg, nc: RealUfuncArg): number[]
 ```
 

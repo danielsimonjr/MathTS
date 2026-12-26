@@ -48,3 +48,7 @@ const t = characterTable([
 const degrees = t.characters.map((row) => row[0].rational().numerator);
 degrees.reduce((sum, d) => sum + d * d, 0n); // => 2n
 ```
+
+## See Also
+
+[`permutationGroup`](../../../functions/combinatorics/n-r/permutationGroup.md)

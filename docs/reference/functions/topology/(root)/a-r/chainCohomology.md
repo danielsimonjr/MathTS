@@ -19,6 +19,10 @@ chainCohomology(chains: FiniteChains, coefficients?: Coefficients): AbelianInvar
 
 Dualize the boundary maps before computing homology. Integral torsion can move up by one degree.
 
+## Details
+
+The map in degree k is the transpose of the original boundary from degree k + 1. Results return in increasing degree order. With field coefficients only the vector-space dimensions remain.
+
 ## Examples
 
 ### Basic Examples

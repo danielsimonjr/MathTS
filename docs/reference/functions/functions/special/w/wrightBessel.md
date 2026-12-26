@@ -12,7 +12,7 @@
 
 ```ts
 wrightBessel(a: number, b: number, x: number): number
-wrightBessel(a: number | Float64Array<ArrayBufferLike>, b: number | Float64Array<ArrayBufferLike>, x: number | Float64Array<...>): Float64Array
+wrightBessel(a: number | Float64Array<ArrayBufferLike>, b: number | Float64Array<ArrayBufferLike>, x: number | Float64Array<ArrayBufferLike>): Float64Array
 wrightBessel(a: BroadcastArg, b: BroadcastArg, x: BroadcastArg): number[]
 ```
 

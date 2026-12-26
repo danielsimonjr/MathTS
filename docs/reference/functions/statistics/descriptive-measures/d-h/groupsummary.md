@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-groupsummary(data: NumericVec, groups: readonly unknown[] | Float64Array | readonly (readonly unknown[] | Float64Array)[], method?: GroupSummaryMethod | readonly GroupSummaryMethod[] | ((vals: number[]) => number), opts?: GroupSummaryOptions): Group...
+groupsummary(data: NumericVec, groups: readonly unknown[] | Float64Array | readonly (readonly unknown[] | Float64Array)[], method?: GroupSummaryMethod | readonly GroupSummaryMethod[] | ((vals: number[]) => number), opts?: GroupSummaryOptions): GroupSummaryResult
 ```
 
 **See Also:** [`accumarray`](../_-c/accumarray.md) · [`discretize`](discretize.md) · [`findgroups`](findgroups.md) · [`groupcounts`](groupcounts.md) · [`groupfilter`](groupfilter.md) · [`grouptransform`](grouptransform.md) · [`normalize`](../m-o/normalize.md) · [`splitapply`](../s/splitapply.md)

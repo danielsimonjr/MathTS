@@ -19,6 +19,9 @@ cosd(x: number[]): number[]
 cosd(x: number[][]): number[][]
 cosd(x: readonly ElementwiseLeaf[]): unknown[]
 cosd(x: DenseMatrix): DenseMatrix
+cosd(x: SparseMatrix): SparseMatrix
+cosd(x: TrigMatrix): TrigMatrix
+cosd(x: unknown): unknown
 ```
 
 **See Also:** [`acosd`](../a/acosd.md) · [`acotd`](../a/acotd.md) · [`acscd`](../a/acscd.md) · [`asecd`](../a/asecd.md) · [`asind`](../a/asind.md) · [`atan2d`](../a/atan2d.md) · [`atand`](../a/atand.md) · [`cospi`](cospi.md)

@@ -11,12 +11,11 @@
 **Usage**
 
 ```ts
-odeint(func: (y: number[], t: number, ...args: unknown[]) => number[] | number, y0: number | readonly number[], t: readonly number[], options: OdeintOptions & { tfirst?: false; fullOutput: true }): OdeintFullResult
-odeint(func: (t: number, y: number[], ...args: unknown[]) => number[] | number, y0: number | readonly number[], t: readonly number[], options: OdeintOptions & { tfirst: true; fullOutput: true }): OdeintFullResult
-odeint(func: (t: number, y: number[], ...args: unknown[]) => number[] | number, y0: number | readonly number[], t: readonly number[], options: OdeintOptions & { tfirst: true; fullOutput?: false }): number[][]
-odeint(func: (y: number[], t: number, ...args: unknown[]) => number[] | number, y0: number | readonly number[], t: readonly number[], options?: OdeintOptions & { tfirst?: false; fullOutput?: false }): number[][]
-odeint(func: | ((y: number[], t: number, ...args: unknown[]) => number[] | number) | ((t: number, y: number[], ...args: unknown[]) => number[] | number), y0: number | readonly number[], t: readonly number[], options?: OdeintOptions): number[][...
-odeint(func: | ((y: number[], t: number, ...args: unknown[]) => number[] | number) | ((t: number, y: number[], ...args: unknown[]) => number[] | number), y0: number | readonly number[], t: readonly number[], options: OdeintOptions = {}): numbe...
+odeint(func: (y: number[], t: number, ...args: unknown[]) => number[] | number, y0: number | readonly number[], t: readonly number[], options: OdeintOptions & { tfirst?: false; fullOutput: true; }): OdeintFullResult
+odeint(func: (t: number, y: number[], ...args: unknown[]) => number[] | number, y0: number | readonly number[], t: readonly number[], options: OdeintOptions & { tfirst: true; fullOutput: true; }): OdeintFullResult
+odeint(func: (t: number, y: number[], ...args: unknown[]) => number[] | number, y0: number | readonly number[], t: readonly number[], options: OdeintOptions & { tfirst: true; fullOutput?: false; }): number[][]
+odeint(func: (y: number[], t: number, ...args: unknown[]) => number[] | number, y0: number | readonly number[], t: readonly number[], options?: OdeintOptions & { tfirst?: false; fullOutput?: false; }): number[][]
+odeint(func: ((y: number[], t: number, ...args: unknown[]) => number[] | number) | ((t: number, y: number[], ...args: unknown[]) => number[] | number), y0: number | readonly number[], t: readonly number[], options?: OdeintOptions): number[][] | OdeintFullResult
 ```
 
 **See Also:** [`AdamsBDF`](../a/AdamsBDF.md) · [`lsoda`](../l-1/lsoda.md)

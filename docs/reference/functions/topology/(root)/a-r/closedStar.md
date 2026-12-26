@@ -19,6 +19,10 @@ closedStar(complex: SimplicialComplex, face: Simplex): SimplicialComplex
 
 Collect the simplices incident to a given face and every subface of those simplices.
 
+## Details
+
+The requested face must occur in the complex. Its closed star includes faces that do not themselves contain the requested face. Asking for the empty face returns the full complex.
+
 ## Examples
 
 ### Basic Examples

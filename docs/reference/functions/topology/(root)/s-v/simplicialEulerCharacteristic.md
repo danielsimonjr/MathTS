@@ -19,6 +19,10 @@ simplicialEulerCharacteristic(complex: SimplicialComplex): number
 
 Count even-dimensional faces and subtract the number of odd-dimensional faces.
 
+## Details
+
+The count starts with vertices and alternates signs by dimension. The empty face contributes nothing. For a finite complex the result also equals the alternating sum of Betti numbers over any one field.
+
 ## Examples
 
 ### Basic Examples

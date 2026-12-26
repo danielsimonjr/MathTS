@@ -19,6 +19,9 @@ exp(a: NumberTypedArray): Float64Array
 exp(a: number[]): number[]
 exp(a: number[][]): number[][]
 exp(a: readonly ElementwiseLeaf[]): unknown[]
+exp(a: DenseMatrix): DenseMatrix
+exp(a: SparseMatrix): SparseMatrix
+exp(a: Fraction): number
 ```
 
 **See Also:** [`expm1`](expm1.md) · [`log10`](log10.md) · [`log1p`](log1p.md) · [`log2`](log2.md)

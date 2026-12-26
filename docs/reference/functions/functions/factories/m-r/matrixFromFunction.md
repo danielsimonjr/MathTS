@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-matrixFromFunction(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...
+matrixFromFunction(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
 matrixFromFunction(...args: unknown[]): unknown
 ```
 

@@ -8,6 +8,8 @@
 
 **Surfaces:** functions export · expression scope
 
+**Optional dispatch:** WASM (`array_cos_ptr`). Availability depends on the input and runtime policy.
+
 **Usage**
 
 ```ts
@@ -19,6 +21,10 @@ cos(a: UnitInstance): number | Complex | BigNumber
 cos(a: NumberTypedArray): Float64Array
 cos(a: number[]): number[]
 cos(a: number[][]): number[][]
+cos(a: readonly ElementwiseLeaf[]): unknown[]
+cos(a: DenseMatrix): DenseMatrix
+cos(a: SparseMatrix): SparseMatrix
+cos(a: Fraction): number
 ```
 
 **See Also:** [`acos`](../a/acos.md) · [`acosh`](../a/acosh.md) · [`acot`](../a/acot.md) · [`acsc`](../a/acsc.md) · [`asec`](../a/asec.md) · [`asin`](../a/asin.md) · [`asinh`](../a/asinh.md) · [`atan`](../a/atan.md)

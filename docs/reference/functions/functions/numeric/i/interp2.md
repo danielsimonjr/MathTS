@@ -12,9 +12,8 @@
 
 ```ts
 interp2(x: SplineVectorInput | readonly (readonly number[])[], y: SplineVectorInput | readonly (readonly number[])[], v: readonly (readonly number[])[], xq: number, yq: number, method?: Interp23Method, extrapval?: number): number
-interp2(x: SplineVectorInput | readonly (readonly number[])[], y: SplineVectorInput | readonly (readonly number[])[], v: readonly (readonly number[])[], xq: SplineVectorInput, yq: SplineVectorInput, method?: Interp23Method, extrapval?: number):...
-interp2(x: SplineVectorInput | readonly (readonly number[])[], y: SplineVectorInput | readonly (readonly number[])[], v: readonly (readonly number[])[], xq: readonly (readonly number[])[], yq: readonly (readonly number[])[], method?: Interp23Me...
-interp2(x: SplineVectorInput | readonly (readonly number[])[], y: SplineVectorInput | readonly (readonly number[])[], v: readonly (readonly number[])[], xq: number | SplineVectorInput | readonly (readonly number[])[], yq: number | SplineVectorI...
+interp2(x: SplineVectorInput | readonly (readonly number[])[], y: SplineVectorInput | readonly (readonly number[])[], v: readonly (readonly number[])[], xq: SplineVectorInput, yq: SplineVectorInput, method?: Interp23Method, extrapval?: number): number[]
+interp2(x: SplineVectorInput | readonly (readonly number[])[], y: SplineVectorInput | readonly (readonly number[])[], v: readonly (readonly number[])[], xq: readonly (readonly number[])[], yq: readonly (readonly number[])[], method?: Interp23Method, extrapval?: number): number[][]
 ```
 
 **See Also:** [`interp3`](interp3.md)

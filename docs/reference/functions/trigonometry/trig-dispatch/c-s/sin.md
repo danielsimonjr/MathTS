@@ -8,6 +8,8 @@
 
 **Surfaces:** functions export · expression scope
 
+**Optional dispatch:** WASM (`array_sin_ptr`). Availability depends on the input and runtime policy.
+
 **Usage**
 
 ```ts
@@ -19,6 +21,10 @@ sin(a: UnitInstance): number | Complex | BigNumber
 sin(a: NumberTypedArray): Float64Array
 sin(a: number[]): number[]
 sin(a: number[][]): number[][]
+sin(a: readonly ElementwiseLeaf[]): unknown[]
+sin(a: DenseMatrix): DenseMatrix
+sin(a: SparseMatrix): SparseMatrix
+sin(a: Fraction): number
 ```
 
 **See Also:** [`acos`](../a/acos.md) · [`acosh`](../a/acosh.md) · [`acot`](../a/acot.md) · [`acsc`](../a/acsc.md) · [`asec`](../a/asec.md) · [`asin`](../a/asin.md) · [`asinh`](../a/asinh.md) · [`atan`](../a/atan.md)

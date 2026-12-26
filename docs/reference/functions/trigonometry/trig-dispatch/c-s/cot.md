@@ -19,6 +19,10 @@ cot(a: NumberTypedArray): Float64Array
 cot(a: number[]): number[]
 cot(a: number[][]): number[][]
 cot(a: readonly ElementwiseLeaf[]): unknown[]
+cot(a: DenseMatrix): DenseMatrix
+cot(a: SparseMatrix): SparseMatrix
+cot(a: Fraction): number
+cot(a: unknown): unknown
 ```
 
 **See Also:** [`acos`](../a/acos.md) · [`acosh`](../a/acosh.md) · [`acot`](../a/acot.md) · [`acsc`](../a/acsc.md) · [`asec`](../a/asec.md) · [`asin`](../a/asin.md) · [`asinh`](../a/asinh.md) · [`atan`](../a/atan.md)

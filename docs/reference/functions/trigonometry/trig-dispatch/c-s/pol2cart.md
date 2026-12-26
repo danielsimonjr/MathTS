@@ -19,6 +19,15 @@ pol2cart(theta: Float64Array | number, rho: Float64Array | number, z: Float64Arr
 pol2cart(theta: number[], rho: number[] | number): Cartesian2DCoordinates<number[]>
 pol2cart(theta: number, rho: number[]): Cartesian2DCoordinates<number[]>
 pol2cart(theta: number[] | number, rho: number[] | number, z: number[] | number): Cartesian3DCoordinates<number[] | number>
+pol2cart(theta: number[][], rho: number[][] | number): Cartesian2DCoordinates<number[][]>
+pol2cart(theta: number, rho: number[][]): Cartesian2DCoordinates<number[][]>
+pol2cart(theta: DenseMatrix, rho: DenseMatrix | number): Cartesian2DCoordinates<DenseMatrix>
+pol2cart(theta: number, rho: DenseMatrix): Cartesian2DCoordinates<DenseMatrix>
+pol2cart(theta: SparseMatrix, rho: SparseMatrix | number): Cartesian2DCoordinates<SparseMatrix>
+pol2cart(theta: number, rho: SparseMatrix): Cartesian2DCoordinates<SparseMatrix>
+pol2cart(theta: TrigMatrix, rho: TrigMatrix | number): Cartesian2DCoordinates<TrigMatrix>
+pol2cart(theta: NumericCollection, rho: NumericCollection): Cartesian2DCoordinates<NumericCollection>
+pol2cart(theta: NumericCollection, rho: NumericCollection, z: NumericCollection): Cartesian3DCoordinates<NumericCollection>
 ```
 
 **See Also:** [`cart2pol`](cart2pol.md) · [`cart2sph`](cart2sph.md) · [`sph2cart`](sph2cart.md)

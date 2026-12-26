@@ -19,6 +19,9 @@ asinh(a: number[]): number[]
 asinh(a: number[][]): number[][]
 asinh(a: readonly ElementwiseLeaf[]): unknown[]
 asinh(a: DenseMatrix): DenseMatrix
+asinh(a: SparseMatrix): SparseMatrix
+asinh(a: Fraction): number
+asinh(a: unknown): unknown
 ```
 
 **See Also:** [`acos`](acos.md) · [`acosh`](acosh.md) · [`acot`](acot.md) · [`acsc`](acsc.md) · [`asec`](asec.md) · [`asin`](asin.md) · [`atan`](atan.md) · [`atan2`](atan2.md)

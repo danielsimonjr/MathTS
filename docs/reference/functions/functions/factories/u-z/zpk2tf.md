@@ -12,11 +12,11 @@
 
 ```ts
 zpk2tf(z: bigint[], p: bigint[], k?: bigint | number): ExactTransferFunction<bigint>
-zpk2tf(z: (bigint | Fraction)[], p: (bigint | Fraction)[], k?: bigint | number | Fraction): import("@danielsimonjr/mathts-signal/int...
-zpk2tf(z: (bigint | BigNumber)[], p: (bigint | BigNumber)[], k?: bigint | number | BigNumber): import("@danielsimonjr/mathts-signal/...
+zpk2tf(z: (bigint | Fraction)[], p: (bigint | Fraction)[], k?: bigint | number | Fraction): ExactTransferFunction<Fraction>
+zpk2tf(z: (bigint | BigNumber)[], p: (bigint | BigNumber)[], k?: bigint | number | BigNumber): ExactTransferFunction<BigNumber>
 zpk2tf(z: ZPKValue[], p: ZPKValue[], k?: number): TransferFunction
-zpk2tf(z: ZPKValue[] | PublicMatrix, p: ZPKValue[] | PublicMatrix, k?...
-zpk2tf(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...
+zpk2tf(z: ZPKValue[] | Matrix, p: ZPKValue[] | Matrix, k?: number): TransferFunction
+zpk2tf(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
 zpk2tf(...args: unknown[]): unknown
 ```
 

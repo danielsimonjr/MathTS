@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-hasNumericValue(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...
+hasNumericValue(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
 hasNumericValue(...args: unknown[]): unknown
 ```
 

@@ -19,6 +19,8 @@ angle(args_0: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>
 angle(args_0: Float64Array<ArrayBufferLike>, args_1: boolean): Float64Array<ArrayBufferLike>
 angle(args_0: number): number
 angle(args_0: number, args_1: boolean): number
+angle(args_0: number, args_1: number): number
+angle(...args: unknown[]): unknown
 ```
 
 **See Also:** [`absArg`](absArg.md) · [`exp2`](exp2.md) · [`fabs`](../f-n/fabs.md) · [`floatPower`](../f-n/floatPower.md) · [`hypotElementwise`](../f-n/hypotElementwise.md) · [`i0`](../f-n/i0.md) · [`ln0`](../f-n/ln0.md) · [`logaddexp`](../f-n/logaddexp.md)

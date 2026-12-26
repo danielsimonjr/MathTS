@@ -28,3 +28,7 @@ Pauli matrix `sigma_k` as a 2x2 matrix of `Complex` entries.
 PauliMatrix(1)[0][1].re; // => 1
 PauliMatrix(1)[0][0].re; // => 0
 ```
+
+## See Also
+
+[`trace`](../../factories/s-t/trace.md) · [`ctranspose`](../../factories/a-c/ctranspose.md)

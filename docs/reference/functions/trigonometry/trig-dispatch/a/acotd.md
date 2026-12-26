@@ -19,6 +19,9 @@ acotd(x: number[]): number[]
 acotd(x: number[][]): number[][]
 acotd(x: readonly ElementwiseLeaf[]): unknown[]
 acotd(x: DenseMatrix): DenseMatrix
+acotd(x: SparseMatrix): SparseMatrix
+acotd(x: TrigMatrix): TrigMatrix
+acotd(x: unknown): unknown
 ```
 
 **See Also:** [`acosd`](acosd.md) · [`acscd`](acscd.md) · [`asecd`](asecd.md) · [`asind`](asind.md) · [`atan2d`](atan2d.md) · [`atand`](atand.md) · [`cosd`](../c-s/cosd.md) · [`cospi`](../c-s/cospi.md)

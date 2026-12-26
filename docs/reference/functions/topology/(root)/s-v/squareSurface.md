@@ -19,10 +19,27 @@ squareSurface(kind: 'torus' | 'klein'): SimplicialComplex
 
 Triangulate a periodic square grid. Reverse one edge identification to obtain a Klein bottle.
 
+## Details
+
+Both models use nine vertices on a periodic 3 × 3 grid, with two triangles per square. The Klein bottle reverses the vertex order along one identification. This changes orientability while leaving the face counts unchanged.
+
 ## Examples
 
 ### Basic Examples
 
 ```ts
 classifySurface(squareSurface('klein')).orientable; // => false
+```
+
+### Neat Examples
+
+A torus and a Klein bottle both have Euler characteristic zero. Use orientability to tell them apart.
+
+```ts
+const torus = squareSurface('torus');
+const klein = squareSurface('klein');
+simplicialEulerCharacteristic(torus); // => 0
+simplicialEulerCharacteristic(klein); // => 0
+classifySurface(torus).orientable; // => true
+classifySurface(klein).orientable; // => false
 ```

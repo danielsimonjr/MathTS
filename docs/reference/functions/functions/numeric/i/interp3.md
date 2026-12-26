@@ -13,7 +13,6 @@
 ```ts
 interp3(x: SplineVectorInput, y: SplineVectorInput, z: SplineVectorInput, v: readonly (readonly (readonly number[])[])[], xq: number, yq: number, zq: number, method?: Interp23Method, extrapval?: number): number
 interp3(x: SplineVectorInput, y: SplineVectorInput, z: SplineVectorInput, v: readonly (readonly (readonly number[])[])[], xq: SplineVectorInput, yq: SplineVectorInput, zq: SplineVectorInput, method?: Interp23Method, extrapval?: number): number[]
-interp3(x: SplineVectorInput, y: SplineVectorInput, z: SplineVectorInput, v: readonly (readonly (readonly number[])[])[], xq: number | SplineVectorInput, yq: number | SplineVectorInput, zq: number | SplineVectorInput, method: Interp23Method = '...
 ```
 
 **See Also:** [`interp2`](interp2.md)

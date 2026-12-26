@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-importGeometry(modelOrSource: | GeometryAttachableModel | string | Uint8Array | ArrayBuffer | { vertices: number[][]; triangles: Array<[number, number, number]> }, sourceArg?: | string | Uint8Array | ArrayBuffer | { vertices: number[][]; triangles: Ar...
+importGeometry(modelOrSource: GeometryAttachableModel | string | Uint8Array | ArrayBuffer | { vertices: number[][]; triangles: Array<[number, number, number]>; }, sourceArg?: string | Uint8Array | ArrayBuffer | { vertices: number[][]; triangles: Array<[number, number, number]>; }): DiscreteGeometry
 ```
 
 **See Also:** [`fegeometry`](../e-f/fegeometry.md) · [`geometryFromEdges`](geometryFromEdges.md) · [`geometryFromMesh`](geometryFromMesh.md)

@@ -11,13 +11,13 @@
 **Usage**
 
 ```ts
-divisorSigma(args_0: number): number
-divisorSigma(args_0: bigint): bigint
-divisorSigma(args_0: number, args_1: number): number
 divisorSigma(args_0: Fraction): Fraction
-divisorSigma(args_0: bigint, args_1: bigint): bigint
 divisorSigma(args_0: Fraction, args_1: bigint | Fraction): Fraction
+divisorSigma(args_0: bigint): bigint
 divisorSigma(args_0: bigint, args_1: Fraction): Fraction
+divisorSigma(args_0: bigint, args_1: bigint): bigint
+divisorSigma(args_0: number): number
+divisorSigma(args_0: number, args_1: number): number
 divisorSigma(...args: unknown[]): number | bigint | Fraction
 ```
 

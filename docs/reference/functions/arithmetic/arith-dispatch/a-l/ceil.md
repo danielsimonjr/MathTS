@@ -19,6 +19,9 @@ ceil(args_0: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>
 ceil(args_0: Fraction): Fraction
 ceil(args_0: bigint): bigint
 ceil(args_0: bigint, args_1: number | BigNumber): bigint
+ceil(args_0: number): number
+ceil(args_0: number, args_1: number): number
+ceil(...args: unknown[]): unknown
 ```
 
 **See Also:** [`fix`](fix.md) · [`floor`](floor.md) · [`floorDivide`](floorDivide.md) · [`gcd`](gcd.md) · [`lcm`](lcm.md) · [`mod`](../m-s/mod.md) · [`norm`](../m-s/norm.md) · [`round`](../m-s/round.md)

@@ -11,8 +11,8 @@
 **Usage**
 
 ```ts
+carlsonRJ(args_0: Float64Array<ArrayBufferLike>, args_1: Float64Array<ArrayBufferLike>, args_2: Float64Array<ArrayBufferLike>, args_3: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>
 carlsonRJ(args_0: number, args_1: number, args_2: number, args_3: number): number
-carlsonRJ(args_0: Float64Array<ArrayBufferLike>, args_1: Float64Array<ArrayBufferLike>, args_2: Float64Array<ArrayBufferLike>, args_3: Float64Array<...>): Float64Array<...>
 carlsonRJ(...args: unknown[]): number | Float64Array<ArrayBufferLike>
 ```
 

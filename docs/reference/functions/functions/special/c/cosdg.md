@@ -19,6 +19,9 @@ cosdg(x: number[]): number[]
 cosdg(x: number[][]): number[][]
 cosdg(x: readonly ElementwiseLeaf[]): unknown[]
 cosdg(x: DenseMatrix): DenseMatrix
+cosdg(x: SparseMatrix): SparseMatrix
+cosdg(x: TrigMatrix): TrigMatrix
+cosdg(x: unknown): unknown
 ```
 
 **See Also:** [`boxcox1p`](../b/boxcox1p.md) · [`boxcoxTransform`](../b/boxcoxTransform.md) · [`cosm1`](cosm1.md) · [`cotdg`](cotdg.md) · [`ellipkm1`](../e/ellipkm1.md) · [`exp10`](../e/exp10.md) · [`exprel`](../e/exprel.md) · [`factorialk`](../f-g/factorialk.md)

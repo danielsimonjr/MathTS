@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-statisticalPower(test: (...samples: number[][]) => number | { pValue: number; }, rvs: ((n: number, rng: () => number) => number[]) | readonly ((n: number, rng: () => number) => number[])[], nObservations: number | readonly number[], opts?: StatisticalPo...
+statisticalPower(test: (...samples: number[][]) => number | { pValue: number; }, rvs: ((n: number, rng: () => number) => number[]) | readonly ((n: number, rng: () => number) => number[])[], nObservations: number | readonly number[], opts?: StatisticalPowerOptions): StatisticalPowerResult
 ```
 
 **See Also:** [`combinePvalues`](../a-e/combinePvalues.md) · [`dunnett`](../a-e/dunnett.md) · [`goodnessOfFit`](../f-q/goodnessOfFit.md) · [`logRankTest`](../f-q/logRankTest.md) · [`varianceEquivalenceTest`](varianceEquivalenceTest.md) · [`verifyTestAssumptions`](verifyTestAssumptions.md)

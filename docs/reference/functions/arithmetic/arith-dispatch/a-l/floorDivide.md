@@ -19,6 +19,8 @@ floorDivide(args_0: bigint, args_1: bigint): bigint
 floorDivide(args_0: bigint, args_1: number): number | bigint
 floorDivide(args_0: number, args_1: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>
 floorDivide(args_0: number, args_1: bigint): number | bigint
+floorDivide(args_0: number, args_1: number): number
+floorDivide(...args: unknown[]): unknown
 ```
 
 **See Also:** [`ceil`](ceil.md) · [`fix`](fix.md) · [`floor`](floor.md) · [`gcd`](gcd.md) · [`lcm`](lcm.md) · [`mod`](../m-s/mod.md) · [`norm`](../m-s/norm.md) · [`round`](../m-s/round.md)

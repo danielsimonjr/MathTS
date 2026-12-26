@@ -8,6 +8,8 @@
 
 **Surfaces:** package root
 
+**Optional dispatch:** worker pool (`log`). Availability depends on the input and runtime policy.
+
 **Usage**
 
 ```ts

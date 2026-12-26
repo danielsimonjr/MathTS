@@ -19,6 +19,9 @@ asin(a: number[]): (number | Complex)[]
 asin(a: number[][]): (number | Complex)[][]
 asin(a: readonly ElementwiseLeaf[]): unknown[]
 asin(a: DenseMatrix): DenseMatrix | (number | Complex)[][]
+asin(a: SparseMatrix): SparseMatrix | (number | Complex)[][]
+asin(a: Fraction): number | Complex
+asin(a: unknown): unknown
 ```
 
 **See Also:** [`acos`](acos.md) · [`acosh`](acosh.md) · [`acot`](acot.md) · [`acsc`](acsc.md) · [`asec`](asec.md) · [`asinh`](asinh.md) · [`atan`](atan.md) · [`atan2`](atan2.md)

@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-sortrows(a: SortableInput, columnOrOptions?: | number | readonly number[] | NumericTypedArray | ArraySortDirection | readonly ArraySortDirection[] | SortrowsOptions, directionOrOptions?: ArraySortDirection | readonly ArraySortDirection[] | Sortr...
+sortrows(a: SortableInput, columnOrOptions?: number | readonly number[] | NumericTypedArray | ArraySortDirection | readonly ArraySortDirection[] | SortrowsOptions, directionOrOptions?: ArraySortDirection | readonly ArraySortDirection[] | SortrowsOptions, options?: SortrowsOptions): unknown[][] | SortrowsResult
 ```
 
 **See Also:** [`csort`](../c-4/csort.md) · [`issorted`](../i-2/issorted.md) · [`issortedrows`](../i-2/issortedrows.md) · [`order`](../o/order.md) · [`reverse`](../r-1/reverse.md) · [`rsort`](../r-2/rsort.md)

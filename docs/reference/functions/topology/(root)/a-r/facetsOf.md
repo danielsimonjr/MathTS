@@ -19,6 +19,10 @@ facetsOf(complex: SimplicialComplex): Simplex[]
 
 List all maximal faces, including isolated vertices.
 
+## Details
+
+A face is maximal when no larger face contains it. In a complex with components of different dimensions, looking only at the highest nonempty level can miss facets.
+
 ## Examples
 
 ### Basic Examples

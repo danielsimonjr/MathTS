@@ -19,6 +19,10 @@ barycentricSubdivision(complex: SimplicialComplex): SimplicialComplex
 
 Replace every nonempty face by a vertex and each chain of faces by a simplex.
 
+## Details
+
+New labels index `complex.levels.flat()` in order. Every original triangle gives six triangles, so repeated subdivisions can reach the limit of 16,384 faces quickly.
+
 ## Examples
 
 ### Basic Examples

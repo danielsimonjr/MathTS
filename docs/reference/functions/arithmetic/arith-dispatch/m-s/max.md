@@ -19,6 +19,9 @@ max<T extends ExtremumScalar>(data: readonly T[] | readonly (readonly T[])[]): T
 max<T extends ExtremumScalar>(data: readonly (readonly T[])[], axis: number): T[]
 max(data: readonly number[] | readonly (readonly number[])[], flagOrOpts: string | StatReduceOptions): number | number[] | ExtremumIndexResult
 max(data: readonly number[] | readonly (readonly number[])[], dimOrFlag: number | string, flagOrOpts: string | StatReduceOptions): number | number[] | ExtremumIndexResult
+max(...args: unknown[]): unknown
+max(data: AxisReductionInput, options: AxisReduceOptions): unknown
+max(data: AxisReductionInput, axis: number, options: AxisReduceOptions): unknown
 ```
 
 **Aliases:** `amax`

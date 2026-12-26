@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-decic(odefun: (t: number, y: number[], yp: number[]) => number[] | number, t0: number, y0: number | readonly number[], fixedY0: readonly (number | boolean)[], yp0: number | readonly number[], fixedYp0: readonly (number | boolean)[], options: ...
+decic(odefun: (t: number, y: number[], yp: number[]) => number[] | number, t0: number, y0: number | readonly number[], fixedY0: readonly (number | boolean)[], yp0: number | readonly number[], fixedYp0: readonly (number | boolean)[], options?: DecicOptions): DecicResult
 ```
 
 **See Also:** [`ode15i`](../o/ode15i.md)

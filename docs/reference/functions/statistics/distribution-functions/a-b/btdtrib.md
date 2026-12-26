@@ -12,7 +12,7 @@
 
 ```ts
 btdtrib(a: number, p: number, x: number): number
-btdtrib(a: number | Float64Array<ArrayBufferLike>, p: number | Float64Array<ArrayBufferLike>, x: number | Float64Array<...>): Float64Array
+btdtrib(a: number | Float64Array<ArrayBufferLike>, p: number | Float64Array<ArrayBufferLike>, x: number | Float64Array<ArrayBufferLike>): Float64Array
 btdtrib(a: RealUfuncArg, p: RealUfuncArg, x: RealUfuncArg): number[]
 ```
 

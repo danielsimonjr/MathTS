@@ -19,6 +19,10 @@ quotient(args_0: Fraction, args_1: Fraction): Fraction
 quotient(args_0: Fraction, args_1: Fraction, args_2: Fraction): Fraction
 quotient(args_0: bigint, args_1: bigint): bigint
 quotient(args_0: bigint, args_1: bigint, args_2: bigint): bigint
+quotient(args_0: number, args_1: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>
+quotient(args_0: number, args_1: number): number
+quotient(args_0: number, args_1: number, args_2: number): number
+quotient(...args: unknown[]): unknown
 ```
 
 **See Also:** [`around`](../a-e/around.md) · [`ceilTo`](../a-e/ceilTo.md) · [`divmod`](../a-e/divmod.md) · [`floorTo`](../f-n/floorTo.md) · [`fmod`](../f-n/fmod.md) · [`fractionalPart`](../f-n/fractionalPart.md) · [`idivide`](../f-n/idivide.md) · [`integerPart`](../f-n/integerPart.md)

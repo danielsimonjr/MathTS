@@ -12,8 +12,8 @@
 
 ```ts
 evalShJacobi(n: number, p: number, q: number, x: number): number
-evalShJacobi(n: number | Float64Array<ArrayBufferLike>, p: number | Float64Array<ArrayBufferLike>, q: number | Float64Array<...>, x: number | Float64Array<...>): Float64Array
-evalShJacobi(n: RealUfuncArg, p: RealUfuncArg, q: RealUfuncArg, x:...
+evalShJacobi(n: number | Float64Array<ArrayBufferLike>, p: number | Float64Array<ArrayBufferLike>, q: number | Float64Array<ArrayBufferLike>, x: number | Float64Array<ArrayBufferLike>): Float64Array
+evalShJacobi(n: RealUfuncArg, p: RealUfuncArg, q: RealUfuncArg, x: RealUfuncArg): number[]
 ```
 
 **See Also:** [`assocLaguerre`](../a/assocLaguerre.md) · [`assocLegendrePAll`](../a/assocLegendrePAll.md) · [`evalChebyc`](evalChebyc.md) · [`evalChebys`](evalChebys.md) · [`evalGenlaguerre`](evalGenlaguerre.md) · [`evalHermitenorm`](evalHermitenorm.md) · [`evalShChebyt`](evalShChebyt.md) · [`evalShChebyu`](evalShChebyu.md)

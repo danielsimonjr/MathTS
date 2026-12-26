@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-triangulateMesh(input: readonly (readonly number[])[] | SpatialMeshObject | SpatialPolyhedronObject | { readonly vertices: readonly (readonly number[])[]; readonly cells?: SpatialMeshCells; readonly faces?: readonly (readonly number[])[]; }, opts?: Tri...
+triangulateMesh(input: readonly (readonly number[])[] | SpatialMeshObject | SpatialPolyhedronObject | { readonly vertices: readonly (readonly number[])[]; readonly cells?: SpatialMeshCells; readonly faces?: readonly (readonly number[])[]; }, opts?: TriangulateMeshOptions): SpatialMeshObject
 ```
 
 **See Also:** [`smoothMesh`](../s/smoothMesh.md) · [`subdivisionRegion`](../s/subdivisionRegion.md) · [`truncatedPolyhedron`](truncatedPolyhedron.md) · [`uniformPolyhedron`](uniformPolyhedron.md)

@@ -12,7 +12,7 @@
 
 ```ts
 hermder(c: RealSeriesOperand, m?: number | SeriesDerivativeOptions, scl?: number, axis?: number): number[]
-hermder(c: SeriesOperand, m?: number | SeriesDerivativeOptions, scl?: number, axis?: number): SeriesValue | O...
+hermder(c: SeriesOperand, m?: number | SeriesDerivativeOptions, scl?: number, axis?: number): SeriesValue | OutputMatrix
 ```
 
 **See Also:** [`herm2poly`](herm2poly.md) · [`hermadd`](hermadd.md) · [`hermcompanion`](hermcompanion.md) · [`hermdiv`](hermdiv.md) · [`hermfit`](../h-2/hermfit.md) · [`hermfromroots`](../h-2/hermfromroots.md) · [`hermgrid2d`](../h-2/hermgrid2d.md) · [`hermgrid3d`](../h-2/hermgrid3d.md)

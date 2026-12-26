@@ -8,6 +8,8 @@
 
 **Surfaces:** package root
 
+**Optional dispatch:** worker pool (`mean`). Availability depends on the input and runtime policy.
+
 **Usage**
 
 ```ts

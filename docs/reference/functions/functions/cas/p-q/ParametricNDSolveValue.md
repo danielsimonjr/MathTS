@@ -13,7 +13,6 @@
 ```ts
 ParametricNDSolveValue(equations: string | readonly string[], expr: string, range: ParameterRange | readonly ParameterRange[], parameters: string | readonly string[], options?: NDSolveOptions): ParametricSolutionValue<ParametricValue>
 ParametricNDSolveValue(equations: string | readonly string[], expr: readonly string[], range: ParameterRange, parameters: string | readonly string[], options?: NDSolveOptions): ParametricSolutionValue<ParametricValue[]>
-ParametricNDSolveValue(equations: string | readonly string[], expr: string | readonly string[], range: ParameterRange | readonly ParameterRange[], parameters: string | readonly string[], options: NDSolveOptions = {}): ParametricSolutionValue<ParametricValue |...
 ```
 
 <!-- END GENERATED -->

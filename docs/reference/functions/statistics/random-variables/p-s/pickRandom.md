@@ -19,6 +19,8 @@ pickRandom<T>(values: readonly T[], weights?: PickWeights): PickRandomLeaf<T>
 pickRandom<T>(values: readonly T[], count: number, weights?: PickWeights): PickRandomLeaf<T>[]
 pickRandom<T>(values: readonly T[], weights: PickWeights, count: number): PickRandomLeaf<T>[]
 pickRandom(values: VectorMatrix, weights?: PickWeights): unknown
+pickRandom(values: VectorMatrix, count: number, weights?: PickWeights): SampleMatrix
+pickRandom(values: VectorMatrix, weights: PickWeights, count: number): SampleMatrix
 ```
 
 **See Also:** [`random`](random.md) · [`randomInt`](randomInt.md) · [`seedProbabilityRng`](seedProbabilityRng.md)

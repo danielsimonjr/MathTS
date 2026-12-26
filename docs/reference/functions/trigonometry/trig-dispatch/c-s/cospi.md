@@ -19,6 +19,9 @@ cospi(x: number[]): number[]
 cospi(x: number[][]): number[][]
 cospi(x: readonly ElementwiseLeaf[]): unknown[]
 cospi(x: DenseMatrix): DenseMatrix
+cospi(x: SparseMatrix): SparseMatrix
+cospi(x: TrigMatrix): TrigMatrix
+cospi(x: unknown): unknown
 ```
 
 **See Also:** [`acosd`](../a/acosd.md) · [`acotd`](../a/acotd.md) · [`acscd`](../a/acscd.md) · [`asecd`](../a/asecd.md) · [`asind`](../a/asind.md) · [`atan2d`](../a/atan2d.md) · [`atand`](../a/atand.md) · [`cosd`](cosd.md)

@@ -8,6 +8,8 @@
 
 **Surfaces:** functions export · expression scope
 
+**Optional dispatch:** worker pool (`fftBatch`). Availability depends on the input and runtime policy.
+
 **Usage**
 
 ```ts

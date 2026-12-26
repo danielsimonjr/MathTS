@@ -19,6 +19,10 @@ simplicialSuspension(complex: SimplicialComplex, a: number, b: number): Simplici
 
 Join with two isolated vertices. Suspending a circle gives a sphere.
 
+## Details
+
+The two new pole labels must be distinct and absent from the original complex. Each pole forms a cone over the original faces. No simplex contains both poles.
+
 ## Examples
 
 ### Basic Examples

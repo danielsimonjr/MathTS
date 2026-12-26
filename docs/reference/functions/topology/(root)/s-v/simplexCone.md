@@ -19,6 +19,10 @@ simplexCone(complex: SimplicialComplex, apex: number): SimplicialComplex
 
 Join the base to a fresh vertex. A cone on a circle is a disk.
 
+## Details
+
+The apex must have a new vertex label. Every original facet extends to a facet containing the apex. For a nonempty base the resulting space contracts to this vertex.
+
 ## Examples
 
 ### Basic Examples

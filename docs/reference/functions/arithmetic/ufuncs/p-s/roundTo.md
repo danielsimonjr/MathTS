@@ -19,6 +19,9 @@ roundTo(args_0: Float64Array<ArrayBufferLike>, args_1: number): Float64Array<Arr
 roundTo(args_0: Fraction): Fraction
 roundTo(args_0: Fraction, args_1: Fraction): Fraction
 roundTo(args_0: number): number
+roundTo(args_0: number, args_1: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>
+roundTo(args_0: number, args_1: number): number
+roundTo(...args: unknown[]): unknown
 ```
 
 **See Also:** [`around`](../a-e/around.md) · [`ceilTo`](../a-e/ceilTo.md) · [`divmod`](../a-e/divmod.md) · [`floorTo`](../f-n/floorTo.md) · [`fmod`](../f-n/fmod.md) · [`fractionalPart`](../f-n/fractionalPart.md) · [`idivide`](../f-n/idivide.md) · [`integerPart`](../f-n/integerPart.md)

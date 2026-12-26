@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-divideScalar(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...
+divideScalar(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
 divideScalar(...args: unknown[]): unknown
 ```
 

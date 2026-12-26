@@ -12,7 +12,7 @@
 
 ```ts
 bdtrc(k: number, n: number, p: number): number
-bdtrc(k: number | Float64Array<ArrayBufferLike>, n: number | Float64Array<ArrayBufferLike>, p: number | Float64Array<...>): Float64Array
+bdtrc(k: number | Float64Array<ArrayBufferLike>, n: number | Float64Array<ArrayBufferLike>, p: number | Float64Array<ArrayBufferLike>): Float64Array
 bdtrc(k: RealUfuncArg, n: RealUfuncArg, p: RealUfuncArg): number[]
 ```
 

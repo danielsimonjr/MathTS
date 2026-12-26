@@ -19,6 +19,8 @@ combinationsWithRep(args_0: bigint | Fraction, args_1: number): number
 combinationsWithRep(args_0: bigint, args_1: bigint): bigint
 combinationsWithRep(args_0: number, args_1: BigNumber): BigNumber
 combinationsWithRep(args_0: number, args_1: bigint | Fraction): number
+combinationsWithRep(args_0: number, args_1: number): number
+combinationsWithRep(...args: unknown[]): number | bigint | BigNumber | Fraction
 ```
 
 **See Also:** [`bernoulli`](bernoulli.md) · [`bernoulliNumbers`](bernoulliNumbers.md) · [`combinations`](combinations.md) · [`multinomial`](multinomial.md) · [`permutations`](permutations.md)

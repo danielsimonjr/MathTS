@@ -19,6 +19,9 @@ heaviside(args_0: Float64Array<ArrayBufferLike>, args_1: number): Float64Array<A
 heaviside(args_0: Fraction): Fraction
 heaviside(args_0: Fraction, args_1: Fraction): Fraction
 heaviside(args_0: number): number
+heaviside(args_0: number, args_1: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>
+heaviside(args_0: number, args_1: number): number
+heaviside(...args: unknown[]): unknown
 ```
 
 **See Also:** [`bitget`](../a-e/bitget.md) · [`bitset`](../a-e/bitset.md) · [`bitwiseCount`](../a-e/bitwiseCount.md) · [`boole`](../a-e/boole.md) · [`cantorStaircase`](../a-e/cantorStaircase.md) · [`functionInjective`](functionInjective.md) · [`functionSign`](functionSign.md) · [`numericalOrder`](numericalOrder.md)

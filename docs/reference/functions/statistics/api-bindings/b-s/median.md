@@ -11,14 +11,22 @@
 **Usage**
 
 ```ts
-median(a: readonly number[] | readonly (readonly number[])[] | (DenseMatrix | SparseMatrix)): number
+median(a: readonly number[] | readonly (readonly number[])[] | Matrix): number
 median(a: NumberTypedArray | Float32Array): number
-median(a: readonly number[] | readonly (readonly number[])[] | (DenseMatrix | SparseMatrix), b: string): number
-median(a: readonly number[] | readonly (readonly number[])[] | (DenseMatrix | SparseMatrix), b: string, c: string): number
+median(a: readonly number[] | readonly (readonly number[])[] | Matrix, b: string): number
+median(a: readonly number[] | readonly (readonly number[])[] | Matrix, b: string, c: string): number
 median(a: NumberTypedArray | Float32Array, b: string): number
-median(a: readonly number[] | readonly (readonly number[])[] | (DenseMatrix | SparseMatrix), b: StatReduceOptions): n...
+median(a: readonly number[] | readonly (readonly number[])[] | Matrix, b: StatReduceOptions): number
 median(a: NumberTypedArray | Float32Array, b: StatReduceOptions): number
-median(a: readonly number[] | readonly (readonly number[])[] | (DenseMatrix | SparseMatrix), b: number | BigNumber): number | nu...
+median(a: readonly number[] | readonly (readonly number[])[] | Matrix, b: number | BigNumber): number | number[]
+median(a: readonly number[] | readonly (readonly number[])[] | Matrix, b: number | BigNumber, c: string): number | number[]
+median(a: readonly number[] | readonly (readonly number[])[] | Matrix, b: number | BigNumber, c: StatReduceOptions): number | number[]
+median<T extends Fraction | BigNumber>(a: ExactData<T>): T
+median(a: ExactData<bigint>): bigint | Fraction
+median(first: bigint, ...rest: bigint[]): bigint | Fraction
+median(first: number, ...rest: number[]): number
+median<T extends Fraction | BigNumber>(first: T, ...rest: T[]): T
+median(a: readonly unknown[] | NumberTypedArray | Matrix | MatrixValue, b?: number | BigNumber | AxisReduceOptions, c?: AxisReduceOptions): unknown
 ```
 
 **See Also:** [`corr`](corr.md) · [`gamma`](gamma.md) · [`kldivergence`](kldivergence.md) · [`mad`](mad.md) · [`mode`](mode.md) · [`prod`](prod.md) · [`quantileSeq`](quantileSeq.md)

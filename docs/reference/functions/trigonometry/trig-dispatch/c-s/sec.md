@@ -8,6 +8,8 @@
 
 **Surfaces:** functions export · expression scope
 
+**Optional dispatch:** WASM (`array_sec_ptr`). Availability depends on the input and runtime policy.
+
 **Usage**
 
 ```ts
@@ -19,6 +21,10 @@ sec(a: NumberTypedArray): Float64Array
 sec(a: number[]): number[]
 sec(a: number[][]): number[][]
 sec(a: readonly ElementwiseLeaf[]): unknown[]
+sec(a: DenseMatrix): DenseMatrix
+sec(a: SparseMatrix): SparseMatrix
+sec(a: Fraction): number
+sec(a: unknown): unknown
 ```
 
 **See Also:** [`acos`](../a/acos.md) · [`acosh`](../a/acosh.md) · [`acot`](../a/acot.md) · [`acsc`](../a/acsc.md) · [`asec`](../a/asec.md) · [`asin`](../a/asin.md) · [`asinh`](../a/asinh.md) · [`atan`](../a/atan.md)

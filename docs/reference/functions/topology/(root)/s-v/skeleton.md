@@ -19,6 +19,10 @@ skeleton(complex: SimplicialComplex, k: number): SimplicialComplex
 
 Retain faces through the given dimension. Removing the interior of a triangle leaves a cycle.
 
+## Details
+
+The integer k may be as small as −1, which returns the empty complex. Values at or above the original dimension keep every face. Vertex labels and face order are preserved.
+
 ## Examples
 
 ### Basic Examples

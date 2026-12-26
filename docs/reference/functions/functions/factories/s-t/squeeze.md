@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-squeeze(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...
+squeeze(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
 squeeze(...args: unknown[]): unknown
 ```
 

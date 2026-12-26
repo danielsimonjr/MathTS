@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-mvregresslike(XInput: NativeMatrixInput<number[][]> | readonly (readonly (readonly number[])[])[], YInput: NativeMatrixInput<number[][]>, betaInput: readonly (readonly number[])[] | readonly number[], sigmaInput: NativeMatrixInput<number[][]>): MvReg...
+mvregresslike(XInput: NativeMatrixInput<number[][]> | readonly (readonly (readonly number[])[])[], YInput: NativeMatrixInput<number[][]>, betaInput: readonly (readonly number[])[] | readonly number[], sigmaInput: NativeMatrixInput<number[][]>): MvRegressLikeResult
 ```
 
 **See Also:** [`CensoredLinearModel`](../a-c/CensoredLinearModel.md) · [`GeneralizedLinearModel`](../g-k/GeneralizedLinearModel.md) · [`LinearModel`](../l/LinearModel.md) · [`MultinomialRegression`](MultinomialRegression.md) · [`fitglm`](../f/fitglm.md) · [`fitlmcens`](../f/fitlmcens.md) · [`fitmnr`](../f/fitmnr.md) · [`fitrqlinear`](../f/fitrqlinear.md)

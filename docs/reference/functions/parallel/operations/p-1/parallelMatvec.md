@@ -8,6 +8,8 @@
 
 **Surfaces:** package root
 
+**Optional dispatch:** worker pool (`matvec`). Availability depends on the input and runtime policy.
+
 **Usage**
 
 ```ts

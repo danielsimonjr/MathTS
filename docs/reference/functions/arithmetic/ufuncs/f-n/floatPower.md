@@ -19,6 +19,9 @@ floatPower(args_0: Float64Array<ArrayBufferLike>, args_1: number): Float64Array<
 floatPower(args_0: Fraction, args_1: Fraction): number
 floatPower(args_0: bigint, args_1: bigint): number
 floatPower(args_0: number, args_1: Complex): Complex
+floatPower(args_0: number, args_1: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>
+floatPower(args_0: number, args_1: number): number
+floatPower(...args: unknown[]): unknown
 ```
 
 **See Also:** [`absArg`](../a-e/absArg.md) · [`angle`](../a-e/angle.md) · [`exp2`](../a-e/exp2.md) · [`fabs`](fabs.md) · [`hypotElementwise`](hypotElementwise.md) · [`i0`](i0.md) · [`ln0`](ln0.md) · [`logaddexp`](logaddexp.md)

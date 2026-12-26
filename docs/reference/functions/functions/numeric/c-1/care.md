@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-care<Values extends [AInput: NativeMatrixInput<number[][]>, BInput: NativeMatrixInput<number[][]>, QInput: NativeMatrixInput<number[][]>, RInput: NativeMatrixInput<number[][]>, SInput?: OptionalInput, EInput?: OptionalInput]>(...args: Values...
+care<Values extends [AInput: NativeMatrixInput<number[][]>, BInput: NativeMatrixInput<number[][]>, QInput: NativeMatrixInput<number[][]>, RInput: NativeMatrixInput<number[][]>, SInput?: OptionalInput | undefined, EInput?: OptionalInput | undefined]>(...args: Values): Extract<Values[number], VectorMatrix> extends never ? number[][] : OutputMatrix
 ```
 
 **See Also:** [`dare`](../d/dare.md) · [`dlyap`](../d/dlyap.md)

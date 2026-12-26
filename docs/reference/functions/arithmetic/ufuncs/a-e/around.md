@@ -19,6 +19,11 @@ around(args_0: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>
 around(args_0: Float64Array<ArrayBufferLike>, args_1: number): Float64Array<ArrayBufferLike>
 around(args_0: Fraction): Fraction
 around(args_0: Fraction, args_1: number): Fraction
+around(args_0: bigint): bigint
+around(args_0: bigint, args_1: number): bigint
+around(args_0: number): number
+around(args_0: number, args_1: number): number
+around(...args: unknown[]): unknown
 ```
 
 **See Also:** [`ceilTo`](ceilTo.md) · [`divmod`](divmod.md) · [`floorTo`](../f-n/floorTo.md) · [`fmod`](../f-n/fmod.md) · [`fractionalPart`](../f-n/fractionalPart.md) · [`idivide`](../f-n/idivide.md) · [`integerPart`](../f-n/integerPart.md) · [`mixedFractionParts`](../f-n/mixedFractionParts.md)

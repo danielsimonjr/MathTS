@@ -11,13 +11,13 @@
 **Usage**
 
 ```ts
-and(args_0: number, args_1: number): boolean
-and(args_0: bigint, args_1: bigint): boolean
 and(args_0: BigNumber, args_1: BigNumber): boolean
 and(args_0: Complex, args_1: Complex): boolean
 and(args_0: Fraction, args_1: Fraction): boolean
 and(args_0: Fraction, args_1: number): boolean
+and(args_0: bigint, args_1: bigint): boolean
 and(args_0: number, args_1: Fraction): boolean
+and(args_0: number, args_1: number): boolean
 and(...args: unknown[]): boolean | SymValue
 ```
 

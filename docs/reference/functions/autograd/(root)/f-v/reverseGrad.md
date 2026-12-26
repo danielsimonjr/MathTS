@@ -32,3 +32,7 @@ const result = reverseGrad((x) => x.mul(x), point, Tensor.fromNested([1, 2], [2]
 result.value.toNested(); // => [4,9]
 result.gradient.toNested(); // => [4,12]
 ```
+
+## See Also
+
+[`forwardGrad`](forwardGrad.md) · [`grad`](grad.md)

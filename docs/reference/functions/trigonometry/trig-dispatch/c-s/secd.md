@@ -19,6 +19,9 @@ secd(x: number[]): number[]
 secd(x: number[][]): number[][]
 secd(x: readonly ElementwiseLeaf[]): unknown[]
 secd(x: DenseMatrix): DenseMatrix
+secd(x: SparseMatrix): SparseMatrix
+secd(x: TrigMatrix): TrigMatrix
+secd(x: unknown): unknown
 ```
 
 **See Also:** [`acosd`](../a/acosd.md) · [`acotd`](../a/acotd.md) · [`acscd`](../a/acscd.md) · [`asecd`](../a/asecd.md) · [`asind`](../a/asind.md) · [`atan2d`](../a/atan2d.md) · [`atand`](../a/atand.md) · [`cosd`](cosd.md)
