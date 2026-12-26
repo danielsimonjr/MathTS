@@ -69,7 +69,8 @@ jobs:
       - name: Differential exporter tests
         run: |
           bun install --frozen-lockfile
-          bunx turbo run build --filter=@danielsimonjr/mathts-lean
+          bunx turbo run build --filter=@danielsimonjr/mathts-lean --filter=@danielsimonjr/mathts-compat
+          node --test tools/test/simplify-rules.test.mjs
           bwrap --unshare-all --clearenv --die-with-parent --new-session \
             --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64 \
             --proc /proc --dev /dev --tmpfs /tmp --setenv HOME /tmp \
@@ -79,16 +80,22 @@ jobs:
               /bun lean/tools/check-export.ts
               /bun lean/tools/check-chunk-model.ts
               mkdir -p /tmp/MathTS/Num
-              for module in Fraction Euclid; do
+              for module in Fraction Euclid Stable Interval; do
                 (cd lean/lake && lean -o "/tmp/MathTS/Num/$module.olean" "MathTS/Num/$module.lean")
               done
               LEAN_PATH=/tmp /bun lean/tools/check-fractions.ts
+              LEAN_PATH=/tmp /bun lean/tools/check-stable.ts
+              LEAN_PATH=/tmp /bun lean/tools/check-interval.ts
             '
       - name: Check polynomial certificates against generated challenges
         run: |
           node --test lean/scripts/comparator.test.mjs
           bun test lean/scripts/batch.test.mjs
           bun lean/scripts/polynomials.mjs
+          bun lean/scripts/equations.mjs
+          bun lean/scripts/integers.mjs
+          bun lean/scripts/inequalities.mjs
+          bun lean/scripts/ideals.mjs
       - name: Compare binary64 arithmetic with the logical Lean model
         env:
           MODE: ${{ github.event_name == 'schedule' && 'weekly' || 'pr' }}

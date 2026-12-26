@@ -16,6 +16,17 @@ import {
 const naive = (xs: number[]): number => xs.reduce((a, b) => a + b, 0);
 
 describe('pairwiseSum', () => {
+  it('descends to index zero at and above the signed 32-bit boundary', () => {
+    for (const length of [2 ** 31, 2 ** 32, Number.MAX_SAFE_INTEGER]) {
+      const large = {
+        length,
+        get 0(): number {
+          throw new Error('first entry');
+        },
+      };
+      expect(() => pairwiseSum(large)).toThrow('first entry');
+    }
+  });
   it('beats naive accumulation by orders of magnitude on 1e6 x 0.1', () => {
     const xs = new Array<number>(1_000_000).fill(0.1);
     const errPair = Math.abs(pairwiseSum(xs) - 100_000) / 100_000;
@@ -56,6 +67,22 @@ describe('neumaierSum', () => {
 });
 
 describe('norm2', () => {
+  it('distinguishes final rounding overflow from a genuinely overflowing norm', () => {
+    // A Pythagorean triple with hypotenuse 2^53 - 1. Scaling by 2^971
+    // makes the exact norm MAX_VALUE, despite an infinite rounded product.
+    const a = 8927481135601791n;
+    const b = 1195708571551120n;
+    expect(a * a + b * b).toBe(((1n << 53n) - 1n) ** 2n);
+    const x = Number(a) * 2 ** 971;
+    const y = Number(b) * 2 ** 971;
+    expect(norm2([x, y])).toBe(Number.MAX_VALUE);
+    expect(norm2([-y, -x])).toBe(Number.MAX_VALUE);
+    expect(norm2([x + 2 ** 971, y])).toBe(Infinity);
+    expect(norm2([Number.MIN_VALUE, Number.MAX_VALUE])).toBe(Number.MAX_VALUE);
+    expect(norm2([Number.MAX_VALUE, Number.MAX_VALUE])).toBe(Infinity);
+    expect(norm2([NaN, Infinity])).toBe(Infinity);
+  });
+
   it('does not overflow where NumPy does (np.linalg.norm([1e200]*4) === inf)', () => {
     expect(norm2([1e200, 1e200, 1e200, 1e200])).toBe(2e200);
   });

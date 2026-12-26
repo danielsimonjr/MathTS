@@ -2,3 +2,8 @@ export * from './write/export.js';
 export * from './write/certificate.js';
 export * from './write/witness.js';
 export * from './read/index.js';
+export * from './write/equations.js';
+export * from './write/integer.js';
+export * from './write/inequality.js';
+export * from './write/endpoints.js';
+export * from './write/ideal.js';

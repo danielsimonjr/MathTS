@@ -61,15 +61,13 @@ function assertArrayLike(name: string, xs: unknown): void {
 /**
  * Sum with **pairwise (cascade) summation** — the algorithm behind `np.sum`.
  *
- * Naive accumulation lets the running total grow large while the addends stay small, so each
- * addition rounds off a little more of the total: error grows as **O(n)·ε**. Pairwise summation
- * adds numbers of *comparable magnitude* by recursively halving the range, so error grows as
- * **O(log n)·ε** — for n = 10⁶ that is the difference between ~1e-11 and ~1e-16.
- *
- * It costs the same number of additions as the naive loop. There is no speed/accuracy trade here;
- * the naive version is simply worse.
- *
- * Not exact: for that, use {@link neumaierSum}. Pairwise is the right default because it is free.
+ * For finite, unshifted data and no intermediate overflow, the conventional
+ * round-to-nearest model bounds the absolute error by γ_d · Σ|xᵢ|, where d is
+ * the maximum addition depth, u = 2⁻⁵³ and γ_d = d·u/(1 − d·u) for d·u < 1.
+ * The 128-element base block has depth at most 20 (16 lane additions, three
+ * merge levels and the tail addition). Each recursive level adds one, so d
+ * grows as O(log n). Cancellation precludes a uniform relative error bound.
+ * {@link neumaierSum} can recover low-order terms lost by this scheme.
  */
 export function pairwiseSum(xs: ArrayLike<number>, start = 0, end?: number, shift = 0): number {
   assertArrayLike('pairwiseSum', xs);
@@ -131,7 +129,7 @@ function pairwiseSumRange(
   }
 
   // Split on an even boundary so both halves stay block-aligned.
-  const half = (n >> 1) - ((n >> 1) % 8);
+  const half = Math.floor(n / 16) * 8;
   return (
     pairwiseSumRange(xs, start, start + half, shift) +
     pairwiseSumRange(xs, start + half, end, shift)
@@ -210,7 +208,7 @@ function pairwiseSumCheckedRange(
     return s0 + s1 + (s2 + s3) + (s4 + s5 + (s6 + s7)) + tail;
   }
 
-  const half = (n >> 1) - ((n >> 1) % 8);
+  const half = Math.floor(n / 16) * 8;
   const left = pairwiseSumCheckedRange(xs, start, start + half);
   if (left === undefined) return undefined;
   const right = pairwiseSumCheckedRange(xs, start + half, end);
@@ -219,8 +217,8 @@ function pairwiseSumCheckedRange(
 }
 
 /**
- * Sum with **Neumaier compensation** — correctly rounded for practical purposes, the equivalent
- * of Python's `math.fsum`.
+ * Sum with **Neumaier compensation**. This improves accuracy under cancellation but does
+ * not guarantee correct rounding.
  *
  * Tracks the low-order bits that each addition throws away and folds them back in at the end. It
  * recovers information that pairwise summation cannot: `[1e16, 1, -1e16]` sums to **1** here,
@@ -251,7 +249,31 @@ export function neumaierSum(xs: ArrayLike<number>): number {
 }
 
 /**
- * Euclidean (2-)norm that does **not** overflow or underflow — BLAS's `dnrm2` scaling.
+ * A rounded ratio or square root can put the final product on the wrong side of
+ * overflow. Revisit finite inputs only when the estimate reaches MAX_VALUE.
+ * In units of 2^-1074, the midpoint between MAX_VALUE and 2^1024 is
+ * (2^54 - 1) * 2^2044. At a tie, round-to-nearest-even overflows.
+ */
+function normOverflowBoundary(xs: ArrayLike<number>): number {
+  const midpoint = ((1n << 54n) - 1n) << 2044n;
+  const threshold = midpoint * midpoint;
+  const view = new DataView(new ArrayBuffer(8));
+  const hidden = 1n << 52n;
+  let squares = 0n;
+  for (let i = 0; i < xs.length; i++) {
+    view.setFloat64(0, Math.abs(xs[i]));
+    const bits = view.getBigUint64(0);
+    const exponent = bits >> 52n;
+    const fraction = bits & (hidden - 1n);
+    const units = exponent === 0n ? fraction : (hidden + fraction) << (exponent - 1n);
+    squares += units * units;
+    if (squares >= threshold) return Infinity;
+  }
+  return Number.MAX_VALUE;
+}
+
+/**
+ * Euclidean (2-)norm with BLAS-style scaling and an exact overflow test.
  *
  * The obvious `sqrt(Σxᵢ²)` squares before it adds, so it dies well inside the representable
  * range: `‖[1e200, 1e200, 1e200, 1e200]‖` overflows to `Infinity` (the true answer, 2e200, is
@@ -259,7 +281,7 @@ export function neumaierSum(xs: ArrayLike<number>): number {
  * is worse.
  *
  * NumPy has this bug too: `np.linalg.norm([1e200]*4)` returns `inf` with an overflow warning.
- * LAPACK does not, and neither do we.
+ * The scaled algorithm keeps both examples in range.
  *
  * The fix is to carry a running scale: keep the largest magnitude seen out of the sum of squares,
  * so the accumulator only ever holds ratios in [0, 1].
@@ -293,7 +315,8 @@ export function norm2(xs: ArrayLike<number>): number {
   }
 
   if (nan) return NaN;
-  return scale === 0 ? 0 : scale * Math.sqrt(ssq);
+  const result = scale === 0 ? 0 : scale * Math.sqrt(ssq);
+  return result >= Number.MAX_VALUE ? normOverflowBoundary(xs) : result;
 }
 
 /**
@@ -357,7 +380,7 @@ function pairwiseDotRange(
     return s0 + s1 + (s2 + s3) + (s4 + s5 + (s6 + s7)) + tail;
   }
 
-  const half = (n >> 1) - ((n >> 1) % 8);
+  const half = Math.floor(n / 16) * 8;
   return pairwiseDotRange(a, b, start, start + half) + pairwiseDotRange(a, b, start + half, end);
 }
 
@@ -451,7 +474,7 @@ function pairwiseDotCheckedRange(
     return s0 + s1 + (s2 + s3) + (s4 + s5 + (s6 + s7)) + tail;
   }
   // Split on an 8-aligned boundary, as pairwiseDot does, so both halves stay block-aligned.
-  const half = (n >> 1) - ((n >> 1) % 8);
+  const half = Math.floor(n / 16) * 8;
   const left = pairwiseDotCheckedRange(a, b, start, start + half);
   if (left === undefined) return undefined;
   const right = pairwiseDotCheckedRange(a, b, start + half, end);
@@ -817,7 +840,7 @@ function pairwiseDeviationSums(
     };
   }
 
-  const half = (n >> 1) - ((n >> 1) % 8);
+  const half = Math.floor(n / 16) * 8;
   const left = pairwiseDeviationSums(xs, mean, start, start + half, shift);
   const right = pairwiseDeviationSums(xs, mean, start + half, end, shift);
   return { sumD: left.sumD + right.sumD, sumDD: left.sumDD + right.sumDD };

@@ -192,6 +192,26 @@ export function PolynomialSumOfSquaresList(
   poly: string | number,
   vars?: string | readonly string[]
 ): string[] | null {
+  return decompose(poly, vars, (d, sum) => {
+    const root = sxSqrt(sxNum(d.numerator, d.denominator));
+    return printSx(sxExpand(sxMul(root, sum)));
+  });
+}
+
+/** Exact LDL factors before the public formatter absorbs the weights into square roots. */
+export function rationalSquares(poly: string | number, vars?: string | readonly string[]) {
+  return decompose(poly, vars, (d, sum) => ({
+    numerator: d.numerator,
+    denominator: d.denominator,
+    polynomial: printSx(sum),
+  }));
+}
+
+function decompose<T>(
+  poly: string | number,
+  vars: string | readonly string[] | undefined,
+  format: (weight: Fraction, sum: Sx) => T
+): T[] | null {
   const caller = 'PolynomialSumOfSquaresList';
   const e = polynomialInput(poly, caller);
   const names = variableList(vars, [e], caller);
@@ -248,7 +268,7 @@ export function PolynomialSumOfSquaresList(
       });
       return G;
     };
-    const finish = (G: Matrix): string[] | null => {
+    const finish = (G: Matrix): T[] | null => {
       const ldl = factorLdl(G);
       if (ldl === null) return null;
       const basis = B.map((row): Sx =>
@@ -258,14 +278,13 @@ export function PolynomialSumOfSquaresList(
       );
       return ldl.D.flatMap((d, k) => {
         if (d.isZero()) return [];
-        const root = sxSqrt(sxNum(d.numerator, d.denominator));
         const sum = sxAdd(
           ...basis.map((b, i) => {
             const c = ldl.L[i][k];
             return sxMul(sxNum(c.numerator, c.denominator), b);
           })
         );
-        return [printSx(sxExpand(sxMul(root, sxExpand(sum))))];
+        return [format(d, sxExpand(sum))];
       });
     };
     const base = matrix(solved.x);

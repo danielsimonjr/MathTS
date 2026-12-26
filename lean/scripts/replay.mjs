@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { accepted, challengeConfig } from './comparator.mjs';
 
 /** Replay generated terms in a clean Linux sandbox with read-only inputs. */
-export function replay(items) {
+export function replay(items, emitSolution = () => 'by grind', library = '') {
   if (!process.env.LEAN_SYSROOT)
     throw new Error('Set LEAN_SYSROOT to an unpacked pinned toolchain');
   const root = resolve(process.env.LEAN_SYSROOT);
@@ -40,22 +40,24 @@ export function replay(items) {
     writeFileSync(join(project, 'comparator.json'), JSON.stringify(config));
     for (const [file, proof] of [
       ['Challenge.lean', 'sorry'],
-      ['Solution.lean', 'by grind'],
+      ['Solution.lean', null],
     ]) {
       writeFileSync(
         join(project, file),
-        items
-          .map(
-            (i) =>
-              'set_option maxHeartbeats 400000 in\ntheorem ' +
-              i.name +
-              ' ' +
-              i.statement +
-              ' := ' +
-              proof +
-              '\n'
-          )
-          .join('\n')
+        library +
+          '\n' +
+          items
+            .map(
+              (i) =>
+                'set_option maxHeartbeats 400000 in\ntheorem ' +
+                i.name +
+                ' ' +
+                i.statement +
+                ' := ' +
+                (proof ?? emitSolution(i)) +
+                '\n'
+            )
+            .join('\n')
       );
     }
     const result = spawnSync(

@@ -1,0 +1,94 @@
+import { describe, it, expect } from 'vitest';
+import { integerCertificate, toLeanIntegerStatement } from '../src/write/integer.js';
+import { decodeValue } from '../src/write/certificate.js';
+
+const a = [
+  [1, 2],
+  [0, -1],
+];
+const decomposition = {
+  U: [
+    [1, 2],
+    [0, -1],
+  ],
+  S: [
+    [1, 0],
+    [0, 1],
+  ],
+  V: [
+    [1, 0],
+    [0, 1],
+  ],
+};
+
+describe('integer certificates', () => {
+  it('builds exact signed inverse witnesses and regenerates from JSON', () => {
+    const cert = integerCertificate('SmithDecomposition', [a], decomposition);
+    const json = JSON.parse(JSON.stringify(cert));
+    expect(decodeValue(json.data)).toEqual({
+      ui: [
+        [1n, 2n],
+        [0n, -1n],
+      ],
+      vi: [
+        [1n, 0n],
+        [0n, 1n],
+      ],
+    });
+    expect(toLeanIntegerStatement(json)).toContain('smith [[1,2],[0,-1]]');
+  });
+  it('retains a padded diagonal and all wrapper witnesses', () => {
+    const rankOne = [
+      [1, 0],
+      [0, 0],
+    ];
+    const result = { D: rankOne, invariants: [1, 0] };
+    const cert = integerCertificate('smithNormalForm', [rankOne], result, {
+      U: decomposition.V,
+      S: rankOne,
+      V: decomposition.V,
+    });
+    expect(toLeanIntegerStatement(cert)).toContain('[[1,0],[0,0]] [1,0] = true');
+    expect(() => integerCertificate('smithNormalForm', [rankOne], result)).toThrow();
+  });
+  it('rejects singular transformations and nonintegral entries', () => {
+    expect(() =>
+      integerCertificate('SmithDecomposition', [a], {
+        ...decomposition,
+        V: [
+          [1, 1],
+          [1, 1],
+        ],
+      })
+    ).toThrow();
+    expect(() =>
+      integerCertificate('HermiteDecomposition', [a], {
+        U: [
+          [2, 0],
+          [0, 1],
+        ],
+        R: a,
+      })
+    ).toThrow();
+    for (const entry of [0.1, NaN, Infinity, 2 ** 54, 1n << 256n, '0; #eval 1']) {
+      expect(() =>
+        integerCertificate('HermiteDecomposition', [[[entry]]], { U: [[1]], R: [[0]] })
+      ).toThrow();
+    }
+  });
+  it('checks shape and the input size limit', () => {
+    for (const matrix of [[[1], [1, 2]], [[1, 2, 3, 4, 5]], [[], [], [], [], []]])
+      expect(() => integerCertificate('SmithDecomposition', [matrix], decomposition)).toThrow();
+  });
+  it('preserves bigint Bézout data and rejects injected fields', () => {
+    const n = 2n ** 200n + 3n;
+    const cert = integerCertificate('xgcd', [-n, 0n], [n, -1n, 0n]);
+    expect(toLeanIntegerStatement(cert)).toContain('bezout (-' + n + ') (0) (' + n + ') (-1) (0)');
+    expect(() => toLeanIntegerStatement({ ...cert, data: { statement: 'True' } })).toThrow();
+    expect(() => toLeanIntegerStatement({ ...cert, witness: { proof: 'trivial' } })).toThrow();
+    expect(() =>
+      toLeanIntegerStatement({ ...cert, call: { ...cert.call, fn: 'unknown' } })
+    ).toThrow();
+    expect(() => integerCertificate('xgcd', [1, 1], [1, 0])).toThrow();
+  });
+});

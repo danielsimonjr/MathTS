@@ -1,17 +1,19 @@
 /**
  * Interval arithmetic with outward rounding, centered intervals, and interval set operations.
  *
- * `Interval` (constructed via the `interval(lo, hi)` factory) implements
- * rigorous interval arithmetic: every operation guarantees the true
- * mathematical result over any pair of real inputs drawn from the operand
- * intervals is contained in the returned interval. JavaScript has no access
- * to IEEE-754 directed rounding modes (round-toward-negative-infinity /
- * round-toward-positive-infinity), so as a practical surrogate every result
- * is nudged outward by a tiny relative epsilon (`Number.EPSILON`) plus one
- * ULP (`Number.MIN_VALUE`) after each operation: `lo` is decreased and `hi`
- * is increased. This is the same idea underlying mpmath's `iv` module and
- * MATLAB's INTLAB — a verified-bounds numeric type, the first in this
- * library.
+ * `Interval` widens each computed lower and upper endpoint by a relative
+ * margin (`Number.EPSILON`) and an absolute margin (`Number.MIN_VALUE`).
+ * Addition, subtraction, multiplication and division assume binary64
+ * round-to-nearest arithmetic. Square root also assumes correctly rounded
+ * `Math.sqrt`. For finite inputs the Lean model proves that enclosing the
+ * endpoint results suffices for all rational inputs in the intervals,
+ * including all product signs and divisors excluding zero. For square root
+ * the model compares squared endpoints. The widening itself has been
+ * tested on selected inputs and remains unproved in general.
+ *
+ * Enclosure for `exp`, `log` and integer `pow` requires the engine's
+ * `Math.exp`, `Math.log` and `**` errors to fit inside those margins.
+ * ECMAScript provides no such error bound.
  *
  * An infinite endpoint means that the interval has no bound on that side. When
  * an endpoint overflows, the finite side stays finite: `[1e308, 1e308]` added to
@@ -268,8 +270,9 @@ export function isInterval(value: unknown): value is Interval {
  * A closed real interval represented in center-radius form `[center - radius, center + radius]`.
  *
  * Mirrors Wolfram Language `CenteredInterval[center, radius]`. Arithmetic methods
- * delegate through outward-rounded {@link Interval} bounds so the resulting
- * centered interval rigorously contains the exact mathematical range. An operation whose
+ * delegate through outward-rounded {@link Interval} bounds and inherit the same
+ * rounding assumptions. Enclosure also requires a radius large enough to cover
+ * both endpoints after midpoint rounding. An operation whose
  * result has a bound on one side only, such as one that overflows, throws a `RangeError`.
  */
 export class CenteredInterval {
@@ -306,7 +309,7 @@ export class CenteredInterval {
   }
 
   /**
-   * Convert an endpoint {@link Interval} into a rigorously enclosing {@link CenteredInterval}.
+   * Convert an endpoint {@link Interval} into an enclosing {@link CenteredInterval}.
    *
    * Uses `radius = max(center - lo, hi - center)`, rounded up, so floating-point rounding
    * of the midpoint and of the radius never shrinks the enclosure below `[lo, hi]`.

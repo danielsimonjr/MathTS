@@ -127,3 +127,12 @@ any fused operations. This sample gives no claim about those kernels or WebGPU.
 Review changes to numeric sources against the models before updating
 `lean/scripts/model-sources.test.mjs`. For branch cuts and assumptions in the
 symbolic layer, see the [simplifier audit](../audit/simplify-rules.md).
+
+## Certificate and model guides
+
+- [Checking equational proofs in Lean](lean-equations.md)
+- [Rational polynomial ideals](lean-ideals.md)
+- [Rational inequality and endpoint evidence](lean-inequalities.md)
+- [Integer certificates](lean-integers.md)
+- [Interval enclosure checks](lean-interval.md)
+- [Stable reductions and Lean](lean-stable.md)
