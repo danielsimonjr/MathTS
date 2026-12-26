@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/windows-waveforms/waveforms.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/windows-waveforms/waveforms.ts)
+**Source:** [`signal/src/signal/windows-waveforms/waveforms.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/windows-waveforms/waveforms.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-unitImpulse(n: number, idx: number | 'mid' = 0): number[]
+unitImpulse(n: number, idx?: number | 'mid'): number[]
 ```
 
 **See Also:** [`chirp`](../c-1/chirp.md) · [`gaussPulse`](../g-h/gaussPulse.md) · [`sawtooth`](../s-1/sawtooth.md) · [`squareWave`](../s-2/squareWave.md) · [`sweepPoly`](../s-2/sweepPoly.md)

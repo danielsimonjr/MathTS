@@ -13,7 +13,7 @@
  * - {@link siegelTukeyTest}: Siegel–Tukey two-sample scale test (`Mathematica: SiegelTukeyTest`)
  */
 import { mulberry32 as _makeMulberry32 } from '@danielsimonjr/mathts-core';
-import { rankdata } from '@danielsimonjr/mathts-statistics/kernels';
+import { rankdata } from '../native.js';
 import { nativeMatrixRows, type NativeMatrixInput } from '@danielsimonjr/mathts-geometry/internal';
 import { hasNaN, numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 import { chiSquaredSF, normalQuantile } from '../distribution-functions/cdf-quantile.js';

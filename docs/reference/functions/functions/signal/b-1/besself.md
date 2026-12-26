@@ -4,18 +4,17 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/filters/iir-advanced.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/iir-advanced.ts)
+**Source:** [`signal/src/signal/filters/iir-advanced.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/iir-advanced.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-besself(N: number, Wo: number | readonly number[], btype?: FilterBtype | string, opts?: Omit<BesselDesignOptions, 'output'> & { output?: 'ba' }): BaFilter
-besself(N: number, Wo: number | readonly number[], opts: Omit<BesselDesignOptions, 'output'> & { output?: 'ba' }): BaFilter
-besself(N: number, Wo: number | readonly number[], opts: Omit<BesselDesignOptions, 'output'> & { output: 'zpk' }): ZpkFilter
-besself(N: number, Wo: number | readonly number[], btype: FilterBtype | string, opts: Omit<BesselDesignOptions, 'output'> & { output: 'zpk' }): ZpkFilter
-besself(N: number, Wo: number | readonly number[], btypeOrOpts?: FilterBtype | string | BesselDesignOptions, opts?: BesselDesignOptions): IirDesignResult
+besself(N: number, Wo: number | readonly number[], btype?: FilterBtype | string, opts?: Omit<BesselDesignOptions, 'output'> & { output?: 'ba'; }): BaFilter
+besself(N: number, Wo: number | readonly number[], opts: Omit<BesselDesignOptions, 'output'> & { output?: 'ba'; }): BaFilter
+besself(N: number, Wo: number | readonly number[], opts: Omit<BesselDesignOptions, 'output'> & { output: 'zpk'; }): ZpkFilter
+besself(N: number, Wo: number | readonly number[], btype: FilterBtype | string, opts: Omit<BesselDesignOptions, 'output'> & { output: 'zpk'; }): ZpkFilter
 besself(N: number, Wo: number | readonly number[], btypeOrOpts?: FilterBtype | string | BesselDesignOptions, opts?: BesselDesignOptions): IirDesignResult
 ```
 

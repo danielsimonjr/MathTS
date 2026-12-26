@@ -4,19 +4,17 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/numeric/optimize/scalar-roots.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/optimize/scalar-roots.ts)
+**Source:** [`signal/src/numeric/optimize/scalar-roots.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/numeric/optimize/scalar-roots.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-golden(f: (x: number) => number, opts?: GoldenOptions & { fullOutput?: false }): number
-golden(f: (x: number) => number, opts: GoldenOptions & { fullOutput: true }): { x: number; fval: number; funcCalls: number }
-golden(f: (x: number) => number, opts: GoldenOptions = {}): number | { x: number; fval: number; funcCalls: number }
+golden(f: (x: number) => number, opts?: GoldenOptions & { fullOutput?: false; }): number
+golden(f: (x: number) => number, opts: GoldenOptions & { fullOutput: true; }): { x: number; fval: number; funcCalls: number; }
 ```
 
-**See Also:** [`LaGuerre`](../l-1/LaGuerre.md) · [`bisect`](../b-1/bisect.md) · [`bracketMinimum`](../b-1/bracketMinimum.md) · [`bracketRoot`](../b-1/bracketRoot.md) · [`brenth`](../b-1/brenth.md) · [`findMinimum`](../f-1/findMinimum.md) · [`findRootElementwise`](../f-1/findRootElementwise.md) · [`fminbnd`](../f-1/fminbnd.md)
 <!-- END GENERATED -->
 
 Pure golden-section minimization of a 1-D function (SciPy `golden`).

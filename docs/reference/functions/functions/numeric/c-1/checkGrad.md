@@ -14,7 +14,7 @@
 checkGrad(func: (x: number[]) => number, grad: (x: number[]) => number[], x0: readonly number[], opts: CheckGradOptions = {}): number
 ```
 
-**See Also:** [`bracket`](../b-1/bracket.md) · [`checkGradients`](checkGradients.md) · [`lineSearch`](../l-1/lineSearch.md)
+**See Also:** [`checkGradients`](checkGradients.md) · [`lineSearch`](../l-1/lineSearch.md)
 <!-- END GENERATED -->
 
 Check an analytic gradient against a finite-difference approximation.

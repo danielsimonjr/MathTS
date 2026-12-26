@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/conv-extra.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/conv-extra.ts)
+**Source:** [`signal/src/signal/conv-extra.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/conv-extra.ts)
 
 **Surfaces:** functions export
 
@@ -14,7 +14,6 @@
 fftconvolve(a: number[], b: number[], mode?: ConvMode, axes?: readonly number[]): number[]
 fftconvolve(a: number[][], b: number[][], mode?: ConvMode, axes?: readonly number[]): number[][]
 fftconvolve(a: unknown, b: unknown, mode?: ConvMode, axes?: readonly number[]): unknown
-fftconvolve(a: unknown, b: unknown, mode: ConvMode = 'full', axes?: readonly number[]): unknown
 ```
 
 **See Also:** [`cconv`](../c-1/cconv.md) · [`convmtx`](../c-2/convmtx.md) · [`convn`](../c-2/convn.md) · [`corrmtx`](../c-2/corrmtx.md) · [`fftfilt`](fftfilt.md) · [`filter2`](filter2.md) · [`oaconvolve`](../n-o/oaconvolve.md) · [`xcorr2`](../w-y/xcorr2.md)

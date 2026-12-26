@@ -4,20 +4,19 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/filters/iir-design.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/iir-design.ts)
+**Source:** [`signal/src/signal/filters/iir-design.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/iir-design.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-cheby1(N: number, rp: number, Wn: number | readonly number[], btype?: FilterBtype | string, opts?: (Omit<IirDesignOptions, 'output'> & { output?: 'ba' }) | 's' | 'z'): BaFilter
-cheby1(N: number, rp: number, Wn: number | readonly number[], opts: Omit<IirDesignOptions, 'output'> & { output?: 'ba' }): BaFilter
-cheby1(N: number, rp: number, Wn: number | readonly number[], opts: Omit<IirDesignOptions, 'output'> & { output: 'zpk' }): ZpkFilter
-cheby1(N: number, rp: number, Wn: number | readonly number[], btype: FilterBtype | string, opts: Omit<IirDesignOptions, 'output'> & { output: 'zpk' }): ZpkFilter
-cheby1(N: number, rp: number, Wn: number | readonly number[], opts: Omit<IirDesignOptions, 'output'> & { output: 'sos' }): number[][]
-cheby1(N: number, rp: number, Wn: number | readonly number[], btype: FilterBtype | string, opts: Omit<IirDesignOptions, 'output'> & { output: 'sos' }): number[][]
-cheby1(N: number, rp: number, Wn: number | readonly number[], btypeOrOpts?: FilterBtype | string | IirDesignOptions, optsOrDomain?: IirDesignOptions | 's' | 'z'): IirDesignResult
+cheby1(N: number, rp: number, Wn: number | readonly number[], btype?: FilterBtype | string, opts?: (Omit<IirDesignOptions, 'output'> & { output?: 'ba'; }) | 's' | 'z'): BaFilter
+cheby1(N: number, rp: number, Wn: number | readonly number[], opts: Omit<IirDesignOptions, 'output'> & { output?: 'ba'; }): BaFilter
+cheby1(N: number, rp: number, Wn: number | readonly number[], opts: Omit<IirDesignOptions, 'output'> & { output: 'zpk'; }): ZpkFilter
+cheby1(N: number, rp: number, Wn: number | readonly number[], btype: FilterBtype | string, opts: Omit<IirDesignOptions, 'output'> & { output: 'zpk'; }): ZpkFilter
+cheby1(N: number, rp: number, Wn: number | readonly number[], opts: Omit<IirDesignOptions, 'output'> & { output: 'sos'; }): number[][]
+cheby1(N: number, rp: number, Wn: number | readonly number[], btype: FilterBtype | string, opts: Omit<IirDesignOptions, 'output'> & { output: 'sos'; }): number[][]
 cheby1(N: number, rp: number, Wn: number | readonly number[], btypeOrOpts?: FilterBtype | string | IirDesignOptions, optsOrDomain?: IirDesignOptions | 's' | 'z'): IirDesignResult
 ```
 

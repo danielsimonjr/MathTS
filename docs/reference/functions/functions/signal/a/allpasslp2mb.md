@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/frequency-transforms/allpass-mappings.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/frequency-transforms/allpass-mappings.ts)
+**Source:** [`signal/src/signal/frequency-transforms/allpass-mappings.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/frequency-transforms/allpass-mappings.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-allpasslp2mb(wo: number, wt: readonly number[], pass: MappingBand = 'pass'): AllpassMapping
+allpasslp2mb(wo: number, wt: readonly number[], pass?: MappingBand): AllpassMapping
 ```
 
 **See Also:** [`allpassbpc2bpc`](allpassbpc2bpc.md) · [`allpasslp2bp`](allpasslp2bp.md) · [`allpasslp2bpc`](allpasslp2bpc.md) · [`allpasslp2bs`](allpasslp2bs.md) · [`allpasslp2bsc`](allpasslp2bsc.md) · [`allpasslp2hp`](allpasslp2hp.md) · [`allpasslp2lp`](allpasslp2lp.md) · [`allpasslp2mbc`](allpasslp2mbc.md)

@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/windows-waveforms/overlap-mls.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/windows-waveforms/overlap-mls.ts)
+**Source:** [`signal/src/signal/windows-waveforms/overlap-mls.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/windows-waveforms/overlap-mls.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-maxLenSeq(nbits: number, opts: MaxLenSeqOptions = {}): MaxLenSeqResult
+maxLenSeq(nbits: number, opts?: MaxLenSeqOptions): MaxLenSeqResult
 ```
 
 **See Also:** [`KaiserBesselWindow`](../k/KaiserBesselWindow.md) · [`checkCOLA`](../c-1/checkCOLA.md) · [`checkNOLA`](../c-1/checkNOLA.md)

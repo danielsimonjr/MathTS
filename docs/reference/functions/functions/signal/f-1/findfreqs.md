@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/systems/zpk-responses.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/systems/zpk-responses.ts)
+**Source:** [`signal/src/signal/systems/zpk-responses.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/systems/zpk-responses.ts)
 
 **Surfaces:** functions export
 
@@ -13,7 +13,6 @@
 ```ts
 findfreqs(num: RealVec, den: RealVec, N: number, kind?: 'ba'): number[]
 findfreqs(zeros: readonly ComplexRootInput[], poles: readonly ComplexRootInput[], N: number, kind: 'zp'): number[]
-findfreqs(num: RealVec | readonly ComplexRootInput[], den: RealVec | readonly ComplexRootInput[], N: number, kind: FindfreqsKind = 'ba'): number[]
 ```
 
 **See Also:** [`freqsZpk`](../f-3/freqsZpk.md) · [`freqzZpk`](../f-3/freqzZpk.md) · [`sos2zpk`](../s-2/sos2zpk.md)

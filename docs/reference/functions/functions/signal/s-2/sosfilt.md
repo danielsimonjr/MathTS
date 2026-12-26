@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/filters/iir-design.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/iir-design.ts)
+**Source:** [`signal/src/signal/filters/iir-design.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/iir-design.ts)
 
 **Surfaces:** functions export · expression scope
 

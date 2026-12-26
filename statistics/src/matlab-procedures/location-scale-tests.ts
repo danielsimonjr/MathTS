@@ -1,5 +1,5 @@
 import { hasNaN, numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
-import { rankdata } from '@danielsimonjr/mathts-statistics/kernels';
+import { rankdata } from '../native.js';
 import { chiSquaredDist } from '../families/chi-squared.js';
 import { normalSfStd } from '../families/family-core/tail-math.js';
 import { tDist } from '../families/student-t.js';

@@ -235,7 +235,25 @@ bashTest('allowlist: accepts the three kinds of file', () => {
   }
 });
 
+bashTest('allowlist: accepts the nested typed-function reference bucket', () => {
+  const sb = sandbox();
+  try {
+    writeSite(sb.dir, {
+      'reference/functions/packages/typed-function/(root)/b-p/buildSignature.html': '<html></html>',
+    });
+    const r = runStep(sb, runOf('deploy', ALLOW));
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+  } finally {
+    sb.done();
+  }
+});
+
 for (const [label, rel, pattern] of [
+  [
+    'an unrelated fourth-level reference directory',
+    'reference/functions/packages/other/(root)/b-p/page.html',
+    /unexpected directory: \.\/reference\/functions\/packages\/other\/\(root\)\/b-p/,
+  ],
   ['a script at the top', 'evil.js', /unexpected file: \.\/evil\.js/],
   ['a workflow file', '.github/workflows/x.yml', /unexpected directory: \.\/\.github/],
   ['a CNAME', 'CNAME', /unexpected file: \.\/CNAME/],

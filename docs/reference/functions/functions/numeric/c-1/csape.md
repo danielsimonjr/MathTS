@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/numeric/splines-and-interpolation/cubic-splines.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/cubic-splines.ts)
+**Source:** [`signal/src/numeric/splines-and-interpolation/cubic-splines.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/numeric/splines-and-interpolation/cubic-splines.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-csape(x: SplineVectorInput, y: SplineVectorInput, conds: CsapeCondition = 'complete', valconds?: readonly [number, number]): PPForm
+csape(x: SplineVectorInput, y: SplineVectorInput, conds?: CsapeCondition, valconds?: readonly [number, number]): PPForm
 ```
 
 **See Also:** [`csapi`](csapi.md) · [`lspline`](../l-1/lspline.md) · [`pspline`](../p/pspline.md) · [`spline`](../s-2/spline.md)

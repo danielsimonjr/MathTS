@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/filters/filter-design.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/filter-design.ts)
+**Source:** [`signal/src/signal/filters/filter-design.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/filter-design.ts)
 
 **Surfaces:** functions export
 
@@ -14,7 +14,6 @@
 sinc(x: number, options?: SincOptions | number): number
 sinc(x: number[], options?: SincOptions): number[]
 sinc(x: VectorMatrix, options?: SincOptions): OutputMatrix
-sinc(x: unknown, options?: SincOptions | number): unknown
 sinc(x: unknown, options?: SincOptions | number): unknown
 ```
 

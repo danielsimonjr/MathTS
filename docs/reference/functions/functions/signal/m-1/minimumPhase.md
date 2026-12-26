@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/filters/fir-2d-minimum-phase.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/fir-2d-minimum-phase.ts)
+**Source:** [`signal/src/signal/filters/fir-2d-minimum-phase.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/fir-2d-minimum-phase.ts)
 
 **Surfaces:** functions export
 

@@ -4,7 +4,7 @@ import {
   weightedVariance,
   weightedMedian,
   weightedQuantile,
-} from '../../../src/statistics/reductions/weighted-stats.js';
+} from '@danielsimonjr/mathts-statistics';
 
 describe('weightedMean', () => {
   it('matches hand-computed values', () => {

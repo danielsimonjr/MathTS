@@ -4,16 +4,15 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/systems/ctf.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/systems/ctf.ts)
+**Source:** [`signal/src/signal/systems/ctf.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/systems/ctf.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-zp2ctf(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number | undefined, opts: Zp2CtfOptions & { separateGain: true }): ScaledCtfSections<number>
+zp2ctf(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number | undefined, opts: Zp2CtfOptions & { separateGain: true; }): ScaledCtfSections<number>
 zp2ctf(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k?: number, opts?: Zp2CtfOptions): CtfSections
-zp2ctf(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k = 1, opts: Zp2CtfOptions = {}): CtfSections | ScaledCtfSections<number>
 ```
 
 **See Also:** [`cascade`](../c-1/cascade.md) · [`ctf`](../c-2/ctf.md) · [`ctf2zp`](../c-2/ctf2zp.md) · [`ctffilt`](../c-3/ctffilt.md) · [`sos2ctf`](../s-1/sos2ctf.md)

@@ -5,8 +5,8 @@
  * the package's public API. The bundler emits it as a chunk that both entry
  * points import — the goal here is a single source of truth in `src/`.
  *
- * NOTE: The canonical JS FFT core lives in `functions/src/signal/transforms/fft-core-f64.ts`
- * (imported by `functions/src/typed/signal-processing/fft.ts`). Pulling it across the package
+ * NOTE: The canonical JS FFT core lives in `signal/src/signal/transforms/fft-core-f64.ts`
+ * (imported by `signal/src/typed/signal-processing/fft.ts`). Pulling it across the package
  * boundary would violate the layering rules, so this file stays a separate copy.
  *
  * @packageDocumentation
@@ -58,7 +58,7 @@ export function twiddleCacheState(): { sizes: number[]; bytes: number } {
 
 /**
  * The forward twiddles `exp(-2 pi i k / n)` for k in [0, n/2), as cos and sin tables.
- * Same arithmetic as `functions/src/signal/transforms/fft-core-f64.ts`: one trig call per index, so the
+ * Same arithmetic as `signal/src/signal/transforms/fft-core-f64.ts`: one trig call per index, so the
  * two copies agree bit for bit on the same runtime.
  */
 function forwardTwiddles(n: number): { cos: Float64Array; sin: Float64Array } {
@@ -90,7 +90,7 @@ function forwardTwiddles(n: number): { cos: Float64Array; sin: Float64Array } {
  *
  * Operates on the [`offset`, `offset + n`) slice of `real`/`imag`. `n` must be
  * a power of two. This is a self-contained copy of
- * `functions/src/signal/transforms/fft-core-f64.ts` — the worker sits below the
+ * `signal/src/signal/transforms/fft-core-f64.ts` — the worker sits below the
  * `functions` package in the dependency graph and cannot import it.
  */
 export function fftFrameInPlace(

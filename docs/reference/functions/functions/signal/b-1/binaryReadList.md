@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/windows-waveforms/mathematica-signal-helpers.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/windows-waveforms/mathematica-signal-helpers.ts)
+**Source:** [`signal/src/signal/windows-waveforms/mathematica-signal-helpers.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/windows-waveforms/mathematica-signal-helpers.ts)
 
 **Surfaces:** functions export
 
@@ -13,7 +13,6 @@
 ```ts
 binaryReadList(bytes: Uint8Array | ArrayBuffer | readonly number[], type: 'Character8', opts?: BinaryReadOptions): string[]
 binaryReadList(bytes: Uint8Array | ArrayBuffer | readonly number[], type?: Exclude<BinaryDataType, 'Character8'>, opts?: BinaryReadOptions): number[]
-binaryReadList(bytes: Uint8Array | ArrayBuffer | readonly number[], type: BinaryDataType = 'Byte', opts?: BinaryReadOptions): number[] | string[]
 ```
 
 **See Also:** [`contourDetect`](../c-2/contourDetect.md) · [`crossingDetect`](../c-2/crossingDetect.md) · [`deleteAnomalies`](../d-1/deleteAnomalies.md) · [`deleteMissing`](../d-1/deleteMissing.md) · [`findAnomalies`](../f-1/findAnomalies.md) · [`findFaces`](../f-1/findFaces.md) · [`maxDetect`](../m-1/maxDetect.md) · [`minDetect`](../m-1/minDetect.md)

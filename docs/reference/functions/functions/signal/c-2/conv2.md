@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/correlation/conv.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/correlation/conv.ts)
+**Source:** [`signal/src/signal/correlation/conv.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/correlation/conv.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-conv2(imageInput: NativeMatrixInput<number[][]>, kernelInput: NativeMatrixInput<number[][]>, mode: ConvMode = 'full'): number[][]
+conv2(imageInput: NativeMatrixInput<number[][]>, kernelInput: NativeMatrixInput<number[][]>, mode?: ConvMode): number[][]
 ```
 
 <!-- END GENERATED -->

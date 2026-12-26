@@ -2,11 +2,10 @@
 
 Standalone signal processing for [MathTS](https://github.com/danielsimonjr/mathts).
 
-A focused entry point over the `signal` typed-function domain in
-[`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions).
-The implementation is re-exported, not duplicated. These are MathTS typed
-functions (polymorphic dispatch across number / Complex / Fraction / BigNumber /
-Matrix where supported).
+This package implements the signal-processing domain. It can run independently of
+[`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions),
+which re-exports the signal operations and installs optional WebAssembly dispatch.
+The standalone package uses the JavaScript fallback for these kernels.
 
 ## Install
 

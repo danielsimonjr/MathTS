@@ -4,18 +4,17 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/filters/iir-advanced.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/iir-advanced.ts)
+**Source:** [`signal/src/signal/filters/iir-advanced.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/iir-advanced.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-iirdesign(wp: number | readonly [number, number], ws: number | readonly [number, number], gpass: number, gstop: number, opts?: Omit<IirDesignSpecOptions, 'output'> & { output?: 'ba' }): BaFilter
-iirdesign(wp: number | readonly [number, number], ws: number | readonly [number, number], gpass: number, gstop: number, opts: Omit<IirDesignSpecOptions, 'output'> & { output: 'zpk' }): ZpkFilter
-iirdesign(wp: number | readonly [number, number], ws: number | readonly [number, number], gpass: number, gstop: number, opts: Omit<IirDesignSpecOptions, 'output'> & { output: 'sos' }): number[][]
+iirdesign(wp: number | readonly [number, number], ws: number | readonly [number, number], gpass: number, gstop: number, opts?: Omit<IirDesignSpecOptions, 'output'> & { output?: 'ba'; }): BaFilter
+iirdesign(wp: number | readonly [number, number], ws: number | readonly [number, number], gpass: number, gstop: number, opts: Omit<IirDesignSpecOptions, 'output'> & { output: 'zpk'; }): ZpkFilter
+iirdesign(wp: number | readonly [number, number], ws: number | readonly [number, number], gpass: number, gstop: number, opts: Omit<IirDesignSpecOptions, 'output'> & { output: 'sos'; }): number[][]
 iirdesign(wp: number | readonly [number, number], ws: number | readonly [number, number], gpass: number, gstop: number, opts?: IirDesignSpecOptions): IirDesignResult
-iirdesign(wp: number | readonly [number, number], ws: number | readonly [number, number], gpass: number, gstop: number, opts: IirDesignSpecOptions = {}): IirDesignResult
 ```
 
 **See Also:** [`BesselFilterModel`](../b-1/BesselFilterModel.md) · [`bessel`](../b-1/bessel.md) · [`besselap`](../b-1/besselap.md) · [`besself`](../b-1/besself.md) · [`iirfilter`](iirfilter.md) · [`impinvar`](../i-3/impinvar.md)

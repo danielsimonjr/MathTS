@@ -1,14 +1,6 @@
 # @danielsimonjr/mathts-statistics API Reference
 
-Statistics and probability for MathTS: descriptive statistics, distributions, hypothesis tests and combinatorics.
-
-statistics depends on arithmetic, core, geometry and matrix, and on functions as a peer. It owns the reduction factories, descriptive measures and selection algorithms, and it also exports distributions and inference from functions. It is not a thin re-export. Its ./internal entry carries the MathJS statistics mode; compat/src/statistics/statistics.ts is a thin binder to @danielsimonjr/mathts-statistics/internal.
-
-- **Package:** `@danielsimonjr/mathts-statistics` 0.5.4
-- **Directory:** `statistics/`
-- **Dependencies:** `mathts-arithmetic`, `mathts-core`, `mathts-geometry`, `mathts-matrix`
-- **Peer dependencies:** `mathts-functions`
-- **Entry points:** `.`, `./package.json`, `./internal`, `./kernels`
+Import descriptive statistics, probability distributions, inference, sampling, selection and native reduction kernels from the package root. Migrate imports from the former `./kernels` subpath by removing that suffix. The exported names are unchanged.
 
 ## Installation
 
@@ -16,32 +8,25 @@ statistics depends on arithmetic, core, geometry and matrix, and on functions as
 npm install @danielsimonjr/mathts-statistics
 ```
 
+```ts
+import { mean, weightedMean, RankedMax } from '@danielsimonjr/mathts-statistics';
+
+mean([1, 2, 3]); // 2
+weightedMean([10, 20], [1, 3]); // 17.5
+RankedMax([3, 1, 4], 2); // 3
+```
+
 ## Exports
 
-187 exported names, read from the built entry of this package.
+The [public API index](./API.md#danielsimonjrmathts-statistics) lists the statistics operations and links to individual reference pages. Native helpers such as `countNumberLeaves`, `quantileOfSorted` and `partitionSelectInPlace` share that entry. Factory users can also import `createMean`, `createCorr` and `createSelectedCorr` from the root.
 
-### function (183)
+## Package integration
 
-`acf`, `andersonDarlingTest`, `anova`, `anova2`, `bartlettTest`, `bernoulli`, `bernoulliPMF`, `beta`, `betaCDF`, `betaDist`, `betaPDF`, `betaQuantile`, `binomialDist`, `binomialPMF`, `binomialTest`, `bootstrapCI`, `cauchyCDF`, `cauchyPDF`, `cauchyQuantile`, `chiSquareTest`, `chiSquaredCDF`, `chiSquaredDist`, `chiSquaredQuantile`, `combinations`, `combinationsWithRep`, `corr`, `corrcoef`, `cov`, `cummax`, `cummin`, `cumprod`, `cumsum`, `cumtrapz`, `dagostinoTest`, `describe`, `detrend`, `digamma`, `discreteUniformDist`, `doubleFactorial`, `entropy`, `ewma`, `exponentialCDF`, `exponentialDist`, `exponentialPDF`, `fCDF`, `fDist`, `fQuantile`, `fTest`, `factorial`, `fallingFactorial`, `fisherExact`, `friedmanTest`, `gamma`, `gammaCDF`, `gammaDist`, `gammaPDF`, `gammaQuantile`, `geometricPMF`, `gmean`, `gumbelDist`, `histogram`, `hmean`, `hotellingT2`, `hypergeometricDist`, `invGaussDist`, `iqr`, `jarqueBera`, `jsDivergence`, `kendallTau`, `kendalltau`, `kldivergence`, `kmeans`, `kolmogorovSmirnov2Test`, `kolmogorovSmirnovTest`, `kruskalWallis`, `kurtosis`, `laplaceCDF`, `laplacePDF`, `laplaceQuantile`, `leveneTest`, `lgamma`, `linearRegression`, `linregress`, `logNormalDist`, `logisticCDF`, `logisticPDF`, `logisticQuantile`, `logsumexp`, `mad`, `mahalanobis`, `mannWhitneyTest`, `max`, `maxSelect`, `mean`, `meanCI`, `median`, `medianSelect`, `min`, `minSelect`, `mode`, `moment`, `movingAverage`, `multinomial`, `multipleComparison`, `multivariateNormal`, `nanmean`, `nanmedian`, `nanstd`, `nanvariance`, `negativeBinomialDist`, `noncentralChi2PDF`, `normalCDF`, `normalDist`, `normalPDF`, `normalQuantile`, `parallelStatCorr`, `parallelStatCumsum`, `parallelStatDistance`, `parallelStatHistogram`, `parallelStatMAD`, `parallelStatMax`, `parallelStatMean`, `parallelStatMeanAD`, `parallelStatMedian`, `parallelStatMin`, `parallelStatMinMax`, `parallelStatMode`, `parallelStatNorm`, `parallelStatPercentile`, `parallelStatProd`, `parallelStatQuantile`, `parallelStatStd`, `parallelStatSum`, `parallelStatVariance`, `paretoDist`, `pearsonr`, `permutationTest`, `permutations`, `pickRandom`, `poissonDist`, `poissonPMF`, `polyFit`, `principalComponentAnalysis`, `prod`, `proportionCI`, `proportionZTest`, `ptp`, `quantileSeq`, `quickSelect`, `random`, `randomInt`, `rankdata`, `rayleighDist`, `risingFactorial`, `seedProbabilityRng`, `sem`, `shapiroWilkTest`, `skewness`, `softmax`, `spearman`, `spearmanr`, `spectralClustering`, `std`, `studentTCDF`, `studentTPDF`, `studentTQuantile`, `studentTTest`, `studentTTestPaired`, `studentizedRangeCDF`, `studentizedRangeQuantile`, `subfactorial`, `sum`, `tDist`, `trapzF64`, `triangularDist`, `trimmedMean`, `tukeyHSD`, `uniformDist`, `variance`, `variation`, `weibullDist`, `wilcoxon`, `zscore`
+The package depends on arithmetic, core, geometry, matrix and parallel. Standalone imports use JavaScript fallbacks. Importing the functions package registers optional acceleration and binds the sampling factories to its configuration. Reapplying a process seed restarts the sequence. A scoped seed leaves the process sequence untouched.
 
-### number (1)
-
-`DIST_WORKER_THRESHOLD`
-
-### object (3)
-
-`typedDistributions`, `typedProbability`, `typedStatistics`
-
-## Exports of `./internal`
-
-4 exported names, read from the built entry of this package.
-
-### function (4)
-
-`bindCompatQuantile`, `bindCompatStatistics`, `createCompatMedian`, `createPartitionSelectKernel`
+The `./internal` entry provides mathjs-compatible bindings. The `./internal/analysis` entry shares implementations with other MathTS packages. Both are internal integration points.
 
 ## See also
 
-- [statistics/README.md](../../statistics/README.md) — package README
-- [statistics-kernels.md](./statistics-kernels.md) — the `./kernels` subpath (native statistics kernels)
+- [Package README](../../statistics/README.md)
 - [API index](./README.md)

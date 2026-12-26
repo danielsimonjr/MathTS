@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/frequency-transforms/coupled-allpass.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/frequency-transforms/coupled-allpass.ts)
+**Source:** [`signal/src/signal/frequency-transforms/coupled-allpass.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/frequency-transforms/coupled-allpass.ts)
 
 **Surfaces:** functions export
 
@@ -13,7 +13,6 @@
 ```ts
 allpass2wdf(a: readonly number[]): number[]
 allpass2wdf(a: Sections): number[][]
-allpass2wdf(a: readonly number[] | Sections): number[] | number[][]
 ```
 
 **See Also:** [`ca2tf`](../c-1/ca2tf.md) · [`cl2tf`](../c-2/cl2tf.md) · [`iirpowcomp`](../i-2/iirpowcomp.md) · [`tf2ca`](../t/tf2ca.md) · [`tf2cl`](../t/tf2cl.md) · [`wdf2allpass`](../w-y/wdf2allpass.md)

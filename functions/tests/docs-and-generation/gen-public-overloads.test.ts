@@ -222,16 +222,23 @@ describe('gen-public-overloads: leadingOverloads', () => {
   });
 });
 
-describe('gen-public-overloads: the typed-return contract in the committed file', () => {
+describe('gen-public-overloads: the typed-return contract in the committed files', () => {
   const text = readFileSync(GENERATED, 'utf8');
-  const interfaceOf = (name: string): string => {
-    const start = text.indexOf(`export interface ${name} {`);
+  const interfaceOf = (name: string, source = text): string => {
+    const start = source.indexOf(`export interface ${name} {`);
     expect(start, `${name} is declared`).toBeGreaterThanOrEqual(0);
-    return text.slice(start, text.indexOf('\n}\n', start));
+    return source.slice(start, source.indexOf('\n}\n', start));
   };
 
   it('parallelFFT takes a vector: no 2-D overload', () => {
-    const block = interfaceOf('ParallelFFTCallable');
+    expect(text).toContain(
+      "export type { ParallelFFTCallable, PublicParallelFFT } from '@danielsimonjr/mathts-signal/internal';"
+    );
+    const signal = readFileSync(
+      join(FUNCTIONS_DIR, '../signal/src/overloads.generated.ts'),
+      'utf8'
+    );
+    const block = interfaceOf('ParallelFFTCallable', signal);
     expect(block).toContain('(a: readonly number[]): {');
     expect(block).toContain('(a: NumberTypedArray): Promise<{');
     expect(block).not.toContain('number[][]');

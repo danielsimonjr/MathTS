@@ -2,9 +2,8 @@
  * callables also support use as callbacks, including Array.map's extra arguments.
  */
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import * as inference from '../../statistics/inference/hypothesis-tests.js';
-import * as stats from '../../statistics/descriptive-stats.js';
-import * as moments from '../../statistics/reductions/moments.js';
+import * as stats from '@danielsimonjr/mathts-statistics/internal/analysis';
+import * as moments from '@danielsimonjr/mathts-statistics';
 
 /** Expression binding for {@link stats.gmean}. */
 export const gmeanExpression = /* @__PURE__ */ mathTyped('gmean', {
@@ -69,18 +68,17 @@ export const histogramExpression = /* @__PURE__ */ mathTyped('histogram', {
 });
 
 /** Compare the variances of two sample vectors. */
-export const fTestExpression = /* @__PURE__ */ mathTyped('fTest', { 'any, any': inference.fTest });
+export const fTestExpression = /* @__PURE__ */ mathTyped('fTest', { 'any, any': stats.fTest });
 /** Test sample normality from its skewness and kurtosis. */
 export const jarqueBeraExpression = /* @__PURE__ */ mathTyped('jarqueBera', {
-  any: inference.jarqueBera,
+  any: stats.jarqueBera,
 });
 /** Compare independent groups using their pooled ranks. */
 export const kruskalWallisExpression = /* @__PURE__ */ mathTyped('kruskalWallis', {
-  '...any': (groups: Parameters<typeof inference.kruskalWallis>) =>
-    inference.kruskalWallis(...groups),
+  '...any': (groups: Parameters<typeof stats.kruskalWallis>) => stats.kruskalWallis(...groups),
 });
 /** Test paired or one-sample signed ranks. */
 export const wilcoxonExpression = /* @__PURE__ */ mathTyped('wilcoxon', {
-  any: inference.wilcoxon,
-  'any, any': inference.wilcoxon,
+  any: stats.wilcoxon,
+  'any, any': stats.wilcoxon,
 });

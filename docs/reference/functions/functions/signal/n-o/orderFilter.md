@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/correlation/correlate-2d.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/correlation/correlate-2d.ts)
+**Source:** [`signal/src/signal/correlation/correlate-2d.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/correlation/correlate-2d.ts)
 
 **Surfaces:** functions export
 
@@ -13,7 +13,6 @@
 ```ts
 orderFilter(a: readonly number[] | Float64Array, domain: readonly number[] | Float64Array, rank: number): number[]
 orderFilter(a: readonly (readonly number[])[], domain: readonly (readonly number[])[], rank: number): number[][]
-orderFilter(a: unknown, domain: unknown, rank: number): unknown
 orderFilter(a: unknown, domain: unknown, rank: number): unknown
 ```
 

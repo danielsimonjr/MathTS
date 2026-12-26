@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/multirate/interpolate-signal.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/multirate/interpolate-signal.ts)
+**Source:** [`signal/src/signal/multirate/interpolate-signal.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/multirate/interpolate-signal.ts)
 
 **Surfaces:** functions export
 

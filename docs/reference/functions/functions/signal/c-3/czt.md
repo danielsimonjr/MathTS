@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/transforms/chirp-z-objects.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/transforms/chirp-z-objects.ts)
+**Source:** [`signal/src/signal/transforms/chirp-z-objects.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/transforms/chirp-z-objects.ts)
 
 **Surfaces:** functions export
 
@@ -13,7 +13,6 @@
 ```ts
 czt(x: readonly ComplexRootInput[] | Float64Array, options?: ChirpZOptions, axis?: number): Complex[]
 czt(x: unknown, options?: ChirpZOptions, axis?: number): unknown[]
-czt(x: unknown, options?: ChirpZOptions, axis = -1): unknown[]
 ```
 
 **See Also:** [`cztPoints`](cztPoints.md) · [`zoomFft`](../z/zoomFft.md)

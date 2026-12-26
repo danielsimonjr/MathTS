@@ -688,9 +688,9 @@ Standalone CDF/quantile: `normalQuantile`, `studentTCDF`/`Quantile`,
 
 Three different `fft` symbols: the public factory export
 (`functions/src/matrix-functions/spectral/fft.ts` via `factories/index.ts`), `parallelFFT` in
-`functions/src/typed/signal-processing/fft.ts`, and an internal `functions/src/signal/transforms/fft.ts`
+`signal/src/typed/signal-processing/fft.ts`, and an internal `signal/src/signal/transforms/fft.ts`
 (not on the barrel; imported by `conv.ts`, `fft-helpers.ts`, and
-`spectral-peaks.ts`) — all share `functions/src/signal/transforms/fft-core-f64.ts`; the AS
+`spectral-peaks.ts`) — all share `signal/src/signal/transforms/fft-core-f64.ts`; the AS
 kernel is `assembly/src/ops/fft.ts` (`matrix/src/backends/wasm/fft-wasm.ts` was
 removed in #413).
 
@@ -1102,10 +1102,8 @@ quaternion helpers in `geometry/src/transforms/quaternion.ts`). Per-package deta
 
 ## Statistics
 
-`@danielsimonjr/mathts-statistics` (0.6.0) depends on arithmetic, core, geometry, matrix and parallel.
-It imports numeric primitives from `@danielsimonjr/mathts-core/special`. It owns the native statistics kernels (exported from
-`@danielsimonjr/mathts-statistics/kernels`, formerly the separate `@danielsimonjr/mathts-statistics-kernels`
-package), the reduction factories, descriptive measures and selection algorithms
+`@danielsimonjr/mathts-statistics` depends on arithmetic, core, geometry, matrix and parallel.
+It imports numeric primitives from `@danielsimonjr/mathts-core/special`. Its root exports the native statistics kernels, the reduction factories, descriptive measures and selection algorithms
 (`mean`, `median`, `mode`, `variance`, `std`, `quantileSeq`, `describe`, `corr`,
 `corrcoef`, `cov`, `cumsum` and the other cumulative reductions, `kendallTau`, `histogram`)
 and owns distributions and inference (`normalDist` family, `anova`,
@@ -1119,29 +1117,26 @@ mode that `compat/src/statistics/statistics.ts` binds. Per-package detail: `docs
 re-export of the core types alone: `./internal` owns `decimalPower`, `nativeRationalPower` and `decimalTrig`, the
 decimal kernels that compat calls. Per-package detail: `docs/api/numbers.md`.
 
-### Kernels subpath (`@danielsimonjr/mathts-statistics/kernels`)
+## Signal and unit conversion
 
-The `./kernels` subpath (`statistics/src/native.ts`) depends on
-arithmetic, core, geometry and matrix. It holds the native kernels behind those reductions:
-`createSum`, `createMean`, `createMedian`, `createMode`, `createVariance`,
-`createVarianceDdof`, `createStd`, `createMin`, `createMax`, `createProd`, `createMad`,
-`createCorr`, `createCumSum`, `createQuantileSeq`, `createPartitionSelect`, plus
-`partitionSelectInPlace`, `describe`, `histogram` and the Kendall helpers. Detail:
-`docs/api/statistics-kernels.md`.
+The [signal package](../api/signal.md) implements transforms, filters, wavelets and correlation.
+Its `fft` and `ifft` aliases refer to `parallelFFT` and `parallelIFFT`. The functions package
+retains the boxed `fft` and `ifft` entry points and registers optional acceleration.
 
-## Focused re-export packages (6)
+The [units package](../api/units.md) exposes the core Unit API and owns the conversion
+factories behind `to` and `toBest`. See [functions ownership](./FUNCTIONS_OWNERSHIP.md)
+for the callable signatures, activation sequence and package dependencies.
 
-Each is a single `src/index.ts` re-exporting from exactly one parent package — no
-implementation of its own. Versions track independently.
+## Focused re-export packages (4)
 
-| Package                    | Re-exports from | Surface                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| -------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `mathts-parser` (0.2.2)    | expression      | Parser factories (`createParse`/`createParserClass`/`createParser`), all 15 `create*Node` constructors, operator/keyword metadata (`keywords`, `properties`, `getPrecedence`, `getAssociativity`, `isAssociativeWith`, `getOperator`), full type surface. Superset of `ast`                                                                                                                                                          |
-| `mathts-ast` (0.2.2)       | expression      | The same 15 `create*Node` constructors + full type surface. No parser/operator metadata — for building/walking/transforming trees                                                                                                                                                                                                                                                                                                    |
-| `mathts-evaluator` (0.2.2) | expression      | `compile`, `createEvaluate`, `compileExpression`; types `CompiledExpression`, `Scope`. The evaluation half only                                                                                                                                                                                                                                                                                                                      |
-| `mathts-units` (0.8.2)     | core            | `Unit`, `isUnit`, `isUnitValue`, `DimensionMismatchError`, `UnitParseError`, `DIMENSIONLESS`, `dim`, `BASE_UNITS`/`DERIVED_UNITS`/`ALL_UNITS`, `UNIT_ALIASES`, `getUnitDef`, `SI_PREFIXES`, `BEST_PREFIXES`, `getPrefix`; types `Dimensions`, `UnitDef`                                                                                                                                                                              |
-| `mathts-linalg` (0.3.2)    | matrix          | `eig`/`eigvals`/`powerIteration`, `svd`/`singularValues`/`pinv`/`lowRankApprox`/`cond`/`norm2`/`normFro`, WASM-shim variants (`eigWasm`/`svdWasm`/…), DenseMatrix primitives (`matrixPinv`/`qr`/`lu`/`cholesky`), matrix functions (`matrixExpm`/`Logm`/`Sqrtm`/`Schur`), + decomposition types. The maintained oracle-pinned layer                                                                                                  |
-| `mathts-signal` (0.2.4)    | functions       | `parallelFFT`/`IFFT`/`FFTMagnitude`/`FFTPower`/`Conv`/`XCorr`/`AutoCorr`, `crossCorrelation`/`autoCorrelation`, `groupDelay`/`unwrapPhase`, `dct`/`idct`/`dst`/`idst`/`dwt`, `fourier`/`invFourier`, `hilbertTransform`, `periodogram`, `lowpass`/`highpass`/`bandpassFilter`, `resample`/`medfilt`/`windowFunction`, `convolve`/`correlate`, `welchPSD`/`bartlettPSD`/`multiTaperPSD`, `goertzel`, `chirpZTransform`, `typedSignal` |
+These packages re-export a focused selection from their parent package.
+
+| Package                    | Re-exports from | Surface                                                                                                                                                                                                                                                                                                                             |
+| -------------------------- | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `mathts-parser` (0.2.2)    | expression      | Parser factories (`createParse`/`createParserClass`/`createParser`), all 15 `create*Node` constructors, operator/keyword metadata (`keywords`, `properties`, `getPrecedence`, `getAssociativity`, `isAssociativeWith`, `getOperator`), full type surface. Superset of `ast`                                                         |
+| `mathts-ast` (0.2.2)       | expression      | The same 15 `create*Node` constructors + full type surface. No parser/operator metadata — for building/walking/transforming trees                                                                                                                                                                                                   |
+| `mathts-evaluator` (0.2.2) | expression      | `compile`, `createEvaluate`, `compileExpression`; types `CompiledExpression`, `Scope`. The evaluation half only                                                                                                                                                                                                                     |
+| `mathts-linalg` (0.3.2)    | matrix          | `eig`/`eigvals`/`powerIteration`, `svd`/`singularValues`/`pinv`/`lowRankApprox`/`cond`/`norm2`/`normFro`, WASM-shim variants (`eigWasm`/`svdWasm`/…), DenseMatrix primitives (`matrixPinv`/`qr`/`lu`/`cholesky`), matrix functions (`matrixExpm`/`Logm`/`Sqrtm`/`Schur`), + decomposition types. The maintained oracle-pinned layer |
 
 ---
 

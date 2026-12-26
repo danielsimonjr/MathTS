@@ -20,7 +20,7 @@ import {
   parseExpr,
   renderExpr,
 } from '../../typed/algebra/expr-ast.js';
-import { createRng } from '../../probability/rng/seeded.js';
+import { createRng } from '@danielsimonjr/mathts-statistics/internal/analysis';
 import { casSimplify } from '../symbolic-core/batch.js';
 import { _casDerivativeOne } from '../symbolic-core/helpers.js';
 

@@ -4,16 +4,15 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/systems/ctf.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/systems/ctf.ts)
+**Source:** [`signal/src/signal/systems/ctf.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/systems/ctf.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-ctf(d: DigitalFilter, opts: CtfOptions & { separateScaleValues: true }): ScaledCtfSections<number[]>
+ctf(d: DigitalFilter, opts: CtfOptions & { separateScaleValues: true; }): ScaledCtfSections<number[]>
 ctf(d: DigitalFilter, opts?: CtfOptions): CtfSections
-ctf(d: DigitalFilter, opts: CtfOptions = {}): CtfSections | ScaledCtfSections<number[]>
 ```
 
 **See Also:** [`cascade`](../c-1/cascade.md) · [`ctf2zp`](ctf2zp.md) · [`ctffilt`](../c-3/ctffilt.md) · [`sos2ctf`](../s-1/sos2ctf.md) · [`zp2ctf`](../z/zp2ctf.md)

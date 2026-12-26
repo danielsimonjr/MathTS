@@ -4,20 +4,19 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/filters/iir-design.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/iir-design.ts)
+**Source:** [`signal/src/signal/filters/iir-design.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/iir-design.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-ellip(N: number, rp: number, rs: number, Wn: number | readonly number[], btype?: FilterBtype | string, opts?: (Omit<IirDesignOptions, 'output'> & { output?: 'ba' }) | 's' | 'z'): BaFilter
-ellip(N: number, rp: number, rs: number, Wn: number | readonly number[], opts: Omit<IirDesignOptions, 'output'> & { output?: 'ba' }): BaFilter
-ellip(N: number, rp: number, rs: number, Wn: number | readonly number[], opts: Omit<IirDesignOptions, 'output'> & { output: 'zpk' }): ZpkFilter
-ellip(N: number, rp: number, rs: number, Wn: number | readonly number[], btype: FilterBtype | string, opts: Omit<IirDesignOptions, 'output'> & { output: 'zpk' }): ZpkFilter
-ellip(N: number, rp: number, rs: number, Wn: number | readonly number[], opts: Omit<IirDesignOptions, 'output'> & { output: 'sos' }): number[][]
-ellip(N: number, rp: number, rs: number, Wn: number | readonly number[], btype: FilterBtype | string, opts: Omit<IirDesignOptions, 'output'> & { output: 'sos' }): number[][]
-ellip(N: number, rp: number, rs: number, Wn: number | readonly number[], btypeOrOpts?: FilterBtype | string | IirDesignOptions, optsOrDomain?: IirDesignOptions | 's' | 'z'): IirDesignResult
+ellip(N: number, rp: number, rs: number, Wn: number | readonly number[], btype?: FilterBtype | string, opts?: (Omit<IirDesignOptions, 'output'> & { output?: 'ba'; }) | 's' | 'z'): BaFilter
+ellip(N: number, rp: number, rs: number, Wn: number | readonly number[], opts: Omit<IirDesignOptions, 'output'> & { output?: 'ba'; }): BaFilter
+ellip(N: number, rp: number, rs: number, Wn: number | readonly number[], opts: Omit<IirDesignOptions, 'output'> & { output: 'zpk'; }): ZpkFilter
+ellip(N: number, rp: number, rs: number, Wn: number | readonly number[], btype: FilterBtype | string, opts: Omit<IirDesignOptions, 'output'> & { output: 'zpk'; }): ZpkFilter
+ellip(N: number, rp: number, rs: number, Wn: number | readonly number[], opts: Omit<IirDesignOptions, 'output'> & { output: 'sos'; }): number[][]
+ellip(N: number, rp: number, rs: number, Wn: number | readonly number[], btype: FilterBtype | string, opts: Omit<IirDesignOptions, 'output'> & { output: 'sos'; }): number[][]
 ellip(N: number, rp: number, rs: number, Wn: number | readonly number[], btypeOrOpts?: FilterBtype | string | IirDesignOptions, optsOrDomain?: IirDesignOptions | 's' | 'z'): IirDesignResult
 ```
 

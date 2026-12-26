@@ -5,7 +5,7 @@
  * @packageDocumentation
  */
 
-import { createRng } from '../../probability/rng/seeded.js';
+import { createRng } from '@danielsimonjr/mathts-statistics/internal/analysis';
 import {
   assertSquareMat,
   charPolyFromMatrix,

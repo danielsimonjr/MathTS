@@ -29,6 +29,8 @@
     "issue-830-unit.ts",
     "issue-g34-containers.ts",
     "issue-964-stat-overloads.ts",
-    "issue-1359-inferred-returns.ts"
+    "issue-1359-inferred-returns.ts",
+    "issue-3102-matrix-subpaths.ts",
+    "issue-3101-signal.ts"
   ]
 }

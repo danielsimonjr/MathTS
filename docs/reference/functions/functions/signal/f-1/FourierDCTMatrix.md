@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/transforms/orthogonal-matrices.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/transforms/orthogonal-matrices.ts)
+**Source:** [`signal/src/signal/transforms/orthogonal-matrices.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/transforms/orthogonal-matrices.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-FourierDCTMatrix(n: number, type: TrigTransformType = 2): number[][]
+FourierDCTMatrix(n: number, type?: TrigTransformType): number[][]
 ```
 
 **See Also:** [`DiscreteHadamardTransform`](../d-1/DiscreteHadamardTransform.md) · [`FourierDSTMatrix`](FourierDSTMatrix.md)

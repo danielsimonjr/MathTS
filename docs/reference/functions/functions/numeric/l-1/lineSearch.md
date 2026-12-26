@@ -14,7 +14,7 @@
 lineSearch(f: (x: number[]) => number, fprime: (x: number[]) => number[], xk: readonly number[], pk: readonly number[], opts: LineSearchOptions = {}): LineSearchResult
 ```
 
-**See Also:** [`bracket`](../b-1/bracket.md) · [`checkGrad`](../c-1/checkGrad.md) · [`checkGradients`](../c-1/checkGradients.md)
+**See Also:** [`checkGrad`](../c-1/checkGrad.md) · [`checkGradients`](../c-1/checkGradients.md)
 <!-- END GENERATED -->
 
 Strong-Wolfe line search along a descent direction (SciPy `line_search`).

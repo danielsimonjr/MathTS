@@ -98,13 +98,7 @@ export interface MadCallable {
 }
 export type PublicMad = MadCallable;
 
-export interface ParallelFFTCallable {
-  (a: readonly number[]): { real: Float64Array; imag: Float64Array; originalLength: number };
-  (a: NumberTypedArray): Promise<{ real: Float64Array; imag: Float64Array; originalLength: number }>;
-  readonly name: string;
-  readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
-}
-export type PublicParallelFFT = ParallelFFTCallable;
+export type { ParallelFFTCallable, PublicParallelFFT } from '@danielsimonjr/mathts-signal/internal';
 
 export type { CscCallable, PublicCsc } from '@danielsimonjr/mathts-trigonometry/internal';
 

@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/gpu-kernels/elementwise-gpu.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/gpu-kernels/elementwise-gpu.ts)
+**Source:** [`functions/src/gpu-kernels/index.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/gpu-kernels/index.ts)
 
 **Surfaces:** functions export
 
@@ -13,13 +13,13 @@
 ```ts
 function elementwiseChainReduceGpuDispatch(
   ops: readonly string[],
-  xs: Float64Array | Float32Array,
+  xs: Float32Array<ArrayBufferLike> | Float64Array<ArrayBufferLike>,
   reduce: GpuReduceOp,
-  options?: GpuChainOptions
+  options?: GpuChainOptions | undefined
 ): Promise<number | null>;
 ```
 
-**See Also:** [`elementwiseChainGpuDispatch`](elementwiseChainGpuDispatch.md) · [`isGpuChainSupported`](isGpuChainSupported.md) · [`resetGpuElementwise`](resetGpuElementwise.md)
+**See Also:** [`elementwiseChainGpuDispatch`](elementwiseChainGpuDispatch.md) · [`fftGpuDispatch`](fftGpuDispatch.md)
 <!-- END GENERATED -->
 
 Run a fused element-wise chain on the GPU and reduce its output on the device to one number.

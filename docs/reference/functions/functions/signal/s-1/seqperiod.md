@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/measurements/change-detection.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/measurements/change-detection.ts)
+**Source:** [`signal/src/signal/measurements/change-detection.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/measurements/change-detection.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-seqperiod(x: SignalInput, tol = 1e-10): SeqperiodResult
+seqperiod(x: SignalInput, tol?: number): SeqperiodResult
 ```
 
 **See Also:** [`cusum`](../c-3/cusum.md) · [`findchangepts`](../f-1/findchangepts.md) · [`zerocrossrate`](../z/zerocrossrate.md)

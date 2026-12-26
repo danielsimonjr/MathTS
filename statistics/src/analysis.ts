@@ -232,6 +232,7 @@ export * from './counting/factorial-sequences.js';
 export * from './api-bindings/bindings.js';
 export * from './api-bindings/nan-reductions.js';
 export {
+  acceleration,
   registerStatisticsAcceleration,
   WASM_SORT_THRESHOLD,
   WASM_SPECIAL_THRESHOLD,
@@ -889,3 +890,7 @@ export * from './api-bindings/distribution-families-1680.js';
 // --- #1687: distribution fitting and likelihoods ---
 export * from './api-bindings/distribution-fits-1687.js';
 // --- end #1687 ---
+export * from './probability-laws/lgamma.js';
+export * from './probability-laws/randomInt.js';
+export * from './probability-laws/pickRandom.js';
+export * from './probability-laws/random.js';

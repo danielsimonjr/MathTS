@@ -108,7 +108,9 @@ runs:
             # this is the only budget change, the line is dropped from the full-suite-path test
             # below, and compat_bundle_budget_only selects the compat bundle lane in the test
             # plan. Anything but a true verdict there leaves the line in place (fail-closed).
-            if printf '%s\n' "$changed_output" | grep -Fxq 'tools/test/bundle-budget.json'; then
+            # A quiet grep can close a pipe before printf finishes a large diff.
+            # With pipefail the resulting SIGPIPE would turn a match into a miss.
+            if grep -Fxq 'tools/test/bundle-budget.json' <<< "$changed_output"; then
               if [ "$(printf '%s\n' "$changed_output" | node tools/ci/classify-pr-changes.mjs --compat-bundle-budget "$BASE_SHA" "$HEAD_SHA")" = "true" ]; then
                 compat_bundle_budget_only=true
                 changed_output=$(printf '%s\n' "$changed_output" | grep -Fxv 'tools/test/bundle-budget.json')
@@ -134,7 +136,7 @@ runs:
                 )
               fi
             fi
-            if ! printf '%s\n' "$changed_output" | grep -E -q -- "$FULL_SUITE_PATHS"; then
+            if ! grep -Eq -- "$FULL_SUITE_PATHS" <<< "$changed_output"; then
               full=false
             fi
           fi

@@ -8,7 +8,7 @@ import {
   chiSquaredQuantile,
   studentTQuantile,
   fQuantile,
-} from '../../../src/statistics/distributions/cdf-quantile.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 import {
   normalDist,
   betaDist,

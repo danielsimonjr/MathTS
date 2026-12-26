@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/equiripple/minimum-phase-factor.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/equiripple/minimum-phase-factor.ts)
+**Source:** [`signal/src/signal/equiripple/minimum-phase-factor.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/equiripple/minimum-phase-factor.ts)
 
 **Surfaces:** functions export
 

@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/multirate/overlap-condition.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/multirate/overlap-condition.ts)
+**Source:** [`signal/src/signal/multirate/overlap-condition.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/multirate/overlap-condition.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-iscola(window: SignalInput, noverlap: number, method: 'ola' | 'wola' = 'ola', tol = 1e-10): IscolaResult
+iscola(window: SignalInput, noverlap: number, method?: 'ola' | 'wola', tol?: number): IscolaResult
 ```
 
 <!-- END GENERATED -->

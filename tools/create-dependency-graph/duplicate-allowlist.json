@@ -13,7 +13,7 @@
     {
       "names": ["TWIDDLE_CACHE_DEFAULT_MAX_BYTES", "setTwiddleCacheMaxBytes", "twiddleCacheState"],
       "filesGlob": [
-        "functions/src/signal/transforms/fft-core-f64.ts",
+        "signal/src/signal/transforms/fft-core-f64.ts",
         "parallel/src/workerpool/numeric-kernels/fft-core.ts"
       ],
       "reason": "the published workerpool package cannot import functions; functions/tests/signal/transforms/fft-twiddle-table.test.ts pins both copies to the same bits, the same cache order and the same byte cap"
@@ -122,7 +122,7 @@
     {
       "names": ["Matrix"],
       "filesGlob": [
-        "functions/src/matrix-functions/linear-algebra/sqrtm.ts",
+        "matrix/src/bridge/matrix-factories/linear-algebra/sqrtm.ts",
         "matrix/src/bridge/matrix-factories/zeros-and-ones.ts"
       ],
       "reason": "additional minimal per-consumer structural views of Matrix beyond the is.ts guard pair \u2014 each file declares only the fields/methods it actually reads (sqrtm.ts's spectral helpers; zeros-and-ones.ts's construction path). 2026-07 type-dedup pass."
@@ -327,7 +327,7 @@
     {
       "names": ["fftshift", "ifftshift"],
       "filesGlob": ["functions/src/composite/fft-helpers.ts"],
-      "reason": "toolkit-vs-public-surface split: after the 2026-07 consolidation both fftshift/ifftshift route through ONE roll algorithm (rollBy<T> in functions/src/signal/transforms/fft.ts) \u2014 fft.ts keeps the generic <T> toolkit member used by the complex-FFT toolkit and its tests, fft-helpers.ts keeps the thin public number[] surface (exported from the package index) that delegates to it. The static scanner still counts each `export function fftshift` as an own declaration; allowlisting the public wrapper leaves fft.ts's generic as the single canonical algorithm. Guarded by functions/tests/composite/fftshift-parity.test.ts (asserts both surfaces produce identical rolls). 2026-07 dedup campaign."
+      "reason": "toolkit-vs-public-surface split: after the 2026-07 consolidation both fftshift/ifftshift route through ONE roll algorithm (rollBy<T> in signal/src/signal/transforms/fft.ts) \u2014 fft.ts keeps the generic <T> toolkit member used by the complex-FFT toolkit and its tests, fft-helpers.ts keeps the thin public number[] surface (exported from the package index) that delegates to it. The static scanner still counts each `export function fftshift` as an own declaration; allowlisting the public wrapper leaves fft.ts's generic as the single canonical algorithm. Guarded by functions/tests/composite/fftshift-parity.test.ts (asserts both surfaces produce identical rolls). 2026-07 dedup campaign."
     },
     {
       "names": [
@@ -649,8 +649,8 @@
     },
     {
       "names": ["complex"],
-      "filesGlob": ["compat/src/factories/shims.ts", "functions/src/signal/transforms/fft.ts"],
-      "reason": "the Complex constructor homonym: compat/src/factories/shims.ts's complex(re,im) is the compat factory; functions/src/signal/transforms/fft.ts's complex is the FFT toolkit's Complex helper; functions/src/factories/index.ts's (left canonical) is the mathjs `complex` factory (assembly/src/types/complex.ts already allowlisted). compat's re/im pinned in compat/tests/parity/oracle-harness/parity-oracle.test.ts. 2026-07 dedup campaign, closing tail slice."
+      "filesGlob": ["compat/src/factories/shims.ts", "signal/src/signal/transforms/fft.ts"],
+      "reason": "the Complex constructor homonym: compat/src/factories/shims.ts's complex(re,im) is the compat factory; signal/src/signal/transforms/fft.ts's complex is the FFT toolkit's Complex helper; functions/src/factories/index.ts's (left canonical) is the mathjs `complex` factory (assembly/src/types/complex.ts already allowlisted). compat's re/im pinned in compat/tests/parity/oracle-harness/parity-oracle.test.ts. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["e", "pi", "phi", "tau"],
@@ -661,17 +661,17 @@
       "names": ["fft"],
       "filesGlob": [
         "functions/src/factories/tiers/tier-11.ts",
-        "functions/src/signal/transforms/fft.ts"
+        "signal/src/signal/transforms/fft.ts"
       ],
-      "reason": "Bucket-D domain-FFT split: functions/src/signal/transforms/fft.ts (left canonical) is the public Complex-object FFT toolkit; functions/src/factories/tiers/tier-11.ts is the mathjs `fft`/`ifft` factory wrapper (assembly/src/ops/fft.ts is allowlisted via assembly/src/**). Matrix fft-wasm bridge removed in PR-DELETE. 2026-07 dedup campaign, closing tail slice."
+      "reason": "Bucket-D domain-FFT split: signal/src/signal/transforms/fft.ts (left canonical) is the public Complex-object FFT toolkit; functions/src/factories/tiers/tier-11.ts is the mathjs `fft`/`ifft` factory wrapper (assembly/src/ops/fft.ts is allowlisted via assembly/src/**). Matrix fft-wasm bridge removed in PR-DELETE. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["ifft"],
       "filesGlob": [
         "functions/src/factories/tiers/tier-12.ts",
-        "functions/src/signal/transforms/fft.ts"
+        "signal/src/signal/transforms/fft.ts"
       ],
-      "reason": "Bucket-D domain-FFT split: functions/src/signal/transforms/fft.ts (left canonical) is the public Complex-object FFT toolkit; functions/src/factories/tiers/tier-12.ts is the mathjs `fft`/`ifft` factory wrapper (assembly/src/ops/fft.ts is allowlisted via assembly/src/**). Matrix fft-wasm bridge removed in PR-DELETE. 2026-07 dedup campaign, closing tail slice."
+      "reason": "Bucket-D domain-FFT split: signal/src/signal/transforms/fft.ts (left canonical) is the public Complex-object FFT toolkit; functions/src/factories/tiers/tier-12.ts is the mathjs `fft`/`ifft` factory wrapper (assembly/src/ops/fft.ts is allowlisted via assembly/src/**). Matrix fft-wasm bridge removed in PR-DELETE. 2026-07 dedup campaign, closing tail slice."
     },
     {
       "names": ["to"],
@@ -885,10 +885,10 @@
     {
       "names": ["conv"],
       "filesGlob": [
-        "functions/src/signal/correlation/conv.ts",
+        "signal/src/signal/correlation/conv.ts",
         "functions/src/typed/polynomial/power-series.ts"
       ],
-      "reason": "#1614: functions/src/signal/correlation/conv.ts holds an internal unexported signal-domain helper (owned by #1695), whereas functions/src/typed/polynomial/power-series.ts exports the public MATLAB-compatible conv(u, v, shape) with MATLAB u-sized 'same' (floor(len(v)/2) offset) and non-swapping 'valid' semantics."
+      "reason": "#1614: signal/src/signal/correlation/conv.ts holds an internal unexported signal-domain helper (owned by #1695), whereas functions/src/typed/polynomial/power-series.ts exports the public MATLAB-compatible conv(u, v, shape) with MATLAB u-sized 'same' (floor(len(v)/2) offset) and non-swapping 'valid' semantics."
     },
     {
       "names": ["polyFit"],
@@ -900,11 +900,8 @@
     },
     {
       "names": ["fft2", "ifft2"],
-      "filesGlob": [
-        "functions/src/signal/fft-helpers.ts",
-        "functions/src/signal/transforms/fft.ts"
-      ],
-      "reason": "#1695: functions/src/signal/transforms/fft.ts is the legacy internal power-of-2 ComplexNumber[][] toolkit kept only for conv.ts and its direct test (functions/tests/signal/transforms/fft.test.ts). functions/src/signal/fft-helpers.ts exports the public exact-length NumPy/SciPy fft2/ifft2 ({ re, im } with s/axes/norm) built on fftExactFloat64."
+      "filesGlob": ["signal/src/signal/fft-helpers.ts", "signal/src/signal/transforms/fft.ts"],
+      "reason": "#1695: signal/src/signal/transforms/fft.ts is the legacy internal power-of-2 ComplexNumber[][] toolkit kept only for conv.ts and its direct test (functions/tests/signal/transforms/fft.test.ts). signal/src/signal/fft-helpers.ts exports the public exact-length NumPy/SciPy fft2/ifft2 ({ re, im } with s/axes/norm) built on fftExactFloat64."
     },
     {
       "names": ["digits"],
@@ -914,10 +911,10 @@
     {
       "names": ["xcorr"],
       "filesGlob": [
-        "functions/src/signal/correlation/conv.ts",
+        "signal/src/signal/correlation/conv.ts",
         "statistics/src/correlation-measures/correlation-extra.ts"
       ],
-      "reason": "#1683: functions/src/signal/correlation/conv.ts defines a legacy unexported internal xcorr(x, h, mode) helper kept only for conv.ts and its direct test. statistics/src/correlation-measures/correlation-extra.ts exports the public MATLAB-compatible xcorr(x, y?, maxlag?, scale?) returning { values, lags }."
+      "reason": "#1683: signal/src/signal/correlation/conv.ts defines a legacy unexported internal xcorr(x, h, mode) helper kept only for conv.ts and its direct test. statistics/src/correlation-measures/correlation-extra.ts exports the public MATLAB-compatible xcorr(x, y?, maxlag?, scale?) returning { values, lags }."
     },
     {
       "names": ["all", "any"],

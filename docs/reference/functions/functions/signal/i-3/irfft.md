@@ -4,17 +4,16 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/fft-helpers.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/fft-helpers.ts)
+**Source:** [`signal/src/signal/fft-helpers.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/fft-helpers.ts)
 
 **Surfaces:** functions export · expression scope
 
 **Usage**
 
 ```ts
-irfft(spec: { re: number[]; im: number[] }, nOrOpts?: number | Fft1DOptions, axisOrOpts?: number | Fft1DOptions, norm?: FftNorm): number[]
-irfft(spec: { re: number[][]; im: number[][] }, nOrOpts?: number | Fft1DOptions, axisOrOpts?: number | Fft1DOptions, norm?: FftNorm): number[][]
-irfft(spec: { re: unknown; im: unknown } | unknown, nOrOpts?: number | Fft1DOptions, axisOrOpts?: number | Fft1DOptions, norm?: FftNorm): number[]
-irfft(spec: unknown, nOrOpts?: number | Fft1DOptions, axisOrOpts?: number | Fft1DOptions, norm?: FftNorm): unknown
+irfft(spec: { re: number[]; im: number[]; }, nOrOpts?: number | Fft1DOptions, axisOrOpts?: number | Fft1DOptions, norm?: FftNorm): number[]
+irfft(spec: { re: number[][]; im: number[][]; }, nOrOpts?: number | Fft1DOptions, axisOrOpts?: number | Fft1DOptions, norm?: FftNorm): number[][]
+irfft(spec: { re: unknown; im: unknown; } | unknown, nOrOpts?: number | Fft1DOptions, axisOrOpts?: number | Fft1DOptions, norm?: FftNorm): number[]
 ```
 
 **See Also:** [`fft2`](../f-1/fft2.md) · [`fftfreq`](../f-1/fftfreq.md) · [`fftn`](../f-1/fftn.md) · [`fftshift`](../f-1/fftshift.md) · [`hfft`](../g-h/hfft.md) · [`hfft2`](../g-h/hfft2.md) · [`hfftn`](../g-h/hfftn.md) · [`ifft2`](../i-1/ifft2.md)

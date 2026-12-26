@@ -5,7 +5,7 @@ import { describe, it, expect } from 'vitest';
 import { Fraction } from '@danielsimonjr/mathts-core';
 import { bignumber, matrix, prod } from '../../../../src/factories/index.js';
 import { factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
-import { createProd } from '../../../../src/statistics/reductions/prod.js';
+import { createProd } from '@danielsimonjr/mathts-statistics';
 
 describe('P7-2 prod number path', () => {
   it('seeded n = 10_000 (bit-exact golden)', () => {

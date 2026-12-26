@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/vibration/order-waveforms.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/vibration/order-waveforms.ts)
+**Source:** [`signal/src/signal/vibration/order-waveforms.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/vibration/order-waveforms.ts)
 
 **Surfaces:** functions export
 

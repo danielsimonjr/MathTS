@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/filters/whittaker-henderson.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/whittaker-henderson.ts)
+**Source:** [`signal/src/signal/filters/whittaker-henderson.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/whittaker-henderson.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-whittakerHenderson(signal: RealVec, opts: WhittakerHendersonOptions = {}): WhittakerHendersonResult
+whittakerHenderson(signal: RealVec, opts?: WhittakerHendersonOptions): WhittakerHendersonResult
 ```
 
 <!-- END GENERATED -->

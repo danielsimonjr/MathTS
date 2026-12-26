@@ -6,7 +6,15 @@ export * from './bridge/f64-kernels.js';
 export * from './bridge/matrix-bridge.js';
 export * from './bridge/sparse-adapter.js';
 export type * from './bridge/elementwise-types.js';
-export type { BridgeMatrix, BridgeMatrixValue as MatrixValue } from './bridge/bridge-matrix.js';
+export type {
+  BridgeMatrix,
+  BridgeMatrixValue as MatrixValue,
+  PublicMatrix,
+  PublicComplex,
+  PublicPolarCoordinates,
+  PublicFormatOptions,
+  PublicIndex,
+} from './bridge/bridge-matrix.js';
 export { createCtranspose } from './bridge/matrix-factories/ctranspose.js';
 export { createDet, unscaledDet } from './bridge/matrix-factories/det.js';
 export { determinantFromPivots } from './bridge/matrix-factories/determinant-scale.js';
@@ -141,3 +149,32 @@ export {
   csrPageRankWasm,
   csrEigenvectorCentralityWasm,
 } from './backends/wasm/spmv-wasm.js';
+export { createMatrixFromColumns } from './bridge/matrix-factories/builders/matrixFromColumns.js';
+export { createMatrixFromFunction } from './bridge/matrix-factories/builders/matrixFromFunction.js';
+export { createMatrixFromRows } from './bridge/matrix-factories/builders/matrixFromRows.js';
+export { createOnes } from './bridge/matrix-factories/builders/ones.js';
+export { createRange } from './bridge/matrix-factories/builders/range.js';
+export { createRotationMatrix } from './bridge/matrix-factories/builders/rotationMatrix.js';
+export { createCount } from './bridge/matrix-factories/iteration/count.js';
+export { createDiff } from './bridge/matrix-factories/iteration/diff.js';
+export { createFilter } from './bridge/matrix-factories/iteration/filter.js';
+export { createForEach } from './bridge/matrix-factories/iteration/forEach.js';
+export { createKronArrayKernel } from './bridge/matrix-factories/linear-algebra/kron-arrays.js';
+export { createCross } from './bridge/matrix-factories/linear-algebra/cross.js';
+export { createKron } from './bridge/matrix-factories/linear-algebra/kron.js';
+export {
+  createPinv,
+  rankFactorizationPinv,
+} from './bridge/matrix-factories/linear-algebra/pinv.js';
+export {
+  createSqrtm,
+  createSqrtmForCompat,
+} from './bridge/matrix-factories/linear-algebra/sqrtm.js';
+export { createTrace } from './bridge/matrix-factories/linear-algebra/trace.js';
+export { createColumn } from './bridge/matrix-factories/shape/column.js';
+export { createConcat, createConcatForCompat } from './bridge/matrix-factories/shape/concat.js';
+export { createGetMatrixDataType } from './bridge/matrix-factories/shape/getMatrixDataType.js';
+export { createResize, createCompatResize } from './bridge/matrix-factories/shape/resize.js';
+export { createRotate } from './bridge/matrix-factories/shape/rotate.js';
+export { createRow } from './bridge/matrix-factories/shape/row.js';
+export { createSqueeze } from './bridge/matrix-factories/shape/squeeze.js';

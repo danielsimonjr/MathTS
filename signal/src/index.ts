@@ -1,13 +1,4 @@
-/**
- * @danielsimonjr/mathts-signal
- *
- * Standalone signal-processing functions for MathTS. Re-exports the `signal` typed-function domain
- * from {@link @danielsimonjr/mathts-functions} as a focused package. The
- * implementation lives in functions; this is an entry point, not a copy.
- *
- * @packageDocumentation
- */
-
+/** Standalone MathTS signal processing. @packageDocumentation */
 export {
   parallelFFT,
   parallelIFFT,
@@ -635,7 +626,7 @@ export {
   zpkrateup,
   zpkshift,
   zpkshiftc,
-} from '@danielsimonjr/mathts-functions';
+} from './public.js';
 
 export type {
   AnalogProto,
@@ -1066,4 +1057,4 @@ export type {
   SrsOptions,
   TransformedZpk,
   ZoomFFTOptions,
-} from '@danielsimonjr/mathts-functions';
+} from './public.js';

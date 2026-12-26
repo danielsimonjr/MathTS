@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/systems/ctf.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/systems/ctf.ts)
+**Source:** [`signal/src/signal/systems/ctf.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/systems/ctf.ts)
 
 **Surfaces:** functions export
 
@@ -13,7 +13,6 @@
 ```ts
 ctf2zp(sys: CtfInput): ZpkFilter
 ctf2zp(B: CtfInput['B'], A: CtfInput['A'], g?: CtfScale): ZpkFilter
-ctf2zp(first: CtfInput | CtfInput['B'], A?: CtfInput['A'], g?: CtfScale): ZpkFilter
 ```
 
 **See Also:** [`cascade`](../c-1/cascade.md) · [`ctf`](ctf.md) · [`ctffilt`](../c-3/ctffilt.md) · [`sos2ctf`](../s-1/sos2ctf.md) · [`zp2ctf`](../z/zp2ctf.md)

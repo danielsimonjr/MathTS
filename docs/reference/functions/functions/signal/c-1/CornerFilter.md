@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/filters/wolfram-neighborhood-filters.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/wolfram-neighborhood-filters.ts)
+**Source:** [`signal/src/signal/filters/wolfram-neighborhood-filters.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/wolfram-neighborhood-filters.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-CornerFilter(image: readonly (readonly number[])[], r: GaussianScaleSpec = 2, opts: CornerFilterOptions = {}): number[][]
+CornerFilter(image: readonly (readonly number[])[], r?: GaussianScaleSpec, opts?: CornerFilterOptions): number[][]
 ```
 
 **See Also:** [`EntropyFilter`](../e/EntropyFilter.md) · [`KuwaharaFilter`](../k/KuwaharaFilter.md) · [`MaxFilter`](../m-1/MaxFilter.md) · [`MinFilter`](../m-1/MinFilter.md) · [`RidgeFilter`](../r-1/RidgeFilter.md)

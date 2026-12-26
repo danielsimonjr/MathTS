@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/time-scale/maximal-overlap.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/time-scale/maximal-overlap.ts)
+**Source:** [`signal/src/signal/time-scale/maximal-overlap.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/time-scale/maximal-overlap.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-modwpt(x: SignalInput, wavelet: OrthogonalWavelet = 'fk18', opts?: ModwptOptions): ModwptResult
+modwpt(x: SignalInput, wavelet?: OrthogonalWavelet, opts?: ModwptOptions): ModwptResult
 ```
 
 **See Also:** [`modwt`](modwt.md)

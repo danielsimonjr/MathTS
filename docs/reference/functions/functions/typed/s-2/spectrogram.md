@@ -4,15 +4,15 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/typed/signal-processing/spectral.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/signal-processing/spectral.ts)
+**Source:** [`signal/src/typed/signal-processing/spectral.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/typed/signal-processing/spectral.ts)
 
 **Surfaces:** functions export · expression scope
 
 **Usage**
 
 ```ts
-spectrogram(samples: number[], options?: SpectrogramOptions): SpectrogramResult
-spectrogram(samples: VectorMatrix, options?: SpectrogramOptions): SpectrogramResult
+spectrogram(samples: number[], options?: SpectrogramOptions | undefined): SpectrogramResult
+spectrogram(samples: VectorMatrix, options?: SpectrogramOptions | undefined): SpectrogramResult
 ```
 
 **See Also:** [`fft2d`](../f-1/fft2d.md) · [`fft2dAsync`](../f-1/fft2dAsync.md) · [`fourier`](../f-1/fourier.md) · [`hilbertTransform`](../h-3/hilbertTransform.md) · [`invFourier`](../i-1/invFourier.md) · [`periodogram`](../p-1/periodogram.md)

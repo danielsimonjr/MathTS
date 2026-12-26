@@ -1,7 +1,7 @@
 /**
  * The PUBLIC `fft` must not be dramatically slower than the library's own fast core.
  *
- * It was. `functions/src/signal/transforms/fft.ts`'s `fftCore` did Complex-OBJECT arithmetic in the
+ * It was. `signal/src/signal/transforms/fft.ts`'s `fftCore` did Complex-OBJECT arithmetic in the
  * butterfly loop — allocating `{re, im}` per twiddle and per butterfly — while a flat
  * Float64Array core (`fftCoreFloat64`) already existed in the same package and was ~8x
  * faster for the identical transform:
@@ -16,7 +16,7 @@
  * aggregate, where it would measure machine contention.
  */
 import { describe, it, expect } from 'vitest';
-import { fft, ifft } from '../../functions/src/signal/transforms/fft.js';
+import { fft, ifft } from '../../signal/src/signal/transforms/fft.js';
 
 const N = 1 << 18;
 const signal = Float64Array.from(

@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/conv-extra.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/conv-extra.ts)
+**Source:** [`signal/src/signal/conv-extra.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/conv-extra.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-filter2(h: unknown, x: unknown, mode: ConvMode = 'same'): number[][]
+filter2(h: unknown, x: unknown, mode?: ConvMode): number[][]
 ```
 
 **See Also:** [`cconv`](../c-1/cconv.md) · [`convmtx`](../c-2/convmtx.md) · [`convn`](../c-2/convn.md) · [`corrmtx`](../c-2/corrmtx.md) · [`fftconvolve`](fftconvolve.md) · [`fftfilt`](fftfilt.md) · [`oaconvolve`](../n-o/oaconvolve.md) · [`xcorr2`](../w-y/xcorr2.md)

@@ -5,6 +5,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
   classifyRecord,
+  MAX_SIGNATURE_LENGTH,
+  normalizeWhitespaceAndBound,
   computeGapLists,
   parseFunctionsReferenceNames,
   mapDeclarationPathToSource,
@@ -14,6 +16,19 @@ import {
   summarizeInventory,
   renderFunctionInventoryMarkdown,
 } from './function-inventory.ts';
+
+test('long module paths leave the Promise return type visible to reference pages', () => {
+  const qualifier = `import("${'nested/'.repeat(20)}gpu").`;
+  const signature = `(op: ${qualifier}ReduceOp, options?: ${qualifier}Options): Promise<number | null>`;
+  assert.ok(signature.length > MAX_SIGNATURE_LENGTH);
+  assert.equal(
+    normalizeWhitespaceAndBound(signature),
+    '(op: ReduceOp, options?: Options): Promise<number | null>'
+  );
+  const short = '(op: import("gpu").ReduceOp): Promise<number>';
+  assert.equal(normalizeWhitespaceAndBound(short), short);
+  assert.equal(normalizeWhitespaceAndBound('x'.repeat(500)).length, MAX_SIGNATURE_LENGTH);
+});
 
 test('classifyRecord marks callables as function, re-export aliases as alias, others as helper', () => {
   assert.equal(classifyRecord('function', null), 'function');

@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/transforms-extra.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/transforms-extra.ts)
+**Source:** [`signal/src/signal/transforms-extra.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/transforms-extra.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-fourierParameters(x: unknown, params: readonly [number, number] = [0, 1], inverse: boolean = false): ComplexSplit<number[]>
+fourierParameters(x: unknown, params?: readonly [number, number], inverse?: boolean): ComplexSplit<number[]>
 ```
 
 **See Also:** [`bitrevorder`](../b-1/bitrevorder.md) · [`dht`](../d-2/dht.md) · [`digitrevorder`](../d-2/digitrevorder.md) · [`fht`](../f-1/fht.md) · [`fhtoffset`](../f-1/fhtoffset.md) · [`fwht`](fwht.md) · [`idht`](../i-1/idht.md) · [`ifht`](../i-1/ifht.md)

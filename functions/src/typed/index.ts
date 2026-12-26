@@ -585,7 +585,7 @@ export {
   GPU_ELEMENTWISE_OPS,
   type GpuElementwiseOp,
   type GpuChainOptions,
-} from '../gpu-kernels/elementwise-gpu.js';
+} from '../gpu-kernels/index.js';
 
 // WebGPU FFT (Stockham autosort, f32). Opt-in like every GPU path; declines below
 // GPU_MIN_ELEMENTS, where it is MEASURABLY slower than the CPU core (0.25x at n=2^14).
@@ -594,7 +594,7 @@ export {
   resetGpuFft,
   type GpuFftOptions,
   type GpuFftResult,
-} from '../gpu-kernels/fft-gpu.js';
+} from '../gpu-kernels/index.js';
 
 // Relational functions (deepEqual, unequal, compareNatural, compareText,
 //                       compareUnits, equalScalar, equalText)

@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/multirate/upfirdn.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/multirate/upfirdn.ts)
+**Source:** [`signal/src/signal/multirate/upfirdn.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/multirate/upfirdn.ts)
 
 **Surfaces:** functions export
 
@@ -13,7 +13,6 @@
 ```ts
 upfirdn(h: RealVec, x: RealVec, up?: number, down?: number, opts?: UpfirdnOptions): number[]
 upfirdn(h: RealVec | readonly ComplexRootInput[], x: unknown, up?: number, down?: number, opts?: UpfirdnOptions): unknown[]
-upfirdn(h: unknown, x: unknown, up = 1, down = 1, opts?: UpfirdnOptions): unknown[]
 ```
 
 **See Also:** [`downsample`](../d-2/downsample.md)

@@ -11,7 +11,7 @@ import {
   toFiniteMatrix,
   toFiniteVector,
 } from '../linalg-helpers.js';
-import { createRng } from '../../probability/rng/seeded.js';
+import { createRng } from '@danielsimonjr/mathts-statistics/internal/analysis';
 import { discretizeSsRaw } from '../conversions.js';
 import { type LtiModelInput } from '../models.js';
 import { toWeightMatrix } from '../design.js';

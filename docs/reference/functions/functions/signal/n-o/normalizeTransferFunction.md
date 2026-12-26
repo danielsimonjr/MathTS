@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/systems/partial-fractions.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/systems/partial-fractions.ts)
+**Source:** [`signal/src/signal/systems/partial-fractions.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/systems/partial-fractions.ts)
 
 **Surfaces:** functions export
 
@@ -13,7 +13,6 @@
 ```ts
 normalizeTransferFunction(b: RealVec, a: RealVec): NormalizedTransferFunction<number[]>
 normalizeTransferFunction(b: readonly (readonly number[])[], a: RealVec): NormalizedTransferFunction<number[][]>
-normalizeTransferFunction(b: RealVec | readonly (readonly number[])[], a: RealVec): NormalizedTransferFunction<number[]> | NormalizedTransferFunction<number[][]>
 ```
 
 **See Also:** [`invres`](../i-3/invres.md) · [`invresz`](../i-3/invresz.md) · [`uniqueRoots`](../u-v/uniqueRoots.md)

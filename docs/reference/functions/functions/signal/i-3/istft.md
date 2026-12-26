@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/spectral/spectral-peaks.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/spectral/spectral-peaks.ts)
+**Source:** [`signal/src/signal/spectral/spectral-peaks.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/spectral/spectral-peaks.ts)
 
 **Surfaces:** functions export · expression scope
 
 **Usage**
 
 ```ts
-istft(S: { re: NativeMatrixInput<number[][]>; im: NativeMatrixInput<number[][]> }, opts?: StftOptions): number[]
+istft(S: { re: NativeMatrixInput<number[][]>; im: NativeMatrixInput<number[][]>; }, opts?: StftOptions): number[]
 ```
 
 **See Also:** [`coherence`](../c-2/coherence.md) · [`csd`](../c-2/csd.md) · [`findPeaks`](../f-1/findPeaks.md) · [`peakWidths`](../p-1/peakWidths.md) · [`stft`](../s-2/stft.md)

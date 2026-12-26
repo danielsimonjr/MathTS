@@ -12,30 +12,8 @@
 // ---------------------------------------------------------------------------
 // Descriptive statistics — central tendency, dispersion, shape, association
 // ---------------------------------------------------------------------------
-export {
-  rankdata,
-  spearman,
-  kendallTau,
-  gmean,
-  hmean,
-  moment,
-  skewness,
-  kurtosis,
-  iqr,
-  sem,
-  zscore,
-  movingAverage,
-  ewma,
-  detrend,
-  acf,
-  ptp,
-  variation,
-  trimmedMean,
-  describe,
-  histogram,
-  type DescribeResult,
-  type HistogramResult,
-} from '@danielsimonjr/mathts-statistics/kernels';
+export * from './native.js';
+export { RankedMax, RankedMin } from './descriptive-measures/ranked-extremes.js';
 export {
   // reductions
   mean,

@@ -203,9 +203,16 @@ function compareText(a: string, b: string): number {
   return a < b ? -1 : a > b ? 1 : 0;
 }
 
-function normalizeWhitespaceAndBound(text: string): string {
+/** Fit a signature into the inventory while preserving short async return types. */
+export function normalizeWhitespaceAndBound(text: string): string {
   const compact = text.replace(/\s+/g, ' ').trim();
   if (compact.length <= MAX_SIGNATURE_LENGTH) return compact;
+  // Reference pages need the Promise return type to render a declaration.
+  // Drop module qualifiers before truncating an otherwise complete async signature.
+  if (/\):\s*Promise</.test(compact)) {
+    const unqualified = compact.replace(/import\([^)]+\)\./g, '');
+    if (unqualified.length <= MAX_SIGNATURE_LENGTH) return unqualified;
+  }
   return `${compact.slice(0, MAX_SIGNATURE_LENGTH - 3)}...`;
 }
 

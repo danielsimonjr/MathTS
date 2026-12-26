@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/systems/system-response.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/systems/system-response.ts)
+**Source:** [`signal/src/signal/systems/system-response.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/systems/system-response.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-iirNotch(w0: number, Q: number, opts: NotchPeakWidthOptions = {}): BiquadCoefficients
+iirNotch(w0: number, Q: number, opts?: NotchPeakWidthOptions): BiquadCoefficients
 ```
 
 **See Also:** [`cont2discrete`](../c-2/cont2discrete.md) · [`iirPeak`](iirPeak.md) · [`impulseResponse`](../i-3/impulseResponse.md) · [`sos2tf`](../s-1/sos2tf.md) · [`ss2tf`](../s-2/ss2tf.md) · [`stepResponse`](../s-2/stepResponse.md) · [`tf2ss`](../t/tf2ss.md) · [`tf2zpk`](../t/tf2zpk.md)

@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/cepstrum.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/cepstrum.ts)
+**Source:** [`signal/src/signal/cepstrum.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/cepstrum.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-cepstrumArray(x: unknown, kind: CepstrumKind = 'power'): number[]
+cepstrumArray(x: unknown, kind?: CepstrumKind): number[]
 ```
 
 **See Also:** [`cceps`](cceps.md) · [`ccepstrum`](ccepstrum.md) · [`cepstrogramArray`](cepstrogramArray.md) · [`cepstrum`](cepstrum.md) · [`icceps`](../i-1/icceps.md) · [`rceps`](../r-1/rceps.md)

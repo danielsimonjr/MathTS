@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/numeric/splines-and-interpolation/interp1d.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/interp1d.ts)
+**Source:** [`signal/src/numeric/splines-and-interpolation/interp1d.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/numeric/splines-and-interpolation/interp1d.ts)
 
 **Surfaces:** functions export
 
@@ -14,7 +14,6 @@
 interp1d(x: SplineVectorInput, y: SplineVectorInput, options?: Interp1dOptions | Interp1dKind): Interp1dCallable
 interp1d(x: SplineVectorInput, y: readonly (readonly number[])[], options?: Interp1dOptions | Interp1dKind): Interp1dMatrixCallable
 interp1d(x: NumericOrUnitVector, y: NumericOrUnitVector, options?: UnitInterp1dOptions | Interp1dKind): UnitInterp1dCallable
-interp1d(x: SplineVectorInput | NumericOrUnitVector, y: SplineVectorInput | readonly (readonly number[])[] | NumericOrUnitVector, options: Interp1dOptions | UnitInterp1dOptions | Interp1dKind = {}): Interp1dCallable | Interp1dMatrixCallable | Un...
 ```
 
 **See Also:** [`interp`](interp.md) · [`interp1`](interp1.md) · [`interpft`](interpft.md) · [`linterp`](../l-1/linterp.md)

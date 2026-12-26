@@ -5,7 +5,7 @@
  *
  * Verifies exact TS/f64 equivalence, never-throw GPU gate/fallback contracts,
  * and matrix container preservation. The `@danielsimonjr/mathts-signal` re-export identity is
- * asserted in `signal/tests/wave5-async-reexports.test.ts`, so this suite never reads the signal build.
+ * asserted in `functions/tests/signal/wave5-async-reexports.test.ts`.
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
@@ -19,12 +19,13 @@ import {
   fft2d,
   fft2dAsync,
 } from '../../src/index.js';
-import { fft2dGpuDispatch, resetGpuFft } from '../../src/gpu-kernels/fft-gpu.js';
 import {
+  fft2dGpuDispatch,
+  resetGpuFft,
   CONVOLVE_GPU_MIN_ELEMENTS,
   convolveGpuDispatch,
   resetGpuConvolution,
-} from '../../src/gpu-kernels/convolution-gpu.js';
+} from '../../src/gpu-kernels/index.js';
 
 describe('Wave 5 WebGPU async signal surfaces (#1803)', () => {
   afterEach(() => {

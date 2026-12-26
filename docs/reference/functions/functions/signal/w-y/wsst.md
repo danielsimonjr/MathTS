@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/time-scale/coherence-synchrosqueezing.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/time-scale/coherence-synchrosqueezing.ts)
+**Source:** [`signal/src/signal/time-scale/coherence-synchrosqueezing.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/time-scale/coherence-synchrosqueezing.ts)
 
 **Surfaces:** functions export
 

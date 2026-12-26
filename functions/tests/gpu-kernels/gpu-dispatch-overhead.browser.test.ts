@@ -20,7 +20,7 @@
 
 import { describe, it, expect, afterAll } from 'vitest';
 import { getGpuDevice, GPU_MIN_ELEMENTS, enableGpu, disableGpu } from '@danielsimonjr/mathts-gpu';
-import { elementwiseChainGpuDispatch } from '../../src/gpu-kernels/elementwise-gpu.js';
+import { elementwiseChainGpuDispatch } from '../../src/gpu-kernels/index.js';
 import { isRealGpu, F32_REL_TOL } from '../helpers/gpu-hardware.js';
 
 const device = await getGpuDevice().catch(() => null);

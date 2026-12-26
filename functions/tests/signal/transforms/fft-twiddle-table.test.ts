@@ -1,7 +1,7 @@
 /**
  * The twiddle table of the radix-2 cores.
  *
- * Two copies of the core exist: `functions/src/signal/transforms/fft-core-f64.ts` and
+ * Two copies of the core exist: `signal/src/signal/transforms/fft-core-f64.ts` and
  * `parallel/src/workerpool/numeric-kernels/fft-core.ts`. The parallel package is published without the
  * functions package, so the two cannot share code. These tests pin the copies to the same
  * bits, bound the round-trip error of each copy, and pin the cache rules of each copy.

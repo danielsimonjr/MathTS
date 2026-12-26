@@ -14,7 +14,7 @@ import {
   DEFAULT_CONFIG,
 } from '@danielsimonjr/mathts-core/internal';
 import { fuseUnaryChainReduceAsync } from '../../../src/typed/fast-paths/fused.js';
-import { reduceNumbers } from '../../../src/gpu-kernels/elementwise-gpu.js';
+import { reduceNumbers } from '../../../src/gpu-kernels/index.js';
 import { snapBig, snapNumber } from '@danielsimonjr/mathts-arithmetic/internal';
 import { hermiteCubic } from '../../../src/numeric/ode/hermite-cubic.js';
 import { disableGpu, enableGpu } from '@danielsimonjr/mathts-gpu';

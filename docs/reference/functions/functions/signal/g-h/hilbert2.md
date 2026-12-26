@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/transforms/hilbert-2d.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/transforms/hilbert-2d.ts)
+**Source:** [`signal/src/signal/transforms/hilbert-2d.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/transforms/hilbert-2d.ts)
 
 **Surfaces:** functions export
 
@@ -12,7 +12,6 @@
 
 ```ts
 hilbert2(x: readonly (readonly number[])[] | readonly number[], nOrOpts?: number | readonly [number, number] | Hilbert2Options, axes?: readonly [number, number]): Complex[][]
-hilbert2(x: unknown, nOrOpts?: number | readonly [number, number] | Hilbert2Options, axes?: readonly [number, number]): unknown[]
 hilbert2(x: unknown, nOrOpts?: number | readonly [number, number] | Hilbert2Options, axes?: readonly [number, number]): unknown[]
 ```
 

@@ -13,7 +13,7 @@ import {
   type VectorMatrix,
 } from '@danielsimonjr/mathts-matrix/internal';
 import { mean as _mean } from '@danielsimonjr/mathts-arithmetic/internal';
-import { spearman, _kendallTauCore } from '@danielsimonjr/mathts-statistics/kernels';
+import { spearman, _kendallTauCore } from '../native.js';
 export {
   spearman,
   kendallTau,
@@ -30,7 +30,7 @@ export {
   type NaNPolicyOptions,
   type DescribeResult,
   type HistogramResult,
-} from '@danielsimonjr/mathts-statistics/kernels';
+} from '../native.js';
 const mean = (x: number[]): number => _mean(x) as number;
 type Vec = readonly number[] | Float64Array;
 import { betaincScalar } from '@danielsimonjr/mathts-core/special';
@@ -40,7 +40,7 @@ import {
   unscaleLinregress,
 } from '../statistical-models/linear-regression.js';
 import { normalCDF as _normalCDF } from '../api-bindings/densities.js';
-import { kendallPExact, kendallShouldUseExact } from '@danielsimonjr/mathts-statistics/kernels';
+import { kendallPExact, kendallShouldUseExact } from '../native.js';
 // ===========================================================================
 // Regression & inference — Wave B (statistics gap-closure)
 // ===========================================================================

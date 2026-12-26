@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/windows-waveforms/overlap-mls.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/windows-waveforms/overlap-mls.ts)
+**Source:** [`signal/src/signal/windows-waveforms/overlap-mls.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/windows-waveforms/overlap-mls.ts)
 
 **Surfaces:** functions export
 
@@ -13,7 +13,6 @@
 ```ts
 KaiserBesselWindow(x: number): number
 KaiserBesselWindow(x: readonly number[] | Float64Array): number[]
-KaiserBesselWindow(x: number | readonly number[] | Float64Array): number | number[]
 ```
 
 **See Also:** [`checkCOLA`](../c-1/checkCOLA.md) · [`checkNOLA`](../c-1/checkNOLA.md) · [`maxLenSeq`](../m-1/maxLenSeq.md)

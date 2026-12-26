@@ -4,18 +4,17 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/filters/iir-advanced.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/iir-advanced.ts)
+**Source:** [`signal/src/signal/filters/iir-advanced.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/iir-advanced.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-iirfilter(N: number, Wn: number | readonly number[], opts?: Omit<IirFilterOptions, 'output'> & { output?: 'ba' }): BaFilter
-iirfilter(N: number, Wn: number | readonly number[], opts: Omit<IirFilterOptions, 'output'> & { output: 'zpk' }): ZpkFilter
-iirfilter(N: number, Wn: number | readonly number[], opts: Omit<IirFilterOptions, 'output'> & { output: 'sos' }): number[][]
+iirfilter(N: number, Wn: number | readonly number[], opts?: Omit<IirFilterOptions, 'output'> & { output?: 'ba'; }): BaFilter
+iirfilter(N: number, Wn: number | readonly number[], opts: Omit<IirFilterOptions, 'output'> & { output: 'zpk'; }): ZpkFilter
+iirfilter(N: number, Wn: number | readonly number[], opts: Omit<IirFilterOptions, 'output'> & { output: 'sos'; }): number[][]
 iirfilter(N: number, Wn: number | readonly number[], opts?: IirFilterOptions): IirDesignResult
-iirfilter(N: number, Wn: number | readonly number[], opts: IirFilterOptions = {}): IirDesignResult
 ```
 
 **See Also:** [`BesselFilterModel`](../b-1/BesselFilterModel.md) · [`bessel`](../b-1/bessel.md) · [`besselap`](../b-1/besselap.md) · [`besself`](../b-1/besself.md) · [`iirdesign`](iirdesign.md) · [`impinvar`](../i-3/impinvar.md)

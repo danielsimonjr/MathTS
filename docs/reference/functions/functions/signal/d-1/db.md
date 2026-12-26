@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/measurements/decibels.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/measurements/decibels.ts)
+**Source:** [`signal/src/signal/measurements/decibels.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/measurements/decibels.ts)
 
 **Surfaces:** functions export
 
@@ -14,7 +14,6 @@
 db(x: number, signalType?: 'voltage' | 'power' | number, R?: number): number
 db(x: SignalInput, signalType?: 'voltage' | 'power' | number, R?: number): number[]
 db(x: unknown, signalType?: 'voltage' | 'power' | number, R?: number): number | number[] | number[][]
-db(x: unknown, signalType: 'voltage' | 'power' | number = 'voltage', R?: number): number | number[] | number[][]
 ```
 
 **See Also:** [`db2pow`](db2pow.md) · [`enbw`](../e/enbw.md) · [`peak2rms`](../p-1/peak2rms.md) · [`pow2db`](../p-2/pow2db.md) · [`rssq`](../r-2/rssq.md) · [`vectorstrength`](../u-v/vectorstrength.md)

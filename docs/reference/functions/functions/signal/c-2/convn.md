@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/conv-extra.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/conv-extra.ts)
+**Source:** [`signal/src/signal/conv-extra.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/conv-extra.ts)
 
 **Surfaces:** functions export
 
@@ -14,7 +14,6 @@
 convn(a: number[], b: number[], mode?: ConvMode): number[]
 convn(a: number[][], b: number[][], mode?: ConvMode): number[][]
 convn(a: unknown, b: unknown, mode?: ConvMode): unknown
-convn(a: unknown, b: unknown, mode: ConvMode = 'full'): unknown
 ```
 
 **See Also:** [`cconv`](../c-1/cconv.md) · [`convmtx`](convmtx.md) · [`corrmtx`](corrmtx.md) · [`fftconvolve`](../f-1/fftconvolve.md) · [`fftfilt`](../f-1/fftfilt.md) · [`filter2`](../f-1/filter2.md) · [`oaconvolve`](../n-o/oaconvolve.md) · [`xcorr2`](../w-y/xcorr2.md)

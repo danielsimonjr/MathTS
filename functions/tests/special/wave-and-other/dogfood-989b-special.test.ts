@@ -33,7 +33,7 @@ import { ferrersP } from '../../../src/special/wave-and-other/spheroidal.js';
 import { sphericalHarmonic } from '../../../src/special/wave-and-other/angular-momentum.js';
 import { expn } from '../../../src/special/integrals-and-elliptic/exp-integrals.js';
 import { siegelZ } from '../../../src/special/wave-and-other/wave-functions.js';
-import { zipfPMF } from '../../../src/statistics/distributions/specialized-families.js';
+import { zipfPMF } from '@danielsimonjr/mathts-statistics/internal/analysis';
 import { binomialTest } from '../../../src/typed/hypothesis.js';
 import { rootsLegendre } from '../../../src/numeric/quadrature/gauss-nodes.js';
 import {

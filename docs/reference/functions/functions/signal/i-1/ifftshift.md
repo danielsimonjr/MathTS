@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/fft-helpers.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/fft-helpers.ts)
+**Source:** [`signal/src/signal/fft-helpers.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/fft-helpers.ts)
 
 **Surfaces:** functions export · expression scope
 

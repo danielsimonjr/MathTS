@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/transforms/chirp-spiral.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/transforms/chirp-spiral.ts)
+**Source:** [`signal/src/signal/transforms/chirp-spiral.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/transforms/chirp-spiral.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-DiscreteChirpZTransform(data: unknown, options: ChirpSpiralOptions = {}): { re: number[]; im: number[] }
+DiscreteChirpZTransform(data: unknown, options?: ChirpSpiralOptions): { re: number[]; im: number[]; }
 ```
 
 <!-- END GENERATED -->

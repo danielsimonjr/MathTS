@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/signal-filter-extra.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/signal-filter-extra.ts)
+**Source:** [`signal/src/signal/signal-filter-extra.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/signal-filter-extra.ts)
 
 **Surfaces:** functions export
 
@@ -15,7 +15,6 @@ sosfiltfilt(sosInput: NativeMatrixInput<readonly (readonly number[])[]>, x: Vec,
 sosfiltfilt(sosInput: NativeMatrixInput<readonly (readonly number[])[]>, x: number[][], opts?: SosFiltfiltOptions): number[][]
 sosfiltfilt(sosInput: NativeMatrixInput<readonly (readonly number[])[]>, x: number[][][], opts?: SosFiltfiltOptions): number[][][]
 sosfiltfilt(sosInput: NativeMatrixInput<readonly (readonly number[])[]>, x: VectorMatrix, opts?: SosFiltfiltOptions): OutputMatrix
-sosfiltfilt(sosInput: NativeMatrixInput<readonly (readonly number[])[]>, x: unknown, opts?: SosFiltfiltOptions): unknown
 ```
 
 **See Also:** [`decimate`](../d-1/decimate.md) · [`filtfilt`](../f-1/filtfilt.md) · [`hilbert`](../g-h/hilbert.md) · [`lfilterZi`](../l/lfilterZi.md)

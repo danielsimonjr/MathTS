@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/vibration/averages-and-envelopes.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/vibration/averages-and-envelopes.ts)
+**Source:** [`signal/src/signal/vibration/averages-and-envelopes.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/vibration/averages-and-envelopes.ts)
 
 **Surfaces:** functions export
 

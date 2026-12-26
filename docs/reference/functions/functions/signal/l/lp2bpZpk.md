@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/filters/filter-transforms.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/filter-transforms.ts)
+**Source:** [`signal/src/signal/filters/filter-transforms.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/filter-transforms.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-lp2bpZpk(zIn: readonly ComplexRootInput[], pIn: readonly ComplexRootInput[], kIn: number, wo = 1, bw = 1): AnalogProto
+lp2bpZpk(zIn: readonly ComplexRootInput[], pIn: readonly ComplexRootInput[], kIn: number, wo?: number, bw?: number): AnalogProto
 ```
 
 **See Also:** [`bilinearZpk`](../b-1/bilinearZpk.md) · [`cplxpair`](../c-2/cplxpair.md) · [`lp2bp`](lp2bp.md) · [`lp2bs`](lp2bs.md) · [`lp2bsZpk`](lp2bsZpk.md) · [`lp2hp`](lp2hp.md) · [`lp2hpZpk`](lp2hpZpk.md) · [`lp2lp`](lp2lp.md)

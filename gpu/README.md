@@ -24,8 +24,7 @@ console.log(ok, ctx.status); // false, 'unavailable' when no adapter is present
 The shared WebGPU foundation for MathTS: `GPUContext` (device/adapter
 lifecycle), a shared `getGpuDevice()` singleton, `BufferPool`, `detect`
 (capability probing), and a **generic** `ShaderManager` (compile/cache/pipeline
-infra + a name→code shader registration API). This package ships **no domain
-kernels** — matrix-specific WGSL (matmul/transpose/reduce) lives in
+infra + a name→code shader registration API). The internal dispatch entry owns convolution, FFT and elementwise kernels. Matrix-specific WGSL (matmul/transpose/reduce) lives in
 `@danielsimonjr/mathts-matrix`, which registers those shaders onto a
 `ShaderManager` at backend init.
 
@@ -42,8 +41,8 @@ unavailable case once; it is off by default. `isGPUSuitableForMatrixOps()` is
 synchronous and returns false when capabilities are omitted.
 
 Tracked by CDG/DGT (`create-dependency-graph`) as a leaf: `matrix → gpu` and
-`functions → gpu` (functions re-exports `enableGpu` / `GPU_MIN_ELEMENTS` and hosts
-domain WGSL in `functions/src/gpu-kernels/`), with no back-edge from `gpu` to those packages.
+`functions → gpu` (functions re-exports `enableGpu` / `GPU_MIN_ELEMENTS` and binds
+its deterministic-mode policy to the dispatchers in `gpu/src/dispatch/`), with no back-edge from `gpu` to those packages.
 
 ## WebGL2 backend (`@danielsimonjr/mathts-gpu/webgl`)
 

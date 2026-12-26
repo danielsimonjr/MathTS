@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/numeric/splines-and-interpolation/cubic-splines.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/cubic-splines.ts)
+**Source:** [`signal/src/numeric/splines-and-interpolation/cubic-splines.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/numeric/splines-and-interpolation/cubic-splines.ts)
 
 **Surfaces:** functions export
 
@@ -16,7 +16,6 @@ csapi(x: SplineVectorInput, y: SplineVectorInput, xq: number): number
 csapi(x: SplineVectorInput, y: SplineVectorInput, xq: SplineVectorInput): number[]
 csapi(x: readonly [SplineVectorInput, SplineVectorInput], y: readonly (readonly number[])[]): PPForm2D
 csapi(x: readonly [SplineVectorInput, SplineVectorInput], y: readonly (readonly number[])[], xq: readonly [number, number] | readonly [SplineVectorInput, SplineVectorInput]): number | number[][]
-csapi(x: SplineVectorInput | readonly [SplineVectorInput, SplineVectorInput], y: SplineVectorInput | readonly (readonly number[])[], xq?: | number | SplineVectorInput | readonly [number, number] | readonly [SplineVectorInput, SplineVectorInpu...
 ```
 
 **See Also:** [`csape`](csape.md) · [`lspline`](../l-1/lspline.md) · [`pspline`](../p/pspline.md) · [`spline`](../s-2/spline.md)

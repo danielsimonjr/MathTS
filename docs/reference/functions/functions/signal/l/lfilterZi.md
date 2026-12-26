@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/signal-filter-extra.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/signal-filter-extra.ts)
+**Source:** [`signal/src/signal/signal-filter-extra.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/signal-filter-extra.ts)
 
 **Surfaces:** functions export · expression scope
 
@@ -12,7 +12,7 @@
 
 ```ts
 lfilterZi(a: number[], b: number[]): number[]
-lfilterZi(a: VectorMatrix, b: VectorMatrix | Vec): OutputMatrix
+lfilterZi(a: VectorMatrix, b: Vec | VectorMatrix): OutputMatrix
 lfilterZi(a: Vec, b: VectorMatrix): OutputMatrix
 ```
 

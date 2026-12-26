@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/numeric/splines-and-interpolation/ppoly.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/ppoly.ts)
+**Source:** [`signal/src/numeric/splines-and-interpolation/ppoly.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/numeric/splines-and-interpolation/ppoly.ts)
 
 **Surfaces:** functions export
 
@@ -13,7 +13,6 @@
 ```ts
 ppmak(breaks: SplineVectorInput, coefs: readonly (readonly number[])[] | readonly number[], d?: number): PPForm
 ppmak(breaks: readonly [SplineVectorInput, SplineVectorInput], coefs: readonly (readonly (readonly (readonly number[])[])[])[]): PPForm2D
-ppmak(breaks: SplineVectorInput | readonly [SplineVectorInput, SplineVectorInput], coefs: | readonly (readonly number[])[] | readonly number[] | readonly (readonly (readonly (readonly number[])[])[])[], d?: number): PPForm | PPForm2D
 ```
 
 **See Also:** [`mkpp`](../m/mkpp.md) · [`ppval`](ppval.md) · [`unmkpp`](../t-w/unmkpp.md)

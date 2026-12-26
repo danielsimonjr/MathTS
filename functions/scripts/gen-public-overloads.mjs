@@ -388,6 +388,7 @@ function buildFile(manifest) {
     'export type { BridgeMatrix, MatrixValue, ExactData };',
     '',
   ];
+  const signal = [];
   for (const entry of manifest.exports) {
     const source = readFileSync(join(ROOT, entry.source), 'utf8');
     const aliases = aliasMap(source);
@@ -441,13 +442,15 @@ function buildFile(manifest) {
     lines.push('}');
     const alias = `export type Public${capitalize(entry.name)} = ${iface};`;
     const target =
-      domain === 'trigonometry'
-        ? trig
-        : domain === 'arithmetic'
-          ? arithmetic
-          : domain === 'statistics'
-            ? statistics
-            : undefined;
+      domain === 'signal'
+        ? signal
+        : domain === 'trigonometry'
+          ? trig
+          : domain === 'arithmetic'
+            ? arithmetic
+            : domain === 'statistics'
+              ? statistics
+              : undefined;
     if (target) {
       target.push(
         `/** Scalar and collection call signatures for ${entry.name}. */`,
@@ -501,6 +504,16 @@ function buildFile(manifest) {
         'type Matrix = DenseMatrix | SparseMatrix;',
         '',
         ...statistics,
+      ].join('\n'),
+    ]);
+  if (signal.length)
+    outputs.push([
+      join(ROOT, '../signal/src/overloads.generated.ts'),
+      [
+        common[0],
+        "import type { NumberTypedArray } from '@danielsimonjr/mathts-matrix/internal';",
+        '',
+        ...signal,
       ].join('\n'),
     ]);
   return outputs;

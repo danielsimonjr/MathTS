@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/filter-responses/multirate-fir.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filter-responses/multirate-fir.ts)
+**Source:** [`signal/src/signal/filter-responses/multirate-fir.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filter-responses/multirate-fir.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-designMultirateFIR(l: number, m = 1, opts?: MultirateFirOptions): number[]
+designMultirateFIR(l: number, m?: number, opts?: MultirateFirOptions): number[]
 ```
 
 **See Also:** [`designFracDelayFIR`](../d-1/designFracDelayFIR.md) · [`designHalfbandFIR`](../d-1/designHalfbandFIR.md)

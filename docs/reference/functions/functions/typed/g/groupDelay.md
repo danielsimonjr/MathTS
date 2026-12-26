@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/typed/signal-processing/phase.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/signal-processing/phase.ts)
+**Source:** [`signal/src/typed/signal-processing/phase.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/typed/signal-processing/phase.ts)
 
 **Surfaces:** functions export · expression scope
 

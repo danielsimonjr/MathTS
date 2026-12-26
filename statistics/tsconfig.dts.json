@@ -4,7 +4,6 @@
     "outDir": "./dist",
     "rootDir": "./src",
     "paths": {
-      "@danielsimonjr/mathts-statistics/kernels": ["./src/native.ts"],
       "@danielsimonjr/mathts-statistics/internal/analysis": ["./src/analysis.ts"]
     }
   },

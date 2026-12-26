@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/gpu-kernels/fft-gpu.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/gpu-kernels/fft-gpu.ts)
+**Source:** [`gpu/src/dispatch/fft-gpu.ts`](https://github.com/danielsimonjr/MathTS/blob/main/gpu/src/dispatch/fft-gpu.ts)
 
 **Surfaces:** functions export
 
@@ -14,7 +14,6 @@
 resetGpuFft(): void
 ```
 
-**See Also:** [`fftGpuDispatch`](fftGpuDispatch.md)
 <!-- END GENERATED -->
 
 Drop the cached GPU device resources of the FFT path.

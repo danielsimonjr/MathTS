@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/cepstrum.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/cepstrum.ts)
+**Source:** [`signal/src/signal/cepstrum.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/cepstrum.ts)
 
 **Surfaces:** functions export
 

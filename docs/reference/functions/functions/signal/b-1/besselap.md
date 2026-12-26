@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/filters/iir-advanced.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/iir-advanced.ts)
+**Source:** [`signal/src/signal/filters/iir-advanced.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/iir-advanced.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-besselap(N: number, norm: BesselNorm = 'phase'): ZpkFilter
+besselap(N: number, norm?: BesselNorm): ZpkFilter
 ```
 
 **See Also:** [`BesselFilterModel`](BesselFilterModel.md) · [`bessel`](bessel.md) · [`besself`](besself.md) · [`iirdesign`](../i-1/iirdesign.md) · [`iirfilter`](../i-1/iirfilter.md) · [`impinvar`](../i-3/impinvar.md)

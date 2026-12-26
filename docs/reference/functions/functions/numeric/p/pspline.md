@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/numeric/splines-and-interpolation/cubic-splines.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/cubic-splines.ts)
+**Source:** [`signal/src/numeric/splines-and-interpolation/cubic-splines.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/numeric/splines-and-interpolation/cubic-splines.ts)
 
 **Surfaces:** functions export
 
@@ -17,7 +17,6 @@ pspline(x: SplineVectorInput, y: SplineVectorInput, xq: SplineVectorInput): numb
 pspline(x: NumericOrUnitVector, y: NumericOrUnitVector): UnitSplineEvaluator
 pspline(x: NumericOrUnitVector, y: NumericOrUnitVector, xq: NumericOrUnit): NumericOrUnit
 pspline(x: NumericOrUnitVector, y: NumericOrUnitVector, xq: NumericOrUnitVector): NumericOrUnit[]
-pspline(x: SplineVectorInput | NumericOrUnitVector, y: SplineVectorInput | NumericOrUnitVector, xq?: number | SplineVectorInput | NumericOrUnit | NumericOrUnitVector): | MathcadSplineEvaluator | number | number[] | UnitSplineEvaluator | Numeric...
 ```
 
 **See Also:** [`csape`](../c-1/csape.md) · [`csapi`](../c-1/csapi.md) · [`lspline`](../l-1/lspline.md) · [`spline`](../s-2/spline.md)

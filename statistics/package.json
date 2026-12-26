@@ -20,11 +20,6 @@
       "types": "./dist/internal.d.ts",
       "default": "./dist/internal.js"
     },
-    "./kernels": {
-      "import": "./dist/native.js",
-      "types": "./dist/native.d.ts",
-      "default": "./dist/native.js"
-    },
     "./internal/analysis": {
       "import": "./dist/analysis.js",
       "types": "./dist/analysis.d.ts",

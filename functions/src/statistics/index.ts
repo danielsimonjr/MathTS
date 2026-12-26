@@ -34,7 +34,7 @@ export {
   klDiv,
   nbdtr,
   pdtr,
-} from './distributions/cdf-quantile.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 // Tail probabilities and parameter inverses of the cdflib family (#1629).
 export {
   bdtrc,
@@ -52,11 +52,11 @@ export {
   gdtrc,
   gdtria,
   gdtrib,
-} from './distributions/cdf-quantile.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
-export { moment, skewness, kurtosis, rankdata } from './reductions/moments.js';
+export { moment, skewness, kurtosis, rankdata } from '@danielsimonjr/mathts-statistics';
 
-export { cov, corrcoef } from './association/covariance.js';
+export { cov, corrcoef } from '@danielsimonjr/mathts-statistics/internal/analysis';
 export {
   fTest,
   jarqueBera,
@@ -72,7 +72,7 @@ export {
   kurtosistest,
   pairedZTest,
   brownForsytheTest,
-} from './inference/hypothesis-tests.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 export type {
   FTestResult,
   JarqueBeraResult,
@@ -87,29 +87,37 @@ export type {
   TTestFromStatsOptions,
   ShapeTestOptions,
   PairedZTestOptions,
-} from './inference/hypothesis-tests.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
-export { movingAverage, ewma, detrend, acf } from './regression/timeseries-basics.js';
+export { movingAverage, ewma, detrend, acf } from '@danielsimonjr/mathts-statistics';
 
-export { pacf, ljungBox, durbinWatson, adfuller } from './regression/timeseries-diagnostics.js';
-export type { LjungBoxResult, AdfullerResult } from './regression/timeseries-diagnostics.js';
+export {
+  pacf,
+  ljungBox,
+  durbinWatson,
+  adfuller,
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
+export type {
+  LjungBoxResult,
+  AdfullerResult,
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
-export { linearRegression } from './regression/linear-regression.js';
-export type { LinregressResult } from './regression/linear-regression.js';
+export { linearRegression } from '@danielsimonjr/mathts-statistics/internal/analysis';
+export type { LinregressResult } from '@danielsimonjr/mathts-statistics/internal/analysis';
 
-export { chi2Contingency, multipleTest } from './inference/contingency-and-multiple-testing.js';
+export { chi2Contingency, multipleTest } from '@danielsimonjr/mathts-statistics/internal/analysis';
 export type {
   Chi2ContingencyOptions,
   Chi2ContingencyResult,
   MultipleTestMethod,
-} from './inference/contingency-and-multiple-testing.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
-export { fitDistribution } from './distributions/fit-distribution.js';
+export { fitDistribution } from '@danielsimonjr/mathts-statistics/internal/analysis';
 export type {
   DistributionName,
   FitDistributionResult,
   FitDistributionOptions,
-} from './distributions/fit-distribution.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 export {
   noncentralChi2CDF,
@@ -121,34 +129,45 @@ export {
   vonMisesPDF,
   mcnemar,
   cochranQ,
-} from './inference/noncentral-circular-categorical.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 export type {
   CircularOptions,
   McNemarOptions,
   McNemarResult,
   CochranQResult,
-} from './inference/noncentral-circular-categorical.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 export {
   wilsonInterval,
   newcombePairedInterval,
   cohensKappa,
-} from './inference/proportion-intervals.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
-export { mvnPdf, mvnSample } from './distributions/mvn.js';
-export type { MvnVector, MvnCov, MvnSampleOptions } from './distributions/mvn.js';
+export { mvnPdf, mvnSample } from '@danielsimonjr/mathts-statistics/internal/analysis';
+export type {
+  MvnVector,
+  MvnCov,
+  MvnSampleOptions,
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
-export { tTestPower } from './inference/power-analysis.js';
-export type { TTestPowerAlternative, TTestPowerOptions } from './inference/power-analysis.js';
+export { tTestPower } from '@danielsimonjr/mathts-statistics/internal/analysis';
+export type {
+  TTestPowerAlternative,
+  TTestPowerOptions,
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
-export { gaussianProcessRegression, gpRegression, fitrgp } from './regression/gaussian-process.js';
+export {
+  gaussianProcessRegression,
+  gpRegression,
+  fitrgp,
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 export type {
   GPKernel,
   GPBasisFunction,
   GPOptions,
   GPPrediction,
   GPModel,
-} from './regression/gaussian-process.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 export {
   pca,
@@ -161,7 +180,7 @@ export {
   factoran,
   nnmf,
   plsregress,
-} from './regression/multivariate-decomposition.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 export type {
   PcaOptions,
   PcaResult,
@@ -184,14 +203,14 @@ export type {
   PlsRegressOptions,
   PlsRegressStats,
   PlsRegressResult,
-} from './regression/multivariate-decomposition.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 export {
   dirichletSample,
   dirichletPdf,
   wishartSample,
-} from './distributions/multivariate-sampling.js';
-export type { SampleSeedOptions } from './distributions/multivariate-sampling.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
+export type { SampleSeedOptions } from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 export {
   QMCEngine,
@@ -205,7 +224,7 @@ export {
   updateDiscrepancy,
   geometricDiscrepancy,
   scale,
-} from './distributions/qmc.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 export type {
   QMCSeed,
   QMCOptimization,
@@ -226,7 +245,7 @@ export type {
   GeometricDiscrepancyMetric,
   GeometricDiscrepancyOptions,
   ScaleOptions,
-} from './distributions/qmc.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 export {
   SeedSequence,
@@ -252,7 +271,7 @@ export {
   randomSeeding,
   randomInstance,
   randomWord,
-} from './distributions/random-generators.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 export type {
   SampleWithRng,
   SeedInput,
@@ -300,14 +319,14 @@ export type {
   RandomInstanceResult,
   RandomWordOptions,
   VariateDistribution,
-} from './distributions/random-generators.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 export {
   weightedMean,
   weightedVariance,
   weightedMedian,
   weightedQuantile,
-} from './reductions/weighted-stats.js';
+} from '@danielsimonjr/mathts-statistics';
 
 export {
   pmean,
@@ -316,7 +335,7 @@ export {
   theilSen,
   siegelSlopes,
   partialCorrelation,
-} from './regression/robust-stats.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 export {
   cohensD,
@@ -324,7 +343,7 @@ export {
   glassDelta,
   etaSquared,
   rankBiserial,
-} from './inference/effect-sizes.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 export {
   owensT,
@@ -341,7 +360,7 @@ export {
   zipfPMF,
   nakagamiPDF,
   ricePDF,
-} from './distributions/specialized-families.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 export {
   signTest,
@@ -350,14 +369,14 @@ export {
   powerDivergence,
   gTest,
   jackknife,
-} from './inference/nonparametric-tests.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 export {
   wassersteinDistance,
   energyDistance,
   mutualInformation,
   ecdf,
-} from './association/distances.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 export {
   gmean,
@@ -377,7 +396,7 @@ export {
   trimmedMean,
   describe,
   histogram,
-} from './descriptive-stats.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 export type {
   LinRegressResult,
@@ -386,7 +405,7 @@ export type {
   KendallTauTestResult,
   DescribeResult,
   HistogramResult,
-} from './descriptive-stats.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 export {
   wolframQuantile,
@@ -397,7 +416,7 @@ export {
   percentileofscore,
   median_abs_deviation,
   trimmean,
-} from './reductions/quantile-extra.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 export type {
   WolframQuantileParams,
   HyndmanFanType,
@@ -409,9 +428,14 @@ export type {
   MedianAbsDeviationOptions,
   TrimmeanFlag,
   TrimmeanOptions,
-} from './reductions/quantile-extra.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
-export { boxcox, boxcox_llf, boxcox_normmax, boxcox_normplot } from './reductions/boxcox.js';
+export {
+  boxcox,
+  boxcox_llf,
+  boxcox_normmax,
+  boxcox_normplot,
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 export type {
   BoxCoxNormmaxMethod,
   BoxCoxNormmaxOptions,
@@ -419,14 +443,14 @@ export type {
   BoxCoxResult,
   BoxCoxNormplotOptions,
   BoxCoxNormplotResult,
-} from './reductions/boxcox.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 export {
   binned_statistic,
   binned_statistic_2d,
   binned_statistic_dd,
   hist,
-} from './reductions/binned-statistic.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 export type {
   BinnedStatisticKind,
   BinnedStatisticResult,
@@ -436,7 +460,7 @@ export type {
   BinnedStatisticDDResult,
   BinnedStatisticDDOptions,
   HistResult,
-} from './reductions/binned-statistic.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 export {
   bounds,
@@ -459,7 +483,7 @@ export {
   AugmentedSymmetricPolynomial,
   boxplot,
   boxplotgraph,
-} from './reductions/descriptive-extra.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 export type {
   NanFlagDimOptions,
   BoundsResult,
@@ -480,7 +504,7 @@ export type {
   BoxplotSummary,
   BoxplotGraphOptions,
   BoxplotGraphResult,
-} from './reductions/descriptive-extra.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 export {
   corrcov,
@@ -493,7 +517,7 @@ export {
   xcov,
   AbsoluteCorrelation,
   BlomqvistBeta,
-} from './association/correlation-extra.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 export type {
   CorrCovResult,
   CholCovResult,
@@ -509,7 +533,7 @@ export type {
   XCorrScale,
   XCorrOptions,
   XCorrResult,
-} from './association/correlation-extra.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 export {
   fit,
@@ -519,7 +543,7 @@ export {
   ConfidenceLevel,
   ConfidenceTransform,
   BarlowProschanImportance,
-} from './distributions/fit-generic.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 export type {
   FitFamilyName,
   CustomFitSpec,
@@ -533,7 +557,7 @@ export type {
   CustomConfidenceTransform,
   ConfidenceTransformSpec,
   ReliabilitySystemSpec,
-} from './distributions/fit-generic.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 export {
   CentralFeature,
@@ -548,7 +572,7 @@ export {
   AnomalyDetection,
   ComponentMeasurements,
   kde,
-} from './regression/spatial-and-clustering.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 export type {
   ClusterDistanceMetricName,
   CentralFeatureOptions,
@@ -574,7 +598,7 @@ export type {
   KdeSupport,
   KdeOptions,
   KdeResult,
-} from './regression/spatial-and-clustering.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 export {
   EventSeries,
@@ -585,7 +609,7 @@ export {
   EditDistance,
   SequenceCount,
   Association,
-} from './regression/timeseries-and-wolfram.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 export type {
   EventSeriesObject,
   TimeSeriesResamplingMethod,
@@ -602,7 +626,7 @@ export type {
   EditDistanceOptions,
   SequenceCountOptions,
   AssociationObject,
-} from './regression/timeseries-and-wolfram.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 export {
   TakeLargestBy,
@@ -634,7 +658,7 @@ export {
   yeojohnson_normmax,
   yeojohnson_normplot,
   zmap,
-} from './descriptive-parity-1685.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 export type {
   DescriptiveVector,
@@ -670,7 +694,7 @@ export type {
   WatershedOptions,
   WeightsSpec,
   WilksInput,
-} from './descriptive-parity-1685.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 export {
   ContraharmonicMean,
@@ -690,7 +714,7 @@ export {
   scoreatpercentile,
   sigmaclip,
   SnDispersion,
-} from './reductions/descriptive-p2-moments.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 export type {
   NumericSeq,
   P2WolframQuantileParams,
@@ -707,7 +731,7 @@ export type {
   ScoreAtPercentileMethod,
   ScoreAtPercentileOptions,
   SigmaClipResult,
-} from './reductions/descriptive-p2-moments.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 export {
   contingtbl,
@@ -723,7 +747,7 @@ export {
   ppcc_plot,
   probplot,
   qqplot,
-} from './association/descriptive-p2-association.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 export type {
   AssocNumericSeq,
   AssocNumericMatrix,
@@ -741,7 +765,7 @@ export type {
   PpccPlotResult,
   PpccMaxOptions,
   QqPlotResult,
-} from './association/descriptive-p2-association.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 export {
   CriticalityFailureImportance,
@@ -763,7 +787,7 @@ export {
   RiskReductionImportance,
   sobol_indices,
   StructuralImportance,
-} from './distributions/descriptive-p2-distributions.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 export type {
   DistNumericSeq,
   DifferentialEntropyMethod,
@@ -785,7 +809,7 @@ export type {
   SobolIndicesResult,
   CoherentSystemSpec,
   RiskImportanceOptions,
-} from './distributions/descriptive-p2-distributions.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 export {
   DesignMatrix,
@@ -800,7 +824,7 @@ export {
   SpatialEstimatorFunction,
   SpatialJ,
   supsmooth,
-} from './regression/descriptive-p2-smoothing.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 export type {
   SmoothNumericSeq,
   SpatialPointCloud,
@@ -817,7 +841,7 @@ export type {
   VariogramModelName,
   SpatialEstimateOptions,
   SpatialEstimatorObject,
-} from './regression/descriptive-p2-smoothing.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 export {
   CoordinateBoundingBox,
@@ -838,7 +862,7 @@ export {
   SmithWatermanSimilarity,
   SortBy,
   TakeLargest,
-} from './regression/descriptive-p2-wolfram-utils.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 export type {
   CliqueGraphInput,
   FindKCliqueOptions,
@@ -853,7 +877,7 @@ export type {
   ServiceHandler,
   SmithWatermanOptions,
   SmithWatermanAlignment,
-} from './regression/descriptive-p2-wolfram-utils.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 export {
   CriterionFunction,
@@ -869,7 +893,7 @@ export {
   SpatialNoiseLevel,
   SpatialTrendFunction,
   StrataVariables,
-} from './regression/descriptive-p2-descriptors.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 export type {
   CriterionName,
   CriterionInput,
@@ -893,17 +917,190 @@ export type {
   SpatialTrendSpec,
   StratifyResult,
   StrataVariablesSpec,
-} from './regression/descriptive-p2-descriptors.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
-export * from './inference/contingency-tables.js';
-export * from './inference/exact-and-count-tests.js';
-export * from './inference/nonparametric-location-scale.js';
-export * from './inference/edf-and-gof-tests.js';
-export * from './inference/resampling-and-meta.js';
-export * from './association/association-tests.js';
-export * from './regression/anova-models.js';
-export * from './regression/manova-and-canonical.js';
-export * from './regression/repeated-measures.js';
+export {
+  contingencyMargins,
+  expectedFreq,
+  crosstab,
+  contingencyAssociation,
+  oddsRatio,
+  relativeRisk,
+  type CrosstabValue,
+  type CrosstabOptions,
+  type CrosstabResult,
+  type TwoWayCrosstabResult,
+  type ContingencyAssociationMethod,
+  type ContingencyAssociationOptions,
+  type OddsRatioOptions,
+  type RatioConfidenceInterval,
+  type OddsRatioResult,
+  type RelativeRiskResult,
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
+export {
+  barnardExact,
+  boschlooExact,
+  poissonMeansTest,
+  quantileTest,
+  type BarnardExactOptions,
+  type Exact2x2Result,
+  type BoschlooExactOptions,
+  type PoissonMeansTestOptions,
+  type QuantileTestOptions,
+  type QuantileTestResult,
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
+export {
+  alexandergovern,
+  ansari,
+  brunnermunzel,
+  bwsTest,
+  conoverTest,
+  fligner,
+  moodScaleTest,
+  pageTrendTest,
+  ranksums,
+  siegelTukeyTest,
+  type StatPValueResult,
+  type AnsariOptions,
+  type BrunnerMunzelOptions,
+  type BwsTestOptions,
+  type ConoverTestResult,
+  type FlignerOptions,
+  type MoodScaleTestOptions,
+  type PageTrendTestOptions,
+  type PageTrendTestResult,
+  type RanksumsOptions,
+  type SiegelTukeyOptions,
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
+export {
+  andersonKsamp,
+  cramerVonMises,
+  cramerVonMises2Samp,
+  eppsSingleton2Samp,
+  kuiperTest,
+  watsonUSquareTest,
+  type CdfSpec,
+  type AndersonKsampOptions,
+  type AndersonKsampResult,
+  type CramerVonMises2SampOptions,
+  type EppsSingletonOptions,
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
+export {
+  combinePvalues,
+  dunnett,
+  monteCarloTest,
+  goodnessOfFit,
+  statisticalPower,
+  logRankTest,
+  varianceEquivalenceTest,
+  verifyTestAssumptions,
+  type CombinePvaluesOptions,
+  type DunnettOptions,
+  type DunnettResult,
+  type MonteCarloTestOptions,
+  type MonteCarloTestResult,
+  type GoodnessOfFitDistName,
+  type GoodnessOfFitCustomDist,
+  type GoodnessOfFitStatistic,
+  type GoodnessOfFitOptions,
+  type GoodnessOfFitResult,
+  type StatisticalPowerOptions,
+  type StatisticalPowerResult,
+  type SurvivalGroup,
+  type LogRankWeight,
+  type LogRankOptions,
+  type LogRankResult,
+  type VarianceEquivalenceMethod,
+  type VarianceEquivalenceOptions,
+  type VarianceEquivalenceResult,
+  type AssumptionTargetTest,
+  type AssumptionCheck,
+  type VerifyAssumptionsOptions,
+  type VerifyAssumptionsResult,
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
+export {
+  blomqvistBetaTest,
+  chatterjeexi,
+  somersd,
+  goodmanKruskalGammaTest,
+  hoeffdingDTest,
+  multiscaleGraphcorr,
+  pearsonCorrelationTest,
+  pointbiserialr,
+  spearmanrho,
+  spearmanRankTest,
+  weightedtau,
+  type AssociationTestResult,
+  type BlomqvistBetaOptions,
+  type ChatterjeeXiOptions,
+  type OrdinalAssociationOptions,
+  type SomersDResult,
+  type GoodmanKruskalGammaResult,
+  type MultiscaleGraphcorrOptions,
+  type MultiscaleGraphcorrResult,
+  type PearsonCorrelationTestOptions,
+  type PearsonCorrelationTestResult,
+  type SpearmanRhoOptions,
+  type WeightedTauOptions,
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
+export {
+  dummyvar,
+  groupmeans,
+  anovan,
+  coeftest,
+  margmean,
+  varianceComponent,
+  type FactorLabel,
+  type GroupMeanEntry,
+  type AnovaTableRow,
+  type AnovanOptions,
+  type AnovanResult,
+  type AnovaCoefTestModelInput,
+  type AnovaCoefTestResult,
+  type MarginalMeanEntry,
+  type MargmeanOptions,
+  type VarianceComponentOptions,
+  type VarianceComponentResult,
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
+export {
+  manova1,
+  manova,
+  pillaiTraceTest,
+  wilksWTest,
+  canoncorr,
+  canonvars,
+  mardiaSkewnessTest,
+  mardiaKurtosisTest,
+  mardiaCombinedTest,
+  baringhausHenzeTest,
+  type MultivariateStatDetail,
+  type ManovaStatsBundle,
+  type Manova1Options,
+  type Manova1Result,
+  type ManovaOptions,
+  type ManovaEffectResult,
+  type ManovaResult,
+  type CanonCorrStats,
+  type CanonCorrResult,
+  type CanonVarsResult,
+  type MardiaTestOptions,
+  type MardiaSkewnessResult,
+  type MardiaKurtosisResult,
+  type MardiaCombinedResult,
+  type BaringhausHenzeOptions,
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
+export {
+  RepeatedMeasuresModel,
+  fitrm,
+  mauchly,
+  sphericityEpsilon,
+  ranova,
+  type MauchlyResult,
+  type SphericityEpsilonResult,
+  type RanovaRow,
+  type RanovaResult,
+  type FitrmOptions,
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 export {
   movfun,
@@ -919,7 +1116,7 @@ export {
   smoothdata,
   smoothdata2,
   trenddecomp,
-} from './moving-window.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 export type {
   MovWindowSpec,
   MovEndpoints,
@@ -932,7 +1129,7 @@ export type {
   TrendDecompMethod,
   TrendDecompOptions,
   TrendDecompResult,
-} from './moving-window.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 export {
   ismissing,
@@ -951,7 +1148,7 @@ export {
   islocalmin,
   islocalmax2,
   islocalmin2,
-} from './missing-outliers.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 export type {
   FillMissingMethod,
   FillMissing2Method,
@@ -968,7 +1165,7 @@ export type {
   FlatSelection,
   LocalExtremaOptions,
   LocalExtrema2Options,
-} from './missing-outliers.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 export {
   histcounts,
@@ -983,7 +1180,7 @@ export {
   groupfilter,
   accumarray,
   summary,
-} from './group-ops.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 export type {
   HistBinMethod,
   HistNormalization,
@@ -1006,7 +1203,7 @@ export type {
   GroupTransformMethod,
   VariableSummary,
   TableSummary,
-} from './group-ops.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 export {
   pdist,
@@ -1071,7 +1268,7 @@ export {
   ExhaustiveSearcher,
   HnswSearcher,
   hnswSearcher,
-} from './spatial-clustering.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 export type {
   SpatialSeed,
@@ -1118,9 +1315,9 @@ export type {
   HnswSearcherOptions,
   HnswKnnSearchOptions,
   HnswRangeSearchOptions,
-} from './spatial-clustering.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
-export { fitlm, linhyptest } from './regression/linear-model.js';
+export { fitlm, linhyptest } from '@danielsimonjr/mathts-statistics/internal/analysis';
 export type {
   LinearModelClass,
   LinHypTestResult,
@@ -1135,7 +1332,7 @@ export type {
   LinearModelPredictOptions,
   LinearModelTabularData,
   FitLmOptions,
-} from './regression/linear-model.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 export {
   fullfact,
@@ -1182,7 +1379,7 @@ export {
   Uniform,
   Weibull,
   montecarlo,
-} from './doe.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 export type {
   DoeSeed,
   DoeModelSpec,
@@ -1247,7 +1444,7 @@ export type {
   MonteCarloDistSpec,
   MonteCarloSimOptions,
   MonteCarloSimResult,
-} from './doe.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 export {
   capability,
@@ -1257,7 +1454,7 @@ export {
   taguchiDOE,
   taguchiTypes,
   mtaguchi,
-} from './quality-control.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 export type {
   CapabilityOptions,
   CapabilityResult,
@@ -1278,7 +1475,7 @@ export type {
   TaguchiDOEOptions,
   TaguchiDOEResult,
   MTaguchiResult,
-} from './quality-control.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 export {
   survival,
@@ -1291,7 +1488,7 @@ export {
   accelfactor,
   meanfailtime,
   distfcn,
-} from './survival.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 export type {
   SurvivalConfType,
   SurvivalOptions,
@@ -1308,7 +1505,7 @@ export type {
   DistFcnType,
   FitAccLifeOptions,
   StressInput,
-} from './survival.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 // --- #1677: distribution families and MATLAB procedures ---
 export {
@@ -1378,7 +1575,7 @@ export {
   johnsrnd,
   HamiltonianSampler,
   hmcSampler,
-} from './distributions/distribution-families.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 export type {
   GeometricDistOptions,
   EmpiricalDistOptions,
@@ -1445,7 +1642,7 @@ export type {
   TuneSamplerOptions,
   DrawSamplesOptions,
   ChainDiagnostics,
-} from './distributions/distribution-families.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 // --- #1678: distribution families, part 2, and MATLAB estimators and tests ---
 export {
   ksdensity,
@@ -1518,7 +1715,7 @@ export {
   vonMisesDist,
   wblrnd,
   ztest,
-} from './distributions/distribution-families-1678.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 export type {
   AnovaSummary,
   EffectSizeName,
@@ -1571,7 +1768,7 @@ export type {
   StableParameterization,
   VarTestResult,
   ZTestResult,
-} from './distributions/distribution-families-1678.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 // --- end #1678 ---
 
 // --- #1679: distribution families, part 3, copulas and random objects ---
@@ -1653,7 +1850,7 @@ export {
   hyperexponentialDist,
   jointCategoricalDist,
   smithBainDist,
-} from './distributions/distribution-families-1679.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 export type {
   BinormalDistribution,
   CategoricalDistribution,
@@ -1674,10 +1871,251 @@ export type {
   JointCategoricalDistribution,
   MatrixDistribution,
   NestedWeights,
-} from './distributions/distribution-families-1679.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 // --- end #1679 ---
 
-export * from './stochastic-processes.js';
+export {
+  ARProcess,
+  MAProcess,
+  ARMAProcess,
+  ARIMAProcess,
+  SARMAProcess,
+  SARIMAProcess,
+  FARIMAProcess,
+  ARCHProcess,
+  GARCHProcess,
+  TimeSeriesInvertibility,
+  WienerProcess,
+  GeometricBrownianMotionProcess,
+  OrnsteinUhlenbeckProcess,
+  CoxIngersollRossProcess,
+  BrownianBridgeProcess,
+  ItoProcess,
+  StratonovichProcess,
+  FractionalBrownianMotionProcess,
+  FractionalGaussianNoiseProcess,
+  TelegraphProcess,
+  RandomWalkProcess,
+  PoissonProcess,
+  CompoundPoissonProcess,
+  InhomogeneousPoissonProcess,
+  RenewalProcess,
+  CompoundRenewalProcess,
+  BernoulliProcess,
+  BinomialProcess,
+  DiscreteMarkovProcess,
+  ContinuousMarkovProcess,
+  MarkovProcessProperties,
+  TransformedProcess,
+  HiddenMarkovProcess,
+  FindHiddenMarkovStates,
+  hmmdecode,
+  hmmestimate,
+  hmmgenerate,
+  hmmtrain,
+  hmmviterbi,
+  ErlangB,
+  ErlangC,
+  QueueingProcess,
+  QueueingNetworkProcess,
+  QueueProperties,
+  PoissonPointProcess,
+  InhomogeneousPoissonPointProcess,
+  BinomialPointProcess,
+  MaternPointProcess,
+  ThomasPointProcess,
+  CauchyPointProcess,
+  NeymanScottPointProcess,
+  HardcorePointProcess,
+  StraussPointProcess,
+  StraussHardcorePointProcess,
+  PenttinenPointProcess,
+  DiggleGatesPointProcess,
+  DiggleGrattonPointProcess,
+  GibbsPointProcess,
+  PointProcessEstimator,
+  EstimatedPointProcess,
+  FindPointProcessParameters,
+  PointProcessFitTest,
+  PointProcessParameterQ,
+  PointProcessParameterAssumptions,
+  RandomFunction,
+  KalmanFilter,
+  EstimatedProcess,
+  FindProcessParameters,
+  ProcessParameterQ,
+  ProcessParameterAssumptions,
+  MovingMap,
+  AdjustTimeSeriesForecast,
+  CastColumns,
+  Databin,
+  EventSeriesAccumulate,
+  EventSeriesLookup,
+  EventSeriesQ,
+  FindAstroEvent,
+  HolidayCalendar,
+  MergingFunction,
+  MinimumTimeIncrement,
+  PivotToColumns,
+  PowerSpectralDensity,
+  RegularlySampledQ,
+  RenameColumns,
+  ResamplingMethod,
+  TimeObservationWindow,
+  TimeSeriesAggregate,
+  TimeSeriesEvents,
+  TimeSeriesInsert,
+  type ProcessSeedOptions,
+  type DistLike,
+  type SpatialRegion,
+  type NormalizedSpatialRegion,
+  type SpatialPointData,
+  type ResamplingMethodSpec,
+  type MergingFunctionSpec,
+  type TimeObservationWindowSpec,
+  type HolidayCalendarSpec,
+  type TimeSeriesData,
+  type EventSeriesData,
+  type TemporalData,
+  type SeriesInput,
+  type SeriesRecord,
+  type RowTable,
+  type ColumnarTable,
+  type TabularData,
+  type SARMASeasonalSpec,
+  type SARMASeasonalInput,
+  type SARIMASeasonalSpec,
+  type SARIMASeasonalInput,
+  type BaseLinearProcess,
+  type ARProcessSpec,
+  type MAProcessSpec,
+  type ARMAProcessSpec,
+  type ARIMAProcessSpec,
+  type SARMAProcessSpec,
+  type SARIMAProcessSpec,
+  type FARIMAProcessSpec,
+  type ARCHProcessSpec,
+  type GARCHProcessSpec,
+  type LinearTimeSeriesProcess,
+  type WienerProcessSpec,
+  type GeometricBrownianMotionProcessSpec,
+  type OrnsteinUhlenbeckProcessSpec,
+  type CoxIngersollRossProcessSpec,
+  type BrownianBridgeProcessSpec,
+  type SDESpecOptions,
+  type ItoProcessSpec,
+  type StratonovichProcessSpec,
+  type FractionalBrownianMotionProcessSpec,
+  type FractionalGaussianNoiseProcessSpec,
+  type TelegraphProcessSpec,
+  type RandomWalkProcessSpec,
+  type PoissonProcessSpec,
+  type CompoundPoissonProcessSpec,
+  type InhomogeneousPoissonProcessSpec,
+  type RenewalProcessSpec,
+  type CompoundRenewalProcessSpec,
+  type BernoulliProcessSpec,
+  type BinomialProcessSpec,
+  type DiscreteMarkovProcessSpec,
+  type ContinuousMarkovProcessSpec,
+  type StochasticProcessRef,
+  type TransformedProcessSpec,
+  type MarkovProcessPropertiesResult,
+  type ContinuousOrMarkovProcess,
+  type HiddenMarkovProcessSpec,
+  type HMMOptions,
+  type HMMDecodeResult,
+  type HMMGenerateResult,
+  type HMMGenerateOptions,
+  type HMMEstimateOptions,
+  type HMMEstimateResult,
+  type HMMTrainOptions,
+  type HMMTrainResult,
+  type QueueKind,
+  type QueueingProcessSpec,
+  type QueueingNetworkProcessSpec,
+  type SingleQueuePropertiesResult,
+  type NetworkQueuePropertiesResult,
+  type BasePointProcess,
+  type PoissonPointProcessSpec,
+  type InhomogeneousPoissonPointProcessSpec,
+  type BinomialPointProcessSpec,
+  type MaternPointProcessSpec,
+  type ThomasPointProcessSpec,
+  type CauchyPointProcessSpec,
+  type NeymanScottPointProcessSpec,
+  type HardcorePointProcessSpec,
+  type StraussPointProcessSpec,
+  type StraussHardcorePointProcessSpec,
+  type PenttinenPointProcessSpec,
+  type DiggleGatesPointProcessSpec,
+  type DiggleGrattonPointProcessSpec,
+  type GibbsPointProcessInput,
+  type GibbsPointProcessSpec,
+  type SpatialPointProcess,
+  type PointProcessEstimatorMethod,
+  type PointProcessEstimatorSpec,
+  type PointProcessEstimationOptions,
+  type FindPointProcessParametersResult,
+  type PointProcessFitTestOptions,
+  type PointProcessFitTestResult,
+  type PointProcessParameterAssumptionsResult,
+  type AnyStochasticProcess,
+  type TimeRangeSpec,
+  type RandomFunctionOptions,
+  type KalmanStateSpaceModel,
+  type KalmanFilterOptions,
+  type KalmanFilterResult,
+  type ProcessEstimationOptions,
+  type FindProcessParametersResult,
+  type ProcessParameterAssumptionsResult,
+  type SpectralProcess,
+  type DatabinEntry,
+  type DatabinData,
+  type DatabinRangeSpec,
+  type EventSeriesLookupOptions,
+  type MovingMapWindowSpec,
+  type MovingMapPadding,
+  type TimeSeriesAggregateOptions,
+  type TimeSeriesEventThreshold,
+  type AdjustedForecastResult,
+  type AstroEventType,
+  type FindAstroEventOptions,
+  type AstroEventResult,
+  type PowerSpectralDensityOptions,
+  type ColumnCastTarget,
+  type PivotToColumnsOptions,
+  type MergingStrategyName,
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
+
+// Random processes and time series, part 2 (#1692)
+export {
+  TimeSeriesQ,
+  TimeSeriesMap,
+  TimeSeriesMapThread,
+  TimeSeriesThread,
+  TimeSeriesShift,
+  TimeSeriesRescale,
+  TimeSeriesWindow,
+  TransformMissing,
+  TransformAnomalies,
+  ToInvertibleTimeSeries,
+  WeakStationarity,
+  WhiteNoiseProcess,
+  VarianceGammaPointProcess,
+  type TimedSeriesData,
+  type TimeBound,
+  type WindowDaySpec,
+  type TimeSeriesWindowOptions,
+  type TimeSeriesThreadOptions,
+  type TransformMissingMethod,
+  type TransformSeedOptions,
+  type AnomalyTransform,
+  type AnomalyTest,
+  type AnomalyDetector,
+  type WhiteNoiseProcessSpec,
+  type VarianceGammaPointProcessSpec,
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 // ---------------------------------------------------------------------------
 // Sequence alignment and point-pattern function objects (#1657)
@@ -1715,7 +2153,7 @@ export {
   nctdtridf,
   nctdtrinc,
 } from '@danielsimonjr/mathts-statistics/internal/analysis';
-export { RankedMax, RankedMin } from './ranked-extremes.js';
+export { RankedMax, RankedMin } from '@danielsimonjr/mathts-statistics';
 // --- #1680, #1681: distribution families, parts 4 and 5 ---
 export {
   asymmetricLaplaceDist,
@@ -1831,7 +2269,7 @@ export {
   yuleSimonDist,
   zipfDist,
   zipfianDist,
-} from './distributions/distribution-families-1680.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 export type {
   CorrelationDistribution,
   JointDensitySpec,
@@ -1868,7 +2306,7 @@ export type {
   UniformGraphOptions,
   UnivariateDensitySpec,
   VonMisesFisherDistribution,
-} from './distributions/distribution-families-1680.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 // --- end #1680, #1681 ---
 // Mathcad hypergeometric functions in the order (m, a, b, n) (#1712)
 export {
@@ -1906,7 +2344,7 @@ export {
   unifit,
   wblfit,
   wbllike,
-} from './distributions/distribution-fits-1687.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 export type {
   ArchimedeanCopulaFit,
   BootciOptions,
@@ -1922,5 +2360,5 @@ export type {
   ParamciType,
   ScalarFitEstimate,
   StudentCopulaFit,
-} from './distributions/distribution-fits-1687.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 // --- end #1687 ---

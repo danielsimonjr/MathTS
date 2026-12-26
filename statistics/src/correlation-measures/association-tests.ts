@@ -15,7 +15,7 @@
  */
 import { mulberry32 as _makeMulberry32 } from '@danielsimonjr/mathts-core';
 import { betaincScalar } from '@danielsimonjr/mathts-core/special';
-import { rankdata, spearman } from '@danielsimonjr/mathts-statistics/kernels';
+import { rankdata, spearman } from '../native.js';
 import { hasNaN, numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 import { nativeMatrixRows, type NativeMatrixInput } from '@danielsimonjr/mathts-geometry/internal';
 import { betaQuantile, normalQuantile } from '../distribution-functions/cdf-quantile.js';

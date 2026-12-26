@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/numeric/splines-and-interpolation/shape-preserving.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/shape-preserving.ts)
+**Source:** [`signal/src/numeric/splines-and-interpolation/shape-preserving.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/numeric/splines-and-interpolation/shape-preserving.ts)
 
 **Surfaces:** functions export
 
@@ -14,7 +14,6 @@
 makima(x: SplineVectorInput, y: SplineVectorInput): PPForm
 makima(x: SplineVectorInput, y: SplineVectorInput, xq: number): number
 makima(x: SplineVectorInput, y: SplineVectorInput, xq: SplineVectorInput): number[]
-makima(x: SplineVectorInput, y: SplineVectorInput, xq?: number | SplineVectorInput): PPForm | number | number[]
 ```
 
 <!-- END GENERATED -->

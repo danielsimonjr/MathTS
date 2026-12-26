@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/time-scale/ridge-tracking.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/time-scale/ridge-tracking.ts)
+**Source:** [`signal/src/signal/time-scale/ridge-tracking.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/time-scale/ridge-tracking.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-tfridge(tfm: TimeFrequencyMatrix, f: SignalInput, penalty = 0, opts?: TfridgeOptions): TfridgeResult
+tfridge(tfm: TimeFrequencyMatrix, f: SignalInput, penalty?: number, opts?: TfridgeOptions): TfridgeResult
 ```
 
 <!-- END GENERATED -->

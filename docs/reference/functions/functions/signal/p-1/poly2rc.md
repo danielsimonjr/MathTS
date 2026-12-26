@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/linear-prediction/reflection-conversions.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/linear-prediction/reflection-conversions.ts)
+**Source:** [`signal/src/signal/linear-prediction/reflection-conversions.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/linear-prediction/reflection-conversions.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-poly2rc(a: SignalInput, e = 0): ReflectionResult
+poly2rc(a: SignalInput, e?: number): ReflectionResult
 ```
 
 **See Also:** [`ac2poly`](../a/ac2poly.md) · [`ac2rc`](../a/ac2rc.md) · [`is2rc`](../i-3/is2rc.md) · [`lar2rc`](../l/lar2rc.md) · [`lsf2poly`](../l/lsf2poly.md) · [`poly2ac`](poly2ac.md) · [`poly2lsf`](poly2lsf.md) · [`rc2ac`](../r-1/rc2ac.md)

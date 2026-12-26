@@ -164,25 +164,53 @@ export {
   boxForScalarConversion,
   BridgeDenseMatrix,
   BridgeSparseMatrix,
+  createColumn,
   createCompatMapSlices,
+  createCompatResize,
+  createConcat,
+  createConcatForCompat,
+  createCount,
+  createCross,
   createCtranspose,
   createDet,
   createDiag,
   createDiagForCompat,
+  createDiff,
   createDot,
   createEigs,
+  createFilter,
   createFlatten,
+  createForEach,
+  createGetMatrixDataType,
   createIdentity,
   createInv,
   createInvForCompat,
+  createKron,
+  createMap,
+  createMapWithSparseResult,
+  createMatrixFromColumns,
+  createMatrixFromFunction,
+  createMatrixFromRows,
+  createOnes,
+  createPinv,
   createQr,
   createQrForCompat,
+  createRange,
   createReshape,
+  createResize,
+  createRotate,
+  createRotationMatrix,
+  createRow,
   createSize,
+  createSqrtm,
+  createSqrtmForCompat,
+  createSqueeze,
+  createTrace,
   createTranspose,
   createUsolve,
   createZeros,
   createZerosAndOnes,
+  rankFactorizationPinv,
   type BridgeMatrix,
   unscaledDet,
   registerUnaryDispatch,
@@ -249,20 +277,20 @@ export {
   type TypedBuilder,
 } from '@danielsimonjr/mathts-arithmetic/internal';
 export { createCompare } from '../relational/compare.js';
-export { createCompatBridgeSum, createSum } from '../statistics/reductions/sum.js';
+export { createCompatBridgeSum, createSum } from '@danielsimonjr/mathts-statistics';
 export { createConj } from '../complex/conj.js';
 export { createEqual } from '../relational/equal.js';
 export { createEqualScalar } from '../relational/equalScalar.js';
 export { createIm } from '../complex/im.js';
 export { createLarger } from '../relational/larger.js';
 export { createLargerEq } from '../relational/largerEq.js';
-export { createMax } from '../statistics/reductions/max.js';
-export { createMean } from '../statistics/reductions/mean.js';
-export { createMin } from '../statistics/reductions/min.js';
+export { createMax } from '@danielsimonjr/mathts-statistics';
+export { createMean } from '@danielsimonjr/mathts-statistics';
+export { createMin } from '@danielsimonjr/mathts-statistics';
 export { createRe } from '../complex/re.js';
 export { createSmaller } from '../relational/smaller.js';
 export { createSmallerEq } from '../relational/smallerEq.js';
-export { createVarianceDdof, createVariance } from '../statistics/reductions/variance.js';
+export { createVarianceDdof, createVariance } from '@danielsimonjr/mathts-statistics';
 export { createSelectedMatrix, createSelectedSparse } from './selected-matrix.js';
 export type { MathNode } from '@danielsimonjr/mathts-expression';
 export {
@@ -283,20 +311,18 @@ export type {
 export { createBitNot } from '../bitwise/bitNot.js';
 export { createArg } from './complex-arg.js';
 export { createNot } from '../logical/not.js';
-export { createFilter } from '../matrix-functions/iteration/filter.js';
-export { createForEach } from '../matrix-functions/iteration/forEach.js';
-export { createGetMatrixDataType } from '../matrix-functions/shape/getMatrixDataType.js';
-export { createMap, createMapWithSparseResult } from '../matrix-functions/iteration/map.js';
-export { createSqueeze } from '../matrix-functions/shape/squeeze.js';
 export {
   combinations as typedCombinations,
   combinationsWithRep as typedCombinationsWithRep,
   multinomial as typedMultinomial,
   permutations as typedPermutations,
 } from '../combinatorics/counts.js';
-export { createLgamma, createCompatLgamma } from '../probability/lgamma.js';
-export { createPickRandom } from '../probability/pickRandom.js';
-export { createRandom } from '../probability/random.js';
+export {
+  createLgamma,
+  createCompatLgamma,
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
+export { createPickRandom } from '@danielsimonjr/mathts-statistics/internal/analysis';
+export { createRandom } from '@danielsimonjr/mathts-statistics/internal/analysis';
 export { createErf, createCompatErf } from '../special/integrals-and-elliptic/erf.js';
 export { createFormat } from '../string/format.js';
 export { createPrint } from '../string/print.js';
@@ -328,21 +354,14 @@ export {
   createTan,
   createTanh,
 } from '@danielsimonjr/mathts-trigonometry/internal';
-export { createCompatToBest, createToBest } from '../unit-functions/toBest.js';
+export { createCompatToBest, createToBest, createTo } from '@danielsimonjr/mathts-units/internal';
 export { createIsPrime } from '../numbertheory/isPrime.js';
-export { createRandomInt } from '../probability/randomInt.js';
-export { createCompatMode, createMode } from '../statistics/reductions/mode.js';
-export { createCompatProd, createProd } from '../statistics/reductions/prod.js';
+export { createRandomInt } from '@danielsimonjr/mathts-statistics/internal/analysis';
+export { createCompatMode, createMode } from '@danielsimonjr/mathts-statistics';
+export { createCompatProd, createProd } from '@danielsimonjr/mathts-statistics';
 export { createBin } from '../string/bin.js';
 export { createHex } from '../string/hex.js';
 export { createOct } from '../string/oct.js';
-export { createOnes } from '../matrix-functions/builders/ones.js';
-export { createKron } from '../matrix-functions/linear-algebra/kron.js';
-export { createMatrixFromFunction } from '../matrix-functions/builders/matrixFromFunction.js';
-export { createMatrixFromColumns } from '../matrix-functions/builders/matrixFromColumns.js';
-export { createMatrixFromRows } from '../matrix-functions/builders/matrixFromRows.js';
-export { createCount } from '../matrix-functions/iteration/count.js';
-export { createTrace } from '../matrix-functions/linear-algebra/trace.js';
 export {
   acceleratedDet,
   correctEigs,
@@ -356,12 +375,10 @@ export { createLsolve, createLsolveForCompat } from '../algebra/solver/lsolve.js
 export { createLsolveAll } from '../algebra/solver/lsolveAll.js';
 export { createUsolveAll } from '../algebra/solver/usolveAll.js';
 export { createCatalan } from '../combinatorics/catalan.js';
-export { createConcatForCompat, createConcat } from '../matrix-functions/shape/concat.js';
-export { createCompatResize, createResize } from '../matrix-functions/shape/resize.js';
 export { createSubset } from '../matrix-functions/shape/subset.js';
-export { createBernoulli } from '../probability/bernoulli.js';
+export { createBernoulli } from '@danielsimonjr/mathts-statistics/internal/analysis';
 export { createZpk2tf } from '../signal/systems/zpk2tf.js';
-export { createCumSum } from '../statistics/reductions/cumsum.js';
+export { createCumSum } from '@danielsimonjr/mathts-statistics';
 export { createBitAnd } from '../bitwise/bitAnd.js';
 export { createBitOr } from '../bitwise/bitOr.js';
 export { createBitXor } from '../bitwise/bitXor.js';
@@ -373,16 +390,16 @@ export { createXor } from '../logical/xor.js';
 export { createCompareText } from '../relational/compareText.js';
 export { createDeepEqual } from '../relational/deepEqual.js';
 export { createUnequal } from '../relational/unequal.js';
-export { createTo } from '../unit-functions/to.js';
 export { createAnd } from '../logical/and.js';
 export { createComposition } from '../combinatorics/composition.js';
 export {
   createPartitionSelect,
   partitionSelectInPlace,
 } from '../matrix-functions/iteration/partitionSelect.js';
-export { createPinv, rankFactorizationPinv } from '../matrix-functions/linear-algebra/pinv.js';
-export { createRange } from '../matrix-functions/builders/range.js';
-export { createGamma, createSelectedGamma } from '../probability/gamma.js';
+export {
+  createGamma,
+  createSelectedGamma,
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 export { createCompareNatural } from '../relational/compareNatural.js';
 export { createEqualText } from '../relational/equalText.js';
 export { createNullish } from '../logical/nullish.js';
@@ -393,7 +410,10 @@ export {
   pointLineDistance2d,
   mapPairwiseDistances,
 } from '@danielsimonjr/mathts-geometry/internal';
-export { createFactorial, createSelectedFactorial } from '../probability/factorial.js';
+export {
+  createFactorial,
+  createSelectedFactorial,
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 export { createSetSize } from '../set/setSize.js';
 export { createSort } from '../matrix-functions/iteration/sort.js';
 export { createRoundedStirlingS2, createStirlingS2 } from '../combinatorics/stirlingS2.js';
@@ -442,11 +462,6 @@ export {
   mathTyped as coreTyped,
   createMathTSTyped,
 } from '@danielsimonjr/mathts-core';
-export { createColumn } from '../matrix-functions/shape/column.js';
-export { createRow } from '../matrix-functions/shape/row.js';
-export { createCross } from '../matrix-functions/linear-algebra/cross.js';
-export { createDiff } from '../matrix-functions/iteration/diff.js';
-export { createSqrtm, createSqrtmForCompat } from '../matrix-functions/linear-algebra/sqrtm.js';
 export { createLup } from '../algebra/decomposition/lup.js';
 export { createSlu } from '../algebra/decomposition/slu.js';
 export { createCsChol } from '../algebra/sparse/csChol.js';
@@ -458,9 +473,9 @@ export {
   createIntersection3d,
   createSelectedIntersect,
 } from '@danielsimonjr/mathts-geometry/internal';
-export { createMedian } from '../statistics/reductions/median.js';
-export { createQuantileSeq } from '../statistics/reductions/quantileSeq.js';
-export { createKldivergence } from '../probability/kldivergence.js';
+export { createMedian } from '@danielsimonjr/mathts-statistics';
+export { createQuantileSeq } from '@danielsimonjr/mathts-statistics';
+export { createKldivergence } from '@danielsimonjr/mathts-statistics/internal/analysis';
 export { createFreqz } from '../signal/spectral/freqz.js';
 export { createSetCartesian } from '../set/setCartesian.js';
 export { createSetDifference } from '../set/setDifference.js';
@@ -474,9 +489,9 @@ export { createPolynomialRoot } from '../algebra/symbolic/polynomialRoot.js';
 export { createSolveODE, rungeKuttaTableau } from '../numeric/ode/solveODE.js';
 export { createZeta } from '../special/gamma-zeta/zeta.js';
 export { createLusolve, createSelectedLusolve } from '../algebra/solver/lusolve.js';
-export { createCorr, createSelectedCorr } from '../statistics/association/corr.js';
-export { createMad } from '../statistics/reductions/mad.js';
-export { createStd } from '../statistics/reductions/std.js';
+export { createCorr, createSelectedCorr } from '@danielsimonjr/mathts-statistics';
+export { createMad } from '@danielsimonjr/mathts-statistics';
+export { createStd } from '@danielsimonjr/mathts-statistics';
 export { createSetSymDifference } from '../set/setSymDifference.js';
 export { createRuleListSimplify, createSimplify } from '../algebra/symbolic/simplify.js';
 export { createScalarNodeBridge, formulaNodeToScalar } from '../scalar/scalar-node-bridge.js';
@@ -489,9 +504,7 @@ export { createDerivative, createReferenceDerivative } from '../algebra/symbolic
 export { createRationalize, createRuleEngineRationalize } from '../algebra/symbolic/rationalize.js';
 export { createSetUnion } from '../set/setUnion.js';
 export { createSymbolicEqual } from '../algebra/symbolic/symbolicEqual.js';
-export { createRotationMatrix } from '../matrix-functions/builders/rotationMatrix.js';
 export { createSchur, createSchurForCompat } from '../algebra/decomposition/schur.js';
-export { createRotate } from '../matrix-functions/shape/rotate.js';
 export { createSylvester } from '../algebra/matrix-equations/sylvester.js';
 export { createLyap } from '../algebra/matrix-equations/lyap.js';
 export {
@@ -535,3 +548,4 @@ export {
   mad,
   corr,
 } from '@danielsimonjr/mathts-statistics/internal/analysis';
+export { freqz as signal_freqz, zpk2tf as signal_zpk2tf } from '@danielsimonjr/mathts-signal';

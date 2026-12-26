@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/wavelets/wavelet-data.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/wavelets/wavelet-data.ts)
+**Source:** [`signal/src/signal/wavelets/wavelet-data.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/wavelets/wavelet-data.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-StationaryWaveletPacketTransform(data: unknown, wave: WaveletSpec = 'haar', refinement?: number): WaveletData
+StationaryWaveletPacketTransform(data: unknown, wave?: WaveletSpec, refinement?: number): WaveletData
 ```
 
 **See Also:** [`DiscreteWaveletPacketTransform`](../d-1/DiscreteWaveletPacketTransform.md) · [`DiscreteWaveletTransform`](../d-1/DiscreteWaveletTransform.md) · [`InverseWaveletTransform`](../i-1/InverseWaveletTransform.md) · [`LiftingWaveletTransform`](../l/LiftingWaveletTransform.md) · [`StationaryWaveletTransform`](StationaryWaveletTransform.md)

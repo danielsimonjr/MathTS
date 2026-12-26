@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/numeric/elementwise-and-fitting/bspline.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/elementwise-and-fitting/bspline.ts)
+**Source:** [`signal/src/numeric/elementwise-and-fitting/bspline.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/numeric/elementwise-and-fitting/bspline.ts)
 
 **Surfaces:** functions export · expression scope
 

@@ -4,15 +4,15 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/typed/signal-processing/resample.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/signal-processing/resample.ts)
+**Source:** [`signal/src/typed/signal-processing/resample.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/typed/signal-processing/resample.ts)
 
 **Surfaces:** functions export · expression scope
 
 **Usage**
 
 ```ts
-resample(samples: number[], newRate: number, oldRate?: number, opts?: ResampleOptions): number[]
-resample(samples: VectorMatrix, newRate: number, oldRate?: number, opts?: ResampleOptions): OutputMatrix
+resample(samples: number[], newRate: number, oldRate?: number | undefined, opts?: ResampleOptions | undefined): number[]
+resample(samples: VectorMatrix, newRate: number, oldRate?: number | undefined, opts?: ResampleOptions | undefined): OutputMatrix
 ```
 
 <!-- END GENERATED -->

@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/systems/zerophase.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/systems/zerophase.ts)
+**Source:** [`signal/src/signal/systems/zerophase.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/systems/zerophase.ts)
 
 **Surfaces:** functions export
 

@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/time-frequency.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/time-frequency.ts)
+**Source:** [`signal/src/signal/time-frequency.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/time-frequency.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-fsst(x: unknown, fs: number = 1, opts?: FsstOptions): FsstResult
+fsst(x: unknown, fs?: number, opts?: FsstOptions): FsstResult
 ```
 
 **See Also:** [`cpt`](../c-2/cpt.md) · [`emd`](../e/emd.md) · [`hht`](../g-h/hht.md) · [`icpt`](../i-1/icpt.md) · [`ifsst`](../i-1/ifsst.md) · [`pspectrum`](../p-2/pspectrum.md) · [`stftmag2sig`](../s-2/stftmag2sig.md) · [`vmd`](../u-v/vmd.md)

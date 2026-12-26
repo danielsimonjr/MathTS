@@ -17,13 +17,13 @@ Classification: **function** = a callable whose surface name is its own declarat
 | expressionScope | 1441 |
 | compatAll | 402 |
 | packageRoot | 8226 |
-| **records** | **8988** |
+| **records** | **8990** |
 
 ## Counts by classification
 
 | Classification | Records |
 | --- | ---: |
-| function | 7513 |
+| function | 7515 |
 | alias | 461 |
 | helper | 1014 |
 
@@ -31,7 +31,7 @@ Classification: **function** = a callable whose surface name is its own declarat
 
 | Kind | Records |
 | --- | ---: |
-| function | 7752 |
+| function | 7754 |
 | class | 334 |
 | constant | 770 |
 | type-guard | 132 |
@@ -94,22 +94,20 @@ Classification: **function** = a callable whose surface name is its own declarat
 | functions | control | 181 | 1 | 11 | 193 |
 | functions | factories | 120 | 6 | 56 | 182 |
 | functions | finance | 28 | 0 | 0 | 28 |
-| functions | gpu-kernels | 6 | 0 | 2 | 8 |
+| functions | gpu-kernels | 3 | 0 | 0 | 3 |
 | functions | graph | 291 | 0 | 2 | 293 |
-| functions | image | 368 | 1 | 1 | 370 |
+| functions | image | 365 | 1 | 1 | 367 |
 | functions | matrix-functions | 6 | 0 | 0 | 6 |
 | functions | ml | 5 | 0 | 0 | 5 |
 | functions | numbertheory | 144 | 0 | 2 | 146 |
-| functions | numeric | 420 | 9 | 84 | 513 |
+| functions | numeric | 400 | 9 | 80 | 489 |
 | functions | pde | 114 | 1 | 13 | 128 |
 | functions | relational | 2 | 0 | 0 | 2 |
 | functions | scalar | 81 | 1 | 30 | 112 |
 | functions | shared | 2 | 0 | 0 | 2 |
-| functions | signal | 590 | 0 | 4 | 594 |
-| functions | special | 390 | 2 | 3 | 395 |
-| functions | statistics | 2 | 0 | 0 | 2 |
+| functions | special | 375 | 2 | 3 | 380 |
 | functions | support | 24 | 2 | 4 | 30 |
-| functions | typed | 767 | 72 | 39 | 878 |
+| functions | typed | 727 | 70 | 38 | 835 |
 | functions | wasm | 2 | 0 | 1 | 3 |
 | geometry | (root) | 25 | 0 | 0 | 25 |
 | geometry | hulls-tessellation | 9 | 0 | 0 | 9 |
@@ -122,6 +120,7 @@ Classification: **function** = a callable whose surface name is its own declarat
 | geometry | transforms | 36 | 0 | 4 | 40 |
 | geometry | triangulation | 20 | 0 | 3 | 23 |
 | gpu | (root) | 21 | 0 | 4 | 25 |
+| gpu | dispatch | 3 | 0 | 2 | 5 |
 | matrix | (root) | 71 | 0 | 1 | 72 |
 | matrix | backends | 14 | 0 | 18 | 32 |
 | matrix | bridge | 8 | 3 | 0 | 11 |
@@ -136,12 +135,18 @@ Classification: **function** = a callable whose surface name is its own declarat
 | plot | charts | 20 | 0 | 0 | 20 |
 | plot | render | 1 | 0 | 0 | 1 |
 | plot | three | 3 | 0 | 0 | 3 |
+| signal | (root) | 2 | 0 | 0 | 2 |
+| signal | image | 3 | 0 | 0 | 3 |
+| signal | numeric | 20 | 0 | 4 | 24 |
+| signal | signal | 590 | 0 | 4 | 594 |
+| signal | special | 15 | 0 | 0 | 15 |
+| signal | typed | 40 | 2 | 1 | 43 |
 | statistics | (root) | 28 | 0 | 1 | 29 |
 | statistics | api-bindings | 25 | 7 | 1 | 33 |
 | statistics | copulas | 7 | 0 | 0 | 7 |
 | statistics | correlation-measures | 48 | 0 | 0 | 48 |
 | statistics | counting | 11 | 0 | 0 | 11 |
-| statistics | descriptive-measures | 152 | 0 | 0 | 152 |
+| statistics | descriptive-measures | 154 | 0 | 0 | 154 |
 | statistics | distribution-api | 45 | 0 | 4 | 49 |
 | statistics | distribution-functions | 120 | 0 | 7 | 127 |
 | statistics | experimental-design | 44 | 0 | 0 | 44 |
@@ -358,7 +363,7 @@ Classification: **function** = a callable whose surface name is its own declarat
 | `faraday` | `compatFaraday` | compat | units | compatAll, packageRoot |
 | `fermiCoupling` | `compatFermiCoupling` | compat | units | compatAll, packageRoot |
 | `fft` | `forwardedFft` | compat | factories | compatAll, packageRoot |
-| `fft` | `parallelFFT` | functions | typed | packageRoot |
+| `fft` | `parallelFFT` | signal | typed | packageRoot |
 | `filter` | `namedFilter` | compat | factories | compatAll, packageRoot |
 | `find` | `unifiedFind` | functions | numeric | functionsExport, packageRoot |
 | `fineStructure` | `compatFineStructure` | compat | units | compatAll, packageRoot |
@@ -396,7 +401,7 @@ Classification: **function** = a callable whose surface name is its own declarat
 | `i` | `I` | core | types | expressionScope, packageRoot |
 | `identity` | `namedIdentity` | compat | factories | compatAll, packageRoot |
 | `ifft` | `forwardedIfft` | compat | factories | compatAll, packageRoot |
-| `ifft` | `parallelIFFT` | functions | typed | packageRoot |
+| `ifft` | `parallelIFFT` | signal | typed | packageRoot |
 | `importFactory` | `publicImportFactory` | core | factory-substrate | functionsExport, packageRoot |
 | `index` | `compatIndex` | compat | instance | compatAll, packageRoot |
 | `index` | `indexFn` | functions | factories | functionsExport, expressionScope, packageRoot |

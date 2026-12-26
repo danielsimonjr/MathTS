@@ -18,7 +18,7 @@ import {
   transposeMat,
   eyeMat,
 } from '../linalg-helpers.js';
-import { createRng } from '../../probability/rng/seeded.js';
+import { createRng } from '@danielsimonjr/mathts-statistics/internal/analysis';
 import { type WeightMatrixInput, toWeightMatrix } from '../design.js';
 import type { ControlVectorInput } from '../types.js';
 

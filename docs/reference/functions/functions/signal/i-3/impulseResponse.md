@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/systems/system-response.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/systems/system-response.ts)
+**Source:** [`signal/src/signal/systems/system-response.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/systems/system-response.ts)
 
 **Surfaces:** functions export · expression scope
 
@@ -12,7 +12,7 @@
 
 ```ts
 impulseResponse(a: number[], b: number[], n: number): number[]
-impulseResponse(a: VectorMatrix, b: VectorMatrix | Vec, n: number): OutputMatrix
+impulseResponse(a: VectorMatrix, b: Vec | VectorMatrix, n: number): OutputMatrix
 impulseResponse(a: Vec, b: VectorMatrix, n: number): OutputMatrix
 ```
 

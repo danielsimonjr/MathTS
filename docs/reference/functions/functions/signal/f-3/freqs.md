@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/systems/system-analysis.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/systems/system-analysis.ts)
+**Source:** [`signal/src/signal/systems/system-analysis.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/systems/system-analysis.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-freqs(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix, worN: number | RealVec = 200): SystemFreqResponse & { H: Complex[] }
+freqs(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix, worN?: number | RealVec): SystemFreqResponse & { H: Complex[]; }
 ```
 
 **See Also:** [`eqtflength`](../e/eqtflength.md) · [`filternorm`](../f-1/filternorm.md) · [`freqz_sos`](freqz_sos.md) · [`impz`](../i-3/impz.md) · [`impzlength`](../i-3/impzlength.md) · [`isallpass`](../i-3/isallpass.md) · [`isfir`](../i-3/isfir.md) · [`islinphase`](../i-3/islinphase.md)

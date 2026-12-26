@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/spline-filters/bspline-coefficients.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/spline-filters/bspline-coefficients.ts)
+**Source:** [`signal/src/signal/spline-filters/bspline-coefficients.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/spline-filters/bspline-coefficients.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-qspline2d(signal: SplineImage, lamb = 0, precision = -1): number[][]
+qspline2d(signal: SplineImage, lamb?: number, precision?: number): number[][]
 ```
 
 **See Also:** [`cspline1d`](../c-2/cspline1d.md) · [`cspline1dEval`](../c-2/cspline1dEval.md) · [`cspline2d`](../c-2/cspline2d.md) · [`gaussSpline`](../g-h/gaussSpline.md) · [`qspline1d`](qspline1d.md) · [`qspline1dEval`](qspline1dEval.md) · [`smoothingSplineFilter`](../s-1/smoothingSplineFilter.md)

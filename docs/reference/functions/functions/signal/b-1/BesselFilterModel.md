@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/filters/iir-advanced.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/iir-advanced.ts)
+**Source:** [`signal/src/signal/filters/iir-advanced.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/iir-advanced.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-BesselFilterModel(N: number, wn: number | readonly number[] = 1, opts?: { btype?: FilterBtype | string; norm?: BesselNorm }): BesselFilterModelResult
+BesselFilterModel(N: number, wn?: number | readonly number[], opts?: { btype?: FilterBtype | string; norm?: BesselNorm; }): BesselFilterModelResult
 ```
 
 **See Also:** [`bessel`](bessel.md) · [`besselap`](besselap.md) · [`besself`](besself.md) · [`iirdesign`](../i-1/iirdesign.md) · [`iirfilter`](../i-1/iirfilter.md) · [`impinvar`](../i-3/impinvar.md)

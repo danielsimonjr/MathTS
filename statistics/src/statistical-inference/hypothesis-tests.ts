@@ -15,7 +15,7 @@ import {
   type VectorMatrix,
 } from '@danielsimonjr/mathts-matrix/internal';
 import { mean as _mean, variance as _variance } from '@danielsimonjr/mathts-arithmetic/internal';
-import { skewness, kurtosis, rankdata } from '@danielsimonjr/mathts-statistics/kernels';
+import { skewness, kurtosis, rankdata } from '../native.js';
 import { chiSquaredSF, fCDF, fSF } from '../distribution-functions/cdf-quantile.js';
 import { normalCDF as _normalCDF, normalPDF as _normalPDF } from '../api-bindings/densities.js';
 import { lgamma as _lgamma } from '../probability-laws/error-beta-gamma.js';

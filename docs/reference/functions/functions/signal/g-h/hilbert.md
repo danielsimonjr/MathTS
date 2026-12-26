@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/signal-filter-extra.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/signal-filter-extra.ts)
+**Source:** [`signal/src/signal/signal-filter-extra.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/signal-filter-extra.ts)
 
 **Surfaces:** functions export
 
@@ -13,7 +13,6 @@
 ```ts
 hilbert(x: Vec, nOrOpts?: number | HilbertOptions, axis?: number): Complex[]
 hilbert(x: number[][], nOrOpts?: number | HilbertOptions, axis?: number): Complex[][]
-hilbert(x: unknown, nOrOpts?: number | HilbertOptions, axis?: number): unknown
 hilbert(x: unknown, nOrOpts?: number | HilbertOptions, axis?: number): unknown
 ```
 
