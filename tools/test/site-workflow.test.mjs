@@ -22,11 +22,12 @@ import {
   existsSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { delimiter, dirname, join } from 'node:path';
+import { delimiter, dirname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { parse } from 'yaml';
 import { packageIdentity, repositoryUrl, DEFAULT_REPO_FILE, DEFAULT_REF } from '../site-config.mjs';
+import { writeSiteRedirects } from '../site-redirects.mjs';
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const WORKFLOWS = join(REPO, '.github', 'workflows');
@@ -611,8 +612,6 @@ bashTest('the deploy steps accept the output of the real generators', () => {
     assert.equal(gen('generate-landing-site.mjs', [`--out=${root}`]).status, 0);
     assert.equal(gen('generate-api-index.mjs', [`--out=${join(root, 'api')}`]).status, 0);
     assert.equal(gen('generate-public-api-index.mjs', [`--out=${root}`, '--html-only']).status, 0);
-    const pages = readdirSync(join(root, 'functions')).sort();
-    assert.ok(pages.length > 20, `only ${pages.length} function pages`);
     assert.match(readFileSync(join(root, 'index.html'), 'utf8'), /href="api\/index\.html"/);
     checkSiteLinks(root);
     // The package search box must leave this fragment for the exported function.
@@ -620,6 +619,27 @@ bashTest('the deploy steps accept the output of the real generators', () => {
       readFileSync(join(root, 'functions/functions.html'), 'utf8'),
       /class="func-card" id="search"/
     );
+
+    // Former addresses are entry points for bookmarks. Only canonical pages
+    // belong in the navigation graph checked above.
+    const redirects = writeSiteRedirects(root);
+    assert.equal(redirects.size, 253);
+    assert.equal(redirects.get('functions/statistics-kernels.html'), 'functions/statistics.html');
+    for (const [from, to] of redirects) {
+      assert.ok(!redirects.has(to), `redirect chain at ${from}`);
+      assert.ok(existsSync(join(root, to)), to);
+      const href = posix.relative(posix.dirname(from), to);
+      const html = readFileSync(join(root, from), 'utf8');
+      assert.ok(
+        html.includes(`location.replace("${href}" + location.search + location.hash)`),
+        from
+      );
+      assert.ok(html.includes(`content="0; url=${href}"`), from);
+      assert.ok(html.includes(`<a href="${href}">`), from);
+    }
+    assert.equal(writeSiteRedirects(root).size, 0, 'existing pages are left alone');
+    const pages = readdirSync(join(root, 'functions')).sort();
+    assert.ok(pages.length > 20, `only ${pages.length} function pages`);
 
     const allow = runStep(sb, runOf('deploy', ALLOW));
     assert.equal(allow.status, 0, allow.stdout + allow.stderr);
