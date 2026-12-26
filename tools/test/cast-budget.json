@@ -39,6 +39,10 @@
     "source": 0,
     "tests": 0
   },
+  "image": {
+    "source": 0,
+    "tests": 0
+  },
   "linalg": {
     "source": 0,
     "tests": 0

@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-objects/image-values.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/image-values.ts)
+**Source:** [`image/src/img-objects/image-values.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/image-values.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-arrayComponents(array: readonly ArrayElement[], level: number = Infinity, rules: readonly (readonly [ArrayElement, number])[] = []): ComponentArray
+arrayComponents(array: readonly ArrayElement[], level?: number, rules?: readonly (readonly [ArrayElement, number])[]): ComponentArray
 ```
 
 **See Also:** [`colorRules`](../c/colorRules.md) · [`darker`](../d-e/darker.md) · [`image`](../i-1/image.md) · [`imageAdd`](../i-1/imageAdd.md) · [`imageApply`](../i-1/imageApply.md) · [`imageApplyIndexed`](../i-1/imageApplyIndexed.md) · [`imageClip`](../i-1/imageClip.md) · [`imageMultiply`](../i-2/imageMultiply.md)

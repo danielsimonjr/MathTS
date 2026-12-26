@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-morph/bwmorph.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-morph/bwmorph.ts)
+**Source:** [`image/src/img-morph/bwmorph.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-morph/bwmorph.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-bwmorph(bw: Image2D, operation: BwmorphOperation, n: number = 1): number[][]
+bwmorph(bw: Image2D, operation: BwmorphOperation, n?: number): number[][]
 ```
 
 <!-- END GENERATED -->

@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-regions/wolfram-morphology.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-regions/wolfram-morphology.ts)
+**Source:** [`image/src/img-regions/wolfram-morphology.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-regions/wolfram-morphology.ts)
 
 **Surfaces:** functions export
 

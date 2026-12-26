@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-regions/wolfram-morphology.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-regions/wolfram-morphology.ts)
+**Source:** [`image/src/img-regions/wolfram-morphology.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-regions/wolfram-morphology.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-opening<T extends RasterImage>(image: T, kernel: StructuringKernel = 1): T
+opening<T extends RasterImage>(image: T, kernel?: StructuringKernel): T
 ```
 
 **See Also:** [`bottomHatTransform`](../b-1/bottomHatTransform.md) · [`closing`](../c/closing.md) · [`dilation`](../d-e/dilation.md) · [`erosion`](../d-e/erosion.md) · [`fillingTransform`](../f/fillingTransform.md) · [`hitMissTransform`](../h/hitMissTransform.md) · [`morphologicalTransform`](../m/morphologicalTransform.md) · [`topHatTransform`](../s-v/topHatTransform.md)

@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-objects/wolfram-filters.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/wolfram-filters.ts)
+**Source:** [`image/src/img-objects/wolfram-filters.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/wolfram-filters.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-brightnessEqualize<T extends RasterImage>(image: T, options: BrightnessEqualizeOptions = {}): T
+brightnessEqualize<T extends RasterImage>(image: T, options?: BrightnessEqualizeOptions): T
 ```
 
 **See Also:** [`blur`](blur.md) · [`curvatureFlowFilter`](../c/curvatureFlowFilter.md) · [`fourierDCTFilter`](../f/fourierDCTFilter.md) · [`gaborFilter`](../g/gaborFilter.md) · [`gradientOrientationFilter`](../g/gradientOrientationFilter.md) · [`histogramTransform`](../h/histogramTransform.md) · [`imageDeconvolve`](../i-1/imageDeconvolve.md) · [`laplacianGaussianFilter`](../k-l/laplacianGaussianFilter.md)

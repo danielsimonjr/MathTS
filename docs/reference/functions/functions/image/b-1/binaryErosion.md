@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-morph/nd-binary.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-morph/nd-binary.ts)
+**Source:** [`image/src/img-morph/nd-binary.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-morph/nd-binary.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-binaryErosion(input: NDImage, options: NDBinaryMorphOptions = {}): NDImage
+binaryErosion(input: NDImage, options?: NDBinaryMorphOptions): NDImage
 ```
 
 **See Also:** [`binaryClosing`](binaryClosing.md) · [`binaryDilation`](binaryDilation.md) · [`binaryFillHoles`](binaryFillHoles.md) · [`binaryHitOrMiss`](binaryHitOrMiss.md) · [`binaryOpening`](binaryOpening.md) · [`binaryPropagation`](binaryPropagation.md)

@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-objects/wolfram-filters.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/wolfram-filters.ts)
+**Source:** [`image/src/img-objects/wolfram-filters.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/wolfram-filters.ts)
 
 **Surfaces:** functions export
 

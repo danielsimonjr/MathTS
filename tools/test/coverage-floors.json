@@ -77,6 +77,10 @@
       "runner": "bun",
       "floor": 72
     },
+    "image": {
+      "runner": "bun",
+      "floor": 94
+    },
     "parallel": {
       "runner": "bun",
       "floor": 95

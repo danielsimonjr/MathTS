@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-morph/binary-tools.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-morph/binary-tools.ts)
+**Source:** [`image/src/img-morph/binary-tools.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-morph/binary-tools.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-bwperim(bw: NDImage, conn: ImageConnectivity = 'minimal'): NDImage
+bwperim(bw: NDImage, conn?: ImageConnectivity): NDImage
 ```
 
 **See Also:** [`bwpack`](bwpack.md) · [`bwulterode`](../b-2/bwulterode.md) · [`bwunpack`](../b-2/bwunpack.md)

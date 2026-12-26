@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-spatial/derivatives.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-spatial/derivatives.ts)
+**Source:** [`image/src/img-spatial/derivatives.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-spatial/derivatives.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-fibermetric(image: Image2D, thickness: number | readonly number[] = [4, 6, 8, 10, 12, 14], options: FibermetricOptions = {}): Image2D
+fibermetric(image: Image2D, thickness?: number | readonly number[], options?: FibermetricOptions): Image2D
 ```
 
 **See Also:** [`maxhessiannorm`](../m/maxhessiannorm.md) · [`sobel`](../s-v/sobel.md)

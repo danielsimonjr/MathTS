@@ -69,6 +69,22 @@ describe('functions-layers', () => {
     ]);
   });
 
+  it('permits the image package root, rejecting a local barrel and deep workspace imports', () => {
+    const pkg = '@danielsimonjr/mathts-image';
+    const index = {
+      internalDependencies: [{ file: './image/index.js', imports: ['*'], reExport: true }],
+      workspaceDependencies: [
+        { package: pkg, imports: ['*'] },
+        { package: pkg, subpath: 'internal', imports: ['*'] },
+      ],
+    };
+    const graph = { modules: { functions: { 'functions/src/index.ts': index } } };
+    assert.deepEqual(analyzeFunctionsLayers(graph).directIndexExports, [
+      './image/index.js',
+      `${pkg}/internal`,
+    ]);
+  });
+
   it('permits the signal domain entry only, rejecting the old local barrel and sibling entry points', () => {
     const pkg = '@danielsimonjr/mathts-signal';
     const index = {

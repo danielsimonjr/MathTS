@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-objects/neighborhood-stats.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/neighborhood-stats.ts)
+**Source:** [`image/src/img-objects/neighborhood-stats.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/neighborhood-stats.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-imageFilter<T extends RasterImage>(fn: (neighborhood: Image2D) => number, image: T, radius: number, options: ImageFilterOptions = {}): T
+imageFilter<T extends RasterImage>(fn: (neighborhood: Image2D) => number, image: T, radius: number, options?: ImageFilterOptions): T
 ```
 
 **See Also:** [`commonestFilter`](../c/commonestFilter.md) · [`harmonicMeanFilter`](../h/harmonicMeanFilter.md) · [`rangeFilter`](../r/rangeFilter.md) · [`standardDeviationFilter`](../s-v/standardDeviationFilter.md)

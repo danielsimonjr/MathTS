@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-geom/im-transforms.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-geom/im-transforms.ts)
+**Source:** [`image/src/img-geom/im-transforms.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-geom/im-transforms.ts)
 
 **Surfaces:** functions export
 
@@ -13,7 +13,6 @@
 ```ts
 imcrop(image: Image2D, rect: readonly number[]): Image2D
 imcrop(image: Image3D, rect: readonly number[]): Image3D
-imcrop(image: Image2D | Image3D, rect: readonly number[]): NDImage
 ```
 
 **See Also:** [`imcrop3`](imcrop3.md) · [`imrotate`](../i-5/imrotate.md) · [`imrotate3`](../i-5/imrotate3.md) · [`imtranslate`](../i-5/imtranslate.md)

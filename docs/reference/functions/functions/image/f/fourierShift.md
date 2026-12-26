@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-transform/fourier-filters.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-transform/fourier-filters.ts)
+**Source:** [`image/src/img-transform/fourier-filters.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-transform/fourier-filters.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-fourierShift(input: NDImage | ComplexNDImage, shift: number | readonly number[], options: FourierFilterOptions = {}): ComplexNDImage
+fourierShift(input: NDImage | ComplexNDImage, shift: number | readonly number[], options?: FourierFilterOptions): ComplexNDImage
 ```
 
 **See Also:** [`fourierEllipsoid`](fourierEllipsoid.md) · [`fourierGaussian`](fourierGaussian.md) · [`fourierUniform`](fourierUniform.md)

@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-wolfram/wolfram-image.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-wolfram/wolfram-image.ts)
+**Source:** [`image/src/img-wolfram/wolfram-image.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-wolfram/wolfram-image.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-imagePeriodogram(image: Image2D, options: ImagePeriodogramOptions = {}): Image2D
+imagePeriodogram(image: Image2D, options?: ImagePeriodogramOptions): Image2D
 ```
 
 **See Also:** [`alphaChannel`](../a/alphaChannel.md) · [`binarize`](../b-1/binarize.md) · [`edgeDetect`](../d-e/edgeDetect.md) · [`imageAdjust`](../i-1/imageAdjust.md) · [`imageRotate`](imageRotate.md) · [`threshold`](../s-v/threshold.md)

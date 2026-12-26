@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-wolfram/wolfram-image.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-wolfram/wolfram-image.ts)
+**Source:** [`image/src/img-wolfram/wolfram-image.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-wolfram/wolfram-image.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-edgeDetect(image: Image2D, radius: number = 1, edgeThreshold?: number, options: EdgeDetectOptions = {}): Image2D
+edgeDetect(image: Image2D, radius?: number, edgeThreshold?: number, options?: EdgeDetectOptions): Image2D
 ```
 
 **See Also:** [`alphaChannel`](../a/alphaChannel.md) · [`binarize`](../b-1/binarize.md) · [`imageAdjust`](../i-1/imageAdjust.md) · [`imagePeriodogram`](../i-2/imagePeriodogram.md) · [`imageRotate`](../i-2/imageRotate.md) · [`threshold`](../s-v/threshold.md)

@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-enhance/noise-burst.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-enhance/noise-burst.ts)
+**Source:** [`image/src/img-enhance/noise-burst.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-enhance/noise-burst.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-burstinterpolant(images: readonly Image2D[], transforms?: readonly BurstTransform[], scale: number = 2, options: BurstinterpolantOptions = {}): Image2D
+burstinterpolant(images: readonly Image2D[], transforms?: readonly BurstTransform[], scale?: number, options?: BurstinterpolantOptions): Image2D
 ```
 
 **See Also:** [`addnoise`](../a/addnoise.md) · [`imnoise`](../i-4/imnoise.md)

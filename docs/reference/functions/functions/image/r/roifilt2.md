@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-rank/local-stats.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-rank/local-stats.ts)
+**Source:** [`image/src/img-rank/local-stats.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-rank/local-stats.ts)
 
 **Surfaces:** functions export
 
@@ -13,7 +13,6 @@
 ```ts
 roifilt2(kernel: Image2D, image: Image2D, mask: Image2D): Image2D
 roifilt2(image: Image2D, mask: Image2D, fun: (img: Image2D) => Image2D): Image2D
-roifilt2(first: Image2D, second: Image2D, third: Image2D | ((img: Image2D) => Image2D)): Image2D
 ```
 
 **See Also:** [`entropyfilt`](../d-e/entropyfilt.md) · [`nlfilter`](../n-q/nlfilter.md) · [`rangefilt`](rangefilt.md) · [`stdfilt`](../s-v/stdfilt.md) · [`wiener2`](../w-y/wiener2.md)

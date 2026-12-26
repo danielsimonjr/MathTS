@@ -1,6 +1,6 @@
 # MathTS API Reference
 
-Per-package **markdown** API indexes for all 24 public MathTS packages (maintained in this repo on
+Per-package **markdown** API indexes for all 25 public MathTS packages (maintained in this repo on
 `main`). There is no generated TypeDoc site: `danielsimonjr.com/MathTS` is a searchable
 **functions** landing page (`bun run docs:site`). The published index at `/api/` lists these
 pages and links each one to GitHub. Browse the `docs/api/*.md` files on GitHub or in a clone for
@@ -37,7 +37,8 @@ CI (`--check`). This README stays the maintainer's package map.
 | `@danielsimonjr/mathts-ast`                    | Focused re-export of the AST node constructors      | [API Reference](./ast.md)                 |
 | `@danielsimonjr/mathts-evaluator`              | Focused re-export of compile and evaluate           | [API Reference](./evaluator.md)           |
 | `@danielsimonjr/mathts-linalg`                 | Focused re-export of linear-algebra decompositions  | [API Reference](./linalg.md)              |
-| `@danielsimonjr/mathts-signal`                 | Focused re-export of signal-processing functions    | [API Reference](./signal.md)              |
+| `@danielsimonjr/mathts-signal`                 | Signal processing, filters, transforms and wavelets | [API Reference](./signal.md)              |
+| `@danielsimonjr/mathts-image`                  | Image processing, morphology and transforms         | [API Reference](./image.md)               |
 | `@danielsimonjr/mathts-units`                  | Focused re-export of units and dimensional analysis | [API Reference](./units.md)               |
 
 ## Quick Reference

@@ -170,6 +170,7 @@ function callableAssertions(specifiers, functionsBySpecifier) {
  */
 const RETURNS_FIXTURE = [
   "import { median, mode, mad } from '@danielsimonjr/mathts-statistics';",
+  "import { centerOfMass } from '@danielsimonjr/mathts-image';",
   "import { parallelFFT } from '@danielsimonjr/mathts-signal';",
   "import { matrix, bignumber } from '@danielsimonjr/mathts-functions';",
   "import { DenseMatrix } from '@danielsimonjr/mathts-matrix';",
@@ -183,6 +184,10 @@ const RETURNS_FIXTURE = [
   '  [1, 2],',
   '  [3, 4],',
   '];',
+  'const center = centerOfMass(grid);',
+  'export const okCenter: Equals<typeof center, number[]> = true;',
+  'const centers = centerOfMass(grid, grid, [1, 2]);',
+  'export const okCenters: Equals<typeof centers, number[][]> = true;',
   'const medianOf = median(xs);',
   'export const okMedian: Equals<typeof medianOf, number> = true;',
   'const modeOf = mode(xs);',

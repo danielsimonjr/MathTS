@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-enhance/contrast.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-enhance/contrast.ts)
+**Source:** [`image/src/img-enhance/contrast.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-enhance/contrast.ts)
 
 **Surfaces:** functions export
 
@@ -13,7 +13,6 @@
 ```ts
 stretchlim(image: Image2D, tol?: number | readonly [number, number]): [number, number]
 stretchlim(image: Image3D, tol?: number | readonly [number, number]): [number[], number[]]
-stretchlim(image: NDImage, tol: number | readonly [number, number] = [0.01, 0.99]): [number, number] | [number[], number[]]
 ```
 
 **See Also:** [`decorrstretch`](../d-e/decorrstretch.md) · [`imadjust`](../i-1/imadjust.md) · [`imadjustn`](../i-1/imadjustn.md) · [`imflatfield`](../i-4/imflatfield.md) · [`imsharpen`](../i-5/imsharpen.md)

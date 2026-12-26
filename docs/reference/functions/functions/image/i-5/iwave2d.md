@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-transform/wavelet-2d.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-transform/wavelet-2d.ts)
+**Source:** [`image/src/img-transform/wavelet-2d.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-transform/wavelet-2d.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-iwave2d(coefficients: Image2D, n: number, options: Wave2dOptions = {}): number[][]
+iwave2d(coefficients: Image2D, n: number, options?: Wave2dOptions): number[][]
 ```
 
 **See Also:** [`wave2d`](../w-y/wave2d.md) · [`wavescale`](../w-y/wavescale.md)

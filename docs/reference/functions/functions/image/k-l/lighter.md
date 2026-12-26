@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-objects/image-values.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/image-values.ts)
+**Source:** [`image/src/img-objects/image-values.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/image-values.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-lighter(color: NDImage, f: number = 1 / 3): NDImage
+lighter(color: NDImage, f?: number): NDImage
 ```
 
 **See Also:** [`arrayComponents`](../a/arrayComponents.md) · [`colorRules`](../c/colorRules.md) · [`darker`](../d-e/darker.md) · [`image`](../i-1/image.md) · [`imageAdd`](../i-1/imageAdd.md) · [`imageApply`](../i-1/imageApply.md) · [`imageApplyIndexed`](../i-1/imageApplyIndexed.md) · [`imageClip`](../i-1/imageClip.md)

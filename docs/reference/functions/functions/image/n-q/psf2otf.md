@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-core/fft-nd.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-core/fft-nd.ts)
+**Source:** [`image/src/img-core/fft-nd.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-core/fft-nd.ts)
 
 **Surfaces:** functions export
 
@@ -12,7 +12,6 @@
 
 ```ts
 psf2otf(psf: Image2D, outSize?: readonly number[]): ComplexImage2D
-psf2otf(psf: NDImage, outSize?: readonly number[]): ComplexNDImage
 psf2otf(psf: NDImage, outSize?: readonly number[]): ComplexNDImage
 ```
 

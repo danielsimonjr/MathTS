@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-mathimage/plane-edit.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathimage/plane-edit.ts)
+**Source:** [`image/src/img-mathimage/plane-edit.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathimage/plane-edit.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-imageTranslate(M: Image2D, rows: number, cols: number, pad: number = 0): number[][]
+imageTranslate(M: Image2D, rows: number, cols: number, pad?: number): number[][]
 ```
 
 **See Also:** [`extractColorPlane`](../d-e/extractColorPlane.md) · [`grayToRgb`](../g/grayToRgb.md) · [`horzflip`](../h/horzflip.md) · [`imageBinarize`](../i-1/imageBinarize.md) · [`imageScale`](../i-2/imageScale.md) · [`imageThreshold`](imageThreshold.md) · [`putregion`](../n-q/putregion.md) · [`rgbToGray`](../r/rgbToGray.md)

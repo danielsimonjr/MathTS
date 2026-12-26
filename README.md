@@ -11,8 +11,8 @@ ESM-only npm workspaces monorepo. It accelerates computation through an Assembly
 WASM backend, a WebWorker parallel-execution layer (`ComputePool`), and optional
 WebGPU paths (caller opt-in, f32). Each kernel picks JS, workers, WASM, or GPU
 from measured thresholds — not one fixed cascade.
-The monorepo has **24 workspace packages** under the `@danielsimonjr/mathts-*` scope; **22 are
-published for end users** (`npm install` below). `@danielsimonjr/mathts-wasm` (AssemblyScript build
+The monorepo has **25 workspace packages** under the `@danielsimonjr/mathts-*` scope; **23 are
+intended for end users** (`npm install` below). `@danielsimonjr/mathts-wasm` (AssemblyScript build
 artefacts) and `@danielsimonjr/mathts-typed-function` (fork consumed via npm alias inside
 `core`/`functions`) ship on npm but are not part of the newcomer install list.
 
@@ -87,6 +87,7 @@ npm install @danielsimonjr/mathts-arithmetic    # add, multiply, sqrt, …
 npm install @danielsimonjr/mathts-trigonometry  # sin, cos, tan, …
 npm install @danielsimonjr/mathts-statistics    # mean, variance, quantile, …
 npm install @danielsimonjr/mathts-signal        # FFT, convolution, filters, …
+npm install @danielsimonjr/mathts-image         # Image filtering, morphology, transforms, …
 npm install @danielsimonjr/mathts-parser        # expression parser
 npm install @danielsimonjr/mathts-ast           # expression AST nodes
 npm install @danielsimonjr/mathts-evaluator     # compile / evaluate expressions
@@ -271,6 +272,7 @@ override is merged over the defaults per op (set an op to `undefined` to send it
 | `@danielsimonjr/mathts-tensor`         | Rank-N Float64Array-backed dense Tensor; einsum/contraction                                                                                                       |
 | `@danielsimonjr/mathts-autograd`       | Forward-mode (DualTensor) + reverse-mode (Tape) AD over Tensor                                                                                                    |
 | `@danielsimonjr/mathts-functions`      | 6,998 exports in 30 categories; typed dispatch + `evaluate()` — see `docs/reference/functions.md` / [danielsimonjr.com/MathTS](https://danielsimonjr.com/MathTS/) |
+| `@danielsimonjr/mathts-image`          | [Image processing](./docs/api/image.md), morphology, transforms and feature detection                                                                             |
 | `@danielsimonjr/mathts-parallel`       | ComputePool; 40+ parallel ops; Int32Array bitwise dispatch                                                                                                        |
 | `@danielsimonjr/mathts-expression`     | Expression parser, compiler, sandboxed evaluator (15 node classes + `Node` base)                                                                                  |
 | `@danielsimonjr/mathts-workbook`       | `.mtsw` reactive YAML notebook runtime + CLI                                                                                                                      |
@@ -288,6 +290,7 @@ typed-function <- core <- matrix <- functions
                     +-------------------+
 matrix <- tensor <- autograd
 gpu <- matrix
+signal <- image <- functions
 core, functions, expression <- plot
 core, functions, expression, plot <- workbook
 core, matrix, functions, parallel <- compat
@@ -398,7 +401,7 @@ cd functions && bunx vitest run
 
 ## Status
 
-MathTS is an actively developed monorepo of 24 published workspace packages.
+MathTS is an actively developed monorepo of 25 workspace packages.
 The dependency graph has **1 runtime circular dependency** (verified by
 `tools/create-dependency-graph` and `repo-tools check`; see
 `docs/Architecture/DEPENDENCY_GRAPH.md`, which `bun run docs:deps` generates and the

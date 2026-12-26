@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-morph/nd-grey.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-morph/nd-grey.ts)
+**Source:** [`image/src/img-morph/nd-grey.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-morph/nd-grey.ts)
 
 **Surfaces:** functions export
 

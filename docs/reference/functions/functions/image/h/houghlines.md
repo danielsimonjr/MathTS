@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-transform/hough-lines.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-transform/hough-lines.ts)
+**Source:** [`image/src/img-transform/hough-lines.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-transform/hough-lines.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-houghlines(bw: Image2D, theta: readonly number[], rho: readonly number[], peaks: readonly (readonly [number, number])[], options: HoughLinesOptions = {}): HoughLine[]
+houghlines(bw: Image2D, theta: readonly number[], rho: readonly number[], peaks: readonly (readonly [number, number])[], options?: HoughLinesOptions): HoughLine[]
 ```
 
 **See Also:** [`hough`](hough.md) · [`houghpeaks`](houghpeaks.md)

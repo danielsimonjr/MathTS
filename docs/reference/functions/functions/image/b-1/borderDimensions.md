@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-objects/image-frames.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/image-frames.ts)
+**Source:** [`image/src/img-objects/image-frames.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/image-frames.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-borderDimensions(image: RasterImage, tolerance: number = 0): BorderWidths
+borderDimensions(image: RasterImage, tolerance?: number): BorderWidths
 ```
 
 **See Also:** [`imageAssemble`](../i-1/imageAssemble.md) · [`imageCompose`](../i-1/imageCompose.md) · [`imageCrop`](../i-1/imageCrop.md) · [`imagePad`](../i-2/imagePad.md) · [`imagePartition`](../i-2/imagePartition.md) · [`imageReflect`](../i-2/imageReflect.md) · [`imageResize`](../i-2/imageResize.md) · [`imageTake`](../i-3/imageTake.md)

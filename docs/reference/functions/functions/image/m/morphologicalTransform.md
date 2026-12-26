@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-regions/wolfram-morphology.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-regions/wolfram-morphology.ts)
+**Source:** [`image/src/img-regions/wolfram-morphology.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-regions/wolfram-morphology.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-morphologicalTransform(image: Image2D, rule: MorphologicalRule, n: number = 1): Image2D
+morphologicalTransform(image: Image2D, rule: MorphologicalRule, n?: number): Image2D
 ```
 
 **See Also:** [`bottomHatTransform`](../b-1/bottomHatTransform.md) · [`closing`](../c/closing.md) · [`dilation`](../d-e/dilation.md) · [`erosion`](../d-e/erosion.md) · [`fillingTransform`](../f/fillingTransform.md) · [`hitMissTransform`](../h/hitMissTransform.md) · [`opening`](../n-q/opening.md) · [`topHatTransform`](../s-v/topHatTransform.md)

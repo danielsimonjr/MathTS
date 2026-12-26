@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-transform/fan-beam.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-transform/fan-beam.ts)
+**Source:** [`image/src/img-transform/fan-beam.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-transform/fan-beam.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-fan2para(F: Image2D, D: number, options: Fan2paraOptions = {}): ParallelProjections
+fan2para(F: Image2D, D: number, options?: Fan2paraOptions): ParallelProjections
 ```
 
 **See Also:** [`fanbeam`](fanbeam.md) · [`ifanbeam`](../i-1/ifanbeam.md) · [`para2fan`](../n-q/para2fan.md)

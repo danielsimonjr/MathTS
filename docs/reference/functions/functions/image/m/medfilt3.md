@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-rank/median-order.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-rank/median-order.ts)
+**Source:** [`image/src/img-rank/median-order.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-rank/median-order.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-medfilt3(volume: Image3D, windowSize: number | readonly [number, number, number] = [3, 3, 3], padding: MatlabPadOption = 'replicate'): Image3D
+medfilt3(volume: Image3D, windowSize?: number | readonly [number, number, number], padding?: MatlabPadOption): Image3D
 ```
 
 **See Also:** [`medfilt2`](medfilt2.md) · [`medianFilter`](medianFilter.md) · [`modefilt`](modefilt.md) · [`ordfilt2`](../n-q/ordfilt2.md)

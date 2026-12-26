@@ -1,7 +1,7 @@
 # MathTS — Component Reference
 
 A TypeScript rewrite of mathjs with WASM / WebGPU / WebWorker acceleration, organized as a Turborepo
-monorepo of 24 public ESM-only packages. This document is the component-level map: what each package is for, its
+monorepo of 25 public ESM-only packages. This document is the component-level map: what each package is for, its
 key exported types, and how the packages depend on one another. For the always-current dependency data see
 the generated `DEPENDENCY_GRAPH.md` (`bun run docs:deps` writes it; the repository does not commit it); for the higher-level narrative see
 [`ARCHITECTURE.md`](./ARCHITECTURE.md).
@@ -281,7 +281,7 @@ build (its `canUse*` probes are the node/browser split).
 
 **Purpose**: The math-function library — hundreds of functions via typed dispatch, spanning arithmetic,
 trigonometry, statistics, signal processing, linear algebra, calculus, optimization, ML, graph algorithms, and
-special functions. The host imports arithmetic, trigonometry and geometry from their domain packages.
+special functions. The host imports arithmetic, trigonometry, geometry, signal and image operations from their domain packages.
 
 ```typescript
 // Single active graph reachable from src/index.ts, in three layers:
@@ -295,6 +295,7 @@ special functions. The host imports arithmetic, trigonometry and geometry from t
 
 // Representative domains (each a src subtree under functions/src/):
 //   numeric/     fsolve · minimize · quad · bspline · krylov · eigsh · interpn · monte · hermiteCubic …
+//   index.ts     image operations from mathts-image
 //   index.ts     signal operations from mathts-signal/internal/domain
 // Public fft: factory matrix-functions/spectral/fft.ts; parallelFFT in signal/src/typed/signal-processing/fft.ts; shared fft-core-f64.ts; AS kernel assembly/src/ops/fft.ts
 //   statistics/  re-exports and optional WASM dispatcher registration
@@ -331,6 +332,13 @@ are `runCentralityRestarts` (each wrapper keeps `restarts === 1` with seed 0 and
 `rankNearest` (`kdTreeKNN` passes `Math.max(0, k)` so a negative `k` stays empty).
 
 ---
+
+### @danielsimonjr/mathts-image (`image/`)
+
+The [image package](../api/image.md) exports spatial filters, transforms, morphology,
+deconvolution, enhancement and feature measurements. It uses shared signal kernels,
+geometry primitives, matrix allocation guards and core special functions. It can be
+installed without the functions package. The functions entry forwards the same bindings.
 
 ## Expression & Notebook Components
 
@@ -497,9 +505,10 @@ core
     │     ├── arithmetic ── parallel
     │     └── trigonometry ── geometry ── parallel
     │             └── statistics ── arithmetic · core/special · geometry · matrix · parallel
+    ├── image ── geometry · matrix · signal
     ├── signal ── arithmetic · geometry · gpu · matrix · parallel · statistics · trigonometry
     ├── functions ── arithmetic · trigonometry · geometry · statistics
-    │     │            · matrix · parallel · expression · gpu · signal · units
+    │     │            · matrix · parallel · expression · gpu · signal · image · units
     │     ├── plot ── expression ── (also → core)
     │     └── workbook ── expression · plot ── (also → core)
     ├── numbers · units          (numbers re-exports core types; ./internal owns decimal kernels)

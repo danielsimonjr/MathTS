@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-regions/segmentation-components.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-regions/segmentation-components.ts)
+**Source:** [`image/src/img-regions/segmentation-components.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-regions/segmentation-components.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-imageMesh(image: Image2D, options: ImageMeshOptions = {}): ImageMeshResult
+imageMesh(image: Image2D, options?: ImageMeshOptions): ImageMeshResult
 ```
 
 **See Also:** [`imageForestingComponents`](imageForestingComponents.md) · [`imageSegmentationComponents`](imageSegmentationComponents.md) · [`imageSegmentationFilter`](imageSegmentationFilter.md)

@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-spatial/nd-convolve.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-spatial/nd-convolve.ts)
+**Source:** [`image/src/img-spatial/nd-convolve.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-spatial/nd-convolve.ts)
 
 **Surfaces:** functions export
 

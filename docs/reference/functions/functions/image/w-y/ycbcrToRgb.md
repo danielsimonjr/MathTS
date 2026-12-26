@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-mathcad/color-spaces.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathcad/color-spaces.ts)
+**Source:** [`image/src/img-mathcad/color-spaces.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathcad/color-spaces.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-ycbcrToRgb(image: NDImage, options: YcbcrOptions = {}): NDImage
+ycbcrToRgb(image: NDImage, options?: YcbcrOptions): NDImage
 ```
 
 **See Also:** [`hlsToRgb`](../h/hlsToRgb.md) · [`hsvToRgb`](../h/hsvToRgb.md) · [`rgbToHls`](../r/rgbToHls.md) · [`rgbToHsv`](../r/rgbToHsv.md) · [`rgbToYcbcr`](../r/rgbToYcbcr.md) · [`rgbToYiq`](../r/rgbToYiq.md) · [`yiqToRgb`](yiqToRgb.md)

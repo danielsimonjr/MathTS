@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-regions/binarize-methods.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-regions/binarize-methods.ts)
+**Source:** [`image/src/img-regions/binarize-methods.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-regions/binarize-methods.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-morphologicalBinarize(image: RasterImage, thresholds?: number | readonly [number, number], options: CornerNeighborsOptions = {}): Image2D
+morphologicalBinarize(image: RasterImage, thresholds?: number | readonly [number, number], options?: CornerNeighborsOptions): Image2D
 ```
 
 **See Also:** [`chanVeseBinarize`](../c/chanVeseBinarize.md) · [`findThreshold`](../f/findThreshold.md) · [`localAdaptiveBinarize`](../k-l/localAdaptiveBinarize.md) · [`regionBinarize`](../r/regionBinarize.md)

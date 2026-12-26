@@ -6,19 +6,25 @@ import { defineConfig } from 'tsdown';
 export default defineConfig({
   plugins: [
     {
-      name: 'signal-domain',
+      name: 'workspace-domains',
       /**
        * A runtime star over an external package prevents consumers from dropping
-       * unused code. Expand it from the signal barrel while leaving tsc to
+       * unused code. Expand it from each source barrel while leaving tsc to
        * forward the original declaration, including types.
        */
       load(id) {
         if (!id.replaceAll('\\', '/').endsWith('/functions/src/index.ts')) return;
         const entry = new MagicString(readFileSync(id, 'utf8'), { filename: id });
-        const domain = '@danielsimonjr/mathts-signal/internal/domain';
+        const domains = new Map([
+          ['@danielsimonjr/mathts-signal/internal/domain', '../../signal/src/signal/index.ts'],
+          ['@danielsimonjr/mathts-image', '../../image/src/index.ts'],
+        ]);
         for (const stmt of this.parse(entry.original, { lang: 'ts' }).body) {
-          if (stmt.type !== 'ExportAllDeclaration' || stmt.source.value !== domain) continue;
-          const barrel = resolve(dirname(id), '../../signal/src/signal/index.ts');
+          if (stmt.type !== 'ExportAllDeclaration') continue;
+          const domain = stmt.source.value;
+          const source = domains.get(domain);
+          if (!source) continue;
+          const barrel = resolve(dirname(id), source);
           this.addWatchFile(barrel);
           const names: string[] = [];
           for (const node of this.parse(readFileSync(barrel, 'utf8'), { lang: 'ts' }).body) {

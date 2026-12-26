@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-mathcad/matrix-image-ops.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathcad/matrix-image-ops.ts)
+**Source:** [`image/src/img-mathcad/matrix-image-ops.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathcad/matrix-image-ops.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-hist2d(x: NDImage, y: NDImage, bins: number | readonly [number, number] = 10, ranges?: readonly [readonly [number, number], readonly [number, number]]): Hist2dResult
+hist2d(x: NDImage, y: NDImage, bins?: number | readonly [number, number], ranges?: readonly [readonly [number, number], readonly [number, number]]): Hist2dResult
 ```
 
 **See Also:** [`blend`](../b-1/blend.md) · [`centsmooth`](../c/centsmooth.md) · [`cnvxhull`](../c/cnvxhull.md) · [`equalize`](../d-e/equalize.md) · [`funcdeconv`](../f/funcdeconv.md) · [`funconv`](../f/funconv.md) · [`funmap`](../f/funmap.md) · [`getnoise`](../g/getnoise.md)

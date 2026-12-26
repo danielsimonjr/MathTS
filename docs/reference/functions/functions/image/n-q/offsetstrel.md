@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-morph/structuring.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-morph/structuring.ts)
+**Source:** [`image/src/img-morph/structuring.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-morph/structuring.ts)
 
 **Surfaces:** functions export
 
@@ -13,7 +13,6 @@
 ```ts
 offsetstrel(neighborhood: NDImage, height: NDImage): StructuringElement
 offsetstrel(shape: 'ball', radius: number, ballHeight: number): StructuringElement
-offsetstrel(neighborhood: NDImage | 'ball', height: NDImage | number, ballHeight?: number): StructuringElement
 ```
 
 **See Also:** [`conndef`](../c/conndef.md) · [`generateBinaryStructure`](../g/generateBinaryStructure.md) · [`strel`](../s-v/strel.md)

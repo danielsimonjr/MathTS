@@ -95,7 +95,6 @@ Classification: **function** = a callable whose surface name is its own declarat
 | functions | finance | 28 | 0 | 0 | 28 |
 | functions | gpu-kernels | 3 | 0 | 0 | 3 |
 | functions | graph | 291 | 0 | 2 | 293 |
-| functions | image | 365 | 1 | 1 | 367 |
 | functions | matrix-functions | 6 | 0 | 0 | 6 |
 | functions | ml | 5 | 0 | 0 | 5 |
 | functions | numbertheory | 144 | 0 | 2 | 146 |
@@ -120,6 +119,23 @@ Classification: **function** = a callable whose surface name is its own declarat
 | geometry | triangulation | 20 | 0 | 3 | 23 |
 | gpu | (root) | 21 | 0 | 4 | 25 |
 | gpu | dispatch | 3 | 0 | 2 | 5 |
+| image | img-core | 8 | 0 | 0 | 8 |
+| image | img-deconv | 5 | 0 | 0 | 5 |
+| image | img-enhance | 29 | 0 | 0 | 29 |
+| image | img-features | 9 | 0 | 0 | 9 |
+| image | img-geom | 16 | 0 | 0 | 16 |
+| image | img-kernels | 9 | 0 | 0 | 9 |
+| image | img-label | 9 | 0 | 0 | 9 |
+| image | img-mathcad | 35 | 0 | 0 | 35 |
+| image | img-mathimage | 25 | 0 | 1 | 26 |
+| image | img-morph | 45 | 0 | 0 | 45 |
+| image | img-ndimage | 31 | 0 | 0 | 31 |
+| image | img-objects | 58 | 0 | 0 | 58 |
+| image | img-rank | 16 | 1 | 0 | 17 |
+| image | img-regions | 29 | 0 | 0 | 29 |
+| image | img-spatial | 15 | 0 | 0 | 15 |
+| image | img-transform | 19 | 0 | 0 | 19 |
+| image | img-wolfram | 7 | 0 | 0 | 7 |
 | matrix | (root) | 71 | 0 | 1 | 72 |
 | matrix | backends | 14 | 0 | 18 | 32 |
 | matrix | bridge | 8 | 3 | 0 | 11 |
@@ -639,7 +655,7 @@ Classification: **function** = a callable whose surface name is its own declarat
 | `wassersteinDistance` | `wassersteinDistanceExpression` | functions | typed | expressionScope |
 | `weakMixingAngle` | `compatWeakMixingAngle` | compat | units | compatAll, packageRoot |
 | `wienDisplacement` | `compatWienDisplacement` | compat | units | compatAll, packageRoot |
-| `wiener2d` | `wiener2` | functions | image | functionsExport, packageRoot |
+| `wiener2d` | `wiener2` | image | img-rank | functionsExport, packageRoot |
 | `wilcoxon` | `wilcoxonExpression` | functions | typed | expressionScope |
 | `wishartSample` | `wishartSampleExpression` | functions | typed | expressionScope |
 | `xgcd` | `forwardedXgcd` | compat | factories | compatAll, packageRoot |

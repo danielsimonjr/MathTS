@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-objects/image-frames.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/image-frames.ts)
+**Source:** [`image/src/img-objects/image-frames.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/image-frames.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-imagePad<T extends RasterImage>(image: T, widths: number | readonly [readonly [number, number], readonly [number, number]], padding: ImagePadding = 0): T
+imagePad<T extends RasterImage>(image: T, widths: number | readonly [readonly [number, number], readonly [number, number]], padding?: ImagePadding): T
 ```
 
 **See Also:** [`borderDimensions`](../b-1/borderDimensions.md) · [`imageAssemble`](../i-1/imageAssemble.md) · [`imageCompose`](../i-1/imageCompose.md) · [`imageCrop`](../i-1/imageCrop.md) · [`imagePartition`](imagePartition.md) · [`imageReflect`](imageReflect.md) · [`imageResize`](imageResize.md) · [`imageTake`](../i-3/imageTake.md)

@@ -19,7 +19,7 @@
     "tensor/package.json": 2304,
     "autograd/dist/index.js": 75776,
     "autograd/package.json": 2304,
-    "functions/dist/index.js": 8650752,
+    "functions/dist/index.js": 8126464,
     "functions/dist/subpath-evaluate.js": 2686976,
     "functions/dist/dot.js": 256,
     "functions/dist/factories/internal.js": 917504,
@@ -62,6 +62,8 @@
     "signal/dist/internal.js": 442368,
     "signal/dist/typed.js": 176128,
     "signal/dist/domain.js": 1212416,
+    "image/dist/index.js": 540672,
+    "image/package.json": 2560,
     "parallel/dist/index.js": 122880,
     "parallel/dist/worker.js": 35328,
     "parallel/package.json": 2816,
@@ -249,6 +251,10 @@
       "export": "BattleLemarieWavelet",
       "treeShake": true
     },
+    "image/dist/index.js": {
+      "export": "adapthisteq",
+      "treeShake": true
+    },
     "parallel/dist/index.js": {
       "export": "ComputePool",
       "treeShake": false
@@ -307,7 +313,7 @@
       "label": "functions barrel evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions';",
       "platform": "node",
-      "maxBytes": 3407872
+      "maxBytes": 3342336
     },
     {
       "label": "expression evaluate",

@@ -172,6 +172,23 @@ function viteBuild(name, { topLevelAwait, target }) {
   return { out, js };
 }
 
+/** Copy only declared runtime dependencies, without the umbrella package. */
+function isolatedConsumer(domain) {
+  const isolated = join(work, `${domain}-only`);
+  const seen = new Set();
+  const copyPackage = (name) => {
+    if (seen.has(name)) return;
+    assert.notEqual(name, '@danielsimonjr/mathts-functions');
+    seen.add(name);
+    const source = join(consumer, 'node_modules', name);
+    const manifest = JSON.parse(readFileSync(join(source, 'package.json'), 'utf8'));
+    cpSync(source, join(isolated, 'node_modules', name), { recursive: true });
+    for (const dependency of Object.keys(manifest.dependencies ?? {})) copyPackage(dependency);
+  };
+  copyPackage(`@danielsimonjr/mathts-${domain}`);
+  return isolated;
+}
+
 describe('packed consumer', () => {
   /** @type {string} */
   let strictDir;
@@ -237,21 +254,43 @@ describe('packed consumer', () => {
     );
   });
 
+  it('image loads without functions and the functions bundle shares every image binding', () => {
+    execFileSync(
+      process.execPath,
+      [
+        '--input-type=module',
+        '-e',
+        `
+      import assert from 'node:assert/strict';
+      import { dct2, imageThreshold } from '@danielsimonjr/mathts-image';
+      assert.throws(() => import.meta.resolve('@danielsimonjr/mathts-functions'), { code: 'ERR_MODULE_NOT_FOUND' });
+      assert.deepEqual(imageThreshold([[1, 5]], 3), [[3, 5]]);
+      const coefficients = dct2([[1, 1], [1, 1]]);
+      assert.ok(Math.abs(coefficients[0][0] - 2) < 1e-12);
+    `,
+      ],
+      { cwd: isolatedConsumer('image') }
+    );
+    execFileSync(
+      process.execPath,
+      [
+        '--input-type=module',
+        '-e',
+        `
+      import assert from 'node:assert/strict';
+      import * as functions from '@danielsimonjr/mathts-functions';
+      import * as image from '@danielsimonjr/mathts-image';
+      for (const [name, operation] of Object.entries(image)) {
+        assert.equal(functions[name], operation, name);
+      }
+    `,
+      ],
+      { cwd: consumer }
+    );
+  });
+
   it('#3101 signal loads from its packed runtime dependencies alone and preserves FFT aliases', () => {
-    // Copy only the reachable packages. A consumer with every workspace installed
-    // would also resolve an undeclared import of functions or a reverse dependency.
-    const isolated = join(work, 'signal-only');
-    const seen = new Set();
-    const copyPackage = (name) => {
-      if (seen.has(name)) return;
-      assert.notEqual(name, '@danielsimonjr/mathts-functions');
-      seen.add(name);
-      const source = join(consumer, 'node_modules', name);
-      const manifest = JSON.parse(readFileSync(join(source, 'package.json'), 'utf8'));
-      cpSync(source, join(isolated, 'node_modules', name), { recursive: true });
-      for (const dependency of Object.keys(manifest.dependencies ?? {})) copyPackage(dependency);
-    };
-    copyPackage('@danielsimonjr/mathts-signal');
+    const isolated = isolatedConsumer('signal');
     execFileSync(
       process.execPath,
       [

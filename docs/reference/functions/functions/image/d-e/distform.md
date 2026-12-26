@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-mathimage/plane-regions.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathimage/plane-regions.ts)
+**Source:** [`image/src/img-mathimage/plane-regions.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathimage/plane-regions.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-distform(M: Image2D, foreground: number = 1): number[][]
+distform(M: Image2D, foreground?: number): number[][]
 ```
 
 **See Also:** [`concomp`](../c/concomp.md) · [`momentInvariant`](../m/momentInvariant.md) · [`regGrow`](../r/regGrow.md) · [`shapeFeatures`](../s-v/shapeFeatures.md)

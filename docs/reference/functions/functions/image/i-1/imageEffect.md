@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-objects/image-effects.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/image-effects.ts)
+**Source:** [`image/src/img-objects/image-effects.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/image-effects.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-imageEffect<T extends RasterImage>(image: T, effect: ImageEffectName, options: ImageEffectOptions = {}): T
+imageEffect<T extends RasterImage>(image: T, effect: ImageEffectName, options?: ImageEffectOptions): T
 ```
 
 <!-- END GENERATED -->

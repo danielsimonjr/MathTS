@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-objects/image-measures.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/image-measures.ts)
+**Source:** [`image/src/img-objects/image-measures.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/image-measures.ts)
 
 **Surfaces:** functions export
 

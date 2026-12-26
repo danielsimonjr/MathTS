@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-ndimage/labeled-reductions.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-ndimage/labeled-reductions.ts)
+**Source:** [`image/src/img-ndimage/labeled-reductions.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-ndimage/labeled-reductions.ts)
 
 **Surfaces:** functions export
 
@@ -13,7 +13,6 @@
 ```ts
 labeledExtrema(input: NDImage, labels?: NDImage, index?: number): LabeledExtrema
 labeledExtrema(input: NDImage, labels: NDImage, index: readonly number[]): LabeledExtrema[]
-labeledExtrema(input: NDImage, labels?: NDImage, index?: number | readonly number[]): LabeledExtrema | LabeledExtrema[]
 ```
 
 **See Also:** [`labeledHistogram`](labeledHistogram.md) · [`labeledMaximum`](labeledMaximum.md) · [`labeledMaximumPosition`](labeledMaximumPosition.md) · [`labeledMean`](labeledMean.md) · [`labeledMedian`](labeledMedian.md) · [`labeledMinimum`](labeledMinimum.md) · [`labeledMinimumPosition`](labeledMinimumPosition.md) · [`labeledStandardDeviation`](labeledStandardDeviation.md)

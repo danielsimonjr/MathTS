@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-features/optical-flow.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-features/optical-flow.ts)
+**Source:** [`image/src/img-features/optical-flow.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-features/optical-flow.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-imageFeatureTrack(images: readonly RasterImage[], options: ImageFeatureTrackOptions = {}): ([number, number] | null)[][]
+imageFeatureTrack(images: readonly RasterImage[], options?: ImageFeatureTrackOptions): ([number, number] | null)[][]
 ```
 
 **See Also:** [`imageDisplacements`](../i-1/imageDisplacements.md)

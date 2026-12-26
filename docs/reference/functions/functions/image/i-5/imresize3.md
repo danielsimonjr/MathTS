@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-geom/resize.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-geom/resize.ts)
+**Source:** [`image/src/img-geom/resize.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-geom/resize.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-imresize3(volume: Image3D, size: number | readonly [number, number, number], options: ResizeOptions = {}): Image3D
+imresize3(volume: Image3D, size: number | readonly [number, number, number], options?: ResizeOptions): Image3D
 ```
 
 **See Also:** [`impyramid`](../i-4/impyramid.md) · [`imresize`](imresize.md)

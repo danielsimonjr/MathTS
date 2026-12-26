@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-morph/nd-binary.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-morph/nd-binary.ts)
+**Source:** [`image/src/img-morph/nd-binary.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-morph/nd-binary.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-binaryFillHoles(input: NDImage, options: NDBinaryOptions = {}): NDImage
+binaryFillHoles(input: NDImage, options?: NDBinaryOptions): NDImage
 ```
 
 **See Also:** [`binaryClosing`](binaryClosing.md) · [`binaryDilation`](binaryDilation.md) · [`binaryErosion`](binaryErosion.md) · [`binaryHitOrMiss`](binaryHitOrMiss.md) · [`binaryOpening`](binaryOpening.md) · [`binaryPropagation`](binaryPropagation.md)

@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-geom/im-transforms.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-geom/im-transforms.ts)
+**Source:** [`image/src/img-geom/im-transforms.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-geom/im-transforms.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-imrotate3(volume: Image3D, angle: number, axis: readonly [number, number, number], options: Imrotate3Options = {}): Image3D
+imrotate3(volume: Image3D, angle: number, axis: readonly [number, number, number], options?: Imrotate3Options): Image3D
 ```
 
 **See Also:** [`imcrop`](../i-3/imcrop.md) · [`imcrop3`](../i-3/imcrop3.md) · [`imrotate`](imrotate.md) · [`imtranslate`](imtranslate.md)

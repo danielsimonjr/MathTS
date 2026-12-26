@@ -4,16 +4,15 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-mathimage/plane-edit.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathimage/plane-edit.ts)
+**Source:** [`image/src/img-mathimage/plane-edit.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathimage/plane-edit.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-grayToRgb(M: Image2D, colormap: Image2D, options?: GrayToRgbOptions & { packed?: false }): Image3D
-grayToRgb(M: Image2D, colormap: Image2D, options: GrayToRgbOptions & { packed: true }): Image2D
-grayToRgb(M: Image2D, colormap: Image2D, options: GrayToRgbOptions = {}): ColorPlanes
+grayToRgb(M: Image2D, colormap: Image2D, options?: GrayToRgbOptions & { packed?: false; }): Image3D
+grayToRgb(M: Image2D, colormap: Image2D, options: GrayToRgbOptions & { packed: true; }): Image2D
 ```
 
 **See Also:** [`extractColorPlane`](../d-e/extractColorPlane.md) · [`horzflip`](../h/horzflip.md) · [`imageBinarize`](../i-1/imageBinarize.md) · [`imageScale`](../i-2/imageScale.md) · [`imageThreshold`](../i-3/imageThreshold.md) · [`imageTranslate`](../i-3/imageTranslate.md) · [`putregion`](../n-q/putregion.md) · [`rgbToGray`](../r/rgbToGray.md)

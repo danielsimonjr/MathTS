@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-morph/reconstruction.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-morph/reconstruction.ts)
+**Source:** [`image/src/img-morph/reconstruction.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-morph/reconstruction.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-imhmin(image: NDImage, h: number, conn: ImageConnectivity = 'maximal'): NDImage
+imhmin(image: NDImage, h: number, conn?: ImageConnectivity): NDImage
 ```
 
 **See Also:** [`imclearborder`](../i-3/imclearborder.md) · [`imextendedmax`](../i-3/imextendedmax.md) · [`imextendedmin`](imextendedmin.md) · [`imfill`](imfill.md) · [`imhmax`](imhmax.md) · [`imimposemin`](imimposemin.md) · [`imkeepborder`](imkeepborder.md) · [`imreconstruct`](imreconstruct.md)

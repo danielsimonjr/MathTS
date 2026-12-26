@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-enhance/arithmetic.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-enhance/arithmetic.ts)
+**Source:** [`image/src/img-enhance/arithmetic.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-enhance/arithmetic.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-imlincomb(terms: readonly LinearCombTerm[], offset: number = 0, options: ImageArithmeticOptions = {}): NDImage
+imlincomb(terms: readonly LinearCombTerm[], offset?: number, options?: ImageArithmeticOptions): NDImage
 ```
 
 **See Also:** [`imabsdiff`](../i-1/imabsdiff.md) · [`imadd`](../i-1/imadd.md) · [`imapplymatrix`](../i-3/imapplymatrix.md) · [`imcomplement`](../i-3/imcomplement.md) · [`imdivide`](../i-3/imdivide.md) · [`immultiply`](immultiply.md) · [`imsubtract`](../i-5/imsubtract.md) · [`intlut`](../i-5/intlut.md)

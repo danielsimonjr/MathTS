@@ -1,0 +1,84 @@
+{
+  "name": "@danielsimonjr/mathts-image",
+  "version": "0.1.0",
+  "description": "Image processing, filtering, morphology and transforms for MathTS",
+  "author": "Daniel Simon Jr.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsdown src/index.ts --format esm && tsc -p tsconfig.dts.json && node ../tools/ensure-js-sourcemaps.mjs",
+    "dev": "tsdown src/index.ts --format esm --watch --on-success \"tsc -p tsconfig.dts.json && node ../tools/ensure-js-sourcemaps.mjs\"",
+    "test": "bun test --timeout 30000",
+    "test:watch": "vitest",
+    "test:coverage": "bun test --coverage --timeout 30000",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json",
+    "lint": "oxlint src",
+    "lint:fix": "oxlint src --fix",
+    "clean": "rm -rf dist",
+    "build:prod": "tsdown src/index.ts --format esm --minify && tsc -p tsconfig.dts.json && node ../tools/ensure-js-sourcemaps.mjs"
+  },
+  "tsdown": {
+    "fixedExtension": false,
+    "dts": false,
+    "outputOptions": {
+      "comments": {
+        "legal": true,
+        "annotation": true,
+        "jsdoc": false
+      }
+    },
+    "sourcemap": true
+  },
+  "dependencies": {
+    "@danielsimonjr/mathts-core": "^0.33.1",
+    "@danielsimonjr/mathts-geometry": "^0.3.0",
+    "@danielsimonjr/mathts-matrix": "^0.16.1",
+    "@danielsimonjr/mathts-signal": "^0.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.4.0",
+    "tsdown": "^0.23.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/danielsimonjr/MathTS.git",
+    "directory": "image"
+  },
+  "keywords": [
+    "math",
+    "typescript",
+    "image-processing",
+    "filters",
+    "morphology",
+    "computer-vision"
+  ],
+  "homepage": "https://github.com/danielsimonjr/MathTS#readme",
+  "bugs": {
+    "url": "https://github.com/danielsimonjr/MathTS/issues"
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.12"
+  }
+}

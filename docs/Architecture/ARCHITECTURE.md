@@ -2,21 +2,21 @@
 
 ## System Overview
 
-MathTS is an npm workspaces monorepo with **24 public packages**, all ESM-only (ES2022).
+MathTS is an npm workspaces monorepo with **25 public packages**, all ESM-only (ES2022).
 Turborepo orchestrates builds across the workspace. tsdown bundles each package
 (`functions` emits its `.d.ts` tree via `tsc`). AssemblyScript (`assembly/`,
 the `@danielsimonjr/mathts-wasm` package) is the **sole WASM backend**.
 
 The figures in this section come from `docs/Architecture/dependency-graph.json` (`statistics`). They cover the `src/` tree of every workspace package. Regenerate them with `bun run docs:deps`.
 
-- **1,993 TypeScript files**, all reachable from package entry points (0 unused files)
-- **326,260 lines of code**
-- **14,519 total exports** (7,433 re-exports) — 71 classes, 822 interfaces, 3,332 functions, 232 type guards, 2,492 constants, 0 enums and 619 type-only imports
+- **3,440 TypeScript files**, all reachable from package entry points (0 unused files)
+- **1,017,888 lines of code**
+- **41,138 total exports** (25,069 re-exports) — 310 classes, 4,088 interfaces, 13,481 functions, 501 type guards, 3,280 constants, 1 enum and 1,494 type-only imports
 - Test-coverage figures are in the generated `TEST_COVERAGE.md`
 - **1 runtime circular dependency** and **1 type-only circular dependency** in the dependency-graph `statistics`; `repo-tools map` counts 1 runtime and 2 type-only (see the Verification table)
-- All 24 packages have a `build` script. 23 packages have a `typecheck` script. Each one runs `tsc --noEmit`, then `tsc -p tsconfig.test.json`. `assembly` has no `typecheck` script.
+- All 25 packages have a `build` script. 24 packages have a `typecheck` script. Each one runs `tsc --noEmit`, then `tsc -p tsconfig.test.json`. `assembly` has no `typecheck` script.
 - The CI workflow (`.github/workflows/ci.yml`) runs `bun run build` and `bun run typecheck`.
-- `tsconfig.base.json` sets `strict: true`. The seven packages `ast`, `evaluator`, `linalg`, `numbers`, `parser`, `signal` and `units` set `strict: false` in their own `tsconfig.json`; the other TypeScript packages inherit or set `strict: true`.
+- `tsconfig.base.json` sets `strict: true`. The six packages `ast`, `evaluator`, `linalg`, `numbers`, `parser` and `units` set `strict: false` in their own `tsconfig.json`; the other TypeScript packages inherit or set `strict: true`.
 - `assembly` is AssemblyScript. Its `asbuild` script runs `asc`.
 - `functions` ships TypeScript declarations (emitted via `tsc`).
 
@@ -32,7 +32,8 @@ core, matrix, parallel --> arithmetic
 arithmetic, core (including /special), geometry, matrix, parallel --> statistics
 core --> units
 core, matrix, parallel, gpu, arithmetic, trigonometry, geometry, statistics --> signal
-core, matrix, expression, parallel, gpu, arithmetic, trigonometry, geometry, statistics, signal, units --> functions
+core, geometry, matrix, signal --> image
+core, matrix, expression, parallel, gpu, arithmetic, trigonometry, geometry, statistics, signal, image, units --> functions
 matrix --> tensor --> autograd
 core, expression, functions --> plot
 core, expression, functions, plot --> workbook
@@ -54,7 +55,7 @@ regression and probability to both public barrels. The scalar kernels use
 The workspace dependency check includes peer and development dependencies. `numbers` re-exports the
 core numeric types at its root and owns the decimal power and trigonometric kernels that compat
 calls through `@danielsimonjr/mathts-numbers/internal`. The four focused re-export packages
-(`parser`, `ast`, `evaluator`, `linalg`) remain leaves. See [functions ownership](./FUNCTIONS_OWNERSHIP.md) for the signal, GPU, matrix, statistics and units adapters. Run `bun run docs:deps` for the full cross-package import table in
+(`parser`, `ast`, `evaluator`, `linalg`) remain leaves. See [functions ownership](./FUNCTIONS_OWNERSHIP.md) for the image, signal, GPU, matrix, statistics and units adapters. Run `bun run docs:deps` for the full cross-package import table in
 `DEPENDENCY_GRAPH.md`.
 
 ### Circular Dependencies

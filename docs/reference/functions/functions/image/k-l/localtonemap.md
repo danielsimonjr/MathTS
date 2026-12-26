@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-enhance/tone-dehaze.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-enhance/tone-dehaze.ts)
+**Source:** [`image/src/img-enhance/tone-dehaze.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-enhance/tone-dehaze.ts)
 
 **Surfaces:** functions export
 
@@ -13,7 +13,6 @@
 ```ts
 localtonemap(hdr: Image2D, options?: LocaltonemapOptions): Image2D
 localtonemap(hdr: Image3D, options?: LocaltonemapOptions): Image3D
-localtonemap(hdr: Image2D | Image3D, options: LocaltonemapOptions = {}): Image2D | Image3D
 ```
 
 **See Also:** [`imlocalbrighten`](../i-4/imlocalbrighten.md) · [`imreducehaze`](../i-4/imreducehaze.md) · [`localcontrast`](localcontrast.md) · [`locallapfilt`](locallapfilt.md)

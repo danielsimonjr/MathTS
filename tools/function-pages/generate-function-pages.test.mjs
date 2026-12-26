@@ -227,6 +227,7 @@ test('#3094 moved implementations keep their functions page and link to the owne
     ['parallelFFT', 'typed', 'signal/src/typed/'],
     ['interpft', 'numeric', 'signal/src/numeric/'],
     ['jacobiAM', 'special', 'signal/src/special/'],
+    ['gaussianFilter', 'image', 'image/src/img-spatial/'],
     ['padarray', 'image', 'signal/src/image/'],
     ['resetGpuFft', 'gpu-kernels', 'gpu/src/dispatch/'],
     ['RankedMin', 'statistics', 'statistics/src/descriptive-measures/'],

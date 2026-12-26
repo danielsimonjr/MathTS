@@ -201,14 +201,21 @@ export function missingInventoryExports(inventory, surfaceNames) {
   );
   return surfaceNames.filter((name) => !known.has(name)).sort((a, b) => a.localeCompare(b));
 }
+// These external stars contribute names to the functions barrel without local declarations.
+const workspaceDomains = new Map([
+  ['@danielsimonjr/mathts-image', { layer: 'image', entry: 'src/index.ts' }],
+  ['@danielsimonjr/mathts-signal/internal/domain', { layer: 'signal', entry: 'src/domain.ts' }],
+]);
+
 /** Follow domain barrels in source order. Explicit root selections take precedence over stars. */
 export function functionLayers() {
   const layers = new Map();
   function collect(file, layer) {
     const source = stripComments(readFileSync(file, 'utf8'));
     for (const [, specifier] of source.matchAll(/export\s+\*\s+from\s+['"]([^'"]+)['"]/g)) {
-      if (specifier === '@danielsimonjr/mathts-signal/internal/domain') {
-        collect(join(packageDirForTarget('signal'), 'src/domain.ts'), 'signal');
+      const domain = workspaceDomains.get(specifier);
+      if (domain) {
+        collect(join(packageDirForTarget(domain.layer), domain.entry), domain.layer);
       } else if (specifier.startsWith('.') && specifier.endsWith('.js')) {
         collect(
           resolve(dirname(file), specifier.slice(0, -3) + '.ts'),
@@ -232,13 +239,16 @@ export function functionLayers() {
 
 /**
  * The graph records names per workspace. A star re-export contributes no local
- * declarations, so check the signal domain against its own source inventory.
+ * declarations, so check each external domain against its own source inventory.
  */
 export function missingSourceExports(names, surfaces, layers = functionLayers()) {
   const local = new Set(surfaces?.functions ?? []);
-  const signal = new Set(surfaces?.signal ?? []);
+  const external = new Map();
+  for (const { layer } of workspaceDomains.values()) {
+    external.set(layer, new Set(surfaces?.[layer] ?? []));
+  }
   return names
-    .filter((name) => !(layers.get(name) === 'signal' ? signal : local).has(name))
+    .filter((name) => !(external.get(layers.get(name)) ?? local).has(name))
     .sort((a, b) => a.localeCompare(b));
 }
 

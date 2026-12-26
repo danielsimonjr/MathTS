@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-core/integral.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-core/integral.ts)
+**Source:** [`image/src/img-core/integral.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-core/integral.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-integralBoxFilter(intImage: Image2D, filterSize: number | readonly [number, number] = [3, 3], options: IntegralBoxFilterOptions = {}): Image2D
+integralBoxFilter(intImage: Image2D, filterSize?: number | readonly [number, number], options?: IntegralBoxFilterOptions): Image2D
 ```
 
 **See Also:** [`integralBoxFilter3`](integralBoxFilter3.md) · [`integralImage`](integralImage.md) · [`integralImage3`](integralImage3.md)

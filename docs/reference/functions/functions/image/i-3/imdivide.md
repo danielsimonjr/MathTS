@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-enhance/arithmetic.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-enhance/arithmetic.ts)
+**Source:** [`image/src/img-enhance/arithmetic.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-enhance/arithmetic.ts)
 
 **Surfaces:** functions export
 
@@ -14,7 +14,6 @@
 imdivide(a: number, b: number, options?: ImageArithmeticOptions): number
 imdivide(a: NDImage, b: NDImage | number, options?: ImageArithmeticOptions): NDImage
 imdivide(a: number, b: NDImage, options?: ImageArithmeticOptions): NDImage
-imdivide(a: number | NDImage, b: number | NDImage, options: ImageArithmeticOptions = {}): number | NDImage
 ```
 
 **See Also:** [`imabsdiff`](../i-1/imabsdiff.md) · [`imadd`](../i-1/imadd.md) · [`imapplymatrix`](imapplymatrix.md) · [`imcomplement`](imcomplement.md) · [`imlincomb`](../i-4/imlincomb.md) · [`immultiply`](../i-4/immultiply.md) · [`imsubtract`](../i-5/imsubtract.md) · [`intlut`](../i-5/intlut.md)

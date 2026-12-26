@@ -66,6 +66,13 @@ const CHECKS = {
     assert(typeof m.createMean === 'function', 'kernels createMean is a function');
     assert(m.describe([1, 2, 3, 4]).mean === 2.5, 'kernels describe([1,2,3,4]).mean === 2.5');
   },
+  image: (m) => {
+    const table = m.integralImage([
+      [1, 2],
+      [3, 4],
+    ]);
+    assert(table[2][2] === 10 && table[1][2] === 3, 'integralImage cumulative sums');
+  },
   signal: (m) => {
     const out = m.convolve([1, 1], [1, 1]);
     assert(JSON.stringify(Array.from(out)) === '[1,2,1]', 'convolve([1,1],[1,1])');

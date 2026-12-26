@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-core/geometry-matrix.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-core/geometry-matrix.ts)
+**Source:** [`image/src/img-core/geometry-matrix.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-core/geometry-matrix.ts)
 
 **Surfaces:** functions export
 
@@ -15,7 +15,6 @@ centerOfMass(input: NDImage): number[]
 centerOfMass(input: NDImage, labels: NDImage): number[]
 centerOfMass(input: NDImage, labels: NDImage, index: number): number[]
 centerOfMass(input: NDImage, labels: NDImage, index: readonly number[]): number[][]
-centerOfMass(input: NDImage, labels?: NDImage, index?: number | readonly number[]): number[] | number[][]
 ```
 
 **See Also:** [`convmtx2`](convmtx2.md)

@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-rank/local-stats.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-rank/local-stats.ts)
+**Source:** [`image/src/img-rank/local-stats.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-rank/local-stats.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-wiener2(image: Image2D, nhood: number | readonly [number, number] = [3, 3], noise?: number): Image2D
+wiener2(image: Image2D, nhood?: number | readonly [number, number], noise?: number): Image2D
 ```
 
 **Aliases:** `wiener2d`

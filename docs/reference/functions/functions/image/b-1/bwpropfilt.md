@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-enhance/binary-props.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-enhance/binary-props.ts)
+**Source:** [`image/src/img-enhance/binary-props.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-enhance/binary-props.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-bwpropfilt(bw: Image2D, property: RegionProperty, rangeOrN: number | readonly [number, number], options: BwpropfiltOptions = {}): Image2D
+bwpropfilt(bw: Image2D, property: RegionProperty, rangeOrN: number | readonly [number, number], options?: BwpropfiltOptions): Image2D
 ```
 
 **See Also:** [`bwareafilt`](bwareafilt.md)

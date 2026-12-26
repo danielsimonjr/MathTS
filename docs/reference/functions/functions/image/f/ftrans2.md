@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-kernels/freq-design.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-kernels/freq-design.ts)
+**Source:** [`image/src/img-kernels/freq-design.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-kernels/freq-design.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-ftrans2(b: readonly number[], t: Image2D = [ [1 / 8, 1 / 4, 1 / 8], [1 / 4, -1 / 2, 1 / 4], [1 / 8, 1 / 4, 1 / 8], ]): Image2D
+ftrans2(b: readonly number[], t?: Image2D): Image2D
 ```
 
 **See Also:** [`freqz2`](freqz2.md) · [`fsamp2`](fsamp2.md) · [`fwind1`](fwind1.md) · [`fwind2`](fwind2.md)

@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-features/barcode-recognize.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-features/barcode-recognize.ts)
+**Source:** [`image/src/img-features/barcode-recognize.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-features/barcode-recognize.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-barcodeRecognize(image: RasterImage, options: BarcodeRecognizeOptions = {}): BarcodeResult[]
+barcodeRecognize(image: RasterImage, options?: BarcodeRecognizeOptions): BarcodeResult[]
 ```
 
 <!-- END GENERATED -->

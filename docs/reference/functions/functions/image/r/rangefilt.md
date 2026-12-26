@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-rank/local-stats.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-rank/local-stats.ts)
+**Source:** [`image/src/img-rank/local-stats.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-rank/local-stats.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-rangefilt(image: Image2D, nhood: Image2D = ones2D(3, 3)): Image2D
+rangefilt(image: Image2D, nhood?: Image2D): Image2D
 ```
 
 **See Also:** [`entropyfilt`](../d-e/entropyfilt.md) · [`nlfilter`](../n-q/nlfilter.md) · [`roifilt2`](roifilt2.md) · [`stdfilt`](../s-v/stdfilt.md) · [`wiener2`](../w-y/wiener2.md)

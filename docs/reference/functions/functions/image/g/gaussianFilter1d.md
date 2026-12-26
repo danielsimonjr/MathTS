@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-spatial/gaussian.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-spatial/gaussian.ts)
+**Source:** [`image/src/img-spatial/gaussian.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-spatial/gaussian.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-gaussianFilter1d(input: NDImage, sigma: number, options: GaussianFilter1dOptions = {}): NDImage
+gaussianFilter1d(input: NDImage, sigma: number, options?: GaussianFilter1dOptions): NDImage
 ```
 
 **See Also:** [`gaussianFilter`](gaussianFilter.md) · [`imgaussfilt`](../i-4/imgaussfilt.md) · [`imgaussfilt3`](../i-4/imgaussfilt3.md)
