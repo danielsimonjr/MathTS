@@ -16,11 +16,13 @@ import {
   exportDetail,
   exportRecord,
   isCreateFactory,
+  markdownHref,
   pageHref,
   parseApiReadmeRows,
   renderHtml,
   renderMarkdown,
   resolveRowSpecifier,
+  syncExportSources,
 } from '../generate-public-api-index.mjs';
 
 test('site declarations prefer public package records over expression aliases and namesakes', () => {
@@ -469,6 +471,7 @@ function onePackageData() {
                 name: 'PI',
                 href: 'beta.md',
                 htmlHref: 'reference/functions/beta/exports/PI.html',
+                detail: { value: '3.141592653589793' },
                 kind: 'constant',
                 summary: '',
               },
@@ -488,6 +491,7 @@ function onePackageData() {
                 name: 'cosh',
                 href: 'beta.md',
                 htmlHref: 'reference/functions/beta/exports/cosh.html',
+                detail: {},
                 kind: 'function',
                 summary: '',
               },
@@ -507,6 +511,10 @@ test('renderMarkdown output is deterministic and carries the header counts', () 
   assert.match(a, /do not edit by hand/);
   assert.match(a, /\*\*2\*\* entries across 1 indexed surfaces/);
   assert.match(a, /create\*`? DI factor/, 'the totals line states the create* DI exclusion');
+  assert.ok(a.includes('[`PI`](../reference/exports/beta-api/PI.md)'));
+  assert.ok(a.includes('[`sin`](../reference/functions/beta/trig/s/sin.md)'));
+  assert.doesNotMatch(a, /\]\(beta\.md\)/);
+  assert.ok(!a.includes('3.141592653589793'), 'literal values stay on their own pages');
 });
 
 test('renderHtml output is deterministic and links per-function pages', () => {
@@ -520,17 +528,36 @@ test('renderHtml output is deterministic and links per-function pages', () => {
   assert.match(a, /href="https:\/\/example\.test\/org\/repo\/blob\/main\/docs\/api\/beta\.md"/);
 });
 
-test('each public API entry links to a local page for the correct export', async () => {
+test('the HTML and Markdown indexes link every export to its matching reference', async () => {
   const data = await assembleData({});
   const html = renderHtml(data, { themeCss: '' });
+  const markdown = renderMarkdown(data);
   const links = [...html.matchAll(/<a href="([^"]+)" class="entry-name">/g)].map((m) => m[1]);
   assert.equal(links.length, data.totals.entries);
-  for (const href of links) assert.match(href, /^reference\/functions\/.+\.html$/);
+  const sources = [...markdown.matchAll(/^- \[`[^`]+`\]\((.+?\.md)\) ·/gm)].map((m) => m[1]);
+  assert.equal(sources.length, links.length);
+  const directories = new Map();
+  for (const source of sources) {
+    if (!source.startsWith('../reference/exports/')) continue;
+    const folder = source.slice(0, source.lastIndexOf('/'));
+    directories.set(folder, (directories.get(folder) ?? 0) + 1);
+    assert.ok(directories.get(folder) <= 25, folder);
+  }
+  for (const [i, href] of links.entries()) {
+    assert.match(href, /^reference\/functions\/.+\.html$/);
+    const path = href.replace(
+      /^reference\/functions\/([^/]+)\/exports\//,
+      'reference/exports/$1-api/'
+    );
+    const flat = sources[i].replace(/^(\.\.\/reference\/exports\/[^/]+\/)[^/]+\//, '$1');
+    assert.equal(flat, '../' + path.replace(/\.html$/, '.md'));
+  }
   const entries = (key) =>
     data.packages.find((p) => p.key === key).categories.flatMap((c) => c.names);
   const get = (key, name) => entries(key).find((n) => n.name === name);
   const scatter = get('tensor', 'scatter');
-  assert.equal(scatter.href, 'tensor.md');
+  assert.equal(scatter.href, 'tensor.md', 'the original function lookup stays unchanged');
+  assert.match(markdownHref(scatter), /\/exports\/tensor-api\/tensor-[^/]+\/scatter\.md$/);
   assert.equal(scatter.htmlHref, 'reference/functions/tensor/exports/scatter.html');
   assert.equal(scatter.record.sourceFile, 'tensor/src/operations/scatter.ts');
   assert.match(get('plot', 'scatter').htmlHref, /^reference\/functions\/plot\/charts\//);
@@ -541,9 +568,25 @@ test('each public API entry links to a local page for the correct export', async
   assert.match(get('statistics', 'histogram').htmlHref, /^reference\/functions\/statistics\//);
   assert.equal(get('functions', 'addCell').record.aliasOf, 'addGeometryCell');
   assert.match(get('functions', 'addCell').htmlHref, /\/functions\/exports\/addCell\.html$/);
+  assert.match(
+    markdownHref(get('functions', 'addCell')),
+    /\/exports\/functions-api\/functions-[^/]+\/addCell\.md$/
+  );
   assert.match(get('workbook', 'addCell').htmlHref, /\/workbook\/document\//);
   assert.equal(get('linalg', 'DenseMatrix').record.sourceFile, 'matrix/src/types/DenseMatrix.ts');
   assert.ok(get('functions', 'apply').detail.dispatch.includes('Array,number,function'));
+  assert.ok(markdown.includes('/DenseMatrix.md) · class · `new DenseMatrix('));
+  assert.ok(markdown.includes('/apply.md) · alias · `apply(Array, number, function)'));
+  assert.ok(markdown.includes('[See all AST exports](ast.md#exports)'));
+  assert.ok(html.includes('href="functions/ast.html">About this package</a>'));
+  assert.ok(html.includes('/docs/api/ast.md#exports">See all AST exports</a>'));
+  for (const index of [markdown, html]) {
+    assert.match(
+      index,
+      /AST exports are factories that take a dependency object and return a node class/
+    );
+    assert.match(index, /This index omits dependency-injection factories/);
+  }
 });
 
 test('workspace links lead to the configured source ref before the first npm release', () => {
@@ -581,4 +624,28 @@ test('docPageFallbackNames reads the documented names of a subpath docs page', (
   ].join('\n');
   const fallback = docPageFallbackNames(text);
   assert.deepEqual(fallback, ['EPS', 'makeThings', 'MathPool', 'takeThings']);
+});
+
+test('the API generator checks missing, stale, orphaned and case-colliding export sources', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'api-source-'));
+  try {
+    const data = onePackageData();
+    const pkg = data.packages[0];
+    const entry = pkg.categories[0].names[0];
+    entry.detail.description = 'Ratio of circumference to diameter.';
+    pkg.categories = [{ names: [entry] }];
+    const file = join(dir, 'reference', 'exports', 'beta-api', 'PI.md');
+    await assert.rejects(syncExportSources(data, dir, true), /missing or stale: .*PI.md/);
+    assert.equal(await syncExportSources(data, dir, false), 1);
+    assert.equal(await syncExportSources(data, dir, true), 1);
+    writeFileSync(file, '# Wrong name\n');
+    await assert.rejects(syncExportSources(data, dir, true), /missing or stale: .*PI.md/);
+    await syncExportSources(data, dir, false);
+    writeFileSync(join(dir, 'reference', 'exports', 'beta-api', 'removed.md'), '# Removed\n');
+    await assert.rejects(syncExportSources(data, dir, true), /orphan: .*removed.md/);
+    pkg.categories[0].names.push({ ...entry, htmlHref: entry.htmlHref.replace('PI.', 'pi.') });
+    await assert.rejects(syncExportSources(data, dir, true), /Duplicate export page/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

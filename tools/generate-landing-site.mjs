@@ -41,7 +41,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { assembleData } from './generate-public-api-index.mjs';
+import { assembleData, astFactoryNote } from './generate-public-api-index.mjs';
 import { renderFunctionPages, listFunctionPages } from './site-function-pages.mjs';
 import { renderExportPages, surfaceSlug } from './site-export-pages.mjs';
 import { THEME_CSS } from './site-theme.mjs';
@@ -51,6 +51,7 @@ import {
   DEFAULT_VERSION_FILE,
   NPM_PACKAGE_PAGE,
   packageIdentity,
+  packageLink,
   repositoryUrl,
 } from './site-config.mjs';
 
@@ -159,10 +160,13 @@ async function runMain() {
       );
   const today = new Date().toISOString().slice(0, 10);
   /** The footer HTML for a page `depth` directory levels under the site root. */
-  const footer = (depth) => {
+  const footer = (depth, pkg) => {
+    const home = pkg
+      ? packageLink(pkg.key, pkg.npmName, GITHUB + '/blob/' + REF)
+      : { href: NPM, label: 'npm' };
     const up = '../'.repeat(depth);
     return `<footer>
-  <p>Generated ${today} from <a href="${up}API.html">the MathTS API index</a> · <a href="${GITHUB}">GitHub</a> · <a href="${NPM}">npm</a></p>
+  <p>Generated ${today} from <a href="${up}API.html">the MathTS API index</a> · <a href="${GITHUB}">GitHub</a> · <a href="${esc(home.href)}">${home.label}</a></p>
 </footer>`;
   };
 
@@ -285,9 +289,13 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
         return `<h2 class="cat-heading" id="cat-${esc(cat.label.replace(/[^A-Za-z0-9]+/g, '-'))}">${esc(cat.label)} <span class="cat-count">${cat.names.length}</span></h2>\n${catCards}`;
       })
       .join('\n');
+    const factoryNote = astFactoryNote(pkg);
+    const guide = GITHUB + '/blob/' + REF + '/docs/api/' + pkg.docPage;
     const bodyCards = pkg.categories.length
       ? catBlocks
-      : '<p class="undocumented">No root exports indexed for this surface.</p>';
+      : factoryNote
+        ? `<p>${esc(factoryNote)} <a href="${esc(guide)}#exports">See all AST exports</a>.</p>`
+        : '<p class="undocumented">No root exports indexed for this surface.</p>';
 
     const html = `<!DOCTYPE html>
 <html lang="en">
@@ -304,14 +312,14 @@ ${PAGE_CSS}
 <header>
   <div class="breadcrumb"><a href="../index.html">MathTS Reference</a> &rsaquo; ${esc(heading)}</div>
   <h1><span>${esc(heading)}</span> (${pkg.entryCount})</h1>
-  <p><a href="../API.html">Public API index</a> · <a href="${esc(GITHUB)}/blob/${esc(REF)}/docs/api/${esc(pkg.docPage)}">Package guide</a></p>
+  <p><a href="../API.html">Public API index</a> · <a href="${esc(guide)}">Package guide</a></p>
   ${pkg.description ? `<p class="cat-desc">${esc(pkg.description)}</p>` : ''}
 </header>
 
-<input type="text" class="search-box" aria-label="Filter ${esc(heading)}" placeholder="Filter ${esc(heading)}..." oninput="filterFuncs(this.value)">
+${pkg.entryCount ? `<input type="text" class="search-box" aria-label="Filter ${esc(heading)}" placeholder="Filter ${esc(heading)}..." oninput="filterFuncs(this.value)">` : ''}
 ${bodyCards}
 
-${footer(1)}
+${footer(1, pkg)}
 </div>
 <script>
 function filterFuncs(value) {
@@ -345,8 +353,9 @@ function filterFuncs(value) {
   const cardsHtml = surfaces
     .map(({ heading, pkg, file, names }) => {
       const sample =
+        astFactoryNote(pkg) ||
         names.slice(0, 12).join(', ') +
-        (names.length > 12 ? `, ... (+${names.length - 12} more)` : '');
+          (names.length > 12 ? `, ... (+${names.length - 12} more)` : '');
       return `  <div class="cat-card" data-names="${esc(names.join(' '))}">
     <a href="functions/${file}">
       <div class="cat-title">${esc(heading)} <span class="cat-count">${pkg.entryCount}</span></div>
