@@ -24,7 +24,7 @@ import {
   type GlobalOptimizeResult,
 } from '../global-search/evolution-strategies.js';
 import { assertKnownOptions } from '../optimize/validation.js';
-import { createRng } from '../../probability/rng/seeded.js';
+import { createRng } from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 export { differentialEvolution };
 export type {

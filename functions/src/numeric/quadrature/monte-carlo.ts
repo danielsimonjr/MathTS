@@ -43,7 +43,7 @@ import {
   nativeMatrixRows,
   type NativeMatrixInput,
 } from '../../matrix-functions/acceleration/native-matrix-rows.js';
-import { createRng } from '../../probability/rng/seeded.js';
+import { createRng } from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 type f64 = number;
 type i32 = number;

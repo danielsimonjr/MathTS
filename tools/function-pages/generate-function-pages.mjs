@@ -83,8 +83,7 @@ const END = '<!-- END GENERATED -->';
  * Wave 7 also pages the package-root surface of pairs already listed here (see
  * {@link PACKAGE_ROOT_PAGED_CATEGORIES}): the `statistics` kernels lane pages the wave-7
  * inventory records in `statistics/(root)` and `statistics/descriptive-measures` through
- * {@link PACKAGE_ROOT_PAGED_CATEGORIES} (the `@danielsimonjr/mathts-statistics/kernels`
- * subpath re-exports them while their records carry only the package-root surface), the
+ * {@link PACKAGE_ROOT_PAGED_CATEGORIES}, the
  * `gpu/(root)` records through the gpu rule — the `gpu` package holds no key in
  * {@link PACKAGE_ROOT_PAGED_NAMES_FILE}, so its pair pages every listed record — and
  * the seven `core` pairs with `core/config`, `core/error`, `core/function-registry` and
@@ -327,12 +326,7 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * `## @danielsimonjr/mathts-autograd` section of `docs/api/API.md`. Wave 7 also pages the
  * `(root)`, `document`, `execution` and `render` categories of
  * `@danielsimonjr/mathts-workbook`, whose records carry the package-root surface only, and
- * the two `statistics` pairs that the `@danielsimonjr/mathts-statistics/kernels` subpath
- * re-exports: the wave-7 inventory recorded the quantile/numeric kernels of
- * `statistics/(root)` and the Kendall and moment cores of
- * `statistics/descriptive-measures` with only the package-root surface (their names sit in
- * the `kernels` section of `docs/api/API.md` rather than in the section of the base
- * package). Wave 7 also pages the `packages/typed-function` package root, whose records
+ * the statistics root and descriptive-measures pairs. Wave 7 also pages the `packages/typed-function` package root, whose records
  * carry the package-root surface only. A package-root-only
  * record of one of these pairs takes a page only when `docs/api/API.md` lists the name for
  * the record's package root, because these pages are authored for the package-root export
@@ -444,7 +438,7 @@ const UNRESOLVED_PACKAGE = '(unresolved)';
  * real category, so its name sits under that category heading rather than under `(root)`.
  *
  * A documented subpath surface (`## <npm package>/<subpath>`, for example
- * `@danielsimonjr/mathts-statistics/kernels`) keeps its own key, so a name listed only there is
+ * `@danielsimonjr/mathts-parallel/worker`) keeps its own key, so a name listed only there is
  * never read as a root export of the base package. A package the index does not index has no
  * key, and its records page nothing through {@link PUBLIC_API_ONLY_CATEGORIES}.
  *
@@ -601,7 +595,7 @@ export function resolveUnresolvedRecord(r, publicApiNames) {
  * Is `doc/api/API.md` listing the name a public listing of the package? A name is public
  * for the package when the section of the package itself lists it (`## <npm name>`) or when
  * a documented subpath section of the same package lists it (`## <npm name>/<subpath>`, for
- * example `## @danielsimonjr/mathts-statistics/kernels`). {@link loadPublicApiNames} keys
+ * example `## @danielsimonjr/mathts-parallel/worker`). {@link loadPublicApiNames} keys
  * each `##` heading separately, so a re-export a subpath surface adds is public exactly
  * there — the base section holds only the names the base `.` entry exports, and the missing
  * name there does not make the subpath listing private.
@@ -688,8 +682,7 @@ export function pagePairIndex(pagesRoot = PAGES_ROOT) {
  *
  * A package-root-only record of a pair that joins
  * {@link PACKAGE_ROOT_PAGED_CATEGORIES} pages (wave 7 and later) only when `docs/api/API.md`
- * lists the name for the record's package root or one of its documented subpaths (the
- * `kernels` section holds the listing of the `statistics` kernels lane), and a
+ * lists the name for the record's package root or one of its documented subpaths, and a
  * functions-export record of a pair that joins {@link PACKAGE_ROOT_PAGED_CATEGORIES} keeps
  * the coverage its earlier wave gave.
  *
@@ -795,8 +788,7 @@ export function selectedFunctions(
 
   // Pass 2: the package-root coverage of the pairs that page it. Each record must surface
   // the package root, must be listed by `docs/api/API.md` for its package (the package's own
-  // section or one of its documented subpath sections — the `kernels` section holds the
-  // listing of the `statistics` kernels lane) or by the functions-export set, must not be
+  // section or one of its documented subpath sections) or by the functions-export set, must not be
   // an excluded create* factory, and must take a name no page carries yet — the pages root
   // stays name-unique across every package and category, which is the invariant the public
   // API index's plain-name fallback (the `buildPageIndexMap` count of one) depends on: a

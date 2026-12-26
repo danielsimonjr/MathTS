@@ -2,7 +2,7 @@
 
 Geometry, spatial queries and transforms for MathTS.
 
-geometry depends on core, matrix, parallel and trigonometry. It owns the native geometry kernels: distances, hulls, tessellations, polygon predicates, intersections, spatial queries, curves, and transforms including quaternions (geometry/src/transforms/quaternion.ts). functions, compat and the native statistics kernels (`@danielsimonjr/mathts-statistics/kernels`) depend on it.
+geometry depends on core, matrix, parallel and trigonometry. It owns the native geometry kernels: distances, hulls, tessellations, polygon predicates, intersections, spatial queries, curves, and transforms including quaternions (geometry/src/transforms/quaternion.ts). functions, compat and the native statistics kernels (`@danielsimonjr/mathts-statistics`) depend on it.
 
 - **Package:** `@danielsimonjr/mathts-geometry` 0.1.0
 - **Directory:** `geometry/`

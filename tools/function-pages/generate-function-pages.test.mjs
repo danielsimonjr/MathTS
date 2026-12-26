@@ -271,8 +271,7 @@ test('selectedFunctions excludes every non-public name of a wave-6 statistics ca
   }
   // The `(root)` pseudo-category selects nothing but the wave-7 kernels names: every other
   // record of it is a `create*` DI factory that the api index excludes. The kernels names
-  // are the package-root records the `@danielsimonjr/mathts-statistics/kernels` subpath
-  // re-exports, listed in that section of API.md.
+  // are listed in the statistics root section of API.md.
   deepEqual(
     statistics.filter((r) => r.category === '(root)').map((r) => r.name),
     [
@@ -754,10 +753,7 @@ test('a public-API-only category pages the functions-export surface only', () =>
     file: 's.ts',
   });
   const inventory = { records: [rootOnly, unlisted], aliases: [] };
-  const apiNames = new Map([
-    ['@danielsimonjr/mathts-statistics', new Set(['cumsum'])],
-    ['@danielsimonjr/mathts-statistics/kernels', new Set(['cumsum'])],
-  ]);
+  const apiNames = new Map([['@danielsimonjr/mathts-statistics', new Set(['cumsum'])]]);
   deepEqual(selectedFunctions(inventory, apiNames), []);
   // The set holds the 30 wave-6 statistics categories; the wave-7 package-root-only pairs
   // are the gpu package root, the five assembly pairs, the seven core pairs, the four
@@ -768,7 +764,7 @@ test('a public-API-only category pages the functions-export surface only', () =>
   equal(PUBLIC_API_ONLY_CATEGORIES.size, 30);
   for (const pair of PUBLIC_API_ONLY_CATEGORIES) ok(pair.startsWith('statistics/'), pair);
   // Wave 7 pages the package-root surface through the package-root pairs (#3020): the
-  // `kernels` subpath sections of API.md list the two statistics pairs, and the gpu package
+  // statistics section of API.md lists the two statistics pairs, and the gpu package
   // ships no functions export, so the gpu/(root) pages are the public listing for it; the
   // four parallel pairs page the package-root surface of this lane, and the four core pairs
   // joined in the core lane; core/factory-substrate, core/numeric and core/types already
@@ -905,10 +901,10 @@ test('a package-root pair skips a name a functions-export surface of another pai
 test('a name a documented subpath section lists pages a package-root record', () => {
   const record = packageRootRecord({ name: 'blendNumber', pkg: 'statistics', cat: '(root)' });
   const inventory = { records: [record], aliases: [] };
-  // Only the `kernels` subpath section lists the name: the base section does not.
+  // Only the example subpath section lists the name: the base section does not.
   const apiNames = new Map([
     ['@danielsimonjr/mathts-statistics', new Set()],
-    ['@danielsimonjr/mathts-statistics/kernels', new Set(['blendNumber'])],
+    ['@danielsimonjr/mathts-statistics/example', new Set(['blendNumber'])],
   ]);
   PACKAGE_ROOT_PAGED_CATEGORIES.add('statistics/(root)');
   try {
@@ -918,12 +914,12 @@ test('a name a documented subpath section lists pages a package-root record', ()
       'the subpath listing is public API of the package'
     );
     // A name no section of the package lists stays out.
-    const other = apiNames.get('@danielsimonjr/mathts-statistics/kernels');
+    const other = apiNames.get('@danielsimonjr/mathts-statistics/example');
     other.delete('blendNumber');
     deepEqual(
       selectedFunctions(inventory, apiNames).map((r) => r.name),
       [],
-      'the kernels section does not list it, so it pages nothing'
+      'the example section does not list it, so it pages nothing'
     );
     // A subpath of a DIFFERENT base package is never consulted.
     const crossPackage = new Map([
@@ -940,7 +936,7 @@ test('listedForPackage consults the base section first and then its subpath sect
   const { listedForPackage } = await import('./generate-function-pages.mjs');
   const apiNames = new Map([
     ['@danielsimonjr/mathts-statistics', new Set(['quantile'])],
-    ['@danielsimonjr/mathts-statistics/kernels', new Set(['blendNumber'])],
+    ['@danielsimonjr/mathts-statistics/example', new Set(['blendNumber'])],
     // A heading of a different package that happens to extend the base name with a slash
     // is never consulted (`@a/b` vs `@a/bc/sub`).
     ['@danielsimonjr/mathts-statistics-extra/kernels', new Set(['blendNumber'])],

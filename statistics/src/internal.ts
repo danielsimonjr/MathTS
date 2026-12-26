@@ -11,7 +11,7 @@
  * mathjs 15.3.0 (`lib/esm/function/statistics/`) statement by statement, on the
  * dependencies of the instance kernel (see `kernel.ts`).
  */
-import { createSelectedCorr as createCorr } from '@danielsimonjr/mathts-statistics/kernels';
+import { createSelectedCorr as createCorr } from './native.js';
 import { isUnit, isBigNumber } from '@danielsimonjr/mathts-core';
 import { isNumber } from '@danielsimonjr/mathts-core/internal';
 import { createPartitionSelectKernel } from './partition-select-core.js';
@@ -22,7 +22,7 @@ import {
   orderedSquaredDeviations,
   productNumberLeaves,
   sumNumberLeaves,
-} from '@danielsimonjr/mathts-statistics/kernels';
+} from './native.js';
 
 export type * from './api-bindings/overloads.generated.js';
 

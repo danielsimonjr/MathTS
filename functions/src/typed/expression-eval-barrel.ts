@@ -184,44 +184,40 @@ export {
 
 // Statistics functions (parallel-first)
 export * from './statistics.js';
-export { multipleTest } from '../statistics/inference/contingency-and-multiple-testing.js';
-export { fitDistribution } from '../statistics/distributions/fit-distribution.js';
+export { multipleTest } from '@danielsimonjr/mathts-statistics/internal/analysis';
+export { fitDistribution } from '@danielsimonjr/mathts-statistics/internal/analysis';
 export { gaussianKDE } from '../ml/index.js';
-export { tukeyHSD } from '../statistics/inference/hypothesis-tests.js';
+export { tukeyHSD } from '@danielsimonjr/mathts-statistics/internal/analysis';
 export * from './expression-adapters/robust-distance-expressions.js';
-export { iqr } from '../statistics/descriptive-stats.js';
+export { iqr } from '@danielsimonjr/mathts-statistics/internal/analysis';
 export {
   pacf,
   ljungBox,
   durbinWatson,
   adfuller,
-} from '../statistics/regression/timeseries-diagnostics.js';
-export {
-  circmean,
-  circstd,
-  circvar,
-} from '../statistics/inference/noncentral-circular-categorical.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
+export { circmean, circstd, circvar } from '@danielsimonjr/mathts-statistics/internal/analysis';
 export { typedStatistics } from './statistics.js';
 export {
   weightedMean,
   weightedVariance,
   weightedMedian,
   weightedQuantile,
-} from '../statistics/reductions/weighted-stats.js';
+} from '@danielsimonjr/mathts-statistics';
 export {
   gTest,
   moodMedianTest,
   powerDivergence,
   runsTest,
   signTest,
-} from '../statistics/inference/nonparametric-tests.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 export {
   cohensD,
   hedgesG,
   glassDelta,
   rankBiserial,
   etaSquared,
-} from '../statistics/inference/effect-sizes.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 // Signal processing functions (parallel-first)
 export * from './signal.js';
@@ -286,8 +282,8 @@ export { typedSpecial } from './special.js';
 
 // Probability distribution functions
 export * from './distributions.js';
-export { mvnPdf } from '../statistics/distributions/mvn.js';
-export { dirichletPdf } from '../statistics/distributions/multivariate-sampling.js';
+export { mvnPdf } from '@danielsimonjr/mathts-statistics/internal/analysis';
+export { dirichletPdf } from '@danielsimonjr/mathts-statistics/internal/analysis';
 export { pFq } from '../special/integrals-and-elliptic/hypergeometric.js';
 export { typedDistributions } from './distributions.js';
 export { workerKernel } from './fast-paths/worker-kernels.js';
@@ -424,7 +420,7 @@ export * from './dist-objects.js';
 
 // Statistical hypothesis tests
 export * from './hypothesis.js';
-export { jackknife } from '../statistics/inference/nonparametric-tests.js';
+export { jackknife } from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 /** Preserve matrix operands when an expression calls the asynchronous chi-square test. */
 const expressionChiSquareTest = /* @__PURE__ */ mathTyped('chiSquareTest', {
@@ -525,28 +521,28 @@ export {
   spearmanr,
   kendalltau,
   kendallTauTest,
-} from '../statistics/descriptive-stats.js';
-export { linearRegression } from '../statistics/regression/linear-regression.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
+export { linearRegression } from '@danielsimonjr/mathts-statistics/internal/analysis';
 export { halfspaceIntersection } from '@danielsimonjr/mathts-geometry';
 export { convexHull } from '@danielsimonjr/mathts-geometry';
 export { delaunay } from '@danielsimonjr/mathts-geometry';
 export { alphaShape } from '@danielsimonjr/mathts-geometry';
 export { sphericalVoronoi } from '@danielsimonjr/mathts-geometry';
 export { boundingBox, procrustes } from '@danielsimonjr/mathts-geometry';
-export { fisherExact } from '../statistics/inference/hypothesis-tests.js';
-export { chi2Contingency } from '../statistics/inference/contingency-and-multiple-testing.js';
-export { cochranQ, mcnemar } from '../statistics/inference/noncentral-circular-categorical.js';
-export { acf, detrend, ewma, movingAverage } from '../statistics/regression/timeseries-basics.js';
+export { fisherExact } from '@danielsimonjr/mathts-statistics/internal/analysis';
+export { chi2Contingency } from '@danielsimonjr/mathts-statistics/internal/analysis';
+export { cochranQ, mcnemar } from '@danielsimonjr/mathts-statistics/internal/analysis';
+export { acf, detrend, ewma, movingAverage } from '@danielsimonjr/mathts-statistics';
 export { interpn } from '../numeric/elementwise-and-fitting/interpn.js';
-export { zscore } from '../statistics/descriptive-stats.js';
-export { rankdata } from '../statistics/reductions/moments.js';
+export { zscore } from '@danielsimonjr/mathts-statistics/internal/analysis';
+export { rankdata } from '@danielsimonjr/mathts-statistics';
 export {
   gaussianProcessRegression,
   gpRegression,
-} from '../statistics/regression/gaussian-process.js';
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 export { ols } from '../ml/index.js';
 export { logisticRegression } from '../ml/index.js';
-export { mutualInformation } from '../statistics/association/distances.js';
+export { mutualInformation } from '@danielsimonjr/mathts-statistics/internal/analysis';
 export { ridge, lasso, elasticNet } from '../ml/index.js';
 // The names that the symbolic transforms and sums write in their results (#1622).
 export {

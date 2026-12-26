@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
 import { corr } from '../../src/index.js';
-import { createSelectedCorr } from '../../src/statistics/association/corr.js';
+import { createSelectedCorr } from '@danielsimonjr/mathts-statistics';
 
 const cases = [
   [[3], [[]]],

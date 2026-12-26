@@ -11,7 +11,7 @@
  *
  * @packageDocumentation
  */
-import { logGammaComplexScalar } from '../probability/lgamma.js';
+import { logGammaComplexScalar } from '@danielsimonjr/mathts-statistics/internal/analysis';
 import { assertAllocSize, MAX_FAST_LEN_TARGET } from '../shared/limits.js';
 import { bitReverse, fftExactFloat64 } from './transforms/fft-core-f64.js';
 import {

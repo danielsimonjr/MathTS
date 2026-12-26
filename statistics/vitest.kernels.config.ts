@@ -1,8 +1,6 @@
 import { defineConfig } from 'vitest/config';
 
-// The functions package imports the built kernels (`@danielsimonjr/mathts-statistics/kernels`,
-// `dist/native.js`). For this suite that subpath resolves to `src/native.ts`
-// instead, so coverage measures the kernel source that this package owns. The functions suite exercises every kernel through the public API.
+// Exercise the same source modules through the public and internal statistics entries.
 export default defineConfig({
   resolve: {
     alias: [
@@ -11,8 +9,8 @@ export default defineConfig({
         replacement: new URL('./src/analysis.ts', import.meta.url).pathname,
       },
       {
-        find: /^@danielsimonjr\/mathts-statistics\/kernels$/,
-        replacement: new URL('./src/native.ts', import.meta.url).pathname,
+        find: /^@danielsimonjr\/mathts-statistics$/,
+        replacement: new URL('./src/index.ts', import.meta.url).pathname,
       },
     ],
   },

@@ -20,7 +20,7 @@
  * (as used by statsmodels), not a reproduction of it; treat `pValue` as
  * indicative, not exact.
  */
-import { acf } from '@danielsimonjr/mathts-statistics/kernels';
+import { acf } from '../native.js';
 import { chiSquaredSF } from '../distribution-functions/cdf-quantile.js';
 import { ols } from './ols.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';

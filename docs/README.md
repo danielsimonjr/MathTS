@@ -83,7 +83,6 @@ A file name in code style with no link is a generated report. `bun run build` an
 | [api/arithmetic.md](api/arithmetic.md)                   | `@danielsimonjr/mathts-arithmetic`.                  |
 | [api/trigonometry.md](api/trigonometry.md)               | `@danielsimonjr/mathts-trigonometry`.                |
 | [api/geometry.md](api/geometry.md)                       | `@danielsimonjr/mathts-geometry`.                    |
-| [api/statistics-kernels.md](api/statistics-kernels.md)   | `@danielsimonjr/mathts-statistics/kernels`.          |
 | [api/statistics.md](api/statistics.md)                   | `@danielsimonjr/mathts-statistics`.                  |
 | [api/numbers.md](api/numbers.md)                         | `@danielsimonjr/mathts-numbers`.                     |
 | [api/parser.md](api/parser.md)                           | `@danielsimonjr/mathts-parser`.                      |

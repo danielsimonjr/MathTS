@@ -3,15 +3,15 @@
 > **Generated** — do not edit by hand. `bun run docs:api-index` regenerates this
 > file and `node tools/generate-public-api-index.mjs --check` fails CI on drift.
 > Every export reachable from the `.` entry point of each public package that
-> [docs/api/README.md](./README.md) lists is here, with the two documented public
-> subpath rows. Excluded, each with a counted reason: `create*` DI factories of
+> [docs/api/README.md](./README.md) lists is here, with the documented worker-pool
+> subpath. Excluded, each with a counted reason: `create*` DI factories of
 > the factory-injected (mathjs-style) path, exports that only an internal surface
 > exposes, the ESM `default` re-exports, and `typed<Capital>` namespace aggregates
 > whose members are listed individually. An export links to its per-function page
 > under docs/reference/functions when one exists, otherwise to the package docs
 > page.
 
-Totals: **12,435** entries across 26 indexed surfaces. Excluded: 546 `create*` DI factories, 24 namespace aggregates, 1 `default` re-exports.
+Totals: **12,417** entries across 25 indexed surfaces. Excluded: 546 `create*` DI factories, 24 namespace aggregates, 1 `default` re-exports.
 
 ## @danielsimonjr/mathts-core
 
@@ -10529,7 +10529,33 @@ Root exports: 439. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 
 Statistics: reductions, distributions, inference
 
-Root exports: 1,261. Excluded here: 0 `create*` DI factories, 3 namespace aggregates, 0 `default` re-exports.
+Root exports: 1,294. Excluded here: 19 `create*` DI factories, 3 namespace aggregates, 0 `default` re-exports.
+
+### (root) (23)
+
+- [`assertNumpyQuantileMethod`](<../reference/functions/statistics/(root)/a-t/assertNumpyQuantileMethod.md>) · function · `(mode: string): NumpyQuantileMethod`
+- [`assertQuantileParams`](<../reference/functions/statistics/(root)/a-t/assertQuantileParams.md>) · function · `(raw: unknown): QuantileParams`
+- [`blendNumber`](<../reference/functions/statistics/(root)/a-t/blendNumber.md>) · function · `(left: number, right: number, gamma: number): number`
+- [`countNumberLeaves`](<../reference/functions/statistics/(root)/a-t/countNumberLeaves.md>) · function · `(items: unknown[]): number`
+- [`exactOrder`](<../reference/functions/statistics/(root)/a-t/exactOrder.md>) · function · `(compare: (a: unknown, b: unknown) => unknown): (a: unknown, b: unknown) => number`
+- [`flattenForStatistics`](<../reference/functions/statistics/(root)/a-t/flattenForStatistics.md>) · function · `(array: unknown[] | MatrixLike | FloatTyped): unknown[]`
+- [`foldNumberLeaves`](<../reference/functions/statistics/(root)/a-t/foldNumberLeaves.md>) · function · `(items: unknown[], step: (acc: number, value: number) => number, empty?: number): number`
+- [`harrellDavisQuantile`](<../reference/functions/statistics/(root)/a-t/harrellDavisQuantile.md>) · function · `(sorted: ArrayLike<number>, p: number): number`
+- [`isConstantArrayLike`](<../reference/functions/statistics/(root)/a-t/isConstantArrayLike.md>) · function · `(xs: ArrayLike<number>): boolean`
+- [`NUMBER_ARITH`](statistics.md) · constant
+- [`orderedSquaredDeviations`](<../reference/functions/statistics/(root)/a-t/orderedSquaredDeviations.md>) · function · `(values: number[]): number | undefined`
+- [`orderStatistics`](<../reference/functions/statistics/(root)/a-t/orderStatistics.md>) · function · `(work: Float64Array, plan: { leftIdx: number; rightIdx: number; }, ordered: boolean): [number, number]`
+- [`parseQuantileThirdArg`](<../reference/functions/statistics/(root)/a-t/parseQuantileThirdArg.md>) · function · `(third?: unknown, fourth?: string): ParsedQuantileOptions`
+- [`partitionSelectInPlace`](<../reference/functions/statistics/(root)/a-t/partitionSelectInPlace.md>) · function · `(partitionSelect: unknown): (list: unknown[] | Matrix, k: number, compare: (a: unknown, b: unknown) => number) => unknown`
+- [`productNumberLeaves`](<../reference/functions/statistics/(root)/a-t/productNumberLeaves.md>) · function · `(items: unknown[]): number`
+- [`quantileOfSorted`](<../reference/functions/statistics/(root)/a-t/quantileOfSorted.md>) · function · `(sorted: ArrayLike<number>, p: number, method: NumpyQuantileMethod, params?: QuantileParams): number`
+- [`quantileOfUnsorted`](<../reference/functions/statistics/(root)/a-t/quantileOfUnsorted.md>) · function · `(work: Float64Array, p: number, method: NumpyQuantileMethod, params?: QuantileParams): number`
+- [`quantilePlan`](<../reference/functions/statistics/(root)/a-t/quantilePlan.md>) · function · `<T>(method: NumpyQuantileMethod, n: number, p: T, ar: QuantileArith<T>): QuantilePlan<T>`
+- [`quantilePlanFromParams`](<../reference/functions/statistics/(root)/a-t/quantilePlanFromParams.md>) · function · `<T>(params: QuantileParams, n: number, p: T, ar: QuantileArith<T>): QuantilePlan<T>`
+- [`reduceExtreme`](<../reference/functions/statistics/(root)/a-t/reduceExtreme.md>) · function · `(array: unknown[] | MatrixType, compare: (value: unknown, best: unknown) => unknown, fnName: 'max' | 'min', deps: ReduceExtremeDeps): unknown`
+- [`rejectMisusedIndexedSum`](<../reference/functions/statistics/(root)/a-t/rejectMisusedIndexedSum.md>) · function · `(args: unknown[]): void`
+- [`sumNumberLeaves`](<../reference/functions/statistics/(root)/a-t/sumNumberLeaves.md>) · function · `(items: unknown[]): number`
+- [`typedArrayPairToNumbers`](<../reference/functions/statistics/(root)/a-t/typedArrayPairToNumbers.md>) · function · `(A: FloatTyped, B: FloatTyped): [number[], number[]]`
 
 ### api-bindings (30)
 
@@ -10646,8 +10672,9 @@ Root exports: 1,261. Excluded here: 0 `create*` DI factories, 3 namespace aggreg
 - [`risingFactorial`](../reference/functions/statistics/counting/b-s/risingFactorial.md) · function · `(args_0: Fraction, args_1: bigint | Fraction): Fraction`
 - [`subfactorial`](../reference/functions/statistics/counting/b-s/subfactorial.md) · function · `(args_0: Fraction): Fraction`
 
-### descriptive-measures (142)
+### descriptive-measures (150)
 
+- [`_kendallTauCore`](../reference/functions/statistics/descriptive-measures/_-c/_kendallTauCore.md) · function · `(x: Vec, y: Vec): { tau: number; P: number; Q: number; hasTies: boolean; n: number; }`
 - [`accumarray`](../reference/functions/statistics/descriptive-measures/_-c/accumarray.md) · function · `(subs: NumericVec, val: number | NumericVec, sz?: number, fun?: (vals: number[]) => number, fillval?: number): number[]`
 - [`acf`](../reference/functions/statistics/descriptive-measures/_-c/acf.md) · function · `(x: Vec, nlags: number): number[]`
 - [`allbetween`](../reference/functions/statistics/descriptive-measures/_-c/allbetween.md) · function · `(x: number | NumericVec | readonly (readonly number[])[], lower: number | NumericVec | readonly (readonly number[])[], upper: number | NumericVec | readonly (readonly number[])[], intervalType?: IntervalType): boolean`
@@ -10666,6 +10693,7 @@ Root exports: 1,261. Excluded here: 0 `create*` DI factories, 3 namespace aggreg
 - [`boxcox_normplot`](../reference/functions/statistics/descriptive-measures/_-c/boxcox_normplot.md) · function · `(x: NumericSequence, la: number, lb: number, opts?: BoxCoxNormplotOptions): BoxCoxNormplotResult`
 - [`boxplot`](../reference/functions/statistics/descriptive-measures/_-c/boxplot.md) · function · `(data: NumericSequence, opts?: BoxplotOptions): BoxplotSummary`
 - [`boxplotgraph`](../reference/functions/statistics/descriptive-measures/_-c/boxplotgraph.md) · function · `(data: NumericSequence | NumericMatrix2D, opts?: BoxplotGraphOptions): BoxplotGraphResult`
+- [`centralMoment`](../reference/functions/statistics/descriptive-measures/_-c/centralMoment.md) · function · `(x: number[], k: number): number`
 - [`ContraharmonicMean`](../reference/functions/statistics/descriptive-measures/_-c/ContraharmonicMean.md) · function · `(x: NumericSeq, opts?: ContraharmonicMeanOptions): number`
 - [`Counts`](../reference/functions/statistics/descriptive-measures/_-c/Counts.md) · function · `<T>(list: Iterable<T>): Map<T, number>`
 - [`cumfreq`](../reference/functions/statistics/descriptive-measures/_-c/cumfreq.md) · function · `(a: NumericSeq, numbinsOrOpts?: number | FreqHistogramOptions, defaultreallimits?: readonly [number, number] | null, weights?: readonly number[] | Float64Array | null): CumfreqResult`
@@ -10701,6 +10729,8 @@ Root exports: 1,261. Excluded here: 0 `create*` DI factories, 3 namespace aggreg
 - [`islocalmin2`](../reference/functions/statistics/descriptive-measures/i-l/islocalmin2.md) · function · `(A: readonly (readonly number[])[], opts?: LocalExtrema2Options): boolean[][]`
 - [`ismissing`](../reference/functions/statistics/descriptive-measures/i-l/ismissing.md) · function · `(data: readonly (readonly unknown[])[], indicators?: readonly unknown[]): boolean[][]`
 - [`isoutlier`](../reference/functions/statistics/descriptive-measures/i-l/isoutlier.md) · function · `(x: NumericVec, method?: OutlierMethod, opts?: OutlierOptions): boolean[]`
+- [`kendallPExact`](../reference/functions/statistics/descriptive-measures/i-l/kendallPExact.md) · function · `(n: number, c: number): number`
+- [`kendallShouldUseExact`](../reference/functions/statistics/descriptive-measures/i-l/kendallShouldUseExact.md) · function · `(n: number, discordant: number): boolean`
 - [`kendallTau`](../reference/functions/statistics/descriptive-measures/i-l/kendallTau.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix): number`
 - [`kstat`](../reference/functions/statistics/descriptive-measures/i-l/kstat.md) · function · `(data: NumericSeq, n?: number): number`
 - [`kstatvar`](../reference/functions/statistics/descriptive-measures/i-l/kstatvar.md) · function · `(data: NumericSeq, n?: number): number`
@@ -10779,6 +10809,10 @@ Root exports: 1,261. Excluded here: 0 `create*` DI factories, 3 namespace aggreg
 - [`VariogramFunction`](../reference/functions/statistics/descriptive-measures/t-v/VariogramFunction.md) · function · `(model?: VariogramModelFamily | ((h: number) => number), params?: VariogramParameters): VariogramFunctionModel`
 - [`VSmooth`](../reference/functions/statistics/descriptive-measures/t-v/VSmooth.md) · function · `(v: DescriptiveVector, w: number | DescriptiveVector, opts?: VSmoothOptions): number[]`
 - [`WatershedComponents`](../reference/functions/statistics/descriptive-measures/w-z/WatershedComponents.md) · function · `(image: readonly (readonly number[])[] | NativeMatrixInput<number[][]>, markers?: WatershedMarkers | null, opts?: WatershedOptions): number[][]`
+- [`weightedMean`](../reference/functions/statistics/descriptive-measures/w-z/weightedMean.md) · function · `(x: object, w: object | null | undefined, options: WeightedMeanOptions & { returned: true; }): [average: unknown, sumOfWeights: unknown]`
+- [`weightedMedian`](../reference/functions/statistics/descriptive-measures/w-z/weightedMedian.md) · function · `(x: Vec, w: Vec): number`
+- [`weightedQuantile`](../reference/functions/statistics/descriptive-measures/w-z/weightedQuantile.md) · function · `(x: Vec, w: Vec, p: number): number`
+- [`weightedVariance`](../reference/functions/statistics/descriptive-measures/w-z/weightedVariance.md) · function · `(x: Vec, w: Vec, opts?: { ddof?: 0 | 1; }): number`
 - [`Weights`](../reference/functions/statistics/descriptive-measures/w-z/Weights.md) · function · `(values: DescriptiveVector): WeightsSpec`
 - [`WilksW`](../reference/functions/statistics/descriptive-measures/w-z/WilksW.md) · function · `(m1: WilksInput, m2: WilksInput): number`
 - [`WinsorizedMean`](../reference/functions/statistics/descriptive-measures/w-z/WinsorizedMean.md) · function · `(data: DescriptiveVector, f?: TailProportion): number`
@@ -11735,6 +11769,11 @@ Root exports: 1,261. Excluded here: 0 `create*` DI factories, 3 namespace aggreg
 - [`wilksWTest`](../reference/functions/statistics/statistical-models/t-x/wilksWTest.md) · function · `(groups: readonly NativeMatrixInput<readonly (readonly number[])[]>[]): MultivariateStatDetail`
 - [`x2fx`](../reference/functions/statistics/statistical-models/t-x/x2fx.md) · function · `(XInput: NativeMatrixInput<number[][]>, model?: DesignModelSpec): number[][]`
 
+### statistics (2)
+
+- [`RankedMax`](../reference/functions/functions/statistics/r/RankedMax.md) · function · `(list: readonly number[] | Float64Array, n: number): number`
+- [`RankedMin`](../reference/functions/functions/statistics/r/RankedMin.md) · function · `(list: readonly number[] | Float64Array, n: number): number`
+
 ### stochastic-processes (103)
 
 - [`AdjustTimeSeriesForecast`](../reference/functions/statistics/stochastic-processes/a-d/AdjustTimeSeriesForecast.md) · function · `(modelOrForecast: LinearTimeSeriesProcess | AdjustedForecastResult, newData: SeriesInput<number>, steps?: number): AdjustedForecastResult`
@@ -11893,69 +11932,6 @@ Root exports: 1,261. Excluded here: 0 `create*` DI factories, 3 namespace aggreg
 ### ufuncs (1)
 
 - [`rescale`](../reference/functions/arithmetic/ufuncs/p-s/rescale.md) · function · `(args_0: Float64Array<ArrayBufferLike>): unknown`
-
-## @danielsimonjr/mathts-statistics/kernels
-
-Native statistics kernels (subpath of statistics)
-
-Root exports: 51. Excluded here: 19 `create*` DI factories, 0 namespace aggregates, 0 `default` re-exports.
-
-### (root) (23)
-
-- [`assertNumpyQuantileMethod`](<../reference/functions/statistics/(root)/a-t/assertNumpyQuantileMethod.md>) · function · `(mode: string): NumpyQuantileMethod`
-- [`assertQuantileParams`](<../reference/functions/statistics/(root)/a-t/assertQuantileParams.md>) · function · `(raw: unknown): QuantileParams`
-- [`blendNumber`](<../reference/functions/statistics/(root)/a-t/blendNumber.md>) · function · `(left: number, right: number, gamma: number): number`
-- [`countNumberLeaves`](<../reference/functions/statistics/(root)/a-t/countNumberLeaves.md>) · function · `(items: unknown[]): number`
-- [`exactOrder`](<../reference/functions/statistics/(root)/a-t/exactOrder.md>) · function · `(compare: (a: unknown, b: unknown) => unknown): (a: unknown, b: unknown) => number`
-- [`flattenForStatistics`](<../reference/functions/statistics/(root)/a-t/flattenForStatistics.md>) · function · `(array: unknown[] | MatrixLike | FloatTyped): unknown[]`
-- [`foldNumberLeaves`](<../reference/functions/statistics/(root)/a-t/foldNumberLeaves.md>) · function · `(items: unknown[], step: (acc: number, value: number) => number, empty?: number): number`
-- [`harrellDavisQuantile`](<../reference/functions/statistics/(root)/a-t/harrellDavisQuantile.md>) · function · `(sorted: ArrayLike<number>, p: number): number`
-- [`isConstantArrayLike`](<../reference/functions/statistics/(root)/a-t/isConstantArrayLike.md>) · function · `(xs: ArrayLike<number>): boolean`
-- [`NUMBER_ARITH`](statistics-kernels.md) · constant
-- [`orderedSquaredDeviations`](<../reference/functions/statistics/(root)/a-t/orderedSquaredDeviations.md>) · function · `(values: number[]): number | undefined`
-- [`orderStatistics`](<../reference/functions/statistics/(root)/a-t/orderStatistics.md>) · function · `(work: Float64Array, plan: { leftIdx: number; rightIdx: number; }, ordered: boolean): [number, number]`
-- [`parseQuantileThirdArg`](<../reference/functions/statistics/(root)/a-t/parseQuantileThirdArg.md>) · function · `(third?: unknown, fourth?: string): ParsedQuantileOptions`
-- [`partitionSelectInPlace`](<../reference/functions/statistics/(root)/a-t/partitionSelectInPlace.md>) · function · `(partitionSelect: unknown): (list: unknown[] | Matrix, k: number, compare: (a: unknown, b: unknown) => number) => unknown`
-- [`productNumberLeaves`](<../reference/functions/statistics/(root)/a-t/productNumberLeaves.md>) · function · `(items: unknown[]): number`
-- [`quantileOfSorted`](<../reference/functions/statistics/(root)/a-t/quantileOfSorted.md>) · function · `(sorted: ArrayLike<number>, p: number, method: NumpyQuantileMethod, params?: QuantileParams): number`
-- [`quantileOfUnsorted`](<../reference/functions/statistics/(root)/a-t/quantileOfUnsorted.md>) · function · `(work: Float64Array, p: number, method: NumpyQuantileMethod, params?: QuantileParams): number`
-- [`quantilePlan`](<../reference/functions/statistics/(root)/a-t/quantilePlan.md>) · function · `<T>(method: NumpyQuantileMethod, n: number, p: T, ar: QuantileArith<T>): QuantilePlan<T>`
-- [`quantilePlanFromParams`](<../reference/functions/statistics/(root)/a-t/quantilePlanFromParams.md>) · function · `<T>(params: QuantileParams, n: number, p: T, ar: QuantileArith<T>): QuantilePlan<T>`
-- [`reduceExtreme`](<../reference/functions/statistics/(root)/a-t/reduceExtreme.md>) · function · `(array: unknown[] | MatrixType, compare: (value: unknown, best: unknown) => unknown, fnName: 'max' | 'min', deps: ReduceExtremeDeps): unknown`
-- [`rejectMisusedIndexedSum`](<../reference/functions/statistics/(root)/a-t/rejectMisusedIndexedSum.md>) · function · `(args: unknown[]): void`
-- [`sumNumberLeaves`](<../reference/functions/statistics/(root)/a-t/sumNumberLeaves.md>) · function · `(items: unknown[]): number`
-- [`typedArrayPairToNumbers`](<../reference/functions/statistics/(root)/a-t/typedArrayPairToNumbers.md>) · function · `(A: FloatTyped, B: FloatTyped): [number[], number[]]`
-
-### descriptive-measures (28)
-
-- [`_kendallTauCore`](../reference/functions/statistics/descriptive-measures/_-c/_kendallTauCore.md) · function · `(x: Vec, y: Vec): { tau: number; P: number; Q: number; hasTies: boolean; n: number; }`
-- [`acf`](../reference/functions/statistics/descriptive-measures/_-c/acf.md) · function · `(x: Vec, nlags: number): number[]`
-- [`centralMoment`](../reference/functions/statistics/descriptive-measures/_-c/centralMoment.md) · function · `(x: number[], k: number): number`
-- [`describe`](../reference/functions/statistics/descriptive-measures/d-h/describe.md) · function · `(x: Vec | VectorMatrix, opts?: { skipNaN?: boolean; skipna?: boolean; }): DescribeResult`
-- [`detrend`](../reference/functions/statistics/descriptive-measures/d-h/detrend.md) · function · `(samples: Vec, typeOrOrder?: number | "linear" | "constant" | DetrendOptions, breakpointsOrOpts?: readonly number[] | DetrendOptions, opts?: DetrendOptions): number[]`
-- [`ewma`](../reference/functions/statistics/descriptive-measures/d-h/ewma.md) · function · `(x: Vec, alpha: number): number[]`
-- [`gmean`](../reference/functions/statistics/descriptive-measures/d-h/gmean.md) · function · `(x: Vec | VectorMatrix): number`
-- [`histogram`](../reference/functions/statistics/descriptive-measures/d-h/histogram.md) · function · `(x: Vec | VectorMatrix, bins?: number | readonly number[] | Float64Array | HistCountsOptions, opts?: HistogramOptions & HistCountsOptions): HistogramResult`
-- [`hmean`](../reference/functions/statistics/descriptive-measures/d-h/hmean.md) · function · `(x: Vec | VectorMatrix): number`
-- [`iqr`](../reference/functions/statistics/descriptive-measures/i-l/iqr.md) · function · `(x: Vec | VectorMatrix, opts?: IqrOptions): number`
-- [`kendallPExact`](../reference/functions/statistics/descriptive-measures/i-l/kendallPExact.md) · function · `(n: number, c: number): number`
-- [`kendallShouldUseExact`](../reference/functions/statistics/descriptive-measures/i-l/kendallShouldUseExact.md) · function · `(n: number, discordant: number): boolean`
-- [`kendallTau`](../reference/functions/statistics/descriptive-measures/i-l/kendallTau.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix): number`
-- [`kurtosis`](../reference/functions/statistics/descriptive-measures/i-l/kurtosis.md) · function · `(x: Vec | VectorMatrix, opts?: KurtosisOptions): number`
-- [`moment`](../reference/functions/statistics/descriptive-measures/m-o/moment.md) · function · `(x: Vec | VectorMatrix, k: number, central?: boolean): number`
-- [`movingAverage`](../reference/functions/statistics/descriptive-measures/m-o/movingAverage.md) · function · `(x: Vec, w: number): number[]`
-- [`ptp`](../reference/functions/statistics/descriptive-measures/p-r/ptp.md) · function · `(x: Vec | VectorMatrix, opts: NaNPolicyOptions): number`
-- [`rankdata`](../reference/functions/statistics/descriptive-measures/p-r/rankdata.md) · function · `(x: Vec, methodOrOpts?: RankDataMethod | RankDataOptions): number[]`
-- [`sem`](../reference/functions/statistics/descriptive-measures/s/sem.md) · function · `(x: Vec | VectorMatrix): number`
-- [`skewness`](../reference/functions/statistics/descriptive-measures/s/skewness.md) · function · `(x: Vec | VectorMatrix, opts?: SkewnessOptions): number`
-- [`spearman`](../reference/functions/statistics/descriptive-measures/s/spearman.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix): number`
-- [`trimmedMean`](../reference/functions/statistics/descriptive-measures/t-v/trimmedMean.md) · function · `(x: Vec | VectorMatrix, proportion: number, opts?: TrimmedMeanOptions): number`
-- [`variation`](../reference/functions/statistics/descriptive-measures/t-v/variation.md) · function · `(x: Vec | VectorMatrix): number`
-- [`weightedMean`](../reference/functions/statistics/descriptive-measures/w-z/weightedMean.md) · function · `(x: object, w: object | null | undefined, options: WeightedMeanOptions & { returned: true; }): [average: unknown, sumOfWeights: unknown]`
-- [`weightedMedian`](../reference/functions/statistics/descriptive-measures/w-z/weightedMedian.md) · function · `(x: Vec, w: Vec): number`
-- [`weightedQuantile`](../reference/functions/statistics/descriptive-measures/w-z/weightedQuantile.md) · function · `(x: Vec, w: Vec, p: number): number`
-- [`weightedVariance`](../reference/functions/statistics/descriptive-measures/w-z/weightedVariance.md) · function · `(x: Vec, w: Vec, opts?: { ddof?: 0 | 1; }): number`
-- [`zscore`](../reference/functions/statistics/descriptive-measures/w-z/zscore.md) · function · `(x: Vec, opts?: ZScoreOptions): number[]`
 
 ## @danielsimonjr/mathts-numbers
 

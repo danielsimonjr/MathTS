@@ -24,7 +24,7 @@ import {
   createCorr,
   createQuantileSeq,
   createPartitionSelect,
-} from '@danielsimonjr/mathts-statistics/kernels';
+} from '../native.js';
 import type { PublicMedian, PublicMode, PublicMad } from './overloads.generated.js';
 import type {
   ModeOptions,

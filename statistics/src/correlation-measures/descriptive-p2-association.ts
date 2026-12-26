@@ -12,7 +12,7 @@
  */
 import { erfcSelfContained } from '@danielsimonjr/mathts-core/special';
 import { hasNaN, numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
-import { kendallPExact, kendallShouldUseExact } from '@danielsimonjr/mathts-statistics/kernels';
+import { kendallPExact, kendallShouldUseExact } from '../native.js';
 import type { Distribution } from '../families/types.js';
 import { _normalQuantileStd } from '../families/scalars.js';
 import {

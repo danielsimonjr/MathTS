@@ -1,4 +1,1 @@
-export {
-  partitionSelectInPlace,
-  createPartitionSelect,
-} from '@danielsimonjr/mathts-statistics/kernels';
+export { partitionSelectInPlace, createPartitionSelect } from '@danielsimonjr/mathts-statistics';

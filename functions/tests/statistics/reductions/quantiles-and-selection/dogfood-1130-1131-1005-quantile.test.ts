@@ -1,9 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { quantileSeq, bignumber, matrix, fraction, unit } from '../../../../src/factories/index.js';
-import {
-  quantileOfSorted,
-  type NumpyQuantileMethod,
-} from '../../../../src/statistics/reductions/quantile-numpy-methods.js';
+import { quantileOfSorted, type NumpyQuantileMethod } from '@danielsimonjr/mathts-statistics';
 import { evaluate } from '../../../../src/support/evaluate.js';
 
 const q = quantileSeq as (...a: unknown[]) => unknown;

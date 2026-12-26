@@ -8,9 +8,8 @@
  *   node tools/generate-public-api-index.mjs --out=site [--html-only]
  *                                                       # also/only write <out>/API.html (site build)
  *
- * The 26 indexed surfaces are the 24 public workspace packages that docs/api/README.md
- * lists plus the two documented public subpath rows (the `./kernels` subpath of statistics
- * and the worker-pool row of parallel). Each surface's export list is the runtime namespace
+ * The index covers the public workspace packages in docs/api/README.md and the
+ * documented worker-pool subpath of parallel. Each surface's export list is the runtime namespace
  * of its built entry:
  *
  * - a package row imports the `.` entry;
@@ -602,7 +601,7 @@ function loadInventory(inventoryPath) {
  * `__PKG_VERSION__` define does not exist. The build must have run first.
  *
  * @param {string} base npm package name
- * @param {string|null} subpath exports key (`./kernels`), or null for the root entry
+ * @param {string|null} subpath exports key (`./worker`), or null for the root entry
  * @param {string[]} wsDirs workspace directories (from root package.json workspaces)
  * @returns {string} absolute file path
  */
@@ -782,8 +781,8 @@ export function renderMarkdown(data) {
   lines.push('> **Generated** — do not edit by hand. `bun run docs:api-index` regenerates this');
   lines.push('> file and `node tools/generate-public-api-index.mjs --check` fails CI on drift.');
   lines.push('> Every export reachable from the `.` entry point of each public package that');
-  lines.push('> [docs/api/README.md](./README.md) lists is here, with the two documented public');
-  lines.push('> subpath rows. Excluded, each with a counted reason: `create*` DI factories of');
+  lines.push('> [docs/api/README.md](./README.md) lists is here, with the documented worker-pool');
+  lines.push('> subpath. Excluded, each with a counted reason: `create*` DI factories of');
   lines.push('> the factory-injected (mathjs-style) path, exports that only an internal surface');
   lines.push('> exposes, the ESM `default` re-exports, and `typed<Capital>` namespace aggregates');
   lines.push('> whose members are listed individually. An export links to its per-function page');

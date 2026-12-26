@@ -32,7 +32,6 @@ CI (`--check`). This README stays the maintainer's package map.
 | `@danielsimonjr/mathts-trigonometry`           | Typed trigonometric functions                       | [API Reference](./trigonometry.md)        |
 | `@danielsimonjr/mathts-geometry`               | Geometry, spatial queries and transforms            | [API Reference](./geometry.md)            |
 | `@danielsimonjr/mathts-statistics`             | Statistics: reductions, distributions, inference    | [API Reference](./statistics.md)          |
-| `@danielsimonjr/mathts-statistics/kernels`     | Native statistics kernels (subpath of statistics)   | [API Reference](./statistics-kernels.md)  |
 | `@danielsimonjr/mathts-numbers`                | Numeric types and BigNumber kernels                 | [API Reference](./numbers.md)             |
 | `@danielsimonjr/mathts-parser`                 | Focused re-export of the expression parser          | [API Reference](./parser.md)              |
 | `@danielsimonjr/mathts-ast`                    | Focused re-export of the AST node constructors      | [API Reference](./ast.md)                 |

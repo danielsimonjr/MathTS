@@ -9,7 +9,7 @@ import {
   mcnemar,
   cochranQ,
 } from '../../../src/index.js';
-import { chiSquaredCDF, fCDF } from '../../../src/statistics/distributions/cdf-quantile.js';
+import { chiSquaredCDF, fCDF } from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 describe('noncentral / circular / paired-categorical', () => {
   it('noncentralChi2CDF(10,3,2) = 0.89856 (scipy)', () => {

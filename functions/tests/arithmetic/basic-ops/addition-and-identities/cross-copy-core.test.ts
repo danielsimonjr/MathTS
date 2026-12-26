@@ -257,8 +257,7 @@ describe('relational, string and scope functions with values of a second copy', 
   });
 
   it('sum rejects the imaginary unit of a second copy as a dummy index', async () => {
-    const { rejectMisusedIndexedSum } =
-      await import('../../../../src/statistics/reductions/sum-indexed-guard.js');
+    const { rejectMisusedIndexedSum } = await import('@danielsimonjr/mathts-statistics');
     const i = new core2.Complex(0, 1);
     expect(() => rejectMisusedIndexedSum([i, 1, 3, i])).toThrow(/imaginary unit/);
   });

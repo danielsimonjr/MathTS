@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import * as functions from '../../../src/index.js';
 import { runtimeExport } from '../../helpers/runtime-call.js';
-import { studentTTwoSidedP as fromModule } from '../../../src/statistics/distributions/cdf-quantile.js';
+import { studentTTwoSidedP as fromModule } from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 // scipy reference: 2 * scipy.stats.t.sf(|t|, df).
 describe('studentTTwoSidedP is on the package surface (plan task M1)', () => {

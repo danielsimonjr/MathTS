@@ -18,7 +18,7 @@ import {
 import { pinv } from '@danielsimonjr/mathts-matrix';
 import { nativeMatrixRows, type NativeMatrixInput } from '@danielsimonjr/mathts-geometry/internal';
 import { hasNaN, numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
-import { iqr, rankdata } from '@danielsimonjr/mathts-statistics/kernels';
+import { iqr, rankdata } from '../native.js';
 import { chiSquaredSF } from '../distribution-functions/cdf-quantile.js';
 import { _assertAllowedOptionKeys } from '../tests-of-significance/shared.js';
 

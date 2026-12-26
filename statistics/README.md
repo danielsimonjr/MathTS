@@ -5,8 +5,8 @@ standalone library covering descriptive statistics, probability distributions, h
 and combinatorics.
 
 The statistics package owns the reduction factories, descriptive measures, and selection algorithms.
-The native kernels live in this package (`statistics/src/`) and are exported from the
-`@danielsimonjr/mathts-statistics/kernels` subpath, which the functions package imports.
+Import native kernels such as `weightedMean` and `quantileOfSorted` from the same package root.
+The functions package binds sampling factories to the caller’s typed scope and configuration.
 Statistics owns distribution objects, inference, regression, resampling and probability.
 These APIs use numeric primitives from `@danielsimonjr/mathts-core/special`.
 The functions package re-exports the same bindings and connects its optional WASM dispatchers.

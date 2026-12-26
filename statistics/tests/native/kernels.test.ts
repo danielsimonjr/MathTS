@@ -13,7 +13,7 @@ import {
   sumNumberLeaves,
   weightedMean,
   zscore,
-} from '../../src/native.js';
+} from '../../src/index.js';
 
 describe('@danielsimonjr/mathts-statistics kernels', () => {
   it('computes leaf reductions and descriptive statistics', () => {

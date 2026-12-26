@@ -506,7 +506,8 @@ test('a package page lists one card per API index entry and links its reference 
     const indexHtml = readFileSync(join(out, 'index.html'), 'utf8');
     const slugs = [...indexHtml.matchAll(/href="functions\/([a-z0-9-]+\.html)"/g)].map((m) => m[1]);
     assert.equal(slugs.length, countsFromApiIndex().surfaces);
-    assert.ok(slugs.includes('statistics-kernels.html'));
+    assert.ok(slugs.includes('statistics.html'));
+    assert.ok(!slugs.includes('statistics-kernels.html'));
     assert.ok(slugs.includes('parallel-worker.html'));
     const slugSet = new Set(slugs);
     assert.equal(slugSet.size, slugs.length, 'one page per surface, no slug collisions');
