@@ -35,4 +35,4 @@ const r = anovan([1, 2, 5, 6], [[0, 0, 1, 1]]);
 
 ## See Also
 
-[`groupmeans`](../g-k/groupmeans.md) and [`margmean`](../m-o/margmean.md) read the factor effects, and [`coeftest-2`](coeftest-2.md) tests its coefficients.
+[`groupmeans`](../g-k/groupmeans.md) and [`margmean`](../m-o/margmean.md) read the factor effects, and [`coeftest`](coeftest-2.md) tests its coefficients.

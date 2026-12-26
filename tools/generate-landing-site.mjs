@@ -367,14 +367,14 @@ ${PAGE_CSS}
   ${pkg.description ? `<p class="cat-desc">${esc(pkg.description)}</p>` : ''}
 </header>
 
-<input type="text" class="search-box" id="search" placeholder="Filter ${esc(heading)}..." oninput="filterFuncs()">
+<input type="text" class="search-box" aria-label="Filter ${esc(heading)}" placeholder="Filter ${esc(heading)}..." oninput="filterFuncs(this.value)">
 ${bodyCards}
 
 ${footer(1)}
 </div>
 <script>
-function filterFuncs() {
-  const q = document.getElementById('search').value.toLowerCase();
+function filterFuncs(value) {
+  const q = value.toLowerCase();
   document.querySelectorAll('.func-card').forEach(card => {
     card.style.display = (!q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
   });
@@ -437,8 +437,9 @@ ${stats.map(([v, l]) => `    <div class="stat"><div class="stat-value">${esc(v)}
   </div>
   <div class="install">
     <code>npm install ${esc(packageName)}</code>
-    <a href="${GITHUB}#readme">Getting started</a>
+    <a href="${GITHUB}/blob/${REF}/docs/getting-started.md">Getting started</a>
     <a href="${GITHUB}/blob/${REF}/docs/migration-guide.md">Migrating from mathjs</a>
+    <a href="api/index.html">Package documentation</a>
   </div>
 </header>
 

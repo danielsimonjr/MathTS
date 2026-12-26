@@ -21,7 +21,7 @@ The reduced Gröbner basis (lowercase name).
 
 ## Details
 
-- `groebnerBasis(polys, vars, options?)` computes the reduced Gröbner basis; `options.monomialOrder` is `'lex'`, `'grlex'` or `'grevlex'` and `options.modulus` is an optional prime. It is the same computation as [GroebnerBasis](#groebnerbasis).
+- `groebnerBasis(polys, vars, options?)` computes the reduced Gröbner basis; `options.monomialOrder` is `'lex'`, `'grlex'` or `'grevlex'` and `options.modulus` is an optional prime. It is the same computation as [`GroebnerBasis`](GroebnerBasis.md).
 
 ## Examples
 

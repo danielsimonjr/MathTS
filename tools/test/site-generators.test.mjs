@@ -177,7 +177,9 @@ test('landing takes its identity and links from its inputs, not from literals', 
     assert.equal(statValue(html, 'Exports'), countsFromApiIndex().entries.toLocaleString('en-US'));
     assert.ok(html.includes('npm install @scope/pkg'));
     assert.ok(html.includes('href="https://www.npmjs.com/package/@scope/pkg"'));
-    assert.ok(html.includes('href="https://example.test/org/repo#readme"'));
+    assert.ok(
+      html.includes('href="https://example.test/org/repo/blob/dev/docs/getting-started.md"')
+    );
     assert.ok(
       html.includes('href="https://example.test/org/repo/blob/dev/docs/migration-guide.md"')
     );
@@ -365,7 +367,7 @@ test('api index lists every package page with an absolute GitHub link from packa
         `${page} is not linked`
       );
     }
-    assert.ok(html.includes(`href="${base}#readme"`));
+    assert.ok(html.includes(`href="${base}/blob/main/docs/getting-started.md"`));
     assert.ok(html.includes(`href="${base}/tree/main/docs/api"`));
     assert.doesNotMatch(html, /href="\.{1,2}\/[^"]*\.md"/, 'no relative link to a page');
     assert.match(html, /<title>MathTS API Index<\/title>/);
@@ -427,6 +429,10 @@ test('site-config prints the package name and version for a workflow step output
 test('rewriteLink turns a relative .md link into .html and leaves others alone', () => {
   assert.equal(rewriteLink('acosh.md'), 'acosh.html');
   assert.equal(rewriteLink('../t/tan.md#usage'), '../t/tan.html#usage');
+  assert.equal(rewriteLink('acos.md?x=1#details'), 'acos.html?x=1#details');
+  assert.equal(rewriteLink('source.ts?doc=a.md'), 'source.ts?doc=a.md');
+  assert.equal(rewriteLink('https://example.org/a.md#x'), 'https://example.org/a.md#x');
+  assert.equal(rewriteLink('//example.org/a.md'), '//example.org/a.md');
   assert.equal(rewriteLink('https://www.npmjs.com/package/x'), 'https://www.npmjs.com/package/x');
   assert.equal(rewriteLink('source.ts'), 'source.ts');
 });
@@ -436,6 +442,25 @@ test('renderInline escapes HTML and renders code, links, bold and italic', () =>
   assert.equal(renderInline('`x < y`'), '<code>x &lt; y</code>');
   assert.equal(renderInline('[`acos`](acos.md)'), '<a href="acos.html"><code>acos</code></a>');
   assert.equal(renderInline('**Package:**'), '<strong>Package:</strong>');
+});
+
+test('renderInline preserves whole parenthesized destinations and filters the complete path', () => {
+  const path = '../../../matrix/(root)/d-l/log';
+  const expected = `<a href="${path}.html#details"><code>log</code></a>`;
+  assert.equal(renderInline('[`log`](<' + path + '.md#details>)'), expected);
+  assert.equal(renderInline('[`log`](' + path + '.md#details)'), expected);
+  const removed = renderInline('[`log`](<' + path + '.md>)', (href) => {
+    assert.equal(href, path + '.html');
+    return null;
+  });
+  assert.equal(removed, '<code>log</code>');
+});
+
+test('reference headings have stable fragments and repeated headings have distinct ids', () => {
+  const html = renderMarkdown('# GroebnerBasis\n\n## Basic Examples\n\n## Basic Examples');
+  assert.match(html, /<h1 id="groebnerbasis">GroebnerBasis<\/h1>/);
+  assert.match(html, /<h2 id="basic-examples">Basic Examples<\/h2>/);
+  assert.match(html, /<h2 id="basic-examples-1">Basic Examples<\/h2>/);
 });
 
 test('renderMarkdown renders headings, lists, code fences and paragraphs', () => {
@@ -452,7 +477,7 @@ test('renderMarkdown renders headings, lists, code fences and paragraphs', () =>
     '```',
   ].join('\n');
   const html = renderMarkdown(md);
-  assert.match(html, /<h1>acos<\/h1>/);
+  assert.match(html, /<h1 id="acos">acos<\/h1>/);
   assert.match(html, /<p>A paragraph\.<\/p>/);
   assert.match(html, /<ul><li>one<\/li><li>two<\/li><\/ul>/);
   assert.match(html, /<pre><code class="language-ts">acos\(1\);/);
@@ -468,6 +493,23 @@ test('pageHtmlPath maps a page file to its .html path under reference/functions/
     pageHtmlPath('trigonometry/trig-dispatch/index.md'),
     'reference/functions/trigonometry/trig-dispatch/index.html'
   );
+});
+
+test('published pages link to raw and encoded root paths only when the targets are published', () => {
+  const out = scratch();
+  const parents = ['arithmetic/arith-dispatch/a-l/log10.md', 'lie/(root)/a-w/quantumDimension.md'];
+  const targets = ['matrix/(root)/d-l/log.md', 'algebra/(root)/q-t/quantumInteger.md'];
+  const page = (index) => readFileSync(join(out, pageHtmlPath(parents[index])), 'utf8');
+  try {
+    renderFunctionPages(out, new Set([...parents, ...targets]));
+    assert.ok(page(0).includes('href="../../../matrix/(root)/d-l/log.html"'));
+    assert.ok(page(1).includes('href="../../../algebra/%28root%29/q-t/quantumInteger.html"'));
+    renderFunctionPages(out, new Set(parents));
+    assert.doesNotMatch(page(0), /href="[^"]*matrix\//);
+    assert.doesNotMatch(page(1), /href="[^"]*algebra\//);
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
 });
 
 test('renderFunctionPages writes one page per source file and maps names to paths', () => {

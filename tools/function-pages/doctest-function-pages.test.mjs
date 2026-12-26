@@ -18,6 +18,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { DEFAULT_REF, DEFAULT_REPO_FILE, repositoryUrl } from '../site-config.mjs';
 
 import * as trig from '@danielsimonjr/mathts-trigonometry';
 import * as trigInternal from '@danielsimonjr/mathts-trigonometry/internal';
@@ -608,14 +609,18 @@ function targetExistsExactCase(pageDir, linkText) {
   return entriesExactCase(dir).has(file);
 }
 
-test('every relative Markdown link inside a page resolves with exact case', () => {
+test('relative and repository Markdown links resolve with exact case', () => {
   const failures = [];
+  const blob = `${repositoryUrl(join(REPO, DEFAULT_REPO_FILE))}/blob/${DEFAULT_REF}/`;
   for (const page of discoverPages(PAGES_ROOT)) {
     const md = readFileSync(page, 'utf8');
     const rel = relative(PAGES_ROOT, page).replace(/\\/g, '/');
     for (const match of md.matchAll(/\]\((?:<([^>\n#]+\.md)>|([^\n)#]+\.md))\)/g)) {
       const target = match[1] ?? match[2];
-      if (!targetExistsExactCase(dirname(page), target)) {
+      // GitHub folds owner and repository case, but paths in the tree are case-sensitive.
+      const inRepo = target.slice(0, blob.length).toLowerCase() === blob.toLowerCase();
+      const dir = inRepo ? REPO : dirname(page);
+      if (!targetExistsExactCase(dir, inRepo ? target.slice(blob.length) : target)) {
         failures.push(`${rel} -> ${target}`);
       }
     }

@@ -40,9 +40,16 @@ export function escapeHtml(s) {
     .replace(/"/g, '&quot;');
 }
 
-/** Rewrite a relative `.md` link to `.html` (leaves non-`.md` targets unchanged). */
+/** Published-page paths are relative to the document, never to a host or protocol. */
+function isPagePath(href) {
+  return !/^(?:[a-z][a-z0-9+.-]*:|\/)/i.test(href);
+}
+
+/** Rewrite only the path of a relative Markdown link, preserving queries and fragments. */
 export function rewriteLink(href) {
-  return href.replace(/\.md(#[^]*)?$/, (m, hash) => `.html${hash ?? ''}`);
+  if (!isPagePath(href)) return href;
+  const [path] = href.split(/[?#]/, 1);
+  return path.endsWith('.md') ? path.slice(0, -3) + '.html' + href.slice(path.length) : href;
 }
 
 /** Render inline Markdown: code, links, bold, italic, HTML-escape the rest.
@@ -53,9 +60,13 @@ export function renderInline(text, linkFilter = null) {
   let out = escapeHtml(text);
   // Code spans first, so a link whose text is `` `name` `` keeps its code styling.
   out = out.replace(/`([^`]+)`/g, '<code>$1</code>');
-  out = out.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => {
-    const href = linkFilter ? linkFilter(rewriteLink(u)) : rewriteLink(u);
-    return href ? `<a href="${href}">${t}</a>` : `${t}`;
+  // Prettier wraps destinations containing parentheses in angle brackets.
+  // Accept both that form and a bare path with a balanced segment such as (root).
+  const link = /\[([^\]]+)\]\((?:&lt;(.+?)&gt;|((?:[^()\s]|\([^()\s]*\))+))\)/g;
+  out = out.replace(link, (_, label, bracketed, bare) => {
+    const target = rewriteLink(bracketed ?? bare);
+    const href = linkFilter ? linkFilter(target) : target;
+    return href ? `<a href="${href}">${label}</a>` : label;
   });
   out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   out = out.replace(/(^|[\s(])_([^_]+)_(?=[\s).,;:!?]|$)/g, '$1<em>$2</em>');
@@ -100,6 +111,7 @@ function renderTable(rows, linkFilter) {
 export function renderMarkdown(mdText, linkFilter = null) {
   const lines = mdText.split('\n');
   const html = [];
+  const headingIds = new Set();
   const n = lines.length;
   let i = 0;
   let para = [];
@@ -143,7 +155,16 @@ export function renderMarkdown(mdText, linkFilter = null) {
     if (h) {
       closePara();
       const level = h[1].length;
-      html.push(`<h${level}>${renderInline(h[2].trim(), linkFilter)}</h${level}>`);
+      const title = h[2].trim();
+      const slug =
+        title
+          .toLowerCase()
+          .replace(/[^\p{L}\p{M}\p{N}\s_-]/gu, '')
+          .replace(/\s/g, '-') || 'section';
+      let id = slug;
+      for (let suffix = 1; headingIds.has(id); suffix++) id = `${slug}-${suffix}`;
+      headingIds.add(id);
+      html.push(`<h${level} id="${id}">${renderInline(title, linkFilter)}</h${level}>`);
       i++;
       continue;
     }
@@ -229,7 +250,9 @@ function relHref(fromDirRel, targetRel) {
  */
 function resolveRel(fromRelDir, target) {
   const parts = fromRelDir === '.' ? [] : fromRelDir.split('/');
-  for (const seg of String(target).split('/')) {
+  // Compare URL-encoded names (for instance %28root%29) with the actual file
+  // names, leaving the original URL intact for the rendered href.
+  for (const seg of decodeURIComponent(target).split('/')) {
     if (seg === '.' || seg === '') continue;
     if (seg === '..') parts.pop();
     else parts.push(seg);
@@ -281,9 +304,9 @@ function filterIndexEntries(mdText, published, fromRelDir) {
   return mdText
     .split('\n')
     .filter((line) => {
-      const m = line.match(/^- \[`([^`]+)`\]\(([^)\s]+\.md)\)$/);
+      const m = line.match(/^- \[`[^`]+`\]\((?:<([^>]+\.md)>|([^\s]+\.md))\)$/);
       if (!m) return true;
-      return published.has(resolveRel(fromRelDir, m[2]));
+      return published.has(resolveRel(fromRelDir, m[1] ?? m[2]));
     })
     .join('\n');
 }
@@ -297,9 +320,8 @@ function filterIndexEntries(mdText, published, fromRelDir) {
 function bodyLinkFilter(htmlDir, published) {
   const apiHref = relHref(htmlDir, 'API.html');
   return (href) => {
-    const [target, hash] = href.split('#');
-    const suffix = hash ? `#${hash}` : '';
-    if (!target.endsWith('.html')) return href; // absolute or non-page link
+    const [target] = href.split(/[?#]/, 1);
+    if (!isPagePath(target) || !target.endsWith('.html')) return href;
     // The page-relative target, normalized to a site-root-relative path (which may
     // escape the pages tree: a link three levels up lands beside `reference/`).
     const siteRel = resolveRel(htmlDir, target);
@@ -308,7 +330,7 @@ function bodyLinkFilter(htmlDir, published) {
       return published.has(mdRel) ? href : null;
     }
     // A link out of the pages tree: only the maintainer inventory gets a site target.
-    if (/(^|\/)functions\.html$/.test(siteRel)) return `${apiHref}${suffix}`;
+    if (/(^|\/)functions\.html$/.test(siteRel)) return apiHref + href.slice(target.length);
     return null;
   };
 }

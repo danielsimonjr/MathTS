@@ -36,4 +36,4 @@ birnbaumSaundersDist(2, 0.5).mean; // => 2.25
 
 ## See Also
 
-[`normalDist`](../n-o/normalDist.md), [`inverseGaussianDist`](../h-j/invGaussDist.md), [`weibullDist`](../w-z/weibullDist.md), and [`gammaDist`](../g/gammaDist.md).
+[`normalDist`](../n-o/normalDist.md), [`invGaussDist`](../h-j/invGaussDist.md), [`weibullDist`](../w-z/weibullDist.md), and [`gammaDist`](../g/gammaDist.md).

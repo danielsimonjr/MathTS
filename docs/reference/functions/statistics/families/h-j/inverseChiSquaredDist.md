@@ -37,4 +37,4 @@ inverseChiSquaredDist(6).pdf(1); // => 0.037908166232039554
 
 ## See Also
 
-[`chiSquaredDist`](../c-d/chiSquaredDist.md), [`inverseGammaDist`](../h-j/inverseGammaDist.md), [`inverseGaussianDist`](../h-j/invGaussDist.md), and [`chiDist`](../c-d/chiDist.md).
+[`chiSquaredDist`](../c-d/chiSquaredDist.md), [`inverseGammaDist`](../h-j/inverseGammaDist.md), [`invGaussDist`](../h-j/invGaussDist.md), and [`chiDist`](../c-d/chiDist.md).

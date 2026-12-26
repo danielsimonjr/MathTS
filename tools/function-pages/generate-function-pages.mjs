@@ -23,6 +23,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as functionExports from '@danielsimonjr/mathts-functions';
 import { registeredArguments } from './typed-usage.mjs';
+import { packageLink } from '../site-config.mjs';
 import { dispatchReader } from './dispatch.mjs';
 import { usageReader, declarationPath } from './usage.mjs';
 
@@ -38,8 +39,6 @@ const INVENTORY = join(REPO, 'docs', 'Architecture', 'function-inventory.json');
 const PAGES_ROOT = join(REPO, 'docs', 'reference', 'functions');
 /** Base URL for links to source files on the default branch. */
 const SOURCE_BASE = 'https://github.com/danielsimonjr/MathTS/blob/main';
-/** Base URL for links to an npm package. */
-const NPM_BASE = 'https://www.npmjs.com/package';
 
 /** First generated marker; the text between it and {@link END} is rewritten every run. */
 const BEGIN = '<!-- BEGIN GENERATED (tools/function-pages/generate-function-pages.mjs) -->';
@@ -1139,12 +1138,13 @@ export function relativeLink(fromDir, toPath) {
  */
 export function renderFactsBlock(record, ctx) {
   const npmName = packageNpmName(record.package);
+  const home = packageLink(record.package, npmName, SOURCE_BASE);
   const sourceUrl = record.sourceFile ? `${SOURCE_BASE}/${record.sourceFile}` : SOURCE_BASE;
   const sourceLabel = record.sourceFile ?? '(unresolved)';
   const aliases = aliasesFor(ctx.inventory, record);
 
   const lines = [];
-  lines.push(`**Package:** [\`${npmName}\`](${NPM_BASE}/${npmName})`);
+  lines.push(`**Package:** [\`${npmName}\`](${home.href})`);
   lines.push('');
   if (!record.sourceFile && record.package === 'assembly')
     lines.push('**Source:** `' + declarationPath(record) + '` (generated runtime declarations)');

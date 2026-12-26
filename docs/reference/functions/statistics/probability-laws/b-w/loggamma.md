@@ -26,7 +26,7 @@ Principal-branch logarithm of the gamma function, `log(Gamma(z))`, matching SciP
 
 ## Details
 
-- Unlike [`lgamma`](loggamma.md), which computes `log(abs(Gamma(x)))`, this returns the complex principal branch for negative non-integer real inputs and for `Complex` inputs, continuous from the upper half-plane.
+- Unlike [`lgamma`](lgamma.md), which computes `log(abs(Gamma(x)))`, this returns the complex principal branch for negative non-integer real inputs and for `Complex` inputs, continuous from the upper half-plane.
 - A positive `number`, `bigint` or `Fraction` input returns a `number`; poles at non-positive integers return `Infinity`.
 - A `Complex` input returns a `Complex` on the principal sheet; `Re(z) < 0.5` uses Euler's reflection.
 - A `BigNumber` input returns a number, `Complex`, or `Infinity` following the same branch rules.

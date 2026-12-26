@@ -477,6 +477,19 @@ test('renderHtml output is deterministic and links per-function pages', () => {
   assert.match(a, /href="https:\/\/example\.test\/org\/repo\/blob\/main\/docs\/api\/beta\.md"/);
 });
 
+test('workspace links lead to the configured source ref before the first npm release', () => {
+  const data = onePackageData();
+  data.ref = 'preview';
+  const pkg = data.packages[0];
+  pkg.key = 'algebra';
+  pkg.npmName = '@danielsimonjr/mathts-algebra';
+  const html = renderHtml(data, { themeCss: '' });
+  assert.ok(
+    html.includes('href="https://example.test/org/repo/blob/preview/algebra/README.md">README</a>')
+  );
+  assert.ok(!html.includes('npmjs.com/package/' + pkg.npmName));
+});
+
 test('docPageFallbackNames reads the documented names of a subpath docs page', () => {
   const text = [
     '# Worker pool',

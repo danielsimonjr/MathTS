@@ -35,4 +35,4 @@ inverseGammaDist(3, 2).variance; // => 1
 
 ## See Also
 
-[`gammaDist`](../g/gammaDist.md), [`inverseChiSquaredDist`](../h-j/inverseChiSquaredDist.md), [`inverseGaussianDist`](../h-j/invGaussDist.md), and [`inverseWishartDist`](../h-j/inverseWishartDist.md).
+[`gammaDist`](../g/gammaDist.md), [`inverseChiSquaredDist`](../h-j/inverseChiSquaredDist.md), [`invGaussDist`](../h-j/invGaussDist.md), and [`inverseWishartDist`](../h-j/inverseWishartDist.md).

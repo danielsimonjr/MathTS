@@ -23,6 +23,24 @@ export const DEFAULT_REF = 'main';
 /** Base of an npm package page. */
 export const NPM_PACKAGE_PAGE = 'https://www.npmjs.com/package/';
 
+// These workspaces have no npm listing yet. Remove a key after its first
+// publication. Keep reference generation reproducible without registry access.
+const sourceOnly = new Set(['algebra', 'fusion', 'image', 'knots', 'lie', 'topology']);
+
+/**
+ * Choose the package landing page for the API index and the reference pages.
+ *
+ * @param {string} key - Workspace directory name.
+ * @param {string} name - Scoped npm name.
+ * @param {string} sourceBase - Repository URL including the blob ref.
+ * @returns {{ href: string, label: string }} Public link and its label.
+ */
+export function packageLink(key, name, sourceBase) {
+  return sourceOnly.has(key)
+    ? { href: `${sourceBase}/${key}/README.md`, label: 'README' }
+    : { href: NPM_PACKAGE_PAGE + name, label: 'npm' };
+}
+
 /**
  * Normalize the `repository` field of a package.json to a plain https URL.
  * `git+https://host/owner/repo.git`, `https://host/owner/repo` and the object form

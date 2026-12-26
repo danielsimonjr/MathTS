@@ -40,7 +40,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { basename, dirname, join, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { fileURLToPath } from 'node:url';
-import { DEFAULT_REF, DEFAULT_REPO_FILE, NPM_PACKAGE_PAGE, repositoryUrl } from './site-config.mjs';
+import { DEFAULT_REF, DEFAULT_REPO_FILE, packageLink, repositoryUrl } from './site-config.mjs';
 import {
   PLOT_PACKAGE_ROOT_PAGED_CATEGORIES,
   simplifyType,
@@ -852,6 +852,7 @@ export function renderHtml(data, { themeCss }) {
     .map((pkg) => {
       const heading = pkg.subpath ? `${pkg.npmName}${pkg.subpath.replace(/^\./, '')}` : pkg.npmName;
       const sectionId = `pkg-${heading.replace(/[^A-Za-z0-9]/g, '-')}`;
+      const home = packageLink(pkg.key, pkg.npmName, `${repoUrl}/blob/${ref}`);
       const catBlocks = pkg.categories
         .map(
           (
@@ -874,7 +875,7 @@ ${cat.names
       return `  <section class="pkg" id="${sectionId}">
     <h2>${esc(heading)} <span class="pkg-count">${pkg.entryCount}</span></h2>
     ${pkg.description ? `<p class="pkg-desc">${esc(pkg.description)}</p>` : ''}
-    <p class="pkg-meta"><a href="${NPM_PACKAGE_PAGE}${esc(pkg.npmName)}">npm</a> · <a href="${esc(
+    <p class="pkg-meta"><a href="${esc(home.href)}">${home.label}</a> · <a href="${esc(
       repoUrl
     )}/blob/${esc(ref)}/docs/api/${esc(pkg.docPage ?? '')}">docs page</a> · ${
       pkg.surface.method === 'doc-page' ? 'documented worker surface' : 'runtime root namespace'
