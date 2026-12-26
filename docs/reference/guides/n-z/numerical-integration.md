@@ -1,24 +1,37 @@
 # Numerical Integration
 
-Choose a rule for sampled data or a callable integrand. Split the integration interval at known discontinuities and inspect any error estimate.
+For sampled values, pass the ordinates to [`trapz`](../../functions/functions/typed/t-1/trapz.md) followed by their coordinates or the sample spacing. For a callable integrand, supply the function and interval to [`integrate`](../../functions/functions/cas/i-1/integrate.md). Splitting the interval at known discontinuities can improve accuracy.
 
 [All guides](../../functions.md#domain-guides) · [Export signatures](../../functions.md#complete-export-index)
 
 ## Functions
 
 - [`clenshawCurtis`](../../functions/functions/numeric/c-1/clenshawCurtis.md)
+- [`cubature`](../../functions/functions/numeric/c-2/cubature.md)
+- [`cumulativeSimpson`](../../functions/functions/numeric/c-2/cumulativeSimpson.md)
 - [`dblquad`](../../functions/functions/numeric/d/dblquad.md)
 - [`definiteIntegral`](../../functions/functions/numeric/d/definiteIntegral.md)
+- [`fixedQuad`](../../functions/functions/numeric/f-1/fixedQuad.md)
 - [`gaussHermiteIntegrate`](../../functions/functions/numeric/g-h/gaussHermiteIntegrate.md)
 - [`gaussLaguerreIntegrate`](../../functions/functions/numeric/g-h/gaussLaguerreIntegrate.md)
 - [`gaussQuad`](../../functions/functions/typed/g/gaussQuad.md)
+- [`integral2`](../../functions/functions/numeric/i/integral2.md)
+- [`integral3`](../../functions/functions/numeric/i/integral3.md)
+- [`lebedevRule`](../../functions/functions/numeric/l-1/lebedevRule.md)
 - [`monteCarloIntegrate`](../../functions/functions/numeric/m/monteCarloIntegrate.md)
 - [`NContourIntegrate`](../../functions/functions/numeric/n/NContourIntegrate.md)
+- [`newtonCotes`](../../functions/functions/numeric/n/newtonCotes.md)
 - [`nintegrate`](../../functions/functions/typed/n-1/nintegrate.md)
+- [`nquad`](../../functions/functions/numeric/n/nquad.md)
 - [`parallelGaussQuad`](../../functions/functions/typed/p-1/parallelGaussQuad.md)
 - [`parallelRomberg`](../../functions/functions/typed/p-1/parallelRomberg.md)
 - [`principalValue`](../../functions/functions/numeric/p/principalValue.md)
+- [`qmcQuad`](../../functions/functions/numeric/q/qmcQuad.md)
 - [`quad`](../../functions/functions/numeric/q/quad.md)
+- [`quad2d`](../../functions/functions/numeric/q/quad2d.md)
+- [`quadgk`](../../functions/functions/numeric/q/quadgk.md)
+- [`quadVec`](../../functions/functions/numeric/q/quadVec.md)
+- [`romb`](../../functions/functions/numeric/r-1/romb.md)
 - [`romberg`](../../functions/functions/typed/r-2/romberg.md)
 - [`rootsChebys`](../../functions/functions/numeric/r-1/rootsChebys.md)
 - [`rootsChebyshevC`](../../functions/functions/numeric/r-1/rootsChebyshevC.md)
@@ -37,8 +50,10 @@ Choose a rule for sampled data or a callable integrand. Split the integration in
 - [`rootsShLegendre`](../../functions/functions/numeric/r-2/rootsShLegendre.md)
 - [`simpson`](../../functions/functions/typed/s-2/simpson.md)
 - [`simpsonF64`](../../functions/functions/typed/s-2/simpsonF64.md)
-- `simpsons`
+- `simpsons` — Alias of [`simpson`](../../functions/functions/typed/s-2/simpson.md).
+- [`simpsonSamples`](../../functions/functions/numeric/s-1/simpsonSamples.md)
 - [`tanhSinh`](../../functions/functions/numeric/t-w/tanhSinh.md)
 - [`tplquad`](../../functions/functions/numeric/t-w/tplquad.md)
+- [`trapezoid`](../../functions/functions/numeric/t-w/trapezoid.md)
 - [`trapz`](../../functions/functions/typed/t-1/trapz.md)
 - [`trapzF64`](../../functions/statistics/descriptive-measures/t-v/trapzF64.md)

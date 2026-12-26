@@ -1,34 +1,52 @@
 # Relational & Comparison
 
-Choose between comparing two values, testing every element and testing whether any element satisfies a condition. Pay attention to tolerances near zero.
+Use [`equal`](../../functions/arithmetic/arith-dispatch/a-l/equal.md) for tolerance-aware comparisons. With the default tolerances, 0.1 + 0.2 compares equal to 0.3. If you need an ordering, [`smaller`](../../functions/arithmetic/arith-dispatch/m-s/smaller.md) also takes the tolerance into account. Check absolute tolerance when both values are near zero.
 
 [All guides](../../functions.md#domain-guides) · [Export signatures](../../functions.md#complete-export-index)
 
 ## Functions
 
 - [`all`](../../functions/functions/cas/a-1/all.md)
+- [`allclose`](../../functions/functions/typed/a-1/allclose.md)
 - [`any`](../../functions/functions/cas/a-1/any.md)
+- [`arrayEqual`](../../functions/functions/typed/a-1/arrayEqual.md)
+- [`arrayEquiv`](../../functions/functions/typed/a-1/arrayEquiv.md)
 - [`compare`](../../functions/arithmetic/arith-dispatch/a-l/compare.md)
 - [`compareNatural`](../../functions/functions/typed/c-3/compareNatural.md)
 - [`compareText`](../../functions/functions/typed/c-3/compareText.md)
 - [`compareUnits`](../../functions/functions/typed/c-3/compareUnits.md)
+- [`createCompare`](../../functions/matrix/bridge/c/createCompare.md)
+- `createEqual` — Builds an equality test for scalars and corresponding matrix entries.
+- [`createLarger`](../../functions/matrix/bridge/c/createLarger.md)
+- `createLargerEq` — Builds a greater-than-or-equal test with configurable numerical tolerances.
+- [`createSmaller`](../../functions/matrix/bridge/c/createSmaller.md)
+- [`createSmallerEq`](../../functions/matrix/bridge/c/createSmallerEq.md)
 - [`deepEqual`](../../functions/functions/typed/d-1/deepEqual.md)
 - [`eq`](../../functions/functions/cas/e/eq.md)
 - [`equal`](../../functions/arithmetic/arith-dispatch/a-l/equal.md)
 - [`equalScalar`](../../functions/functions/typed/e-1/equalScalar.md)
 - [`equalText`](../../functions/functions/typed/e-1/equalText.md)
 - [`ge`](../../functions/functions/cas/g-h/ge.md)
+- [`greater`](../../functions/functions/typed/g/greater.md)
+- [`greaterEqual`](../../functions/functions/typed/g/greaterEqual.md)
 - [`gt`](../../functions/functions/cas/g-h/gt.md)
+- [`isapprox`](../../functions/functions/typed/i-1/isapprox.md)
+- [`isclose`](../../functions/functions/typed/i-1/isclose.md)
 - [`isequaln`](../../functions/functions/cas/i-2/isequaln.md)
 - [`isfinite`](../../functions/functions/cas/i-2/isfinite.md)
 - [`isinf`](../../functions/functions/cas/i-2/isinf.md)
 - [`isnan`](../../functions/functions/cas/i-2/isnan.md)
+- [`issorted`](../../functions/functions/typed/i-2/issorted.md)
+- [`issortedrows`](../../functions/functions/typed/i-2/issortedrows.md)
 - [`larger`](../../functions/arithmetic/arith-dispatch/a-l/larger.md)
 - [`largerEq`](../../functions/arithmetic/arith-dispatch/a-l/largerEq.md)
 - [`le`](../../functions/functions/cas/j-l/le.md)
+- [`less`](../../functions/functions/typed/l-3/less.md)
+- [`lessEqual`](../../functions/functions/typed/l-3/lessEqual.md)
 - [`logical`](../../functions/functions/cas/j-l/logical.md)
 - [`lt`](../../functions/functions/cas/j-l/lt.md)
 - [`ne`](../../functions/functions/cas/n-o/ne.md)
+- [`numericalOrder`](../../functions/arithmetic/ufuncs/f-n/numericalOrder.md)
 - [`smaller`](../../functions/arithmetic/arith-dispatch/m-s/smaller.md)
 - [`smallerEq`](../../functions/arithmetic/arith-dispatch/m-s/smallerEq.md)
 - [`unequal`](../../functions/functions/typed/u-v/unequal.md)

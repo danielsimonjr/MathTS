@@ -5,6 +5,8 @@
  *   node --test tools/test/generate-functions-reference.test.mjs
  */
 import { test } from 'node:test';
+import { readFileSync } from 'node:fs';
+import { parseReferenceIndex, UNCATEGORIZED } from '../reference-index.mjs';
 import assert from 'node:assert/strict';
 import {
   deriveDomains,
@@ -274,6 +276,30 @@ test('guides link only the declaring functions export and include package-only i
   pages.set('functions/other/add.md', '# add\n\n**Surfaces:** functions export');
   assert.throws(() => referenceNavigation(reference, pages), /duplicate/);
 });
+test('domain guides cover the callable index once and give short entries to unpaged names', () => {
+  const root = new URL('../../docs/reference/', import.meta.url);
+  const reference = readFileSync(new URL('functions.md', root), 'utf8');
+  const { domains } = parseReferenceIndex(reference);
+  assert.ok(!domains.has(UNCATEGORIZED), 'place new exports in their subject guides');
+  const names = new Set();
+  const links = reference.matchAll(/^- \[(.+?)\]\((guides\/[^)]+\.md)\)$/gm);
+  const seen = new Set();
+  for (const [, domain, path] of links) {
+    const guide = readFileSync(new URL(path, root), 'utf8');
+    const [intro, entries] = guide.split('## Functions\n');
+    assert.match(intro, /\[`\w+`\]\(\.\.\/\.\.\/functions\//, domain);
+    const listed = [...entries.matchAll(/^- (?:\[)?`([^`]+)`/gm)].map((m) => m[1]);
+    assert.deepEqual(listed, domains.get(domain), domain);
+    assert.doesNotMatch(entries, /^- `[^`]+`$/m, domain);
+    for (const name of listed) {
+      assert.ok(!names.has(name), 'duplicate guide entry for ' + name);
+      names.add(name);
+    }
+    seen.add(domain);
+  }
+  assert.deepEqual(seen, new Set(domains.keys()));
+});
+
 test('offline page data round trips without closing the script', () => {
   const start = '<script id="pages" type="application/json">';
   const data = [['functions/foo.md', 'before </script> after']];

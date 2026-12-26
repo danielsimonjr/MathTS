@@ -1,71 +1,72 @@
 /** Maintainer navigation for functions.md and its self-contained HTML edition. */
+import { guideNotes } from './guide-notes.mjs';
 import { posix } from 'node:path';
 import { parseReferenceIndex, UNCATEGORIZED } from '../reference-index.mjs';
 
 // These introductions are hand-written. The name lists below follow the export index.
 const introductions = {
   'Numerical accuracy — what we guarantee':
-    'Compare the rounding error from summing values of very different magnitudes. A compensated sum keeps a separate correction for lost low-order bits.',
+    'When large positive and negative terms nearly cancel, compare `sum` with `fsum`. For 10¹⁶, 1 and −10¹⁶ the pairwise sum gives 0 and the compensated sum gives 1. Both use floating-point arithmetic. Use `spacing` to inspect the gap between representable numbers near a value.',
   Arithmetic:
-    'Choose operations for scalars, collections or exact quantities. Check how each operation handles mixed numeric types before combining values.',
+    'For a matrix product, use `multiply`. To multiply matching entries of two matrices of the same shape, use `dotMultiply`. For division with a remainder, `divmod` rounds the quotient down, so −7 divided by 2 gives a quotient of −4 and a remainder of 1.',
   'Relational & Comparison':
-    'Choose between comparing two values, testing every element and testing whether any element satisfies a condition. Pay attention to tolerances near zero.',
+    'Use `equal` for tolerance-aware comparisons. With the default tolerances, 0.1 + 0.2 compares equal to 0.3. If you need an ordering, `smaller` also takes the tolerance into account. Check absolute tolerance when both values are near zero.',
   Trigonometry:
-    'Use radians for circular functions unless the name specifies degrees. Check the principal branch when inverting a function on complex inputs.',
+    'Use `sin` for radians or `sind` for degrees. A right angle is π/2 in the first convention and 90 in the second. To recover a direction from coordinates, pass y before x to `atan2` and expect a result in radians.',
   'Logical & Bitwise':
-    'Combine truth values or manipulate individual bits. Check the operand width and signedness before applying a shift.',
+    'Use `and` to combine truth values. Both 1 and 2 are truthy. Their binary representations share no set bits, so `bitAnd` returns 0 for the same inputs. Check the integer width before shifting bits.',
   'Special Functions':
-    'Look up special functions by family and check the parameter order. Scaled variants can avoid overflow for large arguments.',
+    'For a positive integer n, `gamma` at n equals the factorial of n − 1. When the next operation is a logarithm, use `loggamma` directly to avoid forming a large intermediate value. Complex inputs require attention to the branch of the logarithm.',
   'Combinatorics & Number Theory':
-    'Count arrangements or study divisibility. For large counts, check whether the result is an exact integer or a floating-point approximation.',
+    'Use `combinations` to count unordered samples without replacement. Choosing two items from five gives ten pairs. To count all orderings of distinct items, use `factorial`. For large exact counts, start with bigint arguments.',
   Statistics:
-    'Start with the shape of your observations. Select a summary, a dependence measure or an estimator and check the sample-axis and missing-value rules.',
+    'Compare `mean` and `median` when a sample contains an outlier. In the sample 1, 2, 30 the mean is 11 and the median is 2. If missing values should be excluded, use `nanmean` and check how many observations remain.',
   'Probability Distributions':
-    'Choose a probability law, then identify the density, cumulative probability, quantile or sampler you need. Parameter conventions vary across laws.',
+    'Use `normalCDF` to find the probability below a threshold and `normalQuantile` to recover a threshold from a probability. In the standard normal distribution the 0.975 quantile is about 1.96. Check the location and scale when changing distributions.',
   'Linear Algebra':
-    'To solve a linear system, check the matrix shape and conditioning first. A factorization can often serve several right-hand sides.',
+    'To solve Ax = b, pass A and b to `lusolve`. A vector right-hand side yields a column of solutions. Check the result by multiplying A by that column. Use `inv` when the inverse matrix itself is the quantity of interest.',
   'Matrix Construction & Manipulation':
-    'Build arrays, select rows or columns and change shape. Check the index base and storage order before moving between flat and nested data.',
+    'A list of six entries can become a two-by-three array with `reshape`. Use `transpose` to exchange its rows and columns. Reshaping the original list directly to three rows of two generally puts the entries in different positions.',
   Algebra:
-    'Work with polynomial coefficients and algebraic expressions. Confirm the coefficient order before evaluating or changing a polynomial basis.',
+    'In the power basis, `polyval` reads coefficients from the constant term upward. The list [1, 2, 3] represents 1 + 2x + 3x². Its derivative from `polyder` is [2, 6]. For a Chebyshev series use `chebval`, which takes the evaluation point first.',
   'Computer Algebra System (CAS)':
-    'Choose a symbolic transformation and specify the variables. Assumptions on signs and domains can change valid simplifications.',
+    'Use `expand` to distribute products and `factor` to reveal factors such as the two linear factors of x² − 1. For a general expression tree start with `simplify`. Its result is a node whose text can be read with toString().',
   'Numerical Integration':
-    'Choose a rule for sampled data or a callable integrand. Split the integration interval at known discontinuities and inspect any error estimate.',
+    'For sampled values, pass the ordinates to `trapz` followed by their coordinates or the sample spacing. For a callable integrand, supply the function and interval to `integrate`. Splitting the interval at known discontinuities can improve accuracy.',
   'Interpolation & Curve Fitting':
-    'Interpolation passes through supplied samples. A fitted curve can instead model noisy observations. Check behavior outside the sampled interval.',
+    'Use `interp1` to evaluate between known samples. Choose a method and check its behavior beyond the sample range. For noisy observations, `polyfit` fits a polynomial by least squares. Pass its coefficients to `polyval` to evaluate the fit.',
   'Numerical Methods':
-    'Select a method for solving an equation, optimizing an objective or evolving a state. Check the stopping condition and inspect the final residual.',
+    'Use `fzero` for one scalar equation. For a coupled system, give `fsolve` a function returning the residual vector and an initial guess. Evaluate the residual again at the reported solution to check convergence.',
   'Signal Processing':
-    'Specify the sampling rate and the axis along which samples vary. Check whether frequencies are expressed in hertz or normalized units.',
+    'Use `fft` to inspect a spectrum and `ifft` to recover the samples. For the sequence 1, 2, 3, 4 the first Fourier coefficient is the sum, 10. Record the sampling rate before interpreting the other bins as frequencies.',
   Geometry:
-    'Describe points, regions and transformations in a common coordinate system. Degenerate inputs such as coincident points can affect geometric predicates.',
+    'Use `distance` for the separation of two points and `centroid` for the center of a polygon. List polygon vertices in boundary order. If you need the enclosed area, `area` accepts a shape descriptor.',
   'Graph Theory':
-    'Decide whether edges are directed and weighted before choosing a traversal, shortest-path algorithm or connectivity measure.',
+    'Use `bfs` to visit vertices in order of their distance in edges from the start. When edges have nonnegative costs, use `dijkstra` to minimize the total cost. A path with fewer edges can cost more.',
   'Hypothesis Tests':
-    'Choose a test for paired or independent samples and check its distributional assumptions. Interpret the p-value relative to the stated null hypothesis.',
+    'Use `ttest` to compare one sample to a reference mean or to compare paired observations. Preserve the pairing when measuring the same subjects twice. Use `ttest2` for two independent samples and check the variance assumption.',
   'Set Operations':
-    'Combine collections by membership. Check how duplicates and element order affect the result.',
+    'Multiset operations account for repeated elements. If an item occurs twice in one input and three times in the other, `setIntersect` keeps two copies and `setUnion` keeps three. Use `setDistinct` when each value should appear only once.',
   Units:
-    'Create quantities and convert between compatible units. A temperature difference and an absolute temperature require different treatment of offsets.',
+    'Create a quantity with `unit` and convert it with `to`. A length of 2 m equals 200 cm. For temperature readings, `convert_temperature` applies the offset between scales. For a temperature difference only the scale factor applies.',
   'Complex Number Utilities':
-    'Convert between Cartesian and polar descriptions of a complex value. Check the branch used for its argument.',
+    'Use `re` and `im` for Cartesian components, and `arg` for the phase in radians. For 1 + i, both components equal 1 and the phase is π/4. The sign of the imaginary part matters on the negative real axis.',
   'Type Conversion':
-    'Choose a target numeric representation according to the precision you need. Conversion cannot recover digits already lost to rounding.',
+    'For a rational value such as one third, pass the numerator and denominator to `fraction`. For high-precision decimal arithmetic, pass the original digits as text to `bignumber`. Converting a rounded number cannot recover lost digits.',
   'Type Checking & Utilities':
-    'Inspect a value before passing it to a type-specific operation. A collection may also require checks on its shape and element types.',
+    'Use `typeOf` to inspect an unfamiliar value. For a branch that requires a specific representation, a predicate such as `isBigNumber` narrows the type. Check the shape separately when the input is a collection.',
   'Expression Evaluation':
-    'Parse an expression, provide bindings and evaluate it. Reuse a compiled expression when only the bindings change.',
+    'Use `evaluate` for a single calculation, `parse` to inspect the expression tree and `compileExpr` to reuse an expression with different variable bindings. Pass changing values in the evaluation scope.',
   'Parallel Execution Model':
-    'Review worker-pool setup, dispatch thresholds and cleanup. Read each signature to distinguish immediate results from promises.',
+    'Await `initializePool` before a batch. Use `shouldParallelize` to check eligibility at the global threshold. Await outstanding tasks before calling `terminatePool`. After shutdown, initialize the pool again before starting another batch.',
   'Finance & Actuarial':
-    'Express cash flows with a consistent sign convention. Match the rate period to the spacing of payments.',
+    'Use `pv` for the present value of a payment stream or `fv` for its value at the end of the term. Enter payments and receipts with opposite signs. The period used by `rate` must match the payment interval.',
   'Control Systems':
-    'Choose a state-space or transfer-function description and distinguish continuous time from sampled time. Check the input and output dimensions.',
+    'Use `tf` for a transfer function or `ss` for a state-space model. To simulate a sampled controller, convert the continuous model with `c2d` and specify the time between samples. Keep the same time units throughout.',
   'Image Processing':
-    'Check the image dimensions, channel order and pixel range. For binary regions, choose the neighborhood used to decide connectivity.',
+    'Use `imresize` to change image dimensions. For a binary mask, `binaryDilation` expands foreground regions and `binaryErosion` shrinks them. The chosen neighborhood determines how diagonal pixels interact.',
   [UNCATEGORIZED]:
-    'Browse callable exports without a curated domain assignment. The source and package information on each page identify where it is implemented.',
+    'Look for a function in the domain guides or search the full export index by name.',
 };
 
 /** Encode parentheses so Markdown parses the entire link destination. */
@@ -77,7 +78,12 @@ function linkPath(path) {
  * Build one guide per export-index group and a directory of category indexes.
  * Only a functions-export page can claim a name on this surface.
  */
-export function referenceNavigation(reference, pages) {
+export function referenceNavigation(reference, pages, inventory = null) {
+  const aliases = new Map(
+    (inventory?.records ?? [])
+      .filter((r) => r.surfaces?.functionsExport && r.aliasOf)
+      .map((r) => [r.name, r.aliasOf])
+  );
   const byName = new Map();
   const categories = [];
   for (const [path, md] of pages) {
@@ -100,10 +106,20 @@ export function referenceNavigation(reference, pages) {
       .replace(/-$/, '');
     const path = 'guides/' + (slug[0] < 'n' ? 'a-m' : 'n-z') + '/' + slug + '.md';
     if (!introductions[domain] || guides.has(path)) throw new Error('Review guide for ' + domain);
+    const link = (name) => {
+      const target = byName.get(name);
+      const label = '`' + name + '`';
+      if (!target) {
+        if (inventory) throw new Error('Missing guide link for ' + name);
+        return label;
+      }
+      return '[' + label + '](' + linkPath(posix.relative(posix.dirname(path), target)) + ')';
+    };
+    const linkNames = (text) => text.replace(/`([A-Za-z_]\w*)`/g, (_, name) => link(name));
     const lines = [
       '# ' + domain,
       '',
-      introductions[domain],
+      linkNames(introductions[domain]),
       '',
       '[All guides](../../functions.md#domain-guides) · [Export signatures](../../functions.md#complete-export-index)',
       '',
@@ -111,17 +127,34 @@ export function referenceNavigation(reference, pages) {
       '',
     ];
     for (const name of names) {
-      const target = byName.get(name);
-      const label = '`' + name + '`';
-      lines.push(
-        '- ' +
-          (target
-            ? '[' + label + '](' + linkPath(posix.relative(posix.dirname(path), target)) + ')'
-            : label)
-      );
+      if (byName.has(name)) {
+        lines.push('- ' + link(name));
+        continue;
+      }
+      const target = aliases.get(name);
+      const note = byName.has(target)
+        ? 'Alias of `' + target + '`.'
+        : Object.hasOwn(guideNotes, name)
+          ? guideNotes[name]
+          : null;
+      if (inventory && !note) throw new Error('Missing short guide entry for ' + name);
+      lines.push('- `' + name + '`' + (note ? ' — ' + linkNames(note) : ''));
     }
     guides.set(path, lines.join('\n') + '\n');
     directory.push('- [' + domain + '](' + path + ')');
+  }
+  // Keep old bookmarks usable after the last uncategorized export moves.
+  const oldGuide = 'guides/n-z/other-exports-uncategorized.md';
+  if (!guides.has(oldGuide)) {
+    guides.set(
+      oldGuide,
+      [
+        '# Find an export',
+        '',
+        'All functions have moved into the [domain guides](../../functions.md#domain-guides). To search by name, use the [complete export index](../../functions.md#complete-export-index).',
+        '',
+      ].join('\n')
+    );
   }
   directory.push('', '### Package indexes', '');
   for (const path of categories.sort()) {

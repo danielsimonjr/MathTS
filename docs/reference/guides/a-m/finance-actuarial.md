@@ -1,9 +1,43 @@
 # Finance & Actuarial
 
-Express cash flows with a consistent sign convention. Match the rate period to the spacing of payments.
+Use [`pv`](../../functions/functions/finance/p-t/pv.md) for the present value of a payment stream or [`fv`](../../functions/functions/finance/a-n/fv.md) for its value at the end of the term. Enter payments and receipts with opposite signs. The period used by [`rate`](../../functions/functions/finance/p-t/rate.md) must match the payment interval.
 
 [All guides](../../functions.md#domain-guides) · [Export signatures](../../functions.md#complete-export-index)
 
 ## Functions
 
+- [`Annuity`](../../functions/functions/finance/a-n/Annuity.md)
+- [`AnnuityDue`](../../functions/functions/finance/a-n/AnnuityDue.md)
+- [`BusinessDayQ`](../../functions/functions/finance/a-n/BusinessDayQ.md)
+- [`Cashflow`](../../functions/functions/finance/a-n/Cashflow.md)
+- [`cnper`](../../functions/functions/finance/a-n/cnper.md)
+- [`crate`](../../functions/functions/finance/a-n/crate.md)
+- [`cumint`](../../functions/functions/finance/a-n/cumint.md)
+- [`cumprn`](../../functions/functions/finance/a-n/cumprn.md)
+- [`CurrencyConvert`](../../functions/core/types/a-f/CurrencyConvert.md)
+- [`DayCount`](../../functions/functions/finance/a-n/DayCount.md)
+- [`eff`](../../functions/functions/finance/a-n/eff.md)
+- [`EffectiveInterest`](../../functions/functions/finance/a-n/EffectiveInterest.md)
+- [`FinancialBond`](../../functions/functions/finance/a-n/FinancialBond.md)
+- [`FinancialDerivative`](../../functions/functions/finance/a-n/FinancialDerivative.md)
+- [`fv`](../../functions/functions/finance/a-n/fv.md)
+- [`fvadj`](../../functions/functions/finance/a-n/fvadj.md)
+- [`fvc`](../../functions/functions/finance/a-n/fvc.md)
+- [`getExchangeRates`](../../functions/core/types/g-m/getExchangeRates.md)
+- [`InflationAdjust`](../../functions/core/types/g-m/InflationAdjust.md)
+- [`ipmt`](../../functions/functions/finance/a-n/ipmt.md)
+- [`irr`](../../functions/functions/finance/a-n/irr.md)
+- [`isCurrencyAmount`](../../functions/core/types/g-m/isCurrencyAmount.md)
+- [`mirr`](../../functions/functions/finance/a-n/mirr.md)
+- [`money`](../../functions/core/types/g-m/money.md)
+- [`MortalityData`](../../functions/functions/finance/a-n/MortalityData.md)
+- [`nom`](../../functions/functions/finance/a-n/nom.md)
+- [`nper`](../../functions/functions/finance/a-n/nper.md)
+- [`npv`](../../functions/functions/finance/a-n/npv.md)
+- [`pmt`](../../functions/functions/finance/p-t/pmt.md)
+- [`ppmt`](../../functions/functions/finance/p-t/ppmt.md)
+- [`pv`](../../functions/functions/finance/p-t/pv.md)
 - [`rate`](../../functions/functions/finance/p-t/rate.md)
+- [`resetExchangeRates`](../../functions/core/types/n-r/resetExchangeRates.md)
+- [`setExchangeRates`](../../functions/core/types/s-v/setExchangeRates.md)
+- [`TimeValue`](../../functions/functions/finance/p-t/TimeValue.md)
