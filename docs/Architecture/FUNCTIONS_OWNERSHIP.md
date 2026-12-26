@@ -237,3 +237,15 @@ Under `functions/tests/finance/`, `tvm-cashflows.test.ts` checks the root found 
 **Keep regression and spatial adapters in functions.** Statistics is already a good home for the analysis primitives used by `functions/src/ml/ols.ts`. Moving all regression there would pull in `typed/numeric.ts` through logistic regression’s `linsolve`. Likewise, `ml/dbscan-knn.ts` uses `graph/vertex-results.ts` for DBSCAN and the matrix row adapter for inputs. Those reverse imports would undo #2898. A separate ML package would need the same dependencies untangled and has no additional independent consumer established here. Reconsider when both linear solving and result conversion are available below functions.
 
 Keep `rankNearest` owned by `geometry/internal` and forwarded by `ml/dbscan-knn.ts`. Preserve the public `ml/index.ts` names. Under `functions/tests/ml/`, `spatial-matrices-1873.test.ts` checks neighbor-index orientation, row-wise class predictions and sparse numeric targets. `regression-matrices-1873.test.ts` checks dense designs, row and column response vectors and prediction from logistic models.
+
+## Verification
+
+Run `node tools/test/check-runtime-deps.mjs` to verify the workspace manifests.
+The table below tracks cycles between source files in the repository graph.
+Check it with `repo-tools check . --docs=docs/Architecture` and compare the
+statistics from `repo-tools map . --out=<tmp>` when a count changes.
+
+| Claim                | Value | Source                  |
+| -------------------- | ----- | ----------------------- |
+| runtimeCircularDeps  | 1     | `dependency-graph.json` |
+| typeOnlyCircularDeps | 2     | `dependency-graph.json` |
