@@ -74,3 +74,22 @@ entries measure minified UTF-8 JSON for the type and equation trees only.
 A theorem with no executable equations contributes zero equation bytes.
 These numbers measure one definition and its unfolding theorem over
 integer polynomials. They give no bound for arbitrary Mathlib declarations.
+
+## Finite operations
+
+[operations.json](operations.json) lists eight operation targets for
+reviewed translations. Run `node lean/tools/mathlib-spike/check-finite.mjs`
+for the offline tests. With `--reader` the sandbox also runs
+[Finite.lean](Finite.lean). Compare the output with exact bigint evaluations
+of sums, products, ranges, finite universes, cardinalities, filters and an
+integer matrix product above the safe integer range. For the noncomputable
+Laurent monomial, Lean checks the coefficient law. The adapter uses a
+singleton map with an integer exponent. Test both present and absent
+coefficients.
+
+Finite sets use arrays of distinct naturals. A universe here means the
+values of `Fin n`. Enumeration stops at 65,536 elements. Matrices must be
+nonempty and at most 128 by 128. The operation table handles selected
+instances only. General compiler instance selection and automatic
+translation of arbitrary Mathlib bodies remain unsupported. Callbacks
+must be trusted functions. No text in extraction data is executed.

@@ -137,6 +137,8 @@ jobs:
           bun install --frozen-lockfile
           bunx turbo run build --filter=@danielsimonjr/mathts-lean --filter=@danielsimonjr/mathts-compat --filter=@danielsimonjr/mathts-workbook
           node --test tools/test/simplify-rules.test.mjs
+          node --test lean/scripts/check-private-consumer.mjs
+          node lean/tools/mathlib-spike/check-finite.mjs
           bwrap --unshare-all --clearenv --die-with-parent --new-session \
             --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64 \
             --proc /proc --dev /dev --tmpfs /tmp --setenv HOME /tmp \

@@ -1,6 +1,10 @@
 # MathTS Lean
 
-Private workspace for experimental Lean 4 integration. The [API guide](../docs/api/lean.md)
+Live extraction compiles and runs outside code. Grant consent only for
+reviewed inputs in an isolated environment.
+
+This package stays private. The [0.1.x function reference](../docs/reference/lean.md)
+defines the patch-compatible certificate, checker and reader subset. The [API guide](../docs/api/lean.md)
 describes term generation. See the [architecture decision](../docs/Architecture/lean.md)
 for the evidence required to call a result verified.
 

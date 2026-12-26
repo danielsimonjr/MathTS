@@ -52,7 +52,14 @@ def probe(repo, root, downloads):
         'LEAN_PATH="/tmp:$LEAN_PATH" lean --run /job/Extract.lean Probe '
         "ReaderProbe.twice,ReaderProbe.twice_def strict no ''",
     ])
-    return json.loads(subprocess.check_output(["node", HERE / "probe.mjs"], input=raw))
+    result = json.loads(subprocess.check_output(["node", HERE / "probe.mjs"], input=raw))
+    shutil.copy(HERE / "Finite.lean", driver)
+    values = sandbox(repo, root, driver, downloads, [
+        "lake", "env", "lean", "--run", "/job/Finite.lean"
+    ])
+    subprocess.run(["node", HERE / "check-finite.mjs", "--live"], input=values, check=True)
+    result["finite_operations"] = 8
+    return result
 
 
 def measure(metrics, temp, full, reader=False):
@@ -60,7 +67,8 @@ def measure(metrics, temp, full, reader=False):
     source = TARGETS.read_text()
     modules = inputs(source)
     if reader:
-        modules.append("Mathlib.Algebra.Polynomial.Basic")
+        for filename in ("Probe.lean", "Finite.lean"):
+            modules.extend(re.findall(r"^import (Mathlib\.[\w.]+)$", (HERE / filename).read_text(), re.M))
     metrics["modules"] = modules
     repo = temp / "mathlib"
     downloads = temp / "downloads"

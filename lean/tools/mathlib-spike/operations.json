@@ -1,0 +1,10 @@
+{
+  "Finset.range": "range",
+  "Finset.univ": "finUniverse",
+  "Finset.card": "card",
+  "Finset.filter": "filter",
+  "Finset.sum": "sum",
+  "Finset.prod": "product",
+  "LaurentPolynomial.T": "monomial",
+  "Matrix.mul": "multiply"
+}
