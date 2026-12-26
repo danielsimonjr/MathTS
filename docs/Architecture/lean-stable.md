@@ -88,8 +88,29 @@ d·u < 1, the absolute error is at most d·u/(1−d·u) times the sum of
 absolute values. Each leaf contributes through a product of at most d
 rounding factors. The base block contributes at most 20 levels and each
 recursive split adds one. Cancellation can make relative error arbitrarily
-large. A formal rounding-error proof needs further lemmas about binary64
-addition. The experiment below checks just the rounding step.
+large.
+
+The audited module `MathTS.Num.StableError` proves the bound under this
+local assumption. `LocalError` compares the decoded result of each executed
+addition with the sum of its two already rounded operands. In particular,
+exact cancellation requires a decoded zero. The decoder maps the initial
+zero to zero. An application to binary64 must supply finite values and
+justify that local hypothesis. The experiment below addresses part of that
+remaining step.
+
+- `lane_depth` bounds the number of inputs accumulated in each lane. The
+  tail has at most seven inputs. `block_depth` counts up to 16 lane additions
+  and four more additions to combine the eight lanes and the tail.
+- `pairwise_depth` gives depth at most 20 + k for n ≤ 112·2ᵏ + 16. The
+  larger recursive slice can exceed half the length by up to eight, so
+  subtracting 16 before halving keeps the induction bound valid.
+  `pairwise_depth_log` chooses the logarithmic budget and `safe_depth`
+  bounds it by 67 for n < 2⁵³.
+- `pairwise_total` identifies the exact rational tree evaluation with a sum
+  over the original slice. `tree_error` proves (1−d·u)·E ≤ d·u·M, where E
+  is absolute error and M sums the absolute input values. `pairwiseSum_error`
+  divides by the positive factor. `pairwiseSum_binary64_bound` specializes
+  to u = 2⁻⁵³ and discharges the depth condition for safe lengths.
 
 Parallel workers use the same lane pattern for each chunk but sum the
 partials in a different tree. With two equal chunks,
@@ -128,11 +149,10 @@ using this lemma requires relating its real-valued rounding operation to
 port in the separate Mathlib experiment (#3040). The next proof needs to
 connect exponent alignment, repeated shifts, normalization and packing to
 the one-step bound. Sums too small to be normal require a separate argument
-using exact integer multiples of the smallest subnormal. Finally propagate
-the local bounds through the actual tree and prove the depth bound including
-the eight lanes and the tail. The snippet is an experiment outside the
-audited theorem inventory. It proves neither an error bound for a complete
-binary64 addition nor the conditional estimate for the whole tree.
+using exact integer multiples of the smallest subnormal. The snippet is
+an experiment outside the audited theorem inventory. Once the local
+hypothesis is established for complete binary64 additions, the audited
+tree theorem supplies the final bound.
 
 <details>
 <summary>Reproduce the core probe with lean -DwarningAsError=true Probe.lean</summary>
