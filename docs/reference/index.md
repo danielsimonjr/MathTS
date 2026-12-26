@@ -5,3 +5,4 @@
 - [Public API index](../api/API.md) — every importable export of the public packages, grouped and linked
 - [Functions (maintainer inventory)](functions.md) — Arithmetic, trigonometry, statistics, signal processing; all exports including internal helpers and factories
 - [Scalar search](scalar-search.md) — ScalarNode toolkit, Pareto scoring, mutation weights, and non-goals
+- [Lean](lean.md) — private 0.1.x certificate, checker and reader contracts

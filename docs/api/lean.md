@@ -1,4 +1,11 @@
-# Lean integration (private preview)
+# Lean integration
+
+**Live extraction compiles and runs outside code.** Only grant consent for
+reviewed sources in an isolated environment. The private
+[0.1.x function reference](../reference/lean.md) identifies which calls
+remain compatible across patch releases.
+
+## Export an expression
 
 The browser entry accepts an already parsed MathTS tree. Select a carrier
 (`Rat`, `Int` or `CommRing`) and choose `exact` or `reject` for decimals.
@@ -41,6 +48,10 @@ const proposal = leanCertificate('factor', 'x^4 - 1');
 console.log(proposal.result, proposal.source);
 ```
 
+For this input the current factorization is `(x - 1)*(x + 1)*(x^2 + 1)`.
+The theorem uses a rational variable for `x` and has no side conditions.
+Its conclusion says the difference between these two expressions is zero.
+
 To verify the result on Linux, set `LEAN_SYSROOT` to an unpacked Lean 4.37.1
 toolchain and install bubblewrap. The Node checker rebuilds the claim before
 replay and returns the verified statement with its assumptions.
@@ -81,9 +92,26 @@ console.log(library.toTypeScript(name));
 Reading a saved extraction needs no compiler. Translation requires provenance
 and returns text for review. Do not execute unreviewed generated code.
 
-The proposed compatibility surface covers integer-literal polynomial identities
-(`factor` and `expand`) and schema-v1 statement reading. Translation, other
-certificate families and workbook commands remain experimental. The package
-is private and excluded from the published-package export lock. The Node
-subpath is excluded from browser consumers. Publication and a stable semver
-commitment remain separate release decisions.
+For a compiler-free version of this example, run the following from the
+repository root after building the workspace. The fixture contains the same
+definition. In the rendered equation, `∸` denotes natural subtraction, so
+subtracting 5 from 2 gives 0.
+
+```ts
+import { readFileSync } from 'node:fs';
+import { readLean } from '@danielsimonjr/mathts-lean';
+
+const json = readFileSync('lean/tests/fixtures/lean-translation.json', 'utf8');
+const saved = readLean(json);
+console.log(saved.names.includes('LeanTranslation.natSub')); // true
+console.log(saved.toText('LeanTranslation.natSub'));
+```
+
+## Workbook commands
+
+With the optional private Lean peer available, `mtsw export --format lean book.mtsw`
+writes unchecked source for supported identities. Export is static with or
+without `--no-run`. Inspect skipped and unsupported cells before using the
+output. `mtsw prove book.mtsw` submits the identity batch to the isolated
+checker and reports success only if the batch passes. Non-identity cells are
+skipped. A successful batch does not verify the rest of the workbook.

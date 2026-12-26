@@ -52,6 +52,14 @@ jobs:
             ${{ runner.temp }}/r0338/metrics.json
             ${{ runner.temp }}/r0338/smoke.json
             ${{ runner.temp }}/r0338/proof.json
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+      - name: Compare statement renderings with the pinned English records
+        run: |
+          bun install --frozen-lockfile
+          bunx turbo run build --filter=@danielsimonjr/mathts-lean
+          python3 -B lean/tools/quantum/compare_english.py --proof "$RUNNER_TEMP/r0338/proof.json"
   mathlib-cost:
     if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mathlib_spike)
     runs-on: ubuntu-latest
@@ -61,6 +69,14 @@ jobs:
         with:
           persist-credentials: false
       - run: bash lean/scripts/install-ci.sh
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v6.1.0
+        with:
+          node-version: 24.x
+      - name: Install reader sandbox
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes bubblewrap
+          bwrap --unshare-all --ro-bind / / -- true
       - name: Measure cache download and ten real certificates
         run: |
           set -euo pipefail
@@ -68,7 +84,7 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]] && (( $(df -B1 --output=avail "$RUNNER_TEMP" | tail -1) >= 24*1024*1024*1024 )); then
             args+=(--full)
           fi
-          python3 lean/tools/mathlib-spike/measure.py "${args[@]}"
+          python3 -B lean/tools/mathlib-spike/measure.py --reader "${args[@]}"
   paths:
     if: github.event_name != 'workflow_dispatch' || (!inputs.mathlib_spike && !inputs.quantum_spike)
     runs-on: ubuntu-latest
@@ -129,6 +145,8 @@ jobs:
           bun install --frozen-lockfile
           bunx turbo run build --filter=@danielsimonjr/mathts-lean --filter=@danielsimonjr/mathts-compat --filter=@danielsimonjr/mathts-workbook
           node --test tools/test/simplify-rules.test.mjs
+          node --test lean/scripts/check-private-consumer.mjs
+          node lean/tools/mathlib-spike/check-finite.mjs
           bwrap --unshare-all --clearenv --die-with-parent --new-session \
             --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64 \
             --proc /proc --dev /dev --tmpfs /tmp --setenv HOME /tmp \
@@ -139,7 +157,7 @@ jobs:
               /bun lean/tools/check-structured.ts
               /bun lean/tools/check-chunk-model.ts
               mkdir -p /tmp/MathTS/Num
-              for module in Fraction Euclid FractionConversion Stable Interval IntervalRounding; do
+              for module in Fraction Euclid FractionConversion Stable Interval IntervalRounding IntervalSpacing; do
                 (cd lean/lake && LEAN_PATH=/tmp lean -o "/tmp/MathTS/Num/$module.olean" "MathTS/Num/$module.lean")
               done
               LEAN_PATH=/tmp /bun lean/tools/check-fractions.ts
@@ -158,6 +176,7 @@ jobs:
           node lean/scripts/workbook.mjs
           node lean/scripts/api.mjs
           node lean/tools/Extract/statements.mjs
+          node lean/tools/Extract/check-rule.mjs
           node lean/tools/Outline/check.mjs --live
       - name: Compare binary64 arithmetic with the logical Lean model
         env:

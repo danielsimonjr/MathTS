@@ -81,7 +81,7 @@ const batch = [
 ];
 ```
 
-For a positive primality claim, Lean checks every potential divisor from
+For a positive primality claim without evidence, Lean checks every potential divisor from
 two through the integer square root. The theorem `MathTS.Cert.Prime.check_iff`
 establishes equivalence to having magnitude at least two and no natural
 divisors other than one and the number itself. For a negative answer on
@@ -95,15 +95,46 @@ for negative numbers. The three inputs −1, 0 and 1 each require exactly
 Fraction inputs with denominator factors and BigNumber inputs are outside
 this certificate format.
 
-Positive prime claims and individual prime bases are limited to 131071.
-Each uses at most 361 candidate divisors. On Lean 4.37.1, local type
-checking took about 11 ms for 997, 75 ms for 65521, and 94 ms for
-104729, using the same profiler options as above. This limit keeps
-the search small. Larger positive primes would need a different
-certificate strategy such as Pratt certificates. Inputs and negative
-answer witnesses retain the 256-bit limit.
+Trial division is limited to 131071 for positive claims and individual
+bases in `factorInteger`. Each uses at most 361 candidate divisors. On
+Lean 4.37.1, local type checking took about 11 ms for 997, 75 ms for
+65521, and 94 ms for 104729, using the same profiler options as above.
+Inputs and negative answer witnesses retain the 256-bit limit.
 
 Factor lists contain at most 32 pairs with exponents up to 256. The
 sum of base bit lengths times exponents, counting the minus sign in
 `-1`, is capped at 516 to bound intermediate products. For example,
 the exact prime power `2n ** 100n` fits these limits.
+
+## Larger positive primality claims
+
+Supply a Pratt certificate as the fourth argument to `integerCertificate`.
+The caller supplies the base and the full list of prime factors of each
+candidate minus one, with multiplicities. A factor must have an earlier
+verified step or fit within the trial-division limit. The example checks
+a 64-bit input using two steps.
+
+```ts
+const p = 18446744069414584321n;
+const cert = integerCertificate('isPrime', [p], isPrime(p), [
+  { candidate: 65537, base: 3, factors: Array(16).fill(2) },
+  { candidate: p, base: 7, factors: [...Array(32).fill(2), 3, 5, 17, 257, 65537] },
+]);
+```
+
+Lean checks the factor product, the full modular power and a shorter
+power for each distinct prime factor. The base must have order exactly
+`candidate - 1`. For example, 341 passes the base-two Fermat congruence
+but fails the order check. In `MathTS.Cert.Prime`, `fastPow_correct`
+relates binary powering to exact powers modulo the candidate. The
+`lucas` theorem proves primality by showing that the distinct powers
+exhaust all nonzero residues, each with a multiplicative inverse.
+`pratt_sound` applies this theorem to the ordered steps and requires
+the actual input to appear among the verified candidates.
+
+The checker allows 16 steps, 255 factors per step and 512 factors in
+total. Every integer is limited to 256 bits. These limits bound input
+size and modular exponentiation depth. They do not guarantee that every
+batch finishes before the comparator timeout. With the profiler settings
+above, a local 257 certificate took 4.8 ms to type-check and the two-step
+example took 49 ms. These measurements exclude the comparator.

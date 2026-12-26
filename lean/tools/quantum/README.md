@@ -17,6 +17,9 @@ variable and normalization, and compare SU(2) fusion with the truncated
 Clebsch–Gordan rule. For each target, check the hypotheses against the
 proof and obtain independent test data before making correctness claims.
 
+See the [source and English comparison](english-comparison.md) for the 51
+statement locations, rendering limits and per-result reading notes.
+
 ## Reproduce the selection locally
 
 Run from this directory with Python 3.10 or later. Only seven CSV files
@@ -129,6 +132,24 @@ directory. They are not continuous peak measurements. Do not publish or
 commit upstream JSON automatically. Review the statement, dependencies,
 axioms, attribution and licensing first. A result remains unchecked until
 independent replay.
+
+#### Hosted build and display limits
+
+The [first hosted trial](https://github.com/danielsimonjr/MathTS/actions/runs/51982020408)
+downloaded the selected cache in 91.117 seconds and unpacked it in 17.095
+seconds. The proof target built in 547.853 seconds. The scratch tree
+occupied 7,809,011,712 bytes. Full extraction then exceeded the 2 MiB
+output limit. No JSON proof was accepted in that run.
+
+The retry uses a theorem-only display mode for the selected proof. Its
+axiom checks and size limit are identical. It retains binder identities,
+explicit arguments and the positions and printed types of implicit
+arguments. Applications inside implicit arguments become unsupported
+nodes containing pretty-printed text. The result uses compact JSON.
+This loses details of instance construction, so it is unsuitable for
+translation or verification. The regular extractor remains unchanged
+for definitions and for strict, full theorem output. After extraction,
+compare the display in all three formats against the English catalogue.
 
 #### Local measurement and decision
 

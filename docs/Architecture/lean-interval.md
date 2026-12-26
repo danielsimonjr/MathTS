@@ -40,11 +40,39 @@ can be checked without comparing the final enclosure to the exact result.
   agree with their rational counterparts. A short radius gets the same
   widening proof. An infinite radius returns the whole real line.
 
-These results do not establish the hypotheses universally for
-`Float.Model` or JavaScript. In particular, agreement of `Math.sqrt`
-with correctly rounded square root remains an engine assumption. Enclosure
-for `exp`, `log` and integer powers separately assumes their errors fit
-inside the margins. ECMAScript supplies no such accuracy bound.
+## Connecting the rounding checks to binary64
+
+`MathTS.Num.IntervalSpacing` proves `decoded_spacing` for every `Float.Model`
+value that `toRat` accepts. The decoded magnitude is the stored integer
+significand times the binade spacing. A normal significand includes the
+implicit leading bit. Zeros and subnormals use the least positive spacing.
+Consequently the `Spacing` condition in `Steps` follows from decoding alone.
+
+The same module proves an error bound for the first rounding stage in
+Lean's `Float.Model.UnpackedFloat.roundWithAccuracy` when the input
+significand is exact. `Mantissa.shift_spec` tracks the discarded integer
+remainder through any number of right shifts, including the round and
+sticky bits. `Mantissa.shiftToExponent_bound` proves that rounding the
+shifted significand to nearest with ties to even introduces at most half
+an output unit of error. This includes shifts into the subnormal range.
+
+For an exact dyadic input x, `rounds_dyadic` uses the integer significand m,
+shift count k and signed output spacing s. Its hypotheses identify x with
+m·s/2ᵏ and the decoded result with the rounded significand times s.
+The spacing may increase on a carry. If |s| is at most the decoded gap
+and the widening steps hold, the theorem supplies `Rounds` for the
+operation proofs above. `grid_steps` derives the widening steps from
+the same type of evidence for each intermediate operation. Each candidate
+must equal the rounded result or lie at least one output unit away.
+
+These proofs leave the connection from each full binary64 operation to
+the intermediate significands, exponents and packed results open. For
+division with a non-dyadic quotient and square root the original local
+comparisons still apply. Finite endpoint orientation, the overflow
+thresholds, the center-radius residual and engine agreement for
+`Math.sqrt` remain assumptions. Enclosure for `exp`, `log` and integer
+powers separately assumes their errors fit inside the margins.
+ECMAScript supplies no such accuracy bound.
 
 ## Differential checks
 
@@ -55,7 +83,12 @@ rational corner and squared-root inequalities. TypeScript compares the
 binary64 endpoints, center, radius and round-trip results bit for bit.
 The cases include signed zeros, subnormal transitions, powers of two,
 overflows and seeded boxes. Kernel evaluation also checks concrete
-overflow clamps, NaN branches, underflow and square-root examples.
+overflow clamps, NaN branches, midpoint ties of both signs, underflow
+and square-root examples. A negative fixture reinstates the branch before
+#3064. Both `[+∞, +∞]` and `[−∞, −∞]` fail the endpoint orientation
+check for sums of finite inputs, while the corrected boxes pass. This
+check matters because projecting both endpoints to missing rationals
+would lose the sign of infinity.
 
 ## Verification
 

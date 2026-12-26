@@ -1,4 +1,4 @@
-import MathTS.Num.IntervalRounding
+import MathTS.Num.IntervalSpacing
 
 open MathTS.Num.Interval
 open MathTS.Num.Interval.Rounding
@@ -22,6 +22,63 @@ private def showBox (box : Box) : Option String := do
 private def check (box : Box) (vs : List Rat) : Option String := do
   guard (vs.all fun v => decide (box.bounds.contains v))
   showBox box
+
+-- The branch before #3064 preserved nonfinite endpoints. The rational
+-- projection alone would misread both infinities as missing bounds.
+private def oldOutward (lo hi : F) : Box :=
+  ⟨if lo.isFinite then stepDown lo else lo, if hi.isFinite then stepUp hi else hi⟩
+
+example : check (oldOutward (largest+largest) (largest+largest)) [limit+limit] = none := by
+  decide +kernel
+example : check (oldOutward (-largest-largest) (-largest-largest)) [-limit-limit] = none := by
+  decide +kernel
+example : (check (outward (largest+largest) (largest+largest)) [limit+limit]).isSome := by
+  decide +kernel
+example : (check (outward (-largest-largest) (-largest-largest)) [-limit-limit]).isSome := by
+  decide +kernel
+
+-- The exact sum 1 + 2^-53 lies halfway between 1 and its successor.
+-- The retained bit is even, so the first rounding returns 1.
+private def tie := Float.Model.ofNat 1 + Float.Model.ofBits 0x3ca0000000000000
+
+example : (outward tie tie).bounds.contains (1 + 1/2^53) := by
+  apply encloses
+  apply rounds_dyadic (r := 1) (s := unit) (2^53 + 1) 1
+  all_goals decide +kernel
+
+example : (outward (-tie) (-tie)).bounds.contains (-(1 + 1/2^53)) := by
+  apply encloses
+  apply rounds_dyadic (r := -1) (s := -unit) (2^53 + 1) 1
+  all_goals decide +kernel
+
+private theorem zeroTrace : GridTrace 0 0 least 0 (some 0) (some least) := by
+  have atZero : OnGrid 0 0 0 := ⟨0,0,least,by decide +kernel⟩
+  have another : OnGrid 0 0 least := ⟨0,0,least,by decide +kernel⟩
+  have atLeast : OnGrid least least least := ⟨1,0,least,by decide +kernel⟩
+  rw [GridTrace, Rat.zero_mul, Rat.add_zero, Rat.zero_add]
+  refine ⟨atZero, another, ?_⟩
+  intro u hu
+  have eq : u = least := Option.some.inj (Option.mem_def.mp hu).symm
+  subst u
+  exact ⟨0,rfl,atZero,another,by rw [Rat.zero_add]; exact atLeast⟩
+
+private theorem stepsAtZero : Steps zero 0 := by
+  apply grid_steps zero 0 0 (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  · rw [show magnitude 0 = 0 by decide +kernel, show gap zero = least by decide +kernel,
+        show toRat (zero + zero.abs * eps) = some 0 by decide +kernel,
+        show toRat (upper zero) = some least by decide +kernel]
+    exact zeroTrace
+  · rw [show magnitude 0 = 0 by decide +kernel, show gap zero = least by decide +kernel,
+        show ((toRat (zero - zero.abs * eps)).map Neg.neg) = some 0 by decide +kernel,
+        show ((toRat (lower zero)).map Neg.neg) = some least by decide +kernel,
+        show -(0 : Rat) = 0 by decide +kernel]
+    exact zeroTrace
+
+-- The least subnormal divided by two ties to zero.
+example : (outward zero zero).bounds.contains (least / 2) := by
+  apply encloses
+  apply rounds_dyadic (r := 0) (s := least) 1 1 _ _ _ _ stepsAtZero
+  all_goals decide +kernel
 
 private def request (line : String) : Option String := do
   let [a,b,c,d] ← (line.splitOn " ").mapM word | none

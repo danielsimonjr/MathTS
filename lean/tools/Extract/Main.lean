@@ -12,7 +12,7 @@ private def unsupported (e : Expr) : MetaM Json := do
 /-- Preserve all arguments, including type arguments and instance dictionaries.
     Local variables are matched by their kernel identity, never by display text. -/
 private partial def tree (counter : IO.Ref Nat) (e : Expr)
-    (scope : Bindings := []) (depth : Nat := 0) : MetaM Json := do
+    (scope : Bindings := []) (depth : Nat := 0) (display : Bool := false) : MetaM Json := do
   if depth > 64 then throwError "expression depth limit exceeded"
   match e.consumeMData with
   | .sort .zero => return Json.mkObj [("tag","const"), ("name","Prop")]
@@ -24,9 +24,9 @@ private partial def tree (counter : IO.Ref Nat) (e : Expr)
   | .forallE name domain body info | .lam name domain body info =>
     let id ← counter.get
     counter.set (id + 1)
-    let domainTree ← tree counter domain scope (depth + 1)
+    let domainTree ← tree counter domain scope (depth + 1) display
     let bodyTree ← withLocalDecl name info domain fun localVar =>
-      tree counter (body.instantiate1 localVar) ((localVar.fvarId!,id) :: scope) (depth + 1)
+      tree counter (body.instantiate1 localVar) ((localVar.fvarId!,id) :: scope) (depth + 1) display
     return Json.mkObj [
       ("tag", if e.consumeMData.isForall then "forall" else "lambda"),
       ("name", toJson name.toString), ("id", toJson id),
@@ -38,7 +38,15 @@ private partial def tree (counter : IO.Ref Nat) (e : Expr)
     let args := e.consumeMData.getAppArgs
     let info ← getFunInfoNArgs fn args.size
     if info.paramInfo.size != args.size then return ← unsupported e
-    let argTrees ← args.mapM fun arg => tree counter arg scope (depth + 1)
+    -- The display path cannot supply executable equations. Repeated implicit
+    -- instance dictionaries can exceed the whole document budget on their own.
+    let mut argTrees : Array Json := #[]
+    for arg in args, param in info.paramInfo do
+      let child ← if display && !param.binderInfo.isExplicit && arg.isApp then
+          unsupported arg
+        else
+          tree counter arg scope (depth + 1) display
+      argTrees := argTrees.push child
     let argTypes ← args.mapM fun arg => do return (← ppExpr (← inferType arg)).pretty
     return Json.mkObj [
       ("tag","app"), ("name",toJson name.toString), ("args",toJson argTrees),
@@ -77,7 +85,7 @@ private def equations (counter : IO.Ref Nat) (c : ConstantInfo) (mode : String) 
   let trees ← eqns.mapM fun name => do tree counter (← getConstInfo name).type
   return (some trees, none)
 
-private def declaration (counter : IO.Ref Nat) (name : Name) (inspect : Bool) : MetaM Json := do
+private def declaration (counter : IO.Ref Nat) (name : Name) (inspect display : Bool) : MetaM Json := do
   let env ← getEnv
   let c ← getConstInfo name
   let moduleName := (env.getModuleIdxFor? name).map fun i => env.header.moduleNames[i.toNat]!.toString
@@ -90,7 +98,8 @@ private def declaration (counter : IO.Ref Nat) (name : Name) (inspect : Bool) : 
   let status := if forbidden.contains `sorryAx then "unproved"
     else if forbidden.isEmpty then "unchecked" else "unverified"
   let mode := computability env c
-  let typeTree ← tree counter c.type
+  if display && !c.isTheorem then throwError "display mode requires a theorem"
+  let typeTree ← tree counter c.type [] 0 display
   let (eqs, reason) ← equations counter c mode
   let fields := if isStructure env name then getStructureFields env name else #[]
   let ctors := match c with | .inductInfo d => d.ctors | _ => []
@@ -122,11 +131,11 @@ private def closure (moduleName : Name) (names stops : List Name) : MetaM (List 
   return work.toList
 
 def extract (moduleName : Name) (requested : List Name) (inspect : Bool)
-    (follow : Bool) (stops : List Name) : MetaM Json := do
+    (follow : Bool) (stops : List Name) (display : Bool) : MetaM Json := do
   if requested.length > 256 then throwError "declaration count limit exceeded"
   let names ← if follow then closure moduleName requested stops else pure requested
   let counter ← IO.mkRef 0
-  let result ← names.mapM fun name => declaration counter name inspect
+  let result ← names.mapM fun name => declaration counter name inspect display
   return Json.mkObj [("schemaVersion",toJson 1), ("leanVersion",toJson Lean.versionString),
     ("declarations", toJson result)]
 
@@ -139,9 +148,9 @@ unsafe def main (args : List String) : IO Unit := do
   let env ← importModules #[{module := modName.toName}] {} (loadExts := true) (level := .private)
   let names := (requested.splitOn ",").map String.toName
   let stops := if stop.isEmpty then [] else (stop.splitOn ",").map String.toName
-  let job := MathTS.Extract.extract modName.toName names (mode == "inspect") (follow == "yes") stops
+  let job := MathTS.Extract.extract modName.toName names (mode == "inspect") (follow == "yes") stops (mode == "display")
   let (data, _, _) ← job.toIO
     { fileName := "Extract", fileMap := default } { env }
-  let text := data.pretty
+  let text := if mode == "display" then data.compress else data.pretty
   if text.utf8ByteSize > 2097152 then throw (IO.userError "output size limit")
   IO.println text

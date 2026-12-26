@@ -94,6 +94,12 @@ async function examples() {
   ]) {
     valid.push(integerCertificate('isPrime', [n], isPrime(n), d));
   }
+  const candidate = 18446744069414584321n;
+  const factors = [...Array(32).fill(2), 3, 5, 17, 257, 65537];
+  // Verify the last factor by a separate step before using it in the final one.
+  const leaf = { candidate: 65537, base: 3, factors: Array(16).fill(2) };
+  const step = { candidate, base: 7, factors };
+  valid.push(integerCertificate('isPrime', [candidate], isPrime(candidate), [leaf, step]));
   const id = [
       [1, 0],
       [0, 1],
@@ -126,6 +132,14 @@ async function examples() {
   ]);
   const badHermite = (r) => integerCertificate('HermiteDecomposition', [r], { U: id, R: r });
   const invalid = [
+    // Base 2 passes the Fermat congruence for 341, but has insufficient order.
+    integerCertificate('isPrime', [341], true, [
+      { candidate: 341, base: 2, factors: [2, 2, 5, 17] },
+    ]),
+    integerCertificate('isPrime', [candidate], true, [{ ...step, base: 1 }]),
+    integerCertificate('isPrime', [candidate], true, [{ ...step, factors: factors.slice(1) }]),
+    integerCertificate('isPrime', [candidate], true, [leaf]),
+    integerCertificate('isPrime', [17], true, [{ candidate: 17, base: 3, factors: [4, 4] }]),
     integerCertificate('isPrime', [561], true),
     integerCertificate('isPrime', [7], false, 2),
     integerCertificate('isPrime', [8], false, 8),

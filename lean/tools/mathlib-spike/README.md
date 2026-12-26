@@ -55,3 +55,41 @@ This trial measures elaboration of the ten stated real identities.
 It makes no changes to the simplifier or its supported numeric domains.
 Run `python3 -B lean/tools/mathlib-spike/test_measure.py` for an offline
 test of the measurement script with simulated process and disk results.
+
+## Reader probe
+
+With `--reader`, include `Mathlib.Algebra.Polynomial.Basic` in the cache
+selection. Compile [Probe.lean](Probe.lean) and load its module in an
+unprivileged bubblewrap namespace. The child has no network and sees
+only the pinned project, toolchain, probe, extractor, cache and system
+utilities. It can write to scratch storage and the disposable Lake tree.
+The host checks schema version, binder scope, declaration identities,
+status and equation availability. This probe requires Node 24 and
+bubblewrap. The separate compiler and cache setup still need network
+access.
+
+`reader_seconds` covers compilation, loading, extraction and validation.
+`reader.output_bytes` includes whitespace and metadata. The per-declaration
+entries measure minified UTF-8 JSON for the type and equation trees only.
+A theorem with no executable equations contributes zero equation bytes.
+These numbers measure one definition and its unfolding theorem over
+integer polynomials. They give no bound for arbitrary Mathlib declarations.
+
+## Finite operations
+
+[operations.json](operations.json) lists eight operation targets for
+reviewed translations. Run `node lean/tools/mathlib-spike/check-finite.mjs`
+for the offline tests. With `--reader` the sandbox also runs
+[Finite.lean](Finite.lean). Compare the output with exact bigint evaluations
+of sums, products, ranges, finite universes, cardinalities, filters and an
+integer matrix product above the safe integer range. For the noncomputable
+Laurent monomial, Lean checks the coefficient law. The adapter uses a
+singleton map with an integer exponent. Test both present and absent
+coefficients.
+
+Finite sets use arrays of distinct naturals. A universe here means the
+values of `Fin n`. Enumeration stops at 65,536 elements. Matrices must be
+nonempty and at most 128 by 128. The operation table handles selected
+instances only. General compiler instance selection and automatic
+translation of arbitrary Mathlib bodies remain unsupported. Callbacks
+must be trusted functions. No text in extraction data is executed.

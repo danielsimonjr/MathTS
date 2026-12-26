@@ -117,7 +117,7 @@ lean/
 The exporter must preserve the meaning of the input.
 
 - Type numerals explicitly, for example `(3 : Rat)`. Without a type constraint Lean can default to `Nat`, where `1/2 = 0` and `3 - 5 = 0`. The [parser](../../expression/src/parsing/parse.ts) converts numeric tokens before constructing a node. Document what exact decimal export requires when that conversion has already rounded the value.
-- In version 1, allow division and negative integer powers only over `Rat`. Lean gives `x / 0 = 0` there, while [Fraction.divide](../../core/src/types/fraction/fraction.ts) throws on a zero Fraction divisor. Collect conditions from both sides before cancellation. For example, `x/x = 1` requires `x ≠ 0`. The native definedness decision remains open in [#3034](https://github.com/danielsimonjr/MathTS/issues/3034).
+- In version 1, allow division and negative integer powers only over `Rat`. Lean gives `x / 0 = 0` there, while [Fraction.divide](../../core/src/types/fraction/fraction.ts) throws on a zero Fraction divisor. Collect conditions from both sides before cancellation. For example, `x/x = 1` requires `x ≠ 0`. Apply the [definedness decision for proof consumers](../audit/simplify-rules.md#definedness-decision-for-proof-consumers) from #3034.
 - For a rational claim with hypotheses, check them together at an exact rational witness. The impossible hypothesis `x - x ≠ 0` would make any conclusion provable. Without a valid witness, report the unresolved assumptions. For an equational proof, show the theory axioms used as explicit hypotheses.
 
 ### 4.1 When a proof counts

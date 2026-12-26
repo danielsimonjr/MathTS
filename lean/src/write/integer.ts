@@ -57,7 +57,8 @@ function inverse(value: unknown) {
 
 /**
  * Bind an exact call to its witnesses. Supply the matching decomposition for the
- * Smith wrapper, or a proper divisor for a negative primality result above one.
+ * Smith wrapper, a proper divisor for a negative primality result above one,
+ * or a sequence of Pratt steps for a positive primality result.
  */
 export function integerCertificate(
   fn: IntegerFunction,
@@ -68,6 +69,8 @@ export function integerCertificate(
   let data: unknown = {};
   if (fn === 'isPrime' && result === false && integer(args[0]) >= 2n) {
     data = { divisor: integer(evidence) };
+  } else if (fn === 'isPrime' && result === true && evidence !== undefined) {
+    data = { steps: evidence };
   } else if (fn === 'HermiteDecomposition') {
     const { U } = fields(result, ['U', 'R']);
     data = { ui: inverse(U) };
@@ -93,8 +96,33 @@ function matrixText(value: unknown): string {
   return '[' + matrix(value).map(rowText).join(',') + ']';
 }
 
-// The kernel inspects at most 361 possible divisors per positive prime.
+// The kernel inspects at most 361 possible divisors per trial-division leaf.
 const primeLimit = 131071n;
+
+// Each step is checked against earlier candidates and small prime leaves.
+// Bounds apply to decoded JSON as well as calls to the certificate builder.
+function prattText(value: unknown): string {
+  if (!Array.isArray(value) || !value.length || value.length > 16)
+    throw new RangeError('Expected 1 to 16 Pratt steps');
+  let budget = 512;
+  const steps = value.map((step) => {
+    const { candidate, base, factors } = fields(step, ['candidate', 'base', 'factors']);
+    const n = integer(candidate),
+      g = integer(base);
+    if (n < 2n || g < 1n || g >= n) throw new RangeError('Invalid Pratt candidate or base');
+    if (!Array.isArray(factors) || factors.length > 255 || factors.length > budget)
+      throw new RangeError('Pratt factor list limit');
+    budget -= factors.length;
+    const qs = factors.map((v) => {
+      const q = integer(v);
+      if (q < 2n || q >= n) throw new RangeError('Invalid Pratt factor');
+      return q;
+    });
+    return '⟨' + n + ',' + g + ',' + rowText(qs) + '⟩';
+  });
+  return '[' + steps.join(',') + ']';
+}
+
 function factorsText(value: unknown) {
   if (!Array.isArray(value) || !value.length || value.length > 32)
     throw new TypeError('Expected 1 to 32 factor pairs');
@@ -146,7 +174,11 @@ export function toLeanIntegerStatement(raw: unknown): string {
       return ': MathTS.Cert.Prime.factorization ' + input + ' ' + factorsText(result) + ' = true';
     }
     if (typeof result !== 'boolean') throw new TypeError('Expected boolean isPrime result');
-    if (result && n > primeLimit) throw new RangeError('Unsupported prime size');
+    if (result && extra && typeof extra === 'object' && 'steps' in extra) {
+      const { steps } = fields(extra, ['steps']);
+      return ': MathTS.Cert.Prime.pratt ' + input + ' ' + prattText(steps) + ' = true';
+    }
+    if (result && n > primeLimit) throw new RangeError('Large prime requires Pratt evidence');
     const needDivisor = !result && n >= 2n;
     const data = fields(extra, needDivisor ? ['divisor'] : []);
     const d = needDivisor ? integer(data.divisor) : 0n;
