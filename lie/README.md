@@ -2,7 +2,7 @@
 
 Finite irreducible root systems, highest-weight representations and matrix Lie algebras. Dimensions and multiplicities are `bigint`. Rational coordinates use `Fraction` and quantum computations use exact Laurent polynomials.
 
-```ts
+```ts node
 import {
   analyzeLieAlgebra,
   branchCharacter,

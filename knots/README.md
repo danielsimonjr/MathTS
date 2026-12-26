@@ -2,7 +2,7 @@
 
 Construct an oriented link from a braid or enter the diagram directly. Analyze the projection and compute exact Laurent polynomials using `@danielsimonjr/mathts-algebra`. A difference in Jones polynomials distinguishes two oriented links. Equal polynomials cannot establish equivalence.
 
-```ts
+```ts node
 import {
   analyzeDiagram,
   braidClosure,
@@ -60,7 +60,7 @@ These are manual comparisons. This package does not import upstream Lean code (A
 
 `reducedBurau(n, word)` returns an (n−1) by (n−1) Laurent matrix in t. Before reduction, each positive generator acts on two adjacent coordinates by the block `[[1-t,t],[1,0]]`. Its columns fix the constant vector under matrix multiplication. Take the quotient by that vector using the images of the first n−1 standard basis vectors. Multiply in word order. The computation allows 16 strands and 128 letters. The representation is unfaithful for n ≥ 5. Equal matrices thus do not decide equality of braids in general.
 
-```ts
+```ts node
 import {
   alexanderPolynomial,
   braidEqual,
@@ -93,7 +93,7 @@ formatLaurent(alexanderPolynomial(2, [1, 1, 1])); // 'T^2 - 1 + T^-2'
 
 `quandleColourings` uses the zero-based table entry table[x][y] for x acted on by y. It checks idempotence, bijectivity of each right translation and right self-distributivity. At a positive crossing the result must equal z. At a negative crossing reverse x and z. The search uses the operation and its right inverse to propagate constraints. It allows at most 32 colours, 64 crossings and two million relation inspections.
 
-```ts
+```ts node
 import {
   foxColourings,
   linkDeterminant,
@@ -122,7 +122,7 @@ quandleColourings(trefoil, dihedral); // 9n
 
 `reidemeisterMove` takes the one-based crossing numbers of a monogon, bigon or triangle. One number removes a kink. Two numbers remove a cancelling pair with an overpassing strand. Three numbers slide a strand across a triangular face. If several faces qualify, the first in half-edge order is used. The function rejects invalid selections and alternating triangles. It does not insert new crossings or search for a simplification sequence.
 
-```ts
+```ts node
 import {
   diagramFromDowker,
   diagramFromGauss,
@@ -146,7 +146,7 @@ reidemeisterMove(kink, [1]).circles; // 1
 
 `goeritzMatrix` begins checkerboard colouring with the sector immediately before the first overpass white in each connected projection. Each crossing contributes +1 to the weighted Laplacian of the white regions if that sector is white locally, and −1 otherwise. Omit the initial region from each projection. The correction sums the contributions whose signs agree with the oriented crossing signs. `linkSignature` subtracts the correction from the signature of the reduced symmetric form, computed by exact congruences. The right-handed trefoil has signature −2. Both operations have a 128-crossing limit.
 
-```ts
+```ts node
 import {
   goeritzMatrix,
   linkSignature,

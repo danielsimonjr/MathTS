@@ -41,3 +41,19 @@ const b = braidRepresentation(fibonacciCategory(), 1, 3, 1, [2, -2]);
 b.matrix[0][0].equals(1n); // => true
 b.matrix[1][0].equals(0n); // => true
 ```
+
+### Applications
+
+Check the three-strand braid relation with [`braidEqual`](../../../knots/%28root%29/a-m/braidEqual.md). The two words
+also act by the same exact matrix on the Ising fusion space with total charge σ.
+
+```ts
+const { braidEqual } = await import('@danielsimonjr/mathts-knots');
+const a = [1, 2, 1];
+const b = [2, 1, 2];
+braidEqual(3, a, b); // => true
+const m = isingCategory();
+const x = braidRepresentation(m, 1, 3, 1, a).matrix;
+const y = braidRepresentation(m, 1, 3, 1, b).matrix;
+x.every((row, i) => row.every((v, j) => v.equals(y[i][j]))); // => true
+```

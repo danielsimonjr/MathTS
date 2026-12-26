@@ -30,3 +30,17 @@ The input must be connected. Each oriented edge outside the spanning tree initia
 ```ts
 fundamentalPresentation(sphereComplex(1)).generators; // => 1
 ```
+
+### Applications
+
+Use [`abelianization`](../../../algebra/%28root%29/a-p/abelianization.md) to recover the first integral homology of a Klein bottle.
+The free part has rank one and the other generator has order two. Compare the
+torsion with a direct [`simplicialHomology`](../s-v/simplicialHomology.md) calculation.
+
+```ts
+const surface = squareSurface('klein');
+const h = abelianization(fundamentalPresentation(surface));
+h.freeRank; // => 1
+h.torsion; // => [2n]
+simplicialHomology(surface)[1].torsion; // => [2n]
+```
