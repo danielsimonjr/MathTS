@@ -2,7 +2,7 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import { Complex } from '../../src/types/complex/complex.js';
 import { Fraction } from '../../src/types/fraction/fraction.js';
 import { BigNumber } from '../../src/types/bignumber/bignumber.js';
-import { registerNativeTypes } from '../../src/typed-function/type-bridge.js';
+import { registerNativeTypes } from '../../src/typed.js';
 
 describe('Type Bridge', () => {
   beforeAll(() => {

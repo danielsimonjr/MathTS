@@ -8,7 +8,7 @@
   "type": "module",
   "private": true,
   "workspaces": [
-    "packages/*",
+    "typed-function",
     "core",
     "matrix",
     "tensor",

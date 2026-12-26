@@ -369,7 +369,7 @@ export {
   bigintToNumber,
   convertToNumber,
   isNumberTypedArray,
-} from './typed-function/number-input.js';
+} from '@danielsimonjr/mathts-typed-function/internal';
 export { NATIVE_MATRIX_BRAND } from './types/type-marker.js';
 
 // The type tag of serialized values (`{ mathts: 'Complex', ... }`): the one place that
@@ -390,7 +390,7 @@ export { notSquareError } from './error/square-error.js';
 export {
   isUnaryCollectionCallback,
   unaryCollectionCallback,
-} from './typed-function/collection-callback.js';
+} from '@danielsimonjr/mathts-typed-function/internal';
 
 export { nearlyEqualBigNumber } from './scalar-arithmetic/nearly-equal-bignumber.js';
 export {

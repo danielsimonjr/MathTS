@@ -1,4 +1,4 @@
-import { isUnaryCollectionCallback } from '../../typed-function/collection-callback.js';
+import { isUnaryCollectionCallback } from '@danielsimonjr/mathts-typed-function/internal';
 import { typed, type TypedFunction } from '@danielsimonjr/mathts-typed-function';
 import { get, arraySize } from '../../collections/array.js';
 import { typeOf as _typeOf } from '../predicates/factory-guards.js';

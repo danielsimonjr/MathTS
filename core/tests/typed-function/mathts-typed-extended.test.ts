@@ -26,7 +26,7 @@ import {
   mathTyped,
   MATHTS_TYPES,
   MATHTS_CONVERSIONS,
-} from '../../src/typed-function/mathts-typed.js';
+} from '../../src/typed.js';
 import { Complex } from '../../src/types/complex/complex.js';
 import { Fraction } from '../../src/types/fraction/fraction.js';
 import { BigNumber } from '../../src/types/bignumber/bignumber.js';

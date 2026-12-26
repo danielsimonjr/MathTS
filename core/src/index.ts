@@ -415,7 +415,7 @@ export {
 
   // Type compatibility bridge for mathjs duck-typing
   registerNativeTypes,
-} from './typed-function/index.js';
+} from './typed.js';
 
 export type {
   TypedFunction,
@@ -425,7 +425,7 @@ export type {
   SignatureFunction,
   ReferTo,
   ReferToSelf,
-} from './typed-function/index.js';
+} from './typed.js';
 
 // =============================================================================
 // Factory pattern
