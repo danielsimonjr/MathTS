@@ -35,7 +35,7 @@ result.bottom; // => [3, 1, 2]
 
 ### Properties and Relations
 
-Recover both rows after applying [`rsk`](rsk.md) to a sorted biword.
+Recover both rows after applying [`rsk`](../q-t/rsk.md) to a sorted biword.
 
 ```ts
 const pair = rsk([1, 1, 2], [1, 2, 1]);

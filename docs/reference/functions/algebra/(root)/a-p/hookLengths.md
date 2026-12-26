@@ -34,4 +34,4 @@ hookLengths([]); // => []
 
 ### Properties and Relations
 
-For shape `[3, 2]`, the product of the hooks is 24. Dividing 5! by 24 gives the five fillings counted by [`standardTableauCount`](standardTableauCount.md).
+For shape `[3, 2]`, the product of the hooks is 24. Dividing 5! by 24 gives the five fillings counted by [`standardTableauCount`](../q-t/standardTableauCount.md).

@@ -34,4 +34,4 @@ semistandardTableaux([1, 1, 1], 2); // => []
 
 ### Properties and Relations
 
-A column of three cells requires at least three distinct letters. To count fillings with a prescribed multiplicity of each letter, use [`kostkaNumber`](kostkaNumber.md).
+A column of three cells requires at least three distinct letters. To count fillings with a prescribed multiplicity of each letter, use [`kostkaNumber`](../a-p/kostkaNumber.md).

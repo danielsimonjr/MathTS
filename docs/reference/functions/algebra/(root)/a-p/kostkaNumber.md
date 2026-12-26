@@ -35,4 +35,4 @@ kostkaNumber([2, 1], [1, 1]); // => 0n
 
 ### Properties and Relations
 
-The weight `[2, 1]` gives the coefficient of `x^2*y` in [`schurPolynomial`](schurPolynomial.md) for shape `[2, 1]` and variables `x` and `y`.
+The weight `[2, 1]` gives the coefficient of `x^2*y` in [`schurPolynomial`](../q-t/schurPolynomial.md) for shape `[2, 1]` and variables `x` and `y`.
