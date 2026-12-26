@@ -5,7 +5,7 @@
  *
  * Verifies exact TS/f64 equivalence, never-throw GPU gate/fallback contracts,
  * and matrix container preservation. The `@danielsimonjr/mathts-signal` re-export identity is
- * asserted in `signal/tests/wave5-async-reexports.test.ts`, so this suite never reads the signal build.
+ * asserted in `functions/tests/signal/wave5-async-reexports.test.ts`.
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { DenseMatrix } from '@danielsimonjr/mathts-matrix';
