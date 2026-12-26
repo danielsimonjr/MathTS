@@ -43,6 +43,17 @@ def earlier (x y : Nat) : Bool := if x < y then true else false
 def mismatch (x y : Int) : Nat := if x = y then 0 else 1
 def natGuarded (x y : Nat) (_h : x ≤ y) : Nat := y - x
 
+theorem qInt_geom (q : Rat) (n : Nat) (hq : q ≠ 1) :
+    qInt q n = (q ^ n - 1) / (q - 1) := by
+  have h : qInt q n * (q - 1) = q ^ n - 1 := by
+    induction n with
+    | zero => simp [qInt]; grind
+    | succ n ih =>
+      rw [qInt, Rat.pow_succ]
+      grind
+  have hn : q - 1 ≠ 0 := by grind
+  rw [← h, Rat.mul_div_cancel hn]
+
 end LeanTranslation
 
 open Lean LeanTranslation

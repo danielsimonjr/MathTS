@@ -60,3 +60,16 @@ async function roundTrip() {
   }
 }
 await roundTrip();
+
+// The geometric quotient is not the definition at q = 1. Retain that
+// exclusion through every renderer even though Rat division is total.
+const [geometric] = extract({
+  module: 'TranslationFixture',
+  decl: 'LeanTranslation.qInt_geom',
+}).declarations;
+for (const format of ['markdown', 'latex', 'mathml']) {
+  const renderedGuard = renderLeanStatement(geometric, format);
+  assert.deepEqual(renderedGuard.hypotheses, [2]);
+  assert.ok(renderedGuard.statement.includes(format === 'latex' ? '\\ne ' : '≠'));
+}
+console.log('Preserved q ≠ 1 on the geometric-sum theorem in three formats.');
