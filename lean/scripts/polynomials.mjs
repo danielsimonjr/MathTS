@@ -1,4 +1,5 @@
 /** Seeded identity corpus for the installed MathTS CAS. Equality does not imply irreducibility. */
+import { appendFileSync } from 'node:fs';
 import { casFactor, casExpand } from '@danielsimonjr/mathts-functions';
 import { checkBatch } from './check-certificates.mjs';
 
@@ -29,13 +30,8 @@ for (let n = 0; n < (weekly ? 128 : 12); n++) {
 const start = Date.now();
 const results = checkBatch(batch);
 for (const r of results) if (r.status !== 'proved') console.error(batch[r.index].call, r);
-console.log(
-  'Certificates',
-  results.filter((r) => r.status === 'proved').length,
-  'of',
-  batch.length,
-  'in',
-  Date.now() - start,
-  'ms'
-);
-if (results.some((r) => r.status !== 'proved')) process.exitCode = 1;
+const proved = results.filter((r) => r.status === 'proved').length;
+const summary = `Verified ${proved} of ${batch.length} polynomial certificates in ${Date.now() - start} ms.\n`;
+console.log(summary);
+if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary);
+if (proved !== batch.length) process.exitCode = 1;

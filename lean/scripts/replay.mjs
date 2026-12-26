@@ -121,6 +121,7 @@ export function replay(items) {
         'lake',
         'comparator',
         '--json',
+        ...(process.env.GITHUB_EVENT_NAME === 'schedule' ? ['--paranoid'] : []),
       ],
       {
         env: { PATH: '/usr/bin:/bin' },

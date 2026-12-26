@@ -1,0 +1,363 @@
+{
+  "commit": "4934c65b02a1a91fbdcd7ddc4a69bfd1e335ccbf",
+  "metadataLicense": "CC-BY-4.0",
+  "results": [
+    {
+      "number": 1,
+      "target": "braidWordEqual",
+      "declaration": "Braid.BraidGroup.dehornoy_word_problem",
+      "proofFile": "Canon/Braid/Dehornoy/Proofs/WordProblem.lean",
+      "flags": []
+    },
+    {
+      "number": 2,
+      "target": "braidWordEqual",
+      "declaration": "Braid.BraidGroup.sigma_trichotomy",
+      "proofFile": "Canon/Braid/Dehornoy/Proofs/Trichotomy.lean",
+      "flags": []
+    },
+    {
+      "number": 3,
+      "target": "braidWordEqual",
+      "declaration": "Braid.BraidGroup.dehornoyLT_isStrictTotalOrder",
+      "proofFile": "Canon/Braid/Dehornoy/Proofs/LeftOrderable.lean",
+      "flags": []
+    },
+    {
+      "number": 7,
+      "target": "braidWordEqual",
+      "declaration": "Braid.BandMonoid.left_cancellation",
+      "proofFile": "Canon/Garside/BandCancellation/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 8,
+      "target": "braidWordEqual",
+      "declaration": "Braid.word_problem_quadratic_time",
+      "proofFile": "Canon/Garside/WordProblem/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 14,
+      "target": "braidWordEqual",
+      "declaration": "Braid.positiveBraidMonoid_embedding",
+      "proofFile": "Canon/Garside/Embedding/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 887,
+      "target": "braidWordEqual",
+      "declaration": "Braid.artinRepresentation_faithful",
+      "proofFile": "Canon/Braid/Artin/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 5,
+      "target": "garsideNormalForm",
+      "declaration": "Braid.existsUnique_left_canonical_form",
+      "proofFile": "Canon/Garside/LeftCanonicalForm/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 6,
+      "target": "garsideNormalForm",
+      "declaration": "Braid.exists_dualGarside_zpow_mul_band_word",
+      "proofFile": "Canon/Garside/DeltaDecomposition/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 12,
+      "target": "garsideNormalForm",
+      "declaration": "Braid.existsUnique_greedy_normal_form",
+      "proofFile": "Canon/Garside/GreedyNormalForm/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 13,
+      "target": "garsideNormalForm",
+      "declaration": "Braid.positiveSubmonoid_lattice",
+      "proofFile": "Canon/Garside/Lattice/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 60,
+      "target": "braidClosure",
+      "declaration": "Braid.exists_isClosure",
+      "proofFile": "Canon/Braid/Alexander/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 61,
+      "target": "braidClosure",
+      "declaration": "Braid.equivalent_closures_iff_markovEquiv",
+      "proofFile": "Canon/Braid/Markov/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 62,
+      "target": "braidClosure",
+      "declaration": "Braid.exists_isBlackboardClosure",
+      "proofFile": "Canon/Braid/FramedAlexander/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 801,
+      "target": "braidClosure",
+      "declaration": "Braid.seifertCircles_of_isClosedBraidDiagram",
+      "proofFile": "Canon/Braid/Yamada/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 613,
+      "target": "reducedBurau",
+      "declaration": "Burau.reducedBurau_injective_of_le_three",
+      "proofFile": "Canon/Burau/Faithfulness/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 614,
+      "target": "reducedBurau",
+      "declaration": "Burau.exists_ne_one_reducedBurau_eq_one_of_nine_le",
+      "proofFile": "Canon/Burau/Faithfulness/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 615,
+      "target": "reducedBurau",
+      "declaration": "Burau.exists_ne_one_reducedBurau_eq_one_of_six_le",
+      "proofFile": "Canon/Burau/Faithfulness/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 616,
+      "target": "reducedBurau",
+      "declaration": "Burau.exists_ne_one_rowReducedBurau_five_eq_one",
+      "proofFile": "Canon/Burau/Faithfulness/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 172,
+      "target": "reidemeisterMove",
+      "declaration": "Diagram.reidemeister_theorem",
+      "proofFile": "Canon/Diagram/PlaneMoves/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 173,
+      "target": "reidemeisterMove",
+      "declaration": "Diagram.PlaneDiagram.framed_reidemeister",
+      "proofFile": "Canon/Diagram/Blackboard/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 40,
+      "target": "jonesPolynomial",
+      "declaration": "LinkPoly.jones_eq_tuttePolynomial_stateGraph",
+      "proofFile": "Canon/LinkPoly/JonesTutte/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 185,
+      "target": "jonesPolynomial",
+      "declaration": "LinkPoly.unnormalizedJones_eq_of_isDiagramOf",
+      "proofFile": "Canon/LinkPoly/UnnormalizedJones/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 186,
+      "target": "jonesPolynomial",
+      "declaration": "LinkPoly.jones_skein_characterization",
+      "proofFile": "Canon/LinkPoly/JonesSkein/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 188,
+      "target": "jonesPolynomial",
+      "declaration": "GaussDiagramB.jones_eq_sum_states",
+      "proofFile": "Canon/GaussDiagram/States/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 189,
+      "target": "jonesPolynomial",
+      "declaration": "LinkPoly.eval\u2082_jones_mul_eq_unnormalizedJones",
+      "proofFile": "Canon/LinkPoly/UnnormalizedJones/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 479,
+      "target": "jonesPolynomial",
+      "declaration": "LinkPoly.eval_jones_I",
+      "proofFile": "Canon/Knot/Arf/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 480,
+      "target": "jonesPolynomial",
+      "declaration": "LinkPoly.eval_jones_neg_one_of_knot",
+      "proofFile": "Canon/LinkPoly/JonesBranchedCover/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 481,
+      "target": "jonesPolynomial",
+      "declaration": "LinkPoly.norm_eval_jones_neg_one",
+      "proofFile": "Canon/LinkPoly/JonesBranchedCover/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 482,
+      "target": "jonesPolynomial",
+      "declaration": "LinkPoly.eval_jones_one_and_cubeRoot",
+      "proofFile": "Canon/LinkPoly/JonesValues/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 484,
+      "target": "jonesPolynomial",
+      "declaration": "LinkPoly.norm_eval_jones_neg_one_eq_determinant",
+      "proofFile": "Canon/Knot/Determinant/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 485,
+      "target": "jonesPolynomial",
+      "declaration": "LinkPoly.deriv_jones_one",
+      "proofFile": "Canon/LinkPoly/JonesValues/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 486,
+      "target": "jonesPolynomial",
+      "declaration": "LinkPoly.eval_jones_sixthRoot",
+      "proofFile": "Canon/LinkPoly/JonesBranchedCover/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 602,
+      "target": "jonesPolynomial",
+      "declaration": "Diagram.PD.breadth_jones_le_numCrossings_sub_turaevGenus",
+      "proofFile": "Canon/Diagram/TuraevGenus/Proofs/JonesSpan.lean",
+      "flags": []
+    },
+    {
+      "number": 603,
+      "target": "jonesPolynomial",
+      "declaration": "Diagram.PD.breadth_jones_of_isAdequate",
+      "proofFile": "Canon/Diagram/TuraevGenus/Proofs/JonesSpan.lean",
+      "flags": []
+    },
+    {
+      "number": 187,
+      "target": "kauffmanBracket",
+      "declaration": "TangleB.PD.normalizedBracket_eq_of_isotopic",
+      "proofFile": "Canon/Tangle/KauffmanBracket/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 600,
+      "target": "kauffmanBracket",
+      "declaration": "Diagram.PD.unitCircleBracket_eq_bollobasRiordan",
+      "proofFile": "Canon/Diagram/TuraevGenus/Proofs/BollobasRiordan.lean",
+      "flags": []
+    },
+    {
+      "number": 353,
+      "target": "alexanderPolynomial",
+      "declaration": "Alexander.conwayNormalized_eq_det_seifertMatrix",
+      "proofFile": "Canon/Alexander/Seifert/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 355,
+      "target": "alexanderPolynomial",
+      "declaration": "Alexander.associated_charpoly_deckTransformation",
+      "proofFile": "Canon/Alexander/CyclicCover/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 356,
+      "target": "alexanderPolynomial",
+      "declaration": "Alexander.existsUnique_conwayPolynomial",
+      "proofFile": "Canon/Alexander/ConwaySkein/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 357,
+      "target": "alexanderPolynomial",
+      "declaration": "Alexander.elementaryIdeal_one_matrix_knotGroup",
+      "proofFile": "Canon/Alexander/FoxCalculus/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 1043,
+      "target": "alexanderPolynomial",
+      "declaration": "Alexander.invert_alexanderPolynomial_and_eval_one",
+      "proofFile": "Canon/Alexander/Realisation/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 327,
+      "target": "khovanovHomology",
+      "declaration": "KhovanovB.gradedEulerChar_eq_jones",
+      "proofFile": "Canon/Khovanov/EulerCharacteristic/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 328,
+      "target": "khovanovHomology",
+      "declaration": "KhovanovB.exists_reidemeisterOne_decomposition",
+      "proofFile": "Canon/Khovanov/ReidemeisterOne/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 329,
+      "target": "khovanovHomology",
+      "declaration": "KhovanovB.homology_reidemeisterII",
+      "proofFile": "Canon/Khovanov/ReidemeisterII/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 330,
+      "target": "khovanovHomology",
+      "declaration": "KhovanovB.homology_reidemeisterIII",
+      "proofFile": "Canon/Khovanov/ReidemeisterIII/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 332,
+      "target": "jonesWenzlProjector",
+      "declaration": "TemperleyLiebB.jonesWenzl_absorbing",
+      "proofFile": "Canon/TemperleyLieb/JonesWenzl/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 335,
+      "target": "jonesWenzlProjector",
+      "declaration": "TemperleyLiebB.existsUnique_isJonesWenzlIdempotent",
+      "proofFile": "Canon/TemperleyLieb/JonesWenzl/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 338,
+      "target": "su2Fusion",
+      "declaration": "TemperleyLiebB.su2_level_k_fusion_rules",
+      "proofFile": "Canon/TemperleyLieb/Fusion/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 565,
+      "target": "verlindeCoefficients",
+      "declaration": "TensorCat.verlinde_formula",
+      "proofFile": "Canon/TensorCat/Verlinde/Proofs.lean",
+      "flags": []
+    },
+    {
+      "number": 566,
+      "target": "verlindeCoefficients",
+      "declaration": "TensorCat.verlinde_formula_premodular",
+      "proofFile": "Canon/TensorCat/Verlinde/Proofs.lean",
+      "flags": []
+    }
+  ]
+}

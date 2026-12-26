@@ -66,7 +66,7 @@ toolchain. The Active Files column counts the `src/` files of each package, per
 | `@danielsimonjr/mathts-linalg`         | `linalg/`         | Focused re-export of matrix decompositions                                       | 1            |
 | `@danielsimonjr/mathts-signal`         | `signal/`         | Signal processing, transforms and filters                                        | 172          |
 | `@danielsimonjr/mathts-image`          | `image/`          | Image filtering, transforms, morphology and feature measurements                 | 85           |
-| `@danielsimonjr/mathts-lean`           | `lean/`           | [Optional Lean integration](lean.md), private workspace                          | 4            |
+| `@danielsimonjr/mathts-lean`           | `lean/`           | [Optional Lean integration](lean.md), private workspace                          | 11           |
 | `@danielsimonjr/mathts-units`          | `units/`          | Focused re-export of the core unit system                                        | 4            |
 | `@danielsimonjr/mathts-parser`         | `parser/`         | Focused re-export of the expression parser                                       | 1            |
 | `@danielsimonjr/mathts-ast`            | `ast/`            | Focused re-export of the AST node constructors                                   | 1            |

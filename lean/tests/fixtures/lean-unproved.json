@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "leanVersion": "4.37.1",
+  "declarations": [
+    {
+      "type": {
+        "tag": "const",
+        "name": "True"
+      },
+      "status": "unproved",
+      "position": {
+        "line": 4,
+        "column": 8
+      },
+      "name": "LeanFixture.unproved",
+      "module": "UnprovedFixture",
+      "kind": "theorem",
+      "isInstance": false,
+      "fields": [],
+      "equations": null,
+      "equationReason": "no usable definition",
+      "doc": null,
+      "dependencies": ["True", "False.elim", "LeanFixture.hole"],
+      "constructors": [],
+      "computability": "unknown",
+      "axioms": ["sorryAx"]
+    }
+  ]
+}

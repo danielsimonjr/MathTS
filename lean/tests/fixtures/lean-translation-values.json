@@ -1,0 +1,222 @@
+[
+  {
+    "args": ["3", "5"],
+    "name": "LeanTranslation.natSub",
+    "value": "0"
+  },
+  {
+    "args": ["3", "5"],
+    "name": "LeanTranslation.natDiv",
+    "value": "0"
+  },
+  {
+    "args": ["3", "5"],
+    "name": "LeanTranslation.natMod",
+    "value": "3"
+  },
+  {
+    "args": ["3", "5"],
+    "name": "LeanTranslation.natGuard",
+    "value": "2"
+  },
+  {
+    "args": ["0", "0"],
+    "name": "LeanTranslation.natSub",
+    "value": "0"
+  },
+  {
+    "args": ["0", "0"],
+    "name": "LeanTranslation.natDiv",
+    "value": "0"
+  },
+  {
+    "args": ["0", "0"],
+    "name": "LeanTranslation.natMod",
+    "value": "0"
+  },
+  {
+    "args": ["8", "0"],
+    "name": "LeanTranslation.natSub",
+    "value": "8"
+  },
+  {
+    "args": ["8", "0"],
+    "name": "LeanTranslation.natDiv",
+    "value": "0"
+  },
+  {
+    "args": ["8", "0"],
+    "name": "LeanTranslation.natMod",
+    "value": "8"
+  },
+  {
+    "args": ["13", "3"],
+    "name": "LeanTranslation.natSub",
+    "value": "10"
+  },
+  {
+    "args": ["13", "3"],
+    "name": "LeanTranslation.natDiv",
+    "value": "4"
+  },
+  {
+    "args": ["13", "3"],
+    "name": "LeanTranslation.natMod",
+    "value": "1"
+  },
+  {
+    "args": ["9007199254740997", "9"],
+    "name": "LeanTranslation.natSub",
+    "value": "9007199254740988"
+  },
+  {
+    "args": ["9007199254740997", "9"],
+    "name": "LeanTranslation.natDiv",
+    "value": "1000799917193444"
+  },
+  {
+    "args": ["9007199254740997", "9"],
+    "name": "LeanTranslation.natMod",
+    "value": "1"
+  },
+  {
+    "args": ["7", "3"],
+    "name": "LeanTranslation.intDiv",
+    "value": "2"
+  },
+  {
+    "args": ["7", "3"],
+    "name": "LeanTranslation.intMod",
+    "value": "1"
+  },
+  {
+    "args": ["7", "3"],
+    "name": "LeanTranslation.intArithmetic",
+    "value": "16"
+  },
+  {
+    "args": ["-7", "3"],
+    "name": "LeanTranslation.intDiv",
+    "value": "-3"
+  },
+  {
+    "args": ["-7", "3"],
+    "name": "LeanTranslation.intMod",
+    "value": "2"
+  },
+  {
+    "args": ["-7", "3"],
+    "name": "LeanTranslation.intArithmetic",
+    "value": "-12"
+  },
+  {
+    "args": ["7", "-3"],
+    "name": "LeanTranslation.intDiv",
+    "value": "-2"
+  },
+  {
+    "args": ["7", "-3"],
+    "name": "LeanTranslation.intMod",
+    "value": "1"
+  },
+  {
+    "args": ["7", "-3"],
+    "name": "LeanTranslation.intArithmetic",
+    "value": "10"
+  },
+  {
+    "args": ["-7", "-3"],
+    "name": "LeanTranslation.intDiv",
+    "value": "3"
+  },
+  {
+    "args": ["-7", "-3"],
+    "name": "LeanTranslation.intMod",
+    "value": "2"
+  },
+  {
+    "args": ["-7", "-3"],
+    "name": "LeanTranslation.intArithmetic",
+    "value": "-18"
+  },
+  {
+    "args": ["-5", "0"],
+    "name": "LeanTranslation.intDiv",
+    "value": "0"
+  },
+  {
+    "args": ["-5", "0"],
+    "name": "LeanTranslation.intMod",
+    "value": "-5"
+  },
+  {
+    "args": ["-5", "0"],
+    "name": "LeanTranslation.intArithmetic",
+    "value": "-11"
+  },
+  {
+    "args": ["0", "0"],
+    "name": "LeanTranslation.intDiv",
+    "value": "0"
+  },
+  {
+    "args": ["0", "0"],
+    "name": "LeanTranslation.intMod",
+    "value": "0"
+  },
+  {
+    "args": ["0", "0"],
+    "name": "LeanTranslation.intArithmetic",
+    "value": "-1"
+  },
+  {
+    "args": ["-9007199254740999", "11"],
+    "name": "LeanTranslation.intDiv",
+    "value": "-818836295885546"
+  },
+  {
+    "args": ["-9007199254740999", "11"],
+    "name": "LeanTranslation.intMod",
+    "value": "7"
+  },
+  {
+    "args": ["-9007199254740999", "11"],
+    "name": "LeanTranslation.intArithmetic",
+    "value": "-18014398509481988"
+  },
+  {
+    "args": ["9007199254740997", "-4"],
+    "name": "LeanTranslation.intDiv",
+    "value": "-2251799813685249"
+  },
+  {
+    "args": ["9007199254740997", "-4"],
+    "name": "LeanTranslation.intMod",
+    "value": "1"
+  },
+  {
+    "args": ["9007199254740997", "-4"],
+    "name": "LeanTranslation.intArithmetic",
+    "value": "18014398509481989"
+  },
+  {
+    "args": ["false", "false"],
+    "name": "LeanTranslation.boolAnd",
+    "value": "false"
+  },
+  {
+    "args": ["false", "true"],
+    "name": "LeanTranslation.boolAnd",
+    "value": "false"
+  },
+  {
+    "args": ["true", "false"],
+    "name": "LeanTranslation.boolAnd",
+    "value": "false"
+  },
+  {
+    "args": ["true", "true"],
+    "name": "LeanTranslation.boolAnd",
+    "value": "true"
+  }
+]
