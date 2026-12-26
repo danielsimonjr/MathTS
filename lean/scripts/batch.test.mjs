@@ -52,3 +52,96 @@ test('uses a shared binder map and retains cancellation guards', () => {
     }
   );
 });
+function identity(fn, args, result, witness = {}) {
+  return { ...valid, call: { fn, args, result }, witness };
+}
+
+test('reconstructs FactorList with content and multiplicities and partial fractions with guards', () => {
+  const results = checkBatch(
+    [
+      identity(
+        'FactorList',
+        ['-2*(x-1)^3'],
+        [
+          ['-2', 1],
+          ['x-1', 3],
+        ]
+      ),
+      identity('partialFractionElements', ['1/(x^2-1)', 'x'], ['1/(2*(x-1))', '-1/(2*(x+1))'], {
+        x: '3',
+      }),
+      identity('apart', ['1/(x^2-1)', 'x'], '1/(x-1)', { x: '1' }),
+    ],
+    (items) => {
+      assert.equal(items.length, 2);
+      assert.match(items[0].goal, /\^ \(3 : Nat\)/);
+      assert.equal(items[1].nonzero.length, 3);
+      return 'proved';
+    }
+  );
+  assert.deepEqual(
+    results.map((x) => x.status),
+    ['proved', 'proved', 'unresolved hypotheses']
+  );
+});
+
+test('checks coefficient reconstructions and keeps parameters separate from the selected variable', () => {
+  const results = checkBatch(
+    [
+      identity('Resultant', ['x^2-y', 'x-z', 'x'], 'z^2-y'),
+      identity('integrate', ['x*y', 'y'], 'x*y^2/2'),
+    ],
+    (items) => {
+      assert.equal(items.length, 2);
+      assert.equal(items[0].goal.split(' ∧ ').length, 3);
+      assert.deepEqual(
+        items[0].variables.map((v) => v.name),
+        ['x', 'y', 'z']
+      );
+      assert.deepEqual(
+        items[1].variables.map((v) => v.name),
+        ['y', 'x']
+      );
+      assert.equal(items[1].goal.split(' ∧ ').length, 2);
+      assert.ok(items[1].nonzero.length);
+      return 'proved';
+    }
+  );
+  assert.deepEqual(
+    results.map((x) => x.status),
+    ['proved', 'proved']
+  );
+});
+
+test('rejects malformed factor lists, options and unsupported polynomial operations', () => {
+  const records = [
+    identity('FactorList', ['x'], [['x', 1]]),
+    identity(
+      'FactorList',
+      ['x'],
+      [
+        ['1', 1],
+        ['x', 0],
+      ]
+    ),
+    identity(
+      'FactorList',
+      ['x'],
+      [
+        ['1', 1],
+        ['x', 1.5],
+      ]
+    ),
+    identity('Factor', ['x', { modulus: 7 }], 'x'),
+    identity('partialFractionElements', ['x'], []),
+    identity('Resultant', ['x^4', 'x^2', 'x'], '0'),
+    identity('Resultant', ['x', 'x-1', 'x'], 'x'),
+    identity('integrate', ['x', 'x', 0, 1], '1/2'),
+    identity('integrate', ['1/x', 'x'], 'log(x)'),
+  ];
+  assert.ok(
+    checkBatch(records, () => assert.fail('invalid record reached verifier')).every(
+      (x) => x.status === 'unsupported'
+    )
+  );
+});

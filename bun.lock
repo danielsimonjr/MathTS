@@ -423,9 +423,9 @@
         "mtsw": "dist/cli.js",
       },
       "dependencies": {
-        "@danielsimonjr/mathts-core": "^0.33.0",
-        "@danielsimonjr/mathts-expression": "^0.16.0",
-        "@danielsimonjr/mathts-functions": "^0.92.0",
+        "@danielsimonjr/mathts-core": "^0.33.1",
+        "@danielsimonjr/mathts-expression": "^0.16.1",
+        "@danielsimonjr/mathts-functions": "^0.92.2",
         "@danielsimonjr/mathts-plot": "^0.6.0",
         "yaml": "^2.3.0",
       },
@@ -436,6 +436,12 @@
         "typescript": "^7.0.2",
         "vitest": "^5.0.0",
       },
+      "peerDependencies": {
+        "@danielsimonjr/mathts-lean": "^0.1.0",
+      },
+      "optionalPeers": [
+        "@danielsimonjr/mathts-lean",
+      ],
     },
   },
   "overrides": {

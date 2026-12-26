@@ -1,0 +1,287 @@
+[
+  {
+    "name": "Statements.natHalf",
+    "statement": "Then ((1 divℕ 2) = 0).",
+    "notes": ["Division by zero returns zero."],
+    "hypotheses": [],
+    "status": "unchecked",
+    "latex": "\\text{Then }((1 \\operatorname{div}_{\\mathbb{N}} 2) = 0)\\text{.}",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>Then </mtext><mo>(</mo><mo>(</mo><mn>1</mn> <mo>divℕ</mo> <mn>2</mn><mo>)</mo> <mo>=</mo> <mn>0</mn><mo>)</mo><mtext>.</mtext></mrow></math>"
+  },
+  {
+    "name": "Statements.rationalHalf",
+    "statement": "Then ((1 / 2) ≠ 0).",
+    "notes": ["Rational division by zero returns zero."],
+    "hypotheses": [],
+    "status": "unchecked",
+    "latex": "\\text{Then }(\\frac{1}{2} \\ne 0)\\text{.}",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>Then </mtext><mo>(</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac> <mo>≠</mo> <mn>0</mn><mo>)</mo><mtext>.</mtext></mrow></math>"
+  },
+  {
+    "name": "Statements.naturalTruncate",
+    "statement": "Then ((2 ∸ 5) = 0).",
+    "notes": ["Natural subtraction stops at zero."],
+    "hypotheses": [],
+    "status": "unchecked",
+    "latex": "\\text{Then }((2 \\mathbin{\\dot{-}} 5) = 0)\\text{.}",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>Then </mtext><mo>(</mo><mo>(</mo><mn>2</mn> <mo>∸</mo> <mn>5</mn><mo>)</mo> <mo>=</mo> <mn>0</mn><mo>)</mo><mtext>.</mtext></mrow></math>"
+  },
+  {
+    "name": "Statements.integerNegative",
+    "statement": "Then ((2 − 5) = −(3)).",
+    "notes": [],
+    "hypotheses": [],
+    "status": "unchecked",
+    "latex": "\\text{Then }((2-5) = -(3))\\text{.}",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>Then </mtext><mo>(</mo><mo>(</mo><mrow><mn>2</mn><mo>-</mo><mn>5</mn></mrow><mo>)</mo> <mo>=</mo> <mo>−</mo><mo>(</mo><mn>3</mn><mo>)</mo><mo>)</mo><mtext>.</mtext></mrow></math>"
+  },
+  {
+    "name": "Statements.positiveDivisor",
+    "statement": "Then ((−(7) divℤ 3) = −(3)).",
+    "notes": [
+      "Integer division uses floor for a positive divisor and ceiling for a negative divisor. The remainder is nonnegative for a nonzero divisor.",
+      "Division by zero returns zero."
+    ],
+    "hypotheses": [],
+    "status": "unchecked",
+    "latex": "\\text{Then }((-(7) \\operatorname{div}_{\\mathbb{Z}} 3) = -(3))\\text{.}",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>Then </mtext><mo>(</mo><mo>(</mo><mo>−</mo><mo>(</mo><mn>7</mn><mo>)</mo> <mo>divℤ</mo> <mn>3</mn><mo>)</mo> <mo>=</mo> <mo>−</mo><mo>(</mo><mn>3</mn><mo>)</mo><mo>)</mo><mtext>.</mtext></mrow></math>"
+  },
+  {
+    "name": "Statements.negativeDivisor",
+    "statement": "Then ((7 divℤ −(3)) = −(2)).",
+    "notes": [
+      "Integer division uses floor for a positive divisor and ceiling for a negative divisor. The remainder is nonnegative for a nonzero divisor.",
+      "Division by zero returns zero."
+    ],
+    "hypotheses": [],
+    "status": "unchecked",
+    "latex": "\\text{Then }((7 \\operatorname{div}_{\\mathbb{Z}} -(3)) = -(2))\\text{.}",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>Then </mtext><mo>(</mo><mo>(</mo><mn>7</mn> <mo>divℤ</mo> <mo>−</mo><mo>(</mo><mn>3</mn><mo>)</mo><mo>)</mo> <mo>=</mo> <mo>−</mo><mo>(</mo><mn>2</mn><mo>)</mo><mo>)</mo><mtext>.</mtext></mrow></math>"
+  },
+  {
+    "name": "Statements.negativeRemainder",
+    "statement": "Then ((−(7) modℤ −(3)) = 2).",
+    "notes": [
+      "Integer division uses floor for a positive divisor and ceiling for a negative divisor. The remainder is nonnegative for a nonzero divisor.",
+      "Remainder modulo zero returns the dividend."
+    ],
+    "hypotheses": [],
+    "status": "unchecked",
+    "latex": "\\text{Then }((-(7) \\operatorname{mod}_{\\mathbb{Z}} -(3)) = 2)\\text{.}",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>Then </mtext><mo>(</mo><mo>(</mo><mo>−</mo><mo>(</mo><mn>7</mn><mo>)</mo> <mo>modℤ</mo> <mo>−</mo><mo>(</mo><mn>3</mn><mo>)</mo><mo>)</mo> <mo>=</mo> <mn>2</mn><mo>)</mo><mtext>.</mtext></mrow></math>"
+  },
+  {
+    "name": "Statements.zeroDivisor",
+    "statement": "Then ((4 divℤ 0) = 0).",
+    "notes": [
+      "Integer division uses floor for a positive divisor and ceiling for a negative divisor. The remainder is nonnegative for a nonzero divisor.",
+      "Division by zero returns zero."
+    ],
+    "hypotheses": [],
+    "status": "unchecked",
+    "latex": "\\text{Then }((4 \\operatorname{div}_{\\mathbb{Z}} 0) = 0)\\text{.}",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>Then </mtext><mo>(</mo><mo>(</mo><mn>4</mn> <mo>divℤ</mo> <mn>0</mn><mo>)</mo> <mo>=</mo> <mn>0</mn><mo>)</mo><mtext>.</mtext></mrow></math>"
+  },
+  {
+    "name": "Statements.zeroModulus",
+    "statement": "Then ((4 modℤ 0) = 4).",
+    "notes": [
+      "Integer division uses floor for a positive divisor and ceiling for a negative divisor. The remainder is nonnegative for a nonzero divisor.",
+      "Remainder modulo zero returns the dividend."
+    ],
+    "hypotheses": [],
+    "status": "unchecked",
+    "latex": "\\text{Then }((4 \\operatorname{mod}_{\\mathbb{Z}} 0) = 4)\\text{.}",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>Then </mtext><mo>(</mo><mo>(</mo><mn>4</mn> <mo>modℤ</mo> <mn>0</mn><mo>)</mo> <mo>=</mo> <mn>4</mn><mo>)</mo><mtext>.</mtext></mrow></math>"
+  },
+  {
+    "name": "Statements.zeroRational",
+    "statement": "Then ((3 / 0) = 0).",
+    "notes": ["Rational division by zero returns zero."],
+    "hypotheses": [],
+    "status": "unchecked",
+    "latex": "\\text{Then }(\\frac{3}{0} = 0)\\text{.}",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>Then </mtext><mo>(</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>0</mn></mrow></mfrac> <mo>=</mo> <mn>0</mn><mo>)</mo><mtext>.</mtext></mrow></math>"
+  },
+  {
+    "name": "Statements.castNat",
+    "statement": "Let x₀ : ℕ. Then (cast(x₀,Nat → Int) = cast(x₀,Nat → Int)).",
+    "notes": [],
+    "hypotheses": [],
+    "status": "unchecked",
+    "latex": "\\text{Let }\\text{x}_{0} : \\mathbb{N}\\text{. }\\text{Then }(\\text{cast}(\\text{x}_{0},\\text{Nat} \\to \\text{Int}) = \\text{cast}(\\text{x}_{0},\\text{Nat} \\to \\text{Int}))\\text{.}",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>Let </mtext><msub><mtext>x</mtext><mn>0</mn></msub> <mo>:</mo> <mo>ℕ</mo><mtext>. </mtext><mtext>Then </mtext><mo>(</mo><mtext>cast</mtext><mo>(</mo><msub><mtext>x</mtext><mn>0</mn></msub><mo>,</mo><mtext>Nat</mtext> <mo>→</mo> <mtext>Int</mtext><mo>)</mo> <mo>=</mo> <mtext>cast</mtext><mo>(</mo><msub><mtext>x</mtext><mn>0</mn></msub><mo>,</mo><mtext>Nat</mtext> <mo>→</mo> <mtext>Int</mtext><mo>)</mo><mo>)</mo><mtext>.</mtext></mrow></math>"
+  },
+  {
+    "name": "Statements.castInt",
+    "statement": "Let x₁ : ℤ. Then (cast(x₁,Int → Rat) = cast(x₁,Int → Rat)).",
+    "notes": [],
+    "hypotheses": [],
+    "status": "unchecked",
+    "latex": "\\text{Let }\\text{x}_{1} : \\mathbb{Z}\\text{. }\\text{Then }(\\text{cast}(\\text{x}_{1},\\text{Int} \\to \\text{Rat}) = \\text{cast}(\\text{x}_{1},\\text{Int} \\to \\text{Rat}))\\text{.}",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>Let </mtext><msub><mtext>x</mtext><mn>1</mn></msub> <mo>:</mo> <mo>ℤ</mo><mtext>. </mtext><mtext>Then </mtext><mo>(</mo><mtext>cast</mtext><mo>(</mo><msub><mtext>x</mtext><mn>1</mn></msub><mo>,</mo><mtext>Int</mtext> <mo>→</mo> <mtext>Rat</mtext><mo>)</mo> <mo>=</mo> <mtext>cast</mtext><mo>(</mo><msub><mtext>x</mtext><mn>1</mn></msub><mo>,</mo><mtext>Int</mtext> <mo>→</mo> <mtext>Rat</mtext><mo>)</mo><mo>)</mo><mtext>.</mtext></mrow></math>"
+  },
+  {
+    "name": "Statements.reflNat",
+    "statement": "Let x₂ : ℕ. Then (x₂ = x₂).",
+    "notes": [],
+    "hypotheses": [],
+    "status": "unchecked",
+    "latex": "\\text{Let }\\text{x}_{2} : \\mathbb{N}\\text{. }\\text{Then }(\\text{x}_{2} = \\text{x}_{2})\\text{.}",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>Let </mtext><msub><mtext>x</mtext><mn>2</mn></msub> <mo>:</mo> <mo>ℕ</mo><mtext>. </mtext><mtext>Then </mtext><mo>(</mo><msub><mtext>x</mtext><mn>2</mn></msub> <mo>=</mo> <msub><mtext>x</mtext><mn>2</mn></msub><mo>)</mo><mtext>.</mtext></mrow></math>"
+  },
+  {
+    "name": "Statements.addRight",
+    "statement": "Let x₃ : ℕ. Then ((x₃ + 0) = x₃).",
+    "notes": [],
+    "hypotheses": [],
+    "status": "unchecked",
+    "latex": "\\text{Let }\\text{x}_{3} : \\mathbb{N}\\text{. }\\text{Then }((\\text{x}_{3} + 0) = \\text{x}_{3})\\text{.}",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>Let </mtext><msub><mtext>x</mtext><mn>3</mn></msub> <mo>:</mo> <mo>ℕ</mo><mtext>. </mtext><mtext>Then </mtext><mo>(</mo><mo>(</mo><msub><mtext>x</mtext><mn>3</mn></msub> <mo>+</mo> <mn>0</mn><mo>)</mo> <mo>=</mo> <msub><mtext>x</mtext><mn>3</mn></msub><mo>)</mo><mtext>.</mtext></mrow></math>"
+  },
+  {
+    "name": "Statements.multiplyLeft",
+    "statement": "Let x₄ : ℕ. Then ((1 · x₄) = x₄).",
+    "notes": [],
+    "hypotheses": [],
+    "status": "unchecked",
+    "latex": "\\text{Let }\\text{x}_{4} : \\mathbb{N}\\text{. }\\text{Then }((1 \\cdot \\text{x}_{4}) = \\text{x}_{4})\\text{.}",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>Let </mtext><msub><mtext>x</mtext><mn>4</mn></msub> <mo>:</mo> <mo>ℕ</mo><mtext>. </mtext><mtext>Then </mtext><mo>(</mo><mo>(</mo><mn>1</mn> <mo>·</mo> <msub><mtext>x</mtext><mn>4</mn></msub><mo>)</mo> <mo>=</mo> <msub><mtext>x</mtext><mn>4</mn></msub><mo>)</mo><mtext>.</mtext></mrow></math>"
+  },
+  {
+    "name": "Statements.transpose",
+    "statement": "Let x₅ : ℕ. Let y₆ : ℕ. Then ((x₅ + y₆) = (y₆ + x₅)).",
+    "notes": [],
+    "hypotheses": [],
+    "status": "unchecked",
+    "latex": "\\text{Let }\\text{x}_{5} : \\mathbb{N}\\text{. }\\text{Let }\\text{y}_{6} : \\mathbb{N}\\text{. }\\text{Then }((\\text{x}_{5} + \\text{y}_{6}) = (\\text{y}_{6} + \\text{x}_{5}))\\text{.}",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>Let </mtext><msub><mtext>x</mtext><mn>5</mn></msub> <mo>:</mo> <mo>ℕ</mo><mtext>. </mtext><mtext>Let </mtext><msub><mtext>y</mtext><mn>6</mn></msub> <mo>:</mo> <mo>ℕ</mo><mtext>. </mtext><mtext>Then </mtext><mo>(</mo><mo>(</mo><msub><mtext>x</mtext><mn>5</mn></msub> <mo>+</mo> <msub><mtext>y</mtext><mn>6</mn></msub><mo>)</mo> <mo>=</mo> <mo>(</mo><msub><mtext>y</mtext><mn>6</mn></msub> <mo>+</mo> <msub><mtext>x</mtext><mn>5</mn></msub><mo>)</mo><mo>)</mo><mtext>.</mtext></mrow></math>"
+  },
+  {
+    "name": "Statements.square",
+    "statement": "Let x₇ : ℕ. Then ((x₇ ^ 2) = (x₇ · x₇)).",
+    "notes": [],
+    "hypotheses": [],
+    "status": "unchecked",
+    "latex": "\\text{Let }\\text{x}_{7} : \\mathbb{N}\\text{. }\\text{Then }({\\text{x}_{7}}^{2} = (\\text{x}_{7} \\cdot \\text{x}_{7}))\\text{.}",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>Let </mtext><msub><mtext>x</mtext><mn>7</mn></msub> <mo>:</mo> <mo>ℕ</mo><mtext>. </mtext><mtext>Then </mtext><mo>(</mo><msup><mrow><msub><mtext>x</mtext><mn>7</mn></msub></mrow><mrow><mn>2</mn></mrow></msup> <mo>=</mo> <mo>(</mo><msub><mtext>x</mtext><mn>7</mn></msub> <mo>·</mo> <msub><mtext>x</mtext><mn>7</mn></msub><mo>)</mo><mo>)</mo><mtext>.</mtext></mrow></math>"
+  },
+  {
+    "name": "Statements.trans",
+    "statement": "Let x₈ : ℕ. Let y₉ : ℕ. Let z₁₀ : ℕ. Assume h₁₁ : (x₈ ≤ y₉). Assume k₁₂ : (y₉ &lt; z₁₀). Then (x₈ &lt; z₁₀).",
+    "notes": [],
+    "hypotheses": [11, 12],
+    "status": "unchecked",
+    "latex": "\\text{Let }\\text{x}_{8} : \\mathbb{N}\\text{. }\\text{Let }\\text{y}_{9} : \\mathbb{N}\\text{. }\\text{Let }\\text{z}_{10} : \\mathbb{N}\\text{. }\\text{Assume }\\text{h}_{11} : (\\text{x}_{8} \\le \\text{y}_{9})\\text{. }\\text{Assume }\\text{k}_{12} : (\\text{y}_{9} < \\text{z}_{10})\\text{. }\\text{Then }(\\text{x}_{8} < \\text{z}_{10})\\text{.}",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>Let </mtext><msub><mtext>x</mtext><mn>8</mn></msub> <mo>:</mo> <mo>ℕ</mo><mtext>. </mtext><mtext>Let </mtext><msub><mtext>y</mtext><mn>9</mn></msub> <mo>:</mo> <mo>ℕ</mo><mtext>. </mtext><mtext>Let </mtext><msub><mtext>z</mtext><mn>10</mn></msub> <mo>:</mo> <mo>ℕ</mo><mtext>. </mtext><mtext>Assume </mtext><msub><mtext>h</mtext><mn>11</mn></msub> <mo>:</mo> <mo>(</mo><msub><mtext>x</mtext><mn>8</mn></msub> <mo>≤</mo> <msub><mtext>y</mtext><mn>9</mn></msub><mo>)</mo><mtext>. </mtext><mtext>Assume </mtext><msub><mtext>k</mtext><mn>12</mn></msub> <mo>:</mo> <mo>(</mo><msub><mtext>y</mtext><mn>9</mn></msub> <mo>&lt;</mo> <msub><mtext>z</mtext><mn>10</mn></msub><mo>)</mo><mtext>. </mtext><mtext>Then </mtext><mo>(</mo><msub><mtext>x</mtext><mn>8</mn></msub> <mo>&lt;</mo> <msub><mtext>z</mtext><mn>10</mn></msub><mo>)</mo><mtext>.</mtext></mrow></math>"
+  },
+  {
+    "name": "Statements.exchange",
+    "statement": "Let x₁₃ : ℤ. Let y₁₄ : ℤ. Assume h₁₅ : (x₁₃ = y₁₄). Then (y₁₄ = x₁₃).",
+    "notes": [],
+    "hypotheses": [15],
+    "status": "unchecked",
+    "latex": "\\text{Let }\\text{x}_{13} : \\mathbb{Z}\\text{. }\\text{Let }\\text{y}_{14} : \\mathbb{Z}\\text{. }\\text{Assume }\\text{h}_{15} : (\\text{x}_{13} = \\text{y}_{14})\\text{. }\\text{Then }(\\text{y}_{14} = \\text{x}_{13})\\text{.}",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>Let </mtext><msub><mtext>x</mtext><mn>13</mn></msub> <mo>:</mo> <mo>ℤ</mo><mtext>. </mtext><mtext>Let </mtext><msub><mtext>y</mtext><mn>14</mn></msub> <mo>:</mo> <mo>ℤ</mo><mtext>. </mtext><mtext>Assume </mtext><msub><mtext>h</mtext><mn>15</mn></msub> <mo>:</mo> <mo>(</mo><msub><mtext>x</mtext><mn>13</mn></msub> <mo>=</mo> <msub><mtext>y</mtext><mn>14</mn></msub><mo>)</mo><mtext>. </mtext><mtext>Then </mtext><mo>(</mo><msub><mtext>y</mtext><mn>14</mn></msub> <mo>=</mo> <msub><mtext>x</mtext><mn>13</mn></msub><mo>)</mo><mtext>.</mtext></mrow></math>"
+  },
+  {
+    "name": "Statements.twoHypotheses",
+    "statement": "Let x₁₆ : ℕ. Assume h₁₇ : (x₁₆ = 3). Let y₁₈ : ℕ. Assume k₁₉ : (y₁₈ = 3). Then (x₁₆ = y₁₈).",
+    "notes": [],
+    "hypotheses": [17, 19],
+    "status": "unchecked",
+    "latex": "\\text{Let }\\text{x}_{16} : \\mathbb{N}\\text{. }\\text{Assume }\\text{h}_{17} : (\\text{x}_{16} = 3)\\text{. }\\text{Let }\\text{y}_{18} : \\mathbb{N}\\text{. }\\text{Assume }\\text{k}_{19} : (\\text{y}_{18} = 3)\\text{. }\\text{Then }(\\text{x}_{16} = \\text{y}_{18})\\text{.}",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>Let </mtext><msub><mtext>x</mtext><mn>16</mn></msub> <mo>:</mo> <mo>ℕ</mo><mtext>. </mtext><mtext>Assume </mtext><msub><mtext>h</mtext><mn>17</mn></msub> <mo>:</mo> <mo>(</mo><msub><mtext>x</mtext><mn>16</mn></msub> <mo>=</mo> <mn>3</mn><mo>)</mo><mtext>. </mtext><mtext>Let </mtext><msub><mtext>y</mtext><mn>18</mn></msub> <mo>:</mo> <mo>ℕ</mo><mtext>. </mtext><mtext>Assume </mtext><msub><mtext>k</mtext><mn>19</mn></msub> <mo>:</mo> <mo>(</mo><msub><mtext>y</mtext><mn>18</mn></msub> <mo>=</mo> <mn>3</mn><mo>)</mo><mtext>. </mtext><mtext>Then </mtext><mo>(</mo><msub><mtext>x</mtext><mn>16</mn></msub> <mo>=</mo> <msub><mtext>y</mtext><mn>18</mn></msub><mo>)</mo><mtext>.</mtext></mrow></math>"
+  },
+  {
+    "name": "Statements.shadow",
+    "statement": "Let n₂₀ : ℕ. Assume \\_h₂₁ : (n₂₀ = 0). Let n₂₂ : ℕ. Assume h₂₃ : (n₂₂ = 1). Then (n₂₂ = 1).",
+    "notes": [],
+    "hypotheses": [21, 23],
+    "status": "unchecked",
+    "latex": "\\text{Let }\\text{n}_{20} : \\mathbb{N}\\text{. }\\text{Assume }\\text{\\_h}_{21} : (\\text{n}_{20} = 0)\\text{. }\\text{Let }\\text{n}_{22} : \\mathbb{N}\\text{. }\\text{Assume }\\text{h}_{23} : (\\text{n}_{22} = 1)\\text{. }\\text{Then }(\\text{n}_{22} = 1)\\text{.}",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>Let </mtext><msub><mtext>n</mtext><mn>20</mn></msub> <mo>:</mo> <mo>ℕ</mo><mtext>. </mtext><mtext>Assume </mtext><msub><mtext>_h</mtext><mn>21</mn></msub> <mo>:</mo> <mo>(</mo><msub><mtext>n</mtext><mn>20</mn></msub> <mo>=</mo> <mn>0</mn><mo>)</mo><mtext>. </mtext><mtext>Let </mtext><msub><mtext>n</mtext><mn>22</mn></msub> <mo>:</mo> <mo>ℕ</mo><mtext>. </mtext><mtext>Assume </mtext><msub><mtext>h</mtext><mn>23</mn></msub> <mo>:</mo> <mo>(</mo><msub><mtext>n</mtext><mn>22</mn></msub> <mo>=</mo> <mn>1</mn><mo>)</mo><mtext>. </mtext><mtext>Then </mtext><mo>(</mo><msub><mtext>n</mtext><mn>22</mn></msub> <mo>=</mo> <mn>1</mn><mo>)</mo><mtext>.</mtext></mrow></math>"
+  },
+  {
+    "name": "Statements.depends",
+    "statement": "Let x₂₄ : ℕ. Assume h₂₅ : (x₂₄ = 0). Assume k₂₆ : Eq((x₂₄ = 0), h₂₅, h₂₅). Then Eq((x₂₄ = 0), h₂₅, h₂₅).",
+    "notes": [],
+    "hypotheses": [25, 26],
+    "status": "unchecked",
+    "latex": "\\text{Let }\\text{x}_{24} : \\mathbb{N}\\text{. }\\text{Assume }\\text{h}_{25} : (\\text{x}_{24} = 0)\\text{. }\\text{Assume }\\text{k}_{26} : \\text{Eq}((\\text{x}_{24} = 0), \\text{h}_{25}, \\text{h}_{25})\\text{. }\\text{Then }\\text{Eq}((\\text{x}_{24} = 0), \\text{h}_{25}, \\text{h}_{25})\\text{.}",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>Let </mtext><msub><mtext>x</mtext><mn>24</mn></msub> <mo>:</mo> <mo>ℕ</mo><mtext>. </mtext><mtext>Assume </mtext><msub><mtext>h</mtext><mn>25</mn></msub> <mo>:</mo> <mo>(</mo><msub><mtext>x</mtext><mn>24</mn></msub> <mo>=</mo> <mn>0</mn><mo>)</mo><mtext>. </mtext><mtext>Assume </mtext><msub><mtext>k</mtext><mn>26</mn></msub> <mo>:</mo> <mtext>Eq</mtext><mo>(</mo><mo>(</mo><msub><mtext>x</mtext><mn>24</mn></msub> <mo>=</mo> <mn>0</mn><mo>)</mo><mo>,</mo> <msub><mtext>h</mtext><mn>25</mn></msub><mo>,</mo> <msub><mtext>h</mtext><mn>25</mn></msub><mo>)</mo><mtext>. </mtext><mtext>Then </mtext><mtext>Eq</mtext><mo>(</mo><mo>(</mo><msub><mtext>x</mtext><mn>24</mn></msub> <mo>=</mo> <mn>0</mn><mo>)</mo><mo>,</mo> <msub><mtext>h</mtext><mn>25</mn></msub><mo>,</mo> <msub><mtext>h</mtext><mn>25</mn></msub><mo>)</mo><mtext>.</mtext></mrow></math>"
+  },
+  {
+    "name": "Statements.guarded",
+    "statement": "Let x₂₇ : ℚ. Assume h₂₈ : (x₂₇ ≠ 0). Then (x₂₇ ≠ 0).",
+    "notes": [],
+    "hypotheses": [28],
+    "status": "unchecked",
+    "latex": "\\text{Let }\\text{x}_{27} : \\mathbb{Q}\\text{. }\\text{Assume }\\text{h}_{28} : (\\text{x}_{27} \\ne 0)\\text{. }\\text{Then }(\\text{x}_{27} \\ne 0)\\text{.}",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>Let </mtext><msub><mtext>x</mtext><mn>27</mn></msub> <mo>:</mo> <mo>ℚ</mo><mtext>. </mtext><mtext>Assume </mtext><msub><mtext>h</mtext><mn>28</mn></msub> <mo>:</mo> <mo>(</mo><msub><mtext>x</mtext><mn>27</mn></msub> <mo>≠</mo> <mn>0</mn><mo>)</mo><mtext>. </mtext><mtext>Then </mtext><mo>(</mo><msub><mtext>x</mtext><mn>27</mn></msub> <mo>≠</mo> <mn>0</mn><mo>)</mo><mtext>.</mtext></mrow></math>"
+  },
+  {
+    "name": "Statements.either",
+    "statement": "Let p₂₉ : Prop. Let q₃₀ : Prop. Assume h₃₁ : p₂₉. Then (p₂₉ ∨ q₃₀).",
+    "notes": [],
+    "hypotheses": [31],
+    "status": "unchecked",
+    "latex": "\\text{Let }\\text{p}_{29} : \\text{Prop}\\text{. }\\text{Let }\\text{q}_{30} : \\text{Prop}\\text{. }\\text{Assume }\\text{h}_{31} : \\text{p}_{29}\\text{. }\\text{Then }(\\text{p}_{29} \\lor \\text{q}_{30})\\text{.}",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>Let </mtext><msub><mtext>p</mtext><mn>29</mn></msub> <mo>:</mo> <mtext>Prop</mtext><mtext>. </mtext><mtext>Let </mtext><msub><mtext>q</mtext><mn>30</mn></msub> <mo>:</mo> <mtext>Prop</mtext><mtext>. </mtext><mtext>Assume </mtext><msub><mtext>h</mtext><mn>31</mn></msub> <mo>:</mo> <msub><mtext>p</mtext><mn>29</mn></msub><mtext>. </mtext><mtext>Then </mtext><mo>(</mo><msub><mtext>p</mtext><mn>29</mn></msub> <mo>∨</mo> <msub><mtext>q</mtext><mn>30</mn></msub><mo>)</mo><mtext>.</mtext></mrow></math>"
+  },
+  {
+    "name": "Statements.both",
+    "statement": "Let p₃₂ : Prop. Let q₃₃ : Prop. Assume h₃₄ : p₃₂. Assume k₃₅ : q₃₃. Then (p₃₂ ∧ q₃₃).",
+    "notes": [],
+    "hypotheses": [34, 35],
+    "status": "unchecked",
+    "latex": "\\text{Let }\\text{p}_{32} : \\text{Prop}\\text{. }\\text{Let }\\text{q}_{33} : \\text{Prop}\\text{. }\\text{Assume }\\text{h}_{34} : \\text{p}_{32}\\text{. }\\text{Assume }\\text{k}_{35} : \\text{q}_{33}\\text{. }\\text{Then }(\\text{p}_{32} \\land \\text{q}_{33})\\text{.}",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>Let </mtext><msub><mtext>p</mtext><mn>32</mn></msub> <mo>:</mo> <mtext>Prop</mtext><mtext>. </mtext><mtext>Let </mtext><msub><mtext>q</mtext><mn>33</mn></msub> <mo>:</mo> <mtext>Prop</mtext><mtext>. </mtext><mtext>Assume </mtext><msub><mtext>h</mtext><mn>34</mn></msub> <mo>:</mo> <msub><mtext>p</mtext><mn>32</mn></msub><mtext>. </mtext><mtext>Assume </mtext><msub><mtext>k</mtext><mn>35</mn></msub> <mo>:</mo> <msub><mtext>q</mtext><mn>33</mn></msub><mtext>. </mtext><mtext>Then </mtext><mo>(</mo><msub><mtext>p</mtext><mn>32</mn></msub> <mo>∧</mo> <msub><mtext>q</mtext><mn>33</mn></msub><mo>)</mo><mtext>.</mtext></mrow></math>"
+  },
+  {
+    "name": "Statements.implies",
+    "statement": "Let p₃₆ : Prop. Assume h₃₇ : p₃₆. Then p₃₆.",
+    "notes": [],
+    "hypotheses": [37],
+    "status": "unchecked",
+    "latex": "\\text{Let }\\text{p}_{36} : \\text{Prop}\\text{. }\\text{Assume }\\text{h}_{37} : \\text{p}_{36}\\text{. }\\text{Then }\\text{p}_{36}\\text{.}",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>Let </mtext><msub><mtext>p</mtext><mn>36</mn></msub> <mo>:</mo> <mtext>Prop</mtext><mtext>. </mtext><mtext>Assume </mtext><msub><mtext>h</mtext><mn>37</mn></msub> <mo>:</mo> <msub><mtext>p</mtext><mn>36</mn></msub><mtext>. </mtext><mtext>Then </mtext><msub><mtext>p</mtext><mn>36</mn></msub><mtext>.</mtext></mrow></math>"
+  },
+  {
+    "name": "Statements.equivalent",
+    "statement": "Let p₃₈ : Prop. Then (p₃₈ ↔ p₃₈).",
+    "notes": [],
+    "hypotheses": [],
+    "status": "unchecked",
+    "latex": "\\text{Let }\\text{p}_{38} : \\text{Prop}\\text{. }\\text{Then }(\\text{p}_{38} \\iff \\text{p}_{38})\\text{.}",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>Let </mtext><msub><mtext>p</mtext><mn>38</mn></msub> <mo>:</mo> <mtext>Prop</mtext><mtext>. </mtext><mtext>Then </mtext><mo>(</mo><msub><mtext>p</mtext><mn>38</mn></msub> <mo>↔</mo> <msub><mtext>p</mtext><mn>38</mn></msub><mo>)</mo><mtext>.</mtext></mrow></math>"
+  },
+  {
+    "name": "Statements.negated",
+    "statement": "Let p₃₉ : Prop. Assume h₄₀ : ¬(p₃₉). Then ¬(p₃₉).",
+    "notes": [],
+    "hypotheses": [40],
+    "status": "unchecked",
+    "latex": "\\text{Let }\\text{p}_{39} : \\text{Prop}\\text{. }\\text{Assume }\\text{h}_{40} : \\neg(\\text{p}_{39})\\text{. }\\text{Then }\\neg(\\text{p}_{39})\\text{.}",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>Let </mtext><msub><mtext>p</mtext><mn>39</mn></msub> <mo>:</mo> <mtext>Prop</mtext><mtext>. </mtext><mtext>Assume </mtext><msub><mtext>h</mtext><mn>40</mn></msub> <mo>:</mo> <mo>¬</mo><mo>(</mo><msub><mtext>p</mtext><mn>39</mn></msub><mo>)</mo><mtext>. </mtext><mtext>Then </mtext><mo>¬</mo><mo>(</mo><msub><mtext>p</mtext><mn>39</mn></msub><mo>)</mo><mtext>.</mtext></mrow></math>"
+  },
+  {
+    "name": "Statements.witness",
+    "statement": "Let x₄₁ : ℕ. Then (∃ y₄₂ : ℕ, (y₄₂ = x₄₁)).",
+    "notes": [],
+    "hypotheses": [],
+    "status": "unchecked",
+    "latex": "\\text{Let }\\text{x}_{41} : \\mathbb{N}\\text{. }\\text{Then }(\\exists \\text{y}_{42} : \\mathbb{N}, (\\text{y}_{42} = \\text{x}_{41}))\\text{.}",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>Let </mtext><msub><mtext>x</mtext><mn>41</mn></msub> <mo>:</mo> <mo>ℕ</mo><mtext>. </mtext><mtext>Then </mtext><mo>(</mo><mo>∃</mo> <msub><mtext>y</mtext><mn>42</mn></msub> <mo>:</mo> <mo>ℕ</mo><mo>,</mo> <mo>(</mo><msub><mtext>y</mtext><mn>42</mn></msub> <mo>=</mo> <msub><mtext>x</mtext><mn>41</mn></msub><mo>)</mo><mo>)</mo><mtext>.</mtext></mrow></math>"
+  },
+  {
+    "name": "Statements.universal",
+    "statement": "Let x₄₃ : ℕ. Then (x₄₃ = x₄₃).",
+    "notes": [],
+    "hypotheses": [],
+    "status": "unchecked",
+    "latex": "\\text{Let }\\text{x}_{43} : \\mathbb{N}\\text{. }\\text{Then }(\\text{x}_{43} = \\text{x}_{43})\\text{.}",
+    "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mtext>Let </mtext><msub><mtext>x</mtext><mn>43</mn></msub> <mo>:</mo> <mo>ℕ</mo><mtext>. </mtext><mtext>Then </mtext><mo>(</mo><msub><mtext>x</mtext><mn>43</mn></msub> <mo>=</mo> <msub><mtext>x</mtext><mn>43</mn></msub><mo>)</mo><mtext>.</mtext></mrow></math>"
+  }
+]

@@ -43,6 +43,14 @@
     "@danielsimonjr/mathts-plot": "^0.6.0",
     "yaml": "^2.3.0"
   },
+  "peerDependencies": {
+    "@danielsimonjr/mathts-lean": "^0.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@danielsimonjr/mathts-lean": {
+      "optional": true
+    }
+  },
   "devDependencies": {
     "@types/node": "^26.4.0",
     "@xmldom/xmldom": "^0.9.12",

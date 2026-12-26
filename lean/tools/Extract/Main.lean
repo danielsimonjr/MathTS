@@ -15,6 +15,7 @@ private partial def tree (counter : IO.Ref Nat) (e : Expr)
     (scope : Bindings := []) (depth : Nat := 0) : MetaM Json := do
   if depth > 64 then throwError "expression depth limit exceeded"
   match e.consumeMData with
+  | .sort .zero => return Json.mkObj [("tag","const"), ("name","Prop")]
   | .const name _ => return Json.mkObj [("tag","const"), ("name",toJson name.toString)]
   | .lit (.natVal n) => return Json.mkObj [("tag","nat"), ("value",toJson (toString n))]
   | .fvar key =>
@@ -58,7 +59,9 @@ private def computability (env : Environment) (c : ConstantInfo) : String :=
   -- Partial recursion is exposed as an opaque kernel declaration with a
   -- compiler-generated companion. Use its safety field, never the printed body.
   let companion := env.find? (Compiler.mkUnsafeRecName c.name)
-  if c.isPartial || companion.any (·.isPartial) then "partial"
+  -- Terminating structural definitions also get a partial compiler companion.
+  -- Only consult the companion when the kernel declaration itself is opaque.
+  if c.isPartial || (c matches .opaqueInfo _) && companion.any (·.isPartial) then "partial"
   else if c.isUnsafe then "unknown"
   else if let .opaqueInfo _ := c then "opaque"
   else if isNoncomputable env c.name then "noncomputable"

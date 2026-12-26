@@ -3,7 +3,10 @@ import { lstatSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { parseLeanExtraction } from '../../src/read/schema.ts';
+import { existsSync } from 'node:fs';
+const { parseLeanExtraction } = existsSync(new URL('../../src/read/schema.ts', import.meta.url))
+  ? await import('../../src/read/schema.ts')
+  : await import('../../dist/index.js');
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 
@@ -23,7 +26,8 @@ function namesValid(list) {
 function runIsolated(
   { module, decl, source, inspect = false, dependencies = false, stop = '' },
   root = process.env.LEAN_SYSROOT,
-  values = false
+  values = false,
+  outline = false
 ) {
   if (
     !module ||
@@ -78,7 +82,7 @@ function runIsolated(
     resolve(root),
     '/lean',
     '--ro-bind',
-    join(here, 'Main.lean'),
+    join(here, outline ? '../Outline/Main.lean' : 'Main.lean'),
     '/Extract.lean',
     '--ro-bind',
     src,
@@ -90,6 +94,7 @@ function runIsolated(
     '-ec',
     'case "$(lean --version)" in "Lean (version 4.37.1,"*) ;; *) exit 2 ;; esac\n' +
       'if [ "$6" = "values" ]; then exec lean --run TranslationFixture.lean; fi\n' +
+      'if [ "$6" = "outline" ]; then exec lean --run /Extract.lean "$1" "$2"; fi\n' +
       'lean -o "/tmp/$1.olean" "$1.lean" >&2\n' +
       'exec lean --run /Extract.lean "$1" "$2" "$3" "$4" "$5"',
     'extract',
@@ -98,7 +103,7 @@ function runIsolated(
     inspect ? 'inspect' : 'strict',
     dependencies ? 'yes' : 'no',
     stop,
-    values ? 'values' : 'inspect',
+    values ? 'values' : outline ? 'outline' : 'inspect',
   ];
   let output;
   try {
@@ -116,6 +121,18 @@ function runIsolated(
     );
   }
   return output;
+}
+
+/**
+ * Repository-only outline experiment. Re-elaboration runs source code inside the same sandbox.
+ * The returned text is untrusted and must be checked by the outline reader.
+ */
+export function isolatedOutline({ module, decl, source, allowExternalCode }) {
+  if (allowExternalCode !== true || typeof source !== 'string' || !source)
+    throw new TypeError('An explicit source directory and consent are required');
+  if (typeof decl !== 'string' || decl.split(',').length > 8)
+    throw new RangeError('Expected at most eight theorems');
+  return runIsolated({ module, decl, source }, process.env.LEAN_SYSROOT, false, true);
 }
 
 /** Obtain example values from the fixed translation fixture inside the same isolated runtime. */

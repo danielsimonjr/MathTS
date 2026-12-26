@@ -77,6 +77,19 @@ test('the audit records each ordered rule, guard, matching override and callback
   );
   for (const row of rows)
     assert.ok(row.length === 7 && row[6], 'missing proof target for ' + row[0]);
+  const lemmas = readFileSync(
+    new URL('../../lean/lake/MathTS/Cert/Simplify.lean', import.meta.url),
+    'utf8'
+  );
+  assert.deepEqual(
+    [...lemmas.matchAll(/^-- (.+)\ntheorem rule(\d+) /gm)].map(([, pattern, number]) => [
+      number,
+      '`' + pattern + '`',
+    ]),
+    rows
+      .filter(([number]) => !['1', '2', '23', '39'].includes(number))
+      .map((row) => row.slice(0, 2))
+  );
   assert.equal(simplify.rules[22], simplify.rules[38]);
 });
 

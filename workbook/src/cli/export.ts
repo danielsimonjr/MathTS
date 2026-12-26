@@ -1,3 +1,4 @@
+import { leanCommand } from './lean.js';
 import { writeFileAtomic } from '../execution/fs-atomic.js';
 import { parseWorkbook } from '../document/parser.js';
 import { createExecutor } from '../execution/executor.js';
@@ -15,7 +16,7 @@ import { buildRenderDoc } from './render.js';
 /**
  * Export a workbook as HTML, TeX, JSON, PDF or ipynb (`mtsw export`).
  *
- * The command runs the workbook first, unless `--no-run` is given. If the run fails as a
+ * Lean export is static. Other formats run the workbook first, unless `--no-run` is given. If the run fails as a
  * whole (a result with the id `(workbook)`, for example a dependency cycle), the export
  * stops with exit code 1. The `json` format needs a run. The `pdf` format needs `-o`.
  * Without `-o`, the rendered text goes to stdout.
@@ -31,7 +32,13 @@ export async function exportCommand(args: string[]): Promise<CommandResult> {
       ? { stdout: jsonEnvelope('export', false, null, problems), stderr: '', exitCode: 1 }
       : { stdout: '', stderr: problems.join('\n'), exitCode: 1 };
 
-  const format = flagValue(args, '--format') ?? 'html';
+  // Alternate spellings must never turn a static Lean request into a default HTML run.
+  const formats = args.flatMap((a, i) =>
+    a === '--format' || a === '-f' ? [args[i + 1]] : a.startsWith('--format=') ? [a.slice(9)] : []
+  );
+  if (formats.includes('lean') && formats.length > 1) return fail(['Conflicting export formats']);
+  const format = formats[0] ?? 'html';
+  if (format === 'lean') return leanCommand(args, 'export');
   if (
     format !== 'html' &&
     format !== 'tex' &&
@@ -39,13 +46,13 @@ export async function exportCommand(args: string[]): Promise<CommandResult> {
     format !== 'pdf' &&
     format !== 'ipynb'
   ) {
-    return fail([`Unknown format '${format}' (supported: html, tex, json, pdf, ipynb)`]);
+    return fail([`Unknown format '${format}' (supported: html, tex, json, pdf, ipynb, lean)`]);
   }
 
   const file = firstPositional(args);
   if (!file)
     return fail([
-      'Usage: mtsw export <file> [--format html|tex|json|pdf|ipynb] [--fragment] [-o out] [--no-run]',
+      'Usage: mtsw export <file> [--format html|tex|json|pdf|ipynb|lean] [--fragment] [-o out] [--no-run]',
     ]);
 
   const read = readFile(file);

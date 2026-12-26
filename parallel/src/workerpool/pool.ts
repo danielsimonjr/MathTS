@@ -919,8 +919,8 @@ export class MathWorkerPool {
   async sum(data: Float64Array, options?: TaskOptions): Promise<ParallelResult<number>> {
     data = toFloat64Data('sum', data);
     return this.reduceScalar(data, options, {
-      // Pairwise, as in the chunk kernel and in ComputePool's sequential path: the result
-      // must not depend on whether the call crossed the parallel threshold.
+      // Each worker and the final reduction use pairwise addition. Chunking changes
+      // the addition tree, so low bits can differ from the sequential result.
       sequential: () => _workerPairwiseSum(data),
       task: 'sumChunk',
       reducePartials: (parts) => _workerPairwiseSum(parts),
@@ -1498,7 +1498,8 @@ export class MathWorkerPool {
   async norm(data: Float64Array, options?: TaskOptions): Promise<ParallelResult<number>> {
     data = toFloat64Data('norm', data);
     // Chunks return scaled `[scale, ssq]` partials (BLAS dnrm2), combined scale-aware, so a
-    // vector of 1e200s gives a finite norm instead of Infinity.
+    // vector of 1e200s gives a finite norm instead of Infinity. Chunk boundaries
+    // affect rounding, and partials cannot recover core norm2's exact overflow test.
     return this.reduceScalar<[number, number]>(data, options, {
       sequential: () => _workerCombineScaledSsq([_workerScaledSsq(data)]),
       task: 'normChunk',

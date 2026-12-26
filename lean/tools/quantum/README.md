@@ -45,8 +45,109 @@ definitions. Use `--inspect` only to review flagged candidates.
 
 The tables occupied 8,091,110 bytes. Local selection and comparison took
 0.28 seconds excluding downloads. All 51 candidates passed the filter.
-Repeat this inexpensive check when revising the pin. Full Lean extraction,
-including Mathlib cache time and disk consumption, remains unmeasured.
+Repeat this inexpensive check when revising the pin.
+
+## Manual extraction preflight for #3048
+
+Use the CSV directory from the preceding step, Linux, Python 3.10+ and curl
+8.4+ with HTTPS. Run only on demand, outside CI.
+
+```sh
+python3 -B preflight.py "$root"
+```
+
+The probe rechecks the strict catalogue filter before any network requests.
+For result 338, it reads the build settings, lockfile, statement, proof and
+check module, plus the pinned Mathlib import index. It checks the byte count
+and SHA-256 of each response, using seven fixed HTTPS requests with no
+redirects, at most 12 seconds each. A temporary directory holds the files
+until measurement. No upstream source is loaded into Lean or run.
+
+On Linux x86-64, the audit took 1.046 s and downloading and checking those
+seven files took 0.909 s. They used 470,099 bytes, or 491,520 allocated
+bytes including the directory, excluding the existing CSVs. The check file
+links the statement to `TemperleyLiebB.su2_level_k_fusion_rules_proved`.
+This measures source retrieval only. There is no kernel check, compiled
+extraction timing or declaration JSON from this probe.
+
+### Manual 4.33.1 build and decision
+
+The larger trial uses [the same upstream commit](https://github.com/formal-math-library/quantum-topology/tree/4934c65b02a1a91fbdcd7ddc4a69bfd1e335ccbf/library),
+the [Lean 4.33.1 Linux release](https://github.com/leanprover/lean4/releases/tag/v4.33.1)
+and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. It runs separately
+from the normal compiler and never edits the 4.37.1 pin. Run from the
+repository root on an unprivileged Linux x86-64 runner with Python 3.10+,
+Node 22.18+, Git, curl, GNU tar, zstd, prlimit and Bubblewrap with user
+namespaces. Use a disposable runner, no secrets or persisted Git credentials,
+and enough space for the compressed assets, sources and unpacked caches.
+The output directory must be new.
+
+```sh
+# Offline checks against the two committed compiler fixtures.
+node lean/tools/quantum/verify.mjs
+python3 -B lean/tools/quantum/test_spike.py
+
+# Download only the historical toolchain and check the local extractor.
+python3 -B lean/tools/quantum/spike.py --output /tmp/compiler-test
+
+# Also audit, stage, compile and inspect the upstream fusion proof.
+python3 -B lean/tools/quantum/spike.py --output /tmp/r0338 --build-r0338
+```
+
+`lean-4.33.1.json` records only MathTS's own `LeanFixture.natSub`,
+`ratSub` and `shadow`. The unchanged extractor produced the same declarations
+as the 4.37.1 fixture apart from trailing spaces in two doc comments.
+The comparison normalizes those spaces across versions. Regeneration for
+4.33.1 must match exactly after JSON parsing.
+
+The host verifies the toolchain SHA-256, fetches the pinned Git tree with
+blob filtering, and runs the strict seven-table audit. It follows the
+reviewed R0338 imports, checks the source path list digest and inspects the
+additional proof dependencies for flagged files. The verified manifest
+pins all nine package revisions. The selected build requires 339 Canon
+files plus the check module and 291 direct Mathlib imports. The 3,748
+transitive cache filenames are computed offline by pinned Mathlib code
+and checked against a committed digest of the sorted list. Only those
+filenames may be requested over HTTPS from Mathlib's master and legacy
+containers. The filename digest checks the request list, not the contents
+of remote binaries. Treat even valid cache archives as untrusted.
+
+Every Lake invocation, cache unpack, compilation and module load runs in a
+network-isolated namespace with an empty home. Only a temporary Lake
+directory and private temporary storage are writable to the compiler.
+No untrusted build executes on the host. The final target is
+`lake build Check.R0338`. The extractor loads the indexed proof module
+directly and requires the full `_proved` name, a matching module and
+compiler, a valid schema and only the usual allowed axioms. Never use the
+statement module as a substitute or enable inspection mode to bypass a
+failure.
+
+The output contains `metrics.json`, `smoke.json` after compiler validation
+and `proof.json` only after a successful strict extraction. Disk figures
+are allocated scratch bytes sampled after each stage, excluding the output
+directory. They are not continuous peak measurements. Do not publish or
+commit upstream JSON automatically. Review the statement, dependencies,
+axioms, attribution and licensing first. A result remains unchecked until
+independent replay.
+
+#### Local measurement and decision
+
+A fresh trial with 17 GB of scratch headroom stopped after 82.196 s. The
+compiler installation took 28.719 s, sparse audit and source staging
+13.062 s, dependencies 14.389 s, compiler compatibility 7.627 s and cache
+resolution 17.702 s. At that point the scratch directory occupied
+3,298,062,336 bytes. The network proxy refused HTTPS CONNECT to
+`lakecache.blob.core.windows.net` with HTTP 403 for both official
+containers. The first cache file, `001270fd056315d0.ltar`, transferred
+zero bytes. A separate uncached build attempt completed 66 dependency
+builds in 57.103 s before the one-minute trial ended. It did not reach
+the proof.
+
+Repeat the selected job only on a runner with access to the official
+cache. The local numbers do not measure the completed R0338 build or
+extraction. Keep this opt-in and outside routine CI until a successful
+run establishes total cost and an independent review justifies importing
+the result.
 
 ## Evidence limits
 

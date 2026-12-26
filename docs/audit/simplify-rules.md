@@ -6,6 +6,24 @@
 
 This is a behavior audit of the simplifier sources at `6d5bedbc` and a list of proof obligations. A passing probe reproduces an observation. Formal proof coverage must be checked separately. The audit changes no defaults.
 
+## Checked rational cases
+
+[Rule lemmas](../../lean/lake/MathTS/Cert/Simplify.lean) cover the 50
+algebraic positions in this register for exact rational operands. Each
+`ruleN` carries the pattern of row N. The source test checks this mapping
+against both the table and the installed rules. The Lean job separately
+checks the theorem inventory and replays the compiled terms.
+
+Operands must already be defined. Powers use natural exponents, with an
+explicit reciprocal for negative powers. Division requires a nonzero
+denominator even when Lean can assign a value at zero. For example, rule
+53 retains both nonzero conditions. Rule 13 covers a natural power and
+does not justify the real square root split at negative factors.
+
+The rational lemmas give no assurance about arbitrary callback evaluations
+(1, 23 and 39), logarithms (2), noncommuting matrices, floating-point
+rounding or more general real and complex powers. See #3034 and #3040.
+
 ## Definedness decision for proof consumers
 
 Use **equality everywhere on the stated input domain** for a universal claim from `isAlways`. Require the two original expressions to be defined at every allowed input and to have the same value there. Evaluate domain conditions before cancellation. An unresolved condition must remain a hypothesis or yield an unknown result. The current boolean API can conflate unknown with false.
