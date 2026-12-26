@@ -19,7 +19,7 @@ it('keeps independent sampling streams and restarts each on a seed change', () =
   };
   const random = createRandom(dependencies);
   const scalar = createRandomNumber(dependencies);
-  const integer = createRandomInt({ ...dependencies, log2: (n) => Math.log2(Number(n)) });
+  const integer = createRandomInt({ ...dependencies, log2: (n: bigint) => Math.log2(Number(n)) });
   const pick = createPickRandom(dependencies);
   const values = ['a', 'b', 'c', 'd'];
 
