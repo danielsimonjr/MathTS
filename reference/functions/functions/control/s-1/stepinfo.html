@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; stepinfo</div>
 </header>
-<h1>stepinfo</h1>
+<h1 id="stepinfo">stepinfo</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/simulation.ts"><code>functions/src/control/simulation.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">stepinfo(yOrSys: LtiModelInput | ControlVectorInput, tOrOpts?: ControlVectorInput | StepInfoOptions, yfinalOrOpts?: number | StepInfoOptions, yinitOrOpts?: number | StepInfoOptions, maybeOpts?: StepInfoOptions): StepInfoResult</code></pre>
 <p><strong>See Also:</strong> <a href="../d/dimpulse.html"><code>dimpulse</code></a> · <a href="../d/dlsim.html"><code>dlsim</code></a> · <a href="../d/dstep.html"><code>dstep</code></a> · <a href="../i-k/impulse.html"><code>impulse</code></a> · <a href="../i-k/initial.html"><code>initial</code></a> · <a href="../l-m/lsim.html"><code>lsim</code></a> · <a href="../l-m/lsiminfo.html"><code>lsiminfo</code></a> · <a href="stateResponse.html"><code>stateResponse</code></a></p>
 <p>Step-response performance metrics.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>{ riseTime, transientTime, settlingTime, settlingMin, settlingMax, overshoot, undershoot, peak, peakTime }</code>.</li><li>The rise time runs from 10 to 90 percent of <code>yfinal - yinit</code> with linear interpolation, and the settling time uses the 2 percent band.</li><li>Accepts a single-input single-output model, or a sampled response with an optional time vector, <code>yfinal</code> and <code>yinit</code>.</li><li><code>opts</code> changes the rise limits and the settling threshold.</li><li>A first-order lag has a rise time of about <code>2.197</code> and a settling time of about <code>3.912</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = stepinfo(tf([1], [1, 1]));
 Math.round(r.riseTime * 1e6) / 1e6; // =&gt; 2.197225
 Math.round(r.settlingTime * 1e6) / 1e6; // =&gt; 3.912026</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="step.html"><code>step</code></a>, <a href="../l-m/lsiminfo.html"><code>lsiminfo</code></a>, <a href="../d/damp.html"><code>damp</code></a>.</p>
 </div>
 </body>

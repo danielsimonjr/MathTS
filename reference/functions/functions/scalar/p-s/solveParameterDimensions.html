@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; solveParameterDimensions</div>
 </header>
-<h1>solveParameterDimensions</h1>
+<h1 id="solveparameterdimensions">solveParameterDimensions</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/scalar-dimension.ts"><code>functions/src/scalar/scalar-dimension.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">solveParameterDimensions(node: ScalarNode, dims: Readonly&lt;Record&lt;string, RationalDimension&gt;&gt;, target: RationalDimension, parameters: readonly string[], options?: { readonly dimensionlessOnly?: boolean }): ParameterDimensionResult</code></pre>
 <p><strong>See Also:</strong> <a href="../g-n/inferScalarDimension.html"><code>inferScalarDimension</code></a> · <a href="../t-z/unitToRationalDimension.html"><code>unitToRationalDimension</code></a></p>
 <p>Solves unknown parameter dimensions so a scalar tree matches a target dimension.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>One walk of the tree collects, for each of the seven SI components, the equations the unknown <code>parameters</code> must satisfy: both sides of <code>+</code>/<code>-</code> agree, a transcendental argument and a non-literal exponent are dimensionless, and the root equals <code>target</code>.</li><li>The component systems are solved exactly with a rational nullspace, so the returned dimensions carry exact <code>Fraction</code> exponents.</li><li>Returns <code>{ solved }</code> (one <code>RationalDimension</code> per parameter), <code>{ underdetermined }</code> (the names not fixed by the equations, or one sitting in an exponent), or <code>{ inconsistent: true }</code> (no values satisfy the tree, including a symbol neither in <code>dims</code> nor in <code>parameters</code>).</li><li><code>x + c</code> with a length <code>x</code> solves <code>c</code> as a length; <code>sin(c * t)</code> with a time <code>t</code> solves <code>c</code> as one over <code>t</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const dims = { t: unitToRationalDimension('s') };
 const len = unitToRationalDimension('m');
 const solved = solveParameterDimensions(
@@ -69,7 +69,7 @@ const solved = solveParameterDimensions(
   ['c']
 );
 solved.solved.c.toString(); // =&gt; '1,0,-1,0,0,0,0'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g-n/inferScalarDimension.html"><code>inferScalarDimension</code></a> checks a tree with known dimensions, and <a href="../t-z/unitToRationalDimension.html"><code>unitToRationalDimension</code></a>.</p>
 </div>
 </body>

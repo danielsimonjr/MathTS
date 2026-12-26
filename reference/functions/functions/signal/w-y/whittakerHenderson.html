@@ -48,19 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; whittakerHenderson</div>
 </header>
-<h1>whittakerHenderson</h1>
+<h1 id="whittakerhenderson">whittakerHenderson</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/whittaker-henderson.ts"><code>functions/src/signal/filters/whittaker-henderson.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/whittaker-henderson.ts"><code>signal/src/signal/filters/whittaker-henderson.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">whittakerHenderson(signal: RealVec, opts: WhittakerHendersonOptions = {}): WhittakerHendersonResult</code></pre>
+<pre><code class="language-ts">whittakerHenderson(signal: RealVec, opts?: WhittakerHendersonOptions): WhittakerHendersonResult</code></pre>
 <p>Whittaker-Henderson smoothing.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>whittakerHenderson(signal, lamb?, order?, weights?)</code> minimizes <code>Σ wᵢ (yᵢ - xᵢ)² + lamb Σ (Δ^order x)ᵢ²</code> and returns <code>{ x, lamb }</code>; a larger <code>lamb</code> smooths more.</li><li>The default <code>lamb</code> is the REML estimate.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">whittakerHenderson([0, 1, 0, 1], 5).x.length; // =&gt; 4</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-1/savgolFilter.html"><code>savgolFilter</code></a> smooths with local polynomials instead.</p>
 </div>
 </body>

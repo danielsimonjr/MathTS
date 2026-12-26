@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">transforms</a> &rsaquo; mat4Perspective</div>
 </header>
-<h1>mat4Perspective</h1>
+<h1 id="mat4perspective">mat4Perspective</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/transforms/mat4.ts"><code>geometry/src/transforms/mat4.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">mat4Perspective&lt;T extends KernelOutput&gt;(out: T, fovY: number, aspect: number, near: number, far: number, depthRange?: Mat4DepthRange, outOff?: number): T</code></pre>
 <p><strong>See Also:</strong> <a href="mat3ToQuat.html"><code>mat3ToQuat</code></a> · <a href="mat4Compose.html"><code>mat4Compose</code></a> · <a href="mat4Decompose.html"><code>mat4Decompose</code></a> · <a href="mat4Determinant.html"><code>mat4Determinant</code></a> · <a href="mat4Invert.html"><code>mat4Invert</code></a> · <a href="mat4LookAt.html"><code>mat4LookAt</code></a> · <a href="mat4Multiply.html"><code>mat4Multiply</code></a> · <a href="mat4Orthographic.html"><code>mat4Orthographic</code></a></p>
 <p>Perspective projection matrix in place (column-major).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>out[0] = focal / aspect</code> and <code>out[5] = focal</code> with <code>focal = 1 / tan(fovY / 2)</code>; the depth columns follow the <code>depthRange</code> convention.</li><li><code>depthRange</code> is <code>'negative-one-to-one'</code> (WebGL, the default) or <code>'zero-to-one'</code> (Vulkan/Metal), matching the clip-space depth convention.</li><li><code>near</code> and <code>far</code> are camera-space distances to the depth planes, positive; column-major.</li><li>No allocation, no throw; a <code>fovY</code> of <code>±π</code> puts <code>1/tan</code> at infinity without diagnostics.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const p = mat4Perspective([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], Math.PI / 4, 1, 1, 10);
 p; // =&gt; [2.414213562373095, 0, 0, 0, 0, 2.414213562373095, 0, 0, 0, 0, -1.2222222222222223, -1, 0, 0, -2.2222222222222223, 0]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const p01 = mat4Perspective(
   [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
   Math.PI / 4,
@@ -73,8 +73,8 @@ p; // =&gt; [2.414213562373095, 0, 0, 0, 0, 2.414213562373095, 0, 0, 0, 0, -1.22
 );
 p01; // =&gt; [2.414213562373095, 0, 0, 0, 0, 2.414213562373095, 0, 0, 0, 0, -1.1111111111111112, -1, 0, 0, -1.1111111111111112, 0]</code></pre>
 <p>The <code>'zero-to-one'</code> convention moves the depth mapping.</p>
-<h2>See Also</h2>
-<p><code>mat4Orthographic</code> is the parallel projection; <code>mat4LookAt</code> gives the view matrix of a real camera.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="mat4Orthographic.html"><code>mat4Orthographic</code></a> is the parallel projection; <a href="mat4LookAt.html"><code>mat4LookAt</code></a> gives the view matrix of a real camera.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; explicit</div>
 </header>
-<h1>explicit</h1>
+<h1 id="explicit">explicit</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/expression-forms/explicit-values.ts"><code>functions/src/cas/expression-forms/explicit-values.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">explicit(expr: SymInput, values: Readonly&lt;Record&lt;string, SymInput&gt;&gt;, names: readonly string[] = Object.keys(values)): string</code></pre>
 <p><strong>See Also:</strong> <a href="../d-2/decomp.html"><code>decomp</code></a></p>
 <p>Substitute values into an expression.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>explicit(expr, values, names?)</code> replaces the names of the expression with their values from the record; <code>names</code> picks the ones to replace, default all of the record.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">explicit('x^2 + y^2', { x: 3, y: 4 }); // =&gt; '3 ^ 2 + 4 ^ 2'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-2/decomp.html"><code>decomp</code></a>, <a href="../../support/c-w/evaluate.html"><code>evaluate</code></a>, <a href="../t-z/vpa.html"><code>vpa</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">type-guards</a> &rsaquo; isFraction</div>
 </header>
-<h1>isFraction</h1>
+<h1 id="isfraction">isFraction</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-core"><code>@danielsimonjr/mathts-core</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/core/src/type-guards/is.ts"><code>core/src/type-guards/is.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">isFraction(x: unknown): x is Fraction</code></pre>
 <p><strong>See Also:</strong> <a href="isArray.html"><code>isArray</code></a> · <a href="isBigInt.html"><code>isBigInt</code></a> · <a href="isBoolean.html"><code>isBoolean</code></a> · <a href="isDate.html"><code>isDate</code></a> · <a href="isFunction.html"><code>isFunction</code></a> · <a href="isNull.html"><code>isNull</code></a> · <a href="isObject.html"><code>isObject</code></a> · <a href="../i-2/isRegExp.html"><code>isRegExp</code></a></p>
 <p>Test whether a value is a native <code>Fraction</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>True when <code>Object.getPrototypeOf(x).isFraction === true</code>, so the guard also accepts a <code>Fraction</code> that another instance built.</li><li><code>bigint</code>, rational <code>number</code> values and every non-object return <code>false</code>.</li><li>Use <code>numeratorDenominator</code> when the reduced <code>bigint</code> pair is needed rather than the class.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">isFraction(new Fraction(1n, 2n)); // =&gt; true</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">isFraction(0.5); // =&gt; false
 isFraction({ numerator: 1n, denominator: 2n }); // =&gt; false</code></pre>
-<h2>See Also</h2>
-<p><code>isBigNumber</code>, <code>isComplex</code>, and <code>numeratorDenominator</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../factory-substrate/c-r/isBigNumber.html"><code>isBigNumber</code></a>, <a href="../../../functions/shared/i/isComplex.html"><code>isComplex</code></a>, and <a href="../../numeric/a-r/numeratorDenominator.html"><code>numeratorDenominator</code></a>.</p>
 </div>
 </body>
 </html>

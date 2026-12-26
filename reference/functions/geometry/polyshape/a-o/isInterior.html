@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">polyshape</a> &rsaquo; isInterior</div>
 </header>
-<h1>isInterior</h1>
+<h1 id="isinterior">isInterior</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/polyshape/polyshape.ts"><code>geometry/src/polyshape/polyshape.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,10 +57,10 @@ th { background: var(--surface); }
 isInterior(ps: Polyshape, xOrPoints: readonly number[] | readonly (readonly number[])[], y?: readonly number[]): boolean[]</code></pre>
 <p><strong>See Also:</strong> <a href="addboundary.html"><code>addboundary</code></a> · <a href="boundary.html"><code>boundary</code></a> · <a href="boundaryshape.html"><code>boundaryshape</code></a> · <a href="holes.html"><code>holes</code></a> · <a href="inpolygon.html"><code>inpolygon</code></a> · <a href="ishole.html"><code>ishole</code></a> · <a href="isinterior-2.html"><code>isinterior</code></a> · <a href="issimplified.html"><code>issimplified</code></a></p>
 <p>Unified interiority predicate: polyshape point test, or Delaunay interior classification.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>On a <code>Polyshape</code>: <code>isInterior(ps, queryPoint(s) or xq, yq?)</code> returns per-point <code>true</code> when the point is inside or on the boundary — the MATLAB <code>isInterior</code> spelling of <code>isinterior</code>.</li><li>On a <code>DelaunayTriangulation</code>: <code>isInterior(dt)</code> returns a boolean per triangle, classifying which triangles sit inside the constraint (the constrained-Delaunay interior flag).</li><li>The <code>isinterior</code> name covers only the polyshape overload; <code>isInterior</code> dispatches by the type it receives.</li><li>The two names differ only by case, so <a href="isinterior-2.html"><code>isinterior</code></a> has its own page, stored as <code>isinterior-2.md</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const sq = polyshape([
   [0, 0],
   [4, 0],
@@ -68,7 +68,7 @@ isInterior(ps: Polyshape, xOrPoints: readonly number[] | readonly (readonly numb
   [0, 3],
 ]);
 isInterior(sq, [1, 1]); // =&gt; [true]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const sq = polyshape([
   [0, 0],
   [4, 0],
@@ -79,8 +79,8 @@ isInterior(sq, [
   [1, 1],
   [9, 9],
 ]); // =&gt; [true, false]</code></pre>
-<h2>See Also</h2>
-<p><code>isinterior</code> is the MATLAB lowercase spelling (same result for polyshapes); <code>inpolygon</code> is the raw-vertex form with the separate <code>on</code> flag.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="isinterior-2.html"><code>isinterior</code></a> is the MATLAB lowercase spelling (same result for polyshapes); <a href="inpolygon.html"><code>inpolygon</code></a> is the raw-vertex form with the separate <code>on</code> flag.</p>
 </div>
 </body>
 </html>

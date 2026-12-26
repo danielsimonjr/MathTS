@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; pulsewidth</div>
 </header>
-<h1>pulsewidth</h1>
+<h1 id="pulsewidth">pulsewidth</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/measurements/pulse-metrics.ts"><code>functions/src/signal/measurements/pulse-metrics.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/measurements/pulse-metrics.ts"><code>signal/src/signal/measurements/pulse-metrics.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">pulsewidth(x: SignalInput, opts?: PulseTrainOptions): PulseResult</code></pre>
 <p><strong>See Also:</strong> <a href="../d-2/dutycycle.html"><code>dutycycle</code></a> · <a href="../f-1/falltime.html"><code>falltime</code></a> · <a href="../m-1/midcross.html"><code>midcross</code></a> · <a href="../n-o/overshoot.html"><code>overshoot</code></a> · <a href="pulseperiod.html"><code>pulseperiod</code></a> · <a href="pulsesep.html"><code>pulsesep</code></a> · <a href="../r-1/risetime.html"><code>risetime</code></a> · <a href="../s-1/settlingtime.html"><code>settlingtime</code></a></p>
 <p>Width of each pulse.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>pulsewidth(x, opts?)</code> measures each pulse of a two-level waveform between its mid crossings, matching MATLAB <code>pulsewidth</code>.</li><li>The result is <code>{ values, initialCross, finalCross, nextCross, level }</code>; <code>midPercent</code> shifts the reference level (default 50).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">pulsewidth([0, 0, 0, 2, 2, 2, 0, 0, 2, 2, 2, 0]).values; // =&gt; [3, 3]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="pulseperiod.html"><code>pulseperiod</code></a> measures the time to the next pulse.</p>
 </div>
 </body>

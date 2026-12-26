@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; asymptotic</div>
 </header>
-<h1>asymptotic</h1>
+<h1 id="asymptotic">asymptotic</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-core/advanced.ts"><code>functions/src/cas/symbolic-core/advanced.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">asymptotic(expr: string, varName: string, towards: f64 = Infinity): { leadingTerm: string; order: f64; coefficient: f64 }</code></pre>
 <p><strong>See Also:</strong> <a href="../c-2/curl.html"><code>curl</code></a> · <a href="../g-h/groebnerBasis-2.html"><code>groebnerBasis</code></a> · <a href="../m/minimalPolynomial.html"><code>minimalPolynomial</code></a> · <a href="../n-o/odeGeneral.html"><code>odeGeneral</code></a> · <a href="../p-q/piecewise.html"><code>piecewise</code></a></p>
 <p>The leading term and growth order of an expression.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>asymptotic(expr, variable, towards?)</code> returns <code>{ leadingTerm, order, coefficient }</code> for <code>variable -&gt; towards</code> (<code>Infinity</code> by default): the leading term as text, its power <code>order</code>, and the coefficient as a number.</li><li>The exact path works through series at infinity; a numeric fallback measures the growth rate at large values when no exact leading term is found.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">asymptotic('(x^2 + 1) / x', 'x', Infinity); // =&gt; { leadingTerm: '1*x', order: 1, coefficient: 1 }</code></pre>
-<h2>See Also</h2>
-<p><a href="../a-1/AsymptoticSum.html"><code>AsymptoticSum</code></a>, <a href="../a-1/AsymptoticIntegrate.html"><code>AsymptoticIntegrate</code></a>, <code>series</code>, <a href="../t-z/taylor.html"><code>taylor</code></a>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../a-1/AsymptoticSum.html"><code>AsymptoticSum</code></a>, <a href="../a-1/AsymptoticIntegrate.html"><code>AsymptoticIntegrate</code></a>, <a href="../s-1/series-2.html"><code>series</code></a>, <a href="../t-z/taylor.html"><code>taylor</code></a>.</p>
 </div>
 </body>
 </html>

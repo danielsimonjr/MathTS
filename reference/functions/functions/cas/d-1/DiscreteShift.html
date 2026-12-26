@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; DiscreteShift</div>
 </header>
-<h1>DiscreteShift</h1>
+<h1 id="discreteshift">DiscreteShift</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/discrete-calculus/shift-operators.ts"><code>functions/src/cas/discrete-calculus/shift-operators.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">DiscreteShift(f: string, ...shifts: readonly ShiftSpec[]): string</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/Casoratian.html"><code>Casoratian</code></a> · <a href="../c-1/ContinuedFractionK.html"><code>ContinuedFractionK</code></a> · <a href="DiscreteRatio.html"><code>DiscreteRatio</code></a> · <a href="../r/RFixedPoints.html"><code>RFixedPoints</code></a> · <a href="../r/RStabilityConditions.html"><code>RStabilityConditions</code></a></p>
 <p>The shifted values of a sequence.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>DiscreteShift(f, shifts)</code> shifts the index: <code>f(n + count*step)</code>.</li><li><code>shifts</code> is one or more indices, each <code>'n'</code>, <code>['n', count]</code> or <code>['n', count, step]</code>; a count can be a symbol.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">DiscreteShift('n^2', ['n', 2]); // =&gt; '(n + 2)^2'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="DiscreteRatio.html"><code>DiscreteRatio</code></a>, <a href="DifferenceDelta.html"><code>DifferenceDelta</code></a>, <a href="../c-1/Casoratian.html"><code>Casoratian</code></a>.</p>
 </div>
 </body>

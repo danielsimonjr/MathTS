@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; findiis</div>
 </header>
-<h1>findiis</h1>
+<h1 id="findiis">findiis</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/optim-problem/optim-queries.ts"><code>functions/src/numeric/optim-problem/optim-queries.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">findiis(target: OptimizationProblem | EquationProblem | FindiisFields): InfeasibleSubset</code></pre>
 <p><strong>See Also:</strong> <a href="../e/evaluateOptimExpr.html"><code>evaluateOptimExpr</code></a> · <a href="findindex.html"><code>findindex</code></a> · <a href="../i/infeasibility.html"><code>infeasibility</code></a> · <a href="../i/issatisfied.html"><code>issatisfied</code></a> · <a href="../o/optimvalues.html"><code>optimvalues</code></a> · <a href="../p/prob2struct.html"><code>prob2struct</code></a> · <a href="../s-2/solveOptimProblem.html"><code>solveOptimProblem</code></a> · <a href="../s-2/solvers.html"><code>solvers</code></a></p>
 <p>Irreducible infeasible subset of a linear program (MATLAB <code>findiis</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>findiis(prob, options?)</code> hunts the smallest subset of the linear constraints and bounds whose members contradict each other — removing any one member lets the rest admit a solution — and returns <code>{ infeasible, members, ... }</code>; a feasible problem reports <code>infeasible: false</code> with empty <code>members</code>.</li><li>The record shape <code>{ A, b, Aeq, beq, lb, ub, intcon }</code> substitutes for a problem object; nonlinear constraints and semicontinuous variables throw a <code>RangeError</code>.</li><li>Each member carries its name and row, so the report feeds constraint-editing directly.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Two opposite half-spaces cannot both hold:</p>
 <pre><code class="language-ts">const r = findiis({ A: [[1], [-1]], b: [1, -3], lb: [-5], ub: [5] });
 r.infeasible; // =&gt; true
 r.members.map((m) =&gt; m.name); // =&gt; ['A[0]', 'A[1]']</code></pre>
-<h2>See Also</h2>
-<p><code>intlinprog</code> solves feasible integer programs, and <code>prob2struct</code> compiles a problem into the row form <code>findiis</code> reads.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../i/intlinprog.html"><code>intlinprog</code></a> solves feasible integer programs, and <a href="../p/prob2struct.html"><code>prob2struct</code></a> compiles a problem into row form.</p>
 </div>
 </body>
 </html>

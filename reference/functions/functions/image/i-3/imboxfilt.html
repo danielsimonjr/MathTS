@@ -48,20 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imboxfilt</div>
 </header>
-<h1>imboxfilt</h1>
+<h1 id="imboxfilt">imboxfilt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-spatial/box-uniform.ts"><code>functions/src/image/img-spatial/box-uniform.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-spatial/box-uniform.ts"><code>image/src/img-spatial/box-uniform.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">imboxfilt(image: Image2D, filterSize?: number | readonly [number, number], options?: ImboxfiltOptions): Image2D
-imboxfilt(image: Image3D, filterSize?: number | readonly [number, number], options?: ImboxfiltOptions): Image3D
-imboxfilt(image: Image2D | Image3D, filterSize: number | readonly [number, number] = 3, options: ImboxfiltOptions = {}): Image2D | Image3D</code></pre>
+imboxfilt(image: Image3D, filterSize?: number | readonly [number, number], options?: ImboxfiltOptions): Image3D</code></pre>
 <p><strong>See Also:</strong> <a href="imboxfilt3.html"><code>imboxfilt3</code></a> · <a href="../s-v/uniformFilter.html"><code>uniformFilter</code></a></p>
 <p>Fast 2-D box filter via separable running sums (MATLAB <code>imboxfilt</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imboxfilt(image, filterSize?, options?)</code> averages each <code>filterSize</code> window with O(1) work per pixel, cost independent of window size.</li><li><code>filterSize</code> is a positive odd integer or <code>[height, width]</code> pair (default <code>3</code>); the default padding is <code>'replicate'</code> and the default normalization divides by the window area.</li><li><code>options.padding</code> is a fill number or a boundary mode name; <code>options.normalizationFactor</code> replaces the implicit <code>1 / (fh * fw)</code>.</li><li>Grayscale and <code>H x W x C</code> color images both work; the output keeps the input's shape.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>On a 3x3 frame with replicate padding a centre delta spreads with equal weights.</p>
 <pre><code class="language-ts">imboxfilt(
   [
@@ -72,7 +71,7 @@ imboxfilt(image: Image2D | Image3D, filterSize: number | readonly [number, numbe
   3
 ); // =&gt; [[0.1111111111111111,0.1111111111111111,0.1111111111111111],[0.1111111111111111,0.1111111111111111,0.1111111111111111],[0.1111111111111111,0.1111111111111111,0.1111111111111111]]</code></pre>
 <p>Hmm — the delta is center, not corner. Fix sentence.</p>
-<h3>Options</h3>
+<h3 id="options">Options</h3>
 <pre><code class="language-ts">imboxfilt(
   [
     [0, 0],
@@ -81,7 +80,7 @@ imboxfilt(image: Image2D | Image3D, filterSize: number | readonly [number, numbe
   1,
   { normalizationFactor: 1 }
 ); // =&gt; [[0,0],[0,4]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="imboxfilt3.html"><code>imboxfilt3</code></a> is the volume form, and <a href="../s-v/uniformFilter.html"><code>uniformFilter</code></a> is the SciPy surface with per-axis sizes and <code>origin</code>.</p>
 </div>
 </body>

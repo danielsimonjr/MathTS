@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; ndConvolve</div>
 </header>
-<h1>ndConvolve</h1>
+<h1 id="ndconvolve">ndConvolve</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-spatial/nd-convolve.ts"><code>functions/src/image/img-spatial/nd-convolve.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-spatial/nd-convolve.ts"><code>image/src/img-spatial/nd-convolve.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">ndConvolve(input: NDImage, weights: NDImage, options: NDFilterOptions = {}): NDImage</code></pre>
+<pre><code class="language-ts">ndConvolve(input: NDImage, weights: NDImage, options?: NDFilterOptions): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="../c/convolveND.html"><code>convolveND</code></a> · <a href="../c/correlateND.html"><code>correlateND</code></a> · <a href="../i-4/imfilter.html"><code>imfilter</code></a> · <a href="ndCorrelate.html"><code>ndCorrelate</code></a></p>
 <p>Multidimensional convolution with SciPy boundary modes (<code>scipy.ndimage.convolve</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ndConvolve(input, weights, options?)</code> reverses the kernel along every axis and correlates, matching <code>scipy.ndimage.convolve</code> including its <code>origin</code> convention (the origin shifts by <code>-o</code> for odd kernel sizes and <code>-o - 1</code> for even).</li><li>Options: <code>mode</code> (default <code>'reflect'</code>), <code>cval</code>, and per-axis <code>origin</code>; kernel and input must share rank and the weights must be non-empty.</li><li>The output has the input's shape.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A symmetric impulse row returns the kernel itself.</p>
 <pre><code class="language-ts">ndConvolve([0, 0, 9, 0, 0], [1, 2, 1], { mode: 'constant', cval: 0 }); // =&gt; [0,9,18,9,0]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <p>A 2x2 kernel on a delta, anchored at the top-left corner.</p>
 <pre><code class="language-ts">ndConvolve(
   [
@@ -76,7 +76,7 @@ th { background: var(--surface); }
   ],
   { mode: 'constant', cval: 0 }
 ); // =&gt; [[1,2,0],[3,4,0],[0,0,0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-q/ndCorrelate.html"><code>ndCorrelate</code></a> is the unflipped counterpart, and <a href="../i-4/imfilter.html"><code>imfilter</code></a> is the MATLAB surface.</p>
 </div>
 </body>

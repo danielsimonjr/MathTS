@@ -48,23 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; barcodeRecognize</div>
 </header>
-<h1>barcodeRecognize</h1>
+<h1 id="barcoderecognize">barcodeRecognize</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-features/barcode-recognize.ts"><code>functions/src/image/img-features/barcode-recognize.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-features/barcode-recognize.ts"><code>image/src/img-features/barcode-recognize.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">barcodeRecognize(image: RasterImage, options: BarcodeRecognizeOptions = {}): BarcodeResult[]</code></pre>
+<pre><code class="language-ts">barcodeRecognize(image: RasterImage, options?: BarcodeRecognizeOptions): BarcodeResult[]</code></pre>
 <p>Recognizes 1-D barcodes in an image (Wolfram <code>BarcodeRecognize</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>barcodeRecognize(image, options?)</code> scans <code>options.scanLines</code> (default <code>32</code>) horizontal lines of the intensity raster, decodes the supported formats (all by default, or the subset in <code>options.formats</code>), and returns one result record per decoded barcode (empty list when none).</li><li>Unknown format names throw.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A blank image decodes to nothing.</p>
 <pre><code class="language-ts">barcodeRecognize([
   [0.9, 0.9],
   [0.9, 0.9],
 ]).length; // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-2/imageLines.html"><code>imageLines</code></a> exposes the line structure this scans.</p>
 </div>
 </body>

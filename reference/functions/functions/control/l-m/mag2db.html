@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; mag2db</div>
 </header>
-<h1>mag2db</h1>
+<h1 id="mag2db">mag2db</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/model-data/accessors.ts"><code>functions/src/control/model-data/accessors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,12 +58,15 @@ mag2db(mag: ControlVectorInput): number[]
 mag2db(mag: number | ControlVectorInput): number | number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../d/db2mag.html"><code>db2mag</code></a> · <a href="../e-h/filt.html"><code>filt</code></a> · <a href="../e-h/gensig.html"><code>gensig</code></a> · <a href="../i-k/isStableSystem.html"><code>isStableSystem</code></a> · <a href="../i-k/isproper.html"><code>isproper</code></a> · <a href="../s-1/ssdata.html"><code>ssdata</code></a> · <a href="../t-z/tfdata.html"><code>tfdata</code></a> · <a href="../t-z/zpkdata.html"><code>zpkdata</code></a></p>
 <p>Convert magnitude to decibels: <code>20 log10(mag)</code>.</p>
-<h2>Details</h2>
-<ul><li>A scalar returns a scalar and an array returns an array of the same shape.</li><li>A magnitude of zero gives <code>-Infinity</code>, and a negative magnitude gives <code>NaN</code>, as in MATLAB.</li><li><a href="../d/db2mag.html"><code>db2mag</code></a> is the inverse conversion.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li>A single number gives a number. A flat array of numbers or a <code>Float64Array</code> gives a plain <code>number[]</code> with one entry per input.</li><li>A magnitude of zero gives <code>-Infinity</code>, and a negative magnitude gives <code>NaN</code>, as in MATLAB.</li><li><a href="../d/db2mag.html"><code>db2mag</code></a> is the inverse conversion.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">mag2db(10); // =&gt; 20</code></pre>
-<h2>See Also</h2>
+<h3 id="possible-issues">Possible Issues</h3>
+<p>A zero magnitude corresponds to complete attenuation. Negative values lie outside the real logarithm’s domain.</p>
+<pre><code class="language-ts">mag2db([0, -1, 1]); // =&gt; [-Infinity, NaN, 0]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d/db2mag.html"><code>db2mag</code></a>, <a href="../a-c/bode.html"><code>bode</code></a>, <a href="../e-h/gainMargins.html"><code>gainMargins</code></a>.</p>
 </div>
 </body>

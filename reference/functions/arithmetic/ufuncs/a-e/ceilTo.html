@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">ufuncs</a> &rsaquo; ceilTo</div>
 </header>
-<h1>ceilTo</h1>
+<h1 id="ceilto">ceilTo</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/ufuncs/division-rounding.ts"><code>arithmetic/src/ufuncs/division-rounding.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,20 +60,23 @@ ceilTo(args_0: Float64Array&lt;ArrayBufferLike&gt;, args_1: Float64Array&lt;Arra
 ceilTo(args_0: Float64Array&lt;ArrayBufferLike&gt;, args_1: number): Float64Array&lt;ArrayBufferLike&gt;
 ceilTo(args_0: Fraction): Fraction
 ceilTo(args_0: Fraction, args_1: Fraction): Fraction
-ceilTo(args_0: number): number</code></pre>
+ceilTo(args_0: number): number
+ceilTo(args_0: number, args_1: Float64Array&lt;ArrayBufferLike&gt;): Float64Array&lt;ArrayBufferLike&gt;
+ceilTo(args_0: number, args_1: number): number
+ceilTo(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="around.html"><code>around</code></a> · <a href="divmod.html"><code>divmod</code></a> · <a href="../f-n/floorTo.html"><code>floorTo</code></a> · <a href="../f-n/fmod.html"><code>fmod</code></a> · <a href="../f-n/fractionalPart.html"><code>fractionalPart</code></a> · <a href="../f-n/idivide.html"><code>idivide</code></a> · <a href="../f-n/integerPart.html"><code>integerPart</code></a> · <a href="../f-n/mixedFractionParts.html"><code>mixedFractionParts</code></a></p>
 <p>Round a value up to a multiple of a step.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ceilTo(x)</code> rounds up to an integer; <code>ceilTo(x, step)</code> returns the smallest multiple of <code>step</code> that is at least <code>x</code>.</li><li>A zero step returns <code>NaN</code> for numbers.</li><li><code>Unit</code> inputs accept a numeric step or a compatible step unit.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ceilTo(5.6, 0.5); // =&gt; 6</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">ceilTo([1.2, 1.8], 1); // =&gt; [2, 2]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">ceilTo(5.2) === Math.ceil(5.2); // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>floorTo</code>, <code>roundTo</code>, <code>truncTo</code>, and <code>ceil</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../f-n/floorTo.html"><code>floorTo</code></a>, <a href="../p-s/roundTo.html"><code>roundTo</code></a>, <a href="../t-v/truncTo.html"><code>truncTo</code></a>, and <a href="../../arith-dispatch/a-l/ceil.html"><code>ceil</code></a>.</p>
 </div>
 </body>
 </html>

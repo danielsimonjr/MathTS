@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; unconstrainedParameters</div>
 </header>
-<h1>unconstrainedParameters</h1>
+<h1 id="unconstrainedparameters">unconstrainedParameters</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/p4-spatial-distances-transforms.ts"><code>geometry/src/regions/p4-spatial-distances-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">unconstrainedParameters(params: readonly string[], opts?: { initialValues?: Readonly&lt;Record&lt;string, number&gt;&gt;; bounds?: Readonly&lt;Record&lt;string, readonly [number, number]&gt;&gt;; }): UnconstrainedParametersObject</code></pre>
 <p><strong>See Also:</strong> <a href="../s/sokalSneathDissimilarity.html"><code>sokalSneathDissimilarity</code></a> · <a href="../s/spatialBoundaryCorrection.html"><code>spatialBoundaryCorrection</code></a> · <a href="../s/spatialPointSelect.html"><code>spatialPointSelect</code></a> · <a href="../s/squaredEuclideanDistance.html"><code>squaredEuclideanDistance</code></a> · <a href="transformationFunction.html"><code>transformationFunction</code></a> · <a href="transformationMatrix.html"><code>transformationMatrix</code></a> · <a href="travelDistance.html"><code>travelDistance</code></a> · <a href="travelTime.html"><code>travelTime</code></a></p>
 <p>Declare free parameters for fitting without box constraints (SciML-free parameter spec).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns a frozen parameter description carrying the names, optional initial values, and optional bounds supplied in <code>opts</code>.</li><li>Optimizers and the geodesy/travel option plumbing read these parameter objects.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">unconstrainedParameters(['a', 'b']).parameters; // =&gt; [&quot;a&quot;, &quot;b&quot;]</code></pre>
-<h2>See Also</h2>
-<p><code>transformationFunction</code>, <code>travelTime</code>, and <code>travelDistance</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="transformationFunction.html"><code>transformationFunction</code></a>, <a href="travelTime.html"><code>travelTime</code></a>, and <a href="travelDistance.html"><code>travelDistance</code></a>.</p>
 </div>
 </body>
 </html>

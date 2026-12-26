@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; groupDelay</div>
 </header>
-<h1>groupDelay</h1>
+<h1 id="groupdelay">groupDelay</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/signal-processing/phase.ts"><code>functions/src/typed/signal-processing/phase.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/typed/signal-processing/phase.ts"><code>signal/src/typed/signal-processing/phase.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">groupDelay(numerator: ScientificVector, denominator: ScientificVector, frequencies?: ScientificVector): { w: number[]; delay: number[]; }</code></pre>
 <p><strong>See Also:</strong> <a href="../u-v/unwrapPhase.html"><code>unwrapPhase</code></a></p>
 <p>Group delay of a digital filter, the negative derivative of its phase response.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>numerator</code>, <code>denominator</code> — Filter coefficient arrays.</li><li><code>frequencies</code> — Evaluation frequencies (default grid).</li><li>Returns <code>{ w, delay }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">groupDelay([1], [1], [0.1, 0.2]).w.length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../u-v/unwrapPhase.html"><code>unwrapPhase</code></a>.</p>
 </div>
 </body>

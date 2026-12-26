@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; cellFaces</div>
 </header>
-<h1>cellFaces</h1>
+<h1 id="cellfaces">cellFaces</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-geometry/geometry-ops.ts"><code>functions/src/pde/pde-geometry/geometry-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">cellFaces(gm: PDEGeometry, cellID: number | number[]): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="addFace.html"><code>addFace</code></a> · <a href="addGeometryCell.html"><code>addGeometryCell</code></a> · <a href="addGeometryVertex.html"><code>addGeometryVertex</code></a> · <a href="addVoid.html"><code>addVoid</code></a> · <a href="cellEdges.html"><code>cellEdges</code></a> · <a href="deleteCell.html"><code>deleteCell</code></a> · <a href="../e-f/extrude.html"><code>extrude</code></a> · <a href="../e-f/faceEdges.html"><code>faceEdges</code></a></p>
 <p>Sorted 1-based face IDs bounding 3-D cell(s).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>cellFaces(gm, cellID)</code> accepts a single ID or an array of IDs (each non-positive-integer throws) and returns the sorted boundary faces of the 3-D cells.</li><li>On a 2-D geometry the cells are the faces, so <code>cellEdges</code> is the matching accessor there.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const g = multicuboid(1, 1, 1);
 cellFaces(g, 1).length; // =&gt; 6</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e-f/faceEdges.html"><code>faceEdges</code></a>, <a href="cellEdges.html"><code>cellEdges</code></a>, and <a href="../e-f/facesAttachedToEdges.html"><code>facesAttachedToEdges</code></a>.</p>
 </div>
 </body>

@@ -48,24 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">factory-substrate</a> &rsaquo; replacer</div>
 </header>
-<h1>replacer</h1>
+<h1 id="replacer">replacer</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-core"><code>@danielsimonjr/mathts-core</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/core/src/factory-substrate/runtime/json-replacer.ts"><code>core/src/factory-substrate/runtime/json-replacer.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">replacer(_key: string, value: unknown): unknown</code></pre>
 <p><code>JSON.stringify</code> replacer that preserves non-finite numbers and <code>bigint</code> values as tagged objects.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>Infinity</code>, <code>-Infinity</code> and <code>NaN</code> become <code>{ mathts: 'number', value: 'Infinity' | '-Infinity' | 'NaN' }</code>.</li><li>A <code>bigint</code> becomes <code>{ mathts: 'bigint', value: '10' }</code>, keeping its exact value for a reader with the matching reviver.</li><li><code>Complex</code> and <code>Fraction</code> values already serialize through their own <code>toJSON()</code> and pass through unchanged.</li><li>Every other value is returned untouched, so the replacer is safe to apply to arbitrary payloads.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">JSON.stringify({ finite: 1.5, infinite: Infinity, big: 10n }, replacer);
-// =&gt; &quot;{\&quot;finite\&quot;:1.5,\&quot;infinite\&quot;:{\&quot;mathts\&quot;:\&quot;number\&quot;,\&quot;value\&quot;:\&quot;Infinity\&quot;},\&quot;big\&quot;:{\&quot;mathts\&quot;:\&quot;bigint\&quot;,\&quot;value\&quot;:\&quot;10\&quot;}}&quot;</code></pre>
-<h3>Scope</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">JSON.stringify({ finite: 1.5, infinite: Infinity, big: 10n }, replacer); // =&gt; &quot;{\&quot;finite\&quot;:1.5,\&quot;infinite\&quot;:{\&quot;mathts\&quot;:\&quot;number\&quot;,\&quot;value\&quot;:\&quot;Infinity\&quot;},\&quot;big\&quot;:{\&quot;mathts\&quot;:\&quot;bigint\&quot;,\&quot;value\&quot;:\&quot;10\&quot;}}&quot;</code></pre>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">JSON.stringify([NaN], replacer); // =&gt; &quot;[{\&quot;mathts\&quot;:\&quot;number\&quot;,\&quot;value\&quot;:\&quot;NaN\&quot;}]&quot;
 JSON.stringify([1.5], replacer); // =&gt; &quot;[1.5]&quot;</code></pre>
-<h2>See Also</h2>
-<p><code>isBigNumber</code>, <code>isFraction</code>, and <code>isComplex</code> guard the values that the replacer leaves to their own <code>toJSON()</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="isBigNumber.html"><code>isBigNumber</code></a>, <a href="../../type-guards/i-1/isFraction.html"><code>isFraction</code></a>, and <a href="../../../functions/shared/i/isComplex.html"><code>isComplex</code></a> guard the values that the replacer leaves to their own <code>toJSON()</code>.</p>
 </div>
 </body>
 </html>

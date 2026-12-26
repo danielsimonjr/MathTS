@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; barnesG</div>
 </header>
-<h1>barnesG</h1>
+<h1 id="barnesg">barnesG</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/wave-and-other/polylog-struve-kelvin-barnes.ts"><code>functions/src/special/wave-and-other/polylog-struve-kelvin-barnes.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">barnesG(z: f64): f64</code></pre>
 <p><strong>See Also:</strong> <a href="../k-1/kelvin.html"><code>kelvin</code></a> · <a href="../k-1/kelvinBei.html"><code>kelvinBei</code></a> · <a href="../k-1/kelvinBeip.html"><code>kelvinBeip</code></a> · <a href="../k-1/kelvinBer.html"><code>kelvinBer</code></a> · <a href="../k-1/kelvinBerp.html"><code>kelvinBerp</code></a> · <a href="../k-1/kelvinKei.html"><code>kelvinKei</code></a> · <a href="../k-1/kelvinKeip.html"><code>kelvinKeip</code></a> · <a href="../k-1/kelvinKer.html"><code>kelvinKer</code></a></p>
 <p>Barnes G-function for positive real arguments.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>G(z+1) = Gamma(z) G(z)</code>, so at an integer <code>n &gt;= 2</code> the value is the product of the factorials <code>0! 1! ... (n-2)!</code>: <code>G(3) = 1</code> and <code>G(5) = 12</code>.</li><li>Shifted to the large-<code>z</code> asymptotic expansion with the Bernoulli tail, and pinned through the Glaisher-Kinkelin constant.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">barnesG(3); // =&gt; 1
 barnesG(5); // =&gt; 12.000000000000018</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../l/logBarnesG.html"><code>logBarnesG</code></a>.</p>
 </div>
 </body>

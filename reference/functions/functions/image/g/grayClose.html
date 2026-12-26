@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; grayClose</div>
 </header>
-<h1>grayClose</h1>
+<h1 id="grayclose">grayClose</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathimage/plane-morphology.ts"><code>functions/src/image/img-mathimage/plane-morphology.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathimage/plane-morphology.ts"><code>image/src/img-mathimage/plane-morphology.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">grayClose(M: Image2D, element: Image2D, options: ElementOriginOptions = {}): number[][]</code></pre>
-<p><strong>See Also:</strong> <a href="grayDilate.html"><code>grayDilate</code></a> · <a href="grayErode.html"><code>grayErode</code></a> · <a href="grayOpen.html"><code>grayOpen</code></a> · <a href="../i-1/imageClose.html"><code>imageClose</code></a> · <a href="../i-1/imageDilate.html"><code>imageDilate</code></a> · <a href="../i-2/imageErode.html"><code>imageErode</code></a> · <a href="../i-2/imageOpen.html"><code>imageOpen</code></a> · <a href="../i-2/imageSkeleton.html"><code>imageSkeleton</code></a></p>
+<pre><code class="language-ts">grayClose(M: Image2D, element: Image2D, options?: ElementOriginOptions): number[][]</code></pre>
+<p><strong>See Also:</strong> <a href="grayDilate.html"><code>grayDilate</code></a> · <a href="grayErode.html"><code>grayErode</code></a> · <a href="grayOpen.html"><code>grayOpen</code></a> · <a href="../i-1/imageClose.html"><code>imageClose</code></a> · <a href="../i-1/imageDilate.html"><code>imageDilate</code></a> · <a href="../i-2/imageErode.html"><code>imageErode</code></a> · <a href="../i-2/imageOpen.html"><code>imageOpen</code></a> · <a href="../i-3/imageSkeleton.html"><code>imageSkeleton</code></a></p>
 <p>Greyscale closing (Mathcad <code>gray_close</code>): dilation, then erosion.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>grayClose(M, element, options?)</code> fills dark features thinner than the element; <code>options</code> carries the element <code>origin</code>.</li><li>The closing never decreases the image.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The narrow single-cell element leaves this ramp unchanged.</p>
 <pre><code class="language-ts">grayClose(
   [
@@ -71,7 +71,7 @@ th { background: var(--surface); }
     [0, 0],
   ]
 ); // =&gt; [[1,2],[3,4]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="grayOpen.html"><code>grayOpen</code></a> is the dual, and <a href="greyClosing.html"><code>greyClosing</code></a> is the SciPy N-D form.</p>
 </div>
 </body>

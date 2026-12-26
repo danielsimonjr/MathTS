@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; TransformedRegion</div>
 </header>
-<h1>TransformedRegion</h1>
+<h1 id="transformedregion">TransformedRegion</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/boolean-regions.ts"><code>geometry/src/regions/boolean-regions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">TransformedRegion(regionInput: RegionObject | Polyshape, transform: RegionTransform): RegionObject</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/BooleanRegion.html"><code>BooleanRegion</code></a> · <a href="../r-1/RegionDifference.html"><code>RegionDifference</code></a> · <a href="../r-1/RegionUnion.html"><code>RegionUnion</code></a></p>
 <p>Image of a region under an invertible geometric transform (Mathematica <code>TransformedRegion</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Supports the geometry transforms: <code>AffineTransform</code>, <code>ScalingTransform</code>, <code>TranslationTransform</code>, <code>RotationTransform</code>, and <code>RigidTransform</code>.</li><li>The full-dimensional measure scales by <code>|det A|</code> (uniform scaling by <code>scale^dimension</code>), so measures stay exact.</li><li><code>contains</code> and <code>signedDistance</code> forward through the inverse transform to the source region.</li><li>The region or <code>Polyshape</code> may be combined with other combinators freely.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const t = TransformedRegion(Disk([0, 0], 1), TranslationTransform([1, 2]));
 t.contains([1, 2]); // =&gt; true
 t.measure(); // =&gt; 3.141592653589793</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">TransformedRegion(Disk([0, 0], 1), ScalingTransform([2, 2])).measure(); // =&gt; 12.566370614359172</code></pre>
-<h2>See Also</h2>
-<p><code>geometricTransformation</code>, <code>inverseTransformedRegion</code>, and <code>transformedRegion</code> helpers (<code>transformationFunction</code>).</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../g-h/geometricTransformation.html"><code>geometricTransformation</code></a>, <a href="../i-l/inverseTransformedRegion.html"><code>inverseTransformedRegion</code></a>, and <code>transformedRegion</code> helpers (<a href="transformationFunction.html"><code>transformationFunction</code></a>).</p>
 </div>
 </body>
 </html>

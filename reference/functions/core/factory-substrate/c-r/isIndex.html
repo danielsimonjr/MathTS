@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">factory-substrate</a> &rsaquo; isIndex</div>
 </header>
-<h1>isIndex</h1>
+<h1 id="isindex">isIndex</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-core"><code>@danielsimonjr/mathts-core</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/core/src/factory-substrate/predicates/factory-guards.ts"><code>core/src/factory-substrate/predicates/factory-guards.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">isIndex(x: unknown): x is Index</code></pre>
 <p><strong>See Also:</strong> <a href="isBigNumber.html"><code>isBigNumber</code></a> · <a href="isRange.html"><code>isRange</code></a> · <a href="isUnit.html"><code>isUnit</code></a></p>
 <p>Test whether a value is an <code>Index</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>True when <code>isIndex === true</code> on the constructor prototype of the value, so a plain object with the flag returns <code>false</code>.</li><li>An <code>Index</code> holds the dimensions of each axis and the optional source size; it is produced by the indexing path of the evaluator, not by public constructor.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">isIndex(new Range(1, 5)); // =&gt; false
 isIndex({}); // =&gt; false</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">isIndex(null); // =&gt; false
 isIndex(true); // =&gt; false</code></pre>
-<h2>See Also</h2>
-<p><code>isRange</code>, <code>isMatrix</code>, and <code>isIndexNode</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="isRange.html"><code>isRange</code></a>, <a href="../../../functions/matrix-functions/i-t/isMatrix.html"><code>isMatrix</code></a>, and <a href="../../type-guards/i-1/isIndexNode.html"><code>isIndexNode</code></a>.</p>
 </div>
 </body>
 </html>

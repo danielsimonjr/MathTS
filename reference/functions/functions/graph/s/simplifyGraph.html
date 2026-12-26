@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; simplifyGraph</div>
 </header>
-<h1>simplifyGraph</h1>
+<h1 id="simplifygraph">simplifyGraph</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1659/graph-ops.ts"><code>functions/src/graph/parity-1659/graph-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">simplifyGraph(input: GraphInput, options?: SimplifyGraphOptions): Graph</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/addEdge.html"><code>addEdge</code></a> · <a href="../a-b/addGraphNode.html"><code>addGraphNode</code></a> · <a href="../a-b/addGraphVertex.html"><code>addGraphVertex</code></a> · <a href="../a-b/adjacencyGraph.html"><code>adjacencyGraph</code></a> · <a href="../a-b/adjacencyList.html"><code>adjacencyList</code></a> · <a href="../a-b/annotationValue.html"><code>annotationValue</code></a> · <a href="../a-b/booleanGraph.html"><code>booleanGraph</code></a> · <a href="../d/directedGraph.html"><code>directedGraph</code></a></p>
 <p>Return a simple graph: parallel edges collapsed and self-loops dropped (MATLAB <code>simplify</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>options.parallelEdges</code> selects the kept copy, <code>'first'</code> by default; <code>options.omitSelfLoops</code> defaults to <code>true</code>.</li><li>With <code>omitSelfLoops: false</code> the self-loops stay and only the parallel edges are collapsed.</li><li>The name <code>simplifyGraph</code> avoids a collision with the CAS function <code>simplify</code>; the graph object also exposes <code>simplify</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const g = graph([0, 1, 1, 2, 3], [1, 2, 2, 3, 3]);
 numEdges(g); // =&gt; 5
 numEdges(simplifyGraph(g)); // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-2/isMultigraph.html"><code>isMultigraph</code></a>, <a href="simpleGraph.html"><code>simpleGraph</code></a>, <a href="../i-2/isSimpleGraph.html"><code>isSimpleGraph</code></a>.</p>
 </div>
 </body>

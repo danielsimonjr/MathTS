@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; tqwt</div>
 </header>
-<h1>tqwt</h1>
+<h1 id="tqwt">tqwt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/time-scale/band-splitting.ts"><code>functions/src/signal/time-scale/band-splitting.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/time-scale/band-splitting.ts"><code>signal/src/signal/time-scale/band-splitting.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">tqwt(x: SignalInput, opts?: TqwtOptions): TqwtResult</code></pre>
 <p><strong>See Also:</strong> <a href="../c-2/cqt.html"><code>cqt</code></a> · <a href="../e/ewt.html"><code>ewt</code></a></p>
 <p>Tunable Q-factor wavelet transform.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>tqwt(x, opts?)</code> decomposes the even-length signal with the tunable-Q factor wavelet transform of Selesnick, 2011 (MATLAB <code>tqwt</code>).</li><li>A high <code>qualityFactor</code> suits oscillating signals and <code>Q = 1</code> transients; <code>redundancy</code> and <code>level</code> reshape the analysis.</li><li>The result is <code>{ coefficients, alpha, beta, centerFrequencies }</code>; the transform is a tight frame, so the energies of all coefficients add up to that of the signal.</li><li>The signal needs enough samples for the quality factor, or the call fails.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const t = tqwt([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], { qualityFactor: 1 });
 t.centerFrequencies.length; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e/ewt.html"><code>ewt</code></a> is the other adaptive band split, and <a href="../e/emd.html"><code>emd</code></a> the sifting one.</p>
 </div>
 </body>

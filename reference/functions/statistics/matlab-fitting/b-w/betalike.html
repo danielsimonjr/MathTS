@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">matlab-fitting</a> &rsaquo; betalike</div>
 </header>
-<h1>betalike</h1>
+<h1 id="betalike">betalike</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/matlab-fitting/negative-log-likelihoods.ts"><code>statistics/src/matlab-fitting/negative-log-likelihoods.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">betalike(params: ArrayLike&lt;number&gt;, data: ArrayLike&lt;number&gt;, options?: Pick&lt;LikelihoodOptions, 'frequency'&gt;): LikelihoodValue</code></pre>
 <p><strong>See Also:</strong> <a href="evlike.html"><code>evlike</code></a> · <a href="explike.html"><code>explike</code></a> · <a href="gamlike.html"><code>gamlike</code></a> · <a href="gevlike.html"><code>gevlike</code></a> · <a href="gplike.html"><code>gplike</code></a> · <a href="lognlike.html"><code>lognlike</code></a> · <a href="normlike.html"><code>normlike</code></a> · <a href="wbllike.html"><code>wbllike</code></a></p>
 <p>Negative log-likelihood of the beta law at <code>[a, b]</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>As in MATLAB, the second result is the inverse of the sum of the outer products of the scores, not of the observed information (<code>mlecov</code> gives the latter); an observation outside [0, 1] gives NaN, and the entries 0 and 1 count as observations below <code>sqrt(realmin)</code> and above <code>1 - eps / 2</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">betalike([2, 1], [0.25, 0.5])[0]; // =&gt; 0.6931471805599418</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="betafit.html"><code>betafit</code></a> estimates the parameters; <a href="../../api-bindings/b-s/betaPDF.html"><code>betaPDF</code></a> is the density.</p>
 </div>
 </body>

@@ -48,25 +48,25 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; pspectrum</div>
 </header>
-<h1>pspectrum</h1>
+<h1 id="pspectrum">pspectrum</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/time-frequency.ts"><code>functions/src/signal/time-frequency.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/time-frequency.ts"><code>signal/src/signal/time-frequency.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">pspectrum(x: unknown, opts?: PspectrumOptions): PspectrumResult</code></pre>
 <p><strong>See Also:</strong> <a href="../c-2/cpt.html"><code>cpt</code></a> · <a href="../e/emd.html"><code>emd</code></a> · <a href="../f-3/fsst.html"><code>fsst</code></a> · <a href="../g-h/hht.html"><code>hht</code></a> · <a href="../i-1/icpt.html"><code>icpt</code></a> · <a href="../i-1/ifsst.html"><code>ifsst</code></a> · <a href="../s-2/stftmag2sig.html"><code>stftmag2sig</code></a> · <a href="../u-v/vmd.html"><code>vmd</code></a></p>
 <p>Power spectrum or spectrogram of a real signal.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>pspectrum(x, opts?)</code> windows the signal (or each segment) with a Kaiser window and returns <code>{ power, frequencies, times? }</code> from the exact DFT.</li><li><code>type</code> is <code>'power'</code> (default: the one-sided power spectrum of the whole signal, <code>floor(nfft / 2) + 1</code> bins) or <code>'spectrogram'</code> (a matrix <code>[frame][freq]</code> with <code>times</code>).</li><li><code>leakage</code> in <code>[0, 1]</code> (default 0.5) sets the Kaiser <code>beta</code> of <code>40 · (1 - leakage)</code>: 0 is sharp, 1 is the flat window.</li><li><code>'spectrogram'</code> options: <code>segmentLength</code> (default <code>max(4, min(256, floor(n / 4)))</code>) and <code>overlapPercent</code> in <code>[0, 100)</code> (default 50).</li><li><code>fs</code> is the sampling frequency in Hz (default 1); <code>nfft</code> defaults to the next power of two at or above the segment length, or must be an integer at or above the signal length in <code>'power'</code> mode.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const s = pspectrum([0, 1, 0, -1, 0, 1, 0, -1], { fs: 8 });
 s.power.length; // =&gt; 5
 s.frequencies[2]; // =&gt; 2</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const s = pspectrum([0, 1, 0, -1, 0, 1, 0, -1], { fs: 8 });
 s.power[2]; // =&gt; 0.4701601260400571</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-2/stft.html"><code>stft</code></a> is the raw short-time transform, and <a href="../w-y/wvd.html"><code>wvd</code></a> is the unsmoothed distribution.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">polyshape</a> &rsaquo; polySubtract</div>
 </header>
-<h1>polySubtract</h1>
+<h1 id="polysubtract">polySubtract</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/polyshape/polyshape.ts"><code>geometry/src/polyshape/polyshape.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">polySubtract(a: Polyshape, b: Polyshape): Polyshape</code></pre>
 <p><strong>See Also:</strong> <a href="../a-o/addboundary.html"><code>addboundary</code></a> · <a href="../a-o/boundary.html"><code>boundary</code></a> · <a href="../a-o/boundaryshape.html"><code>boundaryshape</code></a> · <a href="../a-o/holes.html"><code>holes</code></a> · <a href="../a-o/inpolygon.html"><code>inpolygon</code></a> · <a href="../a-o/isInterior.html"><code>isInterior</code></a> · <a href="../a-o/ishole.html"><code>ishole</code></a> · <a href="../a-o/isinterior-2.html"><code>isinterior</code></a></p>
 <p>Boolean difference <code>a \ b</code> of two polyshapes.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>polySubtract(a, b)</code> removes <code>b</code> from <code>a</code> as a new polyshape; cutting <code>b</code> fully through <code>a</code> can split it into several regions.</li><li>Named <code>polySubtract</code> to avoid colliding with the arithmetic <code>subtract</code>; the ring engine behind it is <code>booleanPolygonOp</code> with <code>'subtract'</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const sq = polyshape([
   [0, 0],
   [4, 0],
@@ -67,8 +67,8 @@ th { background: var(--surface); }
   [0, 3],
 ]);
 polySubtract(sq, translate(sq, 2, 1)).area(); // =&gt; 8</code></pre>
-<h2>See Also</h2>
-<p><code>rmholes</code> removes interior holes instead of cutting; <code>polyXor</code> keeps both remainders.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="rmholes.html"><code>rmholes</code></a> removes interior holes instead of cutting; <a href="polyXor.html"><code>polyXor</code></a> keeps both remainders.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; knt2mlt</div>
 </header>
-<h1>knt2mlt</h1>
+<h1 id="knt2mlt">knt2mlt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/knots.ts"><code>functions/src/numeric/splines-and-interpolation/knots.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">knt2mlt(t: SplineVectorInput): Knt2MltResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a/aptknt.html"><code>aptknt</code></a> · <a href="../a/augknt.html"><code>augknt</code></a> · <a href="../a/aveknt.html"><code>aveknt</code></a> · <a href="../b-1/brk2knt.html"><code>brk2knt</code></a> · <a href="../c-1/chbpnt.html"><code>chbpnt</code></a> · <a href="knt2brk.html"><code>knt2brk</code></a> · <a href="../n/newknt.html"><code>newknt</code></a> · <a href="../o/optknt.html"><code>optknt</code></a></p>
 <p>In-place knot multiplicities (MATLAB <code>knt2mlt</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>knt2mlt(t)</code> sorts the knots and returns <code>{ m, t }</code> where <code>m[i]</code> counts the identical knots immediately before position <code>i</code> — zero at each first occurrence, and <code>t</code> sorted non-decreasing.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">knt2mlt([0, 0, 0, 1, 2, 2, 2]); // =&gt; { m: [0, 1, 2, 0, 0, 1, 2], t: [0, 0, 0, 1, 2, 2, 2] }</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="knt2brk.html"><code>knt2brk</code></a> compresses to the distinct breaks instead.</p>
 </div>
 </body>

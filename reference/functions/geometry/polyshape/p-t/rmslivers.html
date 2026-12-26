@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">polyshape</a> &rsaquo; rmslivers</div>
 </header>
-<h1>rmslivers</h1>
+<h1 id="rmslivers">rmslivers</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/polyshape/polyshape.ts"><code>geometry/src/polyshape/polyshape.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">rmslivers(ps: Polyshape, tol: number): Polyshape</code></pre>
 <p><strong>See Also:</strong> <a href="../a-o/addboundary.html"><code>addboundary</code></a> · <a href="../a-o/boundary.html"><code>boundary</code></a> · <a href="../a-o/boundaryshape.html"><code>boundaryshape</code></a> · <a href="../a-o/holes.html"><code>holes</code></a> · <a href="../a-o/inpolygon.html"><code>inpolygon</code></a> · <a href="../a-o/isInterior.html"><code>isInterior</code></a> · <a href="../a-o/ishole.html"><code>ishole</code></a> · <a href="../a-o/isinterior-2.html"><code>isinterior</code></a></p>
 <p>Removes thin slivers whose effective thickness falls below a tolerance.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rmslivers(ps, tol)</code> drops boundaries whose effective thickness <code>2·|area| / perimeter</code> (or absolute area) falls below <code>tol</code>; the joint condition is <code>thickness &gt;= tol</code> <strong>and</strong> <code>|area| &gt;= tol²/4</code>.</li><li><code>tol</code> must be a finite non-negative number; <code>0</code> keeps everything.</li><li>The result re-simplifies from the kept rings.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const sliver = polyUnion(
   polyshape([
     [0, 0],
@@ -76,8 +76,8 @@ th { background: var(--surface); }
 );
 rmslivers(sliver, 0.01).numRegions; // =&gt; 1</code></pre>
 <p>The <code>3 x 0.001</code> hairline region (thickness <code>0.001</code>) drops; the square stays.</p>
-<h2>See Also</h2>
-<p><code>rmboundary</code> removes by index instead of measure; <code>polybuffer</code> with a negative distance shrinks a shape but keeps it.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="rmboundary.html"><code>rmboundary</code></a> removes by index instead of measure; <a href="polybuffer.html"><code>polybuffer</code></a> with a negative distance shrinks a shape but keeps it.</p>
 </div>
 </body>
 </html>

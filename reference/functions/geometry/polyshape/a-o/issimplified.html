@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">polyshape</a> &rsaquo; issimplified</div>
 </header>
-<h1>issimplified</h1>
+<h1 id="issimplified">issimplified</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/polyshape/polyshape.ts"><code>geometry/src/polyshape/polyshape.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">issimplified(ps: Polyshape): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="addboundary.html"><code>addboundary</code></a> · <a href="boundary.html"><code>boundary</code></a> · <a href="boundaryshape.html"><code>boundaryshape</code></a> · <a href="holes.html"><code>holes</code></a> · <a href="inpolygon.html"><code>inpolygon</code></a> · <a href="isInterior.html"><code>isInterior</code></a> · <a href="ishole.html"><code>ishole</code></a> · <a href="isinterior-2.html"><code>isinterior</code></a></p>
 <p>Whether the polyshape's rings are clean (no self-intersections or redundancies).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>issimplified(ps)</code> reports the result of the ring-cleanliness check <code>checkRingsSimplified</code> over the stored boundaries: no self-intersections, no redundant vertices, correct winding.</li><li>Construction with <code>{ simplify: false }</code> skips the repair pass but still measures: a clean square reports <code>true</code> either way, and a self-intersecting outline built with <code>simplify: false</code> reports <code>false</code>.</li><li>The boolean methods (<code>polyUnion</code> and siblings) always re-simplify, so their results report <code>true</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const sq = polyshape([
   [0, 0],
   [4, 0],
@@ -67,8 +67,8 @@ th { background: var(--surface); }
   [0, 3],
 ]);
 issimplified(sq); // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>polyshape</code> documents the <code>{ simplify }</code> option; <code>sortboundaries</code> preserves the flag on reorder.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../p-t/polyshape.html"><code>polyshape</code></a> documents the <code>{ simplify }</code> option; <a href="../p-t/sortboundaries.html"><code>sortboundaries</code></a> preserves the flag on reorder.</p>
 </div>
 </body>
 </html>

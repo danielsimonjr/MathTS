@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; geoPosition</div>
 </header>
-<h1>geoPosition</h1>
+<h1 id="geoposition">geoPosition</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/geodesy-astro.ts"><code>geometry/src/regions/geodesy-astro.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">geoPosition(latOrTuple: number | readonly number[], lonOrDatum?: number | GeoModel, elevation?: number, datum?: GeoModel): GeoPositionObject</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/astroAngularSeparation.html"><code>astroAngularSeparation</code></a> · <a href="../a-b/astroPosition.html"><code>astroPosition</code></a> · <a href="geoBoundingBox.html"><code>geoBoundingBox</code></a> · <a href="geoBounds.html"><code>geoBounds</code></a> · <a href="geoDestination.html"><code>geoDestination</code></a> · <a href="geoDirection.html"><code>geoDirection</code></a> · <a href="geoDisplacement.html"><code>geoDisplacement</code></a> · <a href="../i-l/latitude.html"><code>latitude</code></a></p>
 <p>Construct a geographic position (Mathematica <code>GeoPosition[{lat, lon, ...}]</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>geoPosition(lat, lon)</code> or <code>geoPosition([lat, lon, elevation?])</code> builds a <code>GeoPositionObject</code> with a <code>_type</code> tag, degrees, and the <code>WGS84</code> datum by default.</li><li><code>longitude</code>, <code>latitude</code> and <code>latitudeLongitude</code> read the components back; bounds and bearings accept the object or the raw tuple.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">geoPosition(37.8, -122.4).latitude; // =&gt; 37.8</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">latitudeLongitude(geoPosition([37.8, -122.4])); // =&gt; [37.8, -122.4]</code></pre>
-<h2>See Also</h2>
-<p><code>latitude</code>, <code>longitude</code>, and <code>geoDestination</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../i-l/latitude.html"><code>latitude</code></a>, <a href="../i-l/longitude.html"><code>longitude</code></a>, and <a href="geoDestination.html"><code>geoDestination</code></a>.</p>
 </div>
 </body>
 </html>

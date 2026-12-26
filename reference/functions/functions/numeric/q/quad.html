@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; quad</div>
 </header>
-<h1>quad</h1>
+<h1 id="quad">quad</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/quadrature/adaptive-quad.ts"><code>functions/src/numeric/quadrature/adaptive-quad.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -61,17 +61,17 @@ quad(f: (x: number) =&gt; UnitInstance, a: number, b: number, opts?: AdaptiveQua
 quad(f: (x: NumericOrUnit) =&gt; NumericOrUnit | QuadVecOutput, a: NumericOrUnit, b: NumericOrUnit, opts?: AdaptiveQuadOptions): AdaptiveQuadResult | UnitQuadResult | QuadVecResult&lt;NDNumericArray&gt;
 quad(f: (x: never) =&gt; unknown, a: NumericOrUnit, b: NumericOrUnit, opts?: AdaptiveQuadOptions): AdaptiveQuadResult | UnitQuadResult | QuadVecResult&lt;NDNumericArray&gt;</code></pre>
 <p>Iterated adaptive quadrature over a box (SciPy <code>quad</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>quad(f, a, b)</code> integrates over one interval with the adaptive Gauss-Kronrod rule, returning <code>{ value, error, converged }</code>; infinite limits ride through the same rule.</li><li>Tolerances and subdivision caps come from the options of the module, and the vector-valued variant is <code>quadVec</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The unit integral of <code>x^2</code>:</p>
 <pre><code class="language-ts">quad((x) =&gt; x * x, 0, 1).value; // =&gt; 0.3333333333333323</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p><code>definiteIntegral</code> wraps this rule as its default method:</p>
 <pre><code class="language-ts">quad((x) =&gt; Math.sin(x), 0, 1).converged; // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>quadgk</code> exposes the same adaptive family, <code>quad2d</code> the box, and <code>quadVec</code> the array-valued form.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="quadgk.html"><code>quadgk</code></a> exposes the same adaptive family, <a href="quad2d.html"><code>quad2d</code></a> the box, and <a href="quadVec.html"><code>quadVec</code></a> the array-valued form.</p>
 </div>
 </body>
 </html>

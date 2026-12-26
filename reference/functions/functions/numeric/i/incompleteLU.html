@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; incompleteLU</div>
 </header>
-<h1>incompleteLU</h1>
+<h1 id="incompletelu">incompleteLU</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/matrix-numerics/krylov.ts"><code>functions/src/numeric/matrix-numerics/krylov.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">incompleteLU(aInput: NativeMatrixInput&lt;readonly number[][]&gt;): { L: number[][]; U: number[][]; }</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bicgstab.html"><code>bicgstab</code></a> · <a href="../c-1/cg.html"><code>cg</code></a> · <a href="../g-h/gmres.html"><code>gmres</code></a> · <a href="incompleteCholesky.html"><code>incompleteCholesky</code></a> · <a href="../m/minres.html"><code>minres</code></a></p>
 <p>Incomplete LU (ILU(0)) preconditioner with zero fill.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>incompleteLU(A)</code> factors the square matrix <code>A</code> as <code>L U</code> where both factors keep exactly <code>A</code>'s nonzero pattern, dropping every fill-in — the ILU(0) scheme.</li><li>The result <code>{ L, U }</code> supplies the <code>preconditioner</code> callback <code>(r) =&gt; U^-1 (L^-1 r)</code> of <code>gmres</code> and <code>bicgstab</code>.</li><li>A dense matrix becomes the ordinary LU; the value of the method is on sparse patterns.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">incompleteLU([
   [4, 1],
   [1, 3],
 ]); // =&gt; { L: [[1, 0], [0.25, 1]], U: [[4, 1], [0, 2.75]] }</code></pre>
-<h2>See Also</h2>
-<p><a href="incompleteCholesky.html"><code>incompleteCholesky</code></a> is the symmetric variant, and <code>gmres</code>/<code>bicgstab</code> consume it.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="incompleteCholesky.html"><code>incompleteCholesky</code></a> is the symmetric variant, and <a href="../g-h/gmres.html"><code>gmres</code></a>/<a href="../b-1/bicgstab.html"><code>bicgstab</code></a> consume it.</p>
 </div>
 </body>
 </html>

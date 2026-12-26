@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; allpassshift</div>
 </header>
-<h1>allpassshift</h1>
+<h1 id="allpassshift">allpassshift</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/frequency-transforms/allpass-mappings.ts"><code>functions/src/signal/frequency-transforms/allpass-mappings.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/frequency-transforms/allpass-mappings.ts"><code>signal/src/signal/frequency-transforms/allpass-mappings.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">allpassshift(wo: number, wt: number): AllpassMapping</code></pre>
 <p><strong>See Also:</strong> <a href="allpassbpc2bpc.html"><code>allpassbpc2bpc</code></a> · <a href="allpasslp2bp.html"><code>allpasslp2bp</code></a> · <a href="allpasslp2bpc.html"><code>allpasslp2bpc</code></a> · <a href="allpasslp2bs.html"><code>allpasslp2bs</code></a> · <a href="allpasslp2bsc.html"><code>allpasslp2bsc</code></a> · <a href="allpasslp2hp.html"><code>allpasslp2hp</code></a> · <a href="allpasslp2lp.html"><code>allpasslp2lp</code></a> · <a href="allpasslp2mb.html"><code>allpasslp2mb</code></a></p>
 <p>Real frequency-shift allpass mapping.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>allpassshift(wo, wt)</code> is the second-order mapping that moves the feature at <code>wo</code> to <code>wt</code> and the zero frequency of the prototype to a band center, matching MATLAB <code>allpassshift</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">allpassshift(0.25, 0.75).num; // =&gt; [-1, -0.41421356237309503, 0]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="allpassshiftc.html"><code>allpassshiftc</code></a> is the complex shift.</p>
 </div>
 </body>

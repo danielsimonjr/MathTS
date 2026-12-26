@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; MellinTransform</div>
 </header>
-<h1>MellinTransform</h1>
+<h1 id="mellintransform">MellinTransform</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/integral-transforms/mellin-transforms.ts"><code>functions/src/cas/integral-transforms/mellin-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">MellinTransform(expr: string, x: string, s: string): string</code></pre>
 <p><strong>See Also:</strong> <a href="../i-1/InverseMellinTransform.html"><code>InverseMellinTransform</code></a> · <a href="MellinConvolve.html"><code>MellinConvolve</code></a></p>
 <p>The Mellin transform of an expression.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>MellinTransform(expr, x, s)</code> computes <code>integral from 0 to infinity of f(x)*x^(s - 1) dx</code> as an expression in <code>s</code>.</li><li>The rules cover powers on a window, exponentials <code>exp(-a*x^m)</code>, sines, <code>(a + b*x^m)^q</code>, <code>log(1 + x)</code>, <code>atan</code>, <code>erfc</code>, <code>expIntegralE1</code>, Bessel J and K, <code>1/(exp(x) - 1)</code> and impulses, times powers and logarithms of <code>x</code>.</li><li>Every term must converge on a common strip of <code>s</code>.</li><li>Throws NoClosedFormError when no rule applies or the integral converges for no <code>s</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">MellinTransform('exp(-x)', 'x', 's'); // =&gt; 'gamma(s)'</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">InverseMellinTransform(MellinTransform('exp(-x)', 'x', 's'), 's', 'x'); // =&gt; 'exp(-x)'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-1/InverseMellinTransform.html"><code>InverseMellinTransform</code></a>, <a href="MellinConvolve.html"><code>MellinConvolve</code></a>, <a href="../j-l/LaplaceTransform.html"><code>LaplaceTransform</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">factory-substrate</a> &rsaquo; isBigNumber</div>
 </header>
-<h1>isBigNumber</h1>
+<h1 id="isbignumber">isBigNumber</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-core"><code>@danielsimonjr/mathts-core</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/core/src/factory-substrate/predicates/factory-guards.ts"><code>core/src/factory-substrate/predicates/factory-guards.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">isBigNumber(x: unknown): x is BigNumber &amp; { toNumber(): number; }</code></pre>
 <p><strong>See Also:</strong> <a href="isIndex.html"><code>isIndex</code></a> · <a href="isRange.html"><code>isRange</code></a> · <a href="isUnit.html"><code>isUnit</code></a></p>
 <p>Test whether a value is a <code>BigNumber</code>.</p>
-<h2>Details</h2>
-<ul><li>True when the value and its constructor prototype both carry <code>isBigNumber === true</code>, or when its constructor's <code>isDecimal</code> predicate accepts it.</li><li>A plain object with the flag but without the prototype flag returns <code>false</code>, so fake instances cannot pass.</li><li><code>number</code>, <code>bigint</code>, <code>Complex</code> and <code>Fraction</code> values return <code>false</code>.</li><li>The stricter factory-substrate guard narrows the value to the <code>toNumber()</code>-carrying shape.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li>True when the value and its constructor prototype both carry <code>isBigNumber === true</code>, or when its constructor's <code>isDecimal</code> predicate accepts it.</li><li>The instance flag alone is insufficient. This is a structural check and relies on the constructor supplying accurate type information.</li><li><code>number</code>, <code>bigint</code>, <code>Complex</code> and <code>Fraction</code> values return <code>false</code>.</li><li>The stricter factory-substrate guard narrows the value to the <code>toNumber()</code>-carrying shape.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">isBigNumber(BigNumber.parse('1.5')); // =&gt; true
-isBigNumber(1.5); // =&gt; false</code></pre>
-<h3>Scope</h3>
+isBigNumber(1.5); // =&gt; false
+isBigNumber({ isBigNumber: true }); // =&gt; false</code></pre>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">isBigNumber(BigNumber.parse('1.5')) &amp;&amp; inexactNumberQ(BigNumber.parse('1.5')); // =&gt; true
 isBigNumber('1.5'); // =&gt; false</code></pre>
-<h2>See Also</h2>
-<p><code>inexactNumberQ</code>, <code>precision</code>, and <code>digits</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../numeric/a-r/inexactNumberQ.html"><code>inexactNumberQ</code></a>, <a href="../../numeric/a-r/precision.html"><code>precision</code></a>, and <a href="../../numeric/a-r/digits.html"><code>digits</code></a>.</p>
 </div>
 </body>
 </html>

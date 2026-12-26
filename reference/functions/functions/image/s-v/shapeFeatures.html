@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; shapeFeatures</div>
 </header>
-<h1>shapeFeatures</h1>
+<h1 id="shapefeatures">shapeFeatures</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathimage/plane-regions.ts"><code>functions/src/image/img-mathimage/plane-regions.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathimage/plane-regions.ts"><code>image/src/img-mathimage/plane-regions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">shapeFeatures(M: Image2D): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../c/concomp.html"><code>concomp</code></a> · <a href="../d-e/distform.html"><code>distform</code></a> · <a href="../m/momentInvariant.html"><code>momentInvariant</code></a> · <a href="../r/regGrow.html"><code>regGrow</code></a></p>
 <p>Shape features of each labelled region (Wolfram <code>ComponentMeasurements</code>-style row).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>shapeFeatures(M)</code> reads <code>M</code> as a label matrix (non-negative integers, 0 = background) and returns one numeric feature row per label: area, centroid, moments, perimeter, and shape descriptors in a fixed order (the implementation's <code>MOMENT_ORDERS</code> list).</li><li>The largest label must not exceed the pixel count; negative or fractional labels throw.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>One object of three pixels yields one feature row.</p>
 <pre><code class="language-ts">shapeFeatures([
   [1, 1],
   [1, 0],
 ]).length; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m/momentInvariant.html"><code>momentInvariant</code></a> gives the moment invariants alone.</p>
 </div>
 </body>

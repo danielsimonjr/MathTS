@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; riddersDerivative</div>
 </header>
-<h1>riddersDerivative</h1>
+<h1 id="riddersderivative">riddersDerivative</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/differentiation/differentiate.ts"><code>functions/src/numeric/differentiation/differentiate.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">riddersDerivative(f: (x: number) =&gt; number, x: number, opts: RiddersDerivativeOptions = {}): RiddersDerivativeResult</code></pre>
 <p><strong>See Also:</strong> <a href="../d/differentiate.html"><code>differentiate</code></a> · <a href="../d/differentiateHessian.html"><code>differentiateHessian</code></a> · <a href="../d/differentiateJacobian.html"><code>differentiateJacobian</code></a></p>
 <p>Numerical derivative with Ridders' error reduction.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>riddersDerivative(f, x, opts?)</code> estimates <code>f'(x)</code> by symmetric differences whose step Ridders-tunes toward the least-noisy estimate, reporting <code>{ value, error, converged, nfev }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The cosine at 1, recovered from <code>sin</code>:</p>
 <pre><code class="language-ts">riddersDerivative(Math.sin, 1); // =&gt; { value: 0.5403023058681374, error: 1.4232615086484657e-11, converged: true, nfev: 8 }</code></pre>
-<h2>See Also</h2>
-<p><code>differentiate</code> is the adaptive Fornberg form, and <code>derivativeNumeric</code> the classical estimate.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../d/differentiate.html"><code>differentiate</code></a> is the adaptive Fornberg form, and <a href="../d/derivativeNumeric.html"><code>derivativeNumeric</code></a> the classical estimate.</p>
 </div>
 </body>
 </html>

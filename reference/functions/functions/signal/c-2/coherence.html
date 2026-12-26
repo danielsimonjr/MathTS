@@ -48,20 +48,25 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; coherence</div>
 </header>
-<h1>coherence</h1>
+<h1 id="coherence">coherence</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/spectral/spectral-peaks.ts"><code>functions/src/signal/spectral/spectral-peaks.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/spectral/spectral-peaks.ts"><code>signal/src/signal/spectral/spectral-peaks.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">coherence(inputX: SampleInput, inputY: SampleInput, opts?: CsdOptions): { frequencies: number[]; coherence: number[]; }</code></pre>
 <p><strong>See Also:</strong> <a href="csd.html"><code>csd</code></a> · <a href="../f-1/findPeaks.html"><code>findPeaks</code></a> · <a href="../i-3/istft.html"><code>istft</code></a> · <a href="../p-1/peakWidths.html"><code>peakWidths</code></a> · <a href="../s-2/stft.html"><code>stft</code></a></p>
 <p>Magnitude-squared coherence of two signals.</p>
-<h2>Details</h2>
-<ul><li><code>coherence(x, y, opts?)</code> computes <code>|Pxy|² / (Pxx · Pyy)</code> per Welch frequency bin, in <code>[0, 1]</code>, with the cross-spectrum conventions of <code>csd</code> (SciPy <code>coherence</code>).</li><li>The segment options are those of <code>pwelch</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">coherence([1, 2, 1, 2], [1, 2, 1, 2]).coherence.length; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="details">Details</h2>
+<ul><li><code>coherence(x, y, opts?)</code> computes <code>|Pxy|² / (Pxx · Pyy)</code> per Welch frequency bin, in <code>[0, 1]</code>, with the cross-spectrum conventions of <code>csd</code> (SciPy <code>coherence</code>).</li><li>The segment options are those of <code>pwelch</code>. Bins with zero power in either signal return 0.</li><li>A single segment can give coherence near 1 even for unrelated signals. Use multiple segments when estimating the strength of a relationship.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">const result = coherence([1, 2, 1, 2], [1, 2, 1, 2]);
+result.frequencies; // =&gt; [0, 0.25, 0.5]
+result.coherence; // =&gt; [0, 1, 1]</code></pre>
+<h3 id="possible-issues">Possible Issues</h3>
+<p>An all-zero channel contributes no power at any frequency.</p>
+<pre><code class="language-ts">coherence([0, 0, 0, 0], [1, 2, 1, 2]).coherence; // =&gt; [0, 0, 0]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="csd.html"><code>csd</code></a> gives the complex cross spectrum that this normalizes, and <a href="cpsd.html"><code>cpsd</code></a> is the MATLAB convention of the same estimate.</p>
 </div>
 </body>

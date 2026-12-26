@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">trig-dispatch</a> &rsaquo; sph2cart</div>
 </header>
-<h1>sph2cart</h1>
+<h1 id="sph2cart">sph2cart</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-trigonometry"><code>@danielsimonjr/mathts-trigonometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/trigonometry/src/trig-dispatch/coordinates.ts"><code>trigonometry/src/trig-dispatch/coordinates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -62,16 +62,16 @@ sph2cart(azimuth: SparseMatrix, elevation: SparseMatrix | number, r: SparseMatri
 sph2cart(azimuth: NumericCollection, elevation: NumericCollection, r: NumericCollection): Cartesian3DCoordinates&lt;NumericCollection&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="cart2pol.html"><code>cart2pol</code></a> · <a href="cart2sph.html"><code>cart2sph</code></a> · <a href="pol2cart.html"><code>pol2cart</code></a></p>
 <p>Convert 3-D spherical <code>(azimuth, elevation, r)</code> to Cartesian <code>{ x, y, z }</code> coordinates.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>x = r <em> cos(elevation) </em> cos(azimuth)</code>, <code>y = r <em> cos(elevation) </em> sin(azimuth)</code>, <code>z = r * sin(elevation)</code>.</li><li>Supports scalars, <code>Float64Array</code>, nested arrays, and matrices with scalar broadcasting.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">sph2cart(0, 0, 1).x; // =&gt; 1
 sph2cart(0, Math.PI / 2, 1).z; // =&gt; 1</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">sph2cart(0, 0, 2).x; // =&gt; 2</code></pre>
-<h2>See Also</h2>
-<p><code>cart2sph</code>, <code>pol2cart</code>, and <code>cart2pol</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="cart2sph.html"><code>cart2sph</code></a>, <a href="pol2cart.html"><code>pol2cart</code></a>, and <a href="cart2pol.html"><code>cart2pol</code></a>.</p>
 </div>
 </body>
 </html>

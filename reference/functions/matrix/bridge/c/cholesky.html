@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">bridge</a> &rsaquo; cholesky</div>
 </header>
-<h1>cholesky</h1>
+<h1 id="cholesky">cholesky</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/bridge/matrix-factories/cholesky.ts"><code>matrix/src/bridge/matrix-factories/cholesky.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -57,15 +57,15 @@ th { background: var(--surface); }
 cholesky(input: DecompositionMatrixInput, options: 'upper' | { upper: true; lower?: false; checkFinite?: boolean; } | { lower: false; upper?: true; checkFinite?: boolean; }): CholeskyUpperArrayResult
 cholesky(input: DecompositionMatrixInput, options?: CholeskyModeOption): CholeskyResult | CholeskyUpperArrayResult</code></pre>
 <p>Cholesky decomposition of a symmetric positive-definite matrix into <code>L <em> Lᵀ</code> or <code>Uᵀ </em> U</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Default (<code>'lower'</code>) returns <code>{ L }</code> with a positive diagonal; <code>'upper'</code> returns <code>{ U }</code>.</li><li><code>checkFinite</code> (default <code>false</code>) throws a <code>RangeError</code> when any entry is not finite.</li><li>Throws when the matrix is not symmetric or not positive definite.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">cholesky([
   [4, 2],
   [2, 3],
 ]); // =&gt; { L: [[2, 0], [1, 1.4142135623730951]] }</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">cholesky(
   [
     [4, 2],
@@ -73,8 +73,8 @@ cholesky(input: DecompositionMatrixInput, options?: CholeskyModeOption): Cholesk
   ],
   'upper'
 ); // =&gt; { U: [[2, 1], [0, 1.4142135623730951]] }</code></pre>
-<h2>See Also</h2>
-<p><a href="../../../functions/cas/j-l/lu.html"><code>lu</code></a>, <code>qr</code>, and <a href="../../../functions/cas/s-1/solve-2.html"><code>solve</code></a>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../../functions/cas/j-l/lu.html"><code>lu</code></a>, <a href="../../../functions/factories/m-r/qr.html"><code>qr</code></a>, and <a href="../../../functions/cas/s-1/solve-2.html"><code>solve</code></a>.</p>
 </div>
 </body>
 </html>

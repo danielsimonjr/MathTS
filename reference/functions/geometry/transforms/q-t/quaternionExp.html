@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">transforms</a> &rsaquo; quaternionExp</div>
 </header>
-<h1>quaternionExp</h1>
+<h1 id="quaternionexp">quaternionExp</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/transforms/quaternion.ts"><code>geometry/src/transforms/quaternion.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -57,19 +57,19 @@ th { background: var(--surface); }
 quaternionExp(a: VectorMatrix): OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="quaternionConjugate.html"><code>quaternionConjugate</code></a> · <a href="quaternionFromAxisAngle.html"><code>quaternionFromAxisAngle</code></a> · <a href="quaternionFromEuler.html"><code>quaternionFromEuler</code></a> · <a href="quaternionFromRotationMatrix.html"><code>quaternionFromRotationMatrix</code></a> · <a href="quaternionInverse.html"><code>quaternionInverse</code></a> · <a href="quaternionLog.html"><code>quaternionLog</code></a> · <a href="quaternionMultiply.html"><code>quaternionMultiply</code></a> · <a href="quaternionNormalize.html"><code>quaternionNormalize</code></a></p>
 <p>Quaternion exponential: <code>exp(q) = e^w · (cos|v|, sin|v|·v/|v|)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The function is the inverse of <code>quaternionLog</code>; for a pure quaternion (<code>w = 0</code>) the result is a unit quaternion.</li><li>A zero vector part returns <code>(e^w, 0, 0, 0)</code>.</li><li>The zero-magnitude input <code>[0, 0, 0, 0]</code> gives <code>[1, 0, 0, 0]</code> — no throw here, unlike the rotation-takers.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">quaternionExp([0, 0, 0, 0]); // =&gt; [1, 0, 0, 0]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">quaternionExp([0, 0, 0, Math.PI / 4]); // =&gt; [0.7071067811865476, 0, 0, 0.7071067811865475]</code></pre>
 <p>The exponential of the log of a 45°-about-<code>z</code> quaternion is that quaternion:</p>
 <pre><code class="language-ts">const qz = quaternionFromAxisAngle([0, 0, 1], Math.PI / 2);
 quaternionExp(quaternionLog(qz)); // =&gt; [0.7071067811865476, 0, 0, 0.7071067811865475]</code></pre>
 <p>The round trip through log and exp is exact for this unit quaternion (the logged half-angle is 45°).</p>
-<h2>See Also</h2>
-<p><code>quaternionLog</code> is the inverse map; <code>quaternionPow</code> composes the two.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="quaternionLog.html"><code>quaternionLog</code></a> is the inverse map; <a href="quaternionPow.html"><code>quaternionPow</code></a> composes the two.</p>
 </div>
 </body>
 </html>

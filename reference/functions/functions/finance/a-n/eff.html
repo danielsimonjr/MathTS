@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">finance</a> &rsaquo; eff</div>
 </header>
-<h1>eff</h1>
+<h1 id="eff">eff</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/finance/cashflows.ts"><code>functions/src/finance/cashflows.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">eff(nominalRate: number, npery: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="EffectiveInterest.html"><code>EffectiveInterest</code></a> · <a href="fvadj.html"><code>fvadj</code></a> · <a href="fvc.html"><code>fvc</code></a> · <a href="irr.html"><code>irr</code></a> · <a href="mirr.html"><code>mirr</code></a> · <a href="nom.html"><code>nom</code></a> · <a href="npv.html"><code>npv</code></a></p>
 <p>Effective annual interest rate from a nominal annual rate and compounding frequency.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>eff(r, npery) = (1 + r/npery)^npery − 1</code>, matching Excel <code>EFFECT</code>.</li><li><code>npery = Infinity</code> gives continuous compounding (<code>expm1(r)</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">eff(0.06, 12); // =&gt; 0.06167781186449957</code></pre>
-<h2>See Also</h2>
-<p><code>nom</code>, <code>EffectiveInterest</code>, and <code>crate</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="nom.html"><code>nom</code></a>, <a href="EffectiveInterest.html"><code>EffectiveInterest</code></a>, and <a href="crate.html"><code>crate</code></a>.</p>
 </div>
 </body>
 </html>

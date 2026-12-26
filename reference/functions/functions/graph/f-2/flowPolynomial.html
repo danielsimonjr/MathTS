@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; flowPolynomial</div>
 </header>
-<h1>flowPolynomial</h1>
+<h1 id="flowpolynomial">flowPolynomial</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/cycles-polynomials.ts"><code>functions/src/graph/parity-1660/cycles-polynomials.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,13 +58,13 @@ flowPolynomial(input: GraphInput, k: number, options?: GraphPolynomialOptions): 
 flowPolynomial(input: GraphInput, k?: number | GraphPolynomialOptions, options?: GraphPolynomialOptions): number[] | number</code></pre>
 <p><strong>See Also:</strong> <a href="../e/edgeCycleMatrix.html"><code>edgeCycleMatrix</code></a> · <a href="../f-1/findFundamentalCycles.html"><code>findFundamentalCycles</code></a> · <a href="../t-u/tuttePolynomial.html"><code>tuttePolynomial</code></a></p>
 <p>Flow polynomial: the number of nowhere-zero flows modulo <code>k</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Without <code>k</code> the call returns the coefficients in ascending powers, and with <code>k</code> the value at that integer.</li><li>The value at <code>k</code> counts the assignments of <code>1 .. k - 1</code> to the edges, in a fixed orientation, for which inflow equals outflow modulo <code>k</code> at every vertex.</li><li>It equals <code>(-1)^(m - n + c) T(0, 1 - k)</code> for the Tutte polynomial <code>T</code>, is zero for a graph with a bridge, and is <code>1</code> for a graph without edges.</li><li>Direction and weights are ignored; <code>options.maxStates</code> bounds the computation.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">flowPolynomial(cycleGraph(5)); // =&gt; [-1,1]
 flowPolynomial(cycleGraph(5), 3); // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../t-u/tuttePolynomial.html"><code>tuttePolynomial</code></a>, <a href="../c/chromaticPolynomial.html"><code>chromaticPolynomial</code></a>, <a href="../f-1/findFundamentalCycles.html"><code>findFundamentalCycles</code></a>.</p>
 </div>
 </body>

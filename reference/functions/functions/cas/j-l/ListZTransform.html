@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; ListZTransform</div>
 </header>
-<h1>ListZTransform</h1>
+<h1 id="listztransform">ListZTransform</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/discrete-calculus/discrete-transforms.ts"><code>functions/src/cas/discrete-calculus/discrete-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -59,12 +59,12 @@ ListZTransform(list: readonly number[], z: Complex, start?: number): Complex
 ListZTransform(list: readonly ListZTransformEntry[], z: string | number | Complex, start = 0): string | number | Complex</code></pre>
 <p><strong>See Also:</strong> <a href="../b/BilateralZTransform.html"><code>BilateralZTransform</code></a> · <a href="../d-1/DiscreteConvolve.html"><code>DiscreteConvolve</code></a> · <a href="../d-1/DiscreteDelta.html"><code>DiscreteDelta</code></a> · <a href="../i-1/InverseBilateralZTransform.html"><code>InverseBilateralZTransform</code></a> · <a href="../i-1/InverseFourierSequenceTransform.html"><code>InverseFourierSequenceTransform</code></a> · <a href="../t-z/UnilateralDiscreteConvolve.html"><code>UnilateralDiscreteConvolve</code></a> · <a href="../t-z/UnitStep.html"><code>UnitStep</code></a></p>
 <p>The z-transform of a finite list.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ListZTransform(list, z, start?)</code> computes the finite z-transform; with a number it evaluates at that <code>z</code> (default index start 0), with a complex number it evaluates there too.</li><li>Symbolic forms take the index as an expression.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ListZTransform([1, 2, 3], 2); // =&gt; 2.75</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../t-z/ZTransform.html"><code>ZTransform</code></a>, <a href="../i-1/InverseZTransform.html"><code>InverseZTransform</code></a>, <a href="../b/BilateralZTransform.html"><code>BilateralZTransform</code></a>.</p>
 </div>
 </body>

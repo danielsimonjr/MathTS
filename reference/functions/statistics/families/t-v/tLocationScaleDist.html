@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; tLocationScaleDist</div>
 </header>
-<h1>tLocationScaleDist</h1>
+<h1 id="tlocationscaledist">tLocationScaleDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/shape-families/t-location-scale.ts"><code>statistics/src/families/shape-families/t-location-scale.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">tLocationScaleDist(mu: f64, sigma: f64, nu: f64): Distribution</code></pre>
 <p>Student t distribution with location <code>mu</code> and scale <code>sigma</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>mu</code> must be finite, <code>sigma</code> a finite positive number, and <code>nu</code> positive.</li><li>It is <code>mu + sigma * T</code> for <code>T ~ t(nu)</code>.</li><li>The variance is <code>sigma^2 nu/(nu-2)</code> for <code>nu &gt; 2</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">tLocationScaleDist(1, 2, 5).mean; // =&gt; 1
 tLocationScaleDist(1, 2, 5).variance; // =&gt; 6.666666666666667</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../t-v/tDist.html"><code>tDist</code></a>, <a href="../n-o/normalDist.html"><code>normalDist</code></a>, <a href="../c-d/cauchyDist.html"><code>cauchyDist</code></a>, and <a href="../h-j/jonesFaddySkewTDist.html"><code>jonesFaddySkewTDist</code></a>.</p>
 </div>
 </body>

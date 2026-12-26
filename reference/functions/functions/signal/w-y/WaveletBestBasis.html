@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; WaveletBestBasis</div>
 </header>
-<h1>WaveletBestBasis</h1>
+<h1 id="waveletbestbasis">WaveletBestBasis</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/wavelets/wavelet-shrinkage.ts"><code>functions/src/signal/wavelets/wavelet-shrinkage.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/wavelets/wavelet-shrinkage.ts"><code>signal/src/signal/wavelets/wavelet-shrinkage.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">WaveletBestBasis(data: WaveletData, cost: BestBasisCost = 'ShannonEntropy'): WaveletData</code></pre>
+<pre><code class="language-ts">WaveletBestBasis(data: WaveletData, cost?: BestBasisCost): WaveletData</code></pre>
 <p><strong>See Also:</strong> <a href="WaveletMapIndexed.html"><code>WaveletMapIndexed</code></a> · <a href="WaveletThreshold.html"><code>WaveletThreshold</code></a></p>
 <p>Best basis of a wavelet packet transform.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>WaveletBestBasis(data, cost?)</code> finds the set of tree nodes that represents the data with the least total cost: a node is split only when its children cost less (Coifman and Wickerhauser, 1992).</li><li>The cost is <code>'ShannonEntropy'</code> (default, <code>-Σ x² ln x²</code>), <code>'LogEnergy'</code> (<code>Σ ln x²</code> over the nonzero values), <code>['Norm', p]</code> (<code>Σ |x|^p</code>), <code>['Threshold', δ]</code> (the number of values above <code>δ</code>), or an additive function of a list of coefficients.</li><li><code>data</code> must be the result of <code>DiscreteWaveletPacketTransform</code> or <code>StationaryWaveletPacketTransform</code>; the result keeps the coefficients and states the new <code>basis</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const p = DiscreteWaveletPacketTransform([1, 8, 1, 1, 1, 8, 1, 1], 'haar', 2);
 WaveletBestBasis(p).basis; // =&gt; [[0], [1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-1/DiscreteWaveletPacketTransform.html"><code>DiscreteWaveletPacketTransform</code></a> makes the tree whose nodes this chooses from, and <a href="../i-1/InverseWaveletTransform.html"><code>InverseWaveletTransform</code></a> reads the best basis back.</p>
 </div>
 </body>

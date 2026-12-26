@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; eulerianNumber</div>
 </header>
-<h1>eulerianNumber</h1>
+<h1 id="euleriannumber">eulerianNumber</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/sequences.ts"><code>functions/src/numbertheory/sequences.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,19 +56,19 @@ th { background: var(--surface); }
 <pre><code class="language-ts">eulerianNumber(n: number, kIn: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/binomialMod.html"><code>binomialMod</code></a> · <a href="compositionsGen.html"><code>compositionsGen</code></a> · <a href="delannoy.html"><code>delannoy</code></a> · <a href="../f-h/grayCode.html"><code>grayCode</code></a> · <a href="../i-l/integerPartitionsGen.html"><code>integerPartitionsGen</code></a> · <a href="../i-l/lahNumber.html"><code>lahNumber</code></a> · <a href="../m-o/motzkin.html"><code>motzkin</code></a> · <a href="../m-o/narayana.html"><code>narayana</code></a></p>
 <p>Count permutations with a given number of ascents.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>eulerianNumber(n, k)</code> is the Eulerian number <code>A(n, k)</code>: the number of permutations of <code>n</code> elements with exactly <code>k</code> ascents.</li><li>It is defined for <code>0 &lt;= k &lt;= n-1</code> with <code>A(0, 0) = 1</code>; other <code>k</code> gives 0.</li><li>For <code>n &gt;= 1024</code> and <code>1 &lt;= k &lt;= n-2</code> the value is <code>Infinity</code>; the boundary values remain exact.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">eulerianNumber(4, 1); // =&gt; 11
 eulerianNumber(5, 2); // =&gt; 66</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">eulerianNumber(4, 2); // =&gt; 11
 eulerianNumber(0, 0); // =&gt; 1</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">eulerianNumber(1024, 1); // =&gt; Infinity
 eulerianNumber(1024, 0); // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r-t/stirlingS1.html"><code>stirlingS1</code></a> for another permutation statistic and <a href="../p-q/permutationsGen.html"><code>permutationsGen</code></a> for enumerating permutations.</p>
 </div>
 </body>

@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; xwvd</div>
 </header>
-<h1>xwvd</h1>
+<h1 id="xwvd">xwvd</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/time-frequency.ts"><code>functions/src/signal/time-frequency.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/time-frequency.ts"><code>signal/src/signal/time-frequency.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">xwvd(x: unknown, y: unknown, opts?: WvdOptions): XwvdResult</code></pre>
 <p><strong>See Also:</strong> <a href="../c-2/cpt.html"><code>cpt</code></a> · <a href="../e/emd.html"><code>emd</code></a> · <a href="../f-3/fsst.html"><code>fsst</code></a> · <a href="../g-h/hht.html"><code>hht</code></a> · <a href="../i-1/icpt.html"><code>icpt</code></a> · <a href="../i-1/ifsst.html"><code>ifsst</code></a> · <a href="../p-2/pspectrum.html"><code>pspectrum</code></a> · <a href="../s-2/stftmag2sig.html"><code>stftmag2sig</code></a></p>
 <p>Cross Wigner-Ville distribution of two real signals.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>xwvd(x, y, opts?)</code> transforms the analytic signals of the real signals <code>x</code> and <code>y</code> and returns <code>{ re, im, frequencies, times }</code> for the complex cross distribution <code>[time][freq]</code>.</li><li><code>x</code> and <code>y</code> must be 1-D real signals of the same length.</li><li>Options: <code>fs</code> (sampling frequency in Hz, default 1) and <code>nfft</code> (default <code>x.length</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = xwvd([0, 1], [1, 0]);
 r.re; // =&gt; [[0, 0], [0, 0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="wvd.html"><code>wvd</code></a> is the self-distribution of one signal.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; array</div>
 </header>
-<h1>array</h1>
+<h1 id="array">array</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/array-creation/coercion.ts"><code>functions/src/typed/array-creation/coercion.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">array(a: ArrayCreationInput, options?: ArrayCoercionOptions): unknown[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-2/asarray.html"><code>asarray</code></a> · <a href="../a-2/asarrayChkfinite.html"><code>asarrayChkfinite</code></a> · <a href="../a-2/ascontiguousarray.html"><code>ascontiguousarray</code></a> · <a href="../c-3/copyArray.html"><code>copyArray</code></a></p>
 <p>Coerce a scalar, TypedArray, matrix, tensor, or nested array into a plain nested JS array, copying by default.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>a</code> — Scalar, nested array, TypedArray, matrix, or tensor.</li><li>A plain nested JS array copies by default (<code>copy: false</code> keeps the reference); a TypedArray converts element type by value.</li><li><code>options</code> — Optional <code>{ copy, ndmin }</code>: <code>ndmin</code> promotes the result to at least that many dimensions.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">array([
   [1, 2],
   [3, 4],
 ]); // =&gt; [[1, 2], [3, 4]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-2/asarray.html"><code>asarray</code></a> avoids the copy for a plain array, <a href="../c-3/copyArray.html"><code>copyArray</code></a> deep-copies.</p>
 </div>
 </body>

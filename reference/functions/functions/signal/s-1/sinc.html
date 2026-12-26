@@ -48,27 +48,26 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; sinc</div>
 </header>
-<h1>sinc</h1>
+<h1 id="sinc">sinc</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/filter-design.ts"><code>functions/src/signal/filters/filter-design.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/filter-design.ts"><code>signal/src/signal/filters/filter-design.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">sinc(x: number, options?: SincOptions | number): number
 sinc(x: number[], options?: SincOptions): number[]
 sinc(x: VectorMatrix, options?: SincOptions): OutputMatrix
-sinc(x: unknown, options?: SincOptions | number): unknown
 sinc(x: unknown, options?: SincOptions | number): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../b-2/buttap.html"><code>buttap</code></a> · <a href="../b-2/butter.html"><code>butter</code></a> · <a href="../f-1/filtic.html"><code>filtic</code></a> · <a href="../f-2/firwin.html"><code>firwin</code></a> · <a href="../k/kaiserAtten.html"><code>kaiserAtten</code></a> · <a href="../k/kaiserBeta.html"><code>kaiserBeta</code></a> · <a href="../l/lfilter.html"><code>lfilter</code></a> · <a href="../l/lfiltic.html"><code>lfiltic</code></a></p>
 <p>Sinc function.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>sinc(x)</code> computes <code>sin(π x) / (π x)</code> with <code>sinc(0) = 1</code> (<code>numpy.sinc</code>, MATLAB <code>sinc</code>).</li><li><code>{ normalized: false }</code> computes <code>sin(x) / x</code> instead (<code>Wolfram Sinc</code>, Mathcad <code>sinc</code>).</li><li>A number returns a number; arrays, typed arrays and matrices map element-wise and keep their shape.</li><li>The function works as the callback of <code>Array.prototype.map</code>: a second argument that is an index is not an option.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">sinc(0.5); // =&gt; 0.6366197723675814</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">sinc(0.5, { normalized: false }); // =&gt; 0.958851077208406</code></pre>
-<h2>See Also</h2>
-<p>The <code>trigonometry</code> package has <code>sincUnnormalized</code> behind the <code>{ normalized: false }</code> option.</p>
+<h2 id="see-also">See Also</h2>
+<p>The <code>trigonometry</code> package has <a href="../../../trigonometry/trig-dispatch/c-s/sincUnnormalized.html"><code>sincUnnormalized</code></a> behind the <code>{ normalized: false }</code> option.</p>
 </div>
 </body>
 </html>

@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; gaussianFilter1d</div>
 </header>
-<h1>gaussianFilter1d</h1>
+<h1 id="gaussianfilter1d">gaussianFilter1d</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-spatial/gaussian.ts"><code>functions/src/image/img-spatial/gaussian.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-spatial/gaussian.ts"><code>image/src/img-spatial/gaussian.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">gaussianFilter1d(input: NDImage, sigma: number, options: GaussianFilter1dOptions = {}): NDImage</code></pre>
+<pre><code class="language-ts">gaussianFilter1d(input: NDImage, sigma: number, options?: GaussianFilter1dOptions): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="gaussianFilter.html"><code>gaussianFilter</code></a> · <a href="../i-4/imgaussfilt.html"><code>imgaussfilt</code></a> · <a href="../i-4/imgaussfilt3.html"><code>imgaussfilt3</code></a></p>
 <p>1-D Gaussian (or Gaussian-derivative) filter along one axis (<code>scipy.ndimage.gaussian_filter1d</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>gaussianFilter1d(input, sigma, options?)</code> correlates the normalized Gaussian kernel along <code>axis</code> (default <code>-1</code>, the last axis).</li><li><code>options.order</code> (default <code>0</code>) selects the <code>order</code>-th Gaussian derivative kernel: order 1 is an edge detector, order 2 a ridge detector.</li><li>Options: <code>mode</code> (default <code>'reflect'</code>), <code>cval</code>, <code>truncate</code> in sigmas (default <code>4.0</code>), or an explicit integer <code>radius</code>.</li><li>The kernel is exact <code>scipy</code> parity: the weights are <code>scipy.ndimage._gaussian_kernel1d(sigma, order, radius)</code> reversed for correlation.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">gaussianFilter1d(
   [
     [1, 2, 3],
@@ -67,7 +67,7 @@ th { background: var(--surface); }
   ],
   0.5
 ); // =&gt; [[1.1072423672218035,2,2.8927576327781956],[4.1072423672218035,5,5.892757632778195]]</code></pre>
-<h3>Options</h3>
+<h3 id="options">Options</h3>
 <p>The first derivative is antisymmetric and returns 0 at a flat plateau's centre.</p>
 <pre><code class="language-ts">gaussianFilter1d(
   [
@@ -77,7 +77,7 @@ th { background: var(--surface); }
   0.5,
   { order: 1, mode: 'constant', cval: 0 }
 ); // =&gt; [[0.42580308789436605,0,-0.42580308789436605],[0.42580308789436605,0,-0.42580308789436605]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="gaussianFilter.html"><code>gaussianFilter</code></a> filters all axes at once, and <a href="../s-v/uniformFilter.html"><code>uniformFilter</code></a> is the equal-weight alternative.</p>
 </div>
 </body>

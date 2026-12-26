@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; edgeTaggedGraph</div>
 </header>
-<h1>edgeTaggedGraph</h1>
+<h1 id="edgetaggedgraph">edgeTaggedGraph</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/edge-accessors.ts"><code>functions/src/graph/parity-1660/edge-accessors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">edgeTaggedGraph(input: GraphInput | readonly TaggedEdgeSpec[], options: EdgeTaggedGraphOptions = {}): Graph</code></pre>
 <p><strong>See Also:</strong> <a href="edgeContract.html"><code>edgeContract</code></a> · <a href="edgeDelete.html"><code>edgeDelete</code></a> · <a href="edgeIndex.html"><code>edgeIndex</code></a> · <a href="edgeList.html"><code>edgeList</code></a> · <a href="edgeRules.html"><code>edgeRules</code></a> · <a href="edgeTags.html"><code>edgeTags</code></a> · <a href="edgeWeight.html"><code>edgeWeight</code></a> · <a href="../h/hasEdge.html"><code>hasEdge</code></a></p>
 <p>Graph whose edges carry distinct tags, so parallel edges can be told apart.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>An edge without a tag gets the smallest positive integer that no other edge between the same vertices uses.</li><li>The tag is stored in the edge attribute <code>tag</code>; <a href="edgeTags.html"><code>edgeTags</code></a> reads them.</li><li><code>input</code> is a graph, or a list of <code>[from, to]</code> and <code>[from, to, tag]</code> edges with <code>options.directed</code> for an edge list.</li><li>Two parallel edges with the same tag throw <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">edgeTags(
   edgeTaggedGraph([
     [0, 1],
@@ -67,7 +67,7 @@ th { background: var(--surface); }
     [0, 1],
   ])
 ); // =&gt; [1,&quot;b&quot;,2]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="edgeTags.html"><code>edgeTags</code></a>, <a href="../i-1/isEdgeTaggedGraph.html"><code>isEdgeTaggedGraph</code></a>, <a href="../i-1/indexEdgeTaggedGraph.html"><code>indexEdgeTaggedGraph</code></a>.</p>
 </div>
 </body>

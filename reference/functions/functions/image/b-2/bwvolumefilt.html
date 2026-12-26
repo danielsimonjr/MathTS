@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; bwvolumefilt</div>
 </header>
-<h1>bwvolumefilt</h1>
+<h1 id="bwvolumefilt">bwvolumefilt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-regions/volume-filters.ts"><code>functions/src/image/img-regions/volume-filters.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-regions/volume-filters.ts"><code>image/src/img-regions/volume-filters.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">bwvolumefilt(bw: Image3D, rangeOrN: number | readonly [number, number], options: VolumeFilterOptions = {}): Image3D</code></pre>
+<pre><code class="language-ts">bwvolumefilt(bw: Image3D, rangeOrN: number | readonly [number, number], options?: VolumeFilterOptions): Image3D</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bwpropfilt3.html"><code>bwpropfilt3</code></a></p>
 <p>Keeps the connected regions of a binary volume by voxel count (MATLAB <code>bwpropfilt3</code> with <code>'Volume'</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>bwvolumefilt(bw, rangeOrN, options?)</code> labels the connected components of a <code>D x H x W</code> volume (default connectivity <code>26</code>), scores each by voxel count, and keeps the <code>n</code> largest (default) or those in the <code>[low, high]</code> range.</li><li><code>options.keep</code> is <code>'largest'</code> (default) or <code>'smallest'</code>; other properties go through <a href="../b-1/bwpropfilt3.html"><code>bwpropfilt3</code></a>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Keeping the single largest component.</p>
 <pre><code class="language-ts">bwvolumefilt(
   [
@@ -78,7 +78,7 @@ th { background: var(--surface); }
   ],
   1
 ); // =&gt; [[[1,1],[1,1]],[[1,1],[1,1]],[[1,0],[1,1]]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../b-1/bwpropfilt3.html"><code>bwpropfilt3</code></a> scores other properties, and <a href="../b-1/bwareafilt.html"><code>bwareafilt</code></a> is the 2-D area form.</p>
 </div>
 </body>

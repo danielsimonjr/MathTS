@@ -48,23 +48,33 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; crossBatched</div>
 </header>
-<h1>crossBatched</h1>
+<h1 id="crossbatched">crossBatched</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/batched-page/batched-linalg.ts"><code>matrix/src/operations/batched-page/batched-linalg.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">crossBatched(a: PageArrayInput, b: PageArrayInput, options?: CrossBatchedOptions): unknown</code></pre>
-<p><strong>See Also:</strong> <a href="../c-1/choleskyBatched.html"><code>choleskyBatched</code></a> · <a href="../d/detBatched.html"><code>detBatched</code></a> · <a href="../e-f/eigBatched.html"><code>eigBatched</code></a> · <a href="../g-i/invBatched.html"><code>invBatched</code></a> · <a href="../m-n/matmulBatched.html"><code>matmulBatched</code></a> · <a href="../s-1/solveBatched.html"><code>solveBatched</code></a> · <a href="../s-2/svdBatched.html"><code>svdBatched</code></a></p>
-<p>Batched 3-D cross product along the last two axes.</p>
-<h2>Details</h2>
-<ul><li><code>crossBatched(a, b, options?)</code> computes the cross product page by page for stacks of 3-vectors stored in the last axis, keeping any leading batch axes.</li><li>The last axis must hold <code>3</code> for both operands (or <code>2</code>, on request — see Options).</li></ul>
-<h2>Options</h2>
-<ul><li><code>options.axis</code> — which trailing axis holds the components. Check the type of <code>CrossBatchedOptions</code> in the source for the exact key set.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<p><strong>See Also:</strong> <a href="../c-1/choleskyBatched.html"><code>choleskyBatched</code></a> · <a href="../d/detBatched.html"><code>detBatched</code></a> · <a href="../e/eigBatched.html"><code>eigBatched</code></a> · <a href="../i-j/invBatched.html"><code>invBatched</code></a> · <a href="../m/matmulBatched.html"><code>matmulBatched</code></a> · <a href="../s-1/solveBatched.html"><code>solveBatched</code></a> · <a href="../s-2/svdBatched.html"><code>svdBatched</code></a></p>
+<p>Compute cross products of batches of two- or three-component vectors.</p>
+<h2 id="details">Details</h2>
+<ul><li><code>crossBatched(a, b, options?)</code> broadcasts the batch dimensions and pairs vectors along the selected component axes.</li><li>Two planar inputs give one signed scalar per pair, <code>a₀ b₁ - a₁ b₀</code>. If either vector has three components, a missing third component is treated as zero and the output has three components.</li></ul>
+<h2 id="options">Options</h2>
+<ul><li><code>axis</code> chooses the component axis for all operands and defaults to the last axis (<code>-1</code>).</li><li><code>axisa</code> and <code>axisb</code> override that choice for each input. <code>axisc</code> places the component axis of a vector output and has no effect on scalar results.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">crossBatched([[1, 0, 0]], [[0, 1, 0]]); // =&gt; [[0, 0, 1]]</code></pre>
-<h2>See Also</h2>
-<p><code>cross</code> in the <code>functions</code> package computes one cross product, and <a href="../m-n/matmulBatched.html"><code>matmulBatched</code></a> batches the matrix product.</p>
+<h3 id="options-1">Options</h3>
+<p>Store the two planar vectors in columns and broadcast a single vector across them. The signs indicate opposite orientations.</p>
+<pre><code class="language-ts">crossBatched(
+  [
+    [1, 0],
+    [0, 1],
+  ],
+  [1, 1],
+  { axisa: 0 }
+); // =&gt; [1, -1]</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../../functions/factories/a-c/cross.html"><code>cross</code></a> in the <code>functions</code> package computes one cross product, and <a href="../m/matmulBatched.html"><code>matmulBatched</code></a> batches the matrix product.</p>
 </div>
 </body>
 </html>

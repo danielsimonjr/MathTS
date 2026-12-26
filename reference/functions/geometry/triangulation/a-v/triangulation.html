@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">triangulation</a> &rsaquo; triangulation</div>
 </header>
-<h1>triangulation</h1>
+<h1 id="triangulation">triangulation</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/triangulation/triangulation.ts"><code>geometry/src/triangulation/triangulation.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">triangulation(connectivityList: NativeMatrixInput&lt;number[][]&gt;, points: NativeMatrixInput&lt;number[][]&gt;): Triangulation</code></pre>
 <p><strong>See Also:</strong> <a href="barycentricToCartesian.html"><code>barycentricToCartesian</code></a> · <a href="circumcenter.html"><code>circumcenter</code></a> · <a href="edgeAttachments.html"><code>edgeAttachments</code></a> · <a href="edges.html"><code>edges</code></a> · <a href="faceNormal.html"><code>faceNormal</code></a> · <a href="featureEdges.html"><code>featureEdges</code></a> · <a href="freeBoundary.html"><code>freeBoundary</code></a> · <a href="incenter.html"><code>incenter</code></a></p>
 <p>Builds a MATLAB-parity <code>triangulation(T, P)</code> object.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>triangulation(connectivityList, points)</code> represents triangles or tetrahedra over a point matrix; it exposes <code>connectivityList</code>, <code>points</code>, <code>dimension</code> and <code>simplexDimension</code> and a <code>size</code> getter.</li><li>Validation happens at construction: every simplex must have the same vertex count, every index in range, every coordinate finite and of one common dimension (&gt;= 2); violations throw.</li><li>Edge and k-d-tree caches are built lazily per query, so repeated queries reuse the structure.</li><li>Queries run as free functions (<code>edges</code>, <code>freeBoundary</code>, …) or as instance methods: <code>tr.edges()</code> works the same as <code>edges(tr)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const tr = triangulation(
   [
     [0, 1, 2],
@@ -73,7 +73,7 @@ th { background: var(--surface); }
   ]
 );
 tr.size; // =&gt; 2</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const tr = triangulation(
   [
     [0, 1, 2],
@@ -87,8 +87,8 @@ tr.size; // =&gt; 2</code></pre>
   ]
 );
 edges(tr); // =&gt; [[0, 1], [0, 2], [0, 3], [1, 2], [2, 3]]</code></pre>
-<h2>See Also</h2>
-<p><code>delaunayn</code> (spatial) produces the connectivity this consumes; <code>pointLocation</code> and <code>tsearchn</code> locate points in it.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../spatial/b-v/delaunayn.html"><code>delaunayn</code></a> (spatial) produces the connectivity this consumes; <a href="pointLocation.html"><code>pointLocation</code></a> and <a href="tsearchn.html"><code>tsearchn</code></a> locate points in it.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; graphComplement</div>
 </header>
-<h1>graphComplement</h1>
+<h1 id="graphcomplement">graphComplement</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/graph-combinators.ts"><code>functions/src/graph/parity-1660/graph-combinators.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">graphComplement(input: GraphInput): Graph</code></pre>
 <p><strong>See Also:</strong> <a href="graphDifference.html"><code>graphDifference</code></a> · <a href="graphDisjointUnion.html"><code>graphDisjointUnion</code></a> · <a href="graphIntersection.html"><code>graphIntersection</code></a> · <a href="graphJoin.html"><code>graphJoin</code></a> · <a href="graphPower.html"><code>graphPower</code></a> · <a href="graphProduct.html"><code>graphProduct</code></a> · <a href="graphSum.html"><code>graphSum</code></a> · <a href="../j-l/lineGraph.html"><code>lineGraph</code></a></p>
 <p>Complement of a graph: the same vertices and exactly the missing edges.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The complement is read on the underlying simple graph, so parallel edges and self-loops do not affect it, and the result has no loop and unit weights.</li><li>The result is directed when the input is directed.</li><li>The complement of a complete graph has no edge, and the complement of an edgeless graph is complete.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">numEdges(graphComplement(completeGraph(4))); // =&gt; 0
 numEdges(graphComplement(pathGraph(3))); // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g-2/graphUnion.html"><code>graphUnion</code></a>, <a href="graphDifference.html"><code>graphDifference</code></a>, <a href="../c/completeGraph.html"><code>completeGraph</code></a>.</p>
 </div>
 </body>

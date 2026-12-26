@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; coulombFG</div>
 </header>
-<h1>coulombFG</h1>
+<h1 id="coulombfg">coulombFG</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/wave-and-other/coulomb.ts"><code>functions/src/special/wave-and-other/coulomb.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">coulombFG(L: f64, eta: f64, rho: f64): CoulombFG</code></pre>
 <p><strong>See Also:</strong> <a href="coulombF.html"><code>coulombF</code></a> · <a href="coulombG.html"><code>coulombG</code></a></p>
 <p>Both Coulomb wave functions and their derivatives at a point.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>{ F, Fp, G, Gp }</code> for <code>L &gt;= 0</code>, the real Sommerfeld parameter <code>eta</code> and <code>rho &gt; 0</code>, computed together so the Wronskian holds.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">coulombFG(0, 0, 1).F; // =&gt; 0.8414709848078966
 coulombFG(0, 0, 1).G; // =&gt; 0.5403023058681399</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <pre><code class="language-ts">coulombFG(0, 0, 1).Fp; // =&gt; 0.5403023058681398</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="coulombF.html"><code>coulombF</code></a>, <a href="CoulombH2.html"><code>CoulombH2</code></a>.</p>
 </div>
 </body>

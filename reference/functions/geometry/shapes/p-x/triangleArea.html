@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">shapes</a> &rsaquo; triangleArea</div>
 </header>
-<h1>triangleArea</h1>
+<h1 id="trianglearea">triangleArea</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/shapes/areas.ts"><code>geometry/src/shapes/areas.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,20 +56,20 @@ th { background: var(--surface); }
 <pre><code class="language-ts">triangleArea(aInput: ScientificVector, bInput: ScientificVector, cInput: ScientificVector): f64</code></pre>
 <p><strong>See Also:</strong> <a href="polygonArea.html"><code>polygonArea</code></a></p>
 <p>Unsigned shoelace area of a triangle from its three 2-D vertices.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Vertex order does not matter: the formula takes the absolute value.</li><li>The typed dispatch accepts coordinate-shaped inputs; the scalar result is <code>|x_c(y_a − y_b) + ...| / 2</code>.</li><li>For integer coordinates the result is exact (a half-integer at worst).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">triangleArea([0, 0], [4, 0], [0, 3]); // =&gt; 6</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p><code>polygonArea</code> with three vertices gives the same value:</p>
 <pre><code class="language-ts">polygonArea([
   [0, 0],
   [4, 0],
   [0, 3],
 ]); // =&gt; 6</code></pre>
-<h2>See Also</h2>
-<p><code>polygonArea</code> generalizes to any ordered outline; <code>area</code> dispatches a shape descriptor here.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="polygonArea.html"><code>polygonArea</code></a> generalizes to any ordered outline; <a href="../a-n/area.html"><code>area</code></a> dispatches a shape descriptor here.</p>
 </div>
 </body>
 </html>

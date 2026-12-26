@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; rpmak</div>
 </header>
-<h1>rpmak</h1>
+<h1 id="rpmak">rpmak</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/matlab-forms.ts"><code>functions/src/numeric/splines-and-interpolation/matlab-forms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">rpmak(breaks: SplineVectorInput, coefs: readonly (readonly number[])[], d?: number): RPForm</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/csaps.html"><code>csaps</code></a> · <a href="../c-1/cscvn.html"><code>cscvn</code></a> · <a href="rscvn.html"><code>rscvn</code></a> · <a href="rsmak.html"><code>rsmak</code></a></p>
 <p>Rational pp-form constructor (MATLAB <code>rpmak</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rpmak(breaks, coefs, d?)</code> assembles the <code>rp</code> form: the homogeneous coefficient matrix stacks <code>(d + 1)</code> rows per piece — the numerator polynomials and, as the last row of each piece, the shared denominator polynomial.</li><li>The dimension <code>d</code> infers from the row count when omitted; the shape mismatch throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The rational <code>x / (1 + x)</code> on <code>[0, 1]</code>:</p>
 <pre><code class="language-ts">rpmak(
   [0, 1],
@@ -69,8 +69,8 @@ th { background: var(--surface); }
   ],
   1
 ); // =&gt; { form: 'rp', breaks: [0, 1], coefs: [[1, 0], [1, 1]], pieces: 1, order: 2, dim: 1 }</code></pre>
-<h2>See Also</h2>
-<p><code>ppmak</code> builds the polynomial form, and <code>fnval</code> evaluates the rational one.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../p/ppmak.html"><code>ppmak</code></a> builds the polynomial form, and <a href="../f-2/fnval.html"><code>fnval</code></a> evaluates the rational one.</p>
 </div>
 </body>
 </html>

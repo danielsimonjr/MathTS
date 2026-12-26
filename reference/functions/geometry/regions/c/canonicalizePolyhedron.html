@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; canonicalizePolyhedron</div>
 </header>
-<h1>canonicalizePolyhedron</h1>
+<h1 id="canonicalizepolyhedron">canonicalizePolyhedron</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/meshes-polyhedra.ts"><code>geometry/src/regions/meshes-polyhedra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">canonicalizePolyhedron(poly: SolidPolyhedronRegionObject | { readonly vertices: readonly (readonly number[])[]; readonly faces: readonly (readonly number[])[]; }, tol?: number): SolidPolyhedronRegionObject</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/adjacentMeshCells.html"><code>adjacentMeshCells</code></a> · <a href="../a-b/arrayMesh.html"><code>arrayMesh</code></a> · <a href="../a-b/augmentedPolyhedron.html"><code>augmentedPolyhedron</code></a> · <a href="../a-b/beveledPolyhedron.html"><code>beveledPolyhedron</code></a> · <a href="../a-b/boundaryDiscretizeRegion.html"><code>boundaryDiscretizeRegion</code></a> · <a href="../a-b/boundaryMesh.html"><code>boundaryMesh</code></a> · <a href="concaveHullMesh.html"><code>concaveHullMesh</code></a> · <a href="connectedMeshComponents.html"><code>connectedMeshComponents</code></a></p>
 <p>Put a closed 3-D polyhedron into canonical form (Mathematica <code>CanonicalizePolyhedron</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Merges coincident vertices within <code>tol</code> (default <code>1e-12</code>), removes degenerate faces, and compacts unreferenced vertices.</li><li>Enforces consistent outward counter-clockwise face orientation with positive signed volume.</li><li>Accepts a <code>PolyhedronRegion</code> or a plain <code>{ vertices, faces }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">canonicalizePolyhedron(Icosahedron()).vertices.length; // =&gt; 12
 canonicalizePolyhedron(Icosahedron()).faces.length; // =&gt; 20</code></pre>
-<h2>See Also</h2>
-<p><code>canonicalizeRegion</code>, <code>canonicalizePolygon</code>, and <code>convexPolyhedronQ</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="canonicalizeRegion.html"><code>canonicalizeRegion</code></a>, <a href="canonicalizePolygon.html"><code>canonicalizePolygon</code></a>, and <a href="convexPolyhedronQ.html"><code>convexPolyhedronQ</code></a>.</p>
 </div>
 </body>
 </html>

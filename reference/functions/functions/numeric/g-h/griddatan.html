@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; griddatan</div>
 </header>
-<h1>griddatan</h1>
+<h1 id="griddatan">griddatan</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/scattered-nd.ts"><code>functions/src/numeric/splines-and-interpolation/scattered-nd.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,10 +57,10 @@ th { background: var(--surface); }
 griddatan(x: readonly (readonly number[])[], v: SplineVectorInput, xq: SplineVectorInput, method?: GriddatanMethod): number
 griddatan(x: readonly (readonly number[])[], v: SplineVectorInput, xq: readonly (readonly number[])[] | SplineVectorInput, method: GriddatanMethod = 'linear'): number | number[]</code></pre>
 <p>Scattered N-D data interpolation (MATLAB <code>griddatan</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>griddatan(x, v, xq, method?)</code> interpolates the values <code>v</code> given on the scattered points <code>x</code> (one point per row) at the query points <code>xq</code>, one coordinate row per query; a single row means one point.</li><li><code>'linear'</code> (default) interpolates barycentrically inside the Delaunay triangulation, <code>NaN</code> outside the convex hull; <code>'nearest'</code> takes the closest sample instead.</li><li>The result holds one value per query point.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Linear interpolation in the unit tetrahedron at its centroid:</p>
 <pre><code class="language-ts">griddatan(
   [
@@ -84,8 +84,8 @@ griddatan(x: readonly (readonly number[])[], v: SplineVectorInput, xq: readonly 
   [[0.5, 0.5]],
   'nearest'
 ); // =&gt; [0]</code></pre>
-<h2>See Also</h2>
-<p><code>Bicubic2D</code> interpolates gridded data with a bicubic, <code>interpn</code> works on rectangular grids, and <code>interpft</code> uses the Fourier basis.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../b-1/Bicubic2D.html"><code>Bicubic2D</code></a> interpolates gridded data with a bicubic, <a href="../i/interpn.html"><code>interpn</code></a> works on rectangular grids, and <a href="../i/interpft.html"><code>interpft</code></a> uses the Fourier basis.</p>
 </div>
 </body>
 </html>

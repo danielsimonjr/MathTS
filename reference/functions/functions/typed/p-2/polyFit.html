@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; polyFit</div>
 </header>
-<h1>polyFit</h1>
+<h1 id="polyfit">polyFit</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/interpolation.ts"><code>functions/src/typed/interpolation.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,16 +60,19 @@ polyFit(xs: NumericOrUnitVector, ys: NumericOrUnitVector, degree: number, option
 polyFit(a: number[], b: number[], degree: number): number[]
 polyFit(a: VectorMatrix, b: number[] | VectorMatrix, degree: number): OutputMatrix
 polyFit(a: number[], b: VectorMatrix, degree: number): OutputMatrix
-polyFit(xs: NumericOrUnitVector, ys: NumericOrUnitVector, degree: number): NumericOrUnit[]</code></pre>
+polyFit(xs: NumericOrUnitVector, ys: NumericOrUnitVector, degree: number): NumericOrUnit[]
+polyFit(xs: unknown, ys: unknown, degree: number, options: Record&lt;string, unknown&gt;): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../c-2/chebyshevFit.html"><code>chebyshevFit</code></a> · <a href="../c-4/cubicSpline.html"><code>cubicSpline</code></a> · <a href="../h-2/hermiteInterp.html"><code>hermiteInterp</code></a> · <a href="../l-1/lagrangeInterp.html"><code>lagrangeInterp</code></a> · <a href="../l-2/legendreFit.html"><code>legendreFit</code></a> · <a href="../l-3/linearInterp.html"><code>linearInterp</code></a> · <a href="../n-1/newtonInterp.html"><code>newtonInterp</code></a> · <a href="../p-1/pchipInterp.html"><code>pchipInterp</code></a></p>
-<p>Least-squares polynomial fit returning ascending coefficients (<code>numpy.polyfit</code>).</p>
-<h2>Details</h2>
-<ul><li><code>xs</code>, <code>ys</code> — Sample abscissae and values.</li><li><a href="../d-1/degree.html"><code>degree</code></a> — Polynomial degree.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">polyfit([0, 1, 2], [1, 3, 5], 1); // =&gt; [1.0000000000000002, 1.9999999999999991]</code></pre>
-<h2>See Also</h2>
-<p><a href="polyFit.html"><code>polyFit</code></a> is the camelCase surface with options.</p>
+<p>Fit a polynomial by least squares.</p>
+<h2 id="details">Details</h2>
+<ul><li><code>polyFit(x, y, degree)</code> fits the paired samples <code>(x[i], y[i])</code>. The default coefficient order begins with the constant term. For a line the result is <code>[intercept, slope]</code>.</li><li>Use <code>{ order: 'descending' }</code> for the highest-power-first order used by MATLAB and NumPy’s <code>polyfit</code>.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">polyFit([0, 1, 2], [1, 3, 5], 1); // =&gt; [1, 2]</code></pre>
+<h3 id="options">Options</h3>
+<pre><code class="language-ts">polyFit([0, 1, 2], [1, 3, 5], 1, { order: 'descending' }); // =&gt; [2, 1]</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="polyfit-2.html"><code>polyfit</code></a> also accepts a coefficient order.</p>
 </div>
 </body>
 </html>

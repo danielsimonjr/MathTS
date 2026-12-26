@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; solveBlock</div>
 </header>
-<h1>solveBlock</h1>
+<h1 id="solveblock">solveBlock</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/solve-block/solve-block.ts"><code>functions/src/cas/solve-block/solve-block.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">solveBlock(definition: SolveBlockDefinition): SolveBlock</code></pre>
 <p>A Mathcad solve block.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>solveBlock(definition)</code> builds the block from the guesses, the constraints, and the option keys (<code>unknowns</code>, <code>equalities</code>, <code>inequalities</code>, <code>parameters</code>, <code>constants</code>, <code>method</code>, <code>tol</code>, <code>ctol</code>, <code>maxIter</code>, <code>multiStart</code>, <code>jacobian</code>); the block holds no state between calls.</li><li><code>block.find(params)</code> solves the equations, <code>block.minerr</code> the least-squares compromise, <code>block.minimize</code>/<code>maximize</code> a constrained objective, <code>block.findSymbolic</code> the symbolic form, and <code>block.odesolve</code> the ODE of a text; <code>toFunction(kind)</code> fixes the unknowns as parameters.</li><li>Units convert: every unknown keeps the unit of its guess, both sides of a constraint share one dimension, and a plain <code>0</code> is the zero of any dimension.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">solveBlock({
   guesses: { x: 1, y: 1 },
   constraints: ['x^2 + y^2 = r^2', 'y = 2 * x', 'x &gt; 0'],
   parameters: ['r'],
 }).find({ r: 5 }).values.x; // =&gt; 2.2360679775069987</code></pre>
-<h2>See Also</h2>
-<p><a href="../f-1/FindInstance.html"><code>FindInstance</code></a>, <code>solve</code>, <a href="../n-o/NSolveValues.html"><code>NSolveValues</code></a></p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../f-1/FindInstance.html"><code>FindInstance</code></a>, <a href="solve-2.html"><code>solve</code></a>, <a href="../n-o/NSolveValues.html"><code>NSolveValues</code></a></p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; positionIndex</div>
 </header>
-<h1>positionIndex</h1>
+<h1 id="positionindex">positionIndex</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/wolfram-lists/searching.ts"><code>functions/src/typed/wolfram-lists/searching.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">positionIndex&lt;T&gt;(list: readonly T[]): Map&lt;T, number[]&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/cases.html"><code>cases</code></a> · <a href="../c-4/countMatches.html"><code>countMatches</code></a> · <a href="../d-1/deleteCases.html"><code>deleteCases</code></a> · <a href="../f-1/firstCase.html"><code>firstCase</code></a> · <a href="../f-1/firstPosition.html"><code>firstPosition</code></a> · <a href="position.html"><code>position</code></a> · <a href="positionLargest.html"><code>positionLargest</code></a> · <a href="positionSmallest.html"><code>positionSmallest</code></a></p>
 <p>Map of values to their positions (Wolfram <code>PositionIndex</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>expr</code> — Nested array.</li><li><code>pattern</code> — Value to index.</li><li>Returns a <code>Map</code> from value to position list.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">positionIndex([1, 2, 1], 1).size; // =&gt; 2
 Array.from(positionIndex([1, 2, 1], 1).get(1)); // =&gt; [0, 2]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="position.html"><code>position</code></a>.</p>
 </div>
 </body>

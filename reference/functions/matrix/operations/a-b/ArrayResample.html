@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; ArrayResample</div>
 </header>
-<h1>ArrayResample</h1>
+<h1 id="arrayresample">ArrayResample</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/batched-page/array-symbolic.ts"><code>matrix/src/operations/batched-page/array-symbolic.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ArrayResample(array: PageArrayInput, targetDims: number | readonly number[], options?: ArrayResampleOptions): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="ArrayDot.html"><code>ArrayDot</code></a> · <a href="ArrayExpand.html"><code>ArrayExpand</code></a> · <a href="ArrayFilter.html"><code>ArrayFilter</code></a> · <a href="ArrayRules.html"><code>ArrayRules</code></a> · <a href="ArraySimplify.html"><code>ArraySimplify</code></a> · <a href="ArraySymbol.html"><code>ArraySymbol</code></a> · <a href="Arrays.html"><code>Arrays</code></a> · <a href="../c-1/ComponentExpand.html"><code>ComponentExpand</code></a></p>
 <p>Resize an N-D array along each axis with separable 1-D interpolation.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ArrayResample(array, targetDims, options?)</code> resamples <code>array</code> to <code>targetDims</code>, applying the chosen 1-D method along each axis in turn and keeping the remaining axes.</li><li><code>targetDims</code> is one number or one number per axis; it must match the array rank. Method <code>'linear'</code>, <code>'nearest'</code>, or <code>'cubic'</code> interpolates; <code>'nearest'</code> picks the closest input position.</li><li>Inputs are real; allocation sizes are bounded checks.</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>options.method</code> — <code>'linear'</code> (default), <code>'nearest'</code>, or <code>'cubic'</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ArrayResample([1, 2, 3], 6); // =&gt; [1, 1.4, 1.8, 2.2, 2.6, 3]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">ArrayResample([1, 2, 3], 6, { method: 'nearest' }); // =&gt; [1, 1, 2, 2, 3, 3]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="ArrayFilter.html"><code>ArrayFilter</code></a> filters neighborhoods and <code>ArrayResize</code> in <code>functions</code> reshapes arrays.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; polycoeff</div>
 </header>
-<h1>polycoeff</h1>
+<h1 id="polycoeff">polycoeff</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/regression-fits/polynomial-regression.ts"><code>functions/src/numeric/regression-fits/polynomial-regression.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">polycoeff(X: PredictorInput, Y: SplineVectorInput, terms: PolynomialTerms): [string, number][]</code></pre>
 <p><strong>See Also:</strong> <a href="polyfitc.html"><code>polyfitc</code></a> · <a href="polyfitstat.html"><code>polyfitstat</code></a></p>
 <p>Coefficients of a multivariate polynomial regression (Mathcad <code>polycoeff</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>polycoeff(X, Y, terms)</code> fits the polynomial named by <code>terms</code> — a degree, a term text like <code>'A B'</code>, or an exponent matrix — to the design rows <code>X</code> and returns one <code>[term label, coefficient]</code> row per term.</li><li>The variable labels follow the columns of <code>X</code>; the fit is ordinary least squares on the monomial basis.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Fit and name the plane <code>1 + 2A + 3B</code>:</p>
 <pre><code class="language-ts">polycoeff(
   [
@@ -70,10 +70,9 @@ th { background: var(--surface); }
   ],
   [1, 3, 4, 6],
   'A B'
-);
-// =&gt; [['1', 1], ['A', 1.9999999999999991], ['B', 3.000000000000001]]</code></pre>
-<h2>See Also</h2>
-<p><a href="polyfitc.html"><code>polyfitc</code></a> adds the inference rows, and <code>polyfitstat</code> the full report.</p>
+); // =&gt; [['1', 1], ['A', 1.9999999999999991], ['B', 3.000000000000001]]</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="polyfitc.html"><code>polyfitc</code></a> adds the inference rows, and <a href="polyfitstat.html"><code>polyfitstat</code></a> the full report.</p>
 </div>
 </body>
 </html>

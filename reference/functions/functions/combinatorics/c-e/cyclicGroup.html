@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; cyclicGroup</div>
 </header>
-<h1>cyclicGroup</h1>
+<h1 id="cyclicgroup">cyclicGroup</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/permutation-groups.ts"><code>functions/src/combinatorics/permutation-groups.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">cyclicGroup(n: number): PermutationGroup</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/abelianGroup.html"><code>abelianGroup</code></a> · <a href="../a-b/alternatingGroup.html"><code>alternatingGroup</code></a> · <a href="dihedralGroup.html"><code>dihedralGroup</code></a> · <a href="../f-g/groupActionBase.html"><code>groupActionBase</code></a> · <a href="../f-g/groupCentralizer.html"><code>groupCentralizer</code></a> · <a href="../f-g/groupElementFromWord.html"><code>groupElementFromWord</code></a> · <a href="../f-g/groupElementPosition.html"><code>groupElementPosition</code></a> · <a href="../f-g/groupElementQ.html"><code>groupElementQ</code></a></p>
 <p>Construct the cyclic permutation group C_n.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>cyclicGroup(n)</code> returns the cyclic group of order <code>n</code> acting on <code>{0, ..., n-1}</code>.</li><li>It has one generator, the <code>n</code>-cycle, except <code>C_1</code>, which has no generators.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">groupOrder(cyclicGroup(12)); // =&gt; 12n
 cyclicGroup(12).degree; // =&gt; 12</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">cyclicGroup(12).generators.length; // =&gt; 1
 cyclicGroup(1).generators.length; // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-b/abelianGroup.html"><code>abelianGroup</code></a> for direct products and <a href="dihedralGroup.html"><code>dihedralGroup</code></a> for the symmetry group of an n-gon.</p>
 </div>
 </body>

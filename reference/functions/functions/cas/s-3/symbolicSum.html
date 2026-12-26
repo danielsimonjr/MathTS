@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; symbolicSum</div>
 </header>
-<h1>symbolicSum</h1>
+<h1 id="symbolicsum">symbolicSum</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-core/symbolic-sum-prod.ts"><code>functions/src/cas/symbolic-core/symbolic-sum-prod.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">symbolicSum(expr: string, variable: string, lower: SymbolicBound, upper: SymbolicBound): string</code></pre>
 <p><strong>See Also:</strong> <a href="symbolicProd.html"><code>symbolicProd</code></a></p>
 <p>A closed-form sum over an exact range.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>symbolicSum(expr, k, a, b)</code> sums the term for <code>k = a</code> to <code>b</code> in closed form; <code>b</code> can be an expression such as <code>'n'</code> or <code>Infinity</code>.</li><li>The ranges are exact: an integer bound must stay in double range, and sums that oscillate or hold singular terms throw.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">symbolicSum('k^2', 'k', 1, 'n'); // =&gt; 'n*(n + 1)*(2*n + 1)/6'
 symbolicSum('1/k^2', 'k', 1, 'n'); // =&gt; 'pi^2/6 - polygamma(1, n + 1)'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-4/symsum.html"><code>symsum</code></a>, <a href="../a-1/AsymptoticSum.html"><code>AsymptoticSum</code></a>, <a href="../n-o/NSum.html"><code>NSum</code></a>, <a href="../s-2/summation.html"><code>summation</code></a></p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; ordering</div>
 </header>
-<h1>ordering</h1>
+<h1 id="ordering">ordering</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/predicates.ts"><code>functions/src/combinatorics/predicates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,18 +56,22 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ordering&lt;T&gt;(list: readonly T[] | (ArrayLike&lt;T&gt; &amp; ArrayBufferView), n?: number, comparator?: (a: T, b: T) =&gt; number): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/allMatch.html"><code>allMatch</code></a> · <a href="../a-b/allTrue.html"><code>allTrue</code></a> · <a href="../a-b/anyMatch.html"><code>anyMatch</code></a> · <a href="../a-b/anyTrue.html"><code>anyTrue</code></a> · <a href="../c-e/combinationTable.html"><code>combinationTable</code></a> · <a href="../c-e/containsAll.html"><code>containsAll</code></a> · <a href="../c-e/containsAny.html"><code>containsAny</code></a> · <a href="../c-e/containsExactly.html"><code>containsExactly</code></a></p>
 <p>Return the indices that sort a list into ascending order.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ordering(list)</code> returns a stable 0-based argsort using canonical natural order.</li><li><code>ordering(list, n)</code> with <code>n &gt; 0</code> returns the indices of the <code>n</code> smallest elements; a negative <code>n</code> returns the indices of the <code>|n|</code> largest.</li><li>An optional comparator customizes the order; <code>n = 0</code> gives <code>[]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ordering([3, 1, 2]); // =&gt; [1, 2, 0]
 ordering([2, 1, 2, 1]); // =&gt; [1, 3, 0, 2]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">ordering([30, 10, 40, 20], 2); // =&gt; [1, 3]
 ordering([30, 10, 40, 20], -2); // =&gt; [0, 2]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">ordering([NaN, Infinity, -Infinity, 0]); // =&gt; [2, 3, 1, 0]</code></pre>
-<h2>See Also</h2>
+<h3 id="applications">Applications</h3>
+<p>Sort labels by their corresponding measurements. Tied labels retain their original order.</p>
+<pre><code class="language-ts">const labels = ['east', 'west', 'north'];
+ordering([18, 12, 12]).map((i) =&gt; labels[i]); // =&gt; ['west', 'north', 'east']</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="permutationList.html"><code>permutationList</code></a> for converting an ordering to a permutation and <a href="permuteList.html"><code>permuteList</code></a> for applying it.</p>
 </div>
 </body>

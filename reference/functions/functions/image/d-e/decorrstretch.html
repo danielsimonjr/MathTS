@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; decorrstretch</div>
 </header>
-<h1>decorrstretch</h1>
+<h1 id="decorrstretch">decorrstretch</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-enhance/contrast.ts"><code>functions/src/image/img-enhance/contrast.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-enhance/contrast.ts"><code>image/src/img-enhance/contrast.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">decorrstretch(image: Image3D, options: DecorrstretchOptions = {}): Image3D</code></pre>
+<pre><code class="language-ts">decorrstretch(image: Image3D, options?: DecorrstretchOptions): Image3D</code></pre>
 <p><strong>See Also:</strong> <a href="../i-1/imadjust.html"><code>imadjust</code></a> · <a href="../i-1/imadjustn.html"><code>imadjustn</code></a> · <a href="../i-4/imflatfield.html"><code>imflatfield</code></a> · <a href="../i-5/imsharpen.html"><code>imsharpen</code></a> · <a href="../s-v/stretchlim.html"><code>stretchlim</code></a></p>
 <p>Decorrelation stretch: recolors correlated bands to enhance separation (MATLAB <code>decorrstretch</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>decorrstretch(image, options?)</code> computes the band means and the covariance (or correlation) matrix, eigendecomposes it, and applies the whitening-and-recoloring transform <code>T = diag(targetSigma) <em> V </em> D^{-1/2} * V^T</code> to mean-centered pixels.</li><li>Input must be a 3-D <code>H x W x C</code> multi-channel image; a non-3-D shape throws.</li><li><code>mode</code> is <code>'covariance'</code> (default) or <code>'correlation'</code>; <code>targetMean</code> and <code>targetSigma</code> accept a scalar or a length-<code>C</code> vector (defaults: the input's own means and standard deviations).</li><li><code>tol = [low, high]</code> applies a per-channel linear percent-saturation stretch into <code>[0, 1]</code> after recoloring.</li><li>Eigenvalues below their floor are clamped, so a rank-deficient covariance still stretches.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>With two nearly identical bands and one varied band, the constant bands collapse onto <code>targetMean</code> while the varied band spreads to <code>targetSigma</code>.</p>
 <pre><code class="language-ts">decorrstretch(
   [
@@ -70,9 +70,9 @@ th { background: var(--surface); }
   ],
   { targetMean: 0.5, targetSigma: 1 }
 ); // =&gt; [[[0.5,0.5,-0.20710678118654746],[0.5,0.5,1.2071067811865475]]]</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <p>The output is not constrained to <code>[0, 1]</code> unless you pass <code>tol</code>, so downstream <code>uint8</code> conversion needs a stretch first.</p>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-3/imapplymatrix.html"><code>imapplymatrix</code></a> applies a fixed linear channel map, and <a href="../h/histeq.html"><code>histeq</code></a> and <a href="../s-v/stretchlim.html"><code>stretchlim</code></a> cover the contrast-stretch side.</p>
 </div>
 </body>

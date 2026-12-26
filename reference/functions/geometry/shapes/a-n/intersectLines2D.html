@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">shapes</a> &rsaquo; intersectLines2D</div>
 </header>
-<h1>intersectLines2D</h1>
+<h1 id="intersectlines2d">intersectLines2D</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/shapes/intersections.ts"><code>geometry/src/shapes/intersections.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -57,19 +57,19 @@ th { background: var(--surface); }
 intersectLines2D(inputs_0: ScientificVector, inputs_1: ScientificVector, inputs_2: ScientificVector, inputs_3: ScientificVector): number[] | OutputMatrix | null</code></pre>
 <p><strong>See Also:</strong> <a href="intersectSegments2D.html"><code>intersectSegments2D</code></a></p>
 <p>Intersection point of two infinite 2-D lines, each given by point and direction.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>intersectLines2D(p1, d1, p2, d2)</code> solves for the intersection of line <code>p1 + t·d1</code> and line <code>p2 + s·d2</code>; the crossing point is placed on the first line's parameterization (<code>t</code>).</li><li>Near-parallel lines (<code>|denom| &lt; 1e-12</code>) return <code>null</code> — coincident lines also report <code>null</code> rather than a segment of solutions.</li><li>The point is not clipped to the directions: any <code>t</code> is accepted, so this is the line-line intersection, not a segment one.</li><li>Through the typed dispatch, a matrix reference input gets a matrix-shaped result back.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">intersectLines2D([0, 0], [1, 0], [0, 1], [0, -1]); // =&gt; [0, 0]</code></pre>
 <p>The <code>x</code>-axis and the vertical line through <code>[0, 1]</code> meet at the origin.</p>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">intersectLines2D([0, 0], [1, 1], [0, 1], [1, -1]); // =&gt; [0.5, 0.5]</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <ul><li>Parallel (or identical) lines return <code>null</code>:</li></ul>
 <pre><code class="language-ts">intersectLines2D([0, 0], [1, 0], [0, 1], [2, 0]); // =&gt; null</code></pre>
-<h2>See Also</h2>
-<p><code>intersectSegments2D</code> clips to both segments; <code>segmentSegmentClosest</code> (intersections) handles the 3-D case.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="intersectSegments2D.html"><code>intersectSegments2D</code></a> clips to both segments; <a href="../../intersections/f-s/segmentSegmentClosest.html"><code>segmentSegmentClosest</code></a> (intersections) handles the 3-D case.</p>
 </div>
 </body>
 </html>

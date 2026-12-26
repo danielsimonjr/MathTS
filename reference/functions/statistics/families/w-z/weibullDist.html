@@ -48,25 +48,25 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; weibullDist</div>
 </header>
-<h1>weibullDist</h1>
+<h1 id="weibulldist">weibullDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/weibull.ts"><code>statistics/src/families/weibull.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">weibullDist(k: f64, lambda?: f64): Distribution</code></pre>
 <p>Continuous Weibull distribution with shape <code>k</code> and scale <code>lambda</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The shape <code>k</code> and scale <code>lambda</code> must both be positive.</li><li>The CDF is <code>1 - exp(-(x/lambda)^k)</code> on <code>[0, Infinity)</code>.</li><li>The mean is <code>lambda Gamma(1 + 1/k)</code>; the variance is <code>lambda^2 (Gamma(1+2/k) - Gamma(1+1/k)^2)</code>.</li><li><code>weibullDist(1, lambda)</code> equals <code>exponentialDist(1/lambda)</code>, and <code>weibullDist(2, sigma)</code> equals <code>rayleighDist(sigma)</code>.</li><li>The hazard is <code>(k/lambda)(x/lambda)^(k-1)</code>: decreasing for <code>k &lt; 1</code>, constant for <code>k = 1</code>, increasing for <code>k &gt; 1</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">weibullDist(2, 1).mean; // =&gt; 0.8862269254527583
 weibullDist(2, 1).pdf(1); // =&gt; 0.7357588823428847
 weibullDist(2, 1).cdf(1); // =&gt; 0.6321205588285577</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">weibullDist(2, 1).variance; // =&gt; 0.21460183660255128
 weibullDist(2, 1).mode; // =&gt; 0.7071067811865476
 weibullDist(2, 1).median(); // =&gt; 0.8325546111576977</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e-f/exponentialDist.html"><code>exponentialDist</code></a>, <a href="../r/rayleighDist.html"><code>rayleighDist</code></a>, <a href="../e-f/frechetDist.html"><code>frechetDist</code></a>, and <a href="../s/shiftedWeibullDist.html"><code>shiftedWeibullDist</code></a>.</p>
 </div>
 </body>

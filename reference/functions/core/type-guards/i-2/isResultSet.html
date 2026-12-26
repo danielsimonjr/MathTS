@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">type-guards</a> &rsaquo; isResultSet</div>
 </header>
-<h1>isResultSet</h1>
+<h1 id="isresultset">isResultSet</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-core"><code>@danielsimonjr/mathts-core</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/core/src/type-guards/factory-type-guards.ts"><code>core/src/type-guards/factory-type-guards.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">isResultSet(x: unknown): x is ResultSet</code></pre>
 <p><strong>See Also:</strong> <a href="../i-1/isAccessorNode.html"><code>isAccessorNode</code></a> · <a href="../i-1/isArrayNode.html"><code>isArrayNode</code></a> · <a href="../i-1/isAssignmentNode.html"><code>isAssignmentNode</code></a> · <a href="../i-1/isBlockNode.html"><code>isBlockNode</code></a> · <a href="../i-1/isChain.html"><code>isChain</code></a> · <a href="../i-1/isConditionalNode.html"><code>isConditionalNode</code></a> · <a href="../i-1/isConstantNode.html"><code>isConstantNode</code></a> · <a href="../i-1/isFunctionAssignmentNode.html"><code>isFunctionAssignmentNode</code></a></p>
 <p>Test whether a value is a result set.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Requires <code>isResultSet === true</code> on the constructor prototype of the value. An instance flag on a plain object is not enough, because fake instances bypass the real class and are rejected on purpose.</li><li>Returns <code>false</code> for non-objects and for <code>null</code> without throwing.</li><li>Result sets are produced when the evaluator returns more than one value (<code>a = 1; b</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">isResultSet([1, 2]); // =&gt; false</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">isResultSet({ isResultSet: true }); // =&gt; false</code></pre>
-<h2>See Also</h2>
-<p><code>isBlockNode</code>, <code>isHelp</code>, and <code>isChain</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../i-1/isBlockNode.html"><code>isBlockNode</code></a>, <a href="../i-1/isHelp.html"><code>isHelp</code></a>, and <a href="../i-1/isChain.html"><code>isChain</code></a>.</p>
 </div>
 </body>
 </html>

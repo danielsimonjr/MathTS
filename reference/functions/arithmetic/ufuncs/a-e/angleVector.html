@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">ufuncs</a> &rsaquo; angleVector</div>
 </header>
-<h1>angleVector</h1>
+<h1 id="anglevector">angleVector</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/ufuncs/coordinates-angles.ts"><code>arithmetic/src/ufuncs/coordinates-angles.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">angleVector(a: number | number[], b?: number | [number, number]): [number, number]</code></pre>
 <p><strong>See Also:</strong> <a href="angleBisector.html"><code>angleBisector</code></a> · <a href="anglePath.html"><code>anglePath</code></a> · <a href="anglePath3D.html"><code>anglePath3D</code></a> · <a href="circlePoints.html"><code>circlePoints</code></a> · <a href="dihedralAngle.html"><code>dihedralAngle</code></a> · <a href="eulerMatrix.html"><code>eulerMatrix</code></a> · <a href="../f-n/fromPolarCoordinates.html"><code>fromPolarCoordinates</code></a> · <a href="../f-n/fromSphericalCoordinates.html"><code>fromSphericalCoordinates</code></a></p>
 <p>Construct a 2-D vector from an angle, radius, and optional base point.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>angleVector(theta)</code> returns <code>[cos(theta), sin(theta)]</code>.</li><li><code>angleVector(r, theta)</code> scales the unit vector by <code>r</code>.</li><li><code>angleVector([x0, y0], theta)</code> and <code>angleVector([x0, y0], [r, theta])</code> offset the result from a base point.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">angleVector(Math.PI / 2); // =&gt; [6.123233995736766e-17, 1]
 angleVector(2, 0); // =&gt; [2, 0]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">angleVector([1, 2], 0); // =&gt; [2, 2]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">angleVector([1, 2], [3, Math.PI / 2]); // =&gt; [1.0000000000000002, 5]</code></pre>
-<h2>See Also</h2>
-<p><code>fromPolarCoordinates</code>, <code>anglePath</code>, and <code>angle</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../f-n/fromPolarCoordinates.html"><code>fromPolarCoordinates</code></a>, <a href="anglePath.html"><code>anglePath</code></a>, and <a href="angle.html"><code>angle</code></a>.</p>
 </div>
 </body>
 </html>

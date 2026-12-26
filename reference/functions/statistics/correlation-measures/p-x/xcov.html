@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">correlation-measures</a> &rsaquo; xcov</div>
 </header>
-<h1>xcov</h1>
+<h1 id="xcov">xcov</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/correlation-measures/correlation-extra.ts"><code>statistics/src/correlation-measures/correlation-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">xcov(x: NumericSequence, arg2?: NumericSequence | number | XCorrScale | XCorrOptions, arg3?: number | XCorrScale | XCorrOptions, arg4?: XCorrScale): XCorrResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a-n/AbsoluteCorrelation.html"><code>AbsoluteCorrelation</code></a> · <a href="../a-n/BlomqvistBeta.html"><code>BlomqvistBeta</code></a> · <a href="../a-n/cholcov.html"><code>cholcov</code></a> · <a href="../a-n/corrcov.html"><code>corrcov</code></a> · <a href="../a-n/nearcorr.html"><code>nearcorr</code></a> · <a href="partialcorr.html"><code>partialcorr</code></a> · <a href="partialcorri.html"><code>partialcorri</code></a> · <a href="robustcov.html"><code>robustcov</code></a></p>
 <p>Cross-covariance: <code>xcorr</code> after removing the sample means.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>xcov(x, y?, maxlag?, scaleopt?)</code> de-means each sequence and runs the cross-correlation; the result is <code>{ values, lags }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">xcov([1, 2, 1]).values; // =&gt; [0.11111111111111106, -0.4444444444444444, 0.6666666666666666, -0.4444444444444444, 0.11111111111111106]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="xcorr.html"><code>xcorr</code></a> keeps the raw products.</p>
 </div>
 </body>

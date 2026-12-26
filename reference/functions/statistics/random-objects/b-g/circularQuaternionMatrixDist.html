@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">random-objects</a> &rsaquo; circularQuaternionMatrixDist</div>
 </header>
-<h1>circularQuaternionMatrixDist</h1>
+<h1 id="circularquaternionmatrixdist">circularQuaternionMatrixDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/random-objects/matrix-ensembles.ts"><code>statistics/src/random-objects/matrix-ensembles.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">circularQuaternionMatrixDist(n: number): CircularMatrixDistribution&lt;Complex&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="circularOrthogonalMatrixDist.html"><code>circularOrthogonalMatrixDist</code></a> · <a href="circularRealMatrixDist.html"><code>circularRealMatrixDist</code></a> · <a href="circularSymplecticMatrixDist.html"><code>circularSymplecticMatrixDist</code></a> · <a href="circularUnitaryMatrixDist.html"><code>circularUnitaryMatrixDist</code></a> · <a href="gaussianOrthogonalMatrixDist.html"><code>gaussianOrthogonalMatrixDist</code></a> · <a href="gaussianSymplecticMatrixDist.html"><code>gaussianSymplecticMatrixDist</code></a> · <a href="gaussianUnitaryMatrixDist.html"><code>gaussianUnitaryMatrixDist</code></a></p>
 <p>Haar measure on the unitary matrices of order <code>2n</code> that keep the symplectic form.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The invariant is <code>U^T J U = J</code> with <code>J = [[0, -I], [I, 0]]</code>; Wolfram: <code>CircularQuaternionMatrixDistribution[n]</code>, where <code>n</code> is half of the matrix order.</li><li>The object carries <code>shape</code>, <code>sampleWith</code> and <code>eigenangleLogDensity</code> (the Weyl integration formula of USp(2n)).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">circularQuaternionMatrixDist(2).shape; // =&gt; [4, 4]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="circularSymplecticMatrixDist.html"><code>circularSymplecticMatrixDist</code></a> is the self-dual image; <a href="gaussianSymplecticMatrixDist.html"><code>gaussianSymplecticMatrixDist</code></a> the Gaussian form.</p>
 </div>
 </body>

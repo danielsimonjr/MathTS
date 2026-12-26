@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-functions</a> &rsaquo; AlternativeHypothesis</div>
 </header>
-<h1>AlternativeHypothesis</h1>
+<h1 id="alternativehypothesis">AlternativeHypothesis</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-functions/fit-generic.ts"><code>statistics/src/distribution-functions/fit-generic.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">AlternativeHypothesis(spec?: AlternativeHypothesisInput): AlternativeHypothesisSpec</code></pre>
 <p><strong>See Also:</strong> <a href="BarlowProschanImportance.html"><code>BarlowProschanImportance</code></a> · <a href="../c-e/ConfidenceLevel.html"><code>ConfidenceLevel</code></a> · <a href="../c-e/ConfidenceTransform.html"><code>ConfidenceTransform</code></a> · <a href="../f-k/fit.html"><code>fit</code></a> · <a href="../r-w/rvAbs.html"><code>rvAbs</code></a> · <a href="../r-w/statsAbs.html"><code>statsAbs</code></a></p>
 <p>Normalize an alternative-hypothesis spec into a structured descriptor (Wolfram <code>AlternativeHypothesis</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Accepts <code>'TwoSided' | 'Greater' | 'Less' | 'Unequal'</code>, their snake_case forms, <code>'both' | 'right' | 'left'</code>, and the symbols <code>'!=' | '&gt;' | '&lt;'</code>; the default is <code>'TwoSided'</code>.</li><li>Returns <code>{ wolfram, scipy, tail, pValueFromTwoSided }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">AlternativeHypothesis('greater').wolfram; // =&gt; 'Greater'
 AlternativeHypothesis('!=').scipy; // =&gt; 'two-sided'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p>The confidence descriptors: <a href="../c-e/ConfidenceLevel.html"><code>ConfidenceLevel</code></a>.</p>
 </div>
 </body>

@@ -48,20 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; designBandpassFIR</div>
 </header>
-<h1>designBandpassFIR</h1>
+<h1 id="designbandpassfir">designBandpassFIR</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filter-responses/response-designs.ts"><code>functions/src/signal/filter-responses/response-designs.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filter-responses/response-designs.ts"><code>signal/src/signal/filter-responses/response-designs.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">designBandpassFIR(opts: FirResponseOptions): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="designBandpassIIR.html"><code>designBandpassIIR</code></a> · <a href="designBandstopFIR.html"><code>designBandstopFIR</code></a> · <a href="designBandstopIIR.html"><code>designBandstopIIR</code></a> · <a href="designHighpassFIR.html"><code>designHighpassFIR</code></a> · <a href="designHighpassIIR.html"><code>designHighpassIIR</code></a> · <a href="designLowpassFIR.html"><code>designLowpassFIR</code></a> · <a href="designLowpassIIR.html"><code>designLowpassIIR</code></a> · <a href="../d-2/designNotchPeakIIR.html"><code>designNotchPeakIIR</code></a></p>
 <p>Bandpass FIR filter by the MATLAB one-call design.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>designBandpassFIR(opts)</code> designs the FIR bandpass of the two <code>cutoffFrequency</code> edges, with the window-method options of <code>designLowpassFIR</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">designBandpassFIR({ cutoffFrequency: [0.2, 0.4] }).length; // =&gt; 51</code></pre>
-<h2>See Also</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<p>The center of the band is at 0.3 times Nyquist. Evaluate the response around the middle tap to check that this frequency has unit gain.</p>
+<pre><code class="language-ts">const taps = designBandpassFIR({ cutoffFrequency: [0.2, 0.4] });
+const middle = (taps.length - 1) / 2;
+const gain = taps.reduce((sum, t, i) =&gt; sum + t * Math.cos(0.3 * Math.PI * (i - middle)), 0);
+gain; // =&gt; 1</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="designBandstopFIR.html"><code>designBandstopFIR</code></a> removes the band instead.</p>
 </div>
 </body>

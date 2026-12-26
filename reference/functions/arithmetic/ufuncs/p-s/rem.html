@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">ufuncs</a> &rsaquo; rem</div>
 </header>
-<h1>rem</h1>
+<h1 id="rem">rem</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/ufuncs/division-rounding.ts"><code>arithmetic/src/ufuncs/division-rounding.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -63,18 +63,18 @@ rem(args_0: number, args_1: number): number
 rem(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../a-e/around.html"><code>around</code></a> · <a href="../a-e/ceilTo.html"><code>ceilTo</code></a> · <a href="../a-e/divmod.html"><code>divmod</code></a> · <a href="../f-n/floorTo.html"><code>floorTo</code></a> · <a href="../f-n/fmod.html"><code>fmod</code></a> · <a href="../f-n/fractionalPart.html"><code>fractionalPart</code></a> · <a href="../f-n/idivide.html"><code>idivide</code></a> · <a href="../f-n/integerPart.html"><code>integerPart</code></a></p>
 <p>Remainder after division toward zero, with the sign of the dividend.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rem(a, b)</code> returns <code>a - trunc(a / b) * b</code>, the MATLAB <code>rem</code> convention.</li><li>The result has the same sign as <code>a</code>; a zero remainder is normalized to positive zero for numbers.</li><li><code>bigint</code> division by zero throws <code>RangeError</code>; collections broadcast element-wise.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">rem(7, -3); // =&gt; 1
 rem(-7, 3); // =&gt; -1</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">rem([7, -7], [3, -3]); // =&gt; [1, -1]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">rem(7n, -3n); // =&gt; 1n</code></pre>
-<h2>See Also</h2>
-<p><code>fmod</code>, <code>mod</code>, and <code>divmod</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../f-n/fmod.html"><code>fmod</code></a>, <a href="../../arith-dispatch/m-s/mod.html"><code>mod</code></a>, and <a href="../a-e/divmod.html"><code>divmod</code></a>.</p>
 </div>
 </body>
 </html>

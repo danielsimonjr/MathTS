@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; roberts</div>
 </header>
-<h1>roberts</h1>
+<h1 id="roberts">roberts</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathcad/template-gradients.ts"><code>functions/src/image/img-mathcad/template-gradients.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathcad/template-gradients.ts"><code>image/src/img-mathcad/template-gradients.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">roberts(image: Image2D, options: TemplateGradientOptions = {}): Image2D</code></pre>
+<pre><code class="language-ts">roberts(image: Image2D, options?: TemplateGradientOptions): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="../c/canny.html"><code>canny</code></a> · <a href="../c/colgrad.html"><code>colgrad</code></a> · <a href="../c/compgrad.html"><code>compgrad</code></a> · <a href="../f/freichen.html"><code>freichen</code></a> · <a href="../k-l/kirsch.html"><code>kirsch</code></a> · <a href="robinson3.html"><code>robinson3</code></a> · <a href="robinson5.html"><code>robinson5</code></a> · <a href="rowgrad.html"><code>rowgrad</code></a></p>
 <p>Roberts cross gradient magnitude (Mathcad <code>roberts</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>roberts(image, options?)</code> computes <code>sqrt((f(r,c) - f(r+1,c+1))^2 + (f(r,c+1) - f(r+1,c))^2)</code> from the two diagonal masks.</li><li><code>normalize: true</code> divides by <code>sqrt(2)</code>, so a unit step responds 1; the boundary follows <code>options.mode</code> (default <code>'nearest'</code>).</li><li>The output has the image size and is never negative.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>On a diagonal step the magnitude is <code>sqrt(18)</code> at the two off-centre corners — the printed values below.</p>
 <pre><code class="language-ts">roberts([
   [0, 0],
   [0, 3],
 ]); // =&gt; [[3,4.242640687119286],[4.242640687119286,0]]</code></pre>
-<h3>Options</h3>
+<h3 id="options">Options</h3>
 <p>Normalized so a unit step reads 1.</p>
 <pre><code class="language-ts">roberts(
   [
@@ -74,7 +74,7 @@ th { background: var(--surface); }
   ],
   { normalize: true }
 ); // =&gt; [[2.121320343559643,3],[3,0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f/freichen.html"><code>freichen</code></a> is the isotropic 3x3 upgrade, and <a href="../c/compgrad.html"><code>compgrad</code></a> is a compass alternative.</p>
 </div>
 </body>

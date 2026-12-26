@@ -48,22 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; TotalVariationFilter</div>
 </header>
-<h1>TotalVariationFilter</h1>
+<h1 id="totalvariationfilter">TotalVariationFilter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/image-spatial-filters.ts"><code>functions/src/signal/filters/image-spatial-filters.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/image-spatial-filters.ts"><code>signal/src/signal/filters/image-spatial-filters.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">TotalVariationFilter(data: readonly number[] | Float64Array, reg?: number, opts?: TotalVariationFilterOptions): number[]
-TotalVariationFilter(data: readonly (readonly number[])[], reg?: number, opts?: TotalVariationFilterOptions): number[][]
-TotalVariationFilter(data: SpatialData, reg = 0.25, opts?: TotalVariationFilterOptions): number[] | number[][]</code></pre>
+TotalVariationFilter(data: readonly (readonly number[])[], reg?: number, opts?: TotalVariationFilterOptions): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/BilateralFilter.html"><code>BilateralFilter</code></a> · <a href="../g-h/GradientFilter.html"><code>GradientFilter</code></a> · <a href="../l/LaplacianFilter.html"><code>LaplacianFilter</code></a> · <a href="../m-1/MeanShiftFilter.html"><code>MeanShiftFilter</code></a></p>
 <p>Total-variation denoising filter.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>TotalVariationFilter(data, reg?, opts?)</code> solves <code>min_u 0.5 ||u - f||² + reg · TV(u)</code> by Chambolle's dual projection, preserving the mean and sharp jumps of the signal while suppressing noise (Wolfram <code>TotalVariationFilter</code>).</li><li><code>reg</code> is the regularization weight (default 1).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">TotalVariationFilter([0, 10, 10, 0], 1); // =&gt; [0.9999999814155415, 9.000000018584458, 9.000000018584458, 0.9999999814155415]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../b-1/BilateralFilter.html"><code>BilateralFilter</code></a> preserves edges through weights instead of a penalty.</p>
 </div>
 </body>

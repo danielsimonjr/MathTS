@@ -48,26 +48,26 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; brute</div>
 </header>
-<h1>brute</h1>
+<h1 id="brute">brute</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/global-search/grid-search.ts"><code>functions/src/numeric/global-search/grid-search.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">brute(f: (x: number[]) =&gt; number, ranges: readonly GridRange[], opts: BruteOptions = {}): BruteResult</code></pre>
 <p>Exhaustive grid search with an optional local refinement.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>brute(f, ranges)</code> evaluates <code>f</code> on a regular grid — one range per variable, <code>[lo, hi]</code> sampled at <code>Ns</code> points (default <code>20</code>, both ends included) or a <code>{ start, stop, step }</code> slice — and returns the lowest grid point as an <code>OptimizeResult</code> with the grid in <code>axes</code> and the flattened objective in <code>values</code>.</li><li><code>options.finish</code> (default <code>'Nelder-Mead'</code>, or a custom function, or <code>null</code> for none) runs a local search from the best grid point, so the reported <code>x</code> is usually grid-independent.</li><li>The grid is capped at <code>1e7</code> points, and an empty or non-finite range throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">brute((x) =&gt; (x[0] - 0.3) ** 2, [[0, 1]], { Ns: 5, finish: null }).x; // =&gt; [0.25]</code></pre>
 <p>The default <code>finish</code> refines past the grid resolution:</p>
 <pre><code class="language-ts">brute((x) =&gt; (x[0] - 2) * (x[0] - 2) + 1, [[-3, 3]]).x; // =&gt; [2.000000003137086]
 brute((x) =&gt; (x[0] - 2) * (x[0] - 2) + 1, [[-3, 3]]).fun; // =&gt; 1</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>The grid itself is available for inspection:</p>
 <pre><code class="language-ts">brute((x) =&gt; (x[0] - 2) * (x[0] - 2) + 1, [[-3, 3]], { Ns: 3, finish: null }).axes; // =&gt; [[-3, 0, 3]]
 brute((x) =&gt; (x[0] - 2) * (x[0] - 2) + 1, [[-3, 3]], { Ns: 3, finish: null }).values; // =&gt; [26, 5, 2]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="basinhopping.html"><code>basinhopping</code></a> escapes local minima with random hops instead of a fixed grid, and <a href="../f-2/fminsearch.html"><code>fminsearch</code></a> is the local Nelder-Mead that <code>finish</code> runs.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; birnbaumSaundersDist</div>
 </header>
-<h1>birnbaumSaundersDist</h1>
+<h1 id="birnbaumsaundersdist">birnbaumSaundersDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/parametric-families/lifetime-families.ts"><code>statistics/src/families/parametric-families/lifetime-families.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">birnbaumSaundersDist(beta: number, gamma: number): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="burrDist.html"><code>burrDist</code></a> · <a href="../e-f/erlangDist.html"><code>erlangDist</code></a> · <a href="../g/gompertzMakehamDist.html"><code>gompertzMakehamDist</code></a> · <a href="../h-j/inverseGammaDist.html"><code>inverseGammaDist</code></a></p>
 <p>Birnbaum–Saunders (fatigue life) distribution.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The scale <code>beta &gt; 0</code> is the median and the shape <code>gamma &gt; 0</code>.</li><li><code>X = beta (gamma Z/2 + sqrt((gamma Z/2)^2 + 1))^2</code> for a standard normal <code>Z</code>.</li><li>The mean is <code>beta (1 + gamma^2/2)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">birnbaumSaundersDist(2, 0.5).cdf(2); // =&gt; 0.5
 birnbaumSaundersDist(2, 0.5).mean; // =&gt; 2.25</code></pre>
-<h2>See Also</h2>
-<p><a href="../n-o/normalDist.html"><code>normalDist</code></a>, <a href="../h-j/invGaussDist.html"><code>inverseGaussianDist</code></a>, <a href="../w-z/weibullDist.html"><code>weibullDist</code></a>, and <a href="../g/gammaDist.html"><code>gammaDist</code></a>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../n-o/normalDist.html"><code>normalDist</code></a>, <a href="../h-j/invGaussDist.html"><code>invGaussDist</code></a>, <a href="../w-z/weibullDist.html"><code>weibullDist</code></a>, and <a href="../g/gammaDist.html"><code>gammaDist</code></a>.</p>
 </div>
 </body>
 </html>

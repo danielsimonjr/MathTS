@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; BernsteinBasis</div>
 </header>
-<h1>BernsteinBasis</h1>
+<h1 id="bernsteinbasis">BernsteinBasis</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/bpoly.ts"><code>functions/src/numeric/splines-and-interpolation/bpoly.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,19 +57,19 @@ th { background: var(--surface); }
 BernsteinBasis(d: number, n: number, x: SplineVectorInput): number[]
 BernsteinBasis(d: number, n: number, x: number | SplineVectorInput): number | number[]</code></pre>
 <p>Bernstein basis polynomial <code>B_{n, d}(x)</code> on <code>[0, 1]</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>BernsteinBasis(d, n, x)</code> returns <code>C(d, n) <em> x^n </em> (1 - x)^(d - n)</code>, the <code>n</code>-th Bernstein basis of degree <code>d</code>.</li><li>The value is <code>0</code> outside <code>[0, 1]</code>, outside <code>0 &lt;= n &lt;= d</code>, and for a non-integer or negative degree.</li><li><code>x</code> may be one number or an array of numbers; an array input returns an array.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">BernsteinBasis(3, 1, 0.5); // =&gt; 0.375
 BernsteinBasis(3, 0, 0.25); // =&gt; 0.421875</code></pre>
 <p>An array <code>x</code> evaluates elementwise:</p>
 <pre><code class="language-ts">BernsteinBasis(3, 1, [0, 0.5]); // =&gt; [0, 0.375]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>The bases of one degree sum to <code>1</code> on <code>[0, 1]</code>:</p>
 <pre><code class="language-ts">const parts = [0, 1, 2, 3].map((n) =&gt; BernsteinBasis(3, n, 0.5));
 parts.reduce((a, b) =&gt; a + b, 0); // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><code>BPoly</code> holds piecewise Bernstein polynomials, and the spline suite starts at <a href="bsplineEval.html"><code>bsplineEval</code></a>.</p>
 </div>
 </body>

@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; D</div>
 </header>
-<h1>D</h1>
+<h1 id="d">D</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/function-properties/derivative-operator.ts"><code>functions/src/cas/function-properties/derivative-operator.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">D(f: DerivativeResult | number, ...args: ReadonlyArray&lt;DerivativeSpec | DerivativeOptions&gt;): DerivativeResult</code></pre>
 <p>Partial derivatives of an expression, including gradients and Hessians.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>D(f, 'x')</code> differentiates once, <code>D(f, ['x', n])</code> <code>n</code> times, <code>D(f, 'x', 'y')</code> first by <code>x</code> then by <code>y</code>, and <code>D(f, [['x', 'y']])</code> gives the gradient, a nested list for a nested list of expressions.</li><li>The last argument can be options; <code>nonConstants: ['y']</code> treats the symbols in the list as parameters that the differentiation does not touch.</li><li>Knows the derivatives of the elementary functions and of <code>erf</code>, <code>erfc</code>, <code>erfi</code>, <code>gamma</code>, <code>lgamma</code>, <code>digamma</code>, <code>polygamma</code>, Bessel and Airy functions, <code>lambertW</code> and the exponential integrals.</li><li>Throws a RangeError for a function without a derivative rule.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">D('erf(x)', 'x'); // =&gt; '2*exp(-x^2)/sqrt(pi)'
 D('x^5', ['x', 3]); // =&gt; '60*x^2'
 D('x^2*y', [['x', 'y']]); // =&gt; ['2*x*y', 'x^2']
 D('x*y', 'x', { nonConstants: ['y'] }); // =&gt; 'diff(y, x)*x + y'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="Dt.html"><code>Dt</code></a>, <a href="../c-1/casDerivative.html"><code>casDerivative</code></a>, <a href="../d-2/directionalDerivative.html"><code>directionalDerivative</code></a>, <a href="../g-h/hessian.html"><code>hessian</code></a>, <a href="../j-l/jacobian.html"><code>jacobian</code></a>.</p>
 </div>
 </body>

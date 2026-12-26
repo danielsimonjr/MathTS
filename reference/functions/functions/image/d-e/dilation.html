@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; dilation</div>
 </header>
-<h1>dilation</h1>
+<h1 id="dilation">dilation</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-regions/wolfram-morphology.ts"><code>functions/src/image/img-regions/wolfram-morphology.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-regions/wolfram-morphology.ts"><code>image/src/img-regions/wolfram-morphology.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">dilation&lt;T extends RasterImage&gt;(image: T, kernel: StructuringKernel = 1): T</code></pre>
+<pre><code class="language-ts">dilation&lt;T extends RasterImage&gt;(image: T, kernel?: StructuringKernel): T</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bottomHatTransform.html"><code>bottomHatTransform</code></a> · <a href="../c/closing.html"><code>closing</code></a> · <a href="erosion.html"><code>erosion</code></a> · <a href="../f/fillingTransform.html"><code>fillingTransform</code></a> · <a href="../h/hitMissTransform.html"><code>hitMissTransform</code></a> · <a href="../m/morphologicalTransform.html"><code>morphologicalTransform</code></a> · <a href="../n-q/opening.html"><code>opening</code></a> · <a href="../s-v/topHatTransform.html"><code>topHatTransform</code></a></p>
 <p>Morphological dilation of a gray, binary or colour image (Wolfram <code>Dilation</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>dilation(image, kernel?)</code> takes the maximum of the structuring element window, reflected about its centre; <code>kernel</code> is a box radius (default <code>1</code>) or a structuring matrix.</li><li>Colour images dilate per plane; the element window reads <code>-Infinity</code> outside the image.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A 1x2 element shifts a pixel left (the reflection of the kernel).</p>
 <pre><code class="language-ts">dilation(
   [
@@ -69,8 +69,8 @@ th { background: var(--surface); }
   ],
   [[1, 1]]
 ); // =&gt; [[0,0,0,0],[1,1,0,0],[0,0,0,0]]</code></pre>
-<h2>See Also</h2>
-<p><a href="erosion.html"><code>erosion</code></a> is the paired minimum, and <a href="../i-3/imdilate.html"><code>imdilate</code></a> is the MATLAB surface.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="erosion.html"><code>erosion</code></a> is the paired minimum, and <a href="../i-4/imdilate.html"><code>imdilate</code></a> is the MATLAB surface.</p>
 </div>
 </body>
 </html>

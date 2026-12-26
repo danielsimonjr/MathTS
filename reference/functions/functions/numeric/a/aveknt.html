@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; aveknt</div>
 </header>
-<h1>aveknt</h1>
+<h1 id="aveknt">aveknt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/knots.ts"><code>functions/src/numeric/splines-and-interpolation/knots.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">aveknt(t: SplineVectorInput, k: number): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="aptknt.html"><code>aptknt</code></a> · <a href="augknt.html"><code>augknt</code></a> · <a href="../b-1/brk2knt.html"><code>brk2knt</code></a> · <a href="../c-1/chbpnt.html"><code>chbpnt</code></a> · <a href="../j-k/knt2brk.html"><code>knt2brk</code></a> · <a href="../j-k/knt2mlt.html"><code>knt2mlt</code></a> · <a href="../n/newknt.html"><code>newknt</code></a> · <a href="../o/optknt.html"><code>optknt</code></a></p>
 <p>Knot averages (Greville abscissae) of a knot sequence.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>aveknt(t, k)</code> returns the <code>t.length - k</code> averages the order-<code>k</code> knot sequence <code>t</code> implies: <code>avg[i] = (t[i + 1] + ... + t[i + k - 1]) / (k - 1)</code>, or the midpoints <code>(t[i] + t[i + 1]) / 2</code> when <code>k === 1</code>.</li><li>The knots <code>t</code> must be non-decreasing and hold at least <code>k + 1</code> values; <code>k</code> must be a positive integer.</li><li>The averages are the control-point abscissae of a B-spline (<code>Greville</code> abscissae) and the interior knots that <a href="aptknt.html"><code>aptknt</code></a> generates for the same order.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">aveknt([0, 0, 0, 0, 1, 2, 2, 2, 2], 4); // =&gt; [0, 0.3333333333333333, 1, 1.6666666666666665, 2]</code></pre>
 <p>Order 1 averages midpoints:</p>
 <pre><code class="language-ts">aveknt([0, 1, 2, 3], 1); // =&gt; [0.5, 1.5, 2.5]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="aptknt.html"><code>aptknt</code></a> uses the averages as interpolation knots, and <a href="augknt.html"><code>augknt</code></a> builds the clamped knot sequence the averages round-trip from.</p>
 </div>
 </body>

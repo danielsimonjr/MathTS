@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; shiftdata</div>
 </header>
-<h1>shiftdata</h1>
+<h1 id="shiftdata">shiftdata</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/windows-waveforms/framing-quantize.ts"><code>functions/src/signal/windows-waveforms/framing-quantize.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/windows-waveforms/framing-quantize.ts"><code>signal/src/signal/windows-waveforms/framing-quantize.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">shiftdata(x: SignalNestedNumberArray, dim?: number): ShiftDataResult</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/buffer.html"><code>buffer</code></a> · <a href="../f-3/framesig.html"><code>framesig</code></a> · <a href="../g-h/gaussn.html"><code>gaussn</code></a> · <a href="../l/lcorr.html"><code>lcorr</code></a> · <a href="../n-o/onefn.html"><code>onefn</code></a> · <a href="../p-1/plcorr.html"><code>plcorr</code></a> · <a href="../q/quantize.html"><code>quantize</code></a> · <a href="../s-2/standardize.html"><code>standardize</code></a></p>
 <p>Shift data so the working dimension is first.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>shiftdata(x, dim?)</code> moves dimension <code>dim</code> (1-based) to axis 0 through the permutation it returns in <code>perm</code>, matching MATLAB <code>shiftdata</code>.</li><li>Without <code>dim</code> it shifts leading singleton dimensions to the end and reports their number in <code>nshifts</code>.</li><li>The result is <code>{ x, perm, nshifts }</code>; <code>unshiftdata</code> reads it back.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const s = shiftdata([[1, 2]], 2);
 s.x; // =&gt; [[1], [2]]
 s.perm; // =&gt; [2, 1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../u-v/unshiftdata.html"><code>unshiftdata</code></a> undoes the shift.</p>
 </div>
 </body>

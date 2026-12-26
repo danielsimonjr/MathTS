@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; aiZeros</div>
 </header>
-<h1>aiZeros</h1>
+<h1 id="aizeros">aiZeros</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/bessel/airy-zeros.ts"><code>functions/src/special/bessel/airy-zeros.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">aiZeros(nt: number): AiZeros</code></pre>
 <p><strong>See Also:</strong> <a href="AiryAiZero.html"><code>AiryAiZero</code></a> · <a href="AiryBiZero.html"><code>AiryBiZero</code></a> · <a href="../b/biZeros.html"><code>biZeros</code></a></p>
 <p>First <code>nt</code> zeros of the Airy function <code>Ai</code> and of its derivative, with crossed values.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>{ a, ap, ai, aip }</code>: <code>a</code> the first <code>nt</code> zeros of <code>Ai</code> (nearest to 0 first), <code>ap</code> the first <code>nt</code> zeros of <code>Ai'</code>, <code>ai[i]</code> the value of <code>Ai</code> at the zero <code>ap[i]</code> of <code>Ai'</code>, and <code>aip[i]</code> the value of <code>Ai'</code> at the zero <code>a[i]</code>.</li><li>This is the SciPy <code>ai_zeros(nt)</code> tuple <code>(a, ap, ai, aip)</code> expressed as an object.</li><li><code>nt</code> must be an integer from 1 to one million; anything else throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">aiZeros(2).a; // =&gt; [-2.338107410459767, -4.08794944413097]
 aiZeros(2).ap[0]; // =&gt; -1.018792971647471
 aiZeros(2).ai[0]; // =&gt; 0.5356566560156999
 aiZeros(2).aip[0]; // =&gt; 0.7012108227206914</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="AiryAiZero.html"><code>AiryAiZero</code></a>, <a href="../b/biZeros.html"><code>biZeros</code></a>.</p>
 </div>
 </body>

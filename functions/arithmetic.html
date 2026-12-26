@@ -59,7 +59,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <p class="cat-desc">Typed arithmetic functions</p>
 </header>
 
-<input type="text" class="search-box" id="search" placeholder="Filter @danielsimonjr/mathts-arithmetic..." oninput="filterFuncs()">
+<input type="text" class="search-box" aria-label="Filter @danielsimonjr/mathts-arithmetic" placeholder="Filter @danielsimonjr/mathts-arithmetic..." oninput="filterFuncs(this.value)">
 <h2 class="cat-heading" id="cat-arith-dispatch">arith-dispatch <span class="cat-count">45</span></h2>
 <div class="func-card" id="abs" data-name="abs">
   <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/a-l/abs.html">abs</a></div>
@@ -245,7 +245,7 @@ lcm</div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint</span></span></div>
 </div>
 <div class="func-card" id="log" data-name="log">
-  <div class="func-name">log</div>
+  <div class="func-name"><a href="../reference/functions/matrix/(root)/d-l/log.html">log</a></div>
   <div class="func-desc">Natural log (or log base)</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -294,7 +294,7 @@ log2</div>
 </div>
 <div class="func-card" id="mean" data-name="mean">
   <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/m-s/mean.html">mean</a></div>
-  <div class="func-desc"><strong>pairwise (cascade) summation</strong></div>
+  <div class="func-desc">Pairwise summation</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">mean</div>
@@ -330,7 +330,7 @@ multiply</div>
 </div>
 <div class="func-card" id="norm" data-name="norm">
   <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/m-s/norm.html">norm</a></div>
-  <div class="func-desc"><strong>scaled accumulation (LAPACK <code>dnrm2</code>)</strong></div>
+  <div class="func-desc">Scaled sum of squares for a vector</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">norm(x, 2)
@@ -427,7 +427,7 @@ square</div>
 </div>
 <div class="func-card" id="std" data-name="std">
   <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/m-s/std.html">std</a></div>
-  <div class="func-desc"><strong>Welford</strong></div>
+  <div class="func-desc">Sum of squared deviations from the mean</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">std</div>
@@ -445,7 +445,7 @@ subtract</div>
 </div>
 <div class="func-card" id="sum" data-name="sum">
   <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/m-s/sum.html">sum</a></div>
-  <div class="func-desc"><strong>pairwise (cascade) summation</strong></div>
+  <div class="func-desc">Pairwise summation</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">sum</div>
@@ -482,7 +482,7 @@ unaryPlus</div>
 </div>
 <div class="func-card" id="variance" data-name="variance">
   <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/t-v/variance.html">variance</a></div>
-  <div class="func-desc"><strong>Welford</strong></div>
+  <div class="func-desc">Sum of squared deviations from the mean</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">variance</div>
@@ -1150,12 +1150,12 @@ xgcd</div>
 </div>
 
 <footer>
-  <p>Generated 2026-12-25 from <a href="../API.html">the MathTS API index</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
+  <p>Generated 2026-12-26 from <a href="../API.html">the MathTS API index</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
 </footer>
 </div>
 <script>
-function filterFuncs() {
-  const q = document.getElementById('search').value.toLowerCase();
+function filterFuncs(value) {
+  const q = value.toLowerCase();
   document.querySelectorAll('.func-card').forEach(card => {
     card.style.display = (!q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
   });

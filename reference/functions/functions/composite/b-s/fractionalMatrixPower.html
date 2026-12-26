@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">composite</a> &rsaquo; fractionalMatrixPower</div>
 </header>
-<h1>fractionalMatrixPower</h1>
+<h1 id="fractionalmatrixpower">fractionalMatrixPower</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/composite/linalg-extra2.ts"><code>functions/src/composite/linalg-extra2.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">fractionalMatrixPower(AInput: NativeMatrixInput&lt;number[][]&gt;, t: number): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="choleskyDowndate.html"><code>choleskyDowndate</code></a> · <a href="choleskyUpdate.html"><code>choleskyUpdate</code></a> · <a href="signm.html"><code>signm</code></a> · <a href="subspaceAngles.html"><code>subspaceAngles</code></a></p>
 <p>Fractional matrix power <code>A^t = expm(t · logm(A))</code> for a matrix with a principal logarithm.</p>
-<h2>Details</h2>
-<ul><li>An integer <code>t</code> is computed exactly by repeated squaring (negative powers through the inverse).</li><li>A non-integer <code>t</code> uses <code>expm(t · logm(A))</code>.</li><li>Throws a <code>RangeError</code> when an integer power needs the inverse of a singular matrix.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li>For integer <code>t</code>, the algorithm uses repeated squaring and takes the inverse for negative powers. Floating-point rounding still applies.</li><li>A non-integer <code>t</code> uses <code>expm(t · logm(A))</code>.</li><li>Throws a <code>RangeError</code> when an integer power needs the inverse of a singular matrix.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">fractionalMatrixPower(
   [
     [1, 1],
@@ -67,7 +67,7 @@ th { background: var(--surface); }
   ],
   2
 ); // =&gt; [[1, 2], [0, 1]]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">fractionalMatrixPower(
   [
     [4, 0],
@@ -75,8 +75,8 @@ th { background: var(--surface); }
   ],
   0.5
 ); // =&gt; [[2, 0], [0, 3]]</code></pre>
-<h2>See Also</h2>
-<p><code>signm</code>, <code>choleskyUpdate</code>, and <code>matrixSqrtm</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="signm.html"><code>signm</code></a>, <a href="choleskyUpdate.html"><code>choleskyUpdate</code></a>, and <a href="../../typed/m-1/matrixSqrtm.html"><code>matrixSqrtm</code></a>.</p>
 </div>
 </body>
 </html>

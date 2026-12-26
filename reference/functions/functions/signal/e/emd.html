@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; emd</div>
 </header>
-<h1>emd</h1>
+<h1 id="emd">emd</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/time-frequency.ts"><code>functions/src/signal/time-frequency.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/time-frequency.ts"><code>signal/src/signal/time-frequency.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">emd(x: unknown, opts?: EmdOptions): EmdResult</code></pre>
 <p><strong>See Also:</strong> <a href="../c-2/cpt.html"><code>cpt</code></a> · <a href="../f-3/fsst.html"><code>fsst</code></a> · <a href="../g-h/hht.html"><code>hht</code></a> · <a href="../i-1/icpt.html"><code>icpt</code></a> · <a href="../i-1/ifsst.html"><code>ifsst</code></a> · <a href="../p-2/pspectrum.html"><code>pspectrum</code></a> · <a href="../s-2/stftmag2sig.html"><code>stftmag2sig</code></a> · <a href="../u-v/vmd.html"><code>vmd</code></a></p>
 <p>Empirical Mode Decomposition.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>emd(x, opts?)</code> sifts Intrinsic Mode Functions from the real signal with natural cubic-spline envelopes of its local extrema.</li><li>The decomposition is exact: the sum of the IMFs plus the <code>residual</code> equals <code>x</code> sample for sample.</li><li>The sifting of one IMF stops when the Cauchy criterion <code>sum |mean|² / sum |h|²</code> falls below <code>siftRelativeTolerance</code> (default 0.2) or after <code>siftMaxIterations</code> (default 100) rounds.</li><li><code>maxNumImf</code> caps the number of IMFs (default 10); a signal with fewer than two maxima or two minima gives no IMF, and the residual carries the whole signal.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const e = emd([1, 5, 1, 5, 1, 5, 1]);
 e.imf.length; // =&gt; 1
 e.residual; // =&gt; [3, 3, 3, 3, 3, 3, 3]</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <p>A short signal with fewer than two interior maxima and two interior minima extracts no IMF: the residual is the signal.</p>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g-h/hht.html"><code>hht</code></a> turns the IMFs into the Hilbert spectrum, and <a href="../u-v/vmd.html"><code>vmd</code></a> is the variational decomposition.</p>
 </div>
 </body>

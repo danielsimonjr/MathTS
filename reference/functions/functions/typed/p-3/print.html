@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; print</div>
 </header>
-<h1>print</h1>
+<h1 id="print">print</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/string.ts"><code>functions/src/typed/string.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">print(...args: unknown[]): string</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bin.html"><code>bin</code></a> · <a href="../f-1/format.html"><code>format</code></a> · <a href="../h-3/hex.html"><code>hex</code></a> · <a href="../o/oct.html"><code>oct</code></a></p>
 <p>Interpolate values into a string template.</p>
-<h2>Details</h2>
-<ul><li><code>template</code> — String with <code>$key</code> (or <code>$0</code>, <code>$1</code>, ...) placeholders.</li><li><code>values</code> — Object or array of values; non-strings convert through <a href="../f-1/format.html"><code>format</code></a>.</li><li><a href="../../../core/numeric/a-s/precision.html"><code>precision</code></a> — Optional precision passed to <a href="../f-1/format.html"><code>format</code></a>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>template</code> — String with <code>$key</code> (or <code>$0</code>, <code>$1</code>, ...) placeholders.</li><li><code>values</code> — Object or array of values; non-strings convert through <a href="../f-1/format.html"><code>format</code></a>.</li><li><a href="../../../core/numeric/a-r/precision.html"><code>precision</code></a> — Optional precision passed to <a href="../f-1/format.html"><code>format</code></a>.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">print('Hello $name!', { name: 'World' }); // =&gt; 'Hello World!'
 print('$0 and $1', ['apples', 'bananas']); // =&gt; 'apples and bananas'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-1/format.html"><code>format</code></a> renders a single value.</p>
 </div>
 </body>

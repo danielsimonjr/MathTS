@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; pmcov</div>
 </header>
-<h1>pmcov</h1>
+<h1 id="pmcov">pmcov</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/linear-prediction/ar-estimators.ts"><code>functions/src/signal/linear-prediction/ar-estimators.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/linear-prediction/ar-estimators.ts"><code>signal/src/signal/linear-prediction/ar-estimators.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">pmcov(x: SignalInput, p: number, opts?: ArSpectrumOptions): PowerSpectrumResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a/arburg.html"><code>arburg</code></a> · <a href="../a/arcov.html"><code>arcov</code></a> · <a href="../a/armcov.html"><code>armcov</code></a> · <a href="../b-1/burg.html"><code>burg</code></a> · <a href="pburg.html"><code>pburg</code></a> · <a href="pcov.html"><code>pcov</code></a> · <a href="../p-2/pyulear.html"><code>pyulear</code></a></p>
 <p>Power spectral density of the modified-covariance model.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>pmcov(x, p, opts?)</code> fits the modified covariance model of <code>x</code> of order <code>p</code> (forward and backward errors) and evaluates the density <code>e / (fs |A(f)|²)</code> on the DFT grid.</li><li>Options: <code>fs</code> (sample rate, default 1), <code>nfft</code> (number of DFT points, default 256) and <code>onesided</code> (default <code>true</code>).</li><li>The result is <code>{ psd, frequencies }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const s = pmcov([1, 2, 3, 4], 1, { nfft: 4 });
 s.psd; // =&gt; [198.2777777777783, 1.0347926935343577, 0.2590361445783132]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a/armcov.html"><code>armcov</code></a> returns the model itself, and <a href="pburg.html"><code>pburg</code></a>, <a href="pcov.html"><code>pcov</code></a> and <a href="../p-2/pyulear.html"><code>pyulear</code></a> are the spectra of the other AR estimators.</p>
 </div>
 </body>

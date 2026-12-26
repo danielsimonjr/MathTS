@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; regionResize</div>
 </header>
-<h1>regionResize</h1>
+<h1 id="regionresize">regionResize</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-queries/region-convert.ts"><code>geometry/src/regions/region-queries/region-convert.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">regionResize(region: RegionInput, size: number | readonly number[] | readonly (readonly [number, number])[]): GeometricRegionSpec</code></pre>
 <p><strong>See Also:</strong> <a href="../r-1/regionConvert.html"><code>regionConvert</code></a> · <a href="regionSymmetricDifference.html"><code>regionSymmetricDifference</code></a></p>
 <p>Scale a region to a target size (Mathematica <code>RegionResize</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>A number uniformly scales so that the longest side of the bounding box reaches the target; the box centre stays.</li><li>A list of side lengths scales each axis independently; a list of <code>[lo, hi]</code> ranges maps the bounding box onto the given box.</li><li>An axis with no extent keeps its position and accepts only length <code>0</code> (or a zero range).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">regionResize(rectangle([0, 0], [1, 2]), 2).measure(); // =&gt; 2</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">regionResize(rectangle([0, 0], [1, 2]), [2, 2]).measure(); // =&gt; 4</code></pre>
-<h2>See Also</h2>
-<p><code>regionConvert</code>, <code>TransformedRegion</code>, and <code>regionBounds</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../r-1/regionConvert.html"><code>regionConvert</code></a>, <a href="../t-y/TransformedRegion.html"><code>TransformedRegion</code></a>, and <a href="../r-1/regionBounds.html"><code>regionBounds</code></a>.</p>
 </div>
 </body>
 </html>

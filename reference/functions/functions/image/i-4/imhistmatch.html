@@ -48,24 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imhistmatch</div>
 </header>
-<h1>imhistmatch</h1>
+<h1 id="imhistmatch">imhistmatch</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-enhance/histogram.ts"><code>functions/src/image/img-enhance/histogram.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-enhance/histogram.ts"><code>image/src/img-enhance/histogram.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">imhistmatch(image: Image2D, ref: Image2D, nBins?: number): Image2D
-imhistmatch(image: Image3D, ref: Image2D | Image3D, nBins?: number): Image3D
-imhistmatch(image: Image2D | Image3D, ref: Image2D | Image3D, nBins: number = 64): Image2D | Image3D</code></pre>
+imhistmatch(image: Image3D, ref: Image2D | Image3D, nBins?: number): Image3D</code></pre>
 <p><strong>See Also:</strong> <a href="../a/adapthisteq.html"><code>adapthisteq</code></a> · <a href="../h/histeq.html"><code>histeq</code></a> · <a href="imhistmatchn.html"><code>imhistmatchn</code></a></p>
 <p>Matches an image's histogram to a reference image's histogram (MATLAB <code>imhistmatch</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imhistmatch(image, ref, nBins?)</code> builds a 256-bin histogram of <code>image</code>, an <code>nBins</code>-bin histogram of <code>ref</code> (default <code>64</code>), and maps each image bin to the reference bin with the nearest cumulative distribution value.</li><li>The output has the shape of <code>image</code>, not of <code>ref</code>; sizes may differ freely.</li><li>Color images match each channel against the corresponding channel of a color reference (or the same grayscale reference); <code>NaN</code> pixels stay <code>NaN</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">imhistmatch([[0, 0.5, 1]], [[0, 0.25, 1]], 4); // =&gt; [[0,0.3333333333333333,1]]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>An image matched against itself comes back with every level <code>v</code> mapped by the source CDF.</p>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-4/imhistmatchn.html"><code>imhistmatchn</code></a> does the same on N-D arrays, and <a href="../h/histeq.html"><code>histeq</code></a> matches a synthetic uniform histogram.</p>
 </div>
 </body>

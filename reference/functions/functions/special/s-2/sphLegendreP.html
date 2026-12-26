@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; sphLegendreP</div>
 </header>
-<h1>sphLegendreP</h1>
+<h1 id="sphlegendrep">sphLegendreP</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/wave-and-other/spherical-legendre.ts"><code>functions/src/special/wave-and-other/spherical-legendre.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,11 +58,12 @@ sphLegendreP(n: number, m: number, theta: number, diffN: 1 | 2): number[]
 sphLegendreP(n: number, m: number, theta: number, diffN: SphericalDerivativeOrder = 0): number | number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../w/WignerD.html"><code>WignerD</code></a> · <a href="sphHarmYAll.html"><code>sphHarmYAll</code></a> · <a href="sphLegendrePAll.html"><code>sphLegendrePAll</code></a></p>
 <p>Normalised spherical Legendre function <code>sqrt((2n+1)/(4 pi)) P_n^m(cos theta)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>scipy.special.sph_legendre_p(n, m, theta)</code>; the azimuthal phase <code>e^{i m phi}</code> is not applied, so the value is real.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">sphLegendreP(1, 0, Math.PI / 2); // =&gt; 2.991827511286337e-17</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="sphLegendrePAll.html"><code>sphLegendrePAll</code></a>.</p>
 </div>
 </body>

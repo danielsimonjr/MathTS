@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; conndef</div>
 </header>
-<h1>conndef</h1>
+<h1 id="conndef">conndef</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-morph/structuring.ts"><code>functions/src/image/img-morph/structuring.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-morph/structuring.ts"><code>image/src/img-morph/structuring.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">conndef(numDims: number, type?: 'minimal' | 'maximal'): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="../g/generateBinaryStructure.html"><code>generateBinaryStructure</code></a> · <a href="../n-q/offsetstrel.html"><code>offsetstrel</code></a> · <a href="../s-v/strel.html"><code>strel</code></a></p>
 <p>Connectivity structuring element for a given dimensionality (MATLAB <code>conndef</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>conndef(numDims, type?)</code> returns the <code>3 x 3 x ...</code> element for <code>'minimal'</code>/<code>'maximal'</code>: a 2-D minimal element is the <code>+</code> cross, a 2-D maximal one the full 3x3 block.</li><li>Without <code>type</code>, a single <code>conn</code> number (<code>4</code>, <code>8</code>, <code>6</code>, <code>18</code>, <code>26</code>) picks the equivalent canonical element.</li><li><code>numDims</code> must be a positive integer; rank matches <code>numDims</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">conndef(2, 'minimal'); // =&gt; [[0,1,0],[1,1,1],[0,1,0]]
 conndef(2, 'maximal'); // =&gt; [[1,1,1],[1,1,1],[1,1,1]]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <p>The bare connectivity numbers work too, and the 3-D 6-connectivity element is a rank-3 cube.</p>
 <pre><code class="language-ts">conndef(4); // =&gt; [[0,1,0],[1,1,1],[0,1,0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g/generateBinaryStructure.html"><code>generateBinaryStructure</code></a> generalizes the construction, and <a href="../s-v/strel.html"><code>strel</code></a> wraps elements for the MATLAB surface.</p>
 </div>
 </body>

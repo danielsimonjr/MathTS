@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">polygons-predicates</a> &rsaquo; orient2D</div>
 </header>
-<h1>orient2D</h1>
+<h1 id="orient2d">orient2D</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/polygons-predicates/predicates.ts"><code>geometry/src/polygons-predicates/predicates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">orient2D(aInput: PointInput, bInput: PointInput, cInput: PointInput): -1 | 0 | 1</code></pre>
 <p><strong>See Also:</strong> <a href="barycentricCoordinates.html"><code>barycentricCoordinates</code></a> · <a href="inCircle.html"><code>inCircle</code></a> · <a href="orient3D.html"><code>orient3D</code></a> · <a href="pointInTriangle.html"><code>pointInTriangle</code></a> · <a href="polygonIsConvex.html"><code>polygonIsConvex</code></a></p>
 <p>Orientation sign of a 2-D point triple.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>orient2D(a, b, c)</code> returns <code>+1</code> when the turn <code>a → b → c</code> is counter-clockwise, <code>−1</code> clockwise, <code>0</code> collinear.</li><li>The sign is the exact sign of the cross product <code>(b−a)×(c−a)</code>; it is the geometric predicate the Delaunay clipping and ear-clipping kernels share.</li><li>Matrix-shaped inputs produce matrix-shaped results through the typed dispatch.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">orient2D([0, 0], [1, 0], [0, 1]); // =&gt; 1
 orient2D([0, 0], [0, 1], [1, 0]); // =&gt; -1</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">orient2D([0, 0], [1, 1], [2, 2]); // =&gt; 0</code></pre>
 <p>Collinear points give <code>0</code>.</p>
-<h2>See Also</h2>
-<p><code>orient3D</code> is the 3-D tetrahedron counterpart; <code>polygonIsConvex</code> chains this predicate around a polygon.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="orient3D.html"><code>orient3D</code></a> is the 3-D tetrahedron counterpart; <a href="polygonIsConvex.html"><code>polygonIsConvex</code></a> chains this predicate around a polygon.</p>
 </div>
 </body>
 </html>

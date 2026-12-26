@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; csgRegionQ</div>
 </header>
-<h1>csgRegionQ</h1>
+<h1 id="csgregionq">csgRegionQ</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-primitives.ts"><code>geometry/src/regions/region-primitives.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">csgRegionQ(val: unknown): val is CSGRegionObject</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/affineHalfSpace.html"><code>affineHalfSpace</code></a> · <a href="../a-b/affineSpace.html"><code>affineSpace</code></a> · <a href="../a-b/annulus.html"><code>annulus</code></a> · <a href="../a-b/boundaryMeshRegionQ.html"><code>boundaryMeshRegionQ</code></a> · <a href="../a-b/boundedRegionQ.html"><code>boundedRegionQ</code></a> · <a href="canonicalizeRegion.html"><code>canonicalizeRegion</code></a> · <a href="cone.html"><code>cone</code></a> · <a href="conicHullRegion.html"><code>conicHullRegion</code></a></p>
 <p>Type guard for CSG region objects (Mathematica <code>CSGRegionQ</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>true</code> when <code>val</code> carries the <code>Region</code> marker, the <code>csg</code> kind, and a CSG operation with operands; <code>false</code> otherwise.</li><li>A primitive <code>cuboid</code> region is a valid <code>Region</code> but not a CSG region, so the guard returns <code>false</code> for it.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">csgRegionQ(csgRegion('Union', [cuboid([0, 0, 0], [1, 1, 1]), cuboid([2, 0, 0], [3, 1, 1])])); // =&gt; true
 csgRegionQ(cuboid([0, 0, 0], [1, 1, 1])); // =&gt; false</code></pre>
-<h2>See Also</h2>
-<p><code>csgRegion</code>, <code>csgRegionTree</code>, and <code>regionQ</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="csgRegion.html"><code>csgRegion</code></a>, <a href="csgRegionTree.html"><code>csgRegionTree</code></a>, and <a href="../r-2/regionQ.html"><code>regionQ</code></a>.</p>
 </div>
 </body>
 </html>

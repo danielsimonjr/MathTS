@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; WinsorizedMean</div>
 </header>
-<h1>WinsorizedMean</h1>
+<h1 id="winsorizedmean">WinsorizedMean</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/trimmed-and-winsorized.ts"><code>statistics/src/descriptive-measures/trimmed-and-winsorized.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">WinsorizedMean(data: DescriptiveVector, f?: TailProportion): number</code></pre>
 <p><strong>See Also:</strong> <a href="../t-v/TrimmedVariance.html"><code>TrimmedVariance</code></a> · <a href="WinsorizedVariance.html"><code>WinsorizedVariance</code></a> · <a href="../t-v/tiecorrect.html"><code>tiecorrect</code></a> · <a href="../t-v/tmax.html"><code>tmax</code></a> · <a href="../t-v/tmean.html"><code>tmean</code></a> · <a href="../t-v/tmin.html"><code>tmin</code></a> · <a href="../t-v/trim1.html"><code>trim1</code></a> · <a href="../t-v/trimboth.html"><code>trimboth</code></a></p>
 <p>Winsorized mean of a sample (<code>WinsorizedMean</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Clamps the <code>floor(f1·n)</code> smallest values up to the next order statistic and the <code>floor(f2·n)</code> largest values down to the previous one, then averages.</li><li><code>f</code> defaults to <code>0.05</code> per tail; a symmetric number is in <code>[0, 0.5)</code> and <code>[f1, f2]</code> needs <code>f1 + f2 &lt; 1</code>.</li><li>A NaN or an empty input returns NaN.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">WinsorizedMean([1, 2, 3, 4, 5, 100], 0.2); // =&gt; 3.5</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>Winsorizing clamps the tails; <a href="../t-v/TrimmedVariance.html"><code>TrimmedVariance</code></a> drops them.</p>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="WinsorizedVariance.html"><code>WinsorizedVariance</code></a>.</p>
 </div>
 </body>

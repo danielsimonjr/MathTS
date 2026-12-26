@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">tests-of-significance</a> &rsaquo; shapiroWilkTest</div>
 </header>
-<h1>shapiroWilkTest</h1>
+<h1 id="shapirowilktest">shapiroWilkTest</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/tests-of-significance/shapiro-wilk.ts"><code>statistics/src/tests-of-significance/shapiro-wilk.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -62,14 +62,13 @@ function shapiroWilkTest(
   opts?: BootstrapOptions
 ): Promise&lt;ShapiroWilkResult | SWBootstrapResult&gt;;</code></pre>
 <p>Shapiro-Wilk test of normality with the simplified W statistic (sizes 3 to 5,000).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>From 4,096 values the coefficient dot product dispatches through the pool; the call is asynchronous and returns <code>{ statistic, pValue }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<p>In a caller that awaits the promise:</p>
-<pre><code class="language-ts">// const r = await shapiroWilkTest([1, 2, 3, 4, 5]);</code></pre>
-<p>That sample gives the W statistic about 0.9868 with p about 0.967.</p>
-<h2>See Also</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">const r = await shapiroWilkTest([1, 2, 3, 4, 5]);
+Math.round(r.statistic * 100); // =&gt; 99</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../../matlab-two-sample/k-r/rjtest.html"><code>rjtest</code></a> correlates with the scores; <a href="../a-p/andersonDarlingTest.html"><code>andersonDarlingTest</code></a> weighs the tails.</p>
 </div>
 </body>

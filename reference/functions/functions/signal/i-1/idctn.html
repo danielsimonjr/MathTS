@@ -48,28 +48,27 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; idctn</div>
 </header>
-<h1>idctn</h1>
+<h1 id="idctn">idctn</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/dct-dst.ts"><code>functions/src/signal/dct-dst.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/dct-dst.ts"><code>signal/src/signal/dct-dst.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">idctn(x: number[], typeOrOpts?: DctType | DctnOptions, sOrOpts?: readonly number[] | DctnOptions, axes?: readonly number[], norm?: FftNorm): number[]
 idctn(x: number[][], typeOrOpts?: DctType | DctnOptions, sOrOpts?: readonly number[] | DctnOptions, axes?: readonly number[], norm?: FftNorm): number[][]
-idctn(x: unknown, typeOrOpts?: DctType | DctnOptions, sOrOpts?: readonly number[] | DctnOptions, axes?: readonly number[], norm?: FftNorm): unknown
 idctn(x: unknown, typeOrOpts?: DctType | DctnOptions, sOrOpts?: readonly number[] | DctnOptions, axes?: readonly number[], norm?: FftNorm): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../d-1/dctn.html"><code>dctn</code></a> · <a href="../d-2/dstn.html"><code>dstn</code></a> · <a href="idstn.html"><code>idstn</code></a></p>
 <p>N-D inverse discrete cosine transform.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>idctn(x, type?, norm?, axes?)</code> inverts <code>dctn</code> with the same type and normalization, matching <code>scipy.fft.idctn</code> with the defaults of type 2 and <code>'backward'</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">idctn(
   dctn([
     [1, 2],
     [3, 4],
   ])
 ); // =&gt; [[1, 2], [3, 4]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-1/dctn.html"><code>dctn</code></a> is the forward transform.</p>
 </div>
 </body>

@@ -48,9 +48,9 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; interp</div>
 </header>
-<h1>interp</h1>
+<h1 id="interp">interp</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/interp1d.ts"><code>functions/src/numeric/splines-and-interpolation/interp1d.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/numeric/splines-and-interpolation/interp1d.ts"><code>signal/src/numeric/splines-and-interpolation/interp1d.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">interp(x: number, xp: SplineVectorInput, fp: SplineVectorInput, leftOrOpts?: number | InterpOptions, rightVal?: number): number
@@ -59,20 +59,19 @@ interp(vs: MathcadSplineEvaluator | PPoly | PPForm, vx: SplineVectorInput, vy: S
 interp(vs: MathcadSplineEvaluator | PPoly | PPForm, vx: SplineVectorInput, vy: SplineVectorInput, x: SplineVectorInput): number[]
 interp(x: NumericOrUnit, xp: NumericOrUnitVector, fp: NumericOrUnitVector, opts?: UnitInterpOptions): NumericOrUnit
 interp(x: NumericOrUnitVector, xp: NumericOrUnitVector, fp: NumericOrUnitVector, opts?: UnitInterpOptions): NumericOrUnit[]
-interp(vs: UnitSplineEvaluator, vx: NumericOrUnitVector, vy: NumericOrUnitVector, x: NumericOrUnit): NumericOrUnit
-interp(xOrVs: | number | NumericOrUnit | NumericOrUnitVector | UnitSplineEvaluator | SplineVectorInput | MathcadSplineEvaluator | PPoly | PPForm, xpInput: SplineVectorInput | NumericOrUnitVector, fpInput: SplineVectorInput | NumericOrUnitVecto...</code></pre>
+interp(vs: UnitSplineEvaluator, vx: NumericOrUnitVector, vy: NumericOrUnitVector, x: NumericOrUnit): NumericOrUnit</code></pre>
 <p><strong>See Also:</strong> <a href="interp1.html"><code>interp1</code></a> · <a href="interp1d.html"><code>interp1d</code></a> · <a href="interpft.html"><code>interpft</code></a> · <a href="../l-1/linterp.html"><code>linterp</code></a></p>
 <p>Piecewise-linear interpolation, NumPy or Mathcad form (NumPy <code>interp</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>interp(x, xp, fp, left?, right?)</code> interpolates at the query points <code>x</code> in the piecewise-linear sense through <code>(xp, fp)</code>; out-of-range queries clamp to <code>left</code> (default <code>fp[0]</code>) and <code>right</code> (default the last sample), and <code>opts.period</code> wraps periodic data.</li><li>A scalar <code>x</code> returns a number, an array an array.</li><li>The Mathcad form <code>interp(vs, vx, vy, x)</code> evaluates a spline built by <code>lspline</code>, <code>pspline</code> or <code>cspline</code> (or any <code>PPForm</code>) at <code>x</code> instead.</li><li>Unit samples carry into the result; the queries must share <code>xp</code>'s dimension.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Clamping at both ends:</p>
 <pre><code class="language-ts">interp([-1, 0.5, 9], [0, 1, 2, 4, 7], [0, 2, 3, 3.5, 9]); // =&gt; [0, 1, 9]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>The Mathcad form reads a spline evaluator:</p>
 <pre><code class="language-ts">interp(lspline([0, 1, 2], [0, 1, 4]), 0.5, 0, 1, 2); // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="interp1.html"><code>interp1</code></a> is the MATLAB-shaped sibling, and <a href="../l-1/linterp.html"><code>linterp</code></a> is the linear form under another name.</p>
 </div>
 </body>

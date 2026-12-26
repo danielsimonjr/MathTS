@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; ArrayExpand</div>
 </header>
-<h1>ArrayExpand</h1>
+<h1 id="arrayexpand">ArrayExpand</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/batched-page/array-symbolic.ts"><code>matrix/src/operations/batched-page/array-symbolic.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,23 +56,21 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ArrayExpand(expr: SymbolicArrayExpr): SymbolicArrayExpr</code></pre>
 <p><strong>See Also:</strong> <a href="ArrayDot.html"><code>ArrayDot</code></a> · <a href="ArrayFilter.html"><code>ArrayFilter</code></a> · <a href="ArrayResample.html"><code>ArrayResample</code></a> · <a href="ArrayRules.html"><code>ArrayRules</code></a> · <a href="ArraySimplify.html"><code>ArraySimplify</code></a> · <a href="ArraySymbol.html"><code>ArraySymbol</code></a> · <a href="Arrays.html"><code>Arrays</code></a> · <a href="../c-1/ComponentExpand.html"><code>ComponentExpand</code></a></p>
 <p>Expand a symbolic array expression into distributive normal form.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ArrayExpand(expr)</code> rewrites a symbolic array tree without numeric values: scalar factors distribute over sums, nested scalar factors merge, sums flatten, and double transposes cancel.</li><li>Transposes distribute over sums and reverse dot products (<code>(A·B)ᵀ = Bᵀ·Aᵀ</code>), and dot products distribute over sums on either side.</li><li>Zero nodes absorb; a lone surviving term replaces a sum, and a scalar factor of 1 is dropped. Dimensions are preserved so later checks still hold.</li><li>Pair it with <a href="ArraySimplify.html"><code>ArraySimplify</code></a>, which adds symmetry rules and collects like terms.</li></ul>
-<h2>Options</h2>
-<ul><li>None.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const A = ArraySymbol('A', [2, 2]);
 const B = ArraySymbol('B', [2, 2]);
 ArrayExpand({ kind: 'ArrayTranspose', expr: { kind: 'ArrayDot', left: A, right: B } }).kind; // =&gt; 'ArrayDot'</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const A = ArraySymbol('A', [2, 2]);
 const B = ArraySymbol('B', [2, 2]);
 const t = ArrayExpand({ kind: 'ArrayTranspose', expr: { kind: 'ArrayDot', left: A, right: B } });
 t.left.expr.name; // =&gt; 'B'
 t.right.expr.name; // =&gt; 'A'</code></pre>
 <p>The expansion reversed the product: <code>(A·B)ᵀ = Bᵀ·Aᵀ</code>.</p>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="ArraySimplify.html"><code>ArraySimplify</code></a> adds symmetry rules and collects terms, and <a href="../c-1/ComponentExpand.html"><code>ComponentExpand</code></a> turns the tree into explicit arrays.</p>
 </div>
 </body>

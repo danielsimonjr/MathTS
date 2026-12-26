@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; numer</div>
 </header>
-<h1>numer</h1>
+<h1 id="numer">numer</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/expression-forms/rational-parts.ts"><code>functions/src/cas/expression-forms/rational-parts.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">numer(expr: SymInput): string</code></pre>
 <p><strong>See Also:</strong> <a href="../d-2/denom.html"><code>denom</code></a></p>
 <p>The numerator of a rational expression.</p>
-<h2>Details</h2>
-<ul><li><code>numer(expr)</code> returns the numerator of the rational expression as text.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>numer(expr)</code> returns the numerator as text after reducing the rational expression. Use <code>numden</code> to retrieve both parts together.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">numer('x^2/(x + 1)'); // =&gt; 'x^2'</code></pre>
-<h2>See Also</h2>
+<h3 id="properties-and-relations">Properties and Relations</h3>
+<p>Adding two fractions can produce a numerator smaller than their unreduced sum.</p>
+<pre><code class="language-ts">numer('1/3 + 1/6'); // =&gt; '1'
+numden('1/3 + 1/6'); // =&gt; ['1', '2']</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-2/denom.html"><code>denom</code></a>, <a href="numden.html"><code>numden</code></a>, <a href="../p-q/partialFractionElements.html"><code>partialFractionElements</code></a>.</p>
 </div>
 </body>

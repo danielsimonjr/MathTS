@@ -48,20 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; rsf2csf</div>
 </header>
-<h1>rsf2csf</h1>
+<h1 id="rsf2csf">rsf2csf</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/decompositions-1703/schur-reorder.ts"><code>matrix/src/operations/decompositions-1703/schur-reorder.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">rsf2csf(U: LinalgMatrixInput, T?: LinalgMatrixInput): Rsf2CsfResult</code></pre>
-<p><strong>See Also:</strong> <a href="../c-1/cdf2rdf.html"><code>cdf2rdf</code></a> · <a href="../o/ordeig.html"><code>ordeig</code></a> · <a href="../o/ordqz.html"><code>ordqz</code></a> · <a href="../o/ordschur.html"><code>ordschur</code></a></p>
+<p><strong>See Also:</strong> <a href="../c-1/cdf2rdf.html"><code>cdf2rdf</code></a> · <a href="../n-o/ordeig.html"><code>ordeig</code></a> · <a href="../n-o/ordqz.html"><code>ordqz</code></a> · <a href="../n-o/ordschur.html"><code>ordschur</code></a></p>
 <p>Convert a real Schur form to its complex Schur form.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rsf2csf(U, T?)</code> converts the real quasi-triangular Schur matrix <code>T</code> (and the orthogonal factor <code>U</code>) so the complex conjugate 2 × 2 blocks become plain complex diagonal entries; returns <code>{ U, UIm, T, TIm }</code> with the real and imaginary parts of the unitary factor and the upper triangular matrix.</li><li>A single-matrix call reads <code>U = I</code>; both matrices must be square of one order.</li></ul>
-<h2>Options</h2>
-<ul><li>None.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = rsf2csf(
   [
     [1, 0],
@@ -73,8 +71,8 @@ th { background: var(--surface); }
   ]
 );
 r.T[0][0]; // =&gt; 1</code></pre>
-<h2>See Also</h2>
-<p><a href="../c-1/cdf2rdf.html"><code>cdf2rdf</code></a> is the inverse conversion, and <a href="../o/ordschur.html"><code>ordschur</code></a> reorders the real form.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../c-1/cdf2rdf.html"><code>cdf2rdf</code></a> is the inverse conversion, and <a href="../n-o/ordschur.html"><code>ordschur</code></a> reorders the real form.</p>
 </div>
 </body>
 </html>

@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">correlation-measures</a> &rsaquo; spearmanr</div>
 </header>
-<h1>spearmanr</h1>
+<h1 id="spearmanr">spearmanr</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/correlation-measures/correlation-tests.ts"><code>statistics/src/correlation-measures/correlation-tests.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">spearmanr(x: Vec | VectorMatrix, y: Vec | VectorMatrix): CorrelationTestResult</code></pre>
-<p><strong>See Also:</strong> <a href="../a-n/kendalltau.html"><code>kendalltau</code></a> · <a href="../a-n/linregress.html"><code>linregress</code></a> · <a href="pearsonr.html"><code>pearsonr</code></a></p>
+<p><strong>See Also:</strong> <a href="../a-n/kendallTauTest.html"><code>kendallTauTest</code></a> · <a href="../a-n/kendalltau.html"><code>kendalltau</code></a> · <a href="../a-n/linregress.html"><code>linregress</code></a> · <a href="pearsonr.html"><code>pearsonr</code></a></p>
 <p>Spearman rank correlation with a two-tailed t-test p-value (the SciPy name).</p>
-<h2>Details</h2>
-<ul><li><code>spearmanr(x, y)</code> returns <code>{ coefficient, pValue }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li>The <code>coefficient</code> is the Pearson correlation of the ranks. A strictly increasing transformation preserves the ranks and therefore the coefficient. The <code>pValue</code> tests for rank association.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">spearmanr([1, 2, 3, 4, 5], [2, 4, 5, 8, 10]); // =&gt; { coefficient: 1, pValue: 0 }</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="spearmanrho.html"><code>spearmanrho</code></a> carries the method option.</p>
 </div>
 </body>

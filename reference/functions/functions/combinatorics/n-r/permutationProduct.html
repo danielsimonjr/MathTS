@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; permutationProduct</div>
 </header>
-<h1>permutationProduct</h1>
+<h1 id="permutationproduct">permutationProduct</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/permutation-tools.ts"><code>functions/src/combinatorics/permutation-tools.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -59,15 +59,15 @@ permutationProduct(...perms: readonly PermutationInput[]): number[] | CyclesObje
 permutationProduct(...perms: readonly PermutationInput[]): number[] | CyclesObject</code></pre>
 <p><strong>See Also:</strong> <a href="permutationCyclesQ.html"><code>permutationCyclesQ</code></a> · <a href="permutationGroup.html"><code>permutationGroup</code></a> · <a href="permutationLength.html"><code>permutationLength</code></a> · <a href="permutationList.html"><code>permutationList</code></a> · <a href="permutationListQ.html"><code>permutationListQ</code></a> · <a href="permutationMax.html"><code>permutationMax</code></a> · <a href="permutationMin.html"><code>permutationMin</code></a> · <a href="permutationOrder.html"><code>permutationOrder</code></a></p>
 <p>Compose permutations from left to right.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>permutationProduct(p, q)</code> maps <code>i</code> to <code>q[p[i]]</code>; the leftmost permutation is applied first.</li><li>Shorter array arguments are padded with fixed points; no argument gives the identity.</li><li>It returns an array when every argument is an array and a <code>CyclesObject</code> otherwise.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">permutationProduct([1, 0], [0, 2, 1]); // =&gt; [2, 0, 1]
 permutationProduct(cycles([[0, 1]]), cycles([[1, 2]])).cycles; // =&gt; [[0, 2, 1]]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">permutationProduct(); // =&gt; {&quot;type&quot;:&quot;Cycles&quot;,&quot;cycles&quot;:[]}</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="permutationReplace.html"><code>permutationReplace</code></a> for relabelling, <a href="permuteList.html"><code>permuteList</code></a> for applying a permutation, and <a href="permutationGroup.html"><code>permutationGroup</code></a> for the generated group.</p>
 </div>
 </body>

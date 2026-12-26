@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imageValuePositions</div>
 </header>
-<h1>imageValuePositions</h1>
+<h1 id="imagevaluepositions">imageValuePositions</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/image-values.ts"><code>functions/src/image/img-objects/image-values.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/image-values.ts"><code>image/src/img-objects/image-values.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">imageValuePositions(img: RasterImage, value: PixelData | 'min' | 'max', distance: number = 0): [number, number][]</code></pre>
+<pre><code class="language-ts">imageValuePositions(img: RasterImage, value: PixelData | 'min' | 'max', distance?: number): [number, number][]</code></pre>
 <p><strong>See Also:</strong> <a href="../a/arrayComponents.html"><code>arrayComponents</code></a> · <a href="../c/colorRules.html"><code>colorRules</code></a> · <a href="../d-e/darker.html"><code>darker</code></a> · <a href="../i-1/image.html"><code>image</code></a> · <a href="../i-1/imageAdd.html"><code>imageAdd</code></a> · <a href="../i-1/imageApply.html"><code>imageApply</code></a> · <a href="../i-1/imageApplyIndexed.html"><code>imageApplyIndexed</code></a> · <a href="../i-1/imageClip.html"><code>imageClip</code></a></p>
 <p>Counts positions holding a value within a tolerance (Wolfram <code>ImageValuePositions</code> count form).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imageValuePositions(img, value, tolerance?)</code> collects the positions where the pixel matches within <code>tolerance</code>; the example probes the returned list's length.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Two pixels hold the value 1.</p>
 <pre><code class="language-ts">imageValuePositions(
   [
@@ -69,7 +69,7 @@ th { background: var(--surface); }
   1,
   0
 ).length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-q/pixelValuePositions.html"><code>pixelValuePositions</code></a> is the raw form.</p>
 </div>
 </body>

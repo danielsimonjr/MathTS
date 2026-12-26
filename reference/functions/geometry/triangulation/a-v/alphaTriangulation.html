@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">triangulation</a> &rsaquo; alphaTriangulation</div>
 </header>
-<h1>alphaTriangulation</h1>
+<h1 id="alphatriangulation">alphaTriangulation</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/triangulation/alpha-shape-obj.ts"><code>geometry/src/triangulation/alpha-shape-obj.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">alphaTriangulation(shp: AlphaShape | AlphaShapeLike): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="alphaSpectrum.html"><code>alphaSpectrum</code></a> · <a href="boundaryFacets.html"><code>boundaryFacets</code></a> · <a href="criticalAlpha.html"><code>criticalAlpha</code></a> · <a href="inShape.html"><code>inShape</code></a></p>
 <p>Kept triangulation simplices of an alpha shape.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>alphaTriangulation(shp)</code> takes an <code>AlphaShape</code> instance or <code>alphaShape()</code> result and returns the Delaunay simplices kept at the shape's circumradius cutoff — MATLAB <code>alphaTriangulation</code> parity.</li><li>The result equals the <code>triangles</code> field of the shape itself.</li><li>Build the input with <code>alphaShape(points, …)</code> (hulls-tessellation); the inverse-radius form <code>alphaShape(points, alpha)</code> keeps simplices with circumradius <code>≤ 1/alpha</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const sp = alphaShape([
   [0, 0],
   [2, 0],
@@ -67,8 +67,8 @@ th { background: var(--surface); }
   [0, 2],
 ]);
 alphaTriangulation(sp); // =&gt; [[0, 1, 2], [0, 2, 3]]</code></pre>
-<h2>See Also</h2>
-<p><code>alphaShape</code> (hulls-tessellation) builds the shape; <code>boundaryFacets</code> gives the kept boundary.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../hulls-tessellation/a-v/alphaShape.html"><code>alphaShape</code></a> (hulls-tessellation) builds the shape; <a href="boundaryFacets.html"><code>boundaryFacets</code></a> gives the kept boundary.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">random-generators</a> &rsaquo; rng</div>
 </header>
-<h1>rng</h1>
+<h1 id="rng">rng</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/random-generators/matlab-rng.ts"><code>statistics/src/random-generators/matlab-rng.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,24 @@ th { background: var(--surface); }
 <pre><code class="language-ts">rng(seedOrCommand?: number | 'default' | 'shuffle' | RngSettings, generatorType?: RandStreamType): RngSettings</code></pre>
 <p><strong>See Also:</strong> <a href="rand.html"><code>rand</code></a> · <a href="randi.html"><code>randi</code></a> · <a href="randn.html"><code>randn</code></a> · <a href="randperm.html"><code>randperm</code></a></p>
 <p>Controls the global MATLAB random stream used by <code>rand</code>, <code>randn</code>, <code>randi</code> and <code>randperm</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rng()</code> reads the current <code>{ type, seed, state }</code> settings without changing them; <code>rng('default')</code> resets to Mersenne Twister seed 0, <code>rng('shuffle')</code> reseeds with OS entropy, <code>rng(seed, type?)</code> reseeds and optionally switches the generator type, and <code>rng(saved)</code> restores an earlier settings object.</li><li>It returns the previous settings on every change, and it does not touch the mathjs stream (<code>seedProbabilityRng</code> seeds that one separately).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const prev = rng('default');
 rand(); // =&gt; 0.8147236863931789
 rng(prev);</code></pre>
-<h2>See Also</h2>
-<p><a href="rand.html"><code>rand</code></a> draws on the stream; <a href="randperm.html"><code>randperm</code></a> permutates; <a href="defaultRng.html"><code>defaultRng</code></a> is the NumPy surface with its own stream.</p>
+<h3 id="applications">Applications</h3>
+<p>Save the stream partway through a simulation and replay the next draw. Restore the caller’s stream afterward.</p>
+<pre><code class="language-ts">const original = rng(42);
+rand();
+const checkpoint = rng();
+const next = rand();
+rng(checkpoint);
+rand() === next; // =&gt; true
+rng(original);</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="rand.html"><code>rand</code></a> draws on the stream; <a href="randperm.html"><code>randperm</code></a> permutes; <a href="defaultRng.html"><code>defaultRng</code></a> is the NumPy surface with its own stream.</p>
 </div>
 </body>
 </html>

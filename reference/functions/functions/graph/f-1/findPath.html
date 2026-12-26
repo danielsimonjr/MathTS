@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; findPath</div>
 </header>
-<h1>findPath</h1>
+<h1 id="findpath">findPath</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/path-subgraph-search.ts"><code>functions/src/graph/parity-1660/path-subgraph-search.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">findPath(input: GraphInput, s: GraphNodeRef, t: GraphNodeRef, options: FindPathOptions = {}): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="findHamiltonianPath.html"><code>findHamiltonianPath</code></a> · <a href="findIsomorphicSubgraph.html"><code>findIsomorphicSubgraph</code></a> · <a href="findSubgraphIsomorphism.html"><code>findSubgraphIsomorphism</code></a> · <a href="../i-1/isIsomorphicSubgraph.html"><code>isIsomorphicSubgraph</code></a></p>
 <p>Find paths without a repeated vertex between two vertices.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>With the default options the call returns one path with the fewest edges.</li><li><code>options.minLength</code> and <code>options.maxLength</code> bound the length, and <code>options.maxPaths</code> caps the result.</li><li>Edge weights are ignored, so the shortest path has the fewest edges.</li><li>Returns <code>[]</code> when no such path exists; <a href="../a-b/allPaths.html"><code>allPaths</code></a> lists every path instead.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">findPath(cycleGraph(5), 0, 2); // =&gt; [[0,1,2]]
 findPath(cycleGraph(5), 0, 2, { minLength: 3 }); // =&gt; [[0,4,3,2]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-b/allPaths.html"><code>allPaths</code></a>, <a href="../s/shortestPathTree.html"><code>shortestPathTree</code></a>, <a href="findHamiltonianPath.html"><code>findHamiltonianPath</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">polygons-predicates</a> &rsaquo; polygonIsConvex</div>
 </header>
-<h1>polygonIsConvex</h1>
+<h1 id="polygonisconvex">polygonIsConvex</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/polygons-predicates/predicates.ts"><code>geometry/src/polygons-predicates/predicates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">polygonIsConvex(vertices: NativeMatrixInput&lt;readonly Pt[]&gt;): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="barycentricCoordinates.html"><code>barycentricCoordinates</code></a> · <a href="inCircle.html"><code>inCircle</code></a> · <a href="orient2D.html"><code>orient2D</code></a> · <a href="orient3D.html"><code>orient3D</code></a> · <a href="pointInTriangle.html"><code>pointInTriangle</code></a></p>
 <p>Convexity of an ordered 2-D polygon.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>polygonIsConvex(vertices)</code> returns <code>true</code> when all non-zero turns of the outline share one sign; at least three vertices are required and fewer return <code>false</code>.</li><li>Collinear vertices are allowed (their zero turns are ignored).</li><li>Orientation does not matter: both windings classify the same way.</li><li>Self-intersecting outlines generally return <code>false</code> because the turns go both ways.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">polygonIsConvex([
   [0, 0],
   [4, 0],
   [4, 3],
   [0, 3],
 ]); // =&gt; true</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">polygonIsConvex([
   [0, 0],
   [4, 0],
@@ -75,8 +75,8 @@ th { background: var(--surface); }
   [0, 3],
 ]); // =&gt; false</code></pre>
 <p>The notched polygon has one reflex turn.</p>
-<h2>See Also</h2>
-<p><code>convexHull2D</code> (shapes) hulls the non-convex case; <code>pointInPolygon</code> (shapes) tests membership either way.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../shapes/a-n/convexHull2D.html"><code>convexHull2D</code></a> (shapes) hulls the non-convex case; <a href="../../shapes/p-x/pointInPolygon.html"><code>pointInPolygon</code></a> (shapes) tests membership either way.</p>
 </div>
 </body>
 </html>

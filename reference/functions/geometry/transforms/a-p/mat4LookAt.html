@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">transforms</a> &rsaquo; mat4LookAt</div>
 </header>
-<h1>mat4LookAt</h1>
+<h1 id="mat4lookat">mat4LookAt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/transforms/mat4.ts"><code>geometry/src/transforms/mat4.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">mat4LookAt&lt;T extends KernelOutput&gt;(out: T, eye: KernelInput, target: KernelInput, up: KernelInput, outOff?: number, eyeOff?: number, targetOff?: number, upOff?: number): T</code></pre>
 <p><strong>See Also:</strong> <a href="mat3ToQuat.html"><code>mat3ToQuat</code></a> · <a href="mat4Compose.html"><code>mat4Compose</code></a> · <a href="mat4Decompose.html"><code>mat4Decompose</code></a> · <a href="mat4Determinant.html"><code>mat4Determinant</code></a> · <a href="mat4Invert.html"><code>mat4Invert</code></a> · <a href="mat4Multiply.html"><code>mat4Multiply</code></a> · <a href="mat4Orthographic.html"><code>mat4Orthographic</code></a> · <a href="mat4Perspective.html"><code>mat4Perspective</code></a></p>
 <p>Right-handed look-at view matrix in place (column-major).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Builds the view matrix that looks from <code>eye</code> toward <code>target</code> with world-space <code>up</code>; the handedness is right-handed and the camera looks down its own <code>−z</code>.</li><li>Column-major 16-cell arrays; the translation column <code>out[12..14]</code> carries <code>−eye</code>.</li><li>Reads all inputs before it writes; <code>out</code> may be an input array.</li><li>Equal <code>eye</code> and <code>target</code>, or an <code>up</code> parallel to the view direction, produce a degenerate basis with no warning.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const view = mat4LookAt(
   [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
   [0, 0, -5],
@@ -68,8 +68,8 @@ th { background: var(--surface); }
 );
 Array.from(view).slice(12, 15); // =&gt; [0, 0, -5]</code></pre>
 <p>The translation column carries <code>−eye</code> for an eye of <code>[0, 0, -5]</code>.</p>
-<h2>See Also</h2>
-<p><code>mat4Perspective</code> and <code>mat4Orthographic</code> build the projection that this matrix pairs with; <code>mat4Multiply</code> applies them together.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="mat4Perspective.html"><code>mat4Perspective</code></a> and <a href="mat4Orthographic.html"><code>mat4Orthographic</code></a> build the projection that this matrix pairs with; <a href="mat4Multiply.html"><code>mat4Multiply</code></a> applies them together.</p>
 </div>
 </body>
 </html>

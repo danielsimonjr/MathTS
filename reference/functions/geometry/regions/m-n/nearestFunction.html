@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; nearestFunction</div>
 </header>
-<h1>nearestFunction</h1>
+<h1 id="nearestfunction">nearestFunction</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-queries/point-constructions.ts"><code>geometry/src/regions/region-queries/point-constructions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,10 +57,10 @@ th { background: var(--surface); }
 nearestFunction(points: readonly (readonly number[])[], opts?: NearestFunctionOptions&lt;number[]&gt;): NearestQuery&lt;number[]&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="midpoint.html"><code>midpoint</code></a> · <a href="negativelyOrientedPoints.html"><code>negativelyOrientedPoints</code></a> · <a href="../o-p/perpendicularBisector.html"><code>perpendicularBisector</code></a> · <a href="../o-p/positivelyOrientedPoints.html"><code>positivelyOrientedPoints</code></a></p>
 <p>Reusable nearest-point query over a fixed point set (Mathematica <code>NearestFunction</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>nearestFunction(points, opts)</code> returns a query callable as <code>query(x)</code> (all nearest at the smallest distance, as a list), <code>query(x, n)</code> (n nearest), or <code>query(x, radius)</code> (nearest within a radius).</li><li><code>opts.values</code> returns payload values in place of the points; <code>opts.distance</code> picks the Minkowski order <code>p &gt;= 1</code> (<code>Infinity</code> = chessboard) or a custom distance callback.</li><li>Ties break in data order; the query is backed by the k-d tree.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const q = nearestFunction(
   [
     [0, 0],
@@ -69,7 +69,7 @@ nearestFunction(points: readonly (readonly number[])[], opts?: NearestFunctionOp
   { values: ['a', 'b'] }
 );
 q([0.5, 0]); // =&gt; [&quot;a&quot;]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const q = nearestFunction(
   [
     [0, 0],
@@ -78,8 +78,8 @@ q([0.5, 0]); // =&gt; [&quot;a&quot;]</code></pre>
   { values: ['a', 'b'] }
 );
 q([4, 0]); // =&gt; [&quot;b&quot;]</code></pre>
-<h2>See Also</h2>
-<p><code>regionNearestFunction</code>, <code>nearestMeshCells</code>, and <code>midpoint</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../r-2/regionNearestFunction.html"><code>regionNearestFunction</code></a>, <a href="nearestMeshCells.html"><code>nearestMeshCells</code></a>, and <a href="midpoint.html"><code>midpoint</code></a>.</p>
 </div>
 </body>
 </html>

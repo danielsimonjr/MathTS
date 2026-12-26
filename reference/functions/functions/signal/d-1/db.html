@@ -48,24 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; db</div>
 </header>
-<h1>db</h1>
+<h1 id="db">db</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/measurements/decibels.ts"><code>functions/src/signal/measurements/decibels.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/measurements/decibels.ts"><code>signal/src/signal/measurements/decibels.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">db(x: number, signalType?: 'voltage' | 'power' | number, R?: number): number
 db(x: SignalInput, signalType?: 'voltage' | 'power' | number, R?: number): number[]
-db(x: unknown, signalType?: 'voltage' | 'power' | number, R?: number): number | number[] | number[][]
-db(x: unknown, signalType: 'voltage' | 'power' | number = 'voltage', R?: number): number | number[] | number[][]</code></pre>
+db(x: unknown, signalType?: 'voltage' | 'power' | number, R?: number): number | number[] | number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="db2pow.html"><code>db2pow</code></a> · <a href="../e/enbw.html"><code>enbw</code></a> · <a href="../p-1/peak2rms.html"><code>peak2rms</code></a> · <a href="../p-2/pow2db.html"><code>pow2db</code></a> · <a href="../r-2/rssq.html"><code>rssq</code></a> · <a href="../u-v/vectorstrength.html"><code>vectorstrength</code></a></p>
 <p>Decibels of a voltage or a power measurement.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>db(x, signalType?, R?)</code> converts to dB: <code>'voltage'</code> (default) gives <code>10 log10(|x|² / R)</code>, which is <code>20 log10 |x|</code> for the default <code>R = 1</code>, and <code>'power'</code> gives <code>10 log10(x)</code>.</li><li>A number returns a number; arrays, matrices and higher-rank input map element-wise or along the lines.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">db(10); // =&gt; 20
 db(10, 'power'); // =&gt; 10</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="db2pow.html"><code>db2pow</code></a> and <a href="../p-2/pow2db.html"><code>pow2db</code></a> convert the power ratio alone.</p>
 </div>
 </body>

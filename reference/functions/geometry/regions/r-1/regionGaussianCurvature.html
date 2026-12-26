@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; regionGaussianCurvature</div>
 </header>
-<h1>regionGaussianCurvature</h1>
+<h1 id="regiongaussiancurvature">regionGaussianCurvature</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-queries/region-curvature.ts"><code>geometry/src/regions/region-queries/region-curvature.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">regionGaussianCurvature(region: RegionInput, point: readonly number[]): number</code></pre>
 <p><strong>See Also:</strong> <a href="../r-2/regionMaxCurvature.html"><code>regionMaxCurvature</code></a> · <a href="../r-2/regionMeanCurvature.html"><code>regionMeanCurvature</code></a> · <a href="../r-2/regionMinCurvature.html"><code>regionMinCurvature</code></a></p>
 <p>Gaussian curvature at a region surface point (Mathematica <code>RegionGaussianCurvature</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Evaluates the product of the principal curvatures at the point's projection onto the surface.</li><li>The point must lie on (or project within <code>1e-6</code> of) the boundary or surface; otherwise a <code>RangeError</code> names the projection gap.</li><li>A unit sphere gives <code>1</code> at every surface point.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">regionGaussianCurvature(sphere([0, 0, 0], 1), [1, 0, 0]); // =&gt; 1</code></pre>
-<h2>See Also</h2>
-<p><code>regionMeanCurvature</code>, <code>sphere</code>, and <code>filledTorus</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../r-2/regionMeanCurvature.html"><code>regionMeanCurvature</code></a>, <a href="../s/sphere.html"><code>sphere</code></a>, and <a href="../d-f/filledTorus.html"><code>filledTorus</code></a>.</p>
 </div>
 </body>
 </html>

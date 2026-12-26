@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; quadraticAssignment</div>
 </header>
-<h1>quadraticAssignment</h1>
+<h1 id="quadraticassignment">quadraticAssignment</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/assignment.ts"><code>functions/src/graph/assignment.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">quadraticAssignment(A: NativeMatrixInput&lt;number[][]&gt;, B: NativeMatrixInput&lt;number[][]&gt;, opts: QuadraticAssignmentOptions = {}): QuadraticAssignmentResult</code></pre>
 <p><strong>See Also:</strong> <a href="../j-l/linearSumAssignment.html"><code>linearSumAssignment</code></a></p>
 <p>Approximate solution of the quadratic assignment problem, that is, graph matching.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Seeks a permutation <code>p</code> with a small <code>Σ A[i][j] B[p(i)][p(j)]</code>; <code>opts.maximize</code> seeks a large one.</li><li>Both methods are heuristics, as in SciPy, so the result is a good permutation and not a proven optimum.</li><li><code>opts</code> also fixes vertex pairs and controls the search.</li><li>Matrices that are not square, not of equal order, or not finite throw <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = quadraticAssignment(
   [
     [0, 1, 2],
@@ -74,7 +74,7 @@ th { background: var(--surface); }
   { maximize: true }
 );
 r.colInd; // =&gt; [1,0,2]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../j-l/linearSumAssignment.html"><code>linearSumAssignment</code></a>, <a href="../i-2/isomorphism.html"><code>isomorphism</code></a>, <a href="../m-o/matchPairs.html"><code>matchPairs</code></a>.</p>
 </div>
 </body>

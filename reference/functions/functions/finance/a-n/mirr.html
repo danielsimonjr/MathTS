@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">finance</a> &rsaquo; mirr</div>
 </header>
-<h1>mirr</h1>
+<h1 id="mirr">mirr</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/finance/cashflows.ts"><code>functions/src/finance/cashflows.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">mirr(values: readonly number[] | Float64Array, financeRate: number, reinvestRate: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="EffectiveInterest.html"><code>EffectiveInterest</code></a> · <a href="eff.html"><code>eff</code></a> · <a href="fvadj.html"><code>fvadj</code></a> · <a href="fvc.html"><code>fvc</code></a> · <a href="irr.html"><code>irr</code></a> · <a href="nom.html"><code>nom</code></a> · <a href="npv.html"><code>npv</code></a></p>
 <p>Modified internal rate of return with separate financing and reinvestment rates.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Applies <code>financeRate</code> to negative flows and <code>reinvestRate</code> to positive flows.</li><li>Matches Excel <code>MIRR</code> and <code>numpy_financial.mirr</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">mirr([-120000, 39000, 30000, 21000, 37000, 46000], 0.1, 0.12); // =&gt; 0.12609413036590522</code></pre>
-<h2>See Also</h2>
-<p><code>irr</code>, <code>npv</code>, and <code>fvc</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="irr.html"><code>irr</code></a>, <a href="npv.html"><code>npv</code></a>, and <a href="fvc.html"><code>fvc</code></a>.</p>
 </div>
 </body>
 </html>

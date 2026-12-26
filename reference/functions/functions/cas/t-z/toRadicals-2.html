@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; toRadicals-2</div>
 </header>
-<h1>toRadicals</h1>
+<h1 id="toradicals">toRadicals</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-core/solver.ts"><code>functions/src/cas/symbolic-core/solver.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">toRadicals(expr: string): string[]</code></pre>
 <p><strong>See Also:</strong> <a href="../i-1/implicitDiff.html"><code>implicitDiff</code></a> · <a href="../s-1/solve-2.html"><code>solve</code></a> · <a href="../s-1/solveExact.html"><code>solveExact</code></a> · <a href="../s-2/summation.html"><code>summation</code></a> · <a href="../s-3/symbolicProduct.html"><code>symbolicProduct</code></a></p>
 <p>The distinct real roots as exact text (lowercase name).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>toRadicals(expr)</code> reads the polynomial directly (a higher degree cannot alias a cubic at sample points) and returns its real roots as exact texts: quadratic irrationals as radicals, the other real roots as numeric text; an empty list for a non-polynomial.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">toRadicals('x^2 - 2'); // =&gt; ['-sqrt(2)', 'sqrt(2)']</code></pre>
-<h2>See Also</h2>
-<p><a href="ToRadicals.html"><code>ToRadicals</code></a>, <a href="../r/Roots.html"><code>Roots</code></a>, <code>solve</code></p>
+<h2 id="see-also">See Also</h2>
+<p><a href="ToRadicals.html"><code>ToRadicals</code></a>, <a href="../r/Roots.html"><code>Roots</code></a>, <a href="../s-1/solve-2.html"><code>solve</code></a></p>
 </div>
 </body>
 </html>

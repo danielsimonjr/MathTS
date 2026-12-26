@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; designBandpassIIR</div>
 </header>
-<h1>designBandpassIIR</h1>
+<h1 id="designbandpassiir">designBandpassIIR</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filter-responses/response-designs.ts"><code>functions/src/signal/filter-responses/response-designs.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filter-responses/response-designs.ts"><code>signal/src/signal/filter-responses/response-designs.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">designBandpassIIR(opts: IirResponseOptions): DigitalFilter</code></pre>
 <p><strong>See Also:</strong> <a href="designBandpassFIR.html"><code>designBandpassFIR</code></a> · <a href="designBandstopFIR.html"><code>designBandstopFIR</code></a> · <a href="designBandstopIIR.html"><code>designBandstopIIR</code></a> · <a href="designHighpassFIR.html"><code>designHighpassFIR</code></a> · <a href="designHighpassIIR.html"><code>designHighpassIIR</code></a> · <a href="designLowpassFIR.html"><code>designLowpassFIR</code></a> · <a href="designLowpassIIR.html"><code>designLowpassIIR</code></a> · <a href="../d-2/designNotchPeakIIR.html"><code>designNotchPeakIIR</code></a></p>
 <p>Bandpass IIR filter by the MATLAB one-call design.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>designBandpassIIR(opts)</code> designs the IIR bandpass of the two band edges (for the Butterworth method under <code>halfPowerFrequency</code>), returned as a <code>DigitalFilter</code>; the band designs need an even <code>filterOrder</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">designBandpassIIR({ filterOrder: 4, halfPowerFrequency: [0.2, 0.4] }).filterOrder; // =&gt; 4</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="designBandstopIIR.html"><code>designBandstopIIR</code></a> removes the band instead.</p>
 </div>
 </body>

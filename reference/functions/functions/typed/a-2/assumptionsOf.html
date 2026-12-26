@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; assumptionsOf</div>
 </header>
-<h1>assumptionsOf</h1>
+<h1 id="assumptionsof">assumptionsOf</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/algebra/assumptions-store.ts"><code>functions/src/typed/algebra/assumptions-store.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">assumptionsOf(target: string, local?: AssumptionInput): Set&lt;string&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../w-z/withAssumptions.html"><code>withAssumptions</code></a></p>
 <p>Effective assumed properties of a variable, function, or function application, with the implications expanded.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>target</code> — Variable name, function name, or function application string such as <code>'f(x)'</code>.</li><li>The result is a <code>Set</code> of property names. Implications are expanded: assuming <code>positive</code> also reports <code>real</code>, <code>nonnegative</code>, and <a href="../n-1/nonzero.html"><code>nonzero</code></a>.</li><li>For a function application such as <code>'f(x)'</code>, the assumptions on the function head <code>f</code> and on the exact call both apply; the head inherits.</li><li><code>local</code> — Local assumptions layered over the global store. Local sign properties replace global sign properties rather than mixing with them.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">assumptionsOf('x', { x: 'positive' }).has('positive'); // =&gt; true
 assumptionsOf('x', { x: 'positive' }).has('real'); // =&gt; true
 assumptionsOf('f(x)', { f: 'positive' }).has('positive'); // =&gt; true
 assumptionsOf('x', { x: ['positive', 'integer'] }).has('integer'); // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../w-z/withAssumptions.html"><code>withAssumptions</code></a>, <a href="../../cas/c-1/casSimplify.html"><code>casSimplify</code></a>, <a href="../f-2/fullSimplify.html"><code>fullSimplify</code></a>.</p>
 </div>
 </body>

@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; freqz2</div>
 </header>
-<h1>freqz2</h1>
+<h1 id="freqz2">freqz2</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-kernels/freq-design.ts"><code>functions/src/image/img-kernels/freq-design.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-kernels/freq-design.ts"><code>image/src/img-kernels/freq-design.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">freqz2(h: Image2D, nOrDims?: number | readonly number[], n2OrFy?: number | readonly number[]): Freqz2Result</code></pre>
 <p><strong>See Also:</strong> <a href="fsamp2.html"><code>fsamp2</code></a> · <a href="ftrans2.html"><code>ftrans2</code></a> · <a href="fwind1.html"><code>fwind1</code></a> · <a href="fwind2.html"><code>fwind2</code></a></p>
 <p>Frequency response of a 2-D FIR kernel (MATLAB <code>freqz2</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>freqz2(h, nOrDims?, n2OrFy?)</code> returns <code>{ real, imag, magnitude, fx, fy }</code> — the DFT of the kernel re-centred on the frequency grid, at sizes <code>nOrDims</code>/<code>n2OrFy</code> (default the kernel size) or along explicit frequency vectors.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The real part grid keeps the requested size.</p>
 <pre><code class="language-ts">freqz2(
   [
@@ -69,7 +69,7 @@ th { background: var(--surface); }
   2,
   2
 ).real.length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="fsamp2.html"><code>fsamp2</code></a> designs a kernel from a desired response — the inverse direction.</p>
 </div>
 </body>

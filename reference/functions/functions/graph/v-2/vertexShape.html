@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; vertexShape</div>
 </header>
-<h1>vertexShape</h1>
+<h1 id="vertexshape">vertexShape</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1661/vertex-presentation.ts"><code>functions/src/graph/parity-1661/vertex-presentation.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">vertexShape(input: GraphInput): VertexShapeSpec[]</code></pre>
 <p><strong>See Also:</strong> <a href="../s/setVertexCoordinates.html"><code>setVertexCoordinates</code></a> · <a href="../s/setVertexLabels.html"><code>setVertexLabels</code></a> · <a href="../s/setVertexShape.html"><code>setVertexShape</code></a> · <a href="../s/setVertexShapeFunction.html"><code>setVertexShapeFunction</code></a> · <a href="../s/setVertexSize.html"><code>setVertexSize</code></a> · <a href="../s/setVertexStyle.html"><code>setVertexStyle</code></a> · <a href="../v-1/vertexCoordinates.html"><code>vertexCoordinates</code></a> · <a href="../v-1/vertexLabels.html"><code>vertexLabels</code></a></p>
 <p>Shapes of the vertices.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns one shape per vertex, and the default shape is <code>'circle'</code>.</li><li>A vertex shape function wins over the shape when both are stored.</li><li><a href="../s/setVertexShape.html"><code>setVertexShape</code></a> writes the shape.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">vertexShape(cycleGraph(4)); // =&gt; [&quot;circle&quot;,&quot;circle&quot;,&quot;circle&quot;,&quot;circle&quot;]
 vertexShape(setVertexShape(cycleGraph(4), 'square')); // =&gt; [&quot;square&quot;,&quot;square&quot;,&quot;square&quot;,&quot;square&quot;]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s/setVertexShape.html"><code>setVertexShape</code></a>, <a href="vertexShapeFunction.html"><code>vertexShapeFunction</code></a>, <a href="vertexSize.html"><code>vertexSize</code></a>.</p>
 </div>
 </body>

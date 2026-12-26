@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; medfit</div>
 </header>
-<h1>medfit</h1>
+<h1 id="medfit">medfit</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/regression-fits/named-curve-fits.ts"><code>functions/src/numeric/regression-fits/named-curve-fits.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">medfit(vx: SplineVectorInput, vy: SplineVectorInput): [number, number]</code></pre>
 <p><strong>See Also:</strong> <a href="../f-1/Fit.html"><code>Fit</code></a> · <a href="../l-1/LeastSquaresFit.html"><code>LeastSquaresFit</code></a> · <a href="../c-1/confidence.html"><code>confidence</code></a> · <a href="../g-h/genfit.html"><code>genfit</code></a> · <a href="../l-1/lgsfit.html"><code>lgsfit</code></a> · <a href="../l-1/linfit.html"><code>linfit</code></a> · <a href="../l-1/lnfit.html"><code>lnfit</code></a> · <a href="multidfit.html"><code>multidfit</code></a></p>
 <p>Least-absolute-deviation straight-line fit (Mathcad <code>medfit</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>medfit(vx, vy)</code> fits <code>a * x + b</code> minimizing the sum of absolute residuals (the L1 line), robust to outliers the least-squares line would chase; unit samples carry end to end.</li><li>The result is <code>[a, b]</code> in the model's order.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">medfit([1, 2, 3, 4], [1.2, 2.7, 5.1, 8.9]); // =&gt; [-1.75, 2.566666666666667]</code></pre>
-<h2>See Also</h2>
-<p><code>linfit</code> minimizes squares instead, and <a href="../t-w/ThreeSigma.html"><code>ThreeSigma</code></a> screens outliers before the fit.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../l-1/linfit.html"><code>linfit</code></a> minimizes squares instead, and <a href="../t-w/ThreeSigma.html"><code>ThreeSigma</code></a> screens outliers before the fit.</p>
 </div>
 </body>
 </html>

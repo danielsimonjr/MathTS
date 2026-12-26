@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">trig-dispatch</a> &rsaquo; fromDMS</div>
 </header>
-<h1>fromDMS</h1>
+<h1 id="fromdms">fromDMS</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-trigonometry"><code>@danielsimonjr/mathts-trigonometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/trigonometry/src/trig-dispatch/trig-variants.ts"><code>trigonometry/src/trig-dispatch/trig-variants.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">fromDMS(dms: DMSInput): number</code></pre>
 <p><strong>See Also:</strong> <a href="dmsList.html"><code>dmsList</code></a> · <a href="gudermannian.html"><code>gudermannian</code></a> · <a href="haversineFn.html"><code>haversineFn</code></a> · <a href="inverseGudermannian.html"><code>inverseGudermannian</code></a> · <a href="inverseHaversine.html"><code>inverseHaversine</code></a> · <a href="sincUnnormalized.html"><code>sincUnnormalized</code></a></p>
 <p>Convert a degrees-minutes-seconds representation to decimal degrees.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Accepts a 1-, 2-, or 3-element numeric list <code>[d, m, s]</code>, a numeric scalar, a <code>Float64Array</code> or vector <code>Matrix</code>, or a DMS string.</li><li>A DMS string accepts <code>&quot;40° 26' 46\&quot;&quot;</code>, <code>&quot;40:26:46&quot;</code>, and compass suffixes such as <code>&quot;40°26'46.5\&quot;W&quot;</code>.</li><li>Sign convention matches <code>dmsList</code>: a negative first non-zero component makes the whole angle negative.</li><li>Throws <code>TypeError</code> for invalid element types and <code>RangeError</code> for a wrong-length or malformed input.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">fromDMS([40, 26, 46]); // =&gt; 40.44611111111111
 fromDMS([-12, 20, 42]); // =&gt; -12.345</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">fromDMS('40:26:46'); // =&gt; 40.44611111111111
 fromDMS(12.5); // =&gt; 12.5</code></pre>
-<h2>See Also</h2>
-<p><code>dmsList</code> for the inverse conversion.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="dmsList.html"><code>dmsList</code></a> for the inverse conversion.</p>
 </div>
 </body>
 </html>

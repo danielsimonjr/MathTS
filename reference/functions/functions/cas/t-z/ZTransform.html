@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; ZTransform</div>
 </header>
-<h1>ZTransform</h1>
+<h1 id="ztransform">ZTransform</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-sums/sequence-transforms.ts"><code>functions/src/cas/symbolic-sums/sequence-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ZTransform(expr: string, n: string, z: string): string</code></pre>
 <p><strong>See Also:</strong> <a href="../e/ExponentialGeneratingFunction.html"><code>ExponentialGeneratingFunction</code></a> · <a href="../f-1/FourierSequenceTransform.html"><code>FourierSequenceTransform</code></a> · <a href="../g-h/GeneratingFunction.html"><code>GeneratingFunction</code></a> · <a href="../i-1/InverseZTransform.html"><code>InverseZTransform</code></a> · <a href="../i-2/iztrans.html"><code>iztrans</code></a> · <a href="ztrans.html"><code>ztrans</code></a></p>
 <p>The one-sided z-transform of a sequence.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ZTransform(f, n, z)</code> computes <code>sum for n &gt;= 0 of f(n)*z^(-n)</code> as an expression in <code>z</code>.</li><li>The rules cover sums of polynomials times exponentials, sines and cosines of the index, and step and delta factors.</li><li>Throws NoClosedFormError when no rule applies or the sum diverges.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ZTransform('a^n', 'n', 'z'); // =&gt; 'z/(z - a)'
 ZTransform('n', 'n', 'z'); // =&gt; 'z/(z^2 - 2*z + 1)'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-1/InverseZTransform.html"><code>InverseZTransform</code></a>, <a href="../b/BilateralZTransform.html"><code>BilateralZTransform</code></a>, <a href="../f-1/FourierSequenceTransform.html"><code>FourierSequenceTransform</code></a>.</p>
 </div>
 </body>

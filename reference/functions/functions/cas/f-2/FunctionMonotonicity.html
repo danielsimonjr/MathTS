@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; FunctionMonotonicity</div>
 </header>
-<h1>FunctionMonotonicity</h1>
+<h1 id="functionmonotonicity">FunctionMonotonicity</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/function-properties/extrema.ts"><code>functions/src/cas/function-properties/extrema.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">FunctionMonotonicity(expr: string, variable: string, options: MonotonicityOptions = {}): MonotonicityResult</code></pre>
 <p><strong>See Also:</strong> <a href="FunctionPeriod.html"><code>FunctionPeriod</code></a> · <a href="functionAnalysis.html"><code>functionAnalysis</code></a> · <a href="../g-h/globalExtrema.html"><code>globalExtrema</code></a> · <a href="../g-h/globalMaxima.html"><code>globalMaxima</code></a> · <a href="../g-h/globalMinima.html"><code>globalMinima</code></a> · <a href="../j-l/localExtrema.html"><code>localExtrema</code></a> · <a href="../j-l/localMaxima.html"><code>localMaxima</code></a> · <a href="../j-l/localMinima.html"><code>localMinima</code></a></p>
 <p>The monotonicity of a real function.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>FunctionMonotonicity(expr, x, options?)</code> gives <code>1</code> for a nondecreasing function, <code>-1</code> for a nonincreasing one, <code>0</code> for a constant and <code>null</code> when it is none of them on the whole domain. A pole inside the domain gives <code>null</code> when the function jumps back, as <code>1/x</code> does.</li><li><code>options.domain</code> selects an interval (default: the positive period of the slope for a periodic function, else the reals); <code>options.strict</code> asks for strict monotonicity and gives <code>null</code> for a step function such as <code>floor</code>.</li><li>Throws a RangeError when the function is not real on the whole domain.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">FunctionMonotonicity('x^3 + x', 'x'); // =&gt; 1
 FunctionMonotonicity('x^2', 'x', { domain: [-3, 0] }); // =&gt; -1</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <pre><code class="language-ts">FunctionMonotonicity('floor(x)', 'x', { domain: [0, 4], strict: true }); // =&gt; null</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="FunctionRange.html"><code>FunctionRange</code></a>, <a href="../g-h/globalExtrema.html"><code>globalExtrema</code></a>, <a href="../i-2/isContinuous.html"><code>isContinuous</code></a>.</p>
 </div>
 </body>

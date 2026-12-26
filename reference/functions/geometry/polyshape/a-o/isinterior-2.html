@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">polyshape</a> &rsaquo; isinterior-2</div>
 </header>
-<h1>isinterior</h1>
+<h1 id="isinterior">isinterior</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/polyshape/polyshape.ts"><code>geometry/src/polyshape/polyshape.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">isinterior(ps: Polyshape, xOrPoints: readonly number[] | readonly (readonly number[])[], y?: readonly number[]): boolean[]</code></pre>
 <p><strong>See Also:</strong> <a href="addboundary.html"><code>addboundary</code></a> · <a href="boundary.html"><code>boundary</code></a> · <a href="boundaryshape.html"><code>boundaryshape</code></a> · <a href="holes.html"><code>holes</code></a> · <a href="inpolygon.html"><code>inpolygon</code></a> · <a href="isInterior.html"><code>isInterior</code></a> · <a href="ishole.html"><code>ishole</code></a> · <a href="issimplified.html"><code>issimplified</code></a></p>
 <p>Polyshape interiority predicate: tests query points against a <code>Polyshape</code>, counting the boundary as inside.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>isinterior(ps, [x, y])</code>, <code>isinterior(ps, points)</code> or <code>isinterior(ps, x, y)</code> returns one boolean per query point. A point inside the polyshape or on its boundary is <code>true</code>.</li><li>The first argument must be a <code>Polyshape</code>; any other value throws a <code>TypeError</code>.</li><li><code>isInterior</code> is the camel-case spelling. On a polyshape it returns the same result, and it also accepts a <code>DelaunayTriangulation</code>, which <code>isinterior</code> does not.</li><li>The two names differ only by case, so this page is stored as <code>isinterior-2.md</code> and <a href="isInterior.html"><code>isInterior</code></a> keeps <code>isInterior.md</code>. Both pages exist on Windows and macOS file systems.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const sq = polyshape([
   [0, 0],
   [4, 0],
@@ -67,7 +67,7 @@ th { background: var(--surface); }
   [0, 3],
 ]);
 isinterior(sq, [1, 1]); // =&gt; [true]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const sq = polyshape([
   [0, 0],
   [4, 0],
@@ -78,7 +78,7 @@ isinterior(sq, [
   [1, 1],
   [9, 9],
 ]); // =&gt; [true, false]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="isInterior.html"><code>isInterior</code></a> is the camel-case spelling, which also classifies the triangles of a Delaunay triangulation; <a href="inpolygon.html"><code>inpolygon</code></a> is the raw-vertex form with the separate <code>on</code> flag.</p>
 </div>
 </body>

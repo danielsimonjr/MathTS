@@ -48,23 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imdiffusefilt</div>
 </header>
-<h1>imdiffusefilt</h1>
+<h1 id="imdiffusefilt">imdiffusefilt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-rank/anisotropic.ts"><code>functions/src/image/img-rank/anisotropic.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-rank/anisotropic.ts"><code>image/src/img-rank/anisotropic.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">imdiffusefilt(image: Image2D, options: ImdiffusefiltOptions = {}): Image2D</code></pre>
+<pre><code class="language-ts">imdiffusefilt(image: Image2D, options?: ImdiffusefiltOptions): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="imdiffuseest.html"><code>imdiffuseest</code></a></p>
 <p>Anisotropic (Perona-Malik-style) diffusion smoothing (MATLAB <code>imdiffusefilt</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imdiffusefilt(image, options?)</code> runs anisotropic diffusion with <code>options.connectivity</code> (<code>'maximal'</code> (8-connected, default) or <code>'minimal'</code> (4-connected)) and <code>options.conductionMethod</code> (<code>'exponential'</code> (default) or <code>'quadratic'</code>).</li><li><code>options.gradientThreshold</code> defaults to the <a href="imdiffuseest.html"><code>imdiffuseest</code></a> estimate; <code>options.numberOfIterations</code> is <code>&gt;= 1</code> (default <code>5</code>).</li><li>A constant image is returned unchanged.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">imdiffusefilt([
   [3, 3],
   [3, 3],
 ]); // =&gt; [[3,3],[3,3]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="imdiffuseest.html"><code>imdiffuseest</code></a> estimates the guidance parameters, and <a href="../i-4/imgaussfilt.html"><code>imgaussfilt</code></a> is the un-preserved-edge smoother.</p>
 </div>
 </body>

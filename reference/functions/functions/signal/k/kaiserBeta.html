@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; kaiserBeta</div>
 </header>
-<h1>kaiserBeta</h1>
+<h1 id="kaiserbeta">kaiserBeta</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/filter-design.ts"><code>functions/src/signal/filters/filter-design.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/filter-design.ts"><code>signal/src/signal/filters/filter-design.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">kaiserBeta(a: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="../b-2/buttap.html"><code>buttap</code></a> · <a href="../b-2/butter.html"><code>butter</code></a> · <a href="../f-1/filtic.html"><code>filtic</code></a> · <a href="../f-2/firwin.html"><code>firwin</code></a> · <a href="kaiserAtten.html"><code>kaiserAtten</code></a> · <a href="../l/lfilter.html"><code>lfilter</code></a> · <a href="../l/lfiltic.html"><code>lfiltic</code></a> · <a href="../s-1/sinc.html"><code>sinc</code></a></p>
 <p>Kaiser window shape parameter of an attenuation.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>kaiserBeta(a)</code> returns the <code>beta</code> of a Kaiser window that reaches the attenuation <code>a</code> in dB (also the maximum passband ripple), matching <code>scipy.signal.kaiser_beta</code>.</li><li>The result is 0 (a rectangular window) for <code>a &lt;= 21</code>.</li><li>A <code>NaN</code> argument returns <code>NaN</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">kaiserBeta(65); // =&gt; 6.20426</code></pre>
-<h2>See Also</h2>
-<p><a href="kaiserWindow.html"><code>kaiserWindow</code></a> takes the <code>beta</code> as its shape parameter.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="kaiserWindow.html"><code>kaiserWindow</code></a> takes the <a href="../../../statistics/probability-laws/b-w/beta.html"><code>beta</code></a> as its shape parameter.</p>
 </div>
 </body>
 </html>

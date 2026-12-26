@@ -48,20 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imflatfield</div>
 </header>
-<h1>imflatfield</h1>
+<h1 id="imflatfield">imflatfield</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-enhance/contrast.ts"><code>functions/src/image/img-enhance/contrast.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-enhance/contrast.ts"><code>image/src/img-enhance/contrast.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">imflatfield(image: Image2D, sigma: number | readonly [number, number], mask?: Image2D, options?: ImflatfieldOptions): Image2D
-imflatfield(image: Image3D, sigma: number | readonly [number, number], mask?: Image2D, options?: ImflatfieldOptions): Image3D
-imflatfield(image: Image2D | Image3D, sigma: number | readonly [number, number], mask?: Image2D, options: ImflatfieldOptions = {}): Image2D | Image3D</code></pre>
+imflatfield(image: Image3D, sigma: number | readonly [number, number], mask?: Image2D, options?: ImflatfieldOptions): Image3D</code></pre>
 <p><strong>See Also:</strong> <a href="../d-e/decorrstretch.html"><code>decorrstretch</code></a> · <a href="../i-1/imadjust.html"><code>imadjust</code></a> · <a href="../i-1/imadjustn.html"><code>imadjustn</code></a> · <a href="../i-5/imsharpen.html"><code>imsharpen</code></a> · <a href="../s-v/stretchlim.html"><code>stretchlim</code></a></p>
 <p>Flat-field (shading) correction: divides out a slowly varying illumination field (MATLAB <code>imflatfield</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imflatfield(image, sigma, mask?, options?)</code> estimates the illumination as <code>imgaussfilt(I, sigma)</code> (or the masked normalized convolution estimate when <code>mask</code> is given), divides by that field, and rescales by the image mean.</li><li><code>sigma</code> is a positive Gaussian standard deviation (scalar or <code>[sigmaY, sigmaX]</code>); the optional binary <code>mask</code> (1 = fit, 0 = exclude) must match the image size, and <code>options.filterSize</code> may pin the filter window.</li><li>Pixels where the estimated field is at or below <code>1e-12</code> keep their input value.</li><li>Works on 2-D grayscale and <code>H x W x C</code> color images; a mask size mismatch throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Doubling the lower half lifts it toward the image mean.</p>
 <pre><code class="language-ts">imflatfield(
   [
@@ -70,7 +69,7 @@ imflatfield(image: Image2D | Image3D, sigma: number | readonly [number, number],
   ],
   2
 ); // =&gt; [[1.0730241924003565,1.0730241924003565],[1.8725635088904995,1.8725635088904995]]</code></pre>
-<h3>Options</h3>
+<h3 id="options">Options</h3>
 <p>With a mask, excluded pixels do not contribute to the fitted field.</p>
 <pre><code class="language-ts">imflatfield(
   [
@@ -83,7 +82,7 @@ imflatfield(image: Image2D | Image3D, sigma: number | readonly [number, number],
     [0, 0],
   ]
 ); // =&gt; [[0.75,1.5],[0.75,1.5]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="imgaussfilt.html"><code>imgaussfilt</code></a> is the smoother this function reuses, and <a href="../i-5/imsharpen.html"><code>imsharpen</code></a> also builds on the same Gaussian.</p>
 </div>
 </body>

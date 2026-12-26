@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-functions</a> &rsaquo; gammaCDF</div>
 </header>
-<h1>gammaCDF</h1>
+<h1 id="gammacdf">gammaCDF</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-functions/cdf-quantile.ts"><code>statistics/src/distribution-functions/cdf-quantile.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">gammaCDF(x: number, shape: number, rate?: number | GammaDistOptions) =&gt; number</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/betaCDF.html"><code>betaCDF</code></a> · <a href="../a-b/betaQuantile.html"><code>betaQuantile</code></a> · <a href="../c-e/cauchyCDF.html"><code>cauchyCDF</code></a> · <a href="../c-e/cauchyPDF.html"><code>cauchyPDF</code></a> · <a href="../c-e/cauchyQuantile.html"><code>cauchyQuantile</code></a> · <a href="../c-e/chiSquaredCDF.html"><code>chiSquaredCDF</code></a> · <a href="../c-e/chiSquaredQuantile.html"><code>chiSquaredQuantile</code></a> · <a href="../c-e/chiSquaredSF.html"><code>chiSquaredSF</code></a></p>
 <p>Gamma CDF with shape <code>k</code> and rate <code>rate</code> (the scale's inverse; default <code>1</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The third argument also accepts the gamma distribution options object in place of a plain rate.</li><li>The NaN contract is plain-scalar: a non-finite argument returns NaN, unlike the distribution constructor that throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">gammaCDF(2, 2, 1); // =&gt; 0.5939941502901617</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="gammaQuantile.html"><code>gammaQuantile</code></a>.</p>
 </div>
 </body>

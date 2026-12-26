@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">correlation-measures</a> &rsaquo; partialcorr</div>
 </header>
-<h1>partialcorr</h1>
+<h1 id="partialcorr">partialcorr</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/correlation-measures/correlation-extra.ts"><code>statistics/src/correlation-measures/correlation-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -59,12 +59,12 @@ partialcorr(X: NumericMatrix2D, Z: NumericSequence | NumericMatrix2D, opts?: Par
 partialcorr(X: NumericSequence | NumericMatrix2D, Y: NumericSequence | NumericMatrix2D, Z: NumericSequence | NumericMatrix2D, opts?: PartialCorrOptions): PartialCorrResult&lt;number | number[][]&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../a-n/AbsoluteCorrelation.html"><code>AbsoluteCorrelation</code></a> · <a href="../a-n/BlomqvistBeta.html"><code>BlomqvistBeta</code></a> · <a href="../a-n/cholcov.html"><code>cholcov</code></a> · <a href="../a-n/corrcov.html"><code>corrcov</code></a> · <a href="../a-n/nearcorr.html"><code>nearcorr</code></a> · <a href="partialcorri.html"><code>partialcorri</code></a> · <a href="robustcov.html"><code>robustcov</code></a> · <a href="xcorr.html"><code>xcorr</code></a></p>
 <p>Linear or rank partial correlations of a controlling set.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>partialcorr(x, y, z, opts?)</code> correlates <code>x</code> and <code>y</code> controlling for <code>z</code>; <code>partialcorr(X, opts?)</code> correlates every column pair of <code>X</code> controlling for the rest, and <code>{ type }</code> picks 'linear' or 'Spearman'. The result is <code>{ rho, pval }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">partialcorr([1, 2, 3, 4, 5], [2, 4, 6, 8, 10], [1, 3, 2, 5, 4]); // =&gt; { rho: 1, pval: 0 }</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="partialcorri.html"><code>partialcorri</code></a> selects the controlled indices.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; graphJoin</div>
 </header>
-<h1>graphJoin</h1>
+<h1 id="graphjoin">graphJoin</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/graph-combinators.ts"><code>functions/src/graph/parity-1660/graph-combinators.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">graphJoin(first: GraphInput, second: GraphInput, ...rest: GraphInput[]): Graph</code></pre>
 <p><strong>See Also:</strong> <a href="graphComplement.html"><code>graphComplement</code></a> · <a href="graphDifference.html"><code>graphDifference</code></a> · <a href="graphDisjointUnion.html"><code>graphDisjointUnion</code></a> · <a href="graphIntersection.html"><code>graphIntersection</code></a> · <a href="graphPower.html"><code>graphPower</code></a> · <a href="graphProduct.html"><code>graphProduct</code></a> · <a href="graphSum.html"><code>graphSum</code></a> · <a href="../j-l/lineGraph.html"><code>lineGraph</code></a></p>
 <p>Disjoint union plus every edge between vertices of different graphs.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The inputs sit side by side, and each vertex of one input joins every vertex of every other input.</li><li>When any input is directed the new edges run both ways.</li><li><code>graphJoin(graph(1), cycleGraph(n))</code> is the wheel with <code>n</code> spokes.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">numNodes(graphJoin(graph(1), cycleGraph(5))); // =&gt; 6
 numEdges(graphJoin(graph(1), cycleGraph(5))); // =&gt; 10</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="graphDisjointUnion.html"><code>graphDisjointUnion</code></a>, <a href="../w-y/wheelGraph.html"><code>wheelGraph</code></a>, <a href="graphSum.html"><code>graphSum</code></a>.</p>
 </div>
 </body>

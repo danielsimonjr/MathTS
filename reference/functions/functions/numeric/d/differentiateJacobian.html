@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; differentiateJacobian</div>
 </header>
-<h1>differentiateJacobian</h1>
+<h1 id="differentiatejacobian">differentiateJacobian</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/differentiation/differentiate.ts"><code>functions/src/numeric/differentiation/differentiate.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">differentiateJacobian(f: (x: number[]) =&gt; readonly number[], x: readonly number[], opts: DifferentiateOptions = {}): DifferentiateMatrixResult</code></pre>
 <p><strong>See Also:</strong> <a href="differentiate.html"><code>differentiate</code></a> · <a href="differentiateHessian.html"><code>differentiateHessian</code></a> · <a href="../r-1/riddersDerivative.html"><code>riddersDerivative</code></a></p>
 <p>Numerical Jacobian of a vector-valued function.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>differentiateJacobian(f, x)</code> differentiates every output of the vector map <code>f</code> with respect to every input, producing the Jacobian matrix whose row <code>i</code> is the gradient of <code>f_i</code>.</li><li>The result <code>{ df, error, success, nfev }</code> carries the estimate, the error bound per entry, the convergence flag and the function-call count; <code>opts</code> carries the same step and tolerance settings as <code>differentiate</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Jacobian of <code>f(x) = [x0 x1, x0 + x1]</code> at <code>(1, 2)</code>:</p>
 <pre><code class="language-ts">differentiateJacobian((x) =&gt; [x[0] * x[1], x[0] + x[1]], [1, 2]).df; // =&gt; [[2, 1], [1, 1]]</code></pre>
-<h2>See Also</h2>
-<p><a href="differentiateHessian.html"><code>differentiateHessian</code></a> stacks second derivatives, and <code>differentiate</code> is the scalar entry point.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="differentiateHessian.html"><code>differentiateHessian</code></a> stacks second derivatives, and <a href="differentiate.html"><code>differentiate</code></a> is the scalar entry point.</p>
 </div>
 </body>
 </html>

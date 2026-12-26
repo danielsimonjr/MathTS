@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-api</a> &rsaquo; locationEquivalenceTest</div>
 </header>
-<h1>locationEquivalenceTest</h1>
+<h1 id="locationequivalencetest">locationEquivalenceTest</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-api/resampling-methods.ts"><code>statistics/src/distribution-api/resampling-methods.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">locationEquivalenceTest(groups: readonly (readonly f64[])[], opts?: LocationEquivalenceOptions): LocationEquivalenceResult</code></pre>
 <p><strong>See Also:</strong> <a href="monteCarloTest.html"><code>monteCarloTest</code></a></p>
 <p>Test whether two or more groups have equal location (Wolfram).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>locationEquivalenceTest(groups, opts?)</code> screens the groups (Anderson-Darling or Jarque-Bera for normality, Levene for the variances) and picks the parametric test (<code>tTest</code>/<code>anova</code>) or the rank test (<code>mannWhitney</code>/<code>kruskalWallis</code>) accordingly; <code>method</code> and <code>alpha</code> override.</li><li>The result carries <code>method</code>, <code>statistic</code>, <code>pValue</code>, <code>reject</code> and <code>alpha</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">locationEquivalenceTest([
   [1, 2, 3],
   [4, 5, 6],
   [7, 8, 9],
 ]).method; // =&gt; 'anova'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../../tests-of-significance/a-p/anova.html"><code>anova</code></a> is the parametric pick; <a href="../../tests-of-significance/a-p/mannWhitneyTest.html"><code>mannWhitneyTest</code></a> the rank one.</p>
 </div>
 </body>

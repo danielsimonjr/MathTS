@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; modalfit</div>
 </header>
-<h1>modalfit</h1>
+<h1 id="modalfit">modalfit</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/vibration/modal-parameters.ts"><code>functions/src/signal/vibration/modal-parameters.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/vibration/modal-parameters.ts"><code>signal/src/signal/vibration/modal-parameters.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">modalfit(frf: FrequencyResponses, f: SignalInput, fs: number, modes: number, opts?: ModalfitOptions): ModalfitResult</code></pre>
 <p><strong>See Also:</strong> <a href="modalsd.html"><code>modalsd</code></a></p>
 <p>Modal parameters from frequency-response functions.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>modalfit(frf, f, fs, mnum, opts?)</code> fits <code>mnum</code> modes to the frequency-response functions measured on the equal-step frequency grid <code>f</code>, and returns <code>{ frequencies, dampingRatios, modeShapes, frf }</code> (MATLAB <code>modalfit</code>).</li><li>The pole pairs are common to all outputs and inputs; a linear least-squares fit gives the mode shapes, and the reconstructed responses of the modal model.</li><li><code>frequencyRange</code> restricts the bins the fit uses, and the frf layout is <code>[frequency][output][input]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const fs16 = [];
 for (let k = 0; k &lt; 12; k++) fs16.push(k * 0.5);
 const m = modalfit(
@@ -82,7 +82,7 @@ const m = modalfit(
   1
 );
 m.dampingRatios.length; // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m-1/modalsd.html"><code>modalsd</code></a> tests how many modes the data holds.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">trig-dispatch</a> &rsaquo; sinpi</div>
 </header>
-<h1>sinpi</h1>
+<h1 id="sinpi">sinpi</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-trigonometry"><code>@danielsimonjr/mathts-trigonometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/trigonometry/src/trig-dispatch/degree-trig.ts"><code>trigonometry/src/trig-dispatch/degree-trig.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,21 +60,24 @@ sinpi(x: NumberTypedArray): Float64Array
 sinpi(x: number[]): number[]
 sinpi(x: number[][]): number[][]
 sinpi(x: readonly ElementwiseLeaf[]): unknown[]
-sinpi(x: DenseMatrix): DenseMatrix</code></pre>
+sinpi(x: DenseMatrix): DenseMatrix
+sinpi(x: SparseMatrix): SparseMatrix
+sinpi(x: TrigMatrix): TrigMatrix
+sinpi(x: unknown): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../a/acosd.html"><code>acosd</code></a> · <a href="../a/acotd.html"><code>acotd</code></a> · <a href="../a/acscd.html"><code>acscd</code></a> · <a href="../a/asecd.html"><code>asecd</code></a> · <a href="../a/asind.html"><code>asind</code></a> · <a href="../a/atan2d.html"><code>atan2d</code></a> · <a href="../a/atand.html"><code>atand</code></a> · <a href="cosd.html"><code>cosd</code></a></p>
 <p><code>sin(pi * x)</code> computed accurately near integers (MATLAB <code>sinpi</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Uses an exact reduction kernel, giving exact <code>0</code> at every integer (and <code>-0</code> at <code>-0</code>) and exact <code>±1</code> at every half-integer.</li><li>Accepts <code>number</code>, <code>Complex</code>, <code>Fraction</code>, <code>Float64Array</code>, <code>Array</code>, and <code>Matrix</code> inputs.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">sinpi(1); // =&gt; 0
 sinpi(0.5); // =&gt; 1</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">sinpi(0.5) === Math.sin(Math.PI * 0.5); // =&gt; true</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <pre><code class="language-ts">sinpi(0.25); // =&gt; 0.7071067811865475</code></pre>
-<h2>See Also</h2>
-<p><code>cospi</code>, <code>sind</code>, and the radian-based <code>sin</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="cospi.html"><code>cospi</code></a>, <a href="sind.html"><code>sind</code></a>, and the radian-based <a href="sin.html"><code>sin</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">arith-dispatch</a> &rsaquo; cbrt</div>
 </header>
-<h1>cbrt</h1>
+<h1 id="cbrt">cbrt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/arith-dispatch/power-root.ts"><code>arithmetic/src/arith-dispatch/power-root.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -62,19 +62,19 @@ cbrt(args_0: number, args_1: boolean): Complex[] | Complex
 cbrt(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="cube.html"><code>cube</code></a> · <a href="../m-s/nthRoot.html"><code>nthRoot</code></a> · <a href="../m-s/pow.html"><code>pow</code></a> · <a href="../m-s/sqrt.html"><code>sqrt</code></a> · <a href="../m-s/square.html"><code>square</code></a></p>
 <p>Principal cube root, with an optional all-roots form.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>cbrt(x)</code> returns the principal cube root for a number or <code>Complex</code>; negative real numbers return a real negative root.</li><li><code>cbrt(x, true)</code> returns all three complex cube roots, principal first.</li><li><code>BigNumber</code>, <code>Dual</code>, and <code>Unit</code> inputs have dedicated rows; a <code>Fraction</code> input uses the number path; arrays map element-wise.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">cbrt(27); // =&gt; 3
 cbrt(-64); // =&gt; -4</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">cbrt([-8, 27]); // =&gt; [-2, 3]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">const roots = cbrt(8, true);
 roots.length; // =&gt; 3</code></pre>
-<h2>See Also</h2>
-<p><code>cube</code>, <code>nthRoot</code>, <code>sqrt</code>, and <code>pow</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="cube.html"><code>cube</code></a>, <a href="../m-s/nthRoot.html"><code>nthRoot</code></a>, <a href="../m-s/sqrt.html"><code>sqrt</code></a>, and <a href="../m-s/pow.html"><code>pow</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; piddata</div>
 </header>
-<h1>piddata</h1>
+<h1 id="piddata">piddata</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/model-data/pid-controllers.ts"><code>functions/src/control/model-data/pid-controllers.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">piddata(sys: PidController | LtiModelInput): PidData</code></pre>
 <p><strong>See Also:</strong> <a href="pid.html"><code>pid</code></a> · <a href="pid2.html"><code>pid2</code></a> · <a href="pidstd.html"><code>pidstd</code></a> · <a href="pidstd2.html"><code>pidstd2</code></a> · <a href="pidstddata.html"><code>pidstddata</code></a></p>
 <p>Parallel-form parameters of a PID controller.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>{ Kp, Ki, Kd, Tf, Ts }</code>, plus <code>b</code> and <code>c</code> for a two-degree-of-freedom controller.</li><li>Accepts a controller object, or a transfer function that is a PID controller.</li><li>A standard-form controller converts, so <code>pidstd(2, 4)</code> reports <code>Ki = 0.5</code>.</li><li>A transfer function that is not a PID controller throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">piddata(pidstd(2, 4)).Ki; // =&gt; 0.5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="pid.html"><code>pid</code></a>, <a href="pidstddata.html"><code>pidstddata</code></a>, <a href="pidstd.html"><code>pidstd</code></a>.</p>
 </div>
 </body>

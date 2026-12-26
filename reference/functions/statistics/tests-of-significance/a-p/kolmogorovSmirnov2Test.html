@@ -48,19 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">tests-of-significance</a> &rsaquo; kolmogorovSmirnov2Test</div>
 </header>
-<h1>kolmogorovSmirnov2Test</h1>
+<h1 id="kolmogorovsmirnov2test">kolmogorovSmirnov2Test</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/tests-of-significance/two-sample-ks.ts"><code>statistics/src/tests-of-significance/two-sample-ks.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">kolmogorovSmirnov2Test(first: ScientificVector, second: ScientificVector, opts?: KS2Options): KSTestResult</code></pre>
 <p>Two-sample Kolmogorov-Smirnov test: the maximum gap between the two empirical CDFs.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>By default the p-value is the SciPy <code>method='auto'</code> value: the exact lattice-path count when <code>n1 * n2 &lt;= 10000</code>, otherwise the large-sample <code>kstwobign</code> survival; <code>{ method: 'asymp' }</code> or <code>{ method: 'exact' }</code> forces one. NaN input gives NaN.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">kolmogorovSmirnov2Test([0.1, 0.4, 0.6], [0.3, 0.5, 0.9]); // =&gt; { statistic: 0.33333333333333337, pValue: 1 }</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../../matlab-two-sample/k-r/mmdtest.html"><code>mmdtest</code></a> is a kernel alternative; <a href="mannWhitneyTest.html"><code>mannWhitneyTest</code></a> is the rank form.</p>
 </div>
 </body>

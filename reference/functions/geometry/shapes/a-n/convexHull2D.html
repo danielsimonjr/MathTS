@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">shapes</a> &rsaquo; convexHull2D</div>
 </header>
-<h1>convexHull2D</h1>
+<h1 id="convexhull2d">convexHull2D</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/shapes/spatial-queries.ts"><code>geometry/src/shapes/spatial-queries.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">convexHull2D(pointsInput: NativeMatrixInput&lt;number[][]&gt;): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../p-x/pointInPolygon.html"><code>pointInPolygon</code></a></p>
 <p>Convex hull of 2-D points by Andrew's monotone chain, as coordinate arrays in CCW order.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns hull <strong>vertices as coordinates</strong>, sorted along the lower then the upper chain.</li><li>Collinear points are dropped: the cross-product test pops any point that does not turn strictly left (<code>&lt;= 0</code>).</li><li>With one or two input points the function returns a copy of the points unchanged.</li><li>The structured hull API with face indices and area is <code>convexHull</code> in <code>hulls-tessellation</code> — this is the coordinate-array form.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">convexHull2D([
   [0, 0],
   [4, 0],
@@ -68,10 +68,10 @@ th { background: var(--surface); }
   [2, 1],
 ]); // =&gt; [[0, 0], [4, 0], [4, 3], [0, 3]]</code></pre>
 <p>The interior point <code>[2, 1]</code> is not part of the hull.</p>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">convexHull2D([[1, 1]]); // =&gt; [[1, 1]]</code></pre>
 <p>A single point is returned unchanged.</p>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>The hull output is in counter-clockwise order, which <code>polygonArea</code> consumes directly:</p>
 <pre><code class="language-ts">polygonArea(
   convexHull2D([
@@ -82,8 +82,8 @@ th { background: var(--surface); }
     [2, 1],
   ])
 ); // =&gt; 12</code></pre>
-<h2>See Also</h2>
-<p><code>convexHull</code> (hulls-tessellation) returns indices and measures; <code>convexHull3D</code> is the 3-D counterpart.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../hulls-tessellation/a-v/convexHull.html"><code>convexHull</code></a> (hulls-tessellation) returns indices and measures; <a href="convexHull3D.html"><code>convexHull3D</code></a> is the 3-D counterpart.</p>
 </div>
 </body>
 </html>

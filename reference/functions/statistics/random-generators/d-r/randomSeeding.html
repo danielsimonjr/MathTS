@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">random-generators</a> &rsaquo; randomSeeding</div>
 </header>
-<h1>randomSeeding</h1>
+<h1 id="randomseeding">randomSeeding</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/random-generators/wolfram-random.ts"><code>statistics/src/random-generators/wolfram-random.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,15 +57,15 @@ th { background: var(--surface); }
 randomSeeding&lt;T&gt;(seed: SeedInput | 'automatic' | RandomGeneratorStateSnapshot, fn: (rng: Generator) =&gt; T): T</code></pre>
 <p><strong>See Also:</strong> <a href="randomComplex.html"><code>randomComplex</code></a> · <a href="randomGeneratorState.html"><code>randomGeneratorState</code></a> · <a href="randomInstance.html"><code>randomInstance</code></a> · <a href="randomPermutation.html"><code>randomPermutation</code></a> · <a href="randomVariate.html"><code>randomVariate</code></a> · <a href="randomWord.html"><code>randomWord</code></a></p>
 <p>Reseeds the Wolfram stream, or runs a callback under an isolated seed.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Without a callback, <code>randomSeeding(seed)</code> reseeds the default Wolfram generator and returns the previous state snapshot; with one, <code>randomSeeding(seed, fn)</code> runs <code>fn(rng)</code> under the temporary seed and restores the state, even when <code>fn</code> throws.</li><li><code>seed</code> takes an integer, a string, <code>'automatic'</code> (fresh OS entropy) or a <code>RandomGeneratorStateSnapshot</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">randomSeeding(42);
 const a = Array.from(randomVariate(normalDist(5, 2), 4));
 randomSeeding(42);
 Array.from(randomVariate(normalDist(5, 2), 4)); // =&gt; [3.672535370036153, 4.641408593852239, 9.296584430610839, 5.331979848195126]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="randomGeneratorState.html"><code>randomGeneratorState</code></a> captures the state; <a href="randomVariate.html"><code>randomVariate</code></a> consumes the stream.</p>
 </div>
 </body>

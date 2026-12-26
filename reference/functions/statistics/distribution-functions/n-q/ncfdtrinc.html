@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-functions</a> &rsaquo; ncfdtrinc</div>
 </header>
-<h1>ncfdtrinc</h1>
+<h1 id="ncfdtrinc">ncfdtrinc</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-functions/noncentral-discrete-inverses.ts"><code>statistics/src/distribution-functions/noncentral-discrete-inverses.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ncfdtrinc(dfn: number, dfd: number, p: number, f: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="nbdtrc.html"><code>nbdtrc</code></a> · <a href="nbdtri.html"><code>nbdtri</code></a> · <a href="nbdtrik.html"><code>nbdtrik</code></a> · <a href="nbdtrin.html"><code>nbdtrin</code></a> · <a href="ncfdtri.html"><code>ncfdtri</code></a> · <a href="ncfdtridfd.html"><code>ncfdtridfd</code></a> · <a href="ncfdtridfn.html"><code>ncfdtridfn</code></a> · <a href="nctdtridf.html"><code>nctdtridf</code></a></p>
 <p>Inverse of the noncentral F CDF with respect to the noncentrality: solves <code>CDF(x; dfn, dfd, nc) = p</code> for <code>nc</code> (<code>scipy.special.ncfdtrinc</code> parity).</p>
-<h2>Details</h2>
-<ul><li>Arguments in the scipy order <code>(dfn, dfd, p, f)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li>Both degrees of freedom and the observed ratio must be positive. Increasing the noncentrality decreases the CDF at fixed <code>f</code>, so a probability above the central F CDF gives NaN.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ncfdtrinc(3, 10, 0.95, 3.708264819046852); // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="ncfdtri.html"><code>ncfdtri</code></a>.</p>
 </div>
 </body>

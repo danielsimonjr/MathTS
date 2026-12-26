@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; finiteGroupCount</div>
 </header>
-<h1>finiteGroupCount</h1>
+<h1 id="finitegroupcount">finiteGroupCount</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/counting-structures.ts"><code>functions/src/combinatorics/counting-structures.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">finiteGroupCount(n: number | bigint): bigint</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/bellY.html"><code>bellY</code></a> · <a href="../c-e/cycleIndexPolynomial.html"><code>cycleIndexPolynomial</code></a> · <a href="../c-e/deBruijnSequence.html"><code>deBruijnSequence</code></a> · <a href="finiteAbelianGroupCount.html"><code>finiteAbelianGroupCount</code></a> · <a href="groupings.html"><code>groupings</code></a> · <a href="../h-m/karyTree.html"><code>karyTree</code></a></p>
 <p>Count non-isomorphic finite groups of a given order.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>finiteGroupCount(n)</code> returns the exact number of groups of order <code>n</code> as a bigint.</li><li>It uses a verified table through order 93 plus the special orders 128, 256, and 512, and classification formulas for prime powers, squarefree orders, and <code>p^2 q</code>.</li><li>Unsupported large composite orders throw <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">finiteGroupCount(8); // =&gt; 5n
 finiteGroupCount(12); // =&gt; 5n</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">finiteGroupCount(1); // =&gt; 1n
 finiteGroupCount(48); // =&gt; 52n</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">finiteGroupCount(512); // =&gt; 10494213n</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="finiteAbelianGroupCount.html"><code>finiteAbelianGroupCount</code></a> for the abelian-only count and <a href="groupOrder.html"><code>groupOrder</code></a> for the order of a constructed group.</p>
 </div>
 </body>

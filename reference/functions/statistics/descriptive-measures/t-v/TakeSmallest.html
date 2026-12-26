@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; TakeSmallest</div>
 </header>
-<h1>TakeSmallest</h1>
+<h1 id="takesmallest">TakeSmallest</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/wolfram-and-mathcad-1685.ts"><code>statistics/src/descriptive-measures/wolfram-and-mathcad-1685.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">TakeSmallest(list: DescriptiveVector, n?: number): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="TakeLargestBy.html"><code>TakeLargestBy</code></a> · <a href="TakeSmallestBy.html"><code>TakeSmallestBy</code></a> · <a href="TimeObject.html"><code>TimeObject</code></a> · <a href="VSmooth.html"><code>VSmooth</code></a> · <a href="VarianceEstimatorFunction.html"><code>VarianceEstimatorFunction</code></a> · <a href="VariogramFunction.html"><code>VariogramFunction</code></a> · <a href="../w-z/WatershedComponents.html"><code>WatershedComponents</code></a> · <a href="../w-z/Weights.html"><code>Weights</code></a></p>
 <p>The <code>n</code> smallest numeric elements of a sample, ascending (<code>TakeSmallest</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>n</code> defaults to <code>1</code> and clamps at the sample length; an empty sample or <code>n = 0</code> returns <code>[]</code>.</li><li>NaN entries rank last.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">TakeSmallest([3, 1, 2], 2); // =&gt; [1, 2]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="TakeSmallestBy.html"><code>TakeSmallestBy</code></a> scores a key function instead, and <a href="../m-o/mink.html"><code>mink</code></a> returns indices too.</p>
 </div>
 </body>

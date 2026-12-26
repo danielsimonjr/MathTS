@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; integerName</div>
 </header>
-<h1>integerName</h1>
+<h1 id="integername">integerName</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/digits.ts"><code>functions/src/numbertheory/parity-1662/digits.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">integerName(n: number | bigint, format: IntegerNameFormat = 'Words'): string</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/baseDecode.html"><code>baseDecode</code></a> · <a href="../a-b/baseEncode.html"><code>baseEncode</code></a> · <a href="../a-b/byteArray.html"><code>byteArray</code></a> · <a href="../c-e/characterCounts.html"><code>characterCounts</code></a> · <a href="../c-e/digitCount.html"><code>digitCount</code></a> · <a href="../f-h/fromCharacterCode.html"><code>fromCharacterCode</code></a> · <a href="../f-h/fromDigits.html"><code>fromDigits</code></a> · <a href="../f-h/fromRomanNumeral.html"><code>fromRomanNumeral</code></a></p>
 <p>Write an integer in English as a cardinal or ordinal name.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>integerName(n)</code> returns the English words for <code>n</code>; <code>Words</code> and <code>Cardinal</code> are equivalent, and <code>Ordinal</code> gives forms such as <code>twenty-second</code>.</li><li>Negative values are prefixed with <code>negative</code>; zero is <code>zero</code> or <code>zeroth</code>.</li><li>It accepts safe-number integers and bigints with magnitude below <code>10^66</code>, covering names through vigintillion.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">integerName(42); // =&gt; &quot;forty-two&quot;
 integerName(1001); // =&gt; &quot;one thousand one&quot;</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">integerName(-17); // =&gt; &quot;negative seventeen&quot;
 integerName(22, 'Ordinal'); // =&gt; &quot;twenty-second&quot;</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">integerName(0, 'Ordinal'); // =&gt; &quot;zeroth&quot;</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r-t/romanNumeral.html"><code>romanNumeral</code></a> for another written form and <a href="../m-o/numberDecompose.html"><code>numberDecompose</code></a> for splitting an integer into units.</p>
 </div>
 </body>

@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; prewitt</div>
 </header>
-<h1>prewitt</h1>
+<h1 id="prewitt">prewitt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-ndimage/nd-derivatives.ts"><code>functions/src/image/img-ndimage/nd-derivatives.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-ndimage/nd-derivatives.ts"><code>image/src/img-ndimage/nd-derivatives.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">prewitt(input: NDImage, options: PrewittOptions = {}): NDImage</code></pre>
+<pre><code class="language-ts">prewitt(input: NDImage, options?: PrewittOptions): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="../g/gaussianGradientMagnitude.html"><code>gaussianGradientMagnitude</code></a> · <a href="../g/gaussianLaplace.html"><code>gaussianLaplace</code></a> · <a href="../g/genericGradientMagnitude.html"><code>genericGradientMagnitude</code></a> · <a href="../g/genericLaplace.html"><code>genericLaplace</code></a> · <a href="ndLaplace.html"><code>ndLaplace</code></a></p>
 <p>Prewitt filter along one axis, or the gradient magnitude (<code>scipy.ndimage.prewitt</code>, Mathcad <code>prewitt</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>prewitt(input, options?)</code> correlates <code>[-1, 0, 1]</code> along <code>axis</code> and the sum <code>[1, 1, 1]</code> along every orthogonal axis.</li><li><code>options.axis</code> is an integer (default <code>-1</code>) or <code>'magnitude'</code> for the root of the per-axis sum of squares.</li><li>Options: <code>mode</code> (default <code>'reflect'</code>) and <code>cval</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">prewitt(
   [
     [0, 2, 0],
@@ -67,7 +67,7 @@ th { background: var(--surface); }
   ],
   { mode: 'constant', cval: 0 }
 ); // =&gt; [[4,0,-4],[4,0,-4]]</code></pre>
-<h3>Options</h3>
+<h3 id="options">Options</h3>
 <p>The magnitude over both axes of a delta.</p>
 <pre><code class="language-ts">prewitt(
   [
@@ -77,7 +77,7 @@ th { background: var(--surface); }
   ],
   { axis: 'magnitude', mode: 'constant', cval: 0 }
 ); // =&gt; [[1.4142135623730951,1,1.4142135623730951],[1,0,1],[1.4142135623730951,1,1.4142135623730951]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-v/sobel.html"><code>sobel</code></a> smooths with <code>[1, 2, 1]</code> instead of <code>[1, 1, 1]</code>, and <a href="../g/genericGradientMagnitude.html"><code>genericGradientMagnitude</code></a> takes a callback.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-functions</a> &rsaquo; inverseGammaCDF</div>
 </header>
-<h1>inverseGammaCDF</h1>
+<h1 id="inversegammacdf">inverseGammaCDF</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-functions/specialized-families.ts"><code>statistics/src/distribution-functions/specialized-families.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">inverseGammaCDF(x: number, alpha: number, beta: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="gevCDF.html"><code>gevCDF</code></a> · <a href="gevPDF.html"><code>gevPDF</code></a> · <a href="inverseGammaPDF.html"><code>inverseGammaPDF</code></a> · <a href="../n-q/nakagamiPDF.html"><code>nakagamiPDF</code></a> · <a href="../n-q/owensT.html"><code>owensT</code></a> · <a href="../r-w/ricePDF.html"><code>ricePDF</code></a> · <a href="../r-w/skellamPMF.html"><code>skellamPMF</code></a> · <a href="../r-w/skewNormalCDF.html"><code>skewNormalCDF</code></a></p>
 <p>Inverse-gamma CDF with shape <code>alpha</code> and scale <code>beta</code>: <code>Q(α, β/x)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The regularized upper incomplete gamma, so far tails keep digits.</li><li>Requires positive <code>alpha</code>, <code>beta</code>; <code>x &lt;= 0</code> gives 0 and a NaN input gives NaN.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">inverseGammaCDF(2, 2, 1); // =&gt; 0.9097959895689501</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="inverseGammaPDF.html"><code>inverseGammaPDF</code></a> and <a href="gammainccinv.html"><code>gammainccinv</code></a> inverts this form.</p>
 </div>
 </body>

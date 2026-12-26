@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; fnjmp</div>
 </header>
-<h1>fnjmp</h1>
+<h1 id="fnjmp">fnjmp</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/fn-ops.ts"><code>functions/src/numeric/splines-and-interpolation/fn-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,13 +58,13 @@ fnjmp(f: SplineForm, x: SplineVectorInput): number[] | number[][]
 fnjmp(f: SplineForm, x: number | SplineVectorInput): number | number[] | number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="fn2fm.html"><code>fn2fm</code></a> · <a href="fnbrk.html"><code>fnbrk</code></a> · <a href="fnchg.html"><code>fnchg</code></a> · <a href="fncmb.html"><code>fncmb</code></a> · <a href="fnder.html"><code>fnder</code></a> · <a href="fndir.html"><code>fndir</code></a> · <a href="fnint.html"><code>fnint</code></a> · <a href="fnmin.html"><code>fnmin</code></a></p>
 <p>Right-minus-left value of a spline at a break (MATLAB <code>fnjmp</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fnjmp(f, x)</code> returns the right-hand limit minus the left-hand limit of the form <code>f</code> at the site <code>x</code>, which is <code>0</code> wherever the spline is continuous — jumps of discontinuous spline constructions read directly.</li><li>An array <code>x</code> returns one jump per site, in the shape of the input.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A continuous interpolant jumps by 0 everywhere:</p>
 <pre><code class="language-ts">fnjmp(spline([0, 1, 2, 3], [0, 1, 4, 9]), 1); // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="fnval.html"><code>fnval</code></a> evaluates the form inside its pieces.</p>
 </div>
 </body>

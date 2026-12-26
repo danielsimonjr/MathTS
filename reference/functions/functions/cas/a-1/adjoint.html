@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; adjoint</div>
 </header>
-<h1>adjoint</h1>
+<h1 id="adjoint">adjoint</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-matrix/symbolic-matrix.ts"><code>functions/src/cas/symbolic-matrix/symbolic-matrix.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,15 +58,15 @@ adjoint(A: SymMatrixInput): string[][]
 adjoint(A: readonly (readonly number[])[] | DenseMatrix | SymMatrixInput): number[][] | string[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/colspace.html"><code>colspace</code></a> · <a href="../j-l/jordan.html"><code>jordan</code></a> · <a href="../j-l/logm.html"><code>logm</code></a> · <a href="../j-l/lu.html"><code>lu</code></a> · <a href="../s-2/symChol.html"><code>symChol</code></a> · <a href="../s-2/symColspace.html"><code>symColspace</code></a> · <a href="../s-2/symCond.html"><code>symCond</code></a> · <a href="../s-2/symCtranspose.html"><code>symCtranspose</code></a></p>
 <p>The adjugate matrix of a square matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>adjoint(A)</code> returns the adjugate (the transpose of the cofactor matrix) for a square numeric <code>number[][]</code>, <code>DenseMatrix</code> or symbolic matrix: <code>number[][]</code> for numeric input, <code>string[][]</code> for symbolic input.</li><li>Symbolic callers that want the conjugate transpose use <code>symCtranspose</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">adjoint([
   [1, 2],
   [3, 4],
 ]); // =&gt; [[4, -2], [-3, 1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-2/symCtranspose.html"><code>symCtranspose</code></a>, <a href="../s-3/symTranspose.html"><code>symTranspose</code></a>, <a href="../s-2/symInv.html"><code>symInv</code></a>.</p>
 </div>
 </body>

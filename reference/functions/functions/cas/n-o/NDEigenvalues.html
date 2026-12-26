@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; NDEigenvalues</div>
 </header>
-<h1>NDEigenvalues</h1>
+<h1 id="ndeigenvalues">NDEigenvalues</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/differential-equations/numeric-eigen.ts"><code>functions/src/cas/differential-equations/numeric-eigen.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">NDEigenvalues(operator: string | readonly string[], unknown: string, region: ParameterRange | readonly ParameterRange[], count: number, options: NDEigenOptions = {}): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="NDEigensystem.html"><code>NDEigensystem</code></a></p>
 <p>The first eigenvalues of a differential operator, numerically.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>NDEigenvalues(operator, unknown, region, count, options?)</code> returns the first <code>count</code> eigenvalues as numbers, smallest first; the operator, unknown, region and conditions follow the form of <code>DEigensystem</code>, with finite numbers.</li><li>Throws a RangeError when the bounds or a condition holds a symbol without a value.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">NDEigenvalues(&quot;-u''(x) + x^2*u(x)&quot;, 'u(x)', ['x', -5, 5], 2); // =&gt; [0.9999999998398436, 2.999999992290182]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="NDEigensystem.html"><code>NDEigensystem</code></a>, <a href="../d-1/DEigensystem.html"><code>DEigensystem</code></a>, <a href="NDSolveValue.html"><code>NDSolveValue</code></a>.</p>
 </div>
 </body>

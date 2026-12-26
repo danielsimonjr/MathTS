@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; pid2</div>
 </header>
-<h1>pid2</h1>
+<h1 id="pid2">pid2</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/model-data/pid-controllers.ts"><code>functions/src/control/model-data/pid-controllers.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">pid2(Kp: number | LtiModelInput | PidController = 1, Ki: number | PidOptions = 0, Kd = 0, Tf = 0, b = 1, c = 1, options?: PidOptions): PidController</code></pre>
 <p><strong>See Also:</strong> <a href="pid.html"><code>pid</code></a> · <a href="piddata.html"><code>piddata</code></a> · <a href="pidstd.html"><code>pidstd</code></a> · <a href="pidstd2.html"><code>pidstd2</code></a> · <a href="pidstddata.html"><code>pidstddata</code></a></p>
 <p>Two-degree-of-freedom parallel PID controller.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>u = Kp (b r - y) + Ki/s (r - y) + Kd s/(Tf s + 1) (c r - y)</code>, so the inputs are <code>[r, y]</code>.</li><li><code>b</code> weights the setpoint in the proportional term and <code>c</code> weights it in the derivative term.</li><li><code>options</code> sets the sample time and the integrator formulas, as for <a href="pid.html"><code>pid</code></a>.</li><li>With <code>b = 0.5</code> the proportional feedthrough is half the gain.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">pid2(1, 2, 0, 0, 0.5).toTf().numMatrix[0][0]; // =&gt; [0.5,2]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="pid.html"><code>pid</code></a>, <a href="pidstd2.html"><code>pidstd2</code></a>, <a href="piddata.html"><code>piddata</code></a>.</p>
 </div>
 </body>

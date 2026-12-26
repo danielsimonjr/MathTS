@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; evaluateCGradient</div>
 </header>
-<h1>evaluateCGradient</h1>
+<h1 id="evaluatecgradient">evaluateCGradient</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-results/gradients.ts"><code>functions/src/pde/pde-results/gradients.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">evaluateCGradient(results: GradientPDEResult, xq?: number | number[], yq?: number | number[], zqOrEq?: number | number[], eqOrStep?: number, stepIdx?: number): PDEGradientResult</code></pre>
 <p><strong>See Also:</strong> <a href="evaluateGradient.html"><code>evaluateGradient</code></a></p>
 <p>Evaluates the solution gradient together with the coefficients at points.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>evaluateCGradient(results, xq, yq, ...)</code> returns the same <code>{ ux, uy, uz? }</code> gradient arrays as <a href="evaluateGradient.html"><code>evaluateGradient</code></a>, plus the coefficient field values the assembly used at the query points (the <code>C</code> entries of the results).</li><li>The trailing arguments pick the coupled equation and time step, and the arrays align with the query points.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const m = createpde(1);
 m.Geometry = fegeometry({ shape: 'rectangle', x: [0, 1], y: [0, 1] });
 generateMesh(m);
@@ -68,7 +68,7 @@ applyBoundaryCondition(m, 'dirichlet', 'Edge', [1, 2, 3, 4], { u: 0 });
 const r = solvepde(m);
 const g = evaluateCGradient(r, 0.25, 0.5);
 Number(g.ux[0].toFixed(4)); // =&gt; 0.1333</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="evaluateGradient.html"><code>evaluateGradient</code></a> returns the gradient without the coefficient view.</p>
 </div>
 </body>

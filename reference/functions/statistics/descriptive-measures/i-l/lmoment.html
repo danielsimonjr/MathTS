@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; lmoment</div>
 </header>
-<h1>lmoment</h1>
+<h1 id="lmoment">lmoment</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/descriptive-p2-moments.ts"><code>statistics/src/descriptive-measures/descriptive-p2-moments.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">lmoment(sample: NumericSeq, order: number, opts?: Omit&lt;LMomentOptions, 'order'&gt;): number
 lmoment(sample: NumericSeq, orderOrOpts?: readonly number[] | LMomentOptions, optsArg?: Omit&lt;LMomentOptions, 'order'&gt;): number[]</code></pre>
-<p><strong>See Also:</strong> <a href="../a-c/ContraharmonicMean.html"><code>ContraharmonicMean</code></a> · <a href="../d-h/FactorialMoment.html"><code>FactorialMoment</code></a> · <a href="../m-o/MomentEvaluate.html"><code>MomentEvaluate</code></a> · <a href="../p-r/PowerSymmetricPolynomial.html"><code>PowerSymmetricPolynomial</code></a> · <a href="../p-r/QnDispersion.html"><code>QnDispersion</code></a> · <a href="../p-r/QuartileDeviation.html"><code>QuartileDeviation</code></a> · <a href="../p-r/QuartileSkewness.html"><code>QuartileSkewness</code></a> · <a href="../s/SnDispersion.html"><code>SnDispersion</code></a></p>
+<p><strong>See Also:</strong> <a href="../_-c/ContraharmonicMean.html"><code>ContraharmonicMean</code></a> · <a href="../d-h/FactorialMoment.html"><code>FactorialMoment</code></a> · <a href="../m-o/MomentEvaluate.html"><code>MomentEvaluate</code></a> · <a href="../p-r/PowerSymmetricPolynomial.html"><code>PowerSymmetricPolynomial</code></a> · <a href="../p-r/QnDispersion.html"><code>QnDispersion</code></a> · <a href="../p-r/QuartileDeviation.html"><code>QuartileDeviation</code></a> · <a href="../p-r/QuartileSkewness.html"><code>QuartileSkewness</code></a> · <a href="../s/SnDispersion.html"><code>SnDispersion</code></a></p>
 <p>Sample L-moments, or L-moment ratios for orders 3 and up (<code>scipy.stats.lmoment</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The default order list is <code>[1, 2, 3, 4]</code> and returns the array <code>[l₁, l₂, t₃, t₄]</code>.</li><li>With <code>{ standardize: true }</code> (the default) orders above 2 divide by <code>l₂</code>: order 3 is the L-skewness and order 4 the L-kurtosis. <code>{ standardize: false }</code> returns the plain L-moments.</li><li>A scalar <code>order</code> returns a scalar; an array returns an array in that order.</li><li>A NaN in the input propagates NaN; <code>{ sorted: true }</code> trusts an ascending input.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">lmoment([1, 2, 3, 4, 5]); // =&gt; [3, 1, 0, 0]
 lmoment([1, 2, 3, 4, 5], 2); // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s/skewness.html"><code>skewness</code></a> and <a href="../i-l/kurtosis.html"><code>kurtosis</code></a> are the product-moment analogues.</p>
 </div>
 </body>

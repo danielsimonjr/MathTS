@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">matlab-simulation</a> &rsaquo; randsample</div>
 </header>
-<h1>randsample</h1>
+<h1 id="randsample">randsample</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/matlab-simulation/random-selection.ts"><code>statistics/src/matlab-simulation/random-selection.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">randsample(population: number, k: number, options?: RandsampleOptions): number[]
 randsample&lt;T&gt;(population: ArrayLike&lt;T&gt;, k: number, options?: RandsampleOptions): T[]</code></pre>
 <p>Random sample of a population, with or without replacement and weights.</p>
-<h2>Details</h2>
-<ul><li><code>randsample(population, k, options?)</code> takes the items (or an integer <code>n</code> for <code>1..n</code>); <code>replacement</code> (default false) allows repeats and <code>weights</code> biases the draw.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">randsample(10, 3, { seed: 1 }).length; // =&gt; 3
-randsample(['a', 'b'], 5, { replacement: true, weights: [1, 9], seed: 1 }).join(''); // =&gt; 'bbabb'</code></pre>
-<h2>See Also</h2>
+<h2 id="details">Details</h2>
+<ul><li>Pass items directly or use an integer <code>n</code> for the population <code>1..n</code>. By default the draw selects distinct positions, so <code>k</code> cannot exceed the population size.</li><li><code>weights</code> requires <code>replacement: true</code>. Supply one finite, nonnegative weight per item with a positive total. A zero weight excludes that item.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">randsample(10, 3, { seed: 1 }); // =&gt; [5, 8, 3]</code></pre>
+<h3 id="options">Options</h3>
+<p>The second item has nine times the chance of the first on every draw. Use a seed to repeat the sequence.</p>
+<pre><code class="language-ts">randsample(['a', 'b'], 5, { replacement: true, weights: [1, 9], seed: 1 }).join(''); // =&gt; 'bbabb'</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../../matlab-procedures/a-t/datasample.html"><code>datasample</code></a> samples rows of a matrix; <a href="../../random-variables/p-s/pickRandom.html"><code>pickRandom</code></a> always repeats.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; balred</div>
 </header>
-<h1>balred</h1>
+<h1 id="balred">balred</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/state-realizations/reduction.ts"><code>functions/src/control/state-realizations/reduction.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,10 +58,10 @@ balred(sys: LtiModelInput, orders: readonly number[], options?: BalredOptions): 
 balred(sys: LtiModelInput, orders: number | readonly number[], options: BalredOptions = {}): StateSpaceModel | StateSpaceModel[]</code></pre>
 <p><strong>See Also:</strong> <a href="balreal.html"><code>balreal</code></a> · <a href="ctrbf.html"><code>ctrbf</code></a> · <a href="../l-m/minreal.html"><code>minreal</code></a> · <a href="../l-m/modred.html"><code>modred</code></a> · <a href="../n-o/obsvf.html"><code>obsvf</code></a> · <a href="../s-1/sminreal.html"><code>sminreal</code></a></p>
 <p>Balanced model-order reduction.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Unstable modes are kept, and the stable part is balanced before its states with the smallest Hankel singular values are eliminated.</li><li><code>orders</code> counts all states, and a list of orders returns one model per order.</li><li><code>options.method</code> is <code>'matchdc'</code> (default), which keeps the DC gain, or <code>'truncate'</code>, which drops the states.</li><li>A two-state model reduced to one state reports one state.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">balred(
   ss(
     [
@@ -75,7 +75,7 @@ balred(sys: LtiModelInput, orders: number | readonly number[], options: BalredOp
   1,
   { method: 'truncate' }
 ).states; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="balreal.html"><code>balreal</code></a>, <a href="../l-m/modred.html"><code>modred</code></a>, <a href="../l-m/minreal.html"><code>minreal</code></a>, <a href="../e-h/hsvd.html"><code>hsvd</code></a>.</p>
 </div>
 </body>

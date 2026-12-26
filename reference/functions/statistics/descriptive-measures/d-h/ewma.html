@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; ewma</div>
 </header>
-<h1>ewma</h1>
+<h1 id="ewma">ewma</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/timeseries-basics.ts"><code>statistics/src/descriptive-measures/timeseries-basics.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">ewma(x: Vec, alpha: number): number[]
 ewma(a: VectorMatrix, alpha: number): OutputMatrix</code></pre>
-<p><strong>See Also:</strong> <a href="../a-c/acf.html"><code>acf</code></a> · <a href="detrend.html"><code>detrend</code></a> · <a href="../m-o/movingAverage.html"><code>movingAverage</code></a></p>
+<p><strong>See Also:</strong> <a href="../_-c/acf.html"><code>acf</code></a> · <a href="detrend.html"><code>detrend</code></a> · <a href="../m-o/movingAverage.html"><code>movingAverage</code></a></p>
 <p>Exponentially-weighted moving average of a series (<code>ewma</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Recurrence <code>yₜ = α·xₜ + (1 − α)·yₜ₋₁</code>, seeded with <code>x₀</code> (pandas <code>ewm(alpha, adjust=false).mean()</code>), matching the input length.</li><li><code>alpha</code> is in <code>(0, 1]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ewma([1, 2, 3], 0.5); // =&gt; [1, 1.5, 2.25]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m-o/movingAverage.html"><code>movingAverage</code></a> weights a trailing window uniformly instead.</p>
 </div>
 </body>

@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; robinson3</div>
 </header>
-<h1>robinson3</h1>
+<h1 id="robinson3">robinson3</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathcad/template-gradients.ts"><code>functions/src/image/img-mathcad/template-gradients.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathcad/template-gradients.ts"><code>image/src/img-mathcad/template-gradients.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">robinson3(image: Image2D, options: TemplateGradientOptions = {}): Image2D</code></pre>
+<pre><code class="language-ts">robinson3(image: Image2D, options?: TemplateGradientOptions): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="../c/canny.html"><code>canny</code></a> · <a href="../c/colgrad.html"><code>colgrad</code></a> · <a href="../c/compgrad.html"><code>compgrad</code></a> · <a href="../f/freichen.html"><code>freichen</code></a> · <a href="../k-l/kirsch.html"><code>kirsch</code></a> · <a href="roberts.html"><code>roberts</code></a> · <a href="robinson5.html"><code>robinson5</code></a> · <a href="rowgrad.html"><code>rowgrad</code></a></p>
 <p>Robinson three-level compass gradient (Mathcad <code>robinson3</code>): the largest response of the mask <code>[[1, 0, -1], [1, 0, -1], [1, 0, -1]]</code> over its eight compass rotations.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>robinson3(image, options?)</code> correlates the mask over its eight 45-degree rotations and keeps the largest response per pixel; <code>normalize: true</code> divides by the positive mask sum <code>3</code>.</li><li>The boundary follows <code>options.mode</code> (default <code>'nearest'</code>; <code>'constant'</code> uses <code>options.cval</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">robinson3(
   [
     [0, 0, 1],
@@ -68,7 +68,7 @@ th { background: var(--surface); }
   ],
   { cval: 0, mode: 'constant' }
 ); // =&gt; [[0,2,1],[0,3,0],[0,2,1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="robinson5.html"><code>robinson5</code></a> weights the middle row more, and <a href="../r/roberts.html"><code>roberts</code></a> is the 2x2 diagonal form.</p>
 </div>
 </body>

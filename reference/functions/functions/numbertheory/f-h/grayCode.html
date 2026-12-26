@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; grayCode</div>
 </header>
-<h1>grayCode</h1>
+<h1 id="graycode">grayCode</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/sequences.ts"><code>functions/src/numbertheory/sequences.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">grayCode(bits: number): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/binomialMod.html"><code>binomialMod</code></a> · <a href="../c-e/compositionsGen.html"><code>compositionsGen</code></a> · <a href="../c-e/delannoy.html"><code>delannoy</code></a> · <a href="../c-e/eulerianNumber.html"><code>eulerianNumber</code></a> · <a href="../i-l/integerPartitionsGen.html"><code>integerPartitionsGen</code></a> · <a href="../i-l/lahNumber.html"><code>lahNumber</code></a> · <a href="../m-o/motzkin.html"><code>motzkin</code></a> · <a href="../m-o/narayana.html"><code>narayana</code></a></p>
 <p>Generate the binary reflected Gray code of a given width.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>grayCode(bits)</code> returns the <code>2^bits</code> codewords in reflected order using <code>i XOR (i &gt;&gt; 1)</code>.</li><li>Consecutive codewords differ in exactly one bit, and the last differs from the first in one bit for <code>bits &gt;= 1</code>.</li><li><code>bits</code> must be an integer from 0 to 30; <code>grayCode(0)</code> is <code>[0]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">grayCode(3); // =&gt; [0, 1, 3, 2, 6, 7, 5, 4]
 grayCode(0); // =&gt; [0]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">grayCode(1); // =&gt; [0, 1]
 grayCode(4); // =&gt; [0, 1, 3, 2, 6, 7, 5, 4, 12, 13, 15, 14, 10, 11, 9, 8]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r-t/thueMorse.html"><code>thueMorse</code></a> and <a href="../r-t/rudinShapiro.html"><code>rudinShapiro</code></a> for other binary sequences and <a href="../a-b/bitFlip.html"><code>bitFlip</code></a> for single-bit changes.</p>
 </div>
 </body>

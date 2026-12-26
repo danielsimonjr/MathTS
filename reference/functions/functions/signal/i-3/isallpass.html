@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; isallpass</div>
 </header>
-<h1>isallpass</h1>
+<h1 id="isallpass">isallpass</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/systems/system-analysis.ts"><code>functions/src/signal/systems/system-analysis.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/systems/system-analysis.ts"><code>signal/src/signal/systems/system-analysis.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">isallpass(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], tol = Math.pow(Number.EPSILON, 2 / 3)): boolean</code></pre>
+<pre><code class="language-ts">isallpass(b: RealVec | VectorMatrix, a?: RealVec | VectorMatrix, tol?: number): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="../e/eqtflength.html"><code>eqtflength</code></a> · <a href="../f-1/filternorm.html"><code>filternorm</code></a> · <a href="../f-3/freqs.html"><code>freqs</code></a> · <a href="../f-3/freqz_sos.html"><code>freqz_sos</code></a> · <a href="impz.html"><code>impz</code></a> · <a href="impzlength.html"><code>impzlength</code></a> · <a href="isfir.html"><code>isfir</code></a> · <a href="islinphase.html"><code>islinphase</code></a></p>
 <p>Whether a filter is allpass.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>isallpass(b, a, tol?)</code> holds when the magnitude response of <code>b / a</code> is constant at every frequency, within the tolerance (MATLAB <code>isallpass</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">isallpass([1, 0.5], [0.5, 1]); // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="isstable.html"><code>isstable</code></a> checks the poles, and <a href="../d-1/designHalfbandIIR.html"><code>designHalfbandIIR</code></a> builds two allpass branches.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; nullish</div>
 </header>
-<h1>nullish</h1>
+<h1 id="nullish">nullish</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/logical.ts"><code>functions/src/typed/logical.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">nullish&lt;Left, Right&gt;(left: Left, right: Right): Left extends null | undefined ? Right : Left</code></pre>
 <p><strong>See Also:</strong> <a href="../a-1/and.html"><code>and</code></a> · <a href="not.html"><code>not</code></a> · <a href="../o/or.html"><code>or</code></a> · <a href="../w-z/xnor.html"><code>xnor</code></a> · <a href="../w-z/xor.html"><code>xor</code></a></p>
 <p>Nullish coalescing: return the right operand only when the left is <code>null</code> or <code>undefined</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>a</code>, <code>b</code> — Any values; <code>0</code>, <code>false</code>, and <code>''</code> are NOT nullish and return <code>a</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">nullish(null, 5); // =&gt; 5
 nullish(0, 5); // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../o/or.html"><code>or</code></a> treats falsy values as false.</p>
 </div>
 </body>

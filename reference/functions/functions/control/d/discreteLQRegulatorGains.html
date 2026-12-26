@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; discreteLQRegulatorGains</div>
 </header>
-<h1>discreteLQRegulatorGains</h1>
+<h1 id="discretelqregulatorgains">discreteLQRegulatorGains</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/estimation-regulation/named-gains.ts"><code>functions/src/control/estimation-regulation/named-gains.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">discreteLQRegulatorGains(sys: LtiModelInput, weights: RegulatorWeights, Ts: number): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="discreteLQEstimatorGains.html"><code>discreteLQEstimatorGains</code></a> · <a href="../e-h/estimatorGains.html"><code>estimatorGains</code></a> · <a href="../e-h/estimatorRegulator.html"><code>estimatorRegulator</code></a> · <a href="../e-h/fullInformationOutputRegulator.html"><code>fullInformationOutputRegulator</code></a> · <a href="../l-m/lqEstimatorGains.html"><code>lqEstimatorGains</code></a> · <a href="../l-m/lqOutputRegulatorGains.html"><code>lqOutputRegulatorGains</code></a> · <a href="../l-m/lqgRegulator.html"><code>lqgRegulator</code></a> · <a href="../s-1/stateOutputEstimator.html"><code>stateOutputEstimator</code></a></p>
 <p>State-feedback gain of the sampled system, for a continuous cost.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The plant is continuous and sampled with period <code>Ts</code>; the cost is the continuous integral <code>x^T Q x + u^T R u + 2 x^T P u</code>.</li><li><code>weights</code> holds <code>[Q, R]</code> or <code>[Q, R, P]</code>, and a scalar means a multiple of the identity.</li><li>Returns <code>K</code> with <code>u = -K x</code>.</li><li><a href="../l-m/lqrd.html"><code>lqrd</code></a> is the same design under the MATLAB name.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const k = discreteLQRegulatorGains(ss([[0]], [[1]], [[1]], [[0]]), [1, 1], 0.1);
 k.length; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../l-m/lqrd.html"><code>lqrd</code></a>, <a href="../l-m/lqi.html"><code>lqi</code></a>, <a href="discreteLQEstimatorGains.html"><code>discreteLQEstimatorGains</code></a>.</p>
 </div>
 </body>

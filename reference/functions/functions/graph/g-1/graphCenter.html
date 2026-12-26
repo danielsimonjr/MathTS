@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; graphCenter</div>
 </header>
-<h1>graphCenter</h1>
+<h1 id="graphcenter">graphCenter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/graph-measures.ts"><code>functions/src/graph/parity-1660/graph-measures.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">graphCenter(input: GraphInput, options: GraphDistanceOptions = {}): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="graphDensity.html"><code>graphDensity</code></a> · <a href="graphHub.html"><code>graphHub</code></a> · <a href="graphLinkEfficiency.html"><code>graphLinkEfficiency</code></a> · <a href="graphPeriphery.html"><code>graphPeriphery</code></a> · <a href="graphRadius.html"><code>graphRadius</code></a> · <a href="graphReciprocity.html"><code>graphReciprocity</code></a> · <a href="../h/hitsCentrality.html"><code>hitsCentrality</code></a> · <a href="../j-l/linkRankCentrality.html"><code>linkRankCentrality</code></a></p>
 <p>The center: the vertices with the smallest eccentricity.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns the vertex indices in ascending order.</li><li>A connected graph has at least one center vertex; the center of a path is its middle vertex or its two middle vertices.</li><li>For a disconnected undirected graph every vertex has infinite eccentricity, so the whole vertex set is returned.</li><li><code>options.directed</code> and <code>options.weighted</code> select how the distances are read.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">graphCenter(pathGraph(5)); // =&gt; [2]
 graphCenter(cycleGraph(5)); // =&gt; [0,1,2,3,4]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="graphRadius.html"><code>graphRadius</code></a>, <a href="graphPeriphery.html"><code>graphPeriphery</code></a>, <a href="../v-1/vertexEccentricity.html"><code>vertexEccentricity</code></a>.</p>
 </div>
 </body>

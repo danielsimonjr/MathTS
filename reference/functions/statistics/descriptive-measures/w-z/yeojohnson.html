@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; yeojohnson</div>
 </header>
-<h1>yeojohnson</h1>
+<h1 id="yeojohnson">yeojohnson</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/yeojohnson.ts"><code>statistics/src/descriptive-measures/yeojohnson.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,15 +57,15 @@ th { background: var(--surface); }
 yeojohnson(x: DescriptiveVector, lmbda?: null, opts?: YeoJohnsonOptions): YeoJohnsonResult</code></pre>
 <p><strong>See Also:</strong> <a href="yeojohnson_llf.html"><code>yeojohnson_llf</code></a> · <a href="yeojohnson_normmax.html"><code>yeojohnson_normmax</code></a> · <a href="yeojohnson_normplot.html"><code>yeojohnson_normplot</code></a></p>
 <p>Yeo-Johnson power transformation, the Box-Cox family made valid for negative data.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>yeojohnson(x, lmbda)</code> transforms with the fixed parameter; <code>yeojohnson(x, null)</code> estimates the maximum-likelihood <code>λ</code> and returns <code>{ transformed, lmbda }</code>.</li><li>The formula for <code>x ≥ 0</code> with <code>λ ≠ 0</code> is <code>((x + 1)^λ − 1)/λ</code>; the negative branches mirror it.</li><li><code>{ nanPolicy }</code> is <code>'propagate'</code> (default), <code>'omit'</code>, or <code>'raise'</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">yeojohnson([1, 2, 3, 4], 0.5); // =&gt; [0.8284271247461901, 1.4641016151377544, 2, 2.472135954999579]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">yeojohnson([-1, 0, 1], null).lmbda; // =&gt; 0.9999999603310219</code></pre>
-<h2>See Also</h2>
-<p><a href="../a-c/boxcox.html"><code>boxcox</code></a> is the positive-data-only sibling.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../_-c/boxcox.html"><code>boxcox</code></a> is the positive-data-only sibling.</p>
 </div>
 </body>
 </html>

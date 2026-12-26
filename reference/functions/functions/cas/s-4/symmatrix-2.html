@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; symmatrix-2</div>
 </header>
-<h1>symmatrix</h1>
+<h1 id="symmatrix">symmatrix</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-toolbox/sym-matrix-variables.ts"><code>functions/src/cas/symbolic-toolbox/sym-matrix-variables.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">symmatrix(value: string | SymMatrixInput, size: number | readonly [number, number] = 1): SymMatrixExpr</code></pre>
 <p><strong>See Also:</strong> <a href="../s-3/symfunmatrix.html"><code>symfunmatrix</code></a> · <a href="symfunmatrix2symfun.html"><code>symfunmatrix2symfun</code></a> · <a href="symmatrix2sym.html"><code>symmatrix2sym</code></a></p>
 <p>A symbolic matrix variable.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>symmatrix(value, size?)</code> builds the symbolic matrix variable from a name (or evaluates a matrix of entries); <code>size</code> is <code>[rows, columns]</code> or one number for a square matrix, default <code>[1, 1]</code>.</li><li><code>symmatrix2sym</code> writes it with entry names, and <code>symfunmatrix</code> builds functions of it.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">symmatrix('T', 2, 2).size; // =&gt; [2, 2]
 symmatrix2sym(symmatrix('A', 2).transpose()).toArray()[0][1]; // =&gt; 'A2_1'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="symmatrix2sym.html"><code>symmatrix2sym</code></a>, <a href="../s-3/symfunmatrix.html"><code>symfunmatrix</code></a>, <a href="../s-2/symMatrix.html"><code>symMatrix</code></a></p>
 </div>
 </body>

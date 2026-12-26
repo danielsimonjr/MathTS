@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">transforms</a> &rsaquo; quaternionPow</div>
 </header>
-<h1>quaternionPow</h1>
+<h1 id="quaternionpow">quaternionPow</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/transforms/quaternion.ts"><code>geometry/src/transforms/quaternion.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -57,19 +57,19 @@ th { background: var(--surface); }
 quaternionPow(a: VectorMatrix, t: number): OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="quaternionConjugate.html"><code>quaternionConjugate</code></a> · <a href="quaternionExp.html"><code>quaternionExp</code></a> · <a href="quaternionFromAxisAngle.html"><code>quaternionFromAxisAngle</code></a> · <a href="quaternionFromEuler.html"><code>quaternionFromEuler</code></a> · <a href="quaternionFromRotationMatrix.html"><code>quaternionFromRotationMatrix</code></a> · <a href="quaternionInverse.html"><code>quaternionInverse</code></a> · <a href="quaternionLog.html"><code>quaternionLog</code></a> · <a href="quaternionMultiply.html"><code>quaternionMultiply</code></a></p>
 <p>Quaternion power: <code>pow(q, t) = exp(t·log(q))</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>For a unit quaternion the power scales the rotation angle by <code>t</code> about the same axis (<code>t = 1</code> is <code>q</code>, <code>t = 0</code> is the identity, <code>t = 2</code> doubles the rotation).</li><li>Generally the result magnitude is <code>|q|^t</code>, so fractional powers on non-unit inputs interpolate the scale too.</li><li>The zero quaternion throws (through <code>quaternionLog</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const qz = [0.70710678, 0, 0, 0.70710678];
 quaternionPow(qz, 0.5); // =&gt; [0.9238795317361371, 0, 0, 0.38268343204401234]</code></pre>
 <p>Half the 90° rotation is the 45° rotation.</p>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const qz = [0.70710678, 0, 0, 0.70710678];
 quaternionPow(qz, 0); // =&gt; [1, 0, 0, 0]
 quaternionPow(qz, 2); // =&gt; [6.123233975186806e-17, 0, 0, 0.9999999966439368]</code></pre>
-<h2>See Also</h2>
-<p><code>quaternionLog</code> and <code>quaternionExp</code> are the halves this composes; <code>slerp</code> interpolates between two quaternions instead of one.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="quaternionLog.html"><code>quaternionLog</code></a> and <a href="quaternionExp.html"><code>quaternionExp</code></a> are the halves this composes; <a href="slerp.html"><code>slerp</code></a> interpolates between two quaternions instead of one.</p>
 </div>
 </body>
 </html>

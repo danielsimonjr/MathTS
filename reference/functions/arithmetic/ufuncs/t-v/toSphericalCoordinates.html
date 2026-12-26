@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">ufuncs</a> &rsaquo; toSphericalCoordinates</div>
 </header>
-<h1>toSphericalCoordinates</h1>
+<h1 id="tosphericalcoordinates">toSphericalCoordinates</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/ufuncs/coordinates-angles.ts"><code>arithmetic/src/ufuncs/coordinates-angles.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,21 +56,21 @@ th { background: var(--surface); }
 <pre><code class="language-ts">toSphericalCoordinates(coords: unknown): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../a-e/angleBisector.html"><code>angleBisector</code></a> · <a href="../a-e/anglePath.html"><code>anglePath</code></a> · <a href="../a-e/anglePath3D.html"><code>anglePath3D</code></a> · <a href="../a-e/angleVector.html"><code>angleVector</code></a> · <a href="../a-e/circlePoints.html"><code>circlePoints</code></a> · <a href="../a-e/dihedralAngle.html"><code>dihedralAngle</code></a> · <a href="../a-e/eulerMatrix.html"><code>eulerMatrix</code></a> · <a href="../f-n/fromPolarCoordinates.html"><code>fromPolarCoordinates</code></a></p>
 <p>Convert Cartesian coordinates <code>[x, y, z]</code> to spherical coordinates <code>[r, theta, phi]</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>r</code> is the 3-D magnitude; <code>theta</code> is in <code>[0, pi]</code> and <code>phi</code> is in <code>(-pi, pi]</code>.</li><li>The origin returns <code>[0, 0, 0]</code>; a point on the z-axis returns <code>phi = 0</code>.</li><li>The input can be one point or an array/Matrix of 3-D points.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">toSphericalCoordinates([0, 0, 5]); // =&gt; [5, 0, 0]
 toSphericalCoordinates([1, 0, 0]); // =&gt; [1, 1.5707963267948966, 0]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">toSphericalCoordinates([
   [1, 0, 0],
   [0, 1, 0],
 ]); // =&gt; [[1, 1.5707963267948966, 0], [1, 1.5707963267948966, 1.5707963267948966]]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">toSphericalCoordinates([0, 0, 0]); // =&gt; [0, 0, 0]</code></pre>
-<h2>See Also</h2>
-<p><code>fromSphericalCoordinates</code>, <code>toPolarCoordinates</code>, and <code>vectorAngle</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../f-n/fromSphericalCoordinates.html"><code>fromSphericalCoordinates</code></a>, <a href="toPolarCoordinates.html"><code>toPolarCoordinates</code></a>, and <a href="vectorAngle.html"><code>vectorAngle</code></a>.</p>
 </div>
 </body>
 </html>

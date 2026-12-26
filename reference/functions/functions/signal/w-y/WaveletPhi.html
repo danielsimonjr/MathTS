@@ -48,24 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; WaveletPhi</div>
 </header>
-<h1>WaveletPhi</h1>
+<h1 id="waveletphi">WaveletPhi</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/wavelets/scaling-and-wavelet-functions.ts"><code>functions/src/signal/wavelets/scaling-and-wavelet-functions.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/wavelets/scaling-and-wavelet-functions.ts"><code>signal/src/signal/wavelets/scaling-and-wavelet-functions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">WaveletPhi(wave: WaveletSpec, x: number, opts?: WaveletFunctionOptions): number
-WaveletPhi(wave: WaveletSpec, x: SignalInput, opts?: WaveletFunctionOptions): number[]
-WaveletPhi(wave: WaveletSpec, x: number | SignalInput, opts?: WaveletFunctionOptions): number | number[]</code></pre>
+WaveletPhi(wave: WaveletSpec, x: SignalInput, opts?: WaveletFunctionOptions): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="WaveletPsi.html"><code>WaveletPsi</code></a></p>
 <p>Scaling function of a wavelet.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>WaveletPhi(wave, x, opts?)</code> evaluates the scaling function: for a wavelet with finite filters it solves the refinement equation <code>φ(x) = 2 Σ a_n φ(2x - n)</code> at the exact binary value of <code>x</code> (Daubechies and Lagarias); the others have closed forms or a Fourier integral.</li><li>The wavelet is a name, <code>[family, order]</code>, or a wavelet object; <code>x</code> is a point or a vector of points.</li><li><code>{ form: 'Dual' }</code> evaluates the dual scaling function of a biorthogonal wavelet (default <code>'Primal'</code>).</li><li>Throws a <code>RangeError</code> for a wavelet without a scaling function, such as <code>MorletWavelet()</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">WaveletPhi('haar', 0.25); // =&gt; 1</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">WaveletPhi('haar', [0.25, 0.75]); // =&gt; [1, 1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="WaveletPsi.html"><code>WaveletPsi</code></a> is the wavelet function and <a href="WaveletFilterCoefficients.html"><code>WaveletFilterCoefficients</code></a> gives the filters that both use.</p>
 </div>
 </body>

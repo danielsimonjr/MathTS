@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imresize3</div>
 </header>
-<h1>imresize3</h1>
+<h1 id="imresize3">imresize3</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-geom/resize.ts"><code>functions/src/image/img-geom/resize.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-geom/resize.ts"><code>image/src/img-geom/resize.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">imresize3(volume: Image3D, size: number | readonly [number, number, number], options: ResizeOptions = {}): Image3D</code></pre>
-<p><strong>See Also:</strong> <a href="../i-4/impyramid.html"><code>impyramid</code></a> · <a href="imresize.html"><code>imresize</code></a></p>
+<pre><code class="language-ts">imresize3(volume: Image3D, size: number | readonly [number, number, number], options?: ResizeOptions): Image3D</code></pre>
+<p><strong>See Also:</strong> <a href="impyramid.html"><code>impyramid</code></a> · <a href="imresize.html"><code>imresize</code></a></p>
 <p>Resizes a 3-D volume by scale or to a target size (MATLAB <code>imresize3</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imresize3(volume, size, options?)</code> maps the three spatial axes to <code>size</code> (a scale number or a <code>[depth, rows, cols]</code> triple) with <code>options.method</code> interpolation and <code>options.padding</code>.</li><li>The input must be a 3-D volume.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Scale 1 stays the identity.</p>
 <pre><code class="language-ts">imresize3(
   [
@@ -70,7 +70,7 @@ th { background: var(--surface); }
   ],
   [1, 1, 2]
 ); // =&gt; [[[2,3]]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="imresize.html"><code>imresize</code></a> resizes images, and <a href="../n-q/ndZoom.html"><code>ndZoom</code></a> is the SciPy surface.</p>
 </div>
 </body>

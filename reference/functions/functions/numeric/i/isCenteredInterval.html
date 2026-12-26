@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; isCenteredInterval</div>
 </header>
-<h1>isCenteredInterval</h1>
+<h1 id="iscenteredinterval">isCenteredInterval</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/elementwise-and-fitting/interval.ts"><code>functions/src/numeric/elementwise-and-fitting/interval.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">isCenteredInterval(value: unknown): value is CenteredInterval</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/centeredInterval.html"><code>centeredInterval</code></a> · <a href="interval.html"><code>interval</code></a> · <a href="intervalIntersection.html"><code>intervalIntersection</code></a> · <a href="intervalMemberQ.html"><code>intervalMemberQ</code></a> · <a href="intervalUnion.html"><code>intervalUnion</code></a> · <a href="isInterval.html"><code>isInterval</code></a></p>
 <p>Type check for the center-radius interval.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>isCenteredInterval(value)</code> reports whether <code>value</code> was built by <code>centeredInterval</code> — the check reads the internal tag, so plain <code>{ center, radius }</code> objects fail it.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">isCenteredInterval(centeredInterval(1, 0.5)); // =&gt; true
 isCenteredInterval(interval(0, 1)); // =&gt; false</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-1/centeredInterval.html"><code>centeredInterval</code></a> builds the values, and <a href="isInterval.html"><code>isInterval</code></a> checks the bound-pair form.</p>
 </div>
 </body>

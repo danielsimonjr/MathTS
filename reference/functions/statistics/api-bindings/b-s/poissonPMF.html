@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">api-bindings</a> &rsaquo; poissonPMF</div>
 </header>
-<h1>poissonPMF</h1>
+<h1 id="poissonpmf">poissonPMF</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/api-bindings/densities.ts"><code>statistics/src/api-bindings/densities.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -58,13 +58,13 @@ poissonPMF(args_0: number, args_1: number): number
 poissonPMF(...args: unknown[]): number | Float64Array&lt;ArrayBufferLike&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="bernoulliPMF.html"><code>bernoulliPMF</code></a> · <a href="betaPDF.html"><code>betaPDF</code></a> · <a href="binomialPMF.html"><code>binomialPMF</code></a> · <a href="entropy.html"><code>entropy</code></a> · <a href="exponentialCDF.html"><code>exponentialCDF</code></a> · <a href="exponentialPDF.html"><code>exponentialPDF</code></a> · <a href="gammaPDF.html"><code>gammaPDF</code></a> · <a href="geometricPMF.html"><code>geometricPMF</code></a></p>
 <p>Poisson mass <code>PMF(k; lambda) = exp(-lambda) lambda^k / k!</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>lambda</code> is the expected count (positive); the computation runs in logarithms, so large <code>k</code> or <code>lambda</code> neither underflow nor overflow. A Float64Array of counts maps element-wise.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">poissonPMF(3, 2.5); // =&gt; 0.21376301724973648</code></pre>
-<h2>See Also</h2>
-<p><a href="binomialPMF.html"><code>binomialPMF</code></a> is the finite form; <code>PoissonProcess</code> (not a public export) is its process.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="binomialPMF.html"><code>binomialPMF</code></a> is the finite form; <a href="../../stochastic-processes/i-p/PoissonProcess.html"><code>PoissonProcess</code></a> (not a public export) is its process.</p>
 </div>
 </body>
 </html>

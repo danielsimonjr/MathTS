@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-functions</a> &rsaquo; estimated_cdf</div>
 </header>
-<h1>estimated_cdf</h1>
+<h1 id="estimated_cdf">estimated_cdf</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-functions/descriptive-p2-distributions.ts"><code>statistics/src/distribution-functions/descriptive-p2-distributions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">estimated_cdf(sample: DistNumericSeq | CensoredSample): EstimatedCdfResult</code></pre>
 <p><strong>See Also:</strong> <a href="CriticalityFailureImportance.html"><code>CriticalityFailureImportance</code></a> · <a href="CriticalitySuccessImportance.html"><code>CriticalitySuccessImportance</code></a> · <a href="../f-k/FussellVeselyImportance.html"><code>FussellVeselyImportance</code></a> · <a href="../f-k/ImprovementImportance.html"><code>ImprovementImportance</code></a> · <a href="../r-w/RiskAchievementImportance.html"><code>RiskAchievementImportance</code></a> · <a href="../r-w/RiskReductionImportance.html"><code>RiskReductionImportance</code></a> · <a href="../r-w/StructuralImportance.html"><code>StructuralImportance</code></a> · <a href="differential_entropy.html"><code>differential_entropy</code></a></p>
 <p>Empirical or Kaplan-Meier estimated CDF (<code>scipy.stats.ecdf</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>{ quantiles, probabilities }</code>, the step function of the sample; with right-censored input <code>{ uncensored, right }</code> the Kaplan-Meier estimator applies.</li><li><code>quantiles</code> are the distinct sample values in ascending order and <code>probabilities</code> the cumulative fractions at each.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const ec = estimated_cdf([1, 2, 2, 3]);
 ec.quantiles; // =&gt; [1, 2, 3]
 ec.probabilities; // =&gt; [0.25, 0.75, 1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../../descriptive-measures/s/sigmaclip.html"><code>sigmaclip</code></a> removes outliers before fitting an empirical CDF.</p>
 </div>
 </body>

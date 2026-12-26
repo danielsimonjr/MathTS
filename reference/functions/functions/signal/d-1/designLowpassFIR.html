@@ -48,20 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; designLowpassFIR</div>
 </header>
-<h1>designLowpassFIR</h1>
+<h1 id="designlowpassfir">designLowpassFIR</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filter-responses/response-designs.ts"><code>functions/src/signal/filter-responses/response-designs.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filter-responses/response-designs.ts"><code>signal/src/signal/filter-responses/response-designs.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">designLowpassFIR(opts: FirResponseOptions): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="designBandpassFIR.html"><code>designBandpassFIR</code></a> · <a href="designBandpassIIR.html"><code>designBandpassIIR</code></a> · <a href="designBandstopFIR.html"><code>designBandstopFIR</code></a> · <a href="designBandstopIIR.html"><code>designBandstopIIR</code></a> · <a href="designHighpassFIR.html"><code>designHighpassFIR</code></a> · <a href="designHighpassIIR.html"><code>designHighpassIIR</code></a> · <a href="designLowpassIIR.html"><code>designLowpassIIR</code></a> · <a href="../d-2/designNotchPeakIIR.html"><code>designNotchPeakIIR</code></a></p>
 <p>Lowpass FIR filter by the MATLAB one-call design.</p>
-<h2>Details</h2>
-<ul><li><code>designLowpassFIR(opts)</code> designs the FIR lowpass with the MATLAB <code>Name = Value</code> options.</li><li>With <code>cutoffFrequency</code> the window method makes a filter of <code>filterOrder</code> (default 50) taps, which gives <code>filterOrder + 1</code> coefficients.</li><li>With <code>passbandFrequency</code> and <code>stopbandFrequency</code> the filter is equiripple; without <code>filterOrder</code> it has the smallest order that meets <code>passbandRipple</code> and <code>stopbandAttenuation</code>.</li><li>An option that the design does not use throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">designLowpassFIR({ cutoffFrequency: 0.4, filterOrder: 30 }).length; // =&gt; 31</code></pre>
-<h2>See Also</h2>
+<h2 id="details">Details</h2>
+<ul><li><code>designLowpassFIR(opts)</code> designs the FIR lowpass with the MATLAB <code>Name = Value</code> options.</li><li>The window method takes <code>cutoffFrequency</code> and produces <code>filterOrder + 1</code> taps. The default order is 50. Give the cutoff in Hz when supplying <code>sampleRate</code>, or as a fraction of Nyquist otherwise.</li><li>With <code>passbandFrequency</code> and <code>stopbandFrequency</code> the default design is equiripple. Without <code>filterOrder</code> it has the smallest order that meets <code>passbandRipple</code> and <code>stopbandAttenuation</code>.</li><li>An option that the design does not use throws.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">const taps = designLowpassFIR({ cutoffFrequency: 0.4, filterOrder: 30 });
+taps.length; // =&gt; 31
+taps.reduce((sum, value) =&gt; sum + value, 0); // =&gt; 1</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="designHighpassFIR.html"><code>designHighpassFIR</code></a> and the band designs share the option table.</p>
 </div>
 </body>

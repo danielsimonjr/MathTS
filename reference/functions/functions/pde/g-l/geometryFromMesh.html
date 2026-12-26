@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; geometryFromMesh</div>
 </header>
-<h1>geometryFromMesh</h1>
+<h1 id="geometryfrommesh">geometryFromMesh</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-geometry/geometry-constructors.ts"><code>functions/src/pde/pde-geometry/geometry-constructors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">geometryFromMesh(modelOrNodes: GeometryAttachableModel | number[][], nodesOrElements: number[][], elementsArg?: number[][]): DiscreteGeometry</code></pre>
 <p><strong>See Also:</strong> <a href="../e-f/fegeometry.html"><code>fegeometry</code></a> · <a href="geometryFromEdges.html"><code>geometryFromEdges</code></a> · <a href="importGeometry.html"><code>importGeometry</code></a></p>
 <p>Creates a <code>DiscreteGeometry</code> from mesh <code>nodes</code> and <code>elements</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>geometryFromMesh(nodes, elements)</code> or <code>geometryFromMesh(model, nodes, elements)</code> — with a model, the geometry is attached and still returned. 2-D triangular meshes classify exterior boundary edges; 3-D tetrahedral meshes group boundary faces in coplanar clusters by normal angle.</li><li>The input elements are node indices (0-based here, as the JavaScript mesh arrays are written), and the classification runs without any external mesh library.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const nodes = [
   [0, 0],
   [1, 0],
@@ -72,7 +72,7 @@ const elems = [
 ];
 const g = geometryFromMesh(nodes, elems);
 geometryArea(g); // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e-f/fegeometry.html"><code>fegeometry</code></a> wraps the same mesh input, and <a href="geometryFromEdges.html"><code>geometryFromEdges</code></a> is the analytic counterpart.</p>
 </div>
 </body>

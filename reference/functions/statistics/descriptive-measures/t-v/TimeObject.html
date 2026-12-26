@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; TimeObject</div>
 </header>
-<h1>TimeObject</h1>
+<h1 id="timeobject">TimeObject</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/wolfram-and-mathcad-1685.ts"><code>statistics/src/descriptive-measures/wolfram-and-mathcad-1685.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">TimeObject(spec?: TimeObjectInput, opts?: TimeObjectOptions): TimeObjectValue</code></pre>
 <p><strong>See Also:</strong> <a href="TakeLargestBy.html"><code>TakeLargestBy</code></a> · <a href="TakeSmallest.html"><code>TakeSmallest</code></a> · <a href="TakeSmallestBy.html"><code>TakeSmallestBy</code></a> · <a href="VSmooth.html"><code>VSmooth</code></a> · <a href="VarianceEstimatorFunction.html"><code>VarianceEstimatorFunction</code></a> · <a href="VariogramFunction.html"><code>VariogramFunction</code></a> · <a href="../w-z/WatershedComponents.html"><code>WatershedComponents</code></a> · <a href="../w-z/Weights.html"><code>Weights</code></a></p>
 <p>A structured time-of-day value (<code>TimeObject</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Accepts <code>[hour, minute?, second?]</code>, an ISO time string (<code>&quot;HH:MM[:SS[.fff]][Z|±HH:MM]&quot;</code>), a <code>{ hour, minute?, second?, timeZone? }</code> record, or a <code>Date</code>; omitted, it is midnight.</li><li>The value holds <code>hour</code>, <code>minute</code>, <code>second</code>, optional <code>timeZone</code>, and <code>totalSeconds</code>, with methods <code>toString</code>, <code>toSeconds</code>, <code>compare</code>, <code>add</code> (wraps modulo 24 h), and <code>diff</code>.</li><li><code>hour</code>/<code>minute</code> must be integers in range and <code>second</code> finite in <code>[0, 60)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">TimeObject([12, 15, 30]).toString(); // =&gt; '12:15:30'
 TimeObject('09:05:07').hour; // =&gt; 9
 TimeObject([12, 15, 30]).toSeconds(); // =&gt; 44130</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">TimeObject('10:00').add(1800).toString(); // =&gt; '10:30:00'
 TimeObject([12, 15, 30]).compare(TimeObject([12, 15, 31])); // =&gt; -1</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../statistical-models/t-x/TimeSeries.html"><code>TimeSeries</code></a> pairs observations with their observation times.</p>
 </div>
 </body>
 </html>

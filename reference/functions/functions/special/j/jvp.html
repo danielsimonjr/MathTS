@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; jvp</div>
 </header>
-<h1>jvp</h1>
+<h1 id="jvp">jvp</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/bessel/bessel-scaled-derivatives.ts"><code>functions/src/special/bessel/bessel-scaled-derivatives.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">jvp&lt;T extends ComplexInput&gt;(nu: number, z: T, n = 1): ComplexResult&lt;T&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../h-1/h2vp.html"><code>h2vp</code></a> · <a href="../h-1/hankel1e.html"><code>hankel1e</code></a> · <a href="../h-1/hankel2e.html"><code>hankel2e</code></a> · <a href="../i-1/i0e.html"><code>i0e</code></a> · <a href="../i-1/i1e.html"><code>i1e</code></a> · <a href="../i-2/ive.html"><code>ive</code></a> · <a href="../i-2/ivp.html"><code>ivp</code></a> · <a href="jve.html"><code>jve</code></a></p>
 <p>The <code>n</code>-th derivative of the Bessel function <code>J_nu</code> with respect to <code>z</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Uses the DLMF 10.6.7 binomial sum of <code>J</code> at orders <code>nu - n, nu - n + 2, ..., nu + n</code>, so accuracy degrades smoothly: about <code>n/4</code> digits are lost.</li><li><code>n = 0</code> gives <code>J_nu(z)</code> itself. <code>n</code> must be an integer from 0 to 500 or the call throws; the default is <code>n = 1</code>, the SciPy <code>jvp(v, z)</code> behaviour.</li><li>Real <code>z</code> gives a <code>number</code>, complex <code>z</code> a <code>Complex</code>; arrays broadcast.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">jvp(0, 1); // =&gt; -0.44005058574493355</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">jvp(0, 2, 2); // =&gt; 0.06447162473720106</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-2/ivp.html"><code>ivp</code></a>, <a href="../k-2/kvp.html"><code>kvp</code></a>, <a href="../h-1/h2vp.html"><code>h2vp</code></a>.</p>
 </div>
 </body>

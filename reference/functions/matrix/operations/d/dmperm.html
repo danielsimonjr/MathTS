@@ -48,26 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; dmperm</div>
 </header>
-<h1>dmperm</h1>
+<h1 id="dmperm">dmperm</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/sparse-linalg/sparse-ordering.ts"><code>matrix/src/operations/sparse-linalg/sparse-ordering.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">dmperm(A: SparseMatrixInput): DmpermResult</code></pre>
-<p><strong>See Also:</strong> <a href="../c-1/colamd.html"><code>colamd</code></a> · <a href="../c-1/colperm.html"><code>colperm</code></a> · <a href="dissect.html"><code>dissect</code></a> · <a href="../e-f/equilibrate.html"><code>equilibrate</code></a> · <a href="../e-f/etree.html"><code>etree</code></a> · <a href="../g-i/isSptriangular.html"><code>isSptriangular</code></a> · <a href="../s-1/sparseConnectedComponents.html"><code>sparseConnectedComponents</code></a> · <a href="../s-2/spaugment.html"><code>spaugment</code></a></p>
+<p><strong>See Also:</strong> <a href="../c-1/colamd.html"><code>colamd</code></a> · <a href="../c-1/colperm.html"><code>colperm</code></a> · <a href="dissect.html"><code>dissect</code></a> · <a href="../e/equilibrate.html"><code>equilibrate</code></a> · <a href="../e/etree.html"><code>etree</code></a> · <a href="../i-j/isSptriangular.html"><code>isSptriangular</code></a> · <a href="../s-1/sparseConnectedComponents.html"><code>sparseConnectedComponents</code></a> · <a href="../s-2/spaugment.html"><code>spaugment</code></a></p>
 <p>Dulmage-Mendelsohn decomposition of a sparse matrix's structural pattern.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>dmperm(A)</code> returns <code>{ p, q, r, s, cc, rr }</code>: row and column permutations <code>p</code>, <code>q</code> put the maximum matching on the diagonal and expose the coarse (<code>cc</code>, <code>rr</code>) and fine (<code>r</code>, <code>s</code>) block structure of the nonzero pattern.</li><li>A full structural rank gives square diagonal blocks; unmatched rows/columns separate into the underdetermined and overdetermined boundary blocks that <code>cc</code> and <code>rr</code> bound.</li></ul>
-<h2>Options</h2>
-<ul><li>None.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = dmperm([
   [0, 2],
   [3, 0],
 ]);
 r.p[0] !== undefined &amp;&amp; r.q[0] !== undefined; // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-2/sprank.html"><code>sprank</code></a> gives just the structural rank number, and <a href="../c-1/colperm.html"><code>colperm</code></a> gives a cheap count-based ordering.</p>
 </div>
 </body>

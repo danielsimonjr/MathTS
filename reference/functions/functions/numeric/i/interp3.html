@@ -48,20 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; interp3</div>
 </header>
-<h1>interp3</h1>
+<h1 id="interp3">interp3</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/grid-nd.ts"><code>functions/src/numeric/splines-and-interpolation/grid-nd.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">interp3(x: SplineVectorInput, y: SplineVectorInput, z: SplineVectorInput, v: readonly (readonly (readonly number[])[])[], xq: number, yq: number, zq: number, method?: Interp23Method, extrapval?: number): number
-interp3(x: SplineVectorInput, y: SplineVectorInput, z: SplineVectorInput, v: readonly (readonly (readonly number[])[])[], xq: SplineVectorInput, yq: SplineVectorInput, zq: SplineVectorInput, method?: Interp23Method, extrapval?: number): number[]
-interp3(x: SplineVectorInput, y: SplineVectorInput, z: SplineVectorInput, v: readonly (readonly (readonly number[])[])[], xq: number | SplineVectorInput, yq: number | SplineVectorInput, zq: number | SplineVectorInput, method: Interp23Method = '...</code></pre>
+interp3(x: SplineVectorInput, y: SplineVectorInput, z: SplineVectorInput, v: readonly (readonly (readonly number[])[])[], xq: SplineVectorInput, yq: SplineVectorInput, zq: SplineVectorInput, method?: Interp23Method, extrapval?: number): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="interp2.html"><code>interp2</code></a></p>
 <p>3-D gridded interpolation (MATLAB <code>interp3</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>interp3(x, y, z, v, xq, yq, zq, method?, extrapval?)</code> interpolates the 3-D value array <code>v</code>, shape <code>[ny, nx, nz]</code> under the meshgrid convention, at the paired query coordinates with the same five methods as <code>interp2</code>.</li><li>Scalar queries return a number; paired 1-D vectors return one value per pair, in the same shape.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The affine field <code>f(x, y, z) = x + 2y + 3z</code> interpolates exactly:</p>
 <pre><code class="language-ts">const v = [
   [
@@ -74,7 +73,7 @@ interp3(x: SplineVectorInput, y: SplineVectorInput, z: SplineVectorInput, v: rea
   ],
 ];
 interp3([0, 1], [0, 1], [0, 1], v, 0.5, 0.5, 0.5); // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="interp2.html"><code>interp2</code></a> is the 2-D form, <a href="interpn.html"><code>interpn</code></a> the N-D generalization.</p>
 </div>
 </body>

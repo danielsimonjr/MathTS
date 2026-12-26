@@ -48,21 +48,25 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; parallelFFT</div>
 </header>
-<h1>parallelFFT</h1>
+<h1 id="parallelfft">parallelFFT</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/signal-processing/fft.ts"><code>functions/src/typed/signal-processing/fft.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/typed/signal-processing/fft.ts"><code>signal/src/typed/signal-processing/fft.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
+<p><strong>Optional dispatch:</strong> WebGPU (f32) · worker pool (<code>fftBatch</code>). Availability depends on the input and runtime policy.</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">parallelFFT(a: readonly number[]): { real: Float64Array; imag: Float64Array; originalLength: number; }
 function parallelFFT(a: NumberTypedArray): Promise&lt;{ real: Float64Array; imag: Float64Array; originalLength: number; }&gt;;</code></pre>
+<p><strong>Aliases:</strong> <code>fft</code></p>
 <p><strong>See Also:</strong> <a href="parallelFFTMagnitude.html"><code>parallelFFTMagnitude</code></a> · <a href="parallelFFTPower.html"><code>parallelFFTPower</code></a> · <a href="parallelIFFT.html"><code>parallelIFFT</code></a></p>
 <p>FFT with typed dispatch: synchronous for plain arrays, worker-parallel for <code>NumberTypedArray</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>a</code> — Plain array (synchronous <code>{ real, imag, originalLength }</code>) or typed array (<code>Promise</code>).</li><li>The transform is zero-padded to a power of two; <code>originalLength</code> reports the input length.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">parallelFFT([1, 2, 3, 4]).originalLength; // =&gt; 4</code></pre>
-<h2>See Also</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">parallelFFT([1, 2, 3, 4]).originalLength; // =&gt; 4
+const spectrum = await parallelFFT(Float64Array.of(1, 0));
+Array.from(spectrum.real); // =&gt; [1, 1]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="parallelIFFT.html"><code>parallelIFFT</code></a> is the inverse, <a href="parallelFFTMagnitude.html"><code>parallelFFTMagnitude</code></a> and <a href="parallelFFTPower.html"><code>parallelFFTPower</code></a> reduce.</p>
 </div>
 </body>

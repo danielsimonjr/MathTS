@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; legval2d</div>
 </header>
-<h1>legval2d</h1>
+<h1 id="legval2d">legval2d</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/polynomial/orthogonal-series/legendre-series.ts"><code>functions/src/typed/polynomial/orthogonal-series/legendre-series.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,15 +57,15 @@ th { background: var(--surface); }
 legval2d(x: SeriesOperand, y: SeriesOperand, c: SeriesOperand): SeriesValue | OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="../l-2/leg2poly.html"><code>leg2poly</code></a> · <a href="../l-2/legadd.html"><code>legadd</code></a> · <a href="../l-2/legcompanion.html"><code>legcompanion</code></a> · <a href="../l-2/legder.html"><code>legder</code></a> · <a href="../l-2/legdiv.html"><code>legdiv</code></a> · <a href="../l-2/legfit.html"><code>legfit</code></a> · <a href="../l-2/legfromroots.html"><code>legfromroots</code></a> · <a href="../l-2/leggrid2d.html"><code>leggrid2d</code></a></p>
 <p>Values of the 2-D Legendre series <code>sum c[i][j] P_i(x) P_j(y)</code> at paired points, as <code>numpy.polynomial.legendre.legval2d</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>x</code> — First coordinates.</li><li><code>y</code> — Second coordinates, with the shape of <code>x</code>.</li><li><code>c</code> — Coefficients <code>c[i][j]</code>.</li><li>Returns the values, with the shape of <code>x</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">legval2d(2, 3, [
   [1, 2],
   [3, 4],
 ]); // =&gt; 37</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../l-2/legadd.html"><code>legadd</code></a>, <a href="../l-2/legsub.html"><code>legsub</code></a>, <a href="../l-2/legmulx.html"><code>legmulx</code></a>, <a href="../l-2/legmul.html"><code>legmul</code></a> of the same series family.</p>
 </div>
 </body>

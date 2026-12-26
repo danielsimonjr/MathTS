@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; iscola</div>
 </header>
-<h1>iscola</h1>
+<h1 id="iscola">iscola</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/multirate/overlap-condition.ts"><code>functions/src/signal/multirate/overlap-condition.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/multirate/overlap-condition.ts"><code>signal/src/signal/multirate/overlap-condition.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">iscola(window: SignalInput, noverlap: number, method: 'ola' | 'wola' = 'ola', tol = 1e-10): IscolaResult</code></pre>
+<pre><code class="language-ts">iscola(window: SignalInput, noverlap: number, method?: 'ola' | 'wola', tol?: number): IscolaResult</code></pre>
 <p>COLA condition of a window by the MATLAB test.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>iscola(window, noverlap, method?, tol?)</code> returns the <code>{ isCola, median, maxDeviation }</code> of the overlap test: with <code>'ola'</code> the shifted windows must sum to a constant, with <code>'wola'</code> their squares (MATLAB <code>iscola</code>).</li><li><code>checkCOLA</code> is the SciPy form of the <code>'ola'</code> test.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const c = iscola([1, 1, 1, 1], 2);
 c.isCola; // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-1/checkCOLA.html"><code>checkCOLA</code></a> is the boolean SciPy test.</p>
 </div>
 </body>

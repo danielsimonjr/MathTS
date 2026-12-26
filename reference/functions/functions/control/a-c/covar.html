@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; covar</div>
 </header>
-<h1>covar</h1>
+<h1 id="covar">covar</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/state-realizations/gramians.ts"><code>functions/src/control/state-realizations/gramians.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">covar(sys: LtiModelInput, W: number | ControlMatrixInput): CovarianceResult</code></pre>
 <p><strong>See Also:</strong> <a href="controllabilityGramian.html"><code>controllabilityGramian</code></a> · <a href="../d/dlyapchol.html"><code>dlyapchol</code></a> · <a href="../e-h/gram.html"><code>gram</code></a> · <a href="../e-h/hsvd.html"><code>hsvd</code></a> · <a href="../l-m/lyapchol.html"><code>lyapchol</code></a> · <a href="../n-o/observabilityGramian.html"><code>observabilityGramian</code></a></p>
 <p>Output and state covariance for a white-noise input.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>W</code> is the intensity of the input in continuous time, or its covariance in discrete time; a scalar means that multiple of the identity.</li><li>Returns <code>{ P, Q }</code>, the output covariance and the state covariance.</li><li>In continuous time an output with direct noise feedthrough has infinite variance, so its entry of <code>P</code> is infinite.</li><li>A unit gain on a first-order pole at <code>-1</code> with unit intensity gives <code>P = 2</code> and <code>Q = 0.5</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = covar(ss([[-1]], [[1]], [[2]], [[0]]), 1);
 r.P; // =&gt; [[2]]
 r.Q; // =&gt; [[0.5]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e-h/gram.html"><code>gram</code></a>, <a href="../l-m/lyapchol.html"><code>lyapchol</code></a>, <a href="../i-k/kalman.html"><code>kalman</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; diracDelta</div>
 </header>
-<h1>diracDelta</h1>
+<h1 id="diracdelta">diracDelta</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/generalized-functions/steps-and-impulses.ts"><code>functions/src/special/generalized-functions/steps-and-impulses.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -59,12 +59,13 @@ diracDelta(args_0: Float64Array&lt;ArrayBufferLike&gt;): Float64Array&lt;ArrayBu
 diracDelta(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="dirac.html"><code>dirac</code></a> · <a href="diracComb.html"><code>diracComb</code></a> · <a href="discreteIndicator.html"><code>discreteIndicator</code></a> · <a href="../h-1/heavisideLambda.html"><code>heavisideLambda</code></a> · <a href="../h-1/heavisidePi.html"><code>heavisidePi</code></a> · <a href="../h-1/heavisideTheta.html"><code>heavisideTheta</code></a> · <a href="../q-r/ramp.html"><code>ramp</code></a> · <a href="../q-r/rectangularPulse.html"><code>rectangularPulse</code></a></p>
 <p>Dirac delta as a pointwise value: <code>Infinity</code> at 0, <code>0</code> elsewhere.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The impulse has no finite pointwise value; this function gives the pointwise form (<code>Infinity</code> at 0). Use the distribution form for quadrature.</li><li>Multi-argument forms multiply per variable.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">diracDelta(0); // =&gt; Infinity
 diracDelta(0.5); // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="diracComb.html"><code>diracComb</code></a>, <a href="../h-1/heavisideTheta.html"><code>heavisideTheta</code></a>.</p>
 </div>
 </body>

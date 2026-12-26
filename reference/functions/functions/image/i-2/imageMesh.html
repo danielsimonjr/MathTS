@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imageMesh</div>
 </header>
-<h1>imageMesh</h1>
+<h1 id="imagemesh">imageMesh</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-regions/segmentation-components.ts"><code>functions/src/image/img-regions/segmentation-components.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-regions/segmentation-components.ts"><code>image/src/img-regions/segmentation-components.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">imageMesh(image: Image2D, options: ImageMeshOptions = {}): ImageMeshResult</code></pre>
+<pre><code class="language-ts">imageMesh(image: Image2D, options?: ImageMeshOptions): ImageMeshResult</code></pre>
 <p><strong>See Also:</strong> <a href="imageForestingComponents.html"><code>imageForestingComponents</code></a> · <a href="imageSegmentationComponents.html"><code>imageSegmentationComponents</code></a> · <a href="imageSegmentationFilter.html"><code>imageSegmentationFilter</code></a></p>
 <p>Boundary mesh of a binary region (Wolfram <code>ImageMesh</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imageMesh(image, options?)</code> binarizes at <code>options.threshold</code> (default the midpoint) and returns <code>{ positions, faces, ... }</code> — the region boundary as corner coordinates and cells, by the <code>'exact'</code> pixel-edge method (default) or <code>'marchingSquares'</code>.</li><li>Unknown method names throw; an empty mask yields an empty mesh.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A two-corner region yields the mesh record.</p>
 <pre><code class="language-ts">Object.keys(
   imageMesh([
@@ -67,7 +67,7 @@ th { background: var(--surface); }
     [0, 1],
   ])
 ).length; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m/morphologicalPerimeter.html"><code>morphologicalPerimeter</code></a> reads the boundary pixels.</p>
 </div>
 </body>

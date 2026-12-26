@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; isPrimePower</div>
 </header>
-<h1>isPrimePower</h1>
+<h1 id="isprimepower">isPrimePower</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/arithmetic-functions.ts"><code>functions/src/numbertheory/arithmetic-functions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">isPrimePower(n: number): { p: number; k: number } | null</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/bigOmega.html"><code>bigOmega</code></a> · <a href="../c-e/collatzSteps.html"><code>collatzSteps</code></a> · <a href="../c-e/digitSum.html"><code>digitSum</code></a> · <a href="../c-e/digitalRoot.html"><code>digitalRoot</code></a> · <a href="integerNthRoot.html"><code>integerNthRoot</code></a> · <a href="isPerfect.html"><code>isPerfect</code></a> · <a href="isPerfectPower.html"><code>isPerfectPower</code></a> · <a href="isSquarefree.html"><code>isSquarefree</code></a></p>
 <p>Test whether a number is a power of one prime and return that prime and exponent.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>isPrimePower(n)</code> returns <code>{ p, k }</code> when <code>n = p^k</code> with <code>p</code> prime and <code>k &gt;= 1</code>; otherwise it returns <code>null</code>.</li><li>A prime itself is included with <code>k = 1</code>. The test uses the complete factorization and succeeds only when it has one distinct prime.</li><li>Values below 2 return <code>null</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">isPrimePower(27); // =&gt; {&quot;p&quot;:3,&quot;k&quot;:3}
 isPrimePower(12); // =&gt; null</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">isPrimePower(7); // =&gt; {&quot;p&quot;:7,&quot;k&quot;:1}
 isPrimePower(1); // =&gt; null</code></pre>
-<h2>See Also</h2>
-<p><a href="isPerfectPower.html"><code>isPerfectPower</code></a> for any integer base, <a href="../f-h/factorInteger.html"><code>factorInteger</code></a> for all prime factors, and <code>isPrime</code> for the primality test.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="isPerfectPower.html"><code>isPerfectPower</code></a> for any integer base, <a href="../f-h/factorInteger.html"><code>factorInteger</code></a> for all prime factors, and <a href="../../typed/i-1/isPrime.html"><code>isPrime</code></a> for the primality test.</p>
 </div>
 </body>
 </html>

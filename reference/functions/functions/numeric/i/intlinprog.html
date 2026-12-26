@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; intlinprog</div>
 </header>
-<h1>intlinprog</h1>
+<h1 id="intlinprog">intlinprog</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/mathprog/milp.ts"><code>functions/src/numeric/mathprog/milp.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">intlinprog(f: ProgramVector, intcon: readonly number[] | IntegerConstraint, opts: IntlinprogOptions = {}): IntlinprogResult</code></pre>
 <p><strong>See Also:</strong> <a href="../m/milp.html"><code>milp</code></a></p>
 <p>Mixed-integer linear programming (MATLAB <code>intlinprog</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>intlinprog(f, intcon, opts)</code> minimizes <code>f^T x</code> subject to <code>A x &lt;= b</code>, <code>Aeq x = beq</code> and <code>lb &lt;= x &lt;= ub</code>, with the variables at the zero-based <code>intcon</code> indices constrained to integers.</li><li>The result <code>{ x, exitflag, ... }</code> carries the MATLAB exit flag (<code>1</code> solved, negative flags for infeasible, unbounded and limit stops); a variable without bounds is free.</li><li><code>intcon</code> may also be an <code>integerConstraint</code> carrying semicontinuous and semi-integer variables.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A knapsack-style problem with one integer variable:</p>
 <pre><code class="language-ts">intlinprog([8, 1], [1], {
   A: [
@@ -69,8 +69,8 @@ th { background: var(--surface); }
   ],
   b: [14, -33, 20],
 }).x; // =&gt; [6.5, 7]</code></pre>
-<h2>See Also</h2>
-<p><a href="../m/milp.html"><code>milp</code></a> is the Wolfram-named form, and <code>intcon</code>'s <code>integerConstraint</code> carries the semicontinuous variables.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../m/milp.html"><code>milp</code></a> is the Wolfram-named form, and <code>intcon</code>'s <a href="integerConstraint.html"><code>integerConstraint</code></a> carries the semicontinuous variables.</p>
 </div>
 </body>
 </html>

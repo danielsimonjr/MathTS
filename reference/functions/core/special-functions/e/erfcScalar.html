@@ -48,27 +48,30 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special-functions</a> &rsaquo; erfcScalar</div>
 </header>
-<h1>erfcScalar</h1>
+<h1 id="erfcscalar">erfcScalar</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-core"><code>@danielsimonjr/mathts-core</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/core/src/special-functions/log-gamma-dd.ts"><code>core/src/special-functions/log-gamma-dd.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">erfcScalar(x: f64): f64</code></pre>
 <p>Complementary error function <code>erfcScalar(x) = 1 - erf(x)</code>.</p>
-<h2>Details</h2>
-<ul><li>Accurate to about <code>1e-16</code> and tail-safe: series evaluation for <code>|x| &lt; 1.5</code> and a continued-fraction asymptote above, so <code>erfc</code> of a large positive argument keeps its significant digits where <code>1 - erf(x)</code> would cancel.</li><li>A negative argument uses <code>erfc(x) = 2 - erfc(-x)</code>.</li><li><code>NaN</code> returns <code>NaN</code>; <code>+Infinity</code> returns <code>0</code>; <code>-Infinity</code> returns <code>2</code>.</li><li>The kernel is self-contained (<code>Math</code> only) so a WebWorker script can serialize it.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li>For nonnegative inputs below 1.5 the kernel uses a series. Above that range it evaluates the tail directly with a continued fraction. This avoids cancellation when <code>erf(x)</code> is very close to 1. A sufficiently small tail can still round to zero.</li></ul>
+<ul><li>A negative argument uses <code>erfc(x) = 2 - erfc(-x)</code>.</li><li><code>NaN</code> returns <code>NaN</code>; <code>+Infinity</code> returns <code>0</code>; <code>-Infinity</code> returns <code>2</code>.</li><li>The kernel is self-contained (<code>Math</code> only) so a WebWorker script can serialize it.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">erfcScalar(0); // =&gt; 1
 erfcScalar(1); // =&gt; 0.15729920705028522</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">erfcScalar(5); // =&gt; 1.537459794428035e-12
+erfcScalar(8) &gt; 0; // =&gt; true
+1 - erfcScalar(8); // =&gt; 1
 erfcScalar(-1); // =&gt; 1.8427007929497148</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">erfcScalar(Infinity); // =&gt; 0
 erfcScalar(-Infinity); // =&gt; 2</code></pre>
-<h2>See Also</h2>
-<p><code>lgamma</code>, and the statistics distributions that build on the normal CDF.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../../statistics/probability-laws/b-w/lgamma.html"><code>lgamma</code></a>, and the statistics distributions that build on the normal CDF.</p>
 </div>
 </body>
 </html>

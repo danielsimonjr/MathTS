@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; refinemesh</div>
 </header>
-<h1>refinemesh</h1>
+<h1 id="refinemesh">refinemesh</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-mesh/refine-mesh.ts"><code>functions/src/pde/pde-mesh/refine-mesh.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,16 +57,16 @@ th { background: var(--surface); }
 refinemesh(g: PDEGeometry | number[][], p: number[][], e: number[][], t: number[][], options?: PDERefineOptions): PDERefineResult
 refinemesh(first: FEMesh | PDEGeometry | number[][], second?: PDERefineOptions | number[][], e?: number[][], t?: number[][], last: PDERefineOptions = {}): FEMesh | PDERefineResult</code></pre>
 <p>Refines a 2-D mesh by edge midpoint splitting (MATLAB <code>refinemesh</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>refinemesh(dl, p, e, t, options?)</code> red-refines the classic matrices, splitting every edge at its midpoint: the <code>p</code> row grows from 61 to 217 points on the unit circle in the example.</li><li><code>refinemesh(mesh, options?)</code> refines an <code>FEMesh</code> object the same way; <code>options</code> carries the MATLAB refinement flags.</li><li>The refined <code>t</code> keeps the subdomain column, so per-cell coefficient assignments survive refinement.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const dl = decsg([1, 0, 0, 1], 'C1', ['C1']).dl;
 const m = initmesh(dl);
 const r = refinemesh(dl, m.p, m.e, m.t);
 m.p[0].length; // =&gt; 61
 r.p[0].length; // =&gt; 217</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g-l/initmesh.html"><code>initmesh</code></a> starts the mesh, and <a href="../g-l/jigglemesh.html"><code>jigglemesh</code></a> improves its quality.</p>
 </div>
 </body>

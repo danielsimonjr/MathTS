@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; minWeightFullBipartiteMatching</div>
 </header>
-<h1>minWeightFullBipartiteMatching</h1>
+<h1 id="minweightfullbipartitematching">minWeightFullBipartiteMatching</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1661/csgraph-reordering.ts"><code>functions/src/graph/parity-1661/csgraph-reordering.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">minWeightFullBipartiteMatching(matrix: NativeMatrixInput&lt;number[][]&gt;, options: FullBipartiteMatchingOptions = {}): FullBipartiteMatchingResult</code></pre>
 <p><strong>See Also:</strong> <a href="../p-r/reverseCuthillMckee.html"><code>reverseCuthillMckee</code></a> · <a href="../s/structuralRank.html"><code>structuralRank</code></a> · <a href="../w-y/yen.html"><code>yen</code></a></p>
 <p>Full matching of smallest total weight in a sparse weighted bipartite graph.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Every row or every column, whichever side is smaller, gets a partner.</li><li>The matrix is sparse: an entry <code>0</code> means no edge, which is the difference from <a href="../h/hungarian.html"><code>hungarian</code></a>.</li><li>Returns the matched pairs as row and column index arrays.</li><li>No full matching throws <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">minWeightFullBipartiteMatching([
   [3, 1],
   [2, 0],
 ]).rowInd; // =&gt; [0,1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../h/hungarian.html"><code>hungarian</code></a>, <a href="../j-l/linearSumAssignment.html"><code>linearSumAssignment</code></a>, <a href="maximumBipartiteMatching.html"><code>maximumBipartiteMatching</code></a>.</p>
 </div>
 </body>

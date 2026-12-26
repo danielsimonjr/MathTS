@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; SignedRegionDistance</div>
 </header>
-<h1>SignedRegionDistance</h1>
+<h1 id="signedregiondistance">SignedRegionDistance</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-base.ts"><code>geometry/src/regions/region-base.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,18 +57,18 @@ th { background: var(--surface); }
 SignedRegionDistance(region: RegionObject | Polyshape, point: readonly number[]): number</code></pre>
 <p><strong>See Also:</strong> <a href="../r-1/Region.html"><code>Region</code></a> · <a href="../r-1/RegionDimension.html"><code>RegionDimension</code></a> · <a href="../i-l/isRegionObject.html"><code>isRegionObject</code></a> · <a href="surfaceArea.html"><code>surfaceArea</code></a> · <a href="../t-y/volume.html"><code>volume</code></a></p>
 <p>Signed distance from a point to a region boundary (Mathematica <code>SignedRegionDistance</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>SignedRegionDistance(region, point)</code> returns the scalar signed distance; <code>SignedRegionDistance(region)</code> returns a reusable <code>(point) =&gt; number</code> evaluator.</li><li>Values are negative strictly inside, <code>0</code> on the boundary, positive outside. For curves and surfaces (<code>dimension &lt; embeddingDimension</code>) the value is non-negative.</li><li>The evaluator applies the region's own <code>signedDistance</code>; each region kind defines it exactly.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">SignedRegionDistance(Disk(), [0.5, 0.5]); // =&gt; -0.2928932188134524
 SignedRegionDistance(Disk(), [0, 2]); // =&gt; 1</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">SignedRegionDistance(Circle(), [0, 2]); // =&gt; 1
 const f = SignedRegionDistance(Disk());
 f([0, 0]); // =&gt; -1</code></pre>
-<h2>See Also</h2>
-<p><code>Disk</code>, <code>Circle</code>, and <code>regionDistanceFunction</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../d-f/Disk.html"><code>Disk</code></a>, <a href="../c/Circle.html"><code>Circle</code></a>, and <a href="../r-1/regionDistanceFunction.html"><code>regionDistanceFunction</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-api</a> &rsaquo; birnbaumImportance</div>
 </header>
-<h1>birnbaumImportance</h1>
+<h1 id="birnbaumimportance">birnbaumImportance</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-api/reliability-classifier.ts"><code>statistics/src/distribution-api/reliability-classifier.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -57,12 +57,12 @@ th { background: var(--surface); }
 birnbaumImportance(system: ReliabilitySystem, reliabilities: readonly f64[]): f64[]</code></pre>
 <p><strong>See Also:</strong> <a href="../l-t/trainClassifier.html"><code>trainClassifier</code></a></p>
 <p>Birnbaum reliability importance of the components of a coherent system.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>birnbaumImportance(system, reliabilities, componentIndex?)</code> computes the difference <code>R(1_i, p_-i) - R(0_i, p_-i)</code>; <code>system</code> is a reliability function or a built-in descriptor (<code>{ type: 'series' }</code>, <code>'parallel'</code>, <code>{ type: 'kOutOfN', k }</code>).</li><li>Without the index the result is an array with one entry per component.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">birnbaumImportance({ type: 'series' }, [0.9, 0.8], 0); // =&gt; 0.8</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../../process-distributions/r-s/reliabilityDist.html"><code>reliabilityDist</code></a> builds the lifetime distribution of the same structures.</p>
 </div>
 </body>

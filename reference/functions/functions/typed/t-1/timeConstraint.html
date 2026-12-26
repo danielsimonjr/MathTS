@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; timeConstraint</div>
 </header>
-<h1>timeConstraint</h1>
+<h1 id="timeconstraint">timeConstraint</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/algebra/symbolic-simplify.ts"><code>functions/src/typed/algebra/symbolic-simplify.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">timeConstraint(seconds: number): TimeConstraintSpec</code></pre>
 <p><strong>See Also:</strong> <a href="../c-3/complexityFunction.html"><code>complexityFunction</code></a> · <a href="../e-1/excludedForms.html"><code>excludedForms</code></a> · <a href="../g/generateConditions.html"><code>generateConditions</code></a> · <a href="transformationFunctions.html"><code>transformationFunctions</code></a></p>
 <p>Limit how long the simplification search may run (Mathematica <code>TimeConstraint</code> option).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>seconds</code> — Maximum number of seconds; a non-finite or non-positive value throws a <code>TypeError</code>.</li><li>Returns a <code>TimeConstraint</code> specification to pass as an option to <code>casSimplify</code> or <code>fullSimplify</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">timeConstraint(5); // =&gt; { kind: 'TimeConstraint', seconds: 5 }</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e-1/excludedForms.html"><code>excludedForms</code></a> and <a href="transformationFunctions.html"><code>transformationFunctions</code></a> are the other option builders.</p>
 </div>
 </body>

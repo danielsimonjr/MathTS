@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; riemannR</div>
 </header>
-<h1>riemannR</h1>
+<h1 id="riemannr">riemannR</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/sequences.ts"><code>functions/src/numbertheory/parity-1662/sequences.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">riemannR(x: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="../c-e/cellularAutomaton.html"><code>cellularAutomaton</code></a> · <a href="../m-o/mersennePrimeExponent.html"><code>mersennePrimeExponent</code></a> · <a href="../m-o/mersennePrimeExponentQ.html"><code>mersennePrimeExponentQ</code></a> · <a href="../p-q/partitionsQ.html"><code>partitionsQ</code></a> · <a href="../p-q/perfectNumber.html"><code>perfectNumber</code></a> · <a href="../p-q/polygonalNumber.html"><code>polygonalNumber</code></a> · <a href="rudinShapiro.html"><code>rudinShapiro</code></a> · <a href="shiftRegisterSequence.html"><code>shiftRegisterSequence</code></a></p>
 <p>Evaluate the Riemann prime-counting function R(x).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>riemannR(x)</code> is <code>1 + Σ (ln x)^k / (k · k! · zeta(k+1))</code>, the Gram series for Riemann's R function.</li><li>It matches Wolfram <code>RiemannR</code> and mpmath <code>riemannr</code> to double precision for non-negative <code>x</code>.</li><li><code>riemannR(0)</code> is 0, <code>riemannR(1)</code> is 1, and <code>x &lt; 0</code> or <code>NaN</code> gives <code>NaN</code>; <code>Infinity</code> gives <code>Infinity</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">riemannR(100); // =&gt; 25.661633266924188
 riemannR(1); // =&gt; 1</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">riemannR(1000); // =&gt; 168.35944628116727
 riemannR(0); // =&gt; 0</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">riemannR(Infinity); // =&gt; Infinity</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-q/primes.html"><code>primes</code></a> for exact prime counting on finite ranges and <a href="../m-o/mertens.html"><code>mertens</code></a> for another Möbius-weighted function.</p>
 </div>
 </body>

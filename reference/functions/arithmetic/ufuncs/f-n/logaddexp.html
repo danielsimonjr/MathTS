@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">ufuncs</a> &rsaquo; logaddexp</div>
 </header>
-<h1>logaddexp</h1>
+<h1 id="logaddexp">logaddexp</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/ufuncs/exp-power-real.ts"><code>arithmetic/src/ufuncs/exp-power-real.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -61,18 +61,18 @@ logaddexp(args_0: number, args_1: number): number
 logaddexp(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../a-e/absArg.html"><code>absArg</code></a> · <a href="../a-e/angle.html"><code>angle</code></a> · <a href="../a-e/exp2.html"><code>exp2</code></a> · <a href="fabs.html"><code>fabs</code></a> · <a href="floatPower.html"><code>floatPower</code></a> · <a href="hypotElementwise.html"><code>hypotElementwise</code></a> · <a href="i0.html"><code>i0</code></a> · <a href="ln0.html"><code>ln0</code></a></p>
 <p>Compute <code>ln(exp(x1) + exp(x2))</code> without overflow or underflow.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>logaddexp(x1, x2)</code> uses the stable form <code>max + log1p(exp(min - max))</code>, so large finite inputs do not overflow.</li><li>Equal finite inputs return <code>x + ln(2)</code>; equal infinite inputs return the input.</li><li><code>BigNumber</code> and collection inputs use the same algorithm element-wise with broadcasting.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">logaddexp(0, 0); // =&gt; 0.6931471805599453
 logaddexp(1, 2); // =&gt; 2.313261687518223</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">logaddexp([0, 1], [0, 1]); // =&gt; [0.6931471805599453, 1.6931471805599454]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">logaddexp(1000, 1000) === 1000 + Math.LN2; // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>logaddexp2</code>, <code>exp</code>, and <code>log1p</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="logaddexp2.html"><code>logaddexp2</code></a>, <a href="../../arith-dispatch/a-l/exp.html"><code>exp</code></a>, and <a href="../../arith-dispatch/a-l/log1p.html"><code>log1p</code></a>.</p>
 </div>
 </body>
 </html>

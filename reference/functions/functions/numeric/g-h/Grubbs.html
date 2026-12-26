@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; Grubbs</div>
 </header>
-<h1>Grubbs</h1>
+<h1 id="grubbs">Grubbs</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/regression-fits/data-screening.ts"><code>functions/src/numeric/regression-fits/data-screening.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">Grubbs(v: SplineVectorInput, a = 0.05): [number, number, number][]</code></pre>
 <p><strong>See Also:</strong> <a href="GrubbsClassic.html"><code>GrubbsClassic</code></a> · <a href="../t-w/ThreeSigma.html"><code>ThreeSigma</code></a> · <a href="../e/excludedata.html"><code>excludedata</code></a> · <a href="../f-1/filterNaN.html"><code>filterNaN</code></a> · <a href="../l-1/localmax.html"><code>localmax</code></a> · <a href="../l-1/localmin.html"><code>localmin</code></a> · <a href="../m/markNaN.html"><code>markNaN</code></a> · <a href="../m/matchNaN.html"><code>matchNaN</code></a></p>
 <p>Grubbs outlier test applied to every point (Mathcad <code>Grubbs</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>Grubbs(v, a?)</code> tests each point with the statistic <code>|x - mean| / s</code> against the Student-t critical value at level <code>a / (2N)</code> (default <code>a = 0.05</code>), where mean and standard deviation include all points.</li><li>The result rows <code>[index, statistic, distance above the critical value]</code> list one entry per detected outlier, most extreme first, index zero-based; an empty array means no outliers.</li><li><code>GrubbsClassic</code> runs the same test on the single most extreme point only, and the data needs at least 3 entries either way.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The 245.57 spike in a run near 200:</p>
 <pre><code class="language-ts">Grubbs([199.31, 199.53, 200.19, 200.82, 201.92, 201.95, 202.18, 245.57]); // =&gt; [[7, 2.468764611212452, 0.34211952401698653]]</code></pre>
-<h2>See Also</h2>
-<p><code>GrubbsClassic</code> tests one point, <a href="../t-w/ThreeSigma.html"><code>ThreeSigma</code></a> applies the cruder sigma rule, and the <code>statistics</code> package computes the t quantiles it uses.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="GrubbsClassic.html"><code>GrubbsClassic</code></a> tests one point, <a href="../t-w/ThreeSigma.html"><code>ThreeSigma</code></a> applies the cruder sigma rule, and the <code>statistics</code> package computes the t quantiles it uses.</p>
 </div>
 </body>
 </html>

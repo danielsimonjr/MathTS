@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; QuartileDeviation</div>
 </header>
-<h1>QuartileDeviation</h1>
+<h1 id="quartiledeviation">QuartileDeviation</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/descriptive-p2-moments.ts"><code>statistics/src/descriptive-measures/descriptive-p2-moments.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">QuartileDeviation(input: NumericSeq | Distribution, paramsOrOpts?: P2WolframQuantileParams | QuartileMetricOptions): number</code></pre>
-<p><strong>See Also:</strong> <a href="../a-c/ContraharmonicMean.html"><code>ContraharmonicMean</code></a> · <a href="../d-h/FactorialMoment.html"><code>FactorialMoment</code></a> · <a href="../m-o/MomentEvaluate.html"><code>MomentEvaluate</code></a> · <a href="PowerSymmetricPolynomial.html"><code>PowerSymmetricPolynomial</code></a> · <a href="QnDispersion.html"><code>QnDispersion</code></a> · <a href="QuartileSkewness.html"><code>QuartileSkewness</code></a> · <a href="../s/SnDispersion.html"><code>SnDispersion</code></a> · <a href="../a-c/cumfreq.html"><code>cumfreq</code></a></p>
+<p><strong>See Also:</strong> <a href="../_-c/ContraharmonicMean.html"><code>ContraharmonicMean</code></a> · <a href="../d-h/FactorialMoment.html"><code>FactorialMoment</code></a> · <a href="../m-o/MomentEvaluate.html"><code>MomentEvaluate</code></a> · <a href="PowerSymmetricPolynomial.html"><code>PowerSymmetricPolynomial</code></a> · <a href="QnDispersion.html"><code>QnDispersion</code></a> · <a href="QuartileSkewness.html"><code>QuartileSkewness</code></a> · <a href="../s/SnDispersion.html"><code>SnDispersion</code></a> · <a href="../_-c/cumfreq.html"><code>cumfreq</code></a></p>
 <p>Semi-interquartile range of a sample: <code>(Q₃ − Q₁)/2</code> (Wolfram <code>QuartileDeviation</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Accepts a sample or a distribution object; a distribution uses its <code>quantile</code>.</li><li>The quartiles use Wolfram's default quantile matrix <code>[[0.5, 0], [0, 1]]</code> unless <code>{ params }</code> overrides it.</li><li>A empty or NaN-holding sample returns NaN quartiles.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">QuartileDeviation([1, 2, 3, 4, 5]); // =&gt; 1.25</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="QuartileSkewness.html"><code>QuartileSkewness</code></a>, <a href="Quartiles.html"><code>Quartiles</code></a>, and <a href="../i-l/InterquartileRange.html"><code>InterquartileRange</code></a>.</p>
 </div>
 </body>

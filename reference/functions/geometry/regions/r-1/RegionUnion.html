@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; RegionUnion</div>
 </header>
-<h1>RegionUnion</h1>
+<h1 id="regionunion">RegionUnion</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/boolean-regions.ts"><code>geometry/src/regions/boolean-regions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,21 +56,21 @@ th { background: var(--surface); }
 <pre><code class="language-ts">RegionUnion(...args: (RegionObject | Polyshape | readonly (RegionObject | Polyshape)[])[]): RegionObject</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/BooleanRegion.html"><code>BooleanRegion</code></a> · <a href="RegionDifference.html"><code>RegionDifference</code></a> · <a href="../t-y/TransformedRegion.html"><code>TransformedRegion</code></a></p>
 <p>Union of two or more regions (Mathematica <code>RegionUnion</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>contains(p)</code> is true when any operand contains <code>p</code>.</li><li><code>measure()</code> is the exact sum of the operand measures when every pair of operand bounding boxes is disjoint; otherwise it is a seeded Monte Carlo estimate over the combined bounding box.</li><li><code>signedDistance</code> is the minimum distance to the operands, signed by union membership. <code>boundaryMeasure()</code> is the exact sum of operand boundary measures when boxes are disjoint, and <code>NaN</code> otherwise.</li><li>Operands must share one embedding dimension; a <code>Polyshape</code> operand is wrapped by <code>Region</code> first.</li><li>Accepts arguments spread or a single array of regions.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const u = RegionUnion([Disk([0, 0], 1), Disk([3, 0], 1)]);
 u.measure(); // =&gt; 6.283185307179586
 u.contains([3, 0]); // =&gt; true</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const u = RegionUnion([Disk([0, 0], 1), Disk([0.5, 0], 1)]);
 u.contains([0.7, 0]); // =&gt; true
 u.contains([0.2, 0]); // =&gt; true</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <ul><li>With overlapping operands the measure is a Monte Carlo estimate; prefer disjoint operands or a polygonal <code>Polyshape</code> union for exact values.</li></ul>
-<h2>See Also</h2>
-<p><code>RegionDifference</code>, <code>BooleanRegion</code>, and <code>regionDisjoint</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="RegionDifference.html"><code>RegionDifference</code></a>, <a href="../a-b/BooleanRegion.html"><code>BooleanRegion</code></a>, and <a href="regionDisjoint.html"><code>regionDisjoint</code></a>.</p>
 </div>
 </body>
 </html>

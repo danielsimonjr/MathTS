@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; SolidBoundaryLoadValue</div>
 </header>
-<h1>SolidBoundaryLoadValue</h1>
+<h1 id="solidboundaryloadvalue">SolidBoundaryLoadValue</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-symbolic/pde-boundary-fluxes.ts"><code>functions/src/pde/pde-symbolic/pde-boundary-fluxes.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">SolidBoundaryLoadValue(predicate: PDEBoundaryPredicate, vars: PDEVariablesInput, pars: PDESolidBoundaryLoadParams): PDENeumannDescriptor</code></pre>
 <p><strong>See Also:</strong> <a href="../m-n/MassImpermeableBoundaryValue.html"><code>MassImpermeableBoundaryValue</code></a> · <a href="../m-n/NeumannBoundaryUnitNormal.html"><code>NeumannBoundaryUnitNormal</code></a></p>
 <p>Wolfram-style boundary load condition for solid mechanics.</p>
-<h2>Details</h2>
-<ul><li><code>SolidBoundaryLoadValue(predicate, vars, pars)</code> builds a frozen <code>PDENeumannDescriptor</code> implementing the boundary traction <code>σ · n = t - p n + F / A</code> as a <a href="../m-n/NeumannValue.html"><code>NeumannValue</code></a> with one component per axis.</li><li>Parameters: <code>Pressure</code> <code>p</code> (positive pushes against the surface, i.e. <code>-p n</code>), <code>Traction</code> <code>t</code> (force per boundary area, one component per axis), <code>Force</code> <code>F</code> (total force, needs <code>BoundaryArea</code>) and <code>BoundaryArea</code> (3-D area, or 2-D length times thickness).</li><li>Unknown parameter names throw; a <code>Force</code> without <code>BoundaryArea</code> is rejected.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>SolidBoundaryLoadValue(predicate, vars, pars)</code> builds a <code>PDENeumannDescriptor</code> implementing the boundary traction <code>σ · n = t - p n + F / A</code> as a <a href="../m-n/NeumannValue.html"><code>NeumannValue</code></a> with one component per axis.</li><li>Parameters: <code>Pressure</code> <code>p</code> (positive pushes against the surface, i.e. <code>-p n</code>), <code>Traction</code> <code>t</code> (force per boundary area, one component per axis), <code>Force</code> <code>F</code> (total force, needs <code>BoundaryArea</code>) and <code>BoundaryArea</code> (3-D area, or 2-D length times thickness).</li><li>Unknown parameter names throw; a <code>Force</code> without <code>BoundaryArea</code> is rejected.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const d = SolidBoundaryLoadValue((x) =&gt; x === 0, ['u', ['x', 'y']], { Pressure: 1 });
 d.kind; // =&gt; 'NeumannValue'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="SolidMechanicsPDEComponent.html"><code>SolidMechanicsPDEComponent</code></a> and <a href="../m-n/NeumannValue.html"><code>NeumannValue</code></a>.</p>
 </div>
 </body>

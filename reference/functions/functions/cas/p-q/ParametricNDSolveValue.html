@@ -48,21 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; ParametricNDSolveValue</div>
 </header>
-<h1>ParametricNDSolveValue</h1>
+<h1 id="parametricndsolvevalue">ParametricNDSolveValue</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/differential-equations/parametric-nd-solve-value.ts"><code>functions/src/cas/differential-equations/parametric-nd-solve-value.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">ParametricNDSolveValue(equations: string | readonly string[], expr: string, range: ParameterRange | readonly ParameterRange[], parameters: string | readonly string[], options?: NDSolveOptions): ParametricSolutionValue&lt;ParametricValue&gt;
-ParametricNDSolveValue(equations: string | readonly string[], expr: readonly string[], range: ParameterRange, parameters: string | readonly string[], options?: NDSolveOptions): ParametricSolutionValue&lt;ParametricValue[]&gt;
-ParametricNDSolveValue(equations: string | readonly string[], expr: string | readonly string[], range: ParameterRange | readonly ParameterRange[], parameters: string | readonly string[], options: NDSolveOptions = {}): ParametricSolutionValue&lt;ParametricValue |...</code></pre>
+ParametricNDSolveValue(equations: string | readonly string[], expr: readonly string[], range: ParameterRange, parameters: string | readonly string[], options?: NDSolveOptions): ParametricSolutionValue&lt;ParametricValue[]&gt;</code></pre>
 <p>Numerical solutions with parameters, as functions of the parameters.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ParametricNDSolveValue(equations, expr, range, parameters, options?)</code> returns a function of the parameter values that gives the requested expression, exactly as <code>NDSolveValue</code> returns it for fixed values.</li><li><code>expr</code> is what to return per set of parameters: <code>'y'</code> or <code>'y(x)'</code>; the result per parameter set is the requested value itself (a function when <code>expr</code> names the solution).</li><li>The range, conditions and options follow <code>NDSolveValue</code>; an end of the range can hold a parameter.</li><li>It integrates once per new set of values and keeps the last results in a cache.</li><li>Throws a RangeError when a symbol is neither a function nor a parameter, or the integration fails.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ParametricNDSolveValue(&quot;y' = -a*y, y(0) = 1&quot;, 'y', ['t', 0, 1], ['a'])(2)(1); // =&gt; 0.1353352832382299</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="ParametricNDSolve.html"><code>ParametricNDSolve</code></a>, <a href="../n-o/NDSolveValue.html"><code>NDSolveValue</code></a>, <a href="../n-o/NDSolve.html"><code>NDSolve</code></a>.</p>
 </div>
 </body>

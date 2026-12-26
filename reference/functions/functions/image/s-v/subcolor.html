@@ -48,23 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; subcolor</div>
 </header>
-<h1>subcolor</h1>
+<h1 id="subcolor">subcolor</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathcad/matrix-image-ops.ts"><code>functions/src/image/img-mathcad/matrix-image-ops.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathcad/matrix-image-ops.ts"><code>image/src/img-mathcad/matrix-image-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">subcolor(image: Image3D, component: Image2D | number, channel: number): Image3D</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/blend.html"><code>blend</code></a> · <a href="../c/centsmooth.html"><code>centsmooth</code></a> · <a href="../c/cnvxhull.html"><code>cnvxhull</code></a> · <a href="../d-e/equalize.html"><code>equalize</code></a> · <a href="../f/funcdeconv.html"><code>funcdeconv</code></a> · <a href="../f/funconv.html"><code>funconv</code></a> · <a href="../f/funmap.html"><code>funmap</code></a> · <a href="../g/getnoise.html"><code>getnoise</code></a></p>
 <p>Substitutes one colour component of an image (Mathcad <code>subcolor</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>subcolor(image, component, channel)</code> writes <code>component</code> into channel <code>index</code> (0-based) of an <code>H x W x C</code> image and returns the rest unchanged.</li><li><code>component</code> is an <code>H x W</code> plane matching the image height and width, or a single number applied to the whole channel; an out-of-range channel index throws.</li><li>The image layout has <code>C</code> on the LAST axis (<code>H x W x C</code>, row-major nested arrays), matching the other color functions of this package.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">subcolor([[[1, 2, 3]]], [[9]], 2); // =&gt; [[[1,2,9]]]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <p>A number replaces the whole channel.</p>
 <pre><code class="language-ts">subcolor([[[1, 2, 3]]], 7, 1); // =&gt; [[[1,7,3]]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r/rgbToHsv.html"><code>rgbToHsv</code></a> and friends convert channels collectively, and <a href="../d-e/extractColorPlane.html"><code>extractColorPlane</code></a> pulls one plane out.</p>
 </div>
 </body>

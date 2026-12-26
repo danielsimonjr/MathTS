@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; symNorm</div>
 </header>
-<h1>symNorm</h1>
+<h1 id="symnorm">symNorm</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-matrix/symbolic-factorizations.ts"><code>functions/src/cas/symbolic-matrix/symbolic-factorizations.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">symNorm(A: SymArrayInput, p: SymNormOrder = 2): string</code></pre>
 <p><strong>See Also:</strong> <a href="symOrth.html"><code>symOrth</code></a> · <a href="symPinv.html"><code>symPinv</code></a> · <a href="symQr.html"><code>symQr</code></a> · <a href="symRref.html"><code>symRref</code></a> · <a href="symSqrtm.html"><code>symSqrtm</code></a> · <a href="symSvd.html"><code>symSvd</code></a></p>
 <p>The norm of a symbolic vector or matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>symNorm(A, p?)</code> computes the norm with symbols read as real numbers. For a vector any order works (2 default, 1, <code>Infinity</code>, <code>-Infinity</code>, <code>'fro'</code>, or an expression); for a matrix <code>1</code>, <code>2</code> (default), <code>Infinity</code> or <code>'fro'</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">symNorm(['a', 'b']); // =&gt; 'sqrt(a^2 + b^2)'
 symNorm(
   [
@@ -68,12 +68,12 @@ symNorm(
   ],
   'fro'
 ); // =&gt; 'sqrt(30)'</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">symNorm([
   [1, 1],
   [0, 1],
 ]); // =&gt; 'sqrt(2)*sqrt(3 + sqrt(5))/2'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-2/symCond.html"><code>symCond</code></a>, <a href="symSvd.html"><code>symSvd</code></a>, <a href="../n-o/Normalize.html"><code>Normalize</code></a>.</p>
 </div>
 </body>

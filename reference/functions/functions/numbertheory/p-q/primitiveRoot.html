@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; primitiveRoot</div>
 </header>
-<h1>primitiveRoot</h1>
+<h1 id="primitiveroot">primitiveRoot</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/extra.ts"><code>functions/src/numbertheory/extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">primitiveRoot(n: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="../c-e/combinationsGen.html"><code>combinationsGen</code></a> · <a href="../c-e/continuedFraction.html"><code>continuedFraction</code></a> · <a href="../c-e/discreteLog.html"><code>discreteLog</code></a> · <a href="../c-e/eulerNumbers.html"><code>eulerNumbers</code></a> · <a href="../i-l/kroneckerSymbol.html"><code>kroneckerSymbol</code></a> · <a href="../m-o/multiplicativeOrder.html"><code>multiplicativeOrder</code></a> · <a href="permutationsGen.html"><code>permutationsGen</code></a> · <a href="../r-t/stirlingS1.html"><code>stirlingS1</code></a></p>
 <p>Find the smallest primitive root modulo n, when one exists.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>primitiveRoot(n)</code> returns the smallest <code>g</code> whose powers generate every unit modulo <code>n</code>, that is, whose order is <code>φ(n)</code>.</li><li>Primitive roots exist only for <code>n = 1, 2, 4, p^k</code>, or <code>2p^k</code> with odd prime <code>p</code>; other <code>n</code> throws <code>Error</code>.</li><li>The search tests <code>g^((φ(n))/q) !== 1</code> for every prime factor <code>q</code> of <code>φ(n)</code>; <code>n = 2</code> gives 1 and <code>n = 4</code> gives 3.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">primitiveRoot(7); // =&gt; 3
 primitiveRoot(9); // =&gt; 2</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">primitiveRoot(2); // =&gt; 1
 primitiveRoot(25); // =&gt; 2</code></pre>
-<h2>See Also</h2>
-<p><a href="../m-o/multiplicativeOrder.html"><code>multiplicativeOrder</code></a> for the order test, <code>eulerPhi</code> for the size of the unit group, and <a href="../i-l/isPrimitiveRoot.html"><code>isPrimitiveRoot</code></a> for testing a supplied candidate.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../m-o/multiplicativeOrder.html"><code>multiplicativeOrder</code></a> for the order test, <a href="../../typed/e-1/eulerPhi.html"><code>eulerPhi</code></a> for the size of the unit group, and <a href="../i-l/isPrimitiveRoot.html"><code>isPrimitiveRoot</code></a> for testing a supplied candidate.</p>
 </div>
 </body>
 </html>

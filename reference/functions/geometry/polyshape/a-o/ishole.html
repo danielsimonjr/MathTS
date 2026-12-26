@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">polyshape</a> &rsaquo; ishole</div>
 </header>
-<h1>ishole</h1>
+<h1 id="ishole">ishole</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/polyshape/polyshape.ts"><code>geometry/src/polyshape/polyshape.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,10 +57,10 @@ th { background: var(--surface); }
 ishole(ps: Polyshape, id: number): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="addboundary.html"><code>addboundary</code></a> · <a href="boundary.html"><code>boundary</code></a> · <a href="boundaryshape.html"><code>boundaryshape</code></a> · <a href="holes.html"><code>holes</code></a> · <a href="inpolygon.html"><code>inpolygon</code></a> · <a href="isInterior.html"><code>isInterior</code></a> · <a href="isinterior-2.html"><code>isinterior</code></a> · <a href="issimplified.html"><code>issimplified</code></a></p>
 <p>Per-boundary hole flags of a polyshape.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ishole(ps)</code> returns a boolean per boundary; <code>ishole(ps, id)</code> answers one boundary (out-of-range ids throw).</li><li>Ring orientation sets the flag: a hole boundary has negative signed area.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const withHole = polyshape([
   [0, 0],
   [4, 0],
@@ -73,7 +73,7 @@ ishole(ps: Polyshape, id: number): boolean</code></pre>
   [1, 2],
 ]);
 ishole(withHole); // =&gt; [false, true]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const withHole = polyshape([
   [0, 0],
   [4, 0],
@@ -86,8 +86,8 @@ ishole(withHole); // =&gt; [false, true]</code></pre>
   [1, 2],
 ]);
 ishole(withHole, 1); // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>holes</code> returns the hole regions; <code>signedRingArea</code> is the orientation the flag reads.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="holes.html"><code>holes</code></a> returns the hole regions; <a href="../p-t/signedRingArea.html"><code>signedRingArea</code></a> is the orientation the flag reads.</p>
 </div>
 </body>
 </html>

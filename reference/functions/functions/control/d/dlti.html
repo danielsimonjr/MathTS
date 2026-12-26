@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; dlti</div>
 </header>
-<h1>dlti</h1>
+<h1 id="dlti">dlti</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/models.ts"><code>functions/src/control/models.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">dlti(...args: readonly unknown[]): DltiSystem</code></pre>
 <p><strong>See Also:</strong> <a href="../i-k/isLtiModel.html"><code>isLtiModel</code></a> · <a href="../l-m/lti.html"><code>lti</code></a> · <a href="../s-1/ss.html"><code>ss</code></a> · <a href="../t-z/tf.html"><code>tf</code></a> · <a href="../t-z/zpk.html"><code>zpk</code></a></p>
 <p>Discrete-time LTI factory, matching <code>scipy.signal.dlti</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>dlti(sys, dt?)</code> validates a discrete-time model, or attaches a positive <code>dt</code> to a record.</li><li><code>dlti(num, den, dt?)</code>, <code>dlti(zeros, poles, gain, dt?)</code> and <code>dlti(A, B, C, D, dt?)</code> build the matching model.</li><li><code>dt</code> defaults to <code>1</code> when omitted, as in SciPy.</li><li>A call with no argument, or with more than five, throws <code>TypeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">dlti([1], [1, -0.5]).dt; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../l-m/lti.html"><code>lti</code></a>, <a href="../t-z/tf.html"><code>tf</code></a>, <a href="../s-1/ss.html"><code>ss</code></a>.</p>
 </div>
 </body>

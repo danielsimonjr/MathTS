@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; vec</div>
 </header>
-<h1>vec</h1>
+<h1 id="vec">vec</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/array-structures/part-specs.ts"><code>matrix/src/operations/array-structures/part-specs.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,23 +57,21 @@ th { background: var(--surface); }
 vec(start: number, step: number, stop: number): number[]
 vec&lt;T&gt;(A: readonly (readonly T[])[]): T[]
 vec&lt;T&gt;(x: readonly T[]): T[]</code></pre>
-<p><strong>See Also:</strong> <a href="../m-n/NonThreadable.html"><code>NonThreadable</code></a> · <a href="../s-1/Span.html"><code>Span</code></a> · <a href="../g-i/isNonThreadable.html"><code>isNonThreadable</code></a> · <a href="vhlookup.html"><code>vhlookup</code></a></p>
+<p><strong>See Also:</strong> <a href="../n-o/NonThreadable.html"><code>NonThreadable</code></a> · <a href="../s-1/Span.html"><code>Span</code></a> · <a href="../i-j/isNonThreadable.html"><code>isNonThreadable</code></a> · <a href="vhlookup.html"><code>vhlookup</code></a></p>
 <p>Vectorize a list, flatten a matrix, or build a numeric range.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>vec(start, stop)</code> and <code>vec(start, step, stop)</code> build the list <code>start, start+step, ...</code> reaching <code>stop</code> inclusively when the step points at it (a missing sign flips the step to head toward <code>stop</code>).</li><li><code>vec(list)</code> copies a 1-D list and <code>vec(matrix)</code> column-major-flattens a 2-D one (the transpose-flat).</li></ul>
-<h2>Options</h2>
-<ul><li>None.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">vec(1, 5); // =&gt; [1, 2, 3, 4, 5]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">vec([
   [1, 2],
   [3, 4],
 ]); // =&gt; [1, 3, 2, 4]</code></pre>
 <pre><code class="language-ts">vec(1, 2, 9); // =&gt; [1, 3, 5, 7, 9]</code></pre>
-<h2>See Also</h2>
-<p><a href="../s-1/Span.html"><code>Span</code></a> slices existing lists, and <code>range</code>-style helpers in <code>functions</code> count steps differently.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../s-1/Span.html"><code>Span</code></a> slices existing lists, and <a href="../../../functions/factories/m-r/range.html"><code>range</code></a>-style helpers in <code>functions</code> count steps differently.</p>
 </div>
 </body>
 </html>

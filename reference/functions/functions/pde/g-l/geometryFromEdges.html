@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; geometryFromEdges</div>
 </header>
-<h1>geometryFromEdges</h1>
+<h1 id="geometryfromedges">geometryFromEdges</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-geometry/geometry-constructors.ts"><code>functions/src/pde/pde-geometry/geometry-constructors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">geometryFromEdges(modelOrDl: GeometryAttachableModel | number[][], dlArg?: number[][]): AnalyticGeometry</code></pre>
 <p><strong>See Also:</strong> <a href="../e-f/fegeometry.html"><code>fegeometry</code></a> · <a href="geometryFromMesh.html"><code>geometryFromMesh</code></a> · <a href="importGeometry.html"><code>importGeometry</code></a></p>
 <p>Creates a 2-D <code>AnalyticGeometry</code> from a decomposed geometry matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>geometryFromEdges(dl)</code> or <code>geometryFromEdges(model, dl)</code> — with a model, the geometry is attached and still returned; <code>dl</code> is the MATLAB decomposed geometry matrix (at least 7 rows), as <a href="../a-d/decsg.html"><code>decsg</code></a> produces.</li><li>Each <code>dl</code> column is one edge segment with its parameter range and the subdomains on the left and right; the result exposes every edge for boundary-condition routing.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const dl = decsg([1, 0, 0, 1], 'C1', ['C1']).dl;
 const g = geometryFromEdges(dl);
 geometryArea(g); // =&gt; 3.141592653589793</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-d/decsg.html"><code>decsg</code></a> produces the matrix, <a href="geometryFromMesh.html"><code>geometryFromMesh</code></a> is the discrete counterpart, and <a href="../s-w/wgeom.html"><code>wgeom</code></a> serializes it back.</p>
 </div>
 </body>

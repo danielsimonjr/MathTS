@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; cellularAutomaton</div>
 </header>
-<h1>cellularAutomaton</h1>
+<h1 id="cellularautomaton">cellularAutomaton</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/sequences.ts"><code>functions/src/numbertheory/parity-1662/sequences.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">cellularAutomaton(rule: CellularAutomatonRule, init: readonly number[] | CellularAutomatonBackgroundInit, steps = 1): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../m-o/mersennePrimeExponent.html"><code>mersennePrimeExponent</code></a> · <a href="../m-o/mersennePrimeExponentQ.html"><code>mersennePrimeExponentQ</code></a> · <a href="../p-q/partitionsQ.html"><code>partitionsQ</code></a> · <a href="../p-q/perfectNumber.html"><code>perfectNumber</code></a> · <a href="../p-q/polygonalNumber.html"><code>polygonalNumber</code></a> · <a href="../r-t/riemannR.html"><code>riemannR</code></a> · <a href="../r-t/rudinShapiro.html"><code>rudinShapiro</code></a> · <a href="../r-t/shiftRegisterSequence.html"><code>shiftRegisterSequence</code></a></p>
 <p>Evolve a one-dimensional cellular automaton and return every generation.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>cellularAutomaton(rule, init, steps)</code> returns <code>steps + 1</code> rows, with <code>result[0]</code> the initial state and <code>steps</code> defaulting to 1.</li><li>The rule can be an elementary rule number <code>0..255</code>, a <code>{ ruleNumber, k, r, totalistic }</code> specification, or a neighborhood callback.</li><li>A plain array uses periodic wrap-around; <code>{ list, background }</code> embeds a finite seed in a uniform background that grows each step.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">cellularAutomaton(110, [0, 0, 1, 0, 0], 2); // =&gt; [[0, 0, 1, 0, 0], [0, 1, 1, 0, 0], [1, 1, 1, 0, 0]]
 cellularAutomaton(30, { list: [1], background: 0 }, 3); // =&gt; [[1], [1, 1, 1], [1, 1, 0, 0, 1], [1, 1, 0, 1, 1, 1, 1]]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">cellularAutomaton(30, [], 2); // =&gt; [[], [], []]
 cellularAutomaton((nb) =&gt; (nb[0] + nb[2]) % 2, [0, 0, 1, 0, 0], 1); // =&gt; [[0, 0, 1, 0, 0], [0, 1, 0, 1, 0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r-t/thueMorse.html"><code>thueMorse</code></a> and <a href="../r-t/rudinShapiro.html"><code>rudinShapiro</code></a> for other binary sequences, and <a href="../r-t/shiftRegisterSequence.html"><code>shiftRegisterSequence</code></a> for linear recurrences.</p>
 </div>
 </body>

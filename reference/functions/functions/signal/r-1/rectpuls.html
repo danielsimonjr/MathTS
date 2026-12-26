@@ -48,23 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; rectpuls</div>
 </header>
-<h1>rectpuls</h1>
+<h1 id="rectpuls">rectpuls</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/windows-waveforms/modulation-pulses.ts"><code>functions/src/signal/windows-waveforms/modulation-pulses.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/windows-waveforms/modulation-pulses.ts"><code>signal/src/signal/windows-waveforms/modulation-pulses.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">rectpuls(t: number, w?: number): number
-rectpuls(t: RealSeq, w?: number): number[]
-rectpuls(t: number | RealSeq, w: number = 1): number | number[]</code></pre>
+rectpuls(t: RealSeq, w?: number): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../d-1/demod.html"><code>demod</code></a> · <a href="../d-2/diric.html"><code>diric</code></a> · <a href="../g-h/gauspuls.html"><code>gauspuls</code></a> · <a href="../g-h/gmonopuls.html"><code>gmonopuls</code></a> · <a href="../m-1/marcumq.html"><code>marcumq</code></a> · <a href="../m-1/modulate.html"><code>modulate</code></a> · <a href="../p-2/pulstran.html"><code>pulstran</code></a> · <a href="../s-1/sawtoothWave.html"><code>sawtoothWave</code></a></p>
 <p>Aperiodic rectangular pulse.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rectpuls(t, w?)</code> returns 1 on the half-open interval <code>-w / 2 &lt;= t &lt; w / 2</code> and 0 elsewhere.</li><li>The width <code>w</code> must be positive (default 1).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">rectpuls(0.25); // =&gt; 1
 rectpuls(0.5); // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../t/tripuls.html"><code>tripuls</code></a> shapes the same interval as a triangle, and <a href="../p-2/pulstran.html"><code>pulstran</code></a> repeats a pulse.</p>
 </div>
 </body>

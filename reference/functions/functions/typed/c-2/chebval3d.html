@@ -48,19 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; chebval3d</div>
 </header>
-<h1>chebval3d</h1>
+<h1 id="chebval3d">chebval3d</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/polynomial/orthogonal-series/chebyshev-series.ts"><code>functions/src/typed/polynomial/orthogonal-series/chebyshev-series.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">chebval3d(x: number, y: number, z: number, c: readonly (readonly (readonly number[])[])[]): number
-chebval3d(x: SeriesOperand, y: SeriesOperand, z: SeriesOperand, c: SeriesOperand): SeriesValue | import(&quot;@danie...</code></pre>
+chebval3d(x: SeriesOperand, y: SeriesOperand, z: SeriesOperand, c: SeriesOperand): SeriesValue | OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/cheb2poly.html"><code>cheb2poly</code></a> · <a href="../c-1/chebadd.html"><code>chebadd</code></a> · <a href="../c-1/chebcompanion.html"><code>chebcompanion</code></a> · <a href="../c-1/chebder.html"><code>chebder</code></a> · <a href="../c-1/chebdiv.html"><code>chebdiv</code></a> · <a href="../c-1/chebfit.html"><code>chebfit</code></a> · <a href="../c-1/chebfromroots.html"><code>chebfromroots</code></a> · <a href="../c-1/chebgrid2d.html"><code>chebgrid2d</code></a></p>
 <p>Values of the 3-D Chebyshev series <code>sum c[i][j][k] T_i(x) T_j(y) T_k(z)</code> at paired points, as <code>numpy.polynomial.chebyshev.chebval3d</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>x</code> — First coordinates.</li><li><code>y</code> — Second coordinates, with the shape of <code>x</code>.</li><li><code>z</code> — Third coordinates, with the shape of <code>x</code>.</li><li><code>c</code> — Coefficients <code>c[i][j][k]</code>.</li><li>Returns the values, with the shape of <code>x</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">chebval3d(1, 2, 3, [
   [
     [1, 2],
@@ -71,7 +71,7 @@ chebval3d(x: SeriesOperand, y: SeriesOperand, z: SeriesOperand, c: SeriesOperand
     [7, 8],
   ],
 ]); // =&gt; 122</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-1/chebadd.html"><code>chebadd</code></a>, <a href="chebsub.html"><code>chebsub</code></a>, <a href="chebmulx.html"><code>chebmulx</code></a>, <a href="chebmul.html"><code>chebmul</code></a> of the same series family.</p>
 </div>
 </body>

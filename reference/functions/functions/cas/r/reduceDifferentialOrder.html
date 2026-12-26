@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; reduceDifferentialOrder</div>
 </header>
-<h1>reduceDifferentialOrder</h1>
+<h1 id="reducedifferentialorder">reduceDifferentialOrder</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/dae-systems/order-reduction.ts"><code>functions/src/cas/dae-systems/order-reduction.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">reduceDifferentialOrder(equations: string | readonly string[], variables: string | readonly string[], options: DaeOptions = {}): ReducedOrderSystem</code></pre>
 <p><strong>See Also:</strong> <a href="../n-o/odeToVectorField.html"><code>odeToVectorField</code></a></p>
 <p>Higher-order equations as a first-order system.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>reduceDifferentialOrder(equations, variables, options?)</code> gives every function of order <code>n &gt; 1</code> the new functions <code>Dyt(t)</code>, <code>Dytt(t)</code>, ... and returns <code>{ equations, variables, relations }</code> with what the new functions stand for; algebraic equations stay as they are.</li><li>Throws a RangeError when no equation has a derivative of a listed function above the variable.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">reduceDifferentialOrder([&quot;y'' + y'*sin(y) = t&quot;], ['y(t)']).relations[0].variable; // =&gt; 'Dyt(t)'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-o/odeToVectorField.html"><code>odeToVectorField</code></a>, <a href="reduceDAEToODE.html"><code>reduceDAEToODE</code></a>, <a href="../d-1/daeFunction.html"><code>daeFunction</code></a></p>
 </div>
 </body>

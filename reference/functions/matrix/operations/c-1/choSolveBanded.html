@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; choSolveBanded</div>
 </header>
-<h1>choSolveBanded</h1>
+<h1 id="chosolvebanded">choSolveBanded</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/decompositions-1703/cholesky-ext.ts"><code>matrix/src/operations/decompositions-1703/cholesky-ext.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,20 +56,20 @@ th { background: var(--surface); }
 <pre><code class="language-ts">choSolveBanded(factor: ChoBandedFactorInput, b: readonly number[] | Float64Array, options?: ChoSolveOptions): number[]
 choSolveBanded(factor: ChoBandedFactorInput, b: readonly (readonly number[])[] | DenseMatrix, options?: ChoSolveOptions): number[][]
 choSolveBanded(factor: ChoBandedFactorInput, b: readonly number[] | Float64Array | readonly (readonly number[])[] | DenseMatrix, options?: ChoSolveOptions): number[] | number[][]</code></pre>
-<p><strong>See Also:</strong> <a href="choFactor.html"><code>choFactor</code></a> · <a href="choSolve.html"><code>choSolve</code></a> · <a href="cho_factor.html"><code>cho_factor</code></a> · <a href="cho_solve.html"><code>cho_solve</code></a> · <a href="cho_solve_banded.html"><code>cho_solve_banded</code></a> · <a href="cholFlag.html"><code>cholFlag</code></a> · <a href="choleskyBanded.html"><code>choleskyBanded</code></a> · <a href="cholesky_banded.html"><code>cholesky_banded</code></a></p>
+<p><strong>See Also:</strong> <a href="choFactor.html"><code>choFactor</code></a> · <a href="choSolve.html"><code>choSolve</code></a> · <a href="cho_factor.html"><code>cho_factor</code></a> · <a href="cho_solve.html"><code>cho_solve</code></a> · <a href="cho_solve_banded.html"><code>cho_solve_banded</code></a> · <a href="chol.html"><code>chol</code></a> · <a href="cholFlag.html"><code>cholFlag</code></a> · <a href="choleskyBanded.html"><code>choleskyBanded</code></a></p>
 <p>Solve a banded Hermitian positive-definite system from a banded Cholesky factor.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>choSolveBanded(factor, b, options?)</code> solves with the banded factor returned by <code>choleskyBanded</code>: <code>factor</code> is <code>{ cb, lower }</code> (or <code>[cb, lower]</code>), and the half-bandwidth is <code>cb.length - 1</code>.</li><li>Substitution runs along each band instead of across all columns, so the cost is O(n·u) for half-bandwidth <code>u</code> rather than O(n²).</li><li><code>b</code> may be a vector or a matrix with one right-hand side per column; the return shape matches <code>b</code>. A zero diagonal throw rejects a singular factor.</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>options.checkFinite</code> — reject non-finite values when <code>true</code> (default <code>true</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const f = choleskyBanded([
   [0, 1],
   [4, 3],
 ]);
 choSolveBanded([f, false], [1, 2]); // =&gt; [0.09090909090909091, 0.6363636363636364]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="choSolve.html"><code>choSolve</code></a> solves dense factors, and <a href="choleskyBanded.html"><code>choleskyBanded</code></a> builds the banded factor.</p>
 </div>
 </body>

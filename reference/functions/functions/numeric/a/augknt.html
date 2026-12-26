@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; augknt</div>
 </header>
-<h1>augknt</h1>
+<h1 id="augknt">augknt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/knots.ts"><code>functions/src/numeric/splines-and-interpolation/knots.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">augknt(breaks: SplineVectorInput, k: number, mults: number | SplineVectorInput = 1): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="aptknt.html"><code>aptknt</code></a> · <a href="aveknt.html"><code>aveknt</code></a> · <a href="../b-1/brk2knt.html"><code>brk2knt</code></a> · <a href="../c-1/chbpnt.html"><code>chbpnt</code></a> · <a href="../j-k/knt2brk.html"><code>knt2brk</code></a> · <a href="../j-k/knt2mlt.html"><code>knt2mlt</code></a> · <a href="../n/newknt.html"><code>newknt</code></a> · <a href="../o/optknt.html"><code>optknt</code></a></p>
 <p>Augment a breakpoint list into a clamped knot sequence.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>augknt(breaks, k)</code> returns the knot sequence for a spline of order <code>k</code> on the strictly increasing breakpoints <code>breaks</code>: multiplicity <code>k</code> at each end, the given interior multiplicity at each interior breakpoint (default <code>1</code>).</li><li><code>mults</code> may be one non-negative integer, an array of <code>breaks.length - 2</code> interior multiplicities, or a full-length multiplicity array of <code>breaks.length</code>, which is passed to <a href="../b-1/brk2knt.html"><code>brk2knt</code></a> as-is.</li><li>The result has <code>breaks.length - 2 + (k - 1) + 1 + ...</code> and is the standard input of <a href="../s-3/spmak.html"><code>spmak</code></a>.</li><li><code>breaks</code> needs at least 2 values; <code>k</code> must be a positive integer.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">augknt([0, 1, 2], 4); // =&gt; [0, 0, 0, 0, 1, 2, 2, 2, 2]</code></pre>
 <p>An interior multiplicity lowers the smoothness across that breakpoint:</p>
 <pre><code class="language-ts">augknt([0, 1, 2], 4, 2); // =&gt; [0, 0, 0, 0, 1, 1, 2, 2, 2, 2]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>A full-length multiplicity array is forwarded to <a href="../b-1/brk2knt.html"><code>brk2knt</code></a>:</p>
 <pre><code class="language-ts">augknt([0, 1, 2], 4, [4, 1, 4]); // =&gt; [0, 0, 0, 0, 1, 2, 2, 2, 2]</code></pre>
-<h2>See Also</h2>
-<p><a href="aptknt.html"><code>brk2knt</code>(../j-k/knt2brk.md) expands a breakpoint/multiplicity pair directly, [<code>aptknt</code></a> builds interpolation knots instead, and <a href="aveknt.html"><code>aveknt</code></a> reads knot averages back.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../b-1/brk2knt.html"><code>brk2knt</code></a> expands a breakpoint/multiplicity pair directly, <a href="aptknt.html"><code>aptknt</code></a> builds interpolation knots instead, and <a href="aveknt.html"><code>aveknt</code></a> reads knot averages back.</p>
 </div>
 </body>
 </html>

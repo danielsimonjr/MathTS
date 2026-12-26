@@ -48,32 +48,32 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; balance</div>
 </header>
-<h1>balance</h1>
+<h1 id="balance">balance</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/decompositions-1703/structured-decomps.ts"><code>matrix/src/operations/decompositions-1703/structured-decomps.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">balance(A: LinalgMatrixInput, opts?: 'noperm' | BalanceOptions): BalanceResult</code></pre>
-<p><strong>See Also:</strong> <a href="BunchKaufmanDecomposition.html"><code>BunchKaufmanDecomposition</code></a> · <a href="../c-1/CoreNilpotentDecomposition.html"><code>CoreNilpotentDecomposition</code></a> · <a href="../j-l/JordanDecomposition.html"><code>JordanDecomposition</code></a> · <a href="bunchKaufman.html"><code>bunchKaufman</code></a> · <a href="../c-1/clarksonWoodruffTransform.html"><code>clarksonWoodruffTransform</code></a> · <a href="../c-1/clarkson_woodruff_transform.html"><code>clarkson_woodruff_transform</code></a> · <a href="../c-2/coreNilpotentDecomposition-2.html"><code>coreNilpotentDecomposition</code></a> · <a href="../d/decomposition.html"><code>decomposition</code></a></p>
+<p><strong>See Also:</strong> <a href="BunchKaufmanDecomposition.html"><code>BunchKaufmanDecomposition</code></a> · <a href="../c-1/CoreNilpotentDecomposition.html"><code>CoreNilpotentDecomposition</code></a> · <a href="../i-j/JordanDecomposition.html"><code>JordanDecomposition</code></a> · <a href="bunchKaufman.html"><code>bunchKaufman</code></a> · <a href="../c-1/clarksonWoodruffTransform.html"><code>clarksonWoodruffTransform</code></a> · <a href="../c-1/clarkson_woodruff_transform.html"><code>clarkson_woodruff_transform</code></a> · <a href="../c-2/coreNilpotentDecomposition-2.html"><code>coreNilpotentDecomposition</code></a> · <a href="../d/decomposition.html"><code>decomposition</code></a></p>
 <p>Balance a square matrix by diagonal similarity and symmetric permutation.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>balance(A, opts?)</code> returns <code>{ B, T, scale, perm }</code>: <code>B</code> is the balanced matrix, <code>T</code> the diagonal similarity with <code>A·T = T·B</code>, and <code>scale</code>/<code>perm</code> the recorded diagonal factors and permutation.</li><li>Balancing reduces a matrix's norm without changing its eigenvalues; <code>bunchKaufman</code>- and <code>eig</code>-style callers balance first to reduce roundoff.</li><li><code>opts</code> may be the string <code>'noperm'</code>, an options object with <code>noperm</code>/<code>permute</code> and <code>scale</code> booleans, or is omitted. Every option combination is implemented by the balancing routine for eigenvalue routines.</li><li>The input must be square and finite.</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>'noperm'</code> — skip the symmetric permutation step.</li><li><code>options.permute</code> or <code>options.noperm</code> — skip the permutation when <code>false</code>/<code>true</code>.</li><li><code>options.scale</code> — skip the diagonal scaling when <code>false</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = balance([
   [1, 100],
   [0.01, 1],
 ]);
 r.scale; // =&gt; [128, 1]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">balance([
   [16, 8],
   [0, 4],
 ]).scale; // =&gt; [1, 1]</code></pre>
-<h2>See Also</h2>
-<p><a href="../e-f/eigvals.html"><code>eigvals</code></a> balances before its QR iteration, and <a href="../m-n/matrixBalance.html"><code>matrixBalance</code></a> in this category balances for the Schur form.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../e/eigvals.html"><code>eigvals</code></a> balances before its QR iteration, and <a href="../m/matrixBalance.html"><code>matrixBalance</code></a> in this category balances for the Schur form.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; toeplitz</div>
 </header>
-<h1>toeplitz</h1>
+<h1 id="toeplitz">toeplitz</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/special-matrices/matlab-constructors.ts"><code>matrix/src/operations/special-matrices/matlab-constructors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -58,19 +58,17 @@ toeplitz(c: readonly Complex[], r?: readonly Complex[]): Complex[][]
 toeplitz(c: DenseMatrix | SparseMatrix | BoxedMatrixLike, r?: ComplexVectorInput): DenseMatrix | SparseMatrix | BoxedMatrixLike | Complex[][]
 toeplitz(c: ComplexVectorInput, r: DenseMatrix | SparseMatrix | BoxedMatrixLike): DenseMatrix | SparseMatrix | BoxedMatrixLike | Complex[][]
 toeplitz(c: ComplexVectorInput, r?: ComplexVectorInput): ToeplitzResult</code></pre>
-<p><strong>See Also:</strong> <a href="../c-2/convolutionMatrix.html"><code>convolutionMatrix</code></a> · <a href="../c-2/convolution_matrix.html"><code>convolution_matrix</code></a> · <a href="../e-f/fiedlerCompanion.html"><code>fiedlerCompanion</code></a> · <a href="../e-f/fiedler_companion.html"><code>fiedler_companion</code></a> · <a href="../g-i/invpascal.html"><code>invpascal</code></a> · <a href="../m-n/magic.html"><code>magic</code></a> · <a href="../q-r/rosser.html"><code>rosser</code></a> · <a href="../v-w/wilkinson.html"><code>wilkinson</code></a></p>
+<p><strong>See Also:</strong> <a href="../c-2/convolutionMatrix.html"><code>convolutionMatrix</code></a> · <a href="../c-2/convolution_matrix.html"><code>convolution_matrix</code></a> · <a href="../f-h/fiedlerCompanion.html"><code>fiedlerCompanion</code></a> · <a href="../f-h/fiedler_companion.html"><code>fiedler_companion</code></a> · <a href="../i-j/invpascal.html"><code>invpascal</code></a> · <a href="../m/magic.html"><code>magic</code></a> · <a href="../q-r/rosser.html"><code>rosser</code></a> · <a href="../v-w/wilkinson.html"><code>wilkinson</code></a></p>
 <p>Build a Toeplitz matrix from column (and optionally row) vectors.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>toeplitz(c, r?)</code> returns the <code>m × n</code> matrix with <code>c[i - j]</code> below the diagonal and <code>r[j - i]</code> above it; omitting <code>r</code> mirrors <code>c</code> (Hermitian for complex, <code>r[0]</code> ignored as the corner takes <code>c[0]</code>).</li><li>Real inputs give a real matrix; matrix-class inputs (<code>DenseMatrix</code>, sparse, boxed) return the same container class when both inputs carry no complex values.</li></ul>
-<h2>Options</h2>
-<ul><li>None.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">toeplitz([1, 2, 3]); // =&gt; [[1, 2, 3], [2, 1, 2], [3, 2, 1]]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">toeplitz([1, 2], [1, 0]); // =&gt; [[1, 0], [2, 1]]</code></pre>
-<h2>See Also</h2>
-<p><a href="../m-n/matmulToeplitz.html"><code>matmulToeplitz</code></a> multiplies without building, and <a href="../m-n/magic.html"><code>magic</code></a> and <a href="../v-w/wilkinson.html"><code>wilkinson</code></a> build other named matrices.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../m/matmulToeplitz.html"><code>matmulToeplitz</code></a> multiplies without building, and <a href="../m/magic.html"><code>magic</code></a> and <a href="../v-w/wilkinson.html"><code>wilkinson</code></a> build other named matrices.</p>
 </div>
 </body>
 </html>

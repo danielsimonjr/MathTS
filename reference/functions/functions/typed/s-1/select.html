@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; select</div>
 </header>
-<h1>select</h1>
+<h1 id="select">select</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/array-ops/reductions-selection.ts"><code>functions/src/typed/array-ops/reductions-selection.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">select(condlist: readonly ArrayOpsInput[], choicelist: readonly ArrayOpsInput[], defaultValue: ArrayOpsInput = 0): NestedValues&lt;unknown&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../c-2/choose.html"><code>choose</code></a> · <a href="../f-1/findSubscripts.html"><code>findSubscripts</code></a> · <a href="../n-1/nonzero.html"><code>nonzero</code></a> · <a href="../w-z/where.html"><code>where</code></a></p>
 <p>Pick from <code>choicelist</code> by the first truthy condition in <code>condlist</code> (<code>numpy.select</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>condlist</code> — Condition lists, checked in order.</li><li><code>choicelist</code> — Choice lists, one per condition.</li><li><code>defaultValue</code> — Used where no condition is truthy (default 0). All operands broadcast to a common shape.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">select(
   [
     [true, false],
@@ -70,7 +70,7 @@ th { background: var(--surface); }
     [0, 20],
   ]
 ); // =&gt; [10, 20]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../w-z/where.html"><code>where</code></a> is the two-way form.</p>
 </div>
 </body>

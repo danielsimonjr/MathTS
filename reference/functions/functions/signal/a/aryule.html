@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; aryule</div>
 </header>
-<h1>aryule</h1>
+<h1 id="aryule">aryule</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/linear-prediction/levinson-durbin.ts"><code>functions/src/signal/linear-prediction/levinson-durbin.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/linear-prediction/levinson-durbin.ts"><code>signal/src/signal/linear-prediction/levinson-durbin.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">aryule(x: SignalInput, p: number): ArModel</code></pre>
 <p><strong>See Also:</strong> <a href="../l/levinson.html"><code>levinson</code></a> · <a href="../l/lpc.html"><code>lpc</code></a> · <a href="../r-1/rlevinson.html"><code>rlevinson</code></a> · <a href="../s-1/schurrc.html"><code>schurrc</code></a> · <a href="../w-y/yulew.html"><code>yulew</code></a></p>
 <p>Autoregressive model by the Yule–Walker method.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>aryule(x, p)</code> fits the autocorrelation (Yule–Walker) model of <code>x</code> of order <code>p</code>: the biased autocorrelation estimate enters the Levinson–Durbin recursion.</li><li>The order runs from 0 to less than the signal length.</li><li>The result is <code>{ a, e, k }</code> with <code>a[0] = 1</code>; the filter is always minimum phase.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const m = aryule([1, 2, 3, 4], 1);
 m.a; // =&gt; [1, -2 / 3]
 m.e; // =&gt; 4.166666666666667</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../l/lpc.html"><code>lpc</code></a> is the filter without the reflection coefficients, <a href="../l/levinson.html"><code>levinson</code></a> takes a given autocorrelation, and <a href="../p-2/pyulear.html"><code>pyulear</code></a> is the spectrum of this model.</p>
 </div>
 </body>

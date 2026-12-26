@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; bvpxtend</div>
 </header>
-<h1>bvpxtend</h1>
+<h1 id="bvpxtend">bvpxtend</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode-1634/bvp-collocation.ts"><code>functions/src/numeric/ode-1634/bvp-collocation.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">bvpxtend(sol: BvpSolution | BvpInitGuess, xnew: number, extrap: 'constant' | 'linear' | 'solution' | readonly number[] | ((x: number) =&gt; number[]) = 'constant', pnew?: readonly number[]): BvpInitGuess</code></pre>
 <p><strong>See Also:</strong> <a href="bvalfit.html"><code>bvalfit</code></a> · <a href="bvp4c.html"><code>bvp4c</code></a> · <a href="bvp5c.html"><code>bvp5c</code></a> · <a href="bvpinit.html"><code>bvpinit</code></a></p>
 <p>Domain extender of a BVP solution or guess for continuation solves (MATLAB <code>bvpxtend</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>bvpxtend(sol, xnew)</code> extends the mesh of a <code>BvpSolution</code> or <code>BvpInitGuess</code> past either end (or truncates it to end at an interior <code>xnew</code>) and returns a new <code>BvpInitGuess</code> for <a href="bvp4c.html"><code>bvp4c</code></a> or <a href="bvp5c.html"><code>bvp5c</code></a>.</li><li>The extrapolation mode: <code>'constant'</code> (default) copies the end state, <code>'linear'</code> extends with the end slope, <code>'solution'</code> evaluates the dense solution interpolant, and a state array or <code>(x) =&gt; state</code> function substitutes a custom guess; <code>pnew</code> replaces the unknown parameter vector.</li><li>An <code>xnew</code> equal to an existing endpoint returns the guess unchanged.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Extend a mesh to <code>x = 3</code> with the constant endpoint state:</p>
 <pre><code class="language-ts">const g = bvpxtend(bvpinit([0, 1, 2], [0, 1]), 3);
 g.x; // =&gt; [0, 1, 2, 3]
 g.y[3]; // =&gt; [0, 1]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>Truncation keeps the nodes up to <code>xnew</code> plus the endpoint state at it:</p>
 <pre><code class="language-ts">bvpxtend(
   bvp4c(
@@ -74,7 +74,7 @@ g.y[3]; // =&gt; [0, 1]</code></pre>
   ),
   0.75
 ).x.at(-1); // =&gt; 0.75</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="bvpinit.html"><code>bvpinit</code></a> builds the first guess this extends, and <a href="bvp4c.html"><code>bvp4c</code></a>/<a href="bvp5c.html"><code>bvp5c</code></a> solve the continuation.</p>
 </div>
 </body>

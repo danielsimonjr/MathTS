@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; localAdaptiveBinarize</div>
 </header>
-<h1>localAdaptiveBinarize</h1>
+<h1 id="localadaptivebinarize">localAdaptiveBinarize</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-regions/binarize-methods.ts"><code>functions/src/image/img-regions/binarize-methods.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-regions/binarize-methods.ts"><code>image/src/img-regions/binarize-methods.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">localAdaptiveBinarize(image: RasterImage, radius: number, coefficients: readonly [number, number, number] = [1, 0, 0]): Image2D</code></pre>
+<pre><code class="language-ts">localAdaptiveBinarize(image: RasterImage, radius: number, coefficients?: readonly [number, number, number]): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="../c/chanVeseBinarize.html"><code>chanVeseBinarize</code></a> · <a href="../f/findThreshold.html"><code>findThreshold</code></a> · <a href="../m/morphologicalBinarize.html"><code>morphologicalBinarize</code></a> · <a href="../r/regionBinarize.html"><code>regionBinarize</code></a></p>
 <p>Local adaptative thresholding over a truncated box window (Wolfram <code>localAdaptiveBinarize</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>localAdaptiveBinarize(image, radius, coefficients?)</code> writes 1 where <code>pixel &gt; alpha <em> localMean + beta </em> localDeviation + gamma</code>, evaluated in the truncated box of pixel radius <code>radius</code> (default coefficients <code>[1, 0, 0]</code>).</li><li><code>radius</code> must be positive; the mean is the window average and the deviation the sample standard deviation.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A bright and a dark pixel classify around each other.</p>
 <pre><code class="language-ts">localAdaptiveBinarize(
   [
@@ -68,7 +68,7 @@ th { background: var(--surface); }
   ],
   1
 ); // =&gt; [[0,1],[1,0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../b-1/binarize.html"><code>binarize</code></a> is the global form, and <a href="../s-v/threshold.html"><code>threshold</code></a> is the Wolfram surface for one image.</p>
 </div>
 </body>

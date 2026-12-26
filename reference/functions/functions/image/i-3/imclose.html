@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imclose</div>
 </header>
-<h1>imclose</h1>
+<h1 id="imclose">imclose</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-morph/strel-morph.ts"><code>functions/src/image/img-morph/strel-morph.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-morph/strel-morph.ts"><code>image/src/img-morph/strel-morph.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">imclose(image: NDImage, se: StrelInput): NDImage</code></pre>
-<p><strong>See Also:</strong> <a href="../b-1/bwhitmiss.html"><code>bwhitmiss</code></a> · <a href="imbothat.html"><code>imbothat</code></a> · <a href="imdilate.html"><code>imdilate</code></a> · <a href="imerode.html"><code>imerode</code></a> · <a href="../i-4/imopen.html"><code>imopen</code></a> · <a href="../i-5/imtophat.html"><code>imtophat</code></a></p>
+<p><strong>See Also:</strong> <a href="../b-1/bwhitmiss.html"><code>bwhitmiss</code></a> · <a href="imbothat.html"><code>imbothat</code></a> · <a href="../i-4/imdilate.html"><code>imdilate</code></a> · <a href="../i-4/imerode.html"><code>imerode</code></a> · <a href="../i-5/imopen.html"><code>imopen</code></a> · <a href="../i-5/imtophat.html"><code>imtophat</code></a></p>
 <p>Closing: dilation followed by erosion (MATLAB <code>imclose</code>).</p>
-<h2>Details</h2>
-<ul><li><code>imclose(image, se)</code> runs <a href="imdilate.html"><code>imdilate</code></a> then <a href="imerode.html"><code>imerode</code></a> with the same element, filling background holes and gaps thinner than the element.</li><li>Works on binary and grey images with any <a href="../s-v/strel.html"><code>strel</code></a>-style element; the closing never decreases the image.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>imclose(image, se)</code> runs <a href="../i-4/imdilate.html"><code>imdilate</code></a> then <a href="../i-4/imerode.html"><code>imerode</code></a> with the same element, filling background holes and gaps thinner than the element.</li><li>Works on binary and grey images with any <a href="../s-v/strel.html"><code>strel</code></a>-style element; the closing never decreases the image.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>With the boundary reflecting the same pit, the closing lifts every pixel to the field value.</p>
 <pre><code class="language-ts">imclose(
   [
@@ -69,8 +69,8 @@ th { background: var(--surface); }
   ],
   strel('square', 3)
 ); // =&gt; [[5,5,5],[5,5,5],[5,5,5]]</code></pre>
-<h2>See Also</h2>
-<p><a href="../i-4/imopen.html"><code>imopen</code></a> is the dual, and <a href="imbothat.html"><code>imbothat</code></a> reads off what the closing added.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../i-5/imopen.html"><code>imopen</code></a> is the dual, and <a href="imbothat.html"><code>imbothat</code></a> reads off what the closing added.</p>
 </div>
 </body>
 </html>

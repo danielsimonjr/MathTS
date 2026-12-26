@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; piecewise</div>
 </header>
-<h1>piecewise</h1>
+<h1 id="piecewise">piecewise</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-core/advanced.ts"><code>functions/src/cas/symbolic-core/advanced.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">piecewise(conditions: string[], values: string[]): (scope: Record&lt;string, f64&gt;) =&gt; f64</code></pre>
 <p><strong>See Also:</strong> <a href="../a-2/asymptotic.html"><code>asymptotic</code></a> · <a href="../c-2/curl.html"><code>curl</code></a> · <a href="../g-h/groebnerBasis-2.html"><code>groebnerBasis</code></a> · <a href="../m/minimalPolynomial.html"><code>minimalPolynomial</code></a> · <a href="../n-o/odeGeneral.html"><code>odeGeneral</code></a></p>
 <p>The piecewise-defined function of conditions.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>piecewise(conditions, values)</code> builds the callable that evaluates each condition in order and gives the value of the first that holds.</li><li><code>values</code> needs at least as many entries as <code>conditions</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">piecewise(['x &lt; 0', 'x &gt;= 0'], ['-x', 'x'])({ x: -3 }); // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r/regionFunction.html"><code>regionFunction</code></a>, <a href="../i-2/isAlways.html"><code>isAlways</code></a>, <a href="../i-1/inDomain.html"><code>inDomain</code></a>.</p>
 </div>
 </body>

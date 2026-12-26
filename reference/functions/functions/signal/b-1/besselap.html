@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; besselap</div>
 </header>
-<h1>besselap</h1>
+<h1 id="besselap">besselap</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/iir-advanced.ts"><code>functions/src/signal/filters/iir-advanced.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/iir-advanced.ts"><code>signal/src/signal/filters/iir-advanced.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">besselap(N: number, norm: BesselNorm = 'phase'): ZpkFilter</code></pre>
+<pre><code class="language-ts">besselap(N: number, norm?: BesselNorm): ZpkFilter</code></pre>
 <p><strong>See Also:</strong> <a href="BesselFilterModel.html"><code>BesselFilterModel</code></a> · <a href="bessel.html"><code>bessel</code></a> · <a href="besself.html"><code>besself</code></a> · <a href="../i-1/iirdesign.html"><code>iirdesign</code></a> · <a href="../i-1/iirfilter.html"><code>iirfilter</code></a> · <a href="../i-3/impinvar.html"><code>impinvar</code></a></p>
 <p>Analog Bessel/Thomson prototype.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>besselap(N, norm?)</code> returns <code>{ z, p, k }</code> of the order-<code>N</code> analog lowpass with maximally flat group delay, matching <code>scipy.signal.besselap</code>.</li><li><code>norm</code> selects the normalization: <code>'phase'</code> (default, matched high-frequency asymptotes with <code>k = 1</code>), <code>'delay'</code> (unit group delay at DC, MATLAB and the Wolfram Language) or <code>'mag'</code> (-3 dB at 1 rad/s).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">besselap(2, 'phase').p.length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="BesselFilterModel.html"><code>BesselFilterModel</code></a> holds both the transfer-function and prototype forms.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; circleThrough</div>
 </header>
-<h1>circleThrough</h1>
+<h1 id="circlethrough">circleThrough</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/triangles-spheres-predicates.ts"><code>geometry/src/regions/triangles-spheres-predicates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">circleThrough(points: readonly (readonly number[])[], centerHint?: readonly number[]): CircleRegion</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/aasTriangle.html"><code>aasTriangle</code></a> · <a href="../a-b/asaTriangle.html"><code>asaTriangle</code></a> · <a href="canonicalizePolygon.html"><code>canonicalizePolygon</code></a> · <a href="circumscribedBall.html"><code>circumscribedBall</code></a> · <a href="circumsphere.html"><code>circumsphere</code></a> · <a href="collinearPoints.html"><code>collinearPoints</code></a> · <a href="coplanarPoints.html"><code>coplanarPoints</code></a> · <a href="crossingCount.html"><code>crossingCount</code></a></p>
 <p>Circle through one, two, or three planar points (Mathematica <code>CircleThrough</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Three points (non-collinear) give the circumcircle; collinear points throw.</li><li>One or two points require <code>centerHint</code>: the circle is centered at the hint with radius the distance to the nearest given point.</li><li>Returns a circle specification with <code>center</code> and <code>radius</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">circleThrough([
   [0, 0],
   [1, 0],
@@ -70,10 +70,10 @@ circleThrough([
   [1, 0],
   [0, 1],
 ]).center; // =&gt; [0.5, 0.5]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">circleThrough([[1, 0]], [0, 0]).radius; // =&gt; 1</code></pre>
-<h2>See Also</h2>
-<p><code>circumscribedBall</code>, <code>circumsphere</code>, and <code>Circle</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="circumscribedBall.html"><code>circumscribedBall</code></a>, <a href="circumsphere.html"><code>circumsphere</code></a>, and <a href="Circle.html"><code>Circle</code></a>.</p>
 </div>
 </body>
 </html>

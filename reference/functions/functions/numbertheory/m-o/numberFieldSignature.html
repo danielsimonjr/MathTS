@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; numberFieldSignature</div>
 </header>
-<h1>numberFieldSignature</h1>
+<h1 id="numberfieldsignature">numberFieldSignature</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/number-field.ts"><code>functions/src/numbertheory/parity-1662/number-field.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">numberFieldSignature(field: NumberFieldSpec): [number, number]</code></pre>
 <p><strong>See Also:</strong> <a href="numberFieldClassNumber.html"><code>numberFieldClassNumber</code></a> · <a href="numberFieldDiscriminant.html"><code>numberFieldDiscriminant</code></a> · <a href="numberFieldFundamentalUnits.html"><code>numberFieldFundamentalUnits</code></a> · <a href="numberFieldIntegralBasis.html"><code>numberFieldIntegralBasis</code></a> · <a href="numberFieldNormRepresentatives.html"><code>numberFieldNormRepresentatives</code></a> · <a href="numberFieldRegulator.html"><code>numberFieldRegulator</code></a> · <a href="numberFieldRootsOfUnity.html"><code>numberFieldRootsOfUnity</code></a></p>
 <p>Compute the real and complex embedding signature of a number field.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>numberFieldSignature(field)</code> returns <code>[r1, r2]</code>, where <code>r1</code> counts real embeddings and <code>r2</code> counts conjugate pairs of complex embeddings.</li><li>The signature satisfies <code>r1 + 2·r2 = [K:Q]</code> and is computed with exact rational Sturm sequences.</li><li>The defining polynomial must be squarefree; a repeated factor throws <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">numberFieldSignature([-2, 0, 1]); // =&gt; [2, 0]
 numberFieldSignature([1, 0, 1]); // =&gt; [0, 1]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">numberFieldSignature([-2, 0, 0, 1]); // =&gt; [1, 1]
 numberFieldSignature([1, 1, 1, 1, 1]); // =&gt; [0, 2]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="numberFieldDiscriminant.html"><code>numberFieldDiscriminant</code></a> for the discriminant and <a href="numberFieldRegulator.html"><code>numberFieldRegulator</code></a> for the unit rank <code>r1 + r2 - 1</code>.</p>
 </div>
 </body>

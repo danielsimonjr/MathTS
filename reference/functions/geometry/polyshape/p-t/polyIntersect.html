@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">polyshape</a> &rsaquo; polyIntersect</div>
 </header>
-<h1>polyIntersect</h1>
+<h1 id="polyintersect">polyIntersect</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/polyshape/polyshape.ts"><code>geometry/src/polyshape/polyshape.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">polyIntersect(a: Polyshape, b: Polyshape): Polyshape</code></pre>
 <p><strong>See Also:</strong> <a href="../a-o/addboundary.html"><code>addboundary</code></a> · <a href="../a-o/boundary.html"><code>boundary</code></a> · <a href="../a-o/boundaryshape.html"><code>boundaryshape</code></a> · <a href="../a-o/holes.html"><code>holes</code></a> · <a href="../a-o/inpolygon.html"><code>inpolygon</code></a> · <a href="../a-o/isInterior.html"><code>isInterior</code></a> · <a href="../a-o/ishole.html"><code>ishole</code></a> · <a href="../a-o/isinterior-2.html"><code>isinterior</code></a></p>
 <p>Boolean intersection of two polyshapes.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>polyIntersect(a, b)</code> returns the common area as a new polyshape; a disjoint pair gives an empty polyshape.</li><li>The ring engine is <code>booleanPolygonOp</code> with <code>'intersect'</code>; the result is always simplified.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const sq = polyshape([
   [0, 0],
   [4, 0],
@@ -67,8 +67,8 @@ th { background: var(--surface); }
   [0, 3],
 ]);
 polyIntersect(sq, translate(sq, 2, 1)).area(); // =&gt; 4</code></pre>
-<h2>See Also</h2>
-<p><code>booleanPolygonOp</code> is the raw-ring engine; <code>overlaps</code> answers the boolean question only.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../a-o/booleanPolygonOp.html"><code>booleanPolygonOp</code></a> is the raw-ring engine; <a href="../a-o/overlaps.html"><code>overlaps</code></a> answers the boolean question only.</p>
 </div>
 </body>
 </html>

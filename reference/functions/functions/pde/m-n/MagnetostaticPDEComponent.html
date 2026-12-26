@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; MagnetostaticPDEComponent</div>
 </header>
-<h1>MagnetostaticPDEComponent</h1>
+<h1 id="magnetostaticpdecomponent">MagnetostaticPDEComponent</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-symbolic/pde-field-components.ts"><code>functions/src/pde/pde-symbolic/pde-field-components.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">MagnetostaticPDEComponent(vars: PDEVariablesInput, pars: PDEMagnetostaticParams = {}): PDEComponentDescriptor</code></pre>
 <p><strong>See Also:</strong> <a href="MagneticPDEComponent.html"><code>MagneticPDEComponent</code></a> · <a href="../s-w/SolidMechanicsPDEComponent.html"><code>SolidMechanicsPDEComponent</code></a></p>
 <p>Wolfram-style magnetostatic scalar potential component.</p>
-<h2>Details</h2>
-<ul><li><code>MagnetostaticPDEComponent(vars, pars?)</code> builds a frozen <code>PDEComponentDescriptor</code> with <code>kind: 'MagnetostaticPDEComponent'</code> for the magnetic scalar potential of a current-free region, <code>H = -∇V_m</code>: <code>-∇·(μ₀ μr ∇V_m) - ρ_m = 0</code>.</li><li>Parameters: <code>RelativePermeability</code> <code>μr</code> (default <code>1</code>), <code>VacuumPermeability</code> <code>μ₀</code> (H/m, default <code>1.25663706212e-6</code>) and <code>MagneticChargeDensity</code> <code>ρ_m = -μ₀ ∇·M</code> of a magnetization <code>M</code> (default <code>0</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>MagnetostaticPDEComponent(vars, pars?)</code> builds a <code>PDEComponentDescriptor</code> with <code>kind: 'MagnetostaticPDEComponent'</code> for the magnetic scalar potential of a current-free region, <code>H = -∇V_m</code>: <code>-∇·(μ₀ μr ∇V_m) - ρ_m = 0</code>.</li><li>Parameters: <code>RelativePermeability</code> <code>μr</code> (default <code>1</code>), <code>VacuumPermeability</code> <code>μ₀</code> (H/m, default <code>1.25663706212e-6</code>) and <code>MagneticChargeDensity</code> <code>ρ_m = -μ₀ ∇·M</code> of a magnetization <code>M</code> (default <code>0</code>).</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const d = MagnetostaticPDEComponent(['V', ['x', 'y']]);
 d.kind; // =&gt; 'MagnetostaticPDEComponent'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="MagneticPDEComponent.html"><code>MagneticPDEComponent</code></a> for the full field model, and <a href="../e-f/ElectrostaticPDEComponent.html"><code>ElectrostaticPDEComponent</code></a>.</p>
 </div>
 </body>

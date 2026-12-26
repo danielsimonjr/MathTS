@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; toSympySource</div>
 </header>
-<h1>toSympySource</h1>
+<h1 id="tosympysource">toSympySource</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/scalar-export.ts"><code>functions/src/scalar/scalar-export.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">toSympySource(node: ScalarNode, options?: ScalarCodeExportOptions): string</code></pre>
 <p><strong>See Also:</strong> <a href="../a-f/bindScalarParameters.html"><code>bindScalarParameters</code></a> · <a href="../a-f/frontToCsv.html"><code>frontToCsv</code></a> · <a href="../p-s/parseEquationCsv.html"><code>parseEquationCsv</code></a> · <a href="../p-s/scalarToEquationString.html"><code>scalarToEquationString</code></a> · <a href="../p-s/sympy2jax.html"><code>sympy2jax</code></a> · <a href="../p-s/sympy2torch.html"><code>sympy2torch</code></a> · <a href="toJaxSource.html"><code>toJaxSource</code></a> · <a href="toJsSource.html"><code>toJsSource</code></a></p>
 <p>Emits SymPy source for a <code>ScalarNode</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Powers print as <code>(base ** exp)</code>; <code>log10(x)</code> and <code>log2(x)</code> print as <code>log(x, 10)</code> and <code>log(x, 2)</code> — base-carrying SymPy calls.</li><li>Function names map through the SymPy function table; <code>extraMappings</code> overrides them (PySR <code>extra_sympy_mappings</code>).</li><li>Parameters are bound as numbers first, <code>precision</code> round-formats literals, and the module stays browser-safe (no <code>eval</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">toSympySource(scalar.op('^', [scalar.symbol('x'), scalar.number(2)])); // =&gt; '(x ** 2)'
 toSympySource(scalar.call('log10', scalar.symbol('x'))); // =&gt; 'log(x, 10)'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="toJaxSource.html"><code>toJaxSource</code></a> and <a href="toTorchSource.html"><code>toTorchSource</code></a> for the Python ML targets, and <a href="../p-s/sympy2jax.html"><code>sympy2jax</code></a> for the JAX bundle.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; feedbackLinearize</div>
 </header>
-<h1>feedbackLinearize</h1>
+<h1 id="feedbacklinearize">feedbackLinearize</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/control-symbolic/exact-linearization.ts"><code>functions/src/cas/control-symbolic/exact-linearization.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">feedbackLinearize(sys: ControlModelInput): FeedbackLinearization</code></pre>
 <p><strong>See Also:</strong> <a href="../a-2/asymptoticOutputTracker.html"><code>asymptoticOutputTracker</code></a> · <a href="../c-1/carlemanLinearize.html"><code>carlemanLinearize</code></a> · <a href="../s-1/stateTransformationLinearize.html"><code>stateTransformationLinearize</code></a></p>
 <p>The feedback-linearized coordinates and control law of an affine model.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>feedbackLinearize(sys)</code> returns <code>{ relativeOrders, coordinates, decouplingMatrix, alpha, beta, linearSystem }</code> for a square affine model: the linearizing control law <code>u = beta*(v - alpha)</code> makes the system linear from <code>v</code> to the outputs.</li><li><code>sys</code> is the result of <code>affineStateSpaceModel</code> (or a linear model).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">feedbackLinearize(affineStateSpaceModel({ a: ['-x^2'], b: [['1']], c: ['x'] }, ['x']))
-  .relativeOrders; // =&gt; [1]</code></pre>
-<h2>See Also</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">const model = affineStateSpaceModel({ a: ['-x^2'], b: [['1']], c: ['x'] }, ['x']);
+feedbackLinearize(model).relativeOrders; // =&gt; [1]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-1/stateTransformationLinearize.html"><code>stateTransformationLinearize</code></a>, <a href="../a-2/asymptoticOutputTracker.html"><code>asymptoticOutputTracker</code></a>, <a href="../a-1/affineStateSpaceModel.html"><code>affineStateSpaceModel</code></a>.</p>
 </div>
 </body>

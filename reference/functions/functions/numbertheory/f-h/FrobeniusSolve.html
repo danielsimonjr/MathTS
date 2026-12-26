@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; FrobeniusSolve</div>
 </header>
-<h1>FrobeniusSolve</h1>
+<h1 id="frobeniussolve">FrobeniusSolve</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/integer-programs.ts"><code>functions/src/numbertheory/integer-programs.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">FrobeniusSolve(coefficients: readonly number[], target: number, count?: number): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../i-l/KnapsackSolve.html"><code>KnapsackSolve</code></a></p>
 <p>List all non-negative integer solutions of a linear coin equation.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>FrobeniusSolve(coefficients, target)</code> returns every vector <code>x</code> of non-negative integers with <code>Σ coefficients[i] · x[i] = target</code>, in lexicographic order.</li><li>The optional <code>count</code> limits the number of returned solutions; without it all solutions up to 1,000,000 are returned.</li><li>Coefficients must be positive safe integers and the target must be a safe integer; a negative target gives an empty list.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">FrobeniusSolve([6, 9, 20], 42); // =&gt; [[1, 4, 0], [4, 2, 0], [7, 0, 0]]
 FrobeniusSolve([3, 5], -1); // =&gt; []</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">FrobeniusSolve([3, 5], 100, 2); // =&gt; [[0, 20], [5, 17]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="frobeniusNumber.html"><code>frobeniusNumber</code></a> for the largest non-representable amount and <a href="../i-l/linearDiophantine.html"><code>linearDiophantine</code></a> for the two-variable equation.</p>
 </div>
 </body>

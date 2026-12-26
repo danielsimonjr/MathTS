@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-api</a> &rsaquo; monteCarloTest</div>
 </header>
-<h1>monteCarloTest</h1>
+<h1 id="montecarlotest">monteCarloTest</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-api/resampling-methods.ts"><code>statistics/src/distribution-api/resampling-methods.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -57,12 +57,12 @@ th { background: var(--surface); }
 monteCarloTest(sample: ArrayLike&lt;f64&gt; | VectorMatrix, rvs: (n: number, rng: () =&gt; number) =&gt; number[], statistic: (sample: number[]) =&gt; number, opts?: MonteCarloTestOptions): MonteCarloTestResult</code></pre>
 <p><strong>See Also:</strong> <a href="locationEquivalenceTest.html"><code>locationEquivalenceTest</code></a></p>
 <p>Monte Carlo hypothesis test against simulated null samples (the SciPy name).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>monteCarloTest(sample, statistic, distOrMethod, opts?)</code> draws the null samples from a <code>Distribution</code> or a <code>MonteCarloMethod</code> and counts the draws whose statistic is at least as extreme; <code>alternative</code> is 'two-sided', 'less' or 'greater'.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">monteCarloTest([1, 2, 3, 4], (x) =&gt; x[0] * x[1] - 4, normalDist(0, 1)).statistic; // =&gt; -2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../../experimental-design/f-q/montecarlo.html"><code>montecarlo</code></a> propagates draws; <a href="../../tests-of-significance/a-p/permutationTest.html"><code>permutationTest</code></a> permutes instead.</p>
 </div>
 </body>

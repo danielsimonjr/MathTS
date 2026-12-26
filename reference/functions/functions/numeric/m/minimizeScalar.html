@@ -48,9 +48,9 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; minimizeScalar</div>
 </header>
-<h1>minimizeScalar</h1>
+<h1 id="minimizescalar">minimizeScalar</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/optimizers/minimize-scalar.ts"><code>functions/src/numeric/optimizers/minimize-scalar.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/numeric/optimizers/minimize-scalar.ts"><code>signal/src/numeric/optimizers/minimize-scalar.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">minimizeScalar(f: (x: f64) =&gt; f64, opts?: { bracket?: [f64, f64]; bounds?: [f64, f64]; method?: 'bounded' | 'brent' | 'golden'; tol?: f64; maxIter?: i32; }): MinimizeScalarResult
@@ -59,16 +59,15 @@ minimizeScalar(f: (x: UnitInstance) =&gt; NumericOrUnit, opts: { bracket: [UnitI
 minimizeScalar(f: (x: UnitInstance) =&gt; NumericOrUnit, a: UnitInstance, b: UnitInstance, opts?: Omit&lt;MinimizeScalarOptions, 'bracket'&gt;): UnitMinimizeScalarResult
 minimizeScalar(f: (x: f64) =&gt; UnitInstance, opts?: { bracket?: [f64, f64]; bounds?: [f64, f64]; method?: 'bounded' | 'brent' | 'golden'; tol?: f64; maxIter?: i32; }): UnitMinimizeScalarResult
 minimizeScalar(f: (x: f64) =&gt; UnitInstance, a: f64, b: f64, opts?: Omit&lt;MinimizeScalarOptions, 'bracket'&gt;): UnitMinimizeScalarResult
-minimizeScalar(f: (x: NumericOrUnit) =&gt; NumericOrUnit, optsOrA?: MinimizeScalarOptions | NumericOrUnit, b?: NumericOrUnit, opts?: MinimizeScalarOptions): MinimizeScalarResult | UnitMinimizeScalarResult
-minimizeScalar(f: (x: never) =&gt; unknown, optsOrA?: MinimizeScalarOptions | NumericOrUnit, b?: NumericOrUnit, opts?: MinimizeScalarOptions): MinimizeScalarResult | UnitMinimizeScalarResult</code></pre>
+minimizeScalar(f: (x: NumericOrUnit) =&gt; NumericOrUnit, optsOrA?: MinimizeScalarOptions | NumericOrUnit, b?: NumericOrUnit, opts?: MinimizeScalarOptions): MinimizeScalarResult | UnitMinimizeScalarResult</code></pre>
 <p>Scalar 1-D minimization with adaptive method selection.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>minimizeScalar(f, opts)</code> minimizes a function of one variable over the given <code>bracket</code> or <code>bounds</code>, dispatching to Brent (with derivatives available) or bounded golden search; the result <code>{ x, fval }</code> reports the minimizer and its value.</li><li><code>opts.fullOutput: true</code> unpacks the full result fields, and <code>opts.tol</code>/<code>opts.maxiter</code> bound the search.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">minimizeScalar((x) =&gt; (x - 2) ** 2, { bracket: [0, 4] }).x; // =&gt; 2</code></pre>
-<h2>See Also</h2>
-<p><a href="../f-1/fminbnd.html"><code>fminbnd</code></a> is the MATLAB form, <code>golden</code> the fixed rule, and <code>findMinimum</code> the elementwise batch.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../f-1/fminbnd.html"><code>fminbnd</code></a> is the MATLAB form, <a href="../g-h/golden.html"><code>golden</code></a> the fixed rule, and <a href="../f-1/findMinimum.html"><code>findMinimum</code></a> the elementwise batch.</p>
 </div>
 </body>
 </html>

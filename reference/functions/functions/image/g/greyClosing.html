@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; greyClosing</div>
 </header>
-<h1>greyClosing</h1>
+<h1 id="greyclosing">greyClosing</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-morph/nd-grey.ts"><code>functions/src/image/img-morph/nd-grey.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-morph/nd-grey.ts"><code>image/src/img-morph/nd-grey.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">greyClosing(input: NDImage, options: GreyMorphOptions): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="greyDilation.html"><code>greyDilation</code></a> · <a href="greyErosion.html"><code>greyErosion</code></a> · <a href="greyOpening.html"><code>greyOpening</code></a> · <a href="../m/morphologicalGradient.html"><code>morphologicalGradient</code></a> · <a href="../m/morphologicalLaplace.html"><code>morphologicalLaplace</code></a></p>
 <p>Greyscale closing: dilation followed by erosion (<code>scipy.ndimage.grey_closing</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>greyClosing(input, options)</code> fills dark features narrower than the neighborhood; the closing never decreases the image.</li><li>Options: <code>size</code> or <code>footprint</code>, <code>structure</code>, <code>mode</code> (default <code>'reflect'</code>), <code>cval</code>, <code>origin</code>, and <code>axes</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A one-element pit is filled.</p>
 <pre><code class="language-ts">greyClosing([8, 1, 8, 1, 8], { size: 3, mode: 'constant', cval: 0 }); // =&gt; [0,8,8,8,0]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="greyOpening.html"><code>greyOpening</code></a> is the dual, and <a href="../i-3/imclose.html"><code>imclose</code></a> is the MATLAB surface.</p>
 </div>
 </body>

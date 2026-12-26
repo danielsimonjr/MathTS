@@ -48,23 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; dop853</div>
 </header>
-<h1>dop853</h1>
+<h1 id="dop853">dop853</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode-1634/dop853.ts"><code>functions/src/numeric/ode-1634/dop853.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">dop853(fun: OdeRhs, tSpan: readonly number[], y0: number | readonly number[], options: Omit&lt;SolveIvpOptions, 'method'&gt; = {}): SolveIvpResult</code></pre>
 <p>Explicit 8th-order Dormand-Prince ODE integrator (SciPy <code>DOP853</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>dop853(fun, tSpan, y0, options?)</code> integrates <code>dy/dt = fun(t, y)</code> with the 12-stage DOP853 explicit Runge-Kutta method, built for high-accuracy non-stiff problems such as orbital mechanics at <code>rtol</code> near <code>1e-12</code>.</li><li>The result is the <code>SolveIvpResult</code> <code>{ t, y, nfev, njev, nlu, status, message, success, method }</code>; <code>options.denseOutput: true</code> attaches the 7th-order continuous <code>sol</code>, and <code>options.tEval</code> samples it at fixed times.</li><li>Tolerances, step limits, events and the evaluation monitor match the shared IVP option set.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Integrate <code>y' = y</code> to one unit of time and read the dense output at the midpoint:</p>
 <pre><code class="language-ts">const r = dop853((t, y) =&gt; y, [0, 1], 1, { denseOutput: true });
 r.y.at(-1)[0]; // =&gt; 2.7182818214473414
 r.sol.eval(0.5); // =&gt; [1.6487212870290695]</code></pre>
-<h2>See Also</h2>
-<p><code>ode89</code> is the Mathcad-named Richardson extrapolation pairing of this kernel, and <code>solveIvp</code> dispatches all the solvers, <code>LSODA</code> included.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../o/ode89.html"><code>ode89</code></a> is the Mathcad-named Richardson extrapolation pairing of this kernel, and <a href="../s-2/solveIvp.html"><code>solveIvp</code></a> dispatches all the solvers, <code>LSODA</code> included.</p>
 </div>
 </body>
 </html>

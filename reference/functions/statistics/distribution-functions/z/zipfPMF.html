@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-functions</a> &rsaquo; zipfPMF</div>
 </header>
-<h1>zipfPMF</h1>
+<h1 id="zipfpmf">zipfPMF</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-functions/specialized-families.ts"><code>statistics/src/distribution-functions/specialized-families.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,11 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">zipfPMF(k: number, s: number, n: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="../f-k/gevCDF.html"><code>gevCDF</code></a> · <a href="../f-k/gevPDF.html"><code>gevPDF</code></a> · <a href="../f-k/inverseGammaCDF.html"><code>inverseGammaCDF</code></a> · <a href="../f-k/inverseGammaPDF.html"><code>inverseGammaPDF</code></a> · <a href="../n-q/nakagamiPDF.html"><code>nakagamiPDF</code></a> · <a href="../n-q/owensT.html"><code>owensT</code></a> · <a href="../r-w/ricePDF.html"><code>ricePDF</code></a> · <a href="../r-w/skellamPMF.html"><code>skellamPMF</code></a></p>
 <p>Zipf probability mass on <code>{1..n}</code> with exponent <code>s</code>: <code>k^(−s)/H_{n,s}</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Zero for a non-integer or out-of-range <code>k</code>; <code>n</code> must be finite.</li><li>The normalizing generalized harmonic number sums directly up to 100,000,000 terms and uses a compensated Euler-Maclaurin tail beyond, giving about <code>1e-13</code> relative accuracy for huge <code>n</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">zipfPMF(2, 1.07, 10); // =&gt; 0.17316364035162465</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../families/w-z/zipfianDist.html"><code>zipfianDist</code></a> builds the finite law. <a href="../../families/w-z/zipfDist.html"><code>zipfDist</code></a> uses infinitely many ranks and requires an exponent above 1.</p>
 </div>
 </body>
 </html>

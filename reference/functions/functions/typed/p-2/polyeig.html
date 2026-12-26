@@ -48,21 +48,35 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; polyeig</div>
 </header>
-<h1>polyeig</h1>
+<h1 id="polyeig">polyeig</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/polynomial/roots.ts"><code>functions/src/typed/polynomial/roots.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">polyeig(...matrices: [readonly NativeMatrixInput&lt;readonly number[][]&gt;[]] | NativeMatrixInput&lt;readonly number[][]&gt;[]): PolyEigResult</code></pre>
 <p><strong>See Also:</strong> <a href="../p-1/poly.html"><code>poly</code></a> · <a href="polyfromroots.html"><code>polyfromroots</code></a> · <a href="../p-3/polyroots.html"><code>polyroots</code></a> · <a href="../r-2/roots.html"><code>roots</code></a></p>
-<p>Generalized eigenvalues and eigenvectors of a matrix pencil.</p>
-<h2>Details</h2>
-<ul><li><code>A</code>, <code>B</code> — Square matrices of the same size (degree &gt;= 1 needs at least two matrices).</li><li>Returns <code>{ values, vectors, conditionNumbers }</code> with per-eigenvalue condition numbers.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">// polyeig([[2, 1], [1, 2]], [[1, 0], [0, 1]]) gives values and 2-norm eigenvector columns.
-// Its values are (-1, -3) up to ordering: the pencil A - lambda*B.</code></pre>
-<h2>See Also</h2>
+<p>Find the eigenvalues and eigenvectors of a matrix polynomial.</p>
+<h2 id="details">Details</h2>
+<ul><li>Supply two or more real square matrices of the same size, as separate arguments or in a single list. Their order follows increasing powers of <code>λ</code> in <code>(A₀ + λ A₁ + … + λᵖ Aₚ) x = 0</code>.</li><li>A regular degree-<code>p</code> problem of size <code>n</code> has <code>p n</code> eigenvalues, counting multiplicity. A singular leading matrix can give infinite eigenvalues.</li><li>The result contains complex <code>values</code>, the corresponding columns of <code>vectors</code>, and one entry in <code>conditionNumbers</code> per eigenvalue.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<p>The pencil <code>A + λI</code> has the negatives of the eigenvalues of <code>A</code>.</p>
+<pre><code class="language-ts">const pencil = polyeig(
+  [
+    [2, 1],
+    [1, 2],
+  ],
+  [
+    [1, 0],
+    [0, 1],
+  ]
+);
+pencil.values.map((z) =&gt; z.re).sort((a, b) =&gt; a - b); // =&gt; [-3, -1]</code></pre>
+<h3 id="scope">Scope</h3>
+<p>A scalar quadratic <code>λ² − 4</code> uses three one-by-one matrices.</p>
+<pre><code class="language-ts">const roots = polyeig([[-4]], [[0]], [[1]]);
+roots.values.map((z) =&gt; z.re).sort((a, b) =&gt; a - b); // =&gt; [-2, 2]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-3/polyroots.html"><code>polyroots</code></a> is the scalar-coefficient special case.</p>
 </div>
 </body>

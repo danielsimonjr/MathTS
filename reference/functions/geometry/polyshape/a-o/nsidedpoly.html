@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">polyshape</a> &rsaquo; nsidedpoly</div>
 </header>
-<h1>nsidedpoly</h1>
+<h1 id="nsidedpoly">nsidedpoly</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/polyshape/polyshape.ts"><code>geometry/src/polyshape/polyshape.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,19 +56,19 @@ th { background: var(--surface); }
 <pre><code class="language-ts">nsidedpoly(n: number, options?: NsidedpolyOptions): Polyshape</code></pre>
 <p><strong>See Also:</strong> <a href="addboundary.html"><code>addboundary</code></a> · <a href="boundary.html"><code>boundary</code></a> · <a href="boundaryshape.html"><code>boundaryshape</code></a> · <a href="holes.html"><code>holes</code></a> · <a href="inpolygon.html"><code>inpolygon</code></a> · <a href="isInterior.html"><code>isInterior</code></a> · <a href="ishole.html"><code>ishole</code></a> · <a href="isinterior-2.html"><code>isinterior</code></a></p>
 <p>Regular <code>n</code>-sided polyshape (MATLAB <code>nsidedpoly</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>nsidedpoly(n, options?)</code> requires an integer <code>n &gt;= 3</code>; other values throw.</li><li>Size: <code>radius</code> (circumradius, default <code>1</code>) or <code>sideLength</code> — mutually exclusive, giving both throws.</li><li>Position: <code>center</code> (default <code>[0, 0]</code>). Vertices sit symmetrically with a horizontal bottom edge.</li><li>The result is a ready <code>Polyshape</code>, so every polyshape query applies.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const hex = nsidedpoly(6);
 hex.numsides(); // =&gt; 6
 hex.area(); // =&gt; 2.5980762113533156</code></pre>
 <p>The unit-circumradius hexagon has area <code>(3√3)/2</code>.</p>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">nsidedpoly(4).boundingbox(); // =&gt; { xlim: [-0.7071067811865475, 0.7071067811865476], ylim: [-0.7071067811865476, 0.7071067811865476] }</code></pre>
 <p>The unit square sits vertex-symmetric about the origin.</p>
-<h2>See Also</h2>
-<p><code>polyshape</code> is the general constructor; <code>polybuffer</code> offsets a shape by distance instead of side count.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../p-t/polyshape.html"><code>polyshape</code></a> is the general constructor; <a href="../p-t/polybuffer.html"><code>polybuffer</code></a> offsets a shape by distance instead of side count.</p>
 </div>
 </body>
 </html>

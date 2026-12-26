@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; complexScalarType</div>
 </header>
-<h1>complexScalarType</h1>
+<h1 id="complexscalartype">complexScalarType</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/typed-values/scalar-type-spec.ts"><code>functions/src/scalar/typed-values/scalar-type-spec.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,20 @@ th { background: var(--surface); }
 <pre><code class="language-ts">complexScalarType(options: ComplexScalarTypeOptions = {}): ScalarTypeSpec&lt;Complex&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="compileScalarTyped.html"><code>compileScalarTyped</code></a></p>
 <p>The built-in complex element type for typed scalar searches.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns a <code>ScalarTypeSpec&lt;Complex&gt;</code> named <code>complex128</code> by default; <code>precision</code> may be <code>64</code> (default, NumPy <code>complex128</code>), <code>32</code> (<code>complex64</code>) or <code>16</code>, rounding each component to that IEEE 754 width. Any other value throws <code>RangeError</code>.</li><li>The spec supplies <code>fromNumber</code>, the complex operator set, the row loss, and a sampler and mutator for the constants, so a search over complex values needs no further setup.</li><li>Trees are evaluated with <a href="compileScalarTyped.html"><code>compileScalarTyped</code></a>, which dispatches arithmetic through the spec's operator table.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">complexScalarType().name; // =&gt; 'complex128'</code></pre>
-<h3>Scope</h3>
-<pre><code class="language-ts">try {
+<h3 id="scope">Scope</h3>
+<pre><code class="language-ts">let rejected = false;
+try {
   complexScalarType({ precision: 48 });
 } catch (e) {
-  e instanceof RangeError; // =&gt; true
-}</code></pre>
-<h2>See Also</h2>
+  rejected = e instanceof RangeError;
+}
+rejected; // =&gt; true</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="compileScalarTyped.html"><code>compileScalarTyped</code></a> evaluates against a spec, and <code>ScalarTypeSpec</code> defines a custom element type.</p>
 </div>
 </body>

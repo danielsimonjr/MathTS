@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; graphRadius</div>
 </header>
-<h1>graphRadius</h1>
+<h1 id="graphradius">graphRadius</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/graph-measures.ts"><code>functions/src/graph/parity-1660/graph-measures.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">graphRadius(input: GraphInput, options: GraphDistanceOptions = {}): number</code></pre>
 <p><strong>See Also:</strong> <a href="graphCenter.html"><code>graphCenter</code></a> · <a href="graphDensity.html"><code>graphDensity</code></a> · <a href="graphHub.html"><code>graphHub</code></a> · <a href="graphLinkEfficiency.html"><code>graphLinkEfficiency</code></a> · <a href="graphPeriphery.html"><code>graphPeriphery</code></a> · <a href="graphReciprocity.html"><code>graphReciprocity</code></a> · <a href="../h/hitsCentrality.html"><code>hitsCentrality</code></a> · <a href="../j-l/linkRankCentrality.html"><code>linkRankCentrality</code></a></p>
 <p>Radius: the smallest vertex eccentricity.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Reports <code>Infinity</code> for a disconnected graph and <code>0</code> for a graph without vertices.</li><li>The radius equals the smallest eccentricity, so it equals the diameter in a cycle and half of it in a path.</li><li><code>options.directed</code> and <code>options.weighted</code> select how the distances are read.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">graphRadius(pathGraph(5)); // =&gt; 2
 graphRadius(cycleGraph(5)); // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="graphCenter.html"><code>graphCenter</code></a>, <a href="graphDiameter.html"><code>graphDiameter</code></a>, <a href="../v-1/vertexEccentricity.html"><code>vertexEccentricity</code></a>.</p>
 </div>
 </body>

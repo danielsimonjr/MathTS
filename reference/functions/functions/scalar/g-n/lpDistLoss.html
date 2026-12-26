@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; lpDistLoss</div>
 </header>
-<h1>lpDistLoss</h1>
+<h1 id="lpdistloss">lpDistLoss</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/scalar-losses.ts"><code>functions/src/scalar/scalar-losses.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">lpDistLoss(p = 2): ScalarLossDescriptor</code></pre>
 <p><strong>See Also:</strong> <a href="../a-f/dwdMarginLoss.html"><code>dwdMarginLoss</code></a> · <a href="../a-f/epsilonInsLoss.html"><code>epsilonInsLoss</code></a> · <a href="../a-f/expLoss.html"><code>expLoss</code></a> · <a href="hingeLoss.html"><code>hingeLoss</code></a> · <a href="huberLoss.html"><code>huberLoss</code></a> · <a href="l1DistLoss.html"><code>l1DistLoss</code></a> · <a href="l1EpsilonInsLoss.html"><code>l1EpsilonInsLoss</code></a> · <a href="l1HingeLoss.html"><code>l1HingeLoss</code></a></p>
 <p><code>L_p</code> power absolute distance loss as a <code>ScalarLossDescriptor</code> (<code>LossFunctions.LPDistLoss(p)</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>L(r) = |r|^p</code> for <code>r = pred - obs</code> and <code>p &gt; 0</code>. Default <code>p = 2</code>.</li><li>The descriptor is <code>{ name: 'lp', kind: 'distance', differentiable: true, param: p, value, deriv }</code>. <code>deriv(pred, obs)</code> returns <code>p <em> sign(r) </em> |r|^(p - 1)</code>.</li><li><code>p = 2</code> reproduces <a href="l2DistLoss.html"><code>l2DistLoss</code></a> and <code>p = 1</code> reproduces <a href="l1DistLoss.html"><code>l1DistLoss</code></a>.</li><li><code>p</code> must be a finite number <code>&gt; 0</code>; anything else throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">lpDistLoss(3).value(2, 0); // =&gt; 8
 lpDistLoss(2).value(1, 0); // =&gt; 1
 lpDistLoss(2).value(1, 0) === l2DistLoss().value(1, 0); // =&gt; true</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">lpDistLoss(2).deriv(3, 1); // =&gt; 4
 lpDistLoss(3).deriv(2, 0); // =&gt; 12</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="l2DistLoss.html"><code>l2DistLoss</code></a> and <a href="l1DistLoss.html"><code>l1DistLoss</code></a>, the two common <code>p</code> values, and <a href="../p-s/quantileLoss.html"><code>quantileLoss</code></a> for an asymmetric distance loss.</p>
 </div>
 </body>

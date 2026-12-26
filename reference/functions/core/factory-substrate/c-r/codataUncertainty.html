@@ -48,23 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">factory-substrate</a> &rsaquo; codataUncertainty</div>
 </header>
-<h1>codataUncertainty</h1>
+<h1 id="codatauncertainty">codataUncertainty</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-core"><code>@danielsimonjr/mathts-core</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/core/src/factory-substrate/unit-support/physical-constants.ts"><code>core/src/factory-substrate/unit-support/physical-constants.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">codataUncertainty(name: string): number | undefined</code></pre>
 <p>Standard absolute uncertainty of a CODATA 2022 physical constant by its constant name.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Reads the committed CODATA 2022 uncertainty table that the unit-valued constants use, so a caller can pair <code>codataUncertainty(name)</code> with the constant value itself.</li><li>The name is the constant's identifier, for example <code>'gravitationConstant'</code>.</li><li>Exact constants (the four fixed by the 2019 SI redefinition and their descendants) have an uncertainty of <code>0</code>.</li><li>An unknown name returns <code>undefined</code> instead of throwing.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">codataUncertainty('gravitationConstant'); // =&gt; 1.5e-15
 codataUncertainty('speedOfLight'); // =&gt; 0</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">codataUncertainty('notAConstant'); // =&gt; undefined</code></pre>
-<h2>See Also</h2>
-<p><code>unitInfo</code> for unit metadata, and the CODATA constant factories for the values themselves.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../types/s-v/unitInfo.html"><code>unitInfo</code></a> for unit metadata, and the CODATA constant factories for the values themselves.</p>
 </div>
 </body>
 </html>

@@ -48,29 +48,30 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; jve</div>
 </header>
-<h1>jve</h1>
+<h1 id="jve">jve</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/bessel/bessel-scaled-derivatives.ts"><code>functions/src/special/bessel/bessel-scaled-derivatives.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">jve(args_0: number, args_1: number): number
-jve(args_0: number, args_1: Float64Array&lt;ArrayBufferLike&gt;): Float64Array&lt;ArrayBufferLike&gt;
-jve(args_0: Complex, args_1: Complex): Complex
-jve(args_0: bigint | Fraction | BigNumber, args_1: number): number
-jve(args_0: number, args_1: bigint | Fraction | BigNumber): number
-jve(args_0: bigint | Fraction | BigNumber, args_1: bigint | Fraction | BigNumber): number
+<pre><code class="language-ts">jve(args_0: Complex, args_1: Complex): Complex
+jve(args_0: Complex, args_1: number): Complex
+jve(args_0: bigint | BigNumber | Fraction, args_1: bigint | BigNumber | Fraction): number
+jve(args_0: bigint | BigNumber | Fraction, args_1: number): number
 jve(args_0: number, args_1: Complex): Complex
-jve(args_0: Complex, args_1: number): Complex</code></pre>
+jve(args_0: number, args_1: Float64Array&lt;ArrayBufferLike&gt;): Float64Array&lt;ArrayBufferLike&gt;
+jve(args_0: number, args_1: bigint | BigNumber | Fraction): number
+jve(args_0: number, args_1: number): number
+jve(...args: unknown[]): number | Complex | Float64Array&lt;ArrayBufferLike&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../h-1/h2vp.html"><code>h2vp</code></a> · <a href="../h-1/hankel1e.html"><code>hankel1e</code></a> · <a href="../h-1/hankel2e.html"><code>hankel2e</code></a> · <a href="../i-1/i0e.html"><code>i0e</code></a> · <a href="../i-1/i1e.html"><code>i1e</code></a> · <a href="../i-2/ive.html"><code>ive</code></a> · <a href="../i-2/ivp.html"><code>ivp</code></a> · <a href="jvp.html"><code>jvp</code></a></p>
 <p>Exponentially scaled Bessel function of the first kind: <code>exp(-|Im z|) J_nu(z)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>This is <code>scipy.special.jve</code>, the same function as <code>besselJe</code>. The scaling keeps the value finite where <code>J_nu</code> grows like <code>exp(|Im z|)</code> in the complex plane.</li><li>Returns a <code>number</code> for a real argument and a <code>Complex</code> for a complex one; the order can be real.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">jve(1, 10); // =&gt; 0.04347274616886153</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">jve(1, new Complex(2, 2)).re; // =&gt; 0.21883969572020415</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-2/ive.html"><code>ive</code></a>, <a href="../k-2/kve.html"><code>kve</code></a>.</p>
 </div>
 </body>

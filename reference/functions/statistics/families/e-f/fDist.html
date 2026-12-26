@@ -48,23 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; fDist</div>
 </header>
-<h1>fDist</h1>
+<h1 id="fdist">fDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/fisher-f.ts"><code>statistics/src/families/fisher-f.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">fDist(d1: f64, d2: f64): Distribution</code></pre>
 <p>F-distribution with <code>d1</code> and <code>d2</code> degrees of freedom.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Both degrees of freedom must be positive.</li><li>The mean is <code>d2/(d2-2)</code> for <code>d2 &gt; 2</code>; the variance is finite only for <code>d2 &gt; 4</code>.</li><li>It is the distribution of <code>(X1/d1)/(X2/d2)</code> for independent chi-squared variables.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">fDist(5, 10).mean; // =&gt; 1.25
 fDist(5, 10).pdf(1); // =&gt; 0.4954797834866395
 fDist(5, 10).cdf(1); // =&gt; 0.5348805734622002</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">fDist(5, 10).variance; // =&gt; 1.3541666666666667</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-d/chiSquaredDist.html"><code>chiSquaredDist</code></a>, <a href="../t-v/tDist.html"><code>tDist</code></a>, <a href="../e-f/fisherZDist.html"><code>fisherZDist</code></a>, and <a href="../n-o/noncentralFDist.html"><code>noncentralFDist</code></a>.</p>
 </div>
 </body>

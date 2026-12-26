@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; gamultiobj</div>
 </header>
-<h1>gamultiobj</h1>
+<h1 id="gamultiobj">gamultiobj</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/global-search/pareto-search.ts"><code>functions/src/numeric/global-search/pareto-search.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">gamultiobj(fun: (x: number[]) =&gt; number[], nvars: number, opts: GamultiobjOptions = {}): ParetoSearchResult</code></pre>
 <p><strong>See Also:</strong> <a href="../p/paretosearch.html"><code>paretosearch</code></a></p>
 <p>Multiobjective genetic algorithm returning a Pareto front (MATLAB <code>gamultiobj</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>gamultiobj(fun, nvars, opts?)</code> evolves a population against the vector objective <code>fun(x) =&gt; [f1, f2, ...]</code> and returns the non-dominated front under the bounds and constraints of <code>opts</code> (<code>lb</code>, <code>ub</code>, seed, population size).</li><li>The result's <code>x</code> holds one point per front member, sorted along the first objective, and the objective values ride on the paired <code>f</code> field of the result.</li><li>NSGA-style crowding keeps the front spread; a fixed seed reproduces the run.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The front of the two-parabola problem spreads the segment <code>[0, 2]</code>:</p>
 <pre><code class="language-ts">const r = gamultiobj((x) =&gt; [x[0] * x[0], (x[0] - 2) ** 2], 1, { lb: [0], ub: [3], seed: 1 });
 r.x[0]; // =&gt; [0.00002557921537690855]
 r.x.at(-1); // =&gt; [1.9998327735322727]
 r.x.length &gt; 10; // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="ga.html"><code>ga</code></a> is the single-objective version, and <a href="../p/paretosearch.html"><code>paretosearch</code></a> searches the front by pattern steps instead.</p>
 </div>
 </body>

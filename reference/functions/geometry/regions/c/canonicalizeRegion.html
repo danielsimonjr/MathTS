@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; canonicalizeRegion</div>
 </header>
-<h1>canonicalizeRegion</h1>
+<h1 id="canonicalizeregion">canonicalizeRegion</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-primitives.ts"><code>geometry/src/regions/region-primitives.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">canonicalizeRegion(reg: GeometricRegionSpec): GeometricRegionSpec</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/affineHalfSpace.html"><code>affineHalfSpace</code></a> · <a href="../a-b/affineSpace.html"><code>affineSpace</code></a> · <a href="../a-b/annulus.html"><code>annulus</code></a> · <a href="../a-b/boundaryMeshRegionQ.html"><code>boundaryMeshRegionQ</code></a> · <a href="../a-b/boundedRegionQ.html"><code>boundedRegionQ</code></a> · <a href="cone.html"><code>cone</code></a> · <a href="conicHullRegion.html"><code>conicHullRegion</code></a> · <a href="constantRegionQ.html"><code>constantRegionQ</code></a></p>
 <p>Simplify a region into a clean standard form (Mathematica <code>CanonicalizeRegion</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Polygons delegate to <code>canonicalizePolygon</code>, polyhedra to <code>canonicalizePolyhedron</code>.</li><li>A mesh region is canonicalized in place of copy: duplicate vertices (distance <code>1e-12</code>) are merged, empty cell-dimension buckets are dropped, and degenerate cells removed, preserving order otherwise.</li><li>Other region kinds pass through unchanged.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">canonicalizeRegion(cuboid([0, 0, 0], [1, 1, 1])).kind; // =&gt; &quot;cuboid&quot;</code></pre>
-<h2>See Also</h2>
-<p><code>canonicalizePolygon</code>, <code>canonicalizePolyhedron</code>, and <code>regionConvert</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="canonicalizePolygon.html"><code>canonicalizePolygon</code></a>, <a href="canonicalizePolyhedron.html"><code>canonicalizePolyhedron</code></a>, and <a href="../r-1/regionConvert.html"><code>regionConvert</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; syms</div>
 </header>
-<h1>syms</h1>
+<h1 id="syms">syms</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-toolbox/sym-core.ts"><code>functions/src/cas/symbolic-toolbox/sym-core.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">syms(...specs: string[]): Record&lt;string, SymExpr&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../a-1/argnames.html"><code>argnames</code></a> · <a href="../f-2/findSymType.html"><code>findSymType</code></a> · <a href="../f-2/floatDigits.html"><code>floatDigits</code></a> · <a href="../f-2/formula.html"><code>formula</code></a> · <a href="../g-h/has.html"><code>has</code></a> · <a href="../g-h/hasSymType.html"><code>hasSymType</code></a> · <a href="../i-2/isSymType.html"><code>isSymType</code></a> · <a href="../m/mapSymType.html"><code>mapSymType</code></a></p>
 <p>Declare symbolic variables and functions.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>syms(specs)</code> declares the names and returns a record that maps each declared name to its <code>SymExpr</code> or <code>SymFunction</code>; the specs name variables, functions (<code>'f(x, y)'</code>), and can end in assumption keywords.</li><li>It is the declaration step of the MATLAB <code>syms</code>/<code>assume</code> flow.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">syms('x', 'positive').x.expr; // =&gt; 'x'
 syms('f(x, y)').f.params; // =&gt; ['x', 'y']</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-1/assume.html"><code>assume</code></a>, <a href="../s-2/sym.html"><code>sym</code></a>, <a href="../s-3/symfun.html"><code>symfun</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; SeriesCoefficient</div>
 </header>
-<h1>SeriesCoefficient</h1>
+<h1 id="seriescoefficient">SeriesCoefficient</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/series/series-data.ts"><code>functions/src/cas/series/series-data.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">SeriesCoefficient(expr: string | number | SeriesData, spec: readonly [string, SeriesCenter, number | string] | number | string, options: SeriesOptions = {}): string</code></pre>
 <p><strong>See Also:</strong> <a href="../b/BigO.html"><code>BigO</code></a> · <a href="../c-1/ComposeSeries.html"><code>ComposeSeries</code></a> · <a href="../i-1/InverseSeries.html"><code>InverseSeries</code></a> · <a href="Series.html"><code>Series</code></a> · <a href="SeriesNormal.html"><code>SeriesNormal</code></a></p>
 <p>The coefficient of one power in a series.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>SeriesCoefficient(expr, [variable, center, power], options?)</code> returns the exact coefficient as text; a negative power reads the Laurent series.</li><li><code>SeriesCoefficient(series, power)</code> reads the coefficient of a SeriesData object.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">SeriesCoefficient('exp(x)', ['x', 0, 3]); // =&gt; '1/6'
 SeriesCoefficient('1/sin(x)', ['x', 0, -1]); // =&gt; '1'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="Series.html"><code>Series</code></a>, <a href="../c-1/Coefficient.html"><code>Coefficient</code></a>, <a href="../b/BigO.html"><code>BigO</code></a>.</p>
 </div>
 </body>

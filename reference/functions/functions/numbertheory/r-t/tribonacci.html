@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; tribonacci</div>
 </header>
-<h1>tribonacci</h1>
+<h1 id="tribonacci">tribonacci</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/sequences.ts"><code>functions/src/numbertheory/sequences.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">tribonacci(n: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/binomialMod.html"><code>binomialMod</code></a> · <a href="../c-e/compositionsGen.html"><code>compositionsGen</code></a> · <a href="../c-e/delannoy.html"><code>delannoy</code></a> · <a href="../c-e/eulerianNumber.html"><code>eulerianNumber</code></a> · <a href="../f-h/grayCode.html"><code>grayCode</code></a> · <a href="../i-l/integerPartitionsGen.html"><code>integerPartitionsGen</code></a> · <a href="../i-l/lahNumber.html"><code>lahNumber</code></a> · <a href="../m-o/motzkin.html"><code>motzkin</code></a></p>
 <p>Compute a Tribonacci number from a three-term recurrence.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>tribonacci(n)</code> has <code>T(0) = 0</code>, <code>T(1) = 0</code>, <code>T(2) = 1</code>, and <code>T(n) = T(n-1) + T(n-2) + T(n-3)</code>.</li><li>It iterates with bigint intermediates and returns a number; <code>n &gt; 1167</code> returns <code>Infinity</code>.</li><li><code>n</code> must be a non-negative safe integer.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">tribonacci(8); // =&gt; 24
 tribonacci(2); // =&gt; 1</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">tribonacci(0); // =&gt; 0
 tribonacci(1); // =&gt; 0</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">tribonacci(10); // =&gt; 81</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-q/pell.html"><code>pell</code></a> for a two-term recurrence and <a href="../f-h/Fibonorial.html"><code>Fibonorial</code></a> for products of Fibonacci numbers.</p>
 </div>
 </body>

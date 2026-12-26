@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; spalde</div>
 </header>
-<h1>spalde</h1>
+<h1 id="spalde">spalde</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/dierckx-splines/spline-calculus.ts"><code>functions/src/numeric/dierckx-splines/spline-calculus.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -59,14 +59,14 @@ spalde(x: number | SplineVectorInput, tck: CurveTckInput): number[] | number[][]
 spalde(x: number | SplineVectorInput, tck: CurveTckInput): number[] | number[][] | number[][][]</code></pre>
 <p><strong>See Also:</strong> <a href="splantider.html"><code>splantider</code></a> · <a href="splder.html"><code>splder</code></a> · <a href="splinsert.html"><code>splinsert</code></a> · <a href="splint.html"><code>splint</code></a> · <a href="../s-3/sproot.html"><code>sproot</code></a></p>
 <p>All derivatives of a spline at one or more points (SciPy <code>spalde</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>spalde(x, tck)</code> returns <code>[S(x), S'(x), ..., S^(k)(x)]</code> for the B-spline tuple — one such list per point when <code>x</code> is an array; a curve spline answers one list per coordinate.</li><li>The query points must sit inside the base interval <code>[t[k], t[n]]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The quadratic step spline's value, slope and curvature at the midpoint:</p>
 <pre><code class="language-ts">spalde(0.5, { t: [0, 0, 0, 1, 1, 1], c: [0, 0, 1], k: 2 }); // =&gt; [0.25, 1, 2]</code></pre>
-<h2>See Also</h2>
-<p><code>fntlr</code> is the MATLAB-named variant, and <code>splev</code> evaluates values and single derivatives.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../f-2/fntlr.html"><code>fntlr</code></a> is the MATLAB-named variant, and <a href="splev.html"><code>splev</code></a> evaluates values and single derivatives.</p>
 </div>
 </body>
 </html>

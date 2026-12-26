@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imimposemin</div>
 </header>
-<h1>imimposemin</h1>
+<h1 id="imimposemin">imimposemin</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-morph/reconstruction.ts"><code>functions/src/image/img-morph/reconstruction.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-morph/reconstruction.ts"><code>image/src/img-morph/reconstruction.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">imimposemin(image: NDImage, markers: NDImage, conn: ImageConnectivity = 'maximal'): NDImage</code></pre>
-<p><strong>See Also:</strong> <a href="../i-3/imclearborder.html"><code>imclearborder</code></a> · <a href="../i-3/imextendedmax.html"><code>imextendedmax</code></a> · <a href="imextendedmin.html"><code>imextendedmin</code></a> · <a href="imfill.html"><code>imfill</code></a> · <a href="imhmax.html"><code>imhmax</code></a> · <a href="imhmin.html"><code>imhmin</code></a> · <a href="imkeepborder.html"><code>imkeepborder</code></a> · <a href="imreconstruct.html"><code>imreconstruct</code></a></p>
+<pre><code class="language-ts">imimposemin(image: NDImage, markers: NDImage, conn?: ImageConnectivity): NDImage</code></pre>
+<p><strong>See Also:</strong> <a href="../i-3/imclearborder.html"><code>imclearborder</code></a> · <a href="imextendedmax.html"><code>imextendedmax</code></a> · <a href="imextendedmin.html"><code>imextendedmin</code></a> · <a href="imfill.html"><code>imfill</code></a> · <a href="imhmax.html"><code>imhmax</code></a> · <a href="imhmin.html"><code>imhmin</code></a> · <a href="imkeepborder.html"><code>imkeepborder</code></a> · <a href="../i-5/imreconstruct.html"><code>imreconstruct</code></a></p>
 <p>Imposes minima on an image (MATLAB <code>imimposemin</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imimposemin(image, markers, conn?)</code> modifies the image so its only regional minima are exactly the nonzero cells of <code>markers</code>, by carving a fixed gap (0.001 of the image range) below the deepest marked value.</li><li>The marker array must match the image shape; the marked elements hold <code>-Infinity</code> in the output.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The marked pit becomes the sole minimum, one gap below the field.</p>
 <pre><code class="language-ts">imimposemin(
   [
@@ -73,7 +73,7 @@ th { background: var(--surface); }
     [0, 0, 0],
   ]
 )[1][1] === -Infinity; // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="imextendedmin.html"><code>imextendedmin</code></a> marks candidate minima before imposing, and <a href="../i-5/imregionalmin.html"><code>imregionalmin</code></a> verifies the result.</p>
 </div>
 </body>

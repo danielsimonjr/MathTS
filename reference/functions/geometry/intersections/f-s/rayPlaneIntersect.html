@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">intersections</a> &rsaquo; rayPlaneIntersect</div>
 </header>
-<h1>rayPlaneIntersect</h1>
+<h1 id="rayplaneintersect">rayPlaneIntersect</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/intersections/intersect3d.ts"><code>geometry/src/intersections/intersect3d.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,16 +56,23 @@ th { background: var(--surface); }
 <pre><code class="language-ts">rayPlaneIntersect(originInput: PointInput, dirInput: PointInput, planePointInput: PointInput, planeNormalInput: PointInput): RayHit | null</code></pre>
 <p><strong>See Also:</strong> <a href="rayTriangleIntersect.html"><code>rayTriangleIntersect</code></a> · <a href="segmentSegmentClosest.html"><code>segmentSegmentClosest</code></a></p>
 <p>Ray↔plane intersection: hit point and ray parameter, or <code>null</code>.</p>
-<h2>Details</h2>
-<ul><li><code>rayPlaneIntersect(origin, dir, planePoint, planeNormal)</code> solves <code>t = (planePoint − origin)·n / (dir·n)</code>; the result is <code>{ point, t }</code> with <code>point = origin + t·dir</code>.</li><li>A ray parallel to the plane (<code>|dir·n| &lt; 1e-12</code>) returns <code>null</code>.</li><li>No near/far clipping: a hit behind the origin (negative <code>t</code>) is still reported.</li><li>Points and vectors are length-3 number arrays; a matrix-shaped input gets a matrix-shaped result back.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>rayPlaneIntersect(origin, dir, planePoint, planeNormal)</code> solves <code>t = (planePoint − origin)·n / (dir·n)</code>; the result is <code>{ point, t }</code> with <code>point = origin + t·dir</code>.</li><li>A ray parallel to the plane (<code>|dir·n| &lt; 1e-12</code>) returns <code>null</code>.</li><li>No near/far clipping: a hit behind the origin (negative <code>t</code>) is still reported.</li><li>Supply three coordinates per point or vector. The returned <code>point</code> is a plain array, including for vector matrix inputs.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">rayPlaneIntersect([0, 0, -1], [0, 0, 1], [0, 0, 0], [0, 0, 1]); // =&gt; { point: [0, 0, 0], t: 1 }</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <ul><li>A parallel ray returns <code>null</code> rather than a point at infinity:</li></ul>
 <pre><code class="language-ts">rayPlaneIntersect([0, 0, -1], [1, 0, 0], [0, 0, 0], [0, 0, 1]); // =&gt; null</code></pre>
-<h2>See Also</h2>
-<p><code>rayTriangleIntersect</code> adds the triangle bounds; <code>frustumFromMatrix</code> extracts the six planes at once.</p>
+<h3 id="properties-and-relations">Properties and Relations</h3>
+<p>The plane calculation reports signed parameters. Check <code>t &gt;= 0</code> to restrict the intersection to the forward ray, as the triangle test does.</p>
+<pre><code class="language-ts">const origin = [0.25, 0.25, 1];
+const direction = [0, 0, 2];
+const hit = rayPlaneIntersect(origin, direction, [0, 0, 0], [0, 0, 1]);
+hit.t; // =&gt; -0.5
+rayTriangleIntersect(origin, direction, [0, 0, 0], [1, 0, 0], [0, 1, 0]); // =&gt; null</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="rayTriangleIntersect.html"><code>rayTriangleIntersect</code></a> adds the triangle bounds; <a href="frustumFromMatrix.html"><code>frustumFromMatrix</code></a> extracts the six planes at once.</p>
 </div>
 </body>
 </html>

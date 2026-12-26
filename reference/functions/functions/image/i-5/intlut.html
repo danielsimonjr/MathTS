@@ -48,23 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; intlut</div>
 </header>
-<h1>intlut</h1>
+<h1 id="intlut">intlut</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-enhance/arithmetic.ts"><code>functions/src/image/img-enhance/arithmetic.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-enhance/arithmetic.ts"><code>image/src/img-enhance/arithmetic.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">intlut(image: NDImage, lut: readonly number[]): NDImage</code></pre>
-<p><strong>See Also:</strong> <a href="../i-1/imabsdiff.html"><code>imabsdiff</code></a> · <a href="../i-1/imadd.html"><code>imadd</code></a> · <a href="../i-3/imapplymatrix.html"><code>imapplymatrix</code></a> · <a href="../i-3/imcomplement.html"><code>imcomplement</code></a> · <a href="../i-3/imdivide.html"><code>imdivide</code></a> · <a href="../i-4/imlincomb.html"><code>imlincomb</code></a> · <a href="../i-4/immultiply.html"><code>immultiply</code></a> · <a href="imsubtract.html"><code>imsubtract</code></a></p>
+<p><strong>See Also:</strong> <a href="../i-1/imabsdiff.html"><code>imabsdiff</code></a> · <a href="../i-1/imadd.html"><code>imadd</code></a> · <a href="../i-3/imapplymatrix.html"><code>imapplymatrix</code></a> · <a href="../i-3/imcomplement.html"><code>imcomplement</code></a> · <a href="../i-4/imdivide.html"><code>imdivide</code></a> · <a href="../i-4/imlincomb.html"><code>imlincomb</code></a> · <a href="../i-4/immultiply.html"><code>immultiply</code></a> · <a href="imsubtract.html"><code>imsubtract</code></a></p>
 <p>Remaps integer pixel intensities through a 1-D lookup table (MATLAB <code>intlut</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>intlut(image, lut)</code> reads pixel <code>v</code>, rounds to <code>round(v)</code>, clamps to <code>[0, lut.length - 1]</code>, and outputs <code>lut[index]</code>.</li><li>The LUT may be any positive length (256 for <code>uint8</code>, 65536 for <code>uint16</code>) and need not be monotonic.</li><li>A <code>NaN</code> pixel maps to <code>NaN</code>; negative and oversized values clamp to the first and last LUT entries.</li><li>The output keeps the input's shape and is a fresh array; a non-array or empty LUT throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">intlut([[0, 10, 254, 300]], [0, 50, 100]); // =&gt; [[0,100,100,100]]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>Rounding happens before clamping, so <code>1.4</code> rounds to index <code>1</code> and <code>1.6</code> to index <code>2</code>.</p>
 <pre><code class="language-ts">intlut([[1.4, 1.6]], [10, 20, 30]); // =&gt; [[20,30]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m/makelut.html"><code>makelut</code></a> builds the tables this function applies, and <a href="../a/applylut.html"><code>applylut</code></a> runs a LUT over a neighborhood instead of a pixel.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; solveFEModel</div>
 </header>
-<h1>solveFEModel</h1>
+<h1 id="solvefemodel">solveFEModel</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-solvers/solve-pde.ts"><code>functions/src/pde/pde-solvers/solve-pde.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,22 @@ th { background: var(--surface); }
 <pre><code class="language-ts">solveFEModel(model: FEModelView | PDEModelView, tlistOrRange?: number[] | [number, number]): StationaryResults | TimeDependentResults | EigenResults</code></pre>
 <p><strong>See Also:</strong> <a href="solvepde.html"><code>solvepde</code></a></p>
 <p>Solves an <code>FEModel</code> or <code>PDEModelView</code> (MATLAB <code>solve</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>solveFEModel(model, tlistOrRange?)</code> dispatches on the analysis type: a <code>PDEModel</code> view solves like <a href="solvepde.html"><code>solvepde</code></a>, an <code>FEModel</code> runs its physics (<code>thermalSteady</code>, <code>structuralStatic</code>, ...) and returns the matching results class.</li><li>A stationary range <code>[a, b]</code> or a transient <code>tlist</code> array reaches the same time integrators as <code>solvepde</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">const f = femodel();
-f.AnalysisType; // =&gt; 'thermalSteady'</code></pre>
-<h2>See Also</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<p>Hold the left and right edges of a unit square at 0 and 10 volts. The potential varies linearly across the square, so its center is at 5 volts.</p>
+<pre><code class="language-ts">const model = femodel({
+  AnalysisType: 'electrostatic',
+  Geometry: { shape: 'rectangle', x: [0, 1], y: [0, 1] },
+  MaterialProperties: materialProperties({ RelativePermittivity: 2, VacuumPermittivity: 1 }),
+});
+model.EdgeBC[4] = edgeBC({ ElectricPotential: 0 });
+model.EdgeBC[2] = edgeBC({ ElectricPotential: 10 });
+model.generateMesh({ Hmax: 0.25 });
+const solution = solveFEModel(model);
+solution.interpolateSolution(0.5, 0.5); // =&gt; 5</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e-f/femodel.html"><code>femodel</code></a> builds the model, and <a href="solvepde.html"><code>solvepde</code></a> is the general-PDE entry.</p>
 </div>
 </body>

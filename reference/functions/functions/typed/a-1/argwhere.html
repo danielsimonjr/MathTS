@@ -48,23 +48,27 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; argwhere</div>
 </header>
-<h1>argwhere</h1>
+<h1 id="argwhere">argwhere</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/indexing-binning/selection.ts"><code>functions/src/typed/indexing-binning/selection.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">argwhere(a: ArrayOpsInput): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="applyAlongAxis.html"><code>applyAlongAxis</code></a> · <a href="applyOverAxes.html"><code>applyOverAxes</code></a> · <a href="arrayExtract.html"><code>arrayExtract</code></a> · <a href="../a-2/arrayPiecewise.html"><code>arrayPiecewise</code></a> · <a href="../a-2/arrayPlace.html"><code>arrayPlace</code></a> · <a href="../c-3/compress.html"><code>compress</code></a> · <a href="../f-1/fillDiagonal.html"><code>fillDiagonal</code></a> · <a href="../f-1/flatnonzero.html"><code>flatnonzero</code></a></p>
-<p>Coordinates of the truthy elements, one pair per element (<code>numpy.argwhere</code>).</p>
-<h2>Details</h2>
-<ul><li><code>a</code> — Array input.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<p>Return the coordinates of truthy elements in row-major order.</p>
+<h2 id="details">Details</h2>
+<ul><li>Each output row holds one zero-based index per input axis. A matrix therefore gives pairs of row and column indices. A vector gives rows of length one.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">argwhere([
   [0, 1],
   [2, 0],
 ]); // =&gt; [[0, 1], [1, 0]]</code></pre>
-<h2>See Also</h2>
+<h3 id="scope">Scope</h3>
+<p>A scalar has no axes, so a truthy scalar produces a single empty coordinate.</p>
+<pre><code class="language-ts">argwhere(5); // =&gt; [[]]
+argwhere(0); // =&gt; []</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-1/nonzero.html"><code>nonzero</code></a> gives per-axis index arrays.</p>
 </div>
 </body>

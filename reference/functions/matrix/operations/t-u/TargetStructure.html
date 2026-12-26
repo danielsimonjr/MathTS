@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; TargetStructure</div>
 </header>
-<h1>TargetStructure</h1>
+<h1 id="targetstructure">TargetStructure</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/array-structures/target-structure.ts"><code>matrix/src/operations/array-structures/target-structure.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,12 +58,12 @@ TargetStructure(array: PageArrayInput, structure: 'Sparse'): ArrayRulesResult
 TargetStructure(array: PageArrayInput, structure: TargetStructureName): ArrayRulesResult | StructuredArray | unknown[]</code></pre>
 <p><strong>See Also:</strong> <a href="UnitVector.html"><code>UnitVector</code></a></p>
 <p>Rebuild an array in the requested structural form.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>TargetStructure(array, structure)</code> re-casts the input: <code>'Dense'</code> and <code>'Automatic'</code> return the plain nested array, <code>'Sparse'</code> returns the <code>ArrayRules</code> result of the nonzero pattern, and <code>'Structured'</code> detects special band/triangular/symmetric patterns and returns their structured representation.</li><li>An unknown structure name throws.</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>structure</code> — <code>'Automatic'</code>, <code>'Dense'</code>, <code>'Sparse'</code>, or <code>'Structured'</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">TargetStructure(
   [
     [0, 5],
@@ -71,7 +71,7 @@ TargetStructure(array: PageArrayInput, structure: TargetStructureName): ArrayRul
   ],
   'Sparse'
 ).rules; // =&gt; [{ index: [0, 1], value: 5 }]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-b/ArrayRules.html"><code>ArrayRules</code></a> extracts the rules directly, and <a href="UnitVector.html"><code>UnitVector</code></a> consumes the same option set.</p>
 </div>
 </body>

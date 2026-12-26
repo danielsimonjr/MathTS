@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">counting</a> &rsaquo; factorial</div>
 </header>
-<h1>factorial</h1>
+<h1 id="factorial">factorial</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/counting/factorial.ts"><code>statistics/src/counting/factorial.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">factorial(args_0: bigint): bigint
 factorial(...args: unknown[]): unknown</code></pre>
 <p>Factorial <code>n!</code> of a number, with exact results for bigint and Fraction arguments.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>A number gives the double of <code>n!</code> (gamma(n + 1), so a fractional argument works); a bigint gives the exact bigint, an integer Fraction the exact Fraction and a non-integer Fraction the gamma value.</li><li>An Array or Matrix argument maps over the entries.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">factorial(5); // =&gt; 120
 factorial(30n); // =&gt; 265252859812191058636308480000000n</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="permutations.html"><code>permutations</code></a> is <code>n!</code> with an optional cut, <a href="doubleFactorial.html"><code>doubleFactorial</code></a> skips every second factor, and <a href="subfactorial.html"><code>subfactorial</code></a> counts derangements.</p>
 </div>
 </body>

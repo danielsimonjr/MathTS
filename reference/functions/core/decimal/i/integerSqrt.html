@@ -48,26 +48,30 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">decimal</a> &rsaquo; integerSqrt</div>
 </header>
-<h1>integerSqrt</h1>
+<h1 id="integersqrt">integerSqrt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-core"><code>@danielsimonjr/mathts-core</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/core/src/decimal/integer-sqrt.ts"><code>core/src/decimal/integer-sqrt.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">integerSqrt(value: bigint | number): bigint</code></pre>
 <p>Floor of the square root of a non-negative <code>bigint</code>, exactly.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>A finite <code>number</code> argument is floored first, so the result is always a <code>bigint</code>.</li><li>Newton iteration starts from a power of two above the root; a float estimate is never used, so arbitrarily large <code>bigint</code> inputs stay exact.</li><li>A negative argument throws <code>RangeError</code>; a non-finite <code>number</code> throws <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">integerSqrt(10n); // =&gt; 3n
 integerSqrt(16n); // =&gt; 4n</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">integerSqrt(17.9); // =&gt; 4n
 integerSqrt(12345678901234567890n); // =&gt; 3513641828n</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <ul><li>The result is always the floor. <code>integerSqrt(10n) ** 2n</code> is exactly <code>9n</code>, one step below the argument, so callers that need a rounded root must round themselves.</li></ul>
-<h2>See Also</h2>
-<p><code>numeratorDenominator</code>, <code>realExponent</code>, and <code>setPrecision</code>.</p>
+<h3 id="properties-and-relations">Properties and Relations</h3>
+<pre><code class="language-ts">const n = 10n ** 40n - 1n;
+const r = integerSqrt(n);
+r * r &lt;= n &amp;&amp; n &lt; (r + 1n) * (r + 1n); // =&gt; true</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../numeric/a-r/numeratorDenominator.html"><code>numeratorDenominator</code></a>, <a href="../../numeric/a-r/realExponent.html"><code>realExponent</code></a>, and <a href="../../numeric/s/setPrecision.html"><code>setPrecision</code></a>.</p>
 </div>
 </body>
 </html>

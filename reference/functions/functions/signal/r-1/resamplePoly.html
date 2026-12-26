@@ -48,20 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; resamplePoly</div>
 </header>
-<h1>resamplePoly</h1>
+<h1 id="resamplepoly">resamplePoly</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/smoothing-extra.ts"><code>functions/src/signal/filters/smoothing-extra.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/smoothing-extra.ts"><code>signal/src/signal/filters/smoothing-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">resamplePoly(x: RealSeq, up: number, down: number, opts?: ResamplePolyOptions): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../g-h/hampel.html"><code>hampel</code></a> · <a href="../m-1/medfilt1.html"><code>medfilt1</code></a> · <a href="../m-1/medfilt2d.html"><code>medfilt2d</code></a> · <a href="../m-1/multirate.html"><code>multirate</code></a> · <a href="../p-1/phase.html"><code>phase</code></a> · <a href="../p-1/phasecor.html"><code>phasecor</code></a> · <a href="../s-1/savgolCoeffs.html"><code>savgolCoeffs</code></a> · <a href="../s-1/savgolFilter.html"><code>savgolFilter</code></a></p>
 <p>Polyphase rational resampling.</p>
-<h2>Details</h2>
-<ul><li><code>resamplePoly(x, up, down, opts?)</code> resamples by <code>up / down</code> through the polyphase FIR of a Kaiser-windowed anti-alias design (window <code>['kaiser', 5.0]</code> by default, or given FIR coefficients), matching <code>scipy.signal.resample_poly</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>resamplePoly(x, up, down, opts?)</code> resamples by <code>up / down</code> through the polyphase FIR of a Kaiser-windowed anti-alias design (window <code>['kaiser', 5.0]</code> by default, or given FIR coefficients), matching <code>scipy.signal.resample_poly</code>.</li><li><code>up</code> and <code>down</code> must be positive integers. The output length is <code>ceil(x.length * up / down)</code>.</li><li>Set <code>window</code> to an array of FIR coefficients designed at the upsampled rate. The default constant extension uses zeros beyond the data.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">resamplePoly([1, 2, 3, 4, 5], 2, 1).length; // =&gt; 10</code></pre>
-<h2>See Also</h2>
+<h3 id="options">Options</h3>
+<p>Double the sample rate with a short interpolation filter. Inserted samples are averages of adjacent values. The last averages 3 with the implicit zero beyond the record.</p>
+<pre><code class="language-ts">resamplePoly([1, 2, 3], 2, 1, { window: [0.25, 0.5, 0.25] }); // =&gt; [1, 1.5, 2, 2.5, 3, 1.5]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../u-v/upfirdn.html"><code>upfirdn</code></a> is the chain without the filter design, and <a href="../m-1/multirate.html"><code>multirate</code></a> the Mathcad form.</p>
 </div>
 </body>

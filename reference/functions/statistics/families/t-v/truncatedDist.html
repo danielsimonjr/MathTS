@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; truncatedDist</div>
 </header>
-<h1>truncatedDist</h1>
+<h1 id="truncateddist">truncatedDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/derived/composites.ts"><code>statistics/src/families/derived/composites.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">truncatedDist(dist: Distribution, low: f64, high: f64): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="../c-d/censoredDist.html"><code>censoredDist</code></a> · <a href="../m/mixtureDist.html"><code>mixtureDist</code></a> · <a href="transformedDist.html"><code>transformedDist</code></a></p>
 <p>Distribution truncated (conditioned) to the interval <code>[low, high]</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>dist</code> is the base distribution; <code>low</code> and <code>high</code> may be infinite, with <code>low &lt; high</code>.</li><li>It conditions on <code>low &lt;= X &lt;= high</code>; the truncation interval must have positive mass.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">truncatedDist(normalDist(0, 1), 0, Infinity).mean; // =&gt; 0.7978845608028655
 truncatedDist(normalDist(0, 1), 0, Infinity).variance; // =&gt; 0.3633802276324187</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-d/censoredDist.html"><code>censoredDist</code></a>, <a href="../t-v/transformedDist.html"><code>transformedDist</code></a>, <a href="../t-v/truncatedNormalDist.html"><code>truncatedNormalDist</code></a>, and <a href="../t-v/truncatedExponentialDist.html"><code>truncatedExponentialDist</code></a>.</p>
 </div>
 </body>

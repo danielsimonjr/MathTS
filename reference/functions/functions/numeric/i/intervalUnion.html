@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; intervalUnion</div>
 </header>
-<h1>intervalUnion</h1>
+<h1 id="intervalunion">intervalUnion</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/elementwise-and-fitting/interval.ts"><code>functions/src/numeric/elementwise-and-fitting/interval.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">intervalUnion(...intervals: IntervalInput[]): Interval[]</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/centeredInterval.html"><code>centeredInterval</code></a> · <a href="interval.html"><code>interval</code></a> · <a href="intervalIntersection.html"><code>intervalIntersection</code></a> · <a href="intervalMemberQ.html"><code>intervalMemberQ</code></a> · <a href="isCenteredInterval.html"><code>isCenteredInterval</code></a> · <a href="isInterval.html"><code>isInterval</code></a></p>
 <p>Union of intervals, coalesced (Wolfram <code>IntervalUnion</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>intervalUnion(a, b, ...)</code> merges the endpoint-ordered input intervals into the minimal list of disjoint intervals, joining touching or overlapping ones; the entries are <code>{ lo, hi }</code> objects or <code>centeredInterval</code>s.</li><li>An empty input gives an empty list; the output is always sorted and coalesced.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Overlapping intervals merge into one:</p>
 <pre><code class="language-ts">intervalUnion(interval(0, 2), interval(1, 3)); // =&gt; [{ lo: 0, hi: 3 }]</code></pre>
 <p>Disjoint intervals stay apart:</p>
 <pre><code class="language-ts">intervalUnion(interval(0, 2), interval(5, 6)); // =&gt; [{ lo: 0, hi: 2 }, { lo: 5, hi: 6 }]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="interval.html"><code>interval</code></a> builds the inputs, and <a href="intervalIntersection.html"><code>intervalIntersection</code></a> is the other set operation.</p>
 </div>
 </body>

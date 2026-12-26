@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">composite</a> &rsaquo; signm</div>
 </header>
-<h1>signm</h1>
+<h1 id="signm">signm</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/composite/linalg-extra2.ts"><code>functions/src/composite/linalg-extra2.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">signm(AInput: NativeMatrixInput&lt;number[][]&gt;, opts: { tol?: number; maxIter?: number } = {}): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="choleskyDowndate.html"><code>choleskyDowndate</code></a> · <a href="choleskyUpdate.html"><code>choleskyUpdate</code></a> · <a href="fractionalMatrixPower.html"><code>fractionalMatrixPower</code></a> · <a href="subspaceAngles.html"><code>subspaceAngles</code></a></p>
 <p>Matrix sign function by the determinant-scaled Newton iteration.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Iterates <code>X ← (μX + (μX)⁻¹)/2</code> with <code>μ = |det X|^(−1/n)</code>, returning the <code>n × n</code> sign matrix.</li><li><code>tol</code> (default <code>1e-12</code>) and <code>maxIter</code> (default <code>100</code>) control convergence.</li><li>Throws a <code>RangeError</code> when an iterate is singular.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">signm([
   [2, 0],
   [0, 3],
 ]); // =&gt; [[1, 0], [0, 1]]</code></pre>
-<h2>See Also</h2>
-<p><code>fractionalMatrixPower</code>, <code>subspaceAngles</code>, and <code>matrixSqrtm</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="fractionalMatrixPower.html"><code>fractionalMatrixPower</code></a>, <a href="subspaceAngles.html"><code>subspaceAngles</code></a>, and <a href="../../typed/m-1/matrixSqrtm.html"><code>matrixSqrtm</code></a>.</p>
 </div>
 </body>
 </html>

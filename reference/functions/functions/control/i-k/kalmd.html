@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; kalmd</div>
 </header>
-<h1>kalmd</h1>
+<h1 id="kalmd">kalmd</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/estimation-regulation/regulators.ts"><code>functions/src/control/estimation-regulation/regulators.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">kalmd(sys: LtiModelInput, Qn: WeightMatrixInput, Rn: WeightMatrixInput, Ts: number, options: Omit&lt;KalmanOptions, 'sensors'&gt; = {}): KalmanDesignResult</code></pre>
 <p><strong>See Also:</strong> <a href="../e-h/estim.html"><code>estim</code></a> · <a href="kalman.html"><code>kalman</code></a> · <a href="../l-m/lqg.html"><code>lqg</code></a> · <a href="../l-m/lqgreg.html"><code>lqgreg</code></a> · <a href="../l-m/lqgtrack.html"><code>lqgtrack</code></a> · <a href="../l-m/lqi.html"><code>lqi</code></a> · <a href="../l-m/lqrd.html"><code>lqrd</code></a> · <a href="../l-m/lqry.html"><code>lqry</code></a></p>
 <p>Discrete Kalman estimator for a continuous plant.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The plant and its process noise are discretized with sample time <code>Ts</code>, using a zero-order hold on <code>u</code> and Van Loan's integral for the noise.</li><li>The sampled measurement noise has covariance <code>Rn / Ts</code>.</li><li>Returns <code>{ kest, L, P, Mx, Z, My }</code>, and the estimator carries the sample time.</li><li>The plant must have no feedthrough from the noise input to the output.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const p = ss([[-1]], [[1, 1]], [[1]], [[0, 0]]);
 kalmd(p, [[1]], [[1]], 0.1).kest.dt; // =&gt; 0.1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="kalman.html"><code>kalman</code></a>, <a href="../d/discreteLQEstimatorGains.html"><code>discreteLQEstimatorGains</code></a>, <a href="../a-c/c2d.html"><code>c2d</code></a>.</p>
 </div>
 </body>

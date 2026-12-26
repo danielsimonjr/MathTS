@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; asymmetricLaplaceDist</div>
 </header>
-<h1>asymmetricLaplaceDist</h1>
+<h1 id="asymmetriclaplacedist">asymmetricLaplaceDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/closed-form-families/bell-shaped-laws.ts"><code>statistics/src/families/closed-form-families/bell-shaped-laws.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">asymmetricLaplaceDist(kappa: number, loc?: number, scale?: number): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="../h-j/hyperbolicSecantDist.html"><code>hyperbolicSecantDist</code></a> · <a href="../h-j/johnsonDist.html"><code>johnsonDist</code></a> · <a href="../h-j/jonesFaddySkewTDist.html"><code>jonesFaddySkewTDist</code></a> · <a href="../m/moyalDist.html"><code>moyalDist</code></a> · <a href="../p-q/powerLogNormalDist.html"><code>powerLogNormalDist</code></a> · <a href="../p-q/powerNormalDist.html"><code>powerNormalDist</code></a> · <a href="../t-v/tsallisQGaussianDist.html"><code>tsallisQGaussianDist</code></a></p>
 <p>Asymmetric Laplace distribution with asymmetry <code>kappa</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The asymmetry <code>kappa &gt; 0</code> must be positive; <code>kappa = 1</code> gives the symmetric Laplace law.</li><li>The density is proportional to <code>exp(-kappa x)</code> for <code>x &gt;= 0</code> and <code>exp(x/kappa)</code> for <code>x &lt; 0</code>.</li><li>The mean is <code>1/kappa - kappa</code> and the variance is <code>1/kappa^2 + kappa^2</code>.</li><li>The mass left of the mode is <code>kappa^2/(1 + kappa^2)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">asymmetricLaplaceDist(2).cdf(0); // =&gt; 0.8
 asymmetricLaplaceDist(2).pdf(0); // =&gt; 0.4
 asymmetricLaplaceDist(2).mean; // =&gt; -1.5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../k-l/laplaceDist.html"><code>laplaceDist</code></a>, <a href="../e-f/exponentialDist.html"><code>exponentialDist</code></a>, <a href="../k-l/logLaplaceDist.html"><code>logLaplaceDist</code></a>, and <a href="../c-d/doubleGammaDist.html"><code>doubleGammaDist</code></a>.</p>
 </div>
 </body>

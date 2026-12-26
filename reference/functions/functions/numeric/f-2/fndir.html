@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; fndir</div>
 </header>
-<h1>fndir</h1>
+<h1 id="fndir">fndir</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/fn-ops.ts"><code>functions/src/numeric/splines-and-interpolation/fn-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">fndir(f: SplineForm, direction: number | SplineVectorInput): SplineForm</code></pre>
 <p><strong>See Also:</strong> <a href="fn2fm.html"><code>fn2fm</code></a> · <a href="fnbrk.html"><code>fnbrk</code></a> · <a href="fnchg.html"><code>fnchg</code></a> · <a href="fncmb.html"><code>fncmb</code></a> · <a href="fnder.html"><code>fnder</code></a> · <a href="fnint.html"><code>fnint</code></a> · <a href="fnjmp.html"><code>fnjmp</code></a> · <a href="fnmin.html"><code>fnmin</code></a></p>
 <p>Directional derivative of a spline form (MATLAB <code>fndir</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fndir(f, direction)</code> builds the spline form whose value at <code>x</code> is the derivative of <code>f</code> at <code>x</code> taken along the direction vector; a scalar direction stands for the single-coordinate unit.</li><li>The result drops one polynomial order per variable touched, as <code>fnder</code> does with <code>[d1, ..., dn]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Directional derivative along <code>x0 = 1</code> of a univariate spline equals the first derivative:</p>
 <pre><code class="language-ts">const d = fndir(spline([0, 1, 2, 3], [0, 1, 4, 9]), 1);
 fnval(d, 1); // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="fnder.html"><code>fnder</code></a> orders derivatives per variable, and <a href="fnval.html"><code>fnval</code></a> evaluates the result.</p>
 </div>
 </body>

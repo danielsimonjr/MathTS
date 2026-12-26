@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; gradientDescent</div>
 </header>
-<h1>gradientDescent</h1>
+<h1 id="gradientdescent">gradientDescent</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/optimizers/local-optimizers.ts"><code>functions/src/numeric/optimizers/local-optimizers.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">gradientDescent(f: (x: number[]) =&gt; number, initial: readonly number[] | VectorMatrix, opts: { grad?: (x: number[]) =&gt; number[]; rate?: number; maxIter?: number; tol?: number } = {}): OptimizeResult</code></pre>
 <p><strong>See Also:</strong> <a href="../l-1/levenbergMarquardt.html"><code>levenbergMarquardt</code></a> · <a href="../n/nelderMead.html"><code>nelderMead</code></a></p>
 <p>First-order gradient-descent minimization with backtracking.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>gradientDescent(f, x0, opts?)</code> iterates against the gradient with a backtracking Armijo line search from the initial rate <code>opts.rate</code> (default <code>0.1</code>), stopping when the gradient norm is under <code>opts.tol</code> (default <code>1e-8</code>) or after <code>opts.maxIter</code> (default <code>10000</code>) steps.</li><li><code>opts.grad</code> supplies an analytic gradient; the default evaluates a central difference with the constant step <code>1e-6</code>, which is not the machine-precision-scaled step <code>bfgs</code> uses.</li><li>The result is an <code>OptimizeResult</code>; convergence is slow by design compared with quasi-Newton methods.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = gradientDescent((x) =&gt; x[0] * x[0] + 2 * x[1] * x[1], [3, 4]);
 r.x; // =&gt; [4.553130215574512e-9, 2.5927666107744945e-20]
 r.iterations; // =&gt; 91</code></pre>
-<h2>See Also</h2>
-<p><a href="../b-1/bfgs.html"><code>bfgs</code></a> accelerates with curvature, and <code>fminunc</code> runs the full family.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../b-1/bfgs.html"><code>bfgs</code></a> accelerates with curvature, and <a href="../f-2/fminunc.html"><code>fminunc</code></a> runs the full family.</p>
 </div>
 </body>
 </html>

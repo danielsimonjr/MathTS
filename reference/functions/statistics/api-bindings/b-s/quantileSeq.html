@@ -48,22 +48,146 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">api-bindings</a> &rsaquo; quantileSeq</div>
 </header>
-<h1>quantileSeq</h1>
+<h1 id="quantileseq">quantileSeq</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/api-bindings/bindings.ts"><code>statistics/src/api-bindings/bindings.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
-<p><strong>Usage</strong></p>
-<pre><code class="language-ts">quantileSeq(name: string, signatures: { [x: string]: (...args: never[]) =&gt; unknown; } | TypedFunction, ...moreSignatures: Array&lt;{ [x: string]: (...args: never[]) =&gt; unknown; } | import(&quot;@daniel...
-quantileSeq(...args: unknown[]): unknown</code></pre>
+<p><strong>Usage</strong> (registered argument types)</p>
+<pre><code class="language-text">quantileSeq(Array, number)
+quantileSeq(Array, BigNumber)
+quantileSeq(Array, bigint)
+quantileSeq(Matrix, number)
+quantileSeq(Matrix, BigNumber)
+quantileSeq(Matrix, bigint)
+quantileSeq(Float64Array, number)
+quantileSeq(Float64Array, BigNumber)
+quantileSeq(Float64Array, bigint)
+quantileSeq(Float32Array, number)
+quantileSeq(Float32Array, BigNumber)
+quantileSeq(Float32Array, bigint)
+quantileSeq(Array, number, number)
+quantileSeq(Array, BigNumber, number)
+quantileSeq(Array, bigint, number)
+quantileSeq(Matrix, number, number)
+quantileSeq(Matrix, BigNumber, number)
+quantileSeq(Matrix, bigint, number)
+quantileSeq(Array, number, string)
+quantileSeq(Array, BigNumber, string)
+quantileSeq(Array, bigint, string)
+quantileSeq(Matrix, number, string)
+quantileSeq(Matrix, BigNumber, string)
+quantileSeq(Matrix, bigint, string)
+quantileSeq(Array, number, Object)
+quantileSeq(Array, BigNumber, Object)
+quantileSeq(Array, bigint, Object)
+quantileSeq(Matrix, number, Object)
+quantileSeq(Matrix, BigNumber, Object)
+quantileSeq(Matrix, bigint, Object)
+quantileSeq(Array, number, Array)
+quantileSeq(Array, BigNumber, Array)
+quantileSeq(Array, bigint, Array)
+quantileSeq(Matrix, number, Array)
+quantileSeq(Matrix, BigNumber, Array)
+quantileSeq(Matrix, bigint, Array)
+quantileSeq(Array, number, boolean)
+quantileSeq(Array, BigNumber, boolean)
+quantileSeq(Array, bigint, boolean)
+quantileSeq(Matrix, number, boolean)
+quantileSeq(Matrix, BigNumber, boolean)
+quantileSeq(Matrix, bigint, boolean)
+quantileSeq(Array, number, string, number)
+quantileSeq(Array, BigNumber, string, number)
+quantileSeq(Array, bigint, string, number)
+quantileSeq(Matrix, number, string, number)
+quantileSeq(Matrix, BigNumber, string, number)
+quantileSeq(Matrix, bigint, string, number)
+quantileSeq(Array, number, Object, number)
+quantileSeq(Array, BigNumber, Object, number)
+quantileSeq(Array, bigint, Object, number)
+quantileSeq(Matrix, number, Object, number)
+quantileSeq(Matrix, BigNumber, Object, number)
+quantileSeq(Matrix, bigint, Object, number)
+quantileSeq(Array, number, Array, number)
+quantileSeq(Array, BigNumber, Array, number)
+quantileSeq(Array, bigint, Array, number)
+quantileSeq(Matrix, number, Array, number)
+quantileSeq(Matrix, BigNumber, Array, number)
+quantileSeq(Matrix, bigint, Array, number)
+quantileSeq(Array, number, boolean, number)
+quantileSeq(Array, BigNumber, boolean, number)
+quantileSeq(Array, bigint, boolean, number)
+quantileSeq(Matrix, number, boolean, number)
+quantileSeq(Matrix, BigNumber, boolean, number)
+quantileSeq(Matrix, bigint, boolean, number)
+quantileSeq(Array, number, boolean, string)
+quantileSeq(Array, BigNumber, boolean, string)
+quantileSeq(Array, bigint, boolean, string)
+quantileSeq(Matrix, number, boolean, string)
+quantileSeq(Matrix, BigNumber, boolean, string)
+quantileSeq(Matrix, bigint, boolean, string)
+quantileSeq(Array, number, boolean, string, number)
+quantileSeq(Array, BigNumber, boolean, string, number)
+quantileSeq(Array, bigint, boolean, string, number)
+quantileSeq(Matrix, number, boolean, string, number)
+quantileSeq(Matrix, BigNumber, boolean, string, number)
+quantileSeq(Matrix, bigint, boolean, string, number)
+quantileSeq(Array, Array)
+quantileSeq(Array, Matrix)
+quantileSeq(Matrix, Array)
+quantileSeq(Matrix, Matrix)
+quantileSeq(Array, Array, number)
+quantileSeq(Array, Matrix, number)
+quantileSeq(Matrix, Array, number)
+quantileSeq(Matrix, Matrix, number)
+quantileSeq(Array, Array, string)
+quantileSeq(Array, Matrix, string)
+quantileSeq(Matrix, Array, string)
+quantileSeq(Matrix, Matrix, string)
+quantileSeq(Array, Array, Object)
+quantileSeq(Array, Matrix, Object)
+quantileSeq(Matrix, Array, Object)
+quantileSeq(Matrix, Matrix, Object)
+quantileSeq(Array, Array, Array)
+quantileSeq(Array, Matrix, Array)
+quantileSeq(Matrix, Array, Array)
+quantileSeq(Matrix, Matrix, Array)
+quantileSeq(Array, Array, boolean)
+quantileSeq(Array, Matrix, boolean)
+quantileSeq(Matrix, Array, boolean)
+quantileSeq(Matrix, Matrix, boolean)
+quantileSeq(Array, Array, string, number)
+quantileSeq(Array, Matrix, string, number)
+quantileSeq(Matrix, Array, string, number)
+quantileSeq(Matrix, Matrix, string, number)
+quantileSeq(Array, Array, Object, number)
+quantileSeq(Array, Matrix, Object, number)
+quantileSeq(Matrix, Array, Object, number)
+quantileSeq(Matrix, Matrix, Object, number)
+quantileSeq(Array, Array, Array, number)
+quantileSeq(Array, Matrix, Array, number)
+quantileSeq(Matrix, Array, Array, number)
+quantileSeq(Matrix, Matrix, Array, number)
+quantileSeq(Array, Array, boolean, number)
+quantileSeq(Array, Matrix, boolean, number)
+quantileSeq(Matrix, Array, boolean, number)
+quantileSeq(Matrix, Matrix, boolean, number)
+quantileSeq(Array, Array, boolean, string)
+quantileSeq(Array, Matrix, boolean, string)
+quantileSeq(Matrix, Array, boolean, string)
+quantileSeq(Matrix, Matrix, boolean, string)
+quantileSeq(Array, Array, boolean, string, number)
+quantileSeq(Array, Matrix, boolean, string, number)
+quantileSeq(Matrix, Array, boolean, string, number)
+quantileSeq(Matrix, Matrix, boolean, string, number)</code></pre>
 <p><strong>See Also:</strong> <a href="corr.html"><code>corr</code></a> · <a href="gamma.html"><code>gamma</code></a> · <a href="kldivergence.html"><code>kldivergence</code></a> · <a href="mad.html"><code>mad</code></a> · <a href="median.html"><code>median</code></a> · <a href="mode.html"><code>mode</code></a> · <a href="prod.html"><code>prod</code></a></p>
 <p>Quantiles of a sample at one or more probabilities.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>quantileSeq(data, p)</code> takes a probability or a list of them and returns one value or a list; the mathjs factory carries the interpolated and the sorted-subset conventions of the typed dispatch.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">quantileSeq([1, 2, 3, 4, 5], [0.25, 0.5]); // =&gt; [2, 3]</code></pre>
-<h2>See Also</h2>
-<p><a href="median.html"><code>median</code></a> is the 0.5 case; <a href="../../parallel-summaries/m-q/parallelStatQuantile.html"><code>parallelStatQuantile</code></a> is the worker form.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="median.html"><code>median</code></a> is the 0.5 case; <a href="../../parallel-summaries/i-p/parallelStatQuantile.html"><code>parallelStatQuantile</code></a> is the worker form.</p>
 </div>
 </body>
 </html>

@@ -48,22 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; argrelextrema</div>
 </header>
-<h1>argrelextrema</h1>
+<h1 id="argrelextrema">argrelextrema</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/spectral/peak-analysis.ts"><code>functions/src/signal/spectral/peak-analysis.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/spectral/peak-analysis.ts"><code>signal/src/signal/spectral/peak-analysis.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">argrelextrema(data: SignalInput, comparator: (a: number, b: number) =&gt; boolean, opts?: ArgrelOptions): number[]
-argrelextrema(data: unknown, comparator: (a: number, b: number) =&gt; boolean, opts?: ArgrelOptions): number[] | [number[], number[]]
 argrelextrema(data: unknown, comparator: (a: number, b: number) =&gt; boolean, opts?: ArgrelOptions): number[] | [number[], number[]]</code></pre>
 <p><strong>See Also:</strong> <a href="argrelmax.html"><code>argrelmax</code></a> · <a href="argrelmin.html"><code>argrelmin</code></a> · <a href="../f-1/findPeaksCwt.html"><code>findPeaksCwt</code></a> · <a href="../p-1/peakProminences.html"><code>peakProminences</code></a> · <a href="../r-1/refinepeaks.html"><code>refinepeaks</code></a></p>
 <p>Relative extrema under a custom comparator.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>argrelextrema(data, comparator, opts?)</code> returns the samples for which <code>comparator(sample, neighbour)</code> holds for the <code>order</code> neighbours on each side (default 1, SciPy <code>argrelextrema</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">argrelextrema([2, 1, 2], (a, b) =&gt; a !== b); // =&gt; [1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="argrelmax.html"><code>argrelmax</code></a> and <a href="argrelmin.html"><code>argrelmin</code></a> fix the comparator.</p>
 </div>
 </body>

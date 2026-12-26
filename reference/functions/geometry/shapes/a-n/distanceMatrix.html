@@ -48,19 +48,26 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">shapes</a> &rsaquo; distanceMatrix</div>
 </header>
-<h1>distanceMatrix</h1>
+<h1 id="distancematrix">distanceMatrix</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/shapes/distance-matrix.ts"><code>geometry/src/shapes/distance-matrix.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">function distanceMatrix(pointsInput: NativeMatrixInput&lt;number[][]&gt;): Promise&lt;number[][]&gt;;</code></pre>
 <p>All-pairs Euclidean distance matrix of a point set.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns the symmetric <code>n × n</code> matrix whose entry <code>(i, j)</code> is the Euclidean distance between point <code>i</code> and point <code>j</code>; the diagonal is <code>0</code>.</li><li>Works on any common dimensionality; all input points must share the same length.</li><li>Rows are independent, so large point sets run across the worker pool; the cut is the <code>distanceMatrix</code> entry of <code>DEFAULT_THRESHOLD_BY_OP</code> (<code>50,000</code> versus <code>n·n</code> distances). Small sets — or an uninitialized pool — compute sequentially.</li><li>The function is asynchronous: await the returned promise.</li></ul>
-<h2>Examples</h2>
-<p>For points <code>[0, 0]</code>, <code>[3, 0]</code>, <code>[0, 4]</code> the awaited result is <code>[[0, 3, 4], [3, 0, 5], [4, 5, 0]]</code>. Because the function is async, an example block would need a synchronous wrapper and none is provided here; keep values in prose.</p>
-<h2>See Also</h2>
-<p><code>distanceND</code> computes one pair; <code>nearestNeighbor</code> and <code>kdTreeKNN</code> trade the full matrix for nearest-point queries.</p>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<p>Compute the distances between the vertices of a right triangle.</p>
+<pre><code class="language-ts">const distances = await distanceMatrix([
+  [0, 0],
+  [3, 0],
+  [0, 4],
+]);
+distances; // =&gt; [[0, 3, 4], [3, 0, 5], [4, 5, 0]]</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="distanceND.html"><code>distanceND</code></a> computes one pair; <a href="nearestNeighbor.html"><code>nearestNeighbor</code></a> and <a href="../../hulls-tessellation/a-v/kdTreeKNN.html"><code>kdTreeKNN</code></a> trade the full matrix for nearest-point queries.</p>
 </div>
 </body>
 </html>

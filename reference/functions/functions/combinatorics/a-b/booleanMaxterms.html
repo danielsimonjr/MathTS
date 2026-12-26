@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; booleanMaxterms</div>
 </header>
-<h1>booleanMaxterms</h1>
+<h1 id="booleanmaxterms">booleanMaxterms</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/boolean-algebra.ts"><code>functions/src/combinatorics/boolean-algebra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">booleanMaxterms(indices: readonly (number | readonly (0 | 1 | boolean)[])[], vars: readonly string[]): BooleanExprNode</code></pre>
 <p><strong>See Also:</strong> <a href="booleanConsecutiveFunction.html"><code>booleanConsecutiveFunction</code></a> · <a href="booleanConvert.html"><code>booleanConvert</code></a> · <a href="booleanCountingFunction.html"><code>booleanCountingFunction</code></a> · <a href="booleanFunction.html"><code>booleanFunction</code></a> · <a href="booleanMinimize.html"><code>booleanMinimize</code></a> · <a href="booleanMinterms.html"><code>booleanMinterms</code></a> · <a href="booleanTable.html"><code>booleanTable</code></a> · <a href="booleanVariables.html"><code>booleanVariables</code></a></p>
 <p>Build a canonical conjunctive normal form from maxterm indices.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>booleanMaxterms(indices, vars)</code> returns the conjunction of the clauses that are false exactly on the selected assignments.</li><li>Each index is between 0 and <code>2^n - 1</code>; an index can also be given as a bit vector of length <code>n</code>.</li><li>An empty index list returns the constant true expression; duplicate indices are merged.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">booleanTable(booleanMaxterms([0], ['a', 'b']), ['a', 'b'], { order: 'ascending' }); // =&gt; [false, true, true, true]
 booleanTable(booleanMaxterms([3], ['a', 'b']), ['a', 'b'], { order: 'ascending' }); // =&gt; [true, true, true, false]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">booleanTable(booleanMaxterms([], ['a', 'b']), ['a', 'b']); // =&gt; [true, true, true, true]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="booleanMinterms.html"><code>booleanMinterms</code></a> for the DNF counterpart, <a href="booleanConvert.html"><code>booleanConvert</code></a> for other normal forms, and <a href="booleanTable.html"><code>booleanTable</code></a> for checking the result.</p>
 </div>
 </body>

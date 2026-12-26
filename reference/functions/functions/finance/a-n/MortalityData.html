@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">finance</a> &rsaquo; MortalityData</div>
 </header>
-<h1>MortalityData</h1>
+<h1 id="mortalitydata">MortalityData</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/finance/mortality.ts"><code>functions/src/finance/mortality.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -60,16 +60,16 @@ MortalityData(query: MortalityQuery, property: MortalityScalarProperty): number
 MortalityData(query: MortalityQuery, property: MortalityFunctionProperty): (t: number) =&gt; number
 MortalityData(query: 'Tables' | 'Countries' | 'Properties' | MortalityQuery, property: MortalityProperty = 'All'): | readonly MortalityTableName[] | readonly MortalityProperty[] | MortalityRecord | number | ((t: number) =&gt; number)</code></pre>
 <p>Offline actuarial mortality tables and survival functions (Wolfram <code>MortalityData</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>'UnitedStates'</code> / <code>'US-SSA-Period'</code> are Heligman-Pollard US period life tables (<code>'Male'</code>, <code>'Female'</code>, <code>'Total'</code>, ages <code>0..119</code>); <code>'GompertzMakeham'</code> is the analytical <code>mu(x) = A + B·c^x</code> law.</li><li>A scalar property (for example <code>'RemainingLifeExpectancy'</code>) returns a number; <code>'SurvivalFunction'</code>/<code>'CDF'</code>/<code>'PDF'</code> return a <code>(t) =&gt; number</code> curve; <code>'All'</code> returns a full record.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">MortalityData('Tables'); // =&gt; ['UnitedStates', 'US-SSA-Period', 'GompertzMakeham']
 MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy'); // =&gt; 19.88685312468874</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">MortalityData({ age: 40, table: 'GompertzMakeham' }, 'MortalityForce'); // =&gt; 0.0005097451756013674</code></pre>
-<h2>See Also</h2>
-<p><code>FinancialDerivative</code>, <code>FinancialBond</code>, and <code>TimeValue</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="FinancialDerivative.html"><code>FinancialDerivative</code></a>, <a href="FinancialBond.html"><code>FinancialBond</code></a>, and <a href="../p-t/TimeValue.html"><code>TimeValue</code></a>.</p>
 </div>
 </body>
 </html>

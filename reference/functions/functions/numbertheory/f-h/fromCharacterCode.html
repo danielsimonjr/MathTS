@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; fromCharacterCode</div>
 </header>
-<h1>fromCharacterCode</h1>
+<h1 id="fromcharactercode">fromCharacterCode</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/digits.ts"><code>functions/src/numbertheory/parity-1662/digits.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">fromCharacterCode(codes: number | readonly number[], encoding: CharacterEncoding = 'Unicode'): string</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/baseDecode.html"><code>baseDecode</code></a> · <a href="../a-b/baseEncode.html"><code>baseEncode</code></a> · <a href="../a-b/byteArray.html"><code>byteArray</code></a> · <a href="../c-e/characterCounts.html"><code>characterCounts</code></a> · <a href="../c-e/digitCount.html"><code>digitCount</code></a> · <a href="fromDigits.html"><code>fromDigits</code></a> · <a href="fromRomanNumeral.html"><code>fromRomanNumeral</code></a> · <a href="../i-l/integerExponent.html"><code>integerExponent</code></a></p>
 <p>Build a string from Unicode code points or encoded bytes.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fromCharacterCode(codes, encoding)</code> accepts one integer or an array of integers; the default encoding is <code>Unicode</code>.</li><li><code>Unicode</code> accepts code points up to <code>0x10FFFF</code>, including astral characters; <code>UTF-8</code> interprets the values as bytes; <code>ASCII</code> accepts bytes up to 127.</li><li>An invalid code point or byte throws <code>RangeError</code>; a non-number element throws <code>TypeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">fromCharacterCode([65, 66, 67]); // =&gt; &quot;ABC&quot;
 fromCharacterCode(960); // =&gt; &quot;π&quot;</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">fromCharacterCode([207, 128], 'UTF-8'); // =&gt; &quot;π&quot;
 fromCharacterCode([72, 105, 33], 'ASCII'); // =&gt; &quot;Hi!&quot;</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r-t/toCharacterCode.html"><code>toCharacterCode</code></a> for the inverse and <a href="../a-b/baseEncode.html"><code>baseEncode</code></a> for another byte-to-text conversion.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">matlab-fitting</a> &rsaquo; bootci</div>
 </header>
-<h1>bootci</h1>
+<h1 id="bootci">bootci</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/matlab-fitting/bootstrap-limits.ts"><code>statistics/src/matlab-fitting/bootstrap-limits.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">bootci&lt;T&gt;(nboot: number, bootfun: (sample: T[]) =&gt; unknown, data: readonly T[], options?: BootciOptions): BootciResult
 bootci&lt;S extends readonly (readonly unknown[])[]&gt;(nboot: number, bootfun: (...samples: { -readonly [K in keyof S]: S[K][number][]; }) =&gt; unknown, data: { sets: readonly [...S]; }, options?: BootciOptions): BootciResult</code></pre>
 <p>Bootstrap confidence interval of a statistic, with the resample scheme of <code>bootstrp</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The resamples are those of <code>bootstrp</code> with the same seed: an observation is an element of a vector or a row of a matrix, and <code>{ sets }</code> holds several data sets that are resampled together; the percentiles are those of <code>prctile</code>.</li><li><code>type</code> ('bca' by default) picks the percentile, normal, corrected-percentile or studentized interval (short names 'per', 'norm', 'cper', 'stud'); <code>stderr</code> replaces the inner bootstrap of 'stud' with a caller's standard error, and <code>nbootstd</code> sizes it. <code>bootstrapCI</code> is the SciPy form with one number per statistic and independent samples.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const mean = (x) =&gt; x.reduce((a, b) =&gt; a + b, 0) / x.length;
 const { ci } = bootci(2000, mean, [2, 4, 4, 5, 7, 9], { type: 'per', seed: 1 });
 ci[0][0] &lt; 5 &amp;&amp; 5 &lt; ci[1][0]; // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../../matlab-procedures/a-t/bootstrp.html"><code>bootstrp</code></a> gives the replicates; <a href="../../tests-of-significance/a-p/bootstrapCI.html"><code>bootstrapCI</code></a> is the SciPy form.</p>
 </div>
 </body>

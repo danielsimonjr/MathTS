@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">polyshape</a> &rsaquo; rectint</div>
 </header>
-<h1>rectint</h1>
+<h1 id="rectint">rectint</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/polyshape/polyshape.ts"><code>geometry/src/polyshape/polyshape.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">rectint(aInput: readonly number[] | readonly (readonly number[])[], bInput: readonly number[] | readonly (readonly number[])[]): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-o/addboundary.html"><code>addboundary</code></a> · <a href="../a-o/boundary.html"><code>boundary</code></a> · <a href="../a-o/boundaryshape.html"><code>boundaryshape</code></a> · <a href="../a-o/holes.html"><code>holes</code></a> · <a href="../a-o/inpolygon.html"><code>inpolygon</code></a> · <a href="../a-o/isInterior.html"><code>isInterior</code></a> · <a href="../a-o/ishole.html"><code>ishole</code></a> · <a href="../a-o/isinterior-2.html"><code>isinterior</code></a></p>
 <p>Pairwise intersection area matrix of axis-aligned rectangles.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rectint(a, b)</code> takes each rectangle row as <code>[x, y, width, height]</code> with non-negative extents; a single rectangle gives one row.</li><li>Returns the <code>m x n</code> matrix of intersection areas, row per <code>a</code>, column per <code>b</code>; disjoint pairs give <code>0</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">rectint(
   [0, 0, 2, 2],
   [
@@ -68,7 +68,7 @@ th { background: var(--surface); }
   ]
 ); // =&gt; [[1, 0]]</code></pre>
 <p>The <code>2×2</code> square overlaps the first rectangle on a <code>1×1</code> patch, the second not at all.</p>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">rectint(
   [
     [0, 0, 1, 1],
@@ -76,8 +76,8 @@ th { background: var(--surface); }
   ],
   [[0.5, 0.5, 2, 2]]
 ); // =&gt; [[0.25], [0]]</code></pre>
-<h2>See Also</h2>
-<p><code>overlaps</code> answers the boolean question for polyshapes; <code>polyIntersect</code> computes the polygon intersection itself.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../a-o/overlaps.html"><code>overlaps</code></a> answers the boolean question for polyshapes; <a href="polyIntersect.html"><code>polyIntersect</code></a> computes the polygon intersection itself.</p>
 </div>
 </body>
 </html>

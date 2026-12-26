@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; csgraphShortestPath</div>
 </header>
-<h1>csgraphShortestPath</h1>
+<h1 id="csgraphshortestpath">csgraphShortestPath</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1659/csgraph.ts"><code>functions/src/graph/parity-1659/csgraph.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,12 +58,12 @@ csgraphShortestPath(input: GraphInput, options: CsgraphDispatchOptions &amp; { r
 csgraphShortestPath(input: GraphInput, options: CsgraphDispatchOptions = {}): number[] | number[][] | ShortestPathMatrixResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/breadthFirstOrder.html"><code>breadthFirstOrder</code></a> · <a href="../a-b/breadthFirstTree.html"><code>breadthFirstTree</code></a> · <a href="constructDistMatrix.html"><code>constructDistMatrix</code></a> · <a href="csgraphBellmanFord.html"><code>csgraphBellmanFord</code></a> · <a href="csgraphConnectedComponents.html"><code>csgraphConnectedComponents</code></a> · <a href="../d/depthFirstOrder.html"><code>depthFirstOrder</code></a> · <a href="../d/depthFirstTree.html"><code>depthFirstTree</code></a> · <a href="../d/dijkstra.html"><code>dijkstra</code></a></p>
 <p>Shortest-path dispatcher matching <code>scipy.sparse.csgraph.shortest_path</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>options.method</code> selects <code>'D'</code> (Dijkstra), <code>'BF'</code> (Bellman-Ford), <code>'J'</code> (Johnson), <code>'FW'</code> (Floyd-Warshall) or <code>'auto'</code>.</li><li>The default <code>'auto'</code> picks Dijkstra when every weight is non-negative and Johnson when a negative weight is present.</li><li>Without <code>indices</code> the call returns the full distance matrix; with <code>indices</code> it returns one row per source.</li><li><code>options.returnPredecessors: true</code> returns <code>{ distances, predecessors }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">csgraphShortestPath(pathGraph(4)); // =&gt; [[0,1,2,3],[1,0,1,2],[2,1,0,1],[3,2,1,0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d/dijkstra.html"><code>dijkstra</code></a>, <a href="csgraphBellmanFord.html"><code>csgraphBellmanFord</code></a>, <a href="../j-l/johnson.html"><code>johnson</code></a>, <a href="../f-2/floydWarshall.html"><code>floydWarshall</code></a>.</p>
 </div>
 </body>

@@ -48,19 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; UnilateralConvolve</div>
 </header>
-<h1>UnilateralConvolve</h1>
+<h1 id="unilateralconvolve">UnilateralConvolve</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/integral-transforms/unilateral-convolve.ts"><code>functions/src/cas/integral-transforms/unilateral-convolve.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">UnilateralConvolve(f: string, g: string, x: string, y: string): string</code></pre>
 <p>The one-sided convolution of two functions.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>UnilateralConvolve(f, g, x, y)</code> computes <code>integral from 0 to y of f(x)*g(y - x) dx</code> for <code>y &gt; 0</code>.</li><li>It is the inverse Laplace transform of the product of the transforms, so both operands need a transform, and the product an inverse.</li><li>Throws NoClosedFormError when no rule applies.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">UnilateralConvolve('exp(-x)', 'x', 'x', 'y'); // =&gt; 'y + exp(-y) - 1'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="UnilateralDiscreteConvolve.html"><code>UnilateralDiscreteConvolve</code></a>, <a href="../j-l/LaplaceTransform.html"><code>LaplaceTransform</code></a>, <a href="../m/MellinConvolve.html"><code>MellinConvolve</code></a>.</p>
 </div>
 </body>

@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; ipermute</div>
 </header>
-<h1>ipermute</h1>
+<h1 id="ipermute">ipermute</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/array-manipulation/reshaping.ts"><code>functions/src/typed/array-manipulation/reshaping.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">ipermute(a: ArrayManipulationInput, order: readonly number[] | NumericTypedArray): ArrayManipulationOutput</code></pre>
 <p><strong>See Also:</strong> <a href="../a-2/atleast1d.html"><code>atleast1d</code></a> · <a href="../a-2/atleast2d.html"><code>atleast2d</code></a> · <a href="../a-2/atleast3d.html"><code>atleast3d</code></a> · <a href="../e-1/expandDims.html"><code>expandDims</code></a> · <a href="../m-1/matrixTranspose.html"><code>matrixTranspose</code></a> · <a href="../m-1/moveaxis.html"><code>moveaxis</code></a> · <a href="../p-1/permuteArray.html"><code>permuteArray</code></a> · <a href="../p-1/permuteDims.html"><code>permuteDims</code></a></p>
-<p>Inverse-permute the dimensions of an array (MATLAB <a href="ipermute.html"><code>ipermute</code></a>).</p>
-<h2>Details</h2>
+<p>Inverse-permute the dimensions of an array (MATLAB <code>ipermute</code>).</p>
+<h2 id="details">Details</h2>
 <ul><li><code>B</code> — Array input.</li><li><a href="../o/order.html"><code>order</code></a> — The 0-based <code>dimorder</code> to invert; <code>ipermute(permute(A, order), order) === A</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ipermute(
   [
     [1, 2],
@@ -67,7 +67,7 @@ th { background: var(--surface); }
   ],
   [1, 0]
 ); // =&gt; [[1, 3], [2, 4]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-1/permuteArray.html"><code>permuteArray</code></a> applies the permutation.</p>
 </div>
 </body>

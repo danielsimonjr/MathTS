@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; Resolve</div>
 </header>
-<h1>Resolve</h1>
+<h1 id="resolve">Resolve</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/cell-decomposition/resolve.ts"><code>functions/src/cas/cell-decomposition/resolve.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">Resolve(formula: SymInput, domain: QuantifierDomain = 'Reals'): boolean | string</code></pre>
 <p>Eliminate the quantifiers of a formula.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>Resolve(formula, domain?)</code> decides the quantified formula and returns <code>true</code> or <code>false</code> when no free name is left, else the quantifier-free formula in the free names.</li><li>Domain rules: <code>'Reals'</code> (default) relations between rational functions through an exact cylindrical decomposition, with the answer in the order the free names occur; <code>'PositiveReals'</code> the same with positive quantified variables; <code>'Complexes'</code> polynomial equations and inequations (<code>==</code>, <code>!=</code>); <code>'Integers'</code> one quantified variable and no free name; <code>'Booleans'</code> names stand for truth values.</li><li>The formula holds quantifiers <code>Exists(...)</code> and <code>ForAll(...)</code> around relations joined by <code>&amp;&amp;</code>, <code>||</code>, <code>!</code>.</li><li>Throws a RangeError when the formula has a kind that the domain does not support.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">Resolve('Exists(x, x^2 + b*x + c == 0)'); // =&gt; 'c &lt;= b^2/4'
 Resolve('ForAll(x, Exists(y, y &gt; x))'); // =&gt; true
 Resolve('Exists(x, a*x + b == 0)', 'Complexes'); // =&gt; 'b == 0 || a != 0'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-1/ForAll.html"><code>ForAll</code></a>, <a href="../e/Exists.html"><code>Exists</code></a>, <a href="../c-1/CylindricalDecomposition.html"><code>CylindricalDecomposition</code></a>, <a href="Reduce.html"><code>Reduce</code></a>.</p>
 </div>
 </body>

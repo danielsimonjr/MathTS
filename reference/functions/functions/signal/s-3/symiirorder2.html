@@ -48,22 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; symiirorder2</div>
 </header>
-<h1>symiirorder2</h1>
+<h1 id="symiirorder2">symiirorder2</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/smoothing-extra.ts"><code>functions/src/signal/filters/smoothing-extra.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/smoothing-extra.ts"><code>signal/src/signal/filters/smoothing-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">symiirorder2(input: RealSeq, r: number, omega: number, precision?: number): number[]
-symiirorder2(input: readonly (readonly number[])[], r: number, omega: number, precision?: number): number[][]
-symiirorder2(input: RealSeq | readonly (readonly number[])[], r: number, omega: number, precision: number = -1.0): number[] | number[][]</code></pre>
+symiirorder2(input: readonly (readonly number[])[], r: number, omega: number, precision?: number): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../g-h/hampel.html"><code>hampel</code></a> · <a href="../m-1/medfilt1.html"><code>medfilt1</code></a> · <a href="../m-1/medfilt2d.html"><code>medfilt2d</code></a> · <a href="../m-1/multirate.html"><code>multirate</code></a> · <a href="../p-1/phase.html"><code>phase</code></a> · <a href="../p-1/phasecor.html"><code>phasecor</code></a> · <a href="../r-1/resamplePoly.html"><code>resamplePoly</code></a> · <a href="../s-1/savgolCoeffs.html"><code>savgolCoeffs</code></a></p>
 <p>Second-order mirror-symmetric smoothing IIR filter.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>symiirorder2(signal, r, omega, precision?)</code> implements <code>H(z) = cs² / ((1 - a2 z^-1 - a3 z^-2)(1 - a2 z - a3 z²))</code> with <code>a2 = 2r cos(omega)</code> and <code>a3 = -r²</code>, matching <code>scipy.signal.symiirorder2</code>.</li><li><code>r</code> must satisfy <code>|r| &lt; 1</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">symiirorder2([1, 1, 2, 2, 3], 0.5, 0.5).length; // =&gt; 5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-2/symiirorder1.html"><code>symiirorder1</code></a> is the first-order form.</p>
 </div>
 </body>

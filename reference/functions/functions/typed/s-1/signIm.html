@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; signIm</div>
 </header>
-<h1>signIm</h1>
+<h1 id="signim">signIm</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/complex.ts"><code>functions/src/typed/complex.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,20 +56,20 @@ th { background: var(--surface); }
 <pre><code class="language-ts">signIm(args_0: number): number
 signIm(args_0: bigint): number
 signIm(args_0: Complex): number
-signIm(args_0: BigNumber): number
 signIm(args_0: Fraction): number
+signIm(args_0: BigNumber): number
 signIm(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../r-1/ReIm.html"><code>ReIm</code></a> · <a href="../a-1/arg.html"><code>arg</code></a> · <a href="../c-3/conj.html"><code>conj</code></a> · <a href="../i-1/im.html"><code>im</code></a> · <a href="../r-1/re.html"><code>re</code></a></p>
 <p>MATLAB <code>signIm</code>: the sign of the imaginary part, or <code>-sign(re)</code> for real values.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>z</code> — <code>Complex</code> or real input.</li><li><code>Im(z) != 0</code> gives <code>sign(Im(z))</code>; a real positive value gives <code>-1</code>, a real negative gives <code>1</code>, real zero gives <code>0</code>, and <code>NaN</code> propagates.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">signIm(new Complex(1, 2)); // =&gt; 1
 signIm(3); // =&gt; -1
 signIm(-3); // =&gt; 1
 signIm(0); // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-1/arg.html"><code>arg</code></a> gives the phase angle.</p>
 </div>
 </body>

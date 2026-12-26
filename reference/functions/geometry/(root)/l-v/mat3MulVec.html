@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">(root)</a> &rsaquo; mat3MulVec</div>
 </header>
-<h1>mat3MulVec</h1>
+<h1 id="mat3mulvec">mat3MulVec</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/kernels.generated.ts"><code>geometry/src/kernels.generated.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,19 +56,19 @@ th { background: var(--surface); }
 <pre><code class="language-ts">mat3MulVec(out: Out, m: In, v: In, outOff?: number, mOff?: number, vOff?: number): Out</code></pre>
 <p><strong>See Also:</strong> <a href="mat3Inverse.html"><code>mat3Inverse</code></a> · <a href="mat3Multiply.html"><code>mat3Multiply</code></a> · <a href="mat3Transpose.html"><code>mat3Transpose</code></a> · <a href="quatConjugate.html"><code>quatConjugate</code></a> · <a href="quatIntegrate.html"><code>quatIntegrate</code></a> · <a href="quatMultiply.html"><code>quatMultiply</code></a> · <a href="quatNormalize.html"><code>quatNormalize</code></a> · <a href="quatRotate.html"><code>quatRotate</code></a></p>
 <p>Applies a 3x3 column-major matrix to a 3-vector: <code>m · v</code>, in place.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The matrix <code>m</code> is a nine-number flat array in <strong>column-major</strong> order; <code>v</code> is a 3-vector.</li><li>Components are written at <code>outOff</code>; <code>out</code> can be the same array as <code>v</code>.</li><li>All nine products are computed and three sums accumulated — allocation-free.</li><li><code>mat3MulVec(m, v)</code> computes <code>m · v</code> with <code>v</code> a column vector; for a transposed (row-vector) application transpose <code>m</code> first with <code>mat3Transpose</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const a = [1, 2, 3, 4, 5, 6, 7, 8, 10];
 mat3MulVec([0, 0, 0], a, [1, 1, 1]); // =&gt; [12, 15, 19]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">mat3MulVec([0, 0, 0], [1, 2, 3, 4, 5, 6, 7, 8, 10], [1, 1, 1], 0); // same as above
 const out = [7, 7, 7];
 mat3MulVec(out, [1, 2, 3, 4, 5, 6, 7, 8, 10], [1, 0, 0]); // writes col 0 of m
 out; // =&gt; [1, 2, 3]</code></pre>
-<h2>See Also</h2>
-<p><code>mat3Multiply</code> composes matrices; <code>mat3Inverse</code> and <code>mat3Transpose</code> share the column-major flat layout.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="mat3Multiply.html"><code>mat3Multiply</code></a> composes matrices; <a href="mat3Inverse.html"><code>mat3Inverse</code></a> and <a href="mat3Transpose.html"><code>mat3Transpose</code></a> share the column-major flat layout.</p>
 </div>
 </body>
 </html>

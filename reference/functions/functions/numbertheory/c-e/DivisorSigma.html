@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; DivisorSigma</div>
 </header>
-<h1>DivisorSigma</h1>
+<h1 id="divisorsigma">DivisorSigma</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/factor-integer.ts"><code>functions/src/numbertheory/factor-integer.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,16 +58,16 @@ DivisorSigma(k: bigint, n: bigint): bigint
 DivisorSigma(k: number | bigint, n: number | bigint): number | bigint</code></pre>
 <p><strong>See Also:</strong> <a href="../f-h/factorInteger.html"><code>factorInteger</code></a></p>
 <p>Sum the k-th powers of the divisors of n using the Wolfram argument order DivisorSigma[k, n].</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>DivisorSigma(k, n)</code> returns <code>σ_k(n) = Σ d^k</code> over the positive divisors of <code>n</code>.</li><li>The first argument is the power and the second is the integer; the native <code>divisorSigma(n, k)</code> keeps the opposite order and defaults <code>k</code> to 1.</li><li>Number arguments give a number and bigint arguments give an exact bigint; <code>k</code> is a non-negative integer and <code>n</code> is positive.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">DivisorSigma(1, 6); // =&gt; 12
 DivisorSigma(2, 12); // =&gt; 210</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">DivisorSigma(1n, 6n); // =&gt; 12n
 DivisorSigma(0, 12); // =&gt; 6</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="divisorSum.html"><code>divisorSum</code></a> for the <code>k = 1</code> case, <a href="../f-h/factorInteger.html"><code>factorInteger</code></a> for the factorization that supplies the divisors, and <a href="../i-l/isPerfect.html"><code>isPerfect</code></a>, which tests <code>σ(n) = 2n</code>.</p>
 </div>
 </body>

@@ -48,9 +48,9 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; sosfilt</div>
 </header>
-<h1>sosfilt</h1>
+<h1 id="sosfilt">sosfilt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/iir-design.ts"><code>functions/src/signal/filters/iir-design.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/iir-design.ts"><code>signal/src/signal/filters/iir-design.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">sosfilt(sos: readonly (readonly number[])[], x: Vec): number[]
@@ -59,13 +59,14 @@ sosfilt(sos: VectorMatrix, x: Vec): OutputMatrix
 sosfilt(sos: NativeMatrixInput&lt;readonly (readonly number[])[]&gt;, x: Vec | VectorMatrix): number[] | OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bilinear.html"><code>bilinear</code></a> · <a href="../b-2/buttord.html"><code>buttord</code></a> · <a href="../c-1/cheb1ap.html"><code>cheb1ap</code></a> · <a href="../c-1/cheb1ord.html"><code>cheb1ord</code></a> · <a href="../c-1/cheb2ap.html"><code>cheb2ap</code></a> · <a href="../c-1/cheb2ord.html"><code>cheb2ord</code></a> · <a href="../c-1/cheby1.html"><code>cheby1</code></a> · <a href="../c-1/cheby2.html"><code>cheby2</code></a></p>
 <p>Filter with cascaded second-order sections.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>sosfilt(sos, x)</code> applies each section <code>[b0, b1, b2, a0, a1, a2]</code> of the matrix in direct-form II transposed, matching <code>scipy.signal.sosfilt</code>.</li><li>Vectors, matrices and N-D arrays filter along their last axis; typed arrays of the sections count as matrices.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">const s = zpk2sos([1], [-0.5, -0.6], 1);
-sosfilt(s, [1, 2, 3]).length; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<p>With one pole at 0.5 the response to a unit impulse halves at each step.</p>
+<pre><code class="language-ts">const section = [[1, 0, 0, 1, -0.5, 0]];
+sosfilt(section, [1, 0, 0, 0]); // =&gt; [1, 0.5, 0.25, 0.125]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../z/zpk2sos.html"><code>zpk2sos</code></a> builds the sections and <a href="sosfiltZi.html"><code>sosfiltZi</code></a> their initial state.</p>
 </div>
 </body>

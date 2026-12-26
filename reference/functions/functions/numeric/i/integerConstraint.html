@@ -48,17 +48,17 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; integerConstraint</div>
 </header>
-<h1>integerConstraint</h1>
+<h1 id="integerconstraint">integerConstraint</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/mathprog/integer-constraint.ts"><code>functions/src/numeric/mathprog/integer-constraint.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">integerConstraint(fields: IntegerConstraintFields = {}): IntegerConstraint</code></pre>
 <p>Semicontinuous and semi-integer variable constraints (MATLAB <code>integerConstraint</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>integerConstraint(fields)</code> packages zero-based index lists — <code>integer</code>, <code>semiContinuous</code>, <code>semiInteger</code> — into the object the <code>intcon</code> argument of <code>intlinprog</code> accepts beyond a plain index list.</li><li>A semicontinuous variable is either <code>0</code> or inside its bounds; a semi-integer one either <code>0</code> or an integer inside them; an index in two lists throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A variable that is either <code>0</code> or between <code>2</code> and <code>5</code>:</p>
 <pre><code class="language-ts">intlinprog([1], integerConstraint({ semiContinuous: [0] }), {
   A: [[-1]],
@@ -66,8 +66,8 @@ th { background: var(--surface); }
   lb: [2],
   ub: [5],
 }).x; // =&gt; [2]</code></pre>
-<h2>See Also</h2>
-<p><a href="intlinprog.html"><code>intlinprog</code></a> consumes the object, and <code>milp</code> shares the mixed-integer engine.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="intlinprog.html"><code>intlinprog</code></a> consumes the object, and <a href="../m/milp.html"><code>milp</code></a> shares the mixed-integer engine.</p>
 </div>
 </body>
 </html>

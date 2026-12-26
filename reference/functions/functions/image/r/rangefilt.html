@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; rangefilt</div>
 </header>
-<h1>rangefilt</h1>
+<h1 id="rangefilt">rangefilt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-rank/local-stats.ts"><code>functions/src/image/img-rank/local-stats.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-rank/local-stats.ts"><code>image/src/img-rank/local-stats.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">rangefilt(image: Image2D, nhood: Image2D = ones2D(3, 3)): Image2D</code></pre>
+<pre><code class="language-ts">rangefilt(image: Image2D, nhood?: Image2D): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="../d-e/entropyfilt.html"><code>entropyfilt</code></a> · <a href="../n-q/nlfilter.html"><code>nlfilter</code></a> · <a href="roifilt2.html"><code>roifilt2</code></a> · <a href="../s-v/stdfilt.html"><code>stdfilt</code></a> · <a href="../w-y/wiener2.html"><code>wiener2</code></a></p>
 <p>Local range (<code>max - min</code>) within a neighborhood (MATLAB <code>rangefilt</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rangefilt(image, nhood?)</code> writes <code>max - min</code> over each nonzero entry of <code>nhood</code> (default the 3x3 all-ones), with symmetric boundary padding.</li><li>A <code>NaN</code> inside the window yields <code>NaN</code>; the neighborhood mask must contain at least one nonzero entry.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Every window of this 2x2 contains both <code>0</code> and <code>7</code> under the reflect boundary.</p>
 <pre><code class="language-ts">rangefilt([
   [0, 0],
   [0, 7],
 ]); // =&gt; [[7,7],[7,7]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-v/stdfilt.html"><code>stdfilt</code></a> is the local standard deviation, and <a href="../g/grayDilate.html"><code>grayDilate</code></a> plus <a href="../g/grayErode.html"><code>grayErode</code></a> split the range into its two parts.</p>
 </div>
 </body>

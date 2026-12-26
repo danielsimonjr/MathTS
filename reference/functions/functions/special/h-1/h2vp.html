@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; h2vp</div>
 </header>
-<h1>h2vp</h1>
+<h1 id="h2vp">h2vp</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/bessel/bessel-scaled-derivatives.ts"><code>functions/src/special/bessel/bessel-scaled-derivatives.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,12 +58,13 @@ h2vp&lt;T extends ComplexInput&gt;(nu: number, z: T, n?: number): AlwaysComplexR
 h2vp&lt;T extends ComplexInput&gt;(nu: number, z: T, n = 1): AlwaysComplexResult&lt;T&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="hankel1e.html"><code>hankel1e</code></a> · <a href="hankel2e.html"><code>hankel2e</code></a> · <a href="../i-1/i0e.html"><code>i0e</code></a> · <a href="../i-1/i1e.html"><code>i1e</code></a> · <a href="../i-2/ive.html"><code>ive</code></a> · <a href="../i-2/ivp.html"><code>ivp</code></a> · <a href="../j/jve.html"><code>jve</code></a> · <a href="../j/jvp.html"><code>jvp</code></a></p>
 <p>The <code>n</code>-th derivative of the Hankel function of the second kind <code>H2_nu</code> with respect to <code>z</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Uses the DLMF 10.6.7 binomial sum, evaluated on <code>H2</code>. The result is always a <code>Complex</code>.</li><li><code>n = 0</code> gives <code>H2_nu(z)</code> itself; <code>n</code> must be an integer from 0 to 500. The default is <code>n = 1</code>, the SciPy <code>h2vp(v, z)</code> behaviour.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">h2vp(0, 1).re; // =&gt; -0.44005058574493344
 h2vp(0, 1).im; // =&gt; -0.7812128213002882</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="h1vp.html"><code>h1vp</code></a>, <a href="hankel2e.html"><code>hankel2e</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">counting</a> &rsaquo; permutations</div>
 </header>
-<h1>permutations</h1>
+<h1 id="permutations">permutations</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/counting/counts.ts"><code>statistics/src/counting/counts.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,16 +60,22 @@ permutations(args_0: Fraction): number | Fraction
 permutations(args_0: Fraction, args_1: bigint): Fraction
 permutations(args_0: bigint): bigint
 permutations(args_0: bigint | Fraction, args_1: Fraction): Fraction
-permutations(args_0: bigint | Fraction, args_1: number): number</code></pre>
-<p><strong>See Also:</strong> <a href="bernoulli.html"><code>bernoulli</code></a> · <a href="combinations.html"><code>combinations</code></a> · <a href="combinationsWithRep.html"><code>combinationsWithRep</code></a> · <a href="multinomial.html"><code>multinomial</code></a></p>
+permutations(args_0: bigint | Fraction, args_1: number): number
+permutations(args_0: bigint, args_1: bigint): bigint
+permutations(args_0: number): number
+permutations(args_0: number, args_1: BigNumber): BigNumber
+permutations(args_0: number, args_1: bigint | Fraction): number
+permutations(args_0: number, args_1: number): number
+permutations(...args: unknown[]): unknown</code></pre>
+<p><strong>See Also:</strong> <a href="bernoulli.html"><code>bernoulli</code></a> · <a href="bernoulliNumbers.html"><code>bernoulliNumbers</code></a> · <a href="combinations.html"><code>combinations</code></a> · <a href="combinationsWithRep.html"><code>combinationsWithRep</code></a> · <a href="multinomial.html"><code>multinomial</code></a></p>
 <p>Number of ordered subsets <code>P(n, k) = n! / (n-k)!</code>; one argument is <code>n!</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Exact arguments keep exact results: a bigint gives the exact bigint, an integer Fraction the exact Fraction, a BigNumber the value rounded once to the precision; a number beside an exact one gives a number.</li><li>An Array or Matrix of <code>n</code> (or of <code>k</code>) gives the collection of the results.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">permutations(5); // =&gt; 120
 permutations(5, 3); // =&gt; 60</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="factorial.html"><code>factorial</code></a> is the one-argument form; <a href="combinations.html"><code>combinations</code></a> drops the order.</p>
 </div>
 </body>

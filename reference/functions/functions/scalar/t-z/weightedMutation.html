@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; weightedMutation</div>
 </header>
-<h1>weightedMutation</h1>
+<h1 id="weightedmutation">weightedMutation</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/scalar-mutate.ts"><code>functions/src/scalar/scalar-mutate.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">weightedMutation(weights: Readonly&lt;Record&lt;MutationWeightKey, number&gt;&gt; = DEFAULT_MUTATION_WEIGHTS): ScalarMutationOperator</code></pre>
 <p><strong>See Also:</strong> <a href="../a-f/addNode.html"><code>addNode</code></a> · <a href="../a-f/crossoverSubtrees.html"><code>crossoverSubtrees</code></a> · <a href="../a-f/deleteNode.html"><code>deleteNode</code></a> · <a href="../g-n/identityMutation.html"><code>identityMutation</code></a> · <a href="../g-n/insertNode.html"><code>insertNode</code></a> · <a href="../g-n/mutateConstant.html"><code>mutateConstant</code></a> · <a href="../g-n/mutateFeature.html"><code>mutateFeature</code></a> · <a href="../g-n/mutateOperator.html"><code>mutateOperator</code></a></p>
 <p>Builds one mutation operator that draws from the tree-edit operators by weight.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Takes a <code>Record&lt;MutationWeightKey, number&gt;</code> (default <code>DEFAULT_MUTATION_WEIGHTS</code>) and returns a <code>ScalarMutationOperator</code> that draws one key by weight, then applies the matching operator; the draw order is fixed by the <code>MUTATION_DRAW_ORDER</code> list.</li><li><code>MutationWeightKey</code> covers eleven operators: <code>rotateTree</code>, <code>addNode</code>, <code>deleteNode</code>, <code>mutateOperator</code>, <code>identity</code> (<code>identityMutation</code>), <code>swapOperands</code>, <code>mutateFeature</code>, <code>mutateConstant</code>, <code>insertNode</code>, <code>simplifyConstants</code> and <code>randomizeTree</code>.</li><li>A zero total weight makes every call return <code>null</code>; the default weights all sum to a positive total, and a non-finite or negative entry throws.</li><li>The search uses one <code>weightedMutation(weights)</code> per island generation, drawn in the same order every run for reproducibility.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const g = {
   variables: ['x'],
   parameters: [],
@@ -71,11 +71,11 @@ th { background: var(--surface); }
 const ctx = { grammar: g, perturbationFactor: 0.05, temperature: 1 };
 const mutate = weightedMutation();
 scalarToEquationString(mutate(createScalarBuilder().symbol('x'), createSeededRng(3), ctx)); // =&gt; 'sin(x)'</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">Object.keys(DEFAULT_MUTATION_WEIGHTS).length; // =&gt; 11
 DEFAULT_MUTATION_WEIGHTS.rotateTree; // =&gt; 4.26
 DEFAULT_MUTATION_WEIGHTS.randomizeTree; // =&gt; 0.000502</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-s/rotateTree.html"><code>rotateTree</code></a>, <a href="../a-f/addNode.html"><code>addNode</code></a>, <a href="../g-n/identityMutation.html"><code>identityMutation</code></a>, and <a href="../a-f/builtInMutation.html"><code>builtInMutation</code></a> for a single named operator.</p>
 </div>
 </body>

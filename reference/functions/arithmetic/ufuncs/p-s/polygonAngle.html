@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">ufuncs</a> &rsaquo; polygonAngle</div>
 </header>
-<h1>polygonAngle</h1>
+<h1 id="polygonangle">polygonAngle</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/ufuncs/coordinates-angles.ts"><code>arithmetic/src/ufuncs/coordinates-angles.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">polygonAngle(vertices: unknown, options?: PolygonAngleOptions): number[] | number</code></pre>
 <p><strong>See Also:</strong> <a href="../a-e/angleBisector.html"><code>angleBisector</code></a> · <a href="../a-e/anglePath.html"><code>anglePath</code></a> · <a href="../a-e/anglePath3D.html"><code>anglePath3D</code></a> · <a href="../a-e/angleVector.html"><code>angleVector</code></a> · <a href="../a-e/circlePoints.html"><code>circlePoints</code></a> · <a href="../a-e/dihedralAngle.html"><code>dihedralAngle</code></a> · <a href="../a-e/eulerMatrix.html"><code>eulerMatrix</code></a> · <a href="../f-n/fromPolarCoordinates.html"><code>fromPolarCoordinates</code></a></p>
 <p>Interior or exterior angles at the vertices of a 2-D polygon.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>polygonAngle(vertices)</code> returns the interior angle at each vertex in radians.</li><li>The <code>type</code> option selects <code>'interior'</code> (default) or <code>'exterior'</code>; the <code>vertex</code> option returns one 0-based vertex angle.</li><li>Clockwise and counter-clockwise orderings are detected automatically.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">polygonAngle(
   [
     [0, 0],
@@ -69,14 +69,14 @@ th { background: var(--surface); }
   ],
   { vertex: 0 }
 ); // =&gt; 1.5707963267948966</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">polygonAngle([
   [0, 0],
   [1, 0],
   [1, 1],
   [0, 1],
 ]); // =&gt; [1.5707963267948966, 1.5707963267948966, 1.5707963267948966, 1.5707963267948966]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">polygonAngle(
   [
     [0, 0],
@@ -86,8 +86,8 @@ th { background: var(--surface); }
   ],
   { type: 'exterior', vertex: 0 }
 ); // =&gt; 1.5707963267948966</code></pre>
-<h2>See Also</h2>
-<p><code>planarAngle</code>, <code>polygon</code>, and <code>angleBisector</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="planarAngle.html"><code>planarAngle</code></a>, <code>polygon</code>, and <a href="../a-e/angleBisector.html"><code>angleBisector</code></a>.</p>
 </div>
 </body>
 </html>

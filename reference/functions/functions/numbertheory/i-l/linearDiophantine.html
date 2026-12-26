@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; linearDiophantine</div>
 </header>
-<h1>linearDiophantine</h1>
+<h1 id="lineardiophantine">linearDiophantine</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/diophantine.ts"><code>functions/src/numbertheory/diophantine.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">linearDiophantine(a: number, b: number, c: number): { x: number; y: number; stepX: number; stepY: number } | null</code></pre>
 <p><strong>See Also:</strong> <a href="../c-e/egyptianFraction.html"><code>egyptianFraction</code></a> · <a href="../f-h/fareySequence.html"><code>fareySequence</code></a> · <a href="../f-h/frobeniusNumber.html"><code>frobeniusNumber</code></a> · <a href="../p-q/pellSolve.html"><code>pellSolve</code></a> · <a href="../r-t/sumOfTwoSquares.html"><code>sumOfTwoSquares</code></a> · <a href="../v-z/zeckendorf.html"><code>zeckendorf</code></a></p>
 <p>Solve a linear Diophantine equation in two unknowns and describe the full integer solution family.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>linearDiophantine(a, b, c)</code> solves <code>a x + b y = c</code> over the integers and returns one solution <code>{ x, y, stepX, stepY }</code>.</li><li>The general solution is <code>x = x + stepX · t</code>, <code>y = y + stepY · t</code> for any integer <code>t</code>.</li><li>It returns <code>null</code> when the gcd of <code>a</code> and <code>b</code> does not divide <code>c</code>; <code>a = b = 0</code> with <code>c = 0</code> throws because every pair solves the equation.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">linearDiophantine(0, 5, 10); // =&gt; {&quot;x&quot;:0,&quot;y&quot;:2,&quot;stepX&quot;:1,&quot;stepY&quot;:0}
 linearDiophantine(4, 6, 3); // =&gt; null</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">linearDiophantine(4, 6, 8); // =&gt; {&quot;x&quot;:-4,&quot;y&quot;:4,&quot;stepX&quot;:3,&quot;stepY&quot;:-2}
 linearDiophantine(3, 5, 1); // =&gt; {&quot;x&quot;:2,&quot;y&quot;:-1,&quot;stepX&quot;:5,&quot;stepY&quot;:-3}</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-h/gcdExtended.html"><code>gcdExtended</code></a> for the underlying Bézout coefficients, <a href="../f-h/FrobeniusSolve.html"><code>FrobeniusSolve</code></a> for non-negative solutions, and <a href="../p-q/pellSolve.html"><code>pellSolve</code></a> for a quadratic Diophantine equation.</p>
 </div>
 </body>

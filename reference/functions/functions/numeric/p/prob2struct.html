@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; prob2struct</div>
 </header>
-<h1>prob2struct</h1>
+<h1 id="prob2struct">prob2struct</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/optim-problem/optim-queries.ts"><code>functions/src/numeric/optim-problem/optim-queries.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">prob2struct(problem: OptimizationProblem | EquationProblem, x0?: OptimPoint, options: { solver?: OptimSolverName } = {}): OptimProgramStructure</code></pre>
 <p><strong>See Also:</strong> <a href="../e/evaluateOptimExpr.html"><code>evaluateOptimExpr</code></a> · <a href="../f-1/findiis.html"><code>findiis</code></a> · <a href="../f-1/findindex.html"><code>findindex</code></a> · <a href="../i/infeasibility.html"><code>infeasibility</code></a> · <a href="../i/issatisfied.html"><code>issatisfied</code></a> · <a href="../o/optimvalues.html"><code>optimvalues</code></a> · <a href="../s-2/solveOptimProblem.html"><code>solveOptimProblem</code></a> · <a href="../s-2/solvers.html"><code>solvers</code></a></p>
 <p>Compile a problem into matrices and functions (MATLAB <code>prob2struct</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>prob2struct(problem, x0?, options?)</code> lowers the problem — expressions gathered from <code>optimvar</code> cells — to the solver form: the objective vector <code>f</code> (or Hessian <code>H</code> for quadratics), the inequality and equality blocks <code>Aineq</code>/<code>bineq</code>, <code>Aeq</code>/<code>beq</code>, the bounds, and the target <code>solver</code> name; a maximization negates first.</li><li>Columns follow <code>varindex</code>, so the compiled rows map back to variables deterministically.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A bounded linear program compiles to <code>linprog</code>:</p>
 <pre><code class="language-ts">const x = optimvar('x', 2, { lowerBound: 0 });
 const s = prob2struct(optimproblem({ objective: x.dot([1, 2]), constraints: x.sum().ge(1) }));
 s.solver; // =&gt; 'linprog'</code></pre>
-<h2>See Also</h2>
-<p><a href="../f-1/findiis.html"><code>findiis</code></a> reads the compiled rows, and <code>solveOptimProblem</code> solves the uncompiled form.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../f-1/findiis.html"><code>findiis</code></a> reads the compiled rows, and <a href="../s-2/solveOptimProblem.html"><code>solveOptimProblem</code></a> solves the uncompiled form.</p>
 </div>
 </body>
 </html>

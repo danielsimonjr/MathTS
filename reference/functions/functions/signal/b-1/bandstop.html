@@ -48,24 +48,26 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; bandstop</div>
 </header>
-<h1>bandstop</h1>
+<h1 id="bandstop">bandstop</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/filter-objects.ts"><code>functions/src/signal/filters/filter-objects.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/filter-objects.ts"><code>signal/src/signal/filters/filter-objects.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">bandstop(x: Vec, fstop: readonly [number, number], fs?: number, opts?: Omit&lt;BandFilterOptions, 'returnFilter'&gt; &amp; { returnFilter?: false }): number[]
-bandstop(x: Vec, fstop: readonly [number, number], opts: Omit&lt;BandFilterOptions, 'returnFilter'&gt; &amp; { returnFilter?: false }): number[]
-bandstop(x: Vec, fstop: readonly [number, number], fs: number, opts: BandFilterOptions &amp; { returnFilter: true }): BandFilterWithDesignResult
-bandstop(x: Vec, fstop: readonly [number, number], opts: BandFilterOptions &amp; { returnFilter: true }): BandFilterWithDesignResult
-bandstop(x: Vec, fstop: readonly [number, number], fsOrOpts?: number | BandFilterOptions, opts?: BandFilterOptions): number[] | BandFilterWithDesignResult</code></pre>
+<pre><code class="language-ts">bandstop(x: Vec, fstop: readonly [number, number], fs?: number, opts?: Omit&lt;BandFilterOptions, 'returnFilter'&gt; &amp; { returnFilter?: false; }): number[]
+bandstop(x: Vec, fstop: readonly [number, number], opts: Omit&lt;BandFilterOptions, 'returnFilter'&gt; &amp; { returnFilter?: false; }): number[]
+bandstop(x: Vec, fstop: readonly [number, number], fs: number, opts: BandFilterOptions &amp; { returnFilter: true; }): BandFilterWithDesignResult
+bandstop(x: Vec, fstop: readonly [number, number], opts: BandFilterOptions &amp; { returnFilter: true; }): BandFilterWithDesignResult</code></pre>
 <p><strong>See Also:</strong> <a href="bandpass.html"><code>bandpass</code></a> · <a href="../d-2/designfilt.html"><code>designfilt</code></a> · <a href="../d-2/digitalFilter.html"><code>digitalFilter</code></a> · <a href="../f-1/filtord.html"><code>filtord</code></a> · <a href="../g-h/highpass.html"><code>highpass</code></a> · <a href="../l/lowpass.html"><code>lowpass</code></a></p>
 <p>Zero-phase bandstop filter from one call.</p>
-<h2>Details</h2>
-<ul><li><code>bandstop(x, fstop, fs?, opts?)</code> filters the signal with a steepness-controlled bandstop that removes the band of the two edges <code>fstop = [f1, f2]</code> in Hz, matching MATLAB <code>bandstop</code>.</li><li>Options: <code>impulseResponse</code>, <code>steepness</code>, <code>stopbandAttenuation</code> and <code>returnFilter</code> as for <code>lowpass</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">bandstop([0, 1, 0, -1], [0.3, 0.7], 2).length; // =&gt; 4</code></pre>
-<h2>See Also</h2>
+<h2 id="details">Details</h2>
+<ul><li><code>bandstop(x, fstop, fs?, opts?)</code> filters the signal with a steepness-controlled bandstop that removes the band of the two edges <code>fstop = [f1, f2]</code> in Hz when <code>fs</code> is specified. Without <code>fs</code>, the edges are fractions of Nyquist and must satisfy <code>0 &lt; f1 &lt; f2 &lt; 1</code>.</li><li>Options: <code>impulseResponse</code>, <code>steepness</code>, <code>stopbandAttenuation</code> and <code>returnFilter</code> as for <code>lowpass</code>.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<p>The chosen band includes a cosine at half the Nyquist frequency. Check how the filter suppresses that tone at its central peak.</p>
+<pre><code class="language-ts">const tone = Array.from({ length: 256 }, (_, i) =&gt; Math.cos((Math.PI * i) / 2));
+const filtered = bandstop(tone, [0.25, 0.6]);
+Math.abs(filtered[128]) &lt; 0.01; // =&gt; true</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="bandpass.html"><code>bandpass</code></a> keeps the band instead.</p>
 </div>
 </body>

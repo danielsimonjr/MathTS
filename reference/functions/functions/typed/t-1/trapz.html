@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; trapz</div>
 </header>
-<h1>trapz</h1>
+<h1 id="trapz">trapz</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/integration.ts"><code>functions/src/typed/integration.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -58,10 +58,10 @@ trapz(samples: NumericOrUnitVector, xOrDxOrOpts?: NumericOrUnitVector): NumericO
 trapz(samples: NDNumericInput, xOrDxOrOpts?: NDNumericInput | number | SampleIntegralOptions, opts?: { axis?: number; }): NDNumericArray</code></pre>
 <p><strong>See Also:</strong> <a href="../g/gaussQuad.html"><code>gaussQuad</code></a> · <a href="../p-1/parallelGaussQuad.html"><code>parallelGaussQuad</code></a> · <a href="../p-1/parallelRomberg.html"><code>parallelRomberg</code></a> · <a href="../r-2/romberg.html"><code>romberg</code></a> · <a href="../s-2/simpson.html"><code>simpson</code></a> · <a href="../s-2/simpsonF64.html"><code>simpsonF64</code></a> · <a href="../u-v/validateClosureSource.html"><code>validateClosureSource</code></a></p>
 <p>Trapezoidal integration over a 1-D or N-D array of samples (<code>numpy.trapezoid</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>y</code> — Integrand samples; Units supported (the result carries integrand unit times abscissa unit).</li><li><code>xOrDxOrOpts</code> — Coordinate array, scalar uniform <code>dx</code>, or an options object with <code>axis</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">trapz([1, 2, 3], [0, 1, 2]); // =&gt; 4
 trapz([1, 2, 3], 0.5); // =&gt; 2
 trapz(
@@ -71,7 +71,7 @@ trapz(
   ],
   { axis: 0 }
 ); // =&gt; [2.5, 3.5, 4.5]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-2/simpson.html"><code>simpson</code></a> is the higher-order rule, <a href="../n-1/nintegrate.html"><code>nintegrate</code></a> is the callable form.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; FactorTerms</div>
 </header>
-<h1>FactorTerms</h1>
+<h1 id="factorterms">FactorTerms</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/polynomial-algebra/polynomial-factors.ts"><code>functions/src/cas/polynomial-algebra/polynomial-factors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">FactorTerms(poly: string | number, vars?: string | readonly string[]): string</code></pre>
 <p><strong>See Also:</strong> <a href="../a-1/ApartSquareFree.html"><code>ApartSquareFree</code></a> · <a href="FactorSquareFreeList.html"><code>FactorSquareFreeList</code></a> · <a href="FactorTermsList.html"><code>FactorTermsList</code></a> · <a href="../i-1/IrreduciblePolynomialQ.html"><code>IrreduciblePolynomialQ</code></a></p>
 <p>Pull the numeric factor, or the factors without some variables, out of a polynomial.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>FactorTerms(poly, vars?)</code> returns the product of the parts of <code>FactorTermsList</code>: the numeric content signed by the leading coefficient, then the factor without the listed variables, and so on.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">FactorTerms('4*x + 6*y'); // =&gt; '2*(2*x + 3*y)'
 FactorTerms('2*a*x*y + 2*a*y + 4*x + 4', 'x'); // =&gt; '2*(a*y + 2)*(x + 1)'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="FactorTermsList.html"><code>FactorTermsList</code></a>, <a href="Factor.html"><code>Factor</code></a>, <a href="../c-1/Collect.html"><code>Collect</code></a>.</p>
 </div>
 </body>

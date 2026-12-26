@@ -48,23 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; dStabilityConditions</div>
 </header>
-<h1>dStabilityConditions</h1>
+<h1 id="dstabilityconditions">dStabilityConditions</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode-1634/dynamical-systems.ts"><code>functions/src/numeric/ode-1634/dynamical-systems.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">dStabilityConditions(f: ((x: number) =&gt; number) | ((x: number[]) =&gt; number[]), fixedPoint: number | readonly number[], options: { tol?: number; jacobian?: (x: number[]) =&gt; number[][] } = {}): DiscreteStabilityResult</code></pre>
-<p><strong>See Also:</strong> <a href="dFixedPoints.html"><code>dFixedPoints</code></a> · <a href="../f-1/fixedPointList.html"><code>fixedPointList</code></a> · <a href="../j-k/juliaSetBoettcher.html"><code>juliaSetBoettcher</code></a> · <a href="../j-k/juliaSetIterationCount.html"><code>juliaSetIterationCount</code></a> · <a href="../j-k/juliaSetPoints.html"><code>juliaSetPoints</code></a> · <a href="../m/mandelbrotSetBoettcher.html"><code>mandelbrotSetBoettcher</code></a> · <a href="../m/mandelbrotSetDistance.html"><code>mandelbrotSetDistance</code></a> · <a href="../m/mandelbrotSetIterationCount.html"><code>mandelbrotSetIterationCount</code></a></p>
+<p><strong>See Also:</strong> <a href="dFixedPoints.html"><code>dFixedPoints</code></a> · <a href="../f-1/finiteTimeLyapunovExponent.html"><code>finiteTimeLyapunovExponent</code></a> · <a href="../f-1/fixedPointList.html"><code>fixedPointList</code></a> · <a href="../j-k/juliaSetBoettcher.html"><code>juliaSetBoettcher</code></a> · <a href="../j-k/juliaSetIterationCount.html"><code>juliaSetIterationCount</code></a> · <a href="../j-k/juliaSetPoints.html"><code>juliaSetPoints</code></a> · <a href="../m/mandelbrotSetBoettcher.html"><code>mandelbrotSetBoettcher</code></a> · <a href="../m/mandelbrotSetDistance.html"><code>mandelbrotSetDistance</code></a></p>
 <p>Linear stability of fixed points of a discrete map (Mathematica <code>DStabilityConditions</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>dStabilityConditions(f, x*)</code> builds the Jacobian <code>J = Df(x*)</code> — Ridders' differentiation in 1-D, central differences in d-D — and reads its eigenvalues.</li><li>The result <code>{ point, residualNorm, jacobian, eigenvalues, spectralRadius, stable, classification, maxLyapunovExponent }</code> classifies the point: <code>'asymptotically-stable'</code> when the spectral radius <code>rho &lt; 1</code>, <code>'unstable'</code> when <code>rho &gt; 1</code>, <code>'non-hyperbolic'</code> when <code>|rho - 1| &lt;= tol</code>, and the largest Lyapunov exponent is <code>log(rho)</code>.</li><li><code>options.tol</code> tunes the <code>'non-hyperbolic'</code> band, and <code>options.jacobian</code> substitutes an analytic Jacobian.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A contraction <code>f(x) = x/2</code> has a stable fixed point:</p>
 <pre><code class="language-ts">dStabilityConditions((x) =&gt; x / 2, 0).classification; // =&gt; 'asymptotically-stable'</code></pre>
 <p>The larger fixed point of <code>f(x) = 1 - x^2</code> has radius above 1:</p>
 <pre><code class="language-ts">dStabilityConditions((x) =&gt; 1 - x * x, 0.6180339887498948).spectralRadius; // =&gt; 1.2360679774995285</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="dFixedPoints.html"><code>dFixedPoints</code></a> finds the points this classifies.</p>
 </div>
 </body>

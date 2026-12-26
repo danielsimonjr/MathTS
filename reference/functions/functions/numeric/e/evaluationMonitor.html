@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; evaluationMonitor</div>
 </header>
-<h1>evaluationMonitor</h1>
+<h1 id="evaluationmonitor">evaluationMonitor</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode-1634/specs.ts"><code>functions/src/numeric/ode-1634/specs.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,21 +56,21 @@ th { background: var(--surface); }
 <pre><code class="language-ts">evaluationMonitor(userCallback?: EvaluationMonitorFn): EvaluationMonitorHandle</code></pre>
 <p><strong>See Also:</strong> <a href="../o/odeDelay.html"><code>odeDelay</code></a> · <a href="../o/odeEvent.html"><code>odeEvent</code></a> · <a href="../o/odeJacobian.html"><code>odeJacobian</code></a> · <a href="../o/odeMassMatrix.html"><code>odeMassMatrix</code></a></p>
 <p>Recorder of ODE integration snapshots (Mathematica <code>EvaluationMonitor</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>evaluationMonitor(userCallback?)</code> builds a monitor handle whose <code>callback(t, y, info)</code> pushes one record <code>{ t, y, step, stage }</code> per evaluation and mirrors the call to the optional user callback.</li><li>The handle carries <code>records</code> (append-only), <code>callback</code> (what the solvers receive as <code>options.evaluationMonitor</code>) and <code>clear()</code> to empty the list.</li><li>Records snapshot the state array, so later mutation of a kept array cannot corrupt history.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const m = evaluationMonitor();
 m.callback(1, [2, 3], { step: 1, stage: 2 });
 m.records[0]; // =&gt; { t: 1, y: [2, 3], step: 1, stage: 2 }</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p><code>clear()</code> empties the record list:</p>
 <pre><code class="language-ts">const m = evaluationMonitor();
 m.callback(0, [0], undefined);
 m.clear();
 m.records.length; // =&gt; 0</code></pre>
-<h2>See Also</h2>
-<p><code>dop853</code>, <code>ode113</code> and the other IVP solvers accept the handle's <code>callback</code> as <code>options.evaluationMonitor</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../d/dop853.html"><code>dop853</code></a>, <a href="../o/ode113.html"><code>ode113</code></a> and the other IVP solvers accept the handle's <code>callback</code> as <code>options.evaluationMonitor</code>.</p>
 </div>
 </body>
 </html>

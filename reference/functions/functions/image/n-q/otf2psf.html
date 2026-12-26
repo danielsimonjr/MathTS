@@ -48,23 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; otf2psf</div>
 </header>
-<h1>otf2psf</h1>
+<h1 id="otf2psf">otf2psf</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-core/fft-nd.ts"><code>functions/src/image/img-core/fft-nd.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-core/fft-nd.ts"><code>image/src/img-core/fft-nd.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">otf2psf(otf: ComplexImage2D | Image2D, outSize?: readonly number[]): Image2D
-otf2psf(otf: ComplexNDImage | NDImage, outSize?: readonly number[]): NDImage
 otf2psf(otf: ComplexNDImage | NDImage, outSize?: readonly number[]): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="psf2otf.html"><code>psf2otf</code></a></p>
 <p>Converts an optical transfer function (OTF) back into a spatial point-spread function (PSF) (MATLAB <code>otf2psf</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>otf2psf(otf, outSize?)</code> takes the N-D inverse DFT of the OTF, circularly shifts index <code>(0, 0, ...)</code> back to the center <code>floor(size / 2)</code>, and crops to <code>outSize</code> (default: the OTF shape).</li><li><code>otf</code> is a <code>{ real, imag }</code> object from <a href="psf2otf.html"><code>psf2otf</code></a> or a purely real nested array; a real array is treated as an all-real OTF.</li><li><code>outSize</code> must have the same axis count as the OTF, with each entry in the range <code>[1, otfSize]</code> of that axis: the output is cropped from the top-left corner after the recentring shift.</li><li>Mismatched <code>real</code>/<code>imag</code> shapes, an empty OTF, or a non-object input throw.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The all-ones OTF is the spectrum of a centered unit impulse.</p>
 <pre><code class="language-ts">otf2psf([[1, 1, 1]]); // =&gt; [[0,1,0]]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>The round trip through <a href="psf2otf.html"><code>psf2otf</code></a> is exact.</p>
 <pre><code class="language-ts">otf2psf(
   psf2otf([
@@ -72,7 +71,7 @@ otf2psf(otf: ComplexNDImage | NDImage, outSize?: readonly number[]): NDImage</co
     [3, 4],
   ])
 ); // =&gt; [[1,2],[3,4]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="psf2otf.html"><code>psf2otf</code></a> is the forward transform, and <a href="../d-e/deconvwnr.html"><code>deconvwnr</code></a> plus the other deconvolution entry points take these OTFs.</p>
 </div>
 </body>

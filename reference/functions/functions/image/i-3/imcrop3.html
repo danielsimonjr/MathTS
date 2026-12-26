@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imcrop3</div>
 </header>
-<h1>imcrop3</h1>
+<h1 id="imcrop3">imcrop3</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-geom/im-transforms.ts"><code>functions/src/image/img-geom/im-transforms.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-geom/im-transforms.ts"><code>image/src/img-geom/im-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">imcrop3(volume: Image3D, cuboid: readonly number[]): Image3D</code></pre>
 <p><strong>See Also:</strong> <a href="imcrop.html"><code>imcrop</code></a> · <a href="../i-5/imrotate.html"><code>imrotate</code></a> · <a href="../i-5/imrotate3.html"><code>imrotate3</code></a> · <a href="../i-5/imtranslate.html"><code>imtranslate</code></a></p>
 <p>Crops a cuboid region of a volume (MATLAB <code>imcrop3</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imcrop3(volume, cuboid)</code> reads <code>cuboid = [x, y, z, w, h, d]</code> (non-negative sizes, rounded values) and keeps the rows <code>y..y+h-1</code>, columns <code>x..x+w-1</code>, slices <code>z..z+d-1</code>.</li><li>The input must be a 3-D volume.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Slice <code>1..1</code> of a 3x2x2 volume.</p>
 <pre><code class="language-ts">imcrop3(
   [
@@ -78,7 +78,7 @@ th { background: var(--surface); }
   ],
   [0, 0, 1, 2, 2, 1]
 ); // =&gt; [[[2],[4]],[[6],[8]],[[1],[3]]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="imcrop.html"><code>imcrop</code></a> crops images, and <a href="../i-3/imageTake.html"><code>imageTake</code></a> slices by index.</p>
 </div>
 </body>

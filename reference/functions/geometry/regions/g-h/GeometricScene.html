@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; GeometricScene</div>
 </header>
-<h1>GeometricScene</h1>
+<h1 id="geometricscene">GeometricScene</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/geometric-scene.ts"><code>geometry/src/regions/geometric-scene.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">GeometricScene(pointsSpec: Readonly&lt;Record&lt;string, readonly number[]&gt;&gt; | readonly string[], hypotheses?: readonly GeometricHypothesis[], options?: GeometricSceneOptions): GeometricSceneObject</code></pre>
 <p><strong>See Also:</strong> <a href="../d-f/FindGeometricConjectures.html"><code>FindGeometricConjectures</code></a></p>
 <p>Named 2-D point configuration satisfying geometric hypotheses (Mathematica <code>GeometricScene</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Points come from a coordinate map <code>{ name: [x, y] }</code> (taken as given) or a name array (realized numerically from a seeded initial guess).</li><li>Hypotheses are typed objects: <code>collinear</code>, <code>midpoint</code>, <code>parallel</code>, <code>perpendicular</code>, <code>distance</code>, <code>equalDistance</code>, <code>onCircle</code>, or <code>concyclic</code>. Unknown point names throw <code>RangeError</code>.</li><li>A symbolic scene (name array with hypotheses) is realized by finite-difference gradient descent with an Armijo line search from seed <code>options.seed</code> (default <code>1655</code>); the residual shrinks until it meets the tolerance or <code>maxIterations</code> (default <code>800</code>) runs out.</li><li>The realized object carries <code>points</code>, <code>hypotheses</code> and the final residual.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const q = GeometricScene({ a: [0, 0], b: [3, 4] });
 q.points.a; // =&gt; [0, 0]
 q.points.b; // =&gt; [3, 4]
 q.kind; // =&gt; &quot;GeometricScene&quot;</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const s = GeometricScene(
   ['a', 'b', 'c'],
   [
@@ -81,8 +81,8 @@ Math.abs(
   Math.hypot(s.points.a[0] - s.points.b[0], s.points.a[1] - s.points.b[1]) -
     Math.hypot(s.points.a[0] - s.points.c[0], s.points.a[1] - s.points.c[1])
 ) &lt; 1e-9; // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>FindGeometricConjectures</code>, <code>geometricStep</code>, and <code>geometricTest</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../d-f/FindGeometricConjectures.html"><code>FindGeometricConjectures</code></a>, <a href="geometricStep.html"><code>geometricStep</code></a>, and <a href="geometricTest.html"><code>geometricTest</code></a>.</p>
 </div>
 </body>
 </html>

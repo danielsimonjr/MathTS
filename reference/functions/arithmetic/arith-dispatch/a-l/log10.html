@@ -48,10 +48,11 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">arith-dispatch</a> &rsaquo; log10</div>
 </header>
-<h1>log10</h1>
+<h1 id="log10">log10</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/arith-dispatch/exp-log.ts"><code>arithmetic/src/arith-dispatch/exp-log.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
+<p><strong>Optional dispatch:</strong> WASM (<code>array_log10_ptr</code>). Availability depends on the input and runtime policy.</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">log10(a: number): number | Complex
 log10(a: Complex): Complex
@@ -60,20 +61,23 @@ log10(a: UnitInstance): number | Complex | BigNumber
 log10(a: NumberTypedArray): Float64Array
 log10(a: number[]): (number | Complex)[]
 log10(a: number[][]): (number | Complex)[][]
-log10(a: readonly ElementwiseLeaf[]): unknown[]</code></pre>
+log10(a: readonly ElementwiseLeaf[]): unknown[]
+log10(a: DenseMatrix): DenseMatrix | (number | Complex)[][]
+log10(a: SparseMatrix): SparseMatrix | (number | Complex)[][]
+log10(a: Fraction): number | Complex</code></pre>
 <p><strong>See Also:</strong> <a href="exp.html"><code>exp</code></a> · <a href="expm1.html"><code>expm1</code></a> · <a href="log1p.html"><code>log1p</code></a> · <a href="log2.html"><code>log2</code></a></p>
 <p>Base-10 logarithm.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>log10(x)</code> returns <code>log10(x)</code> for non-negative numbers and <code>NaN</code> for <code>NaN</code>.</li><li>A negative real promotes to <code>Complex</code> unless <code>predictable</code> is enabled.</li><li><code>BigNumber</code>, <code>Complex</code>, <code>Unit</code>, and collection inputs have dedicated rows.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">log10(10000); // =&gt; 4</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">log10([1, 10]); // =&gt; [0, 1]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">log10(0.001); // =&gt; -3</code></pre>
-<h2>See Also</h2>
-<p><code>log</code>, <code>log2</code>, <code>log1p</code>, and <code>pow</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../../matrix/(root)/d-l/log.html"><code>log</code></a>, <a href="log2.html"><code>log2</code></a>, <a href="log1p.html"><code>log1p</code></a>, and <a href="../m-s/pow.html"><code>pow</code></a>.</p>
 </div>
 </body>
 </html>

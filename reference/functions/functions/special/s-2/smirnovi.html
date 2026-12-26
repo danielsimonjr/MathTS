@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; smirnovi</div>
 </header>
-<h1>smirnovi</h1>
+<h1 id="smirnovi">smirnovi</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/wave-and-other/smirnov-tukey-student.ts"><code>functions/src/special/wave-and-other/smirnov-tukey-student.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,11 +58,12 @@ smirnovi(n: number | Float64Array&lt;ArrayBufferLike&gt;, p: number | Float64Arr
 smirnovi(n: BroadcastArg, p: BroadcastArg): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="smirnov.html"><code>smirnov</code></a> · <a href="stdtridf.html"><code>stdtridf</code></a> · <a href="../t-v/tklmbda.html"><code>tklmbda</code></a></p>
 <p>Inverse of <code>smirnov</code> in the deviation.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The <code>d</code> with <code>smirnov(n, d) = p</code> (<code>scipy.special.smirnovi</code>); <code>p</code> outside <code>[0, 1]</code> gives <code>NaN</code>.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">smirnovi(3, 0.1666666666666667); // =&gt; 0.5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="smirnov.html"><code>smirnov</code></a>, <a href="../k-1/kolmogi.html"><code>kolmogi</code></a>.</p>
 </div>
 </body>

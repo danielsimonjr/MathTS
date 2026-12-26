@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; fnrfn</div>
 </header>
-<h1>fnrfn</h1>
+<h1 id="fnrfn">fnrfn</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/fn-ops.ts"><code>functions/src/numeric/splines-and-interpolation/fn-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">fnrfn(f: SplineForm, add: number | SplineVectorInput): PPForm | PPoly | BForm | BSpline</code></pre>
 <p><strong>See Also:</strong> <a href="fn2fm.html"><code>fn2fm</code></a> · <a href="fnbrk.html"><code>fnbrk</code></a> · <a href="fnchg.html"><code>fnchg</code></a> · <a href="fncmb.html"><code>fncmb</code></a> · <a href="fnder.html"><code>fnder</code></a> · <a href="fndir.html"><code>fndir</code></a> · <a href="fnint.html"><code>fnint</code></a> · <a href="fnjmp.html"><code>fnjmp</code></a></p>
 <p>Refine a spline by inserting breaks or knots (MATLAB <code>fnrfn</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fnrfn(f, add)</code> re-renders the spline <code>f</code> with the added break sites (or knots) merged in, without changing the represented function; a <code>pp</code> form gains pieces, a <code>B</code> form gains coefficients.</li><li>The added sites outside the existing range extend the domain, and duplicates are ignored.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Split both intervals at their midpoints, same function, more pieces:</p>
 <pre><code class="language-ts">fnrfn(csapi([0, 1, 2], [0, 1, 4]), [0.5, 1.5]).breaks; // =&gt; [0, 0.5, 1, 1.5, 2]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>Refinement keeps the values exact:</p>
 <pre><code class="language-ts">fnval(fnrfn(csapi([0, 1, 2], [0, 1, 4]), [0.5, 1.5]), 0.75); // =&gt; 0.5625
 fnval(csapi([0, 1, 2], [0, 1, 4]), 0.75); // =&gt; 0.5625</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="fnbrk.html"><code>fnbrk</code></a> reads the refined breaks, and <a href="fn2fm.html"><code>fn2fm</code></a> moves between representations.</p>
 </div>
 </body>

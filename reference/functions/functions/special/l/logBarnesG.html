@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; logBarnesG</div>
 </header>
-<h1>logBarnesG</h1>
+<h1 id="logbarnesg">logBarnesG</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/barnes-siegel-xi.ts"><code>functions/src/special/gamma-zeta/barnes-siegel-xi.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">logBarnesG(z: number | Complex): number | Complex</code></pre>
 <p><strong>See Also:</strong> <a href="../q-r/riemannSiegelTheta.html"><code>riemannSiegelTheta</code></a> · <a href="../q-r/riemannXi.html"><code>riemannXi</code></a></p>
 <p>Logarithm of the Barnes G-function.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Wolfram <code>LogBarnesG</code>: analytic in the plane cut along the negative real axis, with <code>G(z+1) = Gamma(z) G(z)</code> and <code>G(1) = 1</code>. Positive <code>z</code> gives a number; a complex <code>z</code> a <code>Complex</code>.</li><li>At the nonpositive integers <code>G</code> is <code>0</code>, so the logarithm is <code>-Infinity</code> there.</li><li>Large <code>|z|</code> runs an asymptotic series; off the half-plane the argument is shifted to it by the recurrence <code>ln G(w) = ln G(w+1) - ln Gamma(w)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">logBarnesG(2); // =&gt; 0
 logBarnesG(5); // =&gt; 2.4849066497880004</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <pre><code class="language-ts">logBarnesG(0); // =&gt; -Infinity</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="logWrightBessel.html"><code>logWrightBessel</code></a>, <a href="../q-r/riemannSiegelTheta.html"><code>riemannSiegelTheta</code></a>.</p>
 </div>
 </body>

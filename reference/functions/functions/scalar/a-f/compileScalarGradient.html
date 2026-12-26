@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; compileScalarGradient</div>
 </header>
-<h1>compileScalarGradient</h1>
+<h1 id="compilescalargradient">compileScalarGradient</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/scalar-compile.ts"><code>functions/src/scalar/scalar-compile.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">compileScalarGradient(node: ScalarNode, options: CompileScalarGradientOptions): CompiledScalarGradient</code></pre>
 <p><strong>See Also:</strong> <a href="compileScalar.html"><code>compileScalar</code></a> · <a href="compileScalarVariableGradient.html"><code>compileScalarVariableGradient</code></a> · <a href="evalDiffTreeArray.html"><code>evalDiffTreeArray</code></a></p>
 <p>Compiles a <code>ScalarNode</code> into a batch evaluator with exact parameter gradients.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Adds one forward-mode autodiff lane per <code>parameters</code> name to the <a href="compileScalar.html"><code>compileScalar</code></a> tape; <code>grad[r * nParams + p]</code> is <code>∂f/∂parameters[p]</code> at row <code>r</code>.</li><li><code>'forward'</code> (default) carries the lanes through the tree; <code>'reverse'</code> sweeps back from the result once and wins from about four parameters on; both agree up to rounding. Only precision 64 is accepted.</li><li>An invalid row keeps <code>values[r] = NaN</code>, <code>valid[r] = 0</code> and fills the row's gradient entries with <code>NaN</code>; a non-finite partial leaves the row valid and marks the affected <code>grad</code> entries <code>NaN</code>.</li><li><code>evaluate(columns, params, out?)</code> accepts <code>{ values, grad }</code> output buffers to fill instead of allocating.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const node = scalar.op('+', [
   scalar.op('*', [scalar.symbol('a'), scalar.symbol('x')]),
   scalar.symbol('b'),
@@ -68,13 +68,13 @@ const g = compileScalarGradient(node, { variables: ['x'], parameters: ['a', 'b']
 const r = g.evaluate([new Float64Array([3])], [2, -1]);
 r.values[0]; // =&gt; 5
 [...r.grad]; // =&gt; [3, 1]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">const node = scalar.op('*', [scalar.symbol('x'), scalar.symbol('x')]);
 const g = compileScalarGradient(node, { variables: ['x'], parameters: [] });
 const r = g.evaluate([new Float64Array([4])]);
 r.values[0]; // =&gt; 16
 r.grad.length; // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="compileScalar.html"><code>compileScalar</code></a> for primal-only batches, <a href="compileScalarVariableGradient.html"><code>compileScalarVariableGradient</code></a> for input-variable derivatives, and <a href="fitScalarParameters.html"><code>fitScalarParameters</code></a>, which consumes these gradients.</p>
 </div>
 </body>

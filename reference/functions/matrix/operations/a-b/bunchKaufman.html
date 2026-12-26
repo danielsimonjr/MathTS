@@ -48,31 +48,31 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; bunchKaufman</div>
 </header>
-<h1>bunchKaufman</h1>
+<h1 id="bunchkaufman">bunchKaufman</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/decompositions-1703/structured-decomps.ts"><code>matrix/src/operations/decompositions-1703/structured-decomps.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">bunchKaufman(A: LinalgMatrixInput, options?: BunchKaufmanOptions): BunchKaufmanResult</code></pre>
-<p><strong>See Also:</strong> <a href="BunchKaufmanDecomposition.html"><code>BunchKaufmanDecomposition</code></a> · <a href="../c-1/CoreNilpotentDecomposition.html"><code>CoreNilpotentDecomposition</code></a> · <a href="../j-l/JordanDecomposition.html"><code>JordanDecomposition</code></a> · <a href="balance.html"><code>balance</code></a> · <a href="../c-1/clarksonWoodruffTransform.html"><code>clarksonWoodruffTransform</code></a> · <a href="../c-1/clarkson_woodruff_transform.html"><code>clarkson_woodruff_transform</code></a> · <a href="../c-2/coreNilpotentDecomposition-2.html"><code>coreNilpotentDecomposition</code></a> · <a href="../d/decomposition.html"><code>decomposition</code></a></p>
+<p><strong>See Also:</strong> <a href="BunchKaufmanDecomposition.html"><code>BunchKaufmanDecomposition</code></a> · <a href="../c-1/CoreNilpotentDecomposition.html"><code>CoreNilpotentDecomposition</code></a> · <a href="../i-j/JordanDecomposition.html"><code>JordanDecomposition</code></a> · <a href="balance.html"><code>balance</code></a> · <a href="../c-1/clarksonWoodruffTransform.html"><code>clarksonWoodruffTransform</code></a> · <a href="../c-1/clarkson_woodruff_transform.html"><code>clarkson_woodruff_transform</code></a> · <a href="../c-2/coreNilpotentDecomposition-2.html"><code>coreNilpotentDecomposition</code></a> · <a href="../d/decomposition.html"><code>decomposition</code></a></p>
 <p>Factor a symmetric or Hermitian matrix in Bunch–Kaufman form.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>bunchKaufman(A, options?)</code> returns <code>{ L, D, perm, P }</code> (or <code>{ U, D, perm, P }</code> with <code>{ upper: true }</code>): <code>P·A·Pᵀ = L·D·Lᵀ</code> with unit-diagonal <code>L</code>, block-diagonal <code>D</code> of 1 × 1 and 2 × 2 blocks, and <code>P</code> the recorded permutation matrix built from <code>perm</code>.</li><li>The 2 × 2 pivot blocks keep symmetric matrices indefinite-factorizable; the pivot search uses the threshold <code>(1+sqrt(17))/8</code>.</li><li>The routine symmetrizes from the lower triangle before factoring (upper with <code>{ upper: true }</code>, by reversing the index order and reversing back).</li><li>Inputs must be square and finite; a 0 × 0 input returns empty factors.</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>options.upper</code> — factor from the upper triangle and return <code>{ U, D, perm, P }</code> (default <code>false</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">bunchKaufman([
   [4, 2],
   [2, 3],
 ]).D; // =&gt; [[4, 0], [0, 2]]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">typeof bunchKaufman([
   [4, 2],
   [2, 3],
 ]).L; // =&gt; 'object'</code></pre>
-<h2>See Also</h2>
-<p><a href="BunchKaufmanDecomposition.html"><code>BunchKaufmanDecomposition</code></a> is the capitalized spelling, <a href="../j-l/LDLDecomposition.html"><code>LDLDecomposition</code></a> uses 1 × 1 blocks only, and <code>cholFactor</code> requires positive definiteness.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="BunchKaufmanDecomposition.html"><code>BunchKaufmanDecomposition</code></a> is the capitalized spelling, <a href="../l/LDLDecomposition.html"><code>LDLDecomposition</code></a> uses 1 × 1 blocks only, and <code>cholFactor</code> requires positive definiteness.</p>
 </div>
 </body>
 </html>

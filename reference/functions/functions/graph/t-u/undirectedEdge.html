@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; undirectedEdge</div>
 </header>
-<h1>undirectedEdge</h1>
+<h1 id="undirectededge">undirectedEdge</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1661/graph-conversions.ts"><code>functions/src/graph/parity-1661/graph-conversions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">undirectedEdge(from: GraphNodeRef, to: GraphNodeRef, weight = 1, options?: { readonly capacity?: number; readonly attributes?: Readonly&lt;Record&lt;string, unknown&gt;&gt; }): UndirectedEdgeSpec</code></pre>
 <p><strong>See Also:</strong> <a href="../i-2/isMixedGraph.html"><code>isMixedGraph</code></a> · <a href="../i-2/isPathGraph.html"><code>isPathGraph</code></a> · <a href="../i-2/isSimpleGraph.html"><code>isSimpleGraph</code></a> · <a href="../i-2/isTreeGraph.html"><code>isTreeGraph</code></a> · <a href="../i-2/isUndirectedGraph.html"><code>isUndirectedGraph</code></a> · <a href="../p-r/reverseGraph.html"><code>reverseGraph</code></a> · <a href="../s/simpleGraph.html"><code>simpleGraph</code></a> · <a href="transitiveClosureGraph.html"><code>transitiveClosureGraph</code></a></p>
 <p>Typed undirected edge specification <code>UndirectedEdge[u, v]</code> for a graph edge list.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns a frozen specification <code>{ directed: false, from, to, weight, capacity?, attributes? }</code>.</li><li>The weight defaults to <code>1</code>; <code>from</code> and <code>to</code> accept a vertex index or a name.</li><li>A number endpoint must be a non-negative integer, and the weight and capacity must be finite.</li><li><a href="../d/directedEdge.html"><code>directedEdge</code></a> is the directed counterpart.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const e = undirectedEdge(0, 1, 2);
 e.directed; // =&gt; false
 e.weight; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d/directedEdge.html"><code>directedEdge</code></a>, <a href="../g-1/graph.html"><code>graph</code></a>, <a href="../i-2/isMixedGraph.html"><code>isMixedGraph</code></a>.</p>
 </div>
 </body>

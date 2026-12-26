@@ -48,25 +48,25 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; ftrans2</div>
 </header>
-<h1>ftrans2</h1>
+<h1 id="ftrans2">ftrans2</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-kernels/freq-design.ts"><code>functions/src/image/img-kernels/freq-design.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-kernels/freq-design.ts"><code>image/src/img-kernels/freq-design.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">ftrans2(b: readonly number[], t: Image2D = [ [1 / 8, 1 / 4, 1 / 8], [1 / 4, -1 / 2, 1 / 4], [1 / 8, 1 / 4, 1 / 8], ]): Image2D</code></pre>
+<pre><code class="language-ts">ftrans2(b: readonly number[], t?: Image2D): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="freqz2.html"><code>freqz2</code></a> · <a href="fsamp2.html"><code>fsamp2</code></a> · <a href="fwind1.html"><code>fwind1</code></a> · <a href="fwind2.html"><code>fwind2</code></a></p>
 <p>Transforms a 1-D FIR filter to 2-D by the McClellan transform (MATLAB <code>ftrans2</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ftrans2(b, t?)</code> lifts the odd-length type-1 FIR coefficients <code>b</code> to 2-D through the transform matrix <code>t</code> (default the McClellan diamond); <code>b</code> must have odd length.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A symmetric 3-tap transforms to a diamond kernel of total weight 4.</p>
 <pre><code class="language-ts">ftrans2([1, 2, 1])
   .flat(Infinity)
   .reduce(function (a, b) {
     return a + b;
   }, 0); // =&gt; 4</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="fwind1.html"><code>fwind1</code></a> designs with frequency-sampled windows instead.</p>
 </div>
 </body>

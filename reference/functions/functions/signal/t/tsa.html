@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; tsa</div>
 </header>
-<h1>tsa</h1>
+<h1 id="tsa">tsa</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/vibration/averages-and-envelopes.ts"><code>functions/src/signal/vibration/averages-and-envelopes.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/vibration/averages-and-envelopes.ts"><code>signal/src/signal/vibration/averages-and-envelopes.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">tsa(x: SignalInput, fs: number, pulses: SignalInput | number, opts?: TsaOptions): TsaResult</code></pre>
 <p><strong>See Also:</strong> <a href="../e/envspectrum.html"><code>envspectrum</code></a></p>
 <p>Time-synchronous average.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>tsa(x, fs, pulses, opts?)</code> resamples each rotation of the signal (between the <code>pulses</code> times, or each <code>pulses</code> interval) to the same number of samples and averages the samples of equal phase, leaving <code>{ average, t, phase, rpm, segments }</code> — the part of the signal the rotation carries, without what is not locked to it (MATLAB <code>tsa</code>).</li><li><code>pulsesPerRotation</code> and <code>numRotations</code> group the pulses; <code>method</code> is <code>'linear'</code> (default), <code>'spline'</code>, <code>'pchip'</code> or <code>'fft'</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const a = tsa([0, 1, 0, -1], 8, 0.1);
 a.segments; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e/envspectrum.html"><code>envspectrum</code></a> demodulates the averaged signal.</p>
 </div>
 </body>

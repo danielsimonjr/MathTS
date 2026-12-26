@@ -48,27 +48,27 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; histogram</div>
 </header>
-<h1>histogram</h1>
+<h1 id="histogram">histogram</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/descriptive-stats.ts"><code>statistics/src/descriptive-measures/descriptive-stats.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">histogram(x: Vec | VectorMatrix, bins?: number | readonly number[] | Float64Array | HistCountsOptions, opts?: HistogramOptions &amp; HistCountsOptions): HistogramResult</code></pre>
-<p><strong>See Also:</strong> <a href="describe.html"><code>describe</code></a> · <a href="gmean.html"><code>gmean</code></a> · <a href="hmean.html"><code>hmean</code></a> · <a href="../i-l/iqr.html"><code>iqr</code></a> · <a href="../i-l/kendallTau.html"><code>kendallTau</code></a> · <a href="../p-r/ptp.html"><code>ptp</code></a> · <a href="../s/sem.html"><code>sem</code></a> · <a href="../s/spearman.html"><code>spearman</code></a></p>
+<p><strong>See Also:</strong> <a href="../_-c/_kendallTauCore.html"><code>_kendallTauCore</code></a> · <a href="describe.html"><code>describe</code></a> · <a href="gmean.html"><code>gmean</code></a> · <a href="hmean.html"><code>hmean</code></a> · <a href="../i-l/iqr.html"><code>iqr</code></a> · <a href="../i-l/kendallTau.html"><code>kendallTau</code></a> · <a href="../p-r/ptp.html"><code>ptp</code></a> · <a href="../s/sem.html"><code>sem</code></a></p>
 <p>Histogram counts and bin edges of a sample (<code>numpy.histogram</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>{ counts, edges }</code>; <code>edges</code> has one entry more than <code>counts</code>.</li><li>A positive-integer <code>bins</code> yields equal-width bins over the observed range <code>[min, max]</code>; an array <code>bins</code> gives explicit edges (at least 2, finite, non-decreasing).</li><li>The last bin includes the upper edge; values outside <code>[edges[0], edges[last]]</code> are not counted.</li><li>With a count and no <code>range</code>, an all-equal input uses the range <code>[v − 0.5, v + 0.5]</code>.</li><li>The options are <code>{ range, density, weights, skipNaN }</code>. <code>density</code> normalizes so the counts integrate to <code>1</code>; <code>weights</code> must have the same length as the input.</li><li>A NaN in the input throws unless <code>{ skipNaN: true }</code> omits it; weights are skipped in lockstep.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const h = histogram([1, 2, 3, 4, 5], 5);
 h.counts; // =&gt; [1, 1, 1, 1, 1]
 h.edges; // =&gt; [1, 1.8, 2.6, 3.4, 4.2, 5]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const w = histogram([0.9, 1.1, 3.9], [0, 2, 4]);
 w.counts; // =&gt; [2, 1]</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <ul><li>A NaN in the input throws unless <code>{ skipNaN: true }</code> is passed.</li></ul>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="describe.html"><code>describe</code></a> and <a href="histcounts.html"><code>histcounts</code></a>.</p>
 </div>
 </body>

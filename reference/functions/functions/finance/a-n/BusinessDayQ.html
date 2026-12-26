@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">finance</a> &rsaquo; BusinessDayQ</div>
 </header>
-<h1>BusinessDayQ</h1>
+<h1 id="businessdayq">BusinessDayQ</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/finance/calendar.ts"><code>functions/src/finance/calendar.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">BusinessDayQ(date: FinanceDateInput, options?: BusinessDayOptions): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="DayCount.html"><code>DayCount</code></a></p>
 <p>Test whether a date is a business day (not a weekend or a holiday).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Accepts a JS <code>Date</code>, an ISO <code>'YYYY-MM-DD'</code> string, or a <code>[year, month, day]</code> tuple.</li><li>Uses the US federal holiday calendar by default; also <code>'NYSE'</code>, <code>'UK'</code>, <code>'TARGET'</code>, <code>'None'</code>, plus custom <code>holidays</code> and <code>weekendDays</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">BusinessDayQ('2024-07-04'); // =&gt; false
 BusinessDayQ('2024-07-05'); // =&gt; true
 BusinessDayQ([2024, 7, 6]); // =&gt; false</code></pre>
-<h2>See Also</h2>
-<p><code>DayCount</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="DayCount.html"><code>DayCount</code></a>.</p>
 </div>
 </body>
 </html>

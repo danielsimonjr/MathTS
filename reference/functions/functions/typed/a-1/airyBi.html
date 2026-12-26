@@ -48,26 +48,26 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; airyBi</div>
 </header>
-<h1>airyBi</h1>
+<h1 id="airybi">airyBi</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/special/lambert-integrals-airy.ts"><code>functions/src/typed/special/lambert-integrals-airy.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">airyBi(args_0: number): number
 airyBi(args_0: bigint): number
-airyBi(args_0: Complex): Complex
-airyBi(args_0: BigNumber): number
-airyBi(args_0: Fraction): number
 airyBi(args_0: Float64Array&lt;ArrayBufferLike&gt;): Float64Array&lt;ArrayBufferLike&gt;
+airyBi(args_0: Complex): Complex
+airyBi(args_0: Fraction): number
+airyBi(args_0: BigNumber): number
 airyBi(...args: unknown[]): number | Float64Array&lt;ArrayBufferLike&gt; | Complex</code></pre>
 <p><strong>See Also:</strong> <a href="airy.html"><code>airy</code></a> · <a href="airyAi.html"><code>airyAi</code></a> · <a href="airyAiPrime.html"><code>airyAiPrime</code></a> · <a href="airyBiPrime.html"><code>airyBiPrime</code></a> · <a href="airye.html"><code>airye</code></a> · <a href="../c-4/cosIntegral.html"><code>cosIntegral</code></a> · <a href="../e-1/expIntegralEi.html"><code>expIntegralEi</code></a> · <a href="../f-1/fresnelC.html"><code>fresnelC</code></a></p>
 <p>Airy function of the second kind <code>Bi(x)</code>.</p>
-<h2>Details</h2>
-<ul><li><code>x</code> — Real argument.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li>This solution of <code>y″ = x y</code> grows rapidly for positive <code>x</code>. On the negative real axis it oscillates.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">airyBi(0); // =&gt; 0.6149266274460007</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="airyAi.html"><code>airyAi</code></a>.</p>
 </div>
 </body>

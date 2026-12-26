@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imboxfilt3</div>
 </header>
-<h1>imboxfilt3</h1>
+<h1 id="imboxfilt3">imboxfilt3</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-spatial/box-uniform.ts"><code>functions/src/image/img-spatial/box-uniform.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-spatial/box-uniform.ts"><code>image/src/img-spatial/box-uniform.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">imboxfilt3(volume: Image3D, filterSize: number | readonly [number, number, number] = 3, options: ImboxfiltOptions = {}): Image3D</code></pre>
+<pre><code class="language-ts">imboxfilt3(volume: Image3D, filterSize?: number | readonly [number, number, number], options?: ImboxfiltOptions): Image3D</code></pre>
 <p><strong>See Also:</strong> <a href="imboxfilt.html"><code>imboxfilt</code></a> · <a href="../s-v/uniformFilter.html"><code>uniformFilter</code></a></p>
 <p>Fast 3-D box filter via separable running sums (MATLAB <code>imboxfilt3</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imboxfilt3(volume, filterSize?, options?)</code> averages each box window with O(1) work per voxel, cost independent of window size.</li><li><code>filterSize</code> is a positive odd integer or a <code>[depth, height, width]</code> triple (default <code>3</code>); padding defaults to <code>'replicate'</code> and normalization divides by the window volume.</li><li><code>options.padding</code> is a fill number or boundary mode name; <code>options.normalizationFactor</code> replaces the implicit <code>1 / (fd <em> fh </em> fw)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A 3-deep box over a delta in the middle slice averages along depth only.</p>
 <pre><code class="language-ts">imboxfilt3(
   [
@@ -78,7 +78,7 @@ th { background: var(--surface); }
   ],
   [3, 1, 1]
 ); // =&gt; [[[0,0],[0,2.6666666666666665]],[[0,0],[0,2.6666666666666665]],[[0,0],[0,2.6666666666666665]]]</code></pre>
-<h3>Options</h3>
+<h3 id="options">Options</h3>
 <p>Raw sums with <code>normalizationFactor</code> 1.</p>
 <pre><code class="language-ts">imboxfilt3(
   [
@@ -98,7 +98,7 @@ th { background: var(--surface); }
   [3, 1, 1],
   { normalizationFactor: 1 }
 ); // =&gt; [[[0,0],[0,8]],[[0,0],[0,8]],[[0,0],[0,8]]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="imboxfilt.html"><code>imboxfilt</code></a> is the 2-D form, and <a href="../i-5/integralBoxFilter3.html"><code>integralBoxFilter3</code></a> is the O(1) alternative over a precomputed table.</p>
 </div>
 </body>

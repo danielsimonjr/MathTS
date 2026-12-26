@@ -48,20 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imtranslate</div>
 </header>
-<h1>imtranslate</h1>
+<h1 id="imtranslate">imtranslate</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-geom/im-transforms.ts"><code>functions/src/image/img-geom/im-transforms.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-geom/im-transforms.ts"><code>image/src/img-geom/im-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">imtranslate(image: Image2D, translation: readonly number[], options?: ImtranslateOptions): Image2D
-imtranslate(image: Image3D, translation: readonly number[], options?: ImtranslateOptions): Image3D
-imtranslate(image: Image2D | Image3D, translation: readonly number[], options: ImtranslateOptions = {}): NDImage</code></pre>
+imtranslate(image: Image3D, translation: readonly number[], options?: ImtranslateOptions): Image3D</code></pre>
 <p><strong>See Also:</strong> <a href="../i-3/imcrop.html"><code>imcrop</code></a> · <a href="../i-3/imcrop3.html"><code>imcrop3</code></a> · <a href="imrotate.html"><code>imrotate</code></a> · <a href="imrotate3.html"><code>imrotate3</code></a></p>
 <p>Translates an image with optional fill (MATLAB <code>imtranslate</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imtranslate(image, translation, options?)</code> shifts every pixel by the integer or per-axis <code>translation</code> (first axis is rows), with <code>options</code> filling outside with <code>fillValue</code> (default <code>0</code>).</li><li>Works on 2-D images and 3-D volumes; a translation longer than the rank throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>One step right keeps the rows and drops the rightmost column.</p>
 <pre><code class="language-ts">imtranslate(
   [
@@ -70,7 +69,7 @@ imtranslate(image: Image2D | Image3D, translation: readonly number[], options: I
   ],
   [1, 0]
 ); // =&gt; [[0,1],[0,3]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-q/ndShift.html"><code>ndShift</code></a> shifts N-D arrays with interpolation, and <a href="../i-3/imageTranslate.html"><code>imageTranslate</code></a> is the Wolfram surface.</p>
 </div>
 </body>

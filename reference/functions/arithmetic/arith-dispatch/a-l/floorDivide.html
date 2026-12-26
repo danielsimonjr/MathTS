@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">arith-dispatch</a> &rsaquo; floorDivide</div>
 </header>
-<h1>floorDivide</h1>
+<h1 id="floordivide">floorDivide</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/arith-dispatch/rounding-modular.ts"><code>arithmetic/src/arith-dispatch/rounding-modular.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,21 +60,23 @@ floorDivide(args_0: Fraction, args_1: Fraction): Fraction
 floorDivide(args_0: bigint, args_1: bigint): bigint
 floorDivide(args_0: bigint, args_1: number): number | bigint
 floorDivide(args_0: number, args_1: Float64Array&lt;ArrayBufferLike&gt;): Float64Array&lt;ArrayBufferLike&gt;
-floorDivide(args_0: number, args_1: bigint): number | bigint</code></pre>
+floorDivide(args_0: number, args_1: bigint): number | bigint
+floorDivide(args_0: number, args_1: number): number
+floorDivide(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="ceil.html"><code>ceil</code></a> · <a href="fix.html"><code>fix</code></a> · <a href="floor.html"><code>floor</code></a> · <a href="gcd.html"><code>gcd</code></a> · <a href="lcm.html"><code>lcm</code></a> · <a href="../m-s/mod.html"><code>mod</code></a> · <a href="../m-s/norm.html"><code>norm</code></a> · <a href="../m-s/round.html"><code>round</code></a></p>
 <p>Floored integer division.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>floorDivide(a, b)</code> returns the largest integer <code>q</code> with <code>q * b &lt;= a</code> for <code>b &gt; 0</code>.</li><li>The identity <code>a = floorDivide(a, b) * b + mod(a, b)</code> holds with the floored <code>mod</code>.</li><li>A zero divisor gives <code>RangeError</code> for <code>bigint</code> and <code>Infinity</code>/<code>NaN</code> for numbers.</li><li>Collections broadcast element-wise.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">floorDivide(7, 2); // =&gt; 3
 floorDivide(-7, 2); // =&gt; -4</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">floorDivide([7, -7], 2); // =&gt; [3, -4]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">floorDivide(7n, 2n); // =&gt; 3n</code></pre>
-<h2>See Also</h2>
-<p><code>idivide</code>, <code>mod</code>, <code>quotient</code>, and <code>divide</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../ufuncs/f-n/idivide.html"><code>idivide</code></a>, <a href="../m-s/mod.html"><code>mod</code></a>, <a href="../../ufuncs/p-s/quotient.html"><code>quotient</code></a>, and <a href="divide.html"><code>divide</code></a>.</p>
 </div>
 </body>
 </html>

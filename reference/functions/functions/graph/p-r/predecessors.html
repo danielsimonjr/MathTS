@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; predecessors</div>
 </header>
-<h1>predecessors</h1>
+<h1 id="predecessors">predecessors</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1659/graph-ops.ts"><code>functions/src/graph/parity-1659/graph-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">predecessors(input: GraphInput, node: GraphNodeRef): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/addEdge.html"><code>addEdge</code></a> · <a href="../a-b/addGraphNode.html"><code>addGraphNode</code></a> · <a href="../a-b/addGraphVertex.html"><code>addGraphVertex</code></a> · <a href="../a-b/adjacencyGraph.html"><code>adjacencyGraph</code></a> · <a href="../a-b/adjacencyList.html"><code>adjacencyList</code></a> · <a href="../a-b/annotationValue.html"><code>annotationValue</code></a> · <a href="../a-b/booleanGraph.html"><code>booleanGraph</code></a> · <a href="../d/directedGraph.html"><code>directedGraph</code></a></p>
 <p>Return the sorted unique predecessors of one vertex (MATLAB <code>predecessors</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>A predecessor is a vertex <code>u</code> with an edge <code>u</code> → <code>node</code>; the list holds distinct indices in ascending order.</li><li>An undirected graph reports the same list as <a href="../s/successors.html"><code>successors</code></a> and <a href="../m-o/neighbors.html"><code>neighbors</code></a>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const d = digraph([0, 1, 1], [1, 2, 0]);
 predecessors(d, 1); // =&gt; [0]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s/successors.html"><code>successors</code></a>, <a href="../i-1/inDegree.html"><code>inDegree</code></a>, <a href="../i-1/inEdges.html"><code>inEdges</code></a>.</p>
 </div>
 </body>

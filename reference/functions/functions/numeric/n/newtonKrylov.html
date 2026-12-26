@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; newtonKrylov</div>
 </header>
-<h1>newtonKrylov</h1>
+<h1 id="newtonkrylov">newtonKrylov</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/optimize/nonlinear-systems.ts"><code>functions/src/numeric/optimize/nonlinear-systems.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,14 +58,14 @@ newtonKrylov(F: (x: number[]) =&gt; number[], xin: readonly number[], opts: Newt
 newtonKrylov(F: (x: number[]) =&gt; number[], xin: readonly number[], opts: NewtonKrylovOptions = {}): number[] | OptimizeResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a/anderson.html"><code>anderson</code></a> · <a href="../b-1/broyden1.html"><code>broyden1</code></a> · <a href="../b-1/broyden2.html"><code>broyden2</code></a> · <a href="../d/diagbroyden.html"><code>diagbroyden</code></a> · <a href="../e/excitingmixing.html"><code>excitingmixing</code></a> · <a href="../l-1/linearmixing.html"><code>linearmixing</code></a> · <a href="../r-1/rootResult.html"><code>rootResult</code></a></p>
 <p>Jacobian-free Newton-Krylov root of a nonlinear system (SciPy <code>newton_krylov</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>newtonKrylov(F, xin, opts?)</code> solves <code>F(x) = 0</code> with Newton steps whose linear systems a restarted GMRES inner solver handles, using only directional finite differences <code>J v ~ (F(x + eps v) - F(x)) / eps</code> — no Jacobian matrix is ever stored.</li><li><code>opts.rdiff</code> sets the directional step, <code>opts.innerMaxiter</code>/<code>opts.innerTol</code> the inner solve, and the shared <code>fTol</code>/<code>maxIter</code>/<code>lineSearch</code>/<code>fullOutput</code> match the nonlinear family.</li><li>Large-scale systems are the target; the memory stays at a few vectors.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A bilinear system's double root:</p>
 <pre><code class="language-ts">newtonKrylov((x) =&gt; [x[0] + x[1] - 3, x[0] + 2 * x[1] - 5], [1, 1], { fTol: 1e-12 }); // =&gt; [1, 2]</code></pre>
-<h2>See Also</h2>
-<p><code>broyden1</code> stores rank-1 approximations instead, and <code>fsolve</code> forms the full Jacobian.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../b-1/broyden1.html"><code>broyden1</code></a> stores rank-1 approximations instead, and <a href="../f-2/fsolve.html"><code>fsolve</code></a> forms the full Jacobian.</p>
 </div>
 </body>
 </html>

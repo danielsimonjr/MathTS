@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">transforms</a> &rsaquo; quaternionInverse</div>
 </header>
-<h1>quaternionInverse</h1>
+<h1 id="quaternioninverse">quaternionInverse</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/transforms/quaternion.ts"><code>geometry/src/transforms/quaternion.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -57,16 +57,22 @@ th { background: var(--surface); }
 quaternionInverse(a: VectorMatrix): OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="quaternionConjugate.html"><code>quaternionConjugate</code></a> · <a href="quaternionExp.html"><code>quaternionExp</code></a> · <a href="quaternionFromAxisAngle.html"><code>quaternionFromAxisAngle</code></a> · <a href="quaternionFromEuler.html"><code>quaternionFromEuler</code></a> · <a href="quaternionFromRotationMatrix.html"><code>quaternionFromRotationMatrix</code></a> · <a href="quaternionLog.html"><code>quaternionLog</code></a> · <a href="quaternionMultiply.html"><code>quaternionMultiply</code></a> · <a href="quaternionNormalize.html"><code>quaternionNormalize</code></a></p>
 <p>Multiplicative inverse of a quaternion: <code>conj(q) / |q|²</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>For unit quaternions the inverse equals the conjugate; generally it undoes the rotation and the scale.</li><li>The division happens as two divisions by <code>|q|</code> (not one by <code>|q|²</code>) so the square cannot overflow or underflow.</li><li>The zero quaternion throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">quaternionInverse([0, 1, 0, 0]); // =&gt; [0, -1, 0, 0]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">quaternionInverse([Math.SQRT1_2, 0, 0, Math.SQRT1_2]); // =&gt; [0.7071067811865476, 0, 0, -0.7071067811865476]</code></pre>
 <p>For this unit quaternion the inverse is exactly the conjugate.</p>
-<h2>See Also</h2>
-<p><code>quaternionNormalize</code> and <code>quaternionConjugate</code> compose into the same arithmetic for unit inputs; <code>quatConjugate</code> (root category) is the out-first kernel form.</p>
+<h3 id="properties-and-relations">Properties and Relations</h3>
+<p>For non-unit inputs the scale changes as well as the sign of the vector part. Multiplying by the inverse restores the identity.</p>
+<pre><code class="language-ts">const q = [0, 2, 0, 0];
+const inverse = quaternionInverse(q);
+inverse; // =&gt; [0, -0.5, 0, 0]
+quaternionMultiply(q, inverse); // =&gt; [1, 0, 0, 0]</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="quaternionNormalize.html"><code>quaternionNormalize</code></a> and <a href="quaternionConjugate.html"><code>quaternionConjugate</code></a> compose into the same arithmetic for unit inputs; <a href="../../(root)/l-v/quatConjugate.html"><code>quatConjugate</code></a> (root category) is the out-first kernel form.</p>
 </div>
 </body>
 </html>

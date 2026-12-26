@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; applyBoundaryCondition</div>
 </header>
-<h1>applyBoundaryCondition</h1>
+<h1 id="applyboundarycondition">applyBoundaryCondition</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-model/pde-model.ts"><code>functions/src/pde/pde-model/pde-model.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,28 +56,30 @@ th { background: var(--surface); }
 <pre><code class="language-ts">applyBoundaryCondition(model: PDEModel, type: PDEBoundaryConditionType, regionType: PDERegionTypeInput, regionID: number | number[], options?: PDEBoundaryConditionOptions): PDEBoundaryCondition</code></pre>
 <p><strong>See Also:</strong> <a href="createpde.html"><code>createpde</code></a> · <a href="../s-w/setInitialConditions.html"><code>setInitialConditions</code></a> · <a href="../s-w/specifyCoefficients.html"><code>specifyCoefficients</code></a></p>
 <p>Applies a Dirichlet, Neumann, mixed or periodic boundary condition.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>applyBoundaryCondition(model, type, regionType, regionID, options?)</code> records one condition on <code>Edge</code> (2-D), <code>Face</code> (3-D) or <code>Vertex</code> regions; <code>dirichlet</code> takes <code>u</code> (and optionally <code>h</code>), <code>neumann</code> takes <code>g</code> and optionally <code>q</code> (Robin when both are set), <code>periodic</code> takes a periodic map.</li><li><code>type</code> must be exactly <code>'dirichlet'</code>, <code>'neumann'</code>, <code>'mixed'</code> or <code>'periodic'</code> — <code>'robin'</code> throws <code>TypeError</code>; the Robin form is a <code>neumann</code> condition with both <code>g</code> and <code>q</code>.</li><li><code>options.EquationIndex</code> restricts the condition to a subset of the coupled equations.</li><li>The model records the assignment in <code>model.BoundaryConditions</code>, last match wins per region; <a href="../e-f/findBoundaryConditions.html"><code>findBoundaryConditions</code></a> reads them back by region.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const m = createpde(1);
 const bc = applyBoundaryCondition(m, 'dirichlet', 'Edge', 1, { u: 0 });
 bc.Type; // =&gt; 'dirichlet'
 bc.RegionID; // =&gt; [1]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const m = createpde(1);
 const bc = applyBoundaryCondition(m, 'neumann', 'Edge', 2, { g: 1, q: 0 });
 bc.g; // =&gt; 1
 bc.q; // =&gt; 0
 m.BoundaryConditions.length; // =&gt; 1</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <pre><code class="language-ts">const m = createpde(1);
+let rejected = false;
 try {
   applyBoundaryCondition(m, 'robin', 'Edge', 1, { g: 1, q: 1 });
 } catch (e) {
-  e instanceof TypeError; // =&gt; true
-}</code></pre>
-<h2>See Also</h2>
+  rejected = e instanceof TypeError;
+}
+rejected; // =&gt; true</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e-f/findBoundaryConditions.html"><code>findBoundaryConditions</code></a> reads the recorded conditions, and <a href="../s-w/vertexBC.html"><code>vertexBC</code></a>, <a href="../e-f/edgeBC.html"><code>edgeBC</code></a> and <a href="../e-f/faceBC.html"><code>faceBC</code></a> are the descriptor form of the same call.</p>
 </div>
 </body>

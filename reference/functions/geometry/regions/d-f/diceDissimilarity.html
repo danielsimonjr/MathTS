@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; diceDissimilarity</div>
 </header>
-<h1>diceDissimilarity</h1>
+<h1 id="dicedissimilarity">diceDissimilarity</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/distances-morphology.ts"><code>geometry/src/regions/distances-morphology.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">diceDissimilarity(u: readonly (boolean | number)[] | Float64Array, v: readonly (boolean | number)[] | Float64Array): number</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/binaryDistance.html"><code>binaryDistance</code></a> · <a href="../c/canonicalWarpingDistance.html"><code>canonicalWarpingDistance</code></a> · <a href="damerauLevenshteinDistance.html"><code>damerauLevenshteinDistance</code></a> · <a href="distanceTransform.html"><code>distanceTransform</code></a> · <a href="featureDistance.html"><code>featureDistance</code></a> · <a href="../g-h/geodesicClosing.html"><code>geodesicClosing</code></a> · <a href="../g-h/geodesicDilation.html"><code>geodesicDilation</code></a> · <a href="../g-h/geodesicErosion.html"><code>geodesicErosion</code></a></p>
 <p>Sørensen–Dice dissimilarity of two boolean vectors (Mathematica <code>DiceDissimilarity</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Defined as <code>(c_TF + c_FT) / (2 * c_TT + c_TF + c_FT)</code>: disagreement over twice the joint matches.</li><li>Two all-false vectors return <code>0</code> (no signal, no disagreement).</li><li>Inputs are equal-length boolean or <code>0/1</code> numeric vectors; the result lies in <code>[0, 1]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">diceDissimilarity([1, 0, 1], [1, 1, 0]); // =&gt; 0.5</code></pre>
-<h2>See Also</h2>
-<p><code>jaccardDissimilarity</code>, <code>binaryDistance</code>, and <code>sokalSneathDissimilarity</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../i-l/jaccardDissimilarity.html"><code>jaccardDissimilarity</code></a>, <a href="../a-b/binaryDistance.html"><code>binaryDistance</code></a>, and <a href="../s/sokalSneathDissimilarity.html"><code>sokalSneathDissimilarity</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; hurwitzZeta</div>
 </header>
-<h1>hurwitzZeta</h1>
+<h1 id="hurwitzzeta">hurwitzZeta</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/hurwitz-eta-bernoulli-euler.ts"><code>functions/src/special/gamma-zeta/hurwitz-eta-bernoulli-euler.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">hurwitzZeta(s: number, a: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="../d/dirichletEta.html"><code>dirichletEta</code></a></p>
 <p>Hurwitz zeta <code>zeta(s, a) = sum_{k&gt;=0} (k + a)^(-s)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>For <code>s &gt; 1</code>, <code>a &gt; 0</code>, evaluated by Euler-Maclaurin with Bernoulli correction terms; complex arguments are supported through the complex Hurwitz tail of core.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">hurwitzZeta(2, 1); // =&gt; 1.6449340668482264
 hurwitzZeta(2, 2); // =&gt; 0.6449340668482265</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">hurwitzZeta(2, 1) === zetac(4); // =&gt; false</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d/dirichletEta.html"><code>dirichletEta</code></a>.</p>
 </div>
 </body>

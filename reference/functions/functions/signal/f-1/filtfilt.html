@@ -48,9 +48,9 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; filtfilt</div>
 </header>
-<h1>filtfilt</h1>
+<h1 id="filtfilt">filtfilt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/signal-filter-extra.ts"><code>functions/src/signal/signal-filter-extra.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/signal-filter-extra.ts"><code>signal/src/signal/signal-filter-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">filtfilt(b: FilterInput, a: FilterInput, x: Vec, opts?: PadlenOptions): number[]
@@ -59,16 +59,17 @@ filtfilt(b: FilterInput, a: FilterInput, x: number[][], opts?: PadlenOptions): n
 filtfilt(b: FilterInput, a: FilterInput, x: number[][][], opts?: PadlenOptions): number[][][]</code></pre>
 <p><strong>See Also:</strong> <a href="../d-1/decimate.html"><code>decimate</code></a> · <a href="../g-h/hilbert.html"><code>hilbert</code></a> · <a href="../l/lfilterZi.html"><code>lfilterZi</code></a> · <a href="../s-2/sosfiltfilt.html"><code>sosfiltfilt</code></a></p>
 <p>Zero-phase forward-backward filter.</p>
-<h2>Details</h2>
-<ul><li><code>filtfilt(b, a, x, opts?)</code> runs <code>lfilter</code> forward and backward, squaring the magnitude response and cancelling the phase, matching <code>scipy.signal.filtfilt</code> and MATLAB <code>filtfilt</code>.</li><li><code>padtype</code> extends the boundaries (<code>'odd'</code>, <code>'even'</code>, <code>'constant'</code> or null; <code>'odd'</code> by default), <code>padlen</code> sets the padding (default <code>3 · max(len(a), len(b))</code>), and <code>method: 'gust'</code> takes Gustafsson's zero-phase approach.</li><li>The signal must be longer than the padding.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">filtfilt(
-  [1],
-  [1, -0.5],
-  [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
-).length; // =&gt; 24</code></pre>
-<h2>See Also</h2>
+<h2 id="details">Details</h2>
+<ul><li><code>filtfilt(b, a, x, opts?)</code> runs <code>lfilter</code> forward and backward, squaring the magnitude response and cancelling the phase, matching <code>scipy.signal.filtfilt</code> and MATLAB <code>filtfilt</code>.</li><li><code>padtype</code> extends the boundaries (<code>'odd'</code>, <code>'even'</code>, <code>'constant'</code> or null; <code>'odd'</code> by default), <code>padlen</code> sets the padding (default <code>3 · max(len(a), len(b))</code>), and <code>method: 'gust'</code> takes Gustafsson's zero-phase approach.</li><li>The default method requires a signal longer than <code>padlen</code>. With <code>method: 'gust'</code>, the filter solves for initial states and ignores padding.</li><li>Both passes need the full signal. For streaming input, use a single forward pass with <code>lfilter</code> and carry the state between blocks.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<p>A two-point average smooths this isolated pulse. Its peak remains at the original sample after both passes.</p>
+<pre><code class="language-ts">const impulse = [0, 0, 0, 1, 0, 0, 0];
+filtfilt([0.5, 0.5], [1], impulse); // =&gt; [0, 0, 0.25, 0.5, 0.25, 0, 0]</code></pre>
+<h3 id="possible-issues">Possible Issues</h3>
+<p>A three-sample input is shorter than the default padding for this filter. Turning padding off allows the calculation, but the right endpoint is sensitive to the filter state.</p>
+<pre><code class="language-ts">filtfilt([0.5, 0.5], [1], [0, 1, 0], { padlen: 0 }); // =&gt; [0.25, 0.5, 0.5]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../l/lfilterZi.html"><code>lfilterZi</code></a> computes the steady state, and <a href="../s-2/sosfiltfilt.html"><code>sosfiltfilt</code></a> the sections form.</p>
 </div>
 </body>

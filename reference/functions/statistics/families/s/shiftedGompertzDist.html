@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; shiftedGompertzDist</div>
 </header>
-<h1>shiftedGompertzDist</h1>
+<h1 id="shiftedgompertzdist">shiftedGompertzDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/closed-form-families/lifetime-laws.ts"><code>statistics/src/families/closed-form-families/lifetime-laws.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">shiftedGompertzDist(lambda: number, xi: number): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="../h-j/inverseChiSquaredDist.html"><code>inverseChiSquaredDist</code></a> · <a href="../k-l/lindleyDist.html"><code>lindleyDist</code></a> · <a href="../m/maxwellDist.html"><code>maxwellDist</code></a> · <a href="../m/minStableDist.html"><code>minStableDist</code></a> · <a href="../r/reciprocalInverseGaussianDist.html"><code>reciprocalInverseGaussianDist</code></a> · <a href="../r/reflectedWeibullDist.html"><code>reflectedWeibullDist</code></a> · <a href="shiftedExponentialDist.html"><code>shiftedExponentialDist</code></a> · <a href="shiftedGammaDist.html"><code>shiftedGammaDist</code></a></p>
 <p>Shifted Gompertz distribution: the larger of an exponential variable and a Gumbel variable.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The rate <code>lambda</code> and shape <code>xi</code> must both be positive.</li><li>The CDF is <code>(1 - e^(-lambda x)) exp(-xi e^(-lambda x))</code> on <code>[0, Infinity)</code>.</li><li>The mode is <code>0</code> for <code>xi &lt;= 0.5</code> and otherwise a positive closed form.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">shiftedGompertzDist(1, 1).cdf(Math.LN2); // =&gt; 0.3032653298563167</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e-f/exponentialDist.html"><code>exponentialDist</code></a>, <a href="../g/gumbelDist.html"><code>gumbelDist</code></a>, <a href="../g/gompertzMakehamDist.html"><code>gompertzMakehamDist</code></a>, and <a href="../k-l/lindleyDist.html"><code>lindleyDist</code></a>.</p>
 </div>
 </body>

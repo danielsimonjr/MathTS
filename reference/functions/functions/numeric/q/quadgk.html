@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; quadgk</div>
 </header>
-<h1>quadgk</h1>
+<h1 id="quadgk">quadgk</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/quadrature/quad-vec.ts"><code>functions/src/numeric/quadrature/quad-vec.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">quadgk(f: (x: number) =&gt; number, a: number, b: number, opts: QuadgkOptions = {}): { value: number; error: number; converged: boolean }</code></pre>
 <p><strong>See Also:</strong> <a href="../i/integral.html"><code>integral</code></a> · <a href="quadVec.html"><code>quadVec</code></a></p>
 <p>Adaptive Gauss-Kronrod quadrature (MATLAB <code>quadgk</code> family).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>quadgk(f, a, b, opts?)</code> integrates by adaptive 21-point Gauss-Kronrod panels, recursing where the error estimate is largest; infinite limits and <code>waypoints</code> ride through.</li><li><code>opts.absTol</code>, <code>opts.relTol</code> and <code>opts.maxPanels</code> tune the run, and the result carries the estimate, its error estimate and the convergence flag.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The definite sine integral is exact to tolerance:</p>
 <pre><code class="language-ts">quadgk(Math.sin, 0, 3.14159).value; // =&gt; 1.999999999996479</code></pre>
-<h2>See Also</h2>
-<p><code>integral</code> and <code>definiteIntegral</code> wrap the rule, <code>quadVec</code> serves array-valued integrands, and <code>romb</code> works on samples.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../i/integral.html"><code>integral</code></a> and <a href="../d/definiteIntegral.html"><code>definiteIntegral</code></a> wrap the rule, <a href="quadVec.html"><code>quadVec</code></a> serves array-valued integrands, and <a href="../r-1/romb.html"><code>romb</code></a> works on samples.</p>
 </div>
 </body>
 </html>

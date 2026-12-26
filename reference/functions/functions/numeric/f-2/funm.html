@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; funm</div>
 </header>
-<h1>funm</h1>
+<h1 id="funm">funm</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/matrix-numerics/complex-matrix-functions.ts"><code>functions/src/numeric/matrix-numerics/complex-matrix-functions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -59,10 +59,10 @@ funm(AInput: NativeMatrixInput&lt;number[][]&gt;, f: AnyScalarFunction, fDerivs?
 funm(AInput: NativeMatrixInput&lt;number[][]&gt;, f: AnyScalarFunction, fDerivs?: AnyScalarFunction[]): ComplexMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/complexCos.html"><code>complexCos</code></a> · <a href="../c-1/complexSin.html"><code>complexSin</code></a> · <a href="../c-1/cosm.html"><code>cosm</code></a> · <a href="../s-2/sinm.html"><code>sinm</code></a></p>
 <p>Analytic function of a matrix (MATLAB <code>funm</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>funm(A, f, fDerivs?)</code> evaluates the scalar analytic function <code>f</code> at the square matrix <code>A</code>, returning a complex matrix: distinct spectra use the Lagrange-Sylvester interpolation on the eigenvalues, repeated spectra get confluent Hermite interpolation driven by <code>fDerivs</code> (or finite differences).</li><li>Complex and negative spectra work, since the result is allowed complex — the restriction of <code>sqrtm</code> and <code>matrixLogm</code> does not apply.</li><li>A function genuinely singular at a repeated eigenvalue (sqrt or log at 0) throws instead of returning <code>NaN</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The cosine of a diagonal matrix applies entrywise:</p>
 <pre><code class="language-ts">funm(
   [
@@ -71,8 +71,8 @@ funm(AInput: NativeMatrixInput&lt;number[][]&gt;, f: AnyScalarFunction, fDerivs?
   ],
   Math.cos
 ).re; // =&gt; [[-0.4161468365471424, 0], [0, -0.9899924966004454]]</code></pre>
-<h2>See Also</h2>
-<p><a href="../c-1/cosm.html"><code>cosm</code></a> and <code>sinm</code> wire this with the trig kernels, and <code>sqrtm</code> handles the principal real branch.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../c-1/cosm.html"><code>cosm</code></a> and <a href="../s-2/sinm.html"><code>sinm</code></a> wire this with the trig kernels, and <a href="../../factories/s-t/sqrtm.html"><code>sqrtm</code></a> handles the principal real branch.</p>
 </div>
 </body>
 </html>

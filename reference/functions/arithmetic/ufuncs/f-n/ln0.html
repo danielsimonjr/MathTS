@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">ufuncs</a> &rsaquo; ln0</div>
 </header>
-<h1>ln0</h1>
+<h1 id="ln0">ln0</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/ufuncs/exp-power-real.ts"><code>arithmetic/src/ufuncs/exp-power-real.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -61,18 +61,18 @@ ln0(args_0: number): number
 ln0(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../a-e/absArg.html"><code>absArg</code></a> · <a href="../a-e/angle.html"><code>angle</code></a> · <a href="../a-e/exp2.html"><code>exp2</code></a> · <a href="fabs.html"><code>fabs</code></a> · <a href="floatPower.html"><code>floatPower</code></a> · <a href="hypotElementwise.html"><code>hypotElementwise</code></a> · <a href="i0.html"><code>i0</code></a> · <a href="logaddexp.html"><code>logaddexp</code></a></p>
 <p>Natural logarithm that returns <code>0</code> at <code>x = 0</code> instead of <code>-Infinity</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ln0(x)</code> returns <code>0</code> when <code>x === 0</code>; otherwise it returns <code>ln(x)</code>.</li><li>A <code>BigNumber</code> zero returns a <code>BigNumber</code> zero, and a <code>Complex</code> zero returns the complex zero.</li><li>Collections map <code>ln0</code> element-wise.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ln0(0); // =&gt; 0
 ln0(Math.E); // =&gt; 1</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">ln0([0, 1]); // =&gt; [0, 0]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">ln0(Math.exp(2)); // =&gt; 2</code></pre>
-<h2>See Also</h2>
-<p><code>log</code>, <code>reallog</code>, and <code>log1p</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../../matrix/(root)/d-l/log.html"><code>log</code></a>, <a href="../p-s/reallog.html"><code>reallog</code></a>, and <a href="../../arith-dispatch/a-l/log1p.html"><code>log1p</code></a>.</p>
 </div>
 </body>
 </html>

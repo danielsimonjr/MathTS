@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">shapes</a> &rsaquo; minkowskiDistance</div>
 </header>
-<h1>minkowskiDistance</h1>
+<h1 id="minkowskidistance">minkowskiDistance</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/shapes/extended.ts"><code>geometry/src/shapes/extended.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">minkowskiDistance(aInput: ScientificVector, bInput: ScientificVector, p: f64): f64</code></pre>
 <p><strong>See Also:</strong> <a href="area.html"><code>area</code></a> · <a href="centroid.html"><code>centroid</code></a> · <a href="chebyshevDistance.html"><code>chebyshevDistance</code></a> · <a href="coordinateTransform.html"><code>coordinateTransform</code></a> · <a href="delaunayTriangulation.html"><code>delaunayTriangulation</code></a> · <a href="kdTree.html"><code>kdTree</code></a> · <a href="kdTreeNearest.html"><code>kdTreeNearest</code></a> · <a href="manhattanDistance.html"><code>manhattanDistance</code></a></p>
 <p>Minkowski (Lp) distance between two points, for <code>p &gt;= 1</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Computes <code>(Σ|aᵢ − bᵢ|ᵖ)^(1/p)</code> over <code>min(a.length, b.length)</code> dimensions.</li><li><code>p = 1</code> gives the Manhattan distance; <code>p = Infinity</code> delegates exactly to <code>chebyshevDistance</code>.</li><li><code>p &lt; 1</code> throws (the metric is then not a metric); <code>p</code> must be a number, enforced by the typed dispatch.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">minkowskiDistance([0, 0], [3, 4], 3); // =&gt; 4.497941445275415</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">minkowskiDistance([1, 5, 2], [4, 1, 8], Infinity); // =&gt; 6</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <ul><li>Sub-metric orders throw rather than falling back:</li></ul>
 <p><code>minkowskiDistance([0, 0], [1, 1], 0.5)</code> throws <code>minkowskiDistance: p must be &gt;= 1</code>.</p>
-<h2>See Also</h2>
-<p><code>manhattanDistance</code> and <code>chebyshevDistance</code> are the <code>p = 1</code> and <code>p = ∞</code> endpoints; <code>distanceND</code> is the <code>p = 2</code> case.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="manhattanDistance.html"><code>manhattanDistance</code></a> and <a href="chebyshevDistance.html"><code>chebyshevDistance</code></a> are the <code>p = 1</code> and <code>p = ∞</code> endpoints; <a href="distanceND.html"><code>distanceND</code></a> is the <code>p = 2</code> case.</p>
 </div>
 </body>
 </html>

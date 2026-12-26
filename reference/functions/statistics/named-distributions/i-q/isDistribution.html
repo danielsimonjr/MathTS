@@ -48,19 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">named-distributions</a> &rsaquo; isDistribution</div>
 </header>
-<h1>isDistribution</h1>
+<h1 id="isdistribution">isDistribution</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/named-distributions/is-distribution.ts"><code>statistics/src/named-distributions/is-distribution.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">isDistribution(v: unknown): v is Distribution</code></pre>
 <p>Type guard for a univariate distribution object.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>isDistribution(v)</code> checks the <code>pdf</code>, <code>cdf</code> and <code>sf</code> functions; anything else is false.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">isDistribution(fitdist([1, 2, 3, 4, 5], 'Normal')); // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../b-h/distributionByName.html"><code>distributionByName</code></a> builds the objects it guards.</p>
 </div>
 </body>

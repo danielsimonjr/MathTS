@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; moveaxis</div>
 </header>
-<h1>moveaxis</h1>
+<h1 id="moveaxis">moveaxis</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/array-manipulation/reshaping.ts"><code>functions/src/typed/array-manipulation/reshaping.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">moveaxis(a: ArrayManipulationInput, source: number | readonly number[] | NumericTypedArray, destination: number | readonly number[] | NumericTypedArray): ArrayManipulationOutput</code></pre>
 <p><strong>See Also:</strong> <a href="../a-2/atleast1d.html"><code>atleast1d</code></a> · <a href="../a-2/atleast2d.html"><code>atleast2d</code></a> · <a href="../a-2/atleast3d.html"><code>atleast3d</code></a> · <a href="../e-1/expandDims.html"><code>expandDims</code></a> · <a href="../i-1/ipermute.html"><code>ipermute</code></a> · <a href="matrixTranspose.html"><code>matrixTranspose</code></a> · <a href="../p-1/permuteArray.html"><code>permuteArray</code></a> · <a href="../p-1/permuteDims.html"><code>permuteDims</code></a></p>
 <p>Move axes to new positions, keeping the relative order of the remaining axes (<code>numpy.moveaxis</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>a</code> — Array input.</li><li><code>source</code>, <code>destination</code> — Axis positions (or lists) to move and their destinations.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">moveaxis([[1, 2, 3]], [0], [1]); // =&gt; [[1], [2], [3]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-3/swapaxes.html"><code>swapaxes</code></a> exchanges two axes, <a href="../r-2/rollaxis.html"><code>rollaxis</code></a> rolls one axis back.</p>
 </div>
 </body>

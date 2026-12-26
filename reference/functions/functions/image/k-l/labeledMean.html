@@ -48,20 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; labeledMean</div>
 </header>
-<h1>labeledMean</h1>
+<h1 id="labeledmean">labeledMean</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-ndimage/labeled-reductions.ts"><code>functions/src/image/img-ndimage/labeled-reductions.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-ndimage/labeled-reductions.ts"><code>image/src/img-ndimage/labeled-reductions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">labeledMean(input: NDImage, labels?: NDImage, index?: number): number
-labeledMean(input: NDImage, labels: NDImage, index: readonly number[]): number[]
-labeledMean(input: NDImage, labels?: NDImage, index?: number | readonly number[]): number | number[]</code></pre>
+labeledMean(input: NDImage, labels: NDImage, index: readonly number[]): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="labeledExtrema.html"><code>labeledExtrema</code></a> · <a href="labeledHistogram.html"><code>labeledHistogram</code></a> · <a href="labeledMaximum.html"><code>labeledMaximum</code></a> · <a href="labeledMaximumPosition.html"><code>labeledMaximumPosition</code></a> · <a href="labeledMedian.html"><code>labeledMedian</code></a> · <a href="labeledMinimum.html"><code>labeledMinimum</code></a> · <a href="labeledMinimumPosition.html"><code>labeledMinimumPosition</code></a> · <a href="labeledStandardDeviation.html"><code>labeledStandardDeviation</code></a></p>
 <p>Labeled mean reduction (SciPy <code>labeled_mean</code> family).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>labeledMean(input, labels?, index?)</code> returns one mean per label: all pixels when <code>labels</code> is omitted, where <code>labels &gt; 0</code> for a bare label array, or per requested index; <code>labels</code> broadcasts over the input shape (trailing singleton axes).</li><li>An index list returns one value per entry in the order asked.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">labeledMean(
   [
     [1, 2],
@@ -73,7 +72,7 @@ labeledMean(input: NDImage, labels?: NDImage, index?: number | readonly number[]
   ],
   [1, 2]
 ); // =&gt; [1.5,3.5]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="labeledSum.html"><code>labeledSum</code></a> and <a href="labeledVariance.html"><code>labeledVariance</code></a> are the sibling reductions.</p>
 </div>
 </body>

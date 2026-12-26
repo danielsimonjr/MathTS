@@ -48,25 +48,25 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; thinning</div>
 </header>
-<h1>thinning</h1>
+<h1 id="thinning">thinning</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-regions/skeleton-components.ts"><code>functions/src/image/img-regions/skeleton-components.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-regions/skeleton-components.ts"><code>image/src/img-regions/skeleton-components.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">thinning(image: Image2D, n: number = Infinity): Image2D</code></pre>
+<pre><code class="language-ts">thinning(image: Image2D, n?: number): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="../i-5/inverseDistanceTransform.html"><code>inverseDistanceTransform</code></a> · <a href="../m/morphologicalBranchPoints.html"><code>morphologicalBranchPoints</code></a> · <a href="../m/morphologicalComponents.html"><code>morphologicalComponents</code></a> · <a href="../m/morphologicalEulerNumber.html"><code>morphologicalEulerNumber</code></a> · <a href="../m/morphologicalPerimeter.html"><code>morphologicalPerimeter</code></a> · <a href="../n-q/pruning.html"><code>pruning</code></a> · <a href="selectComponents.html"><code>selectComponents</code></a> · <a href="skeletonTransform.html"><code>skeletonTransform</code></a></p>
 <p>Thins a binary image to a skeleton (Wolfram <code>Thinning</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>thinning(image, n?)</code> removes boundary pixels in parallel passes until stability (default <code>n = Infinity</code>); <code>n</code> bounds the passes.</li><li>Background pixels and the image frame are never removed; the result is the medial line structure.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A 3-wide vertical line thins, and with the default it already is 1 wide.</p>
 <pre><code class="language-ts">thinning([
   [0, 1, 0],
   [0, 1, 0],
   [0, 1, 0],
 ]); // =&gt; [[0,1,0],[0,1,0],[0,1,0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="skeletonTransform.html"><code>skeletonTransform</code></a> carries distances, and <a href="../n-q/pruning.html"><code>pruning</code></a> removes the spurs left behind.</p>
 </div>
 </body>

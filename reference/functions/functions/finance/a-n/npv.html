@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">finance</a> &rsaquo; npv</div>
 </header>
-<h1>npv</h1>
+<h1 id="npv">npv</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/finance/cashflows.ts"><code>functions/src/finance/cashflows.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">npv(rate: number, values: readonly number[] | Float64Array): number</code></pre>
 <p><strong>See Also:</strong> <a href="EffectiveInterest.html"><code>EffectiveInterest</code></a> · <a href="eff.html"><code>eff</code></a> · <a href="fvadj.html"><code>fvadj</code></a> · <a href="fvc.html"><code>fvc</code></a> · <a href="irr.html"><code>irr</code></a> · <a href="mirr.html"><code>mirr</code></a> · <a href="nom.html"><code>nom</code></a></p>
 <p>Net present value of a series of regular periodic cash flows discounted at <code>rate</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Uses the Excel <code>NPV</code> convention: <code>values[0]</code> occurs at the end of period 1.</li><li><code>npv(rate, v) = sum v[i] / (1 + rate)^(i + 1)</code>; an empty array yields <code>0</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">npv(0.1, [-1000, 500, 600, 400]); // =&gt; 228.1264940919335</code></pre>
-<h2>See Also</h2>
-<p><code>irr</code>, <code>mirr</code>, and <code>fvc</code>.</p>
+<h3 id="applications">Applications</h3>
+<p>Pay 1,000 today and receive 500, 600 and 400 at the next three year ends. At a 10% annual discount rate, subtract today’s payment separately because it needs no discount.</p>
+<pre><code class="language-ts">npv(0.1, [500, 600, 400]) - 1000; // =&gt; 250.93914350112686</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="irr.html"><code>irr</code></a>, <a href="mirr.html"><code>mirr</code></a>, and <a href="fvc.html"><code>fvc</code></a>.</p>
 </div>
 </body>
 </html>

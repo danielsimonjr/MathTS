@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; run</div>
 </header>
-<h1>run</h1>
+<h1 id="run">run</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/global-search/multi-start.ts"><code>functions/src/numeric/global-search/multi-start.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">run(solver: GlobalSearch | MultiStart, problem: OptimProblemStructure, starts?: number | StartPointSet | readonly StartPointSet[]): MultiStartResult</code></pre>
 <p><strong>See Also:</strong> <a href="../l-1/listStartPoints.html"><code>listStartPoints</code></a></p>
 <p>Run a GlobalSearch or MultiStart solver (MATLAB <code>run</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>run(solver, problem, starts?)</code> executes the prepared solver on the problem created by <code>createOptimProblem</code> and returns the best solution with the distinct solution list; <code>MultiStart</code> needs the start count or set, <code>GlobalSearch</code> must not receive one.</li><li>The local solver inside the problem must be <code>fmincon</code> for <code>GlobalSearch</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Search the banana-shaped valley from many starts:</p>
 <pre><code class="language-ts">const prob = createOptimProblem('fmincon', {
   objective: (x) =&gt; (x[0] - 1) ** 2,
@@ -68,8 +68,8 @@ th { background: var(--surface); }
   ub: [2],
 });
 run(new GlobalSearch({}), prob).x; // =&gt; [1]</code></pre>
-<h2>See Also</h2>
-<p><code>createOptimProblem</code> prepares the problem, and <code>listStartPoints</code> expands the start sets.</p>
+<h2 id="see-also">See Also</h2>
+<p><code>createOptimProblem</code> prepares the problem, and <a href="../l-1/listStartPoints.html"><code>listStartPoints</code></a> expands the start sets.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; stdtridf</div>
 </header>
-<h1>stdtridf</h1>
+<h1 id="stdtridf">stdtridf</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/wave-and-other/smirnov-tukey-student.ts"><code>functions/src/special/wave-and-other/smirnov-tukey-student.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,11 +58,12 @@ stdtridf(p: number | Float64Array&lt;ArrayBufferLike&gt;, t: number | Float64Arr
 stdtridf(p: BroadcastArg, t: BroadcastArg): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="smirnov.html"><code>smirnov</code></a> · <a href="smirnovi.html"><code>smirnovi</code></a> · <a href="../t-v/tklmbda.html"><code>tklmbda</code></a></p>
 <p>Degrees of freedom of Student's t from a probability.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The <code>df</code> with <code>P(T &lt;= t) = p</code> (<code>scipy.special.stdtridf</code>); a solution exists only for <code>p</code> strictly between 1/2 and the normal limit <code>Phi(t)</code>, and is then unique.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">stdtridf(0.75, 1); // =&gt; 0.9999999999999987</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="smirnovi.html"><code>smirnovi</code></a>.</p>
 </div>
 </body>

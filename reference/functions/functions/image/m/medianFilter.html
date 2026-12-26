@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; medianFilter</div>
 </header>
-<h1>medianFilter</h1>
+<h1 id="medianfilter">medianFilter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-rank/median-order.ts"><code>functions/src/image/img-rank/median-order.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-rank/median-order.ts"><code>image/src/img-rank/median-order.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">medianFilter(input: NDImage, sizeOrOptions?: number | readonly number[] | MedianFilterOptions, options?: MedianFilterOptions): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="medfilt2.html"><code>medfilt2</code></a> · <a href="medfilt3.html"><code>medfilt3</code></a> · <a href="modefilt.html"><code>modefilt</code></a> · <a href="../n-q/ordfilt2.html"><code>ordfilt2</code></a></p>
 <p>Multidimensional median filter (<code>scipy.ndimage.median_filter</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>medianFilter(input, size?, options?)</code> writes the median of each window, selected at sorted index <code>floor(count / 2)</code> — exact middle for odd counts, upper-middle for even, matching SciPy 1.18.1.</li><li>Call forms: a positional size (<code>medianFilter(input, size, options?)</code>) or an options object; <code>size</code> (box, default <code>3</code>) and <code>footprint</code> (boolean mask) are mutually exclusive.</li><li>Options: <code>mode</code> (default <code>'reflect'</code>), <code>cval</code>, and <code>origin</code>; a window containing <code>NaN</code> gives <code>NaN</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">medianFilter([9, 1, 5, 1, 7], 3); // =&gt; [9,5,1,5,7]</code></pre>
-<h3>Options</h3>
+<h3 id="options">Options</h3>
 <p>A diagonal footprint keeps only two neighbours per window.</p>
 <pre><code class="language-ts">medianFilter(
   [
@@ -77,7 +77,7 @@ th { background: var(--surface); }
     mode: 'constant',
   }
 ); // =&gt; [[0,1,2],[1,4,5],[4,7,8]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r/rankFilter.html"><code>rankFilter</code></a> picks any order statistic, and <a href="medfilt2.html"><code>medfilt2</code></a> is the MATLAB 2-D surface.</p>
 </div>
 </body>

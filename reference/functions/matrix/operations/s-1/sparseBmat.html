@@ -48,20 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; sparseBmat</div>
 </header>
-<h1>sparseBmat</h1>
+<h1 id="sparsebmat">sparseBmat</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/sparse-linalg/sparse-construct.ts"><code>matrix/src/operations/sparse-linalg/sparse-construct.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">sparseBmat(blocks: ReadonlyArray&lt;readonly SparseBlockEntry[]&gt;): SparseMatrix</code></pre>
-<p><strong>See Also:</strong> <a href="../d/density.html"><code>density</code></a> · <a href="../d/diags.html"><code>diags</code></a> · <a href="../m-n/nnz.html"><code>nnz</code></a> · <a href="../m-n/nonzeros.html"><code>nonzeros</code></a> · <a href="spalloc.html"><code>spalloc</code></a> · <a href="sparseBlockDiag.html"><code>sparseBlockDiag</code></a> · <a href="sparseEye.html"><code>sparseEye</code></a> · <a href="../s-2/sparseFind.html"><code>sparseFind</code></a></p>
+<p><strong>See Also:</strong> <a href="../d/density.html"><code>density</code></a> · <a href="../d/diags.html"><code>diags</code></a> · <a href="../n-o/nnz.html"><code>nnz</code></a> · <a href="../n-o/nonzeros.html"><code>nonzeros</code></a> · <a href="spalloc.html"><code>spalloc</code></a> · <a href="sparseBlockDiag.html"><code>sparseBlockDiag</code></a> · <a href="sparseEye.html"><code>sparseEye</code></a> · <a href="../s-2/sparseFind.html"><code>sparseFind</code></a></p>
 <p>Assemble a sparse matrix from a 2-D grid of blocks.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>sparseBmat(blocks)</code> concatenates the block grid (row-major): a <code>null</code> or missing cell contributes a zero block, and every block in one block row must share its row count and one block column its column count.</li></ul>
-<h2>Options</h2>
-<ul><li>None.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const s = sparseBmat([
   [
     [
@@ -72,7 +70,7 @@ th { background: var(--surface); }
   [[[3, 4]]],
 ]);
 s.toArray(); // =&gt; [[1, 0], [0, 2], [3, 4]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="sparseBlockDiag.html"><code>sparseBlockDiag</code></a> is the diagonal special case.</p>
 </div>
 </body>

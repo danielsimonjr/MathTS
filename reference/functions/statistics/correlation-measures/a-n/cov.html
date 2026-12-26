@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">correlation-measures</a> &rsaquo; cov</div>
 </header>
-<h1>cov</h1>
+<h1 id="cov">cov</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/correlation-measures/covariance.ts"><code>statistics/src/correlation-measures/covariance.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -59,17 +59,17 @@ cov(x: Vec | VectorMatrix, y: Vec | VectorMatrix, ddofOrOpts?: number | CovLayou
 cov(x: VectorMatrix, y?: undefined | CovLayoutOptions, ddof?: number, opts?: CovLayoutOptions): number | OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="corrcoef.html"><code>corrcoef</code></a></p>
 <p>Covariance of two vectors (a scalar), or of a matrix (rowvar = false).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>cov(x, y)</code> is the sample covariance of two equal-length vectors; <code>cov(x)</code> of a 1-D sample is its sample variance.</li><li><code>cov(matrix)</code> gives the covariance matrix of the columns; <code>{ rowvar, bias, ddof, fweights, aweights, matrix, nanPolicy }</code> reshape the layout.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">cov([1, 2, 3], [3, 2, 1]); // =&gt; -1
 cov([
   [1, 2],
   [3, 4],
   [5, 6],
 ]); // =&gt; [[4, 4], [4, 4]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="corrcoef.html"><code>corrcoef</code></a> normalizes it; <a href="corrcov.html"><code>corrcov</code></a> converts a matrix back.</p>
 </div>
 </body>

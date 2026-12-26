@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imadjustn</div>
 </header>
-<h1>imadjustn</h1>
+<h1 id="imadjustn">imadjustn</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-enhance/contrast.ts"><code>functions/src/image/img-enhance/contrast.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-enhance/contrast.ts"><code>image/src/img-enhance/contrast.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">imadjustn(volume: NDImage, lowHighIn?: readonly [number, number], lowHighOut: readonly [number, number] = [0, 1], gamma: number = 1): NDImage</code></pre>
+<pre><code class="language-ts">imadjustn(volume: NDImage, lowHighIn?: readonly [number, number], lowHighOut?: readonly [number, number], gamma?: number): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="../d-e/decorrstretch.html"><code>decorrstretch</code></a> · <a href="imadjust.html"><code>imadjust</code></a> · <a href="../i-4/imflatfield.html"><code>imflatfield</code></a> · <a href="../i-5/imsharpen.html"><code>imsharpen</code></a> · <a href="../s-v/stretchlim.html"><code>stretchlim</code></a></p>
 <p>Contrast-adjusts intensities of an N-D (volumetric) grayscale image (MATLAB <code>imadjustn</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imadjustn(volume, lowHighIn?, lowHighOut?, gamma?)</code> applies the same clamp-and-gamma remapping as <a href="imadjust.html"><code>imadjust</code></a> to every element of an N-D array, keeping the input's shape.</li><li><code>lowHighIn</code> defaults to the 1%/99% limits of the volume's own 256-bin histogram; <code>lowHighOut</code> defaults to <code>[0, 1]</code>; <code>gamma</code> must be positive.</li><li>No per-channel form exists here: volumetric input is treated as one stack of scalars. <code>lowIn &gt;= highIn</code> and an empty volume throw.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">imadjustn(
   [
     [
@@ -70,7 +70,7 @@ th { background: var(--surface); }
   [0.25, 0.75],
   [0, 1]
 ); // =&gt; [[[0,0.5],[1,0]]]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>Without explicit ranges the 1% tails of the volume itself set the limits.</p>
 <pre><code class="language-ts">imadjustn([
   [
@@ -78,7 +78,7 @@ th { background: var(--surface); }
     [0.5, 0.95],
   ],
 ]); // =&gt; [[[0,0],[0.5000000000000001,1]]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="imadjust.html"><code>imadjust</code></a> handles 2-D and RGB, and <a href="../s-v/stretchlim.html"><code>stretchlim</code></a> returns the limits this function uses by default.</p>
 </div>
 </body>

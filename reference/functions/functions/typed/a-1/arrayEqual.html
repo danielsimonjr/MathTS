@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; arrayEqual</div>
 </header>
-<h1>arrayEqual</h1>
+<h1 id="arrayequal">arrayEqual</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/array-ops/comparisons.ts"><code>functions/src/typed/array-ops/comparisons.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">arrayEqual(a1: ArrayOpsInput, a2: ArrayOpsInput, equalNanOrOptions?: boolean | { readonly equalNan?: boolean }): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="allclose.html"><code>allclose</code></a> · <a href="arrayEquiv.html"><code>arrayEquiv</code></a> · <a href="../g/greater.html"><code>greater</code></a> · <a href="../g/greaterEqual.html"><code>greaterEqual</code></a> · <a href="../i-1/isapprox.html"><code>isapprox</code></a> · <a href="../i-1/isclose.html"><code>isclose</code></a> · <a href="../l-3/less.html"><code>less</code></a> · <a href="../l-3/lessEqual.html"><code>lessEqual</code></a></p>
 <p>Whether two arrays have the same shape and exactly equal elements (<code>numpy.array_equal</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>a1</code>, <code>a2</code> — Arrays (or scalars) to compare exactly.</li><li><code>options</code> — <code>{ equalNan }</code> controls whether <code>NaN</code> at matching positions counts as equal. No numerical tolerance is applied.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">arrayEqual([1, 2], [1, 2]); // =&gt; true
 arrayEqual([1, 2], [1, 3]); // =&gt; false</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="arrayEquiv.html"><code>arrayEquiv</code></a> allows broadcast-compatible shapes.</p>
 </div>
 </body>

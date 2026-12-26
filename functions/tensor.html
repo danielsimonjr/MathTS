@@ -59,46 +59,14 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <p class="cat-desc">Rank-N dense tensors with einsum/contraction</p>
 </header>
 
-<input type="text" class="search-box" id="search" placeholder="Filter @danielsimonjr/mathts-tensor..." oninput="filterFuncs()">
-<h2 class="cat-heading" id="cat--root-">(root) <span class="cat-count">90</span></h2>
+<input type="text" class="search-box" aria-label="Filter @danielsimonjr/mathts-tensor" placeholder="Filter @danielsimonjr/mathts-tensor..." oninput="filterFuncs(this.value)">
+<h2 class="cat-heading" id="cat--root-">(root) <span class="cat-count">48</span></h2>
 <div class="func-card" id="allfinite" data-name="allfinite">
   <div class="func-name">allfinite</div>
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">allfinite(…)</div>
-  </div>
-</div>
-<div class="func-card" id="antihermitian" data-name="antihermitian">
-  <div class="func-name">antihermitian</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">antihermitian(…)</div>
-  </div>
-</div>
-<div class="func-card" id="Antihermitian" data-name="antihermitian">
-  <div class="func-name">Antihermitian</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">Antihermitian(…)</div>
-  </div>
-</div>
-<div class="func-card" id="antisymmetric" data-name="antisymmetric">
-  <div class="func-name">antisymmetric</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">antisymmetric(…)</div>
-  </div>
-</div>
-<div class="func-card" id="Antisymmetric" data-name="antisymmetric">
-  <div class="func-name">Antisymmetric</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">Antisymmetric(…)</div>
+    <div class="example">(x: Tensor | DenseMatrix | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): boolean</div>
   </div>
 </div>
 <div class="func-card" id="anynan" data-name="anynan">
@@ -106,23 +74,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">anynan(…)</div>
-  </div>
-</div>
-<div class="func-card" id="arrayDepth" data-name="arraydepth">
-  <div class="func-name">arrayDepth</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">arrayDepth(…)</div>
-  </div>
-</div>
-<div class="func-card" id="arrayReduce" data-name="arrayreduce">
-  <div class="func-name">arrayReduce</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">arrayReduce(…)</div>
+    <div class="example">(x: Tensor | DenseMatrix | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): boolean</div>
   </div>
 </div>
 <div class="func-card" id="bool" data-name="bool">
@@ -130,7 +82,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">bool(…)</div>
+    <div class="example">(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="canCast" data-name="cancast">
@@ -138,7 +90,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">canCast(…)</div>
+    <div class="example">(fromDtype: TensorDtypeInput | Tensor, toDtype: TensorDtypeInput, casting?: CastingRule): boolean</div>
   </div>
 </div>
 <div class="func-card" id="cast" data-name="cast">
@@ -146,7 +98,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cast(…)</div>
+    <div class="example">(x: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue, newType: TensorDtypeInput, options?: CastOptions): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="clongdouble" data-name="clongdouble">
@@ -154,7 +106,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">clongdouble(…)</div>
+    <div class="example">(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="commonType" data-name="commontype">
@@ -162,7 +114,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">commonType(…)</div>
+    <div class="example">(...inputs: ReadonlyArray&lt;Tensor | TensorDtypeInput | TensorTypedArray&gt;): TensorDtype</div>
   </div>
 </div>
 <div class="func-card" id="complex128" data-name="complex128">
@@ -170,7 +122,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex128(…)</div>
+    <div class="example">(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="complex64" data-name="complex64">
@@ -178,15 +130,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">complex64(…)</div>
-  </div>
-</div>
-<div class="func-card" id="conjugate" data-name="conjugate">
-  <div class="func-name">conjugate</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">conjugate(…)</div>
+    <div class="example">(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="contractNetwork" data-name="contractnetwork">
@@ -194,7 +138,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">contractNetwork(…)</div>
+    <div class="example">(tensors: ReadonlyArray&lt;Tensor&gt;, opts?: ContractNetworkOpts): ContractNetworkResult</div>
   </div>
 </div>
 <div class="func-card" id="double" data-name="double">
@@ -202,23 +146,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">double(…)</div>
-  </div>
-</div>
-<div class="func-card" id="einsum" data-name="einsum">
-  <div class="func-name">einsum</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">einsum(…)</div>
-  </div>
-</div>
-<div class="func-card" id="einsumPath" data-name="einsumpath">
-  <div class="func-name">einsumPath</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">einsumPath(…)</div>
+    <div class="example">(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="eps" data-name="eps">
@@ -226,15 +154,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">eps(…)</div>
-  </div>
-</div>
-<div class="func-card" id="evaluateTensorExpr" data-name="evaluatetensorexpr">
-  <div class="func-name">evaluateTensorExpr</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">evaluateTensorExpr(…)</div>
+    <div class="example">(): number</div>
   </div>
 </div>
 <div class="func-card" id="finfo" data-name="finfo">
@@ -242,7 +162,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">finfo(…)</div>
+    <div class="example">(dtype: TensorDtypeInput | Tensor): FloatInfo</div>
   </div>
 </div>
 <div class="func-card" id="flintmax" data-name="flintmax">
@@ -250,7 +170,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">flintmax(…)</div>
+    <div class="example">(dtype?: TensorDtypeInput | Tensor): number</div>
   </div>
 </div>
 <div class="func-card" id="float16" data-name="float16">
@@ -258,7 +178,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">float16(…)</div>
+    <div class="example">(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="float32" data-name="float32">
@@ -266,7 +186,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">float32(…)</div>
+    <div class="example">(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="float64" data-name="float64">
@@ -274,31 +194,15 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">float64(…)</div>
+    <div class="example">(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
   </div>
 </div>
-<div class="func-card" id="hermitian" data-name="hermitian">
-  <div class="func-name">hermitian</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+<div class="func-card" id="idivide" data-name="idivide">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/f-n/idivide.html">idivide</a></div>
+  <div class="func-desc">typed</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">hermitian(…)</div>
-  </div>
-</div>
-<div class="func-card" id="Hermitian" data-name="hermitian">
-  <div class="func-name">Hermitian</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">Hermitian(…)</div>
-  </div>
-</div>
-<div class="func-card" id="hodgeDual" data-name="hodgedual">
-  <div class="func-name">hodgeDual</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">hodgeDual(…)</div>
+    <div class="example">idivide</div>
   </div>
 </div>
 <div class="func-card" id="idx" data-name="idx">
@@ -306,7 +210,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">idx(…)</div>
+    <div class="example">(dim: number, name?: string, opts?: Omit&lt;IndexOpts, 'name'&gt;): Index</div>
   </div>
 </div>
 <div class="func-card" id="iinfo" data-name="iinfo">
@@ -314,7 +218,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">iinfo(…)</div>
+    <div class="example">(dtype: TensorDtypeInput | Tensor): IntInfo</div>
   </div>
 </div>
 <div class="func-card" id="Index" data-name="index">
@@ -325,20 +229,12 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
     <div class="example">Index</div>
   </div>
 </div>
-<div class="func-card" id="inner" data-name="inner">
-  <div class="func-name">inner</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">inner(…)</div>
-  </div>
-</div>
 <div class="func-card" id="int16" data-name="int16">
   <div class="func-name">int16</div>
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">int16(…)</div>
+    <div class="example">(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="int32" data-name="int32">
@@ -346,7 +242,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">int32(…)</div>
+    <div class="example">(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="int64" data-name="int64">
@@ -354,7 +250,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">int64(…)</div>
+    <div class="example">(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="int8" data-name="int8">
@@ -362,7 +258,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">int8(…)</div>
+    <div class="example">(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="intmax" data-name="intmax">
@@ -370,7 +266,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">intmax(…)</div>
+    <div class="example">(dtype?: TensorDtypeInput | Tensor): number | bigint</div>
   </div>
 </div>
 <div class="func-card" id="intmin" data-name="intmin">
@@ -378,7 +274,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">intmin(…)</div>
+    <div class="example">(dtype?: TensorDtypeInput | Tensor): number | bigint</div>
   </div>
 </div>
 <div class="func-card" id="intp" data-name="intp">
@@ -386,7 +282,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">intp(…)</div>
+    <div class="example">(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="isfloat" data-name="isfloat">
@@ -394,408 +290,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isfloat(…)</div>
-  </div>
-</div>
-<div class="func-card" id="isinteger" data-name="isinteger">
-  <div class="func-name">isinteger</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">isinteger(…)</div>
-  </div>
-</div>
-<div class="func-card" id="leviCivitaTensor" data-name="levicivitatensor">
-  <div class="func-name">leviCivitaTensor</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">leviCivitaTensor(…)</div>
-  </div>
-</div>
-<div class="func-card" id="longdouble" data-name="longdouble">
-  <div class="func-name">longdouble</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">longdouble(…)</div>
-  </div>
-</div>
-<div class="func-card" id="ndim" data-name="ndim">
-  <div class="func-name">ndim</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">ndim(…)</div>
-  </div>
-</div>
-<div class="func-card" id="promoteTypes" data-name="promotetypes">
-  <div class="func-name">promoteTypes</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">promoteTypes(…)</div>
-  </div>
-</div>
-<div class="func-card" id="randomTensor" data-name="randomtensor">
-  <div class="func-name">randomTensor</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">randomTensor(…)</div>
-  </div>
-</div>
-<div class="func-card" id="realmax" data-name="realmax">
-  <div class="func-name">realmax</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">realmax(…)</div>
-  </div>
-</div>
-<div class="func-card" id="realmin" data-name="realmin">
-  <div class="func-name">realmin</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">realmin(…)</div>
-  </div>
-</div>
-<div class="func-card" id="resultType" data-name="resulttype">
-  <div class="func-name">resultType</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">resultType(…)</div>
-  </div>
-</div>
-<div class="func-card" id="scatter" data-name="scatter">
-  <div class="func-name">scatter</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">scatter(…)</div>
-  </div>
-</div>
-<div class="func-card" id="shape" data-name="shape">
-  <div class="func-name">shape</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">shape(…)</div>
-  </div>
-</div>
-<div class="func-card" id="slice" data-name="slice">
-  <div class="func-name">slice</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">slice(…)</div>
-  </div>
-</div>
-<div class="func-card" id="symmetric" data-name="symmetric">
-  <div class="func-name">symmetric</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">symmetric(…)</div>
-  </div>
-</div>
-<div class="func-card" id="Symmetric" data-name="symmetric">
-  <div class="func-name">Symmetric</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">Symmetric(…)</div>
-  </div>
-</div>
-<div class="func-card" id="symmetrizedArrayRules" data-name="symmetrizedarrayrules">
-  <div class="func-name">symmetrizedArrayRules</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">symmetrizedArrayRules(…)</div>
-  </div>
-</div>
-<div class="func-card" id="symmetrizedDependentComponents" data-name="symmetrizeddependentcomponents">
-  <div class="func-name">symmetrizedDependentComponents</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">symmetrizedDependentComponents(…)</div>
-  </div>
-</div>
-<div class="func-card" id="symmetrizedIndependentComponents" data-name="symmetrizedindependentcomponents">
-  <div class="func-name">symmetrizedIndependentComponents</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">symmetrizedIndependentComponents(…)</div>
-  </div>
-</div>
-<div class="func-card" id="symmetrizedReplacePart" data-name="symmetrizedreplacepart">
-  <div class="func-name">symmetrizedReplacePart</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">symmetrizedReplacePart(…)</div>
-  </div>
-</div>
-<div class="func-card" id="Tensor" data-name="tensor">
-  <div class="func-name">Tensor</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">Tensor(…)</div>
-  </div>
-</div>
-<div class="func-card" id="tensorAdd" data-name="tensoradd">
-  <div class="func-name">tensorAdd</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">tensorAdd(…)</div>
-  </div>
-</div>
-<div class="func-card" id="tensorCholesky" data-name="tensorcholesky">
-  <div class="func-name">tensorCholesky</div>
-  <div class="func-desc"><span class="prose"><code>det</code> and <code>inv</code> use LU factorisation with partial pivoting on a plain <code>number[][]</code> of side 8 or more; smaller inputs, <code>DenseMatrix</code> operands and non-number entries take the factory path (closed forms and Bareiss elimination for <code>det</code>, Gauss–Jordan for <code>inv</code>). <code>eigs</code> reduces to Hessenberg form and runs the Francis…</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">tensorCholesky(…)</div>
-  </div>
-</div>
-<div class="func-card" id="tensorContract" data-name="tensorcontract">
-  <div class="func-name">tensorContract</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">tensorContract(…)</div>
-  </div>
-</div>
-<div class="func-card" id="tensorDimensions" data-name="tensordimensions">
-  <div class="func-name">tensorDimensions</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">tensorDimensions(…)</div>
-  </div>
-</div>
-<div class="func-card" id="tensorEig" data-name="tensoreig">
-  <div class="func-name">tensorEig</div>
-  <div class="func-desc"><span class="prose"><code>det</code> and <code>inv</code> use LU factorisation with partial pivoting on a plain <code>number[][]</code> of side 8 or more; smaller inputs, <code>DenseMatrix</code> operands and non-number entries take the factory path (closed forms and Bareiss elimination for <code>det</code>, Gauss–Jordan for <code>inv</code>). <code>eigs</code> reduces to Hessenberg form and runs the Francis…</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">tensorEig(…)</div>
-  </div>
-</div>
-<div class="func-card" id="tensorEigWasm" data-name="tensoreigwasm">
-  <div class="func-name">tensorEigWasm</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">tensorEigWasm(…)</div>
-  </div>
-</div>
-<div class="func-card" id="tensorExpand" data-name="tensorexpand">
-  <div class="func-name">tensorExpand</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">tensorExpand(…)</div>
-  </div>
-</div>
-<div class="func-card" id="tensorKron" data-name="tensorkron">
-  <div class="func-name">tensorKron</div>
-  <div class="func-desc"><span class="prose"><code>det</code> and <code>inv</code> use LU factorisation with partial pivoting on a plain <code>number[][]</code> of side 8 or more; smaller inputs, <code>DenseMatrix</code> operands and non-number entries take the factory path (closed forms and Bareiss elimination for <code>det</code>, Gauss–Jordan for <code>inv</code>). <code>eigs</code> reduces to Hessenberg form and runs the Francis…</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">tensorKron(…)</div>
-  </div>
-</div>
-<div class="func-card" id="tensorLU" data-name="tensorlu">
-  <div class="func-name">tensorLU</div>
-  <div class="func-desc"><span class="prose"><code>det</code> and <code>inv</code> use LU factorisation with partial pivoting on a plain <code>number[][]</code> of side 8 or more; smaller inputs, <code>DenseMatrix</code> operands and non-number entries take the factory path (closed forms and Bareiss elimination for <code>det</code>, Gauss–Jordan for <code>inv</code>). <code>eigs</code> reduces to Hessenberg form and runs the Francis…</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">tensorLU(…)</div>
-  </div>
-</div>
-<div class="func-card" id="tensorPinv" data-name="tensorpinv">
-  <div class="func-name">tensorPinv</div>
-  <div class="func-desc"><span class="prose"><code>det</code> and <code>inv</code> use LU factorisation with partial pivoting on a plain <code>number[][]</code> of side 8 or more; smaller inputs, <code>DenseMatrix</code> operands and non-number entries take the factory path (closed forms and Bareiss elimination for <code>det</code>, Gauss–Jordan for <code>inv</code>). <code>eigs</code> reduces to Hessenberg form and runs the Francis…</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">tensorPinv(…)</div>
-  </div>
-</div>
-<div class="func-card" id="tensorProduct" data-name="tensorproduct">
-  <div class="func-name">tensorProduct</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">tensorProduct(…)</div>
-  </div>
-</div>
-<div class="func-card" id="tensorQr" data-name="tensorqr">
-  <div class="func-name">tensorQr</div>
-  <div class="func-desc"><span class="prose"><code>det</code> and <code>inv</code> use LU factorisation with partial pivoting on a plain <code>number[][]</code> of side 8 or more; smaller inputs, <code>DenseMatrix</code> operands and non-number entries take the factory path (closed forms and Bareiss elimination for <code>det</code>, Gauss–Jordan for <code>inv</code>). <code>eigs</code> reduces to Hessenberg form and runs the Francis…</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">tensorQr(…)</div>
-  </div>
-</div>
-<div class="func-card" id="tensorRank" data-name="tensorrank">
-  <div class="func-name">tensorRank</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">tensorRank(…)</div>
-  </div>
-</div>
-<div class="func-card" id="tensorReduce" data-name="tensorreduce">
-  <div class="func-name">tensorReduce</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">tensorReduce(…)</div>
-  </div>
-</div>
-<div class="func-card" id="tensorScale" data-name="tensorscale">
-  <div class="func-name">tensorScale</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">tensorScale(…)</div>
-  </div>
-</div>
-<div class="func-card" id="tensorSolve" data-name="tensorsolve">
-  <div class="func-name">tensorSolve</div>
-  <div class="func-desc"><span class="prose"><code>det</code> and <code>inv</code> use LU factorisation with partial pivoting on a plain <code>number[][]</code> of side 8 or more; smaller inputs, <code>DenseMatrix</code> operands and non-number entries take the factory path (closed forms and Bareiss elimination for <code>det</code>, Gauss–Jordan for <code>inv</code>). <code>eigs</code> reduces to Hessenberg form and runs the Francis…</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">tensorSolve(…)</div>
-  </div>
-</div>
-<div class="func-card" id="tensorSvd" data-name="tensorsvd">
-  <div class="func-name">tensorSvd</div>
-  <div class="func-desc"><span class="prose"><code>det</code> and <code>inv</code> use LU factorisation with partial pivoting on a plain <code>number[][]</code> of side 8 or more; smaller inputs, <code>DenseMatrix</code> operands and non-number entries take the factory path (closed forms and Bareiss elimination for <code>det</code>, Gauss–Jordan for <code>inv</code>). <code>eigs</code> reduces to Hessenberg form and runs the Francis…</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">tensorSvd(…)</div>
-  </div>
-</div>
-<div class="func-card" id="tensorSvdWasm" data-name="tensorsvdwasm">
-  <div class="func-name">tensorSvdWasm</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">tensorSvdWasm(…)</div>
-  </div>
-</div>
-<div class="func-card" id="tensorSymbol" data-name="tensorsymbol">
-  <div class="func-name">tensorSymbol</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">tensorSymbol(…)</div>
-  </div>
-</div>
-<div class="func-card" id="tensorSymmetry" data-name="tensorsymmetry">
-  <div class="func-name">tensorSymmetry</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">tensorSymmetry(…)</div>
-  </div>
-</div>
-<div class="func-card" id="tensorTranspose" data-name="tensortranspose">
-  <div class="func-name">tensorTranspose</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">tensorTranspose(…)</div>
-  </div>
-</div>
-<div class="func-card" id="typecast" data-name="typecast">
-  <div class="func-name">typecast</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">typecast(…)</div>
-  </div>
-</div>
-<div class="func-card" id="uint16" data-name="uint16">
-  <div class="func-name">uint16</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">uint16(…)</div>
-  </div>
-</div>
-<div class="func-card" id="uint32" data-name="uint32">
-  <div class="func-name">uint32</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">uint32(…)</div>
-  </div>
-</div>
-<div class="func-card" id="uint64" data-name="uint64">
-  <div class="func-name">uint64</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">uint64(…)</div>
-  </div>
-</div>
-<div class="func-card" id="uint8" data-name="uint8">
-  <div class="func-name">uint8</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">uint8(…)</div>
-  </div>
-</div>
-<div class="func-card" id="uintp" data-name="uintp">
-  <div class="func-name">uintp</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">uintp(…)</div>
-  </div>
-</div>
-<div class="func-card" id="zeroSymmetric" data-name="zerosymmetric">
-  <div class="func-name">zeroSymmetric</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">zeroSymmetric(…)</div>
-  </div>
-</div>
-<div class="func-card" id="ZeroSymmetric" data-name="zerosymmetric">
-  <div class="func-name">ZeroSymmetric</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">ZeroSymmetric(…)</div>
-  </div>
-</div>
-<h2 class="cat-heading" id="cat-cas">cas <span class="cat-count">3</span></h2>
-<div class="func-card" id="all" data-name="all">
-  <div class="func-name"><a href="../reference/functions/functions/cas/a-1/all.html">all</a></div>
-  <div class="func-desc">cas</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">all</div>
-  </div>
-</div>
-<div class="func-card" id="any" data-name="any">
-  <div class="func-name"><a href="../reference/functions/functions/cas/a-1/any.html">any</a></div>
-  <div class="func-desc">cas</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">any</div>
+    <div class="example">(x: unknown): boolean</div>
   </div>
 </div>
 <div class="func-card" id="isinf" data-name="isinf">
@@ -806,7 +301,239 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
     <div class="example">isinf</div>
   </div>
 </div>
-<h2 class="cat-heading" id="cat-operations">operations <span class="cat-count">25</span></h2>
+<div class="func-card" id="isinteger" data-name="isinteger">
+  <div class="func-name">isinteger</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(x: unknown): boolean</div>
+  </div>
+</div>
+<div class="func-card" id="isreal" data-name="isreal">
+  <div class="func-name"><a href="../reference/functions/functions/typed/i-2/isreal.html">isreal</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isreal</div>
+  </div>
+</div>
+<div class="func-card" id="isscalar" data-name="isscalar">
+  <div class="func-name"><a href="../reference/functions/functions/typed/i-2/isscalar.html">isscalar</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isscalar</div>
+  </div>
+</div>
+<div class="func-card" id="longdouble" data-name="longdouble">
+  <div class="func-name">longdouble</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
+  </div>
+</div>
+<div class="func-card" id="ndim" data-name="ndim">
+  <div class="func-name">ndim</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(x: unknown): number</div>
+  </div>
+</div>
+<div class="func-card" id="promoteTypes" data-name="promotetypes">
+  <div class="func-name">promoteTypes</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(a: TensorDtypeInput, b: TensorDtypeInput): TensorDtype</div>
+  </div>
+</div>
+<div class="func-card" id="realmax" data-name="realmax">
+  <div class="func-name">realmax</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(dtype?: TensorDtypeInput | Tensor): number</div>
+  </div>
+</div>
+<div class="func-card" id="realmin" data-name="realmin">
+  <div class="func-name">realmin</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(dtype?: TensorDtypeInput | Tensor): number</div>
+  </div>
+</div>
+<div class="func-card" id="resultType" data-name="resulttype">
+  <div class="func-name">resultType</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(...inputs: ResultTypeInput[]): TensorDtype</div>
+  </div>
+</div>
+<div class="func-card" id="shape" data-name="shape">
+  <div class="func-name">shape</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(x: unknown): number[]</div>
+  </div>
+</div>
+<div class="func-card" id="single" data-name="single">
+  <div class="func-name"><a href="../reference/functions/statistics/spatial-clustering/r-y/single.html">single</a></div>
+  <div class="func-desc">statistics</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">single</div>
+  </div>
+</div>
+<div class="func-card" id="Tensor" data-name="tensor">
+  <div class="func-name">Tensor</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">new (shape: ReadonlyArray&lt;number&gt;, data: TensorTypedArray, axisLabels?: ReadonlyArray&lt;Index&gt;, storage?: TensorStorage)</div>
+  </div>
+</div>
+<div class="func-card" id="typecast" data-name="typecast">
+  <div class="func-name">typecast</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(x: Tensor | TensorTypedArray | number | bigint, targetDtype: TensorDtypeInput): Tensor</div>
+  </div>
+</div>
+<div class="func-card" id="uint16" data-name="uint16">
+  <div class="func-name">uint16</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
+  </div>
+</div>
+<div class="func-card" id="uint32" data-name="uint32">
+  <div class="func-name">uint32</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
+  </div>
+</div>
+<div class="func-card" id="uint64" data-name="uint64">
+  <div class="func-name">uint64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
+  </div>
+</div>
+<div class="func-card" id="uint8" data-name="uint8">
+  <div class="func-name">uint8</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
+  </div>
+</div>
+<div class="func-card" id="uintp" data-name="uintp">
+  <div class="func-name">uintp</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-operations">operations <span class="cat-count">95</span></h2>
+<div class="func-card" id="all" data-name="all">
+  <div class="func-name"><a href="../reference/functions/functions/cas/a-1/all.html">all</a></div>
+  <div class="func-desc">cas</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">all</div>
+  </div>
+</div>
+<div class="func-card" id="antihermitian" data-name="antihermitian">
+  <div class="func-name">antihermitian</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(slots: ReadonlyArray&lt;number&gt;): Antihermitian</div>
+  </div>
+</div>
+<div class="func-card" id="Antihermitian" data-name="antihermitian">
+  <div class="func-name">Antihermitian</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">new (slots: ReadonlyArray&lt;number&gt;)</div>
+  </div>
+</div>
+<div class="func-card" id="antisymmetric" data-name="antisymmetric">
+  <div class="func-name">antisymmetric</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(slots: ReadonlyArray&lt;number&gt;): Antisymmetric</div>
+  </div>
+</div>
+<div class="func-card" id="Antisymmetric" data-name="antisymmetric">
+  <div class="func-name">Antisymmetric</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">new (slots: ReadonlyArray&lt;number&gt;)</div>
+  </div>
+</div>
+<div class="func-card" id="any" data-name="any">
+  <div class="func-name"><a href="../reference/functions/functions/cas/a-1/any.html">any</a></div>
+  <div class="func-desc">cas</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">any</div>
+  </div>
+</div>
+<div class="func-card" id="argmax" data-name="argmax">
+  <div class="func-name"><a href="../reference/functions/functions/typed/a-1/argmax.html">argmax</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">argmax</div>
+  </div>
+</div>
+<div class="func-card" id="argmin" data-name="argmin">
+  <div class="func-name"><a href="../reference/functions/functions/typed/a-1/argmin.html">argmin</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">argmin</div>
+  </div>
+</div>
+<div class="func-card" id="argpartition" data-name="argpartition">
+  <div class="func-name">argpartition</div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">argpartition</div>
+  </div>
+</div>
+<div class="func-card" id="argsort" data-name="argsort">
+  <div class="func-name">argsort</div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">argsort</div>
+  </div>
+</div>
+<div class="func-card" id="arrayDepth" data-name="arraydepth">
+  <div class="func-name">arrayDepth</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(input: unknown): number</div>
+  </div>
+</div>
 <div class="func-card" id="ArrayDot" data-name="arraydot">
   <div class="func-name"><a href="../reference/functions/matrix/operations/a-b/ArrayDot.html">ArrayDot</a></div>
   <div class="func-desc">numeric</div>
@@ -829,6 +556,14 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">ArrayFilter</div>
+  </div>
+</div>
+<div class="func-card" id="arrayReduce" data-name="arrayreduce">
+  <div class="func-name">arrayReduce</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(fn: ArrayReducer, input: Tensor | NestedTensorValue, axes: number | ReadonlyArray&lt;number&gt;, opts?: ArrayReduceOptions): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="ArrayResample" data-name="arrayresample">
@@ -879,12 +614,52 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
     <div class="example">choleskyBatched</div>
   </div>
 </div>
+<div class="func-card" id="choose" data-name="choose">
+  <div class="func-name"><a href="../reference/functions/functions/typed/c-2/choose.html">choose</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">choose</div>
+  </div>
+</div>
+<div class="func-card" id="clip" data-name="clip">
+  <div class="func-name"><a href="../reference/functions/functions/typed/c-2/clip.html">clip</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">clip</div>
+  </div>
+</div>
 <div class="func-card" id="ComponentExpand" data-name="componentexpand">
   <div class="func-name"><a href="../reference/functions/matrix/operations/c-1/ComponentExpand.html">ComponentExpand</a></div>
   <div class="func-desc">numeric</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">ComponentExpand</div>
+  </div>
+</div>
+<div class="func-card" id="compress" data-name="compress">
+  <div class="func-name"><a href="../reference/functions/functions/typed/c-3/compress.html">compress</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">compress</div>
+  </div>
+</div>
+<div class="func-card" id="concatenate" data-name="concatenate">
+  <div class="func-name"><a href="../reference/functions/functions/typed/c-3/concatenate.html">concatenate</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">concatenate</div>
+  </div>
+</div>
+<div class="func-card" id="conjugate" data-name="conjugate">
+  <div class="func-name">conjugate</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(t: Tensor): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="crossBatched" data-name="crossbatched">
@@ -904,27 +679,123 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   </div>
 </div>
 <div class="func-card" id="eigBatched" data-name="eigbatched">
-  <div class="func-name"><a href="../reference/functions/matrix/operations/e-f/eigBatched.html">eigBatched</a></div>
+  <div class="func-name"><a href="../reference/functions/matrix/operations/e/eigBatched.html">eigBatched</a></div>
   <div class="func-desc">numeric</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">eigBatched</div>
   </div>
 </div>
+<div class="func-card" id="einsum" data-name="einsum">
+  <div class="func-name">einsum</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(spec: EinsumSpec, ...operands: Tensor[]): Tensor</div>
+  </div>
+</div>
+<div class="func-card" id="einsumPath" data-name="einsumpath">
+  <div class="func-name">einsumPath</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(subscripts: string, operands: ReadonlyArray&lt;Tensor | ReadonlyArray&lt;number&gt;&gt;, opts?: EinsumPathOptions): EinsumPathResult</div>
+  </div>
+</div>
+<div class="func-card" id="evaluateTensorExpr" data-name="evaluatetensorexpr">
+  <div class="func-name">evaluateTensorExpr</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(expr: TensorExpr, bindings: Readonly&lt;Record&lt;string, Tensor&gt;&gt;): Tensor</div>
+  </div>
+</div>
+<div class="func-card" id="flip" data-name="flip">
+  <div class="func-name"><a href="../reference/functions/functions/typed/f-1/flip.html">flip</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">flip</div>
+  </div>
+</div>
+<div class="func-card" id="gather" data-name="gather">
+  <div class="func-name">gather</div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">gather</div>
+  </div>
+</div>
+<div class="func-card" id="hermitian" data-name="hermitian">
+  <div class="func-name">hermitian</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(slots: ReadonlyArray&lt;number&gt;): Hermitian</div>
+  </div>
+</div>
+<div class="func-card" id="Hermitian" data-name="hermitian">
+  <div class="func-name">Hermitian</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">new (slots: ReadonlyArray&lt;number&gt;)</div>
+  </div>
+</div>
+<div class="func-card" id="hodgeDual" data-name="hodgedual">
+  <div class="func-name">hodgeDual</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(tensor: Tensor, d?: number): Tensor</div>
+  </div>
+</div>
+<div class="func-card" id="inner" data-name="inner">
+  <div class="func-name">inner</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(a: Tensor, b: Tensor): Tensor</div>
+  </div>
+</div>
 <div class="func-card" id="invBatched" data-name="invbatched">
-  <div class="func-name"><a href="../reference/functions/matrix/operations/g-i/invBatched.html">invBatched</a></div>
+  <div class="func-name"><a href="../reference/functions/matrix/operations/i-j/invBatched.html">invBatched</a></div>
   <div class="func-desc">numeric</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">invBatched</div>
   </div>
 </div>
+<div class="func-card" id="leviCivitaTensor" data-name="levicivitatensor">
+  <div class="func-name">leviCivitaTensor</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(d: number, opts?: LeviCivitaOptions): Tensor</div>
+  </div>
+</div>
 <div class="func-card" id="matmulBatched" data-name="matmulbatched">
-  <div class="func-name"><a href="../reference/functions/matrix/operations/m-n/matmulBatched.html">matmulBatched</a></div>
+  <div class="func-name"><a href="../reference/functions/matrix/operations/m/matmulBatched.html">matmulBatched</a></div>
   <div class="func-desc">numeric</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">matmulBatched</div>
+  </div>
+</div>
+<div class="func-card" id="nonzero" data-name="nonzero">
+  <div class="func-name"><a href="../reference/functions/functions/typed/n-1/nonzero.html">nonzero</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">nonzero</div>
+  </div>
+</div>
+<div class="func-card" id="pad" data-name="pad">
+  <div class="func-name"><a href="../reference/functions/functions/typed/p-1/pad.html">pad</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pad</div>
   </div>
 </div>
 <div class="func-card" id="pagectranspose" data-name="pagectranspose">
@@ -991,144 +862,6 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
     <div class="example">pagetranspose</div>
   </div>
 </div>
-<div class="func-card" id="solveBatched" data-name="solvebatched">
-  <div class="func-name"><a href="../reference/functions/matrix/operations/s-1/solveBatched.html">solveBatched</a></div>
-  <div class="func-desc">numeric</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">solveBatched</div>
-  </div>
-</div>
-<div class="func-card" id="svdBatched" data-name="svdbatched">
-  <div class="func-name"><a href="../reference/functions/matrix/operations/s-2/svdBatched.html">svdBatched</a></div>
-  <div class="func-desc">numeric</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">svdBatched</div>
-  </div>
-</div>
-<h2 class="cat-heading" id="cat-spatial-clustering">spatial-clustering <span class="cat-count">1</span></h2>
-<div class="func-card" id="single" data-name="single">
-  <div class="func-name">single</div>
-  <div class="func-desc">statistics</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">single</div>
-  </div>
-</div>
-<h2 class="cat-heading" id="cat-typed">typed <span class="cat-count">23</span></h2>
-<div class="func-card" id="argmax" data-name="argmax">
-  <div class="func-name"><a href="../reference/functions/functions/typed/a-1/argmax.html">argmax</a></div>
-  <div class="func-desc">typed</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">argmax</div>
-  </div>
-</div>
-<div class="func-card" id="argmin" data-name="argmin">
-  <div class="func-name"><a href="../reference/functions/functions/typed/a-1/argmin.html">argmin</a></div>
-  <div class="func-desc">typed</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">argmin</div>
-  </div>
-</div>
-<div class="func-card" id="argpartition" data-name="argpartition">
-  <div class="func-name">argpartition</div>
-  <div class="func-desc">typed</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">argpartition</div>
-  </div>
-</div>
-<div class="func-card" id="argsort" data-name="argsort">
-  <div class="func-name">argsort</div>
-  <div class="func-desc">typed</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">argsort</div>
-  </div>
-</div>
-<div class="func-card" id="choose" data-name="choose">
-  <div class="func-name"><a href="../reference/functions/functions/typed/c-2/choose.html">choose</a></div>
-  <div class="func-desc">typed</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">choose</div>
-  </div>
-</div>
-<div class="func-card" id="clip" data-name="clip">
-  <div class="func-name"><a href="../reference/functions/functions/typed/c-2/clip.html">clip</a></div>
-  <div class="func-desc">typed</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">clip</div>
-  </div>
-</div>
-<div class="func-card" id="compress" data-name="compress">
-  <div class="func-name"><a href="../reference/functions/functions/typed/c-3/compress.html">compress</a></div>
-  <div class="func-desc">typed</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">compress</div>
-  </div>
-</div>
-<div class="func-card" id="concatenate" data-name="concatenate">
-  <div class="func-name"><a href="../reference/functions/functions/typed/c-3/concatenate.html">concatenate</a></div>
-  <div class="func-desc">typed</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">concatenate</div>
-  </div>
-</div>
-<div class="func-card" id="flip" data-name="flip">
-  <div class="func-name"><a href="../reference/functions/functions/typed/f-1/flip.html">flip</a></div>
-  <div class="func-desc">typed</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">flip</div>
-  </div>
-</div>
-<div class="func-card" id="gather" data-name="gather">
-  <div class="func-name">gather</div>
-  <div class="func-desc">typed</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">gather</div>
-  </div>
-</div>
-<div class="func-card" id="isreal" data-name="isreal">
-  <div class="func-name"><a href="../reference/functions/functions/typed/i-2/isreal.html">isreal</a></div>
-  <div class="func-desc">typed</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">isreal</div>
-  </div>
-</div>
-<div class="func-card" id="isscalar" data-name="isscalar">
-  <div class="func-name"><a href="../reference/functions/functions/typed/i-2/isscalar.html">isscalar</a></div>
-  <div class="func-desc">typed</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">isscalar</div>
-  </div>
-</div>
-<div class="func-card" id="nonzero" data-name="nonzero">
-  <div class="func-name"><a href="../reference/functions/functions/typed/n-1/nonzero.html">nonzero</a></div>
-  <div class="func-desc">typed</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">nonzero</div>
-  </div>
-</div>
-<div class="func-card" id="pad" data-name="pad">
-  <div class="func-name"><a href="../reference/functions/functions/typed/p-1/pad.html">pad</a></div>
-  <div class="func-desc">typed</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">pad</div>
-  </div>
-</div>
 <div class="func-card" id="partition" data-name="partition">
   <div class="func-name">partition</div>
   <div class="func-desc">typed</div>
@@ -1143,6 +876,14 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">put</div>
+  </div>
+</div>
+<div class="func-card" id="randomTensor" data-name="randomtensor">
+  <div class="func-name">randomTensor</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(shape: ReadonlyArray&lt;number&gt;, opts?: RandomTensorOpts): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="ravel" data-name="ravel">
@@ -1169,12 +910,36 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
     <div class="example">roll</div>
   </div>
 </div>
+<div class="func-card" id="scatter" data-name="scatter">
+  <div class="func-name">scatter</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(t: Tensor, axis: number, indices: readonly number[], updates: Tensor, opts?: ScatterOpts): Tensor</div>
+  </div>
+</div>
 <div class="func-card" id="searchsorted" data-name="searchsorted">
   <div class="func-name">searchsorted</div>
   <div class="func-desc">typed</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">searchsorted</div>
+  </div>
+</div>
+<div class="func-card" id="slice" data-name="slice">
+  <div class="func-name">slice</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(t: Tensor, ranges: (SliceRange | null)[]): Tensor</div>
+  </div>
+</div>
+<div class="func-card" id="solveBatched" data-name="solvebatched">
+  <div class="func-name"><a href="../reference/functions/matrix/operations/s-1/solveBatched.html">solveBatched</a></div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">solveBatched</div>
   </div>
 </div>
 <div class="func-card" id="stack" data-name="stack">
@@ -1185,12 +950,68 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
     <div class="example">stack</div>
   </div>
 </div>
+<div class="func-card" id="svdBatched" data-name="svdbatched">
+  <div class="func-name"><a href="../reference/functions/matrix/operations/s-2/svdBatched.html">svdBatched</a></div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">svdBatched</div>
+  </div>
+</div>
 <div class="func-card" id="swapaxes" data-name="swapaxes">
   <div class="func-name"><a href="../reference/functions/functions/typed/s-3/swapaxes.html">swapaxes</a></div>
   <div class="func-desc">typed</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">swapaxes</div>
+  </div>
+</div>
+<div class="func-card" id="symmetric" data-name="symmetric">
+  <div class="func-name">symmetric</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(slots: ReadonlyArray&lt;number&gt;): Symmetric</div>
+  </div>
+</div>
+<div class="func-card" id="Symmetric" data-name="symmetric">
+  <div class="func-name">Symmetric</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">new (slots: ReadonlyArray&lt;number&gt;)</div>
+  </div>
+</div>
+<div class="func-card" id="symmetrizedArrayRules" data-name="symmetrizedarrayrules">
+  <div class="func-name">symmetrizedArrayRules</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(tensor: Tensor, sym?: TensorSymmetrySpec, opts?: TensorSymmetryOptions): SymmetrizedArrayRule[]</div>
+  </div>
+</div>
+<div class="func-card" id="symmetrizedDependentComponents" data-name="symmetrizeddependentcomponents">
+  <div class="func-name">symmetrizedDependentComponents</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(pos: ReadonlyArray&lt;number&gt;, sym: TensorSymmetrySpec, dims?: ReadonlyArray&lt;number&gt;): SymmetrizedDependentComponent[]</div>
+  </div>
+</div>
+<div class="func-card" id="symmetrizedIndependentComponents" data-name="symmetrizedindependentcomponents">
+  <div class="func-name">symmetrizedIndependentComponents</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(dims: ReadonlyArray&lt;number&gt;, sym: TensorSymmetrySpec): number[][]</div>
+  </div>
+</div>
+<div class="func-card" id="symmetrizedReplacePart" data-name="symmetrizedreplacepart">
+  <div class="func-name">symmetrizedReplacePart</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(tensor: Tensor, rules: SymmetrizedReplaceRule | ReadonlyArray&lt;SymmetrizedReplaceRule&gt;, sym?: TensorSymmetrySpec): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="take" data-name="take">
@@ -1201,23 +1022,198 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
     <div class="example">take</div>
   </div>
 </div>
-<h2 class="cat-heading" id="cat-ufuncs">ufuncs <span class="cat-count">1</span></h2>
-<div class="func-card" id="idivide" data-name="idivide">
-  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/f-n/idivide.html">idivide</a></div>
-  <div class="func-desc">typed</div>
+<div class="func-card" id="tensorAdd" data-name="tensoradd">
+  <div class="func-name">tensorAdd</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">idivide</div>
+    <div class="example">(...terms: ReadonlyArray&lt;TensorExpr&gt;): TensorAddExpr</div>
+  </div>
+</div>
+<div class="func-card" id="tensorCholesky" data-name="tensorcholesky">
+  <div class="func-name">tensorCholesky</div>
+  <div class="func-desc"><span class="prose"><code>det</code> and <code>inv</code> use LU factorisation with partial pivoting on a plain <code>number[][]</code> of side 8 or more; smaller inputs, <code>DenseMatrix</code> operands and non-number entries take the factory path (closed forms and Bareiss elimination for <code>det</code>, Gauss–Jordan for <code>inv</code>). <code>eigs</code> reduces to Hessenberg form and runs the Francis…</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(t: Tensor, rowAxes: ReadonlyArray&lt;number&gt;, opts?: TensorCholeskyOpts): TensorCholeskyResult</div>
+  </div>
+</div>
+<div class="func-card" id="tensorContract" data-name="tensorcontract">
+  <div class="func-name">tensorContract</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(input: Tensor, pairs: ReadonlyArray&lt;readonly [number, number]&gt;): Tensor</div>
+  </div>
+</div>
+<div class="func-card" id="tensorDimensions" data-name="tensordimensions">
+  <div class="func-name">tensorDimensions</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(input: unknown): number[]</div>
+  </div>
+</div>
+<div class="func-card" id="tensorEig" data-name="tensoreig">
+  <div class="func-name">tensorEig</div>
+  <div class="func-desc"><span class="prose"><code>det</code> and <code>inv</code> use LU factorisation with partial pivoting on a plain <code>number[][]</code> of side 8 or more; smaller inputs, <code>DenseMatrix</code> operands and non-number entries take the factory path (closed forms and Bareiss elimination for <code>det</code>, Gauss–Jordan for <code>inv</code>). <code>eigs</code> reduces to Hessenberg form and runs the Francis…</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(t: Tensor, rowAxes: ReadonlyArray&lt;number&gt;, opts?: TensorEigOpts): TensorEigResult</div>
+  </div>
+</div>
+<div class="func-card" id="tensorEigWasm" data-name="tensoreigwasm">
+  <div class="func-name">tensorEigWasm</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(t: Tensor, rowAxes: ReadonlyArray&lt;number&gt;, opts?: TensorEigOpts): Promise&lt;TensorEigResult&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="tensorExpand" data-name="tensorexpand">
+  <div class="func-name">tensorExpand</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(expr: Tensor): Tensor</div>
+  </div>
+</div>
+<div class="func-card" id="tensorKron" data-name="tensorkron">
+  <div class="func-name">tensorKron</div>
+  <div class="func-desc"><span class="prose"><code>det</code> and <code>inv</code> use LU factorisation with partial pivoting on a plain <code>number[][]</code> of side 8 or more; smaller inputs, <code>DenseMatrix</code> operands and non-number entries take the factory path (closed forms and Bareiss elimination for <code>det</code>, Gauss–Jordan for <code>inv</code>). <code>eigs</code> reduces to Hessenberg form and runs the Francis…</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(a: Tensor, b: Tensor, opts?: TensorKronOpts): Tensor</div>
+  </div>
+</div>
+<div class="func-card" id="tensorLU" data-name="tensorlu">
+  <div class="func-name">tensorLU</div>
+  <div class="func-desc"><span class="prose"><code>det</code> and <code>inv</code> use LU factorisation with partial pivoting on a plain <code>number[][]</code> of side 8 or more; smaller inputs, <code>DenseMatrix</code> operands and non-number entries take the factory path (closed forms and Bareiss elimination for <code>det</code>, Gauss–Jordan for <code>inv</code>). <code>eigs</code> reduces to Hessenberg form and runs the Francis…</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(t: Tensor, rowAxes: ReadonlyArray&lt;number&gt;, opts?: TensorLUOpts): TensorLUResult</div>
+  </div>
+</div>
+<div class="func-card" id="tensorPinv" data-name="tensorpinv">
+  <div class="func-name">tensorPinv</div>
+  <div class="func-desc"><span class="prose"><code>det</code> and <code>inv</code> use LU factorisation with partial pivoting on a plain <code>number[][]</code> of side 8 or more; smaller inputs, <code>DenseMatrix</code> operands and non-number entries take the factory path (closed forms and Bareiss elimination for <code>det</code>, Gauss–Jordan for <code>inv</code>). <code>eigs</code> reduces to Hessenberg form and runs the Francis…</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(t: Tensor, rowAxes: ReadonlyArray&lt;number | Index&gt;, opts?: TensorPinvOpts): Tensor</div>
+  </div>
+</div>
+<div class="func-card" id="tensorProduct" data-name="tensorproduct">
+  <div class="func-name">tensorProduct</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(...factors: ReadonlyArray&lt;TensorExpr&gt;): TensorProductExpr</div>
+  </div>
+</div>
+<div class="func-card" id="tensorQr" data-name="tensorqr">
+  <div class="func-name">tensorQr</div>
+  <div class="func-desc"><span class="prose"><code>det</code> and <code>inv</code> use LU factorisation with partial pivoting on a plain <code>number[][]</code> of side 8 or more; smaller inputs, <code>DenseMatrix</code> operands and non-number entries take the factory path (closed forms and Bareiss elimination for <code>det</code>, Gauss–Jordan for <code>inv</code>). <code>eigs</code> reduces to Hessenberg form and runs the Francis…</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(t: Tensor, rowAxes: ReadonlyArray&lt;number&gt;, opts?: TensorQrOpts): TensorQrResult</div>
+  </div>
+</div>
+<div class="func-card" id="tensorRank" data-name="tensorrank">
+  <div class="func-name">tensorRank</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(input: unknown): number</div>
+  </div>
+</div>
+<div class="func-card" id="tensorReduce" data-name="tensorreduce">
+  <div class="func-name">tensorReduce</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(expr: Tensor): Tensor</div>
+  </div>
+</div>
+<div class="func-card" id="tensorScale" data-name="tensorscale">
+  <div class="func-name">tensorScale</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(factor: number, expr: TensorExpr): TensorScaleExpr</div>
+  </div>
+</div>
+<div class="func-card" id="tensorSolve" data-name="tensorsolve">
+  <div class="func-name">tensorSolve</div>
+  <div class="func-desc"><span class="prose"><code>det</code> and <code>inv</code> use LU factorisation with partial pivoting on a plain <code>number[][]</code> of side 8 or more; smaller inputs, <code>DenseMatrix</code> operands and non-number entries take the factory path (closed forms and Bareiss elimination for <code>det</code>, Gauss–Jordan for <code>inv</code>). <code>eigs</code> reduces to Hessenberg form and runs the Francis…</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(A: Tensor, b: Tensor, opts?: TensorSolveOpts): TensorSolveResult</div>
+  </div>
+</div>
+<div class="func-card" id="tensorSvd" data-name="tensorsvd">
+  <div class="func-name">tensorSvd</div>
+  <div class="func-desc"><span class="prose"><code>det</code> and <code>inv</code> use LU factorisation with partial pivoting on a plain <code>number[][]</code> of side 8 or more; smaller inputs, <code>DenseMatrix</code> operands and non-number entries take the factory path (closed forms and Bareiss elimination for <code>det</code>, Gauss–Jordan for <code>inv</code>). <code>eigs</code> reduces to Hessenberg form and runs the Francis…</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(t: Tensor, rowAxes: ReadonlyArray&lt;number&gt;, opts?: TensorSvdOpts): TensorSvdResult</div>
+  </div>
+</div>
+<div class="func-card" id="tensorSvdWasm" data-name="tensorsvdwasm">
+  <div class="func-name">tensorSvdWasm</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(t: Tensor, rowAxes: ReadonlyArray&lt;number&gt;, opts?: TensorSvdOpts): Promise&lt;TensorSvdResult&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="tensorSymbol" data-name="tensorsymbol">
+  <div class="func-name">tensorSymbol</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(name: string, dims: ReadonlyArray&lt;number&gt;, symmetry?: TensorSymmetrySpec): TensorSymbolExpr</div>
+  </div>
+</div>
+<div class="func-card" id="tensorSymmetry" data-name="tensorsymmetry">
+  <div class="func-name">tensorSymmetry</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(input: Tensor | { readonly symmetry?: TensorSymmetrySpec; readonly kind?: string; }, opts?: TensorSymmetryOptions): TensorSymmetrySpec</div>
+  </div>
+</div>
+<div class="func-card" id="tensorTranspose" data-name="tensortranspose">
+  <div class="func-name"><a href="../reference/functions/assembly/ops/n-v/tensorTranspose.html">tensorTranspose</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(input: Tensor, perm?: ReadonlyArray&lt;number&gt;, opts?: TensorTransposeOptions): Tensor</div>
+  </div>
+</div>
+<div class="func-card" id="zeroSymmetric" data-name="zerosymmetric">
+  <div class="func-name">zeroSymmetric</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(slots?: ReadonlyArray&lt;number&gt;): ZeroSymmetric</div>
+  </div>
+</div>
+<div class="func-card" id="ZeroSymmetric" data-name="zerosymmetric">
+  <div class="func-name">ZeroSymmetric</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">new (slots?: ReadonlyArray&lt;number&gt;)</div>
   </div>
 </div>
 
 <footer>
-  <p>Generated 2026-12-25 from <a href="../API.html">the MathTS API index</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
+  <p>Generated 2026-12-26 from <a href="../API.html">the MathTS API index</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
 </footer>
 </div>
 <script>
-function filterFuncs() {
-  const q = document.getElementById('search').value.toLowerCase();
+function filterFuncs(value) {
+  const q = value.toLowerCase();
   document.querySelectorAll('.func-card').forEach(card => {
     card.style.display = (!q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
   });

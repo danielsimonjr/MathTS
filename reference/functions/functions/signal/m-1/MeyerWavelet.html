@@ -48,25 +48,25 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; MeyerWavelet</div>
 </header>
-<h1>MeyerWavelet</h1>
+<h1 id="meyerwavelet">MeyerWavelet</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/wavelets/wavelet-families.ts"><code>functions/src/signal/wavelets/wavelet-families.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/wavelets/wavelet-families.ts"><code>signal/src/signal/wavelets/wavelet-families.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">MeyerWavelet(n = 3, limit = 8): Wavelet</code></pre>
+<pre><code class="language-ts">MeyerWavelet(n?: number, limit?: number): Wavelet</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/BattleLemarieWavelet.html"><code>BattleLemarieWavelet</code></a> · <a href="../b-1/BiorthogonalSplineWavelet.html"><code>BiorthogonalSplineWavelet</code></a> · <a href="../c-1/CDFWavelet.html"><code>CDFWavelet</code></a> · <a href="../c-1/CoifletWavelet.html"><code>CoifletWavelet</code></a> · <a href="../d-1/DGaussianWavelet.html"><code>DGaussianWavelet</code></a> · <a href="../g-h/GaborWavelet.html"><code>GaborWavelet</code></a> · <a href="MexicanHatWavelet.html"><code>MexicanHatWavelet</code></a> · <a href="MorletWavelet.html"><code>MorletWavelet</code></a></p>
 <p>Meyer orthogonal wavelet with a compact spectrum.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>MeyerWavelet(n, limit)</code> builds the Meyer wavelet.</li><li>The order of the transition polynomial runs from 1 to 20 (default 3, the polynomial <code>x^4 (35 - 84 x + 70 x^2 - 20 x^3)</code>).</li><li>The filters are infinite; the coefficients with an index beyond <code>limit</code> (default 8) are left out, so the transforms invert only to the size of the first coefficient that is left out.</li><li>Returns a wavelet object with <code>family</code> <code>'Meyer'</code> and <code>parameters</code> <code>[n, limit]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const w = MeyerWavelet(2, 6);
 w.family; // =&gt; 'Meyer'
 w.parameters; // =&gt; [2, 6]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const w = MeyerWavelet();
 w.parameters; // =&gt; [3, 8]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../b-1/BattleLemarieWavelet.html"><code>BattleLemarieWavelet</code></a> and <a href="../s-1/ShannonWavelet.html"><code>ShannonWavelet</code></a> are the other orthogonal families with truncated infinite filters, <a href="../w-y/WaveletPsi.html"><code>WaveletPsi</code></a> and <a href="../w-y/WaveletPhi.html"><code>WaveletPhi</code></a> give the functions, and <a href="../w-y/WaveletFilterCoefficients.html"><code>WaveletFilterCoefficients</code></a> gives the filters.</p>
 </div>
 </body>

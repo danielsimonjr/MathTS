@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; linkRankCentrality</div>
 </header>
-<h1>linkRankCentrality</h1>
+<h1 id="linkrankcentrality">linkRankCentrality</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/graph-measures.ts"><code>functions/src/graph/parity-1660/graph-measures.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,11 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">function linkRankCentrality(input: GraphInput, options: PageRankOptions = {}): Promise&lt;number[]&gt;;</code></pre>
 <p><strong>See Also:</strong> <a href="../g-1/graphCenter.html"><code>graphCenter</code></a> · <a href="../g-1/graphDensity.html"><code>graphDensity</code></a> · <a href="../g-1/graphHub.html"><code>graphHub</code></a> · <a href="../g-1/graphLinkEfficiency.html"><code>graphLinkEfficiency</code></a> · <a href="../g-1/graphPeriphery.html"><code>graphPeriphery</code></a> · <a href="../g-1/graphRadius.html"><code>graphRadius</code></a> · <a href="../g-1/graphReciprocity.html"><code>graphReciprocity</code></a> · <a href="../h/hitsCentrality.html"><code>hitsCentrality</code></a></p>
 <p>Link-rank centrality: the rate at which a random surfer follows each edge.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The value of an edge is the PageRank of its start vertex times the share of that vertex's outgoing weight that the edge carries; for an undirected edge both directions are added.</li><li>The call is asynchronous because <code>pageRank</code> is, so it resolves to one value per edge in stored order.</li><li><code>options</code> carries the damping factor and the convergence control of <code>pageRank</code>, with a tolerance of <code>1e-13</code> and 10,000 iterations by default.</li><li>The weights must be positive.</li></ul>
-<h2>Examples</h2>
-<p>For <code>cycleGraph(4)</code> with the default options, the result is <code>[0.25, 0.25, 0.25, 0.25]</code>: every edge of a symmetric cycle carries the same value.</p>
-<h2>See Also</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">await linkRankCentrality(cycleGraph(4)); // =&gt; [0.25, 0.25, 0.25, 0.25]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../h/hitsCentrality.html"><code>hitsCentrality</code></a>, <a href="katzCentrality.html"><code>katzCentrality</code></a>, <a href="../s/statusCentrality.html"><code>statusCentrality</code></a>.</p>
 </div>
 </body>

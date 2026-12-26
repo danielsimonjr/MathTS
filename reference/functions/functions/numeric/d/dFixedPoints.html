@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; dFixedPoints</div>
 </header>
-<h1>dFixedPoints</h1>
+<h1 id="dfixedpoints">dFixedPoints</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode-1634/dynamical-systems.ts"><code>functions/src/numeric/ode-1634/dynamical-systems.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">dFixedPoints(f: ((x: number) =&gt; number) | ((x: number[]) =&gt; number[]), domainOrGuesses: readonly [number, number] | readonly number[] | readonly (readonly number[])[], options: DFixedPointsOptions = {}): number[] | number[][]</code></pre>
-<p><strong>See Also:</strong> <a href="dStabilityConditions.html"><code>dStabilityConditions</code></a> · <a href="../f-1/fixedPointList.html"><code>fixedPointList</code></a> · <a href="../j-k/juliaSetBoettcher.html"><code>juliaSetBoettcher</code></a> · <a href="../j-k/juliaSetIterationCount.html"><code>juliaSetIterationCount</code></a> · <a href="../j-k/juliaSetPoints.html"><code>juliaSetPoints</code></a> · <a href="../m/mandelbrotSetBoettcher.html"><code>mandelbrotSetBoettcher</code></a> · <a href="../m/mandelbrotSetDistance.html"><code>mandelbrotSetDistance</code></a> · <a href="../m/mandelbrotSetIterationCount.html"><code>mandelbrotSetIterationCount</code></a></p>
+<p><strong>See Also:</strong> <a href="dStabilityConditions.html"><code>dStabilityConditions</code></a> · <a href="../f-1/finiteTimeLyapunovExponent.html"><code>finiteTimeLyapunovExponent</code></a> · <a href="../f-1/fixedPointList.html"><code>fixedPointList</code></a> · <a href="../j-k/juliaSetBoettcher.html"><code>juliaSetBoettcher</code></a> · <a href="../j-k/juliaSetIterationCount.html"><code>juliaSetIterationCount</code></a> · <a href="../j-k/juliaSetPoints.html"><code>juliaSetPoints</code></a> · <a href="../m/mandelbrotSetBoettcher.html"><code>mandelbrotSetBoettcher</code></a> · <a href="../m/mandelbrotSetDistance.html"><code>mandelbrotSetDistance</code></a></p>
 <p>Fixed points of a discrete map <code>x = f(x)</code> (Mathematica <code>DFixedPoints</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>dFixedPoints(f, domain)</code> scans the bracket <code>[a, b]</code> for the fixed points of a 1-D map, refines every sign change and near-zero minimum with Brent or Newton steps, and returns the sorted, deduplicated points.</li><li>For a d-D map, the second argument is one initial guess <code>number[]</code> or a list of guesses, refined by damped Newton; d-D results come back as <code>number[][]</code>.</li><li><code>options.samples</code> sets the 1-D grid count, and every returned point satisfies <code>x = f(x)</code> to the configured tolerance.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The logistic-adjacent map <code>f(x) = 1 - x^2</code> has the golden-ratio fixed point in <code>[0, 1]</code>:</p>
 <pre><code class="language-ts">dFixedPoints((x) =&gt; 1 - x * x, [0, 1]); // =&gt; [0.6180339887498948]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>The result feeds the stability analysis directly:</p>
 <pre><code class="language-ts">dStabilityConditions((x) =&gt; 1 - x * x, dFixedPoints((x) =&gt; 1 - x * x, [0, 1])[0]).classification; // =&gt; 'unstable'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="dStabilityConditions.html"><code>dStabilityConditions</code></a> classifies the points this finds, and <a href="../b-1/bisect.html"><code>bisect</code></a> is the underlying bracketing idea.</p>
 </div>
 </body>

@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; InverseSpectrogram</div>
 </header>
-<h1>InverseSpectrogram</h1>
+<h1 id="inversespectrogram">InverseSpectrogram</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/spectral/inverse-spectrogram.ts"><code>functions/src/signal/spectral/inverse-spectrogram.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/spectral/inverse-spectrogram.ts"><code>signal/src/signal/spectral/inverse-spectrogram.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">InverseSpectrogram(spectrogram: unknown, n?: number, d?: number, window?: PartitionWindow, opts?: InverseSpectrogramOptions): number[]</code></pre>
 <p>Reconstruct a signal from its spectrogram.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>InverseSpectrogram(spectrogram, n?, d?, window?, opts?)</code> rebuilds the signal from the partitioned transforms of the Wolfram <code>SpectrogramArray</code>, minimizing the error by Griffin-Lim (<code>method: 'GriffinLim'</code>, default) or by the single-phase SPSI update.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">InverseSpectrogram([
   [1, 2],
   [3, 4],
 ]).length; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-2/stftmag2sig.html"><code>stftmag2sig</code></a> is the STFT-frame form of the same problem.</p>
 </div>
 </body>

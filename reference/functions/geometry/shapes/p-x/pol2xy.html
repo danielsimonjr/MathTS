@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">shapes</a> &rsaquo; pol2xy</div>
 </header>
-<h1>pol2xy</h1>
+<h1 id="pol2xy">pol2xy</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/shapes/coordinates.ts"><code>geometry/src/shapes/coordinates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -59,23 +59,22 @@ pol2xy(points: ReadonlyArray&lt;Coord2Input&gt;): Coord2Tuple[]
 pol2xy(point: readonly number[]): Coord2Tuple</code></pre>
 <p><strong>See Also:</strong> <a href="../a-n/cyl2xyz.html"><code>cyl2xyz</code></a> · <a href="sph2xyz.html"><code>sph2xyz</code></a> · <a href="xy2pol.html"><code>xy2pol</code></a> · <a href="xyz2cyl.html"><code>xyz2cyl</code></a> · <a href="xyz2sph.html"><code>xyz2sph</code></a></p>
 <p>Converts 2-D polar <code>(r, theta)</code> (radians) to Cartesian <code>[x, y]</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Formulas: <code>x = r·cos(theta)</code>, <code>y = r·sin(theta)</code>.</li><li>Accepts scalar arguments <code>(r, theta)</code>, one 2-element vector <code>[r, theta]</code>, or an array of such vectors (batch form returns an array of tuples); empty input arrays return <code>[]</code>.</li><li>A <code>Float64Array</code> of length 2 is accepted; wrong lengths throw <code>RangeError</code>, non-numeric scalars throw <code>TypeError</code>.</li><li>A NaN radius or angle yields <code>[NaN, NaN]</code> rather than an error.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">pol2xy(2, Math.PI / 2); // =&gt; [1.2246467991473532e-16, 2]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">pol2xy([1, Math.PI / 4]); // =&gt; [0.7071067811865476, 0.7071067811865475]
 pol2xy([
   [0, 0],
   [1, Math.PI / 2],
-]);
-// =&gt; [[0, 0], [6.123233995736766e-17, 1]]</code></pre>
-<h3>Properties &amp; Relations</h3>
+]); // =&gt; [[0, 0], [6.123233995736766e-17, 1]]</code></pre>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p><code>xy2pol</code> inverts the up to floating-point error at the axes:</p>
 <pre><code class="language-ts">xy2pol([1.2246467991473532e-16, 2]); // =&gt; [2, 1.5707963267948966]</code></pre>
-<h2>See Also</h2>
-<p><code>xy2pol</code> inverts the conversion; <code>cyl2xyz</code> extends polar to 3-D.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="xy2pol.html"><code>xy2pol</code></a> inverts the conversion; <a href="../a-n/cyl2xyz.html"><code>cyl2xyz</code></a> extends polar to 3-D.</p>
 </div>
 </body>
 </html>

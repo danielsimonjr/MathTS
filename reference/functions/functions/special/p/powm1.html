@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; powm1</div>
 </header>
-<h1>powm1</h1>
+<h1 id="powm1">powm1</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/stable-scalars.ts"><code>functions/src/special/gamma-zeta/stable-scalars.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -60,11 +60,18 @@ powm1(x: readonly number[], y: number | readonly number[]): number[]
 powm1(x: number, y: readonly number[]): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../l/logExpit.html"><code>logExpit</code></a> · <a href="../m-2/multigammaln.html"><code>multigammaln</code></a> · <a href="../n-o/ndtriExp.html"><code>ndtriExp</code></a> · <a href="pseudoHuber.html"><code>pseudoHuber</code></a> · <a href="../q-r/radian.html"><code>radian</code></a> · <a href="../q-r/relEntr.html"><code>relEntr</code></a> · <a href="../q-r/rgamma.html"><code>rgamma</code></a></p>
 <p><code>x^y - 1</code>, accurate when the power is close to 1.</p>
-<h2>Details</h2>
-<ul><li>Uses <code>expm1(y ln x)</code>-style evaluation, so <code>powm1(2, 1e-20)</code> is exactly the expansion coefficient where <code>2 ** 1e-20 - 1</code> rounds to <code>0</code> (<code>scipy.special.powm1</code>).</li><li>A negative <code>x</code> with a non-integer <code>y</code> gives <code>NaN</code>.</li></ul>
-<h2>Examples</h2>
+<h2 id="details">Details</h2>
+<ul><li>The computation uses <code>expm1(y ln x)</code> for positive bases near the cancellation region. This preserves small nonzero results when <code>x^y</code> alone rounds to one.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">powm1(2, 1e-20); // =&gt; 6.931471805599452e-21
 powm1(2, 0.5); // =&gt; 0.41421356237309503</code></pre>
+<h3 id="possible-issues">Possible Issues</h3>
+<p>For tiny exponents the direct power can round to one before subtraction.</p>
+<pre><code class="language-ts">2 ** 1e-20 - 1; // =&gt; 0
+powm1(2, 1e-20) &gt; 0; // =&gt; true</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../typed/w-z/xlog1py.html"><code>xlog1py</code></a> also preserves small differences near one.</p>
 </div>
 </body>
 </html>

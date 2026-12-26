@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; chebcompanion</div>
 </header>
-<h1>chebcompanion</h1>
+<h1 id="chebcompanion">chebcompanion</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/polynomial/orthogonal-series/chebyshev-series.ts"><code>functions/src/typed/polynomial/orthogonal-series/chebyshev-series.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,12 +57,12 @@ th { background: var(--surface); }
 chebcompanion(c: SeriesOperand): number[][] | Complex[][] | OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="cheb2poly.html"><code>cheb2poly</code></a> · <a href="chebadd.html"><code>chebadd</code></a> · <a href="chebder.html"><code>chebder</code></a> · <a href="chebdiv.html"><code>chebdiv</code></a> · <a href="chebfit.html"><code>chebfit</code></a> · <a href="chebfromroots.html"><code>chebfromroots</code></a> · <a href="chebgrid2d.html"><code>chebgrid2d</code></a> · <a href="chebgrid3d.html"><code>chebgrid3d</code></a></p>
 <p>Companion matrix of a Chebyshev series, as <code>numpy.polynomial.chebyshev.chebcompanion</code>. The basis is scaled so that the matrix is symmetric for a single basis polynomial. The eigenvalues are the roots of the series.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>c</code> — Coefficients of a series of degree 1 or more, in ascending degree.</li><li>Returns the square matrix with one row for each degree below the degree of the series.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">chebcompanion([1, 2]); // =&gt; [[-0.5]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="chebadd.html"><code>chebadd</code></a>, <a href="../c-2/chebsub.html"><code>chebsub</code></a>, <a href="../c-2/chebmulx.html"><code>chebmulx</code></a>, <a href="../c-2/chebmul.html"><code>chebmul</code></a> of the same series family.</p>
 </div>
 </body>

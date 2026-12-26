@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; edr</div>
 </header>
-<h1>edr</h1>
+<h1 id="edr">edr</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/correlation/edit-distance.ts"><code>functions/src/signal/correlation/edit-distance.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/correlation/edit-distance.ts"><code>signal/src/signal/correlation/edit-distance.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">edr(x: unknown, y: unknown, tol: number, opts?: EdrOptions): EdrResult</code></pre>
 <p><strong>See Also:</strong> <a href="../f-2/findsignal.html"><code>findsignal</code></a></p>
 <p>Edit distance on real signals.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>edr(x, y, tol, opts?)</code> returns the smallest number of insertions, deletions and substitutions that make the signals equal, where two samples are equal when their distance is at most <code>tol</code>.</li><li>The result is <code>{ distance, ix, iy }</code>: the number of edits and the warping path into each signal (0-based).</li><li>The distance between samples is <code>|x - y|</code> for 1-D signals; a metric option of <code>dtw</code> measures the samples of a matrix with one channel per row.</li><li>The path can start with deletions, which count one each.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">edr([1, 2, 3], [1, 2, 9, 3], 0.1).distance; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-2/dtw.html"><code>dtw</code></a> sums a cost instead of counting edits, and <a href="../f-2/findsignal.html"><code>findsignal</code></a> searches with this distance as an option.</p>
 </div>
 </body>

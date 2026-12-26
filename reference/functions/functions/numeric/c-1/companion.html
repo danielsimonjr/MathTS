@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; companion</div>
 </header>
-<h1>companion</h1>
+<h1 id="companion">companion</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/linalg-extra.ts"><code>functions/src/numeric/linalg-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -57,17 +57,17 @@ th { background: var(--surface); }
 companion(coeffs: VectorMatrix): OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="circulant.html"><code>circulant</code></a> · <a href="../g-h/generalizedEig.html"><code>generalizedEig</code></a> · <a href="../l-1/logdet.html"><code>logdet</code></a> · <a href="../q/qz.html"><code>qz</code></a> · <a href="../t-w/vander.html"><code>vander</code></a></p>
 <p>Companion matrix of a monic-normalized polynomial.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>companion(coeffs)</code> builds the n-by-n companion matrix of the polynomial <code>a0 x^n + a1 x^(n-1) + ... + an</code> with <code>coeffs</code> in highest-degree-first order (NumPy companion convention), where <code>n = coeffs.length - 1</code>.</li><li>The first row is <code>-a[1..n] / a[0]</code> and the subdiagonal is all ones; the eigenvalues of the matrix are the polynomial's roots.</li><li>At least 2 coefficients are needed and the leading coefficient must be nonzero, or the call throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The companion matrix of <code>x^2 - 2</code>:</p>
 <pre><code class="language-ts">companion([1, 0, -2]); // =&gt; [[0, 2], [1, 0]]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>The trace of the companion matrix is <code>-a[1] / a[0]</code>, the coefficient sum of the roots:</p>
 <pre><code class="language-ts">companion([1, 0, -2]).reduce((s, row, i) =&gt; s + row[i], 0); // =&gt; 0</code></pre>
-<h2>See Also</h2>
-<p><code>rootsLegendre</code> and the orthogonal-polynomial family return roots directly, and <code>eig</code> of the matrix package computes this matrix's eigenvalues.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../r-1/rootsLegendre.html"><code>rootsLegendre</code></a> and the orthogonal-polynomial family return roots directly, and <a href="../../../matrix/operations/e/eig.html"><code>eig</code></a> of the matrix package computes this matrix's eigenvalues.</p>
 </div>
 </body>
 </html>

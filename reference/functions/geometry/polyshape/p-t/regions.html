@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">polyshape</a> &rsaquo; regions</div>
 </header>
-<h1>regions</h1>
+<h1 id="regions">regions</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/polyshape/polyshape.ts"><code>geometry/src/polyshape/polyshape.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">regions(ps: Polyshape): Polyshape[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-o/addboundary.html"><code>addboundary</code></a> · <a href="../a-o/boundary.html"><code>boundary</code></a> · <a href="../a-o/boundaryshape.html"><code>boundaryshape</code></a> · <a href="../a-o/holes.html"><code>holes</code></a> · <a href="../a-o/inpolygon.html"><code>inpolygon</code></a> · <a href="../a-o/isInterior.html"><code>isInterior</code></a> · <a href="../a-o/ishole.html"><code>ishole</code></a> · <a href="../a-o/isinterior-2.html"><code>isinterior</code></a></p>
 <p>Splits a polyshape into single-region polyshapes.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>regions(ps)</code> returns one <code>Polyshape</code> per solid outer boundary, with its enclosing holes attached (each hole goes to the smallest-area outer ring that contains its first vertex).</li><li>An empty polyshape gives an empty array; reassembling the regions by union recovers the original surface.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const two = addboundary(
   polyshape([
     [0, 0],
@@ -75,8 +75,8 @@ th { background: var(--surface); }
   ]
 );
 regions(two).length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
-<p><code>sortregions</code> orders them; <code>numRegions</code> says how many there are.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="sortregions.html"><code>sortregions</code></a> orders them; <a href="../a-o/numRegions.html"><code>numRegions</code></a> says how many there are.</p>
 </div>
 </body>
 </html>

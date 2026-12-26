@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; clusteringTree</div>
 </header>
-<h1>clusteringTree</h1>
+<h1 id="clusteringtree">clusteringTree</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/discrete-algorithms.ts"><code>functions/src/combinatorics/discrete-algorithms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">clusteringTree(data: readonly number[] | readonly (readonly number[])[], options?: ClusteringTreeOptions): ClusteringTreeResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/axiomaticTheory.html"><code>axiomaticTheory</code></a> · <a href="../f-g/findEquationalProof.html"><code>findEquationalProof</code></a> · <a href="../f-g/findShortestTour.html"><code>findShortestTour</code></a> · <a href="../f-g/generateSymmetricKey.html"><code>generateSymmetricKey</code></a> · <a href="../s-u/substitutionSystem.html"><code>substitutionSystem</code></a></p>
 <p>Build a hierarchical agglomerative clustering tree from observations.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>clusteringTree(data)</code> accepts scalars or equal-length feature vectors and returns a dendrogram with <code>.root</code>, <code>.merges</code>, and <code>.cut(k)</code>.</li><li>Linkage can be <code>single</code>, <code>complete</code>, <code>average</code> (default), <code>ward</code>, or <code>centroid</code>; Ward and centroid require the Euclidean metric.</li><li><code>.cut(k)</code> returns the <code>k</code> flat clusters as sorted index lists.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">clusteringTree([0, 1, 10, 11]).cut(2); // =&gt; [[0, 1], [2, 3]]
 clusteringTree([0, 1, 10, 11]).linkage; // =&gt; &quot;average&quot;</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">clusteringTree([0, 1, 10, 11], { linkage: 'single' }).cut(2); // =&gt; [[0, 1], [2, 3]]
 clusteringTree([0, 1, 10, 11]).merges.length; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-g/findShortestTour.html"><code>findShortestTour</code></a> for another point-set optimization and <a href="../f-g/groupings.html"><code>groupings</code></a> for other tree structures.</p>
 </div>
 </body>

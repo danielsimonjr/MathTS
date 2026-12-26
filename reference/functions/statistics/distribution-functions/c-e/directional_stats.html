@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-functions</a> &rsaquo; directional_stats</div>
 </header>
-<h1>directional_stats</h1>
+<h1 id="directional_stats">directional_stats</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-functions/descriptive-p2-distributions.ts"><code>statistics/src/distribution-functions/descriptive-p2-distributions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">directional_stats(samples: readonly (readonly number[] | Float64Array)[], opts?: DirectionalStatsOptions): DirectionalStatsResult</code></pre>
 <p><strong>See Also:</strong> <a href="CriticalityFailureImportance.html"><code>CriticalityFailureImportance</code></a> · <a href="CriticalitySuccessImportance.html"><code>CriticalitySuccessImportance</code></a> · <a href="../f-k/FussellVeselyImportance.html"><code>FussellVeselyImportance</code></a> · <a href="../f-k/ImprovementImportance.html"><code>ImprovementImportance</code></a> · <a href="../r-w/RiskAchievementImportance.html"><code>RiskAchievementImportance</code></a> · <a href="../r-w/RiskReductionImportance.html"><code>RiskReductionImportance</code></a> · <a href="../r-w/StructuralImportance.html"><code>StructuralImportance</code></a> · <a href="differential_entropy.html"><code>differential_entropy</code></a></p>
-<p>Directional summary statistics of unit-sphere vector samples (<code>scipy.stats.directional_stats</code> parity).</p>
-<h2>Details</h2>
-<ul><li>Returns <code>{ meanDirection, meanResultantLength }</code>; the mean direction is the normalized resultant vector and the mean resultant length measures concentration (1 = perfectly aligned, 0 = no preferred direction).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<p>Finds the mean direction and concentration of a set of vectors.</p>
+<h2 id="details">Details</h2>
+<ul><li>Each row is a vector of the same dimension, at least two. The default normalizes each row to unit length, so a zero vector raises a <code>RangeError</code>.</li><li><code>meanDirection</code> is the direction of the vector average. Its length before the final normalization, <code>meanResultantLength</code>, ranges from 0 for cancellation to 1 for perfect alignment of unit vectors.</li><li>With <code>normalize: false</code>, input lengths affect the average and its length can exceed 1.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const d = directional_stats([
   [1, 0],
   [1, 0],
@@ -67,6 +67,16 @@ th { background: var(--surface); }
 ]);
 d.meanDirection; // =&gt; [1, 0]
 d.meanResultantLength; // =&gt; 1</code></pre>
+<h3 id="possible-issues">Possible Issues</h3>
+<p>Opposite unit vectors cancel exactly. No direction can be assigned to their zero resultant.</p>
+<pre><code class="language-ts">const opposite = directional_stats([
+  [1, 0],
+  [-1, 0],
+]);
+opposite.meanResultantLength; // =&gt; 0
+opposite.meanDirection.every(Number.isNaN); // =&gt; true</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../statistical-inference/a-e/circmean.html"><code>circmean</code></a> averages angles. <a href="../../families/t-v/vonMisesFisherDist.html"><code>vonMisesFisherDist</code></a> models directions on a sphere.</p>
 </div>
 </body>
 </html>

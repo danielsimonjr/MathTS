@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; radialityCentrality</div>
 </header>
-<h1>radialityCentrality</h1>
+<h1 id="radialitycentrality">radialityCentrality</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/graph-measures.ts"><code>functions/src/graph/parity-1660/graph-measures.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">radialityCentrality(input: GraphInput, options: RadialityCentralityOptions = {}): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../g-1/graphCenter.html"><code>graphCenter</code></a> · <a href="../g-1/graphDensity.html"><code>graphDensity</code></a> · <a href="../g-1/graphHub.html"><code>graphHub</code></a> · <a href="../g-1/graphLinkEfficiency.html"><code>graphLinkEfficiency</code></a> · <a href="../g-1/graphPeriphery.html"><code>graphPeriphery</code></a> · <a href="../g-1/graphRadius.html"><code>graphRadius</code></a> · <a href="../g-1/graphReciprocity.html"><code>graphReciprocity</code></a> · <a href="../h/hitsCentrality.html"><code>hitsCentrality</code></a></p>
 <p>Radiality centrality: how close a vertex sits to every other vertex.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Computes <code>sum over u != v of (D + 1 - d(v, u)) / ((n - 1) D)</code>, where <code>d</code> is the unweighted distance and <code>D</code> the largest finite distance.</li><li>An unreachable vertex adds <code>0</code>, and the value lies in <code>[0, 1]</code>.</li><li><code>options.direction</code> selects the direction for a directed graph and defaults to <code>'out'</code>.</li><li>The center of a star reaches every other vertex in one step, so it reports <code>1</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">radialityCentrality(pathGraph(4)); // =&gt; [0.6666666666666666,0.8888888888888888,0.8888888888888888,0.6666666666666666]
 radialityCentrality(starGraph(4)); // =&gt; [1,0.6666666666666666,0.6666666666666666,0.6666666666666666]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c/closenessCentrality.html"><code>closenessCentrality</code></a>, <a href="../s/statusCentrality.html"><code>statusCentrality</code></a>, <a href="../e/eccentricityCentrality.html"><code>eccentricityCentrality</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">matlab-procedures</a> &rsaquo; cluster</div>
 </header>
-<h1>cluster</h1>
+<h1 id="cluster">cluster</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/matlab-procedures/mixture-and-clusters.ts"><code>statistics/src/matlab-procedures/mixture-and-clusters.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,10 +57,10 @@ th { background: var(--surface); }
 cluster(source: Rows, argument: ClusterTreeOptions): number[] | number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="gmdistribution.html"><code>gmdistribution</code></a></p>
 <p>Assigns cluster labels from a hierarchical tree or a Gaussian mixture.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>cluster(Z, { cutoff | maxclust, criterion? })</code> cuts the linkage matrix <code>Z</code> into 1-based labels, as <code>fcluster</code> does; an array of thresholds gives one column each.</li><li><code>cluster(gm, X)</code> labels the rows of <code>X</code> with the 0-based components of a mixture (<code>gmdistribution</code> or a fit).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">cluster(
   [
     [0, 1, 1, 2],
@@ -68,7 +68,7 @@ cluster(source: Rows, argument: ClusterTreeOptions): number[] | number[][]</code
   ],
   { cutoff: 2, criterion: 'distance' }
 ); // =&gt; [1, 1, 2]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="gmdistribution.html"><code>gmdistribution</code></a> builds the mixture form; <code>hierarchicalClustering</code> (not in the public index) builds the tree.</p>
 </div>
 </body>

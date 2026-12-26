@@ -48,24 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; czt</div>
 </header>
-<h1>czt</h1>
+<h1 id="czt">czt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/transforms/chirp-z-objects.ts"><code>functions/src/signal/transforms/chirp-z-objects.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/transforms/chirp-z-objects.ts"><code>signal/src/signal/transforms/chirp-z-objects.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">czt(x: readonly ComplexRootInput[] | Float64Array, options?: ChirpZOptions, axis?: number): Complex[]
-czt(x: unknown, options?: ChirpZOptions, axis?: number): unknown[]
-czt(x: unknown, options?: ChirpZOptions, axis = -1): unknown[]</code></pre>
+czt(x: unknown, options?: ChirpZOptions, axis?: number): unknown[]</code></pre>
 <p><strong>See Also:</strong> <a href="cztPoints.html"><code>cztPoints</code></a> · <a href="../z/zoomFft.html"><code>zoomFft</code></a></p>
 <p>Chirp z-transform.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>czt(x, options?, axis?)</code> evaluates the z-transform on the points <code>a · w^-k</code> of a spiral (<code>m</code> of them by default), matching <code>scipy.signal.czt</code>; the defaults give the DFT.</li><li>A number or <code>Complex</code> in each argument; a matrix transforms along the axis (default -1).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const c = czt([1, 2, 3, 4]);
 c[1].re; // =&gt; -2
 c[1].im; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../z/zoomFft.html"><code>zoomFft</code></a> is the band-limited form, and <a href="../d-1/DiscreteChirpZTransform.html"><code>DiscreteChirpZTransform</code></a> the Wolfram call form.</p>
 </div>
 </body>

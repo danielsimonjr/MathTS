@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; inverseLaplaceTransform-2</div>
 </header>
-<h1>inverseLaplaceTransform</h1>
+<h1 id="inverselaplacetransform">inverseLaplaceTransform</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-core/transforms.ts"><code>functions/src/cas/symbolic-core/transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">inverseLaplaceTransform(expr: string | MathNode, sVar: string = 's', tVar: string = 't'): string</code></pre>
 <p><strong>See Also:</strong> <a href="../f-2/fourierSeries.html"><code>fourierSeries</code></a> · <a href="inverseLaplace.html"><code>inverseLaplace</code></a> · <a href="../j-l/laplace.html"><code>laplace</code></a> · <a href="../t-z/zTransform-2.html"><code>zTransform</code></a></p>
 <p>The inverse Laplace transform of a node or text.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>inverseLaplaceTransform(expr, s?, t?)</code> reads a MathNode or text, matches the lookup patterns, and falls back to the exact engine when the poles are too close to separate; without a form, it throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">inverseLaplaceTransform('1/(s^2 + 1)', 's', 't'); // =&gt; 'sin(1 * t)'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="inverseLaplace.html"><code>inverseLaplace</code></a>, <a href="ilaplace.html"><code>ilaplace</code></a>, <a href="../j-l/LaplaceTransform.html"><code>LaplaceTransform</code></a></p>
 </div>
 </body>

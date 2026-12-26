@@ -48,18 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; gpuMatmul</div>
 </header>
-<h1>gpuMatmul</h1>
+<h1 id="gpumatmul">gpuMatmul</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/fast-paths/gpu.ts"><code>functions/src/typed/fast-paths/gpu.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
+<p><strong>Optional dispatch:</strong> WebGPU (f32). Availability depends on the input and runtime policy.</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">function gpuMatmul(a: DenseMatrix, b: DenseMatrix): Promise&lt;DenseMatrix&gt;;</code></pre>
 <p><strong>See Also:</strong> <a href="gpuAdd.html"><code>gpuAdd</code></a> · <a href="gpuScale.html"><code>gpuScale</code></a> · <a href="gpuTranspose.html"><code>gpuTranspose</code></a></p>
 <p>Matrix multiplication on the WebGPU backend with CPU fallback.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>A</code>, <code>B</code> — <code>DenseMatrix</code> operands with compatible shapes.</li><li>Returns a <code>Promise&lt;DenseMatrix&gt;</code> in f32 precision on the device.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const A = new DenseMatrix([
   [1, 2],
   [3, 4],
@@ -68,8 +69,9 @@ const B = new DenseMatrix([
   [1, 0],
   [0, 1],
 ]);
-// `await gpuMatmul(A, B)` gives a DenseMatrix equal to A.</code></pre>
-<h2>See Also</h2>
+const result = await gpuMatmul(A, B);
+result.toArray(); // =&gt; [[1,2],[3,4]]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="gpuAdd.html"><code>gpuAdd</code></a>, <a href="gpuScale.html"><code>gpuScale</code></a>, <a href="gpuTranspose.html"><code>gpuTranspose</code></a>.</p>
 </div>
 </body>

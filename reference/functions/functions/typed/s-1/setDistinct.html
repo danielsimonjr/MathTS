@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; setDistinct</div>
 </header>
-<h1>setDistinct</h1>
+<h1 id="setdistinct">setDistinct</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/set.ts"><code>functions/src/typed/set.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,12 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">setDistinct(...args: unknown[]): unknown[] | OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="setCartesian.html"><code>setCartesian</code></a> · <a href="setDifference.html"><code>setDifference</code></a> · <a href="setDisjoint.html"><code>setDisjoint</code></a> · <a href="setEqual.html"><code>setEqual</code></a> · <a href="setIntersect.html"><code>setIntersect</code></a> · <a href="setIsSubset.html"><code>setIsSubset</code></a> · <a href="setIsSuperset.html"><code>setIsSuperset</code></a> · <a href="setMultiplicity.html"><code>setMultiplicity</code></a></p>
 <p>Distinct elements of the multiset, one copy each.</p>
-<h2>Details</h2>
-<ul><li><code>a</code> — Array input.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li>The result contains one copy of each value in natural order. Repeated values need not be adjacent in the input.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">setDistinct([1, 2, 2]); // =&gt; [1, 2]</code></pre>
-<h2>See Also</h2>
+<h3 id="scope">Scope</h3>
+<pre><code class="language-ts">setDistinct([3, 3, 1, 4, 1]); // =&gt; [1, 3, 4]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="setPowerset.html"><code>setPowerset</code></a>.</p>
 </div>
 </body>

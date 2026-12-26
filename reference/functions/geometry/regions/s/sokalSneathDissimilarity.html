@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; sokalSneathDissimilarity</div>
 </header>
-<h1>sokalSneathDissimilarity</h1>
+<h1 id="sokalsneathdissimilarity">sokalSneathDissimilarity</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/p4-spatial-distances-transforms.ts"><code>geometry/src/regions/p4-spatial-distances-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">sokalSneathDissimilarity(u: readonly (boolean | number)[], v: readonly (boolean | number)[]): number</code></pre>
 <p><strong>See Also:</strong> <a href="spatialBoundaryCorrection.html"><code>spatialBoundaryCorrection</code></a> · <a href="spatialPointSelect.html"><code>spatialPointSelect</code></a> · <a href="squaredEuclideanDistance.html"><code>squaredEuclideanDistance</code></a> · <a href="../t-y/transformationFunction.html"><code>transformationFunction</code></a> · <a href="../t-y/transformationMatrix.html"><code>transformationMatrix</code></a> · <a href="../t-y/travelDistance.html"><code>travelDistance</code></a> · <a href="../t-y/travelTime.html"><code>travelTime</code></a> · <a href="../t-y/unconstrainedParameters.html"><code>unconstrainedParameters</code></a></p>
 <p>Sokal–Sneath dissimilarity of two boolean vectors (Mathematica <code>SokalSneathDissimilarity</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Defined as <code>(c_TF + c_FT) / (2 * (c_TF + c_FT) + c_TT)</code>; disagreement counts double.</li><li>Inputs are equal-length boolean or <code>0/1</code> vectors; the result lies in <code>[0, 1]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">sokalSneathDissimilarity([1, 0, 1], [1, 1, 0]); // =&gt; 0.8</code></pre>
-<h2>See Also</h2>
-<p><code>jaccardDissimilarity</code>, <code>diceDissimilarity</code>, and <code>yuleDissimilarity</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../i-l/jaccardDissimilarity.html"><code>jaccardDissimilarity</code></a>, <a href="../d-f/diceDissimilarity.html"><code>diceDissimilarity</code></a>, and <a href="../t-y/yuleDissimilarity.html"><code>yuleDissimilarity</code></a>.</p>
 </div>
 </body>
 </html>

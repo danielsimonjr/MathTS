@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; pathGraph</div>
 </header>
-<h1>pathGraph</h1>
+<h1 id="pathgraph">pathGraph</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/graph-families.ts"><code>functions/src/graph/parity-1660/graph-families.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">pathGraph(vertices: number | readonly string[], options: FamilyGraphOptions = {}): Graph</code></pre>
 <p><strong>See Also:</strong> <a href="../e/expressionGraph.html"><code>expressionGraph</code></a> · <a href="../g-2/gridGraph.html"><code>gridGraph</code></a> · <a href="../h/hararyGraph.html"><code>hararyGraph</code></a> · <a href="../h/hypercubeGraph.html"><code>hypercubeGraph</code></a> · <a href="../i-1/incidenceGraph.html"><code>incidenceGraph</code></a> · <a href="../j-l/kirchhoffGraph.html"><code>kirchhoffGraph</code></a> · <a href="../j-l/knightTourGraph.html"><code>knightTourGraph</code></a> · <a href="petersenGraph.html"><code>petersenGraph</code></a></p>
 <p>Path graph on <code>n</code> vertices.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Joins vertex <code>i</code> to <code>i + 1</code>, so the graph holds <code>n - 1</code> edges for <code>n &gt;= 1</code>.</li><li><code>vertices</code> is a count, or a list of distinct names that gives the path order and the vertex names.</li><li><code>options.directed: true</code> orients every edge along the path.</li><li>A non-number, non-array argument throws <code>TypeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">numNodes(pathGraph(4)); // =&gt; 4
 numEdges(pathGraph(4)); // =&gt; 3</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const p = pathGraph(['a', 'b', 'c']);
 p.nodes.map((n) =&gt; n.name); // =&gt; [&quot;a&quot;,&quot;b&quot;,&quot;c&quot;]
 findNode(p, 'c'); // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c/cycleGraph.html"><code>cycleGraph</code></a>, <a href="../s/starGraph.html"><code>starGraph</code></a>, <a href="../t-u/treeGraph.html"><code>treeGraph</code></a>.</p>
 </div>
 </body>

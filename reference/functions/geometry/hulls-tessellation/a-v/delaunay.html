@@ -48,17 +48,17 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">hulls-tessellation</a> &rsaquo; delaunay</div>
 </header>
-<h1>delaunay</h1>
+<h1 id="delaunay">delaunay</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/hulls-tessellation/delaunay.ts"><code>geometry/src/hulls-tessellation/delaunay.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">delaunay(pointsInput: NativeMatrixInput&lt;number[][]&gt;): DelaunayResult</code></pre>
 <p>Delaunay triangulation as a structured result.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>delaunay(points)</code> returns <code>{ simplices }</code> where each simplex is a triple of 0-based input indices; empty for fewer than three points.</li><li>Bowyer–Watson in 2-D shares the same path as <code>delaunayTriangulation</code> (shapes) — all point indices stay inside the input, the super-triangle vertices are removed first.</li><li>For concave point sets and collinear duplicates the result may include triangles spanning the convex hull; alpha filtering goes through <code>alphaShape</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const d = delaunay([
   [0, 0],
   [2, 0],
@@ -68,8 +68,8 @@ th { background: var(--surface); }
 ]);
 d.simplices; // =&gt; [[0, 1, 4], [1, 2, 4], [2, 3, 4], [3, 0, 4]]</code></pre>
 <p>Every triangle of the square set contains the center point at index 4.</p>
-<h2>See Also</h2>
-<p><code>voronoi</code> computes the dual diagram; <code>delaunayn</code> (spatial) is the MATLAB-parity N-D wrapper.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="voronoi.html"><code>voronoi</code></a> computes the dual diagram; <a href="../../spatial/b-v/delaunayn.html"><code>delaunayn</code></a> (spatial) is the MATLAB-parity N-D wrapper.</p>
 </div>
 </body>
 </html>

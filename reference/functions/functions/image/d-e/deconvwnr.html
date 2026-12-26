@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; deconvwnr</div>
 </header>
-<h1>deconvwnr</h1>
+<h1 id="deconvwnr">deconvwnr</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-deconv/wiener-reg.ts"><code>functions/src/image/img-deconv/wiener-reg.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-deconv/wiener-reg.ts"><code>image/src/img-deconv/wiener-reg.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">deconvwnr(image: Image2D, psf: Image2D, nsr: number | Image2D = 0): Image2D</code></pre>
+<pre><code class="language-ts">deconvwnr(image: Image2D, psf: Image2D, nsr?: number | Image2D): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="deconvreg.html"><code>deconvreg</code></a></p>
 <p>Wiener-filter deconvolution of a blurred 2-D image and PSF pair (MATLAB <code>deconvwnr</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>deconvwnr(image, psf, nsr?)</code> computes <code>F_hat = conj(H)/(|H|^2 + nsr) * G</code> with <code>H = psf2otf(psf, size(image))</code> and <code>G = fft2(image)</code>, over circular (periodic) boundary.</li><li><code>nsr</code> is a scalar noise-to-signal power ratio (non-negative, default <code>0</code>: the pure inverse filter) or a 2-D array matching <code>image</code> with a per-frequency NSR.</li><li><code>nsr &gt; 0</code> trades sharpness for stability. Where <code>|H|^2 + nsr = 0</code> the frequency cell is set to <code>0</code>.</li><li>The PSF must fit inside the image; a larger PSF throws. The result is a fresh image; the input is never mutated.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>With <code>nsr = 0</code>, a uniform blur is undone exactly.</p>
 <pre><code class="language-ts">deconvwnr(
   [
@@ -68,7 +68,7 @@ th { background: var(--surface); }
   ],
   [[2]]
 ); // =&gt; [[1,2],[3,4]]</code></pre>
-<h3>Options</h3>
+<h3 id="options">Options</h3>
 <p>A positive <code>nsr</code> shrinks the estimate toward zero.</p>
 <pre><code class="language-ts">deconvwnr(
   [
@@ -78,9 +78,9 @@ th { background: var(--surface); }
   [[2]],
   0.5
 ); // =&gt; [[0.888888888888889,1.77777777777778],[2.66666666666667,3.555555555555555]]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>With <code>noisePower</code> left at <code>0</code>, <a href="deconvreg.html"><code>deconvreg</code></a> keeps <code>lagra</code> at the lower end of <code>lrRange</code> (<code>1e-9</code>), so it is nearly the pure inverse filter.</p>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="deconvreg.html"><code>deconvreg</code></a>, <a href="deconvlucy.html"><code>deconvlucy</code></a>, <a href="deconvblind.html"><code>deconvblind</code></a>, and <a href="edgetaper.html"><code>edgetaper</code></a> restore from the same blurred-PSF model.</p>
 </div>
 </body>

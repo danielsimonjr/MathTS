@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">composite</a> &rsaquo; subspaceAngles</div>
 </header>
-<h1>subspaceAngles</h1>
+<h1 id="subspaceangles">subspaceAngles</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/composite/linalg-extra2.ts"><code>functions/src/composite/linalg-extra2.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">subspaceAngles(AInput: NativeMatrixInput&lt;number[][]&gt;, BInput: NativeMatrixInput&lt;number[][]&gt;): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="choleskyDowndate.html"><code>choleskyDowndate</code></a> · <a href="choleskyUpdate.html"><code>choleskyUpdate</code></a> · <a href="fractionalMatrixPower.html"><code>fractionalMatrixPower</code></a> · <a href="signm.html"><code>signm</code></a></p>
 <p>Principal angles between the column spaces of two matrices, in radians, descending.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Each argument lists column vectors stacked vertically; the columns of each span a subspace.</li><li>Angles are sorted descending (largest first), matching <code>scipy.linalg.subspace_angles</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">subspaceAngles([[1], [0]], [[1], [0]]); // =&gt; [0]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">subspaceAngles([[1], [0]], [[0], [1]]); // =&gt; [1.5707963267948966]</code></pre>
-<h2>See Also</h2>
-<p><code>signm</code>, <code>singularValues</code>, and <code>fractionalMatrixPower</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="signm.html"><code>signm</code></a>, <a href="../../typed/s-2/singularValues.html"><code>singularValues</code></a>, and <a href="fractionalMatrixPower.html"><code>fractionalMatrixPower</code></a>.</p>
 </div>
 </body>
 </html>

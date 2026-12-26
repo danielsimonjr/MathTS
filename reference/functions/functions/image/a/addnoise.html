@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; addnoise</div>
 </header>
-<h1>addnoise</h1>
+<h1 id="addnoise">addnoise</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-enhance/noise-burst.ts"><code>functions/src/image/img-enhance/noise-burst.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-enhance/noise-burst.ts"><code>image/src/img-enhance/noise-burst.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">addnoise(image: NDImage, noiseType: AddnoiseType = 'uniform', level: number = 0.1, options: AddnoiseOptions = {}): NDImage</code></pre>
+<pre><code class="language-ts">addnoise(image: NDImage, noiseType?: AddnoiseType, level?: number, options?: AddnoiseOptions): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/burstinterpolant.html"><code>burstinterpolant</code></a> · <a href="../i-4/imnoise.html"><code>imnoise</code></a></p>
 <p>Adds uniform, Gaussian, or salt-and-pepper noise to an image matrix (Mathcad <code>addnoise</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>addnoise(image, noiseType?, level?, options?)</code> supports <code>'uniform'</code> (default: zero-mean noise in <code>[-level, +level]</code>), <code>'gaussian'</code> (standard deviation <code>level</code>), and <code>'salt &amp; pepper'</code> (flips fraction <code>level</code> of pixels to the image min and max).</li><li><code>level</code> is non-negative (default <code>0.1</code>); for <code>'salt &amp; pepper'</code> it is a density in <code>[0, 1]</code> and values above 1 throw.</li><li><code>options.seed</code> makes the output reproducible; <code>options.clipRange</code> clamps the result into <code>[min, max]</code> after the noise.</li><li>Noise is zero-mean per draw but not exactly zero-sum over the image.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p><code>level = 0</code> is the identity.</p>
 <pre><code class="language-ts">addnoise([[1, 2]], 'uniform', 0); // =&gt; [[1,2]]</code></pre>
-<h3>Options</h3>
+<h3 id="options">Options</h3>
 <p>A fixed seed reproduces the same draw.</p>
 <pre><code class="language-ts">addnoise([[1, 1]], 'uniform', 0.1, { seed: 42 }); // =&gt; [[1.0202207503840328,0.9896581117995084]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-4/imnoise.html"><code>imnoise</code></a> has MATLAB's full model list including Poisson and local variance.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; Binterp</div>
 </header>
-<h1>Binterp</h1>
+<h1 id="binterp">Binterp</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/bspline-ops.ts"><code>functions/src/numeric/splines-and-interpolation/bspline-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,16 +58,16 @@ Binterp(x: number, b: BinterpResult): number[]
 Binterp(vx: SplineVectorInput | number, vy: SplineVectorInput | BinterpResult, options: BinterpOptions = {}): BinterpResult | number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../m/make_interp_spline.html"><code>make_interp_spline</code></a> · <a href="../s-2/spap2.html"><code>spap2</code></a> · <a href="../s-2/spapi.html"><code>spapi</code></a> · <a href="../s-2/spaps.html"><code>spaps</code></a> · <a href="../s-2/spcrv.html"><code>spcrv</code></a> · <a href="../s-2/splev.html"><code>splev</code></a> · <a href="../s-3/splrep.html"><code>splrep</code></a> · <a href="../s-3/spmak.html"><code>spmak</code></a></p>
 <p>Mathcad B-spline interpolation with Durbin-Watson knot selection.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>Binterp(vx, vy, options?)</code> fits a least-squares B-spline of <code>options.degree</code> (default <code>3</code>) to <code>(vx, vy)</code> and returns a <code>BinterpResult</code> with <code>spline</code>, <code>knots</code>, <code>tck</code>, <code>dw</code> and an <code>evaluate(x)</code> method.</li><li>The knot count grows until the Durbin-Watson statistic <code>dw</code> of the fit residuals reaches <code>options.dwThreshold</code> (default <code>1.5</code>, targeting uncorrelated residuals near <code>DW = 2</code>), capped at <code>options.maxKnots</code>; explicit <code>options.knots</code> skip the selection.</li><li><code>Binterp(x, b)</code> evaluates a fit <code>b</code> (from <code>Binterp</code> or <code>Spline2</code>) at a scalar <code>x</code> in the Mathcad way, returning <code>[value, d1, d2, d3]</code> — the value and the first three derivatives.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const b = Binterp([0, 1, 2, 3, 4, 5], [1, 2, 3, 2, 1, 1], { degree: 2 });
 b.evaluate(1.5); // =&gt; 2.2258928571428576
 b.dw; // =&gt; 2.293650793650794</code></pre>
 <p>The Mathcad evaluation returns the value and three derivatives:</p>
 <pre><code class="language-ts">Binterp(1.5, Binterp([0, 1, 2, 3, 4, 5], [1, 2, 3, 2, 1, 1], { degree: 2, knots: [2, 4] })); // =&gt; [2.5500000000000007, 0.42857142857142827, -0.8571428571428583, 0]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d/DWS.html"><code>DWS</code></a> measures the statistic the knot selection drives, <a href="../s-1/Spline2.html"><code>Spline2</code></a> is the Mathcad sibling that segment-smooths to the same end, and <a href="bsplineFit.html"><code>bsplineFit</code></a> is the SciPy-tuple-shaped fit.</p>
 </div>
 </body>

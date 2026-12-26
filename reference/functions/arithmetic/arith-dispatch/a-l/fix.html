@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">arith-dispatch</a> &rsaquo; fix</div>
 </header>
-<h1>fix</h1>
+<h1 id="fix">fix</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/arith-dispatch/rounding-modular.ts"><code>arithmetic/src/arith-dispatch/rounding-modular.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,21 +60,24 @@ fix(args_0: Complex, args_1: number): Complex
 fix(args_0: Float64Array&lt;ArrayBufferLike&gt;): Float64Array&lt;ArrayBufferLike&gt;
 fix(args_0: Fraction): Fraction
 fix(args_0: bigint): bigint
-fix(args_0: bigint, args_1: number | BigNumber): bigint</code></pre>
+fix(args_0: bigint, args_1: number | BigNumber): bigint
+fix(args_0: number): number
+fix(args_0: number, args_1: number): number
+fix(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="ceil.html"><code>ceil</code></a> · <a href="floor.html"><code>floor</code></a> · <a href="floorDivide.html"><code>floorDivide</code></a> · <a href="gcd.html"><code>gcd</code></a> · <a href="lcm.html"><code>lcm</code></a> · <a href="../m-s/mod.html"><code>mod</code></a> · <a href="../m-s/norm.html"><code>norm</code></a> · <a href="../m-s/round.html"><code>round</code></a></p>
 <p>Round a value toward zero.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fix(x)</code> returns the integer part of <code>x</code>, rounding toward zero.</li><li><code>fix(x, n)</code> rounds toward zero to <code>n</code> decimal places; a <code>Unit</code> can be rounded with a valueless target unit.</li><li>Arrays and matrices map element-wise.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">fix(3.8); // =&gt; 3
 fix(-4.7); // =&gt; -4</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">fix([-3.7, 3.7]); // =&gt; [-3, 3]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">fix(3.212, 2); // =&gt; 3.21</code></pre>
-<h2>See Also</h2>
-<p><code>floor</code>, <code>ceil</code>, <code>round</code>, and <code>trunc</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="floor.html"><code>floor</code></a>, <a href="ceil.html"><code>ceil</code></a>, <a href="../m-s/round.html"><code>round</code></a>, and <a href="../../ufuncs/t-v/trunc.html"><code>trunc</code></a>.</p>
 </div>
 </body>
 </html>

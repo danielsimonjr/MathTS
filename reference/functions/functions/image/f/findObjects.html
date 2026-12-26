@@ -48,23 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; findObjects</div>
 </header>
-<h1>findObjects</h1>
+<h1 id="findobjects">findObjects</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-label/labeling.ts"><code>functions/src/image/img-label/labeling.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-label/labeling.ts"><code>image/src/img-label/labeling.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">findObjects(labels: NDImage, maxLabel: number = 0): ([number, number][] | null)[]</code></pre>
+<pre><code class="language-ts">findObjects(labels: NDImage, maxLabel?: number): ([number, number][] | null)[]</code></pre>
 <p><strong>See Also:</strong> <a href="../k-l/labeledComprehension.html"><code>labeledComprehension</code></a> · <a href="../n-q/ndLabel.html"><code>ndLabel</code></a> · <a href="../s-v/sumLabels.html"><code>sumLabels</code></a> · <a href="../s-v/valueIndices.html"><code>valueIndices</code></a></p>
 <p>Bounding boxes of a label array (SciPy <code>find_objects</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>findObjects(labels, maxLabel?)</code> returns one <code>[start, end]</code> pair per axis for each label <code>1..maxLabel</code> (or <code>1..max</code> when omitted) and <code>null</code> for missing labels.</li><li>The labels array must hold integers; fractional keys throw.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">findObjects([
   [1, 0],
   [2, 0],
 ]); // =&gt; [[[0,1],[0,1]],[[1,2],[0,1]]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-q/ndLabel.html"><code>ndLabel</code></a> produces the label image, and <a href="../i-2/imageMeasurements.html"><code>imageMeasurements</code></a> reports per-region measurements.</p>
 </div>
 </body>

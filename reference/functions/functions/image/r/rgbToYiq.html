@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; rgbToYiq</div>
 </header>
-<h1>rgbToYiq</h1>
+<h1 id="rgbtoyiq">rgbToYiq</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathcad/color-spaces.ts"><code>functions/src/image/img-mathcad/color-spaces.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathcad/color-spaces.ts"><code>image/src/img-mathcad/color-spaces.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">rgbToYiq(image: NDImage): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="../h/hlsToRgb.html"><code>hlsToRgb</code></a> · <a href="../h/hsvToRgb.html"><code>hsvToRgb</code></a> · <a href="rgbToHls.html"><code>rgbToHls</code></a> · <a href="rgbToHsv.html"><code>rgbToHsv</code></a> · <a href="rgbToYcbcr.html"><code>rgbToYcbcr</code></a> · <a href="../w-y/ycbcrToRgb.html"><code>ycbcrToRgb</code></a> · <a href="../w-y/yiqToRgb.html"><code>yiqToRgb</code></a></p>
 <p>RGB to YIQ (NTSC) with the BT.601 luma row and the standard I/Q rows (Mathcad <code>rgb_to_yiq</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rgbToYiq(image)</code> reads <code>[r, g, b]</code> in <code>[0, 1]</code> along the last axis of any-rank array and writes <code>[y, i, q]</code>.</li><li>The matrix is <code>[[0.299, 0.587, 0.114], [0.59590059, -0.27455667, -0.32134392], [0.21153661, -0.52273617, 0.31119955]]</code> — the Mathcad/NTSC convention.</li><li>The luma row equals the BT.601 luma used by <a href="rgbToYcbcr.html"><code>rgbToYcbcr</code></a>; I and Q are the orange-cyan and purple-green axes.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">rgbToYiq([1, 0, 0]); // =&gt; [0.299,0.59590059,0.21153661]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p><a href="../w-y/yiqToRgb.html"><code>yiqToRgb</code></a> is its matrix inverse, so the round trip is exact to float rounding.</p>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../w-y/yiqToRgb.html"><code>yiqToRgb</code></a> is the inverse, and <a href="rgbToYcbcr.html"><code>rgbToYcbcr</code></a> shares the luma row.</p>
 </div>
 </body>

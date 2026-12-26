@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; morphologicalGradient</div>
 </header>
-<h1>morphologicalGradient</h1>
+<h1 id="morphologicalgradient">morphologicalGradient</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-morph/nd-grey.ts"><code>functions/src/image/img-morph/nd-grey.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-morph/nd-grey.ts"><code>image/src/img-morph/nd-grey.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">morphologicalGradient(input: NDImage, options: GreyMorphOptions): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="../g/greyClosing.html"><code>greyClosing</code></a> · <a href="../g/greyDilation.html"><code>greyDilation</code></a> · <a href="../g/greyErosion.html"><code>greyErosion</code></a> · <a href="../g/greyOpening.html"><code>greyOpening</code></a> · <a href="morphologicalLaplace.html"><code>morphologicalLaplace</code></a></p>
 <p>Morphological gradient: dilation minus erosion (<code>scipy.ndimage.morphological_gradient</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>morphologicalGradient(input, options)</code> writes <code>greyDilation - greyErosion</code> over the same neighborhood, so flat regions read 0 and windows that contain an edge read the local contrast.</li><li>Options: <code>size</code> or <code>footprint</code>, <code>structure</code>, <code>mode</code> (default <code>'reflect'</code>), <code>cval</code>, <code>origin</code>, and <code>axes</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">morphologicalGradient([0, 0, 5, 0, 0], { size: 3, mode: 'constant', cval: 0 }); // =&gt; [0,5,5,5,0]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="morphologicalLaplace.html"><code>morphologicalLaplace</code></a> is the second-difference form, and <a href="../n-q/ndLaplace.html"><code>ndLaplace</code></a> is the linear analogue.</p>
 </div>
 </body>

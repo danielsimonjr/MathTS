@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">trig-dispatch</a> &rsaquo; inverseGudermannian</div>
 </header>
-<h1>inverseGudermannian</h1>
+<h1 id="inversegudermannian">inverseGudermannian</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-trigonometry"><code>@danielsimonjr/mathts-trigonometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/trigonometry/src/trig-dispatch/trig-variants.ts"><code>trigonometry/src/trig-dispatch/trig-variants.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,20 +60,22 @@ inverseGudermannian(x: number[]): number[]
 inverseGudermannian(x: number[][]): number[][]
 inverseGudermannian(x: readonly ElementwiseLeaf[]): unknown[]
 inverseGudermannian(x: DenseMatrix): DenseMatrix
-inverseGudermannian(x: SparseMatrix): SparseMatrix</code></pre>
+inverseGudermannian(x: SparseMatrix): SparseMatrix
+inverseGudermannian(x: TrigMatrix): TrigMatrix
+inverseGudermannian(x: unknown): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="dmsList.html"><code>dmsList</code></a> · <a href="fromDMS.html"><code>fromDMS</code></a> · <a href="gudermannian.html"><code>gudermannian</code></a> · <a href="haversineFn.html"><code>haversineFn</code></a> · <a href="inverseHaversine.html"><code>inverseHaversine</code></a> · <a href="sincUnnormalized.html"><code>sincUnnormalized</code></a></p>
 <p>Inverse Gudermannian function <code>gd^-1(x) = asinh(tan(x))</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Maps <code>(-pi/2, pi/2)</code> onto <code>(-Infinity, Infinity)</code>, returning <code>±Infinity</code> at <code>±pi/2</code>.</li><li>Returns <code>NaN</code> for <code>|x| &gt; pi/2</code> or non-finite input.</li><li>Accepts <code>number</code>, <code>Fraction</code>, <code>Float64Array</code>, <code>Array</code>, and <code>Matrix</code> inputs.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">inverseGudermannian(0); // =&gt; 0
 inverseGudermannian(0.5); // =&gt; 0.5222381032784403</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <pre><code class="language-ts">inverseGudermannian(Math.PI / 2); // =&gt; Infinity
 inverseGudermannian(2); // =&gt; NaN</code></pre>
-<h2>See Also</h2>
-<p><code>gudermannian</code> for the forward mapping.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="gudermannian.html"><code>gudermannian</code></a> for the forward mapping.</p>
 </div>
 </body>
 </html>

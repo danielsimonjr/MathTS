@@ -48,27 +48,26 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; interp1d</div>
 </header>
-<h1>interp1d</h1>
+<h1 id="interp1d">interp1d</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/interp1d.ts"><code>functions/src/numeric/splines-and-interpolation/interp1d.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/numeric/splines-and-interpolation/interp1d.ts"><code>signal/src/numeric/splines-and-interpolation/interp1d.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">interp1d(x: SplineVectorInput, y: SplineVectorInput, options?: Interp1dOptions | Interp1dKind): Interp1dCallable
 interp1d(x: SplineVectorInput, y: readonly (readonly number[])[], options?: Interp1dOptions | Interp1dKind): Interp1dMatrixCallable
-interp1d(x: NumericOrUnitVector, y: NumericOrUnitVector, options?: UnitInterp1dOptions | Interp1dKind): UnitInterp1dCallable
-interp1d(x: SplineVectorInput | NumericOrUnitVector, y: SplineVectorInput | readonly (readonly number[])[] | NumericOrUnitVector, options: Interp1dOptions | UnitInterp1dOptions | Interp1dKind = {}): Interp1dCallable | Interp1dMatrixCallable | Un...</code></pre>
+interp1d(x: NumericOrUnitVector, y: NumericOrUnitVector, options?: UnitInterp1dOptions | Interp1dKind): UnitInterp1dCallable</code></pre>
 <p><strong>See Also:</strong> <a href="interp.html"><code>interp</code></a> · <a href="interp1.html"><code>interp1</code></a> · <a href="interpft.html"><code>interpft</code></a> · <a href="../l-1/linterp.html"><code>linterp</code></a></p>
 <p>1-D interpolation object with method selection (SciPy <code>interp1d</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>interp1d(x, v, ...)</code> builds a SciPy-style interpolator object over equidistant or arbitrary samples; calling it with queries evaluates under the chosen method, and the object keeps the method, fill and bounds settings from construction.</li><li>MATLAB's method names map through <code>interp1</code>; the construction validates monotone nodes and accepts unit samples end to end.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>An interpolator object evaluates repeatedly:</p>
 <pre><code class="language-ts">const f = interp1d([0, 1, 2], [0, 1, 4]);
 f(0.5); // =&gt; 0.5
 f([1.5]); // =&gt; [2.5]</code></pre>
-<h2>See Also</h2>
-<p><a href="interp1.html"><code>interp1</code></a> is the stateless MATLAB-style call, and <code>csapi</code> builds splines in object form.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="interp1.html"><code>interp1</code></a> is the stateless MATLAB-style call, and <a href="../c-1/csapi.html"><code>csapi</code></a> builds splines in object form.</p>
 </div>
 </body>
 </html>

@@ -48,27 +48,33 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; besselK</div>
 </header>
-<h1>besselK</h1>
+<h1 id="besselk">besselK</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/special/bessel.ts"><code>functions/src/typed/special/bessel.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">besselK(args_0: number, args_1: number): number
-besselK(args_0: number, args_1: Float64Array&lt;ArrayBufferLike&gt;): Float64Array&lt;ArrayBufferLike&gt;
-besselK(args_0: Complex, args_1: Complex): Complex
-besselK(args_0: bigint | Fraction | BigNumber, args_1: number): number
-besselK(args_0: number, args_1: bigint | Fraction | BigNumber): number
-besselK(args_0: bigint | Fraction | BigNumber, args_1: bigint | Fraction | BigNumber): number
+<pre><code class="language-ts">besselK(args_0: Complex, args_1: Complex): Complex
+besselK(args_0: Complex, args_1: Complex, args_2: number | boolean): Complex
+besselK(args_0: Complex, args_1: number): Complex
+besselK(args_0: Complex, args_1: number, args_2: number | boolean): Complex
+besselK(args_0: bigint | BigNumber | Fraction, args_1: bigint | BigNumber | Fraction): number
+besselK(args_0: bigint | BigNumber | Fraction, args_1: number): number
 besselK(args_0: number, args_1: Complex): Complex
-besselK(args_0: Complex, args_1: number): Complex</code></pre>
+besselK(args_0: number, args_1: Complex, args_2: number | boolean): Complex
+besselK(args_0: number, args_1: Float64Array&lt;ArrayBufferLike&gt;): Float64Array&lt;ArrayBufferLike&gt;
+besselK(args_0: number, args_1: Float64Array&lt;ArrayBufferLike&gt;, args_2: number | boolean): Float64Array&lt;ArrayBufferLike&gt;
+besselK(args_0: number, args_1: bigint | BigNumber | Fraction): number
+besselK(args_0: number, args_1: number): number
+besselK(args_0: number, args_1: number, args_2: number | boolean): number
+besselK(...args: unknown[]): number | Complex | Float64Array&lt;ArrayBufferLike&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="besselI.html"><code>besselI</code></a> · <a href="besselIe.html"><code>besselIe</code></a> · <a href="besselJ.html"><code>besselJ</code></a> · <a href="besselJ0.html"><code>besselJ0</code></a> · <a href="besselJ1.html"><code>besselJ1</code></a> · <a href="besselJe.html"><code>besselJe</code></a> · <a href="besselKe.html"><code>besselKe</code></a> · <a href="besselY.html"><code>besselY</code></a></p>
 <p>Modified Bessel function of the second kind <code>K_v(x)</code>.</p>
-<h2>Details</h2>
-<ul><li><code>v</code>, <code>x</code> — Order and positive argument.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li>For fixed order <code>v</code>, this function decays exponentially for large positive <code>x</code>. A third argument of <code>true</code> scales the result by <code>exp(x)</code>.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">besselK(0, 1); // =&gt; 0.42102443824070834</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="besselKe.html"><code>besselKe</code></a> scales.</p>
 </div>
 </body>

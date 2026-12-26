@@ -48,20 +48,27 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; firwin</div>
 </header>
-<h1>firwin</h1>
+<h1 id="firwin">firwin</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/filter-design.ts"><code>functions/src/signal/filters/filter-design.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/filter-design.ts"><code>signal/src/signal/filters/filter-design.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">firwin(numtaps: number, cutoff: number | readonly number[], opts?: FirwinOptions): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../b-2/buttap.html"><code>buttap</code></a> · <a href="../b-2/butter.html"><code>butter</code></a> · <a href="../f-1/filtic.html"><code>filtic</code></a> · <a href="../k/kaiserAtten.html"><code>kaiserAtten</code></a> · <a href="../k/kaiserBeta.html"><code>kaiserBeta</code></a> · <a href="../l/lfilter.html"><code>lfilter</code></a> · <a href="../l/lfiltic.html"><code>lfiltic</code></a> · <a href="../s-1/sinc.html"><code>sinc</code></a></p>
 <p>FIR filter design by the window method.</p>
-<h2>Details</h2>
-<ul><li><code>firwin(numtaps, cutoff, opts?)</code> designs the FIR filter of <code>numtaps</code> taps (<code>1</code> or more) at the cutoff frequency or band edges, matching <code>scipy.signal.firwin</code>.</li><li>The cutoff is one value or a strictly increasing array of edges in <code>(0, fs/2)</code>; a single value designs a lowpass, two edges a bandpass, and more edges give the multiband design.</li><li>Options: <code>window</code> (name, <code>[name, param]</code>, or numeric array; default Hamming), <code>pass_zero</code> (boolean or band-type string; the 2-argument call keeps the DC gain at 1 for a lowpass), <code>width</code> (Kaiser transition width, which chooses the <code>beta</code> of <code>kaiserBeta</code>), <code>scale</code> (default <code>true</code>) and <code>fs</code>.</li><li>The result is the coefficient array.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">firwin(7, 0.4).length; // =&gt; 7</code></pre>
-<h2>See Also</h2>
+<h2 id="details">Details</h2>
+<ul><li><code>firwin(numtaps, cutoff, opts?)</code> designs the FIR filter of <code>numtaps</code> taps (<code>1</code> or more) at the cutoff frequency or band edges, matching <code>scipy.signal.firwin</code>.</li><li>Use one cutoff or a strictly increasing array of edges in <code>(0, fs/2)</code>. The default <code>fs</code> is 2, so frequencies are fractions of Nyquist.</li><li>By default <code>pass_zero</code> is true. One edge gives a lowpass and two edges give a bandstop. Set <code>pass_zero: false</code> for a highpass or bandpass, respectively. A passband containing Nyquist requires an odd number of taps.</li><li><code>window</code> accepts a name, a <code>[name, parameter]</code> pair or an array of window samples. The default is Hamming. Specifying a transition <code>width</code> selects a Kaiser window.</li><li>By default <code>scale</code> normalizes the gain at DC for a lowpass, at Nyquist for a highpass or at the center of the first interior passband. The result is the array of filter coefficients.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<p>Check that a scaled lowpass passes a constant signal with unit gain. The DC gain is the sum of the taps.</p>
+<pre><code class="language-ts">const taps = firwin(7, 0.4);
+taps.length; // =&gt; 7
+taps.reduce((sum, tap) =&gt; sum + tap, 0); // =&gt; 1</code></pre>
+<h3 id="options">Options</h3>
+<p>Pass frequencies from 1 to 2 kHz at a sample rate of 8 kHz. Check that the DC gain is below 0.01.</p>
+<pre><code class="language-ts">const band = firwin(31, [1000, 2000], { fs: 8000, pass_zero: 'bandpass' });
+Math.abs(band.reduce((sum, tap) =&gt; sum + tap, 0)) &lt; 0.01; // =&gt; true</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../k/kaiserBeta.html"><code>kaiserBeta</code></a> shapes the Kaiser window when <code>width</code> is given, and <a href="../l/lfilter.html"><code>lfilter</code></a> applies the filter to data.</p>
 </div>
 </body>

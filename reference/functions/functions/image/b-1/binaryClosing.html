@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; binaryClosing</div>
 </header>
-<h1>binaryClosing</h1>
+<h1 id="binaryclosing">binaryClosing</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-morph/nd-binary.ts"><code>functions/src/image/img-morph/nd-binary.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-morph/nd-binary.ts"><code>image/src/img-morph/nd-binary.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">binaryClosing(input: NDImage, options: NDBinaryMorphOptions = {}): NDImage</code></pre>
+<pre><code class="language-ts">binaryClosing(input: NDImage, options?: NDBinaryMorphOptions): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="binaryDilation.html"><code>binaryDilation</code></a> · <a href="binaryErosion.html"><code>binaryErosion</code></a> · <a href="binaryFillHoles.html"><code>binaryFillHoles</code></a> · <a href="binaryHitOrMiss.html"><code>binaryHitOrMiss</code></a> · <a href="binaryOpening.html"><code>binaryOpening</code></a> · <a href="binaryPropagation.html"><code>binaryPropagation</code></a></p>
 <p>Binary closing: dilation then erosion (<code>scipy.ndimage.binary_closing</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>binaryClosing(input, options?)</code> removes background features thinner than the structure; with the default <code>borderValue: 0</code> the final erosion clears pixels next to the border, as in SciPy.</li><li>Options follow <a href="binaryDilation.html"><code>binaryDilation</code></a>/<a href="binaryErosion.html"><code>binaryErosion</code></a>: <code>structure</code>, <code>iterations</code>, <code>mask</code>, <code>borderValue</code>, <code>origin</code>, and <code>axes</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A one-pixel pit stays with the zero border clearing it back.</p>
 <pre><code class="language-ts">binaryClosing(
   [
@@ -77,7 +77,7 @@ th { background: var(--surface); }
     cval: 0,
   }
 ); // =&gt; [[0,0,0],[0,1,0],[0,0,0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="binaryOpening.html"><code>binaryOpening</code></a> is the dual.</p>
 </div>
 </body>

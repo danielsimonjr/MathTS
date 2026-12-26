@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; hinfNorm</div>
 </header>
-<h1>hinfNorm</h1>
+<h1 id="hinfnorm">hinfNorm</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/analysis.ts"><code>functions/src/control/analysis.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">hinfNorm(sys: LtiModelInput, tol = 1e-9): HinfNormResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a-c/controllabilityMatrix.html"><code>controllabilityMatrix</code></a> · <a href="../a-c/ctrb.html"><code>ctrb</code></a> · <a href="../d/damp.html"><code>damp</code></a> · <a href="../d/dcgain.html"><code>dcgain</code></a> · <a href="h2Norm.html"><code>h2Norm</code></a> · <a href="../l-m/ltiNorm.html"><code>ltiNorm</code></a> · <a href="../n-o/observabilityMatrix.html"><code>observabilityMatrix</code></a> · <a href="../n-o/obsv.html"><code>obsv</code></a></p>
 <p>H-infinity peak gain and the frequency where it occurs.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Computes the peak gain by Bruinsma–Steinbuch Hamiltonian iteration, with <code>tol</code> as the relative accuracy and a default of <code>1e-9</code>.</li><li>Returns <code>{ norm, frequency }</code>, and <code>{ norm: Infinity, frequency: NaN }</code> for an unstable model or a pole on the stability boundary.</li><li>The resonant peak of <code>1 / (s^2 + 0.2 s + 1)</code> is near <code>5.025</code> at about <code>0.99</code> rad/s.</li><li>A non-proper model reports an infinite norm.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = hinfNorm(tf([1], [1, 0.2, 1]));
 Math.round(r.norm * 1e6) / 1e6; // =&gt; 5.025189</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="h2Norm.html"><code>h2Norm</code></a>, <a href="../l-m/ltiNorm.html"><code>ltiNorm</code></a>, <a href="getPeakGain.html"><code>getPeakGain</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; regionDilation</div>
 </header>
-<h1>regionDilation</h1>
+<h1 id="regiondilation">regionDilation</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-offsets/region-offsets.ts"><code>geometry/src/regions/region-offsets/region-offsets.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">regionDilation(region: RegionInput, by: number | RegionInput): GeometricRegionSpec</code></pre>
 <p><strong>See Also:</strong> <a href="regionBoundary.html"><code>regionBoundary</code></a> · <a href="regionErosion.html"><code>regionErosion</code></a> · <a href="../s/shellRegion.html"><code>shellRegion</code></a></p>
 <p>Minkowski dilation of a region by a structuring element (Mathematica <code>RegionDilation</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Results are exact (piecewise linear, or bounded by segments and circular arcs) for balls, spheres and shells with a radius; polygons, planar meshes, segments and points with a radius; convex polyhedra with a radius; and piecewise-linear pairs in 1-D to 3-D.</li><li>Other combinations keep exact membership and distance, and their measure comes from a grid mesh (relative error about <code>1e-3</code> in 2-D, <code>1e-2</code> in 3-D).</li><li>A curved structuring element may be replaced by an inscribed polygon; the measurement is exact where the distance kernel is.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">regionDilation(Disk([0, 0], 1), 0.5).measure(); // =&gt; 7.0685834705770345</code></pre>
-<h2>See Also</h2>
-<p><code>regionErosion</code>, <code>shellRegion</code>, and <code>distanceTransform</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="regionErosion.html"><code>regionErosion</code></a>, <a href="../s/shellRegion.html"><code>shellRegion</code></a>, and <a href="../d-f/distanceTransform.html"><code>distanceTransform</code></a>.</p>
 </div>
 </body>
 </html>

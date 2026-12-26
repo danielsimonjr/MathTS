@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; LinearRecurrence</div>
 </header>
-<h1>LinearRecurrence</h1>
+<h1 id="linearrecurrence">LinearRecurrence</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/recurrences/linear-recurrences.ts"><code>functions/src/cas/recurrences/linear-recurrences.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,13 +58,13 @@ LinearRecurrence(kernel: readonly number[], init: readonly number[], n: number |
 LinearRecurrence(kernel: readonly number[] | readonly bigint[], init: readonly number[] | readonly bigint[], n: number | readonly [number, number]): number[] | bigint[]</code></pre>
 <p><strong>See Also:</strong> <a href="../f-1/FindGeneratingFunction.html"><code>FindGeneratingFunction</code></a> · <a href="../f-1/FindLinearRecurrence.html"><code>FindLinearRecurrence</code></a></p>
 <p>The terms of a linear recurrence.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>LinearRecurrence(kernel, init, n)</code> gives the terms of <code>a(n) = c1*a(n-1) + ... + cd*a(n-d)</code> from the kernel coefficients and the first <code>d</code> initial values; with more <code>init</code> entries, the last <code>d</code> start the recurrence.</li><li><code>n</code> is the number of terms, or <code>[first, last]</code> for a range of indices from 1.</li><li>All entries as bigints give exact terms of any size; numbers give rounded terms.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">LinearRecurrence([1, 1], [1, 1], 6); // =&gt; [1, 1, 2, 3, 5, 8]
 LinearRecurrence([1n, 1n], [1n, 1n], [100, 100]); // =&gt; [354224848179261915075n]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-1/FindLinearRecurrence.html"><code>FindLinearRecurrence</code></a>, <a href="../r/RSolveValue.html"><code>RSolveValue</code></a>, <a href="../r/RecurrenceTable.html"><code>RecurrenceTable</code></a>.</p>
 </div>
 </body>

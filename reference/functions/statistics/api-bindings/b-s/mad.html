@@ -48,27 +48,30 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">api-bindings</a> &rsaquo; mad</div>
 </header>
-<h1>mad</h1>
+<h1 id="mad">mad</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/api-bindings/bindings.ts"><code>statistics/src/api-bindings/bindings.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">mad(a: readonly number[] | readonly (readonly number[])[] | (DenseMatrix | SparseMatrix)): number
+<pre><code class="language-ts">mad(a: readonly number[] | readonly (readonly number[])[] | Matrix): number
 mad(a: NumberTypedArray | Float32Array): number
-mad(a: readonly number[] | readonly (readonly number[])[] | (DenseMatrix | SparseMatrix), b: StatReduceOptions): n...
+mad(a: readonly number[] | readonly (readonly number[])[] | Matrix, b: StatReduceOptions): number
 mad(a: NumberTypedArray | Float32Array, b: StatReduceOptions): number
 mad&lt;T extends Fraction | BigNumber&gt;(a: ExactData&lt;T&gt;): T
 mad(a: ExactData&lt;bigint&gt;): bigint | Fraction
 mad(first: bigint, ...rest: bigint[]): bigint | Fraction
-mad(first: number, ...rest: number[]): number</code></pre>
+mad(first: number, ...rest: number[]): number
+mad&lt;T extends Fraction | BigNumber&gt;(first: T, ...rest: T[]): T
+mad(a: readonly unknown[] | Matrix | MatrixValue): unknown
+mad(a: readonly number[] | readonly (readonly number[])[] | Float64Array | Float32Array, opts: MadOptions): number</code></pre>
 <p><strong>See Also:</strong> <a href="corr.html"><code>corr</code></a> · <a href="gamma.html"><code>gamma</code></a> · <a href="kldivergence.html"><code>kldivergence</code></a> · <a href="median.html"><code>median</code></a> · <a href="mode.html"><code>mode</code></a> · <a href="prod.html"><code>prod</code></a> · <a href="quantileSeq.html"><code>quantileSeq</code></a></p>
 <p>Median absolute deviation about the median.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>mad(a)</code> computes the median of <code>|x - median(x)|</code> over a flat sample or a matrix.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">mad([1, 2, 3, 4]); // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="median.html"><code>median</code></a> centers it; <a href="../../smoothed-densities/k-m/ksdensity.html"><code>ksdensity</code></a> uses the same scale rule.</p>
 </div>
 </body>

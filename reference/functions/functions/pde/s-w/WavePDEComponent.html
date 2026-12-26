@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; WavePDEComponent</div>
 </header>
-<h1>WavePDEComponent</h1>
+<h1 id="wavepdecomponent">WavePDEComponent</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-symbolic/pde-scalar-components.ts"><code>functions/src/pde/pde-symbolic/pde-scalar-components.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,19 +56,22 @@ th { background: var(--surface); }
 <pre><code class="language-ts">WavePDEComponent(vars: PDEVariablesInput, pars: PDEWaveParams = {}): PDEComponentDescriptor</code></pre>
 <p><strong>See Also:</strong> <a href="../m-n/MassTransportPDEComponent.html"><code>MassTransportPDEComponent</code></a> · <a href="../p-r/PoissonPDEComponent.html"><code>PoissonPDEComponent</code></a> · <a href="SchrodingerPDEComponent.html"><code>SchrodingerPDEComponent</code></a></p>
 <p>Wolfram-style wave component <code>∂²u/∂t² + γ ∂u/∂t - ∇·(c² ∇u) - f = 0</code>.</p>
-<h2>Details</h2>
-<ul><li><code>WavePDEComponent(vars, pars?)</code> builds a frozen <code>PDEComponentDescriptor</code> with <code>kind: 'WavePDEComponent'</code>; <code>vars</code> must name a time variable — a purely spatial <code>vars</code> throws <code>WavePDEComponent: vars must name a time variable</code>.</li><li>Parameters: <code>WavePropagationSpeed</code> (default <code>1</code>), <code>DampingCoefficient</code> <code>γ</code> (default <code>0</code>) and <code>WaveSource</code> <code>f</code> (default <code>0</code>).</li><li>The terms are the second-time derivative, the diffusion form of the speed, and the source.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>WavePDEComponent(vars, pars?)</code> builds a <code>PDEComponentDescriptor</code> with <code>kind: 'WavePDEComponent'</code>; <code>vars</code> must name a time variable — a purely spatial <code>vars</code> throws <code>WavePDEComponent: vars must name a time variable</code>.</li><li>Parameters: <code>WavePropagationSpeed</code> (default <code>1</code>), <code>DampingCoefficient</code> <code>γ</code> (default <code>0</code>) and <code>WaveSource</code> <code>f</code> (default <code>0</code>).</li><li>The diffusion coefficient is the square of the speed. Nonzero damping adds a first time derivative, and a nonzero source adds a source term.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const d = WavePDEComponent(['u', ['x', 'y'], 't'], { WavePropagationSpeed: 2 });
-d.kind; // =&gt; 'WavePDEComponent'</code></pre>
-<h3>Possible Issues</h3>
-<pre><code class="language-ts">try {
+d.kind; // =&gt; 'WavePDEComponent'
+d.toCoefficients().c; // =&gt; 4</code></pre>
+<h3 id="possible-issues">Possible Issues</h3>
+<pre><code class="language-ts">let rejected = false;
+try {
   WavePDEComponent(['u', ['x', 'y']]);
 } catch (e) {
-  e instanceof RangeError; // =&gt; true
-}</code></pre>
-<h2>See Also</h2>
+  rejected = e instanceof TypeError;
+}
+rejected; // =&gt; true</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g-l/HelmholtzPDEComponent.html"><code>HelmholtzPDEComponent</code></a> is the frequency-domain analogue, and <a href="solvepde.html"><code>solvepde</code></a> solves the time-domain system.</p>
 </div>
 </body>

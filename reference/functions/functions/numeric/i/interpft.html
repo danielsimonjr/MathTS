@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; interpft</div>
 </header>
-<h1>interpft</h1>
+<h1 id="interpft">interpft</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/interp1d.ts"><code>functions/src/numeric/splines-and-interpolation/interp1d.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/numeric/splines-and-interpolation/interp1d.ts"><code>signal/src/numeric/splines-and-interpolation/interp1d.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">interpft(x: SplineVectorInput, n: number): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="interp.html"><code>interp</code></a> · <a href="interp1.html"><code>interp1</code></a> · <a href="interp1d.html"><code>interp1d</code></a> · <a href="../l-1/linterp.html"><code>linterp</code></a></p>
 <p>Fourier 1-D interpolation on an equispaced grid (MATLAB <code>interpft</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>interpft(v, n)</code> resamples the periodic band-limited signal <code>v</code> to <code>n</code> points by zero-padding (or truncating) its discrete Fourier transform; the samples are the equispaced nodes of one period.</li><li>With no other arguments the result covers the same time span; <code>opts</code> selects the axis for N-D input.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Resample four samples to six:</p>
 <pre><code class="language-ts">interpft([1, 2, 3, 4], 6); // =&gt; [1, 1.3839745962155616, 2.3839745962155607, 3, 4.116025403784438, 3.1160254037844384]</code></pre>
-<h2>See Also</h2>
-<p>The trigonometric interpolation behind it is the FFT in the <code>signal</code> domain, and <code>interp1</code> handles non-periodic samples.</p>
+<h2 id="see-also">See Also</h2>
+<p>The trigonometric interpolation behind it is the FFT in the <code>signal</code> domain, and <a href="interp1.html"><code>interp1</code></a> handles non-periodic samples.</p>
 </div>
 </body>
 </html>

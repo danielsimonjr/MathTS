@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; SolidMechanicsStress</div>
 </header>
-<h1>SolidMechanicsStress</h1>
+<h1 id="solidmechanicsstress">SolidMechanicsStress</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/mechanics/solid-mechanics.ts"><code>functions/src/numeric/mechanics/solid-mechanics.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">SolidMechanicsStress(strainInput: NativeMatrixInput&lt;number[][]&gt; | SolidMechanicsStrainResult, material: SolidMechanicsMaterial, options: SolidMechanicsStressOptions = {}): SolidMechanicsStressResult</code></pre>
 <p><strong>See Also:</strong> <a href="SolidDisplacementCondition.html"><code>SolidDisplacementCondition</code></a> · <a href="SolidFixedCondition.html"><code>SolidFixedCondition</code></a> · <a href="SolidMechanicsStrain.html"><code>SolidMechanicsStrain</code></a> · <a href="../t-w/VonMisesStress.html"><code>VonMisesStress</code></a></p>
 <p>Cauchy stress from strain under linear elasticity (Wolfram <code>SolidMechanicsStress</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>SolidMechanicsStress(strain, material, options?)</code> applies Hooke's law to the symmetric strain tensor — 3-D, 2-D plane stress or plane strain, the general anisotropic Voigt stiffness matrix <code>C</code>, or a thermoelastic strain shift — and returns the stress result <code>{ tensor, voigt, principal, invariants... }</code>.</li><li>The material carries the elastic moduli (<code>youngModulus</code>/<code>poissonRatio</code> or <code>lambda</code>/<code>mu</code>); <code>options.fromDisplacementGradient</code> accepts a raw displacement gradient.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Uniaxial strain under steel-like moduli:</p>
 <pre><code class="language-ts">const r = SolidMechanicsStress(
   [
@@ -69,8 +69,8 @@ th { background: var(--surface); }
   { youngModulus: 200e9, poissonRatio: 0.3 }
 );
 r.voigt[0]; // =&gt; 219780219.7802198</code></pre>
-<h2>See Also</h2>
-<p><a href="SolidMechanicsStrain.html"><code>SolidMechanicsStrain</code></a> builds the input, and <code>VonMisesStress</code> reduces the output.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="SolidMechanicsStrain.html"><code>SolidMechanicsStrain</code></a> builds the input, and <a href="../t-w/VonMisesStress.html"><code>VonMisesStress</code></a> reduces the output.</p>
 </div>
 </body>
 </html>

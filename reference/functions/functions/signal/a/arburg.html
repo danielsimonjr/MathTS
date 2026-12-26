@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; arburg</div>
 </header>
-<h1>arburg</h1>
+<h1 id="arburg">arburg</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/linear-prediction/ar-estimators.ts"><code>functions/src/signal/linear-prediction/ar-estimators.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/linear-prediction/ar-estimators.ts"><code>signal/src/signal/linear-prediction/ar-estimators.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">arburg(x: SignalInput, p: number): ArModel</code></pre>
 <p><strong>See Also:</strong> <a href="arcov.html"><code>arcov</code></a> · <a href="armcov.html"><code>armcov</code></a> · <a href="../b-1/burg.html"><code>burg</code></a> · <a href="../p-1/pburg.html"><code>pburg</code></a> · <a href="../p-1/pcov.html"><code>pcov</code></a> · <a href="../p-1/pmcov.html"><code>pmcov</code></a> · <a href="../p-2/pyulear.html"><code>pyulear</code></a></p>
 <p>Autoregressive model by Burg's method.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>arburg(x, p)</code> minimizes the sum of the forward and the backward prediction errors under the Levinson recursion, so the model is stable.</li><li>The order <code>p</code> must be below the signal length.</li><li>The result is <code>{ a, e, k }</code> with <code>a[0] = 1</code>: the prediction-error filter, the error power, and the reflection coefficients.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const m = arburg([1, 2, 1, 2, 1, 2, 1, 2], 2);
 m.a; // =&gt; [1, 0, -1]
 m.k; // =&gt; [-0.8, -1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="arcov.html"><code>arcov</code></a> and <a href="armcov.html"><code>armcov</code></a> fit the covariance methods, <a href="../b-1/burg.html"><code>burg</code></a> gives the filter alone, and <a href="../p-1/pburg.html"><code>pburg</code></a> is the spectrum of this model.</p>
 </div>
 </body>

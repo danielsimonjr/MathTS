@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; halfPlane</div>
 </header>
-<h1>halfPlane</h1>
+<h1 id="halfplane">halfPlane</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-primitives.ts"><code>geometry/src/regions/region-primitives.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">halfPlane(pOrPair: readonly number[] | readonly [readonly number[], readonly number[]], vOrW: readonly number[], w?: readonly number[]): HalfPlaneRegion</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/affineHalfSpace.html"><code>affineHalfSpace</code></a> · <a href="../a-b/affineSpace.html"><code>affineSpace</code></a> · <a href="../a-b/annulus.html"><code>annulus</code></a> · <a href="../a-b/boundaryMeshRegionQ.html"><code>boundaryMeshRegionQ</code></a> · <a href="../a-b/boundedRegionQ.html"><code>boundedRegionQ</code></a> · <a href="../c/canonicalizeRegion.html"><code>canonicalizeRegion</code></a> · <a href="../c/cone.html"><code>cone</code></a> · <a href="../c/conicHullRegion.html"><code>conicHullRegion</code></a></p>
 <p>Closed half-plane (Mathematica <code>HalfPlane</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Two-arg form: <code>halfPlane([p1, p2], w)</code> — the boundary line through <code>p1</code>, <code>p2</code> extended toward <code>w</code>.</li><li>Three-arg form: <code>halfPlane(p, v, w)</code> — boundary line <code>p + t * v</code> extended toward <code>w</code>.</li><li>The boundary line belongs to the region; <code>contains</code> is exact on the ray side.</li><li>Unbounded: <code>measure()</code> is <code>Infinity</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const hp = halfPlane(
   [
     [0, 0],
@@ -69,7 +69,7 @@ th { background: var(--surface); }
 );
 hp.contains([0, 1]); // =&gt; true
 hp.contains([0, -1]); // =&gt; false</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const hp = halfPlane(
   [
     [0, 0],
@@ -79,8 +79,8 @@ hp.contains([0, -1]); // =&gt; false</code></pre>
 );
 hp.contains([5, 0]); // =&gt; true
 hp.contains([5, -1]); // =&gt; false</code></pre>
-<h2>See Also</h2>
-<p><code>affineHalfSpace</code>, <code>hyperplane</code>, and <code>infinitePlane</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../a-b/affineHalfSpace.html"><code>affineHalfSpace</code></a>, <a href="hyperplane.html"><code>hyperplane</code></a>, and <a href="../i-l/infinitePlane.html"><code>infinitePlane</code></a>.</p>
 </div>
 </body>
 </html>

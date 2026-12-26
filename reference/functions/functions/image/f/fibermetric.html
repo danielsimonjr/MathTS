@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; fibermetric</div>
 </header>
-<h1>fibermetric</h1>
+<h1 id="fibermetric">fibermetric</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-spatial/derivatives.ts"><code>functions/src/image/img-spatial/derivatives.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-spatial/derivatives.ts"><code>image/src/img-spatial/derivatives.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">fibermetric(image: Image2D, thickness: number | readonly number[] = [4, 6, 8, 10, 12, 14], options: FibermetricOptions = {}): Image2D</code></pre>
+<pre><code class="language-ts">fibermetric(image: Image2D, thickness?: number | readonly number[], options?: FibermetricOptions): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="../m/maxhessiannorm.html"><code>maxhessiannorm</code></a> · <a href="../s-v/sobel.html"><code>sobel</code></a></p>
 <p>Multi-scale Frangi vesselness filter for elongated (tubular) structures (MATLAB <code>fibermetric</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fibermetric(image, thickness?, options?)</code> evaluates the scale-normalized Hessian at <code>sigma = thickness / 4</code> for each given width, computes the Frangi blobness/structureness response, keeps the maximum across scales, and normalizes to <code>[0, 1]</code>.</li><li><code>thickness</code> defaults to <code>[4, 6, 8, 10, 12, 14]</code> and must be positive; <code>objectPolarity</code> is <code>'bright'</code> (default) or <code>'dark'</code>; <code>structureSensitivity</code> controls background suppression and defaults to <code>0.01 * maxhessiannorm(image)</code>.</li><li>Output values lie in <code>[0, 1]</code>, higher for likely tubes.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Two bright lines of width 1 on a dark field respond, background is suppressed.</p>
 <pre><code class="language-ts">fibermetric([[0.05, 1, 0.05, 1, 0.05]], [2], { structureSensitivity: 1 }); // =&gt; [[0,0.23929458257219893,0,0.23929458257219893,0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m/maxhessiannorm.html"><code>maxhessiannorm</code></a> measures the Hessian scale this filter thresholds against.</p>
 </div>
 </body>

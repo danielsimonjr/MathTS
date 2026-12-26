@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; beckmannDist</div>
 </header>
-<h1>beckmannDist</h1>
+<h1 id="beckmanndist">beckmannDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/extended-families/radial-laws.ts"><code>statistics/src/families/extended-families/radial-laws.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">beckmannDist(mu1: number, mu2: number, sigma1: number, sigma2: number, rho?: number): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="../h-j/hoytDist.html"><code>hoytDist</code></a></p>
 <p>Beckmann distribution: the length of a binormal vector.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The means <code>mu1</code>, <code>mu2</code> are finite, the standard deviations <code>sigma1</code>, <code>sigma2</code> positive, and <code>rho</code> in <code>(-1, 1)</code>.</li><li>It is the law of <code>sqrt(X^2 + Y^2)</code> for correlated normal coordinates.</li><li>The Rayleigh, Rice and Hoyt laws are special cases.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">beckmannDist(0, 0, 1, 1).cdf(1); // =&gt; 0.39346934028736663</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../h-j/hoytDist.html"><code>hoytDist</code></a>, <a href="../r/riceDist.html"><code>riceDist</code></a>, <a href="../r/rayleighDist.html"><code>rayleighDist</code></a>, and <a href="../a-b/binormalDist.html"><code>binormalDist</code></a>.</p>
 </div>
 </body>

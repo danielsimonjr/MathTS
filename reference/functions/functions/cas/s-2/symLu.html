@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; symLu</div>
 </header>
-<h1>symLu</h1>
+<h1 id="symlu">symLu</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-matrix/symbolic-matrix.ts"><code>functions/src/cas/symbolic-matrix/symbolic-matrix.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">symLu(A: SymMatrixInput): SymbolicLuResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a-1/adjoint.html"><code>adjoint</code></a> · <a href="../c-1/colspace.html"><code>colspace</code></a> · <a href="../j-l/jordan.html"><code>jordan</code></a> · <a href="../j-l/logm.html"><code>logm</code></a> · <a href="../j-l/lu.html"><code>lu</code></a> · <a href="symChol.html"><code>symChol</code></a> · <a href="symColspace.html"><code>symColspace</code></a> · <a href="symCond.html"><code>symCond</code></a></p>
 <p>The LU factorization of a symbolic matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>symLu(A)</code> returns <code>{ L, U, P }</code> with unit lower-triangular <code>L</code>, upper-triangular <code>U</code>, and the permutation matrix <code>P</code> satisfying <code>P*A = L*U</code>, all exact.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">symLu([
   [2, 1],
   [4, 3],
 ]).U; // =&gt; [['2', '1'], ['0', '1']]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="symChol.html"><code>symChol</code></a>, <a href="../s-3/symRref.html"><code>symRref</code></a>, <a href="../j-l/lu.html"><code>lu</code></a>.</p>
 </div>
 </body>

@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; fillmissing2</div>
 </header>
-<h1>fillmissing2</h1>
+<h1 id="fillmissing2">fillmissing2</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/missing-data.ts"><code>statistics/src/descriptive-measures/missing-data.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">fillmissing2(A: readonly (readonly number[])[], method: FillMissing2Method, valueOrOpts?: number | readonly [number, number] | FillMissing2Options, opts?: FillMissing2Options): number[][]</code></pre>
-<p><strong>See Also:</strong> <a href="../a-c/allbetween.html"><code>allbetween</code></a> · <a href="../a-c/anymissing.html"><code>anymissing</code></a> · <a href="fillmissing.html"><code>fillmissing</code></a> · <a href="../i-l/isbetween.html"><code>isbetween</code></a> · <a href="../i-l/ismissing.html"><code>ismissing</code></a> · <a href="../p-r/rmmissing.html"><code>rmmissing</code></a> · <a href="../s/standardizeMissing.html"><code>standardizeMissing</code></a></p>
+<p><strong>See Also:</strong> <a href="../_-c/allbetween.html"><code>allbetween</code></a> · <a href="../_-c/anymissing.html"><code>anymissing</code></a> · <a href="fillmissing.html"><code>fillmissing</code></a> · <a href="../i-l/isbetween.html"><code>isbetween</code></a> · <a href="../i-l/ismissing.html"><code>ismissing</code></a> · <a href="../p-r/rmmissing.html"><code>rmmissing</code></a> · <a href="../s/standardizeMissing.html"><code>standardizeMissing</code></a></p>
 <p>Fill missing entries of a 2-D grid (<code>fillmissing2</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Methods: <code>'linear'</code> (barycentric interpolation over the grid), <code>'nearest'</code>, <code>'previous'</code>, <code>'next'</code>, <code>'movmean'</code>, <code>'movmedian'</code>, and <code>'constant'</code> (the value is required as an argument).</li><li><code>{ samplePoints: [rowCoords, colCoords] }</code> sets the grid coordinates (defaults to indices); <code>{ endValues: 'none' | 'nearest' | number }</code> controls behavior outside the convex hull (default <code>'none'</code>, NaN).</li><li><code>{ window }</code> is scalar or <code>[rowWin, colWin]</code> (default <code>3</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">fillmissing2(
   [
     [1, NaN],
@@ -67,9 +67,9 @@ th { background: var(--surface); }
   ],
   'nearest'
 ); // =&gt; [[1, 1], [3, 4]]</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <ul><li>The <code>'linear'</code> method leaves cells outside the convex hull NaN unless <code>{ endValues: 'nearest' }</code> fills them.</li></ul>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="fillmissing.html"><code>fillmissing</code></a> fills 1-D series.</p>
 </div>
 </body>

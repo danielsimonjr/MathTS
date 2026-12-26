@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; huberLoss</div>
 </header>
-<h1>huberLoss</h1>
+<h1 id="huberloss">huberLoss</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/scalar-losses.ts"><code>functions/src/scalar/scalar-losses.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,22 @@ th { background: var(--surface); }
 <pre><code class="language-ts">huberLoss(delta = HUBER_DELTA): ScalarLossDescriptor</code></pre>
 <p><strong>See Also:</strong> <a href="../a-f/dwdMarginLoss.html"><code>dwdMarginLoss</code></a> · <a href="../a-f/epsilonInsLoss.html"><code>epsilonInsLoss</code></a> · <a href="../a-f/expLoss.html"><code>expLoss</code></a> · <a href="hingeLoss.html"><code>hingeLoss</code></a> · <a href="l1DistLoss.html"><code>l1DistLoss</code></a> · <a href="l1EpsilonInsLoss.html"><code>l1EpsilonInsLoss</code></a> · <a href="l1HingeLoss.html"><code>l1HingeLoss</code></a> · <a href="l2DistLoss.html"><code>l2DistLoss</code></a></p>
 <p>Standard Huber loss as a <code>ScalarLossDescriptor</code> with configurable transition point <code>delta</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>L(r) = 0.5 <em> r²</code> for <code>|r| &lt;= delta</code>, <code>delta </em> (|r| - 0.5 * delta)</code> otherwise, where <code>r = pred - obs</code>.</li><li>Matches <code>LossFunctions.HuberLoss(delta)</code> (PySR / SymbolicRegression.jl 2.7.2). Default <code>delta = 1</code>; the same default is used by the fitter and the search ranker.</li><li>The descriptor is <code>{ name: 'huber', kind: 'distance', differentiable: true, value, deriv }</code>. <code>value(pred, obs)</code> evaluates <code>L</code> and <code>deriv(pred, obs)</code> evaluates <code>∂L/∂pred</code>; each multiplies by an optional <code>weight</code> (default <code>1</code>).</li><li><code>delta</code> must be a finite number <code>&gt; 0</code>; <code>0</code>, a negative value, <code>Infinity</code> or a non-number throws.</li><li>Pass the descriptor as <code>options.loss</code> to <code>fitScalarParameters</code> or <code>searchScalars</code>; the string name <code>'huber'</code> or the specification object <code>{ name: 'huber', delta: 2 }</code> is equivalent.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">huberLoss().name; // =&gt; 'huber'
 huberLoss().value(2, 0); // =&gt; 1.5
 huberLoss().value(0.5, 0); // =&gt; 0.125
 huberLoss(2).value(3, 0); // =&gt; 4</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">huberLoss().deriv(1.5, 0); // =&gt; 1
 huberLoss().deriv(0.5, 0); // =&gt; 0.5</code></pre>
-<h2>See Also</h2>
+<h3 id="applications">Applications</h3>
+<p>Compare equal increments in a residual on each side of the transition. Beyond the transition the penalty grows linearly.</p>
+<pre><code class="language-ts">const loss = huberLoss(1);
+[0, 0.5, 1, 1.5, 2].map((r) =&gt; loss.value(r, 0)); // =&gt; [0, 0.125, 0.5, 1, 1.5]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="l2DistLoss.html"><code>l2DistLoss</code></a>, <a href="l1DistLoss.html"><code>l1DistLoss</code></a>, and <a href="../p-s/smoothedL1HingeLoss.html"><code>smoothedL1HingeLoss</code></a> for the margin analogue.</p>
 </div>
 </body>

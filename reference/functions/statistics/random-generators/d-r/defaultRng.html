@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">random-generators</a> &rsaquo; defaultRng</div>
 </header>
-<h1>defaultRng</h1>
+<h1 id="defaultrng">defaultRng</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/random-generators/generator.ts"><code>statistics/src/random-generators/generator.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">defaultRng(seed?: DefaultRngInput): Generator</code></pre>
 <p>Constructs the NumPy-compatible <code>Generator</code> with its default PCG64 bit generator.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>defaultRng(seed)</code> follows <code>numpy.random.default_rng</code>: a passed <code>Generator</code> is returned as is, a <code>BitGenerator</code> is wrapped, and any other seed seeds a new <code>PCG64</code> through a <code>SeedSequence</code>.</li><li>The result carries the full NumPy surface: <code>random</code>, <code>integers</code>, <code>normal</code>, <code>beta</code>, <code>choice</code>, <code>shuffle</code>, <code>permutation</code> and the other samplers, bit-exact with NumPy.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const g = defaultRng(0);
 Array.from(g.random(3)); // =&gt; [0.6369616873214543, 0.2697867137638703, 0.04097352393619469]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="randomGeneratorState.html"><code>randomGeneratorState</code></a> snapshots its state; <a href="rng.html"><code>rng</code></a> is the MATLAB stream; <a href="randomVariate.html"><code>randomVariate</code></a> accepts it through <code>options.rng</code>.</p>
 </div>
 </body>

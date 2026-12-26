@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; vertexCapacity</div>
 </header>
-<h1>vertexCapacity</h1>
+<h1 id="vertexcapacity">vertexCapacity</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1661/vertex-accessors.ts"><code>functions/src/graph/parity-1661/vertex-accessors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,12 +58,12 @@ vertexCapacity(input: GraphInput, vertex: GraphNodeRef): number
 vertexCapacity(input: GraphInput, vertex?: GraphNodeRef): number[] | number</code></pre>
 <p><strong>See Also:</strong> <a href="../h/hasVertex.html"><code>hasVertex</code></a> · <a href="../i-2/isVertexCover.html"><code>isVertexCover</code></a> · <a href="../i-2/isVertexWeightedGraph.html"><code>isVertexWeightedGraph</code></a> · <a href="../i-2/isWeightedGraph.html"><code>isWeightedGraph</code></a> · <a href="../s/setVertexCapacity.html"><code>setVertexCapacity</code></a> · <a href="../s/setVertexWeight.html"><code>setVertexWeight</code></a> · <a href="vertexAdd.html"><code>vertexAdd</code></a> · <a href="vertexContract.html"><code>vertexContract</code></a></p>
 <p>Capacities of the vertices: the largest flow that may pass through each.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>A vertex without a capacity has capacity <code>Infinity</code>.</li><li><code>vertexCapacity(g, v)</code> returns one number, and <code>vertexCapacity(g)</code> an array in vertex order.</li><li><a href="../s/setVertexCapacity.html"><code>setVertexCapacity</code></a> writes a capacity.</li><li>The edge analogue is <a href="../e/edgeCapacity.html"><code>edgeCapacity</code></a>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">vertexCapacity(cycleGraph(4)).every((c) =&gt; c === Infinity); // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s/setVertexCapacity.html"><code>setVertexCapacity</code></a>, <a href="../e/edgeCapacity.html"><code>edgeCapacity</code></a>, <a href="../m-o/maxFlow.html"><code>maxFlow</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; beveledPolyhedron</div>
 </header>
-<h1>beveledPolyhedron</h1>
+<h1 id="beveledpolyhedron">beveledPolyhedron</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/meshes-polyhedra.ts"><code>geometry/src/regions/meshes-polyhedra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">beveledPolyhedron(poly: SolidPolyhedronRegionObject | { readonly vertices: readonly (readonly number[])[]; readonly faces: readonly (readonly number[])[]; }, ratio?: number): SolidPolyhedronRegionObject</code></pre>
 <p><strong>See Also:</strong> <a href="adjacentMeshCells.html"><code>adjacentMeshCells</code></a> · <a href="arrayMesh.html"><code>arrayMesh</code></a> · <a href="augmentedPolyhedron.html"><code>augmentedPolyhedron</code></a> · <a href="boundaryDiscretizeRegion.html"><code>boundaryDiscretizeRegion</code></a> · <a href="boundaryMesh.html"><code>boundaryMesh</code></a> · <a href="../c/canonicalizePolyhedron.html"><code>canonicalizePolyhedron</code></a> · <a href="../c/concaveHullMesh.html"><code>concaveHullMesh</code></a> · <a href="../c/connectedMeshComponents.html"><code>connectedMeshComponents</code></a></p>
 <p>Bevel (chamfer) a polyhedron by insetting each face (Mathematica <code>BeveledPolyhedron</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Each original face becomes an inset face, each original edge a bevel quad, and each original vertex a cap face.</li><li>The inset fraction <code>ratio</code> lies in <code>(0, 0.5)</code> (default <code>0.2</code>).</li><li>Works on a <code>PolyhedronRegion</code> or a plain <code>{ vertices, faces }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">beveledPolyhedron(Icosahedron()).vertices.length; // =&gt; 60</code></pre>
-<h2>See Also</h2>
-<p><code>augmentedPolyhedron</code>, <code>dualPolyhedron</code>, and <code>uniformPolyhedron</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="augmentedPolyhedron.html"><code>augmentedPolyhedron</code></a>, <a href="../d-f/dualPolyhedron.html"><code>dualPolyhedron</code></a>, and <a href="../t-y/uniformPolyhedron.html"><code>uniformPolyhedron</code></a>.</p>
 </div>
 </body>
 </html>

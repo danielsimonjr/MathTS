@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; geoDisplacement</div>
 </header>
-<h1>geoDisplacement</h1>
+<h1 id="geodisplacement">geoDisplacement</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/geodesy-astro.ts"><code>geometry/src/regions/geodesy-astro.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">geoDisplacement(arg1: number | readonly [number, number] | GeoPositionObject, arg2?: number | GeoPositionInput | GeoOptions, opts?: GeoOptions): GeoDisplacementObject</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/astroAngularSeparation.html"><code>astroAngularSeparation</code></a> · <a href="../a-b/astroPosition.html"><code>astroPosition</code></a> · <a href="geoBoundingBox.html"><code>geoBoundingBox</code></a> · <a href="geoBounds.html"><code>geoBounds</code></a> · <a href="geoDestination.html"><code>geoDestination</code></a> · <a href="geoDirection.html"><code>geoDirection</code></a> · <a href="geoPosition.html"><code>geoPosition</code></a> · <a href="../i-l/latitude.html"><code>latitude</code></a></p>
 <p>Geodesic displacement, frozen or measured (Mathematica <code>GeoDisplacement</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Constructor form: <code>geoDisplacement(distance, bearing)</code> or <code>geoDisplacement([distance, bearing])</code> freezes <code>{ distance, bearing }</code> with distance in metres (<code>{ units: 'km' }</code> for kilometres).</li><li>Measure form: <code>geoDisplacement(pos1, pos2, opts?)</code> computes the geodesic distance and initial bearing between the two positions.</li><li>The same WGS-84/sphere model switch as <code>geoDirection</code> applies.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">geoDisplacement(1000, 45).distance; // =&gt; 1000</code></pre>
-<h2>See Also</h2>
-<p><code>geoDirection</code>, <code>geoDestination</code>, and <code>travelDistance</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="geoDirection.html"><code>geoDirection</code></a>, <a href="geoDestination.html"><code>geoDestination</code></a>, and <a href="../t-y/travelDistance.html"><code>travelDistance</code></a>.</p>
 </div>
 </body>
 </html>

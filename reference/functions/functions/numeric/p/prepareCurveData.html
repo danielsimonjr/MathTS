@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; prepareCurveData</div>
 </header>
-<h1>prepareCurveData</h1>
+<h1 id="preparecurvedata">prepareCurveData</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/regression-fits/data-screening.ts"><code>functions/src/numeric/regression-fits/data-screening.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,13 +58,13 @@ prepareCurveData(xin: ScreeningData, yin: ScreeningData, win: ScreeningData): { 
 prepareCurveData(xin: ScreeningData, yin: ScreeningData, win?: ScreeningData): { x: number[]; y: number[]; w?: number[] }</code></pre>
 <p><strong>See Also:</strong> <a href="../g-h/Grubbs.html"><code>Grubbs</code></a> · <a href="../g-h/GrubbsClassic.html"><code>GrubbsClassic</code></a> · <a href="../t-w/ThreeSigma.html"><code>ThreeSigma</code></a> · <a href="../e/excludedata.html"><code>excludedata</code></a> · <a href="../f-1/filterNaN.html"><code>filterNaN</code></a> · <a href="../l-1/localmax.html"><code>localmax</code></a> · <a href="../l-1/localmin.html"><code>localmin</code></a> · <a href="../m/markNaN.html"><code>markNaN</code></a></p>
 <p>Normalize curve-fit inputs (MATLAB <code>prepareCurveData</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>prepareCurveData(x, y)</code> validates the curve data — equal lengths, all finite — and returns the <code>{ x, y }</code> pair the fit functions accept; rows of a matrix split where the model needs scattered points.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">prepareCurveData([0, 1, 2], [1, 4, 9]); // =&gt; { x: [0, 1, 2], y: [1, 4, 9] }</code></pre>
-<h2>See Also</h2>
-<p><code>prepareSurfaceData</code> is the 2-D form, and <a href="../f-1/fitCurve.html"><code>fitCurve</code></a> consumes the pair.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="prepareSurfaceData.html"><code>prepareSurfaceData</code></a> is the 2-D form, and <a href="../f-1/fitCurve.html"><code>fitCurve</code></a> consumes the pair.</p>
 </div>
 </body>
 </html>

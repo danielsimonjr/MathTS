@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; findShortestTour</div>
 </header>
-<h1>findShortestTour</h1>
+<h1 id="findshortesttour">findShortestTour</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/discrete-algorithms.ts"><code>functions/src/combinatorics/discrete-algorithms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">findShortestTour(input: readonly number[] | readonly (readonly number[])[], options?: ShortestTourOptions): ShortestTourResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/axiomaticTheory.html"><code>axiomaticTheory</code></a> · <a href="../c-e/clusteringTree.html"><code>clusteringTree</code></a> · <a href="findEquationalProof.html"><code>findEquationalProof</code></a> · <a href="generateSymmetricKey.html"><code>generateSymmetricKey</code></a> · <a href="../s-u/substitutionSystem.html"><code>substitutionSystem</code></a></p>
 <p>Find a shortest closed tour through a set of points or a distance matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>findShortestTour(points)</code> returns <code>{ length, tour, exact }</code>; the tour starts and ends at vertex 0 and visits every point once.</li><li>It uses exact Held–Karp dynamic programming for at most 16 points by default and a nearest-neighbor plus 2-opt heuristic above that.</li><li>A distance matrix can be supplied with <code>{ isDistanceMatrix: true }</code>; empty input gives an empty tour and one point gives <code>[0]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">findShortestTour([
   [0, 0],
   [3, 4],
@@ -70,10 +70,10 @@ findShortestTour([
   [3, 4],
   [0, 3],
 ]).tour; // =&gt; [0, 2, 1, 0]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">findShortestTour([]); // =&gt; {&quot;length&quot;:0,&quot;tour&quot;:[],&quot;exact&quot;:true}
 findShortestTour([[3, 4]]); // =&gt; {&quot;length&quot;:0,&quot;tour&quot;:[0],&quot;exact&quot;:true}</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-e/clusteringTree.html"><code>clusteringTree</code></a> for point-set structure and <a href="../h-m/hammingDistance.html"><code>hammingDistance</code></a> for a different distance between sequences.</p>
 </div>
 </body>

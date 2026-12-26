@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">spatial-statistics</a> &rsaquo; PointStatisticFunction</div>
 </header>
-<h1>PointStatisticFunction</h1>
+<h1 id="pointstatisticfunction">PointStatisticFunction</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/spatial-statistics/point-functions.ts"><code>statistics/src/spatial-statistics/point-functions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">PointStatisticFunction(points: readonly number[] | readonly (readonly number[])[], statistic: PointStatisticName, opts?: PointStatisticFunctionOptions): PointStatistic</code></pre>
 <p><strong>See Also:</strong> <a href="PointDensityFunction.html"><code>PointDensityFunction</code></a></p>
 <p>Summary statistic of a point pattern as a callable function of the distance.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>statistic</code> is 'RipleyK', 'BesagL', 'NearestNeighborG', 'EmptySpaceF' or 'PairCorrelationG'; each accepts the options of its own function ('bounds', 'correction', 'gridSize', 'bandwidth' as applicable).</li><li>The callable carries <code>statistic</code> (the name) and accepts one radius or an array of radii; a flat array is a 1-D pattern.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const k = PointStatisticFunction(
   [
     [0, 0],
@@ -80,7 +80,7 @@ k(1.5); // =&gt; 2.6666666666666665
 k.statistic; // =&gt; 'RipleyK'
 const g = PointStatisticFunction([0, 1, 2, 3], 'NearestNeighborG');
 g(0.5); // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="ripleyK.html"><code>ripleyK</code></a> is the scalar Ripley K form; <a href="PointDensityFunction.html"><code>PointDensityFunction</code></a> is the intensity view.</p>
 </div>
 </body>

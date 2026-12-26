@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; setAlphaChannel</div>
 </header>
-<h1>setAlphaChannel</h1>
+<h1 id="setalphachannel">setAlphaChannel</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/image-frames.ts"><code>functions/src/image/img-objects/image-frames.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/image-frames.ts"><code>image/src/img-objects/image-frames.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">setAlphaChannel(image: RasterImage, alpha: number | Image2D = 1): RasterImage</code></pre>
+<pre><code class="language-ts">setAlphaChannel(image: RasterImage, alpha?: number | Image2D): RasterImage</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/borderDimensions.html"><code>borderDimensions</code></a> · <a href="../i-1/imageAssemble.html"><code>imageAssemble</code></a> · <a href="../i-1/imageCompose.html"><code>imageCompose</code></a> · <a href="../i-1/imageCrop.html"><code>imageCrop</code></a> · <a href="../i-2/imagePad.html"><code>imagePad</code></a> · <a href="../i-2/imagePartition.html"><code>imagePartition</code></a> · <a href="../i-2/imageReflect.html"><code>imageReflect</code></a> · <a href="../i-2/imageResize.html"><code>imageResize</code></a></p>
 <p>Writes the alpha plane of an image (Wolfram <code>SetAlphaChannel</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>setAlphaChannel(image, alpha?)</code> appends (or replaces) the alpha channel with a scalar (default <code>1</code>) or an <code>H x W</code> plane; the plane must match the image size.</li><li>The output raster has the channel count plus the alpha channel.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Adding alpha grows the raster by one channel plane.</p>
 <pre><code class="language-ts">setAlphaChannel([[1]], [[0.5]]).length; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a/alphaChannel.html"><code>alphaChannel</code></a> reads the plane, and <a href="../r/removeAlphaChannel.html"><code>removeAlphaChannel</code></a> drops it.</p>
 </div>
 </body>

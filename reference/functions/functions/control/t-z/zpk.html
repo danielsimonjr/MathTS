@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; zpk</div>
 </header>
-<h1>zpk</h1>
+<h1 id="zpk">zpk</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/models.ts"><code>functions/src/control/models.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">zpk(zerosOrSys: LtiModel | StateSpaceRecord | readonly ControlComplexInput[], poles?: readonly ControlComplexInput[], gain?: number, dtOrOpts?: DtOrOptions): ZerosPolesGainModel</code></pre>
 <p><strong>See Also:</strong> <a href="../d/dlti.html"><code>dlti</code></a> · <a href="../i-k/isLtiModel.html"><code>isLtiModel</code></a> · <a href="../l-m/lti.html"><code>lti</code></a> · <a href="../s-1/ss.html"><code>ss</code></a> · <a href="tf.html"><code>tf</code></a></p>
 <p>Build a zero-pole-gain model, or convert a single-input single-output model to one.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>zpk(zeros, poles, gain)</code> builds the model from real or complex roots.</li><li><code>zpk(sys)</code> converts a single-input single-output model.</li><li>The last argument is the sample period, where <code>0</code> means continuous and a positive value discrete, or a model options record.</li><li>A zero is stored as a complex record with <code>re</code> and <code>im</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const g = zpk([-1], [-2, -3], 4);
 g.z; // =&gt; [{&quot;re&quot;:-1,&quot;im&quot;:0}]
 g.k; // =&gt; 4</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="tf.html"><code>tf</code></a>, <a href="../s-1/ss.html"><code>ss</code></a>, <a href="zpkdata.html"><code>zpkdata</code></a>, <a href="zpk2ss.html"><code>zpk2ss</code></a>.</p>
 </div>
 </body>

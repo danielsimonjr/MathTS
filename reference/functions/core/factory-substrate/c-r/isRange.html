@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">factory-substrate</a> &rsaquo; isRange</div>
 </header>
-<h1>isRange</h1>
+<h1 id="isrange">isRange</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-core"><code>@danielsimonjr/mathts-core</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/core/src/factory-substrate/predicates/factory-guards.ts"><code>core/src/factory-substrate/predicates/factory-guards.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">isRange(x: unknown): x is Range &amp; RangeInterface</code></pre>
 <p><strong>See Also:</strong> <a href="isBigNumber.html"><code>isBigNumber</code></a> · <a href="isIndex.html"><code>isIndex</code></a> · <a href="isUnit.html"><code>isUnit</code></a></p>
 <p>Test whether a value is a <code>Range</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>True when <code>isRange === true</code> on the constructor prototype of the value, so a plain object with a <code>start</code>, <code>end</code> and <code>step</code> is not enough.</li><li>The instance must also satisfy the range interface (start, end, step access) that the matrix indexing path consumes.</li><li>Returns <code>false</code> for non-objects and for <code>null</code> without throwing.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">isRange(new Range(1, 5)); // =&gt; true
 isRange([1, 5]); // =&gt; false</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">isRange({ start: 1, end: 5, step: 1 }); // =&gt; false
 isRange(null); // =&gt; false</code></pre>
-<h2>See Also</h2>
-<p><code>isIndex</code>, <code>isMatrix</code>, and <code>isRangeNode</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="isIndex.html"><code>isIndex</code></a>, <a href="../../../functions/matrix-functions/i-t/isMatrix.html"><code>isMatrix</code></a>, and <a href="../../type-guards/i-2/isRangeNode.html"><code>isRangeNode</code></a>.</p>
 </div>
 </body>
 </html>

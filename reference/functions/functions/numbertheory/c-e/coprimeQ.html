@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; coprimeQ</div>
 </header>
-<h1>coprimeQ</h1>
+<h1 id="coprimeq">coprimeQ</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/predicates.ts"><code>functions/src/numbertheory/parity-1662/predicates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">coprimeQ(...values: readonly (number | bigint)[]): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="compositeQ.html"><code>compositeQ</code></a> · <a href="divisible.html"><code>divisible</code></a> · <a href="divisorSum.html"><code>divisorSum</code></a> · <a href="evenQ.html"><code>evenQ</code></a> · <a href="../f-h/factorIntegerPower.html"><code>factorIntegerPower</code></a> · <a href="../f-h/gcdExtended.html"><code>gcdExtended</code></a> · <a href="../i-l/isElementOf.html"><code>isElementOf</code></a> · <a href="../i-l/isPrimitiveRoot.html"><code>isPrimitiveRoot</code></a></p>
 <p>Test whether every pair of a list of integers is relatively prime.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>coprimeQ(...values)</code> checks <code>gcd(|a|, |b|) = 1</code> for every pair of arguments, matching Wolfram <code>CoprimeQ</code>.</li><li>The test is pairwise, not just on the overall gcd: <code>coprimeQ(6, 10, 15)</code> is false even though the three numbers have gcd 1.</li><li>At least two integer arguments are required; bigint input is supported.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">coprimeQ(7, 10); // =&gt; true
 coprimeQ(6, 10, 15); // =&gt; false</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">coprimeQ(7, 10, 11); // =&gt; true
 coprimeQ(0, 1); // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-h/gcdExtended.html"><code>gcdExtended</code></a> for the gcd and Bézout coefficients and <a href="divisible.html"><code>divisible</code></a> for divisibility tests.</p>
 </div>
 </body>

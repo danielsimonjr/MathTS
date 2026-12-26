@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; groupStabilizerChain</div>
 </header>
-<h1>groupStabilizerChain</h1>
+<h1 id="groupstabilizerchain">groupStabilizerChain</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/permutation-groups.ts"><code>functions/src/combinatorics/permutation-groups.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">groupStabilizerChain(group: GroupInput, base?: readonly number[]): StabilizerChainLevel[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/abelianGroup.html"><code>abelianGroup</code></a> · <a href="../a-b/alternatingGroup.html"><code>alternatingGroup</code></a> · <a href="../c-e/cyclicGroup.html"><code>cyclicGroup</code></a> · <a href="../c-e/dihedralGroup.html"><code>dihedralGroup</code></a> · <a href="groupActionBase.html"><code>groupActionBase</code></a> · <a href="groupCentralizer.html"><code>groupCentralizer</code></a> · <a href="groupElementFromWord.html"><code>groupElementFromWord</code></a> · <a href="groupElementPosition.html"><code>groupElementPosition</code></a></p>
 <p>Compute a Schreier–Sims stabilizer chain with base, orbits, and transversals.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>groupStabilizerChain(group)</code> returns the levels <code>G^(0) &gt;= G^(1) &gt;= ...</code> with <code>basePoint</code>, <code>orbit</code>, <code>transversal</code>, <code>generators</code>, and <code>order</code>.</li><li>An optional base array fixes the preferred base prefix.</li><li>The product of the orbit lengths is the group order.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">groupStabilizerChain(symmetricGroup(3)).map((level) =&gt; level.basePoint); // =&gt; [0, 1]
 groupStabilizerChain(symmetricGroup(3)).map((level) =&gt; level.order); // =&gt; [6n, 2n]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">groupStabilizerChain(cyclicGroup(4)).length; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="groupActionBase.html"><code>groupActionBase</code></a> for the base points, <a href="groupOrder.html"><code>groupOrder</code></a> for the product of orbit lengths, and <a href="groupStabilizer.html"><code>groupStabilizer</code></a> for individual stabilizers.</p>
 </div>
 </body>

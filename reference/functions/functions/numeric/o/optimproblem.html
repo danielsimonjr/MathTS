@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; optimproblem</div>
 </header>
-<h1>optimproblem</h1>
+<h1 id="optimproblem">optimproblem</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/optim-problem/optim-problem-solver.ts"><code>functions/src/numeric/optim-problem/optim-problem-solver.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">optimproblem(fields: OptimproblemFields = {}): OptimizationProblem</code></pre>
 <p><strong>See Also:</strong> <a href="../e/eqnproblem.html"><code>eqnproblem</code></a></p>
 <p>Optimization problem with objective and constraints (MATLAB <code>optimproblem</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>optimproblem({ objective, constraints?, description? })</code> bundles the objective expression (minimized by default; <code>objectiveSense: 'maximize'</code> flips it) with the constraint array into a problem solve-ready via <code>solve(x0?, options?)</code> or <code>solveOptimProblem</code>.</li><li>The result exposes the fields as properties; <code>eqnproblem</code> is the equation counterpart.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A bounded quadratic program:</p>
 <pre><code class="language-ts">const x = optimvar('x');
 const prob = optimproblem({ objective: x.plus(1) });
 prob.objectiveSense; // =&gt; 'minimize'</code></pre>
-<h2>See Also</h2>
-<p><code>optimvar</code> declares the variables, <code>evaluateOptimExpr</code> reads values back, and <code>solveOptimProblem</code> dispatches.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="optimvar.html"><code>optimvar</code></a> declares the variables, <a href="../e/evaluateOptimExpr.html"><code>evaluateOptimExpr</code></a> reads values back, and <a href="../s-2/solveOptimProblem.html"><code>solveOptimProblem</code></a> dispatches.</p>
 </div>
 </body>
 </html>

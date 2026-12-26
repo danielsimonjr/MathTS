@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; dirichletDist</div>
 </header>
-<h1>dirichletDist</h1>
+<h1 id="dirichletdist">dirichletDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/multivariate-families/dirichlet.ts"><code>statistics/src/families/multivariate-families/dirichlet.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">dirichletDist(alpha: ArrayLike&lt;number&gt;): DirichletDistribution</code></pre>
 <p>Dirichlet distribution on the probability simplex.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>alpha</code> has at least two positive concentration parameters.</li><li>The mean of component <code>i</code> is <code>alpha_i/sum(alpha)</code>; <code>marginal(i)</code> is a beta law.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">dirichletDist([2, 3, 5]).mean; // =&gt; [0.2, 0.3, 0.5]
 dirichletDist([2, 3, 5]).variance; // =&gt; [0.014545454545454545, 0.019090909090909092, 0.022727272727272728]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-b/betaDist.html"><code>betaDist</code></a>, <a href="../c-d/dirichletMultinomialDist.html"><code>dirichletMultinomialDist</code></a>, <a href="../m/multinomialDist.html"><code>multinomialDist</code></a>, and <a href="../m/marginalDist.html"><code>marginalDist</code></a>.</p>
 </div>
 </body>

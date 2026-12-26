@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; lsiminfo</div>
 </header>
-<h1>lsiminfo</h1>
+<h1 id="lsiminfo">lsiminfo</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/simulation.ts"><code>functions/src/control/simulation.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">lsiminfo(yInput: ControlVectorInput, tOrOpts?: ControlVectorInput | LsimInfoOptions, yfinalOrOpts?: number | LsimInfoOptions, maybeOpts?: LsimInfoOptions): LsimInfoResult</code></pre>
 <p><strong>See Also:</strong> <a href="../d/dimpulse.html"><code>dimpulse</code></a> · <a href="../d/dlsim.html"><code>dlsim</code></a> · <a href="../d/dstep.html"><code>dstep</code></a> · <a href="../i-k/impulse.html"><code>impulse</code></a> · <a href="../i-k/initial.html"><code>initial</code></a> · <a href="lsim.html"><code>lsim</code></a> · <a href="../s-1/stateResponse.html"><code>stateResponse</code></a> · <a href="../s-1/step.html"><code>step</code></a></p>
 <p>Response characteristics of a simulated trajectory.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>{ settlingTime, min, minTime, max, maxTime }</code>.</li><li>The time vector defaults to <code>0 .. N-1</code>, and <code>yfinal</code> defaults to the last sample.</li><li>The settling time uses the <code>2</code> percent band around <code>yfinal</code> with linear interpolation.</li><li><code>opts</code> changes the settling threshold.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = lsiminfo([0, 0.5, 0.9, 0.99, 1.0], [0, 1, 2, 3, 4]);
 r.settlingTime; // =&gt; 2.888888888888889
 r.max; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-1/stepinfo.html"><code>stepinfo</code></a>, <a href="lsim.html"><code>lsim</code></a>, <a href="../s-1/step.html"><code>step</code></a>.</p>
 </div>
 </body>

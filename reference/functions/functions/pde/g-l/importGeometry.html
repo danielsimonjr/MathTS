@@ -48,23 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; importGeometry</div>
 </header>
-<h1>importGeometry</h1>
+<h1 id="importgeometry">importGeometry</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-geometry/geometry-constructors.ts"><code>functions/src/pde/pde-geometry/geometry-constructors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">importGeometry(modelOrSource: | GeometryAttachableModel | string | Uint8Array | ArrayBuffer | { vertices: number[][]; triangles: Array&lt;[number, number, number]&gt; }, sourceArg?: | string | Uint8Array | ArrayBuffer | { vertices: number[][]; triangles: Ar...</code></pre>
+<pre><code class="language-ts">importGeometry(modelOrSource: GeometryAttachableModel | string | Uint8Array | ArrayBuffer | { vertices: number[][]; triangles: Array&lt;[number, number, number]&gt;; }, sourceArg?: string | Uint8Array | ArrayBuffer | { vertices: number[][]; triangles: Array&lt;[number, number, number]&gt;; }): DiscreteGeometry</code></pre>
 <p><strong>See Also:</strong> <a href="../e-f/fegeometry.html"><code>fegeometry</code></a> · <a href="geometryFromEdges.html"><code>geometryFromEdges</code></a> · <a href="geometryFromMesh.html"><code>geometryFromMesh</code></a></p>
 <p>Imports a 3-D surface geometry from STL or OBJ data (MATLAB <code>importGeometry</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>importGeometry(source)</code> or <code>importGeometry(model, source)</code> — with a model, the geometry is attached and still returned. Sources: ASCII STL text, Binary STL (<code>Uint8Array</code>/<code>ArrayBuffer</code>), Wavefront OBJ text, or a <code>{ vertices, triangles }</code> surface-mesh descriptor.</li><li>The result is a <code>DiscreteGeometry</code> whose boundary faces group coplanar triangles; the STL/OBJ parsing is pure string/<code>DataView</code> work with no Node builtins, so it runs in the browser.</li><li>A unit right triangle surface imports with area <code>0.5</code>, from either a descriptor or STL text.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const stl =
   'solid x\n facet normal 0 0 1\n  outer loop\n   vertex 0 0 0\n   vertex 1 0 0\n   vertex 0 1 0\n  endloop\n endfacet\nendsolid x\n';
 const g = importGeometry(stl);
 geometryArea(g).toFixed(4); // =&gt; '0.5000'</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const g = importGeometry({
   vertices: [
     [0, 0, 0],
@@ -74,7 +74,7 @@ geometryArea(g).toFixed(4); // =&gt; '0.5000'</code></pre>
   triangles: [[0, 1, 2]],
 });
 g.kind; // =&gt; 'DiscreteGeometry'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e-f/fegeometry.html"><code>fegeometry</code></a> for the general source dispatcher, and <a href="geometryFromMesh.html"><code>geometryFromMesh</code></a> for raw arrays.</p>
 </div>
 </body>

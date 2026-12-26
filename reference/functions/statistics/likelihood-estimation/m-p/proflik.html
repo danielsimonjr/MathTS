@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">likelihood-estimation</a> &rsaquo; proflik</div>
 </header>
-<h1>proflik</h1>
+<h1 id="proflik">proflik</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/likelihood-estimation/profile-likelihood.ts"><code>statistics/src/likelihood-estimation/profile-likelihood.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">proflik(pd: FittedDistribution, parameter: number | string, setparam?: number | ArrayLike&lt;number&gt;): ProfileLikelihood</code></pre>
 <p><strong>See Also:</strong> <a href="negloglik.html"><code>negloglik</code></a></p>
 <p>Profile likelihood of one parameter of a fitted distribution.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>proflik(pd, parameter, values)</code> maximizes the log-likelihood over the other parameters at the fixed values of <code>parameter</code>; <code>parameter</code> is a name or a 0-based index.</li><li>Without <code>values</code>, 21 points cover the 99 % confidence interval of the parameter; the result is <code>{ ll, param, parameters }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const pd = fitdist([1, 2, 3, 4, 5], 'Normal');
 proflik(pd, 'mu', [2, 3, 4]).ll; // =&gt; [-9.841223387693638, -8.827560617423227, -9.841223387693637]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="mlecov.html"><code>mlecov</code></a> gives a quadratic approximation of the same information; <a href="negloglik.html"><code>negloglik</code></a> reads the fit itself; <a href="../../matlab-fitting/b-w/paramci.html"><code>paramci</code></a> inverts it into intervals.</p>
 </div>
 </body>

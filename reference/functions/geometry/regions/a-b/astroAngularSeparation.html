@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; astroAngularSeparation</div>
 </header>
-<h1>astroAngularSeparation</h1>
+<h1 id="astroangularseparation">astroAngularSeparation</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/geodesy-astro.ts"><code>geometry/src/regions/geodesy-astro.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">astroAngularSeparation(pos1: AstroPositionObject | readonly [number, number], pos2: AstroPositionObject | readonly [number, number], opts?: AstroSeparationOptions): number</code></pre>
 <p><strong>See Also:</strong> <a href="astroPosition.html"><code>astroPosition</code></a> · <a href="../g-h/geoBoundingBox.html"><code>geoBoundingBox</code></a> · <a href="../g-h/geoBounds.html"><code>geoBounds</code></a> · <a href="../g-h/geoDestination.html"><code>geoDestination</code></a> · <a href="../g-h/geoDirection.html"><code>geoDirection</code></a> · <a href="../g-h/geoDisplacement.html"><code>geoDisplacement</code></a> · <a href="../g-h/geoPosition.html"><code>geoPosition</code></a> · <a href="../i-l/latitude.html"><code>latitude</code></a></p>
 <p>Spherical angular separation of two celestial positions (Mathematica <code>AstroAngularSeparation</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Uses the numerically stable <code>atan2(|u x v|, u . v)</code> formula between the two unit vectors.</li><li>Inputs in different celestial frames (<code>ICRS</code>/<code>equatorial</code>, <code>galactic</code>, <code>ecliptic</code>) are converted automatically to one frame first.</li><li>Returns degrees in <code>[0, 180]</code> by default; <code>{ units: 'rad' }</code> for radians.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">astroAngularSeparation([0, 0], [0, 90]); // =&gt; 90</code></pre>
-<h2>See Also</h2>
-<p><code>astroPosition</code>, <code>geoDirection</code>, and <code>geoPosition</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="astroPosition.html"><code>astroPosition</code></a>, <a href="../g-h/geoDirection.html"><code>geoDirection</code></a>, and <a href="../g-h/geoPosition.html"><code>geoPosition</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; poly2ac</div>
 </header>
-<h1>poly2ac</h1>
+<h1 id="poly2ac">poly2ac</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/linear-prediction/reflection-conversions.ts"><code>functions/src/signal/linear-prediction/reflection-conversions.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/linear-prediction/reflection-conversions.ts"><code>signal/src/signal/linear-prediction/reflection-conversions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">poly2ac(a: SignalInput, e: number): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a/ac2poly.html"><code>ac2poly</code></a> · <a href="../a/ac2rc.html"><code>ac2rc</code></a> · <a href="../i-3/is2rc.html"><code>is2rc</code></a> · <a href="../l/lar2rc.html"><code>lar2rc</code></a> · <a href="../l/lsf2poly.html"><code>lsf2poly</code></a> · <a href="poly2lsf.html"><code>poly2lsf</code></a> · <a href="poly2rc.html"><code>poly2rc</code></a> · <a href="../r-1/rc2ac.html"><code>rc2ac</code></a></p>
 <p>Autocorrelation sequence of a prediction polynomial.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>poly2ac(a, e)</code> runs the reverse Levinson recursion on the prediction-error filter <code>a</code> (scaled to <code>a[0] = 1</code>) with the error power <code>e</code>.</li><li>The result is the autocorrelation at the lags <code>0 … p</code>; <code>e</code> must be a finite number.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">poly2ac([1, 0.5], 1); // =&gt; [4 / 3, -2 / 3]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a/ac2poly.html"><code>ac2poly</code></a> is the forward map and <a href="../r-1/rc2ac.html"><code>rc2ac</code></a> reads the autocorrelation from reflection coefficients.</p>
 </div>
 </body>

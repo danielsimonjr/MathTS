@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; numberFieldFundamentalUnits</div>
 </header>
-<h1>numberFieldFundamentalUnits</h1>
+<h1 id="numberfieldfundamentalunits">numberFieldFundamentalUnits</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/number-field.ts"><code>functions/src/numbertheory/parity-1662/number-field.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">numberFieldFundamentalUnits(field: NumberFieldSpec): AlgebraicNumber[]</code></pre>
 <p><strong>See Also:</strong> <a href="numberFieldClassNumber.html"><code>numberFieldClassNumber</code></a> · <a href="numberFieldDiscriminant.html"><code>numberFieldDiscriminant</code></a> · <a href="numberFieldIntegralBasis.html"><code>numberFieldIntegralBasis</code></a> · <a href="numberFieldNormRepresentatives.html"><code>numberFieldNormRepresentatives</code></a> · <a href="numberFieldRegulator.html"><code>numberFieldRegulator</code></a> · <a href="numberFieldRootsOfUnity.html"><code>numberFieldRootsOfUnity</code></a> · <a href="numberFieldSignature.html"><code>numberFieldSignature</code></a></p>
 <p>Compute a system of fundamental units of a number field.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>numberFieldFundamentalUnits(field)</code> returns <code>r1 + r2 - 1</code> units, where the Dirichlet unit rank comes from the field signature.</li><li>It returns <code>[]</code> for <code>Q</code> and imaginary quadratic fields; a real quadratic field returns one unit <code>eps &gt; 1</code> found from the periodic continued fraction.</li><li>Fields of degree at least 3 with positive unit rank are not supported and throw <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">numberFieldFundamentalUnits([-2, 0, 1]).length; // =&gt; 1
 numberFieldFundamentalUnits([1, 0, 1]).length; // =&gt; 0</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">numberFieldFundamentalUnits([-5, 0, 1]).map((x) =&gt; algebraicNumberPolynomial(x, 'x')); // =&gt; [&quot;1/2 + 1/2*x&quot;]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="numberFieldRegulator.html"><code>numberFieldRegulator</code></a> for the logarithm of the fundamental unit, <a href="numberFieldSignature.html"><code>numberFieldSignature</code></a> for the unit rank, and <a href="numberFieldRootsOfUnity.html"><code>numberFieldRootsOfUnity</code></a> for the torsion units.</p>
 </div>
 </body>

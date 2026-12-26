@@ -48,23 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; DifferentiatorFilter</div>
 </header>
-<h1>DifferentiatorFilter</h1>
+<h1 id="differentiatorfilter">DifferentiatorFilter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/wolfram-filter-design.ts"><code>functions/src/signal/filters/wolfram-filter-design.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/wolfram-filter-design.ts"><code>signal/src/signal/filters/wolfram-filter-design.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">DifferentiatorFilter(data: readonly number[] | Float64Array, cutoff: number | readonly number[], n?: number, window?: FilterWindow): number[]
 DifferentiatorFilter(data: readonly (readonly number[])[], cutoff: number | readonly number[], n?: number, window?: FilterWindow): number[][]
-DifferentiatorFilter(data: unknown, cutoff: number | readonly number[], n?: number, window?: FilterWindow): unknown
 DifferentiatorFilter(data: unknown, cutoff: number | readonly number[], n?: number, window?: FilterWindow): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/BiquadraticFilterModel.html"><code>BiquadraticFilterModel</code></a> · <a href="../e/EquirippleFilterKernel.html"><code>EquirippleFilterKernel</code></a> · <a href="../f-1/FrequencySamplingFilterKernel.html"><code>FrequencySamplingFilterKernel</code></a> · <a href="../g-h/HilbertFilter.html"><code>HilbertFilter</code></a></p>
 <p>Band-limited FIR differentiator.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>DifferentiatorFilter(data, cutoff, n?, window?)</code> truncates the ideal response <code>i w</code> (0 above the cutoff <code>wc</code>) to <code>n</code> samples and multiplies it by a smoothing window, matching the Wolfram <code>DifferentiatorFilter</code>.</li><li>The output has the shape of the data and is centered (even <code>n</code> is half a sample early); samples past an edge repeat the edge value, and arrays of higher rank filter along each dimension in turn.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">DifferentiatorFilter([0, 1, 0], 0.5, 5); // =&gt; [0.00698451440252638, 0, -0.006984514402526381]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g-h/HilbertFilter.html"><code>HilbertFilter</code></a> applies its 90-degree-shift cousin.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">transforms</a> &rsaquo; mat4Invert</div>
 </header>
-<h1>mat4Invert</h1>
+<h1 id="mat4invert">mat4Invert</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/transforms/mat4.ts"><code>geometry/src/transforms/mat4.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,22 +56,21 @@ th { background: var(--surface); }
 <pre><code class="language-ts">mat4Invert&lt;T extends KernelOutput&gt;(out: T, m: KernelInput, outOff?: number, mOff?: number): T</code></pre>
 <p><strong>See Also:</strong> <a href="mat3ToQuat.html"><code>mat3ToQuat</code></a> · <a href="mat4Compose.html"><code>mat4Compose</code></a> · <a href="mat4Decompose.html"><code>mat4Decompose</code></a> · <a href="mat4Determinant.html"><code>mat4Determinant</code></a> · <a href="mat4LookAt.html"><code>mat4LookAt</code></a> · <a href="mat4Multiply.html"><code>mat4Multiply</code></a> · <a href="mat4Orthographic.html"><code>mat4Orthographic</code></a> · <a href="mat4Perspective.html"><code>mat4Perspective</code></a></p>
 <p>Inverts a 4x4 column-major matrix in place by the adjugate.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Input and output are 16-cell flat arrays, column-major; <code>out</code> can be the same array as <code>m</code>.</li><li>The kernel has <strong>no singular branch</strong>: an exactly singular matrix yields infinite or NaN cells, a nearly singular one large finite cells — check <code>mat4Determinant</code> first when the input can be singular (fourJS leaves a singular matrix unchanged; this kernel does not).</li><li>No allocation and no throw.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const inv = mat4Invert(
   [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
   [2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 1]
 );
 inv; // =&gt; [0.5, 0, 0, 0, 0, 0.5, 0, 0, 0, 0, 0.5, 0, 0, 0, 0, 1]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">const i4 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
 const inv = mat4Invert([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], i4);
-mat4Multiply([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], inv, i4).map(Math.round);
-// =&gt; [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]</code></pre>
-<h2>See Also</h2>
-<p><code>mat4Determinant</code> detects singularity before the invert; <code>mat3Inverse</code> is the 3x3 counterpart.</p>
+mat4Multiply([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], inv, i4).map(Math.round); // =&gt; [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="mat4Determinant.html"><code>mat4Determinant</code></a> detects singularity before the invert; <a href="../../(root)/l-v/mat3Inverse.html"><code>mat3Inverse</code></a> is the 3x3 counterpart.</p>
 </div>
 </body>
 </html>

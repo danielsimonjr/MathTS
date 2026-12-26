@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">intersections</a> &rsaquo; frustumIntersectsAabb</div>
 </header>
-<h1>frustumIntersectsAabb</h1>
+<h1 id="frustumintersectsaabb">frustumIntersectsAabb</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/intersections/frustum.ts"><code>geometry/src/intersections/frustum.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">frustumIntersectsAabb(planes: KernelInput, min: KernelInput, max: KernelInput, planesOff?: number, minOff?: number, maxOff?: number): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="frustumContainsPoint.html"><code>frustumContainsPoint</code></a> · <a href="frustumFromMatrix.html"><code>frustumFromMatrix</code></a> · <a href="frustumIntersectsSphere.html"><code>frustumIntersectsSphere</code></a></p>
 <p>Axis-aligned box-vs-frustum overlap test by plane-positive-vertex rejection.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Each plane is tested against its positive vertex — the box corner furthest along the plane normal; the box is rejected only when even that corner is behind the plane, so the test is conservative (false positives, no false negatives).</li><li><code>frustumIntersectsAabb(planes, min, max)</code> takes the box corner arrays from <code>frustumFromMatrix</code>'s planes; an inverted box (<code>min &gt; max</code> on an axis) is used as given.</li><li>NaN bounds report <code>true</code>. An infinite bound where the matching normal component is exactly <code>0</code> computes <code>0·Infinity = NaN</code>, which cannot reject the box — an axis-aligned camera never culls a box infinite along <code>x</code> or <code>y</code> (the fourJS behavior).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const proj = mat4Perspective(
   [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
   Math.PI / 4,
@@ -73,8 +73,8 @@ const planes = frustumFromMatrix(
 );
 frustumIntersectsAabb(planes, [-1, -1, -6], [1, 1, -4]); // =&gt; true
 frustumIntersectsAabb(planes, [50, 50, 50], [60, 60, 60]); // =&gt; false</code></pre>
-<h2>See Also</h2>
-<p><code>frustumIntersectsSphere</code> is the sphere counterpart; <code>frustumContainsPoint</code> the point test.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="frustumIntersectsSphere.html"><code>frustumIntersectsSphere</code></a> is the sphere counterpart; <a href="frustumContainsPoint.html"><code>frustumContainsPoint</code></a> the point test.</p>
 </div>
 </body>
 </html>

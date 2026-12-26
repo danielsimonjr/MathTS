@@ -48,20 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; modefilt</div>
 </header>
-<h1>modefilt</h1>
+<h1 id="modefilt">modefilt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-rank/median-order.ts"><code>functions/src/image/img-rank/median-order.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-rank/median-order.ts"><code>image/src/img-rank/median-order.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">modefilt(image: Image2D, filterSize?: number | readonly [number, number], options?: ModefiltOptions): Image2D
-modefilt(image: Image3D, filterSize?: number | readonly [number, number, number], options?: ModefiltOptions): Image3D
-modefilt(image: NDImage, filterSize: number | readonly number[] = 3, options: ModefiltOptions = {}): NDImage</code></pre>
+modefilt(image: Image3D, filterSize?: number | readonly [number, number, number], options?: ModefiltOptions): Image3D</code></pre>
 <p><strong>See Also:</strong> <a href="medfilt2.html"><code>medfilt2</code></a> · <a href="medfilt3.html"><code>medfilt3</code></a> · <a href="medianFilter.html"><code>medianFilter</code></a> · <a href="../n-q/ordfilt2.html"><code>ordfilt2</code></a></p>
 <p>Mode (most frequent value) filter over an odd box window (Mathcad <code>modefilt</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>modefilt(image, filterSize?, options?)</code> writes the most frequent value in each odd box window; ties break toward the smaller value.</li><li><code>filterSize</code> is a positive odd integer or per-axis array (default <code>3</code>); <code>options.padding</code> is a fill number (default <code>'replicate'</code> mode) or a boundary mode name.</li><li>Accepts 1-D, 2-D, or 3-D arrays only.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">modefilt(
   [
     [
@@ -71,7 +70,7 @@ modefilt(image: NDImage, filterSize: number | readonly number[] = 3, options: Mo
   ],
   3
 ); // =&gt; [[[1,2,2],[2,2,2]]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="medianFilter.html"><code>medianFilter</code></a> takes the middle order statistic instead of the most frequent value.</p>
 </div>
 </body>

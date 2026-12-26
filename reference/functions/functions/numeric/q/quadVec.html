@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; quadVec</div>
 </header>
-<h1>quadVec</h1>
+<h1 id="quadvec">quadVec</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/quadrature/quad-vec.ts"><code>functions/src/numeric/quadrature/quad-vec.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -59,14 +59,14 @@ quadVec(f: (x: number) =&gt; QuadVecOutput, a: number, b: number, opts?: QuadVec
 quadVec(f: (x: number) =&gt; QuadVecOutput, a: number, b: number, opts: QuadVecOptions = {}): QuadVecResult&lt;NDNumericArray&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../i/integral.html"><code>integral</code></a> · <a href="quadgk.html"><code>quadgk</code></a></p>
 <p>Array-valued adaptive quadrature (SciPy <code>quad_vec</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>quadVec(f, a, b, opts?)</code> integrates an integrand that returns a scalar or a rectangular array, subdividing adaptively with the max-heap panel error norm; the 21-point Gauss-Kronrod rule runs on finite intervals and the 15-point on infinite ones, with <code>'trapezoid'</code> selectable.</li><li>The result <code>{ value, error, converged }</code> matches the array shape; <code>opts.rule</code>, tolerances, breakpoints and <code>fullOutput</code> complete the SciPy surface.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Integrate <code>[x, x^2]</code> over <code>[0, 1]</code>, whose value is <code>[0.5, 1/3]</code>:</p>
 <pre><code class="language-ts">quadVec((x) =&gt; [x, x * x], 0, 1).value; // =&gt; [0.5, 0.3333333333333333]</code></pre>
-<h2>See Also</h2>
-<p><code>quad</code> carries the scalar form, and <code>integral</code> auto-detects the array-valued case.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="quad.html"><code>quad</code></a> carries the scalar form, and <a href="../i/integral.html"><code>integral</code></a> auto-detects the array-valued case.</p>
 </div>
 </body>
 </html>

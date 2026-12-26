@@ -48,20 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; roifilt2</div>
 </header>
-<h1>roifilt2</h1>
+<h1 id="roifilt2">roifilt2</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-rank/local-stats.ts"><code>functions/src/image/img-rank/local-stats.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-rank/local-stats.ts"><code>image/src/img-rank/local-stats.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">roifilt2(kernel: Image2D, image: Image2D, mask: Image2D): Image2D
-roifilt2(image: Image2D, mask: Image2D, fun: (img: Image2D) =&gt; Image2D): Image2D
-roifilt2(first: Image2D, second: Image2D, third: Image2D | ((img: Image2D) =&gt; Image2D)): Image2D</code></pre>
+roifilt2(image: Image2D, mask: Image2D, fun: (img: Image2D) =&gt; Image2D): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="../d-e/entropyfilt.html"><code>entropyfilt</code></a> · <a href="../n-q/nlfilter.html"><code>nlfilter</code></a> · <a href="rangefilt.html"><code>rangefilt</code></a> · <a href="../s-v/stdfilt.html"><code>stdfilt</code></a> · <a href="../w-y/wiener2.html"><code>wiener2</code></a></p>
 <p>Filters only the region a mask selects, in two forms (MATLAB <code>roifilt2</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Kernel form: <code>roifilt2(kernel, image, mask)</code> filters the whole image with <code>kernel</code>, then copies the filtered values only where <code>mask</code> is nonzero (the rest keeps the original).</li><li>Callback form: <code>roifilt2(image, mask, fun)</code> calls <code>fun(image)</code> once on the whole image and copies the result into the masked region.</li><li>The mask must match the image size.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The kernel sums the 2x2 window with zero padding; only the two on-diagonal pixels keep the filtered value.</p>
 <pre><code class="language-ts">roifilt2(
   [
@@ -77,7 +76,7 @@ roifilt2(first: Image2D, second: Image2D, third: Image2D | ((img: Image2D) =&gt;
     [0, 1],
   ]
 ); // =&gt; [[10,2],[3,4]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-q/nlfilter.html"><code>nlfilter</code></a> slides a function over every block.</p>
 </div>
 </body>

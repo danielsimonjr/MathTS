@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imageKeypoints</div>
 </header>
-<h1>imageKeypoints</h1>
+<h1 id="imagekeypoints">imageKeypoints</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-features/feature-detect.ts"><code>functions/src/image/img-features/feature-detect.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-features/feature-detect.ts"><code>image/src/img-features/feature-detect.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">imageKeypoints(image: RasterImage, options: ImageKeypointsOptions = {}): ImageKeypoint[]</code></pre>
+<pre><code class="language-ts">imageKeypoints(image: RasterImage, options?: ImageKeypointsOptions): ImageKeypoint[]</code></pre>
 <p><strong>See Also:</strong> <a href="../i-1/imageCorners.html"><code>imageCorners</code></a> · <a href="imageLines.html"><code>imageLines</code></a></p>
 <p>Scale-space interest points (Wolfram <code>ImageKeypoints</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imageKeypoints(image, options?)</code> builds a Gaussian scale space between <code>options.minSigma</code> (default <code>1</code>) and <code>options.maxSigma</code> (default <code>8</code>) over <code>options.numSigma</code> steps (default <code>8</code>), keeps DoG maxima above <code>options.threshold</code> (default <code>0.05</code>), and returns keypoint records (position, scale, response).</li><li>A featureless image returns an empty list; <code>maxSigma &lt; minSigma</code> throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A high threshold keeps nothing in a flat image.</p>
 <pre><code class="language-ts">imageKeypoints(
   [
@@ -68,7 +68,7 @@ th { background: var(--surface); }
   ],
   { threshold: 1 }
 ).length; // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-1/imageCorners.html"><code>imageCorners</code></a> is the single-scale response.</p>
 </div>
 </body>

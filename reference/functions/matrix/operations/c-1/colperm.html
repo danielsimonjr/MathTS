@@ -48,26 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; colperm</div>
 </header>
-<h1>colperm</h1>
+<h1 id="colperm">colperm</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/sparse-linalg/sparse-ordering.ts"><code>matrix/src/operations/sparse-linalg/sparse-ordering.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">colperm(A: SparseMatrixInput): number[]</code></pre>
-<p><strong>See Also:</strong> <a href="colamd.html"><code>colamd</code></a> · <a href="../d/dissect.html"><code>dissect</code></a> · <a href="../d/dmperm.html"><code>dmperm</code></a> · <a href="../e-f/equilibrate.html"><code>equilibrate</code></a> · <a href="../e-f/etree.html"><code>etree</code></a> · <a href="../g-i/isSptriangular.html"><code>isSptriangular</code></a> · <a href="../s-1/sparseConnectedComponents.html"><code>sparseConnectedComponents</code></a> · <a href="../s-2/spaugment.html"><code>spaugment</code></a></p>
+<p><strong>See Also:</strong> <a href="colamd.html"><code>colamd</code></a> · <a href="../d/dissect.html"><code>dissect</code></a> · <a href="../d/dmperm.html"><code>dmperm</code></a> · <a href="../e/equilibrate.html"><code>equilibrate</code></a> · <a href="../e/etree.html"><code>etree</code></a> · <a href="../i-j/isSptriangular.html"><code>isSptriangular</code></a> · <a href="../s-1/sparseConnectedComponents.html"><code>sparseConnectedComponents</code></a> · <a href="../s-2/spaugment.html"><code>spaugment</code></a></p>
 <p>Sort the columns of a sparse matrix by nonzero counts.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>colperm(A)</code> returns the column indices ordered by increasing count of stored nonzeros, ties broken by ascending column index.</li></ul>
-<h2>Options</h2>
-<ul><li>None.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">colperm([
   [1, 0, 2],
   [1, 0, 2],
   [1, 0, 2],
 ]); // =&gt; [1, 0, 2]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="colamd.html"><code>colamd</code></a> minimizes expected fill-in, and <a href="../d/dmperm.html"><code>dmperm</code></a> finds a block triangular form.</p>
 </div>
 </body>

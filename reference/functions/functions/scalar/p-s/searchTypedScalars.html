@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; searchTypedScalars</div>
 </header>
-<h1>searchTypedScalars</h1>
+<h1 id="searchtypedscalars">searchTypedScalars</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/typed-values/typed-search.ts"><code>functions/src/scalar/typed-values/typed-search.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,14 +58,22 @@ th { background: var(--surface); }
   options: TypedSearchOptions&lt;T&gt;
 ): Promise&lt;TypedSearchResult&lt;T&gt;&gt;;</code></pre>
 <p>Evolutionary search over scalar trees with a custom element type.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>Promise&lt;TypedSearchResult&lt;T&gt;&gt;</code>: the same evolution as <a href="searchScalars.html"><code>searchScalars</code></a>, but every value, constant and loss flows through the <code>ScalarTypeSpec&lt;T&gt;</code> given in the problem (<code>compileScalarTyped</code> evaluates the trees).</li><li>The spec supplies the operator table by grammar name, the row loss <code>(prediction, target) =&gt; number</code> and the constant sampler and mutator, so the search needs no numeric gradient machinery.</li><li>Use <a href="../a-f/complexScalarType.html"><code>complexScalarType</code></a> for the built-in complex element type; the complex spec rounds components per its <code>precision</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<p>In a caller that awaits the promise (the doc-test does not await yet, so this page carries no <code>ts</code> example):</p>
-<pre><code class="language-ts">// const result = await searchTypedScalars(problem, options);
-// result.expressions.at(-1);</code></pre>
-<h2>See Also</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">const z = [new Complex(1, 0), new Complex(0, 1), new Complex(1, 1)];
+const result = await searchTypedScalars(
+  { variables: ['z'], columns: [z], observed: z.map((v) =&gt; v.multiply(v)) },
+  {
+    type: complexScalarType(),
+    grammar: { variables: ['z'], binary: ['*'], unary: [], maxSize: 5 },
+    seed: 1,
+    maxEvaluations: 200,
+  }
+);
+result.front.at(-1).loss; // =&gt; 0</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="searchScalars.html"><code>searchScalars</code></a> for the numeric search, and <a href="../a-f/compileScalarTyped.html"><code>compileScalarTyped</code></a> for typed evaluation.</p>
 </div>
 </body>

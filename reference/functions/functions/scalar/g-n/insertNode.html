@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; insertNode</div>
 </header>
-<h1>insertNode</h1>
+<h1 id="insertnode">insertNode</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/scalar-mutate.ts"><code>functions/src/scalar/scalar-mutate.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">insertNode(node: ScalarNode, rng: SeededRng, ctx: ScalarMutationContext): ScalarNode | null</code></pre>
 <p><strong>See Also:</strong> <a href="../a-f/addNode.html"><code>addNode</code></a> · <a href="../a-f/crossoverSubtrees.html"><code>crossoverSubtrees</code></a> · <a href="../a-f/deleteNode.html"><code>deleteNode</code></a> · <a href="identityMutation.html"><code>identityMutation</code></a> · <a href="mutateConstant.html"><code>mutateConstant</code></a> · <a href="mutateFeature.html"><code>mutateFeature</code></a> · <a href="mutateOperator.html"><code>mutateOperator</code></a> · <a href="../p-s/randomizeTree.html"><code>randomizeTree</code></a></p>
 <p>Mutation operator that inserts a new operator between a parent node and one of its children.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Collects every parent-child edge of the tree, draws one, and replaces the child with the drawn multi-argument operator over it and new leaves.</li><li>Returns <code>null</code> when the grammar has no multi-argument operator or the tree has no parent-child edge (a single leaf).</li><li>Draw weight <code>0.0112</code>, the smallest of the tree-edit operators in <code>DEFAULT_MUTATION_WEIGHTS</code>.</li><li>Like <a href="../a-f/../a-f/addNode.html"><code>addNode</code></a>, the result grows the tree; the difference is that the drawn subtree stays in place instead of being wrapped.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const g = {
   variables: ['x'],
   parameters: [],
@@ -72,7 +72,7 @@ const ctx = { grammar: g, perturbationFactor: 0.05, temperature: 1 };
 const b = createScalarBuilder();
 const out = insertNode(b.op('+', [b.symbol('x'), b.number(2)]), createSeededRng(3), ctx);
 scalarToEquationString(out); // =&gt; '(x + (2 + 1))'</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">const g = {
   variables: ['x'],
   parameters: [],
@@ -83,7 +83,7 @@ scalarToEquationString(out); // =&gt; '(x + (2 + 1))'</code></pre>
 };
 const ctx = { grammar: g, perturbationFactor: 0.05, temperature: 1 };
 insertNode(createScalarBuilder().symbol('x'), createSeededRng(3), ctx) === null; // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-f/../a-f/addNode.html"><code>addNode</code></a> wraps a subtree instead of keeping it in place, and <a href="../a-f/deleteNode.html"><code>deleteNode</code></a>.</p>
 </div>
 </body>

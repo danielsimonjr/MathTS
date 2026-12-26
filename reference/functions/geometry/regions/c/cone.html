@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; cone</div>
 </header>
-<h1>cone</h1>
+<h1 id="cone">cone</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-primitives.ts"><code>geometry/src/regions/region-primitives.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">cone(endpoints?: readonly [readonly number[], readonly number[]], radius?: number): ConeRegion</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/affineHalfSpace.html"><code>affineHalfSpace</code></a> · <a href="../a-b/affineSpace.html"><code>affineSpace</code></a> · <a href="../a-b/annulus.html"><code>annulus</code></a> · <a href="../a-b/boundaryMeshRegionQ.html"><code>boundaryMeshRegionQ</code></a> · <a href="../a-b/boundedRegionQ.html"><code>boundedRegionQ</code></a> · <a href="canonicalizeRegion.html"><code>canonicalizeRegion</code></a> · <a href="conicHullRegion.html"><code>conicHullRegion</code></a> · <a href="constantRegionQ.html"><code>constantRegionQ</code></a></p>
 <p>3-D right circular cone (Mathematica <code>Cone</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Defaults match Wolfram: base center <code>[0, 0, -1]</code>, apex <code>[0, 0, 1]</code>, base radius <code>1</code>.</li><li>The measure is the exact cone volume <code>pi <em> r^2 </em> h / 3</code>.</li><li>The base disk centered at the first endpoint of radius <code>r</code>, with the apex at the second endpoint.</li><li>The radius must be non-negative; the apex must differ from the base center.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">cone(
   [
     [0, 0, -1],
@@ -67,7 +67,7 @@ th { background: var(--surface); }
   ],
   1
 ).measure(); // =&gt; 2.0943951023931953</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">cone(
   [
     [0, 0, -1],
@@ -75,8 +75,8 @@ th { background: var(--surface); }
   ],
   1
 ).contains([0, 0, 1]); // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>cylinder</code>, <code>Sphere</code>, and <code>tetrahedron</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="cylinder.html"><code>cylinder</code></a>, <code>Sphere</code>, and <a href="../t-y/tetrahedron.html"><code>tetrahedron</code></a>.</p>
 </div>
 </body>
 </html>

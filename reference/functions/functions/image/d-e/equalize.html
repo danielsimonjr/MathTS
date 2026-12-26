@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; equalize</div>
 </header>
-<h1>equalize</h1>
+<h1 id="equalize">equalize</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathcad/matrix-image-ops.ts"><code>functions/src/image/img-mathcad/matrix-image-ops.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathcad/matrix-image-ops.ts"><code>image/src/img-mathcad/matrix-image-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">equalize(image: NDImage, levels: number = 256): NDImage</code></pre>
+<pre><code class="language-ts">equalize(image: NDImage, levels?: number): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/blend.html"><code>blend</code></a> · <a href="../c/centsmooth.html"><code>centsmooth</code></a> · <a href="../c/cnvxhull.html"><code>cnvxhull</code></a> · <a href="../f/funcdeconv.html"><code>funcdeconv</code></a> · <a href="../f/funconv.html"><code>funconv</code></a> · <a href="../f/funmap.html"><code>funmap</code></a> · <a href="../g/getnoise.html"><code>getnoise</code></a> · <a href="../h/hist2d.html"><code>hist2d</code></a></p>
 <p>Histogram equalization of an integer gray image (Mathcad <code>equalize</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>equalize(image, levels?)</code> maps level <code>g</code> to <code>round((levels - 1) * cdf(g))</code>, where <code>cdf(g)</code> is the fraction of pixels at or below <code>g</code> (default <code>levels</code> is 256).</li><li>Every pixel must be an integer in <code>[0, levels - 1]</code>, or the call throws; the output keeps integer levels.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">equalize([[0, 0, 3, 3]], 4); // =&gt; [[2,2,3,3]]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p><a href="../h/histeq.html"><code>histeq</code></a> is the MATLAB counterpart on <code>[0, 1]</code> floating-point images.</p>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../h/histeq.html"><code>histeq</code></a> equalizes <code>[0, 1]</code> images toward uniform levels.</p>
 </div>
 </body>

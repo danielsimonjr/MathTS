@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imgaborfilt</div>
 </header>
-<h1>imgaborfilt</h1>
+<h1 id="imgaborfilt">imgaborfilt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-kernels/gabor.ts"><code>functions/src/image/img-kernels/gabor.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-kernels/gabor.ts"><code>image/src/img-kernels/gabor.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">imgaborfilt(image: Image2D, filterOrWavelength: GaborFilter | number, orientation?: number, options?: GaborOptions): ImgaborfiltResult</code></pre>
 <p><strong>See Also:</strong> <a href="../g/gabor.html"><code>gabor</code></a></p>
 <p>Filters an image with one or more Gabor filters (MATLAB <code>imgaborfilt</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imgaborfilt(image, filterOrWavelength, orientation?, options?)</code> takes a <a href="../g/gabor.html"><code>gabor</code></a> filter object directly, or builds one from a wavelength plus an orientation (then required), and returns <code>{ magnitude, phase }</code> convolution images.</li><li>An array of filters extends to magnitude/phase arrays.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Filtering through a built filter returns magnitude and phase.</p>
 <pre><code class="language-ts">imgaborfilt([[1]], gabor(2, 0)).magnitude.length; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g/gabor.html"><code>gabor</code></a> builds the filters.</p>
 </div>
 </body>

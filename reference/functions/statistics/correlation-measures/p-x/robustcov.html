@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">correlation-measures</a> &rsaquo; robustcov</div>
 </header>
-<h1>robustcov</h1>
+<h1 id="robustcov">robustcov</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/correlation-measures/correlation-extra.ts"><code>statistics/src/correlation-measures/correlation-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">robustcov(X: NumericMatrix2D, opts?: RobustCovOptions): RobustCovResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a-n/AbsoluteCorrelation.html"><code>AbsoluteCorrelation</code></a> · <a href="../a-n/BlomqvistBeta.html"><code>BlomqvistBeta</code></a> · <a href="../a-n/cholcov.html"><code>cholcov</code></a> · <a href="../a-n/corrcov.html"><code>corrcov</code></a> · <a href="../a-n/nearcorr.html"><code>nearcorr</code></a> · <a href="partialcorr.html"><code>partialcorr</code></a> · <a href="partialcorri.html"><code>partialcorri</code></a> · <a href="xcorr.html"><code>xcorr</code></a></p>
 <p>Robust multivariate location and covariance via Fast-MCD or OGK.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>robustcov(X, opts?)</code> needs more observations than variables; <code>method</code> is 'fmcd' (default) or 'ogk', with <code>outlierFraction</code>, <code>numTrials</code> and <code>seed</code>. The result carries <code>cov</code>, <code>mean</code>, <code>mahalanobis</code> and the <code>outliers</code> marks.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">typeof robustcov; // =&gt; 'function'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-n/cov.html"><code>cov</code></a> is the classical estimator; <a href="../../tests-of-significance/a-p/mahalanobis.html"><code>mahalanobis</code></a> reads its distances.</p>
 </div>
 </body>

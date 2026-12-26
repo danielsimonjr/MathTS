@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; downsample</div>
 </header>
-<h1>downsample</h1>
+<h1 id="downsample">downsample</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/multirate/upfirdn.ts"><code>functions/src/signal/multirate/upfirdn.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/multirate/upfirdn.ts"><code>signal/src/signal/multirate/upfirdn.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">downsample&lt;T&gt;(x: ArrayLike&lt;T&gt;, n: number, phase = 0): T[]</code></pre>
+<pre><code class="language-ts">downsample&lt;T&gt;(x: ArrayLike&lt;T&gt;, n: number, phase?: number): T[]</code></pre>
 <p><strong>See Also:</strong> <a href="../u-v/upfirdn.html"><code>upfirdn</code></a></p>
 <p>Downsample a signal.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>downsample(x, n, phase?)</code> keeps every <code>n</code>-th sample starting at the <code>phase</code> offset.</li><li>The result has <code>ceil((x.length - phase) / n)</code> samples.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">downsample([1, 2, 3, 4], 2); // =&gt; [1, 3]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../u-v/upfirdn.html"><code>upfirdn</code></a> combines this with upsampling and a filter.</p>
 </div>
 </body>

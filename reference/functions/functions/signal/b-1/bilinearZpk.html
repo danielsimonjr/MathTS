@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; bilinearZpk</div>
 </header>
-<h1>bilinearZpk</h1>
+<h1 id="bilinearzpk">bilinearZpk</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/filter-transforms.ts"><code>functions/src/signal/filters/filter-transforms.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/filter-transforms.ts"><code>signal/src/signal/filters/filter-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">bilinearZpk(zIn: readonly ComplexRootInput[], pIn: readonly ComplexRootInput[], kIn: number, fs: number, fp?: number): AnalogProto</code></pre>
 <p><strong>See Also:</strong> <a href="../c-2/cplxpair.html"><code>cplxpair</code></a> · <a href="../l/lp2bp.html"><code>lp2bp</code></a> · <a href="../l/lp2bpZpk.html"><code>lp2bpZpk</code></a> · <a href="../l/lp2bs.html"><code>lp2bs</code></a> · <a href="../l/lp2bsZpk.html"><code>lp2bsZpk</code></a> · <a href="../l/lp2hp.html"><code>lp2hp</code></a> · <a href="../l/lp2hpZpk.html"><code>lp2hpZpk</code></a> · <a href="../l/lp2lp.html"><code>lp2lp</code></a></p>
 <p>Bilinear transform of a zero-pole-gain filter.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>bilinearZpk(zIn, pIn, kIn, fs, fp?)</code> applies the Tustin bilinear transform <code>s → 2 fs (z - 1) / (z + 1)</code> to the analog zero-pole-gain filter sampled at <code>fs</code>, matching <code>scipy.signal.bilinear_zpk</code>.</li><li><code>fp</code> is the optional MATLAB frequency prewarping, with <code>0 &lt; fp &lt; fs / 2</code>.</li><li>The result is the digital <code>{ z, p, k }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const f = bilinearZpk([], [-1], 1, 10);
 f.p[0].re; // =&gt; 0.9047619047619048</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../b-2/butter.html"><code>butter</code></a> designs a digital filter end to end.</p>
 </div>
 </body>

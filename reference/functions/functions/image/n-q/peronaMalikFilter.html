@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; peronaMalikFilter</div>
 </header>
-<h1>peronaMalikFilter</h1>
+<h1 id="peronamalikfilter">peronaMalikFilter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/wolfram-filters.ts"><code>functions/src/image/img-objects/wolfram-filters.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/wolfram-filters.ts"><code>image/src/img-objects/wolfram-filters.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">peronaMalikFilter&lt;T extends RasterImage&gt;(image: T, time: number = 5, k: number = 0.05): T</code></pre>
+<pre><code class="language-ts">peronaMalikFilter&lt;T extends RasterImage&gt;(image: T, time?: number, k?: number): T</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/blur.html"><code>blur</code></a> · <a href="../b-1/brightnessEqualize.html"><code>brightnessEqualize</code></a> · <a href="../c/curvatureFlowFilter.html"><code>curvatureFlowFilter</code></a> · <a href="../f/fourierDCTFilter.html"><code>fourierDCTFilter</code></a> · <a href="../g/gaborFilter.html"><code>gaborFilter</code></a> · <a href="../g/gradientOrientationFilter.html"><code>gradientOrientationFilter</code></a> · <a href="../h/histogramTransform.html"><code>histogramTransform</code></a> · <a href="../i-1/imageDeconvolve.html"><code>imageDeconvolve</code></a></p>
 <p>Perona-Malik anisotropic diffusion (Wolfram <code>PeronaMalikFilter</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>peronaMalikFilter(image, time?, k?)</code> runs <a href="../i-3/imdiffusefilt.html"><code>imdiffusefilt</code></a> per plane with conduction threshold <code>k</code> (default <code>0.05</code>) over <code>time</code> units (default <code>5</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A short run barely moves this step.</p>
 <pre><code class="language-ts">peronaMalikFilter([[0.2, 0.8]], 0.1); // =&gt; [[0.2,0.8]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-3/imdiffusefilt.html"><code>imdiffusefilt</code></a> exposes the MATLAB option set.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; tsallisQGaussianDist</div>
 </header>
-<h1>tsallisQGaussianDist</h1>
+<h1 id="tsallisqgaussiandist">tsallisQGaussianDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/closed-form-families/bell-shaped-laws.ts"><code>statistics/src/families/closed-form-families/bell-shaped-laws.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">tsallisQGaussianDist(mu?: number, beta?: number, q?: number): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/asymmetricLaplaceDist.html"><code>asymmetricLaplaceDist</code></a> · <a href="../h-j/hyperbolicSecantDist.html"><code>hyperbolicSecantDist</code></a> · <a href="../h-j/johnsonDist.html"><code>johnsonDist</code></a> · <a href="../h-j/jonesFaddySkewTDist.html"><code>jonesFaddySkewTDist</code></a> · <a href="../m/moyalDist.html"><code>moyalDist</code></a> · <a href="../p-q/powerLogNormalDist.html"><code>powerLogNormalDist</code></a> · <a href="../p-q/powerNormalDist.html"><code>powerNormalDist</code></a></p>
 <p>Tsallis q-Gaussian distribution, a deformation of the normal law.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The scale <code>beta &gt; 0</code> must be positive and the deformation <code>q</code> below <code>3</code>; <code>q</code> defaults to <code>1</code>.</li><li><code>q = 1</code> is the normal law with standard deviation <code>beta</code>, and <code>q = 2</code> the Cauchy law with scale <code>beta</code>.</li><li>For <code>1 &lt; q &lt; 3</code> it is a scaled Student t law with <code>(3-q)/(q-1)</code> degrees of freedom; for <code>q &lt; 1</code> it is a symmetric beta law.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">tsallisQGaussianDist(0, 1, 2).pdf(0); // =&gt; 0.31830988618379064</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-o/normalDist.html"><code>normalDist</code></a>, <a href="../c-d/cauchyDist.html"><code>cauchyDist</code></a>, <a href="../t-v/tDist.html"><code>tDist</code></a>, and <a href="../t-v/tsallisQExponentialDist.html"><code>tsallisQExponentialDist</code></a>.</p>
 </div>
 </body>

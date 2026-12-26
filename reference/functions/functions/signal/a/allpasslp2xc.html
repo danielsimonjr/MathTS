@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; allpasslp2xc</div>
 </header>
-<h1>allpasslp2xc</h1>
+<h1 id="allpasslp2xc">allpasslp2xc</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/frequency-transforms/allpass-mappings.ts"><code>functions/src/signal/frequency-transforms/allpass-mappings.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/frequency-transforms/allpass-mappings.ts"><code>signal/src/signal/frequency-transforms/allpass-mappings.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">allpasslp2xc(wo: readonly number[], wt: readonly number[]): AllpassMapping&lt;Complex&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="allpassbpc2bpc.html"><code>allpassbpc2bpc</code></a> · <a href="allpasslp2bp.html"><code>allpasslp2bp</code></a> · <a href="allpasslp2bpc.html"><code>allpasslp2bpc</code></a> · <a href="allpasslp2bs.html"><code>allpasslp2bs</code></a> · <a href="allpasslp2bsc.html"><code>allpasslp2bsc</code></a> · <a href="allpasslp2hp.html"><code>allpasslp2hp</code></a> · <a href="allpasslp2lp.html"><code>allpasslp2lp</code></a> · <a href="allpasslp2mb.html"><code>allpasslp2mb</code></a></p>
 <p>Complex multipoint allpass mapping.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>allpasslp2xc(wo, wt)</code> maps the feature at <code>wo[i]</code> to <code>wt[i]</code>; the order is half the number of points, because a complex mapping of order <code>M</code> is set at <code>2M</code> frequencies (MATLAB <code>allpasslp2xc</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">allpasslp2xc([0.2, 0.6], [0.3, 0.7]).num.length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="allpasslp2xn.html"><code>allpasslp2xn</code></a> is the real multipoint form.</p>
 </div>
 </body>

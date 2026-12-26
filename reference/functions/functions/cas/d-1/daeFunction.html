@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; daeFunction</div>
 </header>
-<h1>daeFunction</h1>
+<h1 id="daefunction">daeFunction</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/dae-systems/ode-function.ts"><code>functions/src/cas/dae-systems/ode-function.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">daeFunction(equations: string | readonly string[], variables: string | readonly string[], options: OdeFunctionOptions = {}): DaeCallback</code></pre>
 <p><strong>See Also:</strong> <a href="../m/massMatrixForm.html"><code>massMatrixForm</code></a> · <a href="../n-o/odeFunction.html"><code>odeFunction</code></a></p>
 <p>A residual function of a DAE for the numeric solvers.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>daeFunction(equations, variables, options?)</code> builds a callable <code>(t, y, yp, ...parameters) =&gt; residuals</code> from the equations, with <code>left - right</code> residuals; an expression without <code>=</code> counts 0 on the right.</li><li><code>options.parameters</code> names the symbols whose values follow the state in a call, and <code>options.variable</code> is the independent variable.</li><li>The callable carries <code>states</code> (what each state entry stands for) and <code>parameters</code>.</li><li>Throws a RangeError for a derivative above the first, a symbol without a value, or a state of the wrong size in a call.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const cb = daeFunction(['x1 - sin(x2) = 0', &quot;x2' = u&quot;], ['x1', 'x2'], {
   variable: 't',
   parameters: ['u'],
 });
 cb(0.5, [0.5, 0.2], [1.5, 1], [1]); // =&gt; [0.3013306692049388, 0]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-o/odeFunction.html"><code>odeFunction</code></a>, <a href="daeIncidenceMatrix.html"><code>daeIncidenceMatrix</code></a>, <a href="../m/massMatrixForm.html"><code>massMatrixForm</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; krogh_interpolate</div>
 </header>
-<h1>krogh_interpolate</h1>
+<h1 id="krogh_interpolate">krogh_interpolate</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/pointwise-interpolants/node-interpolants.ts"><code>functions/src/numeric/pointwise-interpolants/node-interpolants.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">krogh_interpolate(xi: SplineVectorInput, yi: NodeValues, x: number | SplineVectorInput, der: number | readonly number[] | null = 0): number | number[] | number[][] | (number | number[] | number[][])[]</code></pre>
 <p><strong>See Also:</strong> <a href="../t-w/Thiele.html"><code>Thiele</code></a> · <a href="../t-w/Thielecoeff.html"><code>Thielecoeff</code></a> · <a href="../r-1/rationalint.html"><code>rationalint</code></a></p>
 <p>Polynomial interpolation in Krogh/Neville form (SciPy <code>KroghInterpolator</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>krogh_interpolate(xi, yi, x)</code> evaluates the degree-<code>n</code> polynomial through the points <code>(xi, yi)</code> at the query or queries, using the Neville scheme that also handles derivative orders.</li><li>The nodes must be distinct; scalar <code>x</code> returns a number, an array an array.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Interpolate the parabola through three nodes:</p>
 <pre><code class="language-ts">krogh_interpolate([0, 1, 2], [1, 2, 5], [0.5, 1.5]); // =&gt; [1.25, 3.25]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../b-1/barycentric_interpolate.html"><code>barycentric_interpolate</code></a> is the numerically steadier form, and <a href="../t-w/Thiele.html"><code>Thiele</code></a> interpolates with continued fractions.</p>
 </div>
 </body>

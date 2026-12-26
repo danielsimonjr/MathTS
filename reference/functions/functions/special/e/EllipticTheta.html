@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; EllipticTheta</div>
 </header>
-<h1>EllipticTheta</h1>
+<h1 id="elliptictheta">EllipticTheta</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/integrals-and-elliptic/elliptic-extended.ts"><code>functions/src/special/integrals-and-elliptic/elliptic-extended.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">EllipticTheta(a: number, u: number, q: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="../a/ArithmeticGeometricMean.html"><code>ArithmeticGeometricMean</code></a> · <a href="../i-1/InverseWeierstrassP.html"><code>InverseWeierstrassP</code></a> · <a href="../w/WeierstrassP.html"><code>WeierstrassP</code></a> · <a href="../a/agm.html"><code>agm</code></a></p>
 <p>Jacobi theta function <code>theta_j(u, q)</code> of the Wolfram convention.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Four kinds, <code>1..4</code>, each a rapidly convergent <code>q</code>-series (DLMF chapter 20) plus Jacobi's imaginary transformation when <code>|q| &gt; 0.5</code>. Real <code>u</code> gives a number, complex <code>u</code> a <code>Complex</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">EllipticTheta(1, 0.5, 0.3); // =&gt; 0.5773940463248446
 EllipticTheta(2, 0.5, 0.3); // =&gt; 1.3075255735032947</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">EllipticTheta(3, 0.5, 0.3); // =&gt; 1.3174008270968038
 EllipticTheta(4, 0.5, 0.3); // =&gt; 0.6691160041441827</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d/DedekindEta.html"><code>DedekindEta</code></a>, <a href="../j/JacobiZeta.html"><code>JacobiZeta</code></a>.</p>
 </div>
 </body>

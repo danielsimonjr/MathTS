@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; eulerCharacteristic</div>
 </header>
-<h1>eulerCharacteristic</h1>
+<h1 id="eulercharacteristic">eulerCharacteristic</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/meshes-polyhedra.ts"><code>geometry/src/regions/meshes-polyhedra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">eulerCharacteristic(reg: GeometricRegionSpec): number</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/adjacentMeshCells.html"><code>adjacentMeshCells</code></a> · <a href="../a-b/arrayMesh.html"><code>arrayMesh</code></a> · <a href="../a-b/augmentedPolyhedron.html"><code>augmentedPolyhedron</code></a> · <a href="../a-b/beveledPolyhedron.html"><code>beveledPolyhedron</code></a> · <a href="../a-b/boundaryDiscretizeRegion.html"><code>boundaryDiscretizeRegion</code></a> · <a href="../a-b/boundaryMesh.html"><code>boundaryMesh</code></a> · <a href="../c/canonicalizePolyhedron.html"><code>canonicalizePolyhedron</code></a> · <a href="../c/concaveHullMesh.html"><code>concaveHullMesh</code></a></p>
 <p>Topological Euler characteristic <code>chi = V - E + F</code> of a mesh or region (Mathematica <code>EulerCharacteristic</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Computed from the mesh cell counts by dimension (<code>V - E + F - C</code> for 3-cells where present).</li><li>For every closed 2-manifold surface mesh the value is <code>2 - 2 * genus</code>.</li><li>Accepts mesh regions, polyhedron regions, and region specifications.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">eulerCharacteristic(boundaryDiscretizeRegion(ellipsoid([0, 0, 0], [1, 1, 1]))); // =&gt; 2</code></pre>
-<h2>See Also</h2>
-<p><code>polyhedronGenus</code>, <code>meshCellCount</code>, and <code>findMeshDefects</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../o-p/polyhedronGenus.html"><code>polyhedronGenus</code></a>, <a href="../m-n/meshCellCount.html"><code>meshCellCount</code></a>, and <a href="findMeshDefects.html"><code>findMeshDefects</code></a>.</p>
 </div>
 </body>
 </html>

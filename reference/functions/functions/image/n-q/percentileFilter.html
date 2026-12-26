@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; percentileFilter</div>
 </header>
-<h1>percentileFilter</h1>
+<h1 id="percentilefilter">percentileFilter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-ndimage/generic-rank.ts"><code>functions/src/image/img-ndimage/generic-rank.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-ndimage/generic-rank.ts"><code>image/src/img-ndimage/generic-rank.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">percentileFilter(input: NDImage, percentile: number, options: NeighborhoodOptions): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="../g/genericFilter.html"><code>genericFilter</code></a> · <a href="quantfilt.html"><code>quantfilt</code></a> · <a href="../r/rankFilter.html"><code>rankFilter</code></a> · <a href="../s-v/vectorizedFilter.html"><code>vectorizedFilter</code></a></p>
 <p>Selects a percentile of each window without interpolation (<code>scipy.ndimage.percentile_filter</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>percentileFilter(input, percentile, options)</code> picks the element of rank <code>floor(count * p / 100)</code> from each sorted window, and the maximum for <code>p = 100</code>; a negative <code>percentile</code> means <code>100 + p</code>.</li><li>Values outside <code>[-100, 100]</code> throw; window and boundary options match <a href="../r/rankFilter.html"><code>rankFilter</code></a>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The 50th percentile of a 3-window (the median).</p>
 <pre><code class="language-ts">percentileFilter([1, 5, 2], 50, { size: 3 }); // =&gt; [1,2,2]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r/rankFilter.html"><code>rankFilter</code></a> takes the rank directly, and <a href="quantfilt.html"><code>quantfilt</code></a> interpolates between order statistics.</p>
 </div>
 </body>

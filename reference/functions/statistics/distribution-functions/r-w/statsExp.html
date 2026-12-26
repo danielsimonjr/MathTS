@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-functions</a> &rsaquo; statsExp</div>
 </header>
-<h1>statsExp</h1>
+<h1 id="statsexp">statsExp</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-functions/descriptive-p2-distributions.ts"><code>statistics/src/distribution-functions/descriptive-p2-distributions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">statsExp(dist: Distribution | ExtendedDistribution): ExtendedDistribution</code></pre>
 <p><strong>See Also:</strong> <a href="../c-e/CriticalityFailureImportance.html"><code>CriticalityFailureImportance</code></a> · <a href="../c-e/CriticalitySuccessImportance.html"><code>CriticalitySuccessImportance</code></a> · <a href="../f-k/FussellVeselyImportance.html"><code>FussellVeselyImportance</code></a> · <a href="../f-k/ImprovementImportance.html"><code>ImprovementImportance</code></a> · <a href="RiskAchievementImportance.html"><code>RiskAchievementImportance</code></a> · <a href="RiskReductionImportance.html"><code>RiskReductionImportance</code></a> · <a href="StructuralImportance.html"><code>StructuralImportance</code></a> · <a href="../c-e/differential_entropy.html"><code>differential_entropy</code></a></p>
 <p>Exponential transform <code>Y = exp(X)</code> of a continuous random variable (<code>scipy.stats.exp</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>pdf(y) = pdf(ln y)/y</code> for <code>y &gt; 0</code>, <code>cdf(0) = 0</code>, and <code>quantile(p) = exp(quantile(p))</code>.</li><li>The moments integrate <code>exp(x)·pdf(x)</code> over the source's real line.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">statsExp(exponentialDist(1)).quantile(0.5); // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="rvExp.html"><code>rvExp</code></a> is the alias and <a href="statsLog.html"><code>statsLog</code></a> the inverse transform.</p>
 </div>
 </body>

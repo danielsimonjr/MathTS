@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; symbolicProduct</div>
 </header>
-<h1>symbolicProduct</h1>
+<h1 id="symbolicproduct">symbolicProduct</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-core/solver.ts"><code>functions/src/cas/symbolic-core/solver.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">symbolicProduct(expr: string, varName: string, a: number, b: number): f64</code></pre>
 <p><strong>See Also:</strong> <a href="../i-1/implicitDiff.html"><code>implicitDiff</code></a> · <a href="../s-1/solve-2.html"><code>solve</code></a> · <a href="../s-1/solveExact.html"><code>solveExact</code></a> · <a href="../s-2/summation.html"><code>summation</code></a> · <a href="../t-z/toRadicals-2.html"><code>toRadicals</code></a></p>
 <p>The numeric product over integer bounds.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>symbolicProduct(expr, k, a, b)</code> multiplies the factor over the integer range exactly in double precision; the bounds must be integers of magnitude at most 2^53 - 1.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">symbolicProduct('k', 'k', 1, 5); // =&gt; 120
 symbolicProduct('2*k', 'k', 1, 4); // =&gt; 384</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="symbolicSum.html"><code>symbolicSum</code></a>, <a href="../s-4/symprod.html"><code>symprod</code></a>, <a href="../n-o/NProduct.html"><code>NProduct</code></a></p>
 </div>
 </body>

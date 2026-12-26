@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; binaryOpening</div>
 </header>
-<h1>binaryOpening</h1>
+<h1 id="binaryopening">binaryOpening</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-morph/nd-binary.ts"><code>functions/src/image/img-morph/nd-binary.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-morph/nd-binary.ts"><code>image/src/img-morph/nd-binary.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">binaryOpening(input: NDImage, options: NDBinaryMorphOptions = {}): NDImage</code></pre>
+<pre><code class="language-ts">binaryOpening(input: NDImage, options?: NDBinaryMorphOptions): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="binaryClosing.html"><code>binaryClosing</code></a> · <a href="binaryDilation.html"><code>binaryDilation</code></a> · <a href="binaryErosion.html"><code>binaryErosion</code></a> · <a href="binaryFillHoles.html"><code>binaryFillHoles</code></a> · <a href="binaryHitOrMiss.html"><code>binaryHitOrMiss</code></a> · <a href="binaryPropagation.html"><code>binaryPropagation</code></a></p>
 <p>Binary opening: erosion then dilation (<code>scipy.ndimage.binary_opening</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>binaryOpening(input, options?)</code> removes foreground features thinner than the structure; the opening never adds pixels.</li><li>Options follow <a href="binaryErosion.html"><code>binaryErosion</code></a> and <a href="binaryDilation.html"><code>binaryDilation</code></a>: <code>structure</code>, <code>iterations</code>, <code>mask</code>, <code>borderValue</code>, <code>origin</code>, and <code>axes</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A single isolated pixel is removed.</p>
 <pre><code class="language-ts">binaryOpening(
   [
@@ -75,7 +75,7 @@ th { background: var(--surface); }
     ],
   }
 ); // =&gt; [[0,0,0],[0,0,0],[0,0,0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="binaryClosing.html"><code>binaryClosing</code></a> is the dual.</p>
 </div>
 </body>

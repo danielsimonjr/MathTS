@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; exGaussianDist</div>
 </header>
-<h1>exGaussianDist</h1>
+<h1 id="exgaussiandist">exGaussianDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/extended-families/real-line-laws.ts"><code>statistics/src/families/extended-families/real-line-laws.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">exGaussianDist(K: number, loc?: number, scale?: number): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="../c-d/crystalBallDist.html"><code>crystalBallDist</code></a> · <a href="../c-d/doubleGammaDist.html"><code>doubleGammaDist</code></a> · <a href="../c-d/doubleParetoLogNormalDist.html"><code>doubleParetoLogNormalDist</code></a> · <a href="../c-d/doubleWeibullDist.html"><code>doubleWeibullDist</code></a> · <a href="expGammaDist.html"><code>expGammaDist</code></a> · <a href="exponentialPowerDist.html"><code>exponentialPowerDist</code></a> · <a href="fisherZDist.html"><code>fisherZDist</code></a> · <a href="../g/generalizedLogisticDist.html"><code>generalizedLogisticDist</code></a></p>
 <p>Exponentially modified normal distribution: <code>Z + K E</code> for a standard normal <code>Z</code> and exponential <code>E</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The shape <code>K &gt; 0</code> is the exponential mean in units of the normal standard deviation.</li><li>The mean is <code>K</code> and the variance is <code>1 + K^2</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">exGaussianDist(1.5).mean; // =&gt; 1.5
 exGaussianDist(1.5).variance; // =&gt; 3.25</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-o/normalDist.html"><code>normalDist</code></a>, <a href="../e-f/exponentialDist.html"><code>exponentialDist</code></a>, <a href="../e-f/expGammaDist.html"><code>expGammaDist</code></a>, and <a href="../s/skewNormalDist.html"><code>skewNormalDist</code></a>.</p>
 </div>
 </body>

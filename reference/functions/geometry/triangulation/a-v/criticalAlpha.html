@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">triangulation</a> &rsaquo; criticalAlpha</div>
 </header>
-<h1>criticalAlpha</h1>
+<h1 id="criticalalpha">criticalAlpha</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/triangulation/alpha-shape-obj.ts"><code>geometry/src/triangulation/alpha-shape-obj.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">criticalAlpha(shp: AlphaShape | AlphaShapeLike, type?: CriticalAlphaType): number</code></pre>
 <p><strong>See Also:</strong> <a href="alphaSpectrum.html"><code>alphaSpectrum</code></a> · <a href="alphaTriangulation.html"><code>alphaTriangulation</code></a> · <a href="boundaryFacets.html"><code>boundaryFacets</code></a> · <a href="inShape.html"><code>inShape</code></a></p>
 <p>Critical circumradius of an alpha shape.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>criticalAlpha(shp)</code> takes an <code>AlphaShape</code> instance or <code>alphaShape()</code> result; the default mode <code>'all-points'</code> returns the smallest radius that keeps simplices covering every input point.</li><li>The mode <code>'one-region'</code> returns the smallest radius whose kept simplices form one connected component containing all points — the threshold at which the shape first becomes connected.</li><li>Either value drives <code>alphaShape(points, …)</code> semantics: kept simplices have circumradius <code>≤</code> the radius.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const sp = alphaShape([
   [0, 0],
   [2, 0],
@@ -68,8 +68,8 @@ th { background: var(--surface); }
 ]);
 criticalAlpha(sp); // =&gt; 1.4142135623730951</code></pre>
 <p>Both square triangles have circumradius <code>√2</code>; the shape needs all of them to cover every point.</p>
-<h2>See Also</h2>
-<p><code>alphaSpectrum</code> lists every threshold; <code>alphaTriangulation</code> returns the kept simplices.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="alphaSpectrum.html"><code>alphaSpectrum</code></a> lists every threshold; <a href="alphaTriangulation.html"><code>alphaTriangulation</code></a> returns the kept simplices.</p>
 </div>
 </body>
 </html>

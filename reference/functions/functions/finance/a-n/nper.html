@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">finance</a> &rsaquo; nper</div>
 </header>
-<h1>nper</h1>
+<h1 id="nper">nper</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/finance/tvm.ts"><code>functions/src/finance/tvm.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">nper(rate: number, pmtValue: number, pvValue: number, fvValue = 0, type: PaymentTiming = 0): number</code></pre>
 <p><strong>See Also:</strong> <a href="cnper.html"><code>cnper</code></a> · <a href="crate.html"><code>crate</code></a> · <a href="cumint.html"><code>cumint</code></a> · <a href="cumprn.html"><code>cumprn</code></a> · <a href="fv.html"><code>fv</code></a> · <a href="ipmt.html"><code>ipmt</code></a> · <a href="../p-t/pmt.html"><code>pmt</code></a> · <a href="../p-t/ppmt.html"><code>ppmt</code></a></p>
 <p>Number of compounding periods for an investment or loan with constant payments.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns the number of periods, or <code>NaN</code> when no real solution exists.</li><li><code>type</code> is <code>0</code> for end-of-period payments (default), <code>1</code> for beginning-of-period.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">nper(0.07 / 12, -150, 8000); // =&gt; 64.07334877066212</code></pre>
-<h2>See Also</h2>
-<p><code>rate</code>, <code>cnper</code>, and <code>pmt</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../p-t/rate.html"><code>rate</code></a>, <a href="cnper.html"><code>cnper</code></a>, and <a href="../p-t/pmt.html"><code>pmt</code></a>.</p>
 </div>
 </body>
 </html>

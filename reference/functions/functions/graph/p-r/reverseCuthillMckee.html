@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; reverseCuthillMckee</div>
 </header>
-<h1>reverseCuthillMckee</h1>
+<h1 id="reversecuthillmckee">reverseCuthillMckee</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1661/csgraph-reordering.ts"><code>functions/src/graph/parity-1661/csgraph-reordering.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">reverseCuthillMckee(input: GraphInput, options: ReverseCuthillMckeeOptions = {}): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../m-o/minWeightFullBipartiteMatching.html"><code>minWeightFullBipartiteMatching</code></a> · <a href="../s/structuralRank.html"><code>structuralRank</code></a> · <a href="../w-y/yen.html"><code>yen</code></a></p>
 <p>Reverse Cuthill–McKee ordering, which gives a sparse symmetric matrix a small bandwidth.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns the permutation <code>p</code>, so row and column <code>i</code> of the reordered matrix are row and column <code>p[i]</code> of the input.</li><li>A matrix that is not symmetric is ordered by the pattern of <code>A + A^T</code>.</li><li>Vertices of equal degree are taken in index order, so the result is deterministic.</li><li>The input may be a graph object or a square matrix.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">reverseCuthillMckee(
   graph([
     [0, 1, 0],
@@ -67,7 +67,7 @@ th { background: var(--surface); }
     [0, 1, 0],
   ])
 ); // =&gt; [2,1,0]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s/structuralRank.html"><code>structuralRank</code></a>, <a href="reorderNodes.html"><code>reorderNodes</code></a>, <a href="../g-1/graphLayout.html"><code>graphLayout</code></a>.</p>
 </div>
 </body>

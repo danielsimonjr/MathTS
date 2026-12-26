@@ -48,22 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; SymbolicDeltaProductArray</div>
 </header>
-<h1>SymbolicDeltaProductArray</h1>
+<h1 id="symbolicdeltaproductarray">SymbolicDeltaProductArray</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/array-structures/symbolic-arrays.ts"><code>matrix/src/operations/array-structures/symbolic-arrays.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">SymbolicDeltaProductArray(dims: readonly number[], groups: readonly (readonly number[])[]): ArrayDeltaExpr</code></pre>
-<p><strong>See Also:</strong> <a href="../g-i/Indexed.html"><code>Indexed</code></a> · <a href="../m-n/Matrices.html"><code>Matrices</code></a> · <a href="../m-n/MatrixSymbol.html"><code>MatrixSymbol</code></a> · <a href="SymbolicIdentityArray.html"><code>SymbolicIdentityArray</code></a> · <a href="SymbolicOnesArray.html"><code>SymbolicOnesArray</code></a> · <a href="SymbolicZerosArray.html"><code>SymbolicZerosArray</code></a> · <a href="../v-w/VectorSymbol.html"><code>VectorSymbol</code></a> · <a href="../v-w/Vectors.html"><code>Vectors</code></a></p>
+<p><strong>See Also:</strong> <a href="../i-j/Indexed.html"><code>Indexed</code></a> · <a href="../m/Matrices.html"><code>Matrices</code></a> · <a href="../m/MatrixSymbol.html"><code>MatrixSymbol</code></a> · <a href="SymbolicIdentityArray.html"><code>SymbolicIdentityArray</code></a> · <a href="SymbolicOnesArray.html"><code>SymbolicOnesArray</code></a> · <a href="SymbolicZerosArray.html"><code>SymbolicZerosArray</code></a> · <a href="../v-w/VectorSymbol.html"><code>VectorSymbol</code></a> · <a href="../v-w/Vectors.html"><code>Vectors</code></a></p>
 <p>Build the delta array of grouped equal-index patterns.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>SymbolicDeltaProductArray(dims, groups)</code> returns the <code>{ kind: 'ArrayDelta', dims, groups }</code> node holding <code>1</code> exactly where, inside every group, all axes carry one index; empty groups drop out and every axis may sit in one group only.</li></ul>
-<h2>Options</h2>
-<ul><li>None.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">typeof SymbolicDeltaProductArray([2, 2], [[0, 1]]); // =&gt; 'object'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="SymbolicIdentityArray.html"><code>SymbolicIdentityArray</code></a> is the identity special case and <a href="../a-b/ArraySymbol.html"><code>ArraySymbol</code></a> the generic leaf.</p>
 </div>
 </body>

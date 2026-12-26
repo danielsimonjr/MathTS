@@ -48,26 +48,26 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; LiftingWaveletTransform</div>
 </header>
-<h1>LiftingWaveletTransform</h1>
+<h1 id="liftingwavelettransform">LiftingWaveletTransform</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/wavelets/wavelet-data.ts"><code>functions/src/signal/wavelets/wavelet-data.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/wavelets/wavelet-data.ts"><code>signal/src/signal/wavelets/wavelet-data.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">LiftingWaveletTransform(data: unknown, wave: WaveletSpec = 'haar', refinement?: number, opts?: { method?: 'IntegerLifting' }): WaveletData</code></pre>
+<pre><code class="language-ts">LiftingWaveletTransform(data: unknown, wave?: WaveletSpec, refinement?: number, opts?: { method?: 'IntegerLifting'; }): WaveletData</code></pre>
 <p><strong>See Also:</strong> <a href="../d-1/DiscreteWaveletPacketTransform.html"><code>DiscreteWaveletPacketTransform</code></a> · <a href="../d-1/DiscreteWaveletTransform.html"><code>DiscreteWaveletTransform</code></a> · <a href="../i-1/InverseWaveletTransform.html"><code>InverseWaveletTransform</code></a> · <a href="../s-1/StationaryWaveletPacketTransform.html"><code>StationaryWaveletPacketTransform</code></a> · <a href="../s-1/StationaryWaveletTransform.html"><code>StationaryWaveletTransform</code></a></p>
 <p>Wavelet transform by lifting steps.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>LiftingWaveletTransform(data, wave?, refinement?, opts?)</code> factors the filters into predict and update steps; without the method option the result equals <code>DiscreteWaveletTransform</code>.</li><li>With <code>{ method: 'IntegerLifting' }</code> each step is rounded and the last scaling is left out: integer data gives integer coefficients, and the inverse is exact.</li><li>The wavelet must have finite filters (default <code>'haar'</code>); integer data is required for <code>'IntegerLifting'</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const l = LiftingWaveletTransform([1, 2, 3, 5], 'haar', 1);
 l.transform; // =&gt; 'LiftingWaveletTransform'
 l.coefficients; // =&gt; [[[0], [3 / Math.sqrt(2), 8 / Math.sqrt(2)]], [[1], [-1 / Math.sqrt(2), -Math.sqrt(2)]]]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const l = LiftingWaveletTransform([1, 2, 3, 5], 'haar', 1, { method: 'IntegerLifting' });
 l.transform; // =&gt; 'IntegerLifting'
 l.coefficients; // =&gt; [[[0], [2, 4]], [[1], [-1, -2]]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-1/DiscreteWaveletTransform.html"><code>DiscreteWaveletTransform</code></a> is the filter-bank form, and <a href="../i-1/InverseWaveletTransform.html"><code>InverseWaveletTransform</code></a> reads the result back.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; mathieuCPrime</div>
 </header>
-<h1>mathieuCPrime</h1>
+<h1 id="mathieucprime">mathieuCPrime</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/ode-functions/mathieu-modified-and-general.ts"><code>functions/src/special/ode-functions/mathieu-modified-and-general.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,11 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">mathieuCPrime(a: number, q: number, z: number | Complex): number | Complex</code></pre>
 <p><strong>See Also:</strong> <a href="mathieuCharacteristicExponent.html"><code>mathieuCharacteristicExponent</code></a> · <a href="mathieuEvenCoef.html"><code>mathieuEvenCoef</code></a> · <a href="mathieuModcem1.html"><code>mathieuModcem1</code></a> · <a href="mathieuModcem2.html"><code>mathieuModcem2</code></a> · <a href="mathieuModsem1.html"><code>mathieuModsem1</code></a> · <a href="mathieuModsem2.html"><code>mathieuModsem2</code></a> · <a href="mathieuOddCoef.html"><code>mathieuOddCoef</code></a> · <a href="mathieuSPrime.html"><code>mathieuSPrime</code></a></p>
 <p>Derivative with respect to <code>z</code> of the Mathieu function of a general characteristic value.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Wolfram <code>MathieuCPrime[a, q, z]</code>: <code>i C</code> is the even part of the Floquet solution with exponent <code>nu(a, q)</code>, and <code>C(a, 0, z) = cos(sqrt(a) z)</code>. In an instability interval the value is complex.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">mathieuCPrime(1, 1, 0.5); // =&gt; 0.6009386576112316</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="mathieuSPrime.html"><code>mathieuSPrime</code></a>, <a href="mathieuCharacteristicExponent.html"><code>mathieuCharacteristicExponent</code></a>.</p>
 </div>
 </body>

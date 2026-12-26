@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; cscvn</div>
 </header>
-<h1>cscvn</h1>
+<h1 id="cscvn">cscvn</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/matlab-forms.ts"><code>functions/src/numeric/splines-and-interpolation/matlab-forms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">cscvn(points: readonly (readonly number[])[]): PPForm</code></pre>
 <p><strong>See Also:</strong> <a href="csaps.html"><code>csaps</code></a> · <a href="../r-2/rpmak.html"><code>rpmak</code></a> · <a href="../r-2/rscvn.html"><code>rscvn</code></a> · <a href="../r-2/rsmak.html"><code>rsmak</code></a></p>
 <p>Natural or periodic interpolating cubic spline curve through points (MATLAB <code>cscvn</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>cscvn(points)</code> fits a vector-valued cubic spline curve through the sequence of points, parameterized by centripetal chord length (step <code>sqrt(distance)</code>); each row of <code>points</code> is one point in <code>R^d</code>.</li><li>When the first and last points coincide (within <code>1e-12</code>) the curve is periodic; otherwise natural (or clamped from two points), and consecutive coincident points are dropped.</li><li>The result is a <code>PPForm</code> with <code>dim = d</code> whose breaks range over the parameter domain; evaluate with <code>fnval</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A curve through three plane points, dimension 2:</p>
 <pre><code class="language-ts">cscvn([
   [0, 0],
@@ -73,8 +73,8 @@ th { background: var(--surface); }
   [2, 0],
 ]);
 fnval(curve, curve.breaks[1]); // =&gt; [1, 1]</code></pre>
-<h2>See Also</h2>
-<p><code>fnval</code> evaluates the returned form, <a href="csapi.html"><code>csapi</code></a> interpolates scalar data, and <code>rsmak</code> builds rational shape splines.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../f-2/fnval.html"><code>fnval</code></a> evaluates the returned form, <a href="csapi.html"><code>csapi</code></a> interpolates scalar data, and <a href="../r-2/rsmak.html"><code>rsmak</code></a> builds rational shape splines.</p>
 </div>
 </body>
 </html>

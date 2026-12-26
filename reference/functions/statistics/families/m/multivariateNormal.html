@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; multivariateNormal</div>
 </header>
-<h1>multivariateNormal</h1>
+<h1 id="multivariatenormal">multivariateNormal</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/multivariate-normal.ts"><code>statistics/src/families/multivariate-normal.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">multivariateNormal(mean: number[], covInput: NativeMatrixInput&lt;number[][]&gt;): MultivariateNormalDistribution</code></pre>
 <p><strong>See Also:</strong> <a href="../e-f/fitMultivariateNormal.html"><code>fitMultivariateNormal</code></a></p>
 <p>Multivariate normal distribution with mean vector <code>mean</code> and covariance <code>cov</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>cov</code> is a <code>k x k</code> symmetric positive-definite matrix matching <code>mean</code>.</li><li>The density uses a Cholesky factorization; <code>cdf(x)</code> is <code>P(X &lt;= x)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">multivariateNormal(
   [0, 0],
   [
@@ -74,7 +74,7 @@ multivariateNormal(
     [0, 1],
   ]
 ).cdf([0, 0]); // =&gt; 0.25</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-b/binormalDist.html"><code>binormalDist</code></a>, <a href="../m/multivariateTDist.html"><code>multivariateTDist</code></a>, <a href="../k-l/logMultinormalDist.html"><code>logMultinormalDist</code></a>, and <a href="../m/marginalDist.html"><code>marginalDist</code></a>.</p>
 </div>
 </body>

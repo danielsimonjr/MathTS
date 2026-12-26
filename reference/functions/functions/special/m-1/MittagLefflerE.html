@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; MittagLefflerE</div>
 </header>
-<h1>MittagLefflerE</h1>
+<h1 id="mittaglefflere">MittagLefflerE</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/integrals-and-elliptic/mittag-leffler.ts"><code>functions/src/special/integrals-and-elliptic/mittag-leffler.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -59,10 +59,13 @@ MittagLefflerE(alpha: number, beta: number, z: number): number
 MittagLefflerE(alpha: number, beta: number, z: number | Complex): number | Complex
 MittagLefflerE(alpha: number, beta: number | Complex, z?: number | Complex): number | Complex</code></pre>
 <p>Mittag-Leffler function <code>E_alpha(z)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Wolfram <code>MittagLefflerE</code>. The power series runs where it converges without cancellation; every other value comes from the inverse Laplace transform of <code>s^(alpha-beta)/(s^alpha - z)</code> on a parabola, with the residues of the poles to its right (Garrappa, SIAM J. Numer. Anal. 53, 2015).</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">MittagLefflerE(0.5, 1); // =&gt; 5.008980080762281</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../../arithmetic/arith-dispatch/a-l/exp.html"><code>exp</code></a> · <a href="../../../statistics/api-bindings/b-s/gamma.html"><code>gamma</code></a></p>
 </div>
 </body>
 </html>

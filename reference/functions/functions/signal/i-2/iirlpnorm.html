@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; iirlpnorm</div>
 </header>
-<h1>iirlpnorm</h1>
+<h1 id="iirlpnorm">iirlpnorm</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/iir-optimization/lp-norm-designs.ts"><code>functions/src/signal/iir-optimization/lp-norm-designs.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/iir-optimization/lp-norm-designs.ts"><code>signal/src/signal/iir-optimization/lp-norm-designs.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">iirlpnorm(n: number, d: number, f: SignalInput, edges: SignalInput, a: SignalInput, w?: SignalInput, opts?: IirLpNormOptions): LpNormFilter</code></pre>
 <p><strong>See Also:</strong> <a href="../f-2/firlpnorm.html"><code>firlpnorm</code></a> · <a href="iirgrpdelay.html"><code>iirgrpdelay</code></a> · <a href="iirlpnormc.html"><code>iirlpnormc</code></a> · <a href="iirls.html"><code>iirls</code></a></p>
 <p>IIR design in the least p-th norm.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>iirlpnorm(n, d, f, edges, a, w?, opts?)</code> fits the magnitude of the <code>n / d</code> filter to the magnitudes at the frequencies inside the <code>edges</code> bands, in the least <code>p</code>-th norm (default 128), matching MATLAB <code>iirlpnorm</code>.</li><li>Options: <code>p</code>, <code>density</code> (default 20), <code>radius</code> (default 0.999999) and <code>initial</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">iirlpnorm(2, 2, [0, 0.4, 0.6, 1], [0.4, 0.6], [1, 1, 0, 0]).b.length; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-2/firlpnorm.html"><code>firlpnorm</code></a> is the FIR form.</p>
 </div>
 </body>

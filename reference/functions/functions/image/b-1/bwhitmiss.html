@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; bwhitmiss</div>
 </header>
-<h1>bwhitmiss</h1>
+<h1 id="bwhitmiss">bwhitmiss</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-morph/strel-morph.ts"><code>functions/src/image/img-morph/strel-morph.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-morph/strel-morph.ts"><code>image/src/img-morph/strel-morph.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">bwhitmiss(bw: NDImage, hit: StrelInput, miss?: StrelInput): NDImage</code></pre>
-<p><strong>See Also:</strong> <a href="../i-3/imbothat.html"><code>imbothat</code></a> · <a href="../i-3/imclose.html"><code>imclose</code></a> · <a href="../i-3/imdilate.html"><code>imdilate</code></a> · <a href="../i-3/imerode.html"><code>imerode</code></a> · <a href="../i-4/imopen.html"><code>imopen</code></a> · <a href="../i-5/imtophat.html"><code>imtophat</code></a></p>
+<p><strong>See Also:</strong> <a href="../i-3/imbothat.html"><code>imbothat</code></a> · <a href="../i-3/imclose.html"><code>imclose</code></a> · <a href="../i-4/imdilate.html"><code>imdilate</code></a> · <a href="../i-4/imerode.html"><code>imerode</code></a> · <a href="../i-5/imopen.html"><code>imopen</code></a> · <a href="../i-5/imtophat.html"><code>imtophat</code></a></p>
 <p>Binary hit-and-miss transform (MATLAB <code>bwhitmiss</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>bwhitmiss(bw, hit, miss?)</code> keeps the pixels whose neighborhood matches <code>hit</code> on the foreground and <code>miss</code> on the background (<code>imerode(bw, hit) &amp; imerode(~bw, miss)</code>); pattern cells outside the image are ignored.</li><li>The two-element shorthand <code>bwhitmiss(bw, interval)</code> takes one array of <code>-1</code>/<code>0</code>/<code>1</code> cells: <code>1</code> belongs to <code>hit</code>, <code>-1</code> to <code>miss</code>, <code>0</code> to neither.</li><li>The two elements must not share a foreground cell.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A bottom-edge corner point matches the interval <code>-1 -1 -1 / 0 0 0 / 1 1 1</code> at exactly one pixel.</p>
 <pre><code class="language-ts">bwhitmiss(
   [
@@ -73,7 +73,7 @@ th { background: var(--surface); }
     [1, 1, 1],
   ]
 ); // =&gt; [[0,0,1],[0,0,0],[0,0,0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../h/hitMissTransform.html"><code>hitMissTransform</code></a> is the Wolfram-namesake sibling.</p>
 </div>
 </body>

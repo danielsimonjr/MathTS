@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; solveDDE</div>
 </header>
-<h1>solveDDE</h1>
+<h1 id="solvedde">solveDDE</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode/solveDDE.ts"><code>functions/src/numeric/ode/solveDDE.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">solveDDE(f: DDEForcing, tspan: [number, number] | number[], history: DDEHistory, delays: number[], options: SolveDDEOptions = {}): DDESolution</code></pre>
 <p>Retarded delay differential equation solver (method of steps).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>solveDDE(ddfun, tspan, lag, history, options?)</code> integrates <code>y'(t) = ddfun(t, y, delayed)</code> — one constant lag or several — by the method of steps over <code>tspan = [t0, T]</code>; the history function covers <code>t &lt;= t0</code> and the delayed state arrives as <code>yInterp(t - lag)</code>.</li><li>The result <code>{ t, y, yInterp }</code> carries the dense evaluator <code>yInterp(t)</code> over the whole span.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The machine-shop equation, whose exact segments the steps reproduce:</p>
 <pre><code class="language-ts">const sol = solveDDE((t, y, yd) =&gt; [-yd[0][0]], [0, 3], 1, [1]);
 sol.yInterp(2.5); // =&gt; -0.3958333333333332</code></pre>
-<h2>See Also</h2>
-<p><code>ddesd</code> handles state-dependent delays, and <code>ddensd</code> the neutral ones.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../d/ddesd.html"><code>ddesd</code></a> handles state-dependent delays, and <a href="../d/ddensd.html"><code>ddensd</code></a> the neutral ones.</p>
 </div>
 </body>
 </html>

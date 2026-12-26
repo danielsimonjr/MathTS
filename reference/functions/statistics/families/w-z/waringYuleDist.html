@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; waringYuleDist</div>
 </header>
-<h1>waringYuleDist</h1>
+<h1 id="waringyuledist">waringYuleDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/counting-families/power-law-counts.ts"><code>statistics/src/families/counting-families/power-law-counts.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">waringYuleDist(alpha: number, beta?: number): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="../k-l/logSeriesDist.html"><code>logSeriesDist</code></a> · <a href="yuleSimonDist.html"><code>yuleSimonDist</code></a> · <a href="zipfDist.html"><code>zipfDist</code></a> · <a href="zipfianDist.html"><code>zipfianDist</code></a></p>
 <p>Waring–Yule distribution: a geometric number of failures with a beta-distributed probability.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The shapes <code>alpha &gt; 0</code> and <code>beta &gt; 0</code> (default <code>1</code>); moments of order <code>n &lt; alpha</code> exist.</li><li>The mass is <code>alpha (beta)_k/(alpha+beta)_(k+1)</code> at <code>k = 0, 1, ...</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">waringYuleDist(3).pmf(0); // =&gt; 0.75
 waringYuleDist(3).mean; // =&gt; 0.5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g/geometricDist.html"><code>geometricDist</code></a>, <a href="../w-z/yuleSimonDist.html"><code>yuleSimonDist</code></a>, <a href="../a-b/betaDist.html"><code>betaDist</code></a>, and <a href="../k-l/logSeriesDist.html"><code>logSeriesDist</code></a>.</p>
 </div>
 </body>

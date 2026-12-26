@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; DiscreteAsymptotic</div>
 </header>
-<h1>DiscreteAsymptotic</h1>
+<h1 id="discreteasymptotic">DiscreteAsymptotic</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/asymptotic-analysis/asymptotic-integrals.ts"><code>functions/src/cas/asymptotic-analysis/asymptotic-integrals.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">DiscreteAsymptotic(expr: SymInput, variable: string, options?: Omit&lt;AsymptoticOptions, 'direction'&gt;): string</code></pre>
 <p><strong>See Also:</strong> <a href="../a-1/AsymptoticExpectation.html"><code>AsymptoticExpectation</code></a> · <a href="../a-1/AsymptoticIntegrate.html"><code>AsymptoticIntegrate</code></a> · <a href="../a-1/AsymptoticProbability.html"><code>AsymptoticProbability</code></a></p>
 <p>The leading terms of a sequence for large n.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>DiscreteAsymptotic(expr, n, options?)</code> returns the leading terms of the sequence as <code>n -&gt; Infinity</code>, largest first; fewer than asked for when the expansion ends or the next term is a constant without a closed form.</li><li><code>options.terms</code> gives the number of terms (default 1).</li><li>The expression can hold <code>factorial</code>, <code>binomial</code>, <code>gamma</code>, <code>harmonic</code>, <code>fibonacci</code>, <code>lucas</code>, <code>catalan</code>, <code>partitions</code>, <code>primePi</code> and sums <code>sum(f(k), k, a, n)</code>; a sum uses the Euler–Maclaurin formula.</li><li>Throws a RangeError when no rule gives an expansion.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">DiscreteAsymptotic('factorial(n)', 'n'); // =&gt; 'n^(n + 1 / 2) * sqrt(2 * pi) * exp(-n)'
 DiscreteAsymptotic('binomial(2*n, n)', 'n'); // =&gt; '2^(2 * n) / (sqrt(pi) * sqrt(n))'
 DiscreteAsymptotic('sum(sqrt(k), k, 1, n)', 'n', { terms: 2 }); // =&gt; '2 * n^(3 / 2) / 3 + sqrt(n) / 2'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-1/AsymptoticSum.html"><code>AsymptoticSum</code></a>, <a href="DiscreteLimit.html"><code>DiscreteLimit</code></a>, <a href="../a-1/AsymptoticRSolveValue.html"><code>AsymptoticRSolveValue</code></a>.</p>
 </div>
 </body>

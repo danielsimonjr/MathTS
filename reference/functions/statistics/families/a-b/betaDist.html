@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; betaDist</div>
 </header>
-<h1>betaDist</h1>
+<h1 id="betadist">betaDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/beta.ts"><code>statistics/src/families/beta.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">betaDist(alpha: f64, beta_: f64): Distribution</code></pre>
 <p>Continuous beta distribution on the unit interval <code>[0, 1]</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Shape parameters <code>alpha &gt; 0</code> and <code>beta &gt; 0</code>; both must be positive, otherwise the constructor throws.</li><li>The mean is <code>alpha/(alpha+beta)</code> and the variance is <code>alpha*beta/((alpha+beta)^2 (alpha+beta+1))</code>.</li><li><code>betaDist(1, 1)</code> is the uniform distribution on <code>[0, 1]</code>.</li><li>The mode is <code>(alpha-1)/(alpha+beta-2)</code> when both parameters exceed 1.</li><li>The CDF is the regularized incomplete beta function.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">betaDist(2, 5).mean; // =&gt; 0.2857142857142857
 betaDist(2, 5).pdf(0.3); // =&gt; 2.1609000000000074
 betaDist(2, 5).cdf(0.3); // =&gt; 0.5798250000000017</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">betaDist(2, 5).variance; // =&gt; 0.025510204081632654
 betaDist(2, 5).quantile(0.5); // =&gt; 0.26444998329565905</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../t-v/uniformDist.html"><code>uniformDist</code></a>, <a href="../a-b/betaBinomialDist.html"><code>betaBinomialDist</code></a>, <a href="../a-b/betaPrimeDist.html"><code>betaPrimeDist</code></a>, and <a href="../c-d/dirichletDist.html"><code>dirichletDist</code></a>.</p>
 </div>
 </body>

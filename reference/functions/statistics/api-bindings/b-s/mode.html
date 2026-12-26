@@ -48,28 +48,34 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">api-bindings</a> &rsaquo; mode</div>
 </header>
-<h1>mode</h1>
+<h1 id="mode">mode</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/api-bindings/bindings.ts"><code>statistics/src/api-bindings/bindings.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">mode(a: readonly number[] | readonly (readonly number[])[] | (DenseMatrix | SparseMatrix)): number[] | number
+<pre><code class="language-ts">mode(a: readonly number[] | readonly (readonly number[])[] | Matrix): number[] | number
 mode(a: NumberTypedArray | Float32Array): number[] | number
-mode(a: readonly number[] | readonly (readonly number[])[] | (DenseMatrix | SparseMatrix), b: StatReduceOptions): u...
+mode(a: readonly number[] | readonly (readonly number[])[] | Matrix, b: StatReduceOptions): unknown
 mode(a: NumberTypedArray | Float32Array, b: StatReduceOptions): unknown
 mode&lt;T extends Fraction | BigNumber | Complex | bigint&gt;(a: ExactData&lt;T&gt;): T[]
 mode(first: number, ...rest: number[]): number[]
 mode(first: number | string, ...rest: (number | string)[]): (number | string)[]
-mode&lt;T extends Fraction | BigNumber | Complex | bigint&gt;(first: T, ...rest: T[]): T[]</code></pre>
+mode&lt;T extends Fraction | BigNumber | Complex | bigint&gt;(first: T, ...rest: T[]): T[]
+mode(a: readonly unknown[] | Matrix | MatrixValue): unknown
+mode(a: readonly number[] | readonly (readonly number[])[] | Float64Array | Float32Array, opts: ModeOptions): number | number[] | ModeInfoResult</code></pre>
 <p><strong>See Also:</strong> <a href="corr.html"><code>corr</code></a> · <a href="gamma.html"><code>gamma</code></a> · <a href="kldivergence.html"><code>kldivergence</code></a> · <a href="mad.html"><code>mad</code></a> · <a href="median.html"><code>median</code></a> · <a href="prod.html"><code>prod</code></a> · <a href="quantileSeq.html"><code>quantileSeq</code></a></p>
 <p>Most frequent value(s) of a sample.</p>
-<h2>Details</h2>
-<ul><li><code>mode(a)</code> returns one mode or several (an array when ties exist); options extend it with an <code>opts</code> object.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>mode(a)</code> returns an array of the most frequent values in a nonempty sample, even when one value occurs most often.</li><li>Set <code>single: true</code> to return the smallest mode alone. Use <code>matlab: true</code> for the smallest mode, its count and the sorted list of modes.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">mode([1, 2, 2, 3]); // =&gt; [2]</code></pre>
-<h2>See Also</h2>
-<p><a href="median.html"><code>median</code></a> needs an order instead of counts; <a href="../../parallel-summaries/m-q/parallelStatMode.html"><code>parallelStatMode</code></a> is the worker form.</p>
+<h3 id="options">Options</h3>
+<p>Read the shared frequency and the values tied for first place.</p>
+<pre><code class="language-ts">mode([3, 1, 1, 3], { matlab: true }); // =&gt; { value: 1, frequency: 2, ties: [1, 3] }
+mode([3, 1, 1, 3], { single: true }); // =&gt; 1</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="median.html"><code>median</code></a> needs an order instead of counts; <a href="../../parallel-summaries/i-p/parallelStatMode.html"><code>parallelStatMode</code></a> returns the sorted list of modes for a numeric array.</p>
 </div>
 </body>
 </html>

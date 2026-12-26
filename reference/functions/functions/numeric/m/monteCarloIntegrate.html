@@ -48,23 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; monteCarloIntegrate</div>
 </header>
-<h1>monteCarloIntegrate</h1>
+<h1 id="montecarlointegrate">monteCarloIntegrate</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/quadrature/monte-carlo.ts"><code>functions/src/numeric/quadrature/monte-carlo.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">monteCarloIntegrate(f: (x: f64[]) =&gt; f64, boundsInput: NativeMatrixInput&lt;readonly Bound[]&gt;, opts: MonteCarloOptions = {}): MonteCarloResult</code></pre>
 <p>Monte-Carlo and quasi-Monte-Carlo integration.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>monteCarloIntegrate(f, bounds, opts?)</code> estimates the integral of the point-valued <code>f</code> over the axis-aligned box — one <code>[lo, hi]</code> pair per dimension — by random sampling; <code>opts.n</code> (default <code>1e5</code>) sets the draws and <code>opts.seed</code> makes the run reproducible.</li><li>The result <code>{ estimate, stderr }</code> carries the estimate and its standard error; a quasi-Monte-Carlo sequence can halve the error rate through the <code>qmc</code> option where the module exposes it.</li><li>High-dimensional boxes are where the method wins over adaptive grids.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Integrate <code>x^2</code> over <code>[0, 1]</code>, whose value is <code>1/3</code>:</p>
 <pre><code class="language-ts">const r = monteCarloIntegrate((x) =&gt; x[0] ** 2, [[0, 1]], { n: 1e5, seed: 42 });
 r.estimate; // =&gt; 0.33461282373958107
 r.stderr; // =&gt; 0.0009465324087173131</code></pre>
-<h2>See Also</h2>
-<p><a href="../q/qmcQuad.html"><code>qmcQuad</code></a> runs the low-discrepancy sequence variant, and <a href="../c-1/cubature.html"><code>cubature</code></a> adapts deterministically.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../q/qmcQuad.html"><code>qmcQuad</code></a> runs the low-discrepancy sequence variant, and <a href="../c-2/cubature.html"><code>cubature</code></a> adapts deterministically.</p>
 </div>
 </body>
 </html>

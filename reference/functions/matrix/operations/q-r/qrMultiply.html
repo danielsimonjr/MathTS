@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; qrMultiply</div>
 </header>
-<h1>qrMultiply</h1>
+<h1 id="qrmultiply">qrMultiply</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/structured-solve/orthogonal-factors.ts"><code>matrix/src/operations/structured-solve/orthogonal-factors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">qrMultiply(A: LinalgMatrixInput, c: readonly number[], options?: QrMultiplyOptions): QrMultiplyResult&lt;number[]&gt;
 qrMultiply(A: LinalgMatrixInput, c: LinalgMatrixInput, options?: QrMultiplyOptions): QrMultiplyResult&lt;number[][]&gt;</code></pre>
-<p><strong>See Also:</strong> <a href="../c-2/cossin.html"><code>cossin</code></a> · <a href="../d/diagsvd.html"><code>diagsvd</code></a> · <a href="../m-n/matrixBalance.html"><code>matrixBalance</code></a> · <a href="../o/orthogonalProcrustes.html"><code>orthogonalProcrustes</code></a></p>
+<p><strong>See Also:</strong> <a href="../c-2/cossin.html"><code>cossin</code></a> · <a href="../d/diagsvd.html"><code>diagsvd</code></a> · <a href="../m/matrixBalance.html"><code>matrixBalance</code></a> · <a href="../n-o/orthogonalProcrustes.html"><code>orthogonalProcrustes</code></a></p>
 <p>Apply a QR factor to new right-hand sides.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>qrMultiply(A, c, options?)</code> computes <code>Qᵀ·c</code> (mode <code>'left'</code>, default) or <code>C·Q</code> (mode <code>'right'</code>) and returns <code>{ CQ, R }</code>; a vector <code>c</code> gives a vector, a matrix a matrix, and <code>pivoting: true</code> adds the column permutation <code>P</code> from the pivoted factorization.</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>options.mode</code> — <code>'left'</code> applies <code>Qᵀ</code> (default), <code>'right'</code> multiplies by <code>Q</code> from the right.</li><li><code>options.pivoting</code> — use the column-pivoted factorization and add <code>P</code> to the result.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">qrMultiply(
   [
     [1, 2],
@@ -70,8 +70,8 @@ qrMultiply(A: LinalgMatrixInput, c: LinalgMatrixInput, options?: QrMultiplyOptio
   ],
   [1, 1]
 ).CQ; // =&gt; [1.2649110640673518, 0.6324555320336759]</code></pre>
-<h2>See Also</h2>
-<p><code>qr</code> builds the factors and <a href="qrUpdate.html"><code>qrUpdate</code></a> changes a rank-1 piece of them.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../../functions/factories/m-r/qr.html"><code>qr</code></a> builds the factors and <a href="qrUpdate.html"><code>qrUpdate</code></a> changes a rank-1 piece of them.</p>
 </div>
 </body>
 </html>

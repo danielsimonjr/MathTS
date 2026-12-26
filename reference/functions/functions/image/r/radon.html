@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; radon</div>
 </header>
-<h1>radon</h1>
+<h1 id="radon">radon</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-transform/radon-projection.ts"><code>functions/src/image/img-transform/radon-projection.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-transform/radon-projection.ts"><code>image/src/img-transform/radon-projection.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">radon(image: Image2D, theta?: readonly number[]): RadonResult</code></pre>
 <p><strong>See Also:</strong> <a href="../i-5/iradon.html"><code>iradon</code></a></p>
 <p>Radon (parallel-beam) transform of an image (MATLAB <code>radon</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>radon(image, theta?)</code> integrates line sums at each angle in <code>theta</code> (default: every degree <code>0..179</code>) about the image centre; the result is <code>{ R, xp }</code> with <code>R</code> the projection matrix (one column per angle) and <code>xp</code> the signed detector coordinate of each row.</li><li>The projections are zero-padded to the image diagonal; non-integer angles are allowed.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A 2x2 block projects to the padded width.</p>
 <pre><code class="language-ts">radon(
   [
@@ -68,7 +68,7 @@ th { background: var(--surface); }
   ],
   [0]
 ).R.length; // =&gt; 7</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-5/iradon.html"><code>iradon</code></a> reconstructs from the projections, and <a href="../f/fanbeam.html"><code>fanbeam</code></a> is the fan-beam acquisition.</p>
 </div>
 </body>

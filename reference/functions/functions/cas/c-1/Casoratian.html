@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; Casoratian</div>
 </header>
-<h1>Casoratian</h1>
+<h1 id="casoratian">Casoratian</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/discrete-calculus/shift-operators.ts"><code>functions/src/cas/discrete-calculus/shift-operators.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">Casoratian(sequences: string | readonly string[], n: string | readonly [string, number | string], index?: string): string</code></pre>
 <p><strong>See Also:</strong> <a href="ContinuedFractionK.html"><code>ContinuedFractionK</code></a> · <a href="../d-1/DiscreteRatio.html"><code>DiscreteRatio</code></a> · <a href="../d-1/DiscreteShift.html"><code>DiscreteShift</code></a> · <a href="../r/RFixedPoints.html"><code>RFixedPoints</code></a> · <a href="../r/RStabilityConditions.html"><code>RStabilityConditions</code></a></p>
 <p>The Casoratian determinant of sequences, or of the solutions of a recurrence.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>Casoratian(sequences, n)</code> computes the determinant <code>det [y_j(n + i*step)]</code> for 1 to 7 sequences in the index <code>n</code>; a step comes with the index as <code>['n', step]</code>.</li><li>It is zero exactly when the sequences are linearly dependent.</li><li><code>Casoratian(reccurrence, func, index)</code> with a recurrence such as <code>a(n+2) = a(n+1) + a(n)</code> gives the Casoratian of a set of solutions, up to a constant factor.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">Casoratian(['2^n', '3^n'], 'n'); // =&gt; '6^n'
 Casoratian('a(n+2) = a(n+1) + a(n)', 'a', 'n'); // =&gt; '(-1)^n'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r/RSolve.html"><code>RSolve</code></a>, <a href="../r/RSolveValue.html"><code>RSolveValue</code></a>, <a href="../f-1/FindLinearRecurrence.html"><code>FindLinearRecurrence</code></a>.</p>
 </div>
 </body>

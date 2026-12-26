@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; UnilateralDiscreteConvolve</div>
 </header>
-<h1>UnilateralDiscreteConvolve</h1>
+<h1 id="unilateraldiscreteconvolve">UnilateralDiscreteConvolve</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/discrete-calculus/discrete-transforms.ts"><code>functions/src/cas/discrete-calculus/discrete-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">UnilateralDiscreteConvolve(f: string, g: string, n: string, m: string): string</code></pre>
 <p><strong>See Also:</strong> <a href="../b/BilateralZTransform.html"><code>BilateralZTransform</code></a> · <a href="../d-1/DiscreteConvolve.html"><code>DiscreteConvolve</code></a> · <a href="../d-1/DiscreteDelta.html"><code>DiscreteDelta</code></a> · <a href="../i-1/InverseBilateralZTransform.html"><code>InverseBilateralZTransform</code></a> · <a href="../i-1/InverseFourierSequenceTransform.html"><code>InverseFourierSequenceTransform</code></a> · <a href="../j-l/ListZTransform.html"><code>ListZTransform</code></a> · <a href="UnitStep.html"><code>UnitStep</code></a></p>
 <p>The one-sided convolution of two sequences.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>UnilateralDiscreteConvolve(f, g, n, m)</code> computes <code>sum f(k)*g(m - k)</code> for <code>k = 0..m</code> and <code>m &gt;= 0</code>; the sequences follow the forms of <code>DiscreteConvolve</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">UnilateralDiscreteConvolve('n', '1', 'n', 'm'); // =&gt; 'm*(m + 1)/2'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-1/DiscreteConvolve.html"><code>DiscreteConvolve</code></a>, <a href="../d-1/DiscreteShift.html"><code>DiscreteShift</code></a>, <a href="../d-1/DirichletConvolve.html"><code>DirichletConvolve</code></a>.</p>
 </div>
 </body>

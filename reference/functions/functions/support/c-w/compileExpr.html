@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">support</a> &rsaquo; compileExpr</div>
 </header>
-<h1>compileExpr</h1>
+<h1 id="compileexpr">compileExpr</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/support/evaluate.ts"><code>functions/src/support/evaluate.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -59,14 +59,18 @@ compileExpr(expr: string, options?: PhysicsEvaluateOptions): CompiledExpressionR
 compileExpr(expr: string | NestedExpressions | BridgeMatrix, options?: PhysicsEvaluateOptions): CompiledExpressionResult | unknown[] | BridgeMatrix</code></pre>
 <p><strong>Aliases:</strong> <code>compile</code></p>
 <p><strong>See Also:</strong> <code>createInstanceEvaluator</code> · <a href="evaluate.html"><code>evaluate</code></a> · <a href="parse.html"><code>parse</code></a> · <a href="parser.html"><code>parser</code></a> · <a href="physicsScope.html"><code>physicsScope</code></a> · <a href="reviver.html"><code>reviver</code></a></p>
-<p>Compile a math expression into a reusable compiled expression.</p>
-<h2>Details</h2>
+<p>Compile a math expression once for repeated evaluation.</p>
+<h2 id="details">Details</h2>
 <ul><li>More efficient than <code>evaluate</code> when the same expression runs many times with different bindings.</li><li>Returns a <code>CompiledExpression</code> with an <code>evaluate(scope?)</code> method; a collection of strings compiles each one.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">compileExpr('x^2 + y').evaluate({ x: 2, y: 1 }); // =&gt; 5</code></pre>
-<h2>See Also</h2>
-<p><code>evaluate</code>, <code>parse</code>, and <code>parser</code>.</p>
+<h3 id="applications">Applications</h3>
+<p>Convert several temperatures from Celsius to Fahrenheit using one compiled formula.</p>
+<pre><code class="language-ts">const fahrenheit = compileExpr('9 * c / 5 + 32');
+[0, 20, 100].map((c) =&gt; fahrenheit.evaluate({ c })); // =&gt; [32, 68, 212]</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="evaluate.html"><code>evaluate</code></a>, <a href="parse.html"><code>parse</code></a>, and <a href="parser.html"><code>parser</code></a>.</p>
 </div>
 </body>
 </html>

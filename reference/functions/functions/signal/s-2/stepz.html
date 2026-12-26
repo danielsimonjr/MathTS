@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; stepz</div>
 </header>
-<h1>stepz</h1>
+<h1 id="stepz">stepz</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/systems/system-analysis.ts"><code>functions/src/signal/systems/system-analysis.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/systems/system-analysis.ts"><code>signal/src/signal/systems/system-analysis.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">stepz(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], n?: number, fs?: number): TimeResponseResult</code></pre>
+<pre><code class="language-ts">stepz(b: RealVec | VectorMatrix, a?: RealVec | VectorMatrix, n?: number, fs?: number): TimeResponseResult</code></pre>
 <p><strong>See Also:</strong> <a href="../e/eqtflength.html"><code>eqtflength</code></a> · <a href="../f-1/filternorm.html"><code>filternorm</code></a> · <a href="../f-3/freqs.html"><code>freqs</code></a> · <a href="../f-3/freqz_sos.html"><code>freqz_sos</code></a> · <a href="../i-3/impz.html"><code>impz</code></a> · <a href="../i-3/impzlength.html"><code>impzlength</code></a> · <a href="../i-3/isallpass.html"><code>isallpass</code></a> · <a href="../i-3/isfir.html"><code>isfir</code></a></p>
 <p>Step response of a digital filter.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>stepz(b, a, n?, fs?)</code> returns <code>{ h, t }</code>: the response to the unit step, with the length chosen by <code>impzlength</code> when <code>n</code> is omitted (MATLAB <code>stepz</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">stepz([1], [1, -0.5]).h; // =&gt; [1, 1.5, 1.75, 1.875, 1.9375, 1.96875, 1.984375, 1.9921875, 1.99609375, 1.998046875, 1.9990234375, 1.99951171875, 1.999755859375, 1.9998779296875, 1.99993896484375]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-3/impz.html"><code>impz</code></a> is the impulse response.</p>
 </div>
 </body>

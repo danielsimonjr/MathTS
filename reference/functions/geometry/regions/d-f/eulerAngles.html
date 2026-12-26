@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; eulerAngles</div>
 </header>
-<h1>eulerAngles</h1>
+<h1 id="eulerangles">eulerAngles</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/triangles-spheres-predicates.ts"><code>geometry/src/regions/triangles-spheres-predicates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">eulerAngles(rotMatrixOrQuat: readonly (readonly number[])[] | readonly number[], order?: EulerOrderSpec): [number, number, number]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/aasTriangle.html"><code>aasTriangle</code></a> · <a href="../a-b/asaTriangle.html"><code>asaTriangle</code></a> · <a href="../c/canonicalizePolygon.html"><code>canonicalizePolygon</code></a> · <a href="../c/circleThrough.html"><code>circleThrough</code></a> · <a href="../c/circumscribedBall.html"><code>circumscribedBall</code></a> · <a href="../c/circumsphere.html"><code>circumsphere</code></a> · <a href="../c/collinearPoints.html"><code>collinearPoints</code></a> · <a href="../c/coplanarPoints.html"><code>coplanarPoints</code></a></p>
 <p>Euler angles of a rotation (Mathematica <code>EulerAngles[R, order]</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Extracts intrinsic angles <code>[alpha, beta, gamma]</code> in radians from a 3×3 rotation matrix or unit quaternion <code>[w, x, y, z]</code>.</li><li>Defaults to Mathematica's canonical <code>{3, 1, 3}</code> (<code>'ZXZ'</code>) sequence, so <code>R = R_a(alpha) <em> R_b(beta) </em> R_c(gamma)</code>.</li><li>Supports all 12 proper Euler and Tait–Bryan sequences, given as a 1-based tuple <code>[3, 1, 3]</code> or a string <code>'ZXZ'</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">eulerAngles([
   [1, 0, 0],
   [0, 1, 0],
   [0, 0, 1],
 ]); // =&gt; [0, 0, 0]</code></pre>
-<h2>See Also</h2>
-<p><code>quaternionToEuler</code>, <code>triangleCenter</code>, and the transform family (<code>Rotation</code>).</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../transforms/q-t/quaternionToEuler.html"><code>quaternionToEuler</code></a>, <a href="../t-y/triangleCenter.html"><code>triangleCenter</code></a>, and the transform family (<code>Rotation</code>).</p>
 </div>
 </body>
 </html>

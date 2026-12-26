@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; changeIntegrationVariable</div>
 </header>
-<h1>changeIntegrationVariable</h1>
+<h1 id="changeintegrationvariable">changeIntegrationVariable</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/integration-transforms/change-variables.ts"><code>functions/src/cas/integration-transforms/change-variables.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">changeIntegrationVariable(F: SymInput, old: SymInput, next: SymInput): string</code></pre>
 <p><strong>See Also:</strong> <a href="../i-1/IntegrateChangeVariables.html"><code>IntegrateChangeVariables</code></a> · <a href="../i-1/integrateByParts.html"><code>integrateByParts</code></a></p>
 <p>Integration by substitution in an unevaluated integral.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>changeIntegrationVariable(F, old, next)</code> substitutes <code>old = next</code> in the integrals of <code>F</code>; <code>F</code> holds <code>integral(f, x)</code> or <code>integral(f, x, a, b)</code> (also <code>int(...)</code>).</li><li>The new expression must hold one new variable; the limits move with the substitution.</li><li>Throws a RangeError when <code>F</code> has no such integral, or the substitution has no closed inverse on the range.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">changeIntegrationVariable('integral(f(x + c), x, a, b)', 'x + c', 'x'); // =&gt; 'integral(f(x), x, a + c, b + c)'
 changeIntegrationVariable('integral(cos(log(x)), x)', 'log(x)', 't'); // =&gt; 'integral(cos(t) * exp(t), t)'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-1/IntegrateChangeVariables.html"><code>IntegrateChangeVariables</code></a>, <a href="../i-1/integrateByParts.html"><code>integrateByParts</code></a>, <a href="../s-3/symbolicIntegral.html"><code>symbolicIntegral</code></a>.</p>
 </div>
 </body>

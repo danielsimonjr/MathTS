@@ -48,19 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; leggrid3d</div>
 </header>
-<h1>leggrid3d</h1>
+<h1 id="leggrid3d">leggrid3d</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/polynomial/orthogonal-series/legendre-series.ts"><code>functions/src/typed/polynomial/orthogonal-series/legendre-series.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">leggrid3d(x: number, y: number, z: number, c: readonly (readonly (readonly number[])[])[]): number
-leggrid3d(x: SeriesOperand, y: SeriesOperand, z: SeriesOperand, c: SeriesOperand): SeriesValue | import(&quot;@danie...</code></pre>
+leggrid3d(x: SeriesOperand, y: SeriesOperand, z: SeriesOperand, c: SeriesOperand): SeriesValue | OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="leg2poly.html"><code>leg2poly</code></a> · <a href="legadd.html"><code>legadd</code></a> · <a href="legcompanion.html"><code>legcompanion</code></a> · <a href="legder.html"><code>legder</code></a> · <a href="legdiv.html"><code>legdiv</code></a> · <a href="legfit.html"><code>legfit</code></a> · <a href="legfromroots.html"><code>legfromroots</code></a> · <a href="leggrid2d.html"><code>leggrid2d</code></a></p>
 <p>Values of a 3-D Legendre series on the Cartesian product of <code>x</code>, <code>y</code> and <code>z</code>, as <code>numpy.polynomial.legendre.leggrid3d</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>x</code> — First coordinates.</li><li><code>y</code> — Second coordinates.</li><li><code>z</code> — Third coordinates.</li><li><code>c</code> — Coefficients <code>c[i][j][k]</code>.</li><li>Returns the values, with the shape <code>[...x.shape, ...y.shape, ...z.shape]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">leggrid3d(
   [1, 2],
   [2],
@@ -76,7 +76,7 @@ leggrid3d(x: SeriesOperand, y: SeriesOperand, z: SeriesOperand, c: SeriesOperand
     ],
   ]
 ); // =&gt; [[[122]], [[207]]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="legadd.html"><code>legadd</code></a>, <a href="legsub.html"><code>legsub</code></a>, <a href="legmulx.html"><code>legmulx</code></a>, <a href="legmul.html"><code>legmul</code></a> of the same series family.</p>
 </div>
 </body>

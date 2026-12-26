@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">ufuncs</a> &rsaquo; anglePath3D</div>
 </header>
-<h1>anglePath3D</h1>
+<h1 id="anglepath3d">anglePath3D</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/ufuncs/coordinates-angles.ts"><code>arithmetic/src/ufuncs/coordinates-angles.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,20 +56,20 @@ th { background: var(--surface); }
 <pre><code class="language-ts">anglePath3D(steps: readonly (readonly number[])[], options?: AnglePath3DOptions): [number, number, number][]</code></pre>
 <p><strong>See Also:</strong> <a href="angleBisector.html"><code>angleBisector</code></a> · <a href="anglePath.html"><code>anglePath</code></a> · <a href="angleVector.html"><code>angleVector</code></a> · <a href="circlePoints.html"><code>circlePoints</code></a> · <a href="dihedralAngle.html"><code>dihedralAngle</code></a> · <a href="eulerMatrix.html"><code>eulerMatrix</code></a> · <a href="../f-n/fromPolarCoordinates.html"><code>fromPolarCoordinates</code></a> · <a href="../f-n/fromSphericalCoordinates.html"><code>fromSphericalCoordinates</code></a></p>
 <p>Generate a 3-D turtle path from Euler yaw-pitch-roll steps.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Each step is <code>[yaw, pitch, roll]</code> for a unit step or <code>[length, yaw, pitch, roll]</code>.</li><li>The local frame updates by <code>eulerMatrix([yaw, pitch, roll], [3, 2, 1])</code> and advances along the local x-axis.</li><li>The result contains <code>steps.length + 1</code> points starting at <code>options.origin</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">anglePath3D([
   [0, 0, 0],
   [0, 0, 0],
 ]); // =&gt; [[0, 0, 0], [1, 0, 0], [2, 0, 0]]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">anglePath3D([[2, 0, 0, 0]], { origin: [1, 1, 1] }); // =&gt; [[1, 1, 1], [3, 1, 1]]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">anglePath3D([[0, 0, 0]]).length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
-<p><code>anglePath</code>, <code>eulerMatrix</code>, and <code>rollPitchYawMatrix</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="anglePath.html"><code>anglePath</code></a>, <a href="eulerMatrix.html"><code>eulerMatrix</code></a>, and <a href="../p-s/rollPitchYawMatrix.html"><code>rollPitchYawMatrix</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; bernoulliDist</div>
 </header>
-<h1>bernoulliDist</h1>
+<h1 id="bernoullidist">bernoulliDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/parametric-families/counting-families.ts"><code>statistics/src/families/parametric-families/counting-families.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">bernoulliDist(p: number): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="betaBinomialDist.html"><code>betaBinomialDist</code></a> · <a href="../g/geometricDist.html"><code>geometricDist</code></a></p>
 <p>Bernoulli distribution: <code>P(X = 1) = p</code>, <code>P(X = 0) = 1 - p</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The success probability <code>p</code> must lie in <code>[0, 1]</code>.</li><li>The mean is <code>p</code> and the variance is <code>p(1-p)</code>.</li><li>It is the special case <code>binomialDist(1, p)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">bernoulliDist(0.3).pmf(1); // =&gt; 0.3
 bernoulliDist(0.3).mean; // =&gt; 0.3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-b/binomialDist.html"><code>binomialDist</code></a>, <a href="../g/geometricDist.html"><code>geometricDist</code></a>, <a href="../c-d/categoricalDist.html"><code>categoricalDist</code></a>, and <a href="../a-b/betaBinomialDist.html"><code>betaBinomialDist</code></a>.</p>
 </div>
 </body>

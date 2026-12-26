@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; curvefit</div>
 </header>
-<h1>curvefit</h1>
+<h1 id="curvefit">curvefit</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/numeric/curve-fitting.ts"><code>functions/src/typed/numeric/curve-fitting.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -62,12 +62,12 @@ curvefit(f: UnitCurveModel, xs: NumericOrUnitVector, ys: NumericOrUnitVector, p0
 curvefit(f: UnitCurveModel, xs: NumericOrUnitVector, ys: NumericOrUnitVector, p0: NumericOrUnitVector, opts: UnitCurvefitOptions &amp; { fullOutput: true; }): UnitCurveFitResult</code></pre>
 <p><strong>See Also:</strong> <a href="../e-1/expfit.html"><code>expfit</code></a> · <a href="../l-4/logfit.html"><code>logfit</code></a> · <a href="../p-3/powerfit.html"><code>powerfit</code></a></p>
 <p>Least-squares fit of a parametric model to data (SciPy <code>curve_fit</code> style).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>f</code> — Model <code>(parameters, x) =&gt; y</code>.</li><li><code>p0</code> — Parameter guess.</li><li><code>xs</code>, <code>ys</code> — Sample data.</li><li><code>options</code> — <code>{ sigma, bounds, fullOutput }</code> and Unit-aware forms.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">curvefit((a, x) =&gt; a[0] * Math.exp(a[1] * x), [1, 1], [0, 1], [1, 2]); // =&gt; [1, 2]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e-1/expfit.html"><code>expfit</code></a>, <a href="../l-4/logfit.html"><code>logfit</code></a>, and <a href="../p-3/powerfit.html"><code>powerfit</code></a> are the fixed models.</p>
 </div>
 </body>

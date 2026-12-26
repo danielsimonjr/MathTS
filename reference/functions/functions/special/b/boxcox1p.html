@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; boxcox1p</div>
 </header>
-<h1>boxcox1p</h1>
+<h1 id="boxcox1p">boxcox1p</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/elementary-helpers.ts"><code>functions/src/special/gamma-zeta/elementary-helpers.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,12 +58,13 @@ boxcox1p(x: number | Float64Array&lt;ArrayBufferLike&gt;, lmbda: number | Float6
 boxcox1p(x: RealUfuncArg, lmbda: RealUfuncArg): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="boxcoxTransform.html"><code>boxcoxTransform</code></a> · <a href="../c/cosdg.html"><code>cosdg</code></a> · <a href="../c/cosm1.html"><code>cosm1</code></a> · <a href="../c/cotdg.html"><code>cotdg</code></a> · <a href="../e/ellipkm1.html"><code>ellipkm1</code></a> · <a href="../e/exp10.html"><code>exp10</code></a> · <a href="../e/exprel.html"><code>exprel</code></a> · <a href="../f-g/factorialk.html"><code>factorialk</code></a></p>
 <p>Elementwise Box-Cox transform of <code>1 + x</code>, accurate for <code>x</code> near 0.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Computed as the Box-Cox transform of <code>ln(1 + x)</code>, so the transform of <code>1 + x</code> is accurate where <code>boxcoxTransform(1 + x, lmbda)</code> loses the <code>1</code> in the addition. The inverse transform is <a href="../i-1/invBoxcox1p.html"><code>invBoxcox1p</code></a>.</li><li><code>lmbda = 0</code> returns <code>ln(1 + x)</code>; <code>x &lt;= -1</code> gives <code>NaN</code>.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">boxcox1p(1e-12, 0.5); // =&gt; 9.9999999999975e-13
 boxcox1p(1, 0); // =&gt; 0.6931471805599453</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="boxcoxTransform.html"><code>boxcoxTransform</code></a>, <a href="../i-1/invBoxcox1p.html"><code>invBoxcox1p</code></a>.</p>
 </div>
 </body>

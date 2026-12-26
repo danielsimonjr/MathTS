@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; discreteIndicator</div>
 </header>
-<h1>discreteIndicator</h1>
+<h1 id="discreteindicator">discreteIndicator</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/generalized-functions/steps-and-impulses.ts"><code>functions/src/special/generalized-functions/steps-and-impulses.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,11 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">discreteIndicator(x: number | bigint | string | boolean, at: number | bigint | string | boolean, domain: readonly (number | bigint | string | boolean)[]): number</code></pre>
 <p><strong>See Also:</strong> <a href="dirac.html"><code>dirac</code></a> · <a href="diracComb.html"><code>diracComb</code></a> · <a href="diracDelta.html"><code>diracDelta</code></a> · <a href="../h-1/heavisideLambda.html"><code>heavisideLambda</code></a> · <a href="../h-1/heavisidePi.html"><code>heavisidePi</code></a> · <a href="../h-1/heavisideTheta.html"><code>heavisideTheta</code></a> · <a href="../q-r/ramp.html"><code>ramp</code></a> · <a href="../q-r/rectangularPulse.html"><code>rectangularPulse</code></a></p>
 <p>Indicator of one point of a finite set.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>1</code> when <code>x</code> equals <code>at</code>, <code>0</code> at another entry of <code>domain</code>. <code>x</code> or <code>at</code> outside <code>domain</code> throws.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">discreteIndicator(1, 1, [0, 1, 2]); // =&gt; 1
 discreteIndicator(1, 2, [0, 1, 2]); // =&gt; 0</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../k-1/kroneckerDelta.html"><code>kroneckerDelta</code></a> tests equality of two arguments.</p>
 </div>
 </body>
 </html>

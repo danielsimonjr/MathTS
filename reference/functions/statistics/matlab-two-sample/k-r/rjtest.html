@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">matlab-two-sample</a> &rsaquo; rjtest</div>
 </header>
-<h1>rjtest</h1>
+<h1 id="rjtest">rjtest</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/matlab-two-sample/ryan-joiner-test.ts"><code>statistics/src/matlab-two-sample/ryan-joiner-test.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">rjtest(x: ArrayLike&lt;number&gt; | VectorMatrix, options?: RjtestOptions): RjtestResult</code></pre>
 <p>Ryan-Joiner test of normality: the correlation of the ordered sample with normal scores.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The statistic is the Pearson correlation of the ordered sample with the normal scores of <code>(i - 3/8)/(n + 1/4)</code>; it is near 1 for a normal sample.</li><li>The p-value comes from a table of simulated critical values for sizes 3 to 2,000 and levels 0.001 to 0.99; a p-value outside that range is returned as that end. <code>mctol</code> runs a simulation of the p-value to the tolerance instead.</li><li><code>alpha</code> (default 0.05) reads the table at that level; NaN values are left out; at least 3 values are needed.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">rjtest([1, 2, 3, 4, 5, 6, 7, 8, 9, 30]).h; // =&gt; true
 rjtest([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]).statistic; // =&gt; 0.9932657496412688
 rjtest([1, 2, 3, 4, 5, 6, 7, 8, 9, 30]).pValue; // =&gt; 0.0010000000000000002</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../../tests-of-significance/s-t/shapiroWilkTest.html"><code>shapiroWilkTest</code></a> weighs the scores differently; <a href="../../matlab-procedures/a-t/chi2gof.html"><code>chi2gof</code></a> bins instead of correlating; <a href="../../correlation-measures/p-x/probplot.html"><code>probplot</code></a> plots the same comparison.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; cycles</div>
 </header>
-<h1>cycles</h1>
+<h1 id="cycles">cycles</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/permutations.ts"><code>functions/src/combinatorics/permutations.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,19 +56,19 @@ th { background: var(--surface); }
 <pre><code class="language-ts">cycles(cycleList: readonly (readonly number[])[]): CyclesObject</code></pre>
 <p><strong>See Also:</strong> <a href="../f-g/findPermutation.html"><code>findPermutation</code></a> · <a href="../h-m/hammingDistance.html"><code>hammingDistance</code></a> · <a href="../h-m/inversePermutation.html"><code>inversePermutation</code></a> · <a href="../h-m/matchingDissimilarity.html"><code>matchingDissimilarity</code></a> · <a href="../n-r/permutationCycles.html"><code>permutationCycles</code></a> · <a href="../n-r/permuteList.html"><code>permuteList</code></a> · <a href="../s-u/signature.html"><code>signature</code></a></p>
 <p>Construct a canonical permutation object from disjoint cycles.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>cycles(cycleList)</code> returns a <code>CyclesObject</code> with fixed points omitted, each cycle rotated to its smallest point, and cycles sorted by first point.</li><li>The cycles must be disjoint and contain non-negative safe integers; a duplicate point throws <code>RangeError</code>.</li><li>The empty list is the identity.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">cycles([[2, 0], [1]]).cycles; // =&gt; [[0, 2]]
 cycles([[1, 0, 2]]).cycles; // =&gt; [[0, 2, 1]]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">cycles([]).cycles; // =&gt; []
 cycles([
   [0, 1],
   [2, 3],
 ]).cycles; // =&gt; [[0, 1], [2, 3]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-r/permutationCycles.html"><code>permutationCycles</code></a> for conversion from a list, <a href="../n-r/permutationList.html"><code>permutationList</code></a> for the inverse, and <a href="../n-r/permutationProduct.html"><code>permutationProduct</code></a> for composition.</p>
 </div>
 </body>

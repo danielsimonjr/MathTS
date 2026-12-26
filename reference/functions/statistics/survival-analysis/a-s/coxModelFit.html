@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">survival-analysis</a> &rsaquo; coxModelFit</div>
 </header>
-<h1>coxModelFit</h1>
+<h1 id="coxmodelfit">coxModelFit</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/survival-analysis/cox-model.ts"><code>statistics/src/survival-analysis/cox-model.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">coxModelFit(times: ArrayLike&lt;f64&gt;, events: ArrayLike&lt;boolean | number&gt;, covariates: readonly (readonly f64[])[] | ArrayLike&lt;f64&gt;, opts?: CoxModelFitOptions): CoxModelFitResult</code></pre>
 <p><strong>See Also:</strong> <a href="coxphfit.html"><code>coxphfit</code></a> · <a href="fitcox.html"><code>fitcox</code></a> · <a href="hazardratio.html"><code>hazardratio</code></a></p>
 <p>Cox proportional hazards fit in the Wolfram object form.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>coxModelFit(times, events, covariates, opts?)</code> maximizes the Efron (default) or Breslow partial log-likelihood; <code>ties</code> selects the rule, <code>tol</code> and <code>maxIter</code> the iteration.</li><li>The result carries <code>coefficients</code>, <code>hazardRatios</code>, <code>stdErrors</code>, <code>pValues</code>, <code>logLikelihood</code>, <code>nullLogLikelihood</code>, <code>likelihoodRatioStat</code>, <code>concordance</code>, <code>predictHazardRatio(profile)</code> and <code>predictSurvival(profile, t)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const f = coxModelFit(
   [2, 3, 3, 5, 7, 8, 10, 12, 14, 16],
   [1, 1, 1, 0, 1, 1, 0, 1, 1, 0],
@@ -80,7 +80,7 @@ th { background: var(--surface); }
 f.coefficients; // =&gt; [1.3359200066025054, 1.2763219618531858]
 f.logLikelihood; // =&gt; -8.586432991770424
 f.concordance; // =&gt; 0.8857142857142857</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="fitcox.html"><code>fitcox</code></a> is the MATLAB object form; <a href="survivalModelFit.html"><code>survivalModelFit</code></a> fits without covariates.</p>
 </div>
 </body>

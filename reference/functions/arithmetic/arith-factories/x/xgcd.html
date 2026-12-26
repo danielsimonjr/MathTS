@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">arith-factories</a> &rsaquo; xgcd</div>
 </header>
-<h1>xgcd</h1>
+<h1 id="xgcd">xgcd</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/arith-factories/integer/xgcd.ts"><code>arithmetic/src/arith-factories/integer/xgcd.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,20 +60,21 @@ xgcd(args_0: bigint, args_1: bigint): [bigint, bigint, bigint]
 xgcd(args_0: bigint, args_1: number): [bigint, bigint, bigint]
 xgcd(args_0: number, args_1: BigNumber): [BigNumber, number | BigNumber, BigNumber]
 xgcd(args_0: number, args_1: bigint): [bigint, bigint, bigint]
-xgcd(args_0: number, args_1: number): [number, number, number]</code></pre>
+xgcd(args_0: number, args_1: number): [number, number, number]
+xgcd(...args: unknown[]): [number, number, number] | [bigint, bigint, bigint] | [BigNumber, number | BigNumber, BigNumber] | [Fraction, number | Fraction, Fraction]</code></pre>
 <p><strong>See Also:</strong> <code>createXgcd</code></p>
 <p>Extended greatest common divisor: <code>[g, x, y]</code> with <code>a*x + b*y = g</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>xgcd(a, b)</code> returns the gcd and its Bezout coefficients for integer operands.</li><li>Number coefficients are exact up to <code>2^53</code>; a larger coefficient throws <code>RangeError</code> and suggests <code>bigint</code> or <code>BigNumber</code> operands.</li><li><code>bigint</code>, <code>BigNumber</code>, and <code>Fraction</code> operands return their own types.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">xgcd(8, 12); // =&gt; [4, -1, 1]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">xgcd(36163, 21199); // =&gt; [1247, -7, 12]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">xgcd(0, 0); // =&gt; [0, 0, 0]</code></pre>
-<h2>See Also</h2>
-<p><code>gcd</code>, <code>lcm</code>, and <code>createXgcd</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../arith-dispatch/a-l/gcd.html"><code>gcd</code></a>, <a href="../../arith-dispatch/a-l/lcm.html"><code>lcm</code></a>, and <code>createXgcd</code>.</p>
 </div>
 </body>
 </html>

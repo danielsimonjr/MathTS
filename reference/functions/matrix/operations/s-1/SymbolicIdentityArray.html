@@ -48,22 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; SymbolicIdentityArray</div>
 </header>
-<h1>SymbolicIdentityArray</h1>
+<h1 id="symbolicidentityarray">SymbolicIdentityArray</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/array-structures/symbolic-arrays.ts"><code>matrix/src/operations/array-structures/symbolic-arrays.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">SymbolicIdentityArray(dims: readonly number[]): ArrayDeltaExpr</code></pre>
-<p><strong>See Also:</strong> <a href="../g-i/Indexed.html"><code>Indexed</code></a> · <a href="../m-n/Matrices.html"><code>Matrices</code></a> · <a href="../m-n/MatrixSymbol.html"><code>MatrixSymbol</code></a> · <a href="SymbolicDeltaProductArray.html"><code>SymbolicDeltaProductArray</code></a> · <a href="SymbolicOnesArray.html"><code>SymbolicOnesArray</code></a> · <a href="SymbolicZerosArray.html"><code>SymbolicZerosArray</code></a> · <a href="../v-w/VectorSymbol.html"><code>VectorSymbol</code></a> · <a href="../v-w/Vectors.html"><code>Vectors</code></a></p>
+<p><strong>See Also:</strong> <a href="../i-j/Indexed.html"><code>Indexed</code></a> · <a href="../m/Matrices.html"><code>Matrices</code></a> · <a href="../m/MatrixSymbol.html"><code>MatrixSymbol</code></a> · <a href="SymbolicDeltaProductArray.html"><code>SymbolicDeltaProductArray</code></a> · <a href="SymbolicOnesArray.html"><code>SymbolicOnesArray</code></a> · <a href="SymbolicZerosArray.html"><code>SymbolicZerosArray</code></a> · <a href="../v-w/VectorSymbol.html"><code>VectorSymbol</code></a> · <a href="../v-w/Vectors.html"><code>Vectors</code></a></p>
 <p>Build the symbolic identity (index-equal) array for paired axes.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>SymbolicIdentityArray(dims)</code> returns the delta node with <code>dims = [d..., d...]</code>, holding <code>1</code> exactly where the paired axes agree — the algebraic identity matrix generalized to any rank.</li></ul>
-<h2>Options</h2>
-<ul><li>None.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">SymbolicIdentityArray([2]).kind; // =&gt; 'ArrayDelta'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="SymbolicDeltaProductArray.html"><code>SymbolicDeltaProductArray</code></a> builds the general grouping, and <a href="SymbolicOnesArray.html"><code>SymbolicOnesArray</code></a> and <a href="SymbolicZerosArray.html"><code>SymbolicZerosArray</code></a> fill everything.</p>
 </div>
 </body>

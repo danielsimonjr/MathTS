@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; MagneticPDEComponent</div>
 </header>
-<h1>MagneticPDEComponent</h1>
+<h1 id="magneticpdecomponent">MagneticPDEComponent</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-symbolic/pde-field-components.ts"><code>functions/src/pde/pde-symbolic/pde-field-components.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">MagneticPDEComponent(vars: PDEVariablesInput, pars: PDEMagneticParams = {}): PDEComponentDescriptor</code></pre>
 <p><strong>See Also:</strong> <a href="MagnetostaticPDEComponent.html"><code>MagnetostaticPDEComponent</code></a> · <a href="../s-w/SolidMechanicsPDEComponent.html"><code>SolidMechanicsPDEComponent</code></a></p>
 <p>Wolfram-style magnetic field component for 2-D/3-D magnetic simulations.</p>
-<h2>Details</h2>
-<ul><li><code>MagneticPDEComponent(vars, pars?)</code> builds a frozen <code>PDEComponentDescriptor</code> with <code>kind: 'MagneticPDEComponent'</code>.</li><li>Parameters: <code>RelativePermeability</code> <code>μr</code> (default <code>1</code>), <code>VacuumPermeability</code> <code>μ₀</code> (H/m, default <code>1.25663706212e-6</code>), <code>ExternalCurrentSource</code> (<code>J_z</code> in 2-D, <code>[Jx, Jy, Jz]</code> in 3-D, default <code>0</code>), <code>ElectricalConductivity</code> <code>σ</code> (default <code>1</code>, needs a time variable or <code>Frequency</code>) and the time-harmonic <code>Frequency</code> <code>ω</code>.</li><li>A magnetostatic current-free region is the special case <a href="MagnetostaticPDEComponent.html"><code>MagnetostaticPDEComponent</code></a> covers.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>MagneticPDEComponent(vars, pars?)</code> builds a <code>PDEComponentDescriptor</code> with <code>kind: 'MagneticPDEComponent'</code>.</li><li>Parameters: <code>RelativePermeability</code> <code>μr</code> (default <code>1</code>), <code>VacuumPermeability</code> <code>μ₀</code> (H/m, default <code>1.25663706212e-6</code>), <code>ExternalCurrentSource</code> (<code>J_z</code> in 2-D, <code>[Jx, Jy, Jz]</code> in 3-D, default <code>0</code>), <code>ElectricalConductivity</code> <code>σ</code> (default <code>1</code>, needs a time variable or <code>Frequency</code>) and the time-harmonic <code>Frequency</code> <code>ω</code>.</li><li>A magnetostatic current-free region is the special case <a href="MagnetostaticPDEComponent.html"><code>MagnetostaticPDEComponent</code></a> covers.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const d = MagneticPDEComponent(['A', ['x', 'y']]);
 d.kind; // =&gt; 'MagneticPDEComponent'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="MagnetostaticPDEComponent.html"><code>MagnetostaticPDEComponent</code></a> for the scalar-potential special case, and <a href="../e-f/ElectrostaticPDEComponent.html"><code>ElectrostaticPDEComponent</code></a>.</p>
 </div>
 </body>

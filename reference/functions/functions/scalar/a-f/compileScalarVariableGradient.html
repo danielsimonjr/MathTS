@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; compileScalarVariableGradient</div>
 </header>
-<h1>compileScalarVariableGradient</h1>
+<h1 id="compilescalarvariablegradient">compileScalarVariableGradient</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/scalar-compile.ts"><code>functions/src/scalar/scalar-compile.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">compileScalarVariableGradient(node: ScalarNode, options: CompileScalarGradientOptions): CompiledScalarVariableGradient</code></pre>
 <p><strong>See Also:</strong> <a href="compileScalar.html"><code>compileScalar</code></a> · <a href="compileScalarGradient.html"><code>compileScalarGradient</code></a> · <a href="evalDiffTreeArray.html"><code>evalDiffTreeArray</code></a></p>
 <p>Compiles a <code>ScalarNode</code> into a batch evaluator with exact input-variable gradients.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Adds one forward-mode autodiff lane per <code>variables</code> entry: <code>grad[r * nVars + v]</code> is <code>∂f/∂variables[v]</code> at row <code>r</code>.</li><li>Same validity rule as <a href="compileScalar.html"><code>compileScalar</code></a>: an invalid row stores <code>NaN</code> in <code>values</code> and every gradient entry for that row.</li><li>No <code>params</code> argument is needed when the tree has no parameters; the tape is the same register tape <a href="compileScalar.html"><code>compileScalar</code></a> builds, so the primal values stay consistent.</li><li>Precision 64 only.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const node = scalar.op('+', [
   scalar.op('*', [scalar.symbol('x'), scalar.symbol('y')]),
   scalar.op('^', [scalar.symbol('x'), scalar.number(2)]),
@@ -68,7 +68,7 @@ const g = compileScalarVariableGradient(node, { variables: ['x', 'y'] });
 const r = g.evaluate([new Float64Array([3]), new Float64Array([2])]);
 r.values[0]; // =&gt; 15
 [...r.grad]; // =&gt; [8, 3]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="compileScalarGradient.html"><code>compileScalarGradient</code></a> differentiates parameters instead, and <a href="evalDiffTreeArray.html"><code>evalDiffTreeArray</code></a> wraps this call for the search.</p>
 </div>
 </body>

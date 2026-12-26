@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">support</a> &rsaquo; parseClockTime</div>
 </header>
-<h1>parseClockTime</h1>
+<h1 id="parseclocktime">parseClockTime</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/support/measure-text.ts"><code>functions/src/support/measure-text.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">parseClockTime(text: string): UnitInstance</code></pre>
 <p><strong>See Also:</strong> <a href="formatClockTime.html"><code>formatClockTime</code></a> · <a href="formatDMS.html"><code>formatDMS</code></a> · <a href="formatFeetInches.html"><code>formatFeetInches</code></a> · <a href="parseFeetInches.html"><code>parseFeetInches</code></a> · <a href="systemTime.html"><code>systemTime</code></a></p>
 <p>Read a time from <code>hours:minutes:seconds</code> or <code>minutes:seconds</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns the time as a quantity; a leading sign makes the whole time negative.</li><li>Throws a <code>RangeError</code> when the text is not a time or a part after the first is 60 or more.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">parseClockTime('1:30:15.5').toString(); // =&gt; '5.4155 ks'</code></pre>
-<h2>See Also</h2>
-<p><code>formatClockTime</code>, <code>parseFeetInches</code>, and <code>formatDMS</code>.</p>
+<h3 id="scope">Scope</h3>
+<p>A two-part value gives minutes and seconds. The minus sign applies to the whole duration.</p>
+<pre><code class="language-ts">parseClockTime('-1:30').toNumeric('s'); // =&gt; -90</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="formatClockTime.html"><code>formatClockTime</code></a>, <a href="parseFeetInches.html"><code>parseFeetInches</code></a>, and <a href="formatDMS.html"><code>formatDMS</code></a>.</p>
 </div>
 </body>
 </html>

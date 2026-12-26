@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; vertexAdd</div>
 </header>
-<h1>vertexAdd</h1>
+<h1 id="vertexadd">vertexAdd</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1661/vertex-accessors.ts"><code>functions/src/graph/parity-1661/vertex-accessors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">vertexAdd(input: GraphInput, vertices: number | string | readonly string[]): Graph</code></pre>
 <p><strong>See Also:</strong> <a href="../h/hasVertex.html"><code>hasVertex</code></a> · <a href="../i-2/isVertexCover.html"><code>isVertexCover</code></a> · <a href="../i-2/isVertexWeightedGraph.html"><code>isVertexWeightedGraph</code></a> · <a href="../i-2/isWeightedGraph.html"><code>isWeightedGraph</code></a> · <a href="../s/setVertexCapacity.html"><code>setVertexCapacity</code></a> · <a href="../s/setVertexWeight.html"><code>setVertexWeight</code></a> · <a href="vertexCapacity.html"><code>vertexCapacity</code></a> · <a href="vertexContract.html"><code>vertexContract</code></a></p>
 <p>Return a new graph with vertices added.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>A number adds that many unnamed vertices after the existing ones.</li><li>A name, or a list of names, adds named vertices; a name the graph already has adds nothing.</li><li>The count must be a non-negative integer.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">numNodes(vertexAdd(cycleGraph(4), 2)); // =&gt; 6
 numNodes(vertexAdd(cycleGraph(4), 'x')); // =&gt; 5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-b/addGraphNode.html"><code>addGraphNode</code></a>, <a href="vertexDelete.html"><code>vertexDelete</code></a>, <a href="vertexList.html"><code>vertexList</code></a>.</p>
 </div>
 </body>

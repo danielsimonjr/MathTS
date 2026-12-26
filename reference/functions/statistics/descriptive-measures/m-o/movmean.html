@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; movmean</div>
 </header>
-<h1>movmean</h1>
+<h1 id="movmean">movmean</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/moving-window.ts"><code>statistics/src/descriptive-measures/moving-window.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">movmean(x: Vec | VectorMatrix, k: MovWindowSpec, opts?: MovNanFlag | MovWindowOptions): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="movfun.html"><code>movfun</code></a> · <a href="movmad.html"><code>movmad</code></a> · <a href="movmax.html"><code>movmax</code></a> · <a href="movmedian.html"><code>movmedian</code></a> · <a href="movmin.html"><code>movmin</code></a> · <a href="movprod.html"><code>movprod</code></a> · <a href="movstd.html"><code>movstd</code></a> · <a href="movsum.html"><code>movsum</code></a></p>
 <p>Moving mean over a sliding window of a vector (<code>movmean</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Computed in linear time with a running sum.</li><li><code>k</code> is a positive scalar width (split evenly backward/forward) or a <code>[kb, kf]</code> backward/forward pair.</li><li><code>{ endpoints }</code> is <code>'shrink'</code> (default), <code>'discard'</code> (drop short windows from the output), <code>'fill'</code> (NaN), or a numeric pad constant.</li><li><code>{ nanFlag }</code> is <code>'includenan'</code> (default) or <code>'omitnan'</code>; <code>skipNaN</code>/<code>skipna</code> mean the same as <code>'omitnan'</code>. <code>{ samplePoints }</code> sizes windows over non-uniform points instead of positions.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">movmean([1, 2, 3, 4], 3); // =&gt; [1.5, 2, 3, 3.5]
 movsum([1, 2, 3, 4], 3, { endpoints: 'discard' }); // =&gt; [6, 9]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">movsum([1, 2, 3, 4], 3, { endpoints: 100 }); // =&gt; [103, 6, 9, 107]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="movsum.html"><code>movsum</code></a> sums instead of averaging.</p>
 </div>
 </body>

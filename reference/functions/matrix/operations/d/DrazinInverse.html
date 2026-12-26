@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; DrazinInverse</div>
 </header>
-<h1>DrazinInverse</h1>
+<h1 id="drazininverse">DrazinInverse</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/exact-forms/rank-forms.ts"><code>matrix/src/operations/exact-forms/rank-forms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,23 +57,23 @@ th { background: var(--surface); }
 DrazinInverse(A: ExactMatrixInput, options?: RankToleranceOptions): ExactMatrixEntry[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../q-r/RangeSpace.html"><code>RangeSpace</code></a> · <a href="../q-r/RankDecomposition.html"><code>RankDecomposition</code></a></p>
 <p>Compute the Drazin inverse of a matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>DrazinInverse(A, options?)</code> returns the Drazin inverse <code>A^D</code>: the unique matrix <code>X</code> with <code>A·X = X·A</code>, <code>X·A·X = X</code>, and <code>A^(k+1)·X = A^k</code> for the index <code>k</code> of <code>A</code>. On the core-nonzero part it acts as the plain inverse; on the nilpotent part it is <code>0</code>.</li><li>The implementation runs through the exact/complex field chosen by the input: integer and rational inputs factor exactly (Fraction entries), float inputs give float entries.</li><li>Singular matrices with nonzero eigenvalues still return a finite result.</li></ul>
-<h2>Options</h2>
-<ul><li><code>options.tolerance</code> or <code>options.relTol</code> — rank tolerance of the core-nilpotent split (see <code>RankToleranceOptions</code> in the source).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="options">Options</h2>
+<ul><li><code>options.tolerance</code> sets a relative rank threshold for floating-point data. The default is <code>max(rows, columns) * 2^-52</code>. Exact inputs ignore this threshold.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">DrazinInverse([
   [2, 0],
   [0, 0],
 ]); // =&gt; [[0.5, 0], [0, 0]]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">DrazinInverse([
   [0, 1],
   [0, 0],
 ]); // =&gt; [[0, 0], [0, 0]]</code></pre>
-<h2>See Also</h2>
-<p><a href="../c-2/coreNilpotentDecomposition-2.html"><code>coreNilpotentDecomposition</code></a> exposes the split, and <code>inv</code> in the bridge category requires invertibility.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../c-2/coreNilpotentDecomposition-2.html"><code>coreNilpotentDecomposition</code></a> exposes the split, and <a href="../../../functions/factories/i-l/inv.html"><code>inv</code></a> in the bridge category requires invertibility.</p>
 </div>
 </body>
 </html>

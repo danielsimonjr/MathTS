@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; nearestMeshCells</div>
 </header>
-<h1>nearestMeshCells</h1>
+<h1 id="nearestmeshcells">nearestMeshCells</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-queries/mesh-cells.ts"><code>geometry/src/regions/region-queries/mesh-cells.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">nearestMeshCells(mesh: MeshInput, point: readonly number[], dim?: number): MeshCellSpec[]</code></pre>
 <p><strong>See Also:</strong> <a href="maxCellMeasure.html"><code>maxCellMeasure</code></a> · <a href="meshCellCentroid.html"><code>meshCellCentroid</code></a> · <a href="meshCellCount.html"><code>meshCellCount</code></a> · <a href="meshCellIndex.html"><code>meshCellIndex</code></a> · <a href="meshCellMeasure.html"><code>meshCellMeasure</code></a> · <a href="meshCellQuality.html"><code>meshCellQuality</code></a> · <a href="meshCells.html"><code>meshCells</code></a> · <a href="meshCoordinates.html"><code>meshCoordinates</code></a></p>
 <p>Mesh cells nearest to a point (Mathematica <code>NearestMeshCells</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>dim</code> selects the cell dimension (default: the largest dimension); the result lists <code>[dim, index]</code> pairs sorted by distance.</li><li>Ties (equidistant cells) all appear; the distance is Euclidean to the cell's pieces.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">nearestMeshCells(boundaryDiscretizeRegion(ellipsoid([0, 0, 0], [1, 1, 1])), [0, 0, 0]).length; // =&gt; 144</code></pre>
-<h2>See Also</h2>
-<p><code>nearestFunction</code>, <code>regionNearestFunction</code>, and <code>meshCellIndex</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="nearestFunction.html"><code>nearestFunction</code></a>, <a href="../r-2/regionNearestFunction.html"><code>regionNearestFunction</code></a>, and <a href="meshCellIndex.html"><code>meshCellIndex</code></a>.</p>
 </div>
 </body>
 </html>

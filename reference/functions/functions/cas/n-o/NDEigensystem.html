@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; NDEigensystem</div>
 </header>
-<h1>NDEigensystem</h1>
+<h1 id="ndeigensystem">NDEigensystem</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/differential-equations/numeric-eigen.ts"><code>functions/src/cas/differential-equations/numeric-eigen.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">NDEigensystem(operator: string | readonly string[], unknown: string, region: ParameterRange | readonly ParameterRange[], count: number, options: NDEigenOptions = {}): NumericEigensystem</code></pre>
 <p><strong>See Also:</strong> <a href="NDEigenvalues.html"><code>NDEigenvalues</code></a></p>
 <p>The first eigenvalues and eigenfunctions of a differential operator, numerically.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>NDEigensystem(operator, unknown, region, count, options?)</code> returns <code>{ eigenvalues, eigenfunctions }</code> as numeric objects, smallest eigenvalue first; the eigenfunctions are callable interpolating functions.</li><li>The operator, unknown, region and conditions follow the form of <code>DEigensystem</code>: the operator applied to <code>u</code>, with homogeneous conditions; bounds and conditions must hold finite numbers.</li><li>Throws a RangeError when the bounds or a condition holds a symbol without a value.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">NDEigensystem([&quot;-u''(x)&quot;, 'u = 0'], 'u(x)', ['x', 0, 1], 2).eigenvalues; // =&gt; [9.869604401089193, 39.47841760435738]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-1/DEigensystem.html"><code>DEigensystem</code></a>, <a href="NDEigenvalues.html"><code>NDEigenvalues</code></a>, <a href="NDSolveValue.html"><code>NDSolveValue</code></a>.</p>
 </div>
 </body>

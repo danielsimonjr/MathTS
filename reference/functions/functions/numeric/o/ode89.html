@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; ode89</div>
 </header>
-<h1>ode89</h1>
+<h1 id="ode89">ode89</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode-1634/high-order-rk.ts"><code>functions/src/numeric/ode-1634/high-order-rk.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ode89(fun: OdeRhs, tSpan: readonly number[], y0: number | readonly number[], options: Omit&lt;SolveIvpOptions, 'method'&gt; = {}): SolveIvpResult</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/Bulstoer.html"><code>Bulstoer</code></a> · <a href="ode78.html"><code>ode78</code></a> · <a href="../r-1/rkfixed.html"><code>rkfixed</code></a></p>
 <p>Explicit 8th-order Runge-Kutta pair (Mathcad <code>ode89</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ode89(fun, tSpan, y0, options?)</code> integrates with the 12-stage DOP853 kernel and Richardson extrapolation, giving the 8(9) explicit pair — ideal at tight tolerances for non-stiff systems.</li><li>The result is the common <code>SolveIvpResult</code> with the shared option set; <code>options.denseOutput</code> attaches the continuous extension.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ode89((t, y) =&gt; y, [0, 1], [1]).y.at(-1)[0]; // =&gt; 2.718281828456557</code></pre>
-<h2>See Also</h2>
-<p><code>ode78</code> trades an order for speed, and <code>dop853</code> exposes the kernel in the SciPy style.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="ode78.html"><code>ode78</code></a> trades an order for speed, and <a href="../d/dop853.html"><code>dop853</code></a> exposes the kernel in the SciPy style.</p>
 </div>
 </body>
 </html>

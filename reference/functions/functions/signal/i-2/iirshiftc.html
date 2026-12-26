@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; iirshiftc</div>
 </header>
-<h1>iirshiftc</h1>
+<h1 id="iirshiftc">iirshiftc</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/frequency-transforms/iir-transforms.ts"><code>functions/src/signal/frequency-transforms/iir-transforms.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/frequency-transforms/iir-transforms.ts"><code>signal/src/signal/frequency-transforms/iir-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">iirshiftc(b: CoefficientInput, a: CoefficientInput, wo: number, wt: number): TransformedFilter&lt;Complex&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../i-1/iirbpc2bpc.html"><code>iirbpc2bpc</code></a> · <a href="iirftransf.html"><code>iirftransf</code></a> · <a href="iirlp2bp.html"><code>iirlp2bp</code></a> · <a href="iirlp2bpc.html"><code>iirlp2bpc</code></a> · <a href="iirlp2bs.html"><code>iirlp2bs</code></a> · <a href="iirlp2bsc.html"><code>iirlp2bsc</code></a> · <a href="iirlp2hp.html"><code>iirlp2hp</code></a> · <a href="iirlp2lp.html"><code>iirlp2lp</code></a></p>
 <p>IIR transform by a complex frequency shift.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>iirshiftc(b, a, wo, wt)</code> shifts the prototype with the complex shift allpass, and the coefficients can be <code>Complex</code> values (MATLAB <code>iirshiftc</code>).</li><li>The result is <code>{ b, a, allpassNum, allpassDen }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">iirshiftc([1], [1, 0.5], 0.25, 0.75).b.length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="iirshift.html"><code>iirshift</code></a> is the real form.</p>
 </div>
 </body>

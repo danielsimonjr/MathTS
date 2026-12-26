@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; walleniusHypergeometricDist</div>
 </header>
-<h1>walleniusHypergeometricDist</h1>
+<h1 id="walleniushypergeometricdist">walleniusHypergeometricDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/counting-families/compound-counts.ts"><code>statistics/src/families/counting-families/compound-counts.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">walleniusHypergeometricDist(population: number, successes: number, draws: number, odds: number, loc?: number): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="../n-o/negativeHypergeometricDist.html"><code>negativeHypergeometricDist</code></a> · <a href="../p-q/pascalDist.html"><code>pascalDist</code></a> · <a href="../p-q/planckDist.html"><code>planckDist</code></a> · <a href="../p-q/poissonBinomialDist.html"><code>poissonBinomialDist</code></a> · <a href="../p-q/poissonConsulDist.html"><code>poissonConsulDist</code></a> · <a href="../p-q/polyaAeppliDist.html"><code>polyaAeppliDist</code></a> · <a href="../s/skellamDist.html"><code>skellamDist</code></a></p>
 <p>Wallenius noncentral hypergeometric distribution.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>population</code>, <code>successes</code> and <code>draws</code> are non-negative integers; the odds ratio <code>odds &gt; 0</code>.</li><li>Objects are drawn without replacement, each draw taking a success with the odds <code>odds</code> times its share.</li><li><code>odds = 1</code> gives the hypergeometric law.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">walleniusHypergeometricDist(5, 2, 1, 3).pmf(1); // =&gt; 0.6666666666666674
 walleniusHypergeometricDist(5, 2, 1, 3).mean; // =&gt; 0.6666666666666674</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../h-j/hypergeometricDist.html"><code>hypergeometricDist</code></a>, <a href="../e-f/fisherHypergeometricDist.html"><code>fisherHypergeometricDist</code></a>, <a href="../n-o/negativeHypergeometricDist.html"><code>negativeHypergeometricDist</code></a>, and <a href="../a-b/binomialDist.html"><code>binomialDist</code></a>.</p>
 </div>
 </body>

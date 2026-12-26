@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; uniqueRoots</div>
 </header>
-<h1>uniqueRoots</h1>
+<h1 id="uniqueroots">uniqueRoots</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/systems/partial-fractions.ts"><code>functions/src/signal/systems/partial-fractions.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/systems/partial-fractions.ts"><code>signal/src/signal/systems/partial-fractions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">uniqueRoots(p: readonly ComplexRootInput[] | Float64Array, tol: number = 1e-3, rtype: RootReduction = 'min'): UniqueRootsResult</code></pre>
+<pre><code class="language-ts">uniqueRoots(p: readonly ComplexRootInput[] | Float64Array, tol?: number, rtype?: RootReduction): UniqueRootsResult</code></pre>
 <p><strong>See Also:</strong> <a href="../i-3/invres.html"><code>invres</code></a> · <a href="../i-3/invresz.html"><code>invresz</code></a> · <a href="../n-o/normalizeTransferFunction.html"><code>normalizeTransferFunction</code></a></p>
 <p>Group close roots.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>uniqueRoots(p, tol?, rtype?)</code> groups the roots that lie within <code>tol</code> and returns <code>{ unique, multiplicity }</code>, with the representative of each group (the <code>'min'</code> by default) and how many members it has (SciPy <code>unique_roots</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const u = uniqueRoots([-1, -1, 0.5]);
 u.unique.length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r-1/residuez.html"><code>residuez</code></a> needs the multiplicities for repeated poles.</p>
 </div>
 </body>

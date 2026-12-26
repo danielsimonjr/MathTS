@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; distform</div>
 </header>
-<h1>distform</h1>
+<h1 id="distform">distform</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathimage/plane-regions.ts"><code>functions/src/image/img-mathimage/plane-regions.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathimage/plane-regions.ts"><code>image/src/img-mathimage/plane-regions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">distform(M: Image2D, foreground: number = 1): number[][]</code></pre>
+<pre><code class="language-ts">distform(M: Image2D, foreground?: number): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../c/concomp.html"><code>concomp</code></a> · <a href="../m/momentInvariant.html"><code>momentInvariant</code></a> · <a href="../r/regGrow.html"><code>regGrow</code></a> · <a href="../s-v/shapeFeatures.html"><code>shapeFeatures</code></a></p>
 <p>Euclidean distance to the nearest foreground pixel (Mathcad <code>distform</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>distform(M, foreground?)</code> computes, at every pixel NOT equal to <code>foreground</code>, the exact Euclidean distance to the closest pixel equal to it; foreground pixels read 0.</li><li>If the image holds no <code>foreground</code> pixel the result is <code>-Infinity</code> everywhere.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Distance up to the <code>1</code> pixel.</p>
 <pre><code class="language-ts">distform([[0, 0, 1, 0, 0]], 1); // =&gt; [[2,1,0,1,2]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-e/distanceTransformEdt.html"><code>distanceTransformEdt</code></a> is the SciPy surface.</p>
 </div>
 </body>

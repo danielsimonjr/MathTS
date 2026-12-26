@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; PadLeft</div>
 </header>
-<h1>PadLeft</h1>
+<h1 id="padleft">PadLeft</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/array-structures/list-padding.ts"><code>matrix/src/operations/array-structures/list-padding.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">PadLeft(list: readonly unknown[], n?: PadSize, padding?: unknown, margin?: number | readonly number[]): unknown[]</code></pre>
 <p><strong>See Also:</strong> <a href="PadRight.html"><code>PadRight</code></a></p>
 <p>Pad a list on the left to a target size.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>PadLeft(list, n?, padding?, margin?)</code> returns a list of length <code>n</code> (default <code>'Automatic'</code>, the padded-till-even shape; the list itself when no size fits) with <code>list</code> at the right and <code>padding</code> (default <code>0</code>) at the left.</li><li>A negative <code>n</code> pads to <code>|n|</code> only when the list is shorter, otherwise it truncates from the right; <code>margin</code> shifts the padding on both sides (a pair shifts left and right independently), so <code>PadLeft(list, n, padding, {m1, m2})</code> trims or grows accordingly (an even <code>margin</code> adds to the left).</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>n</code> — target length (default <code>'Automatic'</code>); truncates when shorter than the list.</li><li><code>padding</code> — fill value (default <code>0</code>).</li><li><code>margin</code> — extra padding per side, a number or pair (default <code>0</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">PadLeft([1, 2, 3], 5); // =&gt; [0, 0, 1, 2, 3]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">PadLeft([1, 2, 3], 6, 'x'); // =&gt; ['x', 'x', 'x', 1, 2, 3]</code></pre>
 <pre><code class="language-ts">PadLeft([1, 2, 3], 7, 0, 2); // =&gt; [0, 0, 1, 2, 3, 0, 0]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="PadRight.html"><code>PadRight</code></a> mirrors the side and <a href="../c-1/CenterArray.html"><code>CenterArray</code></a> pads symmetrically.</p>
 </div>
 </body>

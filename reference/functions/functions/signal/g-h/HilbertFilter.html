@@ -48,23 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; HilbertFilter</div>
 </header>
-<h1>HilbertFilter</h1>
+<h1 id="hilbertfilter">HilbertFilter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/wolfram-filter-design.ts"><code>functions/src/signal/filters/wolfram-filter-design.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/wolfram-filter-design.ts"><code>signal/src/signal/filters/wolfram-filter-design.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">HilbertFilter(data: readonly number[] | Float64Array, cutoff: number | readonly number[], n?: number, window?: FilterWindow): number[]
 HilbertFilter(data: readonly (readonly number[])[], cutoff: number | readonly number[], n?: number, window?: FilterWindow): number[][]
-HilbertFilter(data: unknown, cutoff: number | readonly number[], n?: number, window?: FilterWindow): unknown
 HilbertFilter(data: unknown, cutoff: number | readonly number[], n?: number, window?: FilterWindow): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/BiquadraticFilterModel.html"><code>BiquadraticFilterModel</code></a> · <a href="../d-1/DifferentiatorFilter.html"><code>DifferentiatorFilter</code></a> · <a href="../e/EquirippleFilterKernel.html"><code>EquirippleFilterKernel</code></a> · <a href="../f-1/FrequencySamplingFilterKernel.html"><code>FrequencySamplingFilterKernel</code></a></p>
 <p>Band-limited FIR Hilbert transform.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>HilbertFilter(data, cutoff, n?, window?)</code> applies the ideal response <code>-i sign(w)</code> (0 above the cutoff <code>wc</code>) truncated to <code>n</code> samples and windowed, matching the Wolfram <code>HilbertFilter</code>.</li><li>A cosine in the band becomes a sine; kernel length, window, alignment and edges follow <code>DifferentiatorFilter</code>.</li><li><code>hilbert</code> is the FFT-based analytic signal.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">HilbertFilter([1, 0, -1], 0.5, 5); // =&gt; [0.0327481132833019, 0.05379012091075871, 0.03274811328330189]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-1/DifferentiatorFilter.html"><code>DifferentiatorFilter</code></a> shares the kernel construction.</p>
 </div>
 </body>

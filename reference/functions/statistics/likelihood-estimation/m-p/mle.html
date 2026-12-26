@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">likelihood-estimation</a> &rsaquo; mle</div>
 </header>
-<h1>mle</h1>
+<h1 id="mle">mle</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/likelihood-estimation/custom-likelihood.ts"><code>statistics/src/likelihood-estimation/custom-likelihood.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">mle(data: ArrayLike&lt;number&gt;, options?: MleOptions): MleResult</code></pre>
 <p><strong>See Also:</strong> <a href="mlecov.html"><code>mlecov</code></a></p>
 <p>Maximum likelihood estimates of a named family or of a model given by its likelihood.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Named families are those of <code>fitdist</code> except Kernel, plus Laplace, SkewNormal, T and VonMises.</li><li>The normal and lognormal <code>sigma</code> is the maximum likelihood sigma (divisor <code>n</code>), while <code>fitdist</code> has the unbiased one. The <code>pci</code> limits are exact where the law of the estimate is known, and otherwise normal limits: on the log scale for a positive parameter of a named family, and on the plain scale for a custom model.</li><li>Options: <code>distribution</code>, <code>pdf</code>, <code>logpdf</code>, <code>nloglf</code>, <code>censoring</code>, <code>frequency</code>, <code>start</code>, <code>lowerBound</code>, <code>upperBound</code>, <code>truncationBounds</code>, <code>alpha</code>; custom models need <code>start</code> and <code>lowerBound</code> where a parameter must stay positive.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">mle([1, 2, 3, 4, 5]).phat; // =&gt; [3, 1.4142135623730951]
 mle([1, 2, 6], { logpdf: (x, rate) =&gt; Math.log(rate) - rate * x, start: 1, lowerBound: 0 }).phat; // =&gt; [0.3333333333333315]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="mlecov.html"><code>mlecov</code></a> gives the Hessian covariance, <a href="negloglik.html"><code>negloglik</code></a> the fitted nll, and <a href="proflik.html"><code>proflik</code></a> the profile likelihood.</p>
 </div>
 </body>

@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; grouptransform</div>
 </header>
-<h1>grouptransform</h1>
+<h1 id="grouptransform">grouptransform</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/group-ops.ts"><code>statistics/src/descriptive-measures/group-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">grouptransform(data: NumericVec, groups: readonly unknown[] | Float64Array | readonly (readonly unknown[] | Float64Array)[], method: GroupTransformMethod | ((groupVals: number[]) =&gt; number | number[])): number[]</code></pre>
-<p><strong>See Also:</strong> <a href="../a-c/accumarray.html"><code>accumarray</code></a> · <a href="discretize.html"><code>discretize</code></a> · <a href="findgroups.html"><code>findgroups</code></a> · <a href="groupcounts.html"><code>groupcounts</code></a> · <a href="groupfilter.html"><code>groupfilter</code></a> · <a href="groupsummary.html"><code>groupsummary</code></a> · <a href="../m-o/normalize.html"><code>normalize</code></a> · <a href="../s/splitapply.html"><code>splitapply</code></a></p>
+<p><strong>See Also:</strong> <a href="../_-c/accumarray.html"><code>accumarray</code></a> · <a href="discretize.html"><code>discretize</code></a> · <a href="findgroups.html"><code>findgroups</code></a> · <a href="groupcounts.html"><code>groupcounts</code></a> · <a href="groupfilter.html"><code>groupfilter</code></a> · <a href="groupsummary.html"><code>groupsummary</code></a> · <a href="../m-o/normalize.html"><code>normalize</code></a> · <a href="../s/splitapply.html"><code>splitapply</code></a></p>
 <p>Replace each element with its group's transform (<code>grouptransform</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns an array of the input shape; each group's slice is transformed independently.</li><li>The method is a name — <code>'zscore'</code>, <code>'norm'</code>, <code>'meancenter'</code>, <code>'rescale'</code>, <code>'meanfill'</code>, <code>'medianfill'</code>, <code>'linearfill'</code>, or a reduce broadcast (<code>'mean'</code>, <code>'median'</code>, <code>'sum'</code>, <code>'min'</code>, <code>'max'</code>, <code>'std'</code>, <code>'var'</code>, <code>'count'</code>) — or a function returning a scalar or a group-length array.</li><li>Fill and reduce methods omit NaN values inside the group.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">grouptransform([1, 2, 3, 4], ['a', 'a', 'b', 'b'], 'meancenter'); // =&gt; [-0.5, 0.5, -0.5, 0.5]
 grouptransform([1, 2, NaN, 4], ['a', 'a', 'b', 'b'], 'meanfill'); // =&gt; [1, 2, 4, 4]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m-o/normalize.html"><code>normalize</code></a> normalizes whole arrays.</p>
 </div>
 </body>

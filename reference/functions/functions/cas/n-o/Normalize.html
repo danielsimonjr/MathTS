@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; Normalize</div>
 </header>
-<h1>Normalize</h1>
+<h1 id="normalize">Normalize</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/vector-fields/symbolic-operators.ts"><code>functions/src/cas/vector-fields/symbolic-operators.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -59,13 +59,13 @@ Normalize(v: readonly SymInput[]): string[]
 Normalize(v: number | readonly SymInput[], norm?: (v: number[]) =&gt; number): number | number[] | string[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-1/ArcCurvature.html"><code>ArcCurvature</code></a> · <a href="../g-h/hessian.html"><code>hessian</code></a> · <a href="../p-q/potential.html"><code>potential</code></a> · <a href="../t-z/vectorPotential.html"><code>vectorPotential</code></a></p>
 <p>A vector divided by its norm.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>Normalize(v)</code> divides a vector by its Euclidean norm; numbers give numbers, expressions give expressions, and the zero vector comes back unchanged.</li><li><code>Normalize(v, norm)</code> divides by a custom norm, a function of the vector, such as the max norm.</li><li>Throws a TypeError when an entry is neither a number nor an expression, or the norm gives no number.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">Normalize([3, 4]); // =&gt; [0.6, 0.8]
 Normalize(['a', 'b']); // =&gt; ['a / sqrt(a^2 + b^2)', 'b / sqrt(a^2 + b^2)']</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-1/ArcCurvature.html"><code>ArcCurvature</code></a>, <a href="../t-z/vectorPotential.html"><code>vectorPotential</code></a>, <a href="../p-q/potential.html"><code>potential</code></a>.</p>
 </div>
 </body>

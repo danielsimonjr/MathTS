@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; findThreshold</div>
 </header>
-<h1>findThreshold</h1>
+<h1 id="findthreshold">findThreshold</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-regions/binarize-methods.ts"><code>functions/src/image/img-regions/binarize-methods.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-regions/binarize-methods.ts"><code>image/src/img-regions/binarize-methods.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">findThreshold(image: RasterImage, method: FindThresholdMethod = 'cluster'): number</code></pre>
+<pre><code class="language-ts">findThreshold(image: RasterImage, method?: FindThresholdMethod): number</code></pre>
 <p><strong>See Also:</strong> <a href="../c/chanVeseBinarize.html"><code>chanVeseBinarize</code></a> · <a href="../k-l/localAdaptiveBinarize.html"><code>localAdaptiveBinarize</code></a> · <a href="../m/morphologicalBinarize.html"><code>morphologicalBinarize</code></a> · <a href="../r/regionBinarize.html"><code>regionBinarize</code></a></p>
 <p>Finds a binarization threshold by a global method (Wolfram <code>findThreshold</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>findThreshold(image, method?)</code> reads the image on <code>[0, 1]</code> (an <code>H x W</code> gray or <code>H x W x C</code> color raster) and returns one threshold; <code>'cluster'</code> (default) is Otsu clustering, <code>'median'</code> and <code>'mean'</code> are the plain statistics, and a <code>{blackFraction}</code> object picks the quantile that leaves that black fraction.</li><li>Non-finite values throw.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Otsu on a two-cluster strip.</p>
 <pre><code class="language-ts">findThreshold(
   [
@@ -68,7 +68,7 @@ th { background: var(--surface); }
   ],
   'cluster'
 ); // =&gt; 0.10245098039215686</code></pre>
-<h3>Options</h3>
+<h3 id="options">Options</h3>
 <pre><code class="language-ts">findThreshold(
   [
     [0, 0.2],
@@ -83,7 +83,7 @@ findThreshold(
   ],
   'mean'
 ); // =&gt; 0.375</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../b-1/binarize.html"><code>binarize</code></a> applies a threshold directly, and <a href="../r/regionBinarize.html"><code>regionBinarize</code></a> grows from markers instead.</p>
 </div>
 </body>

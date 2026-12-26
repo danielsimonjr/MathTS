@@ -48,25 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; rfft</div>
 </header>
-<h1>rfft</h1>
+<h1 id="rfft">rfft</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/fft-helpers.ts"><code>functions/src/signal/fft-helpers.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/fft-helpers.ts"><code>signal/src/signal/fft-helpers.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">rfft(x: number[], nOrOpts?: number | Fft1DOptions, axisOrOpts?: number | Fft1DOptions, norm?: FftNorm): { re: number[]; im: number[] }
-rfft(x: number[][], nOrOpts?: number | Fft1DOptions, axisOrOpts?: number | Fft1DOptions, norm?: FftNorm): { re: number[][]; im: number[][] }
-rfft(x: unknown, nOrOpts?: number | Fft1DOptions, axisOrOpts?: number | Fft1DOptions, norm?: FftNorm): { re: unknown; im: unknown }
-rfft(x: unknown, nOrOpts?: number | Fft1DOptions, axisOrOpts?: number | Fft1DOptions, norm?: FftNorm): { re: unknown; im: unknown }</code></pre>
+<pre><code class="language-ts">rfft(x: number[], nOrOpts?: number | Fft1DOptions, axisOrOpts?: number | Fft1DOptions, norm?: FftNorm): { re: number[]; im: number[]; }
+rfft(x: number[][], nOrOpts?: number | Fft1DOptions, axisOrOpts?: number | Fft1DOptions, norm?: FftNorm): { re: number[][]; im: number[][]; }
+rfft(x: unknown, nOrOpts?: number | Fft1DOptions, axisOrOpts?: number | Fft1DOptions, norm?: FftNorm): { re: unknown; im: unknown; }</code></pre>
 <p><strong>See Also:</strong> <a href="../f-1/fft2.html"><code>fft2</code></a> · <a href="../f-1/fftfreq.html"><code>fftfreq</code></a> · <a href="../f-1/fftn.html"><code>fftn</code></a> · <a href="../f-1/fftshift.html"><code>fftshift</code></a> · <a href="../g-h/hfft.html"><code>hfft</code></a> · <a href="../g-h/hfft2.html"><code>hfft2</code></a> · <a href="../g-h/hfftn.html"><code>hfftn</code></a> · <a href="../i-1/ifft2.html"><code>ifft2</code></a></p>
 <p>Real FFT.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rfft(x, n?, axis?, norm?)</code> transforms the real signal along the axis (default the last) and keeps the non-redundant <code>floor(n / 2) + 1</code> bins, matching <code>numpy.fft.rfft</code>.</li><li>The result is <code>{ re, im }</code> for arrays, and plain arrays for a Matrix input; positional and options-object calls both work.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">rfft([1, 2, 2, 1]); // =&gt; { re: [6, -1, 0], im: [0, -1, 0] }</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">irfft(rfft([1, 2, 2, 1])); // =&gt; [1, 2, 2, 1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-3/irfft.html"><code>irfft</code></a> inverts it, and <a href="rfftfreq.html"><code>rfftfreq</code></a> gives its bin frequencies.</p>
 </div>
 </body>

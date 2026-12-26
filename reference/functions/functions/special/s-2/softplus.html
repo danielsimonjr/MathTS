@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; softplus</div>
 </header>
-<h1>softplus</h1>
+<h1 id="softplus">softplus</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/scipy-scalar-tail.ts"><code>functions/src/special/gamma-zeta/scipy-scalar-tail.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,14 +58,19 @@ softplus(x: number | Float64Array&lt;ArrayBufferLike&gt;): Float64Array
 softplus(x: BroadcastArg): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../s-1/sindg.html"><code>sindg</code></a> · <a href="../t-v/tandg.html"><code>tandg</code></a> · <a href="../t-v/voigtProfile.html"><code>voigtProfile</code></a> · <a href="../y-z/zetac.html"><code>zetac</code></a></p>
 <p>Softplus <code>ln(1 + exp(x))</code> without overflow.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Computed without forming <code>exp(x)</code>: a large positive <code>x</code> returns <code>x</code> itself, a large negative one returns <code>exp(x)</code>, so the range stays finite for every real <code>x</code>. This is <code>scipy.special.softplus</code>.</li><li>Accepts a number or a flat vector.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">softplus(0); // =&gt; 0.6931471805599453
 softplus(100); // =&gt; 100</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">softplus(-100); // =&gt; 3.720075976020836e-44</code></pre>
+<h3 id="properties-and-relations">Properties and Relations</h3>
+<p>The logarithm of a logistic probability equals the negative softplus of the negated input.</p>
+<pre><code class="language-ts">softplus(3) + logExpit(-3); // =&gt; 0</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../l/logExpit.html"><code>logExpit</code></a> evaluates the related log probability.</p>
 </div>
 </body>
 </html>

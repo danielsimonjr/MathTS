@@ -48,18 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; MarcumQ</div>
 </header>
-<h1>MarcumQ</h1>
+<h1 id="marcumq">MarcumQ</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/marcum-q.ts"><code>functions/src/special/gamma-zeta/marcum-q.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">MarcumQ(m: number, a: number, b: number, c?: number): number</code></pre>
 <p>Generalised Marcum Q-function <code>Q_m(a, b)</code>, the Wolfram argument order.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Wolfram <code>MarcumQ[m, a, b]</code> maps to the call <code>MarcumQ(a, b, m)</code> here: the order <code>m</code> is the third argument. It is the tail of the noncentral chi-square distribution, and the noncentral form of <code>gammainc</code> keeps the small tails exact instead of subtracting near values.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">MarcumQ(1, 0.5, 1); // =&gt; 0.6427142302725561</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../k-1/kolmogorov.html"><code>kolmogorov</code></a>.</p>
 </div>
 </body>

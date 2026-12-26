@@ -48,9 +48,9 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; correlate</div>
 </header>
-<h1>correlate</h1>
+<h1 id="correlate">correlate</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/signal-processing/direct-convolution.ts"><code>functions/src/typed/signal-processing/direct-convolution.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/typed/signal-processing/direct-convolution.ts"><code>signal/src/typed/signal-processing/direct-convolution.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">correlate(a: readonly number[] | Float64Array, b: readonly number[] | Float64Array, mode?: ConvMode): number[]
@@ -58,12 +58,12 @@ correlate(a: VectorMatrix, b: SignalVecInput, mode?: ConvMode): OutputMatrix
 correlate(a: readonly number[] | Float64Array, b: VectorMatrix, mode?: ConvMode): OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="convolve.html"><code>convolve</code></a> · <a href="convolveAsync.html"><code>convolveAsync</code></a> · <a href="correlateAsync.html"><code>correlateAsync</code></a></p>
 <p>Cross-correlation of two signals with <code>numpy.correlate</code> modes (<code>'full'</code> by default).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>a</code>, <code>b</code> — Signals; when <code>b</code> is longer the inputs swap, so <code>'same'</code> has length <code>max(na, nb)</code>.</li><li>The full result has length <code>a.length + b.length - 1</code>; index <code>k</code> is lag <code>k - (b.length - 1)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">correlate([1, 2], [1, 1]); // =&gt; [1, 3, 2]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="convolve.html"><code>convolve</code></a>.</p>
 </div>
 </body>

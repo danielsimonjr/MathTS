@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; mandelbrotSetDistance</div>
 </header>
-<h1>mandelbrotSetDistance</h1>
+<h1 id="mandelbrotsetdistance">mandelbrotSetDistance</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode-1634/dynamical-systems.ts"><code>functions/src/numeric/ode-1634/dynamical-systems.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">mandelbrotSetDistance(c: OdeComplexInput, maxIter = 1000): number</code></pre>
-<p><strong>See Also:</strong> <a href="../d/dFixedPoints.html"><code>dFixedPoints</code></a> · <a href="../d/dStabilityConditions.html"><code>dStabilityConditions</code></a> · <a href="../f-1/fixedPointList.html"><code>fixedPointList</code></a> · <a href="../j-k/juliaSetBoettcher.html"><code>juliaSetBoettcher</code></a> · <a href="../j-k/juliaSetIterationCount.html"><code>juliaSetIterationCount</code></a> · <a href="../j-k/juliaSetPoints.html"><code>juliaSetPoints</code></a> · <a href="mandelbrotSetBoettcher.html"><code>mandelbrotSetBoettcher</code></a> · <a href="mandelbrotSetIterationCount.html"><code>mandelbrotSetIterationCount</code></a></p>
+<p><strong>See Also:</strong> <a href="../d/dFixedPoints.html"><code>dFixedPoints</code></a> · <a href="../d/dStabilityConditions.html"><code>dStabilityConditions</code></a> · <a href="../f-1/finiteTimeLyapunovExponent.html"><code>finiteTimeLyapunovExponent</code></a> · <a href="../f-1/fixedPointList.html"><code>fixedPointList</code></a> · <a href="../j-k/juliaSetBoettcher.html"><code>juliaSetBoettcher</code></a> · <a href="../j-k/juliaSetIterationCount.html"><code>juliaSetIterationCount</code></a> · <a href="../j-k/juliaSetPoints.html"><code>juliaSetPoints</code></a> · <a href="mandelbrotSetBoettcher.html"><code>mandelbrotSetBoettcher</code></a></p>
 <p>Distance estimate to the Mandelbrot set.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>mandelbrotSetDistance(c, maxIter?)</code> returns the standard distance estimate <code>(r / |dz|) * ln(r)</code> from the final escape radius of the orbit <code>z &lt;- z^2 + c</code> and its derivative <code>dz &lt;- 2 z dz + 1</code>; a bounded orbit (inside the set) answers <code>0</code>.</li><li>The estimate is exact in the limit of small distance, and the unit of the value is the parameter plane's.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A point just outside the period-2 bulb:</p>
 <pre><code class="language-ts">mandelbrotSetDistance(new Complex(-0.7, 0.5)); // =&gt; 0.022175638321610267</code></pre>
-<h2>See Also</h2>
-<p><code>mandelbrotSetMemberQ</code> tests inside/outside, and <code>mandelbrotSetIterationCount</code> counts the escape time.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="mandelbrotSetMemberQ.html"><code>mandelbrotSetMemberQ</code></a> tests inside/outside, and <a href="mandelbrotSetIterationCount.html"><code>mandelbrotSetIterationCount</code></a> counts the escape time.</p>
 </div>
 </body>
 </html>

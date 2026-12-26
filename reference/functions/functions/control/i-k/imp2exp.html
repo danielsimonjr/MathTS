@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; imp2exp</div>
 </header>
-<h1>imp2exp</h1>
+<h1 id="imp2exp">imp2exp</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/state-realizations/canonical.ts"><code>functions/src/control/state-realizations/canonical.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">imp2exp(A: ControlMatrixInput, yidx: readonly number[], uidx: readonly number[]): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-c/augstate.html"><code>augstate</code></a> · <a href="../a-c/canon.html"><code>canon</code></a> · <a href="../a-c/compreal.html"><code>compreal</code></a> · <a href="../d/drss.html"><code>drss</code></a> · <a href="../d/dsort.html"><code>dsort</code></a> · <a href="../e-h/esort.html"><code>esort</code></a> · <a href="../p-r/prescale.html"><code>prescale</code></a> · <a href="../p-r/rss.html"><code>rss</code></a></p>
 <p>Convert implicit linear relations into an explicit gain.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>For <code>A z = 0</code> the call returns the matrix <code>B</code> with <code>z(y) = B z(u)</code>.</li><li><code>yidx</code> and <code>uidx</code> are zero-based columns of <code>A</code>, the outputs and the inputs.</li><li>When the relations outnumber the outputs, <code>B</code> is the least-squares solution.</li><li>The result has one row per output column and one column per input column.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">imp2exp(
   [
     [1, -1, 7],
@@ -68,7 +68,7 @@ th { background: var(--surface); }
   [0, 1],
   [2]
 ); // =&gt; [[-9],[-2]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-1/ss2ss.html"><code>ss2ss</code></a>, <a href="../p-r/prescale.html"><code>prescale</code></a>, <a href="../a-c/connect.html"><code>connect</code></a>.</p>
 </div>
 </body>

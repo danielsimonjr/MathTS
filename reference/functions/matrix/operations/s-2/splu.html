@@ -48,26 +48,26 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; splu</div>
 </header>
-<h1>splu</h1>
+<h1 id="splu">splu</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/sparse-linalg/sparse-direct.ts"><code>matrix/src/operations/sparse-linalg/sparse-direct.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">splu(A: SparseMatrixInput, opts?: SpluOptions): SuperLU</code></pre>
-<p><strong>See Also:</strong> <a href="../e-f/factorized.html"><code>factorized</code></a> · <a href="../s-1/sparseExpm.html"><code>sparseExpm</code></a> · <a href="sparseInv.html"><code>sparseInv</code></a> · <a href="sparseMatrixPower.html"><code>sparseMatrixPower</code></a> · <a href="spilu.html"><code>spilu</code></a> · <a href="spnorm.html"><code>spnorm</code></a> · <a href="spsolve.html"><code>spsolve</code></a> · <a href="spsolveTriangular.html"><code>spsolveTriangular</code></a></p>
+<p><strong>See Also:</strong> <a href="../f-h/factorized.html"><code>factorized</code></a> · <a href="../s-1/sparseExpm.html"><code>sparseExpm</code></a> · <a href="sparseInv.html"><code>sparseInv</code></a> · <a href="sparseMatrixPower.html"><code>sparseMatrixPower</code></a> · <a href="spilu.html"><code>spilu</code></a> · <a href="spnorm.html"><code>spnorm</code></a> · <a href="spsolve.html"><code>spsolve</code></a> · <a href="spsolveTriangular.html"><code>spsolveTriangular</code></a></p>
 <p>Sparse LU factorization (SuperLU) of a square matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>splu(A, opts?)</code> returns a <code>SuperLU</code> factor object whose <code>.solve(b, trans?)</code> applies the factors (with <code>'N'</code>, <code>'T'</code>, <code>'C'</code> transposes); the default ordering <code>'COLAMD'</code> and full threshold pivot <code>1.0</code> keep the exact factorization.</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>opts.permcSpec</code> — ordering (default <code>'COLAMD'</code>).</li><li><code>opts.diagPivotThresh</code> — pivot threshold (default <code>1.0</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">splu([
   [2, 0],
   [0, 3],
 ]).solve([2, 3]); // =&gt; [1, 1]</code></pre>
-<h2>See Also</h2>
-<p><a href="../e-f/factorized.html"><code>factorized</code></a> returns just the solve, and <a href="spsolve.html"><code>spsolve</code></a> the one-shot entry.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../f-h/factorized.html"><code>factorized</code></a> returns just the solve, and <a href="spsolve.html"><code>spsolve</code></a> the one-shot entry.</p>
 </div>
 </body>
 </html>

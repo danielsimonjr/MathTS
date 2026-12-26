@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">tests-of-significance</a> &rsaquo; friedmanTest</div>
 </header>
-<h1>friedmanTest</h1>
+<h1 id="friedmantest">friedmanTest</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/tests-of-significance/friedman.ts"><code>statistics/src/tests-of-significance/friedman.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">friedmanTest(groupsInput: NativeMatrixInput&lt;f64[][]&gt;): { statistic: f64; pValue: f64; degreesOfFreedom: number; }</code></pre>
 <p>Friedman test: the nonparametric repeated-measures ANOVA across k related groups.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>friedmanTest(groups)</code> needs at least 3 groups of the same length (blocks); each block's values are ranked (ties averaged) and the statistic is chi-square with <code>k - 1</code> degrees of freedom. NaN input gives NaN.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">friedmanTest([
   [3, 5, 1],
   [2, 4, 6],
   [1, 3, 5],
   [7, 4, 3],
 ]); // =&gt; { statistic: 1.7586206896551753, pValue: 0.6239806617273302, degreesOfFreedom: 3 }</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="anova2.html"><code>anova2</code></a> is the parametric form; <a href="../../matlab-inference/k-z/multcompare.html"><code>multcompare</code></a> reads the mean ranks afterwards.</p>
 </div>
 </body>

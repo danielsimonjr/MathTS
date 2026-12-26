@@ -48,23 +48,31 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; issortedrows</div>
 </header>
-<h1>issortedrows</h1>
+<h1 id="issortedrows">issortedrows</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/sorting-sets/rows-mathcad.ts"><code>functions/src/typed/sorting-sets/rows-mathcad.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">issortedrows(a: SortableInput, columnOrOptions?: | number | readonly number[] | NumericTypedArray | IssortedDirection | readonly IssortedDirection[] | IssortedrowsOptions, directionOrOptions?: IssortedDirection | readonly IssortedDirection[] | Issor...</code></pre>
+<pre><code class="language-ts">issortedrows(a: SortableInput, columnOrOptions?: number | readonly number[] | NumericTypedArray | IssortedDirection | readonly IssortedDirection[] | IssortedrowsOptions, directionOrOptions?: IssortedDirection | readonly IssortedDirection[] | IssortedrowsOptions, options?: IssortedrowsOptions): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="../c-4/csort.html"><code>csort</code></a> · <a href="issorted.html"><code>issorted</code></a> · <a href="../o/order.html"><code>order</code></a> · <a href="../r-1/reverse.html"><code>reverse</code></a> · <a href="../r-2/rsort.html"><code>rsort</code></a> · <a href="../s-2/sortrows.html"><code>sortrows</code></a></p>
-<p>Whether the rows of a matrix are sorted lexicographically ascending.</p>
-<h2>Details</h2>
-<ul><li><code>A</code> — Matrix.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<p>Test whether rows are in lexicographic order.</p>
+<h2 id="details">Details</h2>
+<ul><li>The first column decides the order by default. Ties pass to the next column, continuing from left to right.</li><li>Supply a column number or a list of key columns to change the comparison. Columns count from one unless <code>zeroBased</code> is true.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">issortedrows([
   [1, 2],
   [2, 0],
 ]); // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h3 id="options">Options</h3>
+<p>Check the second column alone, first in ascending order and then in descending order.</p>
+<pre><code class="language-ts">const rows = [
+  [1, 2],
+  [2, 0],
+];
+issortedrows(rows, 2); // =&gt; false
+issortedrows(rows, 2, 'descend'); // =&gt; true</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-2/sortrows.html"><code>sortrows</code></a>.</p>
 </div>
 </body>

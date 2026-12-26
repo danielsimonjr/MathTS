@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; LaplacianPDETerm</div>
 </header>
-<h1>LaplacianPDETerm</h1>
+<h1 id="laplacianpdeterm">LaplacianPDETerm</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-symbolic/pde-source-terms.ts"><code>functions/src/pde/pde-symbolic/pde-source-terms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">LaplacianPDETerm(vars: PDEVariablesInput): PDETermDescriptor</code></pre>
 <p><strong>See Also:</strong> <a href="../p-r/ReactionPDETerm.html"><code>ReactionPDETerm</code></a> · <a href="../s-w/SourcePDETerm.html"><code>SourcePDETerm</code></a></p>
 <p>Wolfram-style Laplacian term descriptor <code>∇²u</code>.</p>
-<h2>Details</h2>
-<ul><li><code>LaplacianPDETerm(vars)</code> builds a frozen descriptor with <code>kind: 'LaplacianPDETerm'</code>; the sign is the operator itself, so <code>LaplacianPDETerm(vars)</code> equals <code>DiffusionPDETerm(vars, -1)</code> with the coefficient sign folded in.</li><li>The <code>symbolicForm</code> is <code>Inactive[Div][Inactive[Grad][u, {x, y}], {x, y}]</code> in 2-D.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>LaplacianPDETerm(vars)</code> builds a descriptor with <code>kind: 'LaplacianPDETerm'</code>; the sign is the operator itself, so <code>LaplacianPDETerm(vars)</code> equals <code>DiffusionPDETerm(vars, -1)</code> with the coefficient sign folded in.</li><li>The <code>symbolicForm</code> is <code>Inactive[Div][Inactive[Grad][u, {x, y}], {x, y}]</code> in 2-D.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const d = LaplacianPDETerm(['u', ['x', 'y']]);
 d.kind; // =&gt; 'LaplacianPDETerm'
 d.coefficient; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-d/DiffusionPDETerm.html"><code>DiffusionPDETerm</code></a> carries the diffusion coefficient that the Laplacian folds, and <a href="../p-r/PoissonPDEComponent.html"><code>PoissonPDEComponent</code></a> composes it with a source.</p>
 </div>
 </body>

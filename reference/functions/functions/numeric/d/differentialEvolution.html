@@ -48,19 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; differentialEvolution</div>
 </header>
-<h1>differentialEvolution</h1>
+<h1 id="differentialevolution">differentialEvolution</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/global-search/evolution-strategies.ts"><code>functions/src/numeric/global-search/evolution-strategies.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">differentialEvolution(f: (x: number[]) =&gt; number, bounds: OptimizerBounds | SearchBounds, opts: DifferentialEvolutionOptions = {}): GlobalOptimizeResult</code></pre>
 <p>Minimization by differential evolution (SciPy <code>differential_evolution</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>differentialEvolution(f, bounds, opts?)</code> evolves a population of candidate vectors over the finite box with mutation strategies (<code>rand1</code>, <code>best1</code>, <code>currenttobest1</code>, ...), crossover and selection, returning the best member under the SciPy field names <code>{ x, fx, fun, success, message, nit, nfev }</code> plus the older aliases <code>iterations</code> and <code>evaluations</code>.</li><li>A non-finite objective counts as <code>+Infinity</code>, so infeasible regions lose against every feasible member; <code>opts</code> carries the strategy, polynomial-mutation settings, constraints, <code>integrality</code>, <code>init</code>, <code>x0</code>, <code>atol</code>, <code>updating</code>, <code>callback</code> and the seed.</li><li>An unknown option such as <code>workers</code> throws a <code>TypeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">differentialEvolution((x) =&gt; (x[0] - 2) ** 2, [[0, 3]]).x; // =&gt; [1.9999999839937945]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="dualAnnealing.html"><code>dualAnnealing</code></a> anneals instead of evolving, <code>evolutionStrategies</code> runs the Gaussian adaptation variant, and <a href="direct.html"><code>direct</code></a> is the deterministic partition search.</p>
 </div>
 </body>

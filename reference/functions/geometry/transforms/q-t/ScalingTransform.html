@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">transforms</a> &rsaquo; ScalingTransform</div>
 </header>
-<h1>ScalingTransform</h1>
+<h1 id="scalingtransform">ScalingTransform</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/transforms/affine-transforms.ts"><code>geometry/src/transforms/affine-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ScalingTransform(scales: readonly number[], center?: readonly number[]): GeometricTransform</code></pre>
 <p><strong>See Also:</strong> <a href="../a-p/AffineTransform.html"><code>AffineTransform</code></a> · <a href="TranslationTransform.html"><code>TranslationTransform</code></a></p>
 <p>Constructs the diagonal scaling <code>x_i -&gt; s_i · x_i</code>, about an optional fixed center.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ScalingTransform(scales, center?)</code> builds <code>x -&gt; S·(x − c) + c</code> for scale vector <code>s</code> and center <code>c</code> (default the origin).</li><li>The returned object carries <code>kind: 'scaling'</code> and the shared <code>GeometricTransform</code> methods (<code>apply</code>, <code>determinant</code>, <code>inverse</code>, <code>compose</code>, <code>homogeneousMatrix</code>).</li><li>The determinant is the product of the scales — a zero scale makes the transform singular and <code>inverse()</code> throws.</li><li>Center and scales must be finite and match in length; <code>RangeError</code> otherwise.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const s = ScalingTransform([2, 3]);
 s.apply([1, 1]); // =&gt; [2, 3]
 s.determinant(); // =&gt; 6</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">ScalingTransform([2, 2], [1, 1]).apply([1, 1]); // =&gt; [1, 1]</code></pre>
 <p>Scaling about the point <code>[1, 1]</code> leaves that point fixed.</p>
-<h2>See Also</h2>
-<p><code>AffineTransform</code> holds the general form; <code>RescalingTransform</code> maps boxes to boxes; <code>TranslationTransform</code> shifts without scaling.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../a-p/AffineTransform.html"><code>AffineTransform</code></a> holds the general form; <a href="RescalingTransform.html"><code>RescalingTransform</code></a> maps boxes to boxes; <a href="TranslationTransform.html"><code>TranslationTransform</code></a> shifts without scaling.</p>
 </div>
 </body>
 </html>

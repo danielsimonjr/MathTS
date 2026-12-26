@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; lagvander3d</div>
 </header>
-<h1>lagvander3d</h1>
+<h1 id="lagvander3d">lagvander3d</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/polynomial/orthogonal-series/laguerre-series.ts"><code>functions/src/typed/polynomial/orthogonal-series/laguerre-series.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">lagvander3d(x: number | readonly number[] | Float64Array, y: number | readonly number[] | Float64Array, z: number | readonly number[] | Float64Array, deg: readonly [number, number, number]): number[][]
-lagvander3d(x: SeriesOperand, y: SeriesOperand, z: SeriesOperand, deg: readonly [number, number, number]): SeriesValue[] | import(&quot;@danielsi...</code></pre>
+lagvander3d(x: SeriesOperand, y: SeriesOperand, z: SeriesOperand, deg: readonly [number, number, number]): SeriesValue[] | OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="../l-1/lag2poly.html"><code>lag2poly</code></a> · <a href="../l-1/lagadd.html"><code>lagadd</code></a> · <a href="../l-1/lagcompanion.html"><code>lagcompanion</code></a> · <a href="../l-1/lagder.html"><code>lagder</code></a> · <a href="../l-1/lagdiv.html"><code>lagdiv</code></a> · <a href="../l-1/lagfit.html"><code>lagfit</code></a> · <a href="../l-1/lagfromroots.html"><code>lagfromroots</code></a> · <a href="../l-1/laggrid2d.html"><code>laggrid2d</code></a></p>
 <p>Vandermonde matrix of three variables, as <code>numpy.polynomial.laguerre.lagvander3d</code>: the column <code>(deg[1] + 1) <em> (deg[2] + 1) </em> i + (deg[2] + 1) * j + k</code> is <code>L_i(x) L_j(y) L_k(z)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>x</code> — First coordinates.</li><li><code>y</code> — Second coordinates, with the shape of <code>x</code>.</li><li><code>z</code> — Third coordinates, with the shape of <code>x</code>.</li><li><code>deg</code> — Largest degrees <code>[degX, degY, degZ]</code>.</li><li>Returns matrix with one row for each point.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">lagvander3d([2], [3], [4], [1, 1, 0]); // =&gt; [[1, -2, -1, 2]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../l-1/lagadd.html"><code>lagadd</code></a>, <a href="../l-1/lagsub.html"><code>lagsub</code></a>, <a href="../l-1/lagmulx.html"><code>lagmulx</code></a>, <a href="../l-1/lagmul.html"><code>lagmul</code></a> of the same series family.</p>
 </div>
 </body>

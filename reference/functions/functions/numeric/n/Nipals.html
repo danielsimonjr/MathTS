@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; Nipals</div>
 </header>
-<h1>Nipals</h1>
+<h1 id="nipals">Nipals</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/regression-fits/nipals.ts"><code>functions/src/numeric/regression-fits/nipals.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">Nipals(DATA: readonly (readonly number[])[], NumPC: number, options: NipalsOptions = {}): NipalsResult</code></pre>
 <p><strong>See Also:</strong> <a href="Nipals2.html"><code>Nipals2</code></a> · <a href="../p/PCAeigenvals.html"><code>PCAeigenvals</code></a> · <a href="../p/PCAvariance.html"><code>PCAvariance</code></a> · <a href="../l-1/loadings.html"><code>loadings</code></a> · <a href="../s-1/scores.html"><code>scores</code></a></p>
 <p>Nonlinear iterative partial least squares (NIPALS) PCA (Mathcad <code>Nipals</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>Nipals(data, numPC)</code> extracts the requested principal components of the data matrix by the NIPALS iteration, returning a result object whose accessor properties hold <code>loadings</code>, <code>scores</code>, <code>eigenvalues</code> and the explained variance.</li><li>The result feeds <code>loadings</code>, <code>scores</code>, <a href="../p/PCAeigenvals.html"><code>PCAeigenvals</code></a> and <a href="../p/PCAvariance.html"><code>PCAvariance</code></a>; <code>Nipals2</code> adds components without recomputing.</li><li>The centering and scaling follow the column statistics of the data.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A perfectly axis-aligned data set loads its first component fully on the first variable:</p>
 <pre><code class="language-ts">Nipals(
   [
@@ -70,8 +70,8 @@ th { background: var(--surface); }
   ],
   1
 ).loadings; // =&gt; [[1], [0]]</code></pre>
-<h2>See Also</h2>
-<p><code>loadings</code> and <code>scores</code> read the result, <a href="../p/PCAvariance.html"><code>PCAvariance</code></a> reports the shares, and <a href="Nipals2.html"><code>Nipals2</code></a> extends the analysis.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../l-1/loadings.html"><code>loadings</code></a> and <a href="../s-1/scores.html"><code>scores</code></a> read the result, <a href="../p/PCAvariance.html"><code>PCAvariance</code></a> reports the shares, and <a href="Nipals2.html"><code>Nipals2</code></a> extends the analysis.</p>
 </div>
 </body>
 </html>

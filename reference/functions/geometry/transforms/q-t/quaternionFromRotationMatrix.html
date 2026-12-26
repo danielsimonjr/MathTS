@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">transforms</a> &rsaquo; quaternionFromRotationMatrix</div>
 </header>
-<h1>quaternionFromRotationMatrix</h1>
+<h1 id="quaternionfromrotationmatrix">quaternionFromRotationMatrix</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/transforms/quaternion.ts"><code>geometry/src/transforms/quaternion.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -58,20 +58,20 @@ quaternionFromRotationMatrix(m: VectorMatrix): OutputMatrix
 quaternionFromRotationMatrix(m: NativeMatrixInput&lt;readonly (readonly number[])[]&gt;): number[] | OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="quaternionConjugate.html"><code>quaternionConjugate</code></a> · <a href="quaternionExp.html"><code>quaternionExp</code></a> · <a href="quaternionFromAxisAngle.html"><code>quaternionFromAxisAngle</code></a> · <a href="quaternionFromEuler.html"><code>quaternionFromEuler</code></a> · <a href="quaternionInverse.html"><code>quaternionInverse</code></a> · <a href="quaternionLog.html"><code>quaternionLog</code></a> · <a href="quaternionMultiply.html"><code>quaternionMultiply</code></a> · <a href="quaternionNormalize.html"><code>quaternionNormalize</code></a></p>
 <p>Unit quaternion of a 3x3 rotation matrix (row-major nest).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Uses Shepperd's method: the largest of the trace and the three diagonal elements selects the component computed first, so no division by a small number happens.</li><li>The function does not examine the matrix for orthogonality, but it requires a 3x3, finite matrix — anything else throws.</li><li>Two quaternions encode one rotation; the branch picks one, and a matrix input gets a matrix-shaped result back.</li><li>Returns the row-major nested form; <code>mat3ToQuat</code> reads the column-major flat kernels instead.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">quaternionFromRotationMatrix([
   [1, 0, 0],
   [0, 1, 0],
   [0, 0, 1],
 ]); // =&gt; [1, 0, 0, 0]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const rz90 = quaternionToRotationMatrix([Math.SQRT1_2, 0, 0, Math.SQRT1_2]);
 quaternionFromRotationMatrix(rz90); // =&gt; [0.7071067811865476, 0, 0, 0.7071067811865475]</code></pre>
-<h2>See Also</h2>
-<p><code>quaternionToRotationMatrix</code> inverts the conversion; <code>mat3ToQuat</code> is the kernel form over column-major arrays.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="quaternionToRotationMatrix.html"><code>quaternionToRotationMatrix</code></a> inverts the conversion; <a href="../a-p/mat3ToQuat.html"><code>mat3ToQuat</code></a> is the kernel form over column-major arrays.</p>
 </div>
 </body>
 </html>

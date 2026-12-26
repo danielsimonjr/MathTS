@@ -48,20 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; savgolFilter</div>
 </header>
-<h1>savgolFilter</h1>
+<h1 id="savgolfilter">savgolFilter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/smoothing-extra.ts"><code>functions/src/signal/filters/smoothing-extra.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/smoothing-extra.ts"><code>signal/src/signal/filters/smoothing-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">savgolFilter(x: RealSeq, windowLength: number, polyorder: number, opts?: SavgolFilterOptions): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../g-h/hampel.html"><code>hampel</code></a> · <a href="../m-1/medfilt1.html"><code>medfilt1</code></a> · <a href="../m-1/medfilt2d.html"><code>medfilt2d</code></a> · <a href="../m-1/multirate.html"><code>multirate</code></a> · <a href="../p-1/phase.html"><code>phase</code></a> · <a href="../p-1/phasecor.html"><code>phasecor</code></a> · <a href="../r-1/resamplePoly.html"><code>resamplePoly</code></a> · <a href="savgolCoeffs.html"><code>savgolCoeffs</code></a></p>
-<p>Savitzky-Golay filter (full name).</p>
-<h2>Details</h2>
-<ul><li><code>savgolFilter(x, windowLength, polyorder, opts?)</code> applies the Savitzky-Golay filter with all SciPy boundary modes (<code>'interp'</code>, <code>'mirror'</code>, <code>'constant'</code>, <code>'nearest'</code>, <code>'wrap'</code>) plus <code>deriv</code>, <code>delta</code> and <code>cval</code> (SciPy <code>savgol_filter</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">savgolFilter([0, 0, 3, 0, 0], 3, 2).length; // =&gt; 5</code></pre>
-<h2>See Also</h2>
+<p>Smooths samples or estimates derivatives by fitting a local polynomial.</p>
+<h2 id="details">Details</h2>
+<ul><li>The Savitzky–Golay fit uses <code>windowLength</code> samples and a polynomial degree <code>polyorder</code> from 0 through <code>windowLength - 1</code>.</li><li>The default <code>mode: 'interp'</code> fits a polynomial at each end of the data. Other boundary modes are <code>'mirror'</code>, <code>'constant'</code> (fill with <code>cval</code>, default 0), <code>'nearest'</code> and <code>'wrap'</code>.</li><li><code>deriv</code> specifies the derivative order (default 0 for smoothing). Set <code>delta</code> to the time between samples so the derivative has the desired units.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">savgolFilter([0, 0, 3, 0, 0], 3, 1); // =&gt; [-0.5, 1, 1, 1, -0.5]</code></pre>
+<h3 id="applications">Applications</h3>
+<p>Positions in meters follow <code>x(t) = 4t²</code>, sampled every half second. A quadratic fit gives the velocity <code>8t</code> in meters per second.</p>
+<pre><code class="language-ts">savgolFilter([0, 1, 4, 9, 16], 5, 2, { deriv: 1, delta: 0.5 }); // =&gt; [0, 4, 8, 12, 16]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-1/savgolCoeffs.html"><code>savgolCoeffs</code></a> names the filter, and <a href="../s-1/sgolay.html"><code>sgolay</code></a> is the MATLAB form.</p>
 </div>
 </body>

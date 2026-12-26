@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; freqs</div>
 </header>
-<h1>freqs</h1>
+<h1 id="freqs">freqs</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/systems/system-analysis.ts"><code>functions/src/signal/systems/system-analysis.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/systems/system-analysis.ts"><code>signal/src/signal/systems/system-analysis.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">freqs(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix, worN: number | RealVec = 200): SystemFreqResponse &amp; { H: Complex[] }</code></pre>
+<pre><code class="language-ts">freqs(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix, worN?: number | RealVec): SystemFreqResponse &amp; { H: Complex[]; }</code></pre>
 <p><strong>See Also:</strong> <a href="../e/eqtflength.html"><code>eqtflength</code></a> · <a href="../f-1/filternorm.html"><code>filternorm</code></a> · <a href="freqz_sos.html"><code>freqz_sos</code></a> · <a href="../i-3/impz.html"><code>impz</code></a> · <a href="../i-3/impzlength.html"><code>impzlength</code></a> · <a href="../i-3/isallpass.html"><code>isallpass</code></a> · <a href="../i-3/isfir.html"><code>isfir</code></a> · <a href="../i-3/islinphase.html"><code>islinphase</code></a></p>
 <p>Analog frequency response of a transfer function.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>freqs(b, a, worN?)</code> evaluates <code>H(jw) = B(jw) / A(jw)</code> on a logarithmic frequency grid (200 points by default, or the given frequencies), matching <code>scipy.signal.freqs</code> and MATLAB <code>freqs</code>.</li><li>The result is <code>{ h, w }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">freqs([1], [1, 1]).w.length; // =&gt; 200</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="freqsZpk.html"><code>freqsZpk</code></a> takes the zero-pole-gain form.</p>
 </div>
 </body>

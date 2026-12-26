@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; symOrth</div>
 </header>
-<h1>symOrth</h1>
+<h1 id="symorth">symOrth</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-matrix/symbolic-factorizations.ts"><code>functions/src/cas/symbolic-matrix/symbolic-factorizations.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">symOrth(A: SymMatrixInput, options: SymOrthOptions = {}): string[][]</code></pre>
 <p><strong>See Also:</strong> <a href="symNorm.html"><code>symNorm</code></a> · <a href="symPinv.html"><code>symPinv</code></a> · <a href="symQr.html"><code>symQr</code></a> · <a href="symRref.html"><code>symRref</code></a> · <a href="symSqrtm.html"><code>symSqrtm</code></a> · <a href="symSvd.html"><code>symSvd</code></a></p>
 <p>Orthogonal columns of a symbolic matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>symOrth(A, options?)</code> returns a matrix with one column per dimension of the span of the columns; <code>options.normalize: false</code> skips the normalization and gives orthogonal columns only.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">symOrth([
   [1, 2],
   [2, 4],
 ]); // =&gt; [['sqrt(5)/5'], ['2*sqrt(5)/5']]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="symQr.html"><code>symQr</code></a>, <a href="symRank.html"><code>symRank</code></a>, <a href="symPinv.html"><code>symPinv</code></a>.</p>
 </div>
 </body>

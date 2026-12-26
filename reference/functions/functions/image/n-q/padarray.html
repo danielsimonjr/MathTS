@@ -48,17 +48,17 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; padarray</div>
 </header>
-<h1>padarray</h1>
+<h1 id="padarray">padarray</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-core/boundary.ts"><code>functions/src/image/img-core/boundary.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/image/img-core/boundary.ts"><code>signal/src/image/img-core/boundary.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">padarray(input: NDImage, padsize: number | readonly number[], padval: PadValue = 0, direction: PadDirection = 'both'): NDImage</code></pre>
+<pre><code class="language-ts">padarray(input: NDImage, padsize: number | readonly number[], padval?: PadValue, direction?: PadDirection): NDImage</code></pre>
 <p>Pads an N-D numeric array by a per-axis width, with constant fill or a boundary mode (MATLAB <code>padarray</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>padarray(input, padsize, padval?, direction?)</code> grows every axis by <code>padsize</code>, a non-negative integer or a per-axis array; a shorter array pads the leading axes and leaves the remaining axes unpadded.</li><li><code>padval</code> is a constant fill number (default <code>0</code>) or a boundary mode: <code>'replicate'</code> (<code>'nearest'</code>), <code>'symmetric'</code> (<code>'reflect'</code>), <code>'mirror'</code>, or <code>'circular'</code> (<code>'wrap'</code>).</li><li><code>direction</code> is <code>'both'</code> (default), <code>'pre'</code> (growth in front of the first element), or <code>'post'</code> (growth after the last element).</li><li>Padding an empty array with a boundary mode (as opposed to constant fill) throws, because a boundary mode cannot be read from no data.</li><li>The output is always a nested numeric array with a copy of the values; the input is never mutated.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">padarray(
   [
     [1, 2],
@@ -74,7 +74,7 @@ padarray(
   1,
   'replicate'
 ); // =&gt; [[1,1,2,2],[1,1,2,2],[3,3,4,4],[3,3,4,4]]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">padarray(
   [
     [1, 2],
@@ -84,9 +84,9 @@ padarray(
   7,
   'pre'
 ); // =&gt; [[7,7,7],[7,1,2],[7,3,4]]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <ul><li><code>'symmetric'</code> aliases <code>'reflect'</code>: the first and last edge pixels repeat, so <code>a b c</code> pads as <code>c b a | a b c | c b a</code>.</li><li><code>'mirror'</code> does not repeat the edge pixel: <code>a b c</code> pads as <code>b a | a b c | c b</code>.</li></ul>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-2/imagePad.html"><code>imagePad</code></a> pads an image, and <a href="../b-1/borderDimensions.html"><code>borderDimensions</code></a> reports the size a border operation produces.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; FindTransientRepeat</div>
 </header>
-<h1>FindTransientRepeat</h1>
+<h1 id="findtransientrepeat">FindTransientRepeat</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/discrete-calculus/find-patterns.ts"><code>functions/src/cas/discrete-calculus/find-patterns.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,12 +58,12 @@ FindTransientRepeat&lt;T&gt;(list: readonly T[], count?: number): [T[], T[]]
 FindTransientRepeat&lt;T&gt;(list: string | readonly T[], count = 2): [string, string] | [T[], T[]]</code></pre>
 <p><strong>See Also:</strong> <a href="FindRepeat.html"><code>FindRepeat</code></a> · <a href="FindSequenceFunction.html"><code>FindSequenceFunction</code></a></p>
 <p>Split a list into a non-repeating start and a repeating block.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>FindTransientRepeat(list, count?)</code> splits a list or string into <code>[transient, block]</code>; the block repeats to the end at least <code>count</code> times (default 2).</li><li>The start is as short as possible; the block is empty when nothing repeats that often.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">FindTransientRepeat([9, 1, 2, 1, 2, 1, 2], 2); // =&gt; [[9], [1, 2]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="FindRepeat.html"><code>FindRepeat</code></a>, <a href="FindSequenceFunction.html"><code>FindSequenceFunction</code></a>, <a href="../j-l/LinearRecurrence.html"><code>LinearRecurrence</code></a>.</p>
 </div>
 </body>

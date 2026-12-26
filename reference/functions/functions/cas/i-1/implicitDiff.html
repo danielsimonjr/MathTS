@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; implicitDiff</div>
 </header>
-<h1>implicitDiff</h1>
+<h1 id="implicitdiff">implicitDiff</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-core/solver.ts"><code>functions/src/cas/symbolic-core/solver.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">implicitDiff(expr: string, x: string, y: string, scope: Record&lt;string, f64&gt;): f64</code></pre>
 <p><strong>See Also:</strong> <a href="../s-1/solve-2.html"><code>solve</code></a> · <a href="../s-1/solveExact.html"><code>solveExact</code></a> · <a href="../s-2/summation.html"><code>summation</code></a> · <a href="../s-3/symbolicProduct.html"><code>symbolicProduct</code></a> · <a href="../t-z/toRadicals-2.html"><code>toRadicals</code></a></p>
 <p>dy/dx of an implicit equation at a point.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>implicitDiff(F, x, y, scope)</code> computes <code>-(dF/dx)/(dF/dy)</code> at the scope point by the implicit function theorem.</li><li><code>scope</code> gives a value to each variable; the result is a number.</li><li>Throws when <code>dF/dy</code> is 0 at the point, so the theorem does not apply.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">implicitDiff('x^2 + y^2 - 25', 'x', 'y', { x: 3, y: 4 }); // =&gt; -0.7500000002683039</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-q/partialDerivative.html"><code>partialDerivative</code></a>, <a href="../d-1/D.html"><code>D</code></a>, <a href="../d-1/Dt.html"><code>Dt</code></a></p>
 </div>
 </body>

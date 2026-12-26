@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; cplxpair</div>
 </header>
-<h1>cplxpair</h1>
+<h1 id="cplxpair">cplxpair</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/filter-transforms.ts"><code>functions/src/signal/filters/filter-transforms.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/filter-transforms.ts"><code>signal/src/signal/filters/filter-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">cplxpair(x: readonly ComplexRootInput[], tol?: number): Complex[]</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bilinearZpk.html"><code>bilinearZpk</code></a> · <a href="../l/lp2bp.html"><code>lp2bp</code></a> · <a href="../l/lp2bpZpk.html"><code>lp2bpZpk</code></a> · <a href="../l/lp2bs.html"><code>lp2bs</code></a> · <a href="../l/lp2bsZpk.html"><code>lp2bsZpk</code></a> · <a href="../l/lp2hp.html"><code>lp2hp</code></a> · <a href="../l/lp2hpZpk.html"><code>lp2hpZpk</code></a> · <a href="../l/lp2lp.html"><code>lp2lp</code></a></p>
 <p>Sort complex numbers into conjugate pairs.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>cplxpair(x, tol?)</code> returns the sorted array with negative-imaginary partners first and the real values ascending at the end, matching MATLAB <code>cplxpair</code>.</li><li><code>tol</code> (default <code>100 · Number.EPSILON</code>) is the relative pairing tolerance; a complex value without a partner throws a <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const c = cplxpair([new Complex(1, 1), new Complex(1, -1), -1]);
 c[0].im; // =&gt; -1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../b-2/buttap.html"><code>buttap</code></a> returns poles in this order, and <a href="../d-2/digitalFilter.html"><code>digitalFilter</code></a> stores the filter coefficients.</p>
 </div>
 </body>

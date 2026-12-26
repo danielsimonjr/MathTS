@@ -48,20 +48,25 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; convmtx</div>
 </header>
-<h1>convmtx</h1>
+<h1 id="convmtx">convmtx</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/conv-extra.ts"><code>functions/src/signal/conv-extra.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/conv-extra.ts"><code>signal/src/signal/conv-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">convmtx(h: unknown, n: number): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/cconv.html"><code>cconv</code></a> · <a href="convn.html"><code>convn</code></a> · <a href="corrmtx.html"><code>corrmtx</code></a> · <a href="../f-1/fftconvolve.html"><code>fftconvolve</code></a> · <a href="../f-1/fftfilt.html"><code>fftfilt</code></a> · <a href="../f-1/filter2.html"><code>filter2</code></a> · <a href="../n-o/oaconvolve.html"><code>oaconvolve</code></a> · <a href="../w-y/xcorr2.html"><code>xcorr2</code></a></p>
 <p>Toeplitz convolution matrix of an impulse response.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>convmtx(h, n)</code> builds the <code>(h.length + n - 1) x n</code> Toeplitz matrix <code>M</code> such that <code>M * x</code> equals <code>conv(h, x)</code> for a length-<code>n</code> signal <code>x</code>, matching MATLAB <code>convmtx</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">convmtx([1, 2], 3).length; // =&gt; 4</code></pre>
-<h2>See Also</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">convmtx([1, 2], 3); // =&gt; [[1, 0, 0], [2, 1, 0], [0, 2, 1], [0, 0, 2]]</code></pre>
+<h3 id="applications">Applications</h3>
+<p>Apply a first-difference filter by multiplying the convolution matrix by a column of three samples. The last entry reflects the return to zero beyond the signal.</p>
+<pre><code class="language-ts">const data = [2, 5, 9];
+const matrix = convmtx([1, -1], data.length);
+matrix.map((row) =&gt; row.reduce((sum, c, i) =&gt; sum + c * data[i], 0)); // =&gt; [2, 3, 4, -9]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="corrmtx.html"><code>corrmtx</code></a> builds the data matrix of spectral estimation.</p>
 </div>
 </body>

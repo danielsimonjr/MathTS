@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; findchangepts</div>
 </header>
-<h1>findchangepts</h1>
+<h1 id="findchangepts">findchangepts</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/measurements/change-detection.ts"><code>functions/src/signal/measurements/change-detection.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/measurements/change-detection.ts"><code>signal/src/signal/measurements/change-detection.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">findchangepts(x: unknown, opts?: FindchangeptsOptions): FindchangeptsResult</code></pre>
 <p><strong>See Also:</strong> <a href="../c-3/cusum.html"><code>cusum</code></a> · <a href="../s-1/seqperiod.html"><code>seqperiod</code></a> · <a href="../z/zerocrossrate.html"><code>zerocrossrate</code></a></p>
 <p>Change points of a signal.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>findchangepts(x, opts?)</code> returns the points that minimize the total segment cost exactly, by dynamic programming at O(n²) per change point (MATLAB <code>findchangepts</code>).</li><li>The cost of a segment is the squared deviation from its mean (<code>'mean'</code>, default) or from its least-squares line (<code>'linear'</code>), <code>m log(mean square)</code> (<code>'rms'</code>) or <code>m log(variance)</code> (<code>'std'</code>).</li><li><code>maxNumChanges</code> caps the number of points; the result is <code>{ points, resid? }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">findchangepts([1, 1, 1, 5, 5, 5]).points; // =&gt; [3]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-3/cusum.html"><code>cusum</code></a> detects smaller drifts with a running chart.</p>
 </div>
 </body>

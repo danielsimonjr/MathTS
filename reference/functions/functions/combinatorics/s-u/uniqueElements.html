@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; uniqueElements</div>
 </header>
-<h1>uniqueElements</h1>
+<h1 id="uniqueelements">uniqueElements</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/list-sets.ts"><code>functions/src/combinatorics/list-sets.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,20 +56,20 @@ th { background: var(--surface); }
 <pre><code class="language-ts">uniqueElements&lt;T&gt;(lists: readonly (readonly T[])[], test?: (a: T, b: T) =&gt; boolean): T[][]</code></pre>
 <p><strong>See Also:</strong> <a href="subsetQ.html"><code>subsetQ</code></a> · <a href="symmetricDifference.html"><code>symmetricDifference</code></a></p>
 <p>Find the elements that are unique to each list.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>uniqueElements(lists)</code> returns one array per input list, containing its distinct elements that occur in no other list.</li><li>The order is the order of first appearance within each list; repeats inside a list are collapsed.</li><li>An optional equality predicate customizes the comparison.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">uniqueElements([
   [1, 1, 2, 3],
   [2, 4],
   [3, 5],
 ]); // =&gt; [[1], [4], [5]]
 uniqueElements([[3, 1, 3]]); // =&gt; [[3, 1]]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">uniqueElements([]); // =&gt; []
 uniqueElements([[], [1]]); // =&gt; [[], [1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="symmetricDifference.html"><code>symmetricDifference</code></a> for the combined odd-count set and <a href="../c-e/deleteDuplicates.html"><code>deleteDuplicates</code></a> for the distinct elements of one list.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; ode78</div>
 </header>
-<h1>ode78</h1>
+<h1 id="ode78">ode78</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode-1634/high-order-rk.ts"><code>functions/src/numeric/ode-1634/high-order-rk.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ode78(fun: OdeRhs, tSpan: readonly number[], y0: number | readonly number[], options: Omit&lt;SolveIvpOptions, 'method'&gt; = {}): SolveIvpResult</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/Bulstoer.html"><code>Bulstoer</code></a> · <a href="ode89.html"><code>ode89</code></a> · <a href="../r-1/rkfixed.html"><code>rkfixed</code></a></p>
 <p>Explicit 7th-order Runge-Kutta pair (DOPRI 7/8, MATLAB <code>ode78</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ode78(fun, tSpan, y0, options?)</code> integrates with the Dormand-Prince 7(8) explicit pair — a high-accuracy non-stiff workhorse with error control on the embedded pair.</li><li>The result is the common <code>SolveIvpResult</code>; <code>options</code> carries the tolerances, step limits, events, dense-output and monitor options of the IVP family.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The exponential, integrated to unit time:</p>
 <pre><code class="language-ts">ode78((t, y) =&gt; y, [0, 1], [1]).y.at(-1)[0]; // =&gt; 2.7182817759282294</code></pre>
-<h2>See Also</h2>
-<p><code>ode89</code> pushes the order to 8(9), and <code>dop853</code> is the SciPy-named kernel behind the pair.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="ode89.html"><code>ode89</code></a> pushes the order to 8(9), and <a href="../d/dop853.html"><code>dop853</code></a> is the SciPy-named kernel behind the pair.</p>
 </div>
 </body>
 </html>

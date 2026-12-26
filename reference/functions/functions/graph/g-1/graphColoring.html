@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; graphColoring</div>
 </header>
-<h1>graphColoring</h1>
+<h1 id="graphcoloring">graphColoring</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/community-coloring.ts"><code>functions/src/graph/community-coloring.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -57,17 +57,17 @@ th { background: var(--surface); }
 graphColoring(input: VectorMatrix): OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="../i-1/isIsomorphic.html"><code>isIsomorphic</code></a> · <a href="../j-l/katzCentrality.html"><code>katzCentrality</code></a> · <a href="../j-l/louvainCommunities.html"><code>louvainCommunities</code></a> · <a href="../m-o/maxClique.html"><code>maxClique</code></a></p>
 <p>Greedy proper vertex coloring by the Welsh–Powell heuristic.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Vertices are processed in descending degree order, each taking the smallest color index that no colored neighbour uses; ties break by ascending index, so the result is deterministic.</li><li>The coloring is always proper, but the color count is only an upper bound of the chromatic number.</li><li><a href="../v-1/vertexChromaticNumber.html"><code>vertexChromaticNumber</code></a> computes the exact number.</li><li>The matrix is read as undirected.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const k3 = [
   [0, 1, 1],
   [1, 0, 1],
   [1, 1, 0],
 ];
 graphColoring(k3); // =&gt; [0,1,2]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../v-1/vertexChromaticNumber.html"><code>vertexChromaticNumber</code></a>, <a href="../e/edgeChromaticNumber.html"><code>edgeChromaticNumber</code></a>, <a href="../c/chromaticPolynomial.html"><code>chromaticPolynomial</code></a>.</p>
 </div>
 </body>

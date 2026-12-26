@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">transforms</a> &rsaquo; rotateTensor</div>
 </header>
-<h1>rotateTensor</h1>
+<h1 id="rotatetensor">rotateTensor</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/transforms/sym3.ts"><code>geometry/src/transforms/sym3.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">rotateTensor(out: KernelOutput, R: KernelInput, I: KernelInput, outOff?: number, ROff?: number, IOff?: number): KernelOutput</code></pre>
 <p><strong>See Also:</strong> <a href="../a-p/eigSym3.html"><code>eigSym3</code></a> · <a href="../a-p/parallelAxis.html"><code>parallelAxis</code></a></p>
 <p>Computes <code>R·I·Rᵀ</code> for 3x3 column-major matrices, in place.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>R</code> is the rotation and <code>I</code> the tensor (for example an inertia tensor); the output is the tensor in the rotated frame.</li><li>Alias-safe: <code>out</code> may be the same array as <code>R</code> or <code>I</code>. No allocation, no throw.</li><li>Symmetry is not checked: a symmetric <code>I</code> gives a symmetric result.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const rz90 = [0, -1, 0, 1, 0, 0, 0, 0, 1]; // 90° about z, column-major
 const i = [1, 0, 0, 0, 2, 0, 0, 0, 3];
 const r = rotateTensor([0, 0, 0, 0, 0, 0, 0, 0, 0], rz90, i);
 r; // =&gt; [2, 0, 0, 0, 1, 0, 0, 0, 3]</code></pre>
 <p>Rotating about <code>z</code> swaps the two in-plane diagonal entries and leaves the <code>z</code> axis.</p>
-<h2>See Also</h2>
-<p><code>parallelAxis</code> shifts the tensor to another point; <code>eigSym3</code> gives the principal axes.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../a-p/parallelAxis.html"><code>parallelAxis</code></a> shifts the tensor to another point; <a href="../a-p/eigSym3.html"><code>eigSym3</code></a> gives the principal axes.</p>
 </div>
 </body>
 </html>

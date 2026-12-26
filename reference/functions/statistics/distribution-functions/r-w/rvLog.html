@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-functions</a> &rsaquo; rvLog</div>
 </header>
-<h1>rvLog</h1>
+<h1 id="rvlog">rvLog</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-functions/descriptive-p2-distributions.ts"><code>statistics/src/distribution-functions/descriptive-p2-distributions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">rvLog(dist: Distribution | ExtendedDistribution): ExtendedDistribution</code></pre>
 <p><strong>See Also:</strong> <a href="../c-e/CriticalityFailureImportance.html"><code>CriticalityFailureImportance</code></a> · <a href="../c-e/CriticalitySuccessImportance.html"><code>CriticalitySuccessImportance</code></a> · <a href="../f-k/FussellVeselyImportance.html"><code>FussellVeselyImportance</code></a> · <a href="../f-k/ImprovementImportance.html"><code>ImprovementImportance</code></a> · <a href="RiskAchievementImportance.html"><code>RiskAchievementImportance</code></a> · <a href="RiskReductionImportance.html"><code>RiskReductionImportance</code></a> · <a href="StructuralImportance.html"><code>StructuralImportance</code></a> · <a href="../c-e/differential_entropy.html"><code>differential_entropy</code></a></p>
 <p>Alias of <a href="statsLog.html"><code>statsLog</code></a>: the distribution of <code>Y = ln(X)</code> (<code>scipy.stats.log</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The source distribution must have positive support (<code>cdf(0) === 0</code>) or the call throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">rvLog(exponentialDist(1)).cdf(1); // =&gt; 0.9340119641546875</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="statsLog.html"><code>statsLog</code></a> is the primary name.</p>
 </div>
 </body>

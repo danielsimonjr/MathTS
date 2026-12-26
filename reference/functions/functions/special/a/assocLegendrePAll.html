@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; assocLegendrePAll</div>
 </header>
-<h1>assocLegendrePAll</h1>
+<h1 id="assoclegendrepall">assocLegendrePAll</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/orthopoly-values.ts"><code>functions/src/special/gamma-zeta/orthopoly-values.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,10 +58,13 @@ assocLegendrePAll(n: number, m: number, z: Complex, options?: AssocLegendrePAllO
 assocLegendrePAll(n: number, m: number, z: number | Complex, options: AssocLegendrePAllOptions = {}): number[][][] | Complex[][][]</code></pre>
 <p><strong>See Also:</strong> <a href="assocLaguerre.html"><code>assocLaguerre</code></a> · <a href="../e/evalChebyc.html"><code>evalChebyc</code></a> · <a href="../e/evalChebys.html"><code>evalChebys</code></a> · <a href="../e/evalGenlaguerre.html"><code>evalGenlaguerre</code></a> · <a href="../e/evalHermitenorm.html"><code>evalHermitenorm</code></a> · <a href="../e/evalShChebyt.html"><code>evalShChebyt</code></a> · <a href="../e/evalShChebyu.html"><code>evalShChebyu</code></a> · <a href="../e/evalShJacobi.html"><code>evalShJacobi</code></a></p>
 <p>Associated Legendre functions <code>P_n^m(z)</code> for all degrees <code>n = 0..N</code> and orders <code>m = 0..n</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>This is <code>scipy.special.assoc_legendre_p_all(n, m, z)</code>: <code>result[d][j][i + m]</code> holds the <code>d</code>-th derivative of <code>P_j^i</code> at <code>z</code>, degrees <code>0 &lt;= j &lt;= n</code> and orders <code>-m &lt;= i &lt;= m</code> (the negative orders sit at the end of the last axis in SciPy). An order above the degree gives 0.</li><li>The <code>branchCut</code> option picks the Ferrers (type 2) functions on <code>|z| &lt;= 1</code> or the type 3 form on <code>|z| &gt;= 1</code>; <code>norm</code> multiplies by the spherical normalisation; <code>diffN</code> adds derivative rows.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">assocLegendrePAll(2, 1, 0.3)[0][2][2]; // =&gt; -0.8585452812752511</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../typed/a-2/assocLegendreP.html"><code>assocLegendreP</code></a> evaluates one degree and order.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">shapes</a> &rsaquo; dot3D</div>
 </header>
-<h1>dot3D</h1>
+<h1 id="dot3d">dot3D</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/shapes/products.ts"><code>geometry/src/shapes/products.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,16 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">dot3D(aInput: ScientificVector, bInput: ScientificVector): f64</code></pre>
 <p><strong>See Also:</strong> <a href="cross3D.html"><code>cross3D</code></a></p>
 <p>Dot product of two 3-D vectors.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>a0·b0 + a1·b1 + a2·b2</code> as a scalar.</li><li>Zero for perpendicular vectors; the sign classifies the angle between them.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">dot3D([1, 2, 3], [4, 5, 6]); // =&gt; 32</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">const c = dot3D([2, 3, 6], [2, 3, 6]);
-c; // equals vec3Length([2, 3, 6]) squared: 49</code></pre>
-<h2>See Also</h2>
-<p><code>cross3D</code> completes the vector product pair; <code>vec3Dot</code> (root category) is the out-first kernel form.</p>
+c; // =&gt; 49
+vec3Length([2, 3, 6]) ** 2; // =&gt; 49</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="cross3D.html"><code>cross3D</code></a> completes the vector product pair; <a href="../../(root)/l-v/vec3Dot.html"><code>vec3Dot</code></a> also supports offsets into flat arrays.</p>
 </div>
 </body>
 </html>

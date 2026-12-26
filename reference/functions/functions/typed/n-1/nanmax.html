@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; nanmax</div>
 </header>
-<h1>nanmax</h1>
+<h1 id="nanmax">nanmax</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/axis-reductions/nan-aware.ts"><code>functions/src/typed/axis-reductions/nan-aware.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">nanmax(x: AxisReductionInput, axis?: AxisArgument | NanExtremumOptions, options?: NanExtremumOptions): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../c-4/cumulativeProd.html"><code>cumulativeProd</code></a> · <a href="../c-4/cumulativeSum.html"><code>cumulativeSum</code></a> · <a href="nancumprod.html"><code>nancumprod</code></a> · <a href="nancumsum.html"><code>nancumsum</code></a> · <a href="nanmin.html"><code>nanmin</code></a> · <a href="nanprod.html"><code>nanprod</code></a> · <a href="nansum.html"><code>nansum</code></a></p>
 <p>Largest value with <code>NaN</code> left out (<code>numpy.nanmax</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>a</code> — Array input; a slice holding only <code>NaN</code> gives <code>NaN</code>.</li><li><code>options</code> — <code>{ axis, keepdims, where, initial, out }</code> in the NumPy sense.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">nanmax([1, NaN, 3]); // =&gt; 3
 nanmax(
   [
@@ -68,7 +68,7 @@ nanmax(
   ],
   { axis: 0 }
 ); // =&gt; [3, 2]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="nanmin.html"><code>nanmin</code></a> is the small side, <a href="../m-1/maximum.html"><code>maximum</code></a> propagates <code>NaN</code>.</p>
 </div>
 </body>

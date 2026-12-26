@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; lebedevRule</div>
 </header>
-<h1>lebedevRule</h1>
+<h1 id="lebedevrule">lebedevRule</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/quadrature/lebedev-rule.ts"><code>functions/src/numeric/quadrature/lebedev-rule.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">lebedevRule(n: number): LebedevRuleResult</code></pre>
 <p>Lebedev quadrature rule on the sphere.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>lebedevRule(order)</code> returns the <code>{ points, weights }</code> of the Lebedev spherical-design quadrature of one of the available orders (odd degrees from <code>3</code> to <code>131</code> for the tabulated sets); each row of <code>points</code> lies on the unit sphere and the weights sum to <code>4 pi</code>.</li><li>An unsupported order throws with the list of available orders.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The order-3 rule integrates the constant over the sphere:</p>
 <pre><code class="language-ts">lebedevRule(3).weights.reduce((a, b) =&gt; a + b, 0); // =&gt; 12.566370614359178</code></pre>
-<h2>See Also</h2>
-<p><code>sphericalDesign</code>-style rules of the geometry package cover point sets, and <a href="../c-1/cubature.html"><code>cubature</code></a> boxes the general N-D case.</p>
+<h2 id="see-also">See Also</h2>
+<p><code>sphericalDesign</code>-style rules of the geometry package cover point sets, and <a href="../c-2/cubature.html"><code>cubature</code></a> boxes the general N-D case.</p>
 </div>
 </body>
 </html>

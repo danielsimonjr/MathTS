@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; Solve</div>
 </header>
-<h1>Solve</h1>
+<h1 id="solve">Solve</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-solve/parametric-system-solve.ts"><code>functions/src/cas/symbolic-solve/parametric-system-solve.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">Solve(eqOrSystem: string | readonly string[], vars: string | readonly string[], options?: SymbolicSolveOptions): Array&lt;Record&lt;string, SolveValue&gt;&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../f-1/FindInstance.html"><code>FindInstance</code></a> · <a href="../n-o/NSolveValues.html"><code>NSolveValues</code></a> · <a href="SolveValues.html"><code>SolveValues</code></a></p>
 <p>Exact solutions of equations and polynomial systems.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>Solve(equations, variables)</code> returns one record of exact values per solution; other symbols are parameters.</li><li>The single-equation path solves polynomials of any degree through their radical or <code>Root</code> forms, and equations that reduce to elementary forms (such as <code>exp(x) = 2</code>); the system path decides polynomial systems through a Gröbner basis. For a polynomial in one unknown, the distinct real roots come first, then the complex ones.</li><li>Repeating solution families throw with a hint to <code>solveExact</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">Solve('x^2 = 4', 'x'); // =&gt; [{ x: -2 }, { x: 2 }]
 Solve(['x + y = 3', 'x - y = 1'], ['x', 'y']); // =&gt; [{ x: 2, y: 1 }]</code></pre>
-<h2>See Also</h2>
-<p><code>solve</code>, <a href="solveExact.html"><code>solveExact</code></a>, <a href="SolveValues.html"><code>SolveValues</code></a>, <a href="../n-o/NSolve.html"><code>NSolve</code></a>, <a href="../r/Roots.html"><code>Roots</code></a>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="solve-2.html"><code>solve</code></a>, <a href="solveExact.html"><code>solveExact</code></a>, <a href="SolveValues.html"><code>SolveValues</code></a>, <a href="../n-o/NSolve.html"><code>NSolve</code></a>, <a href="../r/Roots.html"><code>Roots</code></a>.</p>
 </div>
 </body>
 </html>

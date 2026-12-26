@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">transforms</a> &rsaquo; quaternionToEuler</div>
 </header>
-<h1>quaternionToEuler</h1>
+<h1 id="quaterniontoeuler">quaternionToEuler</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/transforms/quaternion.ts"><code>geometry/src/transforms/quaternion.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -57,17 +57,17 @@ th { background: var(--surface); }
 quaternionToEuler(a: VectorMatrix): OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="quaternionConjugate.html"><code>quaternionConjugate</code></a> · <a href="quaternionExp.html"><code>quaternionExp</code></a> · <a href="quaternionFromAxisAngle.html"><code>quaternionFromAxisAngle</code></a> · <a href="quaternionFromEuler.html"><code>quaternionFromEuler</code></a> · <a href="quaternionFromRotationMatrix.html"><code>quaternionFromRotationMatrix</code></a> · <a href="quaternionInverse.html"><code>quaternionInverse</code></a> · <a href="quaternionLog.html"><code>quaternionLog</code></a> · <a href="quaternionMultiply.html"><code>quaternionMultiply</code></a></p>
 <p>ZYX intrinsic Euler angles <code>[roll, pitch, yaw]</code> of a quaternion, in radians.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Reads the unit form of <code>q</code>, so any finite non-zero magnitude works; pitch stays in <code>[−π/2, π/2]</code>.</li><li>At pitch ±90° (gimbal lock) only the sum or difference of roll and yaw is defined: the function returns roll <code>0</code> and puts the full turn in yaw, so the angles still rebuild the same rotation.</li><li>The zero quaternion or a non-finite component throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">quaternionToEuler([1, 0, 0, 0]); // =&gt; [0, 0, 0]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const qz = quaternionFromAxisAngle([0, 0, 1], Math.PI / 2);
 quaternionToEuler(qz); // =&gt; [0, 0, 1.5707963267948963]</code></pre>
 <p>A pure <code>z</code> rotation reports its full angle in yaw.</p>
-<h2>See Also</h2>
-<p><code>quaternionFromEuler</code> inverts the conversion; <code>rollPitchYawAngles</code> reads a matrix directly.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="quaternionFromEuler.html"><code>quaternionFromEuler</code></a> inverts the conversion; <a href="rollPitchYawAngles.html"><code>rollPitchYawAngles</code></a> reads a matrix directly.</p>
 </div>
 </body>
 </html>

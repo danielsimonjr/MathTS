@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; ndAffineTransform</div>
 </header>
-<h1>ndAffineTransform</h1>
+<h1 id="ndaffinetransform">ndAffineTransform</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-geom/nd-transforms.ts"><code>functions/src/image/img-geom/nd-transforms.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-geom/nd-transforms.ts"><code>image/src/img-geom/nd-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">ndAffineTransform(input: NDImage, matrix: readonly number[] | readonly (readonly number[])[], options: NDAffineOptions = {}): NDImage</code></pre>
+<pre><code class="language-ts">ndAffineTransform(input: NDImage, matrix: readonly number[] | readonly (readonly number[])[], options?: NDAffineOptions): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="../g/geometricTransform.html"><code>geometricTransform</code></a> · <a href="../m/mapCoordinates.html"><code>mapCoordinates</code></a> · <a href="ndRotate.html"><code>ndRotate</code></a> · <a href="ndShift.html"><code>ndShift</code></a> · <a href="ndZoom.html"><code>ndZoom</code></a> · <a href="../s-v/splineFilter.html"><code>splineFilter</code></a> · <a href="../s-v/splineFilter1d.html"><code>splineFilter1d</code></a></p>
 <p>Warps an N-D array through an affine matrix (<code>scipy.ndimage.affine_transform</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ndAffineTransform(input, matrix, options?)</code> samples the input at <code>matrix @ outIndex + offset</code> for every output cell; <code>matrix</code> is a flat length-<code>(n + 1)</code> vector or an <code>n x (n + 1)</code>/<code>n x n</code> matrix.</li><li>Options: <code>offset</code> (default 0), <code>outputShape</code>, <code>mode</code>, <code>cval</code>, <code>order</code>, and <code>gridMode</code>; the identity matrix reproduces the input.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The identity affine reproduces the input.</p>
 <pre><code class="language-ts">ndAffineTransform(
   [
@@ -72,7 +72,7 @@ th { background: var(--surface); }
   ],
   { mode: 'constant', cval: 0, order: 1 }
 ); // =&gt; [[1,2],[3,4]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g/geometricTransform.html"><code>geometricTransform</code></a> takes an arbitrary mapping, and <a href="ndRotate.html"><code>ndRotate</code></a> is the rotation special case.</p>
 </div>
 </body>

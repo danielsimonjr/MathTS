@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; carlemanLinearize</div>
 </header>
-<h1>carlemanLinearize</h1>
+<h1 id="carlemanlinearize">carlemanLinearize</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/control-symbolic/exact-linearization.ts"><code>functions/src/cas/control-symbolic/exact-linearization.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">carlemanLinearize(sys: ControlModelInput, order: number): CarlemanLinearization</code></pre>
 <p><strong>See Also:</strong> <a href="../a-2/asymptoticOutputTracker.html"><code>asymptoticOutputTracker</code></a> · <a href="../f-2/feedbackLinearize.html"><code>feedbackLinearize</code></a> · <a href="../s-1/stateTransformationLinearize.html"><code>stateTransformationLinearize</code></a></p>
 <p>The Carleman linearization of an affine model.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>carlemanLinearize(sys, order)</code> lifts the affine model into a linear (bilinear with inputs) system whose new states are the monomials of the state deviations up to the total degree <code>order</code>; higher monomials are dropped, and the first <code>n</code> new states approximate the old states.</li><li><code>sys</code> is an affine or linear model, such as the result of <code>affineStateSpaceModel</code>, at an equilibrium.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">carlemanLinearize(affineStateSpaceModel({ a: ['-x + x^2'], b: [['1']], c: ['x'] }, ['x']), 2).A; // =&gt; [[-1, 1], [0, -2]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-1/affineStateSpaceModel.html"><code>affineStateSpaceModel</code></a>, <a href="../a-2/asymptoticOutputTracker.html"><code>asymptoticOutputTracker</code></a>, <a href="../f-2/feedbackLinearize.html"><code>feedbackLinearize</code></a>.</p>
 </div>
 </body>

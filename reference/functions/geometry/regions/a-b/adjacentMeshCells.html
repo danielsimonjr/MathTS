@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; adjacentMeshCells</div>
 </header>
-<h1>adjacentMeshCells</h1>
+<h1 id="adjacentmeshcells">adjacentMeshCells</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/meshes-polyhedra.ts"><code>geometry/src/regions/meshes-polyhedra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">adjacentMeshCells(mesh: DiscreteMeshRegionObject | SolidPolyhedronRegionObject, cellSpec: MeshCellSpec, targetDim?: 0 | 1 | 2 | 3, opts?: AdjacentMeshCellsOptions): MeshCellSpec[]</code></pre>
 <p><strong>See Also:</strong> <a href="arrayMesh.html"><code>arrayMesh</code></a> · <a href="augmentedPolyhedron.html"><code>augmentedPolyhedron</code></a> · <a href="beveledPolyhedron.html"><code>beveledPolyhedron</code></a> · <a href="boundaryDiscretizeRegion.html"><code>boundaryDiscretizeRegion</code></a> · <a href="boundaryMesh.html"><code>boundaryMesh</code></a> · <a href="../c/canonicalizePolyhedron.html"><code>canonicalizePolyhedron</code></a> · <a href="../c/concaveHullMesh.html"><code>concaveHullMesh</code></a> · <a href="../c/connectedMeshComponents.html"><code>connectedMeshComponents</code></a></p>
 <p>Cells of one dimension adjacent to a mesh cell (Mathematica <code>AdjacentMeshCells</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>adjacentMeshCells(mesh, [dim, index], targetDim?)</code> lists the <code>[targetDim, index]</code> cells sharing geometry with the query cell (default target: the same dimension; default sharing: at least one vertex).</li><li>Mesh and polyhedron region inputs come from the mesh family.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const m = boundaryDiscretizeRegion(cuboid([0, 0, 0], [1, 1, 1]));
 adjacentMeshCells(m, [2, 0]).length; // =&gt; 4</code></pre>
-<h2>See Also</h2>
-<p><code>meshCells</code>, <code>meshCellIndex</code>, and <code>nearestMeshCells</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../m-n/meshCells.html"><code>meshCells</code></a>, <a href="../m-n/meshCellIndex.html"><code>meshCellIndex</code></a>, and <a href="../m-n/nearestMeshCells.html"><code>nearestMeshCells</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; firgr</div>
 </header>
-<h1>firgr</h1>
+<h1 id="firgr">firgr</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/equiripple/firgr.ts"><code>functions/src/signal/equiripple/firgr.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/equiripple/firgr.ts"><code>signal/src/signal/equiripple/firgr.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">firgr(n: FirOrder, f: SignalInput, a: SignalInput, w?: SignalInput, opts?: FirgrOptions): EquirippleFir</code></pre>
 <p><strong>See Also:</strong> <a href="fircband.html"><code>fircband</code></a></p>
 <p>Generalized Remez exchange FIR design.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>firgr(n, f, a, w?, opts?)</code> designs the equiripple filter like <code>firpm</code> and, beyond it, finds the smallest order that meets given ripples, forces the amplitude at chosen frequencies, and takes bands of several kinds (MATLAB <code>firgr</code>).</li><li>The result is <code>{ h, order, ripples }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">firgr(10, [0, 0.4, 0.5, 1], [1, 1, 0, 0]).h.length; // =&gt; 11</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-2/firpm.html"><code>firpm</code></a> is the plain exchange, and <a href="../f-2/fircband.html"><code>fircband</code></a> fixes band ripples.</p>
 </div>
 </body>

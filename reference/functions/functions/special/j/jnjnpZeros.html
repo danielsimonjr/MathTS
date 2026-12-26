@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; jnjnpZeros</div>
 </header>
-<h1>jnjnpZeros</h1>
+<h1 id="jnjnpzeros">jnjnpZeros</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/bessel/bessel-zeros-extra.ts"><code>functions/src/special/bessel/bessel-zeros-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">jnjnpZeros(nt: number): JnjnpZeros</code></pre>
 <p><strong>See Also:</strong> <a href="jnpZeros.html"><code>jnpZeros</code></a> · <a href="jnynZeros.html"><code>jnynZeros</code></a></p>
 <p>The first <code>nt</code> zeros of all the functions <code>J_n</code> and <code>J'_n</code> for <code>n = 0, 1, 2, ...</code>, merged in increasing order.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>These are the cutoff wave numbers of the modes of a circular waveguide; <code>scipy.special.jnjnp_zeros</code>.</li><li>Returns <code>{ zo, n, m, t }</code>: <code>zo</code> the merged zeros, <code>n</code> the order of each, <code>m</code> the serial number of each for its function (0 for the zero of <code>J'_0</code> at the origin), and <code>t</code> the mode, 0 for a zero of <code>J_n</code> (TM) and 1 for one of <code>J'_n</code> (TE).</li><li>The zero of <code>J'_0</code> at the origin is the first entry, and the equal zeros of <code>J_1</code> and <code>J'_0</code> are both listed, the <code>J_1</code> one after the other.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">jnjnpZeros(3).zo; // =&gt; [0, 1.8411837813406593, 2.404825557695773]
 jnjnpZeros(3).t; // =&gt; [1, 1, 0]
 jnjnpZeros(3).m; // =&gt; [0, 1, 1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="jnpZeros.html"><code>jnpZeros</code></a>, <a href="jnynZeros.html"><code>jnynZeros</code></a>.</p>
 </div>
 </body>

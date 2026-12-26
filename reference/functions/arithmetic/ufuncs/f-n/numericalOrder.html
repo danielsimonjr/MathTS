@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">ufuncs</a> &rsaquo; numericalOrder</div>
 </header>
-<h1>numericalOrder</h1>
+<h1 id="numericalorder">numericalOrder</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/ufuncs/bits-and-predicates.ts"><code>arithmetic/src/ufuncs/bits-and-predicates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -63,19 +63,19 @@ numericalOrder(args_0: number, args_1: number): number
 numericalOrder(...args: unknown[]): number</code></pre>
 <p><strong>See Also:</strong> <a href="../a-e/bitget.html"><code>bitget</code></a> · <a href="../a-e/bitset.html"><code>bitset</code></a> · <a href="../a-e/bitwiseCount.html"><code>bitwiseCount</code></a> · <a href="../a-e/boole.html"><code>boole</code></a> · <a href="../a-e/cantorStaircase.html"><code>cantorStaircase</code></a> · <a href="functionInjective.html"><code>functionInjective</code></a> · <a href="functionSign.html"><code>functionSign</code></a> · <a href="heaviside.html"><code>heaviside</code></a></p>
 <p>Canonical numerical ordering of two real or complex values.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>numericalOrder(a, b)</code> returns <code>1</code> when <code>a &lt; b</code>, <code>0</code> when equal, and <code>-1</code> when <code>a &gt; b</code>.</li><li>The sign convention is opposite to <code>compare</code>.</li><li><code>Complex</code> values compare lexicographically by <code>(re, im)</code>; <code>NaN</code> operands return <code>NaN</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">numericalOrder(1, 2); // =&gt; 1
 numericalOrder(2, 2); // =&gt; 0
 numericalOrder(3, 2); // =&gt; -1</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">numericalOrder(new Complex(1, 2), new Complex(1, 3)); // =&gt; 1</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">numericalOrder(1n, 2n); // =&gt; 1</code></pre>
-<h2>See Also</h2>
-<p><code>compare</code>, <code>smaller</code>, and <code>larger</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../arith-dispatch/a-l/compare.html"><code>compare</code></a>, <a href="../../arith-dispatch/m-s/smaller.html"><code>smaller</code></a>, and <a href="../../arith-dispatch/a-l/larger.html"><code>larger</code></a>.</p>
 </div>
 </body>
 </html>

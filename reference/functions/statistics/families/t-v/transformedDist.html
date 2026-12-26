@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; transformedDist</div>
 </header>
-<h1>transformedDist</h1>
+<h1 id="transformeddist">transformedDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/derived/composites.ts"><code>statistics/src/families/derived/composites.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">transformedDist(dist: Distribution, spec: TransformedDistSpec): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="../c-d/censoredDist.html"><code>censoredDist</code></a> · <a href="../m/mixtureDist.html"><code>mixtureDist</code></a> · <a href="truncatedDist.html"><code>truncatedDist</code></a></p>
 <p>Smoothly transformed distribution <code>Y = forward(X)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>dist</code> is the base continuous distribution; <code>spec</code> provides <code>forward</code> and <code>inverse</code> (and optionally <code>inverseDerivative</code>, <code>monotonic</code>, <code>support</code>).</li><li>The density follows the change-of-variables formula <code>f_Y(y) = f_X(g^{-1}(y)) |(g^{-1})'(y)|</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">transformedDist(normalDist(0, 1), {
   forward: (x) =&gt; x * x,
   inverse: (y) =&gt; Math.sqrt(y),
@@ -70,7 +70,7 @@ transformedDist(normalDist(0, 1), {
   inverse: (y) =&gt; Math.sqrt(y),
   support: [0, Infinity],
 }).cdf(1); // =&gt; 0.8413447460685428</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-o/orderDist.html"><code>orderDist</code></a>, <a href="../t-v/truncatedDist.html"><code>truncatedDist</code></a>, <a href="../c-d/censoredDist.html"><code>censoredDist</code></a>, and <a href="../w-z/withLocScale.html"><code>withLocScale</code></a>.</p>
 </div>
 </body>

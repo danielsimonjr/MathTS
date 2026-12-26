@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; pagemrdivide</div>
 </header>
-<h1>pagemrdivide</h1>
+<h1 id="pagemrdivide">pagemrdivide</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/batched-page/page-ops.ts"><code>matrix/src/operations/batched-page/page-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,12 +57,12 @@ th { background: var(--surface); }
 pagemrdivide(A: PageArrayInput, B: PageArrayInput, opts?: PageOrderOptions): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="pagectranspose.html"><code>pagectranspose</code></a> · <a href="pageeig.html"><code>pageeig</code></a> · <a href="pageinv.html"><code>pageinv</code></a> · <a href="pagemldivide.html"><code>pagemldivide</code></a> · <a href="pagenorm.html"><code>pagenorm</code></a> · <a href="pagesvd.html"><code>pagesvd</code></a> · <a href="pagetranspose.html"><code>pagetranspose</code></a></p>
 <p>Solve <code>X·B = A</code> page by page (right division).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>pagemrdivide(A, B, opts?)</code> solves <code>X·B[p] = A[p]</code> per page (equivalently <code>Bᵀ·Xᵀ = Aᵀ</code>), so the pages of <code>B</code> must be square and the pages of <code>A</code> must have one column per row of <code>B</code>; the output page has the shape <code>A</code>-rows × <code>B</code>-rows.</li></ul>
-<h2>Options</h2>
-<ul><li><code>opts.pageOrder</code> — page-axis selection.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="options">Options</h2>
+<ul><li><code>opts.pageOrder</code> — <code>'last'</code> (default) treats the final two axes as matrix rows and columns. Use <code>'first'</code> for arrays shaped <code>(rows, columns, ...batch)</code>.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">pagemrdivide(
   [
     [
@@ -77,7 +77,7 @@ pagemrdivide(A: PageArrayInput, B: PageArrayInput, opts?: PageOrderOptions): unk
     ],
   ]
 ); // =&gt; [[[1, 1], [4, 0]]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="pagemldivide.html"><code>pagemldivide</code></a> solves from the left.</p>
 </div>
 </body>

@@ -48,21 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; immultiply</div>
 </header>
-<h1>immultiply</h1>
+<h1 id="immultiply">immultiply</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-enhance/arithmetic.ts"><code>functions/src/image/img-enhance/arithmetic.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-enhance/arithmetic.ts"><code>image/src/img-enhance/arithmetic.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">immultiply(a: number, b: number, options?: ImageArithmeticOptions): number
 immultiply(a: NDImage, b: NDImage | number, options?: ImageArithmeticOptions): NDImage
-immultiply(a: number, b: NDImage, options?: ImageArithmeticOptions): NDImage
-immultiply(a: number | NDImage, b: number | NDImage, options: ImageArithmeticOptions = {}): number | NDImage</code></pre>
-<p><strong>See Also:</strong> <a href="../i-1/imabsdiff.html"><code>imabsdiff</code></a> · <a href="../i-1/imadd.html"><code>imadd</code></a> · <a href="../i-3/imapplymatrix.html"><code>imapplymatrix</code></a> · <a href="../i-3/imcomplement.html"><code>imcomplement</code></a> · <a href="../i-3/imdivide.html"><code>imdivide</code></a> · <a href="imlincomb.html"><code>imlincomb</code></a> · <a href="../i-5/imsubtract.html"><code>imsubtract</code></a> · <a href="../i-5/intlut.html"><code>intlut</code></a></p>
+immultiply(a: number, b: NDImage, options?: ImageArithmeticOptions): NDImage</code></pre>
+<p><strong>See Also:</strong> <a href="../i-1/imabsdiff.html"><code>imabsdiff</code></a> · <a href="../i-1/imadd.html"><code>imadd</code></a> · <a href="../i-3/imapplymatrix.html"><code>imapplymatrix</code></a> · <a href="../i-3/imcomplement.html"><code>imcomplement</code></a> · <a href="imdivide.html"><code>imdivide</code></a> · <a href="imlincomb.html"><code>imlincomb</code></a> · <a href="../i-5/imsubtract.html"><code>imsubtract</code></a> · <a href="../i-5/intlut.html"><code>intlut</code></a></p>
 <p>Multiplies two images (or scales an image) elementwise (MATLAB <code>immultiply</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>immultiply(a, b, options?)</code> computes <code>a * b</code> elementwise; scalars and same-shape N-D arrays mix, and two scalars return a scalar.</li><li>The default dtype <code>'float64'</code> does no clipping; an integer <code>options.dtype</code> rounds half away from zero and saturates, so <code>uint8</code> products clip at <code>255</code>.</li><li>Mismatched array shapes throw.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">immultiply(
   [
     [1, 2],
@@ -70,10 +69,10 @@ immultiply(a: number | NDImage, b: number | NDImage, options: ImageArithmeticOpt
   ],
   2
 ); // =&gt; [[2,4],[6,8]]</code></pre>
-<h3>Options</h3>
+<h3 id="options">Options</h3>
 <pre><code class="language-ts">immultiply([[100, 200]], [[3, 3]], { dtype: 'uint8' }); // =&gt; [[255,255]]</code></pre>
-<h2>See Also</h2>
-<p><a href="../i-3/imdivide.html"><code>imdivide</code></a> is the reciprocal operation, and <a href="../i-4/imlincomb.html"><code>imlincomb</code></a> sums many weighted images with one final saturation.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="imdivide.html"><code>imdivide</code></a> is the reciprocal operation, and <a href="../i-4/imlincomb.html"><code>imlincomb</code></a> sums many weighted images with one final saturation.</p>
 </div>
 </body>
 </html>

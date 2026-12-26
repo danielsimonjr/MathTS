@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; decsg</div>
 </header>
-<h1>decsg</h1>
+<h1 id="decsg">decsg</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-geometry/csg.ts"><code>functions/src/pde/pde-geometry/csg.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,19 +56,19 @@ th { background: var(--surface); }
 <pre><code class="language-ts">decsg(gd: number[][] | number[], sf?: string, ns?: string[] | number[][]): PDEDecsgResult</code></pre>
 <p><strong>See Also:</strong> <a href="csgdel.html"><code>csgdel</code></a></p>
 <p>2-D Constructive Solid Geometry decomposition (MATLAB <code>decsg</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>decsg(gd, sf?, ns?)</code> parses the shape columns of the geometry description matrix <code>gd</code>, splits every boundary curve at the pairwise intersections of all primitives, and returns <code>{ dl, bt }</code> — the decomposed geometry matrix <code>dl</code> (MATLAB's <code>dl</code> convention, one column per edge segment) and the boolean table <code>bt</code> (<code>nPrimitives × nSubdomains</code>).</li><li><code>sf</code> is the set formula over the named solids (<code>'R1+C1'</code>, <code>'R1-C1'</code>, ...); omitted, it is the sum of all names. <code>ns</code> supplies the names row (one name per <code>gd</code> column); a formula name without a matching <code>ns</code> entry throws <code>decsg: unknown solid name</code>.</li><li>Supported column types: <code>[1, xc, yc, R]</code> circle, <code>[2, n, x.., y..]</code> polygon, <code>[3, 4, ..corners..]</code> rectangle, <code>[4, xc, yc, a, b, rot]</code> ellipse — built by <a href="../p-r/pdecirc.html"><code>pdecirc</code></a>, <a href="../p-r/pdepoly.html"><code>pdepoly</code></a>, <a href="../p-r/pderect.html"><code>pderect</code></a> and <a href="../p-r/pdeellip.html"><code>pdeellip</code></a>.</li><li><code>gd</code> may be a single flat column or a matrix (column per shape).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const g = decsg([3, 4, 0, 1, 1, 0, 0, 1, 1, 0.5], 'R1', ['R1']);
 g.dl.length; // =&gt; 7
 g.bt.length; // =&gt; 1</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const g = decsg([1, 0, 0, 1], 'C1', ['C1']);
 geometryArea(fegeometry(g.dl)); // =&gt; 3.141592653589793
 const cut = decsg([1, 0, 0, 1], 'C1', ['C1']);
 csgdel(cut.dl).dl.length; // =&gt; 10</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-r/pdecirc.html"><code>pdecirc</code></a>, <a href="../p-r/pderect.html"><code>pderect</code></a>, <a href="csgdel.html"><code>csgdel</code></a>, and <a href="../s-w/wgeom.html"><code>wgeom</code></a>.</p>
 </div>
 </body>

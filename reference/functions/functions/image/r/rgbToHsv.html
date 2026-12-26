@@ -48,23 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; rgbToHsv</div>
 </header>
-<h1>rgbToHsv</h1>
+<h1 id="rgbtohsv">rgbToHsv</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathcad/color-spaces.ts"><code>functions/src/image/img-mathcad/color-spaces.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathcad/color-spaces.ts"><code>image/src/img-mathcad/color-spaces.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">rgbToHsv(image: NDImage): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="../h/hlsToRgb.html"><code>hlsToRgb</code></a> · <a href="../h/hsvToRgb.html"><code>hsvToRgb</code></a> · <a href="rgbToHls.html"><code>rgbToHls</code></a> · <a href="rgbToYcbcr.html"><code>rgbToYcbcr</code></a> · <a href="rgbToYiq.html"><code>rgbToYiq</code></a> · <a href="../w-y/ycbcrToRgb.html"><code>ycbcrToRgb</code></a> · <a href="../w-y/yiqToRgb.html"><code>yiqToRgb</code></a></p>
 <p>RGB to HSV with hue in <code>[0, 1)</code> and component order <code>[h, s, v]</code> (Mathcad <code>rgb_to_hsv</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rgbToHsv(image)</code> reads <code>[r, g, b]</code> in <code>[0, 1]</code> along the last axis of any-rank array and writes <code>[h, s, v]</code>.</li><li>A gray pixel (<code>r = g = b</code>) has hue <code>0</code> and saturation <code>0</code>; otherwise <code>s = d / v</code> with <code>d</code> the channel spread.</li><li>The hue is the Python <code>colorsys</code> convention (not degrees); full red, yellow and green sit at <code>0</code>, <code>1/6</code>, <code>1/3</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">rgbToHsv([0, 1, 0]); // =&gt; [0.3333333333333333,1,1]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>Gray pixels collapse to hue and saturation 0.</p>
 <pre><code class="language-ts">rgbToHsv([0.5, 0.5, 0.5]); // =&gt; [0,0,0.5]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../h/hsvToRgb.html"><code>hsvToRgb</code></a> is the inverse, and <a href="rgbToHls.html"><code>rgbToHls</code></a> uses the lightness parametrization.</p>
 </div>
 </body>

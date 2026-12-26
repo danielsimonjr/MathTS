@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; RegionDifference</div>
 </header>
-<h1>RegionDifference</h1>
+<h1 id="regiondifference">RegionDifference</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/boolean-regions.ts"><code>geometry/src/regions/boolean-regions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">RegionDifference(r1Input: RegionObject | Polyshape, r2Input: RegionObject | Polyshape): RegionObject</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/BooleanRegion.html"><code>BooleanRegion</code></a> · <a href="RegionUnion.html"><code>RegionUnion</code></a> · <a href="../t-y/TransformedRegion.html"><code>TransformedRegion</code></a></p>
 <p>Set difference <code>r1 \ r2</code> of two regions (Mathematica <code>RegionDifference</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>contains(p)</code> is <code>r1.contains(p) &amp;&amp; !r2.contains(p)</code>.</li><li><code>signedDistance(p)</code> is <code>max(sd1(p), -sd2(p))</code>; it is <code>NaN</code> when either operand's signed distance is <code>NaN</code>.</li><li><code>measure()</code> is exact for 2-D polygonal operands (planar polygon subtraction); otherwise a seeded Monte Carlo estimate.</li><li>Operands must share one embedding dimension (<code>RangeError</code> otherwise).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const d = RegionDifference(Disk([0, 0], 2), Disk([0, 0], 1));
 d.contains([1.5, 0]); // =&gt; true
 d.contains([0.5, 0]); // =&gt; false</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">RegionDifference(Disk([0, 0], 2), Disk([0, 0], 1)).contains([0, 2]); // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>RegionUnion</code>, <code>BooleanRegion</code>, and <code>regionSymmetricDifference</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="RegionUnion.html"><code>RegionUnion</code></a>, <a href="../a-b/BooleanRegion.html"><code>BooleanRegion</code></a>, and <a href="../r-2/regionSymmetricDifference.html"><code>regionSymmetricDifference</code></a>.</p>
 </div>
 </body>
 </html>

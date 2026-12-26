@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">tests-of-significance</a> &rsaquo; ttestIndFromStats</div>
 </header>
-<h1>ttestIndFromStats</h1>
+<h1 id="ttestindfromstats">ttestIndFromStats</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/tests-of-significance/student.ts"><code>statistics/src/tests-of-significance/student.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ttestIndFromStats(mean1: number, std1: number, nobs1: number, mean2: number, std2: number, nobs2: number, opts?: TTestFromStatsOptions): TTestResult</code></pre>
 <p><strong>See Also:</strong> <a href="studentTTest.html"><code>studentTTest</code></a></p>
 <p>Two-sample independent t test from descriptive statistics.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ttestIndFromStats(mean1, std1, n1, mean2, std2, n2, opts?)</code> takes the sample means, the sample standard deviations (ddof=1) and the sizes; it pools the variances by default (<code>equalVar: true</code>), unlike the raw-sample test.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ttestIndFromStats(2, 1, 5, 4, 1, 5); // =&gt; { statistic: -3.162277660168379, pValue: 0.013349063426018734, degreesOfFreedom: 8 }</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="studentTTest.html"><code>studentTTest</code></a> takes samples instead of statistics.</p>
 </div>
 </body>

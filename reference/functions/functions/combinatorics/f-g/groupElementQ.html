@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; groupElementQ</div>
 </header>
-<h1>groupElementQ</h1>
+<h1 id="groupelementq">groupElementQ</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/permutation-groups.ts"><code>functions/src/combinatorics/permutation-groups.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">groupElementQ(group: GroupInput, perm: PermutationInput): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/abelianGroup.html"><code>abelianGroup</code></a> · <a href="../a-b/alternatingGroup.html"><code>alternatingGroup</code></a> · <a href="../c-e/cyclicGroup.html"><code>cyclicGroup</code></a> · <a href="../c-e/dihedralGroup.html"><code>dihedralGroup</code></a> · <a href="groupActionBase.html"><code>groupActionBase</code></a> · <a href="groupCentralizer.html"><code>groupCentralizer</code></a> · <a href="groupElementFromWord.html"><code>groupElementFromWord</code></a> · <a href="groupElementPosition.html"><code>groupElementPosition</code></a></p>
 <p>Test whether a permutation belongs to a group.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>groupElementQ(group, perm)</code> sifts the permutation through the Schreier–Sims chain and returns true when the residue is the identity.</li><li>It accepts a permutation array or a <code>CyclesObject</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">groupElementQ(alternatingGroup(4), cycles([[0, 1, 2]])); // =&gt; true
 groupElementQ(alternatingGroup(4), cycles([[0, 1]])); // =&gt; false</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">groupElementQ(alternatingGroup(4), cycles([])); // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="groupElements.html"><code>groupElements</code></a> for the full list and <a href="groupElementPosition.html"><code>groupElementPosition</code></a> for the index of a member.</p>
 </div>
 </body>

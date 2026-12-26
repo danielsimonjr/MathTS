@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; satisfiabilityCount</div>
 </header>
-<h1>satisfiabilityCount</h1>
+<h1 id="satisfiabilitycount">satisfiabilityCount</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/boolean-satisfiability.ts"><code>functions/src/combinatorics/boolean-satisfiability.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">satisfiabilityCount(expr: BooleanExprInput, vars?: readonly string[]): number</code></pre>
 <p><strong>See Also:</strong> <a href="../h-m/majority.html"><code>majority</code></a> · <a href="satisfiabilityInstances.html"><code>satisfiabilityInstances</code></a> · <a href="unateQ.html"><code>unateQ</code></a></p>
 <p>Count the truth assignments that satisfy a Boolean expression.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>satisfiabilityCount(expr)</code> returns the number of satisfying assignments in <code>[0, 2^n]</code>.</li><li>The optional <code>vars</code> list adds variables; a variable that <code>expr</code> does not use doubles the count.</li><li>The result fits in a number because the variable count is capped at 20.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">satisfiabilityCount('a | b'); // =&gt; 3
 satisfiabilityCount(booleanFunction(30, 3)); // =&gt; 4</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">satisfiabilityCount('a &amp; b', ['a', 'b', 'unused']); // =&gt; 2
 satisfiabilityCount(true); // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="satisfiabilityInstances.html"><code>satisfiabilityInstances</code></a> for the assignments themselves and <a href="satisfiableQ.html"><code>satisfiableQ</code></a> for a Boolean answer.</p>
 </div>
 </body>

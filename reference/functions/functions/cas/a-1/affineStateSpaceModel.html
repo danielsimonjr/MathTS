@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; affineStateSpaceModel</div>
 </header>
-<h1>affineStateSpaceModel</h1>
+<h1 id="affinestatespacemodel">affineStateSpaceModel</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/control-symbolic/nonlinear-models.ts"><code>functions/src/cas/control-symbolic/nonlinear-models.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">affineStateSpaceModel(equations: AffineEquations | ControlModelInput, states?: readonly string[], options: NonlinearModelOptions &amp; { inputs?: readonly string[] } = {}): AffineStateSpaceModel</code></pre>
 <p><strong>See Also:</strong> <a href="../n-o/nonlinearStateSpaceModel.html"><code>nonlinearStateSpaceModel</code></a> · <a href="../s-1/stateSpaceTransform.html"><code>stateSpaceTransform</code></a> · <a href="../s-4/systemsModelLinearity.html"><code>systemsModelLinearity</code></a> · <a href="../s-4/systemsModelVectorRelativeOrders.html"><code>systemsModelVectorRelativeOrders</code></a></p>
 <p>The affine state-space model of an affine or polynomial system.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>affineStateSpaceModel(equations, vars)</code> builds the model <code>{ A, B, C, D }</code> and the affine part of a system <code>x' = a(x) + b*u</code>, <code>y = c(x) + d*u</code> given through the record <code>{ a, b, c, d }</code>, with the state names in <code>vars</code>.</li><li>The model feeds the linearization helpers (<code>carlemanLinearize</code>, <code>feedbackLinearize</code>, <code>asymptoticOutputTracker</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">carlemanLinearize(affineStateSpaceModel({ a: ['-x + x^2'], b: [['1']], c: ['x'] }, ['x']), 2).A; // =&gt; [[-1, 1], [0, -2]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-o/nonlinearStateSpaceModel.html"><code>nonlinearStateSpaceModel</code></a>, <a href="../c-1/carlemanLinearize.html"><code>carlemanLinearize</code></a>, <a href="../n-o/odeToVectorField.html"><code>odeToVectorField</code></a>.</p>
 </div>
 </body>

@@ -48,10 +48,11 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">trig-dispatch</a> &rsaquo; cos</div>
 </header>
-<h1>cos</h1>
+<h1 id="cos">cos</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-trigonometry"><code>@danielsimonjr/mathts-trigonometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/trigonometry/src/trig-dispatch/trigonometry.ts"><code>trigonometry/src/trig-dispatch/trigonometry.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
+<p><strong>Optional dispatch:</strong> WASM (<code>array_cos_ptr</code>). Availability depends on the input and runtime policy.</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">cos(a: number): number
 cos(a: Complex): Complex
@@ -60,24 +61,28 @@ cos(a: Dual): Dual
 cos(a: UnitInstance): number | Complex | BigNumber
 cos(a: NumberTypedArray): Float64Array
 cos(a: number[]): number[]
-cos(a: number[][]): number[][]</code></pre>
+cos(a: number[][]): number[][]
+cos(a: readonly ElementwiseLeaf[]): unknown[]
+cos(a: DenseMatrix): DenseMatrix
+cos(a: SparseMatrix): SparseMatrix
+cos(a: Fraction): number</code></pre>
 <p><strong>See Also:</strong> <a href="../a/acos.html"><code>acos</code></a> · <a href="../a/acosh.html"><code>acosh</code></a> · <a href="../a/acot.html"><code>acot</code></a> · <a href="../a/acsc.html"><code>acsc</code></a> · <a href="../a/asec.html"><code>asec</code></a> · <a href="../a/asin.html"><code>asin</code></a> · <a href="../a/asinh.html"><code>asinh</code></a> · <a href="../a/atan.html"><code>atan</code></a></p>
 <p>Cosine of an angle in radians.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>cos(x)</code> delegates to <code>Math.cos</code> for a <code>number</code> and to the complex cosine for a <code>Complex</code> argument.</li><li><code>BigNumber</code> and <code>Fraction</code> arguments return the cosine at the configured precision.</li><li>A <code>Unit</code> argument is treated as an angle unit and converted to radians first.</li><li><code>Float64Array</code>, nested <code>Array</code>, and <code>Matrix</code> arguments apply <code>cos</code> element-wise and return the same shape.</li><li>The shared collection signature may dispatch to a WASM kernel for large inputs.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">cos(0); // =&gt; 1
 cos(Math.PI); // =&gt; -1</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">cos([0, 1, 2]); // =&gt; [1, 0.5403023058681398, -0.4161468365471424]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">Math.cos(0.5) === cos(0.5); // =&gt; true
 cos(-0.5) === cos(0.5); // =&gt; true</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <pre><code class="language-ts">cos(Math.PI / 2); // =&gt; 6.123233995736766e-17</code></pre>
-<h2>See Also</h2>
-<p><code>sin</code>, <code>tan</code>, <code>acos</code> for the inverse, and the degree- and pi-scaled variants <code>cosd</code> and <code>cospi</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="sin.html"><code>sin</code></a>, <a href="../t/tan.html"><code>tan</code></a>, <a href="../a/acos.html"><code>acos</code></a> for the inverse, and the degree- and pi-scaled variants <a href="cosd.html"><code>cosd</code></a> and <a href="cospi.html"><code>cospi</code></a>.</p>
 </div>
 </body>
 </html>

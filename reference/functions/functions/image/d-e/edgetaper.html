@@ -48,17 +48,17 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; edgetaper</div>
 </header>
-<h1>edgetaper</h1>
+<h1 id="edgetaper">edgetaper</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-deconv/edgetaper.ts"><code>functions/src/image/img-deconv/edgetaper.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-deconv/edgetaper.ts"><code>image/src/img-deconv/edgetaper.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">edgetaper(image: Image2D, psf: Image2D): Image2D</code></pre>
 <p>Blends an image with its circular blur toward the border to suppress ringing before Fourier deconvolution (MATLAB <code>edgetaper</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>edgetaper(image, psf)</code> computes per-axis autocorrelation taper weights from the normalized PSF's 1-D projections, blurs the image circularly with the PSF, and blends <code>alpha <em> I + (1 - alpha) </em> blurred(I)</code> with <code>alpha</code> near 1 in the interior and near 0 at the borders.</li><li>The 1-D weight has value close to <code>0</code> at both edges of each axis and close to <code>1</code> deeper in the interior; deep enough in the interior the image is untouched.</li><li>Constant images pass through unchanged under any PSF (the blur equals the input).</li><li>The PSF is normalized to unit sum first; a PSF at or larger than the image (per axis) throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>An interior pixel keeps most of its value; border pixels are mostly blurred toward the local average.</p>
 <pre><code class="language-ts">edgetaper(
   [
@@ -75,7 +75,7 @@ th { background: var(--surface); }
   ]
 ); // =&gt; [[0,-0,-0,-0,-0],[-0,0.8888888888888887,0.7777777777777779,0.8888888888888888,-0],[-0,0.7777777777777777,4.555555555555556,0.7777777777777779,-0],[-0,0.8888888888888888,0.777777777777778,0.8888888888888888,-0],[-0,-0,-0,-0,-0]]</code></pre>
 <p>Hmm, the -0 literals: parseExpected on <code>-0</code> works (returns -0), and approxEqual(−1.8e-16, −0) → both zero-ish: a===0 &amp;&amp; b===0 → true branch handles only a===b... -0 === -0 true. but actual -1.83e-16 vs -0: not ===; a===0? no. scale max 1 → diff 1.8e-16 &lt;= 1e-12 → true. OK.</p>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>A constant image is its own edge taper.</p>
 <pre><code class="language-ts">edgetaper(
   [
@@ -84,7 +84,7 @@ th { background: var(--surface); }
   ],
   [[1, 1]]
 ); // =&gt; [[5,5],[5,5]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="deconvwnr.html"><code>deconvwnr</code></a>, <a href="deconvreg.html"><code>deconvreg</code></a>, and <a href="deconvlucy.html"><code>deconvlucy</code></a> restore from the Fourier model this function pre-conditions.</p>
 </div>
 </body>

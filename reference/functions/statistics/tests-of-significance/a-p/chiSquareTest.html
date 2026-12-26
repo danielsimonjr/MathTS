@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">tests-of-significance</a> &rsaquo; chiSquareTest</div>
 </header>
-<h1>chiSquareTest</h1>
+<h1 id="chisquaretest">chiSquareTest</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/tests-of-significance/chi-square.ts"><code>statistics/src/tests-of-significance/chi-square.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -64,14 +64,13 @@ function chiSquareTest(
   opts?: BootstrapOptions
 ): Promise&lt;ChiSquareResult | ChiSquareBootstrapResult&gt;;</code></pre>
 <p>Chi-square test of a count vector, or of the independence of a contingency table.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The one-dimensional form <code>chiSquareTest(observed, expected)</code> sums <code>(o - e)^2 / e</code>; the two-dimensional form <code>chiSquareTest(observed)</code> tests independence with the expected counts from the row and column totals.</li><li>The worker kernel takes the element-wise reduction from 4,096 categories, and <code>opts.bootstrap &gt; 0</code> resamples the counts from a multinomial and reports the share of resampled statistics at least as large. The call is asynchronous.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<p>In a caller that awaits the promise:</p>
-<pre><code class="language-ts">// const r = await chiSquareTest([10, 20, 30], [20, 20, 20]);</code></pre>
-<p>That table gives <code>{ statistic: 10, pValue: 0.006737946999085475, degreesOfFreedom: 2 }</code>, and the 2D table [[10, 20], [30, 40]] runs the independence form.</p>
-<h2>See Also</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">const r = await chiSquareTest([10, 20, 30], [20, 20, 20]);
+r.statistic; // =&gt; 10</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../../matlab-procedures/a-t/chi2gof.html"><code>chi2gof</code></a> is the MATLAB form with automatic binning; <a href="../../named-distributions/b-h/chi2inv.html"><code>chi2inv</code></a> reads the critical value.</p>
 </div>
 </body>

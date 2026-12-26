@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; deval</div>
 </header>
-<h1>deval</h1>
+<h1 id="deval">deval</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode-1634/dense-output.ts"><code>functions/src/numeric/ode-1634/dense-output.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">deval(sol: DevalSource, xint: number | readonly number[], idxOrOptions?: number | readonly number[] | { returnDerivative?: boolean; allowExtrapolation?: boolean }, optionsArg?: { returnDerivative?: boolean; allowExtrapolation?: boolean }): nu...</code></pre>
+<pre><code class="language-ts">deval(sol: DevalSource, xint: number | readonly number[], idxOrOptions?: number | readonly number[] | { returnDerivative?: boolean; allowExtrapolation?: boolean; }, optionsArg?: { returnDerivative?: boolean; allowExtrapolation?: boolean; }): number[] | number[][] | { y: number[] | number[][]; yp: number[] | number[][]; }</code></pre>
 <p>Dense evaluation of an ODE, BVP, DDE or DAE solution (MATLAB <code>deval</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>deval(sol, xint, idx?, options?)</code> evaluates the continuous extension of the solution <code>sol</code> — an <code>IvpSolution</code>, a solver result carrying <code>sol</code>, or <code>{ t, y }</code> arrays — at query times <code>xint</code> inside the solution domain <code>[tMin, tMax]</code>.</li><li>A scalar <code>xint</code> gives one state vector; an array gives one row per query; <code>idx</code> (0-based) selects state components, and <code>options.returnDerivative: true</code> returns <code>{ y, yp }</code> with first derivatives; <code>options.allowExtrapolation</code> permits points past the domain.</li><li>The evaluator works for the IVP, BVP and DDE result shapes alike, so one call style reads every solver output.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Evaluate an ODE solution at midpoints between its steps:</p>
 <pre><code class="language-ts">const r = Adams(1, 0, 1, 4, (t, y) =&gt; y);
 deval(r, 0.5); // =&gt; [1.6487211740336]
 deval(r, [0.25, 0.75]); // =&gt; [[1.2840253267009996], [2.1170001795318782]]</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <p>Points outside the domain need the explicit opt-in:</p>
 <pre><code class="language-ts">const r = Adams(1, 0, 1, 4, (t, y) =&gt; y);
 (() =&gt; {
@@ -73,8 +73,8 @@ deval(r, [0.25, 0.75]); // =&gt; [[1.2840253267009996], [2.1170001795318782]]</c
     return e.message.includes('deval');
   }
 })(); // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><a href="ddesd.html"><code>bvp4c</code>(../b-2/bvp4c.md), [<code>ddesd</code></a> and <code>solveIvp</code> produce the solutions this reads.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../b-2/bvp4c.html"><code>bvp4c</code></a>, <a href="ddesd.html"><code>ddesd</code></a> and <a href="../s-2/solveIvp.html"><code>solveIvp</code></a> produce the solutions this reads.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; scalarToEquationString</div>
 </header>
-<h1>scalarToEquationString</h1>
+<h1 id="scalartoequationstring">scalarToEquationString</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/scalar-export.ts"><code>functions/src/scalar/scalar-export.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">scalarToEquationString(node: ScalarNode, options?: ScalarFormatOptions): string</code></pre>
 <p><strong>See Also:</strong> <a href="../a-f/bindScalarParameters.html"><code>bindScalarParameters</code></a> · <a href="../a-f/frontToCsv.html"><code>frontToCsv</code></a> · <a href="parseEquationCsv.html"><code>parseEquationCsv</code></a> · <a href="sympy2jax.html"><code>sympy2jax</code></a> · <a href="sympy2torch.html"><code>sympy2torch</code></a> · <a href="../t-z/toJaxSource.html"><code>toJaxSource</code></a> · <a href="../t-z/toJsSource.html"><code>toJsSource</code></a> · <a href="../t-z/toOnnxGraph.html"><code>toOnnxGraph</code></a></p>
 <p>Renders a <code>ScalarNode</code> as a plain infix equation string.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Output is deterministic: operators print parenthesized <code>(a op b)</code>, unary calls print <code>fn(arg)</code>, and the lowered name is used (<code>ln</code> prints as <code>log</code>).</li><li><code>options.precision</code> (integer <code>1..100</code>) round-formats numeric literals to that many significant digits; omitted, literals print with their exact JS spelling.</li><li><code>options.parameterNames</code> and <code>options.parameters</code> bind fitted parameters to numbers on the way, and <code>options.extraMappings</code> overrides operator names, as on the other formatters.</li><li>The tree is validated through <code>scalar.from(...)</code> first, so a malformed tree throws instead of printing a corrupt string.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">scalarToEquationString(scalar.op('*', [scalar.symbol('x'), scalar.number(2)])); // =&gt; '(x * 2)'
 scalarToEquationString(scalar.op('*', [scalar.symbol('x'), scalar.number(2)]), { precision: 6 }); // =&gt; '(x * 2.00000)'
 const node = scalar.op('+', [scalar.symbol('a'), scalar.symbol('x')]);
 scalarToEquationString(node, { parameterNames: ['a'], parameters: [5] }); // =&gt; '(5 + x)'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../t-z/toJsSource.html"><code>toJsSource</code></a>, <a href="../t-z/toSympySource.html"><code>toSympySource</code></a>, <a href="../t-z/toJaxSource.html"><code>toJaxSource</code></a> and <a href="../t-z/toTorchSource.html"><code>toTorchSource</code></a> for target-language code, and <a href="../a-f/bindScalarParameters.html"><code>bindScalarParameters</code></a>.</p>
 </div>
 </body>

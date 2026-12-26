@@ -48,22 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; iirftransf</div>
 </header>
-<h1>iirftransf</h1>
+<h1 id="iirftransf">iirftransf</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/frequency-transforms/iir-transforms.ts"><code>functions/src/signal/frequency-transforms/iir-transforms.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/frequency-transforms/iir-transforms.ts"><code>signal/src/signal/frequency-transforms/iir-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">iirftransf(b: RealVec, a: RealVec, ftfNum: RealVec, ftfDen: RealVec): { b: number[]; a: number[] }
-iirftransf(b: CoefficientInput, a: CoefficientInput, ftfNum: CoefficientInput, ftfDen: CoefficientInput): { b: number[] | Complex[]; a: number[] | Complex[] }
-iirftransf(b: CoefficientInput, a: CoefficientInput, ftfNum: CoefficientInput, ftfDen: CoefficientInput): { b: number[] | Complex[]; a: number[] | Complex[] }</code></pre>
+<pre><code class="language-ts">iirftransf(b: RealVec, a: RealVec, ftfNum: RealVec, ftfDen: RealVec): { b: number[]; a: number[]; }
+iirftransf(b: CoefficientInput, a: CoefficientInput, ftfNum: CoefficientInput, ftfDen: CoefficientInput): { b: number[] | Complex[]; a: number[] | Complex[]; }</code></pre>
 <p><strong>See Also:</strong> <a href="../i-1/iirbpc2bpc.html"><code>iirbpc2bpc</code></a> · <a href="iirlp2bp.html"><code>iirlp2bp</code></a> · <a href="iirlp2bpc.html"><code>iirlp2bpc</code></a> · <a href="iirlp2bs.html"><code>iirlp2bs</code></a> · <a href="iirlp2bsc.html"><code>iirlp2bsc</code></a> · <a href="iirlp2hp.html"><code>iirlp2hp</code></a> · <a href="iirlp2lp.html"><code>iirlp2lp</code></a> · <a href="iirlp2mb.html"><code>iirlp2mb</code></a></p>
 <p>IIR transform by any allpass mapping filter.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>iirftransf(b, a, ftfNum, ftfDen)</code> replaces <code>z^-1</code> by <code>ftfNum(z^-1) / ftfDen(z^-1)</code> in the prototype, matching MATLAB <code>iirftransf</code>; the <code>allpasslp2*</code> and <code>allpassshift*</code> mappings build the mapping filter.</li><li>The result is <code>{ b, a, allpassNum, allpassDen }</code> with <code>a[0] = 1</code>; the coefficients are real when all arguments are real.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">iirftransf([1], [1, 0.5], [0.5], [0.5]).b.length; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="iirlp2hp.html"><code>iirlp2hp</code></a> and the named conversions call the mappings for you.</p>
 </div>
 </body>

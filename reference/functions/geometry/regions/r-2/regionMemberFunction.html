@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; regionMemberFunction</div>
 </header>
-<h1>regionMemberFunction</h1>
+<h1 id="regionmemberfunction">regionMemberFunction</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-queries/region-measures.ts"><code>geometry/src/regions/region-queries/region-measures.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,20 +56,20 @@ th { background: var(--surface); }
 <pre><code class="language-ts">regionMemberFunction(region: RegionInput): PointQuery&lt;boolean&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../m-n/momentOfInertia.html"><code>momentOfInertia</code></a> · <a href="../r-1/regionBounds.html"><code>regionBounds</code></a> · <a href="../r-1/regionDistanceFunction.html"><code>regionDistanceFunction</code></a> · <a href="../r-1/regionEmbeddingDimension.html"><code>regionEmbeddingDimension</code></a> · <a href="../r-1/regionFarthestDistance.html"><code>regionFarthestDistance</code></a> · <a href="regionMoment.html"><code>regionMoment</code></a> · <a href="regionNearestFunction.html"><code>regionNearestFunction</code></a> · <a href="regionQ.html"><code>regionQ</code></a></p>
 <p>Reusable membership predicate over a region (Mathematica <code>RegionMember</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>regionMemberFunction(region)</code> returns a function callable on one point or on a list of points (returning a boolean array).</li><li>Membership is exact wherever the region kind supports it; both region families are accepted.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const mf = regionMemberFunction(rectangle([0, 0], [1, 2]));
 mf([0.5, 1]); // =&gt; true</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const mf = regionMemberFunction(rectangle([0, 0], [1, 2]));
 mf([
   [0.5, 1],
   [2, 1],
 ]); // =&gt; [true, false]</code></pre>
-<h2>See Also</h2>
-<p><code>regionQ</code>, <code>regionDistanceFunction</code>, and <code>BooleanRegion</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="regionQ.html"><code>regionQ</code></a>, <a href="../r-1/regionDistanceFunction.html"><code>regionDistanceFunction</code></a>, and <a href="../a-b/BooleanRegion.html"><code>BooleanRegion</code></a>.</p>
 </div>
 </body>
 </html>

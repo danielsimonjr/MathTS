@@ -48,20 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; nlmefitsa</div>
 </header>
-<h1>nlmefitsa</h1>
+<h1 id="nlmefitsa">nlmefitsa</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/regression-fits/mixed-effects.ts"><code>functions/src/numeric/regression-fits/mixed-effects.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">nlmefitsa(X: SplineVectorInput, y: SplineVectorInput, group: readonly (string | number)[], V: readonly (readonly number[])[] | null, model: MixedEffectsModel&lt;number&gt;, beta0: SplineVectorInput, options?: NlmefitsaOptions): MixedEffectsResult
-nlmefitsa(X: readonly (readonly number[])[], y: SplineVectorInput, group: readonly (string | number)[], V: readonly (readonly number[])[] | null, model: MixedEffectsModel&lt;number[]&gt;, beta0: SplineVectorInput, options?: NlmefitsaOptions): MixedEffe...
-nlmefitsa(X: PredictorInput, y: SplineVectorInput, group: readonly (string | number)[], V: readonly (readonly number[])[] | null, model: MixedEffectsModel&lt;number&gt; | MixedEffectsModel&lt;number[]&gt;, beta0: SplineVectorInput, options: NlmefitsaOptions ...</code></pre>
+nlmefitsa(X: readonly (readonly number[])[], y: SplineVectorInput, group: readonly (string | number)[], V: readonly (readonly number[])[] | null, model: MixedEffectsModel&lt;number[]&gt;, beta0: SplineVectorInput, options?: NlmefitsaOptions): MixedEffectsResult</code></pre>
 <p><strong>See Also:</strong> <a href="nlmefit.html"><code>nlmefit</code></a></p>
 <p>SAEM-estimated nonlinear mixed-effects fit (MATLAB <code>nlmefitsa</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>nlmefitsa(X, y, group, V, model, beta0, options?)</code> runs the stochastic approximation EM (SAEM) of Delyon, Lavielle and Moulines over the same model and inputs as <code>nlmefit</code>, replacing each likelihood ascent with simulated random effects; the result depends on <code>seed</code> only.</li><li><code>options.reParamsSelect</code>, <code>options.seed</code> and the MCMC burn-in/iteration knobs shape the sampler; the outputs match <code>nlmefit</code>'s shape.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The same two-subject slope model under SAEM:</p>
 <pre><code class="language-ts">const fit = nlmefitsa(
   [0, 1, 2, 3, 0, 1, 2, 3],
@@ -73,8 +72,8 @@ nlmefitsa(X: PredictorInput, y: SplineVectorInput, group: readonly (string | num
   { reParamsSelect: [0], seed: 7 }
 );
 fit.beta; // =&gt; [1.2809596805230787, 0.8410604792153857]</code></pre>
-<h2>See Also</h2>
-<p><a href="nlmefit.html"><code>nlmefit</code></a> is the deterministic counterpart, and <code>nlinfit</code> ignores the grouping.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="nlmefit.html"><code>nlmefit</code></a> is the deterministic counterpart, and <a href="nlinfit.html"><code>nlinfit</code></a> ignores the grouping.</p>
 </div>
 </body>
 </html>

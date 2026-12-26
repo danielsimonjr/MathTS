@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; rot90</div>
 </header>
-<h1>rot90</h1>
+<h1 id="rot90">rot90</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/array-manipulation/rearranging.ts"><code>functions/src/typed/array-manipulation/rearranging.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">rot90(m: ArrayManipulationInput, k = 1, axes: readonly [number, number] | readonly number[] = [0, 1]): ArrayManipulationOutput</code></pre>
 <p><strong>See Also:</strong> <a href="../c-2/circshift.html"><code>circshift</code></a> · <a href="../f-1/flip.html"><code>flip</code></a> · <a href="../f-1/fliplr.html"><code>fliplr</code></a> · <a href="../f-1/flipud.html"><code>flipud</code></a> · <a href="../r-1/repeat.html"><code>repeat</code></a> · <a href="roll.html"><code>roll</code></a> · <a href="../t-1/tile.html"><code>tile</code></a></p>
 <p>Rotate an array by 90 degrees counter-clockwise <code>k</code> times in the plane of two axes (<code>numpy.rot90</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>m</code> — Array to rotate.</li><li><code>k</code> — Quarter-turn count (default 1).</li><li><code>options</code> — <code>{ axes }</code> names the rotation plane (default the first two axes).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">rot90([
   [1, 2],
   [3, 4],
 ]); // =&gt; [[2, 4], [1, 3]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-1/flip.html"><code>flip</code></a> and <a href="../f-1/fliplr.html"><code>fliplr</code></a> reverse instead of rotating.</p>
 </div>
 </body>

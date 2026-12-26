@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; ismissing</div>
 </header>
-<h1>ismissing</h1>
+<h1 id="ismissing">ismissing</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/missing-data.ts"><code>statistics/src/descriptive-measures/missing-data.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">ismissing(data: readonly (readonly unknown[])[], indicators?: readonly unknown[]): boolean[][]
 ismissing(data: readonly unknown[] | Float64Array, indicators?: readonly unknown[]): boolean[]</code></pre>
-<p><strong>See Also:</strong> <a href="../a-c/allbetween.html"><code>allbetween</code></a> · <a href="../a-c/anymissing.html"><code>anymissing</code></a> · <a href="../d-h/fillmissing.html"><code>fillmissing</code></a> · <a href="../d-h/fillmissing2.html"><code>fillmissing2</code></a> · <a href="isbetween.html"><code>isbetween</code></a> · <a href="../p-r/rmmissing.html"><code>rmmissing</code></a> · <a href="../s/standardizeMissing.html"><code>standardizeMissing</code></a></p>
+<p><strong>See Also:</strong> <a href="../_-c/allbetween.html"><code>allbetween</code></a> · <a href="../_-c/anymissing.html"><code>anymissing</code></a> · <a href="../d-h/fillmissing.html"><code>fillmissing</code></a> · <a href="../d-h/fillmissing2.html"><code>fillmissing2</code></a> · <a href="isbetween.html"><code>isbetween</code></a> · <a href="../p-r/rmmissing.html"><code>rmmissing</code></a> · <a href="../s/standardizeMissing.html"><code>standardizeMissing</code></a></p>
 <p>Logical mask of missing entries (<code>ismissing</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Missing means NaN for numbers, <code>&quot;&quot;</code> for strings, <code>null</code> and <code>undefined</code>, or an entry of <code>{ indicators }</code>.</li><li>A scalar input returns a boolean; arrays return a matching-shape mask.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ismissing([1, NaN, '', null]); // =&gt; [false, true, true, true]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-r/rmmissing.html"><code>rmmissing</code></a> and <a href="../d-h/fillmissing.html"><code>fillmissing</code></a>.</p>
 </div>
 </body>

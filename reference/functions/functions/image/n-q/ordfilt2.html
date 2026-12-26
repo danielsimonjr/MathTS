@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; ordfilt2</div>
 </header>
-<h1>ordfilt2</h1>
+<h1 id="ordfilt2">ordfilt2</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-rank/median-order.ts"><code>functions/src/image/img-rank/median-order.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-rank/median-order.ts"><code>image/src/img-rank/median-order.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">ordfilt2(image: Image2D, order: number, domain: Image2D, options: Ordfilt2Options = {}): Image2D</code></pre>
+<pre><code class="language-ts">ordfilt2(image: Image2D, order: number, domain: Image2D, options?: Ordfilt2Options): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="../m/medfilt2.html"><code>medfilt2</code></a> · <a href="../m/medfilt3.html"><code>medfilt3</code></a> · <a href="../m/medianFilter.html"><code>medianFilter</code></a> · <a href="../m/modefilt.html"><code>modefilt</code></a></p>
 <p>Order-statistic filter over a domain mask (MATLAB <code>ordfilt2</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ordfilt2(image, order, domain, options?)</code> collects the pixels where <code>domain</code> is nonzero, sorts them, and writes the element at 1-based <code>order</code>; <code>order</code> must not exceed the active count.</li><li><code>options.offsets</code> is an additive matrix <code>S</code> with the domain's shape, added per neighbourhood position before sorting (MATLAB <code>S</code> parameter).</li><li><code>options.padding</code> is <code>'zeros'</code> (default), <code>'symmetric'</code>, or a canonical mode name.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Order 4 over a full 2x2 domain is the maximum.</p>
 <pre><code class="language-ts">ordfilt2(
   [
@@ -72,9 +72,9 @@ th { background: var(--surface); }
     [1, 1],
   ]
 ); // =&gt; [[4,4],[4,4]]</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <p>An <code>order</code> greater than the number of active domain pixels throws.</p>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r/rankFilter.html"><code>rankFilter</code></a> is the N-D SciPy form, and <a href="../m/medfilt2.html"><code>medfilt2</code></a> fixes the order to the median.</p>
 </div>
 </body>

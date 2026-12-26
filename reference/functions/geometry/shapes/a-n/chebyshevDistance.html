@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">shapes</a> &rsaquo; chebyshevDistance</div>
 </header>
-<h1>chebyshevDistance</h1>
+<h1 id="chebyshevdistance">chebyshevDistance</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/shapes/extended.ts"><code>geometry/src/shapes/extended.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">chebyshevDistance(aInput: ScientificVector, bInput: ScientificVector): f64</code></pre>
 <p><strong>See Also:</strong> <a href="area.html"><code>area</code></a> · <a href="centroid.html"><code>centroid</code></a> · <a href="coordinateTransform.html"><code>coordinateTransform</code></a> · <a href="delaunayTriangulation.html"><code>delaunayTriangulation</code></a> · <a href="kdTree.html"><code>kdTree</code></a> · <a href="kdTreeNearest.html"><code>kdTreeNearest</code></a> · <a href="manhattanDistance.html"><code>manhattanDistance</code></a> · <a href="minkowskiDistance.html"><code>minkowskiDistance</code></a></p>
 <p>Chebyshev (L∞) distance between two points.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns the largest absolute coordinate difference over <code>min(a.length, b.length)</code> dimensions.</li><li>For <code>p = Infinity</code> the metric family of <code>minkowskiDistance</code> reduces exactly to this function.</li><li>No dimensional check: extra coordinates of the longer vector are ignored.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">chebyshevDistance([1, 5, 2], [4, 1, 8]); // =&gt; 6</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">const a = [1, 5, 2];
 chebyshevDistance(a, a); // =&gt; 0
 manhattanDistance(a, [4, 1, 8]); // =&gt; 13</code></pre>
 <p>Chebyshev is always the largest <code>minkowskiDistance</code> result and never larger than <code>manhattanDistance</code> (<code>6 ≤ 13</code> here).</p>
-<h2>See Also</h2>
-<p><code>minkowskiDistance</code> with <code>Infinity</code> delegates here; <code>manhattanDistance</code> is the L1 sibling.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="minkowskiDistance.html"><code>minkowskiDistance</code></a> with <code>Infinity</code> delegates here; <a href="manhattanDistance.html"><code>manhattanDistance</code></a> is the L1 sibling.</p>
 </div>
 </body>
 </html>

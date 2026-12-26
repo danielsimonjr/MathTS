@@ -48,24 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; ifht</div>
 </header>
-<h1>ifht</h1>
+<h1 id="ifht">ifht</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/transforms-extra.ts"><code>functions/src/signal/transforms-extra.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/transforms-extra.ts"><code>signal/src/signal/transforms-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">ifht(A: number[], dln: number, mu: number, offset?: number, bias?: number): number[]
 ifht(A: number[][], dln: number, mu: number, offset?: number, bias?: number): number[][]
-ifht(A: unknown, dln: number, mu: number, offset?: number, bias?: number): unknown
-ifht(A: unknown, dln: number, mu: number, offset: number = 0, bias: number = 0): unknown</code></pre>
+ifht(A: unknown, dln: number, mu: number, offset?: number, bias?: number): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bitrevorder.html"><code>bitrevorder</code></a> · <a href="../d-2/dht.html"><code>dht</code></a> · <a href="../d-2/digitrevorder.html"><code>digitrevorder</code></a> · <a href="../f-1/fht.html"><code>fht</code></a> · <a href="../f-1/fhtoffset.html"><code>fhtoffset</code></a> · <a href="../f-3/fourierParameters.html"><code>fourierParameters</code></a> · <a href="../f-3/fwht.html"><code>fwht</code></a> · <a href="idht.html"><code>idht</code></a></p>
 <p>Inverse Fast Hankel Transform (FFTLog).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ifht(A, dln, mu, offset?, bias?)</code> inverts <code>fht</code> on a logarithmically spaced sequence, transformed along its last axis, matching <code>scipy.fft.ifht</code>.</li><li>The <code>dln</code>, <code>mu</code>, <code>offset</code> and <code>bias</code> arguments must match the forward transform.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const F = fht([1, 2, 3, 4], Math.log(4) / 4, 0);
 ifht(F, Math.log(4) / 4, 0); // =&gt; [1, 2, 3, 4]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-1/fht.html"><code>fht</code></a> is the forward transform.</p>
 </div>
 </body>

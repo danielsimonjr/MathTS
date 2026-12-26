@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">finance</a> &rsaquo; DayCount</div>
 </header>
-<h1>DayCount</h1>
+<h1 id="daycount">DayCount</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/finance/calendar.ts"><code>functions/src/finance/calendar.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">DayCount(date1: FinanceDateInput, date2: FinanceDateInput, conventionOrDayType: DayCountSpec = 'All', options?: BusinessDayOptions): number</code></pre>
 <p><strong>See Also:</strong> <a href="BusinessDayQ.html"><code>BusinessDayQ</code></a></p>
 <p>Day count between two dates under a financial day-count convention or Wolfram day type.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Day-count conventions (<code>'ACT/ACT'</code>, <code>'ACT/360'</code>, <code>'ACT/365'</code>, <code>'30/360 US'</code>, <code>'30E/360'</code>, ...) return a signed year fraction.</li><li>Wolfram day types (<code>'All'</code>, <code>'BusinessDay'</code>, <code>'Weekday'</code>, <code>'Weekend'</code>, <code>'Holiday'</code>, ...) return a signed integer day count.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">DayCount('2024-01-01', '2024-07-01', 'ACT/360'); // =&gt; 0.5055555555555555
 DayCount('2024-01-01', '2024-07-01', '30/360 US'); // =&gt; 0.5</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">DayCount('2024-07-01', '2024-07-08', 'BusinessDay'); // =&gt; 4
 DayCount('2024-01-01', '2024-07-01'); // =&gt; 182</code></pre>
-<h2>See Also</h2>
-<p><code>BusinessDayQ</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="BusinessDayQ.html"><code>BusinessDayQ</code></a>.</p>
 </div>
 </body>
 </html>

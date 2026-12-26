@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">transforms</a> &rsaquo; mat3ToQuat</div>
 </header>
-<h1>mat3ToQuat</h1>
+<h1 id="mat3toquat">mat3ToQuat</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/transforms/mat4.ts"><code>geometry/src/transforms/mat4.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">mat3ToQuat&lt;T extends KernelOutput&gt;(out: T, m: KernelInput, outOff?: number, mOff?: number): T</code></pre>
 <p><strong>See Also:</strong> <a href="mat4Compose.html"><code>mat4Compose</code></a> · <a href="mat4Decompose.html"><code>mat4Decompose</code></a> · <a href="mat4Determinant.html"><code>mat4Determinant</code></a> · <a href="mat4Invert.html"><code>mat4Invert</code></a> · <a href="mat4LookAt.html"><code>mat4LookAt</code></a> · <a href="mat4Multiply.html"><code>mat4Multiply</code></a> · <a href="mat4Orthographic.html"><code>mat4Orthographic</code></a> · <a href="mat4Perspective.html"><code>mat4Perspective</code></a></p>
 <p>Quaternion <code>[w, x, y, z]</code> of a 3x3 column-major rotation matrix (Shepperd's method).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The matrix is a nine-cell flat column-major array; the quaternion is written at <code>outOff</code>.</li><li>The branch over the trace and the three diagonal cells is written out inline so V8 inlines it (a shared helper measured boxing: 61 GC entries per million calls).</li><li>Two rotations share a quaternion up to sign; the branch picks one of the two, so <code>−q</code> and <code>q</code> of the same rotation need not agree.</li><li>Non-finite or non-orthogonal matrices are not diagnosed.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const rz90 = [0, -1, 0, 1, 0, 0, 0, 0, 1]; // 90° about z, column-major
 mat3ToQuat([0, 0, 0, 0], rz90); // =&gt; [0.7071067811865476, 0, 0, -0.7071067811865475]</code></pre>
 <p>The returned <code>−q</code> form encodes the same 90° rotation as the positive quaternion.</p>
-<h2>See Also</h2>
-<p><code>mat4Decompose</code> uses the same branch logic over 4x4; <code>quaternionToRotationMatrix</code> (transforms) is the inverse conversion.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="mat4Decompose.html"><code>mat4Decompose</code></a> uses the same branch logic over 4x4; <a href="../q-t/quaternionToRotationMatrix.html"><code>quaternionToRotationMatrix</code></a> (transforms) is the inverse conversion.</p>
 </div>
 </body>
 </html>

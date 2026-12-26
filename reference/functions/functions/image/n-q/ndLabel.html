@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; ndLabel</div>
 </header>
-<h1>ndLabel</h1>
+<h1 id="ndlabel">ndLabel</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-label/labeling.ts"><code>functions/src/image/img-label/labeling.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-label/labeling.ts"><code>image/src/img-label/labeling.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">ndLabel(input: NDImage, structure?: NDImage): LabelResult</code></pre>
 <p><strong>See Also:</strong> <a href="../f/findObjects.html"><code>findObjects</code></a> · <a href="../k-l/labeledComprehension.html"><code>labeledComprehension</code></a> · <a href="../s-v/sumLabels.html"><code>sumLabels</code></a> · <a href="../s-v/valueIndices.html"><code>valueIndices</code></a></p>
 <p>Labels the connected components of a binary N-D array (SciPy <code>label</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ndLabel(input, structure?)</code> returns <code>{ labels, count }</code> where <code>labels</code> numbers each nonzero component <code>1..count</code> and 0 elsewhere; the <code>structure</code> element (default the plus cross) selects the connectivity.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Two columns become two components.</p>
 <pre><code class="language-ts">ndLabel([
   [1, 0, 2],
   [1, 0, 2],
 ]); // =&gt; {&quot;labels&quot;:[[1,0,2],[1,0,2]],&quot;count&quot;:2}</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f/findObjects.html"><code>findObjects</code></a> boxes each component, and <a href="../s-v/valueIndices.html"><code>valueIndices</code></a> collects the coordinates of every label.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; regionFunction</div>
 </header>
-<h1>regionFunction</h1>
+<h1 id="regionfunction">regionFunction</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/formula/equations.ts"><code>functions/src/cas/formula/equations.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">regionFunction(spec: string | ((...coords: number[]) =&gt; boolean), vars?: readonly string[]): RegionPredicate</code></pre>
 <p><strong>See Also:</strong> <a href="../a-1/addSides.html"><code>addSides</code></a> · <a href="../a-1/applySides.html"><code>applySides</code></a> · <a href="../b/between.html"><code>between</code></a> · <a href="../d-2/divideSides.html"><code>divideSides</code></a> · <a href="../i-2/isStrictInequality.html"><code>isStrictInequality</code></a> · <a href="../j-l/lhs.html"><code>lhs</code></a> · <a href="../m/multiplySides.html"><code>multiplySides</code></a> · <a href="rhs.html"><code>rhs</code></a></p>
 <p>A membership predicate for a region formula.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>regionFunction(formula, vars)</code> compiles the polynomial inequalities over the variables into a predicate on the coordinates: <code>(x, y, ...) =&gt; boolean</code>, false outside the domain or for non-finite coordinates.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">regionFunction('x^2 + y^2 &lt; 1', ['x', 'y'])(0.5, 0.5); // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-1/CylindricalDecompositionFunction.html"><code>CylindricalDecompositionFunction</code></a>, <a href="../i-1/inDomain.html"><code>inDomain</code></a>, <a href="Reduce.html"><code>Reduce</code></a>.</p>
 </div>
 </body>

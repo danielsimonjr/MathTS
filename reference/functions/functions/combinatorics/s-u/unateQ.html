@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; unateQ</div>
 </header>
-<h1>unateQ</h1>
+<h1 id="unateq">unateQ</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/boolean-satisfiability.ts"><code>functions/src/combinatorics/boolean-satisfiability.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">unateQ(expr: BooleanExprInput, literals?: readonly string[]): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="../h-m/majority.html"><code>majority</code></a> · <a href="satisfiabilityCount.html"><code>satisfiabilityCount</code></a> · <a href="satisfiabilityInstances.html"><code>satisfiabilityInstances</code></a></p>
 <p>Test whether a Boolean function is monotone in the specified literals.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>unateQ(expr, literals)</code> is true when the function never decreases as a positive literal goes false to true, or the reverse for a <code>!</code>-prefixed literal.</li><li>The default tests every variable as a positive literal; the test uses the function values, not the shape of the formula.</li><li>A malformed literal or more than 20 variables throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">unateQ('a &amp; !b'); // =&gt; false
 unateQ('a &amp; !b', ['a', '!b']); // =&gt; true</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">unateQ('a | (!a &amp; b)'); // =&gt; true
 unateQ('a', ['other', '!other']); // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="satisfiableQ.html"><code>satisfiableQ</code></a> and <a href="tautologyQ.html"><code>tautologyQ</code></a> for other semantic properties, and <a href="../a-b/booleanTable.html"><code>booleanTable</code></a> for the values behind the test.</p>
 </div>
 </body>

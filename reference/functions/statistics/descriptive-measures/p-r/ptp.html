@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; ptp</div>
 </header>
-<h1>ptp</h1>
+<h1 id="ptp">ptp</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/descriptive-stats.ts"><code>statistics/src/descriptive-measures/descriptive-stats.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ptp(x: Vec | VectorMatrix, opts: NaNPolicyOptions): number
 ptp(x: object, opts: PtpOptions): unknown
 ptp(x: Vec | VectorMatrix, opts?: NaNPolicyOptions): number</code></pre>
-<p><strong>See Also:</strong> <a href="../d-h/describe.html"><code>describe</code></a> · <a href="../d-h/gmean.html"><code>gmean</code></a> · <a href="../d-h/histogram.html"><code>histogram</code></a> · <a href="../d-h/hmean.html"><code>hmean</code></a> · <a href="../i-l/iqr.html"><code>iqr</code></a> · <a href="../i-l/kendallTau.html"><code>kendallTau</code></a> · <a href="../s/sem.html"><code>sem</code></a> · <a href="../s/spearman.html"><code>spearman</code></a></p>
+<p><strong>See Also:</strong> <a href="../_-c/_kendallTauCore.html"><code>_kendallTauCore</code></a> · <a href="../d-h/describe.html"><code>describe</code></a> · <a href="../d-h/gmean.html"><code>gmean</code></a> · <a href="../d-h/histogram.html"><code>histogram</code></a> · <a href="../d-h/hmean.html"><code>hmean</code></a> · <a href="../i-l/iqr.html"><code>iqr</code></a> · <a href="../i-l/kendallTau.html"><code>kendallTau</code></a> · <a href="../s/sem.html"><code>sem</code></a></p>
 <p>Peak-to-peak of a sample: maximum − minimum (NumPy <code>ptp</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>A vector gives a number; <code>{ axis, keepdims, where, out }</code> reduce an array of any rank, and <code>axis: null</code> reduces all of it.</li><li><code>{ skipNaN: true }</code> omits NaN entries.</li><li>An empty input returns <code>NaN</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ptp([1, 5, 9]); // =&gt; 8
 ptp(
   [
@@ -70,8 +70,8 @@ ptp(
   ],
   { axis: 1 }
 ); // =&gt; [4, 7]</code></pre>
-<h2>See Also</h2>
-<p><a href="../a-c/bounds.html"><code>bounds</code></a> returns the pair <code>[min, max]</code>, and so does <a href="../m-o/MinMax.html"><code>MinMax</code></a>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../_-c/bounds.html"><code>bounds</code></a> returns the pair <code>[min, max]</code>, and so does <a href="../m-o/MinMax.html"><code>MinMax</code></a>.</p>
 </div>
 </body>
 </html>

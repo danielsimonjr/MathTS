@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; ifwht</div>
 </header>
-<h1>ifwht</h1>
+<h1 id="ifwht">ifwht</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/transforms-extra.ts"><code>functions/src/signal/transforms-extra.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/transforms-extra.ts"><code>signal/src/signal/transforms-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">ifwht(x: unknown, nOrOrdering?: number | FwhtOrdering, ordering?: FwhtOrdering): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bitrevorder.html"><code>bitrevorder</code></a> · <a href="../d-2/dht.html"><code>dht</code></a> · <a href="../d-2/digitrevorder.html"><code>digitrevorder</code></a> · <a href="../f-1/fht.html"><code>fht</code></a> · <a href="../f-1/fhtoffset.html"><code>fhtoffset</code></a> · <a href="../f-3/fourierParameters.html"><code>fourierParameters</code></a> · <a href="../f-3/fwht.html"><code>fwht</code></a> · <a href="idht.html"><code>idht</code></a></p>
 <p>Inverse Fast Walsh-Hadamard Transform.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ifwht(x, nOrOrdering?, ordering?)</code> inverts <code>fwht</code> with the same ordering, <code>'sequency'</code> (default), <code>'hadamard'</code> or <code>'dyadic'</code>.</li><li>The optional power-of-two length <code>n</code> must match the forward call.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ifwht(fwht([1, 2, 3, 4])); // =&gt; [1, 2, 3, 4]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-3/fwht.html"><code>fwht</code></a> is the forward transform.</p>
 </div>
 </body>

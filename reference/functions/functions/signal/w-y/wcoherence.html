@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; wcoherence</div>
 </header>
-<h1>wcoherence</h1>
+<h1 id="wcoherence">wcoherence</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/time-scale/coherence-synchrosqueezing.ts"><code>functions/src/signal/time-scale/coherence-synchrosqueezing.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/time-scale/coherence-synchrosqueezing.ts"><code>signal/src/signal/time-scale/coherence-synchrosqueezing.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">wcoherence(x: SignalInput, y: SignalInput, opts?: WcoherenceOptions): WcoherenceResult</code></pre>
 <p><strong>See Also:</strong> <a href="wsst.html"><code>wsst</code></a></p>
 <p>Wavelet coherence of two signals.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>wcoherence(x, y, opts?)</code> returns <code>{ coherence, phase, frequencies, coi }</code>: where in time and frequency the two signals hold a constant phase relation (MATLAB <code>wcoherence</code>).</li><li>The transforms use the analytic Morlet wavelet; the products of the coefficients, divided by the scale, are smoothed in time and over the scales (Torrence and Webster 1999), which keeps the coherence below 1 everywhere.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const w = wcoherence([1, 2, 1, 2], [2, 1, 2, 1], { samplingFrequency: 8 });
 w.coherence.length; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="wsst.html"><code>wsst</code></a> sharpens one signal instead of relating two.</p>
 </div>
 </body>

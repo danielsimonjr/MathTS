@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; findindex</div>
 </header>
-<h1>findindex</h1>
+<h1 id="findindex">findindex</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/optim-problem/optim-queries.ts"><code>functions/src/numeric/optim-problem/optim-queries.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">findindex(array: OptimizationExpression | OptimizationConstraint, ...indices: ArrayIndex[]): number | number[] | (number | number[])[]</code></pre>
 <p><strong>See Also:</strong> <a href="../e/evaluateOptimExpr.html"><code>evaluateOptimExpr</code></a> · <a href="findiis.html"><code>findiis</code></a> · <a href="../i/infeasibility.html"><code>infeasibility</code></a> · <a href="../i/issatisfied.html"><code>issatisfied</code></a> · <a href="../o/optimvalues.html"><code>optimvalues</code></a> · <a href="../p/prob2struct.html"><code>prob2struct</code></a> · <a href="../s-2/solveOptimProblem.html"><code>solveOptimProblem</code></a> · <a href="../s-2/solvers.html"><code>solvers</code></a></p>
 <p>Zero-based position of named indices (MATLAB <code>findindex</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>findindex(array, i1, i2, ...)</code> maps each dimension's selector — a name, a position, a list of either, or <code>':'</code> — to its zero-based position, or the list of positions, in the variable, expression or constraint <code>array</code>.</li><li>Multiple dimensions return one entry per dimension in order; an unknown name throws a <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A two-dimensional variable:</p>
 <pre><code class="language-ts">findindex(optimvar('x', ['north', 'south'], 3), 'south', 2); // =&gt; [1, 2]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>A one-dimensional variable resolves to one position:</p>
 <pre><code class="language-ts">findindex(optimvar('x', ['north', 'south']), 'south'); // =&gt; 1</code></pre>
-<h2>See Also</h2>
-<p><code>optimvar</code> declares the named dimensions, and <code>evaluateOptimExpr</code> evaluates the result at such points.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../o/optimvar.html"><code>optimvar</code></a> declares the named dimensions, and <a href="../e/evaluateOptimExpr.html"><code>evaluateOptimExpr</code></a> evaluates the result at such points.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; WeierstrassInvariants</div>
 </header>
-<h1>WeierstrassInvariants</h1>
+<h1 id="weierstrassinvariants">WeierstrassInvariants</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/integrals-and-elliptic/weierstrass-lattice.ts"><code>functions/src/special/integrals-and-elliptic/weierstrass-lattice.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,11 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">WeierstrassInvariants(w1OrPair: WeierstrassPair | WeierstrassScalar, w3?: WeierstrassScalar): [WeierstrassScalar, WeierstrassScalar]</code></pre>
 <p><strong>See Also:</strong> <a href="WeierstrassE1.html"><code>WeierstrassE1</code></a> · <a href="WeierstrassE2.html"><code>WeierstrassE2</code></a> · <a href="WeierstrassE3.html"><code>WeierstrassE3</code></a> · <a href="WeierstrassEta1.html"><code>WeierstrassEta1</code></a> · <a href="WeierstrassEta2.html"><code>WeierstrassEta2</code></a> · <a href="WeierstrassEta3.html"><code>WeierstrassEta3</code></a> · <a href="WeierstrassHalfPeriodW1.html"><code>WeierstrassHalfPeriodW1</code></a> · <a href="WeierstrassHalfPeriodW2.html"><code>WeierstrassHalfPeriodW2</code></a></p>
 <p>The invariants <code>[g2, g3]</code> of a lattice given by its half-periods <code>[w1, w3]</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Wolfram <code>WeierstrassInvariants[{w1, w3}]</code>; the inverse map of <code>WeierstrassHalfPeriods</code>. The half-period ratio must not be real.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">WeierstrassInvariants([WeierstrassHalfPeriodW1([1, 0]), WeierstrassHalfPeriodW3([1, 0])])[0]; // =&gt; 1.0000000000000004</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="WeierstrassHalfPeriods.html"><code>WeierstrassHalfPeriods</code></a>.</p>
 </div>
 </body>

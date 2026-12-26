@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; perceptronLoss</div>
 </header>
-<h1>perceptronLoss</h1>
+<h1 id="perceptronloss">perceptronLoss</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/scalar-losses.ts"><code>functions/src/scalar/scalar-losses.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">perceptronLoss(): ScalarLossDescriptor</code></pre>
 <p><strong>See Also:</strong> <a href="../a-f/dwdMarginLoss.html"><code>dwdMarginLoss</code></a> · <a href="../a-f/epsilonInsLoss.html"><code>epsilonInsLoss</code></a> · <a href="../a-f/expLoss.html"><code>expLoss</code></a> · <a href="../g-n/hingeLoss.html"><code>hingeLoss</code></a> · <a href="../g-n/huberLoss.html"><code>huberLoss</code></a> · <a href="../g-n/l1DistLoss.html"><code>l1DistLoss</code></a> · <a href="../g-n/l1EpsilonInsLoss.html"><code>l1EpsilonInsLoss</code></a> · <a href="../g-n/l1HingeLoss.html"><code>l1HingeLoss</code></a></p>
 <p>Perceptron margin loss as a <code>ScalarLossDescriptor</code> (<code>LossFunctions.PerceptronLoss()</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>L(a) = max(0, -a)</code> where <code>a = obs * pred</code> and <code>obs ∈ {-1, +1}</code>; the loss is <code>0</code> when the prediction agrees with the target, also with a small margin.</li><li>The descriptor is <code>{ name: 'perceptron', kind: 'margin', differentiable: true, value, deriv }</code>; the derivative is <code>-obs</code> for <code>a &lt; 0</code> and <code>0</code> for <code>a &gt;= 0</code>.</li><li>The function is marked <code>differentiable: true</code> (the piecewise subgradient keeps the fitter running), although the loss is flat off the decision boundary.</li><li><code>value(pred, obs, weight?)</code> and <code>deriv(pred, obs, weight?)</code> multiply by an optional <code>weight</code> (default <code>1</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">perceptronLoss().name; // =&gt; 'perceptron'
 perceptronLoss().value(0.5, 1); // =&gt; 0
 perceptronLoss().value(-0.5, 1); // =&gt; 0.5</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">perceptronLoss().deriv(-0.5, 1); // =&gt; -1
 perceptronLoss().deriv(0.5, 1); // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g-n/hingeLoss.html"><code>hingeLoss</code></a> for the margin-of-one version, and <a href="../t-z/zeroOneLoss.html"><code>zeroOneLoss</code></a>.</p>
 </div>
 </body>

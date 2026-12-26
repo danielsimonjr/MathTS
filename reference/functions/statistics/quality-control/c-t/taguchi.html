@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">quality-control</a> &rsaquo; taguchi</div>
 </header>
-<h1>taguchi</h1>
+<h1 id="taguchi">taguchi</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/quality-control/taguchi.ts"><code>statistics/src/quality-control/taguchi.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">taguchi(spec: TaguchiArrayName | number | readonly number[], opts?: TaguchiOptions): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="mtaguchi.html"><code>mtaguchi</code></a> · <a href="taguchiDOE.html"><code>taguchiDOE</code></a> · <a href="taguchiTypes.html"><code>taguchiTypes</code></a></p>
 <p>Taguchi orthogonal array design matrix (the Mathcad name).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>taguchi(spec, opts?)</code> takes an array name ('L4' to 'L32'), a factor count (with <code>{ levels }</code>) or an explicit per-factor level count array such as <code>[2, 3, 3, 3]</code>; the runs carry 1-based levels.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">taguchi('L8').length; // =&gt; 8
 taguchi('L8')[0]; // =&gt; [1, 1, 1, 1, 1, 1, 1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="taguchiDOE.html"><code>taguchiDOE</code></a> builds the labeled object.</p>
 </div>
 </body>

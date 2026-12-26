@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">triangulation</a> &rsaquo; triangulationIsConnected</div>
 </header>
-<h1>triangulationIsConnected</h1>
+<h1 id="triangulationisconnected">triangulationIsConnected</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/triangulation/triangulation.ts"><code>geometry/src/triangulation/triangulation.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,10 +57,10 @@ th { background: var(--surface); }
 triangulationIsConnected(tr: Triangulation, pairs: readonly (readonly [number, number])[]): boolean[]</code></pre>
 <p><strong>See Also:</strong> <a href="barycentricToCartesian.html"><code>barycentricToCartesian</code></a> · <a href="circumcenter.html"><code>circumcenter</code></a> · <a href="edgeAttachments.html"><code>edgeAttachments</code></a> · <a href="edges.html"><code>edges</code></a> · <a href="faceNormal.html"><code>faceNormal</code></a> · <a href="featureEdges.html"><code>featureEdges</code></a> · <a href="freeBoundary.html"><code>freeBoundary</code></a> · <a href="incenter.html"><code>incenter</code></a></p>
 <p>Whether one or many vertex pairs are connected by an edge.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Overloads: <code>triangulationIsConnected(tr, v1, v2)</code> answers one pair; <code>triangulationIsConnected(tr, pairs)</code> takes a batch of <code>[u, v]</code> pairs and answers with a boolean array (MATLAB <code>isConnected</code> parity).</li><li>Connected means the two vertex indices appear together in at least one simplex — a topological edge, not a distance test.</li><li>This function is named <code>triangulationIsConnected</code> to avoid the graph-connectivity <code>isConnected</code> of the same package.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const tr = triangulation(
   [
     [0, 1, 2],
@@ -76,8 +76,8 @@ triangulationIsConnected(tr: Triangulation, pairs: readonly (readonly [number, n
 triangulationIsConnected(tr, 0, 2); // =&gt; true
 triangulationIsConnected(tr, 0, 3); // =&gt; true</code></pre>
 <p>Both pairs share a simplex (<code>[0, 2]</code> is the interior edge, <code>[0, 3]</code> the closing edge).</p>
-<h2>See Also</h2>
-<p><code>vertexAttachments</code> shows which simplices connect a vertex; <code>edges</code> lists the edge set itself.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="vertexAttachments.html"><code>vertexAttachments</code></a> shows which simplices connect a vertex; <a href="edges.html"><code>edges</code></a> lists the edge set itself.</p>
 </div>
 </body>
 </html>

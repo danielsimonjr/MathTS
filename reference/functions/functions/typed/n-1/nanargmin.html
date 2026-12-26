@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; nanargmin</div>
 </header>
-<h1>nanargmin</h1>
+<h1 id="nanargmin">nanargmin</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/axis-reductions/index-extrema.ts"><code>functions/src/typed/axis-reductions/index-extrema.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,21 @@ th { background: var(--surface); }
 <pre><code class="language-ts">nanargmin(a: ArrayOpsInput, axis?: number | null | ArgExtremumOptions, options?: ArgExtremumOptions): number | NestedValues&lt;number&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../a-1/argmax.html"><code>argmax</code></a> · <a href="../a-1/argmin.html"><code>argmin</code></a> · <a href="../c-4/countNonzero.html"><code>countNonzero</code></a> · <a href="nanargmax.html"><code>nanargmax</code></a></p>
 <p>Index of the smallest value with <code>NaN</code> ignored (<code>numpy.nanargmin</code>).</p>
-<h2>Details</h2>
-<ul><li><code>a</code> — Array input.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li>The zero-based index refers to the original positions, including gaps left by <code>NaN</code>. Ties select the first smallest value. Without an axis the index refers to the flattened array.</li><li>A slice containing only <code>NaN</code> has no valid index and raises a <code>RangeError</code>.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">nanargmin([1, NaN, 3]); // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h3 id="scope">Scope</h3>
+<p>Read the column index in each row. The tie in the first row goes to column one.</p>
+<pre><code class="language-ts">nanargmin(
+  [
+    [NaN, 3, 3],
+    [4, NaN, 2],
+  ],
+  1
+); // =&gt; [1, 2]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-1/argmin.html"><code>argmin</code></a> treats the first <code>NaN</code> as the smallest.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; lambdaComponents</div>
 </header>
-<h1>lambdaComponents</h1>
+<h1 id="lambdacomponents">lambdaComponents</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/cuts-connectivity.ts"><code>functions/src/graph/parity-1660/cuts-connectivity.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">lambdaComponents(input: GraphInput, vertices?: readonly GraphNodeRef[]): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../f-1/findEdgeCut.html"><code>findEdgeCut</code></a> · <a href="../f-1/findEdgeIndependentPaths.html"><code>findEdgeIndependentPaths</code></a> · <a href="../f-1/findVertexCut.html"><code>findVertexCut</code></a> · <a href="../f-1/findVertexIndependentPaths.html"><code>findVertexIndependentPaths</code></a> · <a href="../i-2/isKEdgeConnectedGraph.html"><code>isKEdgeConnectedGraph</code></a> · <a href="../i-2/isKVertexConnectedGraph.html"><code>isKVertexConnectedGraph</code></a> · <a href="kCoreComponents.html"><code>kCoreComponents</code></a> · <a href="kEdgeConnectedComponents.html"><code>kEdgeConnectedComponents</code></a></p>
 <p>Lambda components, also called lambda sets.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>A lambda set holds vertex sets in which every two vertices are joined by more edge-disjoint paths than an inside vertex and an outside vertex are.</li><li>In a directed graph the smaller of the two directions counts, and parallel edges count separately.</li><li>Lambda sets are nested or disjoint, so a connected graph is one lambda set.</li><li><code>vertices</code> restricts the output to the sets that contain one of the given vertices.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">lambdaComponents(cycleGraph(4)); // =&gt; [[0,1,2,3]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="luccioSamiComponents.html"><code>luccioSamiComponents</code></a>, <a href="kEdgeConnectedComponents.html"><code>kEdgeConnectedComponents</code></a>, <a href="../e/edgeConnectivity.html"><code>edgeConnectivity</code></a>.</p>
 </div>
 </body>

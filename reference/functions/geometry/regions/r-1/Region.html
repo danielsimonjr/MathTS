@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; Region</div>
 </header>
-<h1>Region</h1>
+<h1 id="region">Region</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-base.ts"><code>geometry/src/regions/region-base.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">Region(input: RegionObject | Polyshape): RegionObject</code></pre>
 <p><strong>See Also:</strong> <a href="RegionDimension.html"><code>RegionDimension</code></a> · <a href="../s/SignedRegionDistance.html"><code>SignedRegionDistance</code></a> · <a href="../i-l/isRegionObject.html"><code>isRegionObject</code></a> · <a href="../s/surfaceArea.html"><code>surfaceArea</code></a> · <a href="../t-y/volume.html"><code>volume</code></a></p>
 <p>Validates or wraps a geometric region object (Mathematica <code>Region</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>An existing <code>RegionObject</code> is returned unchanged: <code>Region</code> is idempotent.</li><li>A <code>Polyshape</code> is wrapped into a 2-D <code>RegionObject</code> (<code>kind = 'PolyshapeRegion'</code>) with exact area, boundary measure, containment through the polyshape's point-in-rings test, and signed distance to its edges.</li><li>Other inputs throw <code>TypeError</code> with <code>Region: expected a RegionObject or Polyshape</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = Region(Disk());
 r.measure(); // =&gt; 3.141592653589793</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <ul><li><code>Region({})</code> throws <code>TypeError</code>.</li></ul>
-<h2>See Also</h2>
-<p><code>isRegionObject</code>, <code>RegionDimension</code>, and <code>Polyshape</code> helpers (<code>regionQ</code>).</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../i-l/isRegionObject.html"><code>isRegionObject</code></a>, <a href="RegionDimension.html"><code>RegionDimension</code></a>, and <code>Polyshape</code> helpers (<a href="../r-2/regionQ.html"><code>regionQ</code></a>).</p>
 </div>
 </body>
 </html>

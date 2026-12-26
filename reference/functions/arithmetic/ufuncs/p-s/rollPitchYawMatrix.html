@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">ufuncs</a> &rsaquo; rollPitchYawMatrix</div>
 </header>
-<h1>rollPitchYawMatrix</h1>
+<h1 id="rollpitchyawmatrix">rollPitchYawMatrix</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/ufuncs/coordinates-angles.ts"><code>arithmetic/src/ufuncs/coordinates-angles.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">rollPitchYawMatrix(angles: readonly [number, number, number] | number[], axes?: readonly [number, number, number] | number[]): Mat3</code></pre>
 <p><strong>See Also:</strong> <a href="../a-e/angleBisector.html"><code>angleBisector</code></a> · <a href="../a-e/anglePath.html"><code>anglePath</code></a> · <a href="../a-e/anglePath3D.html"><code>anglePath3D</code></a> · <a href="../a-e/angleVector.html"><code>angleVector</code></a> · <a href="../a-e/circlePoints.html"><code>circlePoints</code></a> · <a href="../a-e/dihedralAngle.html"><code>dihedralAngle</code></a> · <a href="../a-e/eulerMatrix.html"><code>eulerMatrix</code></a> · <a href="../f-n/fromPolarCoordinates.html"><code>fromPolarCoordinates</code></a></p>
 <p>Construct a 3x3 roll-pitch-yaw rotation matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rollPitchYawMatrix([alpha, beta, gamma])</code> returns <code>R_z(gamma) <em> R_y(beta) </em> R_x(alpha)</code> by default.</li><li>It is equivalent to <code>eulerMatrix([gamma, beta, alpha], [c, b, a])</code> for the supplied axes.</li><li>The default axes are <code>[1, 2, 3]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">rollPitchYawMatrix([0, 0, 0]); // =&gt; [[1, 0, 0], [0, 1, 0], [0, 0, 1]]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">rollPitchYawMatrix([0, 0, Math.PI / 2]); // =&gt; [[6.123233995736766e-17, -1, 0], [1, 6.123233995736766e-17, 0], [0, 0, 1]]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">const r = rollPitchYawMatrix([0.1, 0.2, 0.3]);
 r.length === 3 &amp;&amp; r[0].length === 3; // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>eulerMatrix</code>, <code>rotationMatrix</code>, and <code>anglePath3D</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../a-e/eulerMatrix.html"><code>eulerMatrix</code></a>, <a href="../../../functions/factories/m-r/rotationMatrix.html"><code>rotationMatrix</code></a>, and <a href="../a-e/anglePath3D.html"><code>anglePath3D</code></a>.</p>
 </div>
 </body>
 </html>

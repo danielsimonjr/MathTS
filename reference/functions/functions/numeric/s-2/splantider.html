@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; splantider</div>
 </header>
-<h1>splantider</h1>
+<h1 id="splantider">splantider</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/dierckx-splines/spline-calculus.ts"><code>functions/src/numeric/dierckx-splines/spline-calculus.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,15 +58,15 @@ splantider(tck: CurveTckInput, n?: number): ScalarTck | CurveTck
 splantider(tck: CurveTckInput, n = 1): ScalarTck | CurveTck</code></pre>
 <p><strong>See Also:</strong> <a href="spalde.html"><code>spalde</code></a> · <a href="splder.html"><code>splder</code></a> · <a href="splinsert.html"><code>splinsert</code></a> · <a href="splint.html"><code>splint</code></a> · <a href="../s-3/sproot.html"><code>sproot</code></a></p>
 <p>Antiderivative spline via splprep-style calculus (SciPy <code>splantider</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>splantider(spl, x0?)</code> returns the spline whose derivative is the input spline, integrating from <code>x0</code> (or the left knot) outward — the SciPy-style companion of <code>splder</code> that keeps the B-form.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Integrate the quadratic step spline and differentiate back:</p>
 <pre><code class="language-ts">const F = splantider({ t: [0, 0, 0, 1, 1, 1], c: [0, 0, 1], k: 2 });
 splev(1, F); // =&gt; 0.3333333333333333</code></pre>
-<h2>See Also</h2>
-<p><code>splder</code> is the inverse operation, and <code>fnint</code> the MATLAB-named integral.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="splder.html"><code>splder</code></a> is the inverse operation, and <a href="../f-2/fnint.html"><code>fnint</code></a> the MATLAB-named integral.</p>
 </div>
 </body>
 </html>

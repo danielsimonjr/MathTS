@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; csaps</div>
 </header>
-<h1>csaps</h1>
+<h1 id="csaps">csaps</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/matlab-forms.ts"><code>functions/src/numeric/splines-and-interpolation/matlab-forms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -59,17 +59,17 @@ csaps(x: SplineVectorInput, y: SplineVectorInput, p: number | undefined, xx: Spl
 csaps(x: SplineVectorInput, y: SplineVectorInput, p?: number, xx?: number | SplineVectorInput, w?: SplineVectorInput): CsapsPPForm | number | number[]</code></pre>
 <p><strong>See Also:</strong> <a href="cscvn.html"><code>cscvn</code></a> · <a href="../r-2/rpmak.html"><code>rpmak</code></a> · <a href="../r-2/rscvn.html"><code>rscvn</code></a> · <a href="../r-2/rsmak.html"><code>rsmak</code></a></p>
 <p>Cubic smoothing spline with a smoothing parameter (MATLAB <code>csaps</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>csaps(x, y, p?)</code> minimizes <code>p <em> sum w_i (y_i - f(x_i))^2 + (1 - p) </em> integral (f'')^2</code> with the Reinsch/de Boor pentadiagonal solve, returning a <code>CsapsPPForm</code> that records the chosen <code>p</code> in <code>.smoothing</code>.</li><li><code>p = 1</code> is the exact natural spline interpolant, <code>p = 0</code> the weighted least-squares line, and an omitted or negative <code>p</code> picks the automatic parameter — <code>p = 1 / (1 + h^3 / 6)</code> scaled by the average spacing.</li><li><code>csaps(x, y, p, xx, w?)</code> evaluates at one point or a vector; <code>w</code> holds strictly positive weights.</li><li><code>x</code> needs at least 2 strictly increasing values.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Fit and evaluate with the returned piecewise form:</p>
 <pre><code class="language-ts">ppval(csaps([0, 1, 2, 3, 4], [0, 1, 4, 9, 16], 1), 2.5); // =&gt; 6.232142857142858</code></pre>
 <p>The smoothing parameter sweeps between interpolant and line:</p>
 <pre><code class="language-ts">csaps([0, 1, 2, 3], [0, 1, 4, 9], 1, 2.5); // =&gt; 6.35
 csaps([0, 1, 2, 3], [0, 1, 4, 9], 0.5, 2.5); // =&gt; 6.455882352941177</code></pre>
-<h2>See Also</h2>
-<p><a href="csape.html"><code>spaps</code>(../s-2/spaps.md) smooths to a residual tolerance instead, [<code>csape</code></a> interpolates with end conditions, and <a href="../e/EstimatedBackground.html"><code>EstimatedBackground</code></a> is an application of the same idea.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../s-2/spaps.html"><code>spaps</code></a> smooths to a residual tolerance instead, <a href="csape.html"><code>csape</code></a> interpolates with end conditions, and <a href="../e/EstimatedBackground.html"><code>EstimatedBackground</code></a> is an application of the same idea.</p>
 </div>
 </body>
 </html>

@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; riceDist</div>
 </header>
-<h1>riceDist</h1>
+<h1 id="ricedist">riceDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/shape-families/rice.ts"><code>statistics/src/families/shape-families/rice.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">riceDist(nu: f64, sigma?: f64): Distribution</code></pre>
 <p>Rice (Rician) distribution: the length of a 2-D normal vector.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The noncentrality <code>nu</code> must be a finite non-negative number and the scale <code>sigma</code> positive.</li><li>Each axis is normal with standard deviation <code>sigma</code>; the mean is at distance <code>nu</code> from the origin.</li><li><code>riceDist(0, sigma)</code> is the Rayleigh law.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">riceDist(0, 1).mean; // =&gt; 1.2533141373155001
 riceDist(0, 1).variance; // =&gt; 0.4292036732051034</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r/rayleighDist.html"><code>rayleighDist</code></a>, <a href="../n-o/nakagamiDist.html"><code>nakagamiDist</code></a>, <a href="../h-j/hoytDist.html"><code>hoytDist</code></a>, and <a href="../a-b/beckmannDist.html"><code>beckmannDist</code></a>.</p>
 </div>
 </body>

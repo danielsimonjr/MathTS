@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; vertexBC</div>
 </header>
-<h1>vertexBC</h1>
+<h1 id="vertexbc">vertexBC</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-model/fe-descriptors.ts"><code>functions/src/pde/pde-model/fe-descriptors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">vertexBC(options: PDEBCInput): PDEBCDescriptor</code></pre>
 <p><strong>See Also:</strong> <a href="../a-d/cellIC.html"><code>cellIC</code></a> · <a href="../a-d/cellLoad.html"><code>cellLoad</code></a> · <a href="../e-f/edgeBC.html"><code>edgeBC</code></a> · <a href="../e-f/edgeIC.html"><code>edgeIC</code></a> · <a href="../e-f/edgeLoad.html"><code>edgeLoad</code></a> · <a href="../e-f/faceBC.html"><code>faceBC</code></a> · <a href="../e-f/faceIC.html"><code>faceIC</code></a> · <a href="../e-f/faceLoad.html"><code>faceLoad</code></a></p>
 <p>Vertex boundary condition descriptor for an <code>FEModel</code> (MATLAB <code>vertexBC</code>).</p>
-<h2>Details</h2>
-<ul><li><code>vertexBC(options)</code> validates condition fields such as <code>Constraint</code> (<code>'fixed'</code>), displacement components and <code>Temperature</code>, and returns a frozen descriptor with <code>kind: 'vertexBC'</code>.</li><li>The descriptor carries values only — attach it to vertex IDs through the model API.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>vertexBC(options)</code> validates condition fields such as <code>Constraint</code> (<code>'fixed'</code>), displacement components and <code>Temperature</code>, and returns a descriptor with <code>kind: 'vertexBC'</code>.</li><li>The descriptor carries values only — attach it to vertex IDs through the model API.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const d = vertexBC({ Constraint: 'fixed' });
 d.kind; // =&gt; 'vertexBC'
 d.Constraint; // =&gt; 'fixed'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e-f/edgeBC.html"><code>edgeBC</code></a> and <a href="../e-f/faceBC.html"><code>faceBC</code></a>, and <a href="vertexLoad.html"><code>vertexLoad</code></a> for the load counterpart.</p>
 </div>
 </body>

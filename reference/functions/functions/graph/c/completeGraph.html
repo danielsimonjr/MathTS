@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; completeGraph</div>
 </header>
-<h1>completeGraph</h1>
+<h1 id="completegraph">completeGraph</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1659/graph-generators.ts"><code>functions/src/graph/parity-1659/graph-generators.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,22 +56,22 @@ th { background: var(--surface); }
 <pre><code class="language-ts">completeGraph(nOrParts: number | readonly number[], options: FamilyGraphOptions = {}): Graph</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/buckyballGraph.html"><code>buckyballGraph</code></a> · <a href="../a-b/butterflyGraph.html"><code>butterflyGraph</code></a> · <a href="cayleyGraph.html"><code>cayleyGraph</code></a> · <a href="circulantGraph.html"><code>circulantGraph</code></a> · <a href="completeKaryTree.html"><code>completeKaryTree</code></a> · <a href="cycleGraph.html"><code>cycleGraph</code></a> · <a href="../d/deBruijnGraph.html"><code>deBruijnGraph</code></a> · <a href="../p-r/randomGraph.html"><code>randomGraph</code></a></p>
 <p>Construct a complete graph $K_n$ or a complete multipartite graph $K_{n_1, n_2, \dots}$.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>completeGraph(n)</code> joins every pair of the <code>n</code> vertices with one edge, so the edge count is $n(n-1)/2$.</li><li><code>completeGraph([n1, n2, ...])</code> joins every vertex of one part to every vertex of another part and keeps each part independent, so the edge count is the sum of the cross products.</li><li><code>options.directed</code> builds a <a href="../d/digraph.html"><code>digraph</code></a> instead; every unordered pair then becomes two edges.</li><li>The vertex count must be a non-negative integer, and the allocation size is checked before the edges are built.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const k5 = completeGraph(5);
 numNodes(k5); // =&gt; 5
 numEdges(k5); // =&gt; 10</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const k = completeGraph([2, 3]);
 numNodes(k); // =&gt; 5
 numEdges(k); // =&gt; 6</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>A directed complete graph holds both orientations of each pair:</p>
 <pre><code class="language-ts">const d = completeGraph(3, { directed: true });
 numEdges(d); // =&gt; 6</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="completeKaryTree.html"><code>completeKaryTree</code></a>, <a href="cycleGraph.html"><code>cycleGraph</code></a>, <a href="../g-1/graphComplement.html"><code>graphComplement</code></a>.</p>
 </div>
 </body>

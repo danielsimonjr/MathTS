@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; shellRegion</div>
 </header>
-<h1>shellRegion</h1>
+<h1 id="shellregion">shellRegion</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-offsets/region-offsets.ts"><code>geometry/src/regions/region-offsets/region-offsets.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">shellRegion(region: RegionInput, thickness: number): GeometricRegionSpec | SpatialRegionObject</code></pre>
 <p><strong>See Also:</strong> <a href="../r-1/regionBoundary.html"><code>regionBoundary</code></a> · <a href="../r-1/regionDilation.html"><code>regionDilation</code></a> · <a href="../r-1/regionErosion.html"><code>regionErosion</code></a></p>
 <p>Hollow shell along the boundary of a solid region (Mathematica <code>ShellRegion</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The shell is the set of points of the region within <code>thickness</code> of its boundary; a thickness beyond the inradius returns the region itself.</li><li>The wall follows the boundary exactly for round regions, polygons and convex polyhedra.</li><li>Both region families are accepted; the result is a region specification.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">shellRegion(cuboid([0, 0, 0], [1, 1, 1]), 0.1).measure(); // =&gt; 0.4880000000000002</code></pre>
-<h2>See Also</h2>
-<p><code>regionBoundary</code>, <code>regionDilation</code>, and <code>regionErosion</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../r-1/regionBoundary.html"><code>regionBoundary</code></a>, <a href="../r-1/regionDilation.html"><code>regionDilation</code></a>, and <a href="../r-1/regionErosion.html"><code>regionErosion</code></a>.</p>
 </div>
 </body>
 </html>

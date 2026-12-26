@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; meshCellQuality</div>
 </header>
-<h1>meshCellQuality</h1>
+<h1 id="meshcellquality">meshCellQuality</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-queries/mesh-cells.ts"><code>geometry/src/regions/region-queries/mesh-cells.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,13 +57,13 @@ th { background: var(--surface); }
 meshCellQuality(mesh: MeshInput, sel?: MeshCellSelector): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="maxCellMeasure.html"><code>maxCellMeasure</code></a> · <a href="meshCellCentroid.html"><code>meshCellCentroid</code></a> · <a href="meshCellCount.html"><code>meshCellCount</code></a> · <a href="meshCellIndex.html"><code>meshCellIndex</code></a> · <a href="meshCellMeasure.html"><code>meshCellMeasure</code></a> · <a href="meshCells.html"><code>meshCells</code></a> · <a href="meshCoordinates.html"><code>meshCoordinates</code></a> · <a href="meshPrimitives.html"><code>meshPrimitives</code></a></p>
 <p>Shape quality of mesh cells in <code>[0, 1]</code> (Mathematica <code>MeshCellQuality</code> role parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>1</code> for a regular cell, <code>0</code> for a degenerate one. Points and segments have quality <code>1</code>.</li><li>An <code>n</code>-gon scores <code>4 <em> tan(pi / n) </em> A / sum(l^2)</code> (<code>4 <em> sqrt(3) </em> A / sum(l^2)</code> for a triangle); a tetrahedron <code>12 * (3V)^(2/3) / sum(l^2)</code>; a hexahedron its smallest scaled Jacobian.</li><li>Default selector: every top-dimensional cell.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">meshCellQuality(boundaryDiscretizeRegion(ellipsoid([0, 0, 0], [1, 1, 1])), [2, 0]); // =&gt; 1</code></pre>
-<h2>See Also</h2>
-<p><code>meshQualityGoal</code>, <code>findMeshDefects</code>, and <code>meshCellMeasure</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="meshQualityGoal.html"><code>meshQualityGoal</code></a>, <a href="../d-f/findMeshDefects.html"><code>findMeshDefects</code></a>, and <a href="meshCellMeasure.html"><code>meshCellMeasure</code></a>.</p>
 </div>
 </body>
 </html>

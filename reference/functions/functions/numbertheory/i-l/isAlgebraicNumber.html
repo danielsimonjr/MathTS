@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; isAlgebraicNumber</div>
 </header>
-<h1>isAlgebraicNumber</h1>
+<h1 id="isalgebraicnumber">isAlgebraicNumber</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/algebraic-number.ts"><code>functions/src/numbertheory/parity-1662/algebraic-number.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">isAlgebraicNumber(value: unknown): value is AlgebraicNumber</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/algebraicIntegerQ.html"><code>algebraicIntegerQ</code></a> · <a href="../a-b/algebraicNumber.html"><code>algebraicNumber</code></a> · <a href="../a-b/algebraicNumberDenominator.html"><code>algebraicNumberDenominator</code></a> · <a href="../a-b/algebraicNumberNorm.html"><code>algebraicNumberNorm</code></a> · <a href="../a-b/algebraicNumberPolynomial.html"><code>algebraicNumberPolynomial</code></a> · <a href="../a-b/algebraicNumberTrace.html"><code>algebraicNumberTrace</code></a> · <a href="../a-b/algebraicUnitQ.html"><code>algebraicUnitQ</code></a></p>
 <p>Test at runtime whether a value is an exact AlgebraicNumber object.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>isAlgebraicNumber(value)</code> returns true only for an object with the <code>AlgebraicNumber</code> type tag, a minimal-polynomial array, and the expected internal fields.</li><li>It is a type guard used by the algebraic-number predicates and arithmetic functions.</li><li>Ordinary numbers, fractions, and arbitrary objects return false.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">isAlgebraicNumber(algebraicNumber([-2, 0, 1])); // =&gt; true
 isAlgebraicNumber(5); // =&gt; false</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">isAlgebraicNumber(null); // =&gt; false</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-b/algebraicNumber.html"><code>algebraicNumber</code></a> for constructing the object and <a href="../a-b/algebraicIntegerQ.html"><code>algebraicIntegerQ</code></a> for a mathematical integrality test.</p>
 </div>
 </body>

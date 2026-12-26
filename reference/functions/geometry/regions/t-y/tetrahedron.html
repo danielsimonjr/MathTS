@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; tetrahedron</div>
 </header>
-<h1>tetrahedron</h1>
+<h1 id="tetrahedron">tetrahedron</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/p4-shapes-winding.ts"><code>geometry/src/regions/p4-shapes-winding.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">tetrahedron(vertices?: readonly [readonly number[], readonly number[], readonly number[], readonly number[]]): TetrahedronRegion</code></pre>
 <p><strong>See Also:</strong> <a href="../s/solidRegionQ.html"><code>solidRegionQ</code></a> · <a href="../s/spatialObservationRegionQ.html"><code>spatialObservationRegionQ</code></a> · <a href="../s/sphere.html"><code>sphere</code></a> · <a href="../s/sphericalShell.html"><code>sphericalShell</code></a> · <a href="../s/sssTriangle.html"><code>sssTriangle</code></a> · <a href="torus.html"><code>torus</code></a> · <a href="triangleCenter.html"><code>triangleCenter</code></a> · <a href="tube.html"><code>tube</code></a></p>
 <p>Tetrahedron region (Mathematica <code>Tetrahedron</code> parity).</p>
-<h2>Details</h2>
-<ul><li><code>tetrahedron()</code> is the standard unit tetrahedron; four explicit vertices build any tetrahedron.</li><li>The measure is the exact simplex volume <code>|det| / 6</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>tetrahedron()</code> builds a regular tetrahedron centered at the origin with unit edge length and volume <code>√2 / 12</code>. Pass four vertices to define a different tetrahedron.</li><li>The volume is one sixth of the absolute determinant of the three edge vectors from the first vertex.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">tetrahedron().measure(); // =&gt; 0.11785113019775789
 tetrahedron([
   [0, 0, 0],
@@ -67,8 +67,8 @@ tetrahedron([
   [0, 1, 0],
   [0, 0, 1],
 ]).measure(); // =&gt; 0.16666666666666666</code></pre>
-<h2>See Also</h2>
-<p><code>pyramid</code>, <code>Simplex</code>, and <code>uniformPolyhedron</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../o-p/pyramid.html"><code>pyramid</code></a>, <a href="../s/Simplex.html"><code>Simplex</code></a>, and <a href="uniformPolyhedron.html"><code>uniformPolyhedron</code></a>.</p>
 </div>
 </body>
 </html>

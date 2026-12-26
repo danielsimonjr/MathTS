@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; tautologyQ</div>
 </header>
-<h1>tautologyQ</h1>
+<h1 id="tautologyq">tautologyQ</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/boolean-algebra.ts"><code>functions/src/combinatorics/boolean-algebra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">tautologyQ(expr: BooleanExprInput, vars?: readonly string[]): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/booleanConsecutiveFunction.html"><code>booleanConsecutiveFunction</code></a> · <a href="../a-b/booleanConvert.html"><code>booleanConvert</code></a> · <a href="../a-b/booleanCountingFunction.html"><code>booleanCountingFunction</code></a> · <a href="../a-b/booleanFunction.html"><code>booleanFunction</code></a> · <a href="../a-b/booleanMaxterms.html"><code>booleanMaxterms</code></a> · <a href="../a-b/booleanMinimize.html"><code>booleanMinimize</code></a> · <a href="../a-b/booleanMinterms.html"><code>booleanMinterms</code></a> · <a href="../a-b/booleanTable.html"><code>booleanTable</code></a></p>
 <p>Test whether a Boolean expression is true under every assignment.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>tautologyQ(expr)</code> returns true when every truth assignment satisfies <code>expr</code>.</li><li>The optional <code>vars</code> array fixes the variable list, so an unused variable still contributes both of its assignments.</li><li>More than 20 variables throws <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">tautologyQ('a || !a'); // =&gt; true
 tautologyQ('a &amp;&amp; b'); // =&gt; false</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">tautologyQ('a || !a', ['a', 'unused']); // =&gt; true
 tautologyQ('a &amp;&amp; !a'); // =&gt; false</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="satisfiableQ.html"><code>satisfiableQ</code></a> for existence, <a href="satisfiabilityCount.html"><code>satisfiabilityCount</code></a> for the count, and <a href="unateQ.html"><code>unateQ</code></a> for monotonicity.</p>
 </div>
 </body>

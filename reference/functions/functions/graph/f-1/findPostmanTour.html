@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; findPostmanTour</div>
 </header>
-<h1>findPostmanTour</h1>
+<h1 id="findpostmantour">findPostmanTour</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/matching-tours.ts"><code>functions/src/graph/parity-1660/matching-tours.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">findPostmanTour(input: GraphInput): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="findEdgeCover.html"><code>findEdgeCover</code></a> · <a href="findIndependentEdgeSet.html"><code>findIndependentEdgeSet</code></a> · <a href="../m-o/maximumBipartiteMatching.html"><code>maximumBipartiteMatching</code></a></p>
 <p>Shortest closed walk that uses every edge at least once (the Chinese postman problem).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>An undirected graph pairs its odd vertices by a minimum-weight perfect matching of their distances; a directed graph removes the degree imbalance by a minimum-cost flow.</li><li>An Eulerian cycle of the graph with the repeated edges is the tour, so the first vertex repeats at the end.</li><li>Edge weights are lengths, and a negative weight throws <code>RangeError</code>.</li><li>Returns <code>[]</code> when no tour exists: no edges, edges in different components, or, for a directed graph, no strong connectivity.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">findPostmanTour(pathGraph(3)); // =&gt; [0,1,2,1,0]
 findPostmanTour(cycleGraph(4)).length; // =&gt; 5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="findEulerianCycle.html"><code>findEulerianCycle</code></a>, <a href="../i-1/isEulerianGraph.html"><code>isEulerianGraph</code></a>, <a href="findHamiltonianCycle.html"><code>findHamiltonianCycle</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-functions</a> &rsaquo; betaincinv</div>
 </header>
-<h1>betaincinv</h1>
+<h1 id="betaincinv">betaincinv</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-functions/scipy-special-aliases.ts"><code>statistics/src/distribution-functions/scipy-special-aliases.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -59,12 +59,12 @@ betaincinv(args_0: number, args_1: number, args_2: number): number
 betaincinv(...args: unknown[]): number | Float64Array&lt;ArrayBufferLike&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="bdtr.html"><code>bdtr</code></a> · <a href="../c-e/chdtri.html"><code>chdtri</code></a> · <a href="../c-e/entr.html"><code>entr</code></a> · <a href="../f-k/gammainccinv.html"><code>gammainccinv</code></a> · <a href="../f-k/gammaincinv.html"><code>gammaincinv</code></a> · <a href="../f-k/gdtr.html"><code>gdtr</code></a> · <a href="../f-k/gdtrix.html"><code>gdtrix</code></a> · <a href="../f-k/klDiv.html"><code>klDiv</code></a></p>
 <p>Inverse of the regularized incomplete beta function: solves <code>I_x(a, b) = y</code> for <code>x</code> (<code>scipy.special.betaincinv</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Guarded closed forms at <code>a = 1</code> and <code>b = 1</code>, reflection at <code>y &gt; 0.5</code>, and a bracketed Newton-bisection loop to about one ulp.</li><li>Works on scalars, a <code>Float64Array</code> against fixed <code>a</code> and <code>b</code>, and three element-wise <code>Float64Array</code>s.</li><li>A parameter <code>a</code> or <code>b</code> that is not positive gives NaN.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">betaincinv(2, 3, 0.6875000000000008); // =&gt; 0.5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="betaCDF.html"><code>betaCDF</code></a> evaluates <code>I_x(a, b)</code> directly.</p>
 </div>
 </body>

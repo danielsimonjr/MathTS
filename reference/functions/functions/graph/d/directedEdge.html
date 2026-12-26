@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; directedEdge</div>
 </header>
-<h1>directedEdge</h1>
+<h1 id="directededge">directedEdge</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1659/graph-object.ts"><code>functions/src/graph/parity-1659/graph-object.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,20 +56,20 @@ th { background: var(--surface); }
 <pre><code class="language-ts">directedEdge(from: GraphNodeRef, to: GraphNodeRef, weight: number = 1, options?: { readonly capacity?: number; readonly attributes?: Readonly&lt;Record&lt;string, unknown&gt;&gt; }): DirectedEdgeSpec</code></pre>
 <p><strong>See Also:</strong> <a href="digraph.html"><code>digraph</code></a> · <a href="../g-1/graph.html"><code>graph</code></a></p>
 <p>Typed directed edge specification <code>DirectedEdge[u, v]</code> for the graph constructors and edge editors.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns a frozen specification <code>{ directed: true, from, to, weight, capacity?, attributes? }</code>; <code>from</code> and <code>to</code> accept a vertex index or a vertex name.</li><li>The weight defaults to <code>1</code>; <code>options.capacity</code> and <code>options.attributes</code> are copied onto the specification when given.</li><li><code>from</code> and <code>to</code> must be a number or a string, a numeric endpoint must be a non-negative integer, and the weight and capacity must be finite numbers; otherwise the call throws.</li><li>The specification is accepted by <a href="../g-1/graph.html"><code>graph</code></a>, <a href="digraph.html"><code>digraph</code></a>, <a href="../a-b/addEdge.html"><code>addEdge</code></a> and <a href="../e/edgeAdd.html"><code>edgeAdd</code></a>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const e = directedEdge(0, 1, 2);
 e.from; // =&gt; 0
 e.to; // =&gt; 1
 e.weight; // =&gt; 2</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <p>An endpoint array of specifications builds the whole graph:</p>
 <pre><code class="language-ts">const g = graph([directedEdge(0, 1), directedEdge(1, 2)]);
 numNodes(g); // =&gt; 3
 numEdges(g); // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="digraph.html"><code>digraph</code></a>, <a href="../g-1/graph.html"><code>graph</code></a>, <a href="../e/edgeAdd.html"><code>edgeAdd</code></a>.</p>
 </div>
 </body>

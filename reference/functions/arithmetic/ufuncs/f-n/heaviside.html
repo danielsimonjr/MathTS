@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">ufuncs</a> &rsaquo; heaviside</div>
 </header>
-<h1>heaviside</h1>
+<h1 id="heaviside">heaviside</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/ufuncs/bits-and-predicates.ts"><code>arithmetic/src/ufuncs/bits-and-predicates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,22 +60,25 @@ heaviside(args_0: Float64Array&lt;ArrayBufferLike&gt;, args_1: Float64Array&lt;A
 heaviside(args_0: Float64Array&lt;ArrayBufferLike&gt;, args_1: number): Float64Array&lt;ArrayBufferLike&gt;
 heaviside(args_0: Fraction): Fraction
 heaviside(args_0: Fraction, args_1: Fraction): Fraction
-heaviside(args_0: number): number</code></pre>
+heaviside(args_0: number): number
+heaviside(args_0: number, args_1: Float64Array&lt;ArrayBufferLike&gt;): Float64Array&lt;ArrayBufferLike&gt;
+heaviside(args_0: number, args_1: number): number
+heaviside(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../a-e/bitget.html"><code>bitget</code></a> · <a href="../a-e/bitset.html"><code>bitset</code></a> · <a href="../a-e/bitwiseCount.html"><code>bitwiseCount</code></a> · <a href="../a-e/boole.html"><code>boole</code></a> · <a href="../a-e/cantorStaircase.html"><code>cantorStaircase</code></a> · <a href="functionInjective.html"><code>functionInjective</code></a> · <a href="functionSign.html"><code>functionSign</code></a> · <a href="numericalOrder.html"><code>numericalOrder</code></a></p>
 <p>Heaviside step function with a configurable value at zero.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>heaviside(x1)</code> returns <code>0</code> for negative inputs, <code>1</code> for positive inputs, and <code>0.5</code> at zero.</li><li><code>heaviside(x1, x2)</code> uses <code>x2</code> at <code>x1 === 0</code>.</li><li>A <code>NaN</code> input returns <code>NaN</code>; collections broadcast element-wise.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">heaviside(-1); // =&gt; 0
 heaviside(0); // =&gt; 0.5
 heaviside(1); // =&gt; 1</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">heaviside([-1, 0, 1], 0.5); // =&gt; [0, 0.5, 1]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">heaviside(new Fraction(-1), new Fraction(1, 2)).toString(); // =&gt; '0'</code></pre>
-<h2>See Also</h2>
-<p><code>unitize</code>, <code>boole</code>, and <code>sign</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../t-v/unitize.html"><code>unitize</code></a>, <a href="../a-e/boole.html"><code>boole</code></a>, and <a href="../../arith-dispatch/m-s/sign.html"><code>sign</code></a>.</p>
 </div>
 </body>
 </html>

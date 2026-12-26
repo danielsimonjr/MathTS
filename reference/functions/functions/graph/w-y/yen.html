@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; yen</div>
 </header>
-<h1>yen</h1>
+<h1 id="yen">yen</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1661/csgraph-reordering.ts"><code>functions/src/graph/parity-1661/csgraph-reordering.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,10 +58,10 @@ yen(input: GraphInput, source: GraphNodeRef, sink: GraphNodeRef, k: number, opti
 yen(input: GraphInput, source: GraphNodeRef, sink: GraphNodeRef, k: number, options: YenOptions = {}): number[] | YenResult</code></pre>
 <p><strong>See Also:</strong> <a href="../m-o/minWeightFullBipartiteMatching.html"><code>minWeightFullBipartiteMatching</code></a> · <a href="../p-r/reverseCuthillMckee.html"><code>reverseCuthillMckee</code></a> · <a href="../s/structuralRank.html"><code>structuralRank</code></a></p>
 <p>The <code>k</code> shortest loop-free paths, by Yen's algorithm.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns the path lengths in ascending order, fewer than <code>k</code> when the graph holds fewer paths.</li><li>Paths of equal length come in no particular order.</li><li><code>options</code> selects the direction, the weights and whether predecessors are returned.</li><li>A negative cycle throws <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">yen(
   [
     [0, 1, 2, 0],
@@ -73,7 +73,7 @@ yen(input: GraphInput, source: GraphNodeRef, sink: GraphNodeRef, k: number, opti
   3,
   2
 ); // =&gt; [2,5]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-1/findPath.html"><code>findPath</code></a>, <a href="../a-b/allPaths.html"><code>allPaths</code></a>, <a href="../d/dijkstra.html"><code>dijkstra</code></a>.</p>
 </div>
 </body>

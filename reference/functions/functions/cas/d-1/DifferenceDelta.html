@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; DifferenceDelta</div>
 </header>
-<h1>DifferenceDelta</h1>
+<h1 id="differencedelta">DifferenceDelta</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/recurrences/difference-operators.ts"><code>functions/src/cas/recurrences/difference-operators.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">DifferenceDelta(expr: string, n: string, order = 1, step: number | string = 1): string</code></pre>
 <p><strong>See Also:</strong> <a href="DifferenceQuotient.html"><code>DifferenceQuotient</code></a></p>
 <p>The forward difference of an expression in its index.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>DifferenceDelta(expr, n, order?, step?)</code> returns the <code>order</code>-th forward difference <code>f(n + h) - f(n)</code> (repeated <code>order</code> times), simplified.</li><li><code>order</code> defaults to 1; <code>step</code> is the step <code>h</code>, a number or an expression, default 1.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">DifferenceDelta('n^2', 'n'); // =&gt; '2*n + 1'
 DifferenceDelta('n^2', 'n', 1, 'h'); // =&gt; 'h*(2*n + h)'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="DifferenceQuotient.html"><code>DifferenceQuotient</code></a>, <a href="DiscreteShift.html"><code>DiscreteShift</code></a>, <a href="DiscreteRatio.html"><code>DiscreteRatio</code></a>.</p>
 </div>
 </body>

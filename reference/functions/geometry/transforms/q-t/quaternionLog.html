@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">transforms</a> &rsaquo; quaternionLog</div>
 </header>
-<h1>quaternionLog</h1>
+<h1 id="quaternionlog">quaternionLog</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/transforms/quaternion.ts"><code>geometry/src/transforms/quaternion.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -57,18 +57,18 @@ th { background: var(--surface); }
 quaternionLog(a: VectorMatrix): OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="quaternionConjugate.html"><code>quaternionConjugate</code></a> · <a href="quaternionExp.html"><code>quaternionExp</code></a> · <a href="quaternionFromAxisAngle.html"><code>quaternionFromAxisAngle</code></a> · <a href="quaternionFromEuler.html"><code>quaternionFromEuler</code></a> · <a href="quaternionFromRotationMatrix.html"><code>quaternionFromRotationMatrix</code></a> · <a href="quaternionInverse.html"><code>quaternionInverse</code></a> · <a href="quaternionMultiply.html"><code>quaternionMultiply</code></a> · <a href="quaternionNormalize.html"><code>quaternionNormalize</code></a></p>
 <p>Quaternion logarithm: <code>log(q) = (ln|q|, θ·û)</code> with <code>θ = atan2(|v|, w)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>For a unit quaternion the scalar part is <code>0</code> and <code>θ</code> is half the rotation angle about the axis <code>û</code>.</li><li>A quaternion with an exactly zero vector part has no axis: the result is <code>(ln|w|, 0, 0, 0)</code>.</li><li>A negative <code>w</code> maps to the logarithm of the same rotation (<code>q</code> and <code>−q</code> are one rotation); a small vector part with negative <code>w</code> gives a vector part of length near <code>π</code>.</li><li>The zero quaternion throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">quaternionLog([1, 0, 0, 0]); // =&gt; [0, 0, 0, 0]</code></pre>
 <p>The identity rotation logs to zero.</p>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const qz = quaternionFromAxisAngle([0, 0, 1], Math.PI / 2);
 quaternionLog(qz); // =&gt; [0, 0, 0, 0.7853981633974483]</code></pre>
 <p>Half of the 90° rotation angle sits in the vector part.</p>
-<h2>See Also</h2>
-<p><code>quaternionExp</code> inverts this function; <code>quaternionPow</code> builds on both.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="quaternionExp.html"><code>quaternionExp</code></a> inverts this function; <a href="quaternionPow.html"><code>quaternionPow</code></a> builds on both.</p>
 </div>
 </body>
 </html>

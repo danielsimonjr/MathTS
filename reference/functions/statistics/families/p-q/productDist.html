@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; productDist</div>
 </header>
-<h1>productDist</h1>
+<h1 id="productdist">productDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/joint-families/composed-vectors.ts"><code>statistics/src/families/joint-families/composed-vectors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">productDist(...factors: ProductFactor[]): JointDistribution</code></pre>
 <p><strong>See Also:</strong> <a href="../k-l/logMultinormalDist.html"><code>logMultinormalDist</code></a> · <a href="../m/marginalDist.html"><code>marginalDist</code></a> · <a href="../n-o/normalInverseGammaDist.html"><code>normalInverseGammaDist</code></a> · <a href="../t-v/uniformDirectionDist.html"><code>uniformDirectionDist</code></a> · <a href="../t-v/vonMisesFisherDist.html"><code>vonMisesFisherDist</code></a></p>
 <p>Joint distribution of independent components.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Each factor is a law, or <code>[dist, n]</code> for <code>n</code> independent copies; all continuous or all discrete.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">productDist([normalDist(0, 1), 2]).pdf([0, 0]); // =&gt; 0.15915494309189537
 productDist([normalDist(0, 1), 2]).mean; // =&gt; [0, 0]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m/multivariateNormal.html"><code>multivariateNormal</code></a>, <a href="../k-l/logMultinormalDist.html"><code>logMultinormalDist</code></a>, <a href="../m/marginalDist.html"><code>marginalDist</code></a>, and <a href="../a-b/binormalDist.html"><code>binormalDist</code></a>.</p>
 </div>
 </body>

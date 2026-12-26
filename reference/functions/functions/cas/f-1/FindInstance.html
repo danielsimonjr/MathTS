@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; FindInstance</div>
 </header>
-<h1>FindInstance</h1>
+<h1 id="findinstance">FindInstance</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-solve/parametric-system-solve.ts"><code>functions/src/cas/symbolic-solve/parametric-system-solve.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">FindInstance(exprOrSystem: string | readonly string[], vars: string | readonly string[], domain?: InstanceDomain, count = 1): Array&lt;Record&lt;string, number | Complex | boolean&gt;&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../n-o/NSolveValues.html"><code>NSolveValues</code></a> · <a href="../s-1/Solve.html"><code>Solve</code></a> · <a href="../s-1/SolveValues.html"><code>SolveValues</code></a></p>
 <p>Concrete satisfying instances of a constraint system.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>FindInstance(exprOrSystem, vars, domain?, count?)</code> returns up to <code>count</code> satisfying assignments, one record of values per instance.</li><li>The domain is <code>'Reals'</code> (default), <code>'Integers'</code>, <code>'Complexes'</code>, <code>'Booleans'</code>, <code>'PositiveReals'</code>, or a domain object such as <code>Integers</code>. Over <code>Booleans</code> the truth table is enumerated exactly (at most 16 variables).</li><li>Each entry of <code>exprOrSystem</code> is a constraint string that may combine <code>&amp;&amp;</code> and <code>||</code> branches.</li><li><code>count</code> must be a non-negative integer (default 1); 0 gives an empty list.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">FindInstance(['x^2 = 4', 'x &gt; 0'], 'x', 'Reals'); // =&gt; [{ x: 2 }]
 FindInstance('x + y = 3', ['x', 'y'], 'Integers', 2); // =&gt; [{ x: 0, y: 3 }, { x: 1, y: 2 }]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-1/SolveValues.html"><code>SolveValues</code></a>, <a href="../n-o/NSolveValues.html"><code>NSolveValues</code></a>, <a href="../e/Exists.html"><code>Exists</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; asarrayChkfinite</div>
 </header>
-<h1>asarrayChkfinite</h1>
+<h1 id="asarraychkfinite">asarrayChkfinite</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/array-creation/coercion.ts"><code>functions/src/typed/array-creation/coercion.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">asarrayChkfinite(a: ArrayCreationInput): unknown[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-1/array.html"><code>array</code></a> · <a href="asarray.html"><code>asarray</code></a> · <a href="ascontiguousarray.html"><code>ascontiguousarray</code></a> · <a href="../c-3/copyArray.html"><code>copyArray</code></a></p>
 <p>Convert input to a plain numeric array and throw when any element is <code>NaN</code> or infinite (<code>numpy.asarray_chkfinite</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>a</code> — Nested numeric array, TypedArray, matrix, or tensor.</li><li>A non-number or non-finite leaf throws (<code>TypeError</code> for non-numbers, <code>RangeError</code> for <code>NaN</code> or <code>±Infinity</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">asarrayChkfinite([1, 2]); // =&gt; [1, 2]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="asarray.html"><code>asarray</code></a> skips the finiteness check.</p>
 </div>
 </body>

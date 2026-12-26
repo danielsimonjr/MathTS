@@ -48,27 +48,26 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; ellip</div>
 </header>
-<h1>ellip</h1>
+<h1 id="ellip">ellip</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/iir-design.ts"><code>functions/src/signal/filters/iir-design.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/iir-design.ts"><code>signal/src/signal/filters/iir-design.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">ellip(N: number, rp: number, rs: number, Wn: number | readonly number[], btype?: FilterBtype | string, opts?: (Omit&lt;IirDesignOptions, 'output'&gt; &amp; { output?: 'ba' }) | 's' | 'z'): BaFilter
-ellip(N: number, rp: number, rs: number, Wn: number | readonly number[], opts: Omit&lt;IirDesignOptions, 'output'&gt; &amp; { output?: 'ba' }): BaFilter
-ellip(N: number, rp: number, rs: number, Wn: number | readonly number[], opts: Omit&lt;IirDesignOptions, 'output'&gt; &amp; { output: 'zpk' }): ZpkFilter
-ellip(N: number, rp: number, rs: number, Wn: number | readonly number[], btype: FilterBtype | string, opts: Omit&lt;IirDesignOptions, 'output'&gt; &amp; { output: 'zpk' }): ZpkFilter
-ellip(N: number, rp: number, rs: number, Wn: number | readonly number[], opts: Omit&lt;IirDesignOptions, 'output'&gt; &amp; { output: 'sos' }): number[][]
-ellip(N: number, rp: number, rs: number, Wn: number | readonly number[], btype: FilterBtype | string, opts: Omit&lt;IirDesignOptions, 'output'&gt; &amp; { output: 'sos' }): number[][]
-ellip(N: number, rp: number, rs: number, Wn: number | readonly number[], btypeOrOpts?: FilterBtype | string | IirDesignOptions, optsOrDomain?: IirDesignOptions | 's' | 'z'): IirDesignResult
+<pre><code class="language-ts">ellip(N: number, rp: number, rs: number, Wn: number | readonly number[], btype?: FilterBtype | string, opts?: (Omit&lt;IirDesignOptions, 'output'&gt; &amp; { output?: 'ba'; }) | 's' | 'z'): BaFilter
+ellip(N: number, rp: number, rs: number, Wn: number | readonly number[], opts: Omit&lt;IirDesignOptions, 'output'&gt; &amp; { output?: 'ba'; }): BaFilter
+ellip(N: number, rp: number, rs: number, Wn: number | readonly number[], opts: Omit&lt;IirDesignOptions, 'output'&gt; &amp; { output: 'zpk'; }): ZpkFilter
+ellip(N: number, rp: number, rs: number, Wn: number | readonly number[], btype: FilterBtype | string, opts: Omit&lt;IirDesignOptions, 'output'&gt; &amp; { output: 'zpk'; }): ZpkFilter
+ellip(N: number, rp: number, rs: number, Wn: number | readonly number[], opts: Omit&lt;IirDesignOptions, 'output'&gt; &amp; { output: 'sos'; }): number[][]
+ellip(N: number, rp: number, rs: number, Wn: number | readonly number[], btype: FilterBtype | string, opts: Omit&lt;IirDesignOptions, 'output'&gt; &amp; { output: 'sos'; }): number[][]
 ellip(N: number, rp: number, rs: number, Wn: number | readonly number[], btypeOrOpts?: FilterBtype | string | IirDesignOptions, optsOrDomain?: IirDesignOptions | 's' | 'z'): IirDesignResult</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bilinear.html"><code>bilinear</code></a> · <a href="../b-2/buttord.html"><code>buttord</code></a> · <a href="../c-1/cheb1ap.html"><code>cheb1ap</code></a> · <a href="../c-1/cheb1ord.html"><code>cheb1ord</code></a> · <a href="../c-1/cheb2ap.html"><code>cheb2ap</code></a> · <a href="../c-1/cheb2ord.html"><code>cheb2ord</code></a> · <a href="../c-1/cheby1.html"><code>cheby1</code></a> · <a href="../c-1/cheby2.html"><code>cheby2</code></a></p>
 <p>Elliptic (Cauer) IIR filter design.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ellip(N, rp, rs, Wn, btypeOrOpts?, optsOrDomain?)</code> designs the order-<code>N</code> filter with equiripple <code>rp</code> dB in the passband and <code>rs</code> dB in the stopband, matching <code>scipy.signal.ellip</code>.</li><li><code>Wn</code> is one cutoff or band edges, normalized to the Nyquist frequency unless <code>fs</code> says otherwise.</li><li><code>btype</code> and <code>output</code> work as for <code>butter</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ellip(2, 1, 20, 0.5).b.length; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="ellipap.html"><code>ellipap</code></a> is the analog prototype, and <a href="ellipord.html"><code>ellipord</code></a> gives the minimum order.</p>
 </div>
 </body>

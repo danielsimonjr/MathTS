@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">quality-control</a> &rsaquo; controlrules</div>
 </header>
-<h1>controlrules</h1>
+<h1 id="controlrules">controlrules</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/quality-control/process-capability.ts"><code>statistics/src/quality-control/process-capability.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">controlrules(rules: ControlRuleSpec, x: readonly number[] | Float64Array, cl: number | readonly number[] | Float64Array, se: number | readonly number[] | Float64Array): ControlRulesResult</code></pre>
 <p><strong>See Also:</strong> <a href="capability.html"><code>capability</code></a> · <a href="gagerr.html"><code>gagerr</code></a></p>
 <p>Western Electric and Nelson control-chart rules over a charted series.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>controlrules(rules, x, cl, se)</code> evaluates <code>we1</code>..<code>we4</code> and <code>n1</code>..<code>n8</code> (or the 'we' / 'nelson' shorthands) against the centerline <code>cl</code> and standard error <code>se</code>; the result carries the per-point <code>violations</code>, <code>anyViolation</code>, the <code>rules</code> run and <code>violatedIndices</code>.</li><li><code>we1</code> is one point beyond 3 sigma, <code>n2</code> nine on one side, <code>n3</code> six strictly running and <code>n4</code> fourteen alternating, among the others.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">controlrules('we1', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0, 1).violations[0][0]; // =&gt; false</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="capability.html"><code>capability</code></a> rates the process these rules watch.</p>
 </div>
 </body>

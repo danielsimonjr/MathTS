@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-functions</a> &rsaquo; klDiv</div>
 </header>
-<h1>klDiv</h1>
+<h1 id="kldiv">klDiv</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-functions/scipy-special-aliases.ts"><code>statistics/src/distribution-functions/scipy-special-aliases.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,13 +58,13 @@ klDiv(x: readonly number[], y: readonly number[]): number[]
 klDiv(x: Float64Array, y: Float64Array): Float64Array</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/bdtr.html"><code>bdtr</code></a> · <a href="../a-b/betaincinv.html"><code>betaincinv</code></a> · <a href="../c-e/chdtri.html"><code>chdtri</code></a> · <a href="../c-e/entr.html"><code>entr</code></a> · <a href="gammainccinv.html"><code>gammainccinv</code></a> · <a href="gammaincinv.html"><code>gammaincinv</code></a> · <a href="gdtr.html"><code>gdtr</code></a> · <a href="gdtrix.html"><code>gdtrix</code></a></p>
 <p>Elementwise Kullback-Leibler divergence <code>x·ln(x/y) − x + y</code> (<code>scipy.special.kl_div</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>0</code> when <code>x = y</code>, <code>Infinity</code> when <code>x &gt; 0</code> and <code>y = 0</code>, and the limit value <code>y</code> when <code>x = 0</code>.</li><li>Works on scalars and on arrays of equal length.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">klDiv(1, 2); // =&gt; 0.3068528194400546
 klDiv([1, 2], [2, 1]); // =&gt; [0.3068528194400546, 0.3862943611198906]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-e/entr.html"><code>entr</code></a> is the unpaired entropy.</p>
 </div>
 </body>

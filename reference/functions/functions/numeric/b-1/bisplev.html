@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; bisplev</div>
 </header>
-<h1>bisplev</h1>
+<h1 id="bisplev">bisplev</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/bivariate-splines.ts"><code>functions/src/numeric/splines-and-interpolation/bivariate-splines.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -60,10 +60,10 @@ bisplev(x: SplineVectorInput, y: SplineVectorInput, tck: BivariateTckInput, dx?:
 bisplev(x: number | SplineVectorInput, y: number | SplineVectorInput, tck: BivariateTckInput, dx = 0, dy = 0): number | number[] | number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="Bicubic2D.html"><code>Bicubic2D</code></a> · <a href="bisplrep.html"><code>bisplrep</code></a></p>
 <p>Evaluate a FITPACK-style bivariate B-spline (the fit of <a href="bisplrep.html"><code>bisplrep</code></a>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>bisplev(x, y, tck)</code> evaluates the spline at <code>(x, y)</code>; <code>tck</code> is the <code>{ tx, ty, c, kx, ky }</code> tuple of <a href="bisplrep.html"><code>bisplrep</code></a>, a 5-element array <code>[tx, ty, c, kx, ky]</code>, or a spline object such as the one <a href="Bicubic2D.html"><code>Bicubic2D</code></a> returns.</li><li>Scalar <code>x</code> and <code>y</code> give one number; one vector gives an array over the vector axis; two vectors give the 2-D grid <code>out[i][j] = spl(x[i], y[j])</code>.</li><li><code>dx</code> and <code>dy</code> (default <code>0</code>) select the derivative order in each variable; evaluation is extrapolated outside the knot range.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Evaluate the fit of the bilinear surface <code>z = x + y</code>:</p>
 <pre><code class="language-ts">const tck = bisplrep(
   [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3],
@@ -89,7 +89,7 @@ bisplev(0.5, 0.5, tck, 0, 1); // =&gt; 1</code></pre>
   { s: 0 }
 );
 bisplev([0.5, 1.5], 0.5, tck); // =&gt; [2, 3]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="bisplrep.html"><code>bisplrep</code></a> builds the tuple it evaluates, and <a href="Bicubic2D.html"><code>Bicubic2D</code></a> gives a rectangular-grid bicubic fit with the same object evaluation.</p>
 </div>
 </body>

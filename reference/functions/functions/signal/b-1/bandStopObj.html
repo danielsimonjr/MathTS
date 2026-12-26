@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; bandStopObj</div>
 </header>
-<h1>bandStopObj</h1>
+<h1 id="bandstopobj">bandStopObj</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/iir-comb-gammatone.ts"><code>functions/src/signal/filters/iir-comb-gammatone.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/iir-comb-gammatone.ts"><code>signal/src/signal/filters/iir-comb-gammatone.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">bandStopObj(wp: number, ind: 0 | 1, passb: RealVec, stopb: RealVec, gpass: number, gstop: number, type: BandStopFamily): number</code></pre>
 <p><strong>See Also:</strong> <a href="../g-h/gammatone.html"><code>gammatone</code></a> · <a href="../i-1/iircomb.html"><code>iircomb</code></a></p>
 <p>Bandstop order objective of the order estimators.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>bandStopObj(wp, ind, passb, stopb, gpass, gstop, type)</code> measures the filter order that the trial passband edge <code>wp</code> (replacing <code>passb[ind]</code>) would give, matching <code>scipy.signal.band_stop_obj</code>.</li><li>The edges are <code>passb</code> and <code>stopb</code>, the losses <code>gpass</code> (passband, dB) and <code>gstop</code> (stopband, dB), and <code>type</code> is <code>'butter'</code>, <code>'cheby'</code> or <code>'ellip'</code>.</li><li>The result is the order as a real number; its negative means a lower-order fit, and <code>NaN</code> when <code>wp</code> puts a passband edge inside the stopband.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">bandStopObj(0.4, 1, [0.1, 0.5], [0.3, 0.8], 3, 20, 'butter'); // =&gt; -2.5100487397489273</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../b-2/buttord.html"><code>buttord</code></a> minimizes this objective on the way to its order.</p>
 </div>
 </body>

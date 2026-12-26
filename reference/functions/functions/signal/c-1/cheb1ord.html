@@ -48,22 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; cheb1ord</div>
 </header>
-<h1>cheb1ord</h1>
+<h1 id="cheb1ord">cheb1ord</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/iir-design.ts"><code>functions/src/signal/filters/iir-design.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/iir-design.ts"><code>signal/src/signal/filters/iir-design.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">cheb1ord(wp: number, ws: number, gpass: number, gstop: number, analogOrOpts?: boolean | IirOrdOptions, fs?: number): { N: number; Wn: number }
-cheb1ord(wp: readonly [number, number], ws: readonly [number, number], gpass: number, gstop: number, analogOrOpts?: boolean | IirOrdOptions, fs?: number): { N: number; Wn: [number, number] }
-cheb1ord(wp: number | readonly [number, number], ws: number | readonly [number, number], gpass: number, gstop: number, analogOrOpts?: boolean | IirOrdOptions, fs?: number): { N: number; Wn: number | [number, number] }</code></pre>
+<pre><code class="language-ts">cheb1ord(wp: number, ws: number, gpass: number, gstop: number, analogOrOpts?: boolean | IirOrdOptions, fs?: number): { N: number; Wn: number; }
+cheb1ord(wp: readonly [number, number], ws: readonly [number, number], gpass: number, gstop: number, analogOrOpts?: boolean | IirOrdOptions, fs?: number): { N: number; Wn: [number, number]; }</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bilinear.html"><code>bilinear</code></a> · <a href="../b-2/buttord.html"><code>buttord</code></a> · <a href="cheb1ap.html"><code>cheb1ap</code></a> · <a href="cheb2ap.html"><code>cheb2ap</code></a> · <a href="cheb2ord.html"><code>cheb2ord</code></a> · <a href="cheby1.html"><code>cheby1</code></a> · <a href="cheby2.html"><code>cheby2</code></a> · <a href="../e/ellip.html"><code>ellip</code></a></p>
 <p>Minimum Chebyshev Type I order for a specification.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>cheb1ord(wp, ws, gpass, gstop, analogOrOpts?, fs?)</code> returns <code>{ N, Wn }</code> for the smallest Chebyshev Type I filter that meets the <code>gpass</code> and <code>gstop</code> dB specification, matching <code>scipy.signal.cheb1ord</code>.</li><li>The edges and options follow those of <code>buttord</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">cheb1ord(0.2, 0.4, 3, 20).N; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="cheby1.html"><code>cheby1</code></a> designs the filter, and <a href="cheb2ord.html"><code>cheb2ord</code></a> estimates the Type II order.</p>
 </div>
 </body>

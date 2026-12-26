@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; ss</div>
 </header>
-<h1>ss</h1>
+<h1 id="ss">ss</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/models.ts"><code>functions/src/control/models.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ss(aOrSys: LtiModel | StateSpaceRecord | AbcdMatrixInput, bOrDt?: AbcdMatrixInput | DtOrOptions, C?: AbcdMatrixInput, D?: AbcdMatrixInput, dtOrOpts?: DtOrOptions): StateSpaceModel</code></pre>
 <p><strong>See Also:</strong> <a href="../d/dlti.html"><code>dlti</code></a> · <a href="../i-k/isLtiModel.html"><code>isLtiModel</code></a> · <a href="../l-m/lti.html"><code>lti</code></a> · <a href="../t-z/tf.html"><code>tf</code></a> · <a href="../t-z/zpk.html"><code>zpk</code></a></p>
 <p>Build a state-space model, or convert an existing model to state space.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ss(A, B, C, D)</code> builds the model, and <code>ss(D)</code> builds a static gain.</li><li><code>ss(sys)</code> converts a transfer function or a zero-pole-gain model to state space.</li><li>The last argument is the sample period, where <code>0</code> means continuous and a positive value discrete, or a model options record.</li><li>The model is immutable, and <a href="ssdata.html"><code>ssdata</code></a> reads its matrices.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const s = ss(
   [
     [-1, 0],
@@ -71,7 +71,7 @@ th { background: var(--surface); }
 );
 s.A; // =&gt; [[-1,0],[0,-2]]
 s.dt; // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../t-z/tf.html"><code>tf</code></a>, <a href="../t-z/zpk.html"><code>zpk</code></a>, <a href="ssdata.html"><code>ssdata</code></a>, <a href="../a-c/abcdNormalize.html"><code>abcdNormalize</code></a>.</p>
 </div>
 </body>

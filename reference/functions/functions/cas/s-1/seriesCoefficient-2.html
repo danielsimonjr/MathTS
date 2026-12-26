@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; seriesCoefficient-2</div>
 </header>
-<h1>seriesCoefficient</h1>
+<h1 id="seriescoefficient">seriesCoefficient</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-core/series.ts"><code>functions/src/cas/symbolic-core/series.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,13 +58,13 @@ seriesCoefficient(expr: string, varName: string, x0: f64 | SeriesCenter, k: numb
 seriesCoefficient(expr: string, varName: string, x0: f64 | SeriesCenter, k: number | string, options: SeriesTextOptions = {}): f64 | string</code></pre>
 <p><strong>See Also:</strong> <a href="../m/multivariateTaylor.html"><code>multivariateTaylor</code></a> · <a href="series-2.html"><code>series</code></a> · <a href="../t-z/taylor.html"><code>taylor</code></a></p>
 <p>One coefficient of a power series (lowercase name).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>seriesCoefficient(expr, variable, center, power, options?)</code> reads the Taylor coefficient of the power; <code>options.exact: true</code> returns the exact coefficient as text (<code>'1/6'</code>), and a negative or fractional power needs <code>exact</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">seriesCoefficient('exp(x)', 'x', 0, 2); // =&gt; 0.5</code></pre>
-<h2>See Also</h2>
-<p><a href="SeriesCoefficient.html"><code>SeriesCoefficient</code></a>, <code>series</code>, <a href="../t-z/taylor.html"><code>taylor</code></a></p>
+<h2 id="see-also">See Also</h2>
+<p><a href="SeriesCoefficient.html"><code>SeriesCoefficient</code></a>, <a href="series-2.html"><code>series</code></a>, <a href="../t-z/taylor.html"><code>taylor</code></a></p>
 </div>
 </body>
 </html>

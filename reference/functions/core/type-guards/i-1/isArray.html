@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">type-guards</a> &rsaquo; isArray</div>
 </header>
-<h1>isArray</h1>
+<h1 id="isarray">isArray</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-core"><code>@danielsimonjr/mathts-core</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/core/src/type-guards/is.ts"><code>core/src/type-guards/is.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">isArray(arg: any) =&gt; arg is any[]</code></pre>
 <p><strong>See Also:</strong> <a href="isBigInt.html"><code>isBigInt</code></a> · <a href="isBoolean.html"><code>isBoolean</code></a> · <a href="isDate.html"><code>isDate</code></a> · <a href="isFraction.html"><code>isFraction</code></a> · <a href="isFunction.html"><code>isFunction</code></a> · <a href="isNull.html"><code>isNull</code></a> · <a href="isObject.html"><code>isObject</code></a> · <a href="../i-2/isRegExp.html"><code>isRegExp</code></a></p>
 <p>Test whether a value is a JavaScript array.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The guard is <code>Array.isArray</code> itself, so it also returns <code>true</code> across realm boundaries.</li><li>Typed arrays, <code>Map</code> and plain objects return <code>false</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">isArray([1, 2, 3]); // =&gt; true
 isArray([]); // =&gt; true</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">isArray('abc'); // =&gt; false
 isArray(new Float64Array(2)); // =&gt; false</code></pre>
-<h2>See Also</h2>
-<p><code>isObject</code>, <code>isMap</code>, and <code>inexactNumberQ</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="isObject.html"><code>isObject</code></a>, <a href="isMap.html"><code>isMap</code></a>, and <a href="../../numeric/a-r/inexactNumberQ.html"><code>inexactNumberQ</code></a>.</p>
 </div>
 </body>
 </html>

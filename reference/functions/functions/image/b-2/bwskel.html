@@ -48,25 +48,25 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; bwskel</div>
 </header>
-<h1>bwskel</h1>
+<h1 id="bwskel">bwskel</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-morph/thinning-3d.ts"><code>functions/src/image/img-morph/thinning-3d.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-morph/thinning-3d.ts"><code>image/src/img-morph/thinning-3d.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">bwskel(bw: NDImage, options: BwskelOptions = {}): NDImage</code></pre>
+<pre><code class="language-ts">bwskel(bw: NDImage, options?: BwskelOptions): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bwmorph3.html"><code>bwmorph3</code></a></p>
 <p>3-D (and 2-D) skeletonization (Lee thinning) of a binary array (MATLAB <code>bwskel</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>bwskel(bw, options?)</code> thins the foreground by Lee's 3-D algorithm over 26-connectivity until stable; on a 2-D array it runs the corresponding 2-D thinning.</li><li><code>options.minBranchLength</code> (non-negative integer, default <code>0</code>) prunes branches shorter than the length.</li><li>An empty input returns empty; <code>bwskel</code> keeps endpoints.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A 3x5 block thins to its centre line.</p>
 <pre><code class="language-ts">bwskel([
   [1, 1, 1, 1, 1],
   [1, 1, 1, 1, 1],
   [1, 1, 1, 1, 1],
 ]); // =&gt; [[0,0,0,0,0],[1,1,1,1,1],[0,0,0,0,0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../b-1/bwmorph3.html"><code>bwmorph3</code></a> cleans and prunes after, and <a href="../b-1/bwmorph.html"><code>bwmorph</code></a> uses <code>'skel'</code> on 2-D images.</p>
 </div>
 </body>

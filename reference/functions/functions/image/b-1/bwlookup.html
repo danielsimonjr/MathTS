@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; bwlookup</div>
 </header>
-<h1>bwlookup</h1>
+<h1 id="bwlookup">bwlookup</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-morph/lut.ts"><code>functions/src/image/img-morph/lut.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-morph/lut.ts"><code>image/src/img-morph/lut.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">bwlookup(bw: Image2D, lut: readonly number[]): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../a/applylut.html"><code>applylut</code></a> · <a href="../m/makelut.html"><code>makelut</code></a></p>
 <p>Filters a binary image with a lookup table (MATLAB <code>bwlookup</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>bwlookup(bw, lut)</code> reads each 2x2 or 3x3 binary neighborhood, computes its table index, and writes <code>lut[index]</code>; for a 2x2 table the reference element is the upper-left neighborhood cell, for 3x3 the centre.</li><li><code>lut</code> must have exactly 16 (2x2) or 512 (3x3) entries, as <a href="../m/makelut.html"><code>makelut</code></a> returns; cells outside the image count <code>0</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">bwlookup(
   [
     [1, 1],
@@ -69,7 +69,7 @@ th { background: var(--surface); }
     return x[0][0] + x[1][1];
   }, 2)
 ); // =&gt; [[2,1],[0,1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a/applylut.html"><code>applylut</code></a> is the older name, and <a href="../m/makelut.html"><code>makelut</code></a> builds the table.</p>
 </div>
 </body>

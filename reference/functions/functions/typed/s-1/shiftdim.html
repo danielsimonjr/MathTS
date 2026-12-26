@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; shiftdim</div>
 </header>
-<h1>shiftdim</h1>
+<h1 id="shiftdim">shiftdim</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/array-manipulation/reshaping.ts"><code>functions/src/typed/array-manipulation/reshaping.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,13 +58,13 @@ shiftdim(a: ArrayManipulationInput, n: number): ArrayManipulationOutput
 shiftdim(a: ArrayManipulationInput, n?: number): ShiftdimResult | ArrayManipulationOutput
 shiftdim(a: ArrayManipulationInput, n?: number): ShiftdimResult | ArrayManipulationOutput</code></pre>
 <p><strong>See Also:</strong> <a href="../a-2/atleast1d.html"><code>atleast1d</code></a> · <a href="../a-2/atleast2d.html"><code>atleast2d</code></a> · <a href="../a-2/atleast3d.html"><code>atleast3d</code></a> · <a href="../e-1/expandDims.html"><code>expandDims</code></a> · <a href="../i-1/ipermute.html"><code>ipermute</code></a> · <a href="../m-1/matrixTranspose.html"><code>matrixTranspose</code></a> · <a href="../m-1/moveaxis.html"><code>moveaxis</code></a> · <a href="../p-1/permuteArray.html"><code>permuteArray</code></a></p>
-<p>Shift dimensions left, prepend singleton axes, or strip leading singleton axes (MATLAB <a href="shiftdim.html"><code>shiftdim</code></a>).</p>
-<h2>Details</h2>
+<p>Shift dimensions left, prepend singleton axes, or strip leading singleton axes (MATLAB <code>shiftdim</code>).</p>
+<h2 id="details">Details</h2>
 <ul><li><code>a</code> — Array input.</li><li>With no <code>n</code>, returns <code>{ result, nshifts }</code> after stripping leading length-1 axes; <code>shiftdim(result, -nshifts)</code> restores the shape.</li><li><code>n &gt; 0</code> circularly shifts dimensions left by <code>n</code>; <code>n &lt; 0</code> prepends <code>-n</code> singleton axes; <code>n = 0</code> copies.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">shiftdim([1, 2, 3]); // =&gt; { result: [1, 2, 3], nshifts: 0 }</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e-1/expandDims.html"><code>expandDims</code></a> adds an axis, <a href="../s-2/squeezeAxis.html"><code>squeezeAxis</code></a> removes one.</p>
 </div>
 </body>

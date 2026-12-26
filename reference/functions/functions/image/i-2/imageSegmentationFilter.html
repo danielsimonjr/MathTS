@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imageSegmentationFilter</div>
 </header>
-<h1>imageSegmentationFilter</h1>
+<h1 id="imagesegmentationfilter">imageSegmentationFilter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-regions/segmentation-components.ts"><code>functions/src/image/img-regions/segmentation-components.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-regions/segmentation-components.ts"><code>image/src/img-regions/segmentation-components.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">imageSegmentationFilter&lt;T extends RasterImage&gt;(image: T, marker: Image2D, options: ImageSegmentationOptions &amp; { labels?: Image2D; background?: number } = {}): T</code></pre>
+<pre><code class="language-ts">imageSegmentationFilter&lt;T extends RasterImage&gt;(image: T, marker: Image2D, options?: ImageSegmentationOptions &amp; { labels?: Image2D; background?: number; }): T</code></pre>
 <p><strong>See Also:</strong> <a href="imageForestingComponents.html"><code>imageForestingComponents</code></a> · <a href="imageMesh.html"><code>imageMesh</code></a> · <a href="imageSegmentationComponents.html"><code>imageSegmentationComponents</code></a></p>
 <p>Marks the pixels of a segmentation region (Wolfram <code>ImageSegmentationFilter</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imageSegmentationFilter(image, marker, options?)</code> returns the base image with the marker's segment (from <code>options.labels</code>, or freshly computed with the <a href="imageSegmentationComponents.html"><code>imageSegmentationComponents</code></a> options) written at the marker's region, or <code>options.background</code> outside.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The raster keeps its size; the marker pins one segment.</p>
 <pre><code class="language-ts">imageSegmentationFilter(
   [
@@ -72,7 +72,7 @@ th { background: var(--surface); }
   ],
   { minSize: 1 }
 ).length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="imageSegmentationComponents.html"><code>imageSegmentationComponents</code></a> labels every region.</p>
 </div>
 </body>

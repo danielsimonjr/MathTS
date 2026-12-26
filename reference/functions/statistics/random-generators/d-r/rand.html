@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">random-generators</a> &rsaquo; rand</div>
 </header>
-<h1>rand</h1>
+<h1 id="rand">rand</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/random-generators/matlab-rng.ts"><code>statistics/src/random-generators/matlab-rng.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">rand(...args: unknown[]): number | NestedArray&lt;number&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="randi.html"><code>randi</code></a> · <a href="randn.html"><code>randn</code></a> · <a href="randperm.html"><code>randperm</code></a> · <a href="rng.html"><code>rng</code></a></p>
 <p>Uniform draws in (0, 1) in the MATLAB <code>rand</code> shapes.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rand()</code> is a scalar, <code>rand(n)</code> an n x n array, and <code>rand(m, n, ...)</code> or <code>rand([m, n, ...])</code> a column-major filled array of that shape.</li><li>A leading <code>RandStream</code> or <code>Generator</code> replaces the global stream, and a final <code>'single'</code> rounds each draw to single precision.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">rng('default');
 rand(); // =&gt; 0.8147236863931789
 rand(2); // =&gt; [[0.9057919370756192, 0.9133758561390194], [0.12698681629350606, 0.6323592462254095]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="randn.html"><code>randn</code></a> draws normals; <a href="randi.html"><code>randi</code></a> draw integers; <a href="rng.html"><code>rng</code></a> seeds the stream.</p>
 </div>
 </body>

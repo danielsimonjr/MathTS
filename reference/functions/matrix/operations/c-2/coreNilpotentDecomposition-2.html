@@ -48,30 +48,30 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; coreNilpotentDecomposition-2</div>
 </header>
-<h1>coreNilpotentDecomposition</h1>
+<h1 id="corenilpotentdecomposition">coreNilpotentDecomposition</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/decompositions-1703/structured-decomps.ts"><code>matrix/src/operations/decompositions-1703/structured-decomps.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">coreNilpotentDecomposition(A: LinalgMatrixInput, tol?: number): CoreNilpotentResult</code></pre>
-<p><strong>See Also:</strong> <a href="../a-b/BunchKaufmanDecomposition.html"><code>BunchKaufmanDecomposition</code></a> · <a href="../c-1/CoreNilpotentDecomposition.html"><code>CoreNilpotentDecomposition</code></a> · <a href="../j-l/JordanDecomposition.html"><code>JordanDecomposition</code></a> · <a href="../a-b/balance.html"><code>balance</code></a> · <a href="../a-b/bunchKaufman.html"><code>bunchKaufman</code></a> · <a href="../c-1/clarksonWoodruffTransform.html"><code>clarksonWoodruffTransform</code></a> · <a href="../c-1/clarkson_woodruff_transform.html"><code>clarkson_woodruff_transform</code></a> · <a href="../d/decomposition.html"><code>decomposition</code></a></p>
+<p><strong>See Also:</strong> <a href="../a-b/BunchKaufmanDecomposition.html"><code>BunchKaufmanDecomposition</code></a> · <a href="../c-1/CoreNilpotentDecomposition.html"><code>CoreNilpotentDecomposition</code></a> · <a href="../i-j/JordanDecomposition.html"><code>JordanDecomposition</code></a> · <a href="../a-b/balance.html"><code>balance</code></a> · <a href="../a-b/bunchKaufman.html"><code>bunchKaufman</code></a> · <a href="../c-1/clarksonWoodruffTransform.html"><code>clarksonWoodruffTransform</code></a> · <a href="../c-1/clarkson_woodruff_transform.html"><code>clarkson_woodruff_transform</code></a> · <a href="../d/decomposition.html"><code>decomposition</code></a></p>
 <p>Split a square matrix into its core (nonzero eigenvalue) and nilpotent parts.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>coreNilpotentDecomposition(A, tol?)</code> returns <code>{ C, N, index }</code>: <code>C</code> carries every nonzero eigenvalue of <code>A</code>, <code>N</code> is nilpotent, <code>A = C + N</code>, and <code>C·N = N·C</code>; <code>index</code> is the nilpotency index (the smallest <code>k</code> with <code>N^k = 0</code>).</li><li>The split comes from an ordered Schur form: eigenvalues above the tolerance <code>zTol</code> (default <code>1e-10 · max(1, ‖A‖_F)</code>) go to <code>C</code>, the rest to <code>N</code>. A nonsingular matrix returns <code>C = A, N = 0, index = 0</code>; a purely nilpotent matrix returns <code>C = 0, N = A</code>.</li><li><a href="../d/DrazinInverse.html"><code>DrazinInverse</code></a> uses exactly this split.</li><li>The input must be square and finite.</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>tol</code> — eigenvalue magnitude threshold; the default scales with the Frobenius norm.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">coreNilpotentDecomposition([
   [0, 1],
   [0, 0],
 ]).index; // =&gt; 2</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">coreNilpotentDecomposition([
   [2, 0],
   [5, 0],
 ]).N[1][1]; // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-1/CoreNilpotentDecomposition.html"><code>CoreNilpotentDecomposition</code></a> is the capitalized spelling and <a href="../d/DrazinInverse.html"><code>DrazinInverse</code></a> the matching inverse.</p>
 </div>
 </body>

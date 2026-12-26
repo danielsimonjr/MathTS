@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; propagateUncertainty</div>
 </header>
-<h1>propagateUncertainty</h1>
+<h1 id="propagateuncertainty">propagateUncertainty</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-core/propagate-uncertainty.ts"><code>functions/src/cas/symbolic-core/propagate-uncertainty.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">propagateUncertainty(expr: UncertaintyExpression, values: Readonly&lt;Record&lt;string, UncertaintyInput&gt;&gt;, sigmas?: Readonly&lt;Record&lt;string, number&gt;&gt;, options?: UncertaintyPropagationOptions): UncertaintyPropagationResult</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/computeUncertainty.html"><code>computeUncertainty</code></a></p>
 <p>The propagated uncertainty of a computation.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>propagateUncertainty(expr, values, sigmas?, options?)</code> evaluates <code>f</code> and its gradient at the point <code>values</code> and propagates the independent <code>sigmas</code>: the result carries <code>value</code>, <code>sigma</code> and <code>partials</code>.</li><li><code>options</code> can carry a full covariance, a finite-difference step, or curvature probes.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">propagateUncertainty('x/y', { x: 4, y: 2 }, { x: 0.2, y: 0.1 }).sigma; // =&gt; 0.14142135623730953</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-1/computeUncertainty.html"><code>computeUncertainty</code></a>, <a href="../t-z/vpa.html"><code>vpa</code></a>, <a href="../t-z/worksheet.html"><code>worksheet</code></a></p>
 </div>
 </body>

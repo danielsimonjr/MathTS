@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; meshQuality</div>
 </header>
-<h1>meshQuality</h1>
+<h1 id="meshquality">meshQuality</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-mesh/mesh-quality.ts"><code>functions/src/pde/pde-mesh/mesh-quality.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">meshQuality(mesh: FEMesh, elemIDs?: readonly number[] | PDEMeshQualityMeasure, measure: PDEMeshQualityMeasure = 'shape'): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="meshToPet.html"><code>meshToPet</code></a></p>
 <p>Element quality of a mesh, from <code>0</code> (flat or inverted) to <code>1</code> (equilateral).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>meshQuality(mesh, elemIDs?, measure?)</code> returns quality values per element; <code>'shape'</code> (default) is <code>4√3 A / Σh²</code> for triangles and <code>72√3 V / (Σh²)^(3/2)</code> for tetrahedra, <code>'aspect-ratio'</code> the smallest height over the longest edge scaled to <code>1</code> at equilateral.</li><li><code>elemIDs</code> restricts the report to a subset of elements.</li><li>On the mesh of a <code>2 × 1</code> rectangle the scores run between <code>0</code> and <code>1</code> regardless of the element order option.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const g = fegeometry({ shape: 'rectangle', x: [0, 2], y: [0, 1] });
 const mesh = generateMesh(g, { GeometricOrder: 'linear' });
 meshQuality(mesh).every((q) =&gt; q &gt; 0 &amp;&amp; q &lt;= 1); // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-r/refinemesh.html"><code>refinemesh</code></a> changes the element set, and <a href="../g-l/jigglemesh.html"><code>jigglemesh</code></a> improves the scores.</p>
 </div>
 </body>

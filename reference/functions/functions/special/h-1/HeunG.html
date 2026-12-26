@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; HeunG</div>
 </header>
-<h1>HeunG</h1>
+<h1 id="heung">HeunG</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/heun-lame/heun.ts"><code>functions/src/special/heun-lame/heun.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">HeunG(a: ScalarOrComplex, q: ScalarOrComplex, alpha: ScalarOrComplex, beta: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, z: ScalarOrComplex): number | Complex</code></pre>
 <p><strong>See Also:</strong> <a href="HeunB.html"><code>HeunB</code></a> · <a href="HeunBPrime.html"><code>HeunBPrime</code></a> · <a href="HeunC.html"><code>HeunC</code></a> · <a href="HeunCPrime.html"><code>HeunCPrime</code></a> · <a href="HeunD.html"><code>HeunD</code></a> · <a href="HeunDPrime.html"><code>HeunDPrime</code></a> · <a href="HeunGPrime.html"><code>HeunGPrime</code></a> · <a href="HeunT.html"><code>HeunT</code></a></p>
 <p>General Heun function, the local solution of the four-singular-point ODE with <code>y(0) = 1</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Solves <code>y'' + (gamma/z + delta/(z-1) + epsilon/(z-a)) y' + (alpha beta z - q)/(z(z-1)(z-a)) y = 0</code> with <code>epsilon = alpha + beta + 1 - gamma - delta</code>, regular at 0, so <code>y'(0) = q/(gamma a)</code> (Wolfram <code>HeunG</code>, DLMF section 31.12).</li><li>Branch cuts run from 1 and from <code>a</code> away from the origin. <code>z</code> equal to a singular point <code>0, 1, a</code> throws.</li><li>All seven parameters accept real or complex values; the value near the normal point comes from the power series, and analytic continuation carries the plane by polynomial-in-log expansions. Derivatives: <a href="HeunGPrime.html">\<code>HeunGPrime\</code></a>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">HeunG(0.4, 0.2, 1, 1, 2, 2, 0.3); // =&gt; 1.0416772812581567</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="HeunC.html"><code>HeunC</code></a>, <a href="HeunGPrime.html"><code>HeunGPrime</code></a>.</p>
 </div>
 </body>

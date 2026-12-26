@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; mutateFeature</div>
 </header>
-<h1>mutateFeature</h1>
+<h1 id="mutatefeature">mutateFeature</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/scalar-mutate.ts"><code>functions/src/scalar/scalar-mutate.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">mutateFeature(node: ScalarNode, rng: SeededRng, ctx: ScalarMutationContext): ScalarNode | null</code></pre>
 <p><strong>See Also:</strong> <a href="../a-f/addNode.html"><code>addNode</code></a> · <a href="../a-f/crossoverSubtrees.html"><code>crossoverSubtrees</code></a> · <a href="../a-f/deleteNode.html"><code>deleteNode</code></a> · <a href="identityMutation.html"><code>identityMutation</code></a> · <a href="insertNode.html"><code>insertNode</code></a> · <a href="mutateConstant.html"><code>mutateConstant</code></a> · <a href="mutateOperator.html"><code>mutateOperator</code></a> · <a href="../p-s/randomizeTree.html"><code>randomizeTree</code></a></p>
 <p>Mutation operator that points one leaf symbol at a different variable of the grammar.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Picks one <code>symbol</code> leaf uniformly at random and replaces its name with another entry of <code>ctx.grammar.variables</code>, drawn uniformly from the grammar's variables.</li><li>Returns <code>null</code> when the grammar lists fewer than two variables or the tree has no symbol leaf, so a one-variable grammar can never move a leaf.</li><li>Draw weight <code>0.1</code> in <code>DEFAULT_MUTATION_WEIGHTS</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const g = {
   variables: ['x', 'y'],
   parameters: [],
@@ -70,7 +70,7 @@ th { background: var(--surface); }
 };
 const ctx = { grammar: g, perturbationFactor: 0.05, temperature: 1 };
 mutateFeature(createScalarBuilder().symbol('x'), createSeededRng(3), ctx) === null; // =&gt; false</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const g = {
   variables: ['x', 'y'],
   parameters: [],
@@ -83,7 +83,7 @@ const ctx = { grammar: g, perturbationFactor: 0.05, temperature: 1 };
 const b = createScalarBuilder();
 const out = mutateFeature(b.symbol('x'), createSeededRng(3), ctx);
 scalarToEquationString(out); // =&gt; 'y'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="mutateConstant.html"><code>mutateConstant</code></a> perturbs numbers, and <a href="../a-f/deleteNode.html"><code>deleteNode</code></a> removes a subtree.</p>
 </div>
 </body>

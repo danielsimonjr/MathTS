@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; designLowpassIIR</div>
 </header>
-<h1>designLowpassIIR</h1>
+<h1 id="designlowpassiir">designLowpassIIR</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filter-responses/response-designs.ts"><code>functions/src/signal/filter-responses/response-designs.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filter-responses/response-designs.ts"><code>signal/src/signal/filter-responses/response-designs.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">designLowpassIIR(opts: IirResponseOptions): DigitalFilter</code></pre>
 <p><strong>See Also:</strong> <a href="designBandpassFIR.html"><code>designBandpassFIR</code></a> · <a href="designBandpassIIR.html"><code>designBandpassIIR</code></a> · <a href="designBandstopFIR.html"><code>designBandstopFIR</code></a> · <a href="designBandstopIIR.html"><code>designBandstopIIR</code></a> · <a href="designHighpassFIR.html"><code>designHighpassFIR</code></a> · <a href="designHighpassIIR.html"><code>designHighpassIIR</code></a> · <a href="designLowpassFIR.html"><code>designLowpassFIR</code></a> · <a href="../d-2/designNotchPeakIIR.html"><code>designNotchPeakIIR</code></a></p>
 <p>Lowpass IIR filter by the MATLAB one-call design.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>designLowpassIIR(opts)</code> designs the IIR lowpass, returned as a <code>DigitalFilter</code>.</li><li>With <code>filterOrder</code>, each method takes its own frequency: <code>'butter'</code> takes <code>halfPowerFrequency</code>, <code>'cheby1'</code> and <code>'ellip'</code> the <code>passbandFrequency</code>, <code>'cheby2'</code> the <code>stopbandFrequency</code>.</li><li>Without <code>filterOrder</code>, the filter has the smallest order that meets <code>passbandRipple</code> at <code>passbandFrequency</code> and <code>stopbandAttenuation</code> at <code>stopbandFrequency</code>.</li><li>An option that the design does not use throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">designLowpassIIR({ filterOrder: 6, halfPowerFrequency: 0.4 }).filterOrder; // =&gt; 6</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="designHighpassIIR.html"><code>designHighpassIIR</code></a> and the band designs share the option table.</p>
 </div>
 </body>

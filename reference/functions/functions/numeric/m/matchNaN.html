@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; matchNaN</div>
 </header>
-<h1>matchNaN</h1>
+<h1 id="matchnan">matchNaN</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/regression-fits/data-screening.ts"><code>functions/src/numeric/regression-fits/data-screening.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,13 +58,13 @@ matchNaN(M: SplineVectorInput): number[]
 matchNaN(M: ScreeningData): number[] | [number, number][]</code></pre>
 <p><strong>See Also:</strong> <a href="../g-h/Grubbs.html"><code>Grubbs</code></a> · <a href="../g-h/GrubbsClassic.html"><code>GrubbsClassic</code></a> · <a href="../t-w/ThreeSigma.html"><code>ThreeSigma</code></a> · <a href="../e/excludedata.html"><code>excludedata</code></a> · <a href="../f-1/filterNaN.html"><code>filterNaN</code></a> · <a href="../l-1/localmax.html"><code>localmax</code></a> · <a href="../l-1/localmin.html"><code>localmin</code></a> · <a href="markNaN.html"><code>markNaN</code></a></p>
 <p>Positions of the NaN entries.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>matchNaN(M)</code> returns, for a vector, the zero-based indices of the <code>NaN</code> entries; for a matrix, the <code>[row, column]</code> pairs, scanned row-major.</li><li>Clean input answers an empty list.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">matchNaN([1, NaN, 3]); // =&gt; [1]</code></pre>
-<h2>See Also</h2>
-<p><a href="markNaN.html"><code>markNaN</code></a> writes the positions this reads, and <code>filterNaN</code> removes them.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="markNaN.html"><code>markNaN</code></a> writes the positions this reads, and <a href="../f-1/filterNaN.html"><code>filterNaN</code></a> removes them.</p>
 </div>
 </body>
 </html>

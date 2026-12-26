@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imageScan</div>
 </header>
-<h1>imageScan</h1>
+<h1 id="imagescan">imageScan</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/image-values.ts"><code>functions/src/image/img-objects/image-values.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/image-values.ts"><code>image/src/img-objects/image-values.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">imageScan(fn: (pixel: PixelData, position: [number, number]) =&gt; void, img: RasterImage): void</code></pre>
 <p><strong>See Also:</strong> <a href="../a/arrayComponents.html"><code>arrayComponents</code></a> · <a href="../c/colorRules.html"><code>colorRules</code></a> · <a href="../d-e/darker.html"><code>darker</code></a> · <a href="../i-1/image.html"><code>image</code></a> · <a href="../i-1/imageAdd.html"><code>imageAdd</code></a> · <a href="../i-1/imageApply.html"><code>imageApply</code></a> · <a href="../i-1/imageApplyIndexed.html"><code>imageApplyIndexed</code></a> · <a href="../i-1/imageClip.html"><code>imageClip</code></a></p>
 <p>Walks every pixel without rebuilding (Wolfram <code>ImageScan</code> analogue).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imageScan(fn, img)</code> calls <code>fn(pixel, [row, column])</code> in row-major order and returns <code>undefined</code>; the callback accumulates through a closure.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Total of all pixels computed through a scan.</p>
 <pre><code class="language-ts">var total = 0;
 imageScan(
@@ -69,7 +69,7 @@ imageScan(
   [[1, 2]]
 );
 total; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-1/imageApply.html"><code>imageApply</code></a> builds a new image instead of accumulating.</p>
 </div>
 </body>

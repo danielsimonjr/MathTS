@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; AsymptoticDSolveValue</div>
 </header>
-<h1>AsymptoticDSolveValue</h1>
+<h1 id="asymptoticdsolvevalue">AsymptoticDSolveValue</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/differential-equations/series-dsolve.ts"><code>functions/src/cas/differential-equations/series-dsolve.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,14 +57,14 @@ th { background: var(--surface); }
 AsymptoticDSolveValue(equations: string | readonly string[], functions: readonly string[], range: readonly [string, number | string, number]): string[]
 AsymptoticDSolveValue(equations: string | readonly string[], functions: string | readonly string[], range: readonly [string, number | string, number]): string | string[]</code></pre>
 <p>Series solutions of ordinary differential equations.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>AsymptoticDSolveValue(equations, functions, [variable, x0, n])</code> returns the Taylor polynomial of the solution at an ordinary point; nonlinear equations and systems are supported.</li><li>For a system or a list of functions the result is a matching list of strings; the constants <code>C1, C2, ...</code> are the values of <code>y, y', ...</code> at the point.</li><li>At a regular singular point of a linear equation the result is the sum of Frobenius series with their logarithms; at <code>x0 = Infinity</code> the series is in powers of <code>1/x</code>.</li><li><code>n</code> must be an integer from 0 to 200.</li><li>Throws a RangeError at an irregular singular point (such as <code>x^2*y' = y</code> at 0), when a singular point needs one linear equation, or when no solution at the singular point meets the conditions.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">AsymptoticDSolveValue(&quot;y' = y&quot;, 'y', ['x', 0, 3]); // =&gt; 'C1*(x^3/6 + x^2/2 + x + 1)'</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <p>An irregular singular point has no series: <code>AsymptoticDSolveValue(&quot;x^2*y' = y&quot;, 'y', ['x', 0, 3])</code> throws a RangeError.</p>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-1/DSolve.html"><code>DSolve</code></a> solves ODEs exactly, <a href="../s-1/Series.html"><code>Series</code></a> expands an expression in powers, and <a href="../n-o/NDSolve.html"><code>NDSolve</code></a> solves ODEs numerically.</p>
 </div>
 </body>

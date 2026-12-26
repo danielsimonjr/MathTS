@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; histogram2d</div>
 </header>
-<h1>histogram2d</h1>
+<h1 id="histogram2d">histogram2d</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/indexing-binning/binning.ts"><code>functions/src/typed/indexing-binning/binning.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">histogram2d(x: ArrayOpsInput, y: ArrayOpsInput, bins: AxisBins | readonly [AxisBins, AxisBins] = 10, options?: HistogramNdOptions): Histogram2dResult</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/BinLists.html"><code>BinLists</code></a> · <a href="../b-1/bincount.html"><code>bincount</code></a> · <a href="../d-1/digitize.html"><code>digitize</code></a> · <a href="histogramBinEdges.html"><code>histogramBinEdges</code></a> · <a href="histogramdd.html"><code>histogramdd</code></a></p>
 <p>2-D histogram of paired samples (<code>numpy.histogram2d</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>x</code>, <code>y</code> — Sample coordinate lists.</li><li><code>bins</code> — Bin count or per-axis spec pair (default 10).</li><li>Returns <code>{ counts, xEdges, yEdges }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">histogram2d([1, 2, 3, 4], [4, 3, 2, 1], 2).counts; // =&gt; [[0, 2], [2, 0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="histogramBinEdges.html"><code>histogramBinEdges</code></a> for one axis, <a href="histogramdd.html"><code>histogramdd</code></a> for N-D.</p>
 </div>
 </body>

@@ -48,17 +48,17 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; morphologicalGraph</div>
 </header>
-<h1>morphologicalGraph</h1>
+<h1 id="morphologicalgraph">morphologicalGraph</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1661/morphological-graph.ts"><code>functions/src/graph/parity-1661/morphological-graph.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">morphologicalGraph(image: NativeMatrixInput&lt;number[][]&gt;, options: MorphologicalGraphOptions = {}): Graph</code></pre>
 <p>Graph of the branches of the shapes in a binary image.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The shapes are thinned to one-pixel lines; end pixels, isolated pixels and groups of touching branch pixels become the vertices, and each line between them an edge.</li><li>A closed line without a branch becomes one vertex with a loop, so a small isolated blob gives one vertex and no edge.</li><li>A vertex carries its pixels in <code>attributes.pixels</code> and the mean position in <code>attributes.coordinates</code>; an edge carries its pixel count as the weight.</li><li><code>options</code> selects the threshold and whether to thin.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const g = morphologicalGraph([
   [1, 0, 1],
   [0, 1, 0],
@@ -66,7 +66,7 @@ th { background: var(--surface); }
 ]);
 numNodes(g); // =&gt; 1
 g.nodes[0].attributes.pixels; // =&gt; [[0,0],[0,2],[1,1],[2,1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="moleculeGraph.html"><code>moleculeGraph</code></a>, <a href="../g-1/graphLayout.html"><code>graphLayout</code></a>, <a href="../p-r/planarGraph.html"><code>planarGraph</code></a>.</p>
 </div>
 </body>

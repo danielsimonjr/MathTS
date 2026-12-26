@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; AsymptoticProbability</div>
 </header>
-<h1>AsymptoticProbability</h1>
+<h1 id="asymptoticprobability">AsymptoticProbability</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/asymptotic-analysis/asymptotic-integrals.ts"><code>functions/src/cas/asymptotic-analysis/asymptotic-integrals.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">AsymptoticProbability(event: string, variable: string, distribution: AsymptoticDistribution, parameter: string, to: SymInput = 'Infinity', options?: AsymptoticOptions): string</code></pre>
 <p><strong>See Also:</strong> <a href="AsymptoticExpectation.html"><code>AsymptoticExpectation</code></a> · <a href="AsymptoticIntegrate.html"><code>AsymptoticIntegrate</code></a> · <a href="../d-1/DiscreteAsymptotic.html"><code>DiscreteAsymptotic</code></a></p>
 <p>Asymptotic expansion of the probability of an event.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>AsymptoticProbability(event, variable, distribution, parameter, to?, options?)</code> expands the probability for <code>parameter -&gt; to</code> (default <code>'Infinity'</code>), largest term first.</li><li><code>event</code> holds inequalities for the random variable joined by <code>and</code>, such as <code>'x &gt; a'</code> or <code>'x &gt; a and x &lt; 2*a'</code>; for a discrete distribution also <code>'x == k'</code>.</li><li><code>distribution</code> and <code>options</code> are as for <a href="../a-1/AsymptoticExpectation.html"><code>AsymptoticExpectation</code></a>.</li><li>Throws a RangeError when the event has another form or no rule gives an expansion.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">AsymptoticProbability('x &gt; a', 'x', ['Normal', 0, 1], 'a'); // =&gt; 'sqrt(2) * exp(-a^2 / 2) / (2 * sqrt(pi) * a)'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-1/AsymptoticExpectation.html"><code>AsymptoticExpectation</code></a> expands expectations, and <a href="../a-1/AsymptoticIntegrate.html"><code>AsymptoticIntegrate</code></a> expands integrals.</p>
 </div>
 </body>

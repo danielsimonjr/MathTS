@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; houghlines</div>
 </header>
-<h1>houghlines</h1>
+<h1 id="houghlines">houghlines</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-transform/hough-lines.ts"><code>functions/src/image/img-transform/hough-lines.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-transform/hough-lines.ts"><code>image/src/img-transform/hough-lines.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">houghlines(bw: Image2D, theta: readonly number[], rho: readonly number[], peaks: readonly (readonly [number, number])[], options: HoughLinesOptions = {}): HoughLine[]</code></pre>
+<pre><code class="language-ts">houghlines(bw: Image2D, theta: readonly number[], rho: readonly number[], peaks: readonly (readonly [number, number])[], options?: HoughLinesOptions): HoughLine[]</code></pre>
 <p><strong>See Also:</strong> <a href="hough.html"><code>hough</code></a> · <a href="houghpeaks.html"><code>houghpeaks</code></a></p>
 <p>Line segments from Hough peaks (MATLAB <code>houghlines</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>houghlines(bw, theta, rho, peaks, options?)</code> traces, for each <code>[rhoIndex, thetaIndex]</code> peak, the collinear true pixels (within <code>options.fillGap</code>, default <code>20</code>) and keeps segments of at least <code>options.minLength</code> (default <code>40</code>) pixels.</li><li>Each peak must fall inside the accumulator; the returned records carry <code>point1</code>, <code>point2</code>, <code>theta</code>, and <code>rho</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A vertical line through one column.</p>
 <pre><code class="language-ts">const bw = [
   [1, 0],
@@ -68,7 +68,7 @@ th { background: var(--surface); }
   [1, 0],
 ];
 houghlines(bw, [0], [-4, -3, -2, -1, 0, 1, 2, 3, 4], [[4, 0]], { minLength: 1, fillGap: 1 }).length; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="hough.html"><code>hough</code></a> and <a href="houghpeaks.html"><code>houghpeaks</code></a> produce the inputs.</p>
 </div>
 </body>

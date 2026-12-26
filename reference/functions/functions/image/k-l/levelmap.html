@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; levelmap</div>
 </header>
-<h1>levelmap</h1>
+<h1 id="levelmap">levelmap</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathcad/matrix-image-ops.ts"><code>functions/src/image/img-mathcad/matrix-image-ops.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathcad/matrix-image-ops.ts"><code>image/src/img-mathcad/matrix-image-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">levelmap(image: NDImage, levels: readonly number[]): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/blend.html"><code>blend</code></a> · <a href="../c/centsmooth.html"><code>centsmooth</code></a> · <a href="../c/cnvxhull.html"><code>cnvxhull</code></a> · <a href="../d-e/equalize.html"><code>equalize</code></a> · <a href="../f/funcdeconv.html"><code>funcdeconv</code></a> · <a href="../f/funconv.html"><code>funconv</code></a> · <a href="../f/funmap.html"><code>funmap</code></a> · <a href="../g/getnoise.html"><code>getnoise</code></a></p>
 <p>Remaps the gray levels through a lookup vector (Mathcad <code>levelmap</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>levelmap(image, levels)</code> replaces level <code>g</code> with <code>levels[g]</code>; levels must be integers in <code>[0, levels.length - 1]</code>, and any other value throws.</li><li><code>levels</code> must be a 1-D vector; this is the fast path for remapping integer images (0..255) compared to applying a function with <a href="../f/funmap.html"><code>funmap</code></a>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">levelmap(
   [
     [0, 1],
@@ -67,7 +67,7 @@ th { background: var(--surface); }
   ],
   [10, 20, 30]
 ); // =&gt; [[10,20],[30,10]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f/funmap.html"><code>funmap</code></a> applies a function to the same role, and <a href="../i-5/intlut.html"><code>intlut</code></a> is the MATLAB counterpart with rounding and clamping.</p>
 </div>
 </body>

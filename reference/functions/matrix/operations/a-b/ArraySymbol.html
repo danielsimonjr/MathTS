@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; ArraySymbol</div>
 </header>
-<h1>ArraySymbol</h1>
+<h1 id="arraysymbol">ArraySymbol</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/batched-page/array-symbolic.ts"><code>matrix/src/operations/batched-page/array-symbolic.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,21 +56,21 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ArraySymbol(name: string, dims: readonly number[], domain?: ArrayDomainName, symmetry?: ArraySymmetryName): ArraySymbolExpr</code></pre>
 <p><strong>See Also:</strong> <a href="ArrayDot.html"><code>ArrayDot</code></a> · <a href="ArrayExpand.html"><code>ArrayExpand</code></a> · <a href="ArrayFilter.html"><code>ArrayFilter</code></a> · <a href="ArrayResample.html"><code>ArrayResample</code></a> · <a href="ArrayRules.html"><code>ArrayRules</code></a> · <a href="ArraySimplify.html"><code>ArraySimplify</code></a> · <a href="Arrays.html"><code>Arrays</code></a> · <a href="../c-1/ComponentExpand.html"><code>ComponentExpand</code></a></p>
 <p>Build a named symbolic array expression node with domain and symmetry.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ArraySymbol(name, dims, domain?, symmetry?)</code> returns <code>{ kind: 'ArraySymbol', name, dims, domain, symmetry }</code>, the leaf of the symbolic array algebra in this package.</li><li><code>name</code> must be a non-empty string, and each dimension a non-negative integer; otherwise the call throws.</li><li><code>domain</code> defaults to <code>'Reals'</code> and <code>symmetry</code> to <code>'None'</code>; see Options for the accepted values.</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>domain</code> — <code>'Reals'</code>, <code>'Integers'</code>, or <code>'Complexes'</code> (default <code>'Reals'</code>).</li><li><code>symmetry</code> — <code>'None'</code>, <code>'Symmetric'</code>, <code>'Antisymmetric'</code>, or <code>'Hermitian'</code> (default <code>'None'</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const s = ArraySymbol('S', [2, 2]);
 s.kind; // =&gt; 'ArraySymbol'
 s.dims; // =&gt; [2, 2]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const s = ArraySymbol('R', [3, 3], 'Complexes', 'Hermitian');
 s.domain; // =&gt; 'Complexes'
 s.symmetry; // =&gt; 'Hermitian'</code></pre>
-<h2>See Also</h2>
-<p><a href="Arrays.html"><code>Arrays</code></a> builds the matching domain descriptor and <a href="../m-n/MatrixSymbol.html"><code>MatrixSymbol</code></a>, <a href="../v-w/VectorSymbol.html"><code>VectorSymbol</code></a> build the matrix and vector variants.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="Arrays.html"><code>Arrays</code></a> builds the matching domain descriptor and <a href="../m/MatrixSymbol.html"><code>MatrixSymbol</code></a>, <a href="../v-w/VectorSymbol.html"><code>VectorSymbol</code></a> build the matrix and vector variants.</p>
 </div>
 </body>
 </html>

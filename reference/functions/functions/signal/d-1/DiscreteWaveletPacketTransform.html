@@ -48,25 +48,25 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; DiscreteWaveletPacketTransform</div>
 </header>
-<h1>DiscreteWaveletPacketTransform</h1>
+<h1 id="discretewaveletpackettransform">DiscreteWaveletPacketTransform</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/wavelets/wavelet-data.ts"><code>functions/src/signal/wavelets/wavelet-data.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/wavelets/wavelet-data.ts"><code>signal/src/signal/wavelets/wavelet-data.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">DiscreteWaveletPacketTransform(data: unknown, wave: WaveletSpec = 'haar', refinement?: number): WaveletData</code></pre>
+<pre><code class="language-ts">DiscreteWaveletPacketTransform(data: unknown, wave?: WaveletSpec, refinement?: number): WaveletData</code></pre>
 <p><strong>See Also:</strong> <a href="DiscreteWaveletTransform.html"><code>DiscreteWaveletTransform</code></a> · <a href="../i-1/InverseWaveletTransform.html"><code>InverseWaveletTransform</code></a> · <a href="../l/LiftingWaveletTransform.html"><code>LiftingWaveletTransform</code></a> · <a href="../s-1/StationaryWaveletPacketTransform.html"><code>StationaryWaveletPacketTransform</code></a> · <a href="../s-1/StationaryWaveletTransform.html"><code>StationaryWaveletTransform</code></a></p>
 <p>Wavelet packet transform, which splits the highpass bands too.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>DiscreteWaveletPacketTransform(data, wave?, refinement?)</code> transforms like <code>DiscreteWaveletTransform</code> and splits every band of each level, so a refinement of 2 holds 4 arrays, a refinement of 3 holds 8, and so on.</li><li>The refinement defaults to <code>min(4, floor(log2(n) + 1/2))</code>.</li><li>The <code>basis</code> of the result is the last level; <code>WaveletBestBasis</code> finds a better one.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const p = DiscreteWaveletPacketTransform([1, 2, 3, 4], 'haar', 2);
 p.basis; // =&gt; [[0, 0], [0, 1], [1, 0], [1, 1]]
 p.coefficients[4]; // =&gt; [[1, 0], [-1]]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const p = DiscreteWaveletPacketTransform([1, 2, 3, 4], 'haar', 1);
 InverseWaveletTransform(p); // =&gt; [1, 2, 3, 4]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="DiscreteWaveletTransform.html"><code>DiscreteWaveletTransform</code></a> leaves the details alone, <a href="../w-y/WaveletBestBasis.html"><code>WaveletBestBasis</code></a> picks the low-cost nodes, and <a href="../s-1/StationaryWaveletPacketTransform.html"><code>StationaryWaveletPacketTransform</code></a> does the same without subsampling.</p>
 </div>
 </body>

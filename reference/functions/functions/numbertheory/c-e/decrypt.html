@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; decrypt</div>
 </header>
-<h1>decrypt</h1>
+<h1 id="decrypt">decrypt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/crypto.ts"><code>functions/src/numbertheory/parity-1662/crypto.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -59,14 +59,14 @@ th { background: var(--surface); }
 ): Promise&lt;string | Uint8Array&gt;;</code></pre>
 <p><strong>See Also:</strong> <a href="digitalSignature.html"><code>digitalSignature</code></a> · <a href="encrypt.html"><code>encrypt</code></a> · <a href="../f-h/generateAsymmetricKeyPair.html"><code>generateAsymmetricKeyPair</code></a> · <a href="../p-q/privateKey.html"><code>privateKey</code></a> · <a href="../p-q/publicKey.html"><code>publicKey</code></a> · <a href="../v-z/verifyDigitalSignature.html"><code>verifyDigitalSignature</code></a></p>
 <p>Decrypt an EncryptedObject and verify its authentication tag.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>decrypt(key, encrypted)</code> returns a Promise for the original string or <code>Uint8Array</code> and verifies the AES-GCM authentication tag.</li><li>The key must match the encryption mode: a password string for <code>PBKDF2-AES-GCM</code>, a <code>Uint8Array</code> for <code>AES-GCM</code>, or the RSA private key for <code>RSA-OAEP-AES-GCM</code>.</li><li>A wrong password, a wrong key type, or modified ciphertext rejects the Promise; a key/algorithm mismatch throws <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-text">const enc = await encrypt('correct-horse-battery-staple', 'secret');
-await decrypt('correct-horse-battery-staple', enc); // 'secret'
-await decrypt('wrong-password', enc); // rejects</code></pre>
-<h2>See Also</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">const enc = await encrypt('correct-horse-battery-staple', 'secret');
+await decrypt('correct-horse-battery-staple', enc); // =&gt; 'secret'
+await decrypt('wrong-password', enc).catch(() =&gt; 'rejected'); // =&gt; 'rejected'</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="encrypt.html"><code>encrypt</code></a> for producing the encrypted object and <a href="../f-h/generateAsymmetricKeyPair.html"><code>generateAsymmetricKeyPair</code></a> for the RSA key pair.</p>
 </div>
 </body>

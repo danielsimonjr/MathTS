@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; datastats</div>
 </header>
-<h1>datastats</h1>
+<h1 id="datastats">datastats</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/surfaces-and-smoothing.ts"><code>functions/src/numeric/splines-and-interpolation/surfaces-and-smoothing.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,15 +58,14 @@ datastats(x: SplineVectorInput, y: SplineVectorInput): DataStatsPair
 datastats(x: SplineVectorInput, y?: SplineVectorInput): DataStatsSummary | DataStatsPair</code></pre>
 <p><strong>See Also:</strong> <a href="../e/EstimatedBackground.html"><code>EstimatedBackground</code></a> · <a href="../f-2/franke.html"><code>franke</code></a> · <a href="../s-2/smooth.html"><code>smooth</code></a></p>
 <p>Summary statistics of fit data (MATLAB <code>datastats</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>datastats(xdata, ydata)</code> returns, for each series, <code>{ num, min, max, mean, median, mode, range, std }</code> — sample count, extrema, mean, median, the smallest mode value, the range and the sample standard deviation.</li><li>The result keys <code>xdata</code> and <code>ydata</code> hold one summary object each, so the call reports both series of a curve fit at once.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">datastats([1, 2, 3], [0.5, 1.5, 2.5]).xdata.mean; // =&gt; 2</code></pre>
 <p>Full summaries of both series:</p>
-<pre><code class="language-ts">datastats([1, 2, 3], [0.5, 1.5, 2.5]);
-// =&gt; { xdata: { num: 3, min: 1, max: 3, mean: 2, median: 2, mode: 1, range: 2, std: 1 }, ydata: { num: 3, min: 0.5, max: 2.5, mean: 1.5, median: 1.5, mode: 0.5, range: 2, std: 1 } }</code></pre>
-<h2>See Also</h2>
+<pre><code class="language-ts">datastats([1, 2, 3], [0.5, 1.5, 2.5]); // =&gt; { xdata: { num: 3, min: 1, max: 3, mean: 2, median: 2, mode: 1, range: 2, std: 1 }, ydata: { num: 3, min: 0.5, max: 2.5, mean: 1.5, median: 1.5, mode: 0.5, range: 2, std: 1 } }</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p/prepareCurveData.html"><code>prepareCurveData</code></a> is the preprocessing companion of a fit, and the <code>statistics</code> package computes the same summaries one series at a time.</p>
 </div>
 </body>

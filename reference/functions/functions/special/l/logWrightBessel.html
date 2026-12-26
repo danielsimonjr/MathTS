@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; logWrightBessel</div>
 </header>
-<h1>logWrightBessel</h1>
+<h1 id="logwrightbessel">logWrightBessel</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/bessel/lambda-riccati-wright.ts"><code>functions/src/special/bessel/lambda-riccati-wright.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">logWrightBessel(a: number, b: number, x: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="lmbda.html"><code>lmbda</code></a> · <a href="../q-r/riccatiJn.html"><code>riccatiJn</code></a> · <a href="../q-r/riccatiYn.html"><code>riccatiYn</code></a></p>
 <p>Natural logarithm of Wright's generalized Bessel function.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Computes <code>ln Phi(a, b; x)</code>, the <code>scipy.special.log_wright_bessel</code>, without forming the (overflown) sum of \<code>wrightBessel\</code>: the sum runs outwards from the largest term in a way whose cost does not grow with \<code>x\</code>.</li><li>The peak term is located by a doubling-and-halving walk on the log-concave term sequence. A stride <code>&gt; 1</code> is used only when the peak is wide and both ends of the sum are negligible, because stride <code>h</code> times <code>h</code> steps is exact for a near-Gaussian sum.</li><li>Domain <code>a &gt;= 0</code>, <code>b &gt;= 0</code>, <code>x &gt;= 0</code>; outside it gives <code>NaN</code>. <code>x = 0</code> gives <code>-1/Gamma(b)</code> log (<code>-lgamma(b)</code>), <code>a = 0</code> gives <code>x - lgamma(b)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">logWrightBessel(1, 1.1, 2); // =&gt; 1.409505845344209</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">logWrightBessel(0, 2, 3); // =&gt; 3
 Math.log(wrightBessel(1, 1.1, 2)); // =&gt; 1.409505845344206</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../w/wrightBessel.html"><code>wrightBessel</code></a>.</p>
 </div>
 </body>

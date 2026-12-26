@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; BigO</div>
 </header>
-<h1>BigO</h1>
+<h1 id="bigo">BigO</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/series/series-data.ts"><code>functions/src/cas/series/series-data.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">BigO(variable: string, n: number, center: SeriesCenter = 0): SeriesData</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/ComposeSeries.html"><code>ComposeSeries</code></a> · <a href="../i-1/InverseSeries.html"><code>InverseSeries</code></a> · <a href="../s-1/Series.html"><code>Series</code></a> · <a href="../s-1/SeriesCoefficient.html"><code>SeriesCoefficient</code></a> · <a href="../s-1/SeriesNormal.html"><code>SeriesNormal</code></a></p>
 <p>A series object that carries only the error term O((variable - center)^n).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>BigO(variable, n, center?)</code> returns a SeriesData without known terms whose error term is <code>O((variable - center)^n)</code>.</li><li>Add it to an expression with <code>.add(expr)</code> to expand that expression to the same order.</li><li><code>n</code> must be a safe integer.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">BigO('x', 3).add('exp(x)').toString(); // =&gt; '1 + x + x^2/2 + O(x^3)'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-1/Series.html"><code>Series</code></a> builds a series from an expression, and <a href="../s-1/SeriesCoefficient.html"><code>SeriesCoefficient</code></a> reads one coefficient.</p>
 </div>
 </body>

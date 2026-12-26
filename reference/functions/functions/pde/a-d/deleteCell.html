@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; deleteCell</div>
 </header>
-<h1>deleteCell</h1>
+<h1 id="deletecell">deleteCell</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-geometry/geometry-ops.ts"><code>functions/src/pde/pde-geometry/geometry-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">deleteCell(gm: PDEGeometry, cellID: number | number[]): DiscreteGeometry</code></pre>
 <p><strong>See Also:</strong> <a href="addFace.html"><code>addFace</code></a> · <a href="addGeometryCell.html"><code>addGeometryCell</code></a> · <a href="addGeometryVertex.html"><code>addGeometryVertex</code></a> · <a href="addVoid.html"><code>addVoid</code></a> · <a href="cellEdges.html"><code>cellEdges</code></a> · <a href="cellFaces.html"><code>cellFaces</code></a> · <a href="../e-f/extrude.html"><code>extrude</code></a> · <a href="../e-f/faceEdges.html"><code>faceEdges</code></a></p>
 <p>Deletes one or more cells (or 2-D faces) from a geometry.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>deleteCell(gm, cellID)</code> accepts a single 1-based ID or an array and returns a new geometry without those cells; the input geometry is never modified.</li><li>Removing the only cell empties the region, which <a href="../g-l/geometryArea.html"><code>geometryArea</code></a> then reports as <code>0</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const g = fegeometry({ shape: 'rectangle', x: [0, 3], y: [0, 1] });
 geometryArea(deleteCell(g, 1)); // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="addGeometryCell.html"><code>addGeometryCell</code></a> adds instead, and <a href="../m-n/mergeCells.html"><code>mergeCells</code></a> merges.</p>
 </div>
 </body>

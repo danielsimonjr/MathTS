@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; icare</div>
 </header>
-<h1>icare</h1>
+<h1 id="icare">icare</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/estimation-regulation/riccati.ts"><code>functions/src/control/estimation-regulation/riccati.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">icare(A: ControlMatrixInput, B: ControlMatrixInput, Q: WeightMatrixInput, R?: WeightMatrixInput | null, S?: ControlMatrixInput | null, E?: ControlMatrixInput | null, G?: ControlMatrixInput | null): RiccatiResult</code></pre>
 <p><strong>See Also:</strong> <a href="../e-h/gcare.html"><code>gcare</code></a> · <a href="../e-h/gdare.html"><code>gdare</code></a> · <a href="idare.html"><code>idare</code></a></p>
 <p>Continuous-time algebraic Riccati equation, with the gain and the closed-loop eigenvalues.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Solves <code>A^T X E + E^T X A + E^T X G X E - (E^T X B + S) R^-1 (B^T X E + S^T) + Q = 0</code> for the stabilizing <code>X</code>.</li><li>Returns <code>{ X, K, L }</code>, where <code>K = R^-1 (B^T X E + S^T)</code> and <code>L</code> holds the eigenvalues of the pencil <code>(A + G X E - B K, E)</code>.</li><li><code>R</code> defaults to the identity, <code>S</code> and <code>G</code> to zero, and <code>E</code> to the identity; pass <code>null</code> to keep a default.</li><li>The method is the ordered Schur form of the Hamiltonian with Newton refinement.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = icare(
   [
     [0, 1],
@@ -74,7 +74,7 @@ th { background: var(--surface); }
 );
 Math.round(r.K[0][0] * 1e6) / 1e6; // =&gt; 1
 Math.round(r.K[0][1] * 1e6) / 1e6; // =&gt; 1.732051</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="idare.html"><code>idare</code></a>, <a href="../l-m/lqr.html"><code>lqr</code></a>, <a href="../e-h/gcare.html"><code>gcare</code></a>.</p>
 </div>
 </body>

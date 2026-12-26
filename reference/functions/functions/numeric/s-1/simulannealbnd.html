@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; simulannealbnd</div>
 </header>
-<h1>simulannealbnd</h1>
+<h1 id="simulannealbnd">simulannealbnd</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/global-search/bounded-annealing.ts"><code>functions/src/numeric/global-search/bounded-annealing.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">simulannealbnd(fun: (x: number[]) =&gt; number, x0: readonly number[], opts: SimulannealbndOptions = {}): SearchResult</code></pre>
 <p>Bounded simulated annealing (MATLAB <code>simulannealbnd</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>simulannealbnd(fun, x0, opts)</code> anneals the objective over the bounds — <code>lb</code>/<code>ub</code> on <code>opts</code>, with the optional linear and nonlinear constraint callbacks — returning the best point in an <code>OptimizeResult</code>; the temperature schedule, reannealing interval and seed are the MATLAB options of <code>opts</code>.</li><li>A fixed seed reproduces the run; budget stops report <code>success: false</code> with the exit flag.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">simulannealbnd((x) =&gt; (x[0] - 2) ** 2, [0], { lb: [-1], ub: [3] }).x; // =&gt; [1.9978909247147825]</code></pre>
-<h2>See Also</h2>
-<p><a href="../d/dualAnnealing.html"><code>dualAnnealing</code></a> pairs the schedule with a local polish, and <code>simulatedAnnealing</code> is the SciPy-named form.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../d/dualAnnealing.html"><code>dualAnnealing</code></a> pairs the schedule with a local polish, and <a href="../s-2/simulatedAnnealing.html"><code>simulatedAnnealing</code></a> is the SciPy-named form.</p>
 </div>
 </body>
 </html>

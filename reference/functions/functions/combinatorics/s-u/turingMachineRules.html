@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; turingMachineRules</div>
 </header>
-<h1>turingMachineRules</h1>
+<h1 id="turingmachinerules">turingMachineRules</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/turing-machine.ts"><code>functions/src/combinatorics/turing-machine.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">turingMachineRules(rule: TuringMachineRuleNumber): TuringMachineRule[]</code></pre>
 <p><strong>See Also:</strong> <a href="turingMachine.html"><code>turingMachine</code></a></p>
 <p>Return the explicit rules of a numbered Turing machine.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>turingMachineRules(rule)</code> decodes a Wolfram NKS rule number into explicit <code>[state, color] -&gt; [state, color, move]</code> rules.</li><li>A bare number uses 2 states, 2 colors, and offsets <code>[-1, 1]</code>; a tuple <code>[n, states, colors, offsets]</code> selects another machine.</li><li>The rule number must lie in <code>[0, (m·s·k)^(s·k) - 1]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">turingMachineRules([596440, 2, 3])[0]; // =&gt; [[1, 2], [1, 1, -1]]
 turingMachineRules(0).length; // =&gt; 4</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">turingMachineRules(8n ** 4n - 1n)[0]; // =&gt; [[1, 1], [2, 1, 1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="turingMachine.html"><code>turingMachine</code></a> for running the rules and <a href="../../numbertheory/c-e/cellularAutomaton.html"><code>cellularAutomaton</code></a> for rule-based evolution.</p>
 </div>
 </body>

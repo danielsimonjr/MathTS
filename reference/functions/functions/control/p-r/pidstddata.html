@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; pidstddata</div>
 </header>
-<h1>pidstddata</h1>
+<h1 id="pidstddata">pidstddata</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/model-data/pid-controllers.ts"><code>functions/src/control/model-data/pid-controllers.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">pidstddata(sys: PidController | LtiModelInput): PidStdData</code></pre>
 <p><strong>See Also:</strong> <a href="pid.html"><code>pid</code></a> · <a href="pid2.html"><code>pid2</code></a> · <a href="piddata.html"><code>piddata</code></a> · <a href="pidstd.html"><code>pidstd</code></a> · <a href="pidstd2.html"><code>pidstd2</code></a></p>
 <p>Standard-form parameters of a PID controller.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>{ Kp, Ti, Td, N, Ts }</code>, plus <code>b</code> and <code>c</code> for a two-degree-of-freedom controller.</li><li>The parallel parameters convert, so <code>pid(2, 0.5, 1, 0.1)</code> reports <code>Ti = 4</code>, <code>Td = 0.5</code> and <code>N = 5</code>.</li><li>A controller that has no standard form throws.</li><li><a href="piddata.html"><code>piddata</code></a> reports the parallel form instead.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">pidstddata(pid(2, 0.5, 1, 0.1)); // =&gt; {&quot;Kp&quot;:2,&quot;Ti&quot;:4,&quot;Td&quot;:0.5,&quot;N&quot;:5,&quot;Ts&quot;:0}</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="piddata.html"><code>piddata</code></a>, <a href="pidstd.html"><code>pidstd</code></a>, <a href="pidstd2.html"><code>pidstd2</code></a>.</p>
 </div>
 </body>

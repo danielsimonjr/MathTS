@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; FourierCosSeries</div>
 </header>
-<h1>FourierCosSeries</h1>
+<h1 id="fouriercosseries">FourierCosSeries</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/integral-transforms/fourier-series.ts"><code>functions/src/cas/integral-transforms/fourier-series.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">FourierCosSeries(expr: string, t: string, n: number, options?: FourierSeriesOptions): string</code></pre>
 <p><strong>See Also:</strong> <a href="FourierCosCoefficient.html"><code>FourierCosCoefficient</code></a> · <a href="FourierSinCoefficient.html"><code>FourierSinCoefficient</code></a> · <a href="../f-2/FourierSinSeries.html"><code>FourierSinSeries</code></a> · <a href="../f-2/FourierTrigSeries.html"><code>FourierTrigSeries</code></a></p>
 <p>The cosine series of an expression on [0, pi].</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>FourierCosSeries(expr, t, n, options?)</code> returns the trigonometric partial sum over the cosine modes 1 to <code>n</code>, lowest frequency first, plus the constant term.</li><li><code>options.period</code> sets the period of the even extension (default <code>2*pi</code>).</li><li>Throws NoClosedFormError when no rule applies.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">FourierCosSeries('abs(t)', 't', 2); // =&gt; 'pi/2 - 4*cos(t)/pi'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="FourierCosCoefficient.html"><code>FourierCosCoefficient</code></a>, <a href="../f-2/FourierSinSeries.html"><code>FourierSinSeries</code></a>, <a href="../f-2/FourierTrigSeries.html"><code>FourierTrigSeries</code></a>.</p>
 </div>
 </body>

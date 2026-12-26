@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; gaussianFilter</div>
 </header>
-<h1>gaussianFilter</h1>
+<h1 id="gaussianfilter">gaussianFilter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-spatial/gaussian.ts"><code>functions/src/image/img-spatial/gaussian.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-spatial/gaussian.ts"><code>image/src/img-spatial/gaussian.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">gaussianFilter(input: NDImage, sigma: number | readonly number[], options: GaussianFilterOptions = {}): NDImage</code></pre>
+<pre><code class="language-ts">gaussianFilter(input: NDImage, sigma: number | readonly number[], options?: GaussianFilterOptions): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="gaussianFilter1d.html"><code>gaussianFilter1d</code></a> · <a href="../i-4/imgaussfilt.html"><code>imgaussfilt</code></a> · <a href="../i-4/imgaussfilt3.html"><code>imgaussfilt3</code></a></p>
 <p>N-D Gaussian filter with optional derivative orders per axis (<code>scipy.ndimage.gaussian_filter</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>gaussianFilter(input, sigma, options?)</code> correlates a normalized Gaussian along each axis, with <code>order</code> selecting Gaussian-derivative order per axis (scalar or per-axis, default 0).</li><li>Options: <code>mode</code> (default <code>'reflect'</code>), <code>cval</code>, <code>truncate</code> in sigmas (default <code>4.0</code>), per-axis integer <code>radius</code> (overrides <code>truncate</code>), and <code>axes</code> to filter a subset.</li><li><code>sigma = 0</code> on an axis leaves that axis alone.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Sigma 0 is the identity.</p>
 <pre><code class="language-ts">gaussianFilter(
   [
@@ -68,7 +68,7 @@ th { background: var(--surface); }
   ],
   0
 ); // =&gt; [[1,2],[3,4]]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <p>A small sigma smooths a delta into the discrete kernel.</p>
 <pre><code class="language-ts">gaussianFilter(
   [
@@ -79,7 +79,7 @@ th { background: var(--surface); }
   0.5,
   { mode: 'constant', cval: 0 }
 ); // =&gt; [[0.10198590168396218,0.7535795488428224,0.10198590168396218],[0.7535795488428224,5.568241561406464,0.7535795488428224],[0.10198590168396218,0.7535795488428224,0.10198590168396218]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="gaussianFilter1d.html"><code>gaussianFilter1d</code></a> filters one axis with the same kernel family, and <a href="../i-4/imgaussfilt.html"><code>imgaussfilt</code></a> is the MATLAB surface.</p>
 </div>
 </body>

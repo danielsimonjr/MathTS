@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; minCut</div>
 </header>
-<h1>minCut</h1>
+<h1 id="mincut">minCut</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/optimization.ts"><code>functions/src/graph/optimization.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">minCut(capacityInput: NativeMatrixInput&lt;number[][]&gt;, source: number, sink: number): MinCutResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/astar.html"><code>astar</code></a> · <a href="../h/hungarian.html"><code>hungarian</code></a> · <a href="maxFlow.html"><code>maxFlow</code></a></p>
 <p>Minimum <code>s</code>-<code>t</code> cut, through the max-flow min-cut theorem.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Runs <a href="maxFlow.html"><code>maxFlow</code></a>, then collects the vertices reachable from the source in the residual graph as the source side <code>S</code>.</li><li>Returns <code>{ value, partition: [S, T] }</code>.</li><li>The capacity matrix is read as directed, and <code>0</code> or a negative entry means no edge.</li><li>The cut value equals the maximum flow.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const cap = [
   [0, 3, 2, 0],
   [0, 0, 1, 2],
@@ -67,7 +67,7 @@ th { background: var(--surface); }
   [0, 0, 0, 0],
 ];
 minCut(cap, 0, 3).value; // =&gt; 5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="maxFlow.html"><code>maxFlow</code></a>, <a href="../f-1/findEdgeCut.html"><code>findEdgeCut</code></a>, <a href="../f-1/findGraphPartition.html"><code>findGraphPartition</code></a>.</p>
 </div>
 </body>

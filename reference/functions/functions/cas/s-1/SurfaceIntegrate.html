@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; SurfaceIntegrate</div>
 </header>
-<h1>SurfaceIntegrate</h1>
+<h1 id="surfaceintegrate">SurfaceIntegrate</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/vector-fields/curve-surface-integrals.ts"><code>functions/src/cas/vector-fields/curve-surface-integrals.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">SurfaceIntegrate(field: SymInput | readonly SymInput[], vars: readonly string[], surface: SurfaceInput): string</code></pre>
 <p><strong>See Also:</strong> <a href="../a-1/Area.html"><code>Area</code></a> · <a href="../j-l/LineIntegrate.html"><code>LineIntegrate</code></a> · <a href="../n-o/NLineIntegrate.html"><code>NLineIntegrate</code></a> · <a href="../n-o/NSurfaceIntegrate.html"><code>NSurfaceIntegrate</code></a> · <a href="../t-z/Volume.html"><code>Volume</code></a></p>
 <p>The integral of a field over a surface.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>SurfaceIntegrate(field, vars, surface)</code> computes <code>∫ f dS</code> for a scalar field or <code>∫ F·dS</code> for a vector field (three components), in closed form.</li><li>The surface is a parametric record <code>{ r, u, v }</code> with two parameters, or a named surface such as <code>{ type: 'sphere', radius }</code>.</li><li>Returns a closed form, a number text, or an <code>integral(...)</code> marker when parameters stay without a closed form.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">SurfaceIntegrate(1, ['x', 'y', 'z'], { type: 'sphere', radius: 'R' }); // =&gt; '4 * pi * R^2'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-o/NSurfaceIntegrate.html"><code>NSurfaceIntegrate</code></a>, <a href="../j-l/LineIntegrate.html"><code>LineIntegrate</code></a>, <a href="../t-z/Volume.html"><code>Volume</code></a>.</p>
 </div>
 </body>

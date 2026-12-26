@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; ripleyRassonRegion</div>
 </header>
-<h1>ripleyRassonRegion</h1>
+<h1 id="ripleyrassonregion">ripleyRassonRegion</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-queries/polygon-polyhedron.ts"><code>geometry/src/regions/region-queries/polygon-polyhedron.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ripleyRassonRegion(points: readonly (readonly number[])[]): GeometricRegionSpec</code></pre>
 <p><strong>See Also:</strong> <a href="../o-p/outerPolygon.html"><code>outerPolygon</code></a> · <a href="../o-p/outerPolyhedron.html"><code>outerPolyhedron</code></a> · <a href="../o-p/polygonCoordinates.html"><code>polygonCoordinates</code></a> · <a href="../o-p/polyhedronCoordinates.html"><code>polyhedronCoordinates</code></a> · <a href="../o-p/polyhedronDecomposition.html"><code>polyhedronDecomposition</code></a> · <a href="../o-p/polyhedronGenus.html"><code>polyhedronGenus</code></a> · <a href="../s/simplePolygonQ.html"><code>simplePolygonQ</code></a> · <a href="../s/simplePolyhedronQ.html"><code>simplePolyhedronQ</code></a></p>
 <p>Ripley–Rasson estimator region of a point set (Mathematica <code>RipleyRassonRegion</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Estimates the observation window from the convex hull of the points and reflects the hull about its centroid.</li><li>Points whose hull has no interior (all vertices on the hull are degenerate) throw <code>RangeError</code>.</li><li>Returns a region specification of the estimated window.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ripleyRassonRegion([
   [0, 0],
   [2, 0],
@@ -67,8 +67,8 @@ th { background: var(--surface); }
   [2, 1],
   [1, 1],
 ]).kind; // =&gt; &quot;polygon&quot;</code></pre>
-<h2>See Also</h2>
-<p><code>randomPolygon</code>, <code>regionFit</code>, and <code>Polygon</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../r-1/randomPolygon.html"><code>randomPolygon</code></a>, <a href="../r-1/regionFit.html"><code>regionFit</code></a>, and <a href="../o-p/Polygon.html"><code>Polygon</code></a>.</p>
 </div>
 </body>
 </html>

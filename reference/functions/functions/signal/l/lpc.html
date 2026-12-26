@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; lpc</div>
 </header>
-<h1>lpc</h1>
+<h1 id="lpc">lpc</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/linear-prediction/levinson-durbin.ts"><code>functions/src/signal/linear-prediction/levinson-durbin.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/linear-prediction/levinson-durbin.ts"><code>signal/src/signal/linear-prediction/levinson-durbin.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">lpc(x: SignalInput, p?: number): LpcResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a/aryule.html"><code>aryule</code></a> · <a href="levinson.html"><code>levinson</code></a> · <a href="../r-1/rlevinson.html"><code>rlevinson</code></a> · <a href="../s-1/schurrc.html"><code>schurrc</code></a> · <a href="../w-y/yulew.html"><code>yulew</code></a></p>
 <p>Linear prediction filter by the autocorrelation method.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>lpc(x, p?)</code> fits the Yule–Walker model of <code>x</code> and returns <code>{ a, e }</code>: the prediction-error filter with <code>a[0] = 1</code> and the error power <code>e</code> (the <code>g</code> of MATLAB <code>lpc</code>).</li><li>The order defaults to <code>x.length - 1</code>.</li><li>It is the filter of <code>aryule</code> without the reflection coefficients.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const m = lpc([1, 2, 3, 4], 1);
 m.a; // =&gt; [1, -2 / 3]
 m.e; // =&gt; 4.166666666666667</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a/aryule.html"><code>aryule</code></a> also returns the reflection coefficients, and <a href="levinson.html"><code>levinson</code></a> takes a given autocorrelation sequence.</p>
 </div>
 </body>

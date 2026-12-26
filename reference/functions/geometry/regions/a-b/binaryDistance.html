@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; binaryDistance</div>
 </header>
-<h1>binaryDistance</h1>
+<h1 id="binarydistance">binaryDistance</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/distances-morphology.ts"><code>geometry/src/regions/distances-morphology.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">binaryDistance(u: unknown, v: unknown): 0 | 1</code></pre>
 <p><strong>See Also:</strong> <a href="../c/canonicalWarpingDistance.html"><code>canonicalWarpingDistance</code></a> · <a href="../d-f/damerauLevenshteinDistance.html"><code>damerauLevenshteinDistance</code></a> · <a href="../d-f/diceDissimilarity.html"><code>diceDissimilarity</code></a> · <a href="../d-f/distanceTransform.html"><code>distanceTransform</code></a> · <a href="../d-f/featureDistance.html"><code>featureDistance</code></a> · <a href="../g-h/geodesicClosing.html"><code>geodesicClosing</code></a> · <a href="../g-h/geodesicDilation.html"><code>geodesicDilation</code></a> · <a href="../g-h/geodesicErosion.html"><code>geodesicErosion</code></a></p>
 <p>Binary dissimilarity: <code>0</code> when two entries agree, <code>1</code> otherwise.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Defined as <code>0</code> for equal inputs and <code>1</code> when they differ, treating <code>0</code> and <code>false</code> as equal.</li><li>Accepts numbers, strings, vectors, or arrays; the return type is <code>0 | 1</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">binaryDistance([1, 0, 1], [1, 1, 0]); // =&gt; 1
 binaryDistance(3, 3); // =&gt; 0
 binaryDistance('a', 'b'); // =&gt; 1</code></pre>
-<h2>See Also</h2>
-<p><code>diceDissimilarity</code>, <code>jaccardDissimilarity</code>, and <code>featureDistance</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../d-f/diceDissimilarity.html"><code>diceDissimilarity</code></a>, <a href="../i-l/jaccardDissimilarity.html"><code>jaccardDissimilarity</code></a>, and <a href="../d-f/featureDistance.html"><code>featureDistance</code></a>.</p>
 </div>
 </body>
 </html>

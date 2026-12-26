@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">survival-analysis</a> &rsaquo; fitcox</div>
 </header>
-<h1>fitcox</h1>
+<h1 id="fitcox">fitcox</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/survival-analysis/cox-model.ts"><code>statistics/src/survival-analysis/cox-model.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">fitcox(X: readonly (readonly number[])[] | readonly number[] | Float64Array, times: readonly number[] | Float64Array, opts?: CoxFitOptions): CoxModel</code></pre>
 <p><strong>See Also:</strong> <a href="coxModelFit.html"><code>coxModelFit</code></a> · <a href="coxphfit.html"><code>coxphfit</code></a> · <a href="hazardratio.html"><code>hazardratio</code></a></p>
 <p>Cox proportional hazards fit returning a model object.</p>
-<h2>Details</h2>
-<ul><li><code>fitcox(X, times, opts)</code> maximizes the partial log-likelihood by Newton steps; the <code>CoxModel</code> carries <code>coefficients</code>, <code>se</code>, <code>zStat</code>, <code>pValues</code>, <code>covb</code>, <code>logLikelihood</code>, <code>baselineHazard</code> and <code>distfcn</code> support.</li><li><code>opts</code> takes <code>censoring</code> or <code>event</code>, <code>ties</code> ('efron' or 'breslow'), <code>predictorNames</code>, <code>maxIter</code> and <code>tol</code>; the times must be non-negative and at least one event must be observed.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>fitcox(X, times, opts)</code> maximizes the partial log-likelihood by Newton steps; the <code>CoxModel</code> carries <code>coefficients</code>, <code>se</code>, <code>zStat</code>, <code>pValues</code>, <code>covb</code>, <code>logLikelihood</code>, <code>baselineHazard</code> and <code>distfcn</code> support.</li><li>Use at most one indicator vector. A 1 in <code>event</code> marks an observed event, while a 1 in <code>censoring</code> marks a right-censored time.</li><li>Other options include <code>ties</code> ('efron' or 'breslow'), <code>predictorNames</code>, <code>maxIter</code> and <code>tol</code>. The times must be non-negative and at least one event must be observed.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const X = [
   [1, 0.2],
   [1, -0.5],
@@ -75,7 +75,7 @@ th { background: var(--surface); }
 const m = fitcox(X, [2, 3, 3, 5, 7, 8, 10, 12, 14, 16], { event: [1, 1, 1, 0, 1, 1, 0, 1, 1, 0] });
 m.coefficients; // =&gt; [1.3818068264504617, 1.2745881200008826]
 distfcn(m, 'cdf', 5, [1, 0]); // =&gt; 0.39315887098121216</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="coxphfit.html"><code>coxphfit</code></a> is the list form; <a href="hazardratio.html"><code>hazardratio</code></a> compares covariate profiles; <a href="distfcn.html"><code>distfcn</code></a> evaluates the model.</p>
 </div>
 </body>

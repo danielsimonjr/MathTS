@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; geometryScale</div>
 </header>
-<h1>geometryScale</h1>
+<h1 id="geometryscale">geometryScale</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-geometry/geometry-transforms.ts"><code>functions/src/pde/pde-geometry/geometry-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">geometryScale(gm: PDEGeometry, factors: number | readonly number[], refPoint?: readonly number[]): PDEGeometry</code></pre>
 <p><strong>See Also:</strong> <a href="geometryRotate.html"><code>geometryRotate</code></a> · <a href="geometryTranslate.html"><code>geometryTranslate</code></a></p>
 <p>Scales a geometry by constant factors.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>geometryScale(gm, factors, refPoint?)</code> scales coordinates by a factor or one factor per axis, optionally about a reference point (default the origin); the input is never modified.</li><li>An isotropic factor <code>f</code> multiplies areas by <code>f²</code> and volumes by <code>f³</code>, which <a href="geometryArea.html"><code>geometryArea</code></a> measures.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const g = fegeometry({ shape: 'rectangle', x: [0, 2], y: [0, 1] });
 geometryArea(geometryScale(g, 2)); // =&gt; 8</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="geometryRotate.html"><code>geometryRotate</code></a> and <a href="geometryTranslate.html"><code>geometryTranslate</code></a>.</p>
 </div>
 </body>

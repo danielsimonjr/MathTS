@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; gridGraph</div>
 </header>
-<h1>gridGraph</h1>
+<h1 id="gridgraph">gridGraph</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/graph-families.ts"><code>functions/src/graph/parity-1660/graph-families.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">gridGraph(dims: readonly number[], options: FamilyGraphOptions = {}): Graph</code></pre>
 <p><strong>See Also:</strong> <a href="../e/expressionGraph.html"><code>expressionGraph</code></a> · <a href="../h/hararyGraph.html"><code>hararyGraph</code></a> · <a href="../h/hypercubeGraph.html"><code>hypercubeGraph</code></a> · <a href="../i-1/incidenceGraph.html"><code>incidenceGraph</code></a> · <a href="../j-l/kirchhoffGraph.html"><code>kirchhoffGraph</code></a> · <a href="../j-l/knightTourGraph.html"><code>knightTourGraph</code></a> · <a href="../p-r/pathGraph.html"><code>pathGraph</code></a> · <a href="../p-r/petersenGraph.html"><code>petersenGraph</code></a></p>
 <p>Grid graph on the points of a rectangular lattice.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>dims</code> holds the number of points along each axis; neighbours along one axis are joined and diagonals are not.</li><li>The vertices are in row-major order, so the last axis varies fastest, and each vertex carries its lattice point in <code>attributes.position</code>.</li><li><code>options.directed: true</code> orients every edge towards the larger coordinate.</li><li>A two-by-three grid holds six vertices and seven edges.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">numNodes(gridGraph([2, 3])); // =&gt; 6
 numEdges(gridGraph([2, 3])); // =&gt; 7</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../t-u/torusGraph.html"><code>torusGraph</code></a>, <a href="../h/hypercubeGraph.html"><code>hypercubeGraph</code></a>.</p>
 </div>
 </body>

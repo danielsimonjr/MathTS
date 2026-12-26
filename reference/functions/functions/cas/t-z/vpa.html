@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; vpa</div>
 </header>
-<h1>vpa</h1>
+<h1 id="vpa">vpa</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-toolbox/sym-core.ts"><code>functions/src/cas/symbolic-toolbox/sym-core.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,13 +58,13 @@ vpa(expr: SymInput, digits?: number): string
 vpa(expr: SymInput | SymbolicMatrix | readonly (readonly SymInput[])[], digits = 32): string | string[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-1/argnames.html"><code>argnames</code></a> · <a href="../f-2/findSymType.html"><code>findSymType</code></a> · <a href="../f-2/floatDigits.html"><code>floatDigits</code></a> · <a href="../f-2/formula.html"><code>formula</code></a> · <a href="../g-h/has.html"><code>has</code></a> · <a href="../g-h/hasSymType.html"><code>hasSymType</code></a> · <a href="../i-2/isSymType.html"><code>isSymType</code></a> · <a href="../m/mapSymType.html"><code>mapSymType</code></a></p>
 <p>Arbitrary-precision decimal text.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>vpa(expr, digits?)</code> evaluates the expression to <code>digits</code> significant digits (default 32, at least 1) and returns the decimal string; a matrix input gives a matrix of texts.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">vpa('sqrt(2)', 10); // =&gt; '1.414213562'
 vpa(Math.PI, 6); // =&gt; '3.14159'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-2/floatDigits.html"><code>floatDigits</code></a>, <a href="worksheet.html"><code>worksheet</code></a>, <a href="../s-4/sympref.html"><code>sympref</code></a></p>
 </div>
 </body>

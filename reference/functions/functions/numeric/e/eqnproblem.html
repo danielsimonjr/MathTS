@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; eqnproblem</div>
 </header>
-<h1>eqnproblem</h1>
+<h1 id="eqnproblem">eqnproblem</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/optim-problem/optim-problem-solver.ts"><code>functions/src/numeric/optim-problem/optim-problem-solver.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">eqnproblem(fields: EqnproblemFields = {}): EquationProblem</code></pre>
 <p><strong>See Also:</strong> <a href="../o/optimproblem.html"><code>optimproblem</code></a></p>
 <p>System of equations built from optimization expressions (MATLAB <code>eqnproblem</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>eqnproblem({ equations })</code> collects equation expressions — each built from <code>optimvar</code> variables through <code>plus</code>, <code>minus</code>, <code>power</code> and <code>eq</code> — into an <code>EquationProblem</code>.</li><li>The problem solves with <code>solve(x0, options?)</code> (or the dispatcher <code>solveOptimProblem</code>), which Newton-solves the square system from the start point <code>x0</code> keyed by variable name and returns <code>.sol</code> under the same keys.</li><li>A duplicate variable name throws, so every <code>optimvar</code> call needs its own name.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The circle-line system, solved from the start <code>(2, 2)</code>:</p>
 <pre><code class="language-ts">const x = optimvar('x');
 const y = optimvar('y');
@@ -67,8 +67,8 @@ const prob = eqnproblem({
   equations: { circle: x.power(2).plus(y.power(2)).eq(5), line: y.minus(x).eq(1) },
 });
 prob.solve({ x: 2, y: 2 }).sol.x; // =&gt; 0.9999999999999679</code></pre>
-<h2>See Also</h2>
-<p><code>optimproblem</code> builds the optimization counterpart, <a href="evaluateOptimExpr.html"><code>evaluateOptimExpr</code></a> evaluates the expressions numerically, and <code>solveOptimProblem</code> dispatches both.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../o/optimproblem.html"><code>optimproblem</code></a> builds the optimization counterpart, <a href="evaluateOptimExpr.html"><code>evaluateOptimExpr</code></a> evaluates the expressions numerically, and <a href="../s-2/solveOptimProblem.html"><code>solveOptimProblem</code></a> dispatches both.</p>
 </div>
 </body>
 </html>

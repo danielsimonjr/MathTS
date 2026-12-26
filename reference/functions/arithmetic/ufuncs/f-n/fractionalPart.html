@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">ufuncs</a> &rsaquo; fractionalPart</div>
 </header>
-<h1>fractionalPart</h1>
+<h1 id="fractionalpart">fractionalPart</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/ufuncs/division-rounding.ts"><code>arithmetic/src/ufuncs/division-rounding.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -62,18 +62,18 @@ fractionalPart(args_0: number): number
 fractionalPart(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../a-e/around.html"><code>around</code></a> · <a href="../a-e/ceilTo.html"><code>ceilTo</code></a> · <a href="../a-e/divmod.html"><code>divmod</code></a> · <a href="floorTo.html"><code>floorTo</code></a> · <a href="fmod.html"><code>fmod</code></a> · <a href="idivide.html"><code>idivide</code></a> · <a href="integerPart.html"><code>integerPart</code></a> · <a href="mixedFractionParts.html"><code>mixedFractionParts</code></a></p>
 <p>Fractional part <code>x - integerPart(x)</code>, preserving the sign of <code>x</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fractionalPart(x)</code> returns <code>x - trunc(x)</code> for a real number.</li><li>The result carries the sign of <code>x</code>; <code>Complex</code> inputs apply the rule to both parts.</li><li>Non-finite numbers return <code>0</code> for the fractional part of an infinity; <code>NaN</code> stays <code>NaN</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">fractionalPart(-2.4); // =&gt; -0.3999999999999999
 fractionalPart(2.75); // =&gt; 0.75</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">fractionalPart([-2.4, 2.75]); // =&gt; [-0.3999999999999999, 0.75]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">fractionalPart(5n); // =&gt; 0n</code></pre>
-<h2>See Also</h2>
-<p><code>integerPart</code>, <code>mixedFractionParts</code>, <code>modf</code>, and <code>trunc</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="integerPart.html"><code>integerPart</code></a>, <a href="mixedFractionParts.html"><code>mixedFractionParts</code></a>, <a href="modf.html"><code>modf</code></a>, and <a href="../t-v/trunc.html"><code>trunc</code></a>.</p>
 </div>
 </body>
 </html>

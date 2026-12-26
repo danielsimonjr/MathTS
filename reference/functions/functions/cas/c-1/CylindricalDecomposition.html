@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; CylindricalDecomposition</div>
 </header>
-<h1>CylindricalDecomposition</h1>
+<h1 id="cylindricaldecomposition">CylindricalDecomposition</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-logic/logic-cad.ts"><code>functions/src/cas/symbolic-logic/logic-cad.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">CylindricalDecomposition(formula: string | SymValue, vars: string | readonly string[]): string</code></pre>
 <p><strong>See Also:</strong> <a href="../e/Exists.html"><code>Exists</code></a> · <a href="../f-1/ForAll.html"><code>ForAll</code></a> · <a href="../j-l/LogicalExpand.html"><code>LogicalExpand</code></a> · <a href="../i-2/isAlways.html"><code>isAlways</code></a></p>
 <p>The solution set of a system of polynomial inequalities as a cylindrical formula.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>CylindricalDecomposition(formula, vars)</code> returns bounds for the first variable, then bounds for the second in terms of the first, and so on; <code>'true'</code> or <code>'false'</code> for a decided formula.</li><li>The decomposition is exact (projection with McCallum's or Hong's operator, sample points in number fields).</li><li>A side can hold rational functions, roots, absolute values, algebraic numbers, and at most one of <code>pi</code> and <code>e</code>. A bound is a rational function, a quadratic formula, or <code>Root([c0, c1, ...], k)</code>, the <code>k</code>-th real root of the coefficient list.</li><li>A relation does not hold where a side is not real.</li><li><code>vars</code> fixes the order of the decomposition (at most 10 variables with roots and absolute values).</li><li>Throws a RangeError for other functions, names that are not in <code>vars</code>, or a system the exact kernel does not support.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">CylindricalDecomposition('x^3 - x &gt; 0', 'x'); // =&gt; '-1 &lt; x &amp;&amp; x &lt; 0 || x &gt; 1'
 CylindricalDecomposition('x^2 + y^2 &lt;= 1', ['x', 'y']); // =&gt; '-1 &lt;= x &amp;&amp; x &lt;= 1 &amp;&amp; -sqrt(1 - x^2) &lt;= y &amp;&amp; y &lt;= sqrt(1 - x^2)'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g-h/GenericCylindricalDecomposition.html"><code>GenericCylindricalDecomposition</code></a>, <a href="../r/Resolve.html"><code>Resolve</code></a>, <a href="../r/Reduce.html"><code>Reduce</code></a>.</p>
 </div>
 </body>

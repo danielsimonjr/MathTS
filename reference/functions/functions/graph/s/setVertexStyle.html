@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; setVertexStyle</div>
 </header>
-<h1>setVertexStyle</h1>
+<h1 id="setvertexstyle">setVertexStyle</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1661/vertex-presentation.ts"><code>functions/src/graph/parity-1661/vertex-presentation.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,12 +58,12 @@ setVertexStyle(input: GraphInput, vertices: GraphNodeRef | readonly GraphNodeRef
 setVertexStyle(input: GraphInput, first: VertexStyleSpec | GraphNodeRef | readonly GraphNodeRef[], style?: VertexStyleSpec): Graph</code></pre>
 <p><strong>See Also:</strong> <a href="setVertexCoordinates.html"><code>setVertexCoordinates</code></a> · <a href="setVertexLabels.html"><code>setVertexLabels</code></a> · <a href="setVertexShape.html"><code>setVertexShape</code></a> · <a href="setVertexShapeFunction.html"><code>setVertexShapeFunction</code></a> · <a href="setVertexSize.html"><code>setVertexSize</code></a> · <a href="../v-1/vertexCoordinates.html"><code>vertexCoordinates</code></a> · <a href="../v-1/vertexLabels.html"><code>vertexLabels</code></a> · <a href="../v-2/vertexShape.html"><code>vertexShape</code></a></p>
 <p>Return a new graph with a vertex style.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>setVertexStyle(g, style)</code> sets the graph-wide style, and <code>setVertexStyle(g, vertices, style)</code> styles the given vertices.</li><li>A style record holds drawing properties such as <code>fill</code> and <code>stroke</code>.</li><li><a href="../v-2/vertexStyle.html"><code>vertexStyle</code></a> reads the merged result.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">numNodes(setVertexStyle(cycleGraph(4), { fill: 'red' })); // =&gt; 4</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../v-2/vertexStyle.html"><code>vertexStyle</code></a>, <a href="setEdgeStyle.html"><code>setEdgeStyle</code></a>, <a href="setVertexSize.html"><code>setVertexSize</code></a>.</p>
 </div>
 </body>

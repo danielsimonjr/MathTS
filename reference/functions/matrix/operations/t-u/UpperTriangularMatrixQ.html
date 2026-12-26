@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; UpperTriangularMatrixQ</div>
 </header>
-<h1>UpperTriangularMatrixQ</h1>
+<h1 id="uppertriangularmatrixq">UpperTriangularMatrixQ</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/special-matrices/matrix-predicates.ts"><code>matrix/src/operations/special-matrices/matrix-predicates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">UpperTriangularMatrixQ(A: ComplexOrRealMatrixInput, tolOrOptions?: number | TriangularPredicateOptions): boolean</code></pre>
-<p><strong>See Also:</strong> <a href="../a-b/AntihermitianMatrixQ.html"><code>AntihermitianMatrixQ</code></a> · <a href="../a-b/AntisymmetricMatrixQ.html"><code>AntisymmetricMatrixQ</code></a> · <a href="../d/DiagonalMatrixQ.html"><code>DiagonalMatrixQ</code></a> · <a href="../d/DiagonalizableMatrixQ.html"><code>DiagonalizableMatrixQ</code></a> · <a href="../g-i/HermitianMatrixQ.html"><code>HermitianMatrixQ</code></a> · <a href="../g-i/IndefiniteMatrixQ.html"><code>IndefiniteMatrixQ</code></a> · <a href="../j-l/LowerTriangularMatrixQ.html"><code>LowerTriangularMatrixQ</code></a> · <a href="../m-n/NegativeDefiniteMatrixQ.html"><code>NegativeDefiniteMatrixQ</code></a></p>
+<p><strong>See Also:</strong> <a href="../a-b/AntihermitianMatrixQ.html"><code>AntihermitianMatrixQ</code></a> · <a href="../a-b/AntisymmetricMatrixQ.html"><code>AntisymmetricMatrixQ</code></a> · <a href="../d/DiagonalMatrixQ.html"><code>DiagonalMatrixQ</code></a> · <a href="../d/DiagonalizableMatrixQ.html"><code>DiagonalizableMatrixQ</code></a> · <a href="../f-h/HermitianMatrixQ.html"><code>HermitianMatrixQ</code></a> · <a href="../i-j/IndefiniteMatrixQ.html"><code>IndefiniteMatrixQ</code></a> · <a href="../l/LowerTriangularMatrixQ.html"><code>LowerTriangularMatrixQ</code></a> · <a href="../n-o/NegativeDefiniteMatrixQ.html"><code>NegativeDefiniteMatrixQ</code></a></p>
 <p>Test whether a matrix is upper triangular (within tolerance and offset <code>k</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>UpperTriangularMatrixQ(A, tolOrOptions?)</code> returns <code>true</code> when every entry below the <code>k</code>-th subdiagonal has magnitude at most <code>tol</code> (a plain number or <code>{ tol, k }</code>; the default relative tolerance scales with the largest entry).</li><li>An empty or non-finite matrix returns <code>false</code>.</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>tolOrOptions.tol</code> — absolute tolerance.</li><li><code>tolOrOptions.k</code> — allow nonzero entries down to <code>k</code> subdiagonals (default <code>0</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">UpperTriangularMatrixQ([
   [1, 2],
   [0, 4],
@@ -70,8 +70,8 @@ UpperTriangularMatrixQ([
   [1, 2],
   [3, 4],
 ]); // =&gt; false</code></pre>
-<h2>See Also</h2>
-<p><a href="../g-i/istriu.html"><code>istriu</code></a> is the SciPy spelling, and <a href="UpperTriangularMatrix.html"><code>UpperTriangularMatrix</code></a> builds the shape.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../i-j/istriu.html"><code>istriu</code></a> is the SciPy spelling, and <a href="UpperTriangularMatrix.html"><code>UpperTriangularMatrix</code></a> builds the shape.</p>
 </div>
 </body>
 </html>

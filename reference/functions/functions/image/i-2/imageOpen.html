@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imageOpen</div>
 </header>
-<h1>imageOpen</h1>
+<h1 id="imageopen">imageOpen</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathimage/plane-morphology.ts"><code>functions/src/image/img-mathimage/plane-morphology.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathimage/plane-morphology.ts"><code>image/src/img-mathimage/plane-morphology.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">imageOpen(M: Image2D, element: Image2D, options: ImageMorphOptions = {}): number[][]</code></pre>
-<p><strong>See Also:</strong> <a href="../g/grayClose.html"><code>grayClose</code></a> · <a href="../g/grayDilate.html"><code>grayDilate</code></a> · <a href="../g/grayErode.html"><code>grayErode</code></a> · <a href="../g/grayOpen.html"><code>grayOpen</code></a> · <a href="../i-1/imageClose.html"><code>imageClose</code></a> · <a href="../i-1/imageDilate.html"><code>imageDilate</code></a> · <a href="imageErode.html"><code>imageErode</code></a> · <a href="imageSkeleton.html"><code>imageSkeleton</code></a></p>
+<pre><code class="language-ts">imageOpen(M: Image2D, element: Image2D, options?: ImageMorphOptions): number[][]</code></pre>
+<p><strong>See Also:</strong> <a href="../g/grayClose.html"><code>grayClose</code></a> · <a href="../g/grayDilate.html"><code>grayDilate</code></a> · <a href="../g/grayErode.html"><code>grayErode</code></a> · <a href="../g/grayOpen.html"><code>grayOpen</code></a> · <a href="../i-1/imageClose.html"><code>imageClose</code></a> · <a href="../i-1/imageDilate.html"><code>imageDilate</code></a> · <a href="imageErode.html"><code>imageErode</code></a> · <a href="../i-3/imageSkeleton.html"><code>imageSkeleton</code></a></p>
 <p>Opens a binary image (Mathcad <code>open</code>): erosion, then dilation.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imageOpen(M, element, options?)</code> removes foreground features thinner than the element; <code>options</code> carries the element <code>origin</code> and border <code>value</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A single pixel disappears.</p>
 <pre><code class="language-ts">imageOpen(
   [
@@ -72,8 +72,8 @@ th { background: var(--surface); }
     [1, 1],
   ]
 ); // =&gt; [[0,0,0],[0,0,0],[0,0,0]]</code></pre>
-<h2>See Also</h2>
-<p><a href="../i-1/imageClose.html"><code>imageClose</code></a> is the dual, and <a href="../i-4/imopen.html"><code>imopen</code></a> is the N-D MATLAB surface.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../i-1/imageClose.html"><code>imageClose</code></a> is the dual, and <a href="../i-5/imopen.html"><code>imopen</code></a> is the N-D MATLAB surface.</p>
 </div>
 </body>
 </html>

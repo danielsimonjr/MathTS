@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">smoothed-densities</a> &rsaquo; ksdensity</div>
 </header>
-<h1>ksdensity</h1>
+<h1 id="ksdensity">ksdensity</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/smoothed-densities/matlab-kernel-density.ts"><code>statistics/src/smoothed-densities/matlab-kernel-density.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,20 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ksdensity(x: ArrayLike&lt;number&gt; | VectorMatrix, pts?: ArrayLike&lt;number&gt; | null, options?: KsdensityOptions): KsdensityResult</code></pre>
 <p><strong>See Also:</strong> <a href="mvksdensity.html"><code>mvksdensity</code></a></p>
 <p>Kernel smoothing estimate of a density or another function of a univariate sample.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ksdensity(x)</code> evaluates the estimate at 100 equally spaced points that cover the data and three bandwidths more (fewer for a kernel with shorter support), and returns <code>{ f, xi, bandwidth }</code>.</li><li>The default bandwidth follows the MATLAB rule <code>MAD/0.6745 * (4/(3n))^(1/5)</code>, with the median absolute deviation <code>MAD</code>; <code>bandwidth</code> sets it.</li><li><code>function</code> selects the estimate: <code>'pdf'</code> (default), <code>'cdf'</code>, <code>'icdf'</code>, <code>'survivor'</code> or <code>'cumhazard'</code>; for <code>'icdf'</code> the points <code>pts</code> are probabilities.</li><li><code>kernel</code> names the kernel, <code>support</code> is <code>'unbounded'</code> (default), <code>'positive'</code> or <code>[lower, upper]</code>, <code>boundaryCorrection</code> is <code>'log'</code> (default) or <code>'reflection'</code>, and <code>weights</code> takes one weight per observation.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = ksdensity([1, 2, 3, 4, 5, 9], [1, 5, 9]);
 r.f; // =&gt; [0.10307092951437724, 0.10517992028637073, 0.042959515314653154]
 const r0 = ksdensity([1, 2, 5, 6, 9]);
 r0.xi.length; // =&gt; 100</code></pre>
-<h2>See Also</h2>
+<h3 id="options">Options</h3>
+<p>Evaluate the smoothed CDF at the center of a symmetric sample. With a fixed bandwidth, the density contributions on either side of 2 balance.</p>
+<pre><code class="language-ts">const center = ksdensity([1, 2, 3], [2], { function: 'cdf', bandwidth: 0.5 });
+center.xi; // =&gt; [2]
+center.f; // =&gt; [0.5]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="mvksdensity.html"><code>mvksdensity</code></a> is the multivariate form; <a href="../../named-distributions/i-q/icdf.html"><code>icdf</code></a> inverts a fitted distribution; <a href="../../distribution-api/b-i/expectation.html"><code>expectation</code></a> integrates one.</p>
 </div>
 </body>

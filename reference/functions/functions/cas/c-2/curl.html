@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; curl</div>
 </header>
-<h1>curl</h1>
+<h1 id="curl">curl</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-core/advanced.ts"><code>functions/src/cas/symbolic-core/advanced.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,12 +58,12 @@ curl(exprs: string[], vars: string[], scope: Record&lt;string, f64&gt;): [f64, f
 curl(exprs: string[], vars: string[], scope?: Record&lt;string, f64&gt;): [f64, f64, f64] | [string, string, string]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-2/asymptotic.html"><code>asymptotic</code></a> · <a href="../g-h/groebnerBasis-2.html"><code>groebnerBasis</code></a> · <a href="../m/minimalPolynomial.html"><code>minimalPolynomial</code></a> · <a href="../n-o/odeGeneral.html"><code>odeGeneral</code></a> · <a href="../p-q/piecewise.html"><code>piecewise</code></a></p>
 <p>The curl of a three-component vector field.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>curl(exprs, vars, scope?)</code> returns <code>[curl_x, curl_y, curl_z]</code> of the field with three components; without <code>scope</code> the entries are expression texts, and with it numbers.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">curl(['-y', 'x', '0'], ['x', 'y', 'z']); // =&gt; ['0', '0', '2']</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-2/divergence.html"><code>divergence</code></a>, <a href="../j-l/jacobian.html"><code>jacobian</code></a>, <a href="../t-z/vectorPotential.html"><code>vectorPotential</code></a>.</p>
 </div>
 </body>

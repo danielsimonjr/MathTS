@@ -48,27 +48,30 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; lowpass</div>
 </header>
-<h1>lowpass</h1>
+<h1 id="lowpass">lowpass</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/filter-objects.ts"><code>functions/src/signal/filters/filter-objects.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/filter-objects.ts"><code>signal/src/signal/filters/filter-objects.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">lowpass(x: Vec, fpass: number, fs?: number, opts?: Omit&lt;BandFilterOptions, 'returnFilter'&gt; &amp; { returnFilter?: false }): number[]
-lowpass(x: Vec, fpass: number, opts: Omit&lt;BandFilterOptions, 'returnFilter'&gt; &amp; { returnFilter?: false }): number[]
-lowpass(x: Vec, fpass: number, fs: number, opts: BandFilterOptions &amp; { returnFilter: true }): BandFilterWithDesignResult
-lowpass(x: Vec, fpass: number, opts: BandFilterOptions &amp; { returnFilter: true }): BandFilterWithDesignResult
-lowpass(x: Vec, fpass: number, fsOrOpts?: number | BandFilterOptions, opts?: BandFilterOptions): number[] | BandFilterWithDesignResult</code></pre>
+<pre><code class="language-ts">lowpass(x: Vec, fpass: number, fs?: number, opts?: Omit&lt;BandFilterOptions, 'returnFilter'&gt; &amp; { returnFilter?: false; }): number[]
+lowpass(x: Vec, fpass: number, opts: Omit&lt;BandFilterOptions, 'returnFilter'&gt; &amp; { returnFilter?: false; }): number[]
+lowpass(x: Vec, fpass: number, fs: number, opts: BandFilterOptions &amp; { returnFilter: true; }): BandFilterWithDesignResult
+lowpass(x: Vec, fpass: number, opts: BandFilterOptions &amp; { returnFilter: true; }): BandFilterWithDesignResult</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bandpass.html"><code>bandpass</code></a> · <a href="../b-1/bandstop.html"><code>bandstop</code></a> · <a href="../d-2/designfilt.html"><code>designfilt</code></a> · <a href="../d-2/digitalFilter.html"><code>digitalFilter</code></a> · <a href="../f-1/filtord.html"><code>filtord</code></a> · <a href="../g-h/highpass.html"><code>highpass</code></a></p>
 <p>Zero-phase lowpass filter from one call.</p>
-<h2>Details</h2>
-<ul><li><code>lowpass(x, fpass, fs?, opts?)</code> filters the signal with a steepness-controlled lowpass and undoes the phase (the MATLAB one-call band filters).</li><li><code>fpass</code> is the passband edge in Hz (with the sample rate <code>fs</code>, default 1) and must lie between 0 and <code>fs / 2</code>.</li><li>Options: <code>impulseResponse</code> <code>'auto'</code> (default), <code>'fir'</code> or <code>'iir'</code>; <code>steepness</code> in <code>[0.5, 1)</code> (default 0.85); <code>stopbandAttenuation</code> in dB (default 60); and <code>returnFilter: true</code> to get <code>{ y, filter }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">lowpass([0, 1, 0, -1, 0, 1, 0, -1], 0.2, 2).length; // =&gt; 8</code></pre>
-<h3>Scope</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>lowpass(x, fpass, fs?, opts?)</code> filters the signal with a steepness-controlled lowpass and undoes the phase (the MATLAB one-call band filters).</li><li>With sample rate <code>fs</code> in Hz, the edge <code>fpass</code> must lie strictly between 0 and <code>fs / 2</code>. Omit <code>fs</code> to give the edge as a fraction of Nyquist between 0 and 1.</li><li>Options: <code>impulseResponse</code> <code>'auto'</code> (default), <code>'fir'</code> or <code>'iir'</code>; <code>steepness</code> in <code>[0.5, 1)</code> (default 0.85); <code>stopbandAttenuation</code> in dB (default 60); and <code>returnFilter: true</code> to get <code>{ y, filter }</code>.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<p>A cosine at half the Nyquist frequency lies above the passband. Check the attenuation near the middle of the record to avoid edge effects.</p>
+<pre><code class="language-ts">const tone = Array.from({ length: 256 }, (_, i) =&gt; Math.cos((Math.PI * i) / 2));
+const filtered = lowpass(tone, 0.3);
+Math.abs(filtered[128]) &lt; 0.01; // =&gt; true</code></pre>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const r = lowpass([0, 1, 0, -1], 0.2, 2, { returnFilter: true });
-r.y.length; // =&gt; 4</code></pre>
-<h2>See Also</h2>
+r.y.length; // =&gt; 4
+r.filter.sampleRate; // =&gt; 2</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g-h/highpass.html"><code>highpass</code></a>, <a href="../b-1/bandpass.html"><code>bandpass</code></a> and <a href="../b-1/bandstop.html"><code>bandstop</code></a> are the other one-call filters.</p>
 </div>
 </body>

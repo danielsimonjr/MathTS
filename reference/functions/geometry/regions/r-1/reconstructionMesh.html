@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; reconstructionMesh</div>
 </header>
-<h1>reconstructionMesh</h1>
+<h1 id="reconstructionmesh">reconstructionMesh</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-queries/mesh-surgery.ts"><code>geometry/src/regions/region-queries/mesh-surgery.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">reconstructionMesh(points: readonly (readonly number[])[]): DiscreteMeshRegionObject</code></pre>
 <p><strong>See Also:</strong> <a href="../r-2/remesh.html"><code>remesh</code></a> · <a href="../r-2/repairMesh.html"><code>repairMesh</code></a> · <a href="../s/simplifyMesh.html"><code>simplifyMesh</code></a></p>
 <p>Surface reconstruction from unorganized 3-D point samples (Mathematica <code>ReconstructionMesh</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Builds a surface or curve mesh fitted to the cloud: 2-D clouds give curve meshes, 3-D clouds a closed triangulated surface (crust-style, with hole capping).</li><li>Sample clouds too sparse to separate inside from outside throw <code>RangeError</code> (<code>the samples are too sparse to separate inside from outside</code>); coplanar 3-D clouds are rejected by the hull.</li><li>The result is a mesh-family region.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">reconstructionMesh([
   [0, 0],
   [1, 0],
@@ -67,8 +67,8 @@ th { background: var(--surface); }
   [3, 0],
   [1.5, 1],
 ]).kind; // =&gt; &quot;mesh&quot;</code></pre>
-<h2>See Also</h2>
-<p><code>gradientFittedMesh</code>, <code>triangulateMesh</code>, and <code>findCurvePath</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../g-h/gradientFittedMesh.html"><code>gradientFittedMesh</code></a>, <a href="../t-y/triangulateMesh.html"><code>triangulateMesh</code></a>, and <a href="../d-f/findCurvePath.html"><code>findCurvePath</code></a>.</p>
 </div>
 </body>
 </html>

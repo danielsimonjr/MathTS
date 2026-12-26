@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">shapes</a> &rsaquo; distance3D</div>
 </header>
-<h1>distance3D</h1>
+<h1 id="distance3d">distance3D</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/shapes/distances.ts"><code>geometry/src/shapes/distances.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">distance3D(aInput: ScientificVector, bInput: ScientificVector): f64</code></pre>
 <p><strong>See Also:</strong> <a href="distance2D.html"><code>distance2D</code></a> · <a href="distanceND.html"><code>distanceND</code></a> · <a href="distancePointToLine2D.html"><code>distancePointToLine2D</code></a></p>
 <p>Euclidean distance between two 3-D points.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>sqrt(dx² + dy² + dz²)</code>.</li><li>Subnormal or overflowing sums of squares fall back to <code>Math.hypot(#1280)</code>; the IEEE NaN rule of <code>hypot</code> applies (#1259).</li><li>Coincident points return exactly <code>0</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">distance3D([0, 0, 0], [1, 2, 2]); // =&gt; 3</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">const a = [1, 2, 2];
 distance3D(a, a); // =&gt; 0</code></pre>
-<h2>See Also</h2>
-<p><code>distance2D</code> and <code>distanceND</code> are the other direct forms; <code>dot3D</code>, <code>cross3D</code> and <code>angle3D</code> complete the vector algebra.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="distance2D.html"><code>distance2D</code></a> and <a href="distanceND.html"><code>distanceND</code></a> are the other direct forms; <a href="dot3D.html"><code>dot3D</code></a>, <a href="cross3D.html"><code>cross3D</code></a> and <a href="angle3D.html"><code>angle3D</code></a> complete the vector algebra.</p>
 </div>
 </body>
 </html>

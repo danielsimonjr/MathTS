@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; buffer</div>
 </header>
-<h1>buffer</h1>
+<h1 id="buffer">buffer</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/windows-waveforms/framing-quantize.ts"><code>functions/src/signal/windows-waveforms/framing-quantize.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/windows-waveforms/framing-quantize.ts"><code>signal/src/signal/windows-waveforms/framing-quantize.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">buffer(x: RealSeq, n: number, p: number = 0, opt?: 'nodelay' | RealSeq | number): BufferResult</code></pre>
+<pre><code class="language-ts">buffer(x: RealSeq, n: number, p?: number, opt?: 'nodelay' | RealSeq | number): BufferResult</code></pre>
 <p><strong>See Also:</strong> <a href="../f-3/framesig.html"><code>framesig</code></a> · <a href="../g-h/gaussn.html"><code>gaussn</code></a> · <a href="../l/lcorr.html"><code>lcorr</code></a> · <a href="../n-o/onefn.html"><code>onefn</code></a> · <a href="../p-1/plcorr.html"><code>plcorr</code></a> · <a href="../q/quantize.html"><code>quantize</code></a> · <a href="../s-1/shiftdata.html"><code>shiftdata</code></a> · <a href="../s-2/standardize.html"><code>standardize</code></a></p>
 <p>Partition a signal into overlapping or underlapping frames.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>buffer(x, n, p?, opt?)</code> fills the matrix <code>y[row][col]</code> with sample <code>row</code> of frame <code>col</code>, matching MATLAB <code>buffer(x, n, p, opt)</code>.</li><li><code>p &gt; 0</code> is the overlap of <code>p</code> samples, <code>p = 0</code> the contiguous frames, and <code>p &lt; 0</code> skips <code>-p</code> samples between frames.</li><li><code>opt</code> is <code>'nodelay'</code> (the first frame begins at <code>x[0]</code>), an initial-condition vector of length <code>p</code>, or an initial skip count in <code>[0, -p]</code>.</li><li>The result is <code>{ y, z, opt }</code>: the full frames, the trailing samples of the last incomplete frame, and the state to continue with.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const b = buffer([1, 2, 3, 4, 5], 2, 1, 'nodelay');
 b.y; // =&gt; [[1, 2, 3, 4], [2, 3, 4, 5]]
 b.z; // =&gt; []</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-3/framesig.html"><code>framesig</code></a> frames with a window instead.</p>
 </div>
 </body>

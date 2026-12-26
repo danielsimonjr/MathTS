@@ -48,19 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; zp2ss</div>
 </header>
-<h1>zp2ss</h1>
+<h1 id="zp2ss">zp2ss</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/systems/zp2ss.ts"><code>functions/src/signal/systems/zp2ss.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/systems/zp2ss.ts"><code>signal/src/signal/systems/zp2ss.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">zp2ss(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number): StateSpace</code></pre>
 <p>Zeros, poles and gain to a state space.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>zp2ss(z, p, k)</code> sorts the poles and zeros into conjugate pairs, builds balanced second-order blocks, and connects them in series; the result is <code>{ A, B, C, D }</code> (MATLAB <code>zp2ss</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">zp2ss([], [-0.5], 1).A; // =&gt; [[-0.5]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-1/sos2ss.html"><code>sos2ss</code></a> converts the sections instead.</p>
 </div>
 </body>

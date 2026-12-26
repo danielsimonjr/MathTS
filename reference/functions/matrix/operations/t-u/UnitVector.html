@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; UnitVector</div>
 </header>
-<h1>UnitVector</h1>
+<h1 id="unitvector">UnitVector</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/array-structures/target-structure.ts"><code>matrix/src/operations/array-structures/target-structure.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,14 +58,14 @@ UnitVector(n: number, k: number): number[]
 UnitVector(n: number, k: number, options: UnitVectorOptions): number[] | ArrayRulesResult | StructuredArray</code></pre>
 <p><strong>See Also:</strong> <a href="TargetStructure.html"><code>TargetStructure</code></a></p>
 <p>Build the canonical unit vector with a target structure.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>UnitVector(k)</code> returns the length-2 vector with <code>1</code> at <code>k</code>; <code>UnitVector(n, k)</code> the length-<code>n</code> one. Passing options gives the result in the requested <code>targetStructure</code> (<code>'Sparse'</code> builds the <code>ArrayRules</code> form, <code>'Structured'</code> the structured one).</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>options.targetStructure</code> — <code>'Automatic'</code>, <code>'Dense'</code>, <code>'Sparse'</code>, or <code>'Structured'</code> (default <code>'Automatic'</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">UnitVector(3, 1); // =&gt; [0, 1, 0]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="TargetStructure.html"><code>TargetStructure</code></a> converts arrays to a requested form, and <a href="../s-1/sparseEye.html"><code>sparseEye</code></a>-style matrices stack unit columns.</p>
 </div>
 </body>

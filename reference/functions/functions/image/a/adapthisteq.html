@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; adapthisteq</div>
 </header>
-<h1>adapthisteq</h1>
+<h1 id="adapthisteq">adapthisteq</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-enhance/histogram.ts"><code>functions/src/image/img-enhance/histogram.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-enhance/histogram.ts"><code>image/src/img-enhance/histogram.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">adapthisteq(image: Image2D, options: AdapthisteqOptions = {}): Image2D</code></pre>
+<pre><code class="language-ts">adapthisteq(image: Image2D, options?: AdapthisteqOptions): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="../h/histeq.html"><code>histeq</code></a> · <a href="../i-4/imhistmatch.html"><code>imhistmatch</code></a> · <a href="../i-4/imhistmatchn.html"><code>imhistmatchn</code></a></p>
 <p>Contrast-limited adaptive histogram equalization in contextual tiles (CLAHE, MATLAB <code>adapthisteq</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>adapthisteq(image, options?)</code> splits the image into <code>numTiles</code> rectangular tiles, clips each tile's histogram at a limit derived from <code>clipLimit</code>, redistributes the excess uniformly, and maps each tile through the inverse CDF of the chosen <code>distribution</code>.</li><li>Tile mappings are blended bilinearly between neighboring tile centers, so brightness does not jump at tile borders.</li><li>Options: <code>numTiles</code> (default <code>[8, 8]</code>), <code>clipLimit</code> in <code>[0, 1]</code> (default <code>0.01</code>, a large value approaches plain histogram equalization), <code>nBins</code> (default <code>256</code>), <code>range</code> (<code>'full'</code>, the default, or <code>'original'</code>), <code>distribution</code> (<code>'uniform'</code> (default), <code>'rayleigh'</code>, <code>'exponential'</code>), <code>alpha</code> (shape parameter, default <code>0.4</code>).</li><li>Works on 2-D grayscale images in <code>[0, 1]</code>; <code>NaN</code> pixels stay <code>NaN</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Two vertical tiles stretch the dark left half and bright right half independently.</p>
 <pre><code class="language-ts">adapthisteq(
   [
@@ -68,7 +68,7 @@ th { background: var(--surface); }
   ],
   { numTiles: [1, 2] }
 ); // =&gt; [[0.5,0.5],[1,1]]</code></pre>
-<h3>Options</h3>
+<h3 id="options">Options</h3>
 <p><code>range: 'original'</code> keeps the extremes at the input's own min and max.</p>
 <pre><code class="language-ts">adapthisteq(
   [
@@ -77,7 +77,7 @@ th { background: var(--surface); }
   ],
   { numTiles: [1, 1], range: 'original' }
 ); // =&gt; [[0.25,0.5],[0.75,1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../h/histeq.html"><code>histeq</code></a> equalizes globally, and <a href="../i-4/imhistmatch.html"><code>imhistmatch</code></a> copies a reference histogram.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; kalman</div>
 </header>
-<h1>kalman</h1>
+<h1 id="kalman">kalman</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/estimation-regulation/regulators.ts"><code>functions/src/control/estimation-regulation/regulators.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">kalman(sys: LtiModelInput, Qn: WeightMatrixInput, Rn: WeightMatrixInput, Nn?: ControlMatrixInput, options: KalmanOptions = {}): KalmanDesignResult</code></pre>
 <p><strong>See Also:</strong> <a href="../e-h/estim.html"><code>estim</code></a> · <a href="kalmd.html"><code>kalmd</code></a> · <a href="../l-m/lqg.html"><code>lqg</code></a> · <a href="../l-m/lqgreg.html"><code>lqgreg</code></a> · <a href="../l-m/lqgtrack.html"><code>lqgtrack</code></a> · <a href="../l-m/lqi.html"><code>lqi</code></a> · <a href="../l-m/lqrd.html"><code>lqrd</code></a> · <a href="../l-m/lqry.html"><code>lqry</code></a></p>
 <p>Kalman estimator for a plant with process and measurement noise.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The plant is <code>x' = A x + B u + G w</code> with <code>y = C x + D u + H w + v</code>, and <code>Qn</code>, <code>Rn</code>, <code>Nn</code> are the covariances of <code>w</code>, <code>v</code> and their cross term.</li><li>The plant inputs hold the known inputs <code>u</code> and the noise inputs <code>w</code>; by default the last <code>size(Qn)</code> inputs are noise, and <code>known</code> selects others.</li><li>Returns <code>{ kest, L, P }</code>, plus <code>Mx</code>, <code>Z</code> and <code>My</code> in discrete time; <code>kest</code> maps <code>[u; y]</code> to <code>[yhat; xhat]</code>.</li><li><code>Rn</code> may be a scalar, which means that multiple of the identity.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const p = ss([[-1]], [[1, 1]], [[1]], [[0, 0]]);
 Math.round(kalman(p, [[1]], [[1]]).L[0][0] * 1e6) / 1e6; // =&gt; 0.414214</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="kalmd.html"><code>kalmd</code></a>, <a href="../l-m/lqEstimatorGains.html"><code>lqEstimatorGains</code></a>, <a href="../e-h/estim.html"><code>estim</code></a>, <a href="../l-m/lqg.html"><code>lqg</code></a>.</p>
 </div>
 </body>

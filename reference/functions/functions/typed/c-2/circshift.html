@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; circshift</div>
 </header>
-<h1>circshift</h1>
+<h1 id="circshift">circshift</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/array-manipulation/rearranging.ts"><code>functions/src/typed/array-manipulation/rearranging.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">circshift(a: ArrayManipulationInput, k: number | readonly number[] | NumericTypedArray, dim?: number): ArrayManipulationOutput</code></pre>
 <p><strong>See Also:</strong> <a href="../f-1/flip.html"><code>flip</code></a> · <a href="../f-1/fliplr.html"><code>fliplr</code></a> · <a href="../f-1/flipud.html"><code>flipud</code></a> · <a href="../r-1/repeat.html"><code>repeat</code></a> · <a href="../r-2/roll.html"><code>roll</code></a> · <a href="../r-2/rot90.html"><code>rot90</code></a> · <a href="../t-1/tile.html"><code>tile</code></a></p>
-<p>Circularly shift array elements (MATLAB <a href="circshift.html"><code>circshift</code></a>).</p>
-<h2>Details</h2>
+<p>Circularly shift array elements (MATLAB <code>circshift</code>).</p>
+<h2 id="details">Details</h2>
 <ul><li><code>a</code> — Array to shift.</li><li><code>K</code> — Integer shift along the first non-singleton dimension, a per-dimension shift list, or a shift with an explicit 0-based <code>dim</code>.</li><li>MATLAB's 1-based <code>dim</code> maps to MathTS's 0-based one.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">circshift([1, 2, 3], 1); // =&gt; [3, 1, 2]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r-2/roll.html"><code>roll</code></a> is the NumPy spelling, <a href="../f-1/flip.html"><code>flip</code></a> reverses.</p>
 </div>
 </body>

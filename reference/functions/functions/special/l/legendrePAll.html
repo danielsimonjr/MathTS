@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; legendrePAll</div>
 </header>
-<h1>legendrePAll</h1>
+<h1 id="legendrepall">legendrePAll</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/legendre-sequences.ts"><code>functions/src/special/gamma-zeta/legendre-sequences.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -59,12 +59,13 @@ legendrePAll(n: number, z: readonly number[] | Float64Array, options?: LegendreP
 legendrePAll(n: number, z: number | Complex | readonly number[] | Float64Array, options: LegendrePAllOptions = {}): number[][] | Complex[][] | number[][][]</code></pre>
 <p><strong>See Also:</strong> <a href="legendrePolynomial.html"><code>legendrePolynomial</code></a> · <a href="lqmn.html"><code>lqmn</code></a> · <a href="lqn.html"><code>lqn</code></a></p>
 <p>Legendre polynomials and derivatives of every degree up to <code>n</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>legendrePAll(n, z)</code> returns <code>[P_0(z), ..., P_n(z)]</code>; default form is one row (<code>diffN: 0</code>). With <code>{ diffN: k }</code> row <code>k</code> holds the <code>k</code>-th derivatives. Complex <code>z</code> is supported; the Gegenbauer recurrence gives each row.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">legendrePAll(2, 0.5)[0]; // =&gt; [1, 0.5, -0.125]
 legendrePAll(2, 0.5, { diffN: 1 })[1]; // =&gt; [0, 1, 1.5]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="lqn.html"><code>lqn</code></a>.</p>
 </div>
 </body>

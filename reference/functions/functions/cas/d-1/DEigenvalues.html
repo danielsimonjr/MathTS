@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; DEigenvalues</div>
 </header>
-<h1>DEigenvalues</h1>
+<h1 id="deigenvalues">DEigenvalues</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/differential-equations/symbolic-eigen.ts"><code>functions/src/cas/differential-equations/symbolic-eigen.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">DEigenvalues(operator: string | readonly string[], unknown: string, region: ParameterRange | readonly ParameterRange[], count: number): string[]</code></pre>
 <p><strong>See Also:</strong> <a href="DEigensystem.html"><code>DEigensystem</code></a></p>
 <p>Closed-form eigenvalues of a linear differential operator.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>DEigenvalues(operator, unknown, region, count)</code> returns the first <code>count</code> eigenvalues, smallest absolute value first; the operator, unknown and region follow the form of <a href="../d-1/DEigensystem.html"><code>DEigensystem</code></a>.</li><li>Throws a RangeError when the spectrum has no closed form here.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">DEigenvalues(&quot;-u''(x) + x^2*u(x)&quot;, 'u(x)', ['x', '-Infinity', 'Infinity'], 3); // =&gt; ['1', '3', '5']</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="DEigensystem.html"><code>DEigensystem</code></a>, <a href="../n-o/NDEigenvalues.html"><code>NDEigenvalues</code></a>, <a href="../n-o/NDEigensystem.html"><code>NDEigensystem</code></a>.</p>
 </div>
 </body>

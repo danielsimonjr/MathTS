@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; evenQ</div>
 </header>
-<h1>evenQ</h1>
+<h1 id="evenq">evenQ</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/predicates.ts"><code>functions/src/numbertheory/parity-1662/predicates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,19 +56,19 @@ th { background: var(--surface); }
 <pre><code class="language-ts">evenQ(x: unknown): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="compositeQ.html"><code>compositeQ</code></a> · <a href="coprimeQ.html"><code>coprimeQ</code></a> · <a href="divisible.html"><code>divisible</code></a> · <a href="divisorSum.html"><code>divisorSum</code></a> · <a href="../f-h/factorIntegerPower.html"><code>factorIntegerPower</code></a> · <a href="../f-h/gcdExtended.html"><code>gcdExtended</code></a> · <a href="../i-l/isElementOf.html"><code>isElementOf</code></a> · <a href="../i-l/isPrimitiveRoot.html"><code>isPrimitiveRoot</code></a></p>
 <p>Test whether a value is an even integer.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>evenQ(x)</code> is true for even integers and false for odd integers, non-integers, non-finite numbers, and non-numeric values.</li><li>It accepts <code>number</code>, <code>bigint</code>, integer <code>Fraction</code>, and integer <code>BigNumber</code> values and never throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">evenQ(4); // =&gt; true
 evenQ(3); // =&gt; false</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">evenQ(-2n); // =&gt; true
 evenQ(2.5); // =&gt; false</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">evenQ(0); // =&gt; true
 evenQ(NaN); // =&gt; false</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m-o/oddQ.html"><code>oddQ</code></a> for the complementary test and <a href="divisible.html"><code>divisible</code></a> for divisibility by any integer.</p>
 </div>
 </body>

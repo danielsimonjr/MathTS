@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; factorialk</div>
 </header>
-<h1>factorialk</h1>
+<h1 id="factorialk">factorialk</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/elementary-helpers.ts"><code>functions/src/special/gamma-zeta/elementary-helpers.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -59,16 +59,18 @@ factorialk(n: number | Complex, k: number | Complex, options: FactorialkOptions 
 factorialk(n: number | Complex, k: number | Complex, options: FactorialkOptions = {}): number | bigint | Complex</code></pre>
 <p><strong>See Also:</strong> <a href="../b/boxcox1p.html"><code>boxcox1p</code></a> · <a href="../b/boxcoxTransform.html"><code>boxcoxTransform</code></a> · <a href="../c/cosdg.html"><code>cosdg</code></a> · <a href="../c/cosm1.html"><code>cosm1</code></a> · <a href="../c/cotdg.html"><code>cotdg</code></a> · <a href="../e/ellipkm1.html"><code>ellipkm1</code></a> · <a href="../e/exp10.html"><code>exp10</code></a> · <a href="../e/exprel.html"><code>exprel</code></a></p>
 <p>Multifactorial of order <code>k</code>: <code>n <em> (n - k) </em> (n - 2k) * ...</code> down to the last positive factor.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>k = 1</code> is the factorial and <code>k = 2</code> the double factorial. <code>n &lt; 0</code> returns <code>0</code>, matching SciPy.</li><li>With <code>{ exact: true }</code> the product is the exact <code>bigint</code> (integer arguments only). Non-integer <code>n</code> or <code>k</code> in this mode throws.</li><li>With <code>{ extend: 'complex' }</code> the call evaluates the analytic extension <code>k^((n-1)/k) Gamma(n/k + 1) / Gamma(1/k + 1)</code> for real or complex <code>n</code> and <code>k</code>; this agrees with the multifactorial only when <code>n = 1 (mod k)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">factorialk(7, 3); // =&gt; 28
 factorialk(8, 2); // =&gt; 384
 factorialk(100, 3, { exact: true }); // =&gt; 174548867015437739741494347897360069928419328000000000n</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">factorialk(1.5, 2.7, { extend: 'complex' }); // =&gt; 1.2019432583989635
 factorialk(-0.5, 1, { extend: 'complex' }); // =&gt; 1.772453850905515</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../../statistics/counting/b-s/factorial.html"><code>factorial</code></a> uses a step size of one.</p>
 </div>
 </body>
 </html>

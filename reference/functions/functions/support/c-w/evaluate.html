@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">support</a> &rsaquo; evaluate</div>
 </header>
-<h1>evaluate</h1>
+<h1 id="evaluate">evaluate</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/support/evaluate.ts"><code>functions/src/support/evaluate.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -60,16 +60,16 @@ evaluate(exprs: BridgeMatrix, scope?: Record&lt;string, unknown&gt; | Scope, opt
 evaluate(exprOrExprs: string | NestedExpressions | BridgeMatrix, scope?: Record&lt;string, unknown&gt; | Scope, options?: PhysicsEvaluateOptions): number | unknown[] | BridgeMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="compileExpr.html"><code>compileExpr</code></a> · <code>createInstanceEvaluator</code> · <a href="parse.html"><code>parse</code></a> · <a href="parser.html"><code>parser</code></a> · <a href="physicsScope.html"><code>physicsScope</code></a> · <a href="reviver.html"><code>reviver</code></a></p>
 <p>Evaluate a math expression string against the full activated math scope.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>scope</code> supplies variable bindings; <code>options</code> may set <code>physics</code>, <code>charge</code>, <code>definitions</code>, <code>unsafe</code>, or <code>digits</code>.</li><li>In the default scope a short symbol that names a unit reads as that unit (<code>G</code> is gauss, <code>h</code> is hour); use <code>{ physics: true }</code> to bind CODATA constants.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">evaluate('2 + 3'); // =&gt; 5
 evaluate('x^2 + 1', { x: 3 }); // =&gt; 10</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">evaluate('e0', undefined, { physics: true, charge: 'scalar' }); // =&gt; 1.602176634e-19</code></pre>
-<h2>See Also</h2>
-<p><code>compileExpr</code>, <code>parse</code>, and <code>parser</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="compileExpr.html"><code>compileExpr</code></a>, <a href="parse.html"><code>parse</code></a>, and <a href="parser.html"><code>parser</code></a>.</p>
 </div>
 </body>
 </html>

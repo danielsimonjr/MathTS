@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; ElectricCurrentPDEComponent</div>
 </header>
-<h1>ElectricCurrentPDEComponent</h1>
+<h1 id="electriccurrentpdecomponent">ElectricCurrentPDEComponent</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-symbolic/pde-components.ts"><code>functions/src/pde/pde-symbolic/pde-components.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ElectricCurrentPDEComponent(vars: PDEVariablesInput, pars?: PDEElectricCurrentParams): PDEComponentDescriptor</code></pre>
 <p><strong>See Also:</strong> <a href="../a-d/AcousticPDEComponent.html"><code>AcousticPDEComponent</code></a> · <a href="ElectrostaticPDEComponent.html"><code>ElectrostaticPDEComponent</code></a> · <a href="FluidFlowPDEComponent.html"><code>FluidFlowPDEComponent</code></a> · <a href="../g-l/HeatTransferPDEComponent.html"><code>HeatTransferPDEComponent</code></a> · <a href="../g-l/HelmholtzPDEComponent.html"><code>HelmholtzPDEComponent</code></a></p>
 <p>Wolfram-style DC conduction component <code>-∇·(σ ∇V) = Q_j</code>.</p>
-<h2>Details</h2>
-<ul><li><code>ElectricCurrentPDEComponent(vars, pars?)</code> builds a frozen <code>PDEComponentDescriptor</code> with <code>kind: 'ElectricCurrentPDEComponent'</code>.</li><li>Parameters: <code>ElectricConductivity</code> <code>σ</code> (default <code>1</code>) and the volumetric <code>CurrentSource</code> <code>Q_j</code> (default <code>0</code>).</li><li>The mapped assembly coefficients are <code>m: 0, d: 0, c: σ, a: 0, f: Q_j</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>ElectricCurrentPDEComponent(vars, pars?)</code> builds a <code>PDEComponentDescriptor</code> with <code>kind: 'ElectricCurrentPDEComponent'</code>.</li><li>Parameters: <code>ElectricConductivity</code> <code>σ</code> (default <code>1</code>) and the volumetric <code>CurrentSource</code> <code>Q_j</code> (default <code>0</code>).</li><li>The mapped assembly coefficients are <code>m: 0, d: 0, c: σ, a: 0, f: Q_j</code>.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const d = ElectricCurrentPDEComponent(['V', ['x', 'y']], { ElectricConductivity: 2 });
 d.kind; // =&gt; 'ElectricCurrentPDEComponent'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="ElectrostaticPDEComponent.html"><code>ElectrostaticPDEComponent</code></a> for the permittivity form, and <a href="../m-n/MagneticPDEComponent.html"><code>MagneticPDEComponent</code></a>.</p>
 </div>
 </body>

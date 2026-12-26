@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; edgeWeight</div>
 </header>
-<h1>edgeWeight</h1>
+<h1 id="edgeweight">edgeWeight</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/edge-accessors.ts"><code>functions/src/graph/parity-1660/edge-accessors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,12 +58,12 @@ edgeWeight(input: GraphInput, edge: GraphEdgeRef): number
 edgeWeight(input: GraphInput, edge?: GraphEdgeRef): number[] | number</code></pre>
 <p><strong>See Also:</strong> <a href="edgeContract.html"><code>edgeContract</code></a> · <a href="edgeDelete.html"><code>edgeDelete</code></a> · <a href="edgeIndex.html"><code>edgeIndex</code></a> · <a href="edgeList.html"><code>edgeList</code></a> · <a href="edgeRules.html"><code>edgeRules</code></a> · <a href="edgeTaggedGraph.html"><code>edgeTaggedGraph</code></a> · <a href="edgeTags.html"><code>edgeTags</code></a> · <a href="../h/hasEdge.html"><code>hasEdge</code></a></p>
 <p>Weights of the edges.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>edgeWeight(g)</code> returns one weight per edge in stored order, and <code>edgeWeight(g, edge)</code> the weight of that edge.</li><li>An edge without an explicit weight has weight <code>1</code>.</li><li>The weights of parallel edges between a given pair are added, so a doubled edge reports twice its weight.</li><li><a href="../s/setEdgeWeight.html"><code>setEdgeWeight</code></a> writes the weights.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">edgeWeight(cycleGraph(4)); // =&gt; [1,1,1,1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s/setEdgeWeight.html"><code>setEdgeWeight</code></a>, <a href="../i-1/isEdgeWeightedGraph.html"><code>isEdgeWeightedGraph</code></a>, <a href="edgeCapacity.html"><code>edgeCapacity</code></a>.</p>
 </div>
 </body>

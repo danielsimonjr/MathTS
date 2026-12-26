@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; ForAll</div>
 </header>
-<h1>ForAll</h1>
+<h1 id="forall">ForAll</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-logic/logic-cad.ts"><code>functions/src/cas/symbolic-logic/logic-cad.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ForAll(vars: string | readonly string[], formula: string | SymValue, domain?: QuantifierDomain): boolean | string</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/CylindricalDecomposition.html"><code>CylindricalDecomposition</code></a> · <a href="../e/Exists.html"><code>Exists</code></a> · <a href="../j-l/LogicalExpand.html"><code>LogicalExpand</code></a> · <a href="../i-2/isAlways.html"><code>isAlways</code></a></p>
 <p>Decide or eliminate a universal quantifier.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ForAll(vars, formula, domain?)</code> returns <code>true</code> or <code>false</code> for a closed sentence, and a quantifier-free condition on the free names for a formula with parameters.</li><li>The domains and methods are those of <code>Exists</code>: <code>'Reals'</code> (default), <code>'Integers'</code>, <code>'PositiveReals'</code>, <code>'Complexes'</code>, and <code>'Booleans'</code>.</li><li>Throws a RangeError when the formula holds functions that the domain does not support.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ForAll('x', 'x^2 &gt;= 0', 'Reals'); // =&gt; true
 ForAll(['x', 'y', 'z'], 'x == 0 or x &lt; 0', 'Reals'); // =&gt; false</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e/Exists.html"><code>Exists</code></a>, <a href="../r/Resolve.html"><code>Resolve</code></a>, <a href="../r/Reduce.html"><code>Reduce</code></a>, <a href="../i-1/inDomain.html"><code>inDomain</code></a>.</p>
 </div>
 </body>

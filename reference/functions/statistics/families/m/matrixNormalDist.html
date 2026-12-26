@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; matrixNormalDist</div>
 </header>
-<h1>matrixNormalDist</h1>
+<h1 id="matrixnormaldist">matrixNormalDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/matrix-families/gaussian-matrices.ts"><code>statistics/src/families/matrix-families/gaussian-matrices.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">matrixNormalDist(mean: readonly (readonly number[])[], rowCov: readonly (readonly number[])[], colCov: readonly (readonly number[])[]): MatrixVariateDistribution</code></pre>
 <p><strong>See Also:</strong> <a href="../h-j/inverseWishartDist.html"><code>inverseWishartDist</code></a> · <a href="matrixTDist.html"><code>matrixTDist</code></a> · <a href="../w-z/wishartDist.html"><code>wishartDist</code></a></p>
 <p>Matrix normal distribution: an <code>n x p</code> matrix with normal entries.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>mean</code> is <code>n x p</code>; <code>rowCov</code> and <code>colCov</code> are symmetric positive definite.</li><li>The covariance is <code>cov(X_ij, X_kl) = rowCov[i][k] colCov[j][l]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">matrixNormalDist(
   [[0, 0]],
   [[1]],
@@ -76,7 +76,7 @@ matrixNormalDist(
     [0, 1],
   ]
 ).mean; // =&gt; [[0, 0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m/matrixTDist.html"><code>matrixTDist</code></a>, <a href="../m/multivariateNormal.html"><code>multivariateNormal</code></a>, <a href="../w-z/wishartDist.html"><code>wishartDist</code></a>, and <a href="../m/matrixPropertyDist.html"><code>matrixPropertyDist</code></a>.</p>
 </div>
 </body>

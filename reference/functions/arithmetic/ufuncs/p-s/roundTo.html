@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">ufuncs</a> &rsaquo; roundTo</div>
 </header>
-<h1>roundTo</h1>
+<h1 id="roundto">roundTo</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/ufuncs/division-rounding.ts"><code>arithmetic/src/ufuncs/division-rounding.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,21 +60,24 @@ roundTo(args_0: Float64Array&lt;ArrayBufferLike&gt;, args_1: Float64Array&lt;Arr
 roundTo(args_0: Float64Array&lt;ArrayBufferLike&gt;, args_1: number): Float64Array&lt;ArrayBufferLike&gt;
 roundTo(args_0: Fraction): Fraction
 roundTo(args_0: Fraction, args_1: Fraction): Fraction
-roundTo(args_0: number): number</code></pre>
+roundTo(args_0: number): number
+roundTo(args_0: number, args_1: Float64Array&lt;ArrayBufferLike&gt;): Float64Array&lt;ArrayBufferLike&gt;
+roundTo(args_0: number, args_1: number): number
+roundTo(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../a-e/around.html"><code>around</code></a> · <a href="../a-e/ceilTo.html"><code>ceilTo</code></a> · <a href="../a-e/divmod.html"><code>divmod</code></a> · <a href="../f-n/floorTo.html"><code>floorTo</code></a> · <a href="../f-n/fmod.html"><code>fmod</code></a> · <a href="../f-n/fractionalPart.html"><code>fractionalPart</code></a> · <a href="../f-n/idivide.html"><code>idivide</code></a> · <a href="../f-n/integerPart.html"><code>integerPart</code></a></p>
 <p>Round a value to the nearest multiple of a step.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>roundTo(x)</code> rounds to the nearest integer; <code>roundTo(x, step)</code> rounds to the nearest multiple of <code>step</code>.</li><li>Ties round away from zero; a zero step returns <code>NaN</code> for numbers.</li><li><code>Unit</code> inputs accept a numeric step or a compatible step unit.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">roundTo(5.7); // =&gt; 6
 roundTo(5.7, 0.5); // =&gt; 5.5</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">roundTo([1.2, 1.8], 1); // =&gt; [1, 2]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">roundTo(-5.7, 0.5); // =&gt; -5.5</code></pre>
-<h2>See Also</h2>
-<p><code>floorTo</code>, <code>ceilTo</code>, <code>truncTo</code>, and <code>round</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../f-n/floorTo.html"><code>floorTo</code></a>, <a href="../a-e/ceilTo.html"><code>ceilTo</code></a>, <a href="../t-v/truncTo.html"><code>truncTo</code></a>, and <a href="../../arith-dispatch/m-s/round.html"><code>round</code></a>.</p>
 </div>
 </body>
 </html>

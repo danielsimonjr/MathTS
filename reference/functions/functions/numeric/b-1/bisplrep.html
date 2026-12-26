@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; bisplrep</div>
 </header>
-<h1>bisplrep</h1>
+<h1 id="bisplrep">bisplrep</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/bivariate-splines.ts"><code>functions/src/numeric/splines-and-interpolation/bivariate-splines.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">bisplrep(x: SplineVectorInput | readonly (readonly number[])[], y: SplineVectorInput | readonly (readonly number[])[], z: SplineVectorInput | readonly (readonly number[])[], options: BisplrepOptions = {}): BivariateBSplineTuple</code></pre>
 <p><strong>See Also:</strong> <a href="Bicubic2D.html"><code>Bicubic2D</code></a> · <a href="bisplev.html"><code>bisplev</code></a></p>
 <p>FITPACK-style bivariate B-spline fit of scattered data.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>bisplrep(x, y, z, options?)</code> returns the tensor-product B-spline tuple <code>{ tx, ty, c, kx, ky }</code> of a surface through (or smoothed over) the points <code>(x[i], y[i], z[i])</code>.</li><li>The degrees default to <code>(3, 3)</code> and stay in <code>[1, 5]</code>; the fit needs at least <code>(kx + 1) * (ky + 1)</code> points.</li><li>Knots join where the residual is largest until the weighted sum of squares of the residuals reaches <code>s</code> (default <code>m - sqrt(2 * m)</code>; <code>s = 0</code> interpolates), then the jumps of the highest derivatives shrink until the sum matches <code>s</code> inside the relative tolerance <code>1e-3</code>.</li><li><code>options.w</code> holds strictly positive weights, <code>options.xb/xe/yb/ye</code> set the bounding box (it must contain every point), <code>options.kx</code>, <code>options.ky</code>, <code>options.s</code>, <code>options.eps</code>, <code>options.tx/ty</code> (initial inner knots), and <code>options.nxest/nyest</code> (knot-count caps, <code>&gt;= 2k + 2</code>) complete the FITPACK <code>surfit</code> surface.</li><li>The input arrays accept 1-D point lists or 2-D meshgrid matrices, which flatten automatically; the coefficients <code>c</code> are row-major of length <code>(tx.length - kx - 1) * (ty.length - ky - 1)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Fit the bilinear surface <code>z = x + y</code> on a 4 by 4 grid and evaluate inside it:</p>
 <pre><code class="language-ts">const x = [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3];
 const y = [0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3];
@@ -75,7 +75,7 @@ bisplev(0.5, 0.5, tck); // =&gt; 2.0000000000000004</code></pre>
 );
 tck.kx; // =&gt; 3
 tck.ky; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="bisplev.html"><code>bisplev</code></a> evaluates the fitted tuple, <a href="Bicubic2D.html"><code>Bicubic2D</code></a> interpolates a rectangular grid with a bicubic instead, and <code>SmoothBivariateSpline</code> wraps the fit as an object.</p>
 </div>
 </body>

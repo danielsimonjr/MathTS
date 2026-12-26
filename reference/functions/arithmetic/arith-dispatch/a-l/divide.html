@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">arith-dispatch</a> &rsaquo; divide</div>
 </header>
-<h1>divide</h1>
+<h1 id="divide">divide</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/arith-dispatch/multiply-divide-unary.ts"><code>arithmetic/src/arith-dispatch/multiply-divide-unary.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,20 +60,27 @@ divide(args_0: Complex, args_1: number): Complex
 divide(args_0: Float64Array&lt;ArrayBufferLike&gt;, args_1: Float64Array&lt;ArrayBufferLike&gt;): Float64Array&lt;ArrayBufferLike&gt;
 divide(args_0: Fraction, args_1: Fraction): Fraction
 divide(args_0: Fraction, args_1: number): Fraction
-divide(args_0: bigint, args_1: bigint): Fraction</code></pre>
+divide(args_0: bigint, args_1: bigint): Fraction
+divide(args_0: bigint, args_1: number): number
+divide(args_0: number, args_1: BigNumber): BigNumber
+divide(args_0: number, args_1: Complex): Complex
+divide(args_0: number, args_1: Fraction): Fraction
+divide(args_0: number, args_1: bigint): number
+divide(args_0: number, args_1: number): number
+divide(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="abs.html"><code>abs</code></a> · <a href="../m-s/multiply.html"><code>multiply</code></a> · <a href="../m-s/sign.html"><code>sign</code></a> · <a href="../t-v/unaryMinus.html"><code>unaryMinus</code></a> · <a href="../t-v/unaryPlus.html"><code>unaryPlus</code></a></p>
 <p>Polymorphic division for scalars, matrices, and collections.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>divide(a, b)</code> returns <code>a / b</code> for numbers, <code>Complex</code>, <code>Fraction</code>, <code>BigNumber</code>, <code>Unit</code>, and <code>Dual</code> operands.</li><li>Two <code>bigint</code> operands return an exact <code>Fraction</code>; a <code>bigint</code> mixed with a <code>number</code> returns a <code>number</code>.</li><li>A collection divided by a collection returns <code>a * inv(b)</code>; a collection divided by a scalar maps element-wise.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">divide(2, 3); // =&gt; 0.6666666666666666</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">divide([1, 2], 2); // =&gt; [0.5, 1]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">divide(3n, 2n).toString(); // =&gt; '1.5'</code></pre>
-<h2>See Also</h2>
-<p><code>multiply</code>, <code>floorDivide</code>, <code>inv</code>, and <code>quotient</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../m-s/multiply.html"><code>multiply</code></a>, <a href="floorDivide.html"><code>floorDivide</code></a>, <a href="../../../functions/factories/i-l/inv.html"><code>inv</code></a>, and <a href="../../ufuncs/p-s/quotient.html"><code>quotient</code></a>.</p>
 </div>
 </body>
 </html>

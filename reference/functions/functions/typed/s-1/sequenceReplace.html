@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; sequenceReplace</div>
 </header>
-<h1>sequenceReplace</h1>
+<h1 id="sequencereplace">sequenceReplace</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/wolfram-lists/grouping.ts"><code>functions/src/typed/wolfram-lists/grouping.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,12 +58,12 @@ sequenceReplace&lt;T = unknown, R = T&gt;(list: readonly T[], pattern: WolframSe
 sequenceReplace&lt;T = unknown, R = T&gt;(list: readonly T[], rulesOrPattern: unknown, replacementOrMax?: unknown, maxReplacements?: number): (T | R)[]</code></pre>
 <p><strong>See Also:</strong> <a href="../d-1/deleteDuplicatesBy.html"><code>deleteDuplicatesBy</code></a> · <a href="../g/gatherBy.html"><code>gatherBy</code></a> · <a href="../g/groupBy.html"><code>groupBy</code></a> · <a href="../l-3/listDeleteElements.html"><code>listDeleteElements</code></a> · <a href="sequenceSplit.html"><code>sequenceSplit</code></a></p>
 <p>Replace runs matching a subsequence pattern with a value or computed value.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><a href="../l-3/list.html"><code>list</code></a> — Input array.</li><li><code>rules</code> — Rules of the form <code>[[subsequence], value]</code> (or an array of them).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">sequenceReplace([1, 2, 1], [[[1, 2], 9]]); // =&gt; [9, 1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r-1/replaceList.html"><code>replaceList</code></a>.</p>
 </div>
 </body>

@@ -48,17 +48,17 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">intersections</a> &rsaquo; halfspaceIntersection</div>
 </header>
-<h1>halfspaceIntersection</h1>
+<h1 id="halfspaceintersection">halfspaceIntersection</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/intersections/halfspace-intersection.ts"><code>geometry/src/intersections/halfspace-intersection.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">halfspaceIntersection(halfspacesInput: NativeMatrixInput&lt;number[][]&gt;, point: ScientificVector): HalfspaceIntersectionResult</code></pre>
 <p>Vertices of the bounded polytope defined by halfspaces <code>A·x + b ≤ 0</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>halfspaceIntersection(halfspaces, interiorPoint)</code> takes rows <code>[a₁…a_d, b]</code> (SciPy's stacked <code>Ax + b ≤ 0</code> convention: to feed <code>a·x ≤ c</code>, pass row <code>[a…, −c]</code>) and a <strong>strictly interior</strong> point <code>x₀</code>.</li><li>Returns <code>{ vertices, incidences }</code> via the dual-hull route: each dual-hull facet of the transformed points <code>aᵢ/−(aᵢ·x₀ + bᵢ)</code> solves one <code>d × d</code> linear system per primal vertex.</li><li><code>incidences[k]</code> lists the halfspace indices tight (<code>a·v + b = 0</code>) at <code>vertices[k]</code>; a true vertex is tight on at least <code>d</code> halfspaces.</li><li>Implemented for 2-D and 3-D; other dimensions, non-strictly-interior points, unbounded polytopes, malformed rows and too few halfspaces throw.</li><li>Vertex dedup is relative to the coordinate scale (9 significant digits), and 2-D vertices come out counter-clockwise around their centroid.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = halfspaceIntersection(
   [
     [-1, 0, 0],
@@ -70,7 +70,7 @@ th { background: var(--surface); }
 );
 r.vertices; // =&gt; [[0, 0], [1, 0], [1, 1], [0, 1]]</code></pre>
 <p>The four corner vertices of the unit square.</p>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const r = halfspaceIntersection(
   [
     [-1, 0, 0],
@@ -82,8 +82,8 @@ r.vertices; // =&gt; [[0, 0], [1, 0], [1, 1], [0, 1]]</code></pre>
 );
 r.incidences; // =&gt; [[0, 2], [1, 2], [1, 3], [0, 3]]</code></pre>
 <p>Each corner is tight on exactly the two halfspaces that meet there.</p>
-<h2>See Also</h2>
-<p><code>convhulln</code> (spatial) runs the same hull machinery on raw points; <code>polygonClip</code> (polygons-predicates) clips polygon vertices against one halfplane.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../spatial/b-v/convhulln.html"><code>convhulln</code></a> (spatial) runs the same hull machinery on raw points; <a href="../../polygons-predicates/a-p/polygonClip.html"><code>polygonClip</code></a> (polygons-predicates) clips polygon vertices against one halfplane.</p>
 </div>
 </body>
 </html>

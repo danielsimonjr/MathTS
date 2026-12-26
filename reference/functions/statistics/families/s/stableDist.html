@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; stableDist</div>
 </header>
-<h1>stableDist</h1>
+<h1 id="stabledist">stableDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/shape-families/stable.ts"><code>statistics/src/families/shape-families/stable.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">stableDist(alpha: f64, beta: f64, gamma?: f64, delta?: f64, parameterization?: StableParameterization): Distribution</code></pre>
 <p>Alpha-stable (Levy stable) distribution.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The stability index <code>alpha</code> lies in <code>(0, 2]</code>, the skewness <code>beta</code> in <code>[-1, 1]</code>; <code>gamma &gt; 0</code> and <code>delta</code> finite.</li><li><code>alpha = 2</code> is normal, <code>alpha = 1, beta = 0</code> is Cauchy, and <code>alpha = 1/2, beta = 1</code> is Levy.</li><li>The mean exists only for <code>alpha &gt; 1</code> and the variance is infinite for <code>alpha &lt; 2</code>.</li><li>The <code>parameterization</code> is Nolan's <code>'S0'</code> (default) or the classical <code>'S1'</code>; they differ by a shift.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">stableDist(1.5, 0.5).cdf(0); // =&gt; 0.46218656010166814
 stableDist(1.5, 0.5).mean; // =&gt; 0.5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-o/normalDist.html"><code>normalDist</code></a>, <a href="../c-d/cauchyDist.html"><code>cauchyDist</code></a>, <a href="../k-l/levyDist.html"><code>levyDist</code></a>, and <a href="../n-o/normalInverseGaussianDist.html"><code>normalInverseGaussianDist</code></a>.</p>
 </div>
 </body>

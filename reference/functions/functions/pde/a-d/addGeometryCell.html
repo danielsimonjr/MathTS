@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; addGeometryCell</div>
 </header>
-<h1>addGeometryCell</h1>
+<h1 id="addgeometrycell">addGeometryCell</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-geometry/geometry-ops.ts"><code>functions/src/pde/pde-geometry/geometry-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,14 +57,14 @@ th { background: var(--surface); }
 <p><strong>Aliases:</strong> <code>addCell</code></p>
 <p><strong>See Also:</strong> <a href="addFace.html"><code>addFace</code></a> · <a href="addGeometryVertex.html"><code>addGeometryVertex</code></a> · <a href="addVoid.html"><code>addVoid</code></a> · <a href="cellEdges.html"><code>cellEdges</code></a> · <a href="cellFaces.html"><code>cellFaces</code></a> · <a href="deleteCell.html"><code>deleteCell</code></a> · <a href="../e-f/extrude.html"><code>extrude</code></a> · <a href="../e-f/faceEdges.html"><code>faceEdges</code></a></p>
 <p>Adds a cell or an overlapping geometry to a geometry.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>addGeometryCell(gm, cellOrGeom)</code> accepts another <code>PDEGeometry</code>, or a bounds record <code>{ x: [x0, x1], y: [y0, y1], z? }</code>; the region is added as an additional cell and the two overlap without merging.</li><li>The result is a new <code>DiscreteGeometry</code> whose total area (or volume) counts the added region once, with the shared overlap counted twice in <a href="../g-l/geometryArea.html"><code>geometryArea</code></a> — the cells are separate.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const g = fegeometry({ shape: 'rectangle', x: [0, 2], y: [0, 1] });
 const d = addGeometryCell(g, { x: [0, 0.5], y: [0, 0.5] });
 geometryArea(d); // =&gt; 2.25</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="addFace.html"><code>addFace</code></a>, <a href="addVoid.html"><code>addVoid</code></a>, and <a href="deleteCell.html"><code>deleteCell</code></a>.</p>
 </div>
 </body>

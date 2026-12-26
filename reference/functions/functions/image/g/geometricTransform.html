@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; geometricTransform</div>
 </header>
-<h1>geometricTransform</h1>
+<h1 id="geometrictransform">geometricTransform</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-geom/nd-transforms.ts"><code>functions/src/image/img-geom/nd-transforms.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-geom/nd-transforms.ts"><code>image/src/img-geom/nd-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">geometricTransform(input: NDImage, mapping: (outputIndex: number[]) =&gt; readonly number[], options: NDTransformOptions = {}): NDImage</code></pre>
+<pre><code class="language-ts">geometricTransform(input: NDImage, mapping: (outputIndex: number[]) =&gt; readonly number[], options?: NDTransformOptions): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="../m/mapCoordinates.html"><code>mapCoordinates</code></a> · <a href="../n-q/ndAffineTransform.html"><code>ndAffineTransform</code></a> · <a href="../n-q/ndRotate.html"><code>ndRotate</code></a> · <a href="../n-q/ndShift.html"><code>ndShift</code></a> · <a href="../n-q/ndZoom.html"><code>ndZoom</code></a> · <a href="../s-v/splineFilter.html"><code>splineFilter</code></a> · <a href="../s-v/splineFilter1d.html"><code>splineFilter1d</code></a></p>
 <p>Warps an array through a coordinate callback (<code>scipy.ndimage.geometric_transform</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>geometricTransform(input, mapping, options?)</code> calls <code>mapping(outputIndex)</code> for every output cell and interpolates the input there; the output shape defaults to the input's, with <code>options.outputShape</code> to change it.</li><li>Options: <code>mode</code>, <code>cval</code>, <code>order</code> (linear by default), and <code>outputShape</code>; a non-function <code>mapping</code> throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The identity mapping reproduces the input.</p>
 <pre><code class="language-ts">geometricTransform(
   [
@@ -71,7 +71,7 @@ th { background: var(--surface); }
   },
   { mode: 'nearest', order: 1 }
 ); // =&gt; [[1,2],[3,4]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m/mapCoordinates.html"><code>mapCoordinates</code></a> takes explicit coordinates, and <a href="../n-q/ndAffineTransform.html"><code>ndAffineTransform</code></a> is the affine special case.</p>
 </div>
 </body>

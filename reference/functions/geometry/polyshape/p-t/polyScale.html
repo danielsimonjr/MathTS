@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">polyshape</a> &rsaquo; polyScale</div>
 </header>
-<h1>polyScale</h1>
+<h1 id="polyscale">polyScale</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/polyshape/polyshape.ts"><code>geometry/src/polyshape/polyshape.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">polyScale(ps: Polyshape, factor: number | readonly [number, number], refPoint?: readonly [number, number]): Polyshape</code></pre>
 <p><strong>See Also:</strong> <a href="../a-o/addboundary.html"><code>addboundary</code></a> · <a href="../a-o/boundary.html"><code>boundary</code></a> · <a href="../a-o/boundaryshape.html"><code>boundaryshape</code></a> · <a href="../a-o/holes.html"><code>holes</code></a> · <a href="../a-o/inpolygon.html"><code>inpolygon</code></a> · <a href="../a-o/isInterior.html"><code>isInterior</code></a> · <a href="../a-o/ishole.html"><code>ishole</code></a> · <a href="../a-o/isinterior-2.html"><code>isinterior</code></a></p>
 <p>Scales a polyshape about a reference point.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>polyScale(ps, factor, refPoint?)</code> takes a scalar or <code>[sx, sy]</code> factor about <code>refPoint</code> (default <code>[0, 0]</code>); zero or non-finite factors throw.</li><li>A negative factor flips the winding: the kernel reverses each ring when <code>sx·sy &lt; 0</code>, so the surface semantics stay consistent.</li><li>Hole flags carry over; the sign of the stored area updates through the flip.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const sq = polyshape([
   [0, 0],
   [4, 0],
@@ -68,7 +68,7 @@ th { background: var(--surface); }
 ]);
 polyScale(sq, 2).area(); // =&gt; 48
 polyScale(sq, [2, 1]).area(); // =&gt; 24</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const sq = polyshape([
   [0, 0],
   [4, 0],
@@ -77,8 +77,8 @@ polyScale(sq, [2, 1]).area(); // =&gt; 24</code></pre>
 ]);
 polyScale(sq, 2, [4, 0]).boundingbox(); // =&gt; { xlim: [-4, 4], ylim: [0, 6] }</code></pre>
 <p>Scaling about <code>[4, 0]</code> keeps that point fixed.</p>
-<h2>See Also</h2>
-<p><code>translate</code> and <code>polyRotate</code> are the other Euclidean edits; <code>ScalingTransform</code> (transforms) is the affine object form.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="translate.html"><code>translate</code></a> and <a href="polyRotate.html"><code>polyRotate</code></a> are the other Euclidean edits; <a href="../../transforms/q-t/ScalingTransform.html"><code>ScalingTransform</code></a> (transforms) is the affine object form.</p>
 </div>
 </body>
 </html>

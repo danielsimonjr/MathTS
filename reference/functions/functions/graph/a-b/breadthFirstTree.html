@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; breadthFirstTree</div>
 </header>
-<h1>breadthFirstTree</h1>
+<h1 id="breadthfirsttree">breadthFirstTree</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1659/csgraph.ts"><code>functions/src/graph/parity-1659/csgraph.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">breadthFirstTree(input: GraphInput, iStart: number, options: TraversalTreeOptions = {}): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="breadthFirstOrder.html"><code>breadthFirstOrder</code></a> · <a href="../c/constructDistMatrix.html"><code>constructDistMatrix</code></a> · <a href="../c/csgraphBellmanFord.html"><code>csgraphBellmanFord</code></a> · <a href="../c/csgraphConnectedComponents.html"><code>csgraphConnectedComponents</code></a> · <a href="../c/csgraphShortestPath.html"><code>csgraphShortestPath</code></a> · <a href="../d/depthFirstOrder.html"><code>depthFirstOrder</code></a> · <a href="../d/depthFirstTree.html"><code>depthFirstTree</code></a> · <a href="../d/dijkstra.html"><code>dijkstra</code></a></p>
 <p>Directed spanning tree produced by a breadth-first search from one vertex.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Runs <code>scipy.sparse.csgraph.breadth_first_tree</code>: the result is an <code>n</code> by <code>n</code> weighted adjacency matrix holding the discovery edges.</li><li>A vertex the search does not reach has no incoming tree edge.</li><li><code>options.directed</code> selects whether the edge direction is followed; it defaults to <code>true</code>.</li><li><a href="breadthFirstOrder.html"><code>breadthFirstOrder</code></a> returns the traversal itself.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">breadthFirstTree(pathGraph(4), 0); // =&gt; [[0,1,0,0],[0,0,1,0],[0,0,0,1],[0,0,0,0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="breadthFirstOrder.html"><code>breadthFirstOrder</code></a>, <a href="../d/depthFirstTree.html"><code>depthFirstTree</code></a>, <a href="../s/shortestPathTree.html"><code>shortestPathTree</code></a>.</p>
 </div>
 </body>

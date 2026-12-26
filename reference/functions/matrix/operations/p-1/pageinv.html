@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; pageinv</div>
 </header>
-<h1>pageinv</h1>
+<h1 id="pageinv">pageinv</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/batched-page/page-ops.ts"><code>matrix/src/operations/batched-page/page-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,20 +58,20 @@ pageinv(X: DenseMatrix, opts?: PageOrderOptions): DenseMatrix
 pageinv(X: PageArrayInput, opts?: PageOrderOptions): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="pagectranspose.html"><code>pagectranspose</code></a> · <a href="pageeig.html"><code>pageeig</code></a> · <a href="pagemldivide.html"><code>pagemldivide</code></a> · <a href="pagemrdivide.html"><code>pagemrdivide</code></a> · <a href="pagenorm.html"><code>pagenorm</code></a> · <a href="pagesvd.html"><code>pagesvd</code></a> · <a href="pagetranspose.html"><code>pagetranspose</code></a></p>
 <p>Invert the 2-D pages of a stacked array.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>pageinv(X, opts?)</code> inverts each square page of the last two axes; pages must be square.</li><li>An <code>invBatched</code> call is this entry with the default page order.</li></ul>
-<h2>Options</h2>
-<ul><li><code>opts.pageOrder</code> — page-axis selection.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="options">Options</h2>
+<ul><li><code>opts.pageOrder</code> — <code>'last'</code> (default) treats the final two axes as matrix rows and columns. Use <code>'first'</code> for arrays shaped <code>(rows, columns, ...batch)</code>.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">pageinv([
   [
     [2, 0],
     [0, 4],
   ],
 ])[0]; // =&gt; [[0.5, 0], [0, 0.25]]</code></pre>
-<h2>See Also</h2>
-<p><a href="pagemldivide.html"><code>pagemldivide</code></a> solves instead of inverting, and <a href="../g-i/invBatched.html"><code>invBatched</code></a> is the batched alias.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="pagemldivide.html"><code>pagemldivide</code></a> solves instead of inverting, and <a href="../i-j/invBatched.html"><code>invBatched</code></a> is the batched alias.</p>
 </div>
 </body>
 </html>

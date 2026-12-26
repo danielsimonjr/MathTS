@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; symPinv</div>
 </header>
-<h1>symPinv</h1>
+<h1 id="sympinv">symPinv</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-matrix/symbolic-factorizations.ts"><code>functions/src/cas/symbolic-matrix/symbolic-factorizations.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">symPinv(A: SymMatrixInput): string[][]</code></pre>
 <p><strong>See Also:</strong> <a href="symNorm.html"><code>symNorm</code></a> · <a href="symOrth.html"><code>symOrth</code></a> · <a href="symQr.html"><code>symQr</code></a> · <a href="symRref.html"><code>symRref</code></a> · <a href="symSqrtm.html"><code>symSqrtm</code></a> · <a href="symSvd.html"><code>symSvd</code></a></p>
 <p>The Moore-Penrose inverse of a symbolic matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>symPinv(A)</code> computes the pseudoinverse from a rank factorization; a matrix with no pivots gives the zero matrix of fitting shape.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">symPinv([['a'], ['b']]); // =&gt; [['a/(a^2 + b^2)', 'b/(a^2 + b^2)']]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-2/symInv.html"><code>symInv</code></a>, <a href="symRref.html"><code>symRref</code></a>, <a href="symRank.html"><code>symRank</code></a>.</p>
 </div>
 </body>

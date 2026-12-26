@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; secondOrderConeOptimization</div>
 </header>
-<h1>secondOrderConeOptimization</h1>
+<h1 id="secondorderconeoptimization">secondOrderConeOptimization</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/mathprog/cone-programming.ts"><code>functions/src/numeric/mathprog/cone-programming.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,10 +57,10 @@ th { background: var(--surface); }
 <p><strong>Aliases:</strong> <code>SecondOrderConeOptimization</code></p>
 <p><strong>See Also:</strong> <a href="../c-1/coneprog.html"><code>coneprog</code></a> · <a href="../c-1/conicOptimization.html"><code>conicOptimization</code></a> · <a href="secondordercone.html"><code>secondordercone</code></a> · <a href="semidefiniteOptimization.html"><code>semidefiniteOptimization</code></a></p>
 <p>Second-order cone optimization (Wolfram <code>SecondOrderConeOptimization</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>secondOrderConeOptimization(c, norms, equality?, opts?)</code> minimizes <code>c . x</code> under the norm constraints <code>‖a_j . x + b_j‖ &lt;= alpha_j . x + beta_j</code> — one <code>{ a, b, alpha, beta }</code> record each — and the optional equality.</li><li>The result carries the minimizer <code>x</code>, the objective <code>fun</code>, the per-constraint <code>slack</code> and <code>dual</code> lists, and the iteration count; the solver is the shared cone interior-point engine.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Minimize <code>-x0 - x1</code> inside the unit disk:</p>
 <pre><code class="language-ts">const r = secondOrderConeOptimization(
   [-1, -1],
@@ -78,7 +78,7 @@ th { background: var(--surface); }
 );
 r.x; // =&gt; [0.707106781186546, 0.707106781186546]
 r.fun; // =&gt; -1.414213562373092</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="secondordercone.html"><code>secondordercone</code></a> is the MATLAB-style constraint builder, and <a href="../c-1/conicOptimization.html"><code>conicOptimization</code></a> names the cones instead.</p>
 </div>
 </body>

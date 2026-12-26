@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; fgoalattain</div>
 </header>
-<h1>fgoalattain</h1>
+<h1 id="fgoalattain">fgoalattain</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/mathprog/minimax.ts"><code>functions/src/numeric/mathprog/minimax.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">fgoalattain(fun: (x: number[]) =&gt; number[], x0: readonly number[], goal: ProgramVector, weight: ProgramVector | number, opts: FgoalattainOptions = {}): FgoalattainResult</code></pre>
 <p><strong>See Also:</strong> <a href="../f-2/fminimax.html"><code>fminimax</code></a></p>
 <p>Multiobjective goal attainment (MATLAB <code>fgoalattain</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fgoalattain(fun, x0, goal, weight)</code> minimizes the scalar <code>gamma</code> such that <code>F_i(x) - weight_i * gamma &lt;= goal_i</code> for every objective <code>F_i(x)</code>, and returns the solution with the objective vector <code>fval</code> and the attainment factor <code>attainfactor</code>.</li><li>A zero weight makes a goal a hard limit; a negative weight reverses the direction so <code>F_i</code> must reach at least the goal, as in MATLAB.</li><li><code>opts</code> carries the linear and nonlinear constraints, Jacobians and solver settings shared with <code>fmincon</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Two conflicting goals along one variable; both miss by the same proportion and the attain factor is <code>1</code>:</p>
 <pre><code class="language-ts">const r = fgoalattain((x) =&gt; [x[0] ** 2, (x[0] - 2) ** 2], [0.5], [0, 0], [1, 1]);
 r.attainfactor; // =&gt; 1
 r.x; // =&gt; [1]</code></pre>
-<h2>See Also</h2>
-<p><code>fminimax</code> minimizes the worst objective instead of the attainment factor, and <code>fmincon</code> handles a single-objective program.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../f-2/fminimax.html"><code>fminimax</code></a> minimizes the worst objective instead of the attainment factor, and <a href="../f-2/fmincon.html"><code>fmincon</code></a> handles a single-objective program.</p>
 </div>
 </body>
 </html>

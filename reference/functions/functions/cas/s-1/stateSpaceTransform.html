@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; stateSpaceTransform</div>
 </header>
-<h1>stateSpaceTransform</h1>
+<h1 id="statespacetransform">stateSpaceTransform</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/control-symbolic/nonlinear-models.ts"><code>functions/src/cas/control-symbolic/nonlinear-models.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,27 @@ th { background: var(--surface); }
 <pre><code class="language-ts">stateSpaceTransform(sys: ControlModelInput, transform: ControlMatrixInput | { P: ControlMatrixInput; Q: ControlMatrixInput } | NonlinearTransformation): StateSpaceModel | DescriptorStateSpaceModel | NonlinearStateSpaceModel</code></pre>
 <p><strong>See Also:</strong> <a href="../a-1/affineStateSpaceModel.html"><code>affineStateSpaceModel</code></a> · <a href="../n-o/nonlinearStateSpaceModel.html"><code>nonlinearStateSpaceModel</code></a> · <a href="../s-4/systemsModelLinearity.html"><code>systemsModelLinearity</code></a> · <a href="../s-4/systemsModelVectorRelativeOrders.html"><code>systemsModelVectorRelativeOrders</code></a></p>
 <p>A model in new state coordinates.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>stateSpaceTransform(sys, transform)</code> rewrites the model with the given state transformation; the transform can be a 2D numeric array or Matrix for a linear change of coordinates, or the equations of the new coordinates for an affine one.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">const model = ss(
+  [
+    [0, 1],
+    [-2, -3],
+  ],
+  [[0], [1]],
+  [[1, 0]],
+  [[0]]
+);
+const transformed = stateSpaceTransform(model, [
+  [1, 1],
+  [-1, -2],
+]);
+transformed.A; // =&gt; [[-1,0],[0,-2]]
+transformed.B; // =&gt; [[1],[-1]]</code></pre>
 <p><code>stateSpaceTransform(ss([[0, 1], [-2, -3]], [[0], [1]], [[1, 0]], [[0]]), [[1, 1], [-1, -2]])</code> gives a model whose <code>A</code> is <code>diag(-1, -2)</code>: it composes with the model builders (<code>ss</code>, <code>affineStateSpaceModel</code>, <code>nonlinearStateSpaceModel</code>).</p>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-o/nonlinearStateSpaceModel.html"><code>nonlinearStateSpaceModel</code></a>, <a href="../c-1/carlemanLinearize.html"><code>carlemanLinearize</code></a>, <a href="../r/reduceDifferentialOrder.html"><code>reduceDifferentialOrder</code></a></p>
 </div>
 </body>

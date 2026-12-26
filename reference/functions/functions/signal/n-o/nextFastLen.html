@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; nextFastLen</div>
 </header>
-<h1>nextFastLen</h1>
+<h1 id="nextfastlen">nextFastLen</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/transforms-extra.ts"><code>functions/src/signal/transforms-extra.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/transforms-extra.ts"><code>signal/src/signal/transforms-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">nextFastLen(target: number, real: boolean = false): number</code></pre>
+<pre><code class="language-ts">nextFastLen(target: number, real?: boolean): number</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bitrevorder.html"><code>bitrevorder</code></a> · <a href="../d-2/dht.html"><code>dht</code></a> · <a href="../d-2/digitrevorder.html"><code>digitrevorder</code></a> · <a href="../f-1/fht.html"><code>fht</code></a> · <a href="../f-1/fhtoffset.html"><code>fhtoffset</code></a> · <a href="../f-3/fourierParameters.html"><code>fourierParameters</code></a> · <a href="../f-3/fwht.html"><code>fwht</code></a> · <a href="../i-1/idht.html"><code>idht</code></a></p>
 <p>Next fast FFT length.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>nextFastLen(target, real?)</code> returns the smallest smooth length at or above <code>target</code>, matching <code>scipy.fft.next_fast_len</code>.</li><li>With <code>real: false</code> (default) it uses 11-smooth numbers (<code>2^a · 3^b · 5^c · 7^d · 11^e</code>, pocketfft); with <code>real: true</code> it uses 5-smooth numbers.</li><li><code>target</code> is a non-negative integer at most <code>MAX_FAST_LEN_TARGET</code>; a target of 6 or less returns itself.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">nextFastLen(99, true); // =&gt; 100</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">nextFastLen(100); // =&gt; 100</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-2/prevFastLen.html"><code>prevFastLen</code></a> walks down instead of up.</p>
 </div>
 </body>

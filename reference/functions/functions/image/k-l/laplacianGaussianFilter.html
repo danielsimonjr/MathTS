@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; laplacianGaussianFilter</div>
 </header>
-<h1>laplacianGaussianFilter</h1>
+<h1 id="laplaciangaussianfilter">laplacianGaussianFilter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/wolfram-filters.ts"><code>functions/src/image/img-objects/wolfram-filters.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/wolfram-filters.ts"><code>image/src/img-objects/wolfram-filters.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">laplacianGaussianFilter&lt;T extends RasterImage&gt;(image: T, radius: number, sigma: number = radius / 2): T</code></pre>
+<pre><code class="language-ts">laplacianGaussianFilter&lt;T extends RasterImage&gt;(image: T, radius: number, sigma?: number): T</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/blur.html"><code>blur</code></a> · <a href="../b-1/brightnessEqualize.html"><code>brightnessEqualize</code></a> · <a href="../c/curvatureFlowFilter.html"><code>curvatureFlowFilter</code></a> · <a href="../f/fourierDCTFilter.html"><code>fourierDCTFilter</code></a> · <a href="../g/gaborFilter.html"><code>gaborFilter</code></a> · <a href="../g/gradientOrientationFilter.html"><code>gradientOrientationFilter</code></a> · <a href="../h/histogramTransform.html"><code>histogramTransform</code></a> · <a href="../i-1/imageDeconvolve.html"><code>imageDeconvolve</code></a></p>
 <p>Smoothing radius for the Laplacian of Gaussian (Wolfram <code>LaplacianGaussianFilter</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>laplacianGaussianFilter(image, radius, sigma?)</code> applies the LoG with pixel window <code>radius</code> and Gaussian <code>sigma</code> (default <code>radius / 2</code>); boundaries extend nearest.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A delta response keeps the image size.</p>
 <pre><code class="language-ts">laplacianGaussianFilter(
   [
@@ -69,7 +69,7 @@ th { background: var(--surface); }
   1,
   0.5
 ).length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g/gaussianLaplace.html"><code>gaussianLaplace</code></a> is the SciPy surface with the same mathematics.</p>
 </div>
 </body>

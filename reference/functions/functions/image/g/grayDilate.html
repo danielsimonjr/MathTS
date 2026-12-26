@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; grayDilate</div>
 </header>
-<h1>grayDilate</h1>
+<h1 id="graydilate">grayDilate</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathimage/plane-morphology.ts"><code>functions/src/image/img-mathimage/plane-morphology.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathimage/plane-morphology.ts"><code>image/src/img-mathimage/plane-morphology.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">grayDilate(M: Image2D, element: Image2D, options: ElementOriginOptions = {}): number[][]</code></pre>
-<p><strong>See Also:</strong> <a href="grayClose.html"><code>grayClose</code></a> · <a href="grayErode.html"><code>grayErode</code></a> · <a href="grayOpen.html"><code>grayOpen</code></a> · <a href="../i-1/imageClose.html"><code>imageClose</code></a> · <a href="../i-1/imageDilate.html"><code>imageDilate</code></a> · <a href="../i-2/imageErode.html"><code>imageErode</code></a> · <a href="../i-2/imageOpen.html"><code>imageOpen</code></a> · <a href="../i-2/imageSkeleton.html"><code>imageSkeleton</code></a></p>
+<pre><code class="language-ts">grayDilate(M: Image2D, element: Image2D, options?: ElementOriginOptions): number[][]</code></pre>
+<p><strong>See Also:</strong> <a href="grayClose.html"><code>grayClose</code></a> · <a href="grayErode.html"><code>grayErode</code></a> · <a href="grayOpen.html"><code>grayOpen</code></a> · <a href="../i-1/imageClose.html"><code>imageClose</code></a> · <a href="../i-1/imageDilate.html"><code>imageDilate</code></a> · <a href="../i-2/imageErode.html"><code>imageErode</code></a> · <a href="../i-2/imageOpen.html"><code>imageOpen</code></a> · <a href="../i-3/imageSkeleton.html"><code>imageSkeleton</code></a></p>
 <p>Greyscale dilation over an element window (Mathcad <code>gray_dilate</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>grayDilate(M, element, options?)</code> writes <code>max over element window + reflected element values</code>; <code>options</code> carries the element <code>origin</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The reflected corner element pushes each pixel from its top-left neighbour.</p>
 <pre><code class="language-ts">grayDilate(
   [
@@ -71,7 +71,7 @@ th { background: var(--surface); }
     [0, 0],
   ]
 ); // =&gt; [[2,3],[4,5]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="grayErode.html"><code>grayErode</code></a> is the paired minimum, and <a href="greyDilation.html"><code>greyDilation</code></a> is the SciPy N-D form.</p>
 </div>
 </body>

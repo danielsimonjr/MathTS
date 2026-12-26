@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; cpt</div>
 </header>
-<h1>cpt</h1>
+<h1 id="cpt">cpt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/time-frequency.ts"><code>functions/src/signal/time-frequency.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/time-frequency.ts"><code>signal/src/signal/time-frequency.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">cpt(x: unknown, opts?: CptOptions): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../e/emd.html"><code>emd</code></a> · <a href="../f-3/fsst.html"><code>fsst</code></a> · <a href="../g-h/hht.html"><code>hht</code></a> · <a href="../i-1/icpt.html"><code>icpt</code></a> · <a href="../i-1/ifsst.html"><code>ifsst</code></a> · <a href="../p-2/pspectrum.html"><code>pspectrum</code></a> · <a href="../s-2/stftmag2sig.html"><code>stftmag2sig</code></a> · <a href="../u-v/vmd.html"><code>vmd</code></a></p>
 <p>Local cosine packet transform.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>cpt(x, opts?)</code> partitions the signal into blocks of <code>blockSize</code> samples (default <code>min(16, x.length)</code>), zero-pads the tail, and applies an orthonormal DCT-IV on each block, preserving the total signal energy.</li><li>The result is the coefficients <code>[block][freq]</code>.</li><li><code>{ blockSize }</code> must be a positive integer.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">cpt([1, 2, 3, 4], { blockSize: 2 }); // =&gt; [[1.6892463972414664, -1.4650756326574839], [4.302372326994219, -2.547467832949878]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-1/icpt.html"><code>icpt</code></a> inverts it exactly.</p>
 </div>
 </body>

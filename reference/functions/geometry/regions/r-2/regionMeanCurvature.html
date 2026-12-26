@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; regionMeanCurvature</div>
 </header>
-<h1>regionMeanCurvature</h1>
+<h1 id="regionmeancurvature">regionMeanCurvature</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-queries/region-curvature.ts"><code>geometry/src/regions/region-queries/region-curvature.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">regionMeanCurvature(region: RegionInput, point: readonly number[]): number</code></pre>
 <p><strong>See Also:</strong> <a href="../r-1/regionGaussianCurvature.html"><code>regionGaussianCurvature</code></a> · <a href="regionMaxCurvature.html"><code>regionMaxCurvature</code></a> · <a href="regionMinCurvature.html"><code>regionMinCurvature</code></a></p>
 <p>Mean curvature at a region surface point (Mathematica <code>RegionMeanCurvature</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Evaluates the average of the principal curvatures at the point's projection onto the surface.</li><li>The point must lie on (or project near) the boundary or surface; otherwise a <code>RangeError</code> names the projection gap.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">regionMeanCurvature(sphere([0, 0, 0], 1), [1, 0, 0]); // =&gt; 1</code></pre>
-<h2>See Also</h2>
-<p><code>regionGaussianCurvature</code>, <code>regionMaxCurvature</code>, and <code>regionMinCurvature</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../r-1/regionGaussianCurvature.html"><code>regionGaussianCurvature</code></a>, <a href="regionMaxCurvature.html"><code>regionMaxCurvature</code></a>, and <a href="regionMinCurvature.html"><code>regionMinCurvature</code></a>.</p>
 </div>
 </body>
 </html>

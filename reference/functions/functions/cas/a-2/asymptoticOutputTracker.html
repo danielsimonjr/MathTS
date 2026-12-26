@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; asymptoticOutputTracker</div>
 </header>
-<h1>asymptoticOutputTracker</h1>
+<h1 id="asymptoticoutputtracker">asymptoticOutputTracker</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/control-symbolic/exact-linearization.ts"><code>functions/src/cas/control-symbolic/exact-linearization.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">asymptoticOutputTracker(sys: ControlModelInput, references: readonly string[], poles: readonly ControlComplexInput[] | readonly (readonly ControlComplexInput[])[]): OutputTracker</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/carlemanLinearize.html"><code>carlemanLinearize</code></a> · <a href="../f-2/feedbackLinearize.html"><code>feedbackLinearize</code></a> · <a href="../s-1/stateTransformationLinearize.html"><code>stateTransformationLinearize</code></a></p>
 <p>The tracker of the relative degrees of an affine system.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>asymptoticOutputTracker(sys, references, poles)</code> builds the control law and closed loop that make each output track its reference: the vector relative orders of the affine model decide the law.</li><li><code>sys</code> is a continuous square model that is affine in its inputs (or a linear one); <code>references</code> holds one expression in <code>t</code> per output, and <code>poles</code> the poles of the error dynamics, flat in output order or one list per output.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<p>Track a ramp with a single integrator and place the error pole at −1.</p>
+<pre><code class="language-ts">const model = ss([[0]], [[1]], [[1]], [[0]]);
+const tracker = asymptoticOutputTracker(model, ['t'], [-1]);
+tracker.relativeOrders; // =&gt; [1]
+tracker.residualOrder; // =&gt; 0</code></pre>
 <p><code>asymptoticOutputTracker</code> composes with <code>affineStateSpaceModel</code>: the tracker reads the vector relative orders from the model and returns the control law and closed loop.</p>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-4/systemsModelVectorRelativeOrders.html"><code>systemsModelVectorRelativeOrders</code></a>, <a href="../f-2/feedbackLinearize.html"><code>feedbackLinearize</code></a>, <a href="../a-1/affineStateSpaceModel.html"><code>affineStateSpaceModel</code></a>.</p>
 </div>
 </body>

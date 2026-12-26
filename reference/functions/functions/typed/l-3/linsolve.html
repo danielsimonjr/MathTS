@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; linsolve</div>
 </header>
-<h1>linsolve</h1>
+<h1 id="linsolve">linsolve</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/numeric/root-finding.ts"><code>functions/src/typed/numeric/root-finding.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -62,10 +62,10 @@ linsolve(A: MatrixArgument | NumericOrUnitMatrix, b: readonly NumericOrUnit[] | 
 linsolve(A: MatrixArgument | unknown[][] | NumericOrUnitMatrix, b: | unknown[] | NumberTypedArray | unknown[][] | DenseMatrix | SparseMatrix | FactoryMatrix | readonly NumericOrUnit[] | NumericOrUnitMatrix, opts?: LinsolveOptions): unknown[]</code></pre>
 <p><strong>See Also:</strong> <a href="../f-1/findRoot.html"><code>findRoot</code></a></p>
 <p>Solve a linear system or a triangular marked one, dispatching to typed <code>lusolve</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>A</code>, <code>b</code> — System matrix and right-hand side.</li><li><code>options</code> — <code>{ LT, UT }</code> mark a lower/upper triangular system for the fast path; typed entries keep their type.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">linsolve(
   [
     [2, 1],
@@ -73,7 +73,7 @@ linsolve(A: MatrixArgument | unknown[][] | NumericOrUnitMatrix, b: | unknown[] |
   ],
   [5, 10]
 ); // =&gt; [1, 3]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../l-2/leftDivide.html"><code>leftDivide</code></a> is the MATLAB operator surface.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; groupElementPosition</div>
 </header>
-<h1>groupElementPosition</h1>
+<h1 id="groupelementposition">groupElementPosition</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/permutation-groups.ts"><code>functions/src/combinatorics/permutation-groups.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">groupElementPosition(group: GroupInput, perm: PermutationInput): bigint</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/abelianGroup.html"><code>abelianGroup</code></a> · <a href="../a-b/alternatingGroup.html"><code>alternatingGroup</code></a> · <a href="../c-e/cyclicGroup.html"><code>cyclicGroup</code></a> · <a href="../c-e/dihedralGroup.html"><code>dihedralGroup</code></a> · <a href="groupActionBase.html"><code>groupActionBase</code></a> · <a href="groupCentralizer.html"><code>groupCentralizer</code></a> · <a href="groupElementFromWord.html"><code>groupElementFromWord</code></a> · <a href="groupElementQ.html"><code>groupElementQ</code></a></p>
 <p>Find the canonical index of a group element without enumerating the group.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>groupElementPosition(group, perm)</code> returns the 0-based index in the ordering used by <code>groupElements</code>.</li><li>It sifts the permutation through the stabilizer chain and computes a mixed-radix rank as a bigint.</li><li>A permutation outside the group throws <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">groupElementPosition(alternatingGroup(4), groupElements(alternatingGroup(4))[3]); // =&gt; 3n
 groupElementPosition(alternatingGroup(4), cycles([])); // =&gt; 0n</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">groupElementPosition(alternatingGroup(4), groupElements(alternatingGroup(4))[11]); // =&gt; 11n</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="groupElements.html"><code>groupElements</code></a> for the enumeration order and <a href="groupElementQ.html"><code>groupElementQ</code></a> for membership testing.</p>
 </div>
 </body>

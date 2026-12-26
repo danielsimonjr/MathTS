@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; enbw</div>
 </header>
-<h1>enbw</h1>
+<h1 id="enbw">enbw</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/measurements/decibels.ts"><code>functions/src/signal/measurements/decibels.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/measurements/decibels.ts"><code>signal/src/signal/measurements/decibels.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">enbw(window: SignalInput, fs?: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="../d-1/db.html"><code>db</code></a> · <a href="../d-1/db2pow.html"><code>db2pow</code></a> · <a href="../p-1/peak2rms.html"><code>peak2rms</code></a> · <a href="../p-2/pow2db.html"><code>pow2db</code></a> · <a href="../r-2/rssq.html"><code>rssq</code></a> · <a href="../u-v/vectorstrength.html"><code>vectorstrength</code></a></p>
 <p>Equivalent noise bandwidth of a window.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>enbw(window, fs?)</code> computes <code>fs · Σ w² / (Σ w)²</code> in bins, the MATLAB <code>enbw</code>; without <code>fs</code> the bin width is one sample.</li><li>The window samples must not sum to 0.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">enbw([1, 1, 1, 1]); // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g-h/getWindow.html"><code>getWindow</code></a> builds the window, and <a href="../p-2/pspectrum.html"><code>pspectrum</code></a> applies one.</p>
 </div>
 </body>

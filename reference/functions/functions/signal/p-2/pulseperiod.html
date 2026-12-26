@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; pulseperiod</div>
 </header>
-<h1>pulseperiod</h1>
+<h1 id="pulseperiod">pulseperiod</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/measurements/pulse-metrics.ts"><code>functions/src/signal/measurements/pulse-metrics.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/measurements/pulse-metrics.ts"><code>signal/src/signal/measurements/pulse-metrics.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">pulseperiod(x: SignalInput, opts?: PulseTrainOptions): PulseResult</code></pre>
 <p><strong>See Also:</strong> <a href="../d-2/dutycycle.html"><code>dutycycle</code></a> · <a href="../f-1/falltime.html"><code>falltime</code></a> · <a href="../m-1/midcross.html"><code>midcross</code></a> · <a href="../n-o/overshoot.html"><code>overshoot</code></a> · <a href="pulsesep.html"><code>pulsesep</code></a> · <a href="pulsewidth.html"><code>pulsewidth</code></a> · <a href="../r-1/risetime.html"><code>risetime</code></a> · <a href="../s-1/settlingtime.html"><code>settlingtime</code></a></p>
 <p>Period of each pulse.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>pulseperiod(x, opts?)</code> measures the time from the first mid crossing of each pulse to that of the next one, matching MATLAB <code>pulseperiod</code>.</li><li>The result is <code>{ values, initialCross, finalCross, nextCross, level }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const p = pulseperiod([0, 0, 0, 2, 2, 2, 0, 0, 2, 2, 2, 0]);
 p.values; // =&gt; [5]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="pulsesep.html"><code>pulsesep</code></a> measures the gap between pulses, and <a href="../d-2/dutycycle.html"><code>dutycycle</code></a> their ratio.</p>
 </div>
 </body>

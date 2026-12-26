@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; newton</div>
 </header>
-<h1>newton</h1>
+<h1 id="newton">newton</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/root-finding/open-root-finders.ts"><code>functions/src/numeric/root-finding/open-root-finders.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -60,14 +60,14 @@ newton(f: (x: NumericOrUnit) =&gt; NumericOrUnit, x0: NumericOrUnit, opts?: Newt
 newton(f: (x: never) =&gt; unknown, x0: NumericOrUnit, opts?: NewtonOptions&lt;never&gt;): NumericOrUnit</code></pre>
 <p><strong>See Also:</strong> <a href="../g-h/halley.html"><code>halley</code></a> · <a href="../s-1/secant.html"><code>secant</code></a></p>
 <p>Newton-Raphson root of a scalar function.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>newton(f, x0, opts?)</code> iterates <code>x &lt;- x - f/f'</code> against the derivative — analytic under <code>opts.fprime</code>, central-difference otherwise — until the step reaches <code>opts.tol</code> or <code>opts.maxIter</code> steps pass.</li><li>Units run through like the other open finders; a singular or non-converging iteration throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The square root of two in one shot:</p>
 <pre><code class="language-ts">newton((x) =&gt; x * x - 2, 1); // =&gt; 1.4142135623730951</code></pre>
-<h2>See Also</h2>
-<p><code>halley</code> lifts the order to cubic, <code>secant</code> runs derivative-free, and <code>rootScalar</code> dispatches.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../g-h/halley.html"><code>halley</code></a> lifts the order to cubic, <a href="../s-1/secant.html"><code>secant</code></a> runs derivative-free, and <a href="../r-1/rootScalar.html"><code>rootScalar</code></a> dispatches.</p>
 </div>
 </body>
 </html>

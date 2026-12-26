@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">hulls-tessellation</a> &rsaquo; kdTreeKNN</div>
 </header>
-<h1>kdTreeKNN</h1>
+<h1 id="kdtreeknn">kdTreeKNN</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/hulls-tessellation/point-sets.ts"><code>geometry/src/hulls-tessellation/point-sets.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -59,10 +59,10 @@ kdTreeKNN(points: VectorMatrix, query: number[], extent: number): OutputMatrix
 kdTreeKNN(points: NativeMatrixInput&lt;number[][]&gt;, query: number[] | VectorMatrix, extent: number): number[] | OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="boundingBox.html"><code>boundingBox</code></a> · <a href="kdTreeRadius.html"><code>kdTreeRadius</code></a> · <a href="procrustes.html"><code>procrustes</code></a></p>
 <p>Indices of the <code>k</code> nearest points to a query, in distance order.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>kdTreeKNN(points, query, k)</code> returns up to <code>k</code> input indices in ascending distance order (brute-force ranking, not a tree walk).</li><li><code>k</code> is clamped to the point count; <code>k = 0</code> gives <code>[]</code>; a negative <code>k</code> also gives the empty result via <code>Math.max(0, k)</code>.</li><li>Ties keep the lower index first.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">kdTreeKNN(
   [
     [0, 0],
@@ -73,7 +73,7 @@ kdTreeKNN(points: NativeMatrixInput&lt;number[][]&gt;, query: number[] | VectorM
   [4.5, 4.5],
   2
 ); // =&gt; [2, 3]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">kdTreeKNN(
   [
     [0, 0],
@@ -83,8 +83,8 @@ kdTreeKNN(points: NativeMatrixInput&lt;number[][]&gt;, query: number[] | VectorM
   2
 ); // =&gt; [0, 1]</code></pre>
 <p>Zero distance sorts first; <code>k</code> beyond the point count returns everything.</p>
-<h2>See Also</h2>
-<p><code>nearestNeighbor</code> (shapes) wraps the same idea around a k-d tree; <code>kdTreeRadius</code> selects by distance instead of count.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../shapes/a-n/nearestNeighbor.html"><code>nearestNeighbor</code></a> (shapes) wraps the same idea around a k-d tree; <a href="kdTreeRadius.html"><code>kdTreeRadius</code></a> selects by distance instead of count.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; fncmb</div>
 </header>
-<h1>fncmb</h1>
+<h1 id="fncmb">fncmb</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/fn-ops.ts"><code>functions/src/numeric/splines-and-interpolation/fn-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">fncmb(f: SplineForm, second: number | '+' | '-' | '*' | readonly (readonly number[])[], g?: SplineForm, b?: number): PPForm</code></pre>
 <p><strong>See Also:</strong> <a href="fn2fm.html"><code>fn2fm</code></a> · <a href="fnbrk.html"><code>fnbrk</code></a> · <a href="fnchg.html"><code>fnchg</code></a> · <a href="fnder.html"><code>fnder</code></a> · <a href="fndir.html"><code>fndir</code></a> · <a href="fnint.html"><code>fnint</code></a> · <a href="fnjmp.html"><code>fnjmp</code></a> · <a href="fnmin.html"><code>fnmin</code></a></p>
 <p>Combine spline forms (MATLAB <code>fncmb</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fncmb(f, g)</code> returns the form of the pointwise sum <code>f + g</code> when two forms share their domain; scalar multipliers weigh each form first.</li><li><code>fncmb(f, fun)</code> maps the form through the matrix-valued function <code>fun</code>, producing a new form of the multiplied dimension.</li><li>One form alone is lifted to an object usable with the <code>fn*</code> suite; incompatible domains throw.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Add the interpolant to itself with a weight of 2:</p>
 <pre><code class="language-ts">const sp = spline([0, 1, 2, 3], [0, 1, 4, 9]);
 fnval(fncmb(sp, 2, sp), 1); // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="fn2fm.html"><code>fn2fm</code></a> converts representations so mismatched forms can meet.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; optimvalues</div>
 </header>
-<h1>optimvalues</h1>
+<h1 id="optimvalues">optimvalues</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/optim-problem/optim-queries.ts"><code>functions/src/numeric/optim-problem/optim-queries.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">optimvalues(problem: OptimizationProblem | EquationProblem, points: readonly OptimPoint[]): OptimizationValues</code></pre>
 <p><strong>See Also:</strong> <a href="../e/evaluateOptimExpr.html"><code>evaluateOptimExpr</code></a> · <a href="../f-1/findiis.html"><code>findiis</code></a> · <a href="../f-1/findindex.html"><code>findindex</code></a> · <a href="../i/infeasibility.html"><code>infeasibility</code></a> · <a href="../i/issatisfied.html"><code>issatisfied</code></a> · <a href="../p/prob2struct.html"><code>prob2struct</code></a> · <a href="../s-2/solveOptimProblem.html"><code>solveOptimProblem</code></a> · <a href="../s-2/solvers.html"><code>solvers</code></a></p>
 <p>Evaluate a problem at a list of points (MATLAB <code>optimvalues</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>optimvalues(problem, points)</code> evaluates the objective and the constraint violations of every point — one entry per variable, named — and returns the evaluation list that <code>solveOptimProblem</code> accepts as a start population.</li><li>Each entry reads its objective through <code>.at(i).objective</code> and the violations through <code>.at(i).infeasibility</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const x = optimvar('x');
 const prob = optimproblem({ objective: x.power(2), constraints: x.ge(1) });
 optimvalues(prob, [{ x: 0 }, { x: 2 }]).at(1).objective; // =&gt; 4</code></pre>
-<h2>See Also</h2>
-<p><a href="../i/infeasibility.html"><code>infeasibility</code></a> reports the violations one point at a time, and <code>evaluateOptimExpr</code> evaluates expressions directly.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../i/infeasibility.html"><code>infeasibility</code></a> reports the violations one point at a time, and <a href="../e/evaluateOptimExpr.html"><code>evaluateOptimExpr</code></a> evaluates expressions directly.</p>
 </div>
 </body>
 </html>

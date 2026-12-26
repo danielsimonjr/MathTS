@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; ExponentialGeneratingFunction</div>
 </header>
-<h1>ExponentialGeneratingFunction</h1>
+<h1 id="exponentialgeneratingfunction">ExponentialGeneratingFunction</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-sums/sequence-transforms.ts"><code>functions/src/cas/symbolic-sums/sequence-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ExponentialGeneratingFunction(expr: string, n: string, x: string): string</code></pre>
 <p><strong>See Also:</strong> <a href="../f-1/FourierSequenceTransform.html"><code>FourierSequenceTransform</code></a> · <a href="../g-h/GeneratingFunction.html"><code>GeneratingFunction</code></a> · <a href="../i-1/InverseZTransform.html"><code>InverseZTransform</code></a> · <a href="../t-z/ZTransform.html"><code>ZTransform</code></a> · <a href="../i-2/iztrans.html"><code>iztrans</code></a> · <a href="../t-z/ztrans.html"><code>ztrans</code></a></p>
 <p>The exponential generating function of a sequence.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ExponentialGeneratingFunction(expr, n, x)</code> returns the exponential generating function <code>sum for n &gt;= 0 of f(n)*x^n/n!</code> as text.</li><li>Throws NoClosedFormError when no rule applies or a term is singular.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ExponentialGeneratingFunction('1', 'n', 'x'); // =&gt; 'exp(x)'
 ExponentialGeneratingFunction('factorial(n)', 'n', 'x'); // =&gt; '1/(1 - x)'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g-h/GeneratingFunction.html"><code>GeneratingFunction</code></a>, <a href="../f-1/FindGeneratingFunction.html"><code>FindGeneratingFunction</code></a>, <a href="../s-3/symbolicSum.html"><code>symbolicSum</code></a>.</p>
 </div>
 </body>

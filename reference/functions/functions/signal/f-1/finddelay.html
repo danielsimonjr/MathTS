@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; finddelay</div>
 </header>
-<h1>finddelay</h1>
+<h1 id="finddelay">finddelay</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/correlation/signal-alignment.ts"><code>functions/src/signal/correlation/signal-alignment.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/correlation/signal-alignment.ts"><code>signal/src/signal/correlation/signal-alignment.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">finddelay(x: SignalInput, y: SignalInput, maxLag?: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="../a/alignsignals.html"><code>alignsignals</code></a></p>
 <p>Delay of <code>y</code> relative to <code>x</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>finddelay(x, y, maxLag?)</code> returns the shift with the largest absolute normalized cross-correlation; it is positive when <code>y</code> lags <code>x</code>.</li><li><code>maxLag</code> defaults to <code>max(x.length, y.length) - 1</code>.</li><li>Of several equal maxima the one closest to 0 wins, and uncorrelated signals give 0.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">finddelay([1, 2, 3], [0, 0, 1, 2, 3]); // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a/alignsignals.html"><code>alignsignals</code></a> shifts the signals themselves.</p>
 </div>
 </body>

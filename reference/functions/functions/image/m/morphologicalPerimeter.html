@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; morphologicalPerimeter</div>
 </header>
-<h1>morphologicalPerimeter</h1>
+<h1 id="morphologicalperimeter">morphologicalPerimeter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-regions/skeleton-components.ts"><code>functions/src/image/img-regions/skeleton-components.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-regions/skeleton-components.ts"><code>image/src/img-regions/skeleton-components.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">morphologicalPerimeter(image: Image2D, threshold?: number, options: CornerNeighborsOptions = {}): Image2D</code></pre>
+<pre><code class="language-ts">morphologicalPerimeter(image: Image2D, threshold?: number, options?: CornerNeighborsOptions): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="../i-5/inverseDistanceTransform.html"><code>inverseDistanceTransform</code></a> · <a href="morphologicalBranchPoints.html"><code>morphologicalBranchPoints</code></a> · <a href="morphologicalComponents.html"><code>morphologicalComponents</code></a> · <a href="morphologicalEulerNumber.html"><code>morphologicalEulerNumber</code></a> · <a href="../n-q/pruning.html"><code>pruning</code></a> · <a href="../s-v/selectComponents.html"><code>selectComponents</code></a> · <a href="../s-v/skeletonTransform.html"><code>skeletonTransform</code></a> · <a href="../s-v/thinning.html"><code>thinning</code></a></p>
 <p>Perimeter pixels of a thresholded image (Wolfram <code>MorphologicalPerimeter</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>morphologicalPerimeter(image, threshold?, options?)</code> marks every foreground pixel with at least one background neighbor under 8-connectivity (default) or 4-connectivity (<code>cornerNeighbors: false</code>).</li><li>The output is binary <code>0</code>/<code>1</code> with the image shape.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A full 3x3 block marks 8 boundary pixels (the centre stays interior).</p>
 <pre><code class="language-ts">morphologicalPerimeter([
   [1, 1, 1],
@@ -70,7 +70,7 @@ th { background: var(--surface); }
   .reduce(function (a, b) {
     return a + b;
   }, 0); // =&gt; 8</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="morphologicalEulerNumber.html"><code>morphologicalEulerNumber</code></a> counts parts and holes, and <a href="../b-1/bwperim.html"><code>bwperim</code></a> is the MATLAB form.</p>
 </div>
 </body>

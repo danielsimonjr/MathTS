@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; windingPolygon</div>
 </header>
-<h1>windingPolygon</h1>
+<h1 id="windingpolygon">windingPolygon</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/p4-shapes-winding.ts"><code>geometry/src/regions/p4-shapes-winding.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">windingPolygon(poly: readonly (readonly number[])[] | { readonly vertices: readonly (readonly number[])[]; }, rule?: WindingPolygonRule): WindingPolygonRegion</code></pre>
 <p><strong>See Also:</strong> <a href="../s/solidRegionQ.html"><code>solidRegionQ</code></a> · <a href="../s/spatialObservationRegionQ.html"><code>spatialObservationRegionQ</code></a> · <a href="../s/sphere.html"><code>sphere</code></a> · <a href="../s/sphericalShell.html"><code>sphericalShell</code></a> · <a href="../s/sssTriangle.html"><code>sssTriangle</code></a> · <a href="tetrahedron.html"><code>tetrahedron</code></a> · <a href="torus.html"><code>torus</code></a> · <a href="triangleCenter.html"><code>triangleCenter</code></a></p>
 <p>Polygon with the non-zero winding fill rule (Mathematica <code>WindingPolygon</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Produces a polygon region whose membership and area use the non-zero winding rule.</li><li>Accepts a vertex ring or polygon region.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">windingPolygon([
   [0, 0],
   [2, 0],
   [0, 2],
   [2, 2],
 ]).measure(); // =&gt; 2</code></pre>
-<h2>See Also</h2>
-<p><code>crossingPolygon</code>, <code>windingCount</code>, and <code>Polygon</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../c/crossingPolygon.html"><code>crossingPolygon</code></a>, <a href="windingCount.html"><code>windingCount</code></a>, and <a href="../o-p/Polygon.html"><code>Polygon</code></a>.</p>
 </div>
 </body>
 </html>

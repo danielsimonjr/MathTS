@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">triangulation</a> &rsaquo; tsearchn</div>
 </header>
-<h1>tsearchn</h1>
+<h1 id="tsearchn">tsearchn</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/triangulation/triangulation.ts"><code>geometry/src/triangulation/triangulation.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">tsearchn(points: NativeMatrixInput&lt;number[][]&gt;, simplices: NativeMatrixInput&lt;number[][]&gt;, queryPoints: readonly number[] | readonly (readonly number[])[], tol?: number): TsearchnResult</code></pre>
 <p><strong>See Also:</strong> <a href="barycentricToCartesian.html"><code>barycentricToCartesian</code></a> · <a href="circumcenter.html"><code>circumcenter</code></a> · <a href="edgeAttachments.html"><code>edgeAttachments</code></a> · <a href="edges.html"><code>edges</code></a> · <a href="faceNormal.html"><code>faceNormal</code></a> · <a href="featureEdges.html"><code>featureEdges</code></a> · <a href="freeBoundary.html"><code>freeBoundary</code></a> · <a href="incenter.html"><code>incenter</code></a></p>
 <p>N-dimensional enclosing simplex search (MATLAB <code>tsearchn</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>tsearchn(points, simplices, queryPoints, tol?)</code> returns <code>{ indices, barycentric }</code>: the enclosing simplex index per query or <code>NaN</code> for points outside all simplices.</li><li>Internally it builds a <code>Triangulation</code> from <code>points</code> and <code>simplices</code>, so both matrices carry that constructor's validation; the query loop is the shared <code>pointLocation</code>.</li><li>Queries accept one point or a batch.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = tsearchn(
   [
     [0, 0],
@@ -74,8 +74,8 @@ th { background: var(--surface); }
   [[0.5, 0.5]]
 );
 r.indices; // =&gt; [0]</code></pre>
-<h2>See Also</h2>
-<p><code>pointLocation</code> is the object-oriented form; <code>nearestvertex</code> finds the closest vertex when no enclosing simplex exists.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="pointLocation.html"><code>pointLocation</code></a> is the object-oriented form; <a href="nearestvertex.html"><code>nearestvertex</code></a> finds the closest vertex when no enclosing simplex exists.</p>
 </div>
 </body>
 </html>

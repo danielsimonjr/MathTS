@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">transforms</a> &rsaquo; quaternionFromAxisAngle</div>
 </header>
-<h1>quaternionFromAxisAngle</h1>
+<h1 id="quaternionfromaxisangle">quaternionFromAxisAngle</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/transforms/quaternion.ts"><code>geometry/src/transforms/quaternion.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -57,16 +57,16 @@ th { background: var(--surface); }
 quaternionFromAxisAngle(a: VectorMatrix, angle: number): OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="quaternionConjugate.html"><code>quaternionConjugate</code></a> · <a href="quaternionExp.html"><code>quaternionExp</code></a> · <a href="quaternionFromEuler.html"><code>quaternionFromEuler</code></a> · <a href="quaternionFromRotationMatrix.html"><code>quaternionFromRotationMatrix</code></a> · <a href="quaternionInverse.html"><code>quaternionInverse</code></a> · <a href="quaternionLog.html"><code>quaternionLog</code></a> · <a href="quaternionMultiply.html"><code>quaternionMultiply</code></a> · <a href="quaternionNormalize.html"><code>quaternionNormalize</code></a></p>
 <p>Unit quaternion for a rotation of <code>angle</code> radians about <code>axis</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The axis does not need unit length (it is normalized internally); a zero or non-finite axis throws because it defines no rotation.</li><li>Returns <code>[cos(angle/2), axis/|axis|·sin(angle/2)]</code> — the half-angle encoding.</li><li>The right-hand rule sets the sign: a positive angle turns counter-clockwise seen from the axis tip toward the origin.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">quaternionFromAxisAngle([0, 0, 1], Math.PI / 2); // =&gt; [0.7071067811865476, 0, 0, 0.7071067811865475]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">quaternionFromAxisAngle([0, 0, 2], Math.PI / 2); // =&gt; [0.7071067811865476, 0, 0, 0.7071067811865475]</code></pre>
 <p>The axis length does not change the rotation.</p>
-<h2>See Also</h2>
-<p><code>quaternionToAxisAngle</code> inverts the conversion; <code>quatRotate</code> and <code>quaternionRotate</code> apply the result.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="quaternionToAxisAngle.html"><code>quaternionToAxisAngle</code></a> inverts the conversion; <a href="../../(root)/l-v/quatRotate.html"><code>quatRotate</code></a> and <a href="quaternionRotate.html"><code>quaternionRotate</code></a> apply the result.</p>
 </div>
 </body>
 </html>

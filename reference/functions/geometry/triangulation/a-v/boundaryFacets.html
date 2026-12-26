@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">triangulation</a> &rsaquo; boundaryFacets</div>
 </header>
-<h1>boundaryFacets</h1>
+<h1 id="boundaryfacets">boundaryFacets</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/triangulation/alpha-shape-obj.ts"><code>geometry/src/triangulation/alpha-shape-obj.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">boundaryFacets(shape: AlphaShape | AlphaShapeLike | Triangulation): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="alphaSpectrum.html"><code>alphaSpectrum</code></a> · <a href="alphaTriangulation.html"><code>alphaTriangulation</code></a> · <a href="criticalAlpha.html"><code>criticalAlpha</code></a> · <a href="inShape.html"><code>inShape</code></a></p>
 <p>Boundary facets of an alpha shape or triangulation.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>boundaryFacets(shape)</code> accepts an <code>AlphaShape</code> instance or <code>alphaShape()</code> result and returns its boundary facets — edges <code>[u, v]</code> in 2-D, triangles in 3-D (MATLAB <code>freeBoundary</code>-style parity).</li><li>On a <code>Triangulation</code> instance the same call returns the free boundary (facets used by exactly one simplex).</li><li>Facets are the faces used by exactly one kept simplex, keyed canonically (sorted indices, deduplicated).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const sp = alphaShape([
   [0, 0],
   [2, 0],
@@ -68,8 +68,8 @@ th { background: var(--surface); }
 ]);
 boundaryFacets(sp); // =&gt; [[0, 1], [1, 2], [2, 3], [0, 3]]</code></pre>
 <p>The square's four boundary edges appear in traversal order.</p>
-<h2>See Also</h2>
-<p><code>freeBoundary</code> and <code>featureEdges</code> (triangulation) are the triangulation-side boundary queries; <code>alphaShape</code> (hulls-tessellation) supplies the shape input.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="freeBoundary.html"><code>freeBoundary</code></a> and <a href="featureEdges.html"><code>featureEdges</code></a> (triangulation) are the triangulation-side boundary queries; <a href="../../hulls-tessellation/a-v/alphaShape.html"><code>alphaShape</code></a> (hulls-tessellation) supplies the shape input.</p>
 </div>
 </body>
 </html>

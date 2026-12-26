@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; lerchPhi</div>
 </header>
-<h1>lerchPhi</h1>
+<h1 id="lerchphi">lerchPhi</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/wave-and-other/wave-functions.ts"><code>functions/src/special/wave-and-other/wave-functions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -59,14 +59,14 @@ lerchPhi(z: ScalarOrComplex, s: ScalarOrComplex, a: ScalarOrComplex): f64 | Comp
 <p><strong>Aliases:</strong> <code>HurwitzLerchPhi</code></p>
 <p><strong>See Also:</strong> <a href="../q-r/riemannSiegelZ.html"><code>riemannSiegelZ</code></a> · <a href="../s-1/siegelZ.html"><code>siegelZ</code></a></p>
 <p>Lerch transcendent <code>Phi(z, s, a) = sum_{k&gt;=0} z^k / (a + k)^s</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Full analytic continuation with the branch cut <code>[1, Infinity)</code> (mpmath <code>lerchphi</code>, Wolfram <code>LerchPhi</code>). Real inputs on the real region give a real number.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">lerchPhi(0.5, 1, 1); // =&gt; 1.38629436111989</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">lerchPhi(0.5, 1, 1) === -Math.log(1 - 0.5) / (1 - 0) + 0; // =&gt; false</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p/polylog.html"><code>polylog</code></a>.</p>
 </div>
 </body>

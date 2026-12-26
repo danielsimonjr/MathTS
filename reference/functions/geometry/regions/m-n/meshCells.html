@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; meshCells</div>
 </header>
-<h1>meshCells</h1>
+<h1 id="meshcells">meshCells</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-queries/mesh-cells.ts"><code>geometry/src/regions/region-queries/mesh-cells.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,15 +57,15 @@ th { background: var(--surface); }
 meshCells(mesh: MeshInput, sel?: MeshCellSelector): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="maxCellMeasure.html"><code>maxCellMeasure</code></a> · <a href="meshCellCentroid.html"><code>meshCellCentroid</code></a> · <a href="meshCellCount.html"><code>meshCellCount</code></a> · <a href="meshCellIndex.html"><code>meshCellIndex</code></a> · <a href="meshCellMeasure.html"><code>meshCellMeasure</code></a> · <a href="meshCellQuality.html"><code>meshCellQuality</code></a> · <a href="meshCoordinates.html"><code>meshCoordinates</code></a> · <a href="meshPrimitives.html"><code>meshPrimitives</code></a></p>
 <p>Cells of a mesh as vertex index lists (Mathematica <code>MeshCells</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>sel</code> is a dimension, <code>[dim, index]</code>, <code>[dim, indices]</code> or <code>[dim, 'All']</code>; the default selects every cell of the largest dimension.</li><li>A single cell returns one index list; any other selector returns a list of index lists.</li><li>Lower-dimensional cells the mesh does not list are derived from its higher cells in order of first use.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">meshCells(boundaryDiscretizeRegion(ellipsoid([0, 0, 0], [1, 1, 1])), 2).length; // =&gt; 1248</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">meshCells(boundaryDiscretizeRegion(ellipsoid([0, 0, 0], [1, 1, 1])), [2, 0]); // =&gt; [0, 1, 2, 3]</code></pre>
-<h2>See Also</h2>
-<p><code>meshCellCount</code>, <code>meshPrimitives</code>, and <code>meshCellIndex</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="meshCellCount.html"><code>meshCellCount</code></a>, <a href="meshPrimitives.html"><code>meshPrimitives</code></a>, and <a href="meshCellIndex.html"><code>meshCellIndex</code></a>.</p>
 </div>
 </body>
 </html>

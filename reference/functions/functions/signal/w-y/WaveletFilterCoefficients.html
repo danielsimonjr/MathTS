@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; WaveletFilterCoefficients</div>
 </header>
-<h1>WaveletFilterCoefficients</h1>
+<h1 id="waveletfiltercoefficients">WaveletFilterCoefficients</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/wavelets/wavelet-filter-coefficients.ts"><code>functions/src/signal/wavelets/wavelet-filter-coefficients.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/wavelets/wavelet-filter-coefficients.ts"><code>signal/src/signal/wavelets/wavelet-filter-coefficients.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">WaveletFilterCoefficients(wave: WaveletSpec, filter: WaveletFilterType = 'PrimalLowpass'): [index: number, value: number][]</code></pre>
+<pre><code class="language-ts">WaveletFilterCoefficients(wave: WaveletSpec, filter?: WaveletFilterType): [index: number, value: number][]</code></pre>
 <p>Filter coefficients of a wavelet as indexed pairs.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>WaveletFilterCoefficients(wave, filter?)</code> returns the coefficients of one filter as <code>[index, value]</code> pairs in ascending order of the index.</li><li>The filter is <code>'PrimalLowpass'</code> (default), <code>'PrimalHighpass'</code>, <code>'DualLowpass'</code> or <code>'DualHighpass'</code>; the filters of an orthogonal wavelet have the same primal and dual filters.</li><li>The lowpass coefficients <code>a_n</code> sum to 1, so they are the orthonormal filters of <code>dwt</code> divided by <code>sqrt(2)</code>. The highpass coefficients are <code>b_n = (-1)^n a_{1 - n}</code>, with <code>a</code> the lowpass filter of the other side for a biorthogonal wavelet.</li><li>The index starts at 0 for the Haar, Daubechies and symlet families, and at <code>-2 N</code> for the coiflet of order <code>N</code>.</li><li>The wavelet is a name, <code>[family, order]</code>, or a wavelet object such as <code>CDFWavelet('5/3')</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">WaveletFilterCoefficients('Haar'); // =&gt; [[0, 0.5], [1, 0.5]]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">WaveletFilterCoefficients(['Daubechies', 2], 'PrimalHighpass'); // =&gt; [[-2, -0.09150635094610965], [-1, -0.15849364905389032], [0, 0.5915063509461096], [1, -0.34150635094610965]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="WaveletPsi.html"><code>WaveletPsi</code></a> evaluates the wavelet function, and <a href="WaveletPhi.html"><code>WaveletPhi</code></a> the scaling function, from these filters.</p>
 </div>
 </body>

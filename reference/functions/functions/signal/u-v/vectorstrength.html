@@ -48,22 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; vectorstrength</div>
 </header>
-<h1>vectorstrength</h1>
+<h1 id="vectorstrength">vectorstrength</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/measurements/decibels.ts"><code>functions/src/signal/measurements/decibels.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/measurements/decibels.ts"><code>signal/src/signal/measurements/decibels.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">vectorstrength(events: SignalInput, period: number): VectorStrengthResult&lt;number&gt;
-vectorstrength(events: SignalInput, period: SignalInput): VectorStrengthResult&lt;number[]&gt;
-vectorstrength(events: SignalInput, period: number | SignalInput): VectorStrengthResult&lt;number&gt; | VectorStrengthResult&lt;number[]&gt;</code></pre>
+vectorstrength(events: SignalInput, period: SignalInput): VectorStrengthResult&lt;number[]&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../d-1/db.html"><code>db</code></a> · <a href="../d-1/db2pow.html"><code>db2pow</code></a> · <a href="../e/enbw.html"><code>enbw</code></a> · <a href="../p-1/peak2rms.html"><code>peak2rms</code></a> · <a href="../p-2/pow2db.html"><code>pow2db</code></a> · <a href="../r-2/rssq.html"><code>rssq</code></a></p>
 <p>Vector strength of event times.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>vectorstrength(events, period)</code> returns <code>{ strength, phase }</code>: the length and the angle of the mean of <code>exp(2π i t / period)</code> over the event times, matching SciPy <code>vectorstrength</code>.</li><li>The period can be a number, or an array that gives its own analysis for each period.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">vectorstrength([0, 0.25, 0.5], 1).strength; // =&gt; 0.3333333333333334</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../z/zerocrossrate.html"><code>zerocrossrate</code></a> measures crossings instead of phase locking.</p>
 </div>
 </body>

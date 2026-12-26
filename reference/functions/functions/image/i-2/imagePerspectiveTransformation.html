@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imagePerspectiveTransformation</div>
 </header>
-<h1>imagePerspectiveTransformation</h1>
+<h1 id="imageperspectivetransformation">imagePerspectiveTransformation</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/image-warps.ts"><code>functions/src/image/img-objects/image-warps.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/image-warps.ts"><code>image/src/img-objects/image-warps.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">imagePerspectiveTransformation&lt;T extends RasterImage&gt;(image: T, matrix: readonly (readonly number[])[], options: ImageTransformationOptions = {}): T</code></pre>
+<pre><code class="language-ts">imagePerspectiveTransformation&lt;T extends RasterImage&gt;(image: T, matrix: readonly (readonly number[])[], options?: ImageTransformationOptions): T</code></pre>
 <p><strong>See Also:</strong> <a href="imageForwardTransformation.html"><code>imageForwardTransformation</code></a> · <a href="../i-3/imageTransformation.html"><code>imageTransformation</code></a></p>
 <p>Warps an image through a 3x3 homography (Wolfram <code>ImagePerspectiveTransformation</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imagePerspectiveTransformation(image, m, options?)</code> applies the homogeneous matrix <code>m</code> to every output position and samples the source (<code>options.resampling</code>, default <code>'bilinear'</code>; <code>options.size</code> shapes the result; <code>options.padding</code> fills outside, default <code>0</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The identity homography keeps the image, sized to the raster.</p>
 <pre><code class="language-ts">imagePerspectiveTransformation(
   [
@@ -71,7 +71,7 @@ th { background: var(--surface); }
     [0, 1, 0],
   ]
 ).length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-3/imageTransformation.html"><code>imageTransformation</code></a> takes a callback instead of a matrix.</p>
 </div>
 </body>

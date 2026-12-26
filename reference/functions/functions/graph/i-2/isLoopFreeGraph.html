@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; isLoopFreeGraph</div>
 </header>
-<h1>isLoopFreeGraph</h1>
+<h1 id="isloopfreegraph">isLoopFreeGraph</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/edge-accessors.ts"><code>functions/src/graph/parity-1660/edge-accessors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">isLoopFreeGraph(input: GraphInput): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="../e/edgeContract.html"><code>edgeContract</code></a> · <a href="../e/edgeDelete.html"><code>edgeDelete</code></a> · <a href="../e/edgeIndex.html"><code>edgeIndex</code></a> · <a href="../e/edgeList.html"><code>edgeList</code></a> · <a href="../e/edgeRules.html"><code>edgeRules</code></a> · <a href="../e/edgeTaggedGraph.html"><code>edgeTaggedGraph</code></a> · <a href="../e/edgeTags.html"><code>edgeTags</code></a> · <a href="../e/edgeWeight.html"><code>edgeWeight</code></a></p>
 <p>Test whether a graph has no self-loop.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Reports <code>true</code> when no edge joins a vertex to itself.</li><li>A self-loop in a multigraph counts as a loop, whatever its weight.</li><li>The argument may also be a square adjacency matrix, whose diagonal holds the loops.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">isLoopFreeGraph(cycleGraph(4)); // =&gt; true
 isLoopFreeGraph(graph([0, 1], [0, 1])); // =&gt; false</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s/simplifyGraph.html"><code>simplifyGraph</code></a>, <a href="../i-1/isEmptyGraph.html"><code>isEmptyGraph</code></a>, <a href="isSimpleGraph.html"><code>isSimpleGraph</code></a>.</p>
 </div>
 </body>

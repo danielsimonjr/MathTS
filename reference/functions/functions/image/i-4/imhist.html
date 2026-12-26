@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imhist</div>
 </header>
-<h1>imhist</h1>
+<h1 id="imhist">imhist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathcad/matrix-image-ops.ts"><code>functions/src/image/img-mathcad/matrix-image-ops.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathcad/matrix-image-ops.ts"><code>image/src/img-mathcad/matrix-image-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">imhist(image: NDImage, levels: number = 256): number[]</code></pre>
+<pre><code class="language-ts">imhist(image: NDImage, levels?: number): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/blend.html"><code>blend</code></a> · <a href="../c/centsmooth.html"><code>centsmooth</code></a> · <a href="../c/cnvxhull.html"><code>cnvxhull</code></a> · <a href="../d-e/equalize.html"><code>equalize</code></a> · <a href="../f/funcdeconv.html"><code>funcdeconv</code></a> · <a href="../f/funconv.html"><code>funconv</code></a> · <a href="../f/funmap.html"><code>funmap</code></a> · <a href="../g/getnoise.html"><code>getnoise</code></a></p>
 <p>Counts of the integer gray levels <code>0..levels - 1</code> (Mathcad <code>imhist</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imhist(image, levels?)</code> counts pixels of each integer level and returns a count vector of length <code>levels</code> (default <code>256</code>).</li><li>Every pixel must be an integer in <code>[0, levels - 1]</code>; a float or out-of-range value throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">imhist([[0, 2, 2]], 4); // =&gt; [1,0,2,0]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="imhist2.html"><code>imhist2</code></a> bins fractional values over an arbitrary range, and <a href="../h/hist2d.html"><code>hist2d</code></a> pairs two images.</p>
 </div>
 </body>

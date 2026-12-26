@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; poly2lsf</div>
 </header>
-<h1>poly2lsf</h1>
+<h1 id="poly2lsf">poly2lsf</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/linear-prediction/reflection-conversions.ts"><code>functions/src/signal/linear-prediction/reflection-conversions.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/linear-prediction/reflection-conversions.ts"><code>signal/src/signal/linear-prediction/reflection-conversions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">poly2lsf(a: SignalInput): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a/ac2poly.html"><code>ac2poly</code></a> · <a href="../a/ac2rc.html"><code>ac2rc</code></a> · <a href="../i-3/is2rc.html"><code>is2rc</code></a> · <a href="../l/lar2rc.html"><code>lar2rc</code></a> · <a href="../l/lsf2poly.html"><code>lsf2poly</code></a> · <a href="poly2ac.html"><code>poly2ac</code></a> · <a href="poly2rc.html"><code>poly2rc</code></a> · <a href="../r-1/rc2ac.html"><code>rc2ac</code></a></p>
 <p>Line spectral frequencies of a prediction polynomial.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>poly2lsf(a)</code> computes the angles of the roots of the sum and the difference polynomial of <code>a</code>, which interlace on the unit circle when <code>a</code> is minimum phase.</li><li>Every root of <code>a</code> must lie inside the unit circle, or the call throws a <code>RangeError</code>.</li><li>The result is <code>p</code> ascending frequencies in <code>(0, π)</code> rad/sample.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">poly2lsf([1, 0.5]); // =&gt; [2.0943951023931957]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">lsf2poly(poly2lsf([1, 0.5])); // =&gt; [1, 0.5]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../l/lsf2poly.html"><code>lsf2poly</code></a> is the inverse map.</p>
 </div>
 </body>

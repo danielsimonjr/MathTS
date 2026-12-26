@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; meshToPet</div>
 </header>
-<h1>meshToPet</h1>
+<h1 id="meshtopet">meshToPet</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-mesh/mesh-quality.ts"><code>functions/src/pde/pde-mesh/mesh-quality.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">meshToPet(mesh: FEMesh): [p: number[][], e: number[][], t: number[][]]</code></pre>
 <p><strong>See Also:</strong> <a href="meshQuality.html"><code>meshQuality</code></a></p>
 <p>Extracts the classic <code>{ p, e, t }</code> matrices from an <code>FEMesh</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>meshToPet(mesh)</code> returns the three matrices as the tuple <code>p</code>, <code>e</code>, <code>t</code> — the same layout <a href="../g-l/initmesh.html"><code>initmesh</code></a> produces, so legacy code paths consume both interchangeably.</li><li><code>p</code> holds one column per node, <code>e</code> one per boundary edge segment, and <code>t</code> one per element with its subdomain column.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const g = fegeometry({ shape: 'rectangle', x: [0, 2], y: [0, 1] });
 const mesh = generateMesh(g, { GeometricOrder: 'linear' });
 meshToPet(mesh).length; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g-l/initmesh.html"><code>initmesh</code></a>, and <a href="../e-f/findNodes.html"><code>findNodes</code></a> runs on the same mesh object.</p>
 </div>
 </body>

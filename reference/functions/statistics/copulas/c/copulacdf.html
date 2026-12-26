@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">copulas</a> &rsaquo; copulacdf</div>
 </header>
-<h1>copulacdf</h1>
+<h1 id="copulacdf">copulacdf</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/copulas/copula-functions.ts"><code>statistics/src/copulas/copula-functions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,23 @@ th { background: var(--surface); }
 <pre><code class="language-ts">copulacdf(family: CopulaFamily, u: readonly ArrayLike&lt;number&gt;[], param: number | readonly (readonly number[])[], nu?: number, options?: Omit&lt;MvnCdfOptions, 'lower'&gt;): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="copulaparam.html"><code>copulaparam</code></a> · <a href="copulapdf.html"><code>copulapdf</code></a> · <a href="copularnd.html"><code>copularnd</code></a> · <a href="copulastat.html"><code>copulastat</code></a></p>
 <p>Distribution function of a copula at the rows of <code>u</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>family</code> is 'Gaussian', 't', 'Clayton', 'Frank' or 'Gumbel'; <code>param</code> is the correlation (a number for two coordinates, or a matrix) or the family parameter, and <code>nu</code> is the degrees of freedom of the t copula. Coordinates outside [0, 1] move to the nearest end.</li><li>MATLAB has the Clayton, Frank and Gumbel copulas for two coordinates; here the dimension is that of the points (the Frank parameter must stay non-negative above two). Accuracy options (<code>absTol</code>, <code>maxPoints</code>, <code>seed</code>) apply to elliptical copulas from four coordinates.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">copulacdf('Clayton', [[0.5, 0.5]], 1); // =&gt; [0.33333333333333337]</code></pre>
-<h2>See Also</h2>
+<h3 id="properties-and-relations">Properties and Relations</h3>
+<p>Each row contains marginal probabilities. Setting one coordinate to 1 leaves the other marginal. For this Clayton copula the joint probability exceeds the independent value <code>0.4 × 0.6 = 0.24</code>.</p>
+<pre><code class="language-ts">copulacdf(
+  'Clayton',
+  [
+    [0.4, 1],
+    [1, 0.6],
+    [0.4, 0.6],
+  ],
+  1
+); // =&gt; [0.4, 0.6, 0.31578947368421056]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="copulapdf.html"><code>copulapdf</code></a> is the density; <a href="copulaDist.html"><code>copulaDist</code></a> builds the joint law.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; rat</div>
 </header>
-<h1>rat</h1>
+<h1 id="rat">rat</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/rationals.ts"><code>functions/src/numbertheory/parity-1662/rationals.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">rat(x: number, tol?: number): RatResult</code></pre>
 <p><strong>See Also:</strong> <a href="../f-h/fromContinuedFraction.html"><code>fromContinuedFraction</code></a> · <a href="rationalApproximation.html"><code>rationalApproximation</code></a> · <a href="rats.html"><code>rats</code></a></p>
 <p>Approximate a real number by a rational and show its continued-fraction expression.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rat(x, tol)</code> returns <code>{ n, d, terms, expression }</code>, where <code>n/d</code> approximates <code>x</code> within the tolerance.</li><li>The default tolerance is <code>1e-6 · |x|</code>, or <code>1e-6</code> for zero; the algorithm is the MATLAB rounding continued fraction.</li><li><code>NaN</code> gives <code>0/0</code> and infinities give <code>±1/0</code>; a negative or <code>NaN</code> tolerance throws <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">rat(Math.PI, 1e-6); // =&gt; {&quot;n&quot;:355,&quot;d&quot;:113,&quot;terms&quot;:[3,7,16],&quot;expression&quot;:&quot;3 + 1/(7 + 1/(16))&quot;}
 rat(0); // =&gt; {&quot;n&quot;:0,&quot;d&quot;:1,&quot;terms&quot;:[0],&quot;expression&quot;:&quot;0&quot;}</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">rat(-Math.PI, 1e-6).n; // =&gt; -355
 rat(Infinity).expression; // =&gt; &quot;1/0&quot;</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="rats.html"><code>rats</code></a> for fixed-width formatting of rational approximations and <a href="rationalApproximation.html"><code>rationalApproximation</code></a> for the Wolfram <code>Rationalize</code> semantics.</p>
 </div>
 </body>

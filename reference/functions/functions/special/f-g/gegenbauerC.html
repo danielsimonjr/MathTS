@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; gegenbauerC</div>
 </header>
-<h1>gegenbauerC</h1>
+<h1 id="gegenbauerc">gegenbauerC</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/polygamma-orthopoly.ts"><code>functions/src/special/gamma-zeta/polygamma-orthopoly.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -60,11 +60,12 @@ gegenbauerC(n: number, alpha: number, x: string): string
 gegenbauerC(n: number, alpha: number, x: number | Float64Array | readonly number[] | string): number | Float64Array | number[] | string</code></pre>
 <p><strong>See Also:</strong> <a href="../j/jacobiP.html"><code>jacobiP</code></a> · <a href="../p/polygamma.html"><code>polygamma</code></a> · <a href="../t-v/trigamma.html"><code>trigamma</code></a></p>
 <p>Gegenbauer (ultraspherical) polynomial <code>C_n^(alpha)(x)</code> by the three-term recurrence.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>alpha &gt; -1/2</code> and <code>alpha != 0</code>; a string <code>x</code> returns an exact symbolic polynomial string.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">gegenbauerC(2, 0.5, 0.3); // =&gt; -0.365</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="gegenbauer.html"><code>gegenbauer</code></a>.</p>
 </div>
 </body>

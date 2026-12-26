@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; hermevander</div>
 </header>
-<h1>hermevander</h1>
+<h1 id="hermevander">hermevander</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/polynomial/orthogonal-series/hermite-e-series.ts"><code>functions/src/typed/polynomial/orthogonal-series/hermite-e-series.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,12 +57,12 @@ th { background: var(--surface); }
 hermevander(x: SeriesOperand, deg: number, options?: SeriesMapOptions): SeriesValue[] | OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="../h-1/herme2poly.html"><code>herme2poly</code></a> · <a href="../h-1/hermeadd.html"><code>hermeadd</code></a> · <a href="../h-1/hermecompanion.html"><code>hermecompanion</code></a> · <a href="../h-1/hermeder.html"><code>hermeder</code></a> · <a href="../h-1/hermediv.html"><code>hermediv</code></a> · <a href="../h-1/hermefit.html"><code>hermefit</code></a> · <a href="../h-1/hermefromroots.html"><code>hermefromroots</code></a> · <a href="../h-1/hermegauss.html"><code>hermegauss</code></a></p>
 <p>Vandermonde matrix with the columns <code>He_0(x), ..., He_deg(x)</code>, as <code>numpy.polynomial.hermite_e.hermevander</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>x</code> — Sample points; a scalar gives one row.</li><li><code>deg</code> — Largest degree.</li><li><code>options</code> — <code>{ domain, window }</code> to map the points first.</li><li>Returns matrix of the shape <code>[...x.shape, deg + 1]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">hermevander([0, 2], 2); // =&gt; [[1, 0, -1], [1, 2, 3]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../h-1/hermeadd.html"><code>hermeadd</code></a>, <a href="../h-1/hermesub.html"><code>hermesub</code></a>, <a href="../h-1/hermemulx.html"><code>hermemulx</code></a>, <a href="../h-1/hermemul.html"><code>hermemul</code></a> of the same series family.</p>
 </div>
 </body>

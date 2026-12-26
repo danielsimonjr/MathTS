@@ -48,20 +48,29 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; stiffODESolver</div>
 </header>
-<h1>stiffODESolver</h1>
+<h1 id="stiffodesolver">stiffODESolver</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/numeric/ode.ts"><code>functions/src/typed/numeric/ode.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">stiffODESolver(f: (t: f64, y: number[]) =&gt; number[], arg1Input: ScientificVector, arg2Input: ScientificVector, options?: StiffODESolverOptions): ODESolution</code></pre>
 <p><strong>See Also:</strong> <a href="../e-1/eventDetection.html"><code>eventDetection</code></a> · <a href="../o/odeAdaptiveStep.html"><code>odeAdaptiveStep</code></a> · <a href="solveBVP.html"><code>solveBVP</code></a> · <a href="solveODESystem.html"><code>solveODESystem</code></a></p>
-<p>Integrate a stiff ODE system with an implicit solver.</p>
-<h2>Details</h2>
-<ul><li><code>f</code>, <code>y0</code>, <code>tspan</code> — As <code>solveODESystem</code>.</li><li><code>options</code> — Solver controls.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">// stiffODESystem((t, y) =&gt; [-1000*y[0]], [1], [0, 1], { method: 'bdf' }) tracks the fast decay stably.</code></pre>
-<h2>See Also</h2>
+<p>Integrate a stiff system of ODEs with an L-stable Rosenbrock method.</p>
+<h2 id="details">Details</h2>
+<ul><li><code>stiffODESolver(f, [t0, t1], y0)</code> integrates <code>y′ = f(t, y)</code> from the finite initial vector <code>y0</code>. The state <code>y[i]</code> corresponds to time <code>t[i]</code>.</li><li>When the state and time span both contain two numbers, the first pair is the time span by default. Use <code>{ legacyArgumentOrder: true }</code> for <code>(f, y0, tspan)</code>.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">const fast = stiffODESolver((t, y) =&gt; [-1000 * y[0]], [0, 1], [1]);
+fast.t.at(-1); // =&gt; 1
+Math.abs(fast.y.at(-1)[0]) &lt; 1e-8; // =&gt; true</code></pre>
+<h3 id="options">Options</h3>
+<p>Use the older argument order for a pair of decay rates.</p>
+<pre><code class="language-ts">const modes = stiffODESolver((t, y) =&gt; [-y[0], -1000 * y[1]], [1, 1], [0, 1], {
+  legacyArgumentOrder: true,
+});
+modes.y[0]; // =&gt; [1, 1]
+Math.abs(modes.y.at(-1)[0] - Math.exp(-1)) &lt; 1e-5; // =&gt; true</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="solveODESystem.html"><code>solveODESystem</code></a>.</p>
 </div>
 </body>

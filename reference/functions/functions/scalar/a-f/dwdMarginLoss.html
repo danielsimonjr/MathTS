@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; dwdMarginLoss</div>
 </header>
-<h1>dwdMarginLoss</h1>
+<h1 id="dwdmarginloss">dwdMarginLoss</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/scalar-losses.ts"><code>functions/src/scalar/scalar-losses.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">dwdMarginLoss(q = 1): ScalarLossDescriptor</code></pre>
 <p><strong>See Also:</strong> <a href="epsilonInsLoss.html"><code>epsilonInsLoss</code></a> · <a href="expLoss.html"><code>expLoss</code></a> · <a href="../g-n/hingeLoss.html"><code>hingeLoss</code></a> · <a href="../g-n/huberLoss.html"><code>huberLoss</code></a> · <a href="../g-n/l1DistLoss.html"><code>l1DistLoss</code></a> · <a href="../g-n/l1EpsilonInsLoss.html"><code>l1EpsilonInsLoss</code></a> · <a href="../g-n/l1HingeLoss.html"><code>l1HingeLoss</code></a> · <a href="../g-n/l2DistLoss.html"><code>l2DistLoss</code></a></p>
 <p>Distance-weighted discrimination (DWD) margin loss as a <code>ScalarLossDescriptor</code> (<code>LossFunctions.DWDMarginLoss(q)</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>L(a) = 1 - a</code> for <code>a &lt;= q / (q + 1)</code>, <code>(q / ((q + 1) <em> a))^q / (q + 1)</code> otherwise, where <code>a = obs </em> pred</code> and <code>obs ∈ {-1, +1}</code>. Default <code>q = 1</code>.</li><li>Unlike the hinge losses, the loss keeps decreasing for large positive margins, so the fitter does not stop rewarding a wider separation.</li><li>The descriptor is <code>{ name: 'dwd-margin', kind: 'margin', differentiable: true, value, deriv }</code>; <code>value(pred, obs, weight?)</code> and <code>deriv(pred, obs, weight?)</code> multiply by an optional <code>weight</code> (default <code>1</code>).</li><li><code>q</code> must be a finite number <code>&gt; 0</code>; anything else throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">dwdMarginLoss().name; // =&gt; 'dwd-margin'
 dwdMarginLoss().value(0.25, 1); // =&gt; 0.75
 dwdMarginLoss().value(0.5, 1); // =&gt; 0.5
 dwdMarginLoss().value(2, 1); // =&gt; 0.125</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">dwdMarginLoss().deriv(1.2, 1); // =&gt; -0.17361111111111113
 dwdMarginLoss().kind; // =&gt; 'margin'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g-n/hingeLoss.html"><code>hingeLoss</code></a> for the flat-off-margin form and <a href="../g-n/l2MarginLoss.html"><code>l2MarginLoss</code></a>.</p>
 </div>
 </body>

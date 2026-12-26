@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; fnmin</div>
 </header>
-<h1>fnmin</h1>
+<h1 id="fnmin">fnmin</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/fn-ops.ts"><code>functions/src/numeric/splines-and-interpolation/fn-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">fnmin(f: SplineForm, interv?: readonly [number, number]): FnMinResult</code></pre>
 <p><strong>See Also:</strong> <a href="fn2fm.html"><code>fn2fm</code></a> · <a href="fnbrk.html"><code>fnbrk</code></a> · <a href="fnchg.html"><code>fnchg</code></a> · <a href="fncmb.html"><code>fncmb</code></a> · <a href="fnder.html"><code>fnder</code></a> · <a href="fndir.html"><code>fndir</code></a> · <a href="fnint.html"><code>fnint</code></a> · <a href="fnjmp.html"><code>fnjmp</code></a></p>
 <p>Minimum of a spline on its interval (MATLAB <code>fnmin</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fnmin(f)</code> returns <code>{ minval, minsite }</code> — the least value of the spline <code>f</code> over its full range and the site where it occurs, found by searching each polynomial piece analytically.</li><li><code>fnmin(f, [a, b])</code> restricts the search to the interval <code>[a, b]</code> inside the range.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The quadratic interpolant of <code>x^2</code> bottoms at 0:</p>
 <pre><code class="language-ts">fnmin(spline([0, 1, 2, 3], [0, 1, 4, 9])).minval; // =&gt; -1.9721522630525269e-31</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <p>The reported site carries round-off of the root find, not an exact break:</p>
 <pre><code class="language-ts">fnmin(spline([0, 1, 2, 3], [0, 1, 4, 9])).minsite; // =&gt; 4.44089209850062e-16</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="fnzeros.html"><code>fnzeros</code></a> locates where the form crosses zero, and <a href="fnval.html"><code>fnval</code></a> evaluates both end points.</p>
 </div>
 </body>

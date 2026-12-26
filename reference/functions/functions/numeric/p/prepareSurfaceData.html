@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; prepareSurfaceData</div>
 </header>
-<h1>prepareSurfaceData</h1>
+<h1 id="preparesurfacedata">prepareSurfaceData</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/regression-fits/data-screening.ts"><code>functions/src/numeric/regression-fits/data-screening.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,10 +58,10 @@ prepareSurfaceData(xin: ScreeningData, yin: ScreeningData, zin: ScreeningData, w
 prepareSurfaceData(xin: ScreeningData, yin: ScreeningData, zin: ScreeningData, win?: ScreeningData): { x: number[]; y: number[]; z: number[]; w?: number[] }</code></pre>
 <p><strong>See Also:</strong> <a href="../g-h/Grubbs.html"><code>Grubbs</code></a> · <a href="../g-h/GrubbsClassic.html"><code>GrubbsClassic</code></a> · <a href="../t-w/ThreeSigma.html"><code>ThreeSigma</code></a> · <a href="../e/excludedata.html"><code>excludedata</code></a> · <a href="../f-1/filterNaN.html"><code>filterNaN</code></a> · <a href="../l-1/localmax.html"><code>localmax</code></a> · <a href="../l-1/localmin.html"><code>localmin</code></a> · <a href="../m/markNaN.html"><code>markNaN</code></a></p>
 <p>Normalize surface-fit inputs (MATLAB <code>prepareSurfaceData</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>prepareSurfaceData(x, y, z)</code> validates the surface data and flattens it to the point lists the fit functions take; <code>z</code> may be a value vector matching the point count or a matrix carried with the grid axes.</li><li>The result exposes the flattened <code>x</code>, <code>y</code>, <code>z</code> columns.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A 2-by-2 grid flattens row-major:</p>
 <pre><code class="language-ts">prepareSurfaceData(
   [0, 1],
@@ -71,8 +71,8 @@ prepareSurfaceData(xin: ScreeningData, yin: ScreeningData, zin: ScreeningData, w
     [3, 4],
   ]
 ).y; // =&gt; [0, 1, 0, 1]</code></pre>
-<h2>See Also</h2>
-<p><code>prepareCurveData</code> is the 1-D form, and <a href="../f-1/fitSurface.html"><code>fitSurface</code></a> consumes the points.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="prepareCurveData.html"><code>prepareCurveData</code></a> is the 1-D form, and <a href="../f-1/fitSurface.html"><code>fitSurface</code></a> consumes the points.</p>
 </div>
 </body>
 </html>

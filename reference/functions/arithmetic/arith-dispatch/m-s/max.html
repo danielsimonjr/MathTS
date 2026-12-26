@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">arith-dispatch</a> &rsaquo; max</div>
 </header>
-<h1>max</h1>
+<h1 id="max">max</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/arith-dispatch/comparison.ts"><code>arithmetic/src/arith-dispatch/comparison.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,17 +60,20 @@ max&lt;T extends ExtremumScalar&gt;(first: T, ...rest: T[]): T
 max&lt;T extends ExtremumScalar&gt;(data: readonly T[] | readonly (readonly T[])[]): T
 max&lt;T extends ExtremumScalar&gt;(data: readonly (readonly T[])[], axis: number): T[]
 max(data: readonly number[] | readonly (readonly number[])[], flagOrOpts: string | StatReduceOptions): number | number[] | ExtremumIndexResult
-max(data: readonly number[] | readonly (readonly number[])[], dimOrFlag: number | string, flagOrOpts: string | StatReduceOptions): number | number[] | ExtremumIndexResult</code></pre>
+max(data: readonly number[] | readonly (readonly number[])[], dimOrFlag: number | string, flagOrOpts: string | StatReduceOptions): number | number[] | ExtremumIndexResult
+max(...args: unknown[]): unknown
+max(data: AxisReductionInput, options: AxisReduceOptions): unknown
+max(data: AxisReductionInput, axis: number, options: AxisReduceOptions): unknown</code></pre>
 <p><strong>Aliases:</strong> <code>amax</code></p>
 <p><strong>See Also:</strong> <a href="../a-l/compare.html"><code>compare</code></a> · <a href="../a-l/equal.html"><code>equal</code></a> · <a href="../a-l/larger.html"><code>larger</code></a> · <a href="../a-l/largerEq.html"><code>largerEq</code></a> · <a href="min.html"><code>min</code></a> · <a href="smaller.html"><code>smaller</code></a> · <a href="smallerEq.html"><code>smallerEq</code></a></p>
 <p>Maximum of values, array elements, or an axis reduction.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>max(a, b, ...)</code> returns the largest argument; <code>max(array)</code> reduces all elements.</li><li>A dimension argument reduces along that axis; an options object supports <code>axis</code>, <code>keepdims</code>, <code>skipNaN</code>, and <code>returnIndex</code>.</li><li>An empty array returns <code>-Infinity</code>; a <code>NaN</code> element propagates unless <code>skipNaN</code> is set.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">max(3, 1, 2); // =&gt; 3
 max([3, 1, 2]); // =&gt; 3</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">max(
   [
     [1, 5],
@@ -78,10 +81,10 @@ max([3, 1, 2]); // =&gt; 3</code></pre>
   ],
   1
 ); // =&gt; [5, 4]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">max([5, 1, 4]); // =&gt; 5</code></pre>
-<h2>See Also</h2>
-<p><code>min</code>, <code>mean</code>, <code>median</code>, and <code>argmax</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="min.html"><code>min</code></a>, <a href="mean.html"><code>mean</code></a>, <a href="../../../statistics/api-bindings/b-s/median.html"><code>median</code></a>, and <a href="../../../functions/typed/a-1/argmax.html"><code>argmax</code></a>.</p>
 </div>
 </body>
 </html>

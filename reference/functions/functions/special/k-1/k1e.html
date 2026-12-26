@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; k1e</div>
 </header>
-<h1>k1e</h1>
+<h1 id="k1e">k1e</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/bessel/bessel-scaled-derivatives.ts"><code>functions/src/special/bessel/bessel-scaled-derivatives.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,11 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">k1e&lt;T extends RealInput&gt;(x: T): RealResult&lt;T&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../h-1/h2vp.html"><code>h2vp</code></a> · <a href="../h-1/hankel1e.html"><code>hankel1e</code></a> · <a href="../h-1/hankel2e.html"><code>hankel2e</code></a> · <a href="../i-1/i0e.html"><code>i0e</code></a> · <a href="../i-1/i1e.html"><code>i1e</code></a> · <a href="../i-2/ive.html"><code>ive</code></a> · <a href="../i-2/ivp.html"><code>ivp</code></a> · <a href="../j/jve.html"><code>jve</code></a></p>
 <p>Exponentially scaled modified Bessel function of the second kind of order 1: <code>exp(x) K_1(x)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>This is <code>scipy.special.k1e</code>. Scaling by <code>exp(x)</code> removes the <code>exp(-x)</code> decay of <code>K_1</code>.</li><li><code>x &lt; 0</code> gives <code>NaN</code>. Accepts numbers, number arrays and <code>Float64Array</code>.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">k1e(1); // =&gt; 1.6361534862632563</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="k0e.html"><code>k0e</code></a>, <a href="../i-1/i1e.html"><code>i1e</code></a>.</p>
 </div>
 </body>

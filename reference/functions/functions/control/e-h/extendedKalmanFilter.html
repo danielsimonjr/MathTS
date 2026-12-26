@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; extendedKalmanFilter</div>
 </header>
-<h1>extendedKalmanFilter</h1>
+<h1 id="extendedkalmanfilter">extendedKalmanFilter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/estimation-regulation/recursive-filters.ts"><code>functions/src/control/estimation-regulation/recursive-filters.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">extendedKalmanFilter(stateTransitionFcn: FilterFunction, measurementFcn: FilterFunction, initialState: ControlVectorInput, options: ExtendedKalmanFilterOptions = {}): ExtendedKalmanFilter</code></pre>
 <p><strong>See Also:</strong> <a href="../p-r/particleFilter.html"><code>particleFilter</code></a> · <a href="../t-z/unscentedKalmanFilter.html"><code>unscentedKalmanFilter</code></a></p>
 <p>Extended Kalman filter object.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Call <code>predict()</code> for the time update and <code>correct(y)</code> for the measurement update; both return <code>{ state, covariance }</code> and update the object.</li><li><code>residual(y)</code> returns the innovation, which is the measurement minus its prediction.</li><li>The state-transition and measurement functions take the state, or the state and a noise vector, followed by any extra arguments.</li><li><code>options</code> sets the noise covariances, the Jacobians and the noise structure.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const kf = extendedKalmanFilter(
   (x) =&gt; [0.9 * x[0]],
   (x) =&gt; [x[0]],
   [1]
 );
 kf.predict().state; // =&gt; [0.9]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../t-z/unscentedKalmanFilter.html"><code>unscentedKalmanFilter</code></a>, <a href="../p-r/particleFilter.html"><code>particleFilter</code></a>, <a href="../i-k/kalman.html"><code>kalman</code></a>.</p>
 </div>
 </body>

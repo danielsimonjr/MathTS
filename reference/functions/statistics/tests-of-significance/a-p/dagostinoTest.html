@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">tests-of-significance</a> &rsaquo; dagostinoTest</div>
 </header>
-<h1>dagostinoTest</h1>
+<h1 id="dagostinotest">dagostinoTest</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/tests-of-significance/normality.ts"><code>statistics/src/tests-of-significance/normality.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">dagostinoTest(sample: ScientificVector): NormalityTestResult</code></pre>
 <p><strong>See Also:</strong> <a href="andersonDarlingTest.html"><code>andersonDarlingTest</code></a> · <a href="kurtosistest.html"><code>kurtosistest</code></a> · <a href="../s-t/skewtest.html"><code>skewtest</code></a></p>
 <p>D'Agostino-Pearson omnibus normality test: the sum of the squared shape z-scores.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>dagostinoTest(x)</code> computes <code>K2 = z_skew^2 + z_kurtosis^2</code>, chi-square with 2 degrees of freedom and p = <code>exp(-K2 / 2)</code>; at least 8 observations are needed.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">dagostinoTest([1, 2, 3, 4, 5, 6, 7, 8]); // =&gt; { statistic: 1.7004056883060088, pValue: 0.4273282421214336 }</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-t/skewtest.html"><code>skewtest</code></a> and <a href="kurtosistest.html"><code>kurtosistest</code></a> are its parts.</p>
 </div>
 </body>

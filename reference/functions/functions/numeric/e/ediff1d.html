@@ -48,17 +48,17 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; ediff1d</div>
 </header>
-<h1>ediff1d</h1>
+<h1 id="ediff1d">ediff1d</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/differentiation/finite-diff-nd.ts"><code>functions/src/numeric/differentiation/finite-diff-nd.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">ediff1d(ary: NDNumericInput, toEndOrOpts?: number | NDNumericInput | Ediff1dOptions | null, toBeginArg?: number | NDNumericInput | null): number[]</code></pre>
 <p>Consecutive differences of a flattened array (NumPy <code>ediff1d</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ediff1d(ary)</code> flattens the input row-major to 1-D and returns the differences of consecutive elements; N-D arrays, TypedArrays and matrices are all accepted.</li><li><code>ediff1d(ary, toEndOrOpts, toBeginArg?)</code> accepts positional <code>toEnd</code>/<code>toBegin</code> scalars or arrays, or the options form <code>{ toBegin, toEnd }</code>, which extends the differences with a prefix and a suffix.</li><li>A scalar input flattens to one element, so its difference list is just the extensions.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ediff1d([1, 2, 4, 7, 0]); // =&gt; [1, 2, 3, -7]</code></pre>
 <p>Prefix and suffix extensions:</p>
 <pre><code class="language-ts">ediff1d(
@@ -68,8 +68,8 @@ th { background: var(--surface); }
   ],
   { toBegin: -9, toEnd: [99] }
 ); // =&gt; [-9, 1, 2, 3, 99]</code></pre>
-<h2>See Also</h2>
-<p>The finite-difference grids of <code>del2</code> and <code>differentiate</code> reuse the same difference idea on fields.</p>
+<h2 id="see-also">See Also</h2>
+<p>The finite-difference grids of <a href="../d/del2.html"><code>del2</code></a> and <a href="../d/differentiate.html"><code>differentiate</code></a> reuse the same difference idea on fields.</p>
 </div>
 </body>
 </html>

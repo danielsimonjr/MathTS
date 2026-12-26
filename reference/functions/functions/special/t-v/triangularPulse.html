@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; triangularPulse</div>
 </header>
-<h1>triangularPulse</h1>
+<h1 id="triangularpulse">triangularPulse</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/generalized-functions/steps-and-impulses.ts"><code>functions/src/special/generalized-functions/steps-and-impulses.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,15 +60,15 @@ triangularPulse(args_0: number, args_1: number, args_2: number, args_3: number):
 triangularPulse(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../d/dirac.html"><code>dirac</code></a> · <a href="../d/diracComb.html"><code>diracComb</code></a> · <a href="../d/diracDelta.html"><code>diracDelta</code></a> · <a href="../d/discreteIndicator.html"><code>discreteIndicator</code></a> · <a href="../h-1/heavisideLambda.html"><code>heavisideLambda</code></a> · <a href="../h-1/heavisidePi.html"><code>heavisidePi</code></a> · <a href="../h-1/heavisideTheta.html"><code>heavisideTheta</code></a> · <a href="../q-r/ramp.html"><code>ramp</code></a></p>
 <p>Triangular pulse: rises from <code>a</code> to the height 1 at <code>b</code> and falls to <code>c</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The MATLAB/Mathcad triangular pulse. The 3-argument form <code>triangularPulse(a, c, x)</code> puts the top in the middle of <code>[a, c]</code>; the 1-argument form <code>triangularPulse(x)</code> is the pulse on <code>(-1, 1)</code>.</li><li>A side with no width gives the value <code>1/2</code> at its edge.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">triangularPulse(0, 1, 2, 0.5); // =&gt; 0.5
 triangularPulse(0, 1, 2); // =&gt; 0</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">triangularPulse(0, 1, 0.5); // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="unitTriangle.html"><code>unitTriangle</code></a>, <a href="../q-r/rectangularPulse.html"><code>rectangularPulse</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; HelmholtzPDEComponent</div>
 </header>
-<h1>HelmholtzPDEComponent</h1>
+<h1 id="helmholtzpdecomponent">HelmholtzPDEComponent</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-symbolic/pde-components.ts"><code>functions/src/pde/pde-symbolic/pde-components.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">HelmholtzPDEComponent(vars: PDEVariablesInput, pars?: PDEHelmholtzParams): PDEComponentDescriptor</code></pre>
 <p><strong>See Also:</strong> <a href="../a-d/AcousticPDEComponent.html"><code>AcousticPDEComponent</code></a> · <a href="../e-f/ElectricCurrentPDEComponent.html"><code>ElectricCurrentPDEComponent</code></a> · <a href="../e-f/ElectrostaticPDEComponent.html"><code>ElectrostaticPDEComponent</code></a> · <a href="../e-f/FluidFlowPDEComponent.html"><code>FluidFlowPDEComponent</code></a> · <a href="HeatTransferPDEComponent.html"><code>HeatTransferPDEComponent</code></a></p>
 <p>Wolfram-style Helmholtz component <code>-∇·(c ∇u) - k² u = f</code>.</p>
-<h2>Details</h2>
-<ul><li><code>HelmholtzPDEComponent(vars, pars?)</code> builds a frozen <code>PDEComponentDescriptor</code> with <code>kind: 'HelmholtzPDEComponent'</code>.</li><li>Parameters: <code>DiffusionCoefficient</code> <code>c</code> (default <code>1</code>), <code>WaveNumber</code> <code>k</code> (default <code>1</code>), an explicit <code>ReactionCoefficient</code> <code>a</code> that overrides the <code>-k²</code> mapping, and the <code>Source</code> <code>f</code> (default <code>0</code>).</li><li>The mapped assembly coefficients are <code>m: 0, d: 1, c, a: -k²</code>, so <a href="../s-w/solvepde.html"><code>solvepde</code></a> solves it steady-state.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>HelmholtzPDEComponent(vars, pars?)</code> builds a <code>PDEComponentDescriptor</code> with <code>kind: 'HelmholtzPDEComponent'</code>.</li><li>Parameters: <code>DiffusionCoefficient</code> <code>c</code> (default <code>1</code>), <code>WaveNumber</code> <code>k</code> (default <code>1</code>), an explicit <code>ReactionCoefficient</code> <code>a</code> that overrides the <code>-k²</code> mapping, and the <code>Source</code> <code>f</code> (default <code>0</code>).</li><li>The mapped assembly coefficients are <code>m: 0, d: 1, c, a: -k²</code>, so <a href="../s-w/solvepde.html"><code>solvepde</code></a> solves it steady-state.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const d = HelmholtzPDEComponent(['u', ['x', 'y']], { WaveNumber: 2 });
 d.kind; // =&gt; 'HelmholtzPDEComponent'
 d.parameters.WaveNumber; // =&gt; 2
 d.parameters.ReactionCoefficient; // =&gt; -4</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-d/AcousticPDEComponent.html"><code>AcousticPDEComponent</code></a> derives this form with acoustic scaling, and <a href="../s-w/solvepdeeig.html"><code>solvepdeeig</code></a> is the eigen solve.</p>
 </div>
 </body>

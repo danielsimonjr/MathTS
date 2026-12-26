@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; groupCentralizer</div>
 </header>
-<h1>groupCentralizer</h1>
+<h1 id="groupcentralizer">groupCentralizer</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/permutation-groups.ts"><code>functions/src/combinatorics/permutation-groups.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">groupCentralizer(group: GroupInput, target: PermutationInput | PermutationGroup): PermutationGroup</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/abelianGroup.html"><code>abelianGroup</code></a> · <a href="../a-b/alternatingGroup.html"><code>alternatingGroup</code></a> · <a href="../c-e/cyclicGroup.html"><code>cyclicGroup</code></a> · <a href="../c-e/dihedralGroup.html"><code>dihedralGroup</code></a> · <a href="groupActionBase.html"><code>groupActionBase</code></a> · <a href="groupElementFromWord.html"><code>groupElementFromWord</code></a> · <a href="groupElementPosition.html"><code>groupElementPosition</code></a> · <a href="groupElementQ.html"><code>groupElementQ</code></a></p>
 <p>Compute the centralizer of a permutation or subgroup inside a group.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>groupCentralizer(group, target)</code> returns the elements of <code>group</code> that commute with <code>target</code>.</li><li>The target can be one permutation or a subgroup, in which case the centralizer is computed generator by generator.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">groupOrder(groupCentralizer(symmetricGroup(3), cycles([[0, 1]]))); // =&gt; 2n
 groupOrder(groupCentralizer(symmetricGroup(3), symmetricGroup(2))); // =&gt; 2n</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">groupCentralizer(symmetricGroup(3), cycles([[0, 1]])).generators.length; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="groupStabilizer.html"><code>groupStabilizer</code></a> for the related stabilizer and <a href="groupOrder.html"><code>groupOrder</code></a> for the centralizer size.</p>
 </div>
 </body>

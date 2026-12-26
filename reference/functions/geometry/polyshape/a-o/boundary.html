@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">polyshape</a> &rsaquo; boundary</div>
 </header>
-<h1>boundary</h1>
+<h1 id="boundary">boundary</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/polyshape/polyshape.ts"><code>geometry/src/polyshape/polyshape.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,10 +57,10 @@ th { background: var(--surface); }
 boundary(points: NativeMatrixInput&lt;number[][]&gt;, shrinkFactor?: number): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="addboundary.html"><code>addboundary</code></a> · <a href="boundaryshape.html"><code>boundaryshape</code></a> · <a href="holes.html"><code>holes</code></a> · <a href="inpolygon.html"><code>inpolygon</code></a> · <a href="isInterior.html"><code>isInterior</code></a> · <a href="ishole.html"><code>ishole</code></a> · <a href="isinterior-2.html"><code>isinterior</code></a> · <a href="issimplified.html"><code>issimplified</code></a></p>
 <p>Extracts polyshape boundary coordinates, or the shrink-wrapped boundary of a point cloud.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>boundary(ps, id?)</code> returns <code>{ x, y, vertices }</code> for boundary <code>id</code> (or the concatenation over every boundary when <code>id</code> is omitted).</li><li><code>boundary(points, shrinkFactor?)</code> on a plain 2-D point cloud (at least 3 points) returns the <strong>closed vertex-index loop</strong> around the cloud — MATLAB <code>boundary(P, s)</code> parity. <code>shrinkFactor</code> in <code>[0, 1]</code> (default <code>0.5</code>): <code>0</code> gives the convex hull loop while <code>1</code> tightens to the minimal one-region alpha boundary.</li><li>A non-polyshape first argument routes to the point-cloud form; out-of-range boundary ids throw.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const sq = polyshape([
   [0, 0],
   [4, 0],
@@ -68,7 +68,7 @@ boundary(points: NativeMatrixInput&lt;number[][]&gt;, shrinkFactor?: number): nu
   [0, 3],
 ]);
 boundary(sq, 0).x; // =&gt; [0, 4, 4, 0]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">boundary(
   [
     [0, 0],
@@ -81,8 +81,8 @@ boundary(sq, 0).x; // =&gt; [0, 4, 4, 0]</code></pre>
   0.5
 ); // =&gt; [1, 2, 3, 5, 4, 0, 1]</code></pre>
 <p>The cloud loop closes by repeating the first index at the end.</p>
-<h2>See Also</h2>
-<p><code>boundaryshape</code> materializes one boundary as a polyshape; <code>alphaShape</code> (hulls-tessellation) computes the same filtration with measures.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="boundaryshape.html"><code>boundaryshape</code></a> materializes one boundary as a polyshape; <a href="../../hulls-tessellation/a-v/alphaShape.html"><code>alphaShape</code></a> (hulls-tessellation) computes the same filtration with measures.</p>
 </div>
 </body>
 </html>

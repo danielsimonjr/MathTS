@@ -48,20 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; labeledMedian</div>
 </header>
-<h1>labeledMedian</h1>
+<h1 id="labeledmedian">labeledMedian</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-ndimage/labeled-reductions.ts"><code>functions/src/image/img-ndimage/labeled-reductions.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-ndimage/labeled-reductions.ts"><code>image/src/img-ndimage/labeled-reductions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">labeledMedian(input: NDImage, labels?: NDImage, index?: number): number
-labeledMedian(input: NDImage, labels: NDImage, index: readonly number[]): number[]
-labeledMedian(input: NDImage, labels?: NDImage, index?: number | readonly number[]): number | number[]</code></pre>
+labeledMedian(input: NDImage, labels: NDImage, index: readonly number[]): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="labeledExtrema.html"><code>labeledExtrema</code></a> · <a href="labeledHistogram.html"><code>labeledHistogram</code></a> · <a href="labeledMaximum.html"><code>labeledMaximum</code></a> · <a href="labeledMaximumPosition.html"><code>labeledMaximumPosition</code></a> · <a href="labeledMean.html"><code>labeledMean</code></a> · <a href="labeledMinimum.html"><code>labeledMinimum</code></a> · <a href="labeledMinimumPosition.html"><code>labeledMinimumPosition</code></a> · <a href="labeledStandardDeviation.html"><code>labeledStandardDeviation</code></a></p>
 <p>Labeled median reduction (SciPy <code>labeled_median</code> family).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>labeledMedian(input, labels?, index?)</code> sorts each label group's membership and takes the middle element (upper-middle for even counts).</li><li><code>labels</code> broadcasts over the input shape; an index list returns one value per entry.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">labeledMedian(
   [
     [9, 8],
@@ -73,7 +72,7 @@ labeledMedian(input: NDImage, labels?: NDImage, index?: number | readonly number
   ],
   [1, 2]
 ); // =&gt; [8.5,1.5]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="labeledMean.html"><code>labeledMean</code></a> is the average form.</p>
 </div>
 </body>

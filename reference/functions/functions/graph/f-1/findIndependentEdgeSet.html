@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; findIndependentEdgeSet</div>
 </header>
-<h1>findIndependentEdgeSet</h1>
+<h1 id="findindependentedgeset">findIndependentEdgeSet</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/matching-tours.ts"><code>functions/src/graph/parity-1660/matching-tours.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">findIndependentEdgeSet(input: GraphInput, options: IndependentEdgeSetOptions = {}): EdgePair[]</code></pre>
 <p><strong>See Also:</strong> <a href="findEdgeCover.html"><code>findEdgeCover</code></a> · <a href="findPostmanTour.html"><code>findPostmanTour</code></a> · <a href="../m-o/maximumBipartiteMatching.html"><code>maximumBipartiteMatching</code></a></p>
 <p>Maximum matching: edges that share no vertex.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Runs Edmonds' blossom algorithm, so a non-bipartite graph is handled as well as a bipartite one.</li><li>Returns <code>[u, v]</code> pairs with <code>u &lt; v</code>, sorted by <code>u</code>.</li><li><code>options</code> selects the cardinality or the weight objective.</li><li>Direction and loops are ignored, so a loop never joins a matching.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">findIndependentEdgeSet(petersenGraph()).length; // =&gt; 5
 findIndependentEdgeSet(cycleGraph(4)).length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-1/isIndependentEdgeSet.html"><code>isIndependentEdgeSet</code></a>, <a href="findEdgeCover.html"><code>findEdgeCover</code></a>, <a href="../m-o/maximumBipartiteMatching.html"><code>maximumBipartiteMatching</code></a>.</p>
 </div>
 </body>

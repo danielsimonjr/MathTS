@@ -48,17 +48,17 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; svds</div>
 </header>
-<h1>svds</h1>
+<h1 id="svds">svds</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/matrix-numerics/svds.ts"><code>functions/src/numeric/matrix-numerics/svds.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">svds(AInput: NativeMatrixInput&lt;number[][]&gt;, k = 1, opts?: SvdsOptions): SvdsResult</code></pre>
 <p>Largest singular triples of a sparse operator (SciPy <code>svds</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>svds(A, k?)</code> computes the <code>k</code> largest (or <code>k</code> smallest via <code>opts.which: 'SM'</code>) singular values and vectors of a dense or matrix-free operator by Lanczos-style projection, returning <code>{ U, s, V }</code>; the operator is never formed.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The diagonal matrix's top pair:</p>
 <pre><code class="language-ts">svds(
   [
@@ -67,8 +67,8 @@ th { background: var(--surface); }
   ],
   1
 ).s; // =&gt; [2.9999999999999996]</code></pre>
-<h2>See Also</h2>
-<p><code>eigsh</code> reads symmetric spectra, <code>orth</code> builds orthonormal ranges, and the matrix package's <code>svd</code> is the dense full call.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../e/eigsh.html"><code>eigsh</code></a> reads symmetric spectra, <a href="../o/orth.html"><code>orth</code></a> builds orthonormal ranges, and the matrix package's <a href="../../../matrix/operations/s-2/svd.html"><code>svd</code></a> is the dense full call.</p>
 </div>
 </body>
 </html>

@@ -48,23 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">(root)</a> &rsaquo; laplacianMatrix</div>
 </header>
-<h1>laplacianMatrix</h1>
+<h1 id="laplacianmatrix">laplacianMatrix</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/laplacian.ts"><code>geometry/src/laplacian.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">laplacianMatrix(adjacencyInput: NativeMatrixInput&lt;readonly number[][]&gt;, opts?: { normalized?: boolean; }): number[][]</code></pre>
 <p>Graph Laplacian of an adjacency matrix, bridging graph theory and linear algebra.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns the combinatorial Laplacian <code>L = D − A</code> by default: diagonal entries carry each vertex's degree, off-diagonal entries carry <code>−A[i][j]</code>.</li><li>With <code>{ normalized: true }</code> returns the symmetric normalized Laplacian <code>L_sym = I − D^(−1/2) A D^(−1/2)</code>. An isolated vertex (degree <code>0</code>) keeps a plain <code>1</code> on its diagonal.</li><li>The adjacency input goes through <code>NativeMatrixInput</code> conversion, so a matrix object is accepted where a plain 2-D number array is shown.</li><li>Eigen-analysis of the result (Fiedler vector, spectral clustering) stays with the caller, for example through the <code>eigs</code> of <code>@danielsimonjr/mathts-matrix</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">laplacianMatrix([
   [0, 1, 1],
   [1, 0, 0],
   [1, 0, 0],
 ]); // =&gt; [[2, -1, -1], [-1, 1, 0], [-1, 0, 1]]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">laplacianMatrix(
   [
     [0, 1, 0],
@@ -72,9 +72,8 @@ th { background: var(--surface); }
     [0, 1, 0],
   ],
   { normalized: true }
-);
-// =&gt; [[1, -0.7071067811865475, 0], [-0.7071067811865475, 1, -0.7071067811865475], [0, -0.7071067811865475, 1]]</code></pre>
-<h3>Properties &amp; Relations</h3>
+); // =&gt; [[1, -0.7071067811865475, 0], [-0.7071067811865475, 1, -0.7071067811865475], [0, -0.7071067811865475, 1]]</code></pre>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">const l = laplacianMatrix([
   [0, 1],
   [1, 0],
@@ -82,8 +81,8 @@ th { background: var(--surface); }
 l[0].reduce((s, v) =&gt; s + v, 0); // =&gt; 0
 l[1].reduce((s, v) =&gt; s + v, 0); // =&gt; 0</code></pre>
 <p>Every row of a Laplacian sums to <code>0</code>; the all-ones vector is an eigenvector with eigenvalue <code>0</code>.</p>
-<h2>See Also</h2>
-<p>Eigen-analysis of the result uses the <code>eigs</code> of <code>@danielsimonjr/mathts-matrix</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p>Eigen-analysis of the result uses the <a href="../../../functions/factories/d-h/eigs.html"><code>eigs</code></a> of <code>@danielsimonjr/mathts-matrix</code>.</p>
 </div>
 </body>
 </html>

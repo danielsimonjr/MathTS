@@ -48,19 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; refine</div>
 </header>
-<h1>refine</h1>
+<h1 id="refine">refine</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/formula/simplify-api.ts"><code>functions/src/cas/formula/simplify-api.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">refine(expr: string, assumptions?: AssumptionInput, options?: Omit&lt;CasSimplifyOptions, 'assumptions'&gt;): string</code></pre>
 <p>Rewrite an expression under assumptions.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>refine(expr, assumptions?)</code> applies the stored or given assumptions to the expression: <code>abs(x)</code> under <code>x &gt; 0</code> becomes <code>x</code>, and branches of a piecewise definition collapse when a condition is decided.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">refine('abs(x)', 'x &gt; 0'); // =&gt; 'x'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../../../arithmetic/arith-dispatch/a-l/abs.html"><code>abs</code></a> and assumptions: see <a href="../a-1/assume.html"><code>assume</code></a>, <a href="../a-2/assumeAlso.html"><code>assumeAlso</code></a>, <a href="../i-2/isAlways.html"><code>isAlways</code></a></p>
 </div>
 </body>

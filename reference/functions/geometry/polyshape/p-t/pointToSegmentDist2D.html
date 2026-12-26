@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">polyshape</a> &rsaquo; pointToSegmentDist2D</div>
 </header>
-<h1>pointToSegmentDist2D</h1>
+<h1 id="pointtosegmentdist2d">pointToSegmentDist2D</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/polyshape/polygon-boolean.ts"><code>geometry/src/polyshape/polygon-boolean.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">pointToSegmentDist2D(px: number, py: number, ax: number, ay: number, bx: number, by: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="../a-o/booleanPolygonOp.html"><code>booleanPolygonOp</code></a> · <a href="pointInRingsStatus.html"><code>pointInRingsStatus</code></a> · <a href="pointOnSegment2D.html"><code>pointOnSegment2D</code></a> · <a href="ringCentroid.html"><code>ringCentroid</code></a> · <a href="ringPerimeter.html"><code>ringPerimeter</code></a> · <a href="signedRingArea.html"><code>signedRingArea</code></a></p>
 <p>Exact distance from a point to a closed 2-D segment.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>pointToSegmentDist2D(px, py, ax, ay, bx, by)</code> clamps the projection parameter to <code>[0, 1]</code>, so the result is the distance to the segment, not to the infinite line; a degenerate segment measures to its single point.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">pointToSegmentDist2D(2, 1, 0, 0, 4, 0); // =&gt; 1</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">pointToSegmentDist2D(6, 0, 0, 0, 4, 0); // =&gt; 2</code></pre>
 <p>Past the segment end the distance measures to the endpoint <code>[4, 0]</code>.</p>
-<h2>See Also</h2>
-<p><code>distancePointToLine2D</code> (shapes) is the typed-dispatch sibling; <code>pointOnSegment2D</code> answers the zero-distance case.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../shapes/a-n/distancePointToLine2D.html"><code>distancePointToLine2D</code></a> (shapes) is the typed-dispatch sibling; <a href="pointOnSegment2D.html"><code>pointOnSegment2D</code></a> answers the zero-distance case.</p>
 </div>
 </body>
 </html>

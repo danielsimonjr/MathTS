@@ -48,25 +48,25 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; morphologicalComponents</div>
 </header>
-<h1>morphologicalComponents</h1>
+<h1 id="morphologicalcomponents">morphologicalComponents</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-regions/skeleton-components.ts"><code>functions/src/image/img-regions/skeleton-components.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-regions/skeleton-components.ts"><code>image/src/img-regions/skeleton-components.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">morphologicalComponents(image: Image2D, threshold?: number, options: MorphologicalComponentsOptions = {}): Image2D</code></pre>
+<pre><code class="language-ts">morphologicalComponents(image: Image2D, threshold?: number, options?: MorphologicalComponentsOptions): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="../i-5/inverseDistanceTransform.html"><code>inverseDistanceTransform</code></a> · <a href="morphologicalBranchPoints.html"><code>morphologicalBranchPoints</code></a> · <a href="morphologicalEulerNumber.html"><code>morphologicalEulerNumber</code></a> · <a href="morphologicalPerimeter.html"><code>morphologicalPerimeter</code></a> · <a href="../n-q/pruning.html"><code>pruning</code></a> · <a href="../s-v/selectComponents.html"><code>selectComponents</code></a> · <a href="../s-v/skeletonTransform.html"><code>skeletonTransform</code></a> · <a href="../s-v/thinning.html"><code>thinning</code></a></p>
 <p>Labels the connected components of a binary image (Wolfram <code>MorphologicalComponents</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>morphologicalComponents(image, threshold?, options?)</code> binarizes at <code>threshold</code> and numbers each connected component <code>1..n</code> in row-major discovery order; the default method is <code>'connected'</code> (8-connected).</li><li><code>options.method</code> also accepts <code>'convexHull'</code> and <code>'boundingBox'</code> (each component replaced by its filled hull/box), and <code>options.cornerNeighbors</code> (default true) picks the 4- or 8-connected walk.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Four corners become four numbered components.</p>
 <pre><code class="language-ts">morphologicalComponents([
   [1, 0, 1],
   [0, 0, 0],
   [1, 0, 1],
 ]); // =&gt; [[1,0,2],[0,0,0],[3,0,4]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-v/selectComponents.html"><code>selectComponents</code></a> filters components, and <a href="../i-2/imageForestingComponents.html"><code>imageForestingComponents</code></a> is the gradient-graph variant.</p>
 </div>
 </body>

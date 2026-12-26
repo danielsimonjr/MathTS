@@ -48,26 +48,30 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; ellipticK</div>
 </header>
-<h1>ellipticK</h1>
+<h1 id="elliptick">ellipticK</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/special/elliptic.ts"><code>functions/src/typed/special/elliptic.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">ellipticK(args_0: number): number
 ellipticK(args_0: bigint): number
-ellipticK(args_0: Complex): Complex
-ellipticK(args_0: BigNumber): number
-ellipticK(args_0: Fraction): number
 ellipticK(args_0: Float64Array&lt;ArrayBufferLike&gt;): Float64Array&lt;ArrayBufferLike&gt;
+ellipticK(args_0: Complex): Complex
+ellipticK(args_0: Fraction): number
+ellipticK(args_0: BigNumber): number
 ellipticK(...args: unknown[]): number | Float64Array&lt;ArrayBufferLike&gt; | Complex</code></pre>
 <p><strong>See Also:</strong> <a href="ellipticE.html"><code>ellipticE</code></a></p>
 <p>Complete elliptic integral of the first kind <code>K(m)</code>.</p>
-<h2>Details</h2>
-<ul><li><code>m</code> — Parameter.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li>Pass the parameter <code>m = k²</code> for modulus <code>k</code>. The real integral is finite for <code>m &lt; 1</code>, including negative parameters, and diverges at <code>m = 1</code>.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ellipticK(0.5); // =&gt; 1.8540746773013717</code></pre>
-<h2>See Also</h2>
+<h3 id="possible-issues">Possible Issues</h3>
+<p>The endpoint <code>m = 1</code> is singular.</p>
+<pre><code class="language-ts">ellipticK(0); // =&gt; 1.5707963267948966
+ellipticK(1); // =&gt; Infinity</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="ellipticCK.html"><code>ellipticCK</code></a> complements it.</p>
 </div>
 </body>

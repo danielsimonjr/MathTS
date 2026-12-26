@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; odeMassMatrix</div>
 </header>
-<h1>odeMassMatrix</h1>
+<h1 id="odemassmatrix">odeMassMatrix</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode-1634/specs.ts"><code>functions/src/numeric/ode-1634/specs.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">odeMassMatrix(specOrMatrix: OdeMassMatrixOptions | number[][] | ((t: number, y: number[]) =&gt; number[][]), opts?: Omit&lt;OdeMassMatrixOptions, 'MassMatrix' | 'massMatrix'&gt;): OdeMassMatrixSpec</code></pre>
 <p><strong>See Also:</strong> <a href="../e/evaluationMonitor.html"><code>evaluationMonitor</code></a> · <a href="odeDelay.html"><code>odeDelay</code></a> · <a href="odeEvent.html"><code>odeEvent</code></a> · <a href="odeJacobian.html"><code>odeJacobian</code></a></p>
 <p>Normalize an ODE mass-matrix spec (MATLAB <code>odeMassMatrix</code>).</p>
-<h2>Details</h2>
-<ul><li><code>odeMassMatrix(specOrMatrix, opts?)</code> normalizes the mass matrix of <code>M(t, y) y' = f(t, y)</code>: a constant matrix, a callable <code>M(t, y)</code>, or the MATLAB options object; the flags mark state dependence and the singular (DAE) case.</li><li>The normalized spec rides on <code>options.massMatrix</code> of the implicit solvers.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<p>A constant diagonal mass matrix normalizes in place:</p>
+<h2 id="details">Details</h2>
+<ul><li><code>odeMassMatrix(specOrMatrix, opts?)</code> normalizes the mass matrix of <code>M(t, y) y' = f(t, y)</code>: a constant matrix, a callable <code>M(t, y)</code>, or the MATLAB options object; the flags mark state dependence and the singular (DAE) case.</li><li>Pass the result to an implicit solver as <code>options.massMatrix</code>.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<p>Use the identity matrix when each derivative has coefficient one.</p>
 <pre><code class="language-ts">odeMassMatrix([
   [1, 0],
   [0, 1],
-]);
-// =&gt; { massMatrix: [[1, 0], [0, 1]], stateDependence: 'none', singular: 'maybe', constant: true }</code></pre>
-<h2>See Also</h2>
-<p><code>odeJacobian</code> is the Jacobian twin, and <code>ode23t</code>/<code>ode23tb</code> consume the result.</p>
+]); // =&gt; { massMatrix: [[1, 0], [0, 1]], stateDependence: 'none', singular: 'maybe', constant: true }</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="odeJacobian.html"><code>odeJacobian</code></a> is the Jacobian twin, and <a href="ode23t.html"><code>ode23t</code></a>/<a href="ode23tb.html"><code>ode23tb</code></a> consume the result.</p>
 </div>
 </body>
 </html>

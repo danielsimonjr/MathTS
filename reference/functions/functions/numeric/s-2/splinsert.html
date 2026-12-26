@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; splinsert</div>
 </header>
-<h1>splinsert</h1>
+<h1 id="splinsert">splinsert</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/dierckx-splines/spline-calculus.ts"><code>functions/src/numeric/dierckx-splines/spline-calculus.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,14 +58,14 @@ splinsert(x: number, tck: CurveTckInput, m?: number, options?: SplinsertOptions)
 splinsert(x: number, tck: CurveTckInput, m = 1, options: SplinsertOptions = {}): ScalarTck | CurveTck</code></pre>
 <p><strong>See Also:</strong> <a href="spalde.html"><code>spalde</code></a> · <a href="splantider.html"><code>splantider</code></a> · <a href="splder.html"><code>splder</code></a> · <a href="splint.html"><code>splint</code></a> · <a href="../s-3/sproot.html"><code>sproot</code></a></p>
 <p>Knot insertion without changing the spline (SciPy <code>insert</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>splinsert(x, tck, m?, options?)</code> splits at the site <code>x</code> inside the base interval, inserting the knot <code>m</code> times (default <code>1</code>) with no change of value; <code>options.per</code> keeps the periodic structure of the outer knots and coefficients.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Split the linear step spline at the midpoint:</p>
 <pre><code class="language-ts">splinsert(0.5, { t: [0, 0, 1, 1], c: [0, 1], k: 1 }); // =&gt; { t: [0, 0, 0.5, 1, 1], c: [0, 0.5, 1], k: 1 }</code></pre>
-<h2>See Also</h2>
-<p><code>fnrfn</code> merges added breaks in bulk, and <a href="../f-2/fnbrk.html"><code>fnbrk</code></a> reads the refined knots.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../f-2/fnrfn.html"><code>fnrfn</code></a> merges added breaks in bulk, and <a href="../f-2/fnbrk.html"><code>fnbrk</code></a> reads the refined knots.</p>
 </div>
 </body>
 </html>

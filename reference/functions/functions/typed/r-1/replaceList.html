@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; replaceList</div>
 </header>
-<h1>replaceList</h1>
+<h1 id="replacelist">replaceList</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/wolfram-lists/pattern-matching.ts"><code>functions/src/typed/wolfram-lists/pattern-matching.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,12 +58,12 @@ replaceList&lt;R = unknown&gt;(expr: unknown, rules: readonly PatternRule&lt;R&g
 replaceList&lt;R&gt;(expr: unknown, rules: PatternRule&lt;R&gt; | readonly PatternRule&lt;R&gt;[], maxResults?: number): R[]</code></pre>
 <p><strong>See Also:</strong> <a href="../b-2/blank.html"><code>blank</code></a> · <a href="../b-2/blankNullSequence.html"><code>blankNullSequence</code></a> · <a href="../b-2/blankSequence.html"><code>blankSequence</code></a> · <a href="../i-1/isPatternWildcard.html"><code>isPatternWildcard</code></a> · <a href="../m-1/memberQ.html"><code>memberQ</code></a> · <a href="../n-1/noneMatch.html"><code>noneMatch</code></a></p>
 <p>Apply rules to an expression in every possible way, one result per match (Wolfram <code>ReplaceList</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>expr</code> — Expression to rewrite.</li><li><code>rules</code> — One <code>[pattern, replacement]</code> rule or an array of rules.</li><li><code>maxResults</code> — Result cap (default unlimited).</li><li>One rule's matches sort by wildcard stretch, shortest first; the results of no rule give <code>[]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">replaceList([1, 2, 3], [[blankSequence('x'), blankSequence('y')], ({ x, y }) =&gt; [x, y]]); // =&gt; [[[1], [2, 3]], [[1, 2], [3]]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-1/sequenceReplace.html"><code>sequenceReplace</code></a>.</p>
 </div>
 </body>

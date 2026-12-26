@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; tsallisQExponentialDist</div>
 </header>
-<h1>tsallisQExponentialDist</h1>
+<h1 id="tsallisqexponentialdist">tsallisQExponentialDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/closed-form-families/lifetime-laws.ts"><code>statistics/src/families/closed-form-families/lifetime-laws.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">tsallisQExponentialDist(lambda: number, q?: number): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="../h-j/inverseChiSquaredDist.html"><code>inverseChiSquaredDist</code></a> · <a href="../k-l/lindleyDist.html"><code>lindleyDist</code></a> · <a href="../m/maxwellDist.html"><code>maxwellDist</code></a> · <a href="../m/minStableDist.html"><code>minStableDist</code></a> · <a href="../r/reciprocalInverseGaussianDist.html"><code>reciprocalInverseGaussianDist</code></a> · <a href="../r/reflectedWeibullDist.html"><code>reflectedWeibullDist</code></a> · <a href="../s/shiftedExponentialDist.html"><code>shiftedExponentialDist</code></a> · <a href="../s/shiftedGammaDist.html"><code>shiftedGammaDist</code></a></p>
 <p>Tsallis q-exponential distribution, a generalized Pareto law.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The rate <code>lambda</code> must be positive and the deformation <code>q</code> must be below <code>2</code>; <code>q</code> defaults to <code>1</code>.</li><li>The density is <code>(2-q) lambda (1 - (1-q) lambda x)^(1/(1-q))</code>, on <code>[0, Infinity)</code> for <code>q &gt;= 1</code> and on <code>[0, 1/(lambda(1-q))]</code> for <code>q &lt; 1</code>.</li><li><code>q = 1</code> recovers <code>exponentialDist(lambda)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">tsallisQExponentialDist(1, 1.5).sf(2); // =&gt; 0.5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e-f/exponentialDist.html"><code>exponentialDist</code></a>, <a href="../g/generalizedParetoDist.html"><code>generalizedParetoDist</code></a>, <a href="../t-v/tsallisQGaussianDist.html"><code>tsallisQGaussianDist</code></a>, and <a href="../p-q/paretoDist.html"><code>paretoDist</code></a>.</p>
 </div>
 </body>

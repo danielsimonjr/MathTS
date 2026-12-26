@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; rpmtrack</div>
 </header>
-<h1>rpmtrack</h1>
+<h1 id="rpmtrack">rpmtrack</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/vibration/rotation-speed.ts"><code>functions/src/signal/vibration/rotation-speed.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/vibration/rotation-speed.ts"><code>signal/src/signal/vibration/rotation-speed.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">rpmtrack(x: SignalInput, fs: number, order: number, points: readonly (readonly [number, number])[], opts?: RpmtrackOptions): { rpm: number[]; t: number[] }</code></pre>
+<pre><code class="language-ts">rpmtrack(x: SignalInput, fs: number, order: number, points: readonly (readonly [number, number])[], opts?: RpmtrackOptions): { rpm: number[]; t: number[]; }</code></pre>
 <p><strong>See Also:</strong> <a href="../t/tachorpm.html"><code>tachorpm</code></a></p>
 <p>RPM profile through frequency points.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rpmtrack(x, fs, order, points, opts?)</code> traces the speed profile <code>{ rpm, t }</code> that follows the <code>order</code>-th harmonic through the <code>[time, frequency]</code> points, like a Viterbi path with the <code>penalty</code> on speed jumps (MATLAB <code>rpmtrack</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const t = rpmtrack([0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1], 8, 1, [
   [0, 2],
   [1, 2],
 ]);
 t.rpm.length; // =&gt; 16</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../t/tachorpm.html"><code>tachorpm</code></a> reads the speed from a tachometer pulse instead.</p>
 </div>
 </body>

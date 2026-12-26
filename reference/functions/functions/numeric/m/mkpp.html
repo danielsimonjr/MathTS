@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; mkpp</div>
 </header>
-<h1>mkpp</h1>
+<h1 id="mkpp">mkpp</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/ppoly.ts"><code>functions/src/numeric/splines-and-interpolation/ppoly.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/numeric/splines-and-interpolation/ppoly.ts"><code>signal/src/numeric/splines-and-interpolation/ppoly.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">mkpp(breaks: SplineVectorInput, coefs: readonly (readonly number[])[] | readonly number[], d?: number): PPForm</code></pre>
 <p><strong>See Also:</strong> <a href="../p/ppmak.html"><code>ppmak</code></a> · <a href="../p/ppval.html"><code>ppval</code></a> · <a href="../t-w/unmkpp.html"><code>unmkpp</code></a></p>
 <p>Build a piecewise-polynomial form (MATLAB <code>mkpp</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>mkpp(breaks, coefs, order?)</code> assembles the <code>pp</code> form from the break list and the per-piece coefficient rows (highest power first), with <code>order</code> overriding the row width.</li><li><code>ppval</code> and the <code>fn*</code> suite read the form; the constructor validates equal-width coefficient rows and at least one piece.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Build the parabola pieces and evaluate:</p>
 <pre><code class="language-ts">const pp = mkpp(
   [0, 1, 2],
@@ -69,8 +69,8 @@ th { background: var(--surface); }
   ]
 );
 ppval(pp, 1.5); // =&gt; 1.25</code></pre>
-<h2>See Also</h2>
-<p><code>unmkpp</code> is the inverse, <a href="../p/ppval.html"><code>ppval</code></a> evaluates, and <code>spline</code>/<code>csape</code> construct from data.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../t-w/unmkpp.html"><code>unmkpp</code></a> is the inverse, <a href="../p/ppval.html"><code>ppval</code></a> evaluates, and <a href="../s-2/spline.html"><code>spline</code></a>/<a href="../c-1/csape.html"><code>csape</code></a> construct from data.</p>
 </div>
 </body>
 </html>

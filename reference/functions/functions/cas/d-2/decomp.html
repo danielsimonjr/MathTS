@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; decomp</div>
 </header>
-<h1>decomp</h1>
+<h1 id="decomp">decomp</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/expression-forms/explicit-values.ts"><code>functions/src/cas/expression-forms/explicit-values.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,12 +58,12 @@ decomp(expr: readonly SymInput[], options?: DecompOptions): DecompResult&lt;stri
 decomp(expr: SymInput | readonly SymInput[], options: DecompOptions = {}): DecompResult&lt;string&gt; | DecompResult&lt;string[]&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../e/explicit.html"><code>explicit</code></a></p>
 <p>Names for the repeated parts of an expression.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>decomp(expr, options?)</code> writes one expression, or a list of them, with names for the parts that occur more than once, and returns <code>{ expr, definitions }</code> with the pairs of new name and its replacement.</li><li><code>options</code> carries <code>parts</code> (<code>'power'</code>, <code>'func'</code>, <code>'coeff'</code>, <code>'expr'</code>), <code>max</code> (the most names) and <code>prefix</code> (default <code>'t'</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">decomp('sin(a + b)^2*(a + b)'); // =&gt; { expr: 't1*sin(t1)^2', definitions: [['t1', 'a + b']] }</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-1/subexpr.html"><code>subexpr</code></a>, <a href="../c-1/Collect.html"><code>Collect</code></a>, <a href="../s-1/simplifyFraction.html"><code>simplifyFraction</code></a>.</p>
 </div>
 </body>

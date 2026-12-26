@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; edgeStyle</div>
 </header>
-<h1>edgeStyle</h1>
+<h1 id="edgestyle">edgeStyle</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/graph-presentation.ts"><code>functions/src/graph/parity-1660/graph-presentation.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">edgeStyle(input: GraphInput): EdgeStyleSpec[]</code></pre>
 <p><strong>See Also:</strong> <a href="edgeLabels.html"><code>edgeLabels</code></a> · <a href="edgeShapeFunction.html"><code>edgeShapeFunction</code></a> · <a href="../g-1/graphHighlight.html"><code>graphHighlight</code></a> · <a href="../g-1/graphHighlightStyle.html"><code>graphHighlightStyle</code></a> · <a href="../s/setEdgeLabels.html"><code>setEdgeLabels</code></a> · <a href="../s/setEdgeShapeFunction.html"><code>setEdgeShapeFunction</code></a> · <a href="../s/setEdgeStyle.html"><code>setEdgeStyle</code></a> · <a href="../s/setGraphHighlight.html"><code>setGraphHighlight</code></a></p>
 <p>Styles of the edges.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns one style per edge: the graph-wide style with the properties of the edge on top.</li><li>An edge without a stored style and without a graph-wide style reports an empty record.</li><li><a href="../s/setEdgeStyle.html"><code>setEdgeStyle</code></a> writes a style for all edges or for some of them.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">edgeStyle(cycleGraph(4)).length; // =&gt; 4
 edgeStyle(cycleGraph(4))[0]; // =&gt; {}</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s/setEdgeStyle.html"><code>setEdgeStyle</code></a>, <a href="../v-2/vertexStyle.html"><code>vertexStyle</code></a>, <a href="../g-1/graphHighlightStyle.html"><code>graphHighlightStyle</code></a>.</p>
 </div>
 </body>

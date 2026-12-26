@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; correlationLags</div>
 </header>
-<h1>correlationLags</h1>
+<h1 id="correlationlags">correlationLags</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/correlation/correlate-2d.ts"><code>functions/src/signal/correlation/correlate-2d.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/correlation/correlate-2d.ts"><code>signal/src/signal/correlation/correlate-2d.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">correlationLags(in1Len: number, in2Len: number, mode: ConvMode = 'full'): number[]</code></pre>
+<pre><code class="language-ts">correlationLags(in1Len: number, in2Len: number, mode?: ConvMode): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="correlate2d.html"><code>correlate2d</code></a> · <a href="../n-o/orderFilter.html"><code>orderFilter</code></a> · <a href="../s-1/sepfir2d.html"><code>sepfir2d</code></a></p>
 <p>Lag of each element of a 1-D cross-correlation.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>correlationLags(in1Len, in2Len, mode?)</code> returns the lags of <code>in1</code> relative to <code>in2</code>, in the order of the correlation output, matching <code>scipy.signal.correlation_lags</code>.</li><li>The mode is <code>'full'</code> (default), <code>'same'</code> or <code>'valid'</code>.</li><li>Both lengths must be positive integers, or the call throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">correlationLags(4, 2); // =&gt; [-1, 0, 1, 2, 3]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="correlate2d.html"><code>correlate2d</code></a> is the two-dimensional correlation.</p>
 </div>
 </body>

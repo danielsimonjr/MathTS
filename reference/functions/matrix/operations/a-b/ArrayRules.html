@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; ArrayRules</div>
 </header>
-<h1>ArrayRules</h1>
+<h1 id="arrayrules">ArrayRules</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/batched-page/array-symbolic.ts"><code>matrix/src/operations/batched-page/array-symbolic.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ArrayRules&lt;T = number&gt;(array: PageArrayInput | readonly unknown[], defaultValue?: T, options?: ArrayRulesOptions): ArrayRulesResult&lt;T&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="ArrayDot.html"><code>ArrayDot</code></a> · <a href="ArrayExpand.html"><code>ArrayExpand</code></a> · <a href="ArrayFilter.html"><code>ArrayFilter</code></a> · <a href="ArrayResample.html"><code>ArrayResample</code></a> · <a href="ArraySimplify.html"><code>ArraySimplify</code></a> · <a href="ArraySymbol.html"><code>ArraySymbol</code></a> · <a href="Arrays.html"><code>Arrays</code></a> · <a href="../c-1/ComponentExpand.html"><code>ComponentExpand</code></a></p>
 <p>List the index-value rules of the entries that differ from a default value.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ArrayRules(array, defaultValue?, options?)</code> walks the array in row-major (lexicographic) order and returns <code>{ rules, defaultValue, shape }</code>, where each rule holds the multi-index and value of one entry that differs from <code>defaultValue</code> (default <code>0</code>).</li><li>The input may be a nested array, a <code>DenseMatrix</code>, or a <code>Tensor</code>; matrices convert through <code>toArray()</code>. The input must be rectangular.</li><li>With <code>{ oneBased: true }</code>, indices come out 1-based instead of 0-based.</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>options.oneBased</code> — emit 1-based indices when <code>true</code> (default <code>false</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ArrayRules([
   [0, 5],
   [0, 0],
 ]).rules; // =&gt; [{ index: [0, 1], value: 5 }]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">ArrayRules(
   [
     [0, 5],
@@ -75,7 +75,7 @@ th { background: var(--surface); }
   5,
   { oneBased: true }
 ).rules; // =&gt; [{ index: [1, 1], value: 0 }, { index: [2, 1], value: 0 }, { index: [2, 2], value: 0 }]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-1/sparseEye.html"><code>sparseEye</code></a>, <a href="../s-2/spdiags.html"><code>spdiags</code></a>, and the <code>SparseMatrix</code> constructor build sparse structures from positions and values.</p>
 </div>
 </body>

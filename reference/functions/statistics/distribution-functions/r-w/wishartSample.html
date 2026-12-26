@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-functions</a> &rsaquo; wishartSample</div>
 </header>
-<h1>wishartSample</h1>
+<h1 id="wishartsample">wishartSample</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-functions/multivariate-sampling.ts"><code>statistics/src/distribution-functions/multivariate-sampling.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,10 +57,10 @@ th { background: var(--surface); }
 wishartSample(df: number, scale: VectorMatrix, n?: number, opts?: SampleSeedOptions): OutputMatrix[]</code></pre>
 <p><strong>See Also:</strong> <a href="../c-e/dirichletPdf.html"><code>dirichletPdf</code></a> · <a href="../c-e/dirichletSample.html"><code>dirichletSample</code></a></p>
 <p>Draws from a Wishart law by the Bartlett decomposition.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Each draw is <code>W = (L·A)(L·A)ᵀ</code> where <code>L = chol(scale)</code> and <code>A</code> holds <code>sqrt(χ²(df − i))</code> on its diagonal and standard normals below; a single draw is a symmetric positive-definite matrix drawn around <code>df·scale</code>.</li><li>Arguments are <code>(df, scale, n?, opts?)</code>; <code>{ seed }</code> makes the draws reproducible.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">wishartSample(
   5,
   [
@@ -69,9 +69,8 @@ wishartSample(df: number, scale: VectorMatrix, n?: number, opts?: SampleSeedOpti
   ],
   1,
   { seed: 7 }
-);
-// =&gt; [[[21.474316017837875, 10.636626668385253], [10.636626668385253, 17.889409267416017]]]</code></pre>
-<h2>See Also</h2>
+); // =&gt; [[[21.474316017837875, 10.636626668385253], [10.636626668385253, 17.889409267416017]]]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-e/dirichletSample.html"><code>dirichletSample</code></a> shares the seeded sampler.</p>
 </div>
 </body>

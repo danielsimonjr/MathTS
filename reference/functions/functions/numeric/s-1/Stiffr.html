@@ -48,23 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; Stiffr</div>
 </header>
-<h1>Stiffr</h1>
+<h1 id="stiffr">Stiffr</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode/mathcad-ode.ts"><code>functions/src/numeric/ode/mathcad-ode.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">Stiffr(y0: number | ScientificVector, x1: number, x2: number, npoints: number, D: (x: number, y: number[]) =&gt; number[] | number, J?: ((x: number, y: number[]) =&gt; number[][]) | MathcadStiffOptions, options?: MathcadStiffOptions): MathcadODESolu...
-Stiffr(f: ForcingFunction | ((t: number, y: number[]) =&gt; number[] | number), tspan: [number, number], y0: number | number[], options?: MathcadStiffOptions): MathcadODESolution
-Stiffr(...args: unknown[]): MathcadODESolution</code></pre>
+<pre><code class="language-ts">Stiffr(y0: number | ScientificVector, x1: number, x2: number, npoints: number, D: (x: number, y: number[]) =&gt; number[] | number, J?: ((x: number, y: number[]) =&gt; number[][]) | MathcadStiffOptions, options?: MathcadStiffOptions): MathcadODESolution
+Stiffr(f: ForcingFunction | ((t: number, y: number[]) =&gt; number[] | number), tspan: [number, number], y0: number | number[], options?: MathcadStiffOptions): MathcadODESolution</code></pre>
 <p><strong>See Also:</strong> <a href="Stiffb.html"><code>Stiffb</code></a> · <a href="sbval.html"><code>sbval</code></a> · <a href="../s-3/statespace.html"><code>statespace</code></a></p>
 <p>Stiff Rosenbrock integrator (Mathcad <code>Stiffr</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>Stiffr(y0, x1, x2, npoints, D, J?, options?)</code> integrates stiff systems with the Rosenbrok semi-implicit scheme over <code>npoints + 1</code> uniform points as <code>{ t, y, matrix }</code>; the MathTS form <code>Stiffr(f, tspan, y0, options?)</code> runs adaptively.</li><li>The Jacobian argument steers the implicit part; approximating it costs extra residual evaluations.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">Stiffr([-0.5], 0, 1, 4, (t, y) =&gt; [-1000 * y[0]]).t; // =&gt; [0, 0.25, 0.5, 0.75, 1]</code></pre>
-<h2>See Also</h2>
-<p><code>Stiffb</code> is the Bulirsch-Stoer variant, and <code>AdamsBDF</code> switches methods by stiffness.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="Stiffb.html"><code>Stiffb</code></a> is the Bulirsch-Stoer variant, and <a href="../a/AdamsBDF.html"><code>AdamsBDF</code></a> switches methods by stiffness.</p>
 </div>
 </body>
 </html>

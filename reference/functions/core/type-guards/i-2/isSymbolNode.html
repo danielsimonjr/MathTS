@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">type-guards</a> &rsaquo; isSymbolNode</div>
 </header>
-<h1>isSymbolNode</h1>
+<h1 id="issymbolnode">isSymbolNode</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-core"><code>@danielsimonjr/mathts-core</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/core/src/type-guards/factory-type-guards.ts"><code>core/src/type-guards/factory-type-guards.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,20 +56,20 @@ th { background: var(--surface); }
 <pre><code class="language-ts">isSymbolNode(x: unknown): x is SymbolNode</code></pre>
 <p><strong>See Also:</strong> <a href="../i-1/isAccessorNode.html"><code>isAccessorNode</code></a> · <a href="../i-1/isArrayNode.html"><code>isArrayNode</code></a> · <a href="../i-1/isAssignmentNode.html"><code>isAssignmentNode</code></a> · <a href="../i-1/isBlockNode.html"><code>isBlockNode</code></a> · <a href="../i-1/isChain.html"><code>isChain</code></a> · <a href="../i-1/isConditionalNode.html"><code>isConditionalNode</code></a> · <a href="../i-1/isConstantNode.html"><code>isConstantNode</code></a> · <a href="../i-1/isFunctionAssignmentNode.html"><code>isFunctionAssignmentNode</code></a></p>
 <p>Test whether a value is an expression-tree symbol node (a variable name).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Requires the instance flag <code>isSymbolNode === true</code> and <code>isNode === true</code> on the constructor prototype of the value. A plain object that only sets the instance flag is rejected.</li><li>Returns <code>false</code> for non-objects and for <code>null</code> without throwing.</li><li>The guards duck-type so a node that one instance of the parser built can be checked by another instance.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const node = {
   isSymbolNode: true,
   constructor: { prototype: { isNode: true } },
 };
 isSymbolNode(node); // =&gt; true</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">isSymbolNode({ isSymbolNode: true }); // =&gt; false
 isSymbolNode('x'); // =&gt; false</code></pre>
-<h2>See Also</h2>
-<p><code>isNode</code>, <code>isConstantNode</code>, and <code>isFunctionNode</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../i-1/isNode.html"><code>isNode</code></a>, <a href="../i-1/isConstantNode.html"><code>isConstantNode</code></a>, and <a href="../i-1/isFunctionNode.html"><code>isFunctionNode</code></a>.</p>
 </div>
 </body>
 </html>

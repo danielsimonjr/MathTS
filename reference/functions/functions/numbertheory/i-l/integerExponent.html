@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; integerExponent</div>
 </header>
-<h1>integerExponent</h1>
+<h1 id="integerexponent">integerExponent</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/digits.ts"><code>functions/src/numbertheory/parity-1662/digits.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">integerExponent(n: number | bigint, base = 10): number</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/baseDecode.html"><code>baseDecode</code></a> · <a href="../a-b/baseEncode.html"><code>baseEncode</code></a> · <a href="../a-b/byteArray.html"><code>byteArray</code></a> · <a href="../c-e/characterCounts.html"><code>characterCounts</code></a> · <a href="../c-e/digitCount.html"><code>digitCount</code></a> · <a href="../f-h/fromCharacterCode.html"><code>fromCharacterCode</code></a> · <a href="../f-h/fromDigits.html"><code>fromDigits</code></a> · <a href="../f-h/fromRomanNumeral.html"><code>fromRomanNumeral</code></a></p>
 <p>Find the exponent of the highest power of a base that divides an integer.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>integerExponent(n, base)</code> returns the <code>b</code>-adic valuation: the largest <code>e</code> with <code>base^e</code> dividing <code>n</code>.</li><li>The base defaults to 10; negative <code>n</code> uses <code>|n|</code>; bigint input is supported.</li><li><code>integerExponent(0, base)</code> is <code>Infinity</code>; a base below 2 throws <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">integerExponent(12000); // =&gt; 3
 integerExponent(24, 2); // =&gt; 3</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">integerExponent(-54, 3); // =&gt; 3
 integerExponent(0, 10); // =&gt; Infinity</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">integerExponent(1n &lt;&lt; 80n, 2); // =&gt; 80</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-h/factorInteger.html"><code>factorInteger</code></a> for the complete factorization and <a href="integerLength.html"><code>integerLength</code></a> for the number of digits.</p>
 </div>
 </body>

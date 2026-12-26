@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; invBoxcox</div>
 </header>
-<h1>invBoxcox</h1>
+<h1 id="invboxcox">invBoxcox</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/box-cox-huber.ts"><code>functions/src/special/gamma-zeta/box-cox-huber.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,11 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">invBoxcox&lt;T extends RealInput&gt;(y: T, lmbda: number): RealResult&lt;T&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../h-2/huber.html"><code>huber</code></a> · <a href="invBoxcox1p.html"><code>invBoxcox1p</code></a></p>
 <p>Inverse Box-Cox transform <code>(lmbda y + 1)^(1/lmbda)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Inverts <code>boxcoxTransform</code>: <code>lmbda = 0</code> returns <code>exp(y)</code>. <code>NaN</code> where <code>lmbda y + 1 &lt; 0</code> (<code>scipy.special.inv_boxcox</code>).</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">invBoxcox(1.5, 2); // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../b/boxcoxTransform.html"><code>boxcoxTransform</code></a>, <a href="invBoxcox1p.html"><code>invBoxcox1p</code></a>.</p>
 </div>
 </body>

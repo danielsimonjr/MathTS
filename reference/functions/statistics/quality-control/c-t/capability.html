@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">quality-control</a> &rsaquo; capability</div>
 </header>
-<h1>capability</h1>
+<h1 id="capability">capability</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/quality-control/process-capability.ts"><code>statistics/src/quality-control/process-capability.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">capability(data: readonly number[] | Float64Array | readonly (readonly number[])[], specs: readonly [number | null, number | null], opts?: CapabilityOptions): CapabilityResult</code></pre>
 <p><strong>See Also:</strong> <a href="controlrules.html"><code>controlrules</code></a> · <a href="gagerr.html"><code>gagerr</code></a></p>
 <p>Process capability, performance and defect probabilities against specification limits.</p>
-<h2>Details</h2>
-<ul><li><code>capability(data, specs, opts?)</code> computes <code>Cp</code>, <code>Cpl</code>, <code>Cpu</code>, <code>Cpk</code>, <code>Cpm</code>, the performance indices <code>Pp</code>, <code>Ppl</code>, <code>Ppu</code>, <code>Ppk</code> and the estimated defect probabilities <code>P</code>, <code>Pl</code>, <code>Pu</code>; <code>specs</code> is <code>[LSL, USL]</code> with one-sided bounds left out, and the data may be a subgroup matrix (each row one subgroup).</li><li><code>target</code> and <code>withinStd</code> override the center and the within-standard deviation.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>capability(data, specs, opts?)</code> computes <code>Cp</code>, <code>Cpl</code>, <code>Cpu</code>, <code>Cpk</code>, <code>Cpm</code>, the performance indices <code>Pp</code>, <code>Ppl</code>, <code>Ppu</code>, <code>Ppk</code> and the estimated defect probabilities <code>P</code>, <code>Pl</code>, <code>Pu</code>; <code>specs</code> is <code>[LSL, USL]</code> with <code>null</code> for a missing bound, and the data may be a subgroup matrix (each row one subgroup).</li><li><code>target</code> sets the nominal value for <code>Cpm</code>. The process mean <code>mu</code> still comes from the data. <code>withinStd</code> supplies the spread for <code>Cp</code> and <code>Cpk</code>, while <code>Pp</code> and <code>Ppk</code> use the overall spread.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">capability([9.9, 10.1, 10.0, 10.2, 9.8], [9.5, 10.5]).Cp; // =&gt; 1.0540925533894636</code></pre>
-<h2>See Also</h2>
+<h3 id="applications">Applications</h3>
+<p>Compare potential capability with the effect of an off-center process. The mean is closer to the lower limit, so its distance to that limit determines <code>Cpk</code>.</p>
+<pre><code class="language-ts">const result = capability([9, 10, 11], [5, 17], { withinStd: 2 });
+result.mu; // =&gt; 10
+result.Cp; // =&gt; 1
+result.Cpk; // =&gt; 0.8333333333333334</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="controlrules.html"><code>controlrules</code></a> watches the chart of the same process.</p>
 </div>
 </body>

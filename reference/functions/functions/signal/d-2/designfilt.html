@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; designfilt</div>
 </header>
-<h1>designfilt</h1>
+<h1 id="designfilt">designfilt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/filter-objects.ts"><code>functions/src/signal/filters/filter-objects.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/filter-objects.ts"><code>signal/src/signal/filters/filter-objects.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">designfilt(response: DesignfiltResponse, opts: DesignfiltOptions): DigitalFilter</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bandpass.html"><code>bandpass</code></a> · <a href="../b-1/bandstop.html"><code>bandstop</code></a> · <a href="digitalFilter.html"><code>digitalFilter</code></a> · <a href="../f-1/filtord.html"><code>filtord</code></a> · <a href="../g-h/highpass.html"><code>highpass</code></a> · <a href="../l/lowpass.html"><code>lowpass</code></a></p>
 <p>Design a filter from a declarative response spec.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>designfilt(response, opts)</code> builds a <code>DigitalFilter</code> from a response type such as <code>'lowpassiir'</code> or <code>'bandpassfir'</code> and a specification object, matching MATLAB <code>designfilt</code>.</li><li>IIR designs are fixed order or minimum order with <code>butter</code>, <code>cheby1</code>, <code>cheby2</code> and <code>ellip</code>; FIR designs use <code>equiripple</code>, <code>kaiserwin</code>, <code>ls</code> or <code>window</code>.</li><li>The options accept MATLAB PascalCase (<code>FilterOrder</code>, <code>CutoffFrequency</code>) and camelCase names alike.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const f = designfilt('lowpassfir', { FilterOrder: 4, CutoffFrequency: 0.4 });
 f.b.length; // =&gt; 5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../b-2/butter.html"><code>butter</code></a> is the plain IIR call, and <a href="../f-2/firwin.html"><code>firwin</code></a> the plain FIR call.</p>
 </div>
 </body>

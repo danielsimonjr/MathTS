@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; semidefiniteOptimization</div>
 </header>
-<h1>semidefiniteOptimization</h1>
+<h1 id="semidefiniteoptimization">semidefiniteOptimization</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/mathprog/cone-programming.ts"><code>functions/src/numeric/mathprog/cone-programming.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,10 +57,10 @@ th { background: var(--surface); }
 <p><strong>Aliases:</strong> <code>SemidefiniteOptimization</code></p>
 <p><strong>See Also:</strong> <a href="../c-1/coneprog.html"><code>coneprog</code></a> · <a href="../c-1/conicOptimization.html"><code>conicOptimization</code></a> · <a href="secondOrderConeOptimization.html"><code>secondOrderConeOptimization</code></a> · <a href="secondordercone.html"><code>secondordercone</code></a></p>
 <p>Linear objective over a semidefinite cone (Wolfram <code>SemidefiniteOptimization</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>semidefiniteOptimization(c, matrices, equality?, opts?)</code> minimizes <code>c . x</code> under the linear matrix inequality <code>a0 + x1 a1 + ... + xk ak &gt;= 0</code> — one symmetric matrix per coefficient — plus the optional equality <code>aeq . x + beq = 0</code>.</li><li>The result carries the minimizer, the objective <code>fun</code>, the matrix slack <code>slack[0]</code> and its dual <code>dual[0]</code>; the interior-point solver walks the cone directly.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The largest eigenvalue of <code>[[2, 1], [1, 2]]</code> as <code>min t</code> under <code>t I - M &gt;= 0</code>:</p>
 <pre><code class="language-ts">semidefiniteOptimization(
   [1],
@@ -75,8 +75,8 @@ th { background: var(--surface); }
     ],
   ]
 ).fun; // =&gt; 2.9999999999999973</code></pre>
-<h2>See Also</h2>
-<p><a href="../c-1/conicOptimization.html"><code>conicOptimization</code></a> names the cones in Wolfram style, and <code>secondOrderConeOptimization</code> carries the quadratic-cone front end.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../c-1/conicOptimization.html"><code>conicOptimization</code></a> names the cones in Wolfram style, and <a href="secondOrderConeOptimization.html"><code>secondOrderConeOptimization</code></a> carries the quadratic-cone front end.</p>
 </div>
 </body>
 </html>

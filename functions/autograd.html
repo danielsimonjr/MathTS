@@ -59,73 +59,48 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <p class="cat-desc">Forward- and reverse-mode automatic differentiation</p>
 </header>
 
-<input type="text" class="search-box" id="search" placeholder="Filter @danielsimonjr/mathts-autograd..." oninput="filterFuncs()">
+<input type="text" class="search-box" aria-label="Filter @danielsimonjr/mathts-autograd" placeholder="Filter @danielsimonjr/mathts-autograd..." oninput="filterFuncs(this.value)">
 <h2 class="cat-heading" id="cat--root-">(root) <span class="cat-count">8</span></h2>
+<div class="func-card" id="derivative" data-name="derivative">
+  <div class="func-name"><a href="../reference/functions/functions/factories/d-h/derivative.html">derivative</a></div>
+  <div class="func-desc">factories</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">derivative</div>
+  </div>
+</div>
 <div class="func-card" id="DualTensor" data-name="dualtensor">
   <div class="func-name">DualTensor</div>
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">DualTensor(…)</div>
+    <div class="example">new (shape: ReadonlyArray&lt;number&gt;, primal: Float64Array, tangent: Float64Array)</div>
   </div>
 </div>
 <div class="func-card" id="forwardDiagonalGrad" data-name="forwarddiagonalgrad">
-  <div class="func-name">forwardDiagonalGrad</div>
+  <div class="func-name"><a href="../reference/functions/autograd/(root)/f-v/forwardDiagonalGrad.html">forwardDiagonalGrad</a></div>
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">forwardDiagonalGrad(…)</div>
+    <div class="example">(fn: (x: DualTensor) =&gt; DualTensor, x: Tensor): { value: Tensor; diagonal: Tensor; }</div>
   </div>
 </div>
 <div class="func-card" id="forwardGrad" data-name="forwardgrad">
-  <div class="func-name">forwardGrad</div>
+  <div class="func-name"><a href="../reference/functions/autograd/(root)/f-v/forwardGrad.html">forwardGrad</a></div>
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">forwardGrad(…)</div>
+    <div class="example">(fn: (x: Tensor) =&gt; Tensor, x: Tensor): { value: Tensor; jacobian: Tensor; }</div>
   </div>
 </div>
 <div class="func-card" id="grad" data-name="grad">
-  <div class="func-name">grad</div>
+  <div class="func-name"><a href="../reference/functions/autograd/(root)/f-v/grad.html">grad</a></div>
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">grad(…)</div>
+    <div class="example">(fn: ScalarFn): (x: NumericInput) =&gt; Float64Array</div>
   </div>
 </div>
-<div class="func-card" id="reverseGrad" data-name="reversegrad">
-  <div class="func-name">reverseGrad</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">reverseGrad(…)</div>
-  </div>
-</div>
-<div class="func-card" id="Tape" data-name="tape">
-  <div class="func-name">Tape</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">Tape(…)</div>
-  </div>
-</div>
-<div class="func-card" id="TapedTensor" data-name="tapedtensor">
-  <div class="func-name">TapedTensor</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">TapedTensor(…)</div>
-  </div>
-</div>
-<div class="func-card" id="valueAndGrad" data-name="valueandgrad">
-  <div class="func-name">valueAndGrad</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">valueAndGrad(…)</div>
-  </div>
-</div>
-<h2 class="cat-heading" id="cat-cas">cas <span class="cat-count">1</span></h2>
 <div class="func-card" id="jacobian" data-name="jacobian">
   <div class="func-name"><a href="../reference/functions/functions/cas/j-l/jacobian.html">jacobian</a></div>
   <div class="func-desc">Jacobian matrix</div>
@@ -135,23 +110,47 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
 jacobian</div>
   </div>
 </div>
-<h2 class="cat-heading" id="cat-factories">factories <span class="cat-count">1</span></h2>
-<div class="func-card" id="derivative" data-name="derivative">
-  <div class="func-name">derivative</div>
-  <div class="func-desc">factories</div>
+<div class="func-card" id="reverseGrad" data-name="reversegrad">
+  <div class="func-name"><a href="../reference/functions/autograd/(root)/f-v/reverseGrad.html">reverseGrad</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">derivative</div>
+    <div class="example">(fn: (x: Tensor) =&gt; Tensor, x: Tensor, cotangent?: Tensor): { value: Tensor; gradient: Tensor; }</div>
+  </div>
+</div>
+<div class="func-card" id="valueAndGrad" data-name="valueandgrad">
+  <div class="func-name"><a href="../reference/functions/autograd/(root)/f-v/valueAndGrad.html">valueAndGrad</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(fn: ScalarFn, x: NumericInput): { value: number; grad: Float64Array; }</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-tape">tape <span class="cat-count">2</span></h2>
+<div class="func-card" id="Tape" data-name="tape">
+  <div class="func-name">Tape</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">new (): Tape</div>
+  </div>
+</div>
+<div class="func-card" id="TapedTensor" data-name="tapedtensor">
+  <div class="func-name">TapedTensor</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">new (shape: ReadonlyArray&lt;number&gt;, primal: Float64Array, tape: Tape, id: number, axisLabels?: ReadonlyArray&lt;Index&gt;)</div>
   </div>
 </div>
 
 <footer>
-  <p>Generated 2026-12-25 from <a href="../API.html">the MathTS API index</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
+  <p>Generated 2026-12-26 from <a href="../API.html">the MathTS API index</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
 </footer>
 </div>
 <script>
-function filterFuncs() {
-  const q = document.getElementById('search').value.toLowerCase();
+function filterFuncs(value) {
+  const q = value.toLowerCase();
   document.querySelectorAll('.func-card').forEach(card => {
     card.style.display = (!q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
   });

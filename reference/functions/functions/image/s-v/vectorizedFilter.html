@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; vectorizedFilter</div>
 </header>
-<h1>vectorizedFilter</h1>
+<h1 id="vectorizedfilter">vectorizedFilter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-ndimage/generic-rank.ts"><code>functions/src/image/img-ndimage/generic-rank.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-ndimage/generic-rank.ts"><code>image/src/img-ndimage/generic-rank.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">vectorizedFilter(input: NDImage, fn: (windows: number[][]) =&gt; readonly number[], options: VectorizedFilterOptions): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="../g/genericFilter.html"><code>genericFilter</code></a> · <a href="../n-q/percentileFilter.html"><code>percentileFilter</code></a> · <a href="../n-q/quantfilt.html"><code>quantfilt</code></a> · <a href="../r/rankFilter.html"><code>rankFilter</code></a></p>
 <p>Applies a batch function to many windows at once (<code>scipy.ndimage.vectorized_filter</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>vectorizedFilter(input, fn, options)</code> collects window samples in output order, calls <code>fn(windows)</code> on batches of <code>options.batchSize</code> (default: all windows), and expects one number per window.</li><li><code>mode: 'valid'</code> keeps only positions whose window fits inside the array, so the output shrinks by <code>size - 1</code> per filtered axis, and requires <code>origin</code> 0 and no footprint mask outside the window.</li><li>Other options follow <a href="../g/genericFilter.html"><code>genericFilter</code></a>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Window sums in <code>'valid'</code> mode.</p>
 <pre><code class="language-ts">vectorizedFilter(
   [1, 2, 3, 4],
@@ -70,7 +70,7 @@ th { background: var(--surface); }
   },
   { size: 2, mode: 'valid' }
 ); // =&gt; [3,5,7]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g/genericFilter.html"><code>genericFilter</code></a> calls the function once per window.</p>
 </div>
 </body>

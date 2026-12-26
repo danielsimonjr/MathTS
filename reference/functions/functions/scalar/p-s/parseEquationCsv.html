@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; parseEquationCsv</div>
 </header>
-<h1>parseEquationCsv</h1>
+<h1 id="parseequationcsv">parseEquationCsv</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/scalar-export.ts"><code>functions/src/scalar/scalar-export.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">parseEquationCsv(csv: string): EquationCsvRow[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-f/bindScalarParameters.html"><code>bindScalarParameters</code></a> · <a href="../a-f/frontToCsv.html"><code>frontToCsv</code></a> · <a href="scalarToEquationString.html"><code>scalarToEquationString</code></a> · <a href="sympy2jax.html"><code>sympy2jax</code></a> · <a href="sympy2torch.html"><code>sympy2torch</code></a> · <a href="../t-z/toJaxSource.html"><code>toJaxSource</code></a> · <a href="../t-z/toJsSource.html"><code>toJsSource</code></a> · <a href="../t-z/toOnnxGraph.html"><code>toOnnxGraph</code></a></p>
 <p>Parses a PySR <code>Complexity,Loss,Equation</code> CSV into structured rows.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns one <code>{ complexity, loss, equation }</code> row per data line, with numbers parsed; <code>CRLF</code> line endings and trailing whitespace are normalized, <code>eval</code> and <code>new Function</code> are never called.</li><li>The header must name the three columns in the <code>Complexity,Loss,Equation</code> order; a missing, empty or malformed header or data row throws <code>RangeError</code>.</li><li><a href="../a-f/frontToCsv.html"><code>frontToCsv</code></a> writes the same format, so the pair round-trips a search hall.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const rows = parseEquationCsv('Complexity,Loss,Equation\n1,0.5,2 * x\n2,0.1,x + 1');
 rows[0].complexity; // =&gt; 1
 rows[1].equation; // =&gt; 'x + 1'
 rows[1].loss; // =&gt; 0.1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-f/frontToCsv.html"><code>frontToCsv</code></a> writes the format, and <a href="paretoFront.html"><code>paretoFront</code></a>.</p>
 </div>
 </body>

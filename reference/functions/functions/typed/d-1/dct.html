@@ -48,9 +48,9 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; dct</div>
 </header>
-<h1>dct</h1>
+<h1 id="dct">dct</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/signal-processing/transforms.ts"><code>functions/src/typed/signal-processing/transforms.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/typed/signal-processing/transforms.ts"><code>signal/src/typed/signal-processing/transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">dct(x: number[], typeOrOpts?: DctType | DctOptions, nOrOpts?: number | DctOptions, axis?: number, norm?: FftNorm): number[]
@@ -60,12 +60,12 @@ dct(x: ScientificVector, typeOrOpts?: DctType | DctOptions, nOrOpts?: number | D
 dct(x: unknown, typeOrOpts?: DctType | DctOptions, nOrOpts?: number | DctOptions, axis?: number, norm?: FftNorm): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="dst.html"><code>dst</code></a> · <a href="../d-2/dwt.html"><code>dwt</code></a> · <a href="../i-1/idct.html"><code>idct</code></a> · <a href="../i-1/idst.html"><code>idst</code></a></p>
 <p>Discrete Cosine Transform, Types I-IV with SciPy normalizations.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>x</code> — 1-D or N-D input.</li><li><code>typeOrOpts</code> — Type number or options <code>{ type, n, axis, norm }</code>; the default is orthonormal Type II.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">dct([1, 2, 3]); // =&gt; [3.464101615137755, -1.4142135623730943, -1.4503892858778864e-15]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-1/idct.html"><code>idct</code></a> inverts, <a href="dst.html"><code>dst</code></a> is the sine twin.</p>
 </div>
 </body>

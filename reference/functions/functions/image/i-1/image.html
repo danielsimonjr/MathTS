@@ -48,25 +48,25 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; image</div>
 </header>
-<h1>image</h1>
+<h1 id="image">image</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/image-values.ts"><code>functions/src/image/img-objects/image-values.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/image-values.ts"><code>image/src/img-objects/image-values.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">image(data: RasterImage, type: ImageStorageType = 'real'): ImageObject</code></pre>
+<pre><code class="language-ts">image(data: RasterImage, type?: ImageStorageType): ImageObject</code></pre>
 <p><strong>See Also:</strong> <a href="../a/arrayComponents.html"><code>arrayComponents</code></a> · <a href="../c/colorRules.html"><code>colorRules</code></a> · <a href="../d-e/darker.html"><code>darker</code></a> · <a href="imageAdd.html"><code>imageAdd</code></a> · <a href="imageApply.html"><code>imageApply</code></a> · <a href="imageApplyIndexed.html"><code>imageApplyIndexed</code></a> · <a href="imageClip.html"><code>imageClip</code></a> · <a href="../i-2/imageMultiply.html"><code>imageMultiply</code></a></p>
 <p>Builds an image object from a raster (Wolfram <code>Image</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>image(data, type?)</code> wraps an <code>H x W</code> or <code>H x W x C</code> array as <code>{ type, width, height, channels, data, values }</code>; <code>type</code> is <code>'bit'</code>, <code>'byte'</code>, <code>'bit16'</code>, <code>'real32'</code>, or <code>'real'</code> (default).</li><li>Integer types clamp and round into the type range and divide <code>values</code> by the type maximum; real types keep the values.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A real image keeps its raster.</p>
 <pre><code class="language-ts">image([[0, 128]]).width; // =&gt; 2</code></pre>
-<h3>Options</h3>
+<h3 id="options">Options</h3>
 <p>A byte image saturates at 255 and reports <code>values</code> on <code>[0, 1]</code>.</p>
 <pre><code class="language-ts">imageType(image([[0, 300]], 'byte')); // =&gt; 'byte'
 image([[0, 300]], 'byte').values; // =&gt; [[0,1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-3/imageType.html"><code>imageType</code></a> reads the type back, and <a href="../s-v/thumbnail.html"><code>thumbnail</code></a> resizes an image object.</p>
 </div>
 </body>

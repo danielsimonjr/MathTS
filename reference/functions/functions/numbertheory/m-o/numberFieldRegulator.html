@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; numberFieldRegulator</div>
 </header>
-<h1>numberFieldRegulator</h1>
+<h1 id="numberfieldregulator">numberFieldRegulator</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/number-field.ts"><code>functions/src/numbertheory/parity-1662/number-field.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">numberFieldRegulator(field: NumberFieldSpec): number</code></pre>
 <p><strong>See Also:</strong> <a href="numberFieldClassNumber.html"><code>numberFieldClassNumber</code></a> · <a href="numberFieldDiscriminant.html"><code>numberFieldDiscriminant</code></a> · <a href="numberFieldFundamentalUnits.html"><code>numberFieldFundamentalUnits</code></a> · <a href="numberFieldIntegralBasis.html"><code>numberFieldIntegralBasis</code></a> · <a href="numberFieldNormRepresentatives.html"><code>numberFieldNormRepresentatives</code></a> · <a href="numberFieldRootsOfUnity.html"><code>numberFieldRootsOfUnity</code></a> · <a href="numberFieldSignature.html"><code>numberFieldSignature</code></a></p>
 <p>Compute the regulator of a number field from its fundamental unit.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>numberFieldRegulator(field)</code> returns <code>R_K</code>; it is 1 when the unit rank is zero, including <code>Q</code> and imaginary quadratic fields.</li><li>For a real quadratic field it returns <code>ln(eps)</code>, where <code>eps &gt; 1</code> is the fundamental unit; the logarithm is computed without overflow for large bigint coordinates.</li><li>Higher-degree fields with positive unit rank are not supported and throw <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">numberFieldRegulator([1, 0, 1]); // =&gt; 1
 numberFieldRegulator([-5, 0, 1]); // =&gt; 0.48121182505960347</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">numberFieldRegulator([-2, 0, 1]); // =&gt; 0.8813735870195429</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="numberFieldClassNumber.html"><code>numberFieldClassNumber</code></a>, <a href="numberFieldSignature.html"><code>numberFieldSignature</code></a> for the unit rank, and <a href="numberFieldFundamentalUnits.html"><code>numberFieldFundamentalUnits</code></a> when present.</p>
 </div>
 </body>

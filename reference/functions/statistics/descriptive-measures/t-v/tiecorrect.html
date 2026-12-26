@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; tiecorrect</div>
 </header>
-<h1>tiecorrect</h1>
+<h1 id="tiecorrect">tiecorrect</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/trimmed-and-winsorized.ts"><code>statistics/src/descriptive-measures/trimmed-and-winsorized.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">tiecorrect(rankvals: DescriptiveVector): number</code></pre>
 <p><strong>See Also:</strong> <a href="TrimmedVariance.html"><code>TrimmedVariance</code></a> · <a href="../w-z/WinsorizedMean.html"><code>WinsorizedMean</code></a> · <a href="../w-z/WinsorizedVariance.html"><code>WinsorizedVariance</code></a> · <a href="tmax.html"><code>tmax</code></a> · <a href="tmean.html"><code>tmean</code></a> · <a href="tmin.html"><code>tmin</code></a> · <a href="trim1.html"><code>trim1</code></a> · <a href="trimboth.html"><code>trimboth</code></a></p>
 <p>Tie correction factor for rank-based tests (<code>scipy.stats.tiecorrect</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Computes <code>1 − Σ(t³ − t)/(n³ − n)</code> over the tie groups of the input, so no ties give 1 and all-identical values give 0.</li><li>Fewer than two values return 1.</li><li>Accepts ranks or raw values.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">tiecorrect([1, 2, 2, 3, 3, 3]); // =&gt; 0.8571428571428572
 tiecorrect([1, 2, 3, 4, 5, 6]); // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-r/rankdata.html"><code>rankdata</code></a> and <a href="../s/spearman.html"><code>spearman</code></a> use the same tie handling.</p>
 </div>
 </body>

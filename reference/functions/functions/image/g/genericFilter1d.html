@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; genericFilter1d</div>
 </header>
-<h1>genericFilter1d</h1>
+<h1 id="genericfilter1d">genericFilter1d</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-ndimage/line-filters.ts"><code>functions/src/image/img-ndimage/line-filters.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-ndimage/line-filters.ts"><code>image/src/img-ndimage/line-filters.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">genericFilter1d(input: NDImage, fn: LineFilterFunction, filterSize: number, options: LineFilterOptions = {}): NDImage</code></pre>
+<pre><code class="language-ts">genericFilter1d(input: NDImage, fn: LineFilterFunction, filterSize: number, options?: LineFilterOptions): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="../c/convolve1d.html"><code>convolve1d</code></a> · <a href="../c/correlate1d.html"><code>correlate1d</code></a> · <a href="../m/maximumFilter1d.html"><code>maximumFilter1d</code></a> · <a href="../m/minimumFilter1d.html"><code>minimumFilter1d</code></a> · <a href="../s-v/uniformFilter1d.html"><code>uniformFilter1d</code></a></p>
 <p>Applies a function to each boundary-extended line along one axis (<code>scipy.ndimage.generic_filter1d</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>genericFilter1d(input, fn, filterSize, options?)</code> pads each line along <code>axis</code> by <code>floor(filterSize / 2) + origin</code> samples on the left and the remaining <code>filterSize - 1</code> on the right, then calls <code>fn(paddedLine, lineLength)</code>.</li><li>The callback must return an array of the original line length; anything else throws. Options: <code>axis</code> (default <code>-1</code>), <code>mode</code> (default <code>'reflect'</code>), <code>cval</code>, and <code>origin</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Three-point sums with the reflect boundary.</p>
 <pre><code class="language-ts">genericFilter1d(
   [1, 2, 4],
@@ -70,7 +70,7 @@ th { background: var(--surface); }
   },
   3
 ); // =&gt; [4,7,10]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="genericFilter.html"><code>genericFilter</code></a> walks 2-D-and-up windows instead of lines.</p>
 </div>
 </body>

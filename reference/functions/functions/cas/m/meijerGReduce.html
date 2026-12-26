@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; meijerGReduce</div>
 </header>
-<h1>meijerGReduce</h1>
+<h1 id="meijergreduce">meijerGReduce</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/formula/special-reduce.ts"><code>functions/src/cas/formula/special-reduce.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">meijerGReduce(expr: string, variable?: string): MeijerGForm</code></pre>
 <p><strong>See Also:</strong> <a href="../f-2/foxHReduce.html"><code>foxHReduce</code></a></p>
 <p>An expression as a Meijer G function.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>meijerGReduce(expr, variable?)</code> rewrites the expression in the canonical Meijer G form and returns the record with the parameter lists and the <code>text</code> of the full <code>MeijerG(...)</code> form.</li><li>Throws when the expression matches no known reduction.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">meijerGReduce('sin(x)', 'x').text; // =&gt; 'sqrt(pi)*MeijerG([[], []], [[1/2], [0]], x^2/4)'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-2/foxHReduce.html"><code>foxHReduce</code></a>, <a href="../s-3/symbolicIntegral.html"><code>symbolicIntegral</code></a>, <a href="MellinTransform.html"><code>MellinTransform</code></a></p>
 </div>
 </body>

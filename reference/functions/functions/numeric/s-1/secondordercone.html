@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; secondordercone</div>
 </header>
-<h1>secondordercone</h1>
+<h1 id="secondordercone">secondordercone</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/mathprog/cone-programming.ts"><code>functions/src/numeric/mathprog/cone-programming.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">secondordercone(A: ProgramMatrix, b: ProgramVector, d: ProgramVector, gamma: number): SecondOrderConeConstraint</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/coneprog.html"><code>coneprog</code></a> · <a href="../c-1/conicOptimization.html"><code>conicOptimization</code></a> · <a href="secondOrderConeOptimization.html"><code>secondOrderConeOptimization</code></a> · <a href="semidefiniteOptimization.html"><code>semidefiniteOptimization</code></a></p>
-<p>nstraint builder (MATLAB <code>secondordercone</code>).</p>
-<h2>Details</h2>
-<ul><li><code>secondordercone(A, b, d, gamma)</code> builds the constraint <code>‖A x - b‖2 &lt;= d^T x - gamma</code> for [<code>coneprog</code>(../c-1/coneprog.md): the <code>2</code>-norm distance <code>A x - b</code> from <code>b</code> is bounded by the linear form of <code>d</code> minus the constant <code>gamma</code>.</li><li>The returned constraint object carries <code>A</code>, <code>b</code>, <code>d</code>, <code>gamma</code>; <code>coneprog</code> reads them by instance, so a plain object with the same fields is rejected.</li><li>A unit-ball example: <code>A = I</code>, <code>b = 0</code>, <code>d = 0</code>, <code>gamma = -1</code> encodes <code>‖x‖2 &lt;= 1</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<p>Build a second-order cone constraint for a conic optimization problem.</p>
+<h2 id="details">Details</h2>
+<ul><li><code>secondordercone(A, b, d, gamma)</code> builds the constraint <code>‖A x - b‖2 &lt;= d^T x - gamma</code> for <a href="../c-1/coneprog.html"><code>coneprog</code></a>: the <code>2</code>-norm distance <code>A x - b</code> from <code>b</code> is bounded by the linear form of <code>d</code> minus the constant <code>gamma</code>.</li><li>The returned constraint object carries <code>A</code>, <code>b</code>, <code>d</code>, <code>gamma</code>; <code>coneprog</code> reads them by instance, so a plain object with the same fields is rejected.</li><li>A unit-ball example: <code>A = I</code>, <code>b = 0</code>, <code>d = 0</code>, <code>gamma = -1</code> encodes <code>‖x‖2 &lt;= 1</code>.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The plane unit ball as a cone constraint:</p>
 <pre><code class="language-ts">secondordercone(
   [
@@ -69,10 +69,9 @@ th { background: var(--surface); }
   [0, 0],
   [0, 0],
   -1
-);
-// =&gt; { A: [[1, 0], [0, 1]], b: [0, 0], d: [0, 0], gamma: -1 }</code></pre>
-<h2>See Also</h2>
-<p>[<code>coneprog</code>(../c-1/coneprog.md) optimizes subject to these constraints.</p>
+); // =&gt; { A: [[1, 0], [0, 1]], b: [0, 0], d: [0, 0], gamma: -1 }</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../c-1/coneprog.html"><code>coneprog</code></a> optimizes subject to these constraints.</p>
 </div>
 </body>
 </html>

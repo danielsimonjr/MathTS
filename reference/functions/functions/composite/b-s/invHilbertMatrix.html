@@ -48,21 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">composite</a> &rsaquo; invHilbertMatrix</div>
 </header>
-<h1>invHilbertMatrix</h1>
+<h1 id="invhilbertmatrix">invHilbertMatrix</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/composite/linalg-special-matrices.ts"><code>functions/src/composite/linalg-special-matrices.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">invHilbertMatrix(n: number): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="HadamardMatrix.html"><code>HadamardMatrix</code></a> · <a href="blockDiag.html"><code>blockDiag</code></a> · <a href="dftMatrix.html"><code>dftMatrix</code></a> · <a href="fiedlerMatrix.html"><code>fiedlerMatrix</code></a> · <a href="hadamardMatrix-2.html"><code>hadamardMatrix</code></a> · <a href="hankelMatrix.html"><code>hankelMatrix</code></a> · <a href="helmertMatrix.html"><code>helmertMatrix</code></a> · <a href="hilbertMatrix.html"><code>hilbertMatrix</code></a></p>
-<p>Exact inverse of the <code>n × n</code> Hilbert matrix, from a closed-form integer formula.</p>
-<h2>Details</h2>
-<ul><li>Returns the inverse with integer entries, avoiding the floating-point ill-conditioning of <code>hilbertMatrix</code>.</li><li>Computed directly from binomial coefficients; no matrix inversion is performed.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<p>Construct the inverse of the Hilbert matrix from binomial coefficients.</p>
+<h2 id="details">Details</h2>
+<ul><li>The closed form gives integer entries and avoids numerically inverting an ill-conditioned matrix.</li><li>The entries use JavaScript numbers. Large entries can exceed the safe integer range and lose precision.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">invHilbertMatrix(2); // =&gt; [[4, -6], [-6, 12]]</code></pre>
-<h2>See Also</h2>
-<p><code>hilbertMatrix</code>, <code>pascalMatrix</code>, and <code>hankelMatrix</code>.</p>
+<h3 id="properties-and-relations">Properties and Relations</h3>
+<p>Check the closed form by multiplying by the original matrix.</p>
+<pre><code class="language-ts">multiply(hilbertMatrix(2), invHilbertMatrix(2)); // =&gt; [[1, 0], [0, 1]]</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="hilbertMatrix.html"><code>hilbertMatrix</code></a>, <a href="pascalMatrix.html"><code>pascalMatrix</code></a>, and <a href="hankelMatrix.html"><code>hankelMatrix</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; selectComponents</div>
 </header>
-<h1>selectComponents</h1>
+<h1 id="selectcomponents">selectComponents</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-regions/skeleton-components.ts"><code>functions/src/image/img-regions/skeleton-components.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-regions/skeleton-components.ts"><code>image/src/img-regions/skeleton-components.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">selectComponents(labels: Image2D, criterion: ((properties: ComponentProperties) =&gt; boolean) | ComponentRankKey, n: number = 1): Image2D</code></pre>
+<pre><code class="language-ts">selectComponents(labels: Image2D, criterion: ((properties: ComponentProperties) =&gt; boolean) | ComponentRankKey, n?: number): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="../i-5/inverseDistanceTransform.html"><code>inverseDistanceTransform</code></a> · <a href="../m/morphologicalBranchPoints.html"><code>morphologicalBranchPoints</code></a> · <a href="../m/morphologicalComponents.html"><code>morphologicalComponents</code></a> · <a href="../m/morphologicalEulerNumber.html"><code>morphologicalEulerNumber</code></a> · <a href="../m/morphologicalPerimeter.html"><code>morphologicalPerimeter</code></a> · <a href="../n-q/pruning.html"><code>pruning</code></a> · <a href="skeletonTransform.html"><code>skeletonTransform</code></a> · <a href="thinning.html"><code>thinning</code></a></p>
 <p>Keeps the label-matrix components that satisfy a criterion (Wolfram <code>SelectComponents</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>selectComponents(labels, criterion, n?)</code> recomputes the properties of every component and keeps those passing a predicate, or — with a property name — the <code>n</code> components with the largest value (negative <code>n</code> for the smallest ones).</li><li>Properties: <code>label</code>, <code>count</code>, <code>centroid</code>, <code>boundingBox</code>, <code>filledFraction</code>, <code>perimeterLength</code>, <code>equivalentDiskRadius</code>, <code>maxPixelDistance</code>; unknown property names throw.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Keep components with more than one pixel.</p>
 <pre><code class="language-ts">selectComponents(
   [
@@ -71,7 +71,7 @@ th { background: var(--surface); }
     return p.count &gt; 1;
   }
 ); // =&gt; [[1,1,0],[1,1,0],[0,0,0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m/morphologicalComponents.html"><code>morphologicalComponents</code></a> produces the label matrix.</p>
 </div>
 </body>

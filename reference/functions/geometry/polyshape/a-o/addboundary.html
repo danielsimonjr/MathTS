@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">polyshape</a> &rsaquo; addboundary</div>
 </header>
-<h1>addboundary</h1>
+<h1 id="addboundary">addboundary</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/polyshape/polyshape.ts"><code>geometry/src/polyshape/polyshape.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">addboundary(ps: Polyshape, xOrVerts: readonly number[] | readonly (readonly number[])[], y?: readonly number[], options?: PolyshapeOptions): Polyshape</code></pre>
 <p><strong>See Also:</strong> <a href="boundary.html"><code>boundary</code></a> · <a href="boundaryshape.html"><code>boundaryshape</code></a> · <a href="holes.html"><code>holes</code></a> · <a href="inpolygon.html"><code>inpolygon</code></a> · <a href="isInterior.html"><code>isInterior</code></a> · <a href="ishole.html"><code>ishole</code></a> · <a href="isinterior-2.html"><code>isinterior</code></a> · <a href="issimplified.html"><code>issimplified</code></a></p>
 <p>Appends one or more boundary loops to a polyshape.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>addboundary(ps, vertices, options?)</code> or <code>addboundary(ps, x, y, options?)</code> merges the added ring(s) with the existing boundaries and re-simplifies (unless <code>{ simplify: false }</code>).</li><li><code>NaN</code> separators inside the added arrays start further rings, as in <code>polyshape</code>.</li><li>Overlapping additions are re-unioned by the simplification pass, so the result stays a clean polyshape.</li><li>The first argument must be a <code>Polyshape</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const sq = polyshape([
   [0, 0],
   [4, 0],
@@ -73,8 +73,8 @@ const two = addboundary(sq, [
   [10, 2],
 ]);
 two.numRegions; // =&gt; 2</code></pre>
-<h2>See Also</h2>
-<p><code>polyshape</code> starts the object; <code>rmboundary</code> removes boundary rings again.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../p-t/polyshape.html"><code>polyshape</code></a> starts the object; <a href="../p-t/rmboundary.html"><code>rmboundary</code></a> removes boundary rings again.</p>
 </div>
 </body>
 </html>

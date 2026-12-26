@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; deleteArrayElements</div>
 </header>
-<h1>deleteArrayElements</h1>
+<h1 id="deletearrayelements">deleteArrayElements</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/array-manipulation/editing.ts"><code>functions/src/typed/array-manipulation/editing.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">deleteArrayElements(arr: ArrayManipulationInput, obj: number | readonly number[] | readonly boolean[] | NumericTypedArray, axis?: number | null): ArrayManipulationOutput</code></pre>
 <p><strong>See Also:</strong> <a href="../a-1/appendArray.html"><code>appendArray</code></a> · <a href="../h-1/head.html"><code>head</code></a> · <a href="../i-1/insertArray.html"><code>insertArray</code></a> · <a href="../i-2/isuniform.html"><code>isuniform</code></a> · <a href="../t-1/tail.html"><code>tail</code></a></p>
 <p>Delete sub-arrays along an axis (<code>numpy.delete</code>), named <code>deleteElements</code> because <code>delete</code> is a reserved word.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>arr</code> — Array; with no <code>axis</code>, it flattens to 1-D first.</li><li><code>obj</code> — Index, index list, boolean mask, or TypedArray of indices; duplicates delete once.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">deleteArrayElements([1, 2, 3], 1); // =&gt; [1, 3]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-1/insertArray.html"><code>insertArray</code></a> and <a href="../a-1/appendArray.html"><code>appendArray</code></a> add elements.</p>
 </div>
 </body>

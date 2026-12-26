@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">trig-dispatch</a> &rsaquo; hypot</div>
 </header>
-<h1>hypot</h1>
+<h1 id="hypot">hypot</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-trigonometry"><code>@danielsimonjr/mathts-trigonometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/trigonometry/src/trig-dispatch/trigonometry.ts"><code>trigonometry/src/trig-dispatch/trigonometry.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,18 +60,18 @@ hypot(args_0: number | BigNumber, args_1: number | BigNumber, args_2: BigNumber)
 hypot(...args: unknown[]): number | BigNumber</code></pre>
 <p><strong>See Also:</strong> <a href="../a/acos.html"><code>acos</code></a> · <a href="../a/acosh.html"><code>acosh</code></a> · <a href="../a/acot.html"><code>acot</code></a> · <a href="../a/acsc.html"><code>acsc</code></a> · <a href="../a/asec.html"><code>asec</code></a> · <a href="../a/asin.html"><code>asin</code></a> · <a href="../a/asinh.html"><code>asinh</code></a> · <a href="../a/atan.html"><code>atan</code></a></p>
 <p>Hypotenuse <code>sqrt(a^2 + b^2)</code> without intermediate overflow.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>One argument returns its absolute value; two or more return <code>sqrt(sum of squares)</code>.</li><li>Mixed <code>number</code> and <code>BigNumber</code> arguments keep a <code>BigNumber</code> result at the configured precision.</li><li>An <code>Array</code> or <code>Matrix</code> argument counts all of its (flattened) entries.</li><li>Accepts <code>bigint</code> and <code>Fraction</code> entries, read as the <code>BigNumber</code> they equal.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">hypot(3, 4); // =&gt; 5
 hypot(3, 4, 12); // =&gt; 13</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">hypot([3, 4, 12]); // =&gt; 13</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">hypot(3, 4) === Math.hypot(3, 4); // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>cart2pol</code> and <code>cart2sph</code>, which use the overflow-safe norm internally.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="cart2pol.html"><code>cart2pol</code></a> and <a href="cart2sph.html"><code>cart2sph</code></a>, which use the overflow-safe norm internally.</p>
 </div>
 </body>
 </html>

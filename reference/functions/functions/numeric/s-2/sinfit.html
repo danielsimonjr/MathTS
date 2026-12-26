@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; sinfit</div>
 </header>
-<h1>sinfit</h1>
+<h1 id="sinfit">sinfit</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/regression-fits/named-curve-fits.ts"><code>functions/src/numeric/regression-fits/named-curve-fits.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">sinfit(vx: SplineVectorInput, vy: SplineVectorInput, vg?: SplineVectorInput): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../f-1/Fit.html"><code>Fit</code></a> · <a href="../l-1/LeastSquaresFit.html"><code>LeastSquaresFit</code></a> · <a href="../c-1/confidence.html"><code>confidence</code></a> · <a href="../g-h/genfit.html"><code>genfit</code></a> · <a href="../l-1/lgsfit.html"><code>lgsfit</code></a> · <a href="../l-1/linfit.html"><code>linfit</code></a> · <a href="../l-1/lnfit.html"><code>lnfit</code></a> · <a href="../m/medfit.html"><code>medfit</code></a></p>
 <p>Unit-frequency sine fit (Mathcad <code>sinfit</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>sinfit(vx, vy, vg, E?)</code> fits <code>a * sin(x + b) + c</code> — linear in <code>a cos b</code>, <code>a sin b</code> and <code>c</code>, so the fit is the exact least-squares solution; a guess <code>vg</code> selects the equivalent phase-amplitude pair nearest it, otherwise <code>a &gt;= 0</code> and <code>-pi &lt; b &lt;= pi</code>.</li><li>Abscissae are radians; the optional <code>E</code> adds the common caller weighting.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">sinfit([1, 2, 3, 4], [2.1, 3.9, 6.2, 7.8], [1, 0, 0]); // =&gt; [2.7738962247581966, -2.4553044699638096, 4.941232867516498]</code></pre>
-<h2>See Also</h2>
-<p><code>pwrfit</code> and <code>lgsfit</code> cover the other named nonlinear curves, and <code>linfit</code> fits free bases.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../p/pwrfit.html"><code>pwrfit</code></a> and <a href="../l-1/lgsfit.html"><code>lgsfit</code></a> cover the other named nonlinear curves, and <a href="../l-1/linfit.html"><code>linfit</code></a> fits free bases.</p>
 </div>
 </body>
 </html>

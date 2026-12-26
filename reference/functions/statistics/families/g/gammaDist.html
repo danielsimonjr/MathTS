@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; gammaDist</div>
 </header>
-<h1>gammaDist</h1>
+<h1 id="gammadist">gammaDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/gamma.ts"><code>statistics/src/families/gamma.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,21 +56,21 @@ th { background: var(--surface); }
 <pre><code class="language-ts">gammaDist(shape: f64, rateOrOptions?: f64 | GammaDistOptions): Distribution
 gammaDist(options: GammaDistNamedOptions): Distribution</code></pre>
 <p>Continuous gamma distribution, parameterized by shape and rate (or SciPy scale).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The positional second argument is the rate; pass <code>{ scale }</code> for SciPy parity, where <code>scale = 1/rate</code>.</li><li>Pass <code>{ shape, scale }</code> as the first argument for the named SciPy form; passing both <code>rate</code> and <code>scale</code> throws.</li><li>Shape, rate and scale must all be finite and strictly positive (<code>NaN</code>, <code>±Infinity</code> and non-positive values throw).</li><li><code>gammaDist(1, rate)</code> equals <code>exponentialDist(rate)</code>; the density at <code>x = 0</code> is infinite for a shape below 1.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">gammaDist(2, 2).mean; // =&gt; 1
 gammaDist(2, 2).pdf(1); // =&gt; 0.5413411329464507
 gammaDist(2, 2).cdf(1); // =&gt; 0.5939941502901617</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">gammaDist(2, { scale: 2 }).mean; // =&gt; 4
 gammaDist(2, { scale: 2 }).pdf(1); // =&gt; 0.15163266492815836</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">gammaDist(2, 2).variance; // =&gt; 0.5
 gammaDist(2, 2).skewness; // =&gt; 1.414213562373095
 gammaDist(2, 2).kurtosis; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e-f/exponentialDist.html"><code>exponentialDist</code></a>, <a href="../e-f/erlangDist.html"><code>erlangDist</code></a>, <a href="../c-d/chiSquaredDist.html"><code>chiSquaredDist</code></a>, and <a href="../g/generalizedGammaDist.html"><code>generalizedGammaDist</code></a>.</p>
 </div>
 </body>

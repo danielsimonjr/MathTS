@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; obsv</div>
 </header>
-<h1>obsv</h1>
+<h1 id="obsv">obsv</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/analysis.ts"><code>functions/src/control/analysis.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">obsv(aOrSys: ControlMatrixInput | LtiModelInput, CInput?: ControlMatrixInput): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-c/controllabilityMatrix.html"><code>controllabilityMatrix</code></a> · <a href="../a-c/ctrb.html"><code>ctrb</code></a> · <a href="../d/damp.html"><code>damp</code></a> · <a href="../d/dcgain.html"><code>dcgain</code></a> · <a href="../e-h/h2Norm.html"><code>h2Norm</code></a> · <a href="../e-h/hinfNorm.html"><code>hinfNorm</code></a> · <a href="../l-m/ltiNorm.html"><code>ltiNorm</code></a> · <a href="observabilityMatrix.html"><code>observabilityMatrix</code></a></p>
 <p>Observability matrix, the MATLAB name of <a href="observabilityMatrix.html"><code>observabilityMatrix</code></a>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>obsv(A, C)</code> builds the matrix from the two matrices, and <code>obsv(sys)</code> reads them from a model.</li><li>The matrix holds <code>[C; C A; C A^2; ...; C A^(n-1)]</code> with <code>n p</code> rows and <code>n</code> columns.</li><li>Full column rank <code>n</code> means every state can be reconstructed from the outputs.</li><li>The function returns the same matrix as <code>observabilityMatrix</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">obsv(
   [
     [0, 1],
@@ -67,7 +67,7 @@ th { background: var(--surface); }
   ],
   [[1, 0]]
 ); // =&gt; [[1,0],[0,1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="observabilityMatrix.html"><code>observabilityMatrix</code></a>, <a href="../a-c/ctrb.html"><code>ctrb</code></a>, <a href="../i-k/kalmanEstimator.html"><code>kalmanEstimator</code></a>.</p>
 </div>
 </body>

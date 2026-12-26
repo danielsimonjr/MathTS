@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; digraph</div>
 </header>
-<h1>digraph</h1>
+<h1 id="digraph">digraph</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1659/graph-object.ts"><code>functions/src/graph/parity-1659/graph-object.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -59,19 +59,18 @@ digraph(spec: GraphSpec): Digraph
 digraph(edges: readonly GraphEdgeInput[], options?: GraphConstructOptions): Digraph
 digraph(adj: NativeMatrixInput&lt;number[][]&gt;, optionsOrNames?: GraphConstructOptions | readonly string[]): Digraph
 digraph(s: readonly GraphNodeRef[], t: readonly GraphNodeRef[], weights?: number | readonly number[], numNodesOrNames?: number | readonly string[] | GraphConstructOptions, options?: GraphConstructOptions): Digraph
-digraph(existing: GraphLike): Digraph
-digraph(...args: unknown[]): Digraph</code></pre>
+digraph(existing: GraphLike): Digraph</code></pre>
 <p><strong>See Also:</strong> <a href="directedEdge.html"><code>directedEdge</code></a> · <a href="../g-1/graph.html"><code>graph</code></a></p>
 <p>Construct an immutable directed graph (MATLAB <code>digraph</code>, Mathematica directed <code>Graph</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Accepts the same call forms as <a href="../g-1/graph.html"><code>graph</code></a>: <code>digraph()</code>, <code>digraph(n)</code>, <code>digraph(adj)</code>, <code>digraph(s, t, weights?, numNodes?, options?)</code>, <code>digraph(edges)</code>, <code>digraph(spec)</code> and <code>digraph(existing)</code>.</li><li>An adjacency matrix is read asymmetrically: the entry at row <code>i</code>, column <code>j</code> adds the single edge <code>i</code> → <code>j</code>.</li><li><code>s</code> and <code>t</code> hold the source and target endpoints of each edge, so the edge count equals the array length; a repeated pair is a parallel edge.</li><li>The result satisfies <a href="../i-1/isDirectedGraph.html"><code>isDirectedGraph</code></a> and <a href="../i-1/isGraph.html"><code>isGraph</code></a>.</li><li>A vertex index must be a non-negative integer and a weight a finite number; any other value throws <code>TypeError</code> or <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const d = digraph([0, 1, 1], [1, 2, 0]);
 numNodes(d); // =&gt; 3
 numEdges(d); // =&gt; 3
 isDirectedGraph(d); // =&gt; true</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <p>The adjacency matrix form keeps the row-to-column direction:</p>
 <pre><code class="language-ts">const a = [
   [0, 1],
@@ -80,7 +79,7 @@ isDirectedGraph(d); // =&gt; true</code></pre>
 const m = digraph(a);
 numNodes(m); // =&gt; 2
 numEdges(m); // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g-1/graph.html"><code>graph</code></a>, <a href="directedEdge.html"><code>directedEdge</code></a>, <a href="../a-b/addEdge.html"><code>addEdge</code></a>, <a href="../i-1/isDirectedGraph.html"><code>isDirectedGraph</code></a>.</p>
 </div>
 </body>

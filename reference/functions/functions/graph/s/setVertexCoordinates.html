@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; setVertexCoordinates</div>
 </header>
-<h1>setVertexCoordinates</h1>
+<h1 id="setvertexcoordinates">setVertexCoordinates</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1661/vertex-presentation.ts"><code>functions/src/graph/parity-1661/vertex-presentation.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,10 +58,10 @@ setVertexCoordinates(input: GraphInput, vertex: GraphNodeRef, coordinates: reado
 setVertexCoordinates(input: GraphInput, coordinates: readonly (readonly [number, number])[] | GraphLayoutOptions | GraphNodeRef, point?: readonly [number, number]): Graph</code></pre>
 <p><strong>See Also:</strong> <a href="setVertexLabels.html"><code>setVertexLabels</code></a> · <a href="setVertexShape.html"><code>setVertexShape</code></a> · <a href="setVertexShapeFunction.html"><code>setVertexShapeFunction</code></a> · <a href="setVertexSize.html"><code>setVertexSize</code></a> · <a href="setVertexStyle.html"><code>setVertexStyle</code></a> · <a href="../v-1/vertexCoordinates.html"><code>vertexCoordinates</code></a> · <a href="../v-1/vertexLabels.html"><code>vertexLabels</code></a> · <a href="../v-2/vertexShape.html"><code>vertexShape</code></a></p>
 <p>Return a new graph with vertex coordinates.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>setVertexCoordinates(g, points)</code> gives one <code>[x, y]</code> point per vertex.</li><li><code>setVertexCoordinates(g, options)</code> runs <a href="../g-1/graphLayout.html"><code>graphLayout</code></a> with those options and stores its result.</li><li><code>setVertexCoordinates(g, vertex, point)</code> sets one vertex.</li><li><a href="../v-1/vertexCoordinates.html"><code>vertexCoordinates</code></a> reads the stored points.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const g = setVertexCoordinates(cycleGraph(4), [
   [0, 0],
   [1, 0],
@@ -69,7 +69,7 @@ setVertexCoordinates(input: GraphInput, coordinates: readonly (readonly [number,
   [0, 1],
 ]);
 vertexCoordinates(g); // =&gt; [[0,0],[1,0],[1,1],[0,1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../v-1/vertexCoordinates.html"><code>vertexCoordinates</code></a>, <a href="../g-1/graphLayout.html"><code>graphLayout</code></a>, <a href="setVertexSize.html"><code>setVertexSize</code></a>.</p>
 </div>
 </body>

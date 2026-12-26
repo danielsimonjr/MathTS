@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; multidfit</div>
 </header>
-<h1>multidfit</h1>
+<h1 id="multidfit">multidfit</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/regression-fits/named-curve-fits.ts"><code>functions/src/numeric/regression-fits/named-curve-fits.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">multidfit(X: readonly (readonly number[])[], Y: PredictorInput, G: SplineVectorInput, F: (x: number[], u: number[]) =&gt; number): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../f-1/Fit.html"><code>Fit</code></a> · <a href="../l-1/LeastSquaresFit.html"><code>LeastSquaresFit</code></a> · <a href="../c-1/confidence.html"><code>confidence</code></a> · <a href="../g-h/genfit.html"><code>genfit</code></a> · <a href="../l-1/lgsfit.html"><code>lgsfit</code></a> · <a href="../l-1/linfit.html"><code>linfit</code></a> · <a href="../l-1/lnfit.html"><code>lnfit</code></a> · <a href="medfit.html"><code>medfit</code></a></p>
 <p>Nonlinear fit of several independent variables (Mathcad <code>multidfit</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>multidfit(X, Y, G, F)</code> fits the model of one design row <code>(x, u) =&gt; y</code> to the results <code>Y</code> — a vector, or a matrix whose columns hold replicates padded with <code>NaN</code> — from the guess <code>G</code>.</li><li>The result is the parameter vector; units run through as in the other Mathcad fits.</li><li>One column per variable; the model reads a row via destructuring.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A bilinear model on four design rows:</p>
 <pre><code class="language-ts">const X = [
   [1, 2],
@@ -68,8 +68,8 @@ th { background: var(--surface); }
   [4, 4],
 ];
 multidfit(X, [5, 4, 13, 12], [1, 1], (x, u) =&gt; u[0] * x[0] + u[1] * x[1]); // =&gt; [1, 2]</code></pre>
-<h2>See Also</h2>
-<p><code>genfit</code> handles one variable, and <code>nlmefit</code> adds the mixed-effects layer.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../g-h/genfit.html"><code>genfit</code></a> handles one variable, and <a href="../n/nlmefit.html"><code>nlmefit</code></a> adds the mixed-effects layer.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; eccentricityCentrality</div>
 </header>
-<h1>eccentricityCentrality</h1>
+<h1 id="eccentricitycentrality">eccentricityCentrality</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1659/structural-measures.ts"><code>functions/src/graph/parity-1659/structural-measures.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">eccentricityCentrality(input: GraphInput, options: EccentricityCentralityOptions = {}): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../c/condensation.html"><code>condensation</code></a> · <a href="../c/connectedGraphComponents.html"><code>connectedGraphComponents</code></a> · <a href="../d/degreeCentrality.html"><code>degreeCentrality</code></a> · <a href="edgeBetweennessCentrality.html"><code>edgeBetweennessCentrality</code></a> · <a href="edgeConnectivity.html"><code>edgeConnectivity</code></a> · <a href="../g-1/globalClusteringCoefficient.html"><code>globalClusteringCoefficient</code></a> · <a href="../g-1/graphAssortativity.html"><code>graphAssortativity</code></a> · <a href="../g-1/graphDiameter.html"><code>graphDiameter</code></a></p>
 <p>Eccentricity centrality: the reciprocal of each vertex eccentricity.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Computes <code>1 / eccentricity(v)</code>, where <code>eccentricity(v)</code> is the largest shortest-path distance from <code>v</code>.</li><li>A disconnected vertex, or a single-vertex graph, reports <code>0</code>.</li><li><code>options.directed</code> and <code>options.weighted</code> select how the distances are read; distances are unweighted unless asked otherwise.</li><li><a href="../v-1/vertexEccentricity.html"><code>vertexEccentricity</code></a> returns the eccentricity itself.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">eccentricityCentrality(pathGraph(4)); // =&gt; [0.3333333333333333,0.5,0.5,0.3333333333333333]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../v-1/vertexEccentricity.html"><code>vertexEccentricity</code></a>, <a href="../d/degreeCentrality.html"><code>degreeCentrality</code></a>, <a href="../g-1/graphRadius.html"><code>graphRadius</code></a>.</p>
 </div>
 </body>

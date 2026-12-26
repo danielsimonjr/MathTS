@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; carlsonRM</div>
 </header>
-<h1>carlsonRM</h1>
+<h1 id="carlsonrm">carlsonRM</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/integrals-and-elliptic/carlson-complex.ts"><code>functions/src/special/integrals-and-elliptic/carlson-complex.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,11 +58,12 @@ carlsonRM(x: number | Complex, y: number | Complex, rho: number | Complex): numb
 carlsonRM(x: number | Complex, y: number | Complex, rho: number | Complex): number | Complex</code></pre>
 <p><strong>See Also:</strong> <a href="carlsonRE.html"><code>carlsonRE</code></a> · <a href="carlsonRG.html"><code>carlsonRG</code></a> · <a href="carlsonRK.html"><code>carlsonRK</code></a> · <a href="../e/elliprg.html"><code>elliprg</code></a></p>
 <p>Complete elliptic integral of the third kind in Carlson's form, <code>RM(x, y, rho) = 4/(3 pi) RJ(x, y, 0, rho)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Mathematica <code>CarlsonRM</code>, with <code>RM(x, x, x) = x^(-3/2)</code>. For real <code>x, y &gt; 0</code> and <code>rho &lt; 0</code> the result is the Cauchy principal value (DLMF 19.20.14).</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">carlsonRM(1, 1, 1); // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="carlsonRK.html"><code>carlsonRK</code></a>, <a href="carlsonRE.html"><code>carlsonRE</code></a>.</p>
 </div>
 </body>

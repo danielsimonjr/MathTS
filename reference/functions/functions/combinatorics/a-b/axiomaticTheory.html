@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; axiomaticTheory</div>
 </header>
-<h1>axiomaticTheory</h1>
+<h1 id="axiomatictheory">axiomaticTheory</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/discrete-algorithms.ts"><code>functions/src/combinatorics/discrete-algorithms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">axiomaticTheory(name: string, symbols?: Readonly&lt;Record&lt;string, string&gt;&gt;): AxiomaticTheoryResult</code></pre>
 <p><strong>See Also:</strong> <a href="../c-e/clusteringTree.html"><code>clusteringTree</code></a> · <a href="../f-g/findEquationalProof.html"><code>findEquationalProof</code></a> · <a href="../f-g/findShortestTour.html"><code>findShortestTour</code></a> · <a href="../f-g/generateSymmetricKey.html"><code>generateSymmetricKey</code></a> · <a href="../s-u/substitutionSystem.html"><code>substitutionSystem</code></a></p>
 <p>Retrieve the axioms and operator arities of a standard algebraic theory.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>axiomaticTheory(name)</code> returns an <code>AxiomaticTheoryResult</code> with <code>operators</code> and the equational <code>axioms</code> of a named theory.</li><li>Supported names include <code>GroupTheory</code>, <code>AbelianGroupTheory</code>, <code>MonoidTheory</code>, <code>RingTheory</code>, <code>BooleanAlgebra</code>, <code>LatticeTheory</code>, and <code>PeanoArithmetic</code>, case-insensitively.</li><li>The optional <code>symbols</code> map renames operators and constants; an unknown theory throws <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">axiomaticTheory('GroupTheory').name; // =&gt; &quot;GroupTheory&quot;
 axiomaticTheory('GroupTheory').axioms.length; // =&gt; 5</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">axiomaticTheory('MonoidTheory').operators; // =&gt; {&quot;mul&quot;:2,&quot;e&quot;:0}
 axiomaticTheory('BooleanAlgebra').operators.mul; // =&gt; undefined</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-g/findEquationalProof.html"><code>findEquationalProof</code></a> for proving theorems from the axioms and <a href="../n-r/proofObject.html"><code>proofObject</code></a> for checking a proof.</p>
 </div>
 </body>

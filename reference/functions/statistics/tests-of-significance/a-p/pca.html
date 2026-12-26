@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">tests-of-significance</a> &rsaquo; pca</div>
 </header>
-<h1>pca</h1>
+<h1 id="pca">pca</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/tests-of-significance/pca.ts"><code>statistics/src/tests-of-significance/pca.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">pca(dataInput: NativeMatrixInput&lt;f64[][]&gt;, options?: PcaOptions): PcaResult</code></pre>
 <p><strong>See Also:</strong> <a href="principalComponentAnalysis.html"><code>principalComponentAnalysis</code></a></p>
 <p>MATLAB-compatible principal component analysis via SVD.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>pca(data, options?)</code> returns the loadings <code>coeff</code>, the scores <code>score</code>, the covariance eigenvalues <code>latent</code>, Hotelling's T^2 <code>tsquared</code>, the percentage of variance <code>explained</code> (summing to 100) and the means <code>mu</code>.</li><li>Options: <code>centered</code>, <code>weights</code>, <code>variableWeights</code> ('variance' or a positive vector), <code>numComponents</code> and <code>economy</code>, plus the MATLAB PascalCase aliases.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const res = pca([
   [1, 2],
   [3, 4],
@@ -67,7 +67,7 @@ th { background: var(--surface); }
   [7, 8],
 ]);
 res.explained; // =&gt; [99.22799236939467, 0.7720076306053368]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="principalComponentAnalysis.html"><code>principalComponentAnalysis</code></a> is the SciPy-style form with fractions.</p>
 </div>
 </body>

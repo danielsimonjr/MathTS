@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; davisDist</div>
 </header>
-<h1>davisDist</h1>
+<h1 id="davisdist">davisDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/extended-families/bessel-laws.ts"><code>statistics/src/families/extended-families/bessel-laws.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">davisDist(b: number, n: number, mu?: number): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="../g/generalizedHyperbolicDist.html"><code>generalizedHyperbolicDist</code></a> · <a href="../g/generalizedInverseGaussianDist.html"><code>generalizedInverseGaussianDist</code></a> · <a href="../h-j/hyperbolicDist.html"><code>hyperbolicDist</code></a></p>
 <p>Davis distribution: the law of <code>mu + b/Y</code> for a Planck-distributed <code>Y</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The scale <code>b &gt; 0</code> and shape <code>n &gt; 1</code>; <code>mu</code> is the lower end of the support.</li><li><code>Y</code> has density proportional to <code>y^(n-1)/(exp(y) - 1)</code>.</li><li>The moment of order <code>r</code> exists for <code>n &gt; r + 1</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">davisDist(1, 4).mean; // =&gt; 0.3702088451087163</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-q/planckDist.html"><code>planckDist</code></a>, <a href="../g/gammaDist.html"><code>gammaDist</code></a>, <a href="../h-j/inverseGammaDist.html"><code>inverseGammaDist</code></a>, and <a href="../k-l/lindleyDist.html"><code>lindleyDist</code></a>.</p>
 </div>
 </body>

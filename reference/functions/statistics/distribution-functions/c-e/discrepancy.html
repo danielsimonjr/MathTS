@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-functions</a> &rsaquo; discrepancy</div>
 </header>
-<h1>discrepancy</h1>
+<h1 id="discrepancy">discrepancy</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-functions/qmc-discrepancy.ts"><code>statistics/src/distribution-functions/qmc-discrepancy.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">discrepancy(sample: readonly (readonly number[])[], options?: DiscrepancyOptions): number</code></pre>
 <p><strong>See Also:</strong> <a href="../f-k/geometricDiscrepancy.html"><code>geometricDiscrepancy</code></a> · <a href="../r-w/scale.html"><code>scale</code></a> · <a href="../r-w/updateDiscrepancy.html"><code>updateDiscrepancy</code></a></p>
 <p>Discrepancy of a 2-D point set (<code>scipy.stats.qmc.discrepancy</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Measures how far a <code>[0, 1]^d</code> point set is from uniform; lower is more uniform.</li><li>Methods: <code>'CD'</code> (centered, default), <code>'WD'</code> (wrap-around), <code>'MD'</code> (mixture), and <code>'L2-star'</code>. <code>{ workers }</code> is accepted for SciPy API compatibility.</li><li><code>{ iterative: true }</code> computes the value for an upcoming incremental update through <a href="../r-w/updateDiscrepancy.html"><code>updateDiscrepancy</code></a>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">discrepancy([
   [0.25, 0.25],
   [0.75, 0.75],
 ]); // =&gt; 0.06228298611111094</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r-w/updateDiscrepancy.html"><code>updateDiscrepancy</code></a>.</p>
 </div>
 </body>

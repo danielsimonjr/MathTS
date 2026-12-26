@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">(root)</a> &rsaquo; vec3Scale</div>
 </header>
-<h1>vec3Scale</h1>
+<h1 id="vec3scale">vec3Scale</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/kernels.generated.ts"><code>geometry/src/kernels.generated.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">vec3Scale(out: Out, a: In, s: number, outOff?: number, aOff?: number): Out</code></pre>
 <p><strong>See Also:</strong> <a href="mat3Inverse.html"><code>mat3Inverse</code></a> · <a href="mat3MulVec.html"><code>mat3MulVec</code></a> · <a href="mat3Multiply.html"><code>mat3Multiply</code></a> · <a href="mat3Transpose.html"><code>mat3Transpose</code></a> · <a href="quatConjugate.html"><code>quatConjugate</code></a> · <a href="quatIntegrate.html"><code>quatIntegrate</code></a> · <a href="quatMultiply.html"><code>quatMultiply</code></a> · <a href="quatNormalize.html"><code>quatNormalize</code></a></p>
 <p>Scales a 3-vector component-wise by a scalar, with an out-first kernel signature.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Computes <code>(s·a0, s·a1, s·a2)</code>; <code>out</code> can be the same array as <code>a</code>.</li><li>Write lands at <code>outOff</code>, read starts at <code>aOff</code>; both default to <code>0</code>.</li><li>Allocation-free; only the three target components are written.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">vec3Scale([0, 0, 0], [1, -2, 4], 0.5); // =&gt; [0.5, -1, 2]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">const scaled = vec3Scale([0, 0, 0], [2, 3, 6], 2);
 scaled; // =&gt; [4, 6, 12]
 vec3Length(scaled); // =&gt; 14</code></pre>
 <p>Scaling by <code>s</code> multiplies the length by <code>|s|</code> (here <code>2 · 7 = 14</code>).</p>
-<h2>See Also</h2>
-<p><code>vec3Normalize</code> divides by the length; <code>vec3ScaleAndAdd</code> accumulates; <code>vec2Scale</code> is the 2-D counterpart.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="vec3Normalize.html"><code>vec3Normalize</code></a> divides by the length; <a href="vec3ScaleAndAdd.html"><code>vec3ScaleAndAdd</code></a> accumulates; <a href="vec2Scale.html"><code>vec2Scale</code></a> is the 2-D counterpart.</p>
 </div>
 </body>
 </html>

@@ -48,25 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; offsetstrel</div>
 </header>
-<h1>offsetstrel</h1>
+<h1 id="offsetstrel">offsetstrel</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-morph/structuring.ts"><code>functions/src/image/img-morph/structuring.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-morph/structuring.ts"><code>image/src/img-morph/structuring.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">offsetstrel(neighborhood: NDImage, height: NDImage): StructuringElement
-offsetstrel(shape: 'ball', radius: number, ballHeight: number): StructuringElement
-offsetstrel(neighborhood: NDImage | 'ball', height: NDImage | number, ballHeight?: number): StructuringElement</code></pre>
+offsetstrel(shape: 'ball', radius: number, ballHeight: number): StructuringElement</code></pre>
 <p><strong>See Also:</strong> <a href="../c/conndef.html"><code>conndef</code></a> · <a href="../g/generateBinaryStructure.html"><code>generateBinaryStructure</code></a> · <a href="../s-v/strel.html"><code>strel</code></a></p>
 <p>Non-flat structuring element with per-cell heights (MATLAB <code>offsetstrel</code>).</p>
-<h2>Details</h2>
-<ul><li><code>offsetstrel(neighborhood, height)</code> pairs a binary neighborhood with a height matrix of the same shape; <code>offsetstrel('ball', radius, ballHeight)</code> builds the MATLAB hemisphere element with height <code>ballHeight</code> at the centre.</li><li>The returned object carries <code>{ neighborhood, height }</code>; grey <a href="../i-3/imdilate.html"><code>imdilate</code></a>/<a href="../i-3/imerode.html"><code>imerode</code></a> subtract or add the height at each cell.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>offsetstrel(neighborhood, height)</code> pairs a binary neighborhood with a height matrix of the same shape; <code>offsetstrel('ball', radius, ballHeight)</code> builds the MATLAB hemisphere element with height <code>ballHeight</code> at the centre.</li><li>The returned object carries <code>{ neighborhood, height }</code>; grey <a href="../i-4/imdilate.html"><code>imdilate</code></a>/<a href="../i-4/imerode.html"><code>imerode</code></a> subtract or add the height at each cell.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">offsetstrel([[1, 1]], [[2, 3]]); // =&gt; {&quot;neighborhood&quot;:[[1,1]],&quot;height&quot;:[[2,3]]}</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <p>The ball element is the disk with a height cone.</p>
 <pre><code class="language-ts">offsetstrel('ball', 1, 2); // =&gt; {&quot;neighborhood&quot;:[[0,1,0],[1,1,1],[0,1,0]],&quot;height&quot;:[[0,0,0],[0,2,0],[0,0,0]]}</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-v/strel.html"><code>strel</code></a> is the flat binary element, and <a href="../g/greyDilation.html"><code>greyDilation</code></a> applies heights via its <code>structure</code> option.</p>
 </div>
 </body>

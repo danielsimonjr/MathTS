@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; stabilityMargins</div>
 </header>
-<h1>stabilityMargins</h1>
+<h1 id="stabilitymargins">stabilityMargins</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/frequency-analysis/stability-margins.ts"><code>functions/src/control/frequency-analysis/stability-margins.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">stabilityMargins(sys: LtiModelInput | DelayStateSpaceModel, options: MarginOptions = {}): StabilityMarginMarker[]</code></pre>
 <p><strong>See Also:</strong> <a href="../e-h/feedbackSector.html"><code>feedbackSector</code></a> · <a href="../e-h/gainMargins.html"><code>gainMargins</code></a> · <a href="../e-h/gainPhaseMargins.html"><code>gainPhaseMargins</code></a> · <a href="../n-o/nicholsGridLines.html"><code>nicholsGridLines</code></a> · <a href="../n-o/nyquistGridLines.html"><code>nyquistGridLines</code></a> · <a href="../p-r/phaseMargins.html"><code>phaseMargins</code></a></p>
 <p>Stability margins as markers in the Nyquist plane.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns one marker per margin, with the response at the crossover and the critical point.</li><li>Each marker names its <code>kind</code>, so a gain marker and a phase marker are distinguishable.</li><li>Input, output and internal delays are exact, and <code>options.feedbackType</code> selects the feedback sign.</li><li>This is the data behind the <code>StabilityMargins</code> plot option; <a href="../l-m/margin.html"><code>margin</code></a> reports the numeric margins.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">stabilityMargins(tf([4], [1, 3, 3, 1])).find((m) =&gt; m.kind === 'gain').response.re; // =&gt; -0.5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../l-m/margin.html"><code>margin</code></a>, <a href="../a-c/allmargin.html"><code>allmargin</code></a>, <a href="../n-o/nyquistGridLines.html"><code>nyquistGridLines</code></a>.</p>
 </div>
 </body>

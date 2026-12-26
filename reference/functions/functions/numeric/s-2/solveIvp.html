@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; solveIvp</div>
 </header>
-<h1>solveIvp</h1>
+<h1 id="solveivp">solveIvp</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode-1634/solve-ivp.ts"><code>functions/src/numeric/ode-1634/solve-ivp.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">solveIvp(fun: OdeRhs | VectorizedOdeRhs, tSpan: readonly number[], y0: number | readonly number[], options: SolveIvpOptions = {}): SolveIvpResult</code></pre>
 <p><strong>See Also:</strong> <a href="../o/odesolve.html"><code>odesolve</code></a> · <a href="../o/odextend.html"><code>odextend</code></a></p>
 <p>General IVP solver with method dispatch (SciPy <code>solve_ivp</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>solveIvp(fun, tSpan, y0, options?)</code> integrates an explicit or mass-matrix system with a chosen method — <code>RK45</code>, <code>DOP853</code>, <code>LSODA</code>, <code>BDF</code>, <code>Radau</code>, trapezoid and Adams variants — returning the unified <code>{ t, y, sol, stats, ... }</code> result; <code>options.method</code>, tolerances, events, dense output, Jacobian and mass matrix complete the family surface.</li><li>The dense interpolant <code>sol</code> reads through <code>deval</code>; <code>odesolve</code> wraps the same engine in the Mathcad form.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Integrate and read the dense value:</p>
 <pre><code class="language-ts">solveIvp((t, y) =&gt; y, [0, 1], [1]).y.at(-1)[0]; // =&gt; 2.7183269995016897</code></pre>
-<h2>See Also</h2>
-<p><code>dop853</code>, <code>ode113</code>, <code>lsoda</code> are the fixed-method entries, and <code>odeint</code> maps SciPy's LSODA form.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../d/dop853.html"><code>dop853</code></a>, <a href="../o/ode113.html"><code>ode113</code></a>, <a href="../l-1/lsoda.html"><code>lsoda</code></a> are the fixed-method entries, and <a href="../o/odeint.html"><code>odeint</code></a> maps SciPy's LSODA form.</p>
 </div>
 </body>
 </html>

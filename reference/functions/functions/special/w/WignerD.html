@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; WignerD</div>
 </header>
-<h1>WignerD</h1>
+<h1 id="wignerd">WignerD</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/wave-and-other/spherical-legendre.ts"><code>functions/src/special/wave-and-other/spherical-legendre.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -59,11 +59,12 @@ WignerD(indices: readonly [number, number, number], psi: number, theta: number, 
 WignerD(indices: readonly [number, number, number], ...angles: number[]): number | Complex</code></pre>
 <p><strong>See Also:</strong> <a href="../s-2/sphHarmYAll.html"><code>sphHarmYAll</code></a> · <a href="../s-2/sphLegendreP.html"><code>sphLegendreP</code></a> · <a href="../s-2/sphLegendrePAll.html"><code>sphLegendrePAll</code></a></p>
 <p>Wigner D-function <code>&lt;j m1| exp(-i theta J_y) |j m2&gt;</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Wolfram <code>WignerD[{j, m1, m2}, theta]</code>: the 3-argument short form computes the small <code>d</code>-matrix from one Jacobi polynomial; adding the azimuth <code>phi</code> gives the full phase form as a <code>Complex</code>.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">WignerD([1, 0, 0], 0.5); // =&gt; 0.8775825618903728</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-2/sphHarmYAll.html"><code>sphHarmYAll</code></a>.</p>
 </div>
 </body>

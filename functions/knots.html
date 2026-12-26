@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>@danielsimonjr/mathts-knots — MathTS Reference</title>
+<style>
+:root { --bg: #f2f4f8; --surface: #eff0f1; --surface-active: #d6d8da; --border: #c5c7c9;
+  --text: #222; --text-strong: #000; --text2: #5e5e5e; --accent: #1f70c2; --focus: #3584e4;
+  --green: #108024; --purple: #572be7; --orange: #a55c0e; --pink: #be3989; --red: #cf222e;
+  --code-bg: #eff0f1; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg: #2b2e33; --surface: #1e2024; --surface-active: #5d5d6a; --border: #9096a2;
+  --text: #f5f5f5; --text-strong: #fff; --text2: #dddddd; --accent: #00aff4; --focus: #4c97f2;
+  --green: #6cff87; --purple: #a280ff; --orange: #e07d13; --pink: #ff4db8; --red: #ff6b6b;
+  --code-bg: #1e2024; color-scheme: dark; } }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; font-size: 16px; background: var(--bg); color: var(--text); line-height: 1.6; }
+h1, h2, h3 { line-height: 1.2; color: var(--text-strong); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+*:focus-visible { outline: 2px solid var(--focus); }
+code, pre, .mono { font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+code { background: var(--code-bg); padding: 0.2em 0.4em; border-radius: 0.8em; font-size: 0.875rem; }
+.search-box { width: 100%; padding: 0.6rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 0.8em; color: var(--text); font-size: 1rem; margin: 1.5rem 0; }
+.search-box:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
+header { border-bottom: 1px solid var(--border); }
+footer { margin-top: 3rem; padding: 1rem 0; border-top: 1px solid var(--border); color: var(--text2); font-size: 0.85rem; text-align: center; }
+.container { max-width: 960px; margin: 0 auto; padding: 2rem; }
+header { padding-bottom: 1rem; margin-bottom: 2rem; }
+h1 { font-size: 1.75rem; font-weight: 600; }
+h1 span { color: var(--accent); }
+.breadcrumb { font-size: 0.85rem; color: var(--text2); margin-bottom: 0.5rem; }
+.breadcrumb a { color: var(--accent); text-decoration: none; }
+.cat-desc { color: var(--text2); margin-top: 0.5rem; }
+.cat-count { color: var(--text2); font-size: 0.75rem; font-weight: 400; }
+.func-card { background: var(--bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 1.25rem; margin-bottom: 1rem; }
+.func-card:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.func-name { font-size: 1.15rem; font-weight: 700; color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+.func-name a { color: inherit; }
+.func-desc { margin: 0.5rem 0; color: var(--text); }
+.func-section { margin-top: 0.75rem; }
+.func-section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text2); letter-spacing: 0.05em; margin-bottom: 0.25rem; }
+.example { background: var(--code-bg); border: 1px solid var(--border); padding: 10px; border-radius: 0.8em; font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; font-size: 0.875rem; margin-top: 0.25rem; color: var(--text); white-space: pre-wrap; }
+.meta { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.85rem; margin-top: 0.5rem; }
+.meta .k { color: var(--text2); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; margin-right: 0.35rem; }
+.types { color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+.accel { color: var(--orange); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+.undocumented { color: var(--text2); font-style: italic; }
+.prose { color: var(--text2); }
+h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div class="breadcrumb"><a href="../index.html">MathTS Reference</a> &rsaquo; @danielsimonjr/mathts-knots</div>
+  <h1><span>@danielsimonjr/mathts-knots</span> (39)</h1>
+  <p class="cat-desc">Oriented diagrams and link polynomials</p>
+</header>
+
+<input type="text" class="search-box" aria-label="Filter @danielsimonjr/mathts-knots" placeholder="Filter @danielsimonjr/mathts-knots..." oninput="filterFuncs(this.value)">
+<h2 class="cat-heading" id="cat--root-">(root) <span class="cat-count">39</span></h2>
+<div class="func-card" id="alexanderPolynomial" data-name="alexanderpolynomial">
+  <div class="func-name"><a href="../reference/functions/knots/(root)/a-m/alexanderPolynomial.html">alexanderPolynomial</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(strands: number, word: readonly number[]): LaurentPolynomial</div>
+  </div>
+</div>
+<div class="func-card" id="analyzeDiagram" data-name="analyzediagram">
+  <div class="func-name"><a href="../reference/functions/knots/(root)/a-m/analyzeDiagram.html">analyzeDiagram</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(diagram: PlanarDiagram): DiagramAnalysis</div>
+  </div>
+</div>
+<div class="func-card" id="braidClosure" data-name="braidclosure">
+  <div class="func-name"><a href="../reference/functions/knots/(root)/a-m/braidClosure.html">braidClosure</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(strands: number, word: readonly number[]): PlanarDiagram</div>
+  </div>
+</div>
+<div class="func-card" id="braidEqual" data-name="braidequal">
+  <div class="func-name"><a href="../reference/functions/knots/(root)/a-m/braidEqual.html">braidEqual</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(strands: number, left: readonly number[], right: readonly number[]): boolean</div>
+  </div>
+</div>
+<div class="func-card" id="colouredJonesPolynomial" data-name="colouredjonespolynomial">
+  <div class="func-name"><a href="../reference/functions/knots/(root)/a-m/colouredJonesPolynomial.html">colouredJonesPolynomial</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(diagram: PlanarDiagram, colour: number): LaurentPolynomial</div>
+  </div>
+</div>
+<div class="func-card" id="connectedSum" data-name="connectedsum">
+  <div class="func-name"><a href="../reference/functions/knots/(root)/a-m/connectedSum.html">connectedSum</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(a: PlanarDiagram, b: PlanarDiagram): PlanarDiagram</div>
+  </div>
+</div>
+<div class="func-card" id="conwayPolynomial" data-name="conwaypolynomial">
+  <div class="func-name"><a href="../reference/functions/knots/(root)/a-m/conwayPolynomial.html">conwayPolynomial</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(strands: number, word: readonly number[]): LaurentPolynomial</div>
+  </div>
+</div>
+<div class="func-card" id="diagramFromDowker" data-name="diagramfromdowker">
+  <div class="func-name"><a href="../reference/functions/knots/(root)/a-m/diagramFromDowker.html">diagramFromDowker</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(code: DowkerCode): PlanarDiagram</div>
+  </div>
+</div>
+<div class="func-card" id="diagramFromGauss" data-name="diagramfromgauss">
+  <div class="func-name"><a href="../reference/functions/knots/(root)/a-m/diagramFromGauss.html">diagramFromGauss</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(code: GaussCode): PlanarDiagram</div>
+  </div>
+</div>
+<div class="func-card" id="dowkerCode" data-name="dowkercode">
+  <div class="func-name"><a href="../reference/functions/knots/(root)/a-m/dowkerCode.html">dowkerCode</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(diagram: PlanarDiagram): DowkerCode</div>
+  </div>
+</div>
+<div class="func-card" id="foxColourings" data-name="foxcolourings">
+  <div class="func-name"><a href="../reference/functions/knots/(root)/a-m/foxColourings.html">foxColourings</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(diagram: PlanarDiagram, p: number): bigint</div>
+  </div>
+</div>
+<div class="func-card" id="garsideNormalForm" data-name="garsidenormalform">
+  <div class="func-name"><a href="../reference/functions/knots/(root)/a-m/garsideNormalForm.html">garsideNormalForm</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(strands: number, word: readonly number[]): GarsideForm</div>
+  </div>
+</div>
+<div class="func-card" id="gaussCode" data-name="gausscode">
+  <div class="func-name"><a href="../reference/functions/knots/(root)/a-m/gaussCode.html">gaussCode</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(diagram: PlanarDiagram): GaussCode</div>
+  </div>
+</div>
+<div class="func-card" id="goeritzMatrix" data-name="goeritzmatrix">
+  <div class="func-name"><a href="../reference/functions/knots/(root)/a-m/goeritzMatrix.html">goeritzMatrix</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(diagram: PlanarDiagram): GoeritzForm</div>
+  </div>
+</div>
+<div class="func-card" id="homflyPolynomial" data-name="homflypolynomial">
+  <div class="func-name"><a href="../reference/functions/knots/(root)/a-m/homflyPolynomial.html">homflyPolynomial</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(strands: number, word: readonly number[]): LaurentPolynomial</div>
+  </div>
+</div>
+<div class="func-card" id="insertReidemeisterI" data-name="insertreidemeisteri">
+  <div class="func-name"><a href="../reference/functions/knots/(root)/a-m/insertReidemeisterI.html">insertReidemeisterI</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(diagram: PlanarDiagram, position: ArcPosition, sign?: 1 | -1, overFirst?: boolean): PlanarDiagram</div>
+  </div>
+</div>
+<div class="func-card" id="insertReidemeisterII" data-name="insertreidemeisterii">
+  <div class="func-name"><a href="../reference/functions/knots/(root)/a-m/insertReidemeisterII.html">insertReidemeisterII</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(diagram: PlanarDiagram, over: ArcPosition, under: ArcPosition, sign?: 1 | -1): PlanarDiagram</div>
+  </div>
+</div>
+<div class="func-card" id="jonesPolynomial" data-name="jonespolynomial">
+  <div class="func-name"><a href="../reference/functions/knots/(root)/a-m/jonesPolynomial.html">jonesPolynomial</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(diagram: PlanarDiagram, method?: BracketMethod): LaurentPolynomial</div>
+  </div>
+</div>
+<div class="func-card" id="kauffmanBracket" data-name="kauffmanbracket">
+  <div class="func-name"><a href="../reference/functions/knots/(root)/a-m/kauffmanBracket.html">kauffmanBracket</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(diagram: PlanarDiagram, method?: BracketMethod): LaurentPolynomial</div>
+  </div>
+</div>
+<div class="func-card" id="khovanovHomology" data-name="khovanovhomology">
+  <div class="func-name"><a href="../reference/functions/knots/(root)/a-m/khovanovHomology.html">khovanovHomology</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(diagram: PlanarDiagram, coefficients?: 'Z' | 'Q'): KhovanovGroup[]</div>
+  </div>
+</div>
+<div class="func-card" id="levineTristramSignature" data-name="levinetristramsignature">
+  <div class="func-name"><a href="../reference/functions/knots/(root)/a-m/levineTristramSignature.html">levineTristramSignature</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(strands: number, word: readonly number[], order: number, power?: number): number</div>
+  </div>
+</div>
+<div class="func-card" id="linkDeterminant" data-name="linkdeterminant">
+  <div class="func-name"><a href="../reference/functions/knots/(root)/a-m/linkDeterminant.html">linkDeterminant</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(diagram: PlanarDiagram): bigint</div>
+  </div>
+</div>
+<div class="func-card" id="linkingNumber" data-name="linkingnumber">
+  <div class="func-name"><a href="../reference/functions/knots/(root)/a-m/linkingNumber.html">linkingNumber</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(diagram: PlanarDiagram, first?: number, second?: number): number</div>
+  </div>
+</div>
+<div class="func-card" id="linkSignature" data-name="linksignature">
+  <div class="func-name"><a href="../reference/functions/knots/(root)/a-m/linkSignature.html">linkSignature</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(diagram: PlanarDiagram): number</div>
+  </div>
+</div>
+<div class="func-card" id="mirrorDiagram" data-name="mirrordiagram">
+  <div class="func-name"><a href="../reference/functions/knots/(root)/a-m/mirrorDiagram.html">mirrorDiagram</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(diagram: PlanarDiagram): PlanarDiagram</div>
+  </div>
+</div>
+<div class="func-card" id="pretzelLink" data-name="pretzellink">
+  <div class="func-name"><a href="../reference/functions/knots/(root)/p-w/pretzelLink.html">pretzelLink</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(twists: readonly number[]): PlanarDiagram</div>
+  </div>
+</div>
+<div class="func-card" id="primeKnot" data-name="primeknot">
+  <div class="func-name"><a href="../reference/functions/knots/(root)/p-w/primeKnot.html">primeKnot</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(name: string): PlanarDiagram</div>
+  </div>
+</div>
+<div class="func-card" id="primeKnotNames" data-name="primeknotnames">
+  <div class="func-name">primeKnotNames</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">primeKnotNames(…)</div>
+  </div>
+</div>
+<div class="func-card" id="quandleColourings" data-name="quandlecolourings">
+  <div class="func-name"><a href="../reference/functions/knots/(root)/p-w/quandleColourings.html">quandleColourings</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(diagram: PlanarDiagram, table: readonly (readonly number[])[]): bigint</div>
+  </div>
+</div>
+<div class="func-card" id="reduceBraidWord" data-name="reducebraidword">
+  <div class="func-name"><a href="../reference/functions/knots/(root)/p-w/reduceBraidWord.html">reduceBraidWord</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(strands: number, word: readonly number[]): number[]</div>
+  </div>
+</div>
+<div class="func-card" id="reducedBurau" data-name="reducedburau">
+  <div class="func-name"><a href="../reference/functions/knots/(root)/p-w/reducedBurau.html">reducedBurau</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(strands: number, word: readonly number[]): LaurentPolynomial[][]</div>
+  </div>
+</div>
+<div class="func-card" id="reidemeisterMove" data-name="reidemeistermove">
+  <div class="func-name"><a href="../reference/functions/knots/(root)/p-w/reidemeisterMove.html">reidemeisterMove</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(diagram: PlanarDiagram, crossings: readonly number[]): PlanarDiagram</div>
+  </div>
+</div>
+<div class="func-card" id="seifertCircles" data-name="seifertcircles">
+  <div class="func-name"><a href="../reference/functions/knots/(root)/p-w/seifertCircles.html">seifertCircles</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(diagram: PlanarDiagram): number[][]</div>
+  </div>
+</div>
+<div class="func-card" id="seifertGenusBound" data-name="seifertgenusbound">
+  <div class="func-name"><a href="../reference/functions/knots/(root)/p-w/seifertGenusBound.html">seifertGenusBound</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(diagram: PlanarDiagram): number</div>
+  </div>
+</div>
+<div class="func-card" id="seifertMatrix" data-name="seifertmatrix">
+  <div class="func-name"><a href="../reference/functions/knots/(root)/p-w/seifertMatrix.html">seifertMatrix</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(strands: number, word: readonly number[]): bigint[][]</div>
+  </div>
+</div>
+<div class="func-card" id="torusLink" data-name="toruslink">
+  <div class="func-name"><a href="../reference/functions/knots/(root)/p-w/torusLink.html">torusLink</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(p: number, q: number): PlanarDiagram</div>
+  </div>
+</div>
+<div class="func-card" id="twoBridgeLink" data-name="twobridgelink">
+  <div class="func-name"><a href="../reference/functions/knots/(root)/p-w/twoBridgeLink.html">twoBridgeLink</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(twists: readonly number[]): PlanarDiagram</div>
+  </div>
+</div>
+<div class="func-card" id="wirtingerPresentation" data-name="wirtingerpresentation">
+  <div class="func-name"><a href="../reference/functions/knots/(root)/p-w/wirtingerPresentation.html">wirtingerPresentation</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(diagram: PlanarDiagram): WirtingerPresentation</div>
+  </div>
+</div>
+<div class="func-card" id="writhe" data-name="writhe">
+  <div class="func-name"><a href="../reference/functions/knots/(root)/p-w/writhe.html">writhe</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(diagram: PlanarDiagram): number</div>
+  </div>
+</div>
+
+<footer>
+  <p>Generated 2026-12-26 from <a href="../API.html">the MathTS API index</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
+</footer>
+</div>
+<script>
+function filterFuncs(value) {
+  const q = value.toLowerCase();
+  document.querySelectorAll('.func-card').forEach(card => {
+    card.style.display = (!q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

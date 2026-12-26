@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; newtonCotes</div>
 </header>
-<h1>newtonCotes</h1>
+<h1 id="newtoncotes">newtonCotes</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/quadrature/fixed-and-cotes.ts"><code>functions/src/numeric/quadrature/fixed-and-cotes.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">newtonCotes(rn: number | readonly number[], equal: boolean | number = false): NewtonCotesResult</code></pre>
 <p><strong>See Also:</strong> <a href="../f-1/fixedQuad.html"><code>fixedQuad</code></a></p>
 <p>Newton-Cotes weights over an interval.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>newtonCotes(a, b, opts)</code> returns <code>{ weights, errorCoeff }</code> for the order-<code>rn</code> closed Newton-Cotes rule between <code>a</code> and <code>b</code> with <code>opts.rn</code> (default <code>2</code>); <code>weights[i]</code> accompanies the equispaced node <code>a + (b - a) * i / rn</code>.</li><li>The error coefficient lets a caller estimate the rule's truncation term; the weights sum exactly to <code>b - a</code>.</li><li>The integer order must be at least 1.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The 4-node rule on <code>[2, 6]</code> — the 3/8 Simpson set:</p>
 <pre><code class="language-ts">newtonCotes(2, 6, { rn: 4 }); // =&gt; { weights: [0.3333333333333333, 1.3333333333333333, 0.3333333333333333], errorCoeff: -0.011111111111111112 }</code></pre>
-<h2>See Also</h2>
-<p><a href="../c-1/cumulativeSimpson.html"><code>cumulativeSimpson</code></a> applies the Simpson weights cumulatively, and <code>romb</code> refines on samples.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../c-2/cumulativeSimpson.html"><code>cumulativeSimpson</code></a> applies the Simpson weights cumulatively, and <a href="../r-1/romb.html"><code>romb</code></a> refines on samples.</p>
 </div>
 </body>
 </html>

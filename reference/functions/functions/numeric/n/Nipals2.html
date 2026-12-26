@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; Nipals2</div>
 </header>
-<h1>Nipals2</h1>
+<h1 id="nipals2">Nipals2</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/regression-fits/nipals.ts"><code>functions/src/numeric/regression-fits/nipals.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">Nipals2(nipals: NipalsResult, numAddPC: number, options: Omit&lt;NipalsOptions, 'scale'&gt; = {}): NipalsResult</code></pre>
 <p><strong>See Also:</strong> <a href="Nipals.html"><code>Nipals</code></a> · <a href="../p/PCAeigenvals.html"><code>PCAeigenvals</code></a> · <a href="../p/PCAvariance.html"><code>PCAvariance</code></a> · <a href="../l-1/loadings.html"><code>loadings</code></a> · <a href="../s-1/scores.html"><code>scores</code></a></p>
 <p>Additional NIPALS components from an earlier result (Mathcad <code>Nipals2</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>Nipals2(nipals, numAddPC, options?)</code> deflates the earlier <code>Nipals</code> result and extracts that many further components, returning a combined result; the earlier object goes unchanged.</li><li><code>options.maxiter</code> and <code>options.Acc</code> bound each component's inner loop.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>One more component lifts the second loading into place:</p>
 <pre><code class="language-ts">Nipals2(
   Nipals(
@@ -73,7 +73,7 @@ th { background: var(--surface); }
   ),
   1
 ).loadings; // =&gt; [[1, 0], [0, 1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="Nipals.html"><code>Nipals</code></a> builds the first components this extends.</p>
 </div>
 </body>

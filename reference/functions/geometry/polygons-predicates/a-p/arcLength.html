@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">polygons-predicates</a> &rsaquo; arcLength</div>
 </header>
-<h1>arcLength</h1>
+<h1 id="arclength">arcLength</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/polygons-predicates/curves.ts"><code>geometry/src/polygons-predicates/curves.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,19 +56,19 @@ th { background: var(--surface); }
 <pre><code class="language-ts">arcLength(curve: (t: number) =&gt; Pt, a: number, b: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="catmullRom.html"><code>catmullRom</code></a> · <a href="closestPair.html"><code>closestPair</code></a> · <a href="curvature.html"><code>curvature</code></a> · <a href="douglasPeucker.html"><code>douglasPeucker</code></a> · <a href="frechetDistance.html"><code>frechetDistance</code></a> · <a href="hausdorffDistance.html"><code>hausdorffDistance</code></a> · <a href="minimumEnclosingCircle.html"><code>minimumEnclosingCircle</code></a></p>
 <p>Arc length of a parametric plane curve by numeric integration.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>arcLength(curve, a, b)</code> sums a speed integral over the parameter window <code>[a, b]</code> (ordered internally, so swapped bounds give the same length); <code>curve</code> maps a parameter to an <code>[x, y]</code> point.</li><li>The derivative is taken by a centered difference with <code>h = 1e-6</code>, so the result carries an absolute error of order <code>1e-9</code> even on the unit circle — quote the computed value, not the ideal.</li><li>Integration runs over the normalized span, symmetric and smooth.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const line = (t) =&gt; [t, 0];
 arcLength(line, 0, 2); // =&gt; 1.9999999999256342</code></pre>
 <p>A straight segment's length comes back within <code>1e-10</code> of <code>2</code>.</p>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const circle = (t) =&gt; [Math.cos(t), Math.sin(t)];
 arcLength(circle, 0, Math.PI); // =&gt; 3.141592653669237</code></pre>
 <p>The half-circle's length is <code>π</code> to the numeric method's accuracy.</p>
-<h2>See Also</h2>
-<p><code>curvature</code> measures the shape of the same curve; <code>polygonPerimeter</code> (shapes) is the polyline path length.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="curvature.html"><code>curvature</code></a> measures the shape of the same curve; <a href="../../shapes/p-x/polygonPerimeter.html"><code>polygonPerimeter</code></a> (shapes) is the polyline path length.</p>
 </div>
 </body>
 </html>

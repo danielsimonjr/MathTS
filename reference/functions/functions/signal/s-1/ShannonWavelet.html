@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; ShannonWavelet</div>
 </header>
-<h1>ShannonWavelet</h1>
+<h1 id="shannonwavelet">ShannonWavelet</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/wavelets/wavelet-families.ts"><code>functions/src/signal/wavelets/wavelet-families.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/wavelets/wavelet-families.ts"><code>signal/src/signal/wavelets/wavelet-families.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">ShannonWavelet(limit = 10): Wavelet</code></pre>
+<pre><code class="language-ts">ShannonWavelet(limit?: number): Wavelet</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/BattleLemarieWavelet.html"><code>BattleLemarieWavelet</code></a> · <a href="../b-1/BiorthogonalSplineWavelet.html"><code>BiorthogonalSplineWavelet</code></a> · <a href="../c-1/CDFWavelet.html"><code>CDFWavelet</code></a> · <a href="../c-1/CoifletWavelet.html"><code>CoifletWavelet</code></a> · <a href="../d-1/DGaussianWavelet.html"><code>DGaussianWavelet</code></a> · <a href="../g-h/GaborWavelet.html"><code>GaborWavelet</code></a> · <a href="../m-1/MexicanHatWavelet.html"><code>MexicanHatWavelet</code></a> · <a href="../m-1/MeyerWavelet.html"><code>MeyerWavelet</code></a></p>
 <p>Shannon orthogonal wavelet of the ideal band filters.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ShannonWavelet(limit)</code> builds the wavelet with the scaling function <code>sinc(x)</code>.</li><li>Its filters are infinite and decay slowly; the coefficients with an index beyond <code>limit</code> (default 10) are left out, so the transforms invert only to the size of the first coefficient that is left out.</li><li>Returns a wavelet object with <code>family</code> <code>'Shannon'</code> and <code>parameters</code> <code>[limit]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const w = ShannonWavelet();
 w.family; // =&gt; 'Shannon'
 w.parameters; // =&gt; [10]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../b-1/BattleLemarieWavelet.html"><code>BattleLemarieWavelet</code></a> and <a href="../m-1/MeyerWavelet.html"><code>MeyerWavelet</code></a> are the other orthogonal families with truncated infinite filters, and <a href="../w-y/WaveletFilterCoefficients.html"><code>WaveletFilterCoefficients</code></a> gives the usable coefficients.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">composite</a> &rsaquo; hankelMatrix</div>
 </header>
-<h1>hankelMatrix</h1>
+<h1 id="hankelmatrix">hankelMatrix</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/composite/linalg-special-matrices.ts"><code>functions/src/composite/linalg-special-matrices.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">hankelMatrix(c: Vec, r?: Vec): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="HadamardMatrix.html"><code>HadamardMatrix</code></a> · <a href="blockDiag.html"><code>blockDiag</code></a> · <a href="dftMatrix.html"><code>dftMatrix</code></a> · <a href="fiedlerMatrix.html"><code>fiedlerMatrix</code></a> · <a href="hadamardMatrix-2.html"><code>hadamardMatrix</code></a> · <a href="helmertMatrix.html"><code>helmertMatrix</code></a> · <a href="hilbertMatrix.html"><code>hilbertMatrix</code></a> · <a href="invHilbertMatrix.html"><code>invHilbertMatrix</code></a></p>
 <p>Hankel matrix from a first column <code>c</code> and an optional last row <code>r</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Entry <code>H_ij = c[i+j]</code> while <code>i+j &lt; c.length</code>, else <code>r[i+j−c.length+1]</code>.</li><li><code>r[0]</code> is ignored (the corner is <code>c[last]</code>); the default <code>r</code> is all zeros.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">hankelMatrix([1, 2, 3]); // =&gt; [[1, 2, 3], [2, 3, 0], [3, 0, 0]]</code></pre>
-<h2>See Also</h2>
-<p><code>hilbertMatrix</code>, <code>fiedlerMatrix</code>, and <code>toeplitz</code>.</p>
+<h3 id="scope">Scope</h3>
+<p>A rectangular Hankel matrix keeps the last entry of the column at the shared corner.</p>
+<pre><code class="language-ts">hankelMatrix([1, 2], [99, 3, 4]); // =&gt; [[1, 2, 3], [2, 3, 4]]</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="hilbertMatrix.html"><code>hilbertMatrix</code></a>, <a href="fiedlerMatrix.html"><code>fiedlerMatrix</code></a>, and <a href="../../../matrix/operations/t-u/toeplitz.html"><code>toeplitz</code></a>.</p>
 </div>
 </body>
 </html>

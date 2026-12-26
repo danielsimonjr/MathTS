@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">ufuncs</a> &rsaquo; toPolarCoordinates</div>
 </header>
-<h1>toPolarCoordinates</h1>
+<h1 id="topolarcoordinates">toPolarCoordinates</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/ufuncs/coordinates-angles.ts"><code>arithmetic/src/ufuncs/coordinates-angles.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,22 +56,22 @@ th { background: var(--surface); }
 <pre><code class="language-ts">toPolarCoordinates(coords: unknown): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../a-e/angleBisector.html"><code>angleBisector</code></a> · <a href="../a-e/anglePath.html"><code>anglePath</code></a> · <a href="../a-e/anglePath3D.html"><code>anglePath3D</code></a> · <a href="../a-e/angleVector.html"><code>angleVector</code></a> · <a href="../a-e/circlePoints.html"><code>circlePoints</code></a> · <a href="../a-e/dihedralAngle.html"><code>dihedralAngle</code></a> · <a href="../a-e/eulerMatrix.html"><code>eulerMatrix</code></a> · <a href="../f-n/fromPolarCoordinates.html"><code>fromPolarCoordinates</code></a></p>
 <p>Convert Cartesian coordinates <code>[x, y]</code> to polar coordinates <code>[r, theta]</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>toPolarCoordinates([x, y])</code> returns <code>[r, theta]</code> with <code>r = hypot(x, y)</code> and <code>theta = atan2(y, x)</code>.</li><li>The angle lies in <code>(-pi, pi]</code>; the origin returns <code>[0, 0]</code>.</li><li>The input can be one point or an array/Matrix of points.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">toPolarCoordinates([1, 1]); // =&gt; [1.4142135623730951, 0.7853981633974483]
 toPolarCoordinates([0, 0]); // =&gt; [0, 0]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">toPolarCoordinates([
   [1, 0],
   [0, 2],
 ]); // =&gt; [[1, 0], [2, 1.5707963267948966]]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">const p = toPolarCoordinates([3, 4]);
 [p[0], (p[1] * 180) / Math.PI]; // =&gt; [5, 53.13010235415598]</code></pre>
-<h2>See Also</h2>
-<p><code>fromPolarCoordinates</code>, <code>toSphericalCoordinates</code>, and <code>angle</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../f-n/fromPolarCoordinates.html"><code>fromPolarCoordinates</code></a>, <a href="toSphericalCoordinates.html"><code>toSphericalCoordinates</code></a>, and <a href="../a-e/angle.html"><code>angle</code></a>.</p>
 </div>
 </body>
 </html>

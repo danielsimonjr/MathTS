@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; designFracDelayFIR</div>
 </header>
-<h1>designFracDelayFIR</h1>
+<h1 id="designfracdelayfir">designFracDelayFIR</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filter-responses/multirate-fir.ts"><code>functions/src/signal/filter-responses/multirate-fir.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filter-responses/multirate-fir.ts"><code>signal/src/signal/filter-responses/multirate-fir.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">designFracDelayFIR(delay: number, opts?: FracDelayOptions): FracDelayFilter</code></pre>
 <p><strong>See Also:</strong> <a href="designHalfbandFIR.html"><code>designHalfbandFIR</code></a> · <a href="../d-2/designMultirateFIR.html"><code>designMultirateFIR</code></a></p>
 <p>FIR fractional delay filter.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>designFracDelayFIR(delay, opts?)</code> designs the FIR of the sinc of an ideal delay under a Kaiser window that moves with the delay (MATLAB <code>designFracDelayFIR</code>).</li><li>The result <code>{ h, i0, bandwidth }</code> holds the filter, the offset of its first tap, and the bandwidth where the group delay is within a tolerance.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">designFracDelayFIR(0.5, { filterLength: 9 }).h.length; // =&gt; 9</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-2/designMultirateFIR.html"><code>designMultirateFIR</code></a> is the upsampling filter of the same family.</p>
 </div>
 </body>

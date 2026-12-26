@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; nyquistGridLines</div>
 </header>
-<h1>nyquistGridLines</h1>
+<h1 id="nyquistgridlines">nyquistGridLines</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/frequency-analysis/stability-margins.ts"><code>functions/src/control/frequency-analysis/stability-margins.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">nyquistGridLines(options: GridLineOptions = {}): ChartGridLine[]</code></pre>
 <p><strong>See Also:</strong> <a href="../e-h/feedbackSector.html"><code>feedbackSector</code></a> · <a href="../e-h/gainMargins.html"><code>gainMargins</code></a> · <a href="../e-h/gainPhaseMargins.html"><code>gainPhaseMargins</code></a> · <a href="nicholsGridLines.html"><code>nicholsGridLines</code></a> · <a href="../p-r/phaseMargins.html"><code>phaseMargins</code></a> · <a href="../s-1/stabilityMargins.html"><code>stabilityMargins</code></a></p>
 <p>Constant-magnitude and constant-phase lines of the closed loop in the Nyquist plane.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The M circle of magnitude <code>M</code> has centre <code>-M^2/(M^2 - 1)</code> and radius <code>M/|M^2 - 1|</code>; at <code>0</code> dB it is the vertical line <code>Re L = -0.5</code>.</li><li>The phase line of <code>phi</code> is the circle through <code>0</code> and <code>-1</code> with centre <code>(-0.5, 1/(2 tan phi))</code>.</li><li><code>options</code> sets the levels and the points per line, and the defaults hold the usual chart levels.</li><li>Returns grid lines with <code>x = Re L</code> and <code>y = Im L</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">nyquistGridLines({ magnitudes: [0], phases: [] })[0].x[0]; // =&gt; -0.5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="nyquist.html"><code>nyquist</code></a>, <a href="nicholsGridLines.html"><code>nicholsGridLines</code></a>, <a href="../s-1/stabilityMargins.html"><code>stabilityMargins</code></a>.</p>
 </div>
 </body>

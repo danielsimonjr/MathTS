@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; affineSpace</div>
 </header>
-<h1>affineSpace</h1>
+<h1 id="affinespace">affineSpace</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-primitives.ts"><code>geometry/src/regions/region-primitives.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">affineSpace(pointsOrOrigin: readonly number[] | readonly (readonly number[])[], directions?: readonly (readonly number[])[]): AffineSpaceRegion</code></pre>
 <p><strong>See Also:</strong> <a href="affineHalfSpace.html"><code>affineHalfSpace</code></a> · <a href="annulus.html"><code>annulus</code></a> · <a href="boundaryMeshRegionQ.html"><code>boundaryMeshRegionQ</code></a> · <a href="boundedRegionQ.html"><code>boundedRegionQ</code></a> · <a href="../c/canonicalizeRegion.html"><code>canonicalizeRegion</code></a> · <a href="../c/cone.html"><code>cone</code></a> · <a href="../c/conicHullRegion.html"><code>conicHullRegion</code></a> · <a href="../c/constantRegionQ.html"><code>constantRegionQ</code></a></p>
 <p>Affine subspace <code>p + span(v1, ..., vk)</code> (Mathematica <code>AffineSpace</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Two-arg forms: <code>affineSpace([p0, ..., pk])</code> computes the affine hull of the points; <code>affineSpace(p, [v1, ..., vk])</code> spans from base point <code>p</code>.</li><li>For <code>k + 1</code> points the directions are derived from the point differences, with rank-reduction of dependent directions.</li><li>The measure is <code>Infinity</code> whenever the dimension is at least 1; a 0-dimensional (single point) affine space has measure <code>0</code>.</li><li><code>contains</code> points onto the affine hull within numerical tolerance.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const as = affineSpace([
   [0, 0],
   [1, 0],
 ]);
 as.regionDimension; // =&gt; 1
 as.measure(); // =&gt; Infinity</code></pre>
-<h2>See Also</h2>
-<p><code>affineHalfSpace</code>, <code>InfiniteLine</code>, and <code>infinitePlane</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="affineHalfSpace.html"><code>affineHalfSpace</code></a>, <a href="../i-l/InfiniteLine.html"><code>InfiniteLine</code></a>, and <a href="../i-l/infinitePlane.html"><code>infinitePlane</code></a>.</p>
 </div>
 </body>
 </html>

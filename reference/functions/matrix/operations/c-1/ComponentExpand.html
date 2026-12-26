@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; ComponentExpand</div>
 </header>
-<h1>ComponentExpand</h1>
+<h1 id="componentexpand">ComponentExpand</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/batched-page/array-symbolic.ts"><code>matrix/src/operations/batched-page/array-symbolic.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ComponentExpand(expr: SymbolicArrayExpr, bindings?: Readonly&lt;Record&lt;string, PageArrayInput&gt;&gt;): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/ArrayDot.html"><code>ArrayDot</code></a> · <a href="../a-b/ArrayExpand.html"><code>ArrayExpand</code></a> · <a href="../a-b/ArrayFilter.html"><code>ArrayFilter</code></a> · <a href="../a-b/ArrayResample.html"><code>ArrayResample</code></a> · <a href="../a-b/ArrayRules.html"><code>ArrayRules</code></a> · <a href="../a-b/ArraySimplify.html"><code>ArraySimplify</code></a> · <a href="../a-b/ArraySymbol.html"><code>ArraySymbol</code></a> · <a href="../a-b/Arrays.html"><code>Arrays</code></a></p>
 <p>Evaluate a symbolic array expression into explicit nested arrays or indexed labels.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ComponentExpand(expr, bindings?)</code> evaluates the symbolic array tree: <code>ArrayLiteral</code>, <code>ArrayScale</code>, <code>ArrayAdd</code>, <code>ArrayTranspose</code>, <code>ArrayDot</code>, <code>ArrayZero</code>, and <code>ArrayDelta</code> nodes become concrete nested number arrays, and an <code>ArraySymbol</code> reads its value from <code>bindings[name]</code>.</li><li>A pure unbound <code>ArraySymbol</code> returns string labels <code>name[i,j,...]</code> instead of numbers — the Mathematica indexed-component view.</li><li>Nodes are simplified first (<code>ArraySimplify</code>), so identity products and symmetric transposes collapse before evaluation; shapes must agree where the algebra requires it.</li></ul>
-<h2>Options</h2>
-<ul><li>None.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ComponentExpand(ArraySymbol('A', [2, 2]))[1][0]; // =&gt; 'A[1,0]'</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const A = ArraySymbol('A', [2, 2]);
 ComponentExpand(
   {
@@ -85,7 +83,7 @@ ComponentExpand(
     ],
   }
 ); // =&gt; [[2, 0], [0, 3]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-b/ArraySimplify.html"><code>ArraySimplify</code></a> collects terms before evaluation, and <a href="../a-b/ArraySymbol.html"><code>ArraySymbol</code></a> builds the symbols it binds.</p>
 </div>
 </body>

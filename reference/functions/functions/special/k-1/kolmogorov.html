@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; kolmogorov</div>
 </header>
-<h1>kolmogorov</h1>
+<h1 id="kolmogorov">kolmogorov</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/kolmogorov-limit.ts"><code>functions/src/special/gamma-zeta/kolmogorov-limit.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,11 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">kolmogorov&lt;T extends RealInput&gt;(y: T): RealResult&lt;T&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="kolmogi.html"><code>kolmogi</code></a></p>
 <p>Survival function of the two-sided Kolmogorov-Smirnov distribution.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>K(y) = 2 sum_{j&gt;=1} (-1)^(j-1) exp(-2 j^2 y^2)</code> (<code>scipy.special.kolmogorov</code>). For a small <code>y</code> the Jacobi theta transformation <code>1 - K(y) = sqrt(2 pi)/y sum exp(-(2j-1)^2 pi^2/(8 y^2))</code> converges fast, so both tails are accurate.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">kolmogorov(1); // =&gt; 0.26999967167735456</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="kolmogi.html"><code>kolmogi</code></a>.</p>
 </div>
 </body>

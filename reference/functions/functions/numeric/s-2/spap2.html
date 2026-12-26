@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; spap2</div>
 </header>
-<h1>spap2</h1>
+<h1 id="spap2">spap2</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/bspline-ops.ts"><code>functions/src/numeric/splines-and-interpolation/bspline-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">spap2(knotsOrPieces: number | SplineVectorInput, k: number, x: SplineVectorInput, y: SplineVectorInput, w?: SplineVectorInput): BForm</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/Binterp.html"><code>Binterp</code></a> · <a href="../m/make_interp_spline.html"><code>make_interp_spline</code></a> · <a href="spapi.html"><code>spapi</code></a> · <a href="spaps.html"><code>spaps</code></a> · <a href="spcrv.html"><code>spcrv</code></a> · <a href="splev.html"><code>splev</code></a> · <a href="../s-3/splrep.html"><code>splrep</code></a> · <a href="../s-3/spmak.html"><code>spmak</code></a></p>
 <p>Weighted least-squares B-spline approximation (MATLAB <code>spap2</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>spap2(knotsOrPieces, k, x, y, w?)</code> fits the order-<code>k</code> B-spline on given knots — or <code>l</code> equal pieces auto-knotted — to the data by weighted least squares <code>sum w (y - f(x))^2</code>, returning the <code>BForm</code>.</li><li>The data must determine every B-spline coefficient on the chosen knots; a singular system throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Two pieces under four samples:</p>
 <pre><code class="language-ts">spap2(2, 3, [0, 1, 2, 3], [0, 1, 4, 9]).coefs; // =&gt; [2.7585815150877294e-17, -1.58861713530618e-16, 4.5, 9]</code></pre>
-<h2>See Also</h2>
-<p><code>spapi</code> interpolates instead, <a href="../m/make_splrep.html"><code>make_splrep</code></a> searches knots, and <code>fnbrk</code> reads the fit.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="spapi.html"><code>spapi</code></a> interpolates instead, <a href="../m/make_splrep.html"><code>make_splrep</code></a> searches knots, and <a href="../f-2/fnbrk.html"><code>fnbrk</code></a> reads the fit.</p>
 </div>
 </body>
 </html>

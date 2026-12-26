@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; dominatorTreeGraph</div>
 </header>
-<h1>dominatorTreeGraph</h1>
+<h1 id="dominatortreegraph">dominatorTreeGraph</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1659/biconnected-dominators.ts"><code>functions/src/graph/parity-1659/biconnected-dominators.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">dominatorTreeGraph(input: GraphInput, root: GraphNodeRef): Digraph</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/bcTree.html"><code>bcTree</code></a> · <a href="../a-b/biconnectedComponents.html"><code>biconnectedComponents</code></a> · <a href="../c/cycleBasis.html"><code>cycleBasis</code></a> · <a href="dominatorVertexList.html"><code>dominatorVertexList</code></a> · <a href="../m-o/matchPairs.html"><code>matchPairs</code></a></p>
 <p>Immediate dominator tree of a directed graph, rooted at one vertex.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns a directed graph on the vertices reachable from <code>root</code>, with an edge <code>idom(v)</code> → <code>v</code> for every reachable vertex other than the root.</li><li>Each vertex records its original index in <code>attributes.originalId</code>.</li><li>Only reachable vertices appear, so the tree may hold fewer vertices than the input.</li><li><a href="dominatorVertexList.html"><code>dominatorVertexList</code></a> returns the same relation as an array.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const t = dominatorTreeGraph(digraph([0, 1, 0], [1, 2, 2]), 0);
 numNodes(t); // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="dominatorVertexList.html"><code>dominatorVertexList</code></a>, <a href="digraph.html"><code>digraph</code></a>, <a href="../c/condensation.html"><code>condensation</code></a>.</p>
 </div>
 </body>

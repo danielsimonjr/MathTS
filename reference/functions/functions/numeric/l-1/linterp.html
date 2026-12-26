@@ -48,25 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; linterp</div>
 </header>
-<h1>linterp</h1>
+<h1 id="linterp">linterp</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/interp1d.ts"><code>functions/src/numeric/splines-and-interpolation/interp1d.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/numeric/splines-and-interpolation/interp1d.ts"><code>signal/src/numeric/splines-and-interpolation/interp1d.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">linterp(vx: SplineVectorInput, vy: SplineVectorInput, x: number): number
 linterp(vx: SplineVectorInput, vy: SplineVectorInput, x: SplineVectorInput): number[]
 linterp(vx: NumericOrUnitVector, vy: readonly UnitInstance[], x: NumericOrUnit): UnitInstance
-linterp(vx: NumericOrUnitVector, vy: NumericOrUnitVector, x: readonly NumericOrUnit[]): NumericOrUnit[]
-linterp(vx: NumericOrUnitVector | SplineVectorInput, vy: NumericOrUnitVector | SplineVectorInput, x: NumericOrUnit | SplineVectorInput | readonly NumericOrUnit[]): NumericOrUnit | number[] | NumericOrUnit[]</code></pre>
+linterp(vx: NumericOrUnitVector, vy: NumericOrUnitVector, x: readonly NumericOrUnit[]): NumericOrUnit[]</code></pre>
 <p><strong>See Also:</strong> <a href="../i/interp.html"><code>interp</code></a> · <a href="../i/interp1.html"><code>interp1</code></a> · <a href="../i/interp1d.html"><code>interp1d</code></a> · <a href="../i/interpft.html"><code>interpft</code></a></p>
 <p>Piecewise-linear interpolation (Mathcad <code>linterp</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>linterp(vx, vy, x)</code> interpolates between the sorted samples <code>(vx, vy)</code> at <code>x</code> exactly as <code>np.interp</code> does; outside the range it clamps to the end values, and unit samples carry into the result.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">linterp([0, 1, 2, 3], [0, 1, 4, 9], 2.5); // =&gt; 6.5</code></pre>
-<h2>See Also</h2>
-<p><a href="../i/interp.html"><code>interp</code></a> is the NumPy-named generalization with clamping options, and <code>csapi</code> smooths between the same samples.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../i/interp.html"><code>interp</code></a> is the NumPy-named generalization with clamping options, and <a href="../c-1/csapi.html"><code>csapi</code></a> smooths between the same samples.</p>
 </div>
 </body>
 </html>

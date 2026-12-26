@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-api</a> &rsaquo; getRandomGeneratorState</div>
 </header>
-<h1>getRandomGeneratorState</h1>
+<h1 id="getrandomgeneratorstate">getRandomGeneratorState</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-api/random-state.ts"><code>statistics/src/distribution-api/random-state.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">getRandomGeneratorState(): RandomGeneratorState</code></pre>
 <p><strong>See Also:</strong> <a href="blockRandom.html"><code>blockRandom</code></a> · <a href="../l-t/randomStateDraw.html"><code>randomStateDraw</code></a> · <a href="../l-t/setRandomGeneratorState.html"><code>setRandomGeneratorState</code></a></p>
 <p>Immutable snapshot of the Wolfram-style PRNG state.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>getRandomGeneratorState()</code> returns <code>{ algorithm: 'xoshiro128**', state: [w0, w1, w2, w3] }</code>; pass it to <code>setRandomGeneratorState</code> to replay the exact stream.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">getRandomGeneratorState().algorithm; // =&gt; 'xoshiro128**'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../l-t/setRandomGeneratorState.html"><code>setRandomGeneratorState</code></a> restores it.</p>
 </div>
 </body>

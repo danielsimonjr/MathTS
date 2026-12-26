@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">experimental-design</a> &rsaquo; effectsgraph</div>
 </header>
-<h1>effectsgraph</h1>
+<h1 id="effectsgraph">effectsgraph</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/experimental-design/doe-utilities.ts"><code>statistics/src/experimental-design/doe-utilities.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">effectsgraph(design: readonly (readonly number[])[], response: readonly number[] | Float64Array, opts?: EffectsOptions): EffectsGraphResult</code></pre>
 <p><strong>See Also:</strong> <a href="../r-w/Residual.html"><code>Residual</code></a> · <a href="addReplicates.html"><code>addReplicates</code></a> · <a href="addruns.html"><code>addruns</code></a> · <a href="coefci.html"><code>coefci</code></a> · <a href="doelabel.html"><code>doelabel</code></a> · <a href="effects.html"><code>effects</code></a> · <a href="../r-w/randomize.html"><code>randomize</code></a> · <a href="../r-w/randomizeRunOrder.html"><code>randomizeRunOrder</code></a></p>
 <p>Plot coordinates of the main-effect, interaction, Pareto and half-normal plots.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>effectsgraph(design, response, opts?)</code> reads the same effects as <code>effects</code> and returns the structured plot data <code>mainEffects</code>, <code>interactions</code>, <code>pareto</code>, <code>halfNormal</code>, <code>grandMean</code> and <code>thresholds</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const d = ff2n(2, { coded: true });
 const g = effectsgraph(
   d,
   d.map((r) =&gt; r[0] - r[1] + 1)
 );
 Object.keys(g).join(' '); // =&gt; 'mainEffects interactions pareto halfNormal grandMean thresholds'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="effects.html"><code>effects</code></a> gives the numeric summary.</p>
 </div>
 </body>

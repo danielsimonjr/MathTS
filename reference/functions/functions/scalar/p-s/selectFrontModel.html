@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; selectFrontModel</div>
 </header>
-<h1>selectFrontModel</h1>
+<h1 id="selectfrontmodel">selectFrontModel</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/pareto-front.ts"><code>functions/src/scalar/pareto-front.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">selectFrontModel&lt;T&gt;(scored: readonly ScoredCandidate&lt;T&gt;[], mode?: 'accuracy' | 'score' | 'best', options?: { bestLossFactor?: number }): ScoredCandidate&lt;T&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="paretoFront.html"><code>paretoFront</code></a> · <a href="scoreFront.html"><code>scoreFront</code></a></p>
 <p>Picks one model off a scored Pareto front.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>mode</code> defaults to <code>'best'</code> with factor <code>1.5</code>: it keeps rows with <code>loss &lt;= 1.5 * min(loss)</code> and takes the maximum score from those.</li><li><code>'accuracy'</code> returns the minimum-loss row; <code>'score'</code> the maximum-score row. If every score is <code>null</code>, <code>'score'</code> and <code>'best'</code> both fall back to <code>'accuracy'</code>; a mix of <code>null</code> and numeric scores throws.</li><li>Ties break on lower complexity, then on the earlier input index; <code>NaN</code> is worse than every other score, including <code>-Infinity</code>.</li><li>The return value is the same object as the chosen row; an empty front throws <code>ParetoFrontError: selectFrontModel: empty front</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const front = paretoFront([
   { loss: 0.5, complexity: 1, item: 'A' },
   { loss: 0.1, complexity: 3, item: 'B' },
@@ -68,13 +68,15 @@ const scored = scoreFront(front);
 selectFrontModel(scored, 'best').item; // =&gt; 'B'
 selectFrontModel(scored, 'accuracy').item; // =&gt; 'B'
 selectFrontModel(scored, 'score').item; // =&gt; 'B'</code></pre>
-<h3>Possible Issues</h3>
-<pre><code class="language-ts">try {
+<h3 id="possible-issues">Possible Issues</h3>
+<pre><code class="language-ts">let rejected = false;
+try {
   selectFrontModel([]);
 } catch (e) {
-  e instanceof ParetoFrontError; // =&gt; true
-}</code></pre>
-<h2>See Also</h2>
+  rejected = e instanceof ParetoFrontError;
+}
+rejected; // =&gt; true</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="scoreFront.html"><code>scoreFront</code></a> supplies the scores, and <a href="paretoFront.html"><code>paretoFront</code></a>.</p>
 </div>
 </body>

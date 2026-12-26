@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; RankDecomposition</div>
 </header>
-<h1>RankDecomposition</h1>
+<h1 id="rankdecomposition">RankDecomposition</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/exact-forms/rank-forms.ts"><code>matrix/src/operations/exact-forms/rank-forms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,18 +57,18 @@ th { background: var(--surface); }
 RankDecomposition(A: ExactMatrixInput, options?: RankToleranceOptions): RankDecompositionResult&lt;ExactMatrixEntry&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../d/DrazinInverse.html"><code>DrazinInverse</code></a> · <a href="RangeSpace.html"><code>RangeSpace</code></a></p>
 <p>Factor a matrix as <code>C·F</code> with the rank in between.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>RankDecomposition(A, options?)</code> returns <code>{ C, F, rank }</code> with <code>A = C·F</code>: <code>C</code> holds <code>rank</code> columns of a column basis and <code>F</code> the matching row-combination factor, from the reduced echelon form (<code>rank</code> = the pivot count).</li><li>Exact integer/rational inputs stay exact; float inputs use the rank threshold of <code>options</code>.</li></ul>
-<h2>Options</h2>
-<ul><li><code>options.tolerance</code> / <code>options.relTol</code> — rank threshold.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="options">Options</h2>
+<ul><li><code>options.tolerance</code> sets a relative rank threshold for floating-point data. The default is <code>max(rows, columns) * 2^-52</code>. Exact inputs ignore this threshold.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = RankDecomposition([
   [1, 2],
   [2, 4],
 ]);
 r.rank; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="RangeSpace.html"><code>RangeSpace</code></a> gives just the basis, and <a href="../s-2/svd.html"><code>svd</code></a> measures the same rank numerically.</p>
 </div>
 </body>

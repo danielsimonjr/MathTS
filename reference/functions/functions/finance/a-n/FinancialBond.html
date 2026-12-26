@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">finance</a> &rsaquo; FinancialBond</div>
 </header>
-<h1>FinancialBond</h1>
+<h1 id="financialbond">FinancialBond</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/finance/instruments.ts"><code>functions/src/finance/instruments.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,22 +58,22 @@ FinancialBond(params: BondSpec, ambient: BondAmbient, property?: Exclude&lt;Bond
 FinancialBond(params: BondSpec, ambient: BondAmbient, property: BondProperty = 'Price'): number | BondMetrics</code></pre>
 <p><strong>See Also:</strong> <a href="FinancialDerivative.html"><code>FinancialDerivative</code></a></p>
 <p>Value a fixed-coupon, zero-coupon, or perpetual bond (Wolfram <code>FinancialBond</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Default property is the clean (flat) price; <code>'All'</code> returns the full <code>BondMetrics</code> bundle.</li><li><code>interestRate</code> is compounded at the coupon frequency; maturity may be numeric years or a calendar date.</li><li><code>maturity: Infinity</code> values a perpetual consol bond.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">FinancialBond(
   { faceValue: 1000, coupon: 0.0575, maturity: 30 },
   { interestRate: 0.06, settlement: 0 }
 ); // =&gt; 965.5879221212767</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">FinancialBond(
   { faceValue: 1000, coupon: 0.05, maturity: 10 },
   { settlement: 0, price: 1000 },
   'YieldToMaturity'
 ); // =&gt; 0.05</code></pre>
-<h2>See Also</h2>
-<p><code>FinancialDerivative</code>, <code>TimeValue</code>, and <code>npv</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="FinancialDerivative.html"><code>FinancialDerivative</code></a>, <a href="../p-t/TimeValue.html"><code>TimeValue</code></a>, and <a href="npv.html"><code>npv</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-functions</a> &rsaquo; owensT</div>
 </header>
-<h1>owensT</h1>
+<h1 id="owenst">owensT</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-functions/specialized-families.ts"><code>statistics/src/distribution-functions/specialized-families.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">owensT(h: number, a: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="../f-k/gevCDF.html"><code>gevCDF</code></a> · <a href="../f-k/gevPDF.html"><code>gevPDF</code></a> · <a href="../f-k/inverseGammaCDF.html"><code>inverseGammaCDF</code></a> · <a href="../f-k/inverseGammaPDF.html"><code>inverseGammaPDF</code></a> · <a href="nakagamiPDF.html"><code>nakagamiPDF</code></a> · <a href="../r-w/ricePDF.html"><code>ricePDF</code></a> · <a href="../r-w/skellamPMF.html"><code>skellamPMF</code></a> · <a href="../r-w/skewNormalCDF.html"><code>skewNormalCDF</code></a></p>
 <p>Owen's T function, the bivariate-normal integral <code>T(h, a) = ∫₀ᵃ exp(−h²(1+x²)/2)/(2π(1+x²)) dx</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>T</code> is even in <code>h</code> and odd in <code>a</code>; <code>a = 0</code> returns 0.</li><li>For <code>a &gt; 1</code> the value comes from Owen's 1956 reflection identity, so a peaked integrand of width <code>1/h</code> is not missed by the quadrature.</li><li>Closed form at an infinite <code>a</code>: <code>±(1 − Φ(|h|))/2</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">owensT(1, 1); // =&gt; 0.06674188216570076
 owensT(2, 3); // =&gt; 0.011375065971545096</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r-w/skewNormalCDF.html"><code>skewNormalCDF</code></a> uses this integral in its tail form.</p>
 </div>
 </body>

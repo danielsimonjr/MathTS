@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">spatial-statistics</a> &rsaquo; ripleyK</div>
 </header>
-<h1>ripleyK</h1>
+<h1 id="ripleyk">ripleyK</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/spatial-statistics/point-processes.ts"><code>statistics/src/spatial-statistics/point-processes.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ripleyK(points: readonly (readonly f64[])[], radii: readonly f64[], bounds: SpatialBounds, opts?: RipleyKOptions): RipleyKResult</code></pre>
 <p><strong>See Also:</strong> <a href="pointDensity.html"><code>pointDensity</code></a> · <a href="spatialRandomnessTest.html"><code>spatialRandomnessTest</code></a></p>
 <p>Estimates Ripley's K function and the centered Besag L function of a point pattern.</p>
-<h2>Details</h2>
-<ul><li><code>ripleyK(points, radii, bounds, options)</code> returns <code>{ radii, k, l, csr, volume, intensity }</code>; <code>csr</code> is the theoretical Complete Spatial Randomness value <code>K_CSR(r)</code>.</li><li><code>correction</code> is 'translation' (default), 'isotropic', 'border' or 'none'; 'isotropic' is 2-D only. At least 2 points are needed and every radius must be non-negative and finite.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>ripleyK(points, radii, bounds, options)</code> returns <code>{ radii, k, l, csr, volume, intensity }</code>; <code>csr</code> is the theoretical Complete Spatial Randomness value <code>K_CSR(r)</code>.</li><li><code>correction</code> is 'translation' (default), 'isotropic', 'border' or 'none'; 'isotropic' is 2-D only. At least 2 points are needed and every radius must be non-negative and finite.</li><li>In the plane, the reference value under complete spatial randomness is <code>πr²</code>. A positive centered value <code>l = sqrt(k / π) - r</code> indicates more nearby pairs than expected at that radius. Significance requires a separate test.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = ripleyK(
   [
     [0, 0],
@@ -76,7 +76,22 @@ r.k; // =&gt; [0, 2.6666666666666665]
 r.l; // =&gt; [-0.5, -1.0786822680764387]
 r.csr; // =&gt; [0.7853981633974483, 12.566370614359172]
 r.intensity; // =&gt; 0.75</code></pre>
-<h2>See Also</h2>
+<h3 id="options">Options</h3>
+<p>Omitting edge correction gives less weight to the pair near the window boundary. Compare the estimate at radius 2 with the translation-corrected result above.</p>
+<pre><code class="language-ts">ripleyK(
+  [
+    [0, 0],
+    [1, 0],
+    [2, 2],
+  ],
+  [2],
+  [
+    [0, 2],
+    [0, 2],
+  ],
+  { correction: 'none' }
+).k; // =&gt; [1.3333333333333333]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="PointStatisticFunction.html"><code>PointStatisticFunction</code></a> evaluates the same statistics through one callable; <a href="spatialRandomnessTest.html"><code>spatialRandomnessTest</code></a> tests the pattern against the randomness null.</p>
 </div>
 </body>

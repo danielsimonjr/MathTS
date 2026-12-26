@@ -48,34 +48,34 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; fspecial</div>
 </header>
-<h1>fspecial</h1>
+<h1 id="fspecial">fspecial</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-kernels/fspecial.ts"><code>functions/src/image/img-kernels/fspecial.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-kernels/fspecial.ts"><code>image/src/img-kernels/fspecial.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">fspecial(type: FspecialType, param1?: number | readonly [number, number], param2?: number): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="fspecial3.html"><code>fspecial3</code></a></p>
 <p>Builds a named 2-D filter kernel (MATLAB <code>fspecial</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fspecial(type, param1?, param2?)</code> supports <code>'average'</code> (<code>hsize</code>, default <code>[3, 3]</code>), <code>'disk'</code> (radius), <code>'gaussian'</code> (<code>hsize</code>, sigma), <code>'laplacian'</code> (alpha <code>0..1</code>), <code>'log'</code> (Laplacian of Gaussian, <code>hsize</code>, sigma), <code>'motion'</code> (length, angle), <code>'prewitt'</code>, <code>'sobel'</code>, and <code>'unsharp'</code> (alpha).</li><li>Gaussian/Log kernels sum to 1 to 1e-16; <code>'laplacian'</code> at alpha 0 is the 4-neighbour stencil; <code>'sobel'</code> and <code>'prewitt'</code> return the vertical gradient masks of MATLAB.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">fspecial('average', [1, 2]); // =&gt; [[0.5,0.5]]
 fspecial('laplacian', 0); // =&gt; [[0,1,0],[1,-4,1],[0,1,0]]
 fspecial('sobel'); // =&gt; [[1,2,1],[0,0,0],[-1,-2,-1]]</code></pre>
-<h3>Options</h3>
+<h3 id="options">Options</h3>
 <p>The motion blur at 0 degrees is one row of the length.</p>
 <pre><code class="language-ts">fspecial('motion', 3, 0); // =&gt; [[0.3333333333333333,0.3333333333333333,0.3333333333333333]]</code></pre>
 <p>Unsharp with alpha 0.5.</p>
 <pre><code class="language-ts">fspecial('unsharp', 0.5); // =&gt; [[-0.3333333333333333,-0.3333333333333333,-0.3333333333333333],[-0.3333333333333333,3.6666666666666665,-0.3333333333333333],[-0.3333333333333333,-0.3333333333333333,-0.3333333333333333]]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>The Gaussian kernel is normalized.</p>
 <pre><code class="language-ts">fspecial('gaussian', [3, 3], 1)
   .flat(Infinity)
   .reduce(function (a, b) {
     return a + b;
   }, 0); // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="fspecial3.html"><code>fspecial3</code></a> is the volume counterpart, and <a href="../i-4/imfilter.html"><code>imfilter</code></a> applies any kernel.</p>
 </div>
 </body>

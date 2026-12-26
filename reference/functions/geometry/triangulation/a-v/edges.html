@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">triangulation</a> &rsaquo; edges</div>
 </header>
-<h1>edges</h1>
+<h1 id="edges">edges</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/triangulation/triangulation.ts"><code>geometry/src/triangulation/triangulation.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">edges(tr: Triangulation): [number, number][]</code></pre>
 <p><strong>See Also:</strong> <a href="barycentricToCartesian.html"><code>barycentricToCartesian</code></a> · <a href="circumcenter.html"><code>circumcenter</code></a> · <a href="edgeAttachments.html"><code>edgeAttachments</code></a> · <a href="faceNormal.html"><code>faceNormal</code></a> · <a href="featureEdges.html"><code>featureEdges</code></a> · <a href="freeBoundary.html"><code>freeBoundary</code></a> · <a href="incenter.html"><code>incenter</code></a> · <a href="nearestvertex.html"><code>nearestvertex</code></a></p>
 <p>Unique sorted edges of a triangulation.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>edges(tr)</code> returns every undirected edge <code>[u, v]</code> with <code>u &lt; v</code> over all simplices, sorted lexicographically and deduplicated.</li><li>Requires a <code>Triangulation</code> instance; type errors otherwise.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const tr = triangulation(
   [
     [0, 1, 2],
@@ -74,8 +74,8 @@ th { background: var(--surface); }
 );
 edges(tr); // =&gt; [[0, 1], [0, 2], [0, 3], [1, 2], [2, 3]]</code></pre>
 <p>The two triangles share edge <code>[0, 2]</code>, so it appears once.</p>
-<h2>See Also</h2>
-<p><code>freeBoundary</code> keeps only the boundary edges; <code>featureEdges</code> filters 3-D edges by dihedral angle.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="freeBoundary.html"><code>freeBoundary</code></a> keeps only the boundary edges; <a href="featureEdges.html"><code>featureEdges</code></a> filters 3-D edges by dihedral angle.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; jigglemesh</div>
 </header>
-<h1>jigglemesh</h1>
+<h1 id="jigglemesh">jigglemesh</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-mesh/mesh-jiggle.ts"><code>functions/src/pde/pde-mesh/mesh-jiggle.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,14 +57,14 @@ th { background: var(--surface); }
 jigglemesh(p: number[][], e: number[][], t: number[][], options?: PDEJiggleOptions): number[][]
 jigglemesh(pOrMesh: FEMesh | number[][], eOrOpts?: number[][] | PDEJiggleOptions, tArg?: number[][], optionsArg?: PDEJiggleOptions): FEMesh | number[][]</code></pre>
 <p>Laplacian smoothing of interior mesh nodes (MATLAB <code>jigglemesh</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>jigglemesh(mesh, options?)</code> relaxes the interior nodes toward their centroids while keeping boundary and subdomain-interface nodes fixed, and returns a new <code>FEMesh</code>; <code>jigglemesh(p, e, t, options?)</code> does the same on the classic matrices and returns the smoothed <code>2 × Np</code> coordinate rows.</li><li><a href="../m-n/meshQuality.html"><code>meshQuality</code></a> before and after reports the improvement.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const g = fegeometry({ shape: 'rectangle', x: [0, 2], y: [0, 1] });
 const m2 = jigglemesh(generateMesh(g, { GeometricOrder: 'linear' }));
 m2.Nodes.length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="generateMesh.html"><code>generateMesh</code></a>, <a href="../p-r/refinemesh.html"><code>refinemesh</code></a>, and <a href="../m-n/meshQuality.html"><code>meshQuality</code></a>.</p>
 </div>
 </body>

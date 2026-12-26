@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; findNode</div>
 </header>
-<h1>findNode</h1>
+<h1 id="findnode">findNode</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1659/graph-ops.ts"><code>functions/src/graph/parity-1659/graph-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,17 +58,17 @@ findNode(input: GraphInput, refs: readonly GraphNodeRef[]): number[]
 findNode(input: GraphInput, refOrRefs: GraphNodeRef | readonly GraphNodeRef[]): number | number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/addEdge.html"><code>addEdge</code></a> · <a href="../a-b/addGraphNode.html"><code>addGraphNode</code></a> · <a href="../a-b/addGraphVertex.html"><code>addGraphVertex</code></a> · <a href="../a-b/adjacencyGraph.html"><code>adjacencyGraph</code></a> · <a href="../a-b/adjacencyList.html"><code>adjacencyList</code></a> · <a href="../a-b/annotationValue.html"><code>annotationValue</code></a> · <a href="../a-b/booleanGraph.html"><code>booleanGraph</code></a> · <a href="../d/directedGraph.html"><code>directedGraph</code></a></p>
 <p>Look up a vertex index by name, or confirm a numeric index.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>A numeric reference is returned unchanged when it is in range.</li><li>A name is resolved against the vertex names; a name the graph does not hold returns <code>-1</code>.</li><li>An array of references returns an array of indices, each <code>-1</code> when absent.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const g = graph([0, 1, 1, 2, 3], [1, 2, 2, 3, 3]);
 findNode(g, 2); // =&gt; 2
 findNode(g, 9); // =&gt; -1</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const g = graph({ edges: [{ from: 'a', to: 'b' }], nodeNames: ['a', 'b'] });
 findNode(g, 'b'); // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="findEdge.html"><code>findEdge</code></a>, <a href="../v-1/vertexList.html"><code>vertexList</code></a>, <a href="../v-1/vertexIndex.html"><code>vertexIndex</code></a>.</p>
 </div>
 </body>

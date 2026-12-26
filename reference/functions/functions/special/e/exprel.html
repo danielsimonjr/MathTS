@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; exprel</div>
 </header>
-<h1>exprel</h1>
+<h1 id="exprel">exprel</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/elementary-helpers.ts"><code>functions/src/special/gamma-zeta/elementary-helpers.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,15 +58,15 @@ exprel(x: number | Float64Array&lt;ArrayBufferLike&gt;): Float64Array
 exprel(x: RealUfuncArg): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../b/boxcox1p.html"><code>boxcox1p</code></a> · <a href="../b/boxcoxTransform.html"><code>boxcoxTransform</code></a> · <a href="../c/cosdg.html"><code>cosdg</code></a> · <a href="../c/cosm1.html"><code>cosm1</code></a> · <a href="../c/cotdg.html"><code>cotdg</code></a> · <a href="ellipkm1.html"><code>ellipkm1</code></a> · <a href="exp10.html"><code>exp10</code></a> · <a href="../f-g/factorialk.html"><code>factorialk</code></a></p>
 <p>Relative error exponential <code>(exp(x) - 1) / x</code>, evaluated to full accuracy including near zero.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns exactly <code>1</code> at <code>x = 0</code> and for <code>|x| &lt; 1e-16</code>, where the direct quotient is <code>0/0</code>.</li><li>Uses <code>Math.expm1(x) / x</code> at moderate <code>x</code>. For <code>x &gt; 700</code> a split form keeps the value finite up to the true overflow point of <code>exp(x)/x</code> near <code>716.3</code>, and the result is <code>Infinity</code> from there; <code>Infinity</code> at <code>x = Infinity</code> is returned exactly.</li><li>Accepts a number, a number array or a <code>Float64Array</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">exprel(1); // =&gt; 1.718281828459045
 exprel(1e-20); // =&gt; 1</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <pre><code class="language-ts">exprel(717); // =&gt; Infinity</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c/cosm1.html"><code>cosm1</code></a>.</p>
 </div>
 </body>

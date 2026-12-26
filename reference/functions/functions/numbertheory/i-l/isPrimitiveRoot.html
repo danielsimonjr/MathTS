@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; isPrimitiveRoot</div>
 </header>
-<h1>isPrimitiveRoot</h1>
+<h1 id="isprimitiveroot">isPrimitiveRoot</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/predicates.ts"><code>functions/src/numbertheory/parity-1662/predicates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">isPrimitiveRoot(a: number | bigint, n: number | bigint): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="../c-e/compositeQ.html"><code>compositeQ</code></a> · <a href="../c-e/coprimeQ.html"><code>coprimeQ</code></a> · <a href="../c-e/divisible.html"><code>divisible</code></a> · <a href="../c-e/divisorSum.html"><code>divisorSum</code></a> · <a href="../c-e/evenQ.html"><code>evenQ</code></a> · <a href="../f-h/factorIntegerPower.html"><code>factorIntegerPower</code></a> · <a href="../f-h/gcdExtended.html"><code>gcdExtended</code></a> · <a href="isElementOf.html"><code>isElementOf</code></a></p>
 <p>Test whether an integer is a primitive root modulo n.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>isPrimitiveRoot(a, n)</code> is true when <code>gcd(a, n) = 1</code> and the multiplicative order of <code>a</code> modulo <code>n</code> is <code>eulerPhi(n)</code>.</li><li>A true result requires the modulus to have a primitive root: <code>2</code>, <code>4</code>, <code>p^k</code>, or <code>2p^k</code> for an odd prime <code>p</code>.</li><li>It accepts number and bigint arguments; <code>n &lt; 2</code> throws <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">isPrimitiveRoot(3, 7); // =&gt; true
 isPrimitiveRoot(2, 7); // =&gt; false</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">isPrimitiveRoot(3, 8); // =&gt; false
 isPrimitiveRoot(7n, 2147483647n); // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><a href="../p-q/primitiveRoot.html"><code>primitiveRoot</code></a> for the smallest primitive root, <a href="../m-o/multiplicativeOrder.html"><code>multiplicativeOrder</code></a> for the order, and <code>eulerPhi</code> for the size of the unit group.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../p-q/primitiveRoot.html"><code>primitiveRoot</code></a> for the smallest primitive root, <a href="../m-o/multiplicativeOrder.html"><code>multiplicativeOrder</code></a> for the order, and <a href="../../typed/e-1/eulerPhi.html"><code>eulerPhi</code></a> for the size of the unit group.</p>
 </div>
 </body>
 </html>

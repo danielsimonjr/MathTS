@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">arith-dispatch</a> &rsaquo; floor</div>
 </header>
-<h1>floor</h1>
+<h1 id="floor">floor</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/arith-dispatch/rounding-modular.ts"><code>arithmetic/src/arith-dispatch/rounding-modular.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,21 +60,24 @@ floor(args_0: Complex, args_1: number): Complex
 floor(args_0: Float64Array&lt;ArrayBufferLike&gt;): Float64Array&lt;ArrayBufferLike&gt;
 floor(args_0: Fraction): Fraction
 floor(args_0: bigint): bigint
-floor(args_0: bigint, args_1: number | BigNumber): bigint</code></pre>
+floor(args_0: bigint, args_1: number | BigNumber): bigint
+floor(args_0: number): number
+floor(args_0: number, args_1: number): number
+floor(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="ceil.html"><code>ceil</code></a> · <a href="fix.html"><code>fix</code></a> · <a href="floorDivide.html"><code>floorDivide</code></a> · <a href="gcd.html"><code>gcd</code></a> · <a href="lcm.html"><code>lcm</code></a> · <a href="../m-s/mod.html"><code>mod</code></a> · <a href="../m-s/norm.html"><code>norm</code></a> · <a href="../m-s/round.html"><code>round</code></a></p>
 <p>Round a value toward negative infinity.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>floor(x)</code> returns the largest integer less than or equal to <code>x</code>.</li><li><code>floor(x, n)</code> rounds down to <code>n</code> decimal places; a <code>Unit</code> can be rounded with a valueless target unit.</li><li>Numbers snap to a nearby integer within the active tolerance before rounding, matching mathjs.</li><li>Arrays and matrices map element-wise.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">floor(3.8); // =&gt; 3
 floor(-4.2); // =&gt; -5</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">floor([3.2, 3.8, -4.7]); // =&gt; [3, 3, -5]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">floor(3.288, 2); // =&gt; 3.28</code></pre>
-<h2>See Also</h2>
-<p><code>ceil</code>, <code>fix</code>, <code>round</code>, and <code>floorTo</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="ceil.html"><code>ceil</code></a>, <a href="fix.html"><code>fix</code></a>, <a href="../m-s/round.html"><code>round</code></a>, and <a href="../../ufuncs/f-n/floorTo.html"><code>floorTo</code></a>.</p>
 </div>
 </body>
 </html>

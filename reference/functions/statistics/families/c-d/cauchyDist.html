@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; cauchyDist</div>
 </header>
-<h1>cauchyDist</h1>
+<h1 id="cauchydist">cauchyDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/parametric-families/symmetric-families.ts"><code>statistics/src/families/parametric-families/symmetric-families.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">cauchyDist(x0?: number, gamma?: number): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="../h-j/halfNormalDist.html"><code>halfNormalDist</code></a></p>
 <p>Cauchy (Lorentz) distribution with location <code>x0</code> and scale <code>gamma</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The location <code>x0</code> is the median and mode; the scale <code>gamma</code> is the half width at half maximum.</li><li>The density is <code>1/(pi gamma (1 + ((x-x0)/gamma)^2))</code>.</li><li>The mean, variance, skewness and kurtosis do not exist and are <code>NaN</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">cauchyDist(0, 1).quantile(0.75); // =&gt; 1
 cauchyDist(0, 1).pdf(0); // =&gt; 0.3183098861837907
 cauchyDist(0, 1).mean; // =&gt; NaN</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-o/normalDist.html"><code>normalDist</code></a>, <a href="../t-v/tDist.html"><code>tDist</code></a>, <a href="../s/stableDist.html"><code>stableDist</code></a>, and <a href="../s/skewCauchyDist.html"><code>skewCauchyDist</code></a>.</p>
 </div>
 </body>

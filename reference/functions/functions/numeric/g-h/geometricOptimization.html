@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; geometricOptimization</div>
 </header>
-<h1>geometricOptimization</h1>
+<h1 id="geometricoptimization">geometricOptimization</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/mathprog/transformed-programs.ts"><code>functions/src/numeric/mathprog/transformed-programs.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,10 +57,10 @@ th { background: var(--surface); }
 <p><strong>Aliases:</strong> <code>GeometricOptimization</code></p>
 <p><strong>See Also:</strong> <a href="../l-1/linearFractionalOptimization.html"><code>linearFractionalOptimization</code></a></p>
 <p>Geometric programming over positive variables (Wolfram <code>GeometricOptimization</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>geometricOptimization(objective, constraints?, opts?)</code> minimizes a posynomial — an array of <code>{ coef, powers }</code> monomials — over <code>x &gt; 0</code>, subject to posynomial inequalities <code>p(x) &lt;= m(x)</code> and monomial equalities.</li><li>The substitution <code>x = exp(y)</code> makes the problem convex, and each posynomial enters the solver as a sum of exponential cones; the result <code>{ x, fun, success, status, nit }</code> reports the positive minimizer.</li><li>An infimum of <code>0</code> that is never attained reports <code>'unbounded'</code> in <code>status</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Minimize <code>x + y</code> under <code>x*y &gt;= 4</code>, encoded as <code>4 x^-1 y^-1 &lt;= 1</code>:</p>
 <pre><code class="language-ts">const r = geometricOptimization(
   [
@@ -71,7 +71,7 @@ th { background: var(--surface); }
 );
 r.x; // =&gt; [2.0000000000000018, 1.9999999999999993]
 r.fun; // =&gt; 4.000000000000001</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-1/conicOptimization.html"><code>conicOptimization</code></a> carries the underlying cone stack, and <a href="../l-1/linearFractionalOptimization.html"><code>linearFractionalOptimization</code></a> optimizes ratios of linears.</p>
 </div>
 </body>

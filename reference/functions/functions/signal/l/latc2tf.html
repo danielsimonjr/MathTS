@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; latc2tf</div>
 </header>
-<h1>latc2tf</h1>
+<h1 id="latc2tf">latc2tf</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/systems/system-analysis.ts"><code>functions/src/signal/systems/system-analysis.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/systems/system-analysis.ts"><code>signal/src/signal/systems/system-analysis.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">latc2tf(k: RealVec | VectorMatrix, vOrType?: RealVec | VectorMatrix | 'fir' | 'min' | 'max' | 'allpole' | 'allpass' | 'iir'): BaFilter</code></pre>
 <p><strong>See Also:</strong> <a href="../e/eqtflength.html"><code>eqtflength</code></a> · <a href="../f-1/filternorm.html"><code>filternorm</code></a> · <a href="../f-3/freqs.html"><code>freqs</code></a> · <a href="../f-3/freqz_sos.html"><code>freqz_sos</code></a> · <a href="../i-3/impz.html"><code>impz</code></a> · <a href="../i-3/impzlength.html"><code>impzlength</code></a> · <a href="../i-3/isallpass.html"><code>isallpass</code></a> · <a href="../i-3/isfir.html"><code>isfir</code></a></p>
 <p>Lattice coefficients to a transfer function.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>latc2tf(k, v?)</code> converts the reflection coefficients <code>k</code> (and optional ladder taps <code>v</code>) back into <code>{ b, a }</code>, matching MATLAB <code>latc2tf</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">latc2tf([0.5]); // =&gt; { b: [1, 0.5], a: [1] }</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../t/tf2latc.html"><code>tf2latc</code></a> is the forward conversion.</p>
 </div>
 </body>

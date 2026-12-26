@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; replaceGray</div>
 </header>
-<h1>replaceGray</h1>
+<h1 id="replacegray">replaceGray</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathcad/matrix-image-ops.ts"><code>functions/src/image/img-mathcad/matrix-image-ops.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathcad/matrix-image-ops.ts"><code>image/src/img-mathcad/matrix-image-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">replaceGray(image: NDImage, low: number, high: number, value: number): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/blend.html"><code>blend</code></a> · <a href="../c/centsmooth.html"><code>centsmooth</code></a> · <a href="../c/cnvxhull.html"><code>cnvxhull</code></a> · <a href="../d-e/equalize.html"><code>equalize</code></a> · <a href="../f/funcdeconv.html"><code>funcdeconv</code></a> · <a href="../f/funconv.html"><code>funconv</code></a> · <a href="../f/funmap.html"><code>funmap</code></a> · <a href="../g/getnoise.html"><code>getnoise</code></a></p>
 <p>Replaces every pixel value in <code>[low, high]</code> (Mathcad <code>replace</code>; the plain name is taken by text and list functions).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>replaceGray(image, low, high, value)</code> sets each pixel in the closed range <code>[low, high]</code> to <code>value</code> and leaves the rest unchanged.</li><li><code>low</code> must not exceed <code>high</code>, and all three parameters must be numbers.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">replaceGray([[0, 5, 9]], 4, 9, 1); // =&gt; [[0,1,1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m/mask.html"><code>mask</code></a> zeroes pixels outside a mask, and <a href="../r/replaceImageValue.html"><code>replaceImageValue</code></a> replaces one exact value.</p>
 </div>
 </body>

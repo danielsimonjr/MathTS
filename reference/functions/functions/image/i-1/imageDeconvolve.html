@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imageDeconvolve</div>
 </header>
-<h1>imageDeconvolve</h1>
+<h1 id="imagedeconvolve">imageDeconvolve</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/wolfram-filters.ts"><code>functions/src/image/img-objects/wolfram-filters.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/wolfram-filters.ts"><code>image/src/img-objects/wolfram-filters.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">imageDeconvolve&lt;T extends RasterImage&gt;(image: T, kernel: Image2D, options: ImageDeconvolveOptions = {}): T</code></pre>
+<pre><code class="language-ts">imageDeconvolve&lt;T extends RasterImage&gt;(image: T, kernel: Image2D, options?: ImageDeconvolveOptions): T</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/blur.html"><code>blur</code></a> · <a href="../b-1/brightnessEqualize.html"><code>brightnessEqualize</code></a> · <a href="../c/curvatureFlowFilter.html"><code>curvatureFlowFilter</code></a> · <a href="../f/fourierDCTFilter.html"><code>fourierDCTFilter</code></a> · <a href="../g/gaborFilter.html"><code>gaborFilter</code></a> · <a href="../g/gradientOrientationFilter.html"><code>gradientOrientationFilter</code></a> · <a href="../h/histogramTransform.html"><code>histogramTransform</code></a> · <a href="../k-l/laplacianGaussianFilter.html"><code>laplacianGaussianFilter</code></a></p>
 <p>Deconvolves with a known kernel (Wolfram <code>ImageDeconvolve</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imageDeconvolve(image, kernel, options?)</code> selects a method by <code>options.method</code>: <code>'wiener'</code> (default) and <code>'dampedLS'</code> run <a href="../d-e/deconvwnr.html"><code>deconvwnr</code></a>, <code>'tikhonov'</code> runs <a href="../d-e/deconvreg.html"><code>deconvreg</code></a> with <code>lrRange: [lambda, lambda]</code>, <code>'richardsonLucy'</code> runs <a href="../d-e/deconvlucy.html"><code>deconvlucy</code></a> with <code>numit</code>; all use periodic borders.</li><li><code>options.lambda</code> (default <code>0.01</code>) is the regularization, <code>options.iterations</code> the Lucy count; a negative lambda throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The Wiener restore of a scale blur.</p>
 <pre><code class="language-ts">imageDeconvolve(
   [
@@ -69,7 +69,7 @@ th { background: var(--surface); }
   [[2]],
   { lambda: 0 }
 ); // =&gt; [[1,2],[3,4]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-e/deconvwnr.html"><code>deconvwnr</code></a>, <a href="../d-e/deconvreg.html"><code>deconvreg</code></a>, and <a href="../d-e/deconvlucy.html"><code>deconvlucy</code></a> document each engine.</p>
 </div>
 </body>

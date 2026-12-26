@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; histogramDist</div>
 </header>
-<h1>histogramDist</h1>
+<h1 id="histogramdist">histogramDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/extended-families/sample-laws.ts"><code>statistics/src/families/extended-families/sample-laws.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">histogramDist(data: ArrayLike&lt;number&gt;, options?: HistogramDistOptions): HistogramDistribution</code></pre>
 <p><strong>See Also:</strong> <a href="../c-d/categoricalDist.html"><code>categoricalDist</code></a> · <a href="../c-d/dataDist.html"><code>dataDist</code></a> · <a href="jointCategoricalDist.html"><code>jointCategoricalDist</code></a></p>
 <p>Histogram distribution of a sample.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>data</code> is finite and non-empty; <code>options.bins</code> and <code>options.weights</code> are optional.</li><li>The density is constant on each bin, proportional to the total weight of its observations.</li><li>A bin holds its left edge; the last bin also holds its right edge.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">histogramDist([1, 2, 2, 4], { bins: [0, 2, 4] }).cdf(2); // =&gt; 0.25
 histogramDist([1, 2, 2, 4], { bins: [0, 2, 4] }).mean; // =&gt; 2.5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e-f/empiricalDist.html"><code>empiricalDist</code></a>, <a href="../r/rvHistogram.html"><code>rvHistogram</code></a>, <a href="../s/smoothKernelDistribution.html"><code>smoothKernelDistribution</code></a>, and <a href="../k-l/kernelMixtureDist.html"><code>kernelMixtureDist</code></a>.</p>
 </div>
 </body>

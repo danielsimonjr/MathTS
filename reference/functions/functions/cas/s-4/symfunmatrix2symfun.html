@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; symfunmatrix2symfun</div>
 </header>
-<h1>symfunmatrix2symfun</h1>
+<h1 id="symfunmatrix2symfun">symfunmatrix2symfun</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-toolbox/sym-matrix-variables.ts"><code>functions/src/cas/symbolic-toolbox/sym-matrix-variables.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">symfunmatrix2symfun(f: SymMatrixFunction): SymFunction[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../s-3/symfunmatrix.html"><code>symfunmatrix</code></a> · <a href="symmatrix-2.html"><code>symmatrix</code></a> · <a href="symmatrix2sym.html"><code>symmatrix2sym</code></a></p>
 <p>A matrix function as functions of the entries.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>symfunmatrix2symfun(f)</code> rewrites the <code>SymMatrixFunction</code> as a matrix of <code>SymFunction</code>s, one per entry, each with all the entry names of the inputs as arguments, variable by variable and row by row.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">symfunmatrix2symfun(symfunmatrix(symmatrix('A', 2).det(), [symmatrix('A', 2)]))[0][0].call(
   1,
   2,
   3,
   4
 ).expr; // =&gt; '-2'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-3/symfunmatrix.html"><code>symfunmatrix</code></a>, <a href="symmatrix2sym.html"><code>symmatrix2sym</code></a>, <a href="../s-3/symfun.html"><code>symfun</code></a></p>
 </div>
 </body>

@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; iircomb</div>
 </header>
-<h1>iircomb</h1>
+<h1 id="iircomb">iircomb</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/iir-comb-gammatone.ts"><code>functions/src/signal/filters/iir-comb-gammatone.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/iir-comb-gammatone.ts"><code>signal/src/signal/filters/iir-comb-gammatone.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">iircomb(w0: number, Q: number, ftypeOrOpts?: 'notch' | 'peak' | IircombOptions, fs?: number, opts?: { passZero?: boolean }): BaFilter</code></pre>
+<pre><code class="language-ts">iircomb(w0: number, Q: number, ftypeOrOpts?: 'notch' | 'peak' | IircombOptions, fs?: number, opts?: { passZero?: boolean; }): BaFilter</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bandStopObj.html"><code>bandStopObj</code></a> · <a href="../g-h/gammatone.html"><code>gammatone</code></a></p>
 <p>IIR comb filter with notches or peaks.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>iircomb(w0, Q, ftypeOrOpts?, fs?, opts?)</code> designs <code>{ b, a }</code> with notches (<code>'notch'</code>, default) or peaks (<code>'peak'</code>) at the multiples of the fundamental <code>w0</code>, matching <code>scipy.signal.iircomb</code>.</li><li><code>Q</code> is the quality factor: <code>w0</code> over the -3 dB bandwidth; both <code>fs</code> (default 2, so the frequencies are fractions of Nyquist) and <code>w0</code> must satisfy <code>0 &lt; w0 &lt; fs / 2</code>, with <code>fs</code> an integer multiple of <code>w0</code>.</li><li><code>{ passZero: true }</code> puts the notch or peak at frequency zero, and <code>{ ab }</code> measures the bandwidth at that attenuation in dB instead of the -3 dB width.</li><li>Both coefficient arrays have the length <code>fs / w0 + 1</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const f = iircomb(20, 30, 'notch', 200);
 f.b.length; // =&gt; 11</code></pre>
-<h2>See Also</h2>
-<p><code>gammatone</code> designs the auditory filter next door.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../g-h/gammatone.html"><code>gammatone</code></a> designs the auditory filter next door.</p>
 </div>
 </body>
 </html>

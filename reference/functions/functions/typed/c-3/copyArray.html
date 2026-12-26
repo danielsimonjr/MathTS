@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; copyArray</div>
 </header>
-<h1>copyArray</h1>
+<h1 id="copyarray">copyArray</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/array-creation/coercion.ts"><code>functions/src/typed/array-creation/coercion.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,16 +57,16 @@ th { background: var(--surface); }
 <p><strong>Aliases:</strong> <code>copy</code></p>
 <p><strong>See Also:</strong> <a href="../a-1/array.html"><code>array</code></a> · <a href="../a-2/asarray.html"><code>asarray</code></a> · <a href="../a-2/asarrayChkfinite.html"><code>asarrayChkfinite</code></a> · <a href="../a-2/ascontiguousarray.html"><code>ascontiguousarray</code></a></p>
 <p>Independent deep copy of a nested numeric array or TypedArray, preserving the view type of a TypedArray.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>a</code> — Nested array or numeric TypedArray.</li><li>Nested arrays copy recursively; a <code>Float64Array</code> stays a <code>Float64Array</code>, an <code>Int32Array</code> stays an <code>Int32Array</code>, and so on.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">copyArray([
   [1, 2],
   [3, 4],
 ]); // =&gt; [[1, 2], [3, 4]]
 copyArray(Float64Array.of(1, 2)).constructor === Float64Array; // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-1/array.html"><code>array</code></a> coerces instead of pure-copying.</p>
 </div>
 </body>

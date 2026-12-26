@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; SubresultantPolynomials</div>
 </header>
-<h1>SubresultantPolynomials</h1>
+<h1 id="subresultantpolynomials">SubresultantPolynomials</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/polynomial-algebra/subresultants.ts"><code>functions/src/cas/polynomial-algebra/subresultants.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">SubresultantPolynomials(p: string | number, q: string | number, variable?: string): string[]</code></pre>
 <p><strong>See Also:</strong> <a href="SubresultantPolynomialRemainders.html"><code>SubresultantPolynomialRemainders</code></a> · <a href="Subresultants.html"><code>Subresultants</code></a></p>
 <p>The subresultant polynomials of two polynomials.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>SubresultantPolynomials(p, q, variable?)</code> returns one polynomial per degree from 0 to <code>deg q</code>; the element of index <code>j</code> has degree <code>j</code> at most and the <code>j</code>-th principal subresultant coefficient as its coefficient of <code>x^j</code>. The last element is <code>q</code> times a power of its leading coefficient.</li><li><code>q</code> must not have a higher degree than <code>p</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">SubresultantPolynomials('x^3 - 1', 'x^2 - 1', 'x'); // =&gt; ['0', 'x - 1', 'x^2 - 1']</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="Subresultants.html"><code>Subresultants</code></a>, <a href="SubresultantPolynomialRemainders.html"><code>SubresultantPolynomialRemainders</code></a>, <a href="../r/Resultant.html"><code>Resultant</code></a>.</p>
 </div>
 </body>

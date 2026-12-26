@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; FunctionPeriod</div>
 </header>
-<h1>FunctionPeriod</h1>
+<h1 id="functionperiod">FunctionPeriod</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/function-properties/extrema.ts"><code>functions/src/cas/function-properties/extrema.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">FunctionPeriod(expr: string, variable: string): string</code></pre>
 <p><strong>See Also:</strong> <a href="FunctionMonotonicity.html"><code>FunctionMonotonicity</code></a> · <a href="functionAnalysis.html"><code>functionAnalysis</code></a> · <a href="../g-h/globalExtrema.html"><code>globalExtrema</code></a> · <a href="../g-h/globalMaxima.html"><code>globalMaxima</code></a> · <a href="../g-h/globalMinima.html"><code>globalMinima</code></a> · <a href="../j-l/localExtrema.html"><code>localExtrema</code></a> · <a href="../j-l/localMaxima.html"><code>localMaxima</code></a> · <a href="../j-l/localMinima.html"><code>localMinima</code></a></p>
 <p>The period of a real function.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>FunctionPeriod(expr, x)</code> returns the least positive period as an exact value; <code>0</code> for a constant and <code>null</code> for no period. The function may hold parameters; symbols count as positive.</li><li>The search covers sums of exponentials with commensurable frequencies, and sines and cosines with parameters.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">FunctionPeriod('sin(2*x)', 'x'); // =&gt; 'pi'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="FunctionMonotonicity.html"><code>FunctionMonotonicity</code></a>, <a href="FunctionRange.html"><code>FunctionRange</code></a>, <a href="FunctionDomain.html"><code>FunctionDomain</code></a>.</p>
 </div>
 </body>

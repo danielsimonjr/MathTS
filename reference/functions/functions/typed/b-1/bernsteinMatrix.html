@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; bernsteinMatrix</div>
 </header>
-<h1>bernsteinMatrix</h1>
+<h1 id="bernsteinmatrix">bernsteinMatrix</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/special/orthogonal-polynomials.ts"><code>functions/src/typed/special/orthogonal-polynomials.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -59,12 +59,12 @@ bernsteinMatrix(n: number, t: string | readonly string[]): string[][]
 bernsteinMatrix(n: number, t?: readonly number[] | Float64Array | string | readonly string[]): number[][] | string[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-2/assocLegendreP.html"><code>assocLegendreP</code></a> · <a href="bernstein.html"><code>bernstein</code></a> · <a href="../c-2/chebyshevT.html"><code>chebyshevT</code></a> · <a href="../c-2/chebyshevU-2.html"><code>chebyshevU</code></a> · <a href="../h-2/hermiteH.html"><code>hermiteH</code></a> · <a href="../l-1/laguerreL.html"><code>laguerreL</code></a> · <a href="../l-2/legendre.html"><code>legendre</code></a> · <a href="../l-2/legendreP.html"><code>legendreP</code></a></p>
 <p>Bernstein basis matrix row per parameter value.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>n</code> — Degree; the row has <code>n + 1</code> basis columns.</li><li><code>t</code> — Numeric array of parameter values; each row holds <code>B_{0..n}(t)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">bernsteinMatrix(2, [0.5]); // =&gt; [[0.25, 0.5, 0.25]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="bernstein.html"><code>bernstein</code></a> for one basis.</p>
 </div>
 </body>

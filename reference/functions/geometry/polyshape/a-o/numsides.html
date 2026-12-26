@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">polyshape</a> &rsaquo; numsides</div>
 </header>
-<h1>numsides</h1>
+<h1 id="numsides">numsides</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/polyshape/polyshape.ts"><code>geometry/src/polyshape/polyshape.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">numsides(ps: Polyshape, id?: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="addboundary.html"><code>addboundary</code></a> · <a href="boundary.html"><code>boundary</code></a> · <a href="boundaryshape.html"><code>boundaryshape</code></a> · <a href="holes.html"><code>holes</code></a> · <a href="inpolygon.html"><code>inpolygon</code></a> · <a href="isInterior.html"><code>isInterior</code></a> · <a href="ishole.html"><code>ishole</code></a> · <a href="isinterior-2.html"><code>isinterior</code></a></p>
 <p>Total side (edge) count across all boundaries, or of one boundary.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>numsides(ps)</code> sums boundary vertices over every ring; <code>numsides(ps, id)</code> returns the single boundary's count (out-of-range ids throw).</li><li>A closed ring of <code>n</code> distinct vertices carries <code>n</code> sides.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const sq = polyshape([
   [0, 0],
   [4, 0],
@@ -67,11 +67,11 @@ th { background: var(--surface); }
   [0, 3],
 ]);
 numsides(sq); // =&gt; 4</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const hex = nsidedpoly(6);
 numsides(hex); // =&gt; 6</code></pre>
-<h2>See Also</h2>
-<p><code>numboundaries</code> counts boundaries, not sides; <code>boundary</code> returns each boundary's vertex cycle.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="numboundaries.html"><code>numboundaries</code></a> counts boundaries, not sides; <a href="boundary.html"><code>boundary</code></a> returns each boundary's vertex cycle.</p>
 </div>
 </body>
 </html>

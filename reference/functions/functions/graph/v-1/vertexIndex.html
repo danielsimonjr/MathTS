@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; vertexIndex</div>
 </header>
-<h1>vertexIndex</h1>
+<h1 id="vertexindex">vertexIndex</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1661/vertex-accessors.ts"><code>functions/src/graph/parity-1661/vertex-accessors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,13 +57,13 @@ th { background: var(--surface); }
 vertexIndex(input: GraphInput, refs: readonly GraphNodeRef[]): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../h/hasVertex.html"><code>hasVertex</code></a> · <a href="../i-2/isVertexCover.html"><code>isVertexCover</code></a> · <a href="../i-2/isVertexWeightedGraph.html"><code>isVertexWeightedGraph</code></a> · <a href="../i-2/isWeightedGraph.html"><code>isWeightedGraph</code></a> · <a href="../s/setVertexCapacity.html"><code>setVertexCapacity</code></a> · <a href="../s/setVertexWeight.html"><code>setVertexWeight</code></a> · <a href="vertexAdd.html"><code>vertexAdd</code></a> · <a href="vertexCapacity.html"><code>vertexCapacity</code></a></p>
 <p>Index of a vertex (the Mathematica name of <a href="../f-1/findNode.html"><code>findNode</code></a>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns the 0-based index, and <code>-1</code> for a vertex the graph does not hold.</li><li>An array of references returns an array of indices.</li><li>The function is the same object as <code>findNode</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">vertexIndex(cycleGraph(4), 2); // =&gt; 2
 vertexIndex(cycleGraph(4), 'nope'); // =&gt; -1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-1/findNode.html"><code>findNode</code></a>, <a href="vertexList.html"><code>vertexList</code></a>, <a href="../h/hasVertex.html"><code>hasVertex</code></a>.</p>
 </div>
 </body>

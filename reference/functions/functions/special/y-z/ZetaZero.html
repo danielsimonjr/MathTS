@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; ZetaZero</div>
 </header>
-<h1>ZetaZero</h1>
+<h1 id="zetazero">ZetaZero</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/zeta-constants-zeros.ts"><code>functions/src/special/gamma-zeta/zeta-constants-zeros.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ZetaZero(k: number): Complex</code></pre>
 <p><strong>See Also:</strong> <a href="../p/PrimeZetaP.html"><code>PrimeZetaP</code></a> · <a href="../s-1/StieltjesGamma.html"><code>StieltjesGamma</code></a></p>
 <p>The imaginary part-ordered zeros <code>1/2 +- i t_k</code> of the Riemann zeta function on the critical line.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ZetaZero(k)</code> returns the <code>k</code>-th zero with a positive imaginary part, <code>0.5 + i t_k</code> (Mathematica <code>ZetaZero[k]</code>).</li><li>A <code>Complex</code> value is always returned.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ZetaZero(1).re; // =&gt; 0.5
 ZetaZero(1).im; // =&gt; 14.134725141734702</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">ZetaZero(2).im; // =&gt; 21.02203963877156</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../q-r/riemannXi.html"><code>riemannXi</code></a>, <a href="../q-r/riemannSiegelTheta.html"><code>riemannSiegelTheta</code></a>.</p>
 </div>
 </body>

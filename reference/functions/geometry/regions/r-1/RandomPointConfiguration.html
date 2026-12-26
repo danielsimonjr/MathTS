@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; RandomPointConfiguration</div>
 </header>
-<h1>RandomPointConfiguration</h1>
+<h1 id="randompointconfiguration">RandomPointConfiguration</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/random-point.ts"><code>geometry/src/regions/random-point.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">RandomPointConfiguration(process: PointProcessSpec, regionInput: RegionObject | Polyshape, options?: RandomPointOptions): PointConfigurationResult</code></pre>
 <p><strong>See Also:</strong> <a href="RandomPoint.html"><code>RandomPoint</code></a></p>
 <p>Spatial point process sample in a region (Mathematica <code>RandomPointConfiguration</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Supported processes: <code>'poisson'</code> (homogeneous, mean <code>intensity</code> per unit measure), <code>'binomial'</code> (exactly <code>count</code> i.i.d. uniform points), <code>'hardcore'</code> (Matérn Type II inhibition with minimum spacing <code>radius</code>), and <code>'thomas'</code> (Gaussian clusters clipped to the region).</li><li>Every process draws from the seeded generator; <code>options.seed</code> (default <code>0</code>) makes the configuration reproducible.</li><li>The result carries <code>process</code> (the kind), the list of points, and the region configuration.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">RandomPointConfiguration({ type: 'binomial', count: 5 }, Disk(), { seed: 1 }).points.length; // =&gt; 5</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">RandomPointConfiguration({ type: 'binomial', count: 5 }, Disk(), { seed: 1 }).process; // =&gt; &quot;binomial&quot;</code></pre>
-<h2>See Also</h2>
-<p><code>RandomPoint</code>, <code>regionQ</code>, and <code>ripleyRassonRegion</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="RandomPoint.html"><code>RandomPoint</code></a>, <a href="../r-2/regionQ.html"><code>regionQ</code></a>, and <a href="../r-2/ripleyRassonRegion.html"><code>ripleyRassonRegion</code></a>.</p>
 </div>
 </body>
 </html>

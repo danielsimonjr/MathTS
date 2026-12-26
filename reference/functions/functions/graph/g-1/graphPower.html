@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; graphPower</div>
 </header>
-<h1>graphPower</h1>
+<h1 id="graphpower">graphPower</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/graph-combinators.ts"><code>functions/src/graph/parity-1660/graph-combinators.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">graphPower(input: GraphInput, k: number): Graph</code></pre>
 <p><strong>See Also:</strong> <a href="graphComplement.html"><code>graphComplement</code></a> · <a href="graphDifference.html"><code>graphDifference</code></a> · <a href="graphDisjointUnion.html"><code>graphDisjointUnion</code></a> · <a href="graphIntersection.html"><code>graphIntersection</code></a> · <a href="graphJoin.html"><code>graphJoin</code></a> · <a href="graphProduct.html"><code>graphProduct</code></a> · <a href="graphSum.html"><code>graphSum</code></a> · <a href="../j-l/lineGraph.html"><code>lineGraph</code></a></p>
 <p>Graph power: join every pair of distinct vertices at most <code>k</code> hops apart.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Two vertices are adjacent when a path of at most <code>k</code> edges joins them; the result has unit weights.</li><li>A directed graph uses directed distances.</li><li><code>k</code> must be a positive integer.</li><li>The square of a path joins vertices two steps apart as well as one, so a four-vertex path gains two edges.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">numEdges(graphPower(pathGraph(4), 2)); // =&gt; 5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="graphProduct.html"><code>graphProduct</code></a>, <a href="../t-u/transClosure.html"><code>transClosure</code></a>, <a href="graphDiameter.html"><code>graphDiameter</code></a>.</p>
 </div>
 </body>

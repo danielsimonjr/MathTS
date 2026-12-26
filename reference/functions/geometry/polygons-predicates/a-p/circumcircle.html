@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">polygons-predicates</a> &rsaquo; circumcircle</div>
 </header>
-<h1>circumcircle</h1>
+<h1 id="circumcircle">circumcircle</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/polygons-predicates/circumcircle.ts"><code>geometry/src/polygons-predicates/circumcircle.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">circumcircle(a: number[], b: number[], c: number[]): { ux: number; uy: number; } | null</code></pre>
 <p>Circumcenter of a 2-D triangle <code>(a, b, c)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>{ ux, uy }</code> — the raw circumcenter, not a radius; callers derive the radius as the distance from any vertex to it.</li><li>A degenerate (collinear) triangle with <code>|d| &lt; 1e-15</code> returns <code>null</code>.</li><li>This is the shared 2-D computation every hull, Delaunay and alpha-shape consumer of the package routes through.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">circumcircle([0, 0], [2, 0], [0, 2]); // =&gt; { ux: 1, uy: 1 }</code></pre>
 <p>The right triangle's circumcenter sits on the hypotenuse midpoint.</p>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <ul><li>A collinear triple returns <code>null</code> rather than an error:</li></ul>
 <pre><code class="language-ts">circumcircle([0, 0], [1, 0], [2, 0]); // =&gt; null</code></pre>
-<h2>See Also</h2>
-<p><code>circumcenter</code> (triangulation) wraps this into the radius-bearing shape; <code>minimumEnclosingCircle</code> solves the set-level covering problem.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../triangulation/a-v/circumcenter.html"><code>circumcenter</code></a> (triangulation) wraps this into the radius-bearing shape; <a href="minimumEnclosingCircle.html"><code>minimumEnclosingCircle</code></a> solves the set-level covering problem.</p>
 </div>
 </body>
 </html>

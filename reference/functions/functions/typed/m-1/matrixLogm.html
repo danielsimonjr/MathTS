@@ -48,21 +48,31 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; matrixLogm</div>
 </header>
-<h1>matrixLogm</h1>
+<h1 id="matrixlogm">matrixLogm</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/matrix-ops/matrix-functions.ts"><code>functions/src/typed/matrix-ops/matrix-functions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">matrixLogm(...args: unknown[]): DenseMatrix | SparseMatrix | number[][] | BridgeDenseMatrix | BridgeSparseMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="matrixExpm.html"><code>matrixExpm</code></a> · <a href="matrixSqrtm.html"><code>matrixSqrtm</code></a></p>
-<p>Matrix logarithm in the class of the argument.</p>
-<h2>Details</h2>
-<ul><li><code>A</code> — Square matrix of any matrix kind.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">// matrixLogm([[e, 0], [0, e]]) gives [[1, 0], [0, 1]], in the class of the argument.
-// A DenseMatrix argument gives a DenseMatrix, a boxed matrix a boxed matrix, a sparse matrix a sparse matrix.</code></pre>
-<h2>See Also</h2>
+<p>Compute the matrix logarithm of a square matrix.</p>
+<h2 id="details">Details</h2>
+<ul><li>The result preserves the input storage format. For a diagonal matrix with positive entries, the matrix logarithm takes the natural logarithm of each diagonal entry and leaves off-diagonal zeros in place.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">matrixLogm([
+  [Math.E, 0],
+  [0, 1],
+]); // =&gt; [[1, 0], [0, 0]]</code></pre>
+<h3 id="properties-and-relations">Properties and Relations</h3>
+<p>Exponentiate the logarithm to recover a shear matrix.</p>
+<pre><code class="language-ts">matrixExpm(
+  matrixLogm([
+    [1, 2],
+    [0, 1],
+  ])
+); // =&gt; [[1, 2], [0, 1]]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="matrixLog.html"><code>matrixLog</code></a> is the array-form logarithm.</p>
 </div>
 </body>

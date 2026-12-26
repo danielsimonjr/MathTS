@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; rootsChebyshevT</div>
 </header>
-<h1>rootsChebyshevT</h1>
+<h1 id="rootschebyshevt">rootsChebyshevT</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/quadrature/weighted-gauss-nodes.ts"><code>functions/src/numeric/quadrature/weighted-gauss-nodes.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">rootsChebyshevT(n: number): GaussRule</code></pre>
 <p><strong>See Also:</strong> <a href="../g-h/gaussHermiteIntegrate.html"><code>gaussHermiteIntegrate</code></a> · <a href="../g-h/gaussLaguerreIntegrate.html"><code>gaussLaguerreIntegrate</code></a> · <a href="rootsChebyshevC.html"><code>rootsChebyshevC</code></a> · <a href="rootsChebyshevU.html"><code>rootsChebyshevU</code></a> · <a href="rootsHermite.html"><code>rootsHermite</code></a> · <a href="rootsJacobi.html"><code>rootsJacobi</code></a> · <a href="rootsLaguerre.html"><code>rootsLaguerre</code></a></p>
 <p>Gauss-Chebyshev nodes (first kind) and weights.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rootsChebyshev(n)</code> returns the <code>n</code> cosine nodes and equal weights <code>pi / n</code> of the first-kind Chebyshev rule for <code>f(x) / sqrt(1 - x^2)</code> over <code>[-1, 1]</code>; the nodes are the roots of <code>T_n</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Four cosine nodes:</p>
 <pre><code class="language-ts">rootsChebyshevT(4).nodes; // =&gt; [-0.9238795325112867, -0.3826834323650897, 0.38268343236508984, 0.9238795325112867]</code></pre>
-<h2>See Also</h2>
-<p><code>rootsChebys</code> is the combined alias entry, and <code>clenshawCurtis</code> uses the extrema instead of the roots.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="rootsChebys.html"><code>rootsChebys</code></a> is the combined alias entry, and <a href="../c-1/clenshawCurtis.html"><code>clenshawCurtis</code></a> uses the extrema instead of the roots.</p>
 </div>
 </body>
 </html>

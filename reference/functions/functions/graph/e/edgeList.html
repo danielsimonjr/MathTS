@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; edgeList</div>
 </header>
-<h1>edgeList</h1>
+<h1 id="edgelist">edgeList</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/edge-accessors.ts"><code>functions/src/graph/parity-1660/edge-accessors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">edgeList(input: GraphInput, filter?: (edge: GraphEdge, index: number) =&gt; boolean): GraphEdge[]</code></pre>
 <p><strong>See Also:</strong> <a href="edgeContract.html"><code>edgeContract</code></a> · <a href="edgeDelete.html"><code>edgeDelete</code></a> · <a href="edgeIndex.html"><code>edgeIndex</code></a> · <a href="edgeRules.html"><code>edgeRules</code></a> · <a href="edgeTaggedGraph.html"><code>edgeTaggedGraph</code></a> · <a href="edgeTags.html"><code>edgeTags</code></a> · <a href="edgeWeight.html"><code>edgeWeight</code></a> · <a href="../h/hasEdge.html"><code>hasEdge</code></a></p>
 <p>List the edges of a graph in stored order.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns edge records with <code>from</code>, <code>to</code>, <code>weight</code> and any capacity or attribute field.</li><li>Endpoints are 0-based vertex indices, and an undirected edge is stored with <code>from &lt;= to</code>.</li><li><code>filter</code> takes <code>(edge, index)</code> and keeps the edges it accepts; a non-function filter throws <code>TypeError</code>.</li><li>A parallel edge appears once per copy.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">edgeList(cycleGraph(4)).map((e) =&gt; [e.from, e.to]); // =&gt; [[0,1],[1,2],[2,3],[0,3]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="edgeRules.html"><code>edgeRules</code></a>, <a href="edgeIndex.html"><code>edgeIndex</code></a>, <a href="../m-o/numEdges.html"><code>numEdges</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">composite</a> &rsaquo; hilbertMatrix</div>
 </header>
-<h1>hilbertMatrix</h1>
+<h1 id="hilbertmatrix">hilbertMatrix</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/composite/linalg-special-matrices.ts"><code>functions/src/composite/linalg-special-matrices.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">hilbertMatrix(n: number): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="HadamardMatrix.html"><code>HadamardMatrix</code></a> · <a href="blockDiag.html"><code>blockDiag</code></a> · <a href="dftMatrix.html"><code>dftMatrix</code></a> · <a href="fiedlerMatrix.html"><code>fiedlerMatrix</code></a> · <a href="hadamardMatrix-2.html"><code>hadamardMatrix</code></a> · <a href="hankelMatrix.html"><code>hankelMatrix</code></a> · <a href="helmertMatrix.html"><code>helmertMatrix</code></a> · <a href="invHilbertMatrix.html"><code>invHilbertMatrix</code></a></p>
 <p>Hilbert matrix with entries <code>H_ij = 1 / (i + j + 1)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns the <code>n × n</code> matrix; indices are 0-based, so <code>H[0][0] = 1</code>.</li><li>The matrix is symmetric and famously ill-conditioned as <code>n</code> grows.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">hilbertMatrix(3); // =&gt; [[1, 0.5, 0.3333333333333333], [0.5, 0.3333333333333333, 0.25], [0.3333333333333333, 0.25, 0.2]]</code></pre>
-<h2>See Also</h2>
-<p><code>invHilbertMatrix</code>, <code>pascalMatrix</code>, and <code>hankelMatrix</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="invHilbertMatrix.html"><code>invHilbertMatrix</code></a>, <a href="pascalMatrix.html"><code>pascalMatrix</code></a>, and <a href="hankelMatrix.html"><code>hankelMatrix</code></a>.</p>
 </div>
 </body>
 </html>

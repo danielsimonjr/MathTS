@@ -48,20 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; labeledComprehension</div>
 </header>
-<h1>labeledComprehension</h1>
+<h1 id="labeledcomprehension">labeledComprehension</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-label/labeling.ts"><code>functions/src/image/img-label/labeling.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-label/labeling.ts"><code>image/src/img-label/labeling.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">labeledComprehension(input: NDImage, labels: NDImage | null, index: number | null, func: (values: number[], positions?: number[]) =&gt; number, defaultValue?: number, passPositions?: boolean): number
-labeledComprehension(input: NDImage, labels: NDImage | null, index: readonly number[], func: (values: number[], positions?: number[]) =&gt; number, defaultValue?: number, passPositions?: boolean): number[]
-labeledComprehension(input: NDImage, labels: NDImage | null, index: number | readonly number[] | null, func: (values: number[], positions?: number[]) =&gt; number, defaultValue: number = 0, passPositions: boolean = false): number | number[]</code></pre>
+labeledComprehension(input: NDImage, labels: NDImage | null, index: readonly number[], func: (values: number[], positions?: number[]) =&gt; number, defaultValue?: number, passPositions?: boolean): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../f/findObjects.html"><code>findObjects</code></a> · <a href="../n-q/ndLabel.html"><code>ndLabel</code></a> · <a href="../s-v/sumLabels.html"><code>sumLabels</code></a> · <a href="../s-v/valueIndices.html"><code>valueIndices</code></a></p>
 <p>Applies a function to each labeled region (SciPy <code>labeled_comprehension</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>labeledComprehension(input, labels, index, func, default?, passPositions?)</code> calls <code>func(values)</code> on the input values of each requested label and returns one result per index (a number for a scalar index, an array for a list); a <code>null</code> index runs over all labels.</li><li><code>default</code> fills labels with no pixels (default <code>0</code>); <code>passPositions: true</code> adds the flat positions as a second argument; a non-function <code>func</code> throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Mean value of label 1.</p>
 <pre><code class="language-ts">labeledComprehension(
   [
@@ -81,7 +80,7 @@ labeledComprehension(input: NDImage, labels: NDImage | null, index: number | rea
     );
   }
 ); // =&gt; [1.5]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-v/sumLabels.html"><code>sumLabels</code></a> is the summation special case, and <a href="labeledMean.html"><code>labeledMean</code></a> is the statistics surface.</p>
 </div>
 </body>

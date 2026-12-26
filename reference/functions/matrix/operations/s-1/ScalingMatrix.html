@@ -48,22 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; ScalingMatrix</div>
 </header>
-<h1>ScalingMatrix</h1>
+<h1 id="scalingmatrix">ScalingMatrix</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/special-matrices/mathematica-builders.ts"><code>matrix/src/operations/special-matrices/mathematica-builders.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">ScalingMatrix(s: SpecialMatrixVectorInput | number, v?: SpecialMatrixVectorInput): number[][]</code></pre>
-<p><strong>See Also:</strong> <a href="../a-b/BlockLowerTriangularMatrix.html"><code>BlockLowerTriangularMatrix</code></a> · <a href="../a-b/BlockUpperTriangularMatrix.html"><code>BlockUpperTriangularMatrix</code></a> · <a href="../c-1/CauchyMatrix.html"><code>CauchyMatrix</code></a> · <a href="../g-i/HermitianMatrix.html"><code>HermitianMatrix</code></a> · <a href="../j-l/JordanMatrix.html"><code>JordanMatrix</code></a> · <a href="../j-l/LowerTriangularMatrix.html"><code>LowerTriangularMatrix</code></a> · <a href="../o/OrthogonalMatrix.html"><code>OrthogonalMatrix</code></a> · <a href="../p-1/PermutationMatrix.html"><code>PermutationMatrix</code></a></p>
+<p><strong>See Also:</strong> <a href="../a-b/BlockLowerTriangularMatrix.html"><code>BlockLowerTriangularMatrix</code></a> · <a href="../a-b/BlockUpperTriangularMatrix.html"><code>BlockUpperTriangularMatrix</code></a> · <a href="../c-1/CauchyMatrix.html"><code>CauchyMatrix</code></a> · <a href="../f-h/HermitianMatrix.html"><code>HermitianMatrix</code></a> · <a href="../i-j/JordanMatrix.html"><code>JordanMatrix</code></a> · <a href="../l/LowerTriangularMatrix.html"><code>LowerTriangularMatrix</code></a> · <a href="../n-o/OrthogonalMatrix.html"><code>OrthogonalMatrix</code></a> · <a href="../p-1/PermutationMatrix.html"><code>PermutationMatrix</code></a></p>
 <p>Build the diagonal scaling matrix of a vector of factors.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ScalingMatrix([s1, ..., sn])</code> returns the diagonal matrix <code>diag(s1, ..., sn)</code>; <code>ScalingMatrix(s, v)</code> scales by the factor <code>s</code> along the nonzero direction <code>v</code> and fixes its orthogonal complement, as <code>I + (s-1)·v·vᵀ / (vᵀ·v)</code>.</li><li>A scalar <code>s</code> without <code>v</code> throws (the single-argument form requires the factor list).</li></ul>
-<h2>Options</h2>
-<ul><li>None.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ScalingMatrix([2, 3]); // =&gt; [[2, 0], [0, 3]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="ShearingMatrix.html"><code>ShearingMatrix</code></a> and <a href="../q-r/ReflectionMatrix.html"><code>ReflectionMatrix</code></a> build the other elementary transforms.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; minres</div>
 </header>
-<h1>minres</h1>
+<h1 id="minres">minres</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/matrix-numerics/krylov.ts"><code>functions/src/numeric/matrix-numerics/krylov.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">minres(input: LinearOperatorInput, rhs: ScientificVector, opts?: KrylovOptions): KrylovResult</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bicgstab.html"><code>bicgstab</code></a> · <a href="../c-1/cg.html"><code>cg</code></a> · <a href="../g-h/gmres.html"><code>gmres</code></a> · <a href="../i/incompleteCholesky.html"><code>incompleteCholesky</code></a> · <a href="../i/incompleteLU.html"><code>incompleteLU</code></a></p>
 <p>MINRES solver for a symmetric indefinite linear system.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>minres(A, b)</code> solves <code>A x = b</code> with the minimal-residual Lanczos method, which needs only symmetry — indefinite operators allowed, unlike <code>cg</code>.</li><li>The result <code>{ x, iterations, converged, residual }</code> carries the usual fields; <code>opts.tol</code> (default <code>1e-10</code>), <code>opts.maxIter</code>, <code>opts.x0</code> and <code>opts.preconditioner</code> match the Krylov family.</li><li>The operator may be a dense matrix or a matvec callback, never formed.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A symmetric swap matrix with mixed-sign eigenvalues still solves:</p>
 <pre><code class="language-ts">minres(
   [
@@ -68,7 +68,7 @@ th { background: var(--surface); }
   ],
   [1, 2]
 ).x; // =&gt; [2, 1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-1/cg.html"><code>cg</code></a> demands definiteness, <a href="../b-1/bicgstab.html"><code>bicgstab</code></a> and <a href="../g-h/gmres.html"><code>gmres</code></a> drop the symmetry requirement.</p>
 </div>
 </body>

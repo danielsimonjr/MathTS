@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imageLines</div>
 </header>
-<h1>imageLines</h1>
+<h1 id="imagelines">imageLines</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-features/feature-detect.ts"><code>functions/src/image/img-features/feature-detect.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-features/feature-detect.ts"><code>image/src/img-features/feature-detect.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">imageLines(image: Image2D, options: ImageLinesOptions = {}): ImageLine[]</code></pre>
+<pre><code class="language-ts">imageLines(image: Image2D, options?: ImageLinesOptions): ImageLine[]</code></pre>
 <p><strong>See Also:</strong> <a href="../i-1/imageCorners.html"><code>imageCorners</code></a> · <a href="imageKeypoints.html"><code>imageKeypoints</code></a></p>
 <p>Straight line segments from a Hough accumulator (Wolfram <code>ImageLines</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imageLines(image, options?)</code> edges the intensity raster, accumulates over <code>options.numAngles</code> angles (default <code>180</code>), and returns the line segments at cells above <code>options.threshold</code> (default <code>0.5</code>), separated by <code>options.minDistance</code> (default <code>9</code>) and <code>options.minAngle</code> (default <code>10</code>), capped by <code>options.maxFeatures</code>, optionally limited to <code>options.masking</code>.</li><li>Each record carries the segment end points.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A single bright line yields multiple sub-segments on this small edge case.</p>
 <pre><code class="language-ts">imageLines(
   [
@@ -69,7 +69,7 @@ th { background: var(--surface); }
   ],
   { threshold: 0.1, minDistance: 2, minAngle: 2, numAngles: 90 }
 ).length; // =&gt; 29</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../h/houghlines.html"><code>houghlines</code></a> exposes the raw MATLAB pipeline.</p>
 </div>
 </body>

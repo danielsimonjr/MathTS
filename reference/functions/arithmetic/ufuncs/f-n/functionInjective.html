@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">ufuncs</a> &rsaquo; functionInjective</div>
 </header>
-<h1>functionInjective</h1>
+<h1 id="functioninjective">functionInjective</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/ufuncs/bits-and-predicates.ts"><code>arithmetic/src/ufuncs/bits-and-predicates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">functionInjective(f: (x: number) =&gt; number, domain?: [number, number], options?: FunctionAnalysisOptions): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="../a-e/bitget.html"><code>bitget</code></a> · <a href="../a-e/bitset.html"><code>bitset</code></a> · <a href="../a-e/bitwiseCount.html"><code>bitwiseCount</code></a> · <a href="../a-e/boole.html"><code>boole</code></a> · <a href="../a-e/cantorStaircase.html"><code>cantorStaircase</code></a> · <a href="functionSign.html"><code>functionSign</code></a> · <a href="heaviside.html"><code>heaviside</code></a> · <a href="numericalOrder.html"><code>numericalOrder</code></a></p>
 <p>Numerically test whether a real univariate function is one-to-one on an interval.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>functionInjective(f, [a, b])</code> samples <code>f</code> and checks strict monotonicity or output collisions.</li><li>The default domain is <code>[-10, 10]</code>, with 257 samples and tolerance <code>1e-12</code>.</li><li>The result is heuristic: it reports whether <code>f</code> appears injective on the sampled grid.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">functionInjective((x) =&gt; x ** 3); // =&gt; true
 functionInjective((x) =&gt; x * x, [-2, 2]); // =&gt; false</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">functionInjective((x) =&gt; Math.sin(x), [0, Math.PI]); // =&gt; false</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">functionInjective((x) =&gt; -2 * x + 1, [-5, 5]); // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>functionSign</code>, <code>numericalOrder</code>, and <code>monotonic</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="functionSign.html"><code>functionSign</code></a>, <a href="numericalOrder.html"><code>numericalOrder</code></a>, and <code>monotonic</code>.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; boundedRegionQ</div>
 </header>
-<h1>boundedRegionQ</h1>
+<h1 id="boundedregionq">boundedRegionQ</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-primitives.ts"><code>geometry/src/regions/region-primitives.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">boundedRegionQ(val: unknown): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="affineHalfSpace.html"><code>affineHalfSpace</code></a> · <a href="affineSpace.html"><code>affineSpace</code></a> · <a href="annulus.html"><code>annulus</code></a> · <a href="boundaryMeshRegionQ.html"><code>boundaryMeshRegionQ</code></a> · <a href="../c/canonicalizeRegion.html"><code>canonicalizeRegion</code></a> · <a href="../c/cone.html"><code>cone</code></a> · <a href="../c/conicHullRegion.html"><code>conicHullRegion</code></a> · <a href="../c/constantRegionQ.html"><code>constantRegionQ</code></a></p>
 <p>Type guard for a bounded region (Mathematica <code>BoundedRegionQ</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>true</code> when every axis of the region's bounds is finite.</li><li>Regions with an infinite extent (<code>hyperplane</code>, <code>affineSpace</code>, <code>fullRegion</code>) return <code>false</code>.</li><li>The guard reads region specifications of the region-primitives family (<code>cuboid</code>, <code>ellipsoid</code>, ...); the <code>RegionObject</code> constructors (<code>Disk</code>, <code>Ball</code>, ...) are not recognized and return <code>false</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">boundedRegionQ(cuboid([0, 0], [1, 1])); // =&gt; true
 boundedRegionQ(hyperplane([1, 0], 0)); // =&gt; false</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <ul><li>A <code>Disk</code> or <code>Ball</code> value is a <code>RegionObject</code>, not a region specification, so the guard returns <code>false</code> for it.</li></ul>
-<h2>See Also</h2>
-<p><code>constantRegionQ</code>, <code>convexRegionQ</code>, and <code>halfPlane</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../c/constantRegionQ.html"><code>constantRegionQ</code></a>, <a href="../c/convexRegionQ.html"><code>convexRegionQ</code></a>, and <a href="../g-h/halfPlane.html"><code>halfPlane</code></a>.</p>
 </div>
 </body>
 </html>

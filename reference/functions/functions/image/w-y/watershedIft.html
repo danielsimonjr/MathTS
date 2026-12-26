@@ -48,17 +48,17 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; watershedIft</div>
 </header>
-<h1>watershedIft</h1>
+<h1 id="watershedift">watershedIft</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-label/watershed.ts"><code>functions/src/image/img-label/watershed.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-label/watershed.ts"><code>image/src/img-label/watershed.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">watershedIft(input: NDImage, markers: NDImage, structure?: NDImage): NDImage</code></pre>
 <p>Watershed segmentation by image-foresting transform (SciPy <code>watershed_ift</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>watershedIft(input, markers, structure?)</code> floods from the nonzero markers over an integer height map (<code>[0, 65535]</code>), assigning each pixel the marker reachable through the lowest terrain; ties and unreached areas follow the walk order.</li><li>The <code>structure</code> element (default the plus cross) selects the connectivity; both arrays must be integer arrays of equal shape.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Two markers split the gradient field.</p>
 <pre><code class="language-ts">watershedIft(
   [
@@ -72,7 +72,7 @@ th { background: var(--surface); }
     [0, 0, 2],
   ]
 ); // =&gt; [[1,1,1],[1,1,2],[1,2,2]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-2/imageSegmentationComponents.html"><code>imageSegmentationComponents</code></a> and <a href="../m/morphologicalComponents.html"><code>morphologicalComponents</code></a> label by connectivity instead of terrain.</p>
 </div>
 </body>

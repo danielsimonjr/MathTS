@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">arith-dispatch</a> &rsaquo; variance</div>
 </header>
-<h1>variance</h1>
+<h1 id="variance">variance</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/arith-dispatch/statistical.ts"><code>arithmetic/src/arith-dispatch/statistical.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,18 +60,39 @@ variance(a: number[] | number[][], b: string, c: StatReduceOptions): number | nu
 variance(a: number[] | number[][], b: number | BigNumber): number | number[]
 variance(a: number[] | number[][], b: number | BigNumber, c: string): number | number[]
 variance(a: number[] | number[][], b: number | BigNumber, c: StatReduceOptions): number | number[]
-variance(a: NumberTypedArray): number</code></pre>
+variance(a: NumberTypedArray): number
+variance(a: Float32Array): number
+variance(a: NumberTypedArray, b: string): number
+variance(a: Float32Array, b: string): number
+variance(a: NumberTypedArray, b: StatReduceOptions): number
+variance(a: Float32Array, b: StatReduceOptions): number
+variance(a: NumberTypedArray, b: string, c: StatReduceOptions): number
+variance(a: Float32Array, b: string, c: StatReduceOptions): number
+variance(a: Matrix): number
+variance(a: Matrix, b: string): number
+variance(a: Matrix, b: StatReduceOptions): number | number[]
+variance(a: Matrix, b: string, c: StatReduceOptions): number | number[]
+variance(a: Matrix, b: number | BigNumber): number | number[]
+variance(a: Matrix, b: number | BigNumber, c: string): number | number[]
+variance(a: Matrix, b: number | BigNumber, c: StatReduceOptions): number | number[]
+variance(...rest: (number | bigint | Fraction | BigNumber | Complex | UnitInstance)[]): number
+variance&lt;T extends Fraction | BigNumber&gt;(a: ExactData&lt;T&gt;): T
+variance(a: ExactData&lt;Complex | bigint&gt;): number
+variance(a: number | bigint | Fraction | BigNumber | Complex | UnitInstance | readonly unknown[] | Matrix | MatrixValue, b: number | bigint | Fraction | BigNumber | Complex | UnitInstance | readonly unknown[] | Matrix | MatrixValue, ...rest: (number | bigint | Fraction | BigNumber | Complex | UnitInstance | readonly unknown[] | Matrix | MatrixValue)[]): unknown
+variance(a: readonly unknown[] | Matrix | MatrixValue, b?: number | BigNumber | string | StatReduceOptions, c?: string | StatReduceOptions): unknown
+variance(data: AxisReductionInput, options: AxisReduceOptions): unknown
+variance(data: AxisReductionInput, axis: number, options: AxisReduceOptions): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../a-l/dot.html"><code>dot</code></a> · <a href="../a-l/fsum.html"><code>fsum</code></a> · <a href="../m-s/mean.html"><code>mean</code></a> · <a href="../m-s/nanmean.html"><code>nanmean</code></a> · <a href="../m-s/nanstd.html"><code>nanstd</code></a> · <a href="../m-s/nanvariance.html"><code>nanvariance</code></a> · <a href="../m-s/std.html"><code>std</code></a> · <a href="../m-s/sum.html"><code>sum</code></a></p>
 <p>Variance of values with selectable normalization.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>variance(array)</code> defaults to the unbiased sample normalization <code>sum2 / (n - 1)</code>.</li><li>The second argument selects <code>'unbiased'</code>, <code>'uncorrected'</code> (population, <code>sum2 / n</code>), or <code>'biased'</code> (<code>sum2 / (n + 1)</code>).</li><li>A dimension and an options object select axis reduction and <code>ddof</code> alternatives.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">variance([1, 2, 3]); // =&gt; 1
 variance([1, 2, 3], 'uncorrected'); // =&gt; 0.6666666666666666</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">variance([1, 2, 3], 'biased'); // =&gt; 0.5</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">variance(
   [
     [1, 2],
@@ -79,8 +100,8 @@ variance([1, 2, 3], 'uncorrected'); // =&gt; 0.6666666666666666</code></pre>
   ],
   0
 ); // =&gt; [2, 2]</code></pre>
-<h2>See Also</h2>
-<p><code>std</code>, <code>mean</code>, <code>nanvariance</code>, and <code>sum</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../m-s/std.html"><code>std</code></a>, <a href="../m-s/mean.html"><code>mean</code></a>, <a href="../m-s/nanvariance.html"><code>nanvariance</code></a>, and <a href="../m-s/sum.html"><code>sum</code></a>.</p>
 </div>
 </body>
 </html>

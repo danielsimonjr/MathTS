@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; ReverseBiorthogonalSplineWavelet</div>
 </header>
-<h1>ReverseBiorthogonalSplineWavelet</h1>
+<h1 id="reversebiorthogonalsplinewavelet">ReverseBiorthogonalSplineWavelet</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/wavelets/wavelet-families.ts"><code>functions/src/signal/wavelets/wavelet-families.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/wavelets/wavelet-families.ts"><code>signal/src/signal/wavelets/wavelet-families.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">ReverseBiorthogonalSplineWavelet(n = 4, m = 2): Wavelet</code></pre>
+<pre><code class="language-ts">ReverseBiorthogonalSplineWavelet(n?: number, m?: number): Wavelet</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/BattleLemarieWavelet.html"><code>BattleLemarieWavelet</code></a> · <a href="../b-1/BiorthogonalSplineWavelet.html"><code>BiorthogonalSplineWavelet</code></a> · <a href="../c-1/CDFWavelet.html"><code>CDFWavelet</code></a> · <a href="../c-1/CoifletWavelet.html"><code>CoifletWavelet</code></a> · <a href="../d-1/DGaussianWavelet.html"><code>DGaussianWavelet</code></a> · <a href="../g-h/GaborWavelet.html"><code>GaborWavelet</code></a> · <a href="../m-1/MexicanHatWavelet.html"><code>MexicanHatWavelet</code></a> · <a href="../m-1/MeyerWavelet.html"><code>MeyerWavelet</code></a></p>
 <p>Reverse biorthogonal spline wavelet.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ReverseBiorthogonalSplineWavelet(n, m)</code> builds <code>BiorthogonalSplineWavelet(n, m)</code> with the primal and the dual filters exchanged.</li><li><code>n</code> and <code>m</code> go from 1 to 20 (defaults 4 and 2) and <code>n + m</code> must be even, otherwise the call throws a <code>RangeError</code>.</li><li>Returns a wavelet object with <code>family</code> <code>'ReverseBiorthogonalSpline'</code> and <code>parameters</code> <code>[n, m]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const w = ReverseBiorthogonalSplineWavelet(3, 5);
 w.family; // =&gt; 'ReverseBiorthogonalSpline'
 w.parameters; // =&gt; [3, 5]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../b-1/BiorthogonalSplineWavelet.html"><code>BiorthogonalSplineWavelet</code></a> is the base family and <a href="../c-1/CDFWavelet.html"><code>CDFWavelet</code></a> is the JPEG 2000 member.</p>
 </div>
 </body>

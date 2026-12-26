@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imfilter</div>
 </header>
-<h1>imfilter</h1>
+<h1 id="imfilter">imfilter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-spatial/nd-convolve.ts"><code>functions/src/image/img-spatial/nd-convolve.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-spatial/nd-convolve.ts"><code>image/src/img-spatial/nd-convolve.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">imfilter(image: NDImage, kernel: NDImage, options: ImfilterOptions = {}): NDImage</code></pre>
+<pre><code class="language-ts">imfilter(image: NDImage, kernel: NDImage, options?: ImfilterOptions): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="../c/convolveND.html"><code>convolveND</code></a> · <a href="../c/correlateND.html"><code>correlateND</code></a> · <a href="../n-q/ndConvolve.html"><code>ndConvolve</code></a> · <a href="../n-q/ndCorrelate.html"><code>ndCorrelate</code></a></p>
 <p>MATLAB-style N-D image filtering with boundary padding and output size choice (MATLAB <code>imfilter</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imfilter(image, kernel, options?)</code> correlates (default <code>method: 'corr'</code>, like MATLAB <code>imfilter</code>) or convolves (<code>'conv'</code> flips the kernel) with a kernel of the same rank as the image.</li><li>Options: <code>outputSize</code> (<code>'same'</code> (default) or <code>'full'</code>), and <code>padding</code> — a numeric fill (default <code>0</code>, MATLAB's zero padding) or a mode name (<code>'symmetric'</code>, <code>'replicate'</code>, <code>'circular'</code>, ...).</li><li>A 2-D kernel on an <code>H x W x C</code> color image filters each channel independently.</li><li>Rank mismatch between image and kernel throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A 2x2 averaging kernel with zero padding (MATLAB's default).</p>
 <pre><code class="language-ts">imfilter(
   [
@@ -72,7 +72,7 @@ th { background: var(--surface); }
     [1, 1],
   ]
 ); // =&gt; [[12,16,9],[24,28,15],[15,17,9]]</code></pre>
-<h3>Options</h3>
+<h3 id="options">Options</h3>
 <p><code>'replicate'</code> padding matches MATLAB's <code>'replicate'</code> boundary.</p>
 <pre><code class="language-ts">imfilter(
   [
@@ -95,7 +95,7 @@ th { background: var(--surface); }
   [[1, 1]],
   { outputSize: 'full' }
 ); // =&gt; [[1,3,2],[3,7,4]]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p><code>method: 'conv'</code> flips the kernel; on a symmetric impulse row the shifted row shows the kernel in order.</p>
 <pre><code class="language-ts">imfilter(
   [
@@ -106,8 +106,8 @@ th { background: var(--surface); }
   [[1, 2, 3]],
   { method: 'conv', padding: 0 }
 ); // =&gt; [[0,0,0],[1,2,3],[0,0,0]]</code></pre>
-<h2>See Also</h2>
-<p><a href="../n-q/ndConvolve.html"><code>ndConvolve</code></a> is the SciPy-style surface with <code>mode</code>/<code>origin</code>, and <a href="../i-3/imboxfilt.html"><code>imboxfilt</code></a> is the fast box special case.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../n-q/ndConvolve.html"><code>ndConvolve</code></a> is the SciPy-style surface with <a href="../../../statistics/api-bindings/b-s/mode.html"><code>mode</code></a>/<code>origin</code>, and <a href="../i-3/imboxfilt.html"><code>imboxfilt</code></a> is the fast box special case.</p>
 </div>
 </body>
 </html>

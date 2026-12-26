@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; expToTrig</div>
 </header>
-<h1>expToTrig</h1>
+<h1 id="exptotrig">expToTrig</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/algebra/trig-identities.ts"><code>functions/src/typed/algebra/trig-identities.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">expToTrig(expr: string): string</code></pre>
 <p><strong>See Also:</strong> <a href="../t-1/trigExpand.html"><code>trigExpand</code></a> · <a href="../t-1/trigFactor.html"><code>trigFactor</code></a> · <a href="../t-1/trigReduce.html"><code>trigReduce</code></a> · <a href="../t-1/trigToExp.html"><code>trigToExp</code></a></p>
 <p>Convert exponential expressions to trigonometric form; an <a href="../../../arithmetic/arith-dispatch/a-l/exp.html"><code>exp</code></a> call whose argument carries a factor <code>i</code> or <code>-i</code> becomes a <a href="../../../trigonometry/trig-dispatch/c-s/cos.html"><code>cos</code></a> plus <code>i*sin</code> pair.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>expr</code> — Expression string.</li><li>The other factors of the product give the angle of the result.</li><li>Sums, other operators, method calls, and string or comment text stay as written.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">expToTrig('exp(i*x)'); // =&gt; '(cos(x) + i*sin(x))'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../t-1/trigToExp.html"><code>trigToExp</code></a> is the reverse conversion.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; DirichletLambda</div>
 </header>
-<h1>DirichletLambda</h1>
+<h1 id="dirichletlambda">DirichletLambda</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/dirichlet-beta-lambda.ts"><code>functions/src/special/gamma-zeta/dirichlet-beta-lambda.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -59,11 +59,12 @@ DirichletLambda(s: number | Complex): number | Complex
 DirichletLambda(s: number | Complex): number | Complex</code></pre>
 <p><strong>See Also:</strong> <a href="DirichletBeta.html"><code>DirichletBeta</code></a></p>
 <p>Dirichlet lambda function <code>lambda(s) = sum_{k&gt;=0} 1/(2k+1)^s = (1 - 2^-s) zeta(s)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Continued to the complex plane except the pole at <code>s = 1</code> (Mathematica <code>DirichletLambda</code>); real <code>s</code> gives a <code>number</code>, complex <code>s</code> a <code>Complex</code>.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">DirichletLambda(2); // =&gt; 1.2337005501361695</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="DirichletBeta.html"><code>DirichletBeta</code></a>, <a href="../h-2/hurwitzZeta.html"><code>hurwitzZeta</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; getPeakGain</div>
 </header>
-<h1>getPeakGain</h1>
+<h1 id="getpeakgain">getPeakGain</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/frequency-analysis/extremal-gains.ts"><code>functions/src/control/frequency-analysis/extremal-gains.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">getPeakGain(sys: LtiModelInput, tol = 1e-9, fband?: readonly [number, number]): PeakGainResult</code></pre>
 <p><strong>See Also:</strong> <a href="getPassiveIndex.html"><code>getPassiveIndex</code></a> · <a href="../i-k/isPassive.html"><code>isPassive</code></a> · <a href="../s-1/spectralfact.html"><code>spectralfact</code></a> · <a href="../t-z/tzero.html"><code>tzero</code></a></p>
 <p>Peak gain of the frequency response, over all frequencies or over a band.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The value is the largest singular value of <code>G(jw)</code>, found by level sets of the Hamiltonian matrix.</li><li>Unlike the H-infinity norm, an unstable model still gives a finite value; a pole on the stability boundary inside the band gives <code>Infinity</code>.</li><li><code>tol</code> is the relative accuracy and defaults to <code>1e-9</code>, and <code>fband</code> is <code>[fmin, fmax]</code> in rad/s.</li><li>Returns <code>{ gpeak, fpeak }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">Math.round(getPeakGain(tf([1], [1, 0.2, 1])).gpeak * 1e4) / 1e4; // =&gt; 5.0252</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="hinfNorm.html"><code>hinfNorm</code></a>, <a href="getPassiveIndex.html"><code>getPassiveIndex</code></a>, <a href="../s-1/sigma.html"><code>sigma</code></a>.</p>
 </div>
 </body>

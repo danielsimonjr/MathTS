@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; paretoDist</div>
 </header>
-<h1>paretoDist</h1>
+<h1 id="paretodist">paretoDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/pareto.ts"><code>statistics/src/families/pareto.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">paretoDist(b: number, xm: number): Distribution</code></pre>
 <p>Pareto Type I distribution with shape <code>b</code> and scale <code>xm</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The shape <code>b</code> and scale <code>xm</code> must both be positive.</li><li>The support is <code>[xm, Infinity)</code>; the survival function is <code>(xm/x)^b</code>.</li><li>The mean is <code>b xm/(b-1)</code> for <code>b &gt; 1</code>, else infinite.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">paretoDist(3, 2).cdf(4); // =&gt; 0.875
 paretoDist(3, 2).pdf(4); // =&gt; 0.09375
 paretoDist(3, 2).mean; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../k-l/lomaxDist.html"><code>lomaxDist</code></a>, <a href="../g/generalizedParetoDist.html"><code>generalizedParetoDist</code></a>, <a href="../k-l/logUniformDist.html"><code>logUniformDist</code></a>, and <a href="../t-v/truncatedParetoDist.html"><code>truncatedParetoDist</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; discontPoints</div>
 </header>
-<h1>discontPoints</h1>
+<h1 id="discontpoints">discontPoints</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/function-properties/continuity.ts"><code>functions/src/cas/function-properties/continuity.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">discontPoints(expr: string, variable: string, interval?: readonly [IntervalEnd, IntervalEnd]): DiscontinuityPoint[]</code></pre>
 <p><strong>See Also:</strong> <a href="../i-2/isContinuous.html"><code>isContinuous</code></a></p>
 <p>The discontinuity points of an expression.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>discontPoints(expr, x)</code> reports the points where the expression jumps: one record per point with the value <code>x</code>, its numeric <code>approx</code>, the one-sided <code>left</code> and <code>right</code> limits, and the <code>kind</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">discontPoints('1/(x^2 - 1)', 'x'); // =&gt; [{ x: '-1', approx: -1, left: 'Infinity', right: '-Infinity', kind: 'infinite' }, { x: '1', approx: 1, left: '-Infinity', right: 'Infinity', kind: 'infinite' }]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-2/isContinuous.html"><code>isContinuous</code></a>, <a href="../f-2/FunctionDomain.html"><code>FunctionDomain</code></a>, `limit.</p>
 </div>
 </body>

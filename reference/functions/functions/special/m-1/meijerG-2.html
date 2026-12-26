@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; meijerG-2</div>
 </header>
-<h1>meijerG</h1>
+<h1 id="meijerg">meijerG</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/integrals-and-elliptic/meijer-fox.ts"><code>functions/src/special/integrals-and-elliptic/meijer-fox.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,15 +58,15 @@ meijerG(an: readonly number[], ap: readonly number[], bm: readonly number[], bq:
 meijerG(a1: MeijerGParamPair | readonly number[], a2: MeijerGParamPair | readonly number[], a3: number | readonly number[], a4?: readonly number[], a5?: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="../f-g/FoxH.html"><code>FoxH</code></a> · <a href="MeijerG.html"><code>MeijerG</code></a></p>
 <p>Meijer G-function via Mellin-Barnes contour integration.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Two calling conventions: the Mathematica/<code>mpmath</code> 3-argument form <code>meijerG([a_n, a_p], [b_m, b_q], z)</code> and the MATLAB 5-argument form <code>meijerG(a_n, a_p, b_m, b_q, z)</code> (DLMF 16.17-16.19). This page holds the <code>meijerG</code> spelling; <a href="MeijerG.html"><code>MeijerG</code></a> holds the Mathematica alias.</li><li>Divergent parameters, colliding poles or <code>z &lt;= 0</code> throw.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">meijerG([[], []], [[0], []], 2); // =&gt; 0.1353352832366128
 meijerG([], [], [0], [], 2); // =&gt; 0.1353352832366128</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">meijerG([[1, 1], []], [[1], [0]], 2); // =&gt; 1.098612288668109</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-g/FoxH.html"><code>FoxH</code></a>, <a href="MeijerG.html"><code>MeijerG</code></a>.</p>
 </div>
 </body>

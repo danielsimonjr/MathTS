@@ -48,19 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; pearsonDist</div>
 </header>
-<h1>pearsonDist</h1>
+<h1 id="pearsondist">pearsonDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/shape-families/pearson.ts"><code>statistics/src/families/shape-families/pearson.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">pearsonDist(mu: f64, sigma: f64, skew: f64, kurt: f64): PearsonDistribution</code></pre>
 <p>Member of the Pearson system with given mean, standard deviation, skewness and kurtosis.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>mu</code> the mean, <code>sigma &gt; 0</code> the standard deviation, <code>skew</code> the skewness, and <code>kurt</code> the kurtosis (3 for a normal law, not the excess).</li><li><code>kurt</code> must be above <code>skew^2 + 1</code>.</li><li>The four numbers select the type: 0 normal, I beta, II symmetric beta, III shifted gamma, IV, V shifted inverse gamma, VI F, VII Student t.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">pearsonDist(0, 1, 1, 4).pearsonType; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-q/pearsonCoefficientDist.html"><code>pearsonCoefficientDist</code></a>, <a href="../p-q/pearson3Dist.html"><code>pearson3Dist</code></a>, <a href="../n-o/normalDist.html"><code>normalDist</code></a>, and <a href="../a-b/betaDist.html"><code>betaDist</code></a>.</p>
 </div>
 </body>

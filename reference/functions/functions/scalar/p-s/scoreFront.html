@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; scoreFront</div>
 </header>
-<h1>scoreFront</h1>
+<h1 id="scorefront">scoreFront</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/pareto-front.ts"><code>functions/src/scalar/pareto-front.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">scoreFront&lt;T&gt;(front: readonly FrontCandidate&lt;T&gt;[], options?: { lossScale?: 'log' | 'linear' }): ScoredCandidate&lt;T&gt;[]</code></pre>
 <p><strong>See Also:</strong> <a href="paretoFront.html"><code>paretoFront</code></a> · <a href="selectFrontModel.html"><code>selectFrontModel</code></a></p>
 <p>Complexity-tradeoff score for each row of a Pareto front.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Walks the array in the order given; it neither sorts nor drops rows, and the first row always scores <code>0</code>.</li><li>On the <code>'log'</code> scale (default) each later row with <code>loss &gt; 0</code> scores <code>-Math.log(loss / previousLoss) / (complexity - previousComplexity)</code>; a <code>loss &lt;= 0</code> row scores <code>+Infinity</code>. On the <code>'linear'</code> scale each later row scores <code>-(loss - previousLoss) / (complexity - previousComplexity)</code> (PySR's <code>-dLoss / dComplexity</code>), valid for zero and negative losses directly.</li><li>A zero complexity gap is IEEE division, so the score can be <code>NaN</code> or an infinity; there is no special case. Any other <code>lossScale</code> string throws <code>ParetoFrontError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const front = paretoFront([
   { loss: 0.5, complexity: 1, item: 'A' },
   { loss: 0.1, complexity: 3, item: 'B' },
@@ -67,7 +67,7 @@ th { background: var(--surface); }
 scoreFront(front)[0].score; // =&gt; 0
 scoreFront(front)[1].score; // =&gt; 0.8047189562170501
 scoreFront(front, { lossScale: 'linear' })[1].score; // =&gt; 0.2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="paretoFront.html"><code>paretoFront</code></a> grows the front, and <a href="selectFrontModel.html"><code>selectFrontModel</code></a> picks from the scored rows.</p>
 </div>
 </body>

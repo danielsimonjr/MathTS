@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; romb</div>
 </header>
-<h1>romb</h1>
+<h1 id="romb">romb</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/quadrature/sample-integrals.ts"><code>functions/src/numeric/quadrature/sample-integrals.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">romb(y: readonly number[] | Float64Array, dxOrOpts?: number | RombOptions, opts?: { axis?: number }): number
 romb(y: NDNumericInput, dxOrOpts?: number | RombOptions, opts?: { axis?: number }): NDNumericArray
 romb(y: NDNumericInput, dxOrOpts?: number | RombOptions, opts?: { axis?: number }): NDNumericArray</code></pre>
-<p><strong>See Also:</strong> <a href="../c-1/cumulativeSimpson.html"><code>cumulativeSimpson</code></a> · <a href="../s-1/simpsonSamples.html"><code>simpsonSamples</code></a> · <a href="../t-w/trapezoid.html"><code>trapezoid</code></a></p>
+<p><strong>See Also:</strong> <a href="../c-2/cumulativeSimpson.html"><code>cumulativeSimpson</code></a> · <a href="../s-1/simpsonSamples.html"><code>simpsonSamples</code></a> · <a href="../t-w/trapezoid.html"><code>trapezoid</code></a></p>
 <p>Romberg integration on equispaced samples (SciPy <code>romb</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>romb(y, dx?, axis?, show?)</code> integrates the tabulated values <code>y</code> along <code>axis</code> by Richardson-extrapolated trapezoid sums, needing <code>2^k + 1</code> samples with spacing <code>dx</code> (default <code>1</code>).</li><li><code>show: true</code> prints the extrapolation tableau; the exactness doubles with each doubling of the sample count.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Integrate the parabola over five equispaced samples:</p>
 <pre><code class="language-ts">romb([0, 1, 4, 9, 16]); // =&gt; 21.333333333333332</code></pre>
-<h2>See Also</h2>
-<p><code>cumulativeSimpson</code> carries the running integrals of samples, <code>trapezoid</code> the plain rule, and <code>quadgk</code> the adaptive function form.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../c-2/cumulativeSimpson.html"><code>cumulativeSimpson</code></a> carries the running integrals of samples, <a href="../t-w/trapezoid.html"><code>trapezoid</code></a> the plain rule, and <a href="../q/quadgk.html"><code>quadgk</code></a> the adaptive function form.</p>
 </div>
 </body>
 </html>

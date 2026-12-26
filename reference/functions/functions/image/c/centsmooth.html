@@ -48,26 +48,26 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; centsmooth</div>
 </header>
-<h1>centsmooth</h1>
+<h1 id="centsmooth">centsmooth</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathcad/matrix-image-ops.ts"><code>functions/src/image/img-mathcad/matrix-image-ops.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathcad/matrix-image-ops.ts"><code>image/src/img-mathcad/matrix-image-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">centsmooth(image: Image2D, options: MatconvOptions = {}): Image2D</code></pre>
+<pre><code class="language-ts">centsmooth(image: Image2D, options?: MatconvOptions): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/blend.html"><code>blend</code></a> · <a href="cnvxhull.html"><code>cnvxhull</code></a> · <a href="../d-e/equalize.html"><code>equalize</code></a> · <a href="../f/funcdeconv.html"><code>funcdeconv</code></a> · <a href="../f/funconv.html"><code>funconv</code></a> · <a href="../f/funmap.html"><code>funmap</code></a> · <a href="../g/getnoise.html"><code>getnoise</code></a> · <a href="../h/hist2d.html"><code>hist2d</code></a></p>
 <p>Centre-weighted 3x3 smoothing filter (Mathcad <code>centsmooth</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>centsmooth(image, options?)</code> convolves with the kernel <code>[[0.1, 0.1, 0.1], [0.1, 0.2, 0.1], [0.1, 0.1, 0.1]]</code> (unit sum, centre weight double).</li><li>The default boundary mode is <code>'nearest'</code> (MATLAB <code>'replicate'</code>); <code>options</code> carries <code>{ mode, cval }</code> like <a href="../m/matconv.html"><code>matconv</code></a>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">centsmooth([
   [0, 0, 0],
   [0, 100, 0],
   [0, 0, 0],
 ]); // =&gt; [[10,10,10],[10,20,10],[10,10,10]]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p><a href="../m/matconv.html"><code>matconv</code></a> with the same kernel reproduces this exactly.</p>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m/matconv.html"><code>matconv</code></a> applies any kernel with the same boundary options.</p>
 </div>
 </body>

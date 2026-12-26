@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; findEquationalProof</div>
 </header>
-<h1>findEquationalProof</h1>
+<h1 id="findequationalproof">findEquationalProof</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/discrete-algorithms.ts"><code>functions/src/combinatorics/discrete-algorithms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">findEquationalProof(theorem: string | { readonly lhs: string; readonly rhs: string }, axioms: AxiomaticTheoryResult | readonly (string | EquationalAxiom)[], options?: EquationalProofOptions): EquationalProofResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/axiomaticTheory.html"><code>axiomaticTheory</code></a> · <a href="../c-e/clusteringTree.html"><code>clusteringTree</code></a> · <a href="findShortestTour.html"><code>findShortestTour</code></a> · <a href="generateSymmetricKey.html"><code>generateSymmetricKey</code></a> · <a href="../s-u/substitutionSystem.html"><code>substitutionSystem</code></a></p>
 <p>Search for a verified equational proof from a set of axioms.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>findEquationalProof(theorem, axioms)</code> uses bidirectional size-guided rewriting and returns <code>{ proved, steps, stepCount, statesExplored }</code>.</li><li>The theorem can be a string <code>lhs == rhs</code> or a <code>{ lhs, rhs }</code> record; axioms can come from <code>axiomaticTheory</code> or be given as equation strings.</li><li>Terms use prefix syntax such as <code>mul(inv(a), a) == e</code>; bare theorem identifiers are Skolemized constants.</li><li>The search is bounded by <code>maxStates</code> and <code>maxTermSize</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">findEquationalProof('mul(e, mul(a, e)) == a', axiomaticTheory('GroupTheory')).proved; // =&gt; true
 findEquationalProof('mul(e, mul(a, e)) == a', axiomaticTheory('GroupTheory')).stepCount; // =&gt; 2</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">findEquationalProof('mul(e, a) == a', axiomaticTheory('MonoidTheory')).proved; // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-b/axiomaticTheory.html"><code>axiomaticTheory</code></a> for the axiom sets and <a href="../n-r/proofObject.html"><code>proofObject</code></a> for independently checking the returned steps.</p>
 </div>
 </body>

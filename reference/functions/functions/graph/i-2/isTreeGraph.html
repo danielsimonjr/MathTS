@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; isTreeGraph</div>
 </header>
-<h1>isTreeGraph</h1>
+<h1 id="istreegraph">isTreeGraph</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1661/graph-conversions.ts"><code>functions/src/graph/parity-1661/graph-conversions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">isTreeGraph(input: GraphInput): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="isMixedGraph.html"><code>isMixedGraph</code></a> · <a href="isPathGraph.html"><code>isPathGraph</code></a> · <a href="isSimpleGraph.html"><code>isSimpleGraph</code></a> · <a href="isUndirectedGraph.html"><code>isUndirectedGraph</code></a> · <a href="../p-r/reverseGraph.html"><code>reverseGraph</code></a> · <a href="../s/simpleGraph.html"><code>simpleGraph</code></a> · <a href="../t-u/transitiveClosureGraph.html"><code>transitiveClosureGraph</code></a> · <a href="../t-u/transitiveReductionGraph.html"><code>transitiveReductionGraph</code></a></p>
 <p>Test whether a graph is a tree.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>A tree is connected and holds no cycle, so it has <code>n - 1</code> edges for <code>n</code> vertices.</li><li>Direction is ignored, so a directed tree is tested as if its edges were undirected.</li><li>The graph without vertices reports <code>false</code>.</li><li>A path is a tree; a cycle is not.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">isTreeGraph(pathGraph(4)); // =&gt; true
 isTreeGraph(cycleGraph(4)); // =&gt; false</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="isPathGraph.html"><code>isPathGraph</code></a>, <a href="../t-u/treeGraph.html"><code>treeGraph</code></a>, <a href="isWeaklyConnectedGraph.html"><code>isWeaklyConnectedGraph</code></a>.</p>
 </div>
 </body>

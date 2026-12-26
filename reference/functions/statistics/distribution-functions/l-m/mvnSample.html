@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-functions</a> &rsaquo; mvnSample</div>
 </header>
-<h1>mvnSample</h1>
+<h1 id="mvnsample">mvnSample</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-functions/mvn.ts"><code>statistics/src/distribution-functions/mvn.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,10 +58,10 @@ mvnSample(mean: VectorMatrix, cov: MvnCov | VectorMatrix, n: number, opts?: MvnS
 mvnSample(mean: MvnVector, cov: VectorMatrix, n: number, opts?: MvnSampleOptions): OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="mvnPdf.html"><code>mvnPdf</code></a></p>
 <p>Draws from a multivariate-normal law by Cholesky sampling.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Draws <code>x = μ + L·z</code> for standard normal <code>z</code>, with <code>Σ = LLᵀ</code> from the existing public <code>cholesky</code> factorization.</li><li>Arguments are <code>(mean, cov, n?, opts?)</code>; <code>{ seed }</code> makes the draws reproducible.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">mvnSample(
   [0, 0],
   [
@@ -70,9 +70,8 @@ mvnSample(mean: MvnVector, cov: VectorMatrix, n: number, opts?: MvnSampleOptions
   ],
   2,
   { seed: 7 }
-);
-// =&gt; [[1.5596031087999958, -0.40027912442050595], [-3.2707851356272, -0.017713165246497582]]</code></pre>
-<h2>See Also</h2>
+); // =&gt; [[1.5596031087999958, -0.40027912442050595], [-3.2707851356272, -0.017713165246497582]]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="mvnPdf.html"><code>mvnPdf</code></a> evaluates the density.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">intersections</a> &rsaquo; frustumContainsPoint</div>
 </header>
-<h1>frustumContainsPoint</h1>
+<h1 id="frustumcontainspoint">frustumContainsPoint</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/intersections/frustum.ts"><code>geometry/src/intersections/frustum.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">frustumContainsPoint(planes: KernelInput, p: KernelInput, planesOff?: number, pOff?: number): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="frustumFromMatrix.html"><code>frustumFromMatrix</code></a> · <a href="frustumIntersectsAabb.html"><code>frustumIntersectsAabb</code></a> · <a href="frustumIntersectsSphere.html"><code>frustumIntersectsSphere</code></a></p>
 <p>Point-in-frustum test over the six planes.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>frustumContainsPoint(planes, p)</code> returns <code>false</code> when <code>n·p + d &lt; 0</code> for any of the six planes (the point is behind one), otherwise <code>true</code>.</li><li>The <code>planes</code> come from <code>frustumFromMatrix</code> (24 numbers, unit inward normals).</li><li>A NaN component makes every plane comparison false, so a NaN point reports <code>true</code> — a known fourJS-parity behavior.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const proj = mat4Perspective(
   [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
   Math.PI / 4,
@@ -74,8 +74,8 @@ const planes = frustumFromMatrix(
 frustumContainsPoint(planes, [0, 0, -5]); // =&gt; true
 frustumContainsPoint(planes, [0, 0, 5]); // =&gt; false</code></pre>
 <p>Behind the camera (<code>+z</code>) the point is outside the frustum.</p>
-<h2>See Also</h2>
-<p><code>frustumIntersectsSphere</code> and <code>frustumIntersectsAabb</code> test volumes; <code>frustumFromMatrix</code> builds the planes.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="frustumIntersectsSphere.html"><code>frustumIntersectsSphere</code></a> and <a href="frustumIntersectsAabb.html"><code>frustumIntersectsAabb</code></a> test volumes; <a href="frustumFromMatrix.html"><code>frustumFromMatrix</code></a> builds the planes.</p>
 </div>
 </body>
 </html>

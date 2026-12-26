@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; ode113</div>
 </header>
-<h1>ode113</h1>
+<h1 id="ode113">ode113</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode-1634/adams.ts"><code>functions/src/numeric/ode-1634/adams.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ode113(fun: OdeRhs, tSpan: readonly number[], y0: number | readonly number[], options: Omit&lt;SolveIvpOptions, 'method'&gt; = {}): SolveIvpResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a/Adams.html"><code>Adams</code></a></p>
 <p>Variable-order Adams multistep ODE solver (SciPy <code>ode113</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ode113(fun, tSpan, y0, options?)</code> runs the Shampine-Gordon variable-order (1-12) Adams PECE scheme, which wins at loose tolerances and smooth problems where per-step expense dominates.</li><li>The result is the common <code>SolveIvpResult</code> (events, dense output and <code>tEval</code> included); <code>options.rtol</code>/<code>atol</code> default loosely (<code>1e-3</code>/<code>1e-6</code>) as befits the multistep family.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ode113((t, y) =&gt; y, [0, 1], [1]).y.at(-1)[0]; // =&gt; 2.718127296523218</code></pre>
-<h2>See Also</h2>
-<p><code>Adams</code> is the Mathcad ordering of the same engine, and <code>lsoda</code> switches to BDF when stiffness appears.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../a/Adams.html"><code>Adams</code></a> is the Mathcad ordering of the same engine, and <a href="../l-1/lsoda.html"><code>lsoda</code></a> switches to BDF when stiffness appears.</p>
 </div>
 </body>
 </html>

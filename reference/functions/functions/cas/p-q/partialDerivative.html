@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; partialDerivative</div>
 </header>
-<h1>partialDerivative</h1>
+<h1 id="partialderivative">partialDerivative</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-core/calculus.ts"><code>functions/src/cas/symbolic-core/calculus.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">partialDerivative(expr: string, varName: string, scope: Record&lt;string, f64&gt;): f64</code></pre>
 <p><strong>See Also:</strong> <a href="../d-2/directionalDerivative.html"><code>directionalDerivative</code></a> · <a href="../d-2/divergence.html"><code>divergence</code></a> · <a href="../g-h/gradientSymbolic.html"><code>gradientSymbolic</code></a> · <a href="../i-1/integrate.html"><code>integrate</code></a> · <a href="../j-l/jacobian.html"><code>jacobian</code></a> · <a href="../j-l/laplacian.html"><code>laplacian</code></a> · <a href="../j-l/limit-2.html"><code>limit</code></a></p>
 <p>One partial derivative of an expression.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>partialDerivative(expr, varName, scope)</code> differentiates by one variable; <code>scope</code> must give a value to each variable and the derivative is evaluated there, so the result is a number.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">partialDerivative('x^2*y', 'x', { x: 2, y: 3 }); // =&gt; 12.000000000641126</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-1/D.html"><code>D</code></a>, <a href="../g-h/gradientSymbolic.html"><code>gradientSymbolic</code></a>, <a href="../d-2/directionalDerivative.html"><code>directionalDerivative</code></a>.</p>
 </div>
 </body>

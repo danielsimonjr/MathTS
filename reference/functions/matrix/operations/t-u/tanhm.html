@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; tanhm</div>
 </header>
-<h1>tanhm</h1>
+<h1 id="tanhm">tanhm</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/matrix-function/hyperbolic.ts"><code>matrix/src/operations/matrix-function/hyperbolic.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,17 +57,15 @@ th { background: var(--surface); }
 tanhm(A: ComplexOrRealMatrixInput): number[][] | Complex[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../c-2/coshm.html"><code>coshm</code></a> · <a href="../s-1/sinhm.html"><code>sinhm</code></a> · <a href="tanm.html"><code>tanm</code></a></p>
 <p>Matrix hyperbolic tangent, <code>tanh(A)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>tanhm(A)</code> computes <code>tanh(A) = (exp(A) - exp(-A)) / (exp(A) + exp(-A))</code> as the rational quotient of the two exponential means, through the real form (like <code>coshm</code>), real or complex.</li></ul>
-<h2>Options</h2>
-<ul><li>None.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">tanhm([
   [2, 0],
   [0, 3],
 ])[0][0]; // =&gt; 0.964027580075817</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-2/coshm.html"><code>coshm</code></a> and <a href="../s-1/sinhm.html"><code>sinhm</code></a> are the pieces of the same quotient.</p>
 </div>
 </body>

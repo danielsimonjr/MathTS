@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">shapes</a> &rsaquo; xyz2cyl</div>
 </header>
-<h1>xyz2cyl</h1>
+<h1 id="xyz2cyl">xyz2cyl</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/shapes/coordinates.ts"><code>geometry/src/shapes/coordinates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -59,15 +59,15 @@ xyz2cyl(points: ReadonlyArray&lt;Coord3Input&gt;): Coord3Tuple[]
 xyz2cyl(point: readonly number[]): Coord3Tuple</code></pre>
 <p><strong>See Also:</strong> <a href="../a-n/cyl2xyz.html"><code>cyl2xyz</code></a> · <a href="pol2xy.html"><code>pol2xy</code></a> · <a href="sph2xyz.html"><code>sph2xyz</code></a> · <a href="xy2pol.html"><code>xy2pol</code></a> · <a href="xyz2sph.html"><code>xyz2sph</code></a></p>
 <p>Converts 3-D Cartesian <code>(x, y, z)</code> to cylindrical <code>[r, theta, z]</code> (radians).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Formulas: <code>r = hypot(x, y)</code>, <code>theta = atan2(y, x) ∈ (-π, π]</code>, <code>z</code> passes through unchanged.</li><li>Accepts scalar arguments <code>(x, y, z)</code>, one 3-element vector, a <code>Float64Array</code> of length 3, or an array of such vectors (batch returns an array of tuples).</li><li>A NaN <code>x</code> or <code>y</code> yields <code>[NaN, NaN, z]</code>; the axis (<code>x = y = 0</code>) maps to <code>theta = 0</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">xyz2cyl(1, 1, 5); // =&gt; [1.4142135623730951, 0.7853981633974483, 5]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">xyz2cyl(3, 0, 7); // =&gt; [3, 0, 7]</code></pre>
-<h2>See Also</h2>
-<p><code>cyl2xyz</code> inverts the conversion; <code>xyz2sph</code> reaches for the full 3-D polar form.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../a-n/cyl2xyz.html"><code>cyl2xyz</code></a> inverts the conversion; <a href="xyz2sph.html"><code>xyz2sph</code></a> reaches for the full 3-D polar form.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; systemBandwidth</div>
 </header>
-<h1>systemBandwidth</h1>
+<h1 id="systembandwidth">systemBandwidth</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/frequency-analysis/response-curves.ts"><code>functions/src/control/frequency-analysis/response-curves.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">systemBandwidth(sys: LtiModelInput, dbdrop = -3): number</code></pre>
 <p><strong>See Also:</strong> <a href="../n-o/nichols.html"><code>nichols</code></a> · <a href="../n-o/nyquist.html"><code>nyquist</code></a> · <a href="sigma.html"><code>sigma</code></a></p>
 <p>Bandwidth of a single-input single-output model.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The bandwidth is the first frequency where the gain falls below <code>10^(dbdrop / 20)</code> times the DC gain.</li><li><code>dbdrop</code> is negative and defaults to <code>-3</code>, the half-power point.</li><li>The crossing comes from polynomial roots, not a frequency grid.</li><li>A model that is not single-input single-output throws <code>RangeError</code>; a zero or infinite DC gain gives <code>NaN</code>.</li><li><code>bandwidth(matrix)</code> in the matrix package is the matrix bandwidth, hence the different name.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">Math.round(systemBandwidth(tf([1], [1, 1])) * 1e4) / 1e4; // =&gt; 0.9976</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-c/bode.html"><code>bode</code></a>, <a href="../d/dcgain.html"><code>dcgain</code></a>, <a href="../e-h/getPeakGain.html"><code>getPeakGain</code></a>.</p>
 </div>
 </body>

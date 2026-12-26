@@ -48,28 +48,28 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; composition</div>
 </header>
-<h1>composition</h1>
+<h1 id="composition">composition</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/exact/counting.ts"><code>functions/src/typed/exact/counting.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">composition(args_0: bigint, args_1: bigint): bigint
-composition(args_0: bigint | Fraction, args_1: Fraction): Fraction
-composition(args_0: Fraction, args_1: bigint): Fraction
-composition(args_0: number, args_1: number | bigint | Fraction): number
-composition(args_0: bigint | Fraction, args_1: number): number
+<pre><code class="language-ts">composition(args_0: BigNumber, args_1: Fraction): never
 composition(args_0: Fraction, args_1: BigNumber): never
-composition(args_0: BigNumber, args_1: Fraction): never
+composition(args_0: Fraction, args_1: bigint): Fraction
+composition(args_0: bigint | Fraction, args_1: Fraction): Fraction
+composition(args_0: bigint | Fraction, args_1: number): number
+composition(args_0: bigint, args_1: bigint): bigint
+composition(args_0: number, args_1: number | bigint | Fraction): number
 composition(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bellNumbers.html"><code>bellNumbers</code></a> · <a href="../c-1/catalan.html"><code>catalan</code></a> · <a href="../i-1/invmod.html"><code>invmod</code></a> · <a href="../i-1/isPrime.html"><code>isPrime</code></a> · <a href="../s-2/stirlingS2.html"><code>stirlingS2</code></a></p>
 <p>Number of compositions of <code>n</code> into <code>k</code> positive parts: <code>C(n - 1, k - 1)</code>, exactly.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>n</code>, <code>k</code> — Positive integers with <code>k &lt;= n</code> (else <code>TypeError</code>).</li><li>Two exact arguments give an exact result (bigint or Fraction).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">composition(4, 2); // =&gt; 3
 composition(4n, 2n); // =&gt; 3n</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-1/catalan.html"><code>catalan</code></a> and <a href="../p-1/partitions.html"><code>partitions</code></a>.</p>
 </div>
 </body>

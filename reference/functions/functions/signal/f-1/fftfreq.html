@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; fftfreq</div>
 </header>
-<h1>fftfreq</h1>
+<h1 id="fftfreq">fftfreq</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/fft-helpers.ts"><code>functions/src/signal/fft-helpers.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/fft-helpers.ts"><code>signal/src/signal/fft-helpers.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">fftfreq(n: number, d: number = 1): number[]</code></pre>
+<pre><code class="language-ts">fftfreq(n: number, d?: number): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="fft2.html"><code>fft2</code></a> · <a href="fftn.html"><code>fftn</code></a> · <a href="fftshift.html"><code>fftshift</code></a> · <a href="../g-h/hfft.html"><code>hfft</code></a> · <a href="../g-h/hfft2.html"><code>hfft2</code></a> · <a href="../g-h/hfftn.html"><code>hfftn</code></a> · <a href="../i-1/ifft2.html"><code>ifft2</code></a> · <a href="../i-1/ifftn.html"><code>ifftn</code></a></p>
 <p>Frequencies of the DFT bins.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fftfreq(n, d?)</code> returns <code>[0, 1, …, ceil(n/2) - 1, -floor(n/2), …, -1] / (n · d)</code>, the frequencies of the full DFT bins, with <code>d</code> the sample spacing (default 1).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">fftfreq(4); // =&gt; [0, 0.25, -0.5, -0.25]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r-1/rfftfreq.html"><code>rfftfreq</code></a> keeps the non-redundant half, and <a href="fftshift.html"><code>fftshift</code></a> sorts the spectrum for these frequencies.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; Triangle</div>
 </header>
-<h1>Triangle</h1>
+<h1 id="triangle">Triangle</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/primitives.ts"><code>geometry/src/regions/primitives.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">Triangle(verticesInput: NativeMatrixInput&lt;number[][]&gt;): PolygonRegion</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/Ball.html"><code>Ball</code></a> · <a href="../c/Circle.html"><code>Circle</code></a> · <a href="../d-f/Disk.html"><code>Disk</code></a> · <a href="../g-h/HalfLine.html"><code>HalfLine</code></a> · <a href="../i-l/ImplicitRegion.html"><code>ImplicitRegion</code></a> · <a href="../i-l/InfiniteLine.html"><code>InfiniteLine</code></a> · <a href="../m-n/MeshRegion.html"><code>MeshRegion</code></a> · <a href="../o-p/Polygon.html"><code>Polygon</code></a></p>
 <p>2-D or 3-D triangle region with vertices <code>[a, b, c]</code> (Mathematica <code>Triangle</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>measure()</code> is the exact triangle area; <code>boundaryMeasure()</code> is the perimeter.</li><li><code>contains</code> uses barycentric coordinates; <code>signedDistance</code> is the exact point-to-triangle distance, signed inside the 2-D case.</li><li>Accepts 2-D and 3-D vertices.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">Triangle([
   [0, 0],
   [1, 0],
   [0, 1],
 ]).measure(); // =&gt; 0.5</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">Triangle([
   [0, 0],
   [1, 0],
@@ -76,8 +76,8 @@ Triangle([
   [2, 0],
   [0, 2],
 ]).contains([0.2, 0.2]); // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>SASTriangle</code>, <code>sssTriangle</code>, and <code>simplePolygonQ</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../s/SASTriangle.html"><code>SASTriangle</code></a>, <a href="../s/sssTriangle.html"><code>sssTriangle</code></a>, and <a href="../s/simplePolygonQ.html"><code>simplePolygonQ</code></a>.</p>
 </div>
 </body>
 </html>

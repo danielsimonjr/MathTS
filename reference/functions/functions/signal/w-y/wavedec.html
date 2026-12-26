@@ -48,23 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; wavedec</div>
 </header>
-<h1>wavedec</h1>
+<h1 id="wavedec">wavedec</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/wavelets/wavelet-transforms.ts"><code>functions/src/signal/wavelets/wavelet-transforms.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/wavelets/wavelet-transforms.ts"><code>signal/src/signal/wavelets/wavelet-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">wavedec(x: number[], wavelet?: string, level?: number): number[][]
 wavedec(x: VectorMatrix, wavelet?: string, level?: number): OutputMatrix[]</code></pre>
 <p><strong>See Also:</strong> <a href="../c-3/cwt.html"><code>cwt</code></a> · <a href="../i-1/idwt.html"><code>idwt</code></a> · <a href="waverec.html"><code>waverec</code></a></p>
 <p>Multilevel discrete wavelet decomposition as a plain list of bands.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>wavedec(x, wavelet?, level?)</code> applies <code>dwt</code> to the approximation band <code>level</code> times and returns <code>[cA_level, cD_level, cD_{level-1}, …, cD_1]</code>, the order of PyWavelets.</li><li>The wavelet defaults to <code>'haar'</code>; every wavelet of <code>SUPPORTED_WAVELETS</code> is supported. <code>level</code> must be an integer of at least 1.</li><li>A matrix argument keeps its orientation in every band.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">wavedec([1, 2, 3, 4], 'haar', 2); // =&gt; [[5], [-2], [-1 / Math.sqrt(2), -1 / Math.sqrt(2)]]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">waverec(wavedec([1, 2, 3, 4], 'haar', 2), 'haar'); // =&gt; [1, 2, 3, 4]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="waverec.html"><code>waverec</code></a> reconstructs, and <a href="../d-1/DiscreteWaveletTransform.html"><code>DiscreteWaveletTransform</code></a> gives the same decomposition as indexed coefficients.</p>
 </div>
 </body>

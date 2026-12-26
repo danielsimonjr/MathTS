@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; orderDist</div>
 </header>
-<h1>orderDist</h1>
+<h1 id="orderdist">orderDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/composed-families/order-and-splice.ts"><code>statistics/src/families/composed-families/order-and-splice.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">orderDist(sample: readonly [Distribution, number] | readonly Distribution[], k: number): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="../s/splicedDist.html"><code>splicedDist</code></a></p>
 <p>Distribution of an order statistic: the <code>k</code>-th smallest of independent variables.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>sample</code> is <code>[dist, n]</code> for <code>n</code> draws from one law, or an array of laws (all continuous or all discrete).</li><li><code>k</code> is the rank from 1 (the minimum) to <code>n</code> (the maximum).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">orderDist([uniformDist(0, 1), 5], 2).mean; // =&gt; 0.3333333333333342
 orderDist([uniformDist(0, 1), 5], 2).cdf(0.5); // =&gt; 0.8125</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../t-v/uniformDist.html"><code>uniformDist</code></a>, <a href="../a-b/betaDist.html"><code>betaDist</code></a>, <a href="../t-v/transformedDist.html"><code>transformedDist</code></a>, and <a href="../m/mixtureDist.html"><code>mixtureDist</code></a>.</p>
 </div>
 </body>

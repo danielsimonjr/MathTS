@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; ifanbeam</div>
 </header>
-<h1>ifanbeam</h1>
+<h1 id="ifanbeam">ifanbeam</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-transform/fan-beam.ts"><code>functions/src/image/img-transform/fan-beam.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-transform/fan-beam.ts"><code>image/src/img-transform/fan-beam.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">ifanbeam(F: Image2D, D: number, options: IfanbeamOptions = {}): number[][]</code></pre>
+<pre><code class="language-ts">ifanbeam(F: Image2D, D: number, options?: IfanbeamOptions): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../f/fan2para.html"><code>fan2para</code></a> · <a href="../f/fanbeam.html"><code>fanbeam</code></a> · <a href="../n-q/para2fan.html"><code>para2fan</code></a></p>
 <p>Fan-beam reconstruction by regridding to parallel geometry (MATLAB <code>ifanbeam</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ifanbeam(F, D, options?)</code> converts the fan-beam sinogram to parallel projections with <a href="../f/fan2para.html"><code>fan2para</code></a>, then reconstructs with <a href="../i-5/iradon.html"><code>iradon</code></a>; <code>options.interpolation</code>, <code>options.filter</code>, <code>options.frequencyScaling</code>, and <code>options.outputSize</code> pass to the back-projection.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The reconstruction of this small scan is a square image.</p>
 <pre><code class="language-ts">ifanbeam(
   fanbeam(
@@ -71,7 +71,7 @@ th { background: var(--surface); }
   ).F,
   20
 ).length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f/fanbeam.html"><code>fanbeam</code></a> acquires the scan, and <a href="../i-5/iradon.html"><code>iradon</code></a> reconstructs parallel data directly.</p>
 </div>
 </body>

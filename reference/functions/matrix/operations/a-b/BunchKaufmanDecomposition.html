@@ -48,31 +48,31 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; BunchKaufmanDecomposition</div>
 </header>
-<h1>BunchKaufmanDecomposition</h1>
+<h1 id="bunchkaufmandecomposition">BunchKaufmanDecomposition</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/decompositions-1703/structured-decomps.ts"><code>matrix/src/operations/decompositions-1703/structured-decomps.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">BunchKaufmanDecomposition(A: LinalgMatrixInput, options?: BunchKaufmanOptions): BunchKaufmanResult</code></pre>
-<p><strong>See Also:</strong> <a href="../c-1/CoreNilpotentDecomposition.html"><code>CoreNilpotentDecomposition</code></a> · <a href="../j-l/JordanDecomposition.html"><code>JordanDecomposition</code></a> · <a href="balance.html"><code>balance</code></a> · <a href="bunchKaufman.html"><code>bunchKaufman</code></a> · <a href="../c-1/clarksonWoodruffTransform.html"><code>clarksonWoodruffTransform</code></a> · <a href="../c-1/clarkson_woodruff_transform.html"><code>clarkson_woodruff_transform</code></a> · <a href="../c-2/coreNilpotentDecomposition-2.html"><code>coreNilpotentDecomposition</code></a> · <a href="../d/decomposition.html"><code>decomposition</code></a></p>
+<p><strong>See Also:</strong> <a href="../c-1/CoreNilpotentDecomposition.html"><code>CoreNilpotentDecomposition</code></a> · <a href="../i-j/JordanDecomposition.html"><code>JordanDecomposition</code></a> · <a href="balance.html"><code>balance</code></a> · <a href="bunchKaufman.html"><code>bunchKaufman</code></a> · <a href="../c-1/clarksonWoodruffTransform.html"><code>clarksonWoodruffTransform</code></a> · <a href="../c-1/clarkson_woodruff_transform.html"><code>clarkson_woodruff_transform</code></a> · <a href="../c-2/coreNilpotentDecomposition-2.html"><code>coreNilpotentDecomposition</code></a> · <a href="../d/decomposition.html"><code>decomposition</code></a></p>
 <p>The Bunch–Kaufman factorization of a symmetric or Hermitian matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>BunchKaufmanDecomposition(A)</code> is the same implementation as <code>bunchKaufman</code>: the page <a href="bunchKaufman.html"><code>bunchKaufman</code></a> documents the shared behavior.</li><li>It factors a symmetric/Hermitian matrix as <code>P L D Lᵀ Pᵀ</code> (or <code>P U D Uᵀ</code> with <code>{ upper: true }</code>), with <code>D</code> block-diagonal (1 × 1 and 2 × 2 blocks) and <code>P</code> the recorded permutation.</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>options.upper</code> — factor from the upper triangle when <code>true</code> (default <code>false</code>); see <a href="bunchKaufman.html"><code>bunchKaufman</code></a>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">BunchKaufmanDecomposition([
   [4, 2],
   [2, 3],
 ]).D; // =&gt; [[4, 0], [0, 2]]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">typeof BunchKaufmanDecomposition([
   [4, 2],
   [2, 3],
 ]).L; // =&gt; 'object'</code></pre>
-<h2>See Also</h2>
-<p><a href="bunchKaufman.html"><code>bunchKaufman</code></a> is the lower-case spelling, <a href="../j-l/LDLDecomposition.html"><code>LDLDecomposition</code></a> gives plain 1 × 1 blocks, and <code>cholFactor</code> factors a positive-definite matrix.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="bunchKaufman.html"><code>bunchKaufman</code></a> is the lower-case spelling, <a href="../l/LDLDecomposition.html"><code>LDLDecomposition</code></a> gives plain 1 × 1 blocks, and <code>cholFactor</code> factors a positive-definite matrix.</p>
 </div>
 </body>
 </html>

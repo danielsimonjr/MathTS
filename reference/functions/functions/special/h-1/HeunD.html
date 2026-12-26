@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; HeunD</div>
 </header>
-<h1>HeunD</h1>
+<h1 id="heund">HeunD</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/heun-lame/heun.ts"><code>functions/src/special/heun-lame/heun.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,11 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">HeunD(q: ScalarOrComplex, alpha: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, epsilon: ScalarOrComplex, z: ScalarOrComplex): number | Complex</code></pre>
 <p><strong>See Also:</strong> <a href="HeunB.html"><code>HeunB</code></a> · <a href="HeunBPrime.html"><code>HeunBPrime</code></a> · <a href="HeunC.html"><code>HeunC</code></a> · <a href="HeunCPrime.html"><code>HeunCPrime</code></a> · <a href="HeunDPrime.html"><code>HeunDPrime</code></a> · <a href="HeunG.html"><code>HeunG</code></a> · <a href="HeunGPrime.html"><code>HeunGPrime</code></a> · <a href="HeunT.html"><code>HeunT</code></a></p>
 <p>Double-confluent Heun function, the solution with <code>y(1) = 1</code> and <code>y'(1) = 0</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Wolfram <code>HeunD(q, alpha, gamma, delta, epsilon, z)</code>: <code>z^2 y'' + (gamma + delta z + epsilon z^2) y' + (alpha z - q) y = 0</code> with the condition at the ordinary point 1; the origin is an irregular singular point. Branch cut <code>(-Infinity, 0]</code>, taking the value of the upper side.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">HeunD(1, 1, 2, 0.5, 1, 1.3); // =&gt; 0.9972239443310427</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="HeunT.html"><code>HeunT</code></a>, <a href="HeunDPrime.html"><code>HeunDPrime</code></a>.</p>
 </div>
 </body>

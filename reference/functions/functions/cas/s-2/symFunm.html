@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; symFunm</div>
 </header>
-<h1>symFunm</h1>
+<h1 id="symfunm">symFunm</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-matrix/symbolic-matrix.ts"><code>functions/src/cas/symbolic-matrix/symbolic-matrix.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">symFunm(A: SymMatrixInput, fnName: string): string[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-1/adjoint.html"><code>adjoint</code></a> · <a href="../c-1/colspace.html"><code>colspace</code></a> · <a href="../j-l/jordan.html"><code>jordan</code></a> · <a href="../j-l/logm.html"><code>logm</code></a> · <a href="../j-l/lu.html"><code>lu</code></a> · <a href="symChol.html"><code>symChol</code></a> · <a href="symColspace.html"><code>symColspace</code></a> · <a href="symCond.html"><code>symCond</code></a></p>
 <p>A scalar function applied to a symbolic matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>symFunm(A, fnName)</code> computes the matrix function <code>f(A)</code> for the scalar function name (<code>'exp'</code>, <code>'log'</code>, <code>'sin'</code>, <code>'cos'</code>, <code>'sqrt'</code>, ...), through the spectral form of the matrix.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">symFunm(
   [
     [0, 1],
@@ -67,7 +67,7 @@ th { background: var(--surface); }
   ],
   'exp'
 ); // =&gt; [['1', '1'], ['0', '1']]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="symExpm.html"><code>symExpm</code></a>, <a href="symLogm.html"><code>symLogm</code></a>, <a href="../s-3/symSqrtm.html"><code>symSqrtm</code></a>.</p>
 </div>
 </body>

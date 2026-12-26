@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; gaussPulse</div>
 </header>
-<h1>gaussPulse</h1>
+<h1 id="gausspulse">gaussPulse</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/windows-waveforms/waveforms.ts"><code>functions/src/signal/windows-waveforms/waveforms.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/windows-waveforms/waveforms.ts"><code>signal/src/signal/windows-waveforms/waveforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">gaussPulse(samples: Vec, fc: number, bw?: number, bwr?: number): number[]
-gaussPulse(samples: VectorMatrix, fc: number, bw?: number, bwr?: number): OutputMatrix</code></pre>
+<pre><code class="language-ts">gaussPulse(samples: Vec, fc: number, bw?: number | undefined, bwr?: number | undefined): number[]
+gaussPulse(samples: VectorMatrix, fc: number, bw?: number | undefined, bwr?: number | undefined): OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/chirp.html"><code>chirp</code></a> · <a href="../s-1/sawtooth.html"><code>sawtooth</code></a> · <a href="../s-2/squareWave.html"><code>squareWave</code></a> · <a href="../s-2/sweepPoly.html"><code>sweepPoly</code></a> · <a href="../u-v/unitImpulse.html"><code>unitImpulse</code></a></p>
 <p>Gaussian-modulated cosine pulse.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>gaussPulse(t, fc, bw?, bwr?)</code> multiplies the cosine of <code>2π fc t</code> with the envelope <code>exp(-a t²)</code>, whose <code>exp(-a t²)</code> falls to <code>10^(bwr / 20)</code> at the fractional bandwidth <code>bw</code>.</li><li><code>fc</code> is the center frequency in Hz; <code>bw</code> defaults to 0.5 and the reference level <code>bwr</code> to -6 dB.</li><li>The envelope is the same as that of <code>gauspuls</code> here.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">gaussPulse([0, 0.001], 1000); // =&gt; [1, 0.40943290494207846]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="gauspuls.html"><code>gauspuls</code></a> adds the cutoff mode and the quadrature component.</p>
 </div>
 </body>

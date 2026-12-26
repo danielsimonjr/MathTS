@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; chirp</div>
 </header>
-<h1>chirp</h1>
+<h1 id="chirp">chirp</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/windows-waveforms/waveforms.ts"><code>functions/src/signal/windows-waveforms/waveforms.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/windows-waveforms/waveforms.ts"><code>signal/src/signal/windows-waveforms/waveforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">chirp(samples: Vec, f0: number, t1: number, f1: number, opts?: ChirpOptions): number[]
-chirp(samples: VectorMatrix, f0: number, t1: number, f1: number, opts?: ChirpOptions): OutputMatrix</code></pre>
+<pre><code class="language-ts">chirp(samples: Vec, f0: number, t1: number, f1: number, opts?: ChirpOptions | undefined): number[]
+chirp(samples: VectorMatrix, f0: number, t1: number, f1: number, opts?: ChirpOptions | undefined): OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="../g-h/gaussPulse.html"><code>gaussPulse</code></a> · <a href="../s-1/sawtooth.html"><code>sawtooth</code></a> · <a href="../s-2/squareWave.html"><code>squareWave</code></a> · <a href="../s-2/sweepPoly.html"><code>sweepPoly</code></a> · <a href="../u-v/unitImpulse.html"><code>unitImpulse</code></a></p>
 <p>Cosine chirp with a swept frequency.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>chirp(t, f0, t1, f1, opts?)</code> builds <code>cos(2π φ(t) + φ0)</code>, where the instantaneous frequency runs from <code>f0</code> at <code>t = 0</code> to <code>f1</code> at <code>t = t1</code>, in Hz.</li><li><code>method</code> is <code>'linear'</code> (default), <code>'quadratic'</code>, <code>'logarithmic'</code> or <code>'hyperbolic'</code> ('lin', 'quad', 'log', 'hyp' as shorthands); the logarithmic sweep needs nonzero <code>f0</code> and <code>f1</code> of the same sign, the hyperbolic one needs nonzero <code>f0</code> and <code>f1</code>.</li><li><code>phi</code> is the phase offset (default 0), in radians or, with <code>phiUnits: 'deg'</code>, in degrees.</li><li>The quadratic sweep places its vertex at <code>t = 0</code> (<code>vertexZero: true</code>, default) or at <code>t = t1</code>, or with the MATLAB <code>shape: 'convex' | 'concave'</code>.</li><li><code>t1</code> must be finite and above 0.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">chirp([0, 0.5, 1], 1, 1, 3); // =&gt; [1, 0, 1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-2/sweepPoly.html"><code>sweepPoly</code></a> sweeps with a polynomial instantaneous frequency, and <a href="../g-h/gaussPulse.html"><code>gaussPulse</code></a> sweeps within one pulse.</p>
 </div>
 </body>

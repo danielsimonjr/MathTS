@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; DiscreteMaxLimit</div>
 </header>
-<h1>DiscreteMaxLimit</h1>
+<h1 id="discretemaxlimit">DiscreteMaxLimit</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/limits/exact-limit.ts"><code>functions/src/cas/limits/exact-limit.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">DiscreteMaxLimit(expr: string | number, variable: string, options: DiscreteLimitOptions = {}): string</code></pre>
 <p><strong>See Also:</strong> <a href="DiscreteLimit.html"><code>DiscreteLimit</code></a> · <a href="DiscreteMinLimit.html"><code>DiscreteMinLimit</code></a> · <a href="../j-l/Limit.html"><code>Limit</code></a></p>
 <p>The limit superior of a sequence over the integers.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>DiscreteMaxLimit(expr, n, options?)</code> returns the upper limit of the sequence as the integer <code>n</code> tends to infinity: exact text, <code>'Infinity'</code> or <code>'-Infinity'</code>.</li><li><code>options</code> carries assumptions about the parameters.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">DiscreteMaxLimit('(-1)^n*(1 + 1/n)', 'n'); // =&gt; '1'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="DiscreteMinLimit.html"><code>DiscreteMinLimit</code></a>, <a href="DiscreteLimit.html"><code>DiscreteLimit</code></a>, <a href="../m/MaxLimit.html"><code>MaxLimit</code></a>.</p>
 </div>
 </body>

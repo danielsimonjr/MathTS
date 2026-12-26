@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; CylindricalDecompositionFunction</div>
 </header>
-<h1>CylindricalDecompositionFunction</h1>
+<h1 id="cylindricaldecompositionfunction">CylindricalDecompositionFunction</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/cell-decomposition/real-decomposition.ts"><code>functions/src/cas/cell-decomposition/real-decomposition.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">CylindricalDecompositionFunction(formula: SymInput | readonly SymInput[], vars: string | readonly string[]): CylindricalDecompositionFunctionResult</code></pre>
 <p><strong>See Also:</strong> <a href="../g-h/GenericCylindricalDecomposition.html"><code>GenericCylindricalDecomposition</code></a> · <a href="../s-1/SemialgebraicComponentInstances.html"><code>SemialgebraicComponentInstances</code></a></p>
 <p>The cylindrical decomposition of a system as a membership test.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>CylindricalDecompositionFunction(formula, vars)</code> returns a record with <code>variables</code>, one condition string per group of cells in <code>cells</code>, a <code>contains(...values)</code> membership test, and the cylindrical formula through <code>String(result)</code>.</li><li><code>contains</code> takes exact coordinates: numbers, fractions or constants such as <code>'sqrt(2)'</code>; a decimal number stands for its decimal digits.</li><li>Throws a RangeError when the formula holds other functions or names outside <code>vars</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const f = CylindricalDecompositionFunction('x^2 + y^2 &lt;= 1', ['x', 'y']);
 f.contains('3/5', '4/5'); // =&gt; true
 f.contains(1, 1); // =&gt; false
 String(f); // =&gt; '-1 &lt;= x &amp;&amp; x &lt;= 1 &amp;&amp; -sqrt(1 - x^2) &lt;= y &amp;&amp; y &lt;= sqrt(1 - x^2)'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="CylindricalDecomposition.html"><code>CylindricalDecomposition</code></a>, <a href="../g-h/GenericCylindricalDecomposition.html"><code>GenericCylindricalDecomposition</code></a>, <a href="../s-1/SemialgebraicComponentInstances.html"><code>SemialgebraicComponentInstances</code></a>.</p>
 </div>
 </body>

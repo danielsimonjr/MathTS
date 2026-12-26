@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; barycentric_interpolate</div>
 </header>
-<h1>barycentric_interpolate</h1>
+<h1 id="barycentric_interpolate">barycentric_interpolate</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/rational-and-barycentric.ts"><code>functions/src/numeric/splines-and-interpolation/rational-and-barycentric.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,18 +58,18 @@ barycentric_interpolate(xi: SplineVectorInput, yi: SplineVectorInput, x: SplineV
 barycentric_interpolate(xi: SplineVectorInput, yi: SplineVectorInput, x: number | SplineVectorInput, options: BarycentricOptions = {}): number | number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../p/padecoef.html"><code>padecoef</code></a></p>
 <p>Barycentric Lagrange polynomial interpolation.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>barycentric_interpolate(xi, yi, x)</code> evaluates the degree-<code>n</code> Lagrange interpolant through the points <code>(xi[i], yi[i])</code> in barycentric form, which stays stable even for Chebyshev-like node counts where the Lagrange sum would over- or underflow.</li><li><code>x</code> may be one number (a number result) or an array (an array result).</li><li><code>options.der</code> (default <code>0</code>) selects the derivative order at <code>x</code> instead of the value.</li><li>Repeated nodes in <code>xi</code> throw; the nodes must be distinct.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Interpolate <code>f(x) = x^2</code> through its integer values and evaluate at <code>0.5</code>:</p>
 <pre><code class="language-ts">barycentric_interpolate([0, 1, 2, 3], [0, 1, 4, 9], 0.5); // =&gt; 0.25</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>The interpolant passes through the data nodes:</p>
 <pre><code class="language-ts">barycentric_interpolate([0, 1, 2, 3], [0, 1, 4, 9], 2); // =&gt; 4</code></pre>
 <p>Derivatives read with <code>der</code>:</p>
 <pre><code class="language-ts">barycentric_interpolate([0, 1, 2, 3], [0, 1, 4, 9], 0.5, { der: 1 }); // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../t-w/Thiele.html"><code>Thiele</code></a> interpolates with continued fractions instead, and <a href="../l-1/linterp.html"><code>linterp</code></a> is the piecewise-linear shortcut.</p>
 </div>
 </body>

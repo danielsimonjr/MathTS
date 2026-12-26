@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; geometricTest</div>
 </header>
-<h1>geometricTest</h1>
+<h1 id="geometrictest">geometricTest</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/scene-transforms.ts"><code>geometry/src/regions/scene-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">geometricTest(targetOrAssertion: unknown, property?: GeometricPropertyName | ((objects: unknown) =&gt; boolean) | GeometricAssertionObject, opts?: GeometricAssertionOptions): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/annotation.html"><code>annotation</code></a> · <a href="geometricAssertion.html"><code>geometricAssertion</code></a> · <a href="geometricSolveValues.html"><code>geometricSolveValues</code></a> · <a href="geometricStep.html"><code>geometricStep</code></a> · <a href="geometricTransformation.html"><code>geometricTransformation</code></a> · <a href="../i-l/inverseFunction.html"><code>inverseFunction</code></a> · <a href="../i-l/linearFractionalTransform.html"><code>linearFractionalTransform</code></a></p>
 <p>Evaluate a geometric property to a boolean verdict (Mathematica <code>GeometricTest</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Forms: <code>geometricTest(objects, property)</code> for named properties (<code>'Collinear'</code>, <code>'Coplanar'</code>, <code>'Concyclic'</code>, ...) or custom predicates; a frozen <code>geometricAssertion</code> can be tested on its own.</li><li><code>opts.tolerance</code> (default <code>1e-9</code>) scales the numeric checks.</li><li>The result is a plain boolean.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">geometricTest(
   [
     [0, 0],
@@ -76,8 +76,8 @@ geometricTest(
   ],
   'Collinear'
 ); // =&gt; false</code></pre>
-<h2>See Also</h2>
-<p><code>geometricAssertion</code>, <code>GeometricScene</code>, and <code>FindGeometricConjectures</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="geometricAssertion.html"><code>geometricAssertion</code></a>, <a href="GeometricScene.html"><code>GeometricScene</code></a>, and <a href="../d-f/FindGeometricConjectures.html"><code>FindGeometricConjectures</code></a>.</p>
 </div>
 </body>
 </html>

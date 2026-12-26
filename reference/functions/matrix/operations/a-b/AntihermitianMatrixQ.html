@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; AntihermitianMatrixQ</div>
 </header>
-<h1>AntihermitianMatrixQ</h1>
+<h1 id="antihermitianmatrixq">AntihermitianMatrixQ</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/special-matrices/matrix-predicates.ts"><code>matrix/src/operations/special-matrices/matrix-predicates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">AntihermitianMatrixQ(A: ComplexOrRealMatrixInput, tol?: number): boolean</code></pre>
-<p><strong>See Also:</strong> <a href="AntisymmetricMatrixQ.html"><code>AntisymmetricMatrixQ</code></a> · <a href="../d/DiagonalMatrixQ.html"><code>DiagonalMatrixQ</code></a> · <a href="../d/DiagonalizableMatrixQ.html"><code>DiagonalizableMatrixQ</code></a> · <a href="../g-i/HermitianMatrixQ.html"><code>HermitianMatrixQ</code></a> · <a href="../g-i/IndefiniteMatrixQ.html"><code>IndefiniteMatrixQ</code></a> · <a href="../j-l/LowerTriangularMatrixQ.html"><code>LowerTriangularMatrixQ</code></a> · <a href="../m-n/NegativeDefiniteMatrixQ.html"><code>NegativeDefiniteMatrixQ</code></a> · <a href="../m-n/NegativeSemidefiniteMatrixQ.html"><code>NegativeSemidefiniteMatrixQ</code></a></p>
+<p><strong>See Also:</strong> <a href="AntisymmetricMatrixQ.html"><code>AntisymmetricMatrixQ</code></a> · <a href="../d/DiagonalMatrixQ.html"><code>DiagonalMatrixQ</code></a> · <a href="../d/DiagonalizableMatrixQ.html"><code>DiagonalizableMatrixQ</code></a> · <a href="../f-h/HermitianMatrixQ.html"><code>HermitianMatrixQ</code></a> · <a href="../i-j/IndefiniteMatrixQ.html"><code>IndefiniteMatrixQ</code></a> · <a href="../l/LowerTriangularMatrixQ.html"><code>LowerTriangularMatrixQ</code></a> · <a href="../n-o/NegativeDefiniteMatrixQ.html"><code>NegativeDefiniteMatrixQ</code></a> · <a href="../n-o/NegativeSemidefiniteMatrixQ.html"><code>NegativeSemidefiniteMatrixQ</code></a></p>
 <p>Test whether <code>A + A† = 0</code> within a tolerance (skew-Hermitian test).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>AntihermitianMatrixQ(A, tol?)</code> returns <code>true</code> when <code>A</code> equals minus its conjugate transpose: the diagonal real part must be <code>0</code>, and <code>A[i][j] = -conj(A[j][i])</code> must hold within the tolerance.</li><li>The input must be square and hold only finite entries; a non-square input or one holding <code>NaN</code> returns <code>false</code>, and a 0 × 0 matrix returns <code>true</code>.</li><li>The default tolerance is <code>1e-12 · max(1, max|A[i][j]|)</code> (absolute for entries of magnitude below 1). An explicit <code>tol</code> is applied as given.</li><li>A real skew-symmetric matrix is also antihermitian, since real entries conjugate to themselves.</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>tol</code> — absolute comparison tolerance for the entrywise test.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">AntihermitianMatrixQ([
   [new Complex(0, 1), 2],
   [-2, new Complex(0, -2)],
@@ -74,8 +74,8 @@ AntihermitianMatrixQ([
   [1, 2],
   [3, 4],
 ]); // =&gt; false</code></pre>
-<h2>See Also</h2>
-<p><a href="../g-i/HermitianMatrixQ.html"><code>HermitianMatrixQ</code></a> tests <code>A = A†</code>, and <a href="AntisymmetricMatrixQ.html"><code>AntisymmetricMatrixQ</code></a> tests the non-conjugate form.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../f-h/HermitianMatrixQ.html"><code>HermitianMatrixQ</code></a> tests <code>A = A†</code>, and <a href="AntisymmetricMatrixQ.html"><code>AntisymmetricMatrixQ</code></a> tests the non-conjugate form.</p>
 </div>
 </body>
 </html>

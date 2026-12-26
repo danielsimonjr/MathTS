@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; PCAeigenvals</div>
 </header>
-<h1>PCAeigenvals</h1>
+<h1 id="pcaeigenvals">PCAeigenvals</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/regression-fits/nipals.ts"><code>functions/src/numeric/regression-fits/nipals.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">PCAeigenvals(nipals: NipalsResult): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../n/Nipals.html"><code>Nipals</code></a> · <a href="../n/Nipals2.html"><code>Nipals2</code></a> · <a href="PCAvariance.html"><code>PCAvariance</code></a> · <a href="../l-1/loadings.html"><code>loadings</code></a> · <a href="../s-1/scores.html"><code>scores</code></a></p>
 <p>Eigenvalues of a NIPALS principal-component analysis (Mathcad <code>PCAeigenvals</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>PCAeigenvals(nipals)</code> reads the NIPALS result and returns the eigenvalue per extracted component — the length <code>numPC</code> vector in component order.</li><li>The argument must be the object <code>Nipals</code> returns; a matrix throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>One aligned axis, eigenvalue 1:</p>
 <pre><code class="language-ts">PCAeigenvals(
   Nipals(
@@ -72,7 +72,7 @@ th { background: var(--surface); }
     1
   )
 ); // =&gt; [0.9999999999999999]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n/Nipals.html"><code>Nipals</code></a> builds the analysis and <a href="PCAvariance.html"><code>PCAvariance</code></a> shares the explained fraction.</p>
 </div>
 </body>

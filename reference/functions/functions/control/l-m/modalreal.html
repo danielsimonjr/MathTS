@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; modalreal</div>
 </header>
-<h1>modalreal</h1>
+<h1 id="modalreal">modalreal</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/state-realizations/block-schur.ts"><code>functions/src/control/state-realizations/block-schur.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">modalreal(sys: LtiModelInput, options: ModalRealizationOptions = {}): ModalRealizationResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a-c/bdschur.html"><code>bdschur</code></a></p>
 <p>Modal realization with a block-diagonal state matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>A simple real mode gives a <code>1 x 1</code> block, and a simple complex pair <code>sigma +/- j omega</code> gives <code>[sigma omega; -omega sigma]</code>.</li><li>Nearly repeated modes share one Schur block, so the transformation stays well conditioned.</li><li>Returns <code>{ sys, blks, TL, TR }</code> with <code>A_modal = TL A TR</code>.</li><li><code>options.condmax</code> bounds the condition of the transformation.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">modalreal(
   ss(
     [
@@ -71,7 +71,7 @@ th { background: var(--surface); }
     [[0]]
   )
 ).blks; // =&gt; [1,1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-c/bdschur.html"><code>bdschur</code></a>, <a href="../a-c/canon.html"><code>canon</code></a>, <a href="../p-r/prescale.html"><code>prescale</code></a>.</p>
 </div>
 </body>

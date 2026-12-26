@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; maximumBipartiteMatching</div>
 </header>
-<h1>maximumBipartiteMatching</h1>
+<h1 id="maximumbipartitematching">maximumBipartiteMatching</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/matching-tours.ts"><code>functions/src/graph/parity-1660/matching-tours.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">maximumBipartiteMatching(input: NativeMatrixInput&lt;number[][]&gt;, options: MaximumBipartiteMatchingOptions = {}): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../f-1/findEdgeCover.html"><code>findEdgeCover</code></a> · <a href="../f-1/findIndependentEdgeSet.html"><code>findIndependentEdgeSet</code></a> · <a href="../f-1/findPostmanTour.html"><code>findPostmanTour</code></a></p>
 <p>Maximum matching of a bipartite graph given by its biadjacency matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Rows and columns are the two sides; every finite non-zero entry is an edge and its value does not matter.</li><li>Returns, for each column, its row (default), or for each row its column under <code>options</code>; <code>-1</code> marks an unmatched vertex.</li><li>The size is maximal, but which maximum matching is returned can differ from SciPy.</li><li>The matrix may be rectangular, and a sparse MathTS matrix is accepted.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">maximumBipartiteMatching([
   [1, 1],
   [1, 0],
 ]); // =&gt; [1,0]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-1/findIndependentEdgeSet.html"><code>findIndependentEdgeSet</code></a>, <a href="../i-1/isBipartiteGraph.html"><code>isBipartiteGraph</code></a>, <a href="matchPairs.html"><code>matchPairs</code></a>.</p>
 </div>
 </body>

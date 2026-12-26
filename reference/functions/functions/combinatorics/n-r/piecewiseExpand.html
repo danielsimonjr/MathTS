@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; piecewiseExpand</div>
 </header>
-<h1>piecewiseExpand</h1>
+<h1 id="piecewiseexpand">piecewiseExpand</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/boolean-algebra.ts"><code>functions/src/combinatorics/boolean-algebra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">piecewiseExpand(expr: PiecewiseExpr, options?: PiecewiseExpandOptions): PiecewiseExpandResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/booleanConsecutiveFunction.html"><code>booleanConsecutiveFunction</code></a> · <a href="../a-b/booleanConvert.html"><code>booleanConvert</code></a> · <a href="../a-b/booleanCountingFunction.html"><code>booleanCountingFunction</code></a> · <a href="../a-b/booleanFunction.html"><code>booleanFunction</code></a> · <a href="../a-b/booleanMaxterms.html"><code>booleanMaxterms</code></a> · <a href="../a-b/booleanMinimize.html"><code>booleanMinimize</code></a> · <a href="../a-b/booleanMinterms.html"><code>booleanMinterms</code></a> · <a href="../a-b/booleanTable.html"><code>booleanTable</code></a></p>
 <p>Flatten nested piecewise expressions and expose a numeric evaluator.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>piecewiseExpand(expr)</code> normalizes <code>Piecewise</code> trees and the operators <code>abs</code>, <code>sign</code>, <code>unitStep</code>, <code>min</code>, and <code>max</code> into a flat <code>pieces</code> list plus <code>defaultValue</code>.</li><li>The result has <code>.evaluate(env)</code> for exact numerical evaluation and <code>.pieces</code> with the value and conditions of each branch.</li><li>The <code>assumptions</code> option prunes branches that cannot satisfy the stated inequalities.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">piecewiseExpand({ op: 'abs', args: ['x'] }).evaluate({ x: -3 }); // =&gt; 3
 piecewiseExpand({ op: 'sign', args: ['x'] }).evaluate({ x: 0 }); // =&gt; 0</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">piecewiseExpand({ op: 'abs', args: ['x'] }, { assumptions: ['x &gt;= 0'] }).pieces.length; // =&gt; 1
 piecewiseExpand({ op: 'unitStep', args: ['x'] }).evaluate({ x: 2 }); // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-b/booleanMinimize.html"><code>booleanMinimize</code></a> for Boolean simplification and <a href="../s-u/satisfiableQ.html"><code>satisfiableQ</code></a> for testing whether a condition can hold.</p>
 </div>
 </body>

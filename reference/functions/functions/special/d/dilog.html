@@ -48,21 +48,29 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; dilog</div>
 </header>
-<h1>dilog</h1>
+<h1 id="dilog">dilog</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/integrals-and-elliptic/dilog-and-offset-li.ts"><code>functions/src/special/integrals-and-elliptic/dilog-and-offset-li.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">dilog(x: number): number | Complex</code></pre>
 <p><strong>See Also:</strong> <a href="../l/Li.html"><code>Li</code></a></p>
-<p>Dilogarithm <code>dilog(x) = integral_1^x ln(t)/(1 - t) dt</code>, MATLAB/SciPy convention.</p>
-<h2>Details</h2>
-<ul><li>Spence's dilogarithm: <code>0</code> at 1, negative below 1, real for every real <code>x &gt;= 0</code>. Complex arguments are supported.</li></ul>
-<h2>Examples</h2>
+<p>Evaluate Spence’s dilogarithm <code>Li₂(1 − x)</code> for a real argument.</p>
+<h2 id="details">Details</h2>
+<ul><li>This convention integrates <code>ln(t)/(1 − t)</code> from <code>1</code> to <code>x</code>. The result is positive on <code>0 ≤ x &lt; 1</code>, zero at <code>1</code>, and negative for <code>x &gt; 1</code>.</li><li>For <code>x &lt; 0</code>, the result is complex and uses the lower side of the branch cut of <code>Li₂</code>.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">dilog(1); // =&gt; 0
 dilog(0.5); // =&gt; 0.5822405264650125</code></pre>
-<h2>See Also</h2>
-<p><a href="../l/Li.html"><code>Li</code></a>.</p>
+<h3 id="properties-and-relations">Properties and Relations</h3>
+<p>At the endpoints of the interval <code>[0, 2]</code>, the values are <code>π²/6</code> and <code>−π²/12</code>.</p>
+<pre><code class="language-ts">dilog(0); // =&gt; 1.6449340668482264
+dilog(2); // =&gt; -0.8224670334241132</code></pre>
+<h3 id="scope">Scope</h3>
+<p>Inspect the imaginary part on the cut.</p>
+<pre><code class="language-ts">dilog(-1).im; // =&gt; -2.177586090303602</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../p/polylog.html"><code>polylog</code></a> evaluates <code>Li₂(x)</code> with order <code>2</code>.</p>
 </div>
 </body>
 </html>

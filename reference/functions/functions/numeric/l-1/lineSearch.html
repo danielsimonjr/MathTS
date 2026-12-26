@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; lineSearch</div>
 </header>
-<h1>lineSearch</h1>
+<h1 id="linesearch">lineSearch</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/optimize/line-search.ts"><code>functions/src/numeric/optimize/line-search.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">lineSearch(f: (x: number[]) =&gt; number, fprime: (x: number[]) =&gt; number[], xk: readonly number[], pk: readonly number[], opts: LineSearchOptions = {}): LineSearchResult</code></pre>
-<p><strong>See Also:</strong> <a href="../b-1/bracket.html"><code>bracket</code></a> · <a href="../c-1/checkGrad.html"><code>checkGrad</code></a> · <a href="../c-1/checkGradients.html"><code>checkGradients</code></a></p>
+<p><strong>See Also:</strong> <a href="../c-1/checkGrad.html"><code>checkGrad</code></a> · <a href="../c-1/checkGradients.html"><code>checkGradients</code></a></p>
 <p>Strong-Wolfe line search along a descent direction (SciPy <code>line_search</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>lineSearch(f, fprime, xk, pk, opts?)</code> steps along <code>pk</code> from <code>xk</code> until the strong Wolfe conditions hold (Armijo decrease plus curvature), by Nocedal-Wright Algorithms 3.5/3.6; <code>opts.c1</code> (default <code>1e-4</code>), <code>opts.c2</code> (default <code>0.9</code>), <code>opts.amax</code> and <code>opts.maxiter</code> bound it.</li><li>The result <code>{ alpha, fc, gc, fval, oldFval, grad }</code> reports the step and the cached evaluations.</li><li><code>pk</code> must be a descent direction, <code>grad(xk)^T pk &lt; 0</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A full step to the minimum of the parabola:</p>
 <pre><code class="language-ts">const r = lineSearch(
   (x) =&gt; x[0] ** 2,
@@ -69,8 +69,8 @@ th { background: var(--surface); }
 );
 r.alpha; // =&gt; 1
 r.fval; // =&gt; 0</code></pre>
-<h2>See Also</h2>
-<p><a href="../f-1/fminCg.html"><code>fminCg</code></a> and <code>fminNcg</code> run this search inside their iterations, and <code>bracket</code> is the bracketing first pass.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../f-1/fminCg.html"><code>fminCg</code></a> and <a href="../f-1/fminNcg.html"><code>fminNcg</code></a> run this search inside their iterations, and <a href="../b-1/bracket.html"><code>bracket</code></a> is the bracketing first pass.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; geometryTranslate</div>
 </header>
-<h1>geometryTranslate</h1>
+<h1 id="geometrytranslate">geometryTranslate</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-geometry/geometry-transforms.ts"><code>functions/src/pde/pde-geometry/geometry-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,19 @@ th { background: var(--surface); }
 <pre><code class="language-ts">geometryTranslate(gm: PDEGeometry, displacement: readonly number[]): PDEGeometry</code></pre>
 <p><strong>See Also:</strong> <a href="geometryRotate.html"><code>geometryRotate</code></a> · <a href="geometryScale.html"><code>geometryScale</code></a></p>
 <p>Translates a geometry by a displacement vector.</p>
-<h2>Details</h2>
-<ul><li><code>geometryTranslate(gm, displacement)</code> shifts every coordinate by the vector (2 or 3 components); the input is never modified and areas and volumes are preserved.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>geometryTranslate(gm, displacement)</code> shifts every coordinate by the specified vector. Supply one finite component per dimension. The original geometry, areas and volumes are preserved.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const g = fegeometry({ shape: 'rectangle', x: [0, 2], y: [0, 1] });
 geometryArea(geometryTranslate(g, [1, 1])); // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h3 id="properties-and-relations">Properties and Relations</h3>
+<p>Compare the first vertex before and after moving the rectangle.</p>
+<pre><code class="language-ts">const original = fegeometry({ shape: 'rectangle', x: [0, 2], y: [0, 1] });
+const moved = geometryTranslate(original, [5, -1]);
+moved.Vertices[0]; // =&gt; [5, -1]
+original.Vertices[0]; // =&gt; [0, 0]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="geometryRotate.html"><code>geometryRotate</code></a> and <a href="geometryScale.html"><code>geometryScale</code></a>.</p>
 </div>
 </body>

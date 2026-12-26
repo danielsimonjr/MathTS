@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; pointCountDist</div>
 </header>
-<h1>pointCountDist</h1>
+<h1 id="pointcountdist">pointCountDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/counting-families/point-count.ts"><code>statistics/src/families/counting-families/point-count.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">pointCountDist(process: SpatialPointProcess, region: SpatialRegion, options?: PointCountOptions): PointCountDistribution</code></pre>
 <p>Distribution of the number of points of a point process in a region.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The first argument is a point process; the region is a box <code>[[a, b], ...]</code> or a ball.</li><li>The law is exact for a Poisson, inhomogeneous Poisson or binomial process.</li><li>For a cluster or Gibbs process it is the frequency table of <code>samples</code> simulated patterns, with <code>exact</code> <code>false</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">pointCountDist(PoissonPointProcess(3, 2), [
   [0, 1],
   [0, 2],
 ]).mean; // =&gt; 6</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-q/poissonDist.html"><code>poissonDist</code></a>, <a href="../a-b/binomialDist.html"><code>binomialDist</code></a>, <a href="../e-f/empiricalDist.html"><code>empiricalDist</code></a>, and <a href="../c-d/compoundPoissonDist.html"><code>compoundPoissonDist</code></a>.</p>
 </div>
 </body>

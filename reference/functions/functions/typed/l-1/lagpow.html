@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; lagpow</div>
 </header>
-<h1>lagpow</h1>
+<h1 id="lagpow">lagpow</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/polynomial/orthogonal-series/laguerre-series.ts"><code>functions/src/typed/polynomial/orthogonal-series/laguerre-series.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,12 +57,12 @@ th { background: var(--surface); }
 lagpow(c: SeriesOperand, pow: number, maxpower?: number): SeriesVector</code></pre>
 <p><strong>See Also:</strong> <a href="lag2poly.html"><code>lag2poly</code></a> · <a href="lagadd.html"><code>lagadd</code></a> · <a href="lagcompanion.html"><code>lagcompanion</code></a> · <a href="lagder.html"><code>lagder</code></a> · <a href="lagdiv.html"><code>lagdiv</code></a> · <a href="lagfit.html"><code>lagfit</code></a> · <a href="lagfromroots.html"><code>lagfromroots</code></a> · <a href="laggrid2d.html"><code>laggrid2d</code></a></p>
 <p>Integer power of a Laguerre series, as <code>numpy.polynomial.laguerre.lagpow</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>c</code> — Coefficients of <code>L_0, L_1, ...</code>, real or complex, in ascending degree.</li><li><a href="../../../arithmetic/arith-dispatch/m-s/pow.html"><code>pow</code></a> — Non-negative integer exponent.</li><li><code>maxpower</code> — Largest exponent to accept (default 16; <code>Infinity</code> for no limit).</li><li>Returns the coefficients of the result in ascending degree.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">lagpow([1, 1], 2); // =&gt; [2, 0, 2]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="lagadd.html"><code>lagadd</code></a>, <a href="lagsub.html"><code>lagsub</code></a>, <a href="lagmulx.html"><code>lagmulx</code></a>, <a href="lagmul.html"><code>lagmul</code></a> of the same series family.</p>
 </div>
 </body>

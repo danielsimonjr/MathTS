@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">matlab-inference</a> &rsaquo; ztest</div>
 </header>
-<h1>ztest</h1>
+<h1 id="ztest">ztest</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/matlab-inference/mean-variance-tests.ts"><code>statistics/src/matlab-inference/mean-variance-tests.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,19 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ztest(x: Sample, m: number, sigma: number, options?: OneSampleTestOptions): ZTestResult</code></pre>
 <p><strong>See Also:</strong> <a href="vartest.html"><code>vartest</code></a></p>
 <p>z test of a mean with a known standard deviation.</p>
-<h2>Details</h2>
-<ul><li><code>ztest(x, m, sigma, options)</code> standardizes with the known <code>sigma</code>; <code>tail</code> is 'both' (default), 'left' or 'right', and <code>alpha</code> (default 0.05) is the level; NaN values are left out.</li><li>The result carries <code>h</code>, <code>pValue</code>, <code>statistic</code> (the z value) and the simultaneous <code>confidenceInterval</code> of the mean.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>ztest(x, m, sigma, options)</code> standardizes with the known <code>sigma</code>; <code>tail</code> is 'both' (default), 'left' or 'right', and <code>alpha</code> (default 0.05) is the level; NaN values are left out.</li><li>The result carries <code>pValue</code>, <code>statistic</code> (the z value) and a <code>confidenceInterval</code> for the mean. The decision <code>h</code> is true when the test rejects a mean of <code>m</code> at the chosen level.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ztest([1, 2, 3], 0, 1).statistic; // =&gt; 3.4641016151377544</code></pre>
-<h2>See Also</h2>
-<p><a href="../../matlab-procedures/a-t/ttest2.html"><code>ttest2</code></a> estimates the standard deviation instead; <a href="../../tests-of-significance/a-p/proportionZTest.html"><code>proportionZTest</code></a> tests a share; <a href="sampsizepwr.html"><code>sampsizepwr</code></a> sizes the test.</p>
+<h3 id="applications">Applications</h3>
+<p>Test whether the mean fill exceeds 100 g, given a known standard deviation of 2 g. Choose the right tail before examining the sample.</p>
+<pre><code class="language-ts">const test = ztest([101, 102, 103, 102], 100, 2, { tail: 'right' });
+test.statistic; // =&gt; 2
+test.pValue; // =&gt; 0.02275013194817932
+test.h; // =&gt; true</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../matlab-procedures/a-t/ttest.html"><code>ttest</code></a> estimates the standard deviation from the sample. <a href="../../tests-of-significance/a-p/proportionZTest.html"><code>proportionZTest</code></a> tests a share; <a href="sampsizepwr.html"><code>sampsizepwr</code></a> sizes the test.</p>
 </div>
 </body>
 </html>

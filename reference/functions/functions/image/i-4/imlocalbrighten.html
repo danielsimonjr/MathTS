@@ -48,27 +48,26 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imlocalbrighten</div>
 </header>
-<h1>imlocalbrighten</h1>
+<h1 id="imlocalbrighten">imlocalbrighten</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-enhance/tone-dehaze.ts"><code>functions/src/image/img-enhance/tone-dehaze.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-enhance/tone-dehaze.ts"><code>image/src/img-enhance/tone-dehaze.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">imlocalbrighten(image: Image2D, amount?: number, options?: ImlocalbrightenOptions): Image2D
-imlocalbrighten(image: Image3D, amount?: number, options?: ImlocalbrightenOptions): Image3D
-imlocalbrighten(image: Image2D | Image3D, amount: number = 1, options: ImlocalbrightenOptions = {}): Image2D | Image3D</code></pre>
-<p><strong>See Also:</strong> <a href="imreducehaze.html"><code>imreducehaze</code></a> · <a href="../k-l/localcontrast.html"><code>localcontrast</code></a> · <a href="../k-l/locallapfilt.html"><code>locallapfilt</code></a> · <a href="../k-l/localtonemap.html"><code>localtonemap</code></a></p>
+imlocalbrighten(image: Image3D, amount?: number, options?: ImlocalbrightenOptions): Image3D</code></pre>
+<p><strong>See Also:</strong> <a href="../i-5/imreducehaze.html"><code>imreducehaze</code></a> · <a href="../k-l/localcontrast.html"><code>localcontrast</code></a> · <a href="../k-l/locallapfilt.html"><code>locallapfilt</code></a> · <a href="../k-l/localtonemap.html"><code>localtonemap</code></a></p>
 <p>Local low-light brightening of a grayscale or RGB image (MATLAB <code>imlocalbrighten</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imlocalbrighten(image, amount?, options?)</code> lifts locally underexposed regions while holding well-lit regions and color ratios, using a luminance-based local mask.</li><li><code>amount</code> in <code>[0, 1]</code> (default <code>1</code>) scales the boost; <code>amount = 0</code> leaves the image unchanged.</li><li><code>options.alphaBlend</code> (default <code>false</code>) blends the brightened result back over the original with a luminance weight.</li><li>Input and output stay in <code>[0, 1]</code>; negative or greater-than-1 <code>amount</code> throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p><code>amount = 0</code> is the identity (to float rounding).</p>
 <pre><code class="language-ts">imlocalbrighten([[0.2, 0.8]], 0); // =&gt; [[0.2,0.8]]</code></pre>
-<h3>Options</h3>
+<h3 id="options">Options</h3>
 <p><code>alphaBlend</code> blends the boost over the original.</p>
 <pre><code class="language-ts">imlocalbrighten([[0.1, 0.9]], 1, { alphaBlend: true }); // =&gt; [[0.1,0.9096881960987065]]</code></pre>
-<h2>See Also</h2>
-<p><a href="imreducehaze.html"><code>imreducehaze</code></a> removes haze instead of lifting shadows, and <a href="../i-1/imadjust.html"><code>imadjust</code></a> is the global range remap.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../i-5/imreducehaze.html"><code>imreducehaze</code></a> removes haze instead of lifting shadows, and <a href="../i-1/imadjust.html"><code>imadjust</code></a> is the global range remap.</p>
 </div>
 </body>
 </html>

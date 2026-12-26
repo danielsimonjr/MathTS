@@ -48,22 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; gaussSpline</div>
 </header>
-<h1>gaussSpline</h1>
+<h1 id="gaussspline">gaussSpline</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/spline-filters/bspline-coefficients.ts"><code>functions/src/signal/spline-filters/bspline-coefficients.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/spline-filters/bspline-coefficients.ts"><code>signal/src/signal/spline-filters/bspline-coefficients.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">gaussSpline(x: number, n: number): number
-gaussSpline(x: SignalInput, n: number): number[]
-gaussSpline(x: number | SignalInput, n: number): number | number[]</code></pre>
+gaussSpline(x: SignalInput, n: number): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../c-2/cspline1d.html"><code>cspline1d</code></a> · <a href="../c-2/cspline1dEval.html"><code>cspline1dEval</code></a> · <a href="../c-2/cspline2d.html"><code>cspline2d</code></a> · <a href="../q/qspline1d.html"><code>qspline1d</code></a> · <a href="../q/qspline1dEval.html"><code>qspline1dEval</code></a> · <a href="../q/qspline2d.html"><code>qspline2d</code></a> · <a href="../s-1/smoothingSplineFilter.html"><code>smoothingSplineFilter</code></a></p>
 <p>Gaussian approximation of the B-spline basis.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>gaussSpline(x, n)</code> approximates the order-<code>n</code> B-spline basis function with the Gaussian <code>exp(-x²) / sqrt(2 (n + 1) π)</code> at each point, matching <code>scipy.signal.gauss_spline</code>.</li><li>A number or a vector of points works.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">gaussSpline(0, 4); // =&gt; 0.6180387232371034</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-2/cspline1d.html"><code>cspline1d</code></a> computes the cubic spline coefficients exactly.</p>
 </div>
 </body>

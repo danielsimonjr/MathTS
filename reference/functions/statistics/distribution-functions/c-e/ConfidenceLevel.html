@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-functions</a> &rsaquo; ConfidenceLevel</div>
 </header>
-<h1>ConfidenceLevel</h1>
+<h1 id="confidencelevel">ConfidenceLevel</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-functions/fit-generic.ts"><code>statistics/src/distribution-functions/fit-generic.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ConfidenceLevel(level?: number): ConfidenceLevelSpec</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/AlternativeHypothesis.html"><code>AlternativeHypothesis</code></a> · <a href="../a-b/BarlowProschanImportance.html"><code>BarlowProschanImportance</code></a> · <a href="ConfidenceTransform.html"><code>ConfidenceTransform</code></a> · <a href="../f-k/fit.html"><code>fit</code></a> · <a href="../r-w/rvAbs.html"><code>rvAbs</code></a> · <a href="../r-w/statsAbs.html"><code>statsAbs</code></a></p>
 <p>Normalize a confidence level into a structured descriptor (Wolfram <code>ConfidenceLevel</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>{ level, alpha, zCritical }</code> with <code>alpha = 1 − level</code> and the two-sided normal critical value.</li><li>The level must be strictly between 0 and 1.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ConfidenceLevel(0.95).zCritical; // =&gt; 1.9599639845400538
 ConfidenceLevel(0.95).alpha; // =&gt; 0.05</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="ConfidenceTransform.html"><code>ConfidenceTransform</code></a> and <a href="../n-q/normalQuantile.html"><code>normalQuantile</code></a>.</p>
 </div>
 </body>

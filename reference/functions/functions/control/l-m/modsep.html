@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; modsep</div>
 </header>
-<h1>modsep</h1>
+<h1 id="modsep">modsep</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/state-realizations/separation.ts"><code>functions/src/control/state-realizations/separation.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">modsep(sys: LtiModelInput, count: number, region: (pole: ComplexPoint) =&gt; number): ModalSeparationResult</code></pre>
 <p><strong>See Also:</strong> <a href="../e-h/freqsep.html"><code>freqsep</code></a> · <a href="modalsep.html"><code>modalsep</code></a> · <a href="../s-1/stabsep.html"><code>stabsep</code></a></p>
 <p>The older MATLAB name of <a href="modalsep.html"><code>modalsep</code></a>, with a required region function.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>count</code> is the number of regions and <code>region</code> maps a pole to its index <code>1 .. N</code>.</li><li>Returns <code>{ components, staticGain }</code>.</li><li>A region must keep conjugate poles together.</li><li>The call is the same computation as <code>modalsep</code> with both arguments given.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">modsep(
   ss(
     [
@@ -73,7 +73,7 @@ th { background: var(--surface); }
   2,
   (p) =&gt; (p.re &lt; -10 ? 2 : 1)
 ).components.length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="modalsep.html"><code>modalsep</code></a>, <a href="../e-h/freqsep.html"><code>freqsep</code></a>, <a href="../s-1/stabsep.html"><code>stabsep</code></a>.</p>
 </div>
 </body>

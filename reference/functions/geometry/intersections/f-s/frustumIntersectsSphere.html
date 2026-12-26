@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">intersections</a> &rsaquo; frustumIntersectsSphere</div>
 </header>
-<h1>frustumIntersectsSphere</h1>
+<h1 id="frustumintersectssphere">frustumIntersectsSphere</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/intersections/frustum.ts"><code>geometry/src/intersections/frustum.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">frustumIntersectsSphere(planes: KernelInput, center: KernelInput, radius: number, planesOff?: number, cOff?: number): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="frustumContainsPoint.html"><code>frustumContainsPoint</code></a> · <a href="frustumFromMatrix.html"><code>frustumFromMatrix</code></a> · <a href="frustumIntersectsAabb.html"><code>frustumIntersectsAabb</code></a></p>
 <p>Sphere-vs-frustum overlap test over the six planes.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>frustumIntersectsSphere(planes, center, radius)</code> returns <code>false</code> only when the sphere lies wholly behind one plane (tested with the <code>− radius</code> margin), otherwise <code>true</code> — a conservative overlap test with false positives, no false negatives.</li><li>The <code>planes</code> come from <code>frustumFromMatrix</code> (24 numbers, unit inward normals, radius in the plane-distance units).</li><li>A NaN center or radius behaves like the all-inside case and gives <code>true</code>; infinite components follow the IEEE comparison result.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const proj = mat4Perspective(
   [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
   Math.PI / 4,
@@ -73,8 +73,8 @@ const planes = frustumFromMatrix(
 );
 frustumIntersectsSphere(planes, [0, 0, -5], 4); // =&gt; true
 frustumIntersectsSphere(planes, [0, 0, 100], 1); // =&gt; false</code></pre>
-<h2>See Also</h2>
-<p><code>frustumContainsPoint</code> tests a single point; <code>frustumIntersectsAabb</code> is the box counterpart.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="frustumContainsPoint.html"><code>frustumContainsPoint</code></a> tests a single point; <a href="frustumIntersectsAabb.html"><code>frustumIntersectsAabb</code></a> is the box counterpart.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; canonicalWarpingDistance</div>
 </header>
-<h1>canonicalWarpingDistance</h1>
+<h1 id="canonicalwarpingdistance">canonicalWarpingDistance</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/distances-morphology.ts"><code>geometry/src/regions/distances-morphology.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">canonicalWarpingDistance(s1: readonly (number | readonly number[])[] | Float64Array, s2: readonly (number | readonly number[])[] | Float64Array, opts?: CanonicalWarpingOptions): number</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/binaryDistance.html"><code>binaryDistance</code></a> · <a href="../d-f/damerauLevenshteinDistance.html"><code>damerauLevenshteinDistance</code></a> · <a href="../d-f/diceDissimilarity.html"><code>diceDissimilarity</code></a> · <a href="../d-f/distanceTransform.html"><code>distanceTransform</code></a> · <a href="../d-f/featureDistance.html"><code>featureDistance</code></a> · <a href="../g-h/geodesicClosing.html"><code>geodesicClosing</code></a> · <a href="../g-h/geodesicDilation.html"><code>geodesicDilation</code></a> · <a href="../g-h/geodesicErosion.html"><code>geodesicErosion</code></a></p>
 <p>Canonical correlation-analysis distance between two sequences (Mathematica <code>CanonicalWarpingDistance</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Alternates canonical correlation analysis with dynamic time warping until the warp stabilizes (<code>maxIterations</code>, default <code>20</code>); the distance is measured in the canonical projection space.</li><li>Scalar or vector sequences are accepted (matrix rows are the per-step vectors); a Sakoe–Chiba band <code>window</code> restricts the warp path.</li><li><code>opts</code> also carries <code>dimensionsToKeep</code> and ridge terms for the CCA system.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">canonicalWarpingDistance([0, 1, 2, 3], [0, 1, 2, 3]) &lt; 1e-9; // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>damerauLevenshteinDistance</code>, <code>featureDistance</code>, and <code>distanceTransform</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../d-f/damerauLevenshteinDistance.html"><code>damerauLevenshteinDistance</code></a>, <a href="../d-f/featureDistance.html"><code>featureDistance</code></a>, and <a href="../d-f/distanceTransform.html"><code>distanceTransform</code></a>.</p>
 </div>
 </body>
 </html>

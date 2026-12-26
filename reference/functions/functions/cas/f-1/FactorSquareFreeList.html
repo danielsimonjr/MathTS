@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; FactorSquareFreeList</div>
 </header>
-<h1>FactorSquareFreeList</h1>
+<h1 id="factorsquarefreelist">FactorSquareFreeList</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/polynomial-algebra/polynomial-factors.ts"><code>functions/src/cas/polynomial-algebra/polynomial-factors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">FactorSquareFreeList(poly: string, options: Omit&lt;FactorOptions, 'gaussianIntegers'&gt; = {}): FactorListEntry[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-1/ApartSquareFree.html"><code>ApartSquareFree</code></a> · <a href="FactorTerms.html"><code>FactorTerms</code></a> · <a href="FactorTermsList.html"><code>FactorTermsList</code></a> · <a href="../i-1/IrreduciblePolynomialQ.html"><code>IrreduciblePolynomialQ</code></a></p>
 <p>The square-free factors of a polynomial with their exponents.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>FactorSquareFreeList(poly, options?)</code> returns the numeric factor first, as <code>[factor, 1]</code>, then each square-free factor with its exponent in ascending order.</li><li><code>options.modulus</code> factors over <code>GF(p)</code> and <code>options.extension</code> over a number field.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">FactorSquareFreeList('2*(x + 1)*(x + 2)*(x^2 - 5)^3'); // =&gt; [['2', 1], ['x^2 + 3*x + 2', 1], ['x^2 - 5', 3]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="FactorSquareFree.html"><code>FactorSquareFree</code></a>, <a href="../a-1/ApartSquareFree.html"><code>ApartSquareFree</code></a>, <a href="FactorList.html"><code>FactorList</code></a>.</p>
 </div>
 </body>

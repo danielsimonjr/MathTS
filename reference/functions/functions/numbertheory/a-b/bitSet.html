@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; bitSet</div>
 </header>
-<h1>bitSet</h1>
+<h1 id="bitset">bitSet</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/bits.ts"><code>functions/src/numbertheory/parity-1662/bits.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,16 +58,16 @@ bitSet(n: bigint, k: number | bigint): bigint
 bitSet(n: number | bigint, k: number | bigint): number | bigint</code></pre>
 <p><strong>See Also:</strong> <a href="bitClear.html"><code>bitClear</code></a> · <a href="bitFlip.html"><code>bitFlip</code></a> · <a href="bitGet.html"><code>bitGet</code></a> · <a href="bitLength.html"><code>bitLength</code></a></p>
 <p>Set one bit of an integer to 1 using two's-complement semantics.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>bitSet(n, k)</code> sets bit <code>k</code> (0 is the least significant bit) and returns the same numeric type as <code>n</code>.</li><li>For negative <code>n</code>, bits above the magnitude are already 1, so setting one of those bits leaves <code>n</code> unchanged.</li><li>A negative index throws <code>RangeError</code>; a number result above the safe-integer range also throws, while bigint results are exact.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">bitSet(0, 3); // =&gt; 8
 bitSet(5, 1); // =&gt; 7</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">bitSet(-2, 0); // =&gt; -1
 bitSet(0n, 64); // =&gt; 18446744073709551616n</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="bitClear.html"><code>bitClear</code></a> for forcing a bit to 0, <a href="bitFlip.html"><code>bitFlip</code></a> for toggling, and <a href="bitGet.html"><code>bitGet</code></a> for reading.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; polyadd</div>
 </header>
-<h1>polyadd</h1>
+<h1 id="polyadd">polyadd</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/algebra/polynomial-cas.ts"><code>functions/src/typed/algebra/polynomial-cas.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -58,12 +58,12 @@ polyadd(a: VectorMatrix, b: number[] | VectorMatrix): OutputMatrix
 polyadd(a: number[], b: VectorMatrix): OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="../a-1/apart.html"><code>apart</code></a> · <a href="../c-1/cancel.html"><code>cancel</code></a> · <a href="../c-3/coefficientList.html"><code>coefficientList</code></a> · <a href="../d-1/degree.html"><code>degree</code></a> · <a href="../d-1/discriminant.html"><code>discriminant</code></a> · <a href="../f-1/factor.html"><code>factor</code></a> · <a href="polyder.html"><code>polyder</code></a> · <a href="polymul.html"><code>polymul</code></a></p>
 <p>Add two polynomials given as coefficient arrays in ascending power order.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>a</code>, <code>b</code> — Coefficient arrays with the index the power: <code>a[0] + a[1]*x + ...</code>, as <code>numpy.polynomial.polynomial.polyadd</code>.</li><li>The result is trimmed of high-end zeros but keeps at least one coefficient.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">polyadd([1, 2], [3, 4, 5]); // =&gt; [4, 6, 5]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="polymul.html"><code>polymul</code></a> multiplies with the same convention, <a href="polyder.html"><code>polyder</code></a> differentiates.</p>
 </div>
 </body>

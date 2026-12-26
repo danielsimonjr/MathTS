@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">(root)</a> &rsaquo; quatConjugate</div>
 </header>
-<h1>quatConjugate</h1>
+<h1 id="quatconjugate">quatConjugate</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/kernels.generated.ts"><code>geometry/src/kernels.generated.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">quatConjugate(out: Out, q: In, outOff?: number, qOff?: number): Out</code></pre>
 <p><strong>See Also:</strong> <a href="mat3Inverse.html"><code>mat3Inverse</code></a> · <a href="mat3MulVec.html"><code>mat3MulVec</code></a> · <a href="mat3Multiply.html"><code>mat3Multiply</code></a> · <a href="mat3Transpose.html"><code>mat3Transpose</code></a> · <a href="quatIntegrate.html"><code>quatIntegrate</code></a> · <a href="quatMultiply.html"><code>quatMultiply</code></a> · <a href="quatNormalize.html"><code>quatNormalize</code></a> · <a href="quatRotate.html"><code>quatRotate</code></a></p>
 <p>Conjugates a quaternion: negates the vector part, keeps the scalar part.</p>
-<h2>Details</h2>
-<ul><li>Quaternions are <code>[w, x, y, z]</code> in Hamilton order; writes <code>out[outOff..outOff+3]</code>.</li><li><code>out</code> can be the same array as <code>q</code>.</li><li>For a unit quaternion the conjugate is the inverse rotation: <code>quatRotate(out, quatConjugate(g, q), quatRotate(g, q, v))</code> restores <code>v</code>.</li><li>The conjugate changes no lengths: <code>quatNormalize</code> is unaffected by it.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li>Quaternions are <code>[w, x, y, z]</code> in Hamilton order; writes <code>out[outOff..outOff+3]</code>.</li><li><code>out</code> can be the same array as <code>q</code>.</li><li>For a unit quaternion, rotating by its conjugate undoes the original rotation.</li><li>Conjugation preserves the length and commutes with normalization.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">quatConjugate([0, 0, 0, 0], [0.5, 0.5, 0.5, 0.5]); // =&gt; [0.5, -0.5, -0.5, -0.5]</code></pre>
-<h3>Properties &amp; Relations</h3>
-<pre><code class="language-ts">const q = quatNormalize([0, 0, 0, 0], [1, 2, 3, 4]);
-quatConjugate([0, 0, 0, 0], quatConjugate([0, 0, 0, 0], q)); // conjugation is an involution
-// same as q</code></pre>
+<h3 id="properties-and-relations">Properties and Relations</h3>
+<pre><code class="language-ts">const q = [1, 2, 3, 4];
+const conjugate = quatConjugate([0, 0, 0, 0], q);
+quatConjugate(conjugate, conjugate); // =&gt; [1, 2, 3, 4]</code></pre>
 <p>Conjugating twice returns the original quaternion.</p>
-<h2>See Also</h2>
-<p><code>quatNormalize</code> re-normalizes; <code>quatRotate</code> applies the rotation; <code>quaternionConjugate</code> in <code>transforms</code> is the plain-function counterpart.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="quatNormalize.html"><code>quatNormalize</code></a> re-normalizes; <a href="quatRotate.html"><code>quatRotate</code></a> applies the rotation; <a href="../../transforms/q-t/quaternionConjugate.html"><code>quaternionConjugate</code></a> in <code>transforms</code> is the plain-function counterpart.</p>
 </div>
 </body>
 </html>

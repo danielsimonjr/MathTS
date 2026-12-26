@@ -48,19 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; chebgrid3d</div>
 </header>
-<h1>chebgrid3d</h1>
+<h1 id="chebgrid3d">chebgrid3d</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/polynomial/orthogonal-series/chebyshev-series.ts"><code>functions/src/typed/polynomial/orthogonal-series/chebyshev-series.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">chebgrid3d(x: number, y: number, z: number, c: readonly (readonly (readonly number[])[])[]): number
-chebgrid3d(x: SeriesOperand, y: SeriesOperand, z: SeriesOperand, c: SeriesOperand): SeriesValue | import(&quot;@danie...</code></pre>
+chebgrid3d(x: SeriesOperand, y: SeriesOperand, z: SeriesOperand, c: SeriesOperand): SeriesValue | OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="cheb2poly.html"><code>cheb2poly</code></a> · <a href="chebadd.html"><code>chebadd</code></a> · <a href="chebcompanion.html"><code>chebcompanion</code></a> · <a href="chebder.html"><code>chebder</code></a> · <a href="chebdiv.html"><code>chebdiv</code></a> · <a href="chebfit.html"><code>chebfit</code></a> · <a href="chebfromroots.html"><code>chebfromroots</code></a> · <a href="chebgrid2d.html"><code>chebgrid2d</code></a></p>
 <p>Values of a 3-D Chebyshev series on the Cartesian product of <code>x</code>, <code>y</code> and <code>z</code>, as <code>numpy.polynomial.chebyshev.chebgrid3d</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>x</code> — First coordinates.</li><li><code>y</code> — Second coordinates.</li><li><code>z</code> — Third coordinates.</li><li><code>c</code> — Coefficients <code>c[i][j][k]</code>.</li><li>Returns the values, with the shape <code>[...x.shape, ...y.shape, ...z.shape]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">chebgrid3d(
   [1, 2],
   [2],
@@ -76,7 +76,7 @@ chebgrid3d(x: SeriesOperand, y: SeriesOperand, z: SeriesOperand, c: SeriesOperan
     ],
   ]
 ); // =&gt; [[[122]], [[207]]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="chebadd.html"><code>chebadd</code></a>, <a href="../c-2/chebsub.html"><code>chebsub</code></a>, <a href="../c-2/chebmulx.html"><code>chebmulx</code></a>, <a href="../c-2/chebmul.html"><code>chebmul</code></a> of the same series family.</p>
 </div>
 </body>

@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; applylut</div>
 </header>
-<h1>applylut</h1>
+<h1 id="applylut">applylut</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-morph/lut.ts"><code>functions/src/image/img-morph/lut.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-morph/lut.ts"><code>image/src/img-morph/lut.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">applylut(bw: Image2D, lut: readonly number[]): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bwlookup.html"><code>bwlookup</code></a> · <a href="../m/makelut.html"><code>makelut</code></a></p>
 <p>Filters a binary image with a lookup table (MATLAB <code>applylut</code>, the older name of <a href="../b-1/bwlookup.html"><code>bwlookup</code></a>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>applylut(bw, lut)</code> reads each 2x2 or 3x3 binary neighborhood, computes its table index, and writes <code>lut[index]</code>; the neighbourhood centre is offset for 2x2 tables (upper-left reference).</li><li><code>lut</code> must have exactly 16 (2x2) or 512 (3x3) entries, as <a href="../m/makelut.html"><code>makelut</code></a> returns; out-of-image cells read 0.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The identity table indexed by the neighborhood code.</p>
 <pre><code class="language-ts">applylut(
   [
@@ -70,7 +70,7 @@ th { background: var(--surface); }
     return x[0][0] + x[1][1];
   }, 2)
 ); // =&gt; [[0,1],[1,0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../b-1/bwlookup.html"><code>bwlookup</code></a> is the current name, and <a href="../m/makelut.html"><code>makelut</code></a> builds the table.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">arith-dispatch</a> &rsaquo; subtract</div>
 </header>
-<h1>subtract</h1>
+<h1 id="subtract">subtract</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/arith-dispatch/add-subtract.ts"><code>arithmetic/src/arith-dispatch/add-subtract.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,20 +60,27 @@ subtract(args_0: Complex, args_1: number): Complex
 subtract(args_0: Float64Array&lt;ArrayBufferLike&gt;, args_1: Float64Array&lt;ArrayBufferLike&gt;): Float64Array&lt;ArrayBufferLike&gt;
 subtract(args_0: Fraction, args_1: Fraction): Fraction
 subtract(args_0: Fraction, args_1: number): Fraction
-subtract(args_0: bigint, args_1: bigint): bigint</code></pre>
+subtract(args_0: bigint, args_1: bigint): bigint
+subtract(args_0: bigint, args_1: number): number
+subtract(args_0: number, args_1: BigNumber): BigNumber
+subtract(args_0: number, args_1: Complex): Complex
+subtract(args_0: number, args_1: Fraction): Fraction
+subtract(args_0: number, args_1: bigint): number
+subtract(args_0: number, args_1: number): number
+subtract(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../a-l/add.html"><code>add</code></a></p>
 <p>Polymorphic subtraction for numbers, exact types, matrices, and collections.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>subtract(a, b)</code> returns <code>a - b</code> for numbers, <code>bigint</code>, <code>Complex</code>, <code>Fraction</code>, <code>BigNumber</code>, <code>Unit</code>, and <code>Dual</code> operands.</li><li>Two arrays or matrices subtract element-wise; a scalar and a collection broadcast.</li><li>Unlike <code>add</code>, there is no variadic form.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">subtract(5, 2); // =&gt; 3</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">subtract([5, 7, 4], 4); // =&gt; [1, 3, 0]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">subtract(1, new Complex(2, 3)).toString(); // =&gt; '-1 - 3i'</code></pre>
-<h2>See Also</h2>
-<p><code>add</code>, <code>unaryMinus</code>, and <code>divide</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../a-l/add.html"><code>add</code></a>, <a href="../t-v/unaryMinus.html"><code>unaryMinus</code></a>, and <a href="../a-l/divide.html"><code>divide</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; ode23t</div>
 </header>
-<h1>ode23t</h1>
+<h1 id="ode23t">ode23t</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode-1634/trapezoidal.ts"><code>functions/src/numeric/ode-1634/trapezoidal.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ode23t(fun: OdeRhs, tSpan: readonly number[], y0: number | readonly number[], options: Omit&lt;SolveIvpOptions, 'method'&gt; = {}): SolveIvpResult</code></pre>
 <p><strong>See Also:</strong> <a href="ode23tb.html"><code>ode23tb</code></a></p>
 <p>Trapezoidal-rule ODE solver for moderately stiff problems (MATLAB <code>ode23t</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ode23t(fun, tSpan, y0, options?)</code> integrates with the implicit trapezoidal rule — second order, A-stable, and the method of choice when moderate stiffness meets an inexact Jacobian.</li><li>The result is the common <code>SolveIvpResult</code>; <code>options.jac</code> supplies an analytic Jacobian and the shared option set applies.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Coarse default tolerances on the exponential:</p>
 <pre><code class="language-ts">ode23t((t, y) =&gt; y, [0, 1], [1]).y.at(-1)[0]; // =&gt; 2.7257515257057023</code></pre>
-<h2>See Also</h2>
-<p><code>ode23tb</code> damps the trapezoidal step (TR-BDF2) for stiffer systems, and <code>ode15i</code> solves the fully implicit form.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="ode23tb.html"><code>ode23tb</code></a> damps the trapezoidal step (TR-BDF2) for stiffer systems, and <a href="ode15i.html"><code>ode15i</code></a> solves the fully implicit form.</p>
 </div>
 </body>
 </html>

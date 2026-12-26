@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">transforms</a> &rsaquo; ReflectionTransform</div>
 </header>
-<h1>ReflectionTransform</h1>
+<h1 id="reflectiontransform">ReflectionTransform</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/transforms/mirror-shear-rescale.ts"><code>geometry/src/transforms/mirror-shear-rescale.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ReflectionTransform(normal: readonly number[], point?: readonly number[]): GeometricTransform</code></pre>
 <p><strong>See Also:</strong> <a href="RescalingTransform.html"><code>RescalingTransform</code></a> · <a href="ShearingTransform.html"><code>ShearingTransform</code></a> · <a href="rollPitchYawAngles.html"><code>rollPitchYawAngles</code></a></p>
 <p>Reflection in the hyperplane through <code>point</code> with the given normal.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ReflectionTransform(normal, point?)</code> builds <code>x -&gt; x − 2·(n·(x−p))·n</code> for unit normal <code>n</code>; the normal is normalized internally, so any nonzero length works.</li><li>The point defaults to the origin; a zero normal throws.</li><li>The returned object carries <code>kind: 'affine'</code> with the shared <code>GeometricTransform</code> methods; the determinant of a reflection is <code>−1</code>.</li><li>Matches Mathematica <code>ReflectionTransform[v]</code> and <code>ReflectionTransform[v, p]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ReflectionTransform([0, 1]).apply([3, 4]); // =&gt; [3, -4]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">ReflectionTransform([1, 0], [2, 0]).apply([3, 0]); // =&gt; [1, 0]</code></pre>
 <p>The mirror through <code>[2, 0]</code> maps <code>[3, 0]</code> back two units.</p>
-<h2>See Also</h2>
-<p><code>ShearingTransform</code> and <code>RescalingTransform</code> are the other Mathematica-parity constructors; <code>reflectVector</code> (shapes) reflects a single vector.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="ShearingTransform.html"><code>ShearingTransform</code></a> and <a href="RescalingTransform.html"><code>RescalingTransform</code></a> are the other Mathematica-parity constructors; <a href="../../shapes/p-x/reflectVector.html"><code>reflectVector</code></a> (shapes) reflects a single vector.</p>
 </div>
 </body>
 </html>

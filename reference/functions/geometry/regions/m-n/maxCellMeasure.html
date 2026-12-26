@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; maxCellMeasure</div>
 </header>
-<h1>maxCellMeasure</h1>
+<h1 id="maxcellmeasure">maxCellMeasure</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-queries/mesh-cells.ts"><code>geometry/src/regions/region-queries/mesh-cells.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">maxCellMeasure(mesh: MeshInput, dim?: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="meshCellCentroid.html"><code>meshCellCentroid</code></a> · <a href="meshCellCount.html"><code>meshCellCount</code></a> · <a href="meshCellIndex.html"><code>meshCellIndex</code></a> · <a href="meshCellMeasure.html"><code>meshCellMeasure</code></a> · <a href="meshCellQuality.html"><code>meshCellQuality</code></a> · <a href="meshCells.html"><code>meshCells</code></a> · <a href="meshCoordinates.html"><code>meshCoordinates</code></a> · <a href="meshPrimitives.html"><code>meshPrimitives</code></a></p>
 <p>Largest cell measure of a mesh (the quantity <code>MaxCellMeasure</code> bounds in Mathematica).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>dim</code> selects the cell dimension (default: the largest dimension).</li><li>A refinement bound is imposed through the <code>maxCellMeasure</code> option of <code>refineMesh</code> or <code>remesh</code>, not by this query.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">maxCellMeasure(boundaryDiscretizeRegion(ellipsoid([0, 0, 0], [1, 1, 1])), 2); // =&gt; 0.015625</code></pre>
-<h2>See Also</h2>
-<p><code>meshCellMeasure</code>, <code>refineMesh</code>, and <code>meshQualityGoal</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="meshCellMeasure.html"><code>meshCellMeasure</code></a>, <a href="../r-1/refineMesh.html"><code>refineMesh</code></a>, and <a href="meshQualityGoal.html"><code>meshQualityGoal</code></a>.</p>
 </div>
 </body>
 </html>

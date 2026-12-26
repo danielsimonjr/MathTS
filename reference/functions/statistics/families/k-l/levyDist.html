@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; levyDist</div>
 </header>
-<h1>levyDist</h1>
+<h1 id="levydist">levyDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/closed-form-families/heavy-tailed-laws.ts"><code>statistics/src/families/closed-form-families/heavy-tailed-laws.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">levyDist(mu?: number, sigma?: number): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="kappa3Dist.html"><code>kappa3Dist</code></a> · <a href="leftSkewedLevyDist.html"><code>leftSkewedLevyDist</code></a> · <a href="logGammaDist.html"><code>logGammaDist</code></a> · <a href="logLaplaceDist.html"><code>logLaplaceDist</code></a> · <a href="logOfGammaDist.html"><code>logOfGammaDist</code></a> · <a href="lomaxDist.html"><code>lomaxDist</code></a> · <a href="../m/mielkeDist.html"><code>mielkeDist</code></a> · <a href="../s/skewCauchyDist.html"><code>skewCauchyDist</code></a></p>
 <p>Levy distribution: <code>mu + sigma / Z^2</code> for a standard normal <code>Z</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The lower end <code>mu</code> must be finite and the scale <code>sigma</code> positive.</li><li>The support is <code>[mu, Infinity)</code>; both the mean and the variance are infinite.</li><li>The mode is <code>1/3</code> (before the location-scale shift).</li><li>It is a stable law with index <code>1/2</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">levyDist().cdf(1); // =&gt; 0.31731050786291415
 levyDist().mode; // =&gt; 0.3333333333333333
 levyDist().mean; // =&gt; Infinity</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-d/cauchyDist.html"><code>cauchyDist</code></a>, <a href="../s/stableDist.html"><code>stableDist</code></a>, <a href="../n-o/normalDist.html"><code>normalDist</code></a>, and <a href="../k-l/leftSkewedLevyDist.html"><code>leftSkewedLevyDist</code></a>.</p>
 </div>
 </body>

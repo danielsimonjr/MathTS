@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; minimizeConstrained</div>
 </header>
-<h1>minimizeConstrained</h1>
+<h1 id="minimizeconstrained">minimizeConstrained</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/optimizers/constrained.ts"><code>functions/src/numeric/optimizers/constrained.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,18 +60,18 @@ minimizeConstrained(f: (x: number[]) =&gt; UnitInstance, initial: OptimizerPoint
 minimizeConstrained(f: (x: NumericOrUnit[]) =&gt; NumericOrUnit, initial: UnitOptimizerPoint, opts?: ConstrainedOptions&lt;NumericOrUnit&gt;): ConstrainedResult | UnitConstrainedResult
 minimizeConstrained(f: (x: never) =&gt; unknown, initial: UnitOptimizerPoint, opts: ConstrainedOptions&lt;never&gt; = {}): ConstrainedResult | UnitConstrainedResult</code></pre>
 <p>Constrained minimization with equality and inequality constraints.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>minimizeConstrained(f, x0, opts)</code> minimizes a scalar objective under the equality functions <code>opts.eq</code> (each <code>h(x) = 0</code>), the inequalities <code>opts.ineq</code> (<code>g(x) &lt;= 0</code>), box <code>opts.bounds</code> and the optional nonlinear pairs; the augmented-Lagrangian outer loop drives the violation under <code>opts.tol</code>.</li><li>The result carries <code>x</code>, <code>fx</code>, <code>constraintViolation</code>, <code>outerIterations</code>, <code>converged</code> and the status classification (<code>'optimal'</code>, <code>'infeasible'</code> or <code>'max-iterations'</code>).</li><li>Plain numbers and unit vectors both pass through, preserving units end to end.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Minimize <code>x^2 + y^2</code> on the line <code>x + y = 1</code>:</p>
 <pre><code class="language-ts">const r = minimizeConstrained((v) =&gt; v[0] ** 2 + v[1] ** 2, [0, 0], {
   eq: [(v) =&gt; v[0] + v[1] - 1],
 });
 r.x; // =&gt; [0.4999999969131874, 0.4999999969131874]
 r.fx; // =&gt; 0.49999999382637483</code></pre>
-<h2>See Also</h2>
-<p><a href="../f-1/fmincon.html"><code>fmincon</code></a> is the MATLAB shape of the same program, <code>fminSlsqp</code> the SciPy one, and <a href="../c-1/convexOptimization.html"><code>convexOptimization</code></a> certifies global minima.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../f-2/fmincon.html"><code>fmincon</code></a> is the MATLAB shape of the same program, <a href="../f-1/fminSlsqp.html"><code>fminSlsqp</code></a> the SciPy one, and <a href="../c-1/convexOptimization.html"><code>convexOptimization</code></a> certifies global minima.</p>
 </div>
 </body>
 </html>

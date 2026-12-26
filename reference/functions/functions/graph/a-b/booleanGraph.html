@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; booleanGraph</div>
 </header>
-<h1>booleanGraph</h1>
+<h1 id="booleangraph">booleanGraph</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1659/graph-ops.ts"><code>functions/src/graph/parity-1659/graph-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,19 +56,19 @@ th { background: var(--surface); }
 <pre><code class="language-ts">booleanGraph(op: BooleanGraphOperator, g1Input: GraphInput, g2Input: GraphInput): Graph</code></pre>
 <p><strong>See Also:</strong> <a href="addEdge.html"><code>addEdge</code></a> · <a href="addGraphNode.html"><code>addGraphNode</code></a> · <a href="addGraphVertex.html"><code>addGraphVertex</code></a> · <a href="adjacencyGraph.html"><code>adjacencyGraph</code></a> · <a href="adjacencyList.html"><code>adjacencyList</code></a> · <a href="annotationValue.html"><code>annotationValue</code></a> · <a href="../d/directedGraph.html"><code>directedGraph</code></a> · <a href="../e/edgeAdd.html"><code>edgeAdd</code></a></p>
 <p>Combine two graphs by applying a Boolean operator to their edge sets.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Reads <code>op(hasEdge(g1, u, v), hasEdge(g2, u, v))</code> over every pair of distinct vertices and over the self-loops present in either graph.</li><li><code>op</code> is a named operator — <code>'and'</code>, <code>'or'</code>, <code>'xor'</code>, <code>'difference'</code>, <code>'nand'</code>, <code>'nor'</code> — or a predicate <code>(a, b) =&gt; boolean</code>.</li><li>The vertex count is the larger of the two; the result is directed when either input is directed.</li><li>The operator name is resolved before the graphs are read, so an unknown name throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const g1 = graph([0, 1], [1, 0]);
 const g2 = graph([1, 2], [2, 1]);
 numEdges(booleanGraph('or', g1, g2)); // =&gt; 2
 numEdges(booleanGraph('and', g1, g2)); // =&gt; 0</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const g1 = graph([0, 1], [1, 0]);
 const g2 = graph([1, 2], [2, 1]);
 numEdges(booleanGraph('xor', g1, g2)); // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g-2/graphUnion.html"><code>graphUnion</code></a>, <a href="../g-1/graphIntersection.html"><code>graphIntersection</code></a>, <a href="../g-1/graphDifference.html"><code>graphDifference</code></a>.</p>
 </div>
 </body>

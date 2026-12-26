@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; WilksW</div>
 </header>
-<h1>WilksW</h1>
+<h1 id="wilksw">WilksW</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/wolfram-and-mathcad-1685.ts"><code>statistics/src/descriptive-measures/wolfram-and-mathcad-1685.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">WilksW(m1: WilksInput, m2: WilksInput): number</code></pre>
 <p><strong>See Also:</strong> <a href="../t-v/TakeLargestBy.html"><code>TakeLargestBy</code></a> · <a href="../t-v/TakeSmallest.html"><code>TakeSmallest</code></a> · <a href="../t-v/TakeSmallestBy.html"><code>TakeSmallestBy</code></a> · <a href="../t-v/TimeObject.html"><code>TimeObject</code></a> · <a href="../t-v/VSmooth.html"><code>VSmooth</code></a> · <a href="../t-v/VarianceEstimatorFunction.html"><code>VarianceEstimatorFunction</code></a> · <a href="../t-v/VariogramFunction.html"><code>VariogramFunction</code></a> · <a href="WatershedComponents.html"><code>WatershedComponents</code></a></p>
 <p>Wilks's <code>W</code> measure of multivariate linear dependence between two sample blocks (<code>WilksW</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Computes <code>W = 1 − det(Σ)/(det(Σ₁₁)·det(Σ₂₂))</code> from the pooled sample covariance partitioned into the two blocks; values lie in <code>[0, 1]</code>.</li><li>Near <code>0</code> the datasets are linearly independent, near <code>1</code> strongly dependent; for two 1-D vectors it equals <code>r²</code>.</li><li>Each input is a numeric vector (treated as <code>n × 1</code>) or an <code>n × p</code> matrix; a singular block covariance returns 1.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">WilksW([1, 2, 3, 4, 5], [2, 4, 6, 8, 10]); // =&gt; 1</code></pre>
-<h2>See Also</h2>
-<p><a href="../s/spearman.html"><code>spearman</code></a>, <a href="../i-l/kendallTau.html"><code>kendallTau</code></a>, and <code>corr</code> measure pairwise dependence.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../s/spearman.html"><code>spearman</code></a>, <a href="../i-l/kendallTau.html"><code>kendallTau</code></a>, and <a href="../../api-bindings/b-s/corr.html"><code>corr</code></a> measure pairwise dependence.</p>
 </div>
 </body>
 </html>

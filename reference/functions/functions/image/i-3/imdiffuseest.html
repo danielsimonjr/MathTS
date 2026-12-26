@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imdiffuseest</div>
 </header>
-<h1>imdiffuseest</h1>
+<h1 id="imdiffuseest">imdiffuseest</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-rank/anisotropic.ts"><code>functions/src/image/img-rank/anisotropic.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-rank/anisotropic.ts"><code>image/src/img-rank/anisotropic.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">imdiffuseest(image: Image2D, options: ImdiffuseestOptions = {}): ImdiffuseestResult</code></pre>
+<pre><code class="language-ts">imdiffuseest(image: Image2D, options?: ImdiffuseestOptions): ImdiffuseestResult</code></pre>
 <p><strong>See Also:</strong> <a href="imdiffusefilt.html"><code>imdiffusefilt</code></a></p>
 <p>Estimates anisotropic-diffusion guidance: the gradient threshold and iteration count (MATLAB <code>imdiffuseest</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imdiffuseest(image, options?)</code> returns <code>{ gradientThreshold, numberOfIterations }</code>, estimating the noise via Immerkaer's Laplacian estimator and the signal quality from directional gradient statistics.</li><li><code>options.connectivity</code> is <code>'maximal'</code> (default) or <code>'minimal'</code>; <code>options.conductionMethod</code> is <code>'exponential'</code> (default) or <code>'quadratic'</code>; a <code>NaN</code> pixel returns <code>numberOfIterations: 1</code> with a <code>NaN</code> threshold.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Two iterations of guidance on a small gradient image (minimal connectivity).</p>
 <pre><code class="language-ts">imdiffuseest(
   [
@@ -68,7 +68,7 @@ th { background: var(--surface); }
   ],
   { connectivity: 'minimal' }
 ); // =&gt; {&quot;gradientThreshold&quot;:0.30000000000000004,&quot;numberOfIterations&quot;:8}</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="imdiffusefilt.html"><code>imdiffusefilt</code></a> consumes what this returns.</p>
 </div>
 </body>

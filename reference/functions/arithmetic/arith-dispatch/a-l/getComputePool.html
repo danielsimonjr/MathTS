@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">arith-dispatch</a> &rsaquo; getComputePool</div>
 </header>
-<h1>getComputePool</h1>
+<h1 id="getcomputepool">getComputePool</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/arith-dispatch/pool-lifecycle.ts"><code>arithmetic/src/arith-dispatch/pool-lifecycle.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">getComputePool(): ComputePool</code></pre>
 <p><strong>See Also:</strong> <a href="initializePool.html"><code>initializePool</code></a> · <a href="../m-s/shouldParallelize.html"><code>shouldParallelize</code></a> · <a href="../t-v/terminatePool.html"><code>terminatePool</code></a></p>
 <p>Return the shared <code>ComputePool</code> instance.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>getComputePool()</code> returns the <code>computePool</code> object from <code>@danielsimonjr/mathts-parallel</code>.</li><li>The returned pool is the same instance that <code>initializePool</code> and <code>shouldParallelize</code> use.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">getComputePool() !== undefined; // =&gt; true</code></pre>
-<h3>Scope</h3>
-<pre><code class="language-ts">typeof getComputePool().shouldParallelize; // =&gt; 'function'</code></pre>
-<h3>Properties &amp; Relations</h3>
-<pre><code class="language-ts">getComputePool() === getComputePool(); // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>initializePool</code>, <code>terminatePool</code>, and <code>shouldParallelize</code>.</p>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<p>Read the threshold from the shared pool and compare both dispatch checks.</p>
+<pre><code class="language-ts">const pool = getComputePool();
+const n = pool.getConfig().thresholdElements;
+pool.shouldParallelize(n) === shouldParallelize(n); // =&gt; true
+pool === getComputePool(); // =&gt; true</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="initializePool.html"><code>initializePool</code></a>, <a href="../t-v/terminatePool.html"><code>terminatePool</code></a>, and <a href="../m-s/shouldParallelize.html"><code>shouldParallelize</code></a>.</p>
 </div>
 </body>
 </html>

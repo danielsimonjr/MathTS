@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; BinLists</div>
 </header>
-<h1>BinLists</h1>
+<h1 id="binlists">BinLists</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/indexing-binning/binning.ts"><code>functions/src/typed/indexing-binning/binning.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,12 +58,12 @@ BinLists(data: readonly (readonly number[])[], ...specs: readonly BinSpecificati
 BinLists(data: readonly number[] | readonly (readonly number[])[], ...specs: readonly BinSpecification[]): BinnedLists&lt;number | number[]&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="bincount.html"><code>bincount</code></a> · <a href="../d-1/digitize.html"><code>digitize</code></a> · <a href="../h-3/histogram2d.html"><code>histogram2d</code></a> · <a href="../h-3/histogramBinEdges.html"><code>histogramBinEdges</code></a> · <a href="../h-3/histogramdd.html"><code>histogramdd</code></a></p>
 <p>Group elements of a list into bins over one or more data axes.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>data</code> — Flat data array.</li><li><code>bins</code> — One bin specification per data axis: a <code>width</code>, a <code>[min, max, width]</code> triple, or an explicit <code>[[b1, b2, ...]]</code> edge list.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">BinLists([1, 2, 3, 4, 5], [0, 6, 2]); // =&gt; [[1], [2, 3], [4, 5]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-1/digitize.html"><code>digitize</code></a> classifies, <a href="bincount.html"><code>bincount</code></a> counts integer labels.</p>
 </div>
 </body>

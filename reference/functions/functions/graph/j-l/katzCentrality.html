@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; katzCentrality</div>
 </header>
-<h1>katzCentrality</h1>
+<h1 id="katzcentrality">katzCentrality</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/community-coloring.ts"><code>functions/src/graph/community-coloring.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -57,19 +57,19 @@ th { background: var(--surface); }
 katzCentrality(input: VectorMatrix, alpha: number, beta?: number): OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="../g-1/graphColoring.html"><code>graphColoring</code></a> · <a href="../i-1/isIsomorphic.html"><code>isIsomorphic</code></a> · <a href="louvainCommunities.html"><code>louvainCommunities</code></a> · <a href="../m-o/maxClique.html"><code>maxClique</code></a></p>
 <p>Katz centrality: <code>x = alpha A^T x + beta</code>, normalized to unit length.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Solves the linear system directly and normalizes so that <code>sign(sum(x)) * ||x||_2 = 1</code>, matching <code>networkx.katz_centrality_numpy</code>.</li><li>The transpose is used, so a directed graph measures the in-edges; a symmetric matrix is unchanged by it.</li><li><code>alpha</code> must be below <code>1 / λ_max</code> of the adjacency matrix; an ill-conditioned or singular system throws.</li><li><code>beta</code> defaults to <code>1</code> and is added at every vertex.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const k3 = [
   [0, 1, 1],
   [1, 0, 1],
   [1, 1, 0],
 ];
 katzCentrality(k3, 0.1); // =&gt; [0.5773502691896257,0.5773502691896257,0.5773502691896258]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">katzCentrality(pathGraph(3).toAdjacency(), 0.1); // =&gt; [0.5598852584152163,0.6107839182711451,0.5598852584152162]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s/statusCentrality.html"><code>statusCentrality</code></a>, <a href="../h/hitsCentrality.html"><code>hitsCentrality</code></a>, <a href="../c/closenessCentrality.html"><code>closenessCentrality</code></a>.</p>
 </div>
 </body>

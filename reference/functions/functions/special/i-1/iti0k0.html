@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; iti0k0</div>
 </header>
-<h1>iti0k0</h1>
+<h1 id="iti0k0">iti0k0</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/bessel/bessel-struve-integrals.ts"><code>functions/src/special/bessel/bessel-struve-integrals.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">iti0k0(x: number): [number, number]</code></pre>
 <p><strong>See Also:</strong> <a href="it2i0k0.html"><code>it2i0k0</code></a> · <a href="it2j0y0.html"><code>it2j0y0</code></a> · <a href="it2struve0.html"><code>it2struve0</code></a> · <a href="itairy.html"><code>itairy</code></a> · <a href="itj0y0.html"><code>itj0y0</code></a> · <a href="../i-2/itmodstruve0.html"><code>itmodstruve0</code></a> · <a href="../i-2/itstruve0.html"><code>itstruve0</code></a></p>
 <p>Integrals of the modified Bessel functions of order 0 over <code>(0, x)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>[\u222b_0^x I_0(t) dt, \u222b_0^x K_0(t) dt]</code>, the SciPy <code>iti0k0(x)</code> pair.</li><li>The <code>I_0</code> integral is a positive power series; the <code>K_0</code> integral uses the ascending series below 3 and the tail rule <code>pi/2 - \u222b_x^\u221e K_0</code> above.</li><li><code>x &lt; 0</code> negates only the <code>I_0</code> integral (<code>I_0</code> is even, the extension is odd) and gives <code>NaN</code> for the <code>K_0</code> integral. <code>x = Infinity</code> gives <code>[Infinity, pi/2]</code>.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">iti0k0(1)[0]; // =&gt; 1.0865210970235897
 iti0k0(1)[1]; // =&gt; 1.2425098486237782</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="itj0y0.html"><code>itj0y0</code></a>, <a href="it2i0k0.html"><code>it2i0k0</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; booleanTable</div>
 </header>
-<h1>booleanTable</h1>
+<h1 id="booleantable">booleanTable</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/boolean-algebra.ts"><code>functions/src/combinatorics/boolean-algebra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">booleanTable(expr: BooleanExprInput, vars?: readonly string[], options?: BooleanTableOptions): boolean[]</code></pre>
 <p><strong>See Also:</strong> <a href="booleanConsecutiveFunction.html"><code>booleanConsecutiveFunction</code></a> · <a href="booleanConvert.html"><code>booleanConvert</code></a> · <a href="booleanCountingFunction.html"><code>booleanCountingFunction</code></a> · <a href="booleanFunction.html"><code>booleanFunction</code></a> · <a href="booleanMaxterms.html"><code>booleanMaxterms</code></a> · <a href="booleanMinimize.html"><code>booleanMinimize</code></a> · <a href="booleanMinterms.html"><code>booleanMinterms</code></a> · <a href="booleanVariables.html"><code>booleanVariables</code></a></p>
 <p>Compute the truth table of a Boolean expression.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>booleanTable(expr, vars)</code> returns one Boolean per assignment, in Wolfram order by default: <code>(true, ..., true)</code> first.</li><li><code>{ order: 'ascending' }</code> puts <code>(false, ..., false)</code> first; explicit <code>vars</code> fixes the variable order.</li><li>The input can be a string, an expression node, a <code>BooleanFunctionObject</code>, a Boolean constant, or a callback.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">booleanTable('a &amp;&amp; b', ['a', 'b']); // =&gt; [true, false, false, false]
 booleanTable('a &amp;&amp; b', ['a', 'b'], { order: 'ascending' }); // =&gt; [false, false, false, true]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">booleanTable('a || b', ['a', 'b'], { order: 'ascending' }); // =&gt; [false, true, true, true]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="booleanVariables.html"><code>booleanVariables</code></a> for the variable order and <a href="../s-u/satisfiabilityInstances.html"><code>satisfiabilityInstances</code></a> for the rows that are true.</p>
 </div>
 </body>

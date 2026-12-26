@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; vertexCoordinates</div>
 </header>
-<h1>vertexCoordinates</h1>
+<h1 id="vertexcoordinates">vertexCoordinates</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1661/vertex-presentation.ts"><code>functions/src/graph/parity-1661/vertex-presentation.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">vertexCoordinates(input: GraphInput): GraphPoint[]</code></pre>
 <p><strong>See Also:</strong> <a href="../s/setVertexCoordinates.html"><code>setVertexCoordinates</code></a> · <a href="../s/setVertexLabels.html"><code>setVertexLabels</code></a> · <a href="../s/setVertexShape.html"><code>setVertexShape</code></a> · <a href="../s/setVertexShapeFunction.html"><code>setVertexShapeFunction</code></a> · <a href="../s/setVertexSize.html"><code>setVertexSize</code></a> · <a href="../s/setVertexStyle.html"><code>setVertexStyle</code></a> · <a href="vertexLabels.html"><code>vertexLabels</code></a> · <a href="../v-2/vertexShape.html"><code>vertexShape</code></a></p>
 <p>Coordinates of the vertices.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>When every vertex carries stored coordinates, from <a href="../s/setVertexCoordinates.html"><code>setVertexCoordinates</code></a>, <code>planarGraph</code> or <code>morphologicalGraph</code>, those are the result.</li><li>Otherwise the default <a href="../g-1/graphLayout.html"><code>graphLayout</code></a> places the vertices, and the stored coordinates of single vertices override it.</li><li>Returns one <code>[x, y]</code> point per vertex, in vertex order.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">vertexCoordinates(cycleGraph(4)).length; // =&gt; 4</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const g = setVertexCoordinates(cycleGraph(4), [
   [0, 0],
   [1, 0],
@@ -69,7 +69,7 @@ th { background: var(--surface); }
   [0, 1],
 ]);
 vertexCoordinates(g); // =&gt; [[0,0],[1,0],[1,1],[0,1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s/setVertexCoordinates.html"><code>setVertexCoordinates</code></a>, <a href="../g-1/graphLayout.html"><code>graphLayout</code></a>, <a href="vertexLabels.html"><code>vertexLabels</code></a>.</p>
 </div>
 </body>

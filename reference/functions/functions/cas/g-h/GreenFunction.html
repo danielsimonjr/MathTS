@@ -48,19 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; GreenFunction</div>
 </header>
-<h1>GreenFunction</h1>
+<h1 id="greenfunction">GreenFunction</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/differential-equations/green-function.ts"><code>functions/src/cas/differential-equations/green-function.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">GreenFunction(operator: string | readonly string[], unknown: string, region: ParameterRange | readonly ParameterRange[], source: string | number | readonly (string | number)[]): string</code></pre>
 <p>The Green function of a linear differential operator.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>GreenFunction(operator, unknown, region, source)</code> solves <code>L G = δ(x - s)</code> with the operator and the homogeneous conditions; <code>heaviside</code> marks the two sides of the source point in the result.</li><li>One variable: boundary conditions at the ends, initial conditions at one end, or a bounded solution at an infinite end; the operator needs a closed-form homogeneous solution.</li><li>Two variables: the heat operator <code>u_t - k*u_xx + c*u</code>, the wave operator <code>u_tt - c^2*u_xx</code> on the line and <code>t &gt;= 0</code>, and the Laplace operator on the plane.</li><li><code>source</code> is the name of the source point, or one name or value for each variable; symbols count as positive and the source point lies inside the region.</li><li>Throws a RangeError when there is no Green function (a homogeneous solution meets all conditions) or no closed form.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">GreenFunction([&quot;-u''(x)&quot;, 'u(0) = 0', 'u(1) = 0'], 'u(x)', ['x', 0, 1], 's'); // =&gt; '(s - s * x) * heaviside(x - s) + (x - s * x) * heaviside(s - x)'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-1/DSolve.html"><code>DSolve</code></a>, <a href="../d-1/DEigensystem.html"><code>DEigensystem</code></a>, <a href="../d-1/DSolveValue.html"><code>DSolveValue</code></a>.</p>
 </div>
 </body>

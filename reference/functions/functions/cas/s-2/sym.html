@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; sym</div>
 </header>
-<h1>sym</h1>
+<h1 id="sym">sym</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-toolbox/sym-core.ts"><code>functions/src/cas/symbolic-toolbox/sym-core.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -59,16 +59,16 @@ sym(input: SymInput, flagOrRange?: SymFlag | Partial&lt;AssumptionBounds&gt;): S
 sym(input: SymInput | readonly (readonly (string | number | SymValue)[])[] | SymbolicMatrix, flagOrDims?: SymFlag | readonly [number, number] | Partial&lt;AssumptionBounds&gt;): SymExpr | SymbolicMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="../a-1/argnames.html"><code>argnames</code></a> · <a href="../f-2/findSymType.html"><code>findSymType</code></a> · <a href="../f-2/floatDigits.html"><code>floatDigits</code></a> · <a href="../f-2/formula.html"><code>formula</code></a> · <a href="../g-h/has.html"><code>has</code></a> · <a href="../g-h/hasSymType.html"><code>hasSymType</code></a> · <a href="../i-2/isSymType.html"><code>isSymType</code></a> · <a href="../m/mapSymType.html"><code>mapSymType</code></a></p>
 <p>A symbolic value, function or matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>sym(input, flagOrDims?)</code> builds a <code>SymExpr</code> from a variable or expression string, a number, Fraction, BigNumber, or a 2D array (which builds a <code>SymbolicMatrix</code> with <code>rows</code>, <code>cols</code> and <code>entries</code>).</li><li><code>flagOrDims</code> carries an assumption, a number-format flag (<code>'r' | 'd' | 'f'</code>), dimensions <code>[m, n]</code>, or a <code>RealRange</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">sym([
   [1, 'x'],
   ['y', 2],
 ]).cols; // =&gt; 2
 sym('x').expr; // =&gt; 'x'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-4/syms.html"><code>syms</code></a>, <a href="symMatrix.html"><code>symMatrix</code></a>, <a href="../t-z/vpa.html"><code>vpa</code></a>.</p>
 </div>
 </body>

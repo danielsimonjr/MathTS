@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; WorkingPrecision</div>
 </header>
-<h1>WorkingPrecision</h1>
+<h1 id="workingprecision">WorkingPrecision</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode/ode-options.ts"><code>functions/src/numeric/ode/ode-options.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">WorkingPrecision(precision?: WorkingPrecisionValue): WorkingPrecisionSpec</code></pre>
 <p><strong>See Also:</strong> <a href="../s-1/StepMonitor.html"><code>StepMonitor</code></a></p>
 <p>Working-precision option handle (Mathematica <code>WorkingPrecision</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>WorkingPrecision(value?)</code> packs the precision directive the numeric solvers read in their options — <code>'MachinePrecision'</code> by default, or an integer of significant digits — tagging itself <code>kind: 'WorkingPrecision'</code> so the option parser verifies the type.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">WorkingPrecision(); // =&gt; { kind: 'WorkingPrecision', precision: 'MachinePrecision' }</code></pre>
-<h2>See Also</h2>
-<p>The IVP and quadrature option sets name where the handle goes.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../factories/s-t/solveODE.html"><code>solveODE</code></a> accepts a working precision when integrating an initial value problem.</p>
 </div>
 </body>
 </html>

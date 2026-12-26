@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; make_lsq_spline</div>
 </header>
-<h1>make_lsq_spline</h1>
+<h1 id="make_lsq_spline">make_lsq_spline</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/dierckx-splines/smoothing-curves.ts"><code>functions/src/numeric/dierckx-splines/smoothing-curves.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">make_lsq_spline(x: SplineVectorInput, y: SplineVectorInput, t: SplineVectorInput, k = 3, w?: SplineVectorInput): BSpline</code></pre>
 <p><strong>See Also:</strong> <a href="../g-h/generate_knots.html"><code>generate_knots</code></a> · <a href="make_smoothing_spline.html"><code>make_smoothing_spline</code></a> · <a href="make_splprep.html"><code>make_splprep</code></a> · <a href="make_splrep.html"><code>make_splrep</code></a> · <a href="../s-3/splprep.html"><code>splprep</code></a></p>
 <p>Least-squares spline on given knots (SciPy <code>make_lsq_spline</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>make_lsq_spline(x, y, t, k?, w?)</code> fits the degree-<code>k</code> (default <code>3</code>) B-spline on the full knot vector <code>t</code> to the samples by minimizing <code>sum (w * (y - g(x)))^2</code> with a banded QR factorization.</li><li>The sites <code>x</code> must sit inside <code>[t[k], t[n]]</code>, <code>t</code> needs at least <code>2k + 2</code> knots, and weights default to <code>1</code>.</li><li>The result is the <code>{ t, c, k }</code> B-form; <code>splev</code> evaluates it.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Fit a cubic on two interior knots and read a value:</p>
 <pre><code class="language-ts">const s = make_lsq_spline(
   [0, 1, 2, 3, 4, 5, 6, 7],
@@ -68,8 +68,8 @@ th { background: var(--surface); }
   3
 );
 splev(3, s); // =&gt; 8.999999999999996</code></pre>
-<h2>See Also</h2>
-<p><a href="make_interp_spline.html"><code>make_interp_spline</code></a> interpolates instead, <a href="../g-h/generate_knots.html"><code>generate_knots</code></a> searches knots, and [<code>spap2</code>(../s-2/spap2.md) is the FITPACK sibling.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="make_interp_spline.html"><code>make_interp_spline</code></a> interpolates instead, <a href="../g-h/generate_knots.html"><code>generate_knots</code></a> searches knots, and <a href="../s-2/spap2.html"><code>spap2</code></a> is the FITPACK sibling.</p>
 </div>
 </body>
 </html>

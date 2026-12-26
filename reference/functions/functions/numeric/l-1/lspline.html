@@ -48,9 +48,9 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; lspline</div>
 </header>
-<h1>lspline</h1>
+<h1 id="lspline">lspline</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/cubic-splines.ts"><code>functions/src/numeric/splines-and-interpolation/cubic-splines.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/numeric/splines-and-interpolation/cubic-splines.ts"><code>signal/src/numeric/splines-and-interpolation/cubic-splines.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">lspline(x: SplineVectorInput, y: SplineVectorInput): MathcadSplineEvaluator
@@ -58,18 +58,17 @@ lspline(x: SplineVectorInput, y: SplineVectorInput, xq: number): number
 lspline(x: SplineVectorInput, y: SplineVectorInput, xq: SplineVectorInput): number[]
 lspline(x: NumericOrUnitVector, y: NumericOrUnitVector): UnitSplineEvaluator
 lspline(x: NumericOrUnitVector, y: NumericOrUnitVector, xq: NumericOrUnit): NumericOrUnit
-lspline(x: NumericOrUnitVector, y: NumericOrUnitVector, xq: NumericOrUnitVector): NumericOrUnit[]
-lspline(x: SplineVectorInput | NumericOrUnitVector, y: SplineVectorInput | NumericOrUnitVector, xq?: number | SplineVectorInput | NumericOrUnit | NumericOrUnitVector): | MathcadSplineEvaluator | number | number[] | UnitSplineEvaluator | Numeric...</code></pre>
+lspline(x: NumericOrUnitVector, y: NumericOrUnitVector, xq: NumericOrUnitVector): NumericOrUnit[]</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/csape.html"><code>csape</code></a> · <a href="../c-1/csapi.html"><code>csapi</code></a> · <a href="../p/pspline.html"><code>pspline</code></a> · <a href="../s-2/spline.html"><code>spline</code></a></p>
 <p>Mathcad linear-spline evaluator.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>lspline(vx, vy)</code> builds the natural cubic spline through the samples (Mathcad's <code>lspline</code>: second derivative zero at both ends) as a callable; <code>lspline(vx, vy, x)</code> evaluates at once, and unit samples carry into the values.</li><li>The callable is the object <code>interp</code> accepts in its Mathcad form; <code>pspline</code> shares the machinery.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Evaluate the natural spline at the midpoint of the first interval:</p>
 <pre><code class="language-ts">lspline([0, 1, 2], [0, 1, 4])(1.5); // =&gt; 2.3125</code></pre>
-<h2>See Also</h2>
-<p><a href="../i/interp.html"><code>interp</code></a> reads it in the Mathcad form, and <code>cspline</code>/<code>pspline</code> are the smoother Mathcad siblings.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../i/interp.html"><code>interp</code></a> reads it in the Mathcad form, and <a href="../../typed/c-4/cspline.html"><code>cspline</code></a>/<a href="../p/pspline.html"><code>pspline</code></a> are the smoother Mathcad siblings.</p>
 </div>
 </body>
 </html>

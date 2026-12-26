@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; surrogateopt</div>
 </header>
-<h1>surrogateopt</h1>
+<h1 id="surrogateopt">surrogateopt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/global-search/surrogate-search.ts"><code>functions/src/numeric/global-search/surrogate-search.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">surrogateopt(fun: (x: number[]) =&gt; number | PackedValue, lb: readonly number[], ub: readonly number[], opts: SurrogateoptOptions = {}): SearchResult</code></pre>
 <p><strong>See Also:</strong> <a href="../p/packfcn.html"><code>packfcn</code></a></p>
 <p>Surrogate optimization of an expensive objective (MATLAB <code>surrogateopt</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>surrogateopt(fun, lb, ub, opts?)</code> minimizes in a box by cycles of quasirandom evaluation, a cubic radial-basis surrogate, and incumbent-adjacent or far-away trials; the objective may pack <code>{ Fval, Ineq }</code> constraints via <code>packfcn</code>, and <code>opts</code> carries the linear constraints, integrality <code>intcon</code> and the evaluation limit.</li><li>The run normally ends at its evaluation limit — exit flag <code>0</code> is the normal end, as in MATLAB; infinite bounds throw.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A displaced parabola over <code>[0, 3]</code>:</p>
 <pre><code class="language-ts">surrogateopt((x) =&gt; (x[0] - 1) ** 2, [0], [3], {}).x; // =&gt; [0.9999989786229788]</code></pre>
-<h2>See Also</h2>
-<p><a href="../p/packfcn.html"><code>packfcn</code></a> formats the constrained callback, and <code>fminsearch</code> is the local workhorse behind the polish.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../p/packfcn.html"><code>packfcn</code></a> formats the constrained callback, and <a href="../f-2/fminsearch.html"><code>fminsearch</code></a> is the local workhorse behind the polish.</p>
 </div>
 </body>
 </html>

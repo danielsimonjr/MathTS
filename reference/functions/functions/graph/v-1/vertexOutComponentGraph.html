@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; vertexOutComponentGraph</div>
 </header>
-<h1>vertexOutComponentGraph</h1>
+<h1 id="vertexoutcomponentgraph">vertexOutComponentGraph</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1661/vertex-neighborhoods.ts"><code>functions/src/graph/parity-1661/vertex-neighborhoods.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">vertexOutComponentGraph(input: GraphInput, vertices: GraphNodeRef | readonly GraphNodeRef[], distance: NeighborhoodDistance = Infinity): Graph</code></pre>
 <p><strong>See Also:</strong> <a href="../i-2/isWeaklyConnectedGraph.html"><code>isWeaklyConnectedGraph</code></a> · <a href="../m-o/neighborhoodGraph.html"><code>neighborhoodGraph</code></a> · <a href="vertexComponent.html"><code>vertexComponent</code></a> · <a href="vertexCorrelationSimilarity.html"><code>vertexCorrelationSimilarity</code></a> · <a href="vertexCosineSimilarity.html"><code>vertexCosineSimilarity</code></a> · <a href="vertexDiceSimilarity.html"><code>vertexDiceSimilarity</code></a> · <a href="vertexInComponent.html"><code>vertexInComponent</code></a> · <a href="vertexInComponentGraph.html"><code>vertexInComponentGraph</code></a></p>
 <p>Subgraph on the vertices reachable from the given vertices.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The vertex set is the one of <a href="vertexOutComponent.html"><code>vertexOutComponent</code></a>, and the edges among them are kept.</li><li><code>distance</code> bounds the distance, and <code>[k]</code> selects exactly distance <code>k</code>.</li><li>The result is an induced subgraph, so an edge to a vertex outside the set is absent.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const d = digraph([0, 1, 2], [1, 2, 3]);
 numNodes(vertexOutComponentGraph(d, 0)); // =&gt; 4</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="vertexOutComponent.html"><code>vertexOutComponent</code></a>, <a href="vertexInComponentGraph.html"><code>vertexInComponentGraph</code></a>, <a href="../s/subgraph.html"><code>subgraph</code></a>.</p>
 </div>
 </body>

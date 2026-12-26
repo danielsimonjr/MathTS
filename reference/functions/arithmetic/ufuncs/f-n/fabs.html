@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">ufuncs</a> &rsaquo; fabs</div>
 </header>
-<h1>fabs</h1>
+<h1 id="fabs">fabs</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/ufuncs/exp-power-real.ts"><code>arithmetic/src/ufuncs/exp-power-real.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -61,17 +61,17 @@ fabs(args_0: number): number
 fabs(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../a-e/absArg.html"><code>absArg</code></a> · <a href="../a-e/angle.html"><code>angle</code></a> · <a href="../a-e/exp2.html"><code>exp2</code></a> · <a href="floatPower.html"><code>floatPower</code></a> · <a href="hypotElementwise.html"><code>hypotElementwise</code></a> · <a href="i0.html"><code>i0</code></a> · <a href="ln0.html"><code>ln0</code></a> · <a href="logaddexp.html"><code>logaddexp</code></a></p>
 <p>Real-only floating-point absolute value.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fabs(x)</code> returns <code>Math.abs(x)</code> for a real number.</li><li>A <code>bigint</code> input returns a <code>number</code>, while <code>Fraction</code> and <code>BigNumber</code> inputs keep their type.</li><li><code>Complex</code> is not accepted; use <code>abs</code> for the complex magnitude.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">fabs(-3.5); // =&gt; 3.5</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">fabs([-1, 2]); // =&gt; [1, 2]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">fabs(-5) === Math.abs(-5); // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>abs</code>, <code>realAbs</code>, and <code>signbit</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../arith-dispatch/a-l/abs.html"><code>abs</code></a>, <a href="../p-s/realAbs.html"><code>realAbs</code></a>, and <a href="../p-s/signbit.html"><code>signbit</code></a>.</p>
 </div>
 </body>
 </html>

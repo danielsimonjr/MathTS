@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; rationalint</div>
 </header>
-<h1>rationalint</h1>
+<h1 id="rationalint">rationalint</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/pointwise-interpolants/node-interpolants.ts"><code>functions/src/numeric/pointwise-interpolants/node-interpolants.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">rationalint(vx: SplineVectorInput, vy: SplineVectorInput, x: number): [number, number]</code></pre>
 <p><strong>See Also:</strong> <a href="../t-w/Thiele.html"><code>Thiele</code></a> · <a href="../t-w/Thielecoeff.html"><code>Thielecoeff</code></a> · <a href="../j-k/krogh_interpolate.html"><code>krogh_interpolate</code></a></p>
 <p>Integral of a fitted rational model (Mathcad <code>rationalint</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rationalint(vx, vy, x)</code> integrates the rational least-squares fit of the data from the first abscissa to <code>x</code> — evaluating the antiderivative in closed form over the fitted <code>p/q</code>, not by quadrature; a vector <code>x</code> gives one value per entry.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The area under the fit of a rising data set:</p>
 <pre><code class="language-ts">rationalint([0, 1, 2], [1, 1.5, 1.8], 0.5); // =&gt; [1.2857142857142856, 0.0857142857142857]</code></pre>
-<h2>See Also</h2>
-<p><a href="rationalfit.html"><code>rationalfit</code></a> builds the model this integrates, and <code>fnint</code> is the spline counterpart.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="rationalfit.html"><code>rationalfit</code></a> builds the model this integrates, and <a href="../f-2/fnint.html"><code>fnint</code></a> is the spline counterpart.</p>
 </div>
 </body>
 </html>

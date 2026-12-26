@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; interpn</div>
 </header>
-<h1>interpn</h1>
+<h1 id="interpn">interpn</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/elementwise-and-fitting/interpn.ts"><code>functions/src/numeric/elementwise-and-fitting/interpn.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">interpn(grids: NativeMatrixInput&lt;readonly (readonly number[])[]&gt;, values: NDArrayInput | VectorMatrix, query: readonly (readonly number[])[], options?: RegularGridInterpolatorOptions | RegularGridInterpolatorOptions[&quot;method&quot;]): number[]
 interpn(grids: NativeMatrixInput&lt;readonly (readonly number[])[]&gt;, values: NDArrayInput | VectorMatrix, query: VectorMatrix, options?: RegularGridInterpolatorOptions | RegularGridInterpolatorOptions[&quot;method&quot;]): OutputMatrix</code></pre>
 <p>Regular-grid N-D multilinear interpolation (SciPy <code>interpn</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>interpn(grids, values, query)</code> evaluates the multilinear interpolant of the values sampled on the strictly increasing grids — one coordinate array per dimension, the values nested that deep with <code>values[i][j] = f(grids[0][i], grids[1][j])</code> — at each query point.</li><li>The estimate is exact for functions affine in each coordinate; a query outside the bounding box is an error, matching SciPy's <code>bounds_error = true</code>, and a fourth argument carries <code>RegularGridInterpolator</code> options.</li><li>1-D input reduces to ordinary linear interpolation; a WASM-accelerated linear path serves large grids.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The affine plane, interpolated exactly:</p>
 <pre><code class="language-ts">const xs = [0, 1, 2];
 const vals = xs.map((x) =&gt; xs.map((y) =&gt; x + y));
 interpn([xs, xs], vals, [[0.5, 0.5]]); // =&gt; [1]</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <p>Out-of-bounds queries throw rather than extrapolate:</p>
 <pre><code class="language-ts">(() =&gt; {
   try {
@@ -83,10 +83,10 @@ interpn([xs, xs], vals, [[0.5, 0.5]]); // =&gt; [1]</code></pre>
     return e.message.includes('out of bounds');
   }
 })(); // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>griddatan</code> handles scattered points, <code>interp2</code> uses MATLAB indexing, and <code>RegularGridInterpolator</code> wraps the same engine.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../g-h/griddatan.html"><code>griddatan</code></a> handles scattered points, <a href="interp2.html"><code>interp2</code></a> uses MATLAB indexing, and <code>RegularGridInterpolator</code> wraps the same engine.</p>
 <p>---</p>
-<p>Note: <code>interp2</code> and <code>interp3</code> pages sit in this bucket too; see their own files.</p>
+<p>Note: <a href="interp2.html"><code>interp2</code></a> and <a href="interp3.html"><code>interp3</code></a> pages sit in this bucket too; see their own files.</p>
 </div>
 </body>
 </html>

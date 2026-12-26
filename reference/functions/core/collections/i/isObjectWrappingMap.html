@@ -48,24 +48,28 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">collections</a> &rsaquo; isObjectWrappingMap</div>
 </header>
-<h1>isObjectWrappingMap</h1>
+<h1 id="isobjectwrappingmap">isObjectWrappingMap</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-core"><code>@danielsimonjr/mathts-core</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/core/src/collections/map.ts"><code>core/src/collections/map.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · compat <code>create(all)</code></p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">isObjectWrappingMap(object: unknown): object is ObjectWrappingMap</code></pre>
 <p>Test whether a value is an <code>ObjectWrappingMap</code>: a <code>Map</code> facade over a plain object.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Requires the value to pass <code>isMap</code> and its <code>wrappedObject</code> property to be a plain object.</li><li>Returns <code>false</code> for a bare <code>Map</code> and for any non-map value.</li><li>The facade reads and writes through the safe-property helpers, so <code>Object</code> prototype keys stay inert.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">isObjectWrappingMap(new ObjectWrappingMap({ a: 1 })); // =&gt; true
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">const data = { a: 1 };
+const wrapped = new ObjectWrappingMap(data);
+isObjectWrappingMap(wrapped); // =&gt; true
+wrapped.set('a', 2);
+data.a; // =&gt; 2
 isObjectWrappingMap(new Map()); // =&gt; false</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">isObjectWrappingMap({ a: 1 }); // =&gt; false
 isObjectWrappingMap(null); // =&gt; false</code></pre>
-<h2>See Also</h2>
-<p><code>isMap</code>, <code>isPartitionedMap</code>, and <code>isObject</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../type-guards/i-1/isMap.html"><code>isMap</code></a>, <a href="../../type-guards/i-1/isPartitionedMap.html"><code>isPartitionedMap</code></a>, and <a href="../../type-guards/i-1/isObject.html"><code>isObject</code></a>.</p>
 </div>
 </body>
 </html>

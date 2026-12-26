@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; findKClan</div>
 </header>
-<h1>findKClan</h1>
+<h1 id="findkclan">findKClan</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/cohesive-coloring-search.ts"><code>functions/src/graph/parity-1660/cohesive-coloring-search.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">findKClan(input: GraphInput, k: number, options: CombinatorialSearchOptions = {}): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../e/edgeChromaticNumber.html"><code>edgeChromaticNumber</code></a> · <a href="findKClub.html"><code>findKClub</code></a> · <a href="findKPlex.html"><code>findKPlex</code></a> · <a href="../v-1/vertexChromaticNumber.html"><code>vertexChromaticNumber</code></a></p>
 <p>Largest <code>k</code>-clan: a <code>k</code>-clique whose induced subgraph also has diameter at most <code>k</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>A <code>k</code>-clique holds vertices at distance at most <code>k</code> from each other in the graph, and a clan also keeps that diameter inside the set.</li><li>Returns the ascending vertices of one largest clan, or <code>[]</code> when no <code>k</code>-clique is a <code>k</code>-clan.</li><li>Direction, loops and weights are ignored; <code>k</code> must be a positive integer.</li><li><code>options.maxSteps</code> bounds the search, and exceeding it throws <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">findKClan(pathGraph(5), 1); // =&gt; [0,1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="findKClub.html"><code>findKClub</code></a>, <a href="findKPlex.html"><code>findKPlex</code></a>, <a href="../m-o/maxClique.html"><code>maxClique</code></a>.</p>
 </div>
 </body>

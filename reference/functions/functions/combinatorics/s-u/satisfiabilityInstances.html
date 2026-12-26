@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; satisfiabilityInstances</div>
 </header>
-<h1>satisfiabilityInstances</h1>
+<h1 id="satisfiabilityinstances">satisfiabilityInstances</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/boolean-satisfiability.ts"><code>functions/src/combinatorics/boolean-satisfiability.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">satisfiabilityInstances(expr: BooleanExprInput, vars?: readonly string[], maxInstances: number | 'all' = 1): boolean[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../h-m/majority.html"><code>majority</code></a> · <a href="satisfiabilityCount.html"><code>satisfiabilityCount</code></a> · <a href="unateQ.html"><code>unateQ</code></a></p>
 <p>List the truth assignments that satisfy a Boolean expression.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>satisfiabilityInstances(expr, vars, maxInstances)</code> returns assignments in <code>booleanTable</code> order, from all-true down to all-false.</li><li>The default <code>maxInstances</code> is 1; pass <code>'all'</code> for every model or an integer limit.</li><li>An unsatisfiable expression gives <code>[]</code>; the variable order defaults to the variables of <code>expr</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">satisfiabilityInstances('a ^ b', undefined, 'all'); // =&gt; [[true, false], [false, true]]
 satisfiabilityInstances('a &amp; !b', ['b', 'a'], 'all'); // =&gt; [[false, true]]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">satisfiabilityInstances('a', undefined, 0); // =&gt; []
 satisfiabilityInstances(true); // =&gt; [[]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="satisfiabilityCount.html"><code>satisfiabilityCount</code></a> for the number of models and <a href="../a-b/booleanTable.html"><code>booleanTable</code></a> for the same row order.</p>
 </div>
 </body>

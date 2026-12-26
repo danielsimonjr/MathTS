@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">trig-dispatch</a> &rsaquo; asind</div>
 </header>
-<h1>asind</h1>
+<h1 id="asind">asind</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-trigonometry"><code>@danielsimonjr/mathts-trigonometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/trigonometry/src/trig-dispatch/degree-trig.ts"><code>trigonometry/src/trig-dispatch/degree-trig.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,19 +60,22 @@ asind(x: NumberTypedArray): Float64Array
 asind(x: number[]): (number | Complex)[]
 asind(x: number[][]): (number | Complex)[][]
 asind(x: readonly ElementwiseLeaf[]): unknown[]
-asind(x: DenseMatrix): DenseMatrix | (number | Complex)[][]</code></pre>
+asind(x: DenseMatrix): DenseMatrix | (number | Complex)[][]
+asind(x: SparseMatrix): SparseMatrix | (number | Complex)[][]
+asind(x: TrigMatrix): unknown
+asind(x: unknown): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="acosd.html"><code>acosd</code></a> · <a href="acotd.html"><code>acotd</code></a> · <a href="acscd.html"><code>acscd</code></a> · <a href="asecd.html"><code>asecd</code></a> · <a href="atan2d.html"><code>atan2d</code></a> · <a href="atand.html"><code>atand</code></a> · <a href="../c-s/cosd.html"><code>cosd</code></a> · <a href="../c-s/cospi.html"><code>cospi</code></a></p>
 <p>Inverse sine in degrees (MATLAB <code>asind</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Real inputs in <code>[-1, 1]</code> return values in <code>[-90, 90]</code> with exact results at <code>0</code>, <code>±0.5</code>, and <code>±1</code>.</li><li>Real inputs with <code>|x| &gt; 1</code> promote to <code>Complex</code>.</li><li><code>Float64Array</code> inputs return <code>NaN</code> outside <code>[-1, 1]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">asind(0.5); // =&gt; 30
 asind(1); // =&gt; 90</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">asind(-0.5) === -asind(0.5); // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>acosd</code>, <code>atand</code>, and the radian-based <code>asin</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="acosd.html"><code>acosd</code></a>, <a href="atand.html"><code>atand</code></a>, and the radian-based <a href="asin.html"><code>asin</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">random-generators</a> &rsaquo; randomWord</div>
 </header>
-<h1>randomWord</h1>
+<h1 id="randomword">randomWord</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/random-generators/wolfram-random.ts"><code>statistics/src/random-generators/wolfram-random.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,13 +57,13 @@ th { background: var(--surface); }
 randomWord(count: number, options?: RandomWordOptions): string[]</code></pre>
 <p><strong>See Also:</strong> <a href="randomComplex.html"><code>randomComplex</code></a> · <a href="randomGeneratorState.html"><code>randomGeneratorState</code></a> · <a href="randomInstance.html"><code>randomInstance</code></a> · <a href="randomPermutation.html"><code>randomPermutation</code></a> · <a href="randomSeeding.html"><code>randomSeeding</code></a> · <a href="randomVariate.html"><code>randomVariate</code></a></p>
 <p>Random words from a built-in lexicon or a custom dictionary.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>randomWord()</code> is one word of the built-in lexicon, <code>randomWord(count)</code> an array of <code>count</code>, and <code>randomWord(options)</code> or <code>randomWord(count, options)</code> takes <code>{ dictionary }</code> for a caller-supplied word list.</li><li>Without a <code>rng</code> or <code>seed</code> option the active Wolfram stream is used, so <code>randomSeeding</code> fixes the result.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">typeof randomWord(); // =&gt; 'string'
 randomWord(3).length; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="randomSeeding.html"><code>randomSeeding</code></a> fixes the stream; <a href="../../random-variables/p-s/pickRandom.html"><code>pickRandom</code></a> draws from a caller's array.</p>
 </div>
 </body>

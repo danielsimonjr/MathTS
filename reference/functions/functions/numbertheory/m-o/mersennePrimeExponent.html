@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; mersennePrimeExponent</div>
 </header>
-<h1>mersennePrimeExponent</h1>
+<h1 id="mersenneprimeexponent">mersennePrimeExponent</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/sequences.ts"><code>functions/src/numbertheory/parity-1662/sequences.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">mersennePrimeExponent(n: number | bigint): number</code></pre>
 <p><strong>See Also:</strong> <a href="../c-e/cellularAutomaton.html"><code>cellularAutomaton</code></a> · <a href="mersennePrimeExponentQ.html"><code>mersennePrimeExponentQ</code></a> · <a href="../p-q/partitionsQ.html"><code>partitionsQ</code></a> · <a href="../p-q/perfectNumber.html"><code>perfectNumber</code></a> · <a href="../p-q/polygonalNumber.html"><code>polygonalNumber</code></a> · <a href="../r-t/riemannR.html"><code>riemannR</code></a> · <a href="../r-t/rudinShapiro.html"><code>rudinShapiro</code></a> · <a href="../r-t/shiftRegisterSequence.html"><code>shiftRegisterSequence</code></a></p>
 <p>Return the exponent of a known Mersenne prime by index.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>mersennePrimeExponent(n)</code> returns <code>p</code> such that <code>2^p - 1</code> is the <code>n</code>-th Mersenne prime, using the table of 52 known exponents.</li><li>The index runs from 1 to 52, from exponent 2 through 136,279,841.</li><li>An index outside that range throws <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">mersennePrimeExponent(1); // =&gt; 2
 mersennePrimeExponent(5); // =&gt; 13</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">mersennePrimeExponent(10); // =&gt; 89
 mersennePrimeExponent(52); // =&gt; 136279841</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="mersennePrimeExponentQ.html"><code>mersennePrimeExponentQ</code></a> for testing an exponent and <a href="../p-q/perfectNumber.html"><code>perfectNumber</code></a> for the even perfect number built from it.</p>
 </div>
 </body>

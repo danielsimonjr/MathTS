@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; rationalfit</div>
 </header>
-<h1>rationalfit</h1>
+<h1 id="rationalfit">rationalfit</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/regression-fits/rational-regression.ts"><code>functions/src/numeric/regression-fits/rational-regression.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">rationalfit(vx: SplineVectorInput, vy: SplineVectorInput, conf = 0.95, m?: number, n?: number, options: RationalFitOptions = {}): CoefficientRow[]</code></pre>
 <p><strong>See Also:</strong> <a href="rationalfitnp.html"><code>rationalfitnp</code></a></p>
 <p>Rational-model fit with confidence limits (Mathcad <code>rationalfit</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rationalfit(vx, vy, conf, m, n, options?)</code> fits the rational model <code>p(x) / q(x)</code> — numerator of order <code>m</code>, denominator of order <code>n</code> — and returns one <code>[value, lower, upper]</code> row per parameter at the confidence level <code>conf</code> (default <code>0.95</code>); without explicit orders the total order rises until the reduced chi-square settles at most <code>1</code>.</li><li><code>options.Stdy</code> weights, <code>LBUB</code> bounds and <code>Acc</code> the tolerance complete the call; the data needs more points than parameters.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A first-over-first rational through four points:</p>
 <pre><code class="language-ts">rationalfit([0, 1, 2, 3], [1, 1.5, 1.8, 2], 0.95, 1, 1).map((row) =&gt; row[0]); // =&gt; [1, 1, 0.33333333333333337]</code></pre>
-<h2>See Also</h2>
-<p><a href="rationalfitnp.html"><code>rationalfitnp</code></a> adds the numerical polish, <code>rationalint</code> integrates the fitted model, and <code>linfit</code> fits plain bases.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="rationalfitnp.html"><code>rationalfitnp</code></a> adds the numerical polish, <a href="rationalint.html"><code>rationalint</code></a> integrates the fitted model, and <a href="../l-1/linfit.html"><code>linfit</code></a> fits plain bases.</p>
 </div>
 </body>
 </html>

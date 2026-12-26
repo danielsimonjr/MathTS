@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; setGraphHighlightStyle</div>
 </header>
-<h1>setGraphHighlightStyle</h1>
+<h1 id="setgraphhighlightstyle">setGraphHighlightStyle</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/graph-presentation.ts"><code>functions/src/graph/parity-1660/graph-presentation.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">setGraphHighlightStyle(input: GraphInput, style: GraphHighlightStyleSpec): Graph</code></pre>
 <p><strong>See Also:</strong> <a href="../e/edgeLabels.html"><code>edgeLabels</code></a> · <a href="../e/edgeShapeFunction.html"><code>edgeShapeFunction</code></a> · <a href="../e/edgeStyle.html"><code>edgeStyle</code></a> · <a href="../g-1/graphHighlight.html"><code>graphHighlight</code></a> · <a href="../g-1/graphHighlightStyle.html"><code>graphHighlightStyle</code></a> · <a href="setEdgeLabels.html"><code>setEdgeLabels</code></a> · <a href="setEdgeShapeFunction.html"><code>setEdgeShapeFunction</code></a> · <a href="setEdgeStyle.html"><code>setEdgeStyle</code></a></p>
 <p>Return a new graph with a style for the highlighted elements.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The style holds only the properties that differ from the default red fill and the three-pixel red stroke.</li><li>The accepted keys are <code>fill</code>, <code>stroke</code>, <code>strokeWidth</code> and <code>opacity</code>; any other key fails the style check.</li><li><a href="../g-1/graphHighlightStyle.html"><code>graphHighlightStyle</code></a> reads the merged result.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">graphHighlightStyle(setGraphHighlightStyle(cycleGraph(4), { fill: 'blue' })).fill; // =&gt; &quot;blue&quot;</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g-1/graphHighlightStyle.html"><code>graphHighlightStyle</code></a>, <a href="setGraphHighlight.html"><code>setGraphHighlight</code></a>, <a href="setVertexStyle.html"><code>setVertexStyle</code></a>.</p>
 </div>
 </body>

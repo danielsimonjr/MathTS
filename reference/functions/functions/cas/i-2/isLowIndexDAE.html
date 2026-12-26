@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; isLowIndexDAE</div>
 </header>
-<h1>isLowIndexDAE</h1>
+<h1 id="islowindexdae">isLowIndexDAE</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/dae-systems/index-reduction.ts"><code>functions/src/cas/dae-systems/index-reduction.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">isLowIndexDAE(equations: string | readonly string[], variables: string | readonly string[], options: DaeOptions = {}): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="../d-1/daeIncidenceMatrix.html"><code>daeIncidenceMatrix</code></a> · <a href="../r/reduceDAEIndex.html"><code>reduceDAEIndex</code></a> · <a href="../r/reduceDAEToODE.html"><code>reduceDAEToODE</code></a></p>
 <p>Whether a DAE already has index 1.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>isLowIndexDAE(equations, variables, options?)</code> decides whether the semilinear DAE needs no index reduction, through the incidence matrix.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">isLowIndexDAE(['x1 - sin(x2) = 0', &quot;x2' = u&quot;], ['x1', 'x2']); // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r/reduceDAEIndex.html"><code>reduceDAEIndex</code></a>, <a href="../d-1/daeIncidenceMatrix.html"><code>daeIncidenceMatrix</code></a>, <a href="../d-1/daeFunction.html"><code>daeFunction</code></a></p>
 </div>
 </body>

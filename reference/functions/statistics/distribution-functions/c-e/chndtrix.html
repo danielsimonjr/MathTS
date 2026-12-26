@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-functions</a> &rsaquo; chndtrix</div>
 </header>
-<h1>chndtrix</h1>
+<h1 id="chndtrix">chndtrix</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-functions/cdflib-inverses.ts"><code>statistics/src/distribution-functions/cdflib-inverses.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">chndtrix(p: number, df: number, nc: number): number
-chndtrix(p: number | Float64Array&lt;ArrayBufferLike&gt;, df: number | Float64Array&lt;ArrayBufferLike&gt;, nc: number | Float64Array&lt;...&gt;): Float64Array
+chndtrix(p: number | Float64Array&lt;ArrayBufferLike&gt;, df: number | Float64Array&lt;ArrayBufferLike&gt;, nc: number | Float64Array&lt;ArrayBufferLike&gt;): Float64Array
 chndtrix(p: RealUfuncArg, df: RealUfuncArg, nc: RealUfuncArg): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/bdtrc.html"><code>bdtrc</code></a> · <a href="../a-b/bdtri.html"><code>bdtri</code></a> · <a href="../a-b/bdtrik.html"><code>bdtrik</code></a> · <a href="../a-b/bdtrin.html"><code>bdtrin</code></a> · <a href="../a-b/betainccinv.html"><code>betainccinv</code></a> · <a href="../a-b/btdtria.html"><code>btdtria</code></a> · <a href="../a-b/btdtrib.html"><code>btdtrib</code></a> · <a href="chdtriv.html"><code>chdtriv</code></a></p>
 <p>Inverse of the noncentral chi-squared CDF with respect to the evaluation point: solves <code>CDF(x; df, nc) = p</code> for <code>x</code> (<code>scipy.special.chndtrix</code> parity).</p>
-<h2>Details</h2>
-<ul><li>Arguments in the scipy order <code>(p, df, nc)</code>.</li><li>No solution gives NaN.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li>The first argument is the lower-tail probability. The degrees of freedom must be positive and the noncentrality nonnegative. At zero noncentrality this is an ordinary chi-square quantile.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">chndtrix(0.5, 2, 1); // =&gt; 2.177038550303903</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="chndtridf.html"><code>chndtridf</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">api-bindings</a> &rsaquo; entropy</div>
 </header>
-<h1>entropy</h1>
+<h1 id="entropy">entropy</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/api-bindings/densities.ts"><code>statistics/src/api-bindings/densities.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -59,13 +59,13 @@ entropy(args_0: Float64Array&lt;ArrayBufferLike&gt;, args_1: Float64Array&lt;Arr
 entropy(...args: unknown[]): number</code></pre>
 <p><strong>See Also:</strong> <a href="bernoulliPMF.html"><code>bernoulliPMF</code></a> · <a href="betaPDF.html"><code>betaPDF</code></a> · <a href="binomialPMF.html"><code>binomialPMF</code></a> · <a href="exponentialCDF.html"><code>exponentialCDF</code></a> · <a href="exponentialPDF.html"><code>exponentialPDF</code></a> · <a href="gammaPDF.html"><code>gammaPDF</code></a> · <a href="geometricPMF.html"><code>geometricPMF</code></a> · <a href="jsDivergence.html"><code>jsDivergence</code></a></p>
 <p>Shannon entropy of a probability vector.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>entropy(P)</code> sums <code>-p log p</code> over the entries, in bits (base 2) by default; <code>entropy(P, Q)</code> adds the Kullback-Leibler form, and an options base switches the logarithm.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">entropy([0.5, 0.5]); // =&gt; 1
 entropy([0.25, 0.75]); // =&gt; 0.8112781244591328</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="jsDivergence.html"><code>jsDivergence</code></a> symmetrizes it; <a href="kldivergence.html"><code>kldivergence</code></a> is the directed form.</p>
 </div>
 </body>

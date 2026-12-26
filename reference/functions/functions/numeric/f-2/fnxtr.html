@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; fnxtr</div>
 </header>
-<h1>fnxtr</h1>
+<h1 id="fnxtr">fnxtr</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/fn-ops.ts"><code>functions/src/numeric/splines-and-interpolation/fn-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">fnxtr(f: SplineForm, order = 2): PPForm</code></pre>
 <p><strong>See Also:</strong> <a href="fn2fm.html"><code>fn2fm</code></a> · <a href="fnbrk.html"><code>fnbrk</code></a> · <a href="fnchg.html"><code>fnchg</code></a> · <a href="fncmb.html"><code>fncmb</code></a> · <a href="fnder.html"><code>fnder</code></a> · <a href="fndir.html"><code>fndir</code></a> · <a href="fnint.html"><code>fnint</code></a> · <a href="fnjmp.html"><code>fnjmp</code></a></p>
 <p>Extend a spline outside its interval by a polynomial end piece (MATLAB <code>fnxtr</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fnxtr(f, order?)</code> rebuilds the univariate form <code>f</code> with low-order end pieces that extend the spline outside <code>[a, b]</code>: <code>order = 1</code> holds the end values constant, <code>order = 2</code> (default) follows the end tangents linearly, and <code>order = 3</code> matches value and first two derivatives.</li><li>The interior pieces never change; only the two end pieces are replaced.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Value and slope of the natural end piece of the <code>x^2</code> interpolant, extended linearly at <code>x = -1</code>:</p>
 <pre><code class="language-ts">fnval(fnxtr(csapi([0, 1, 2, 3], [0, 1, 4, 9]), 2), -1); // =&gt; 0</code></pre>
 <p>A constant extension holds the end value:</p>
 <pre><code class="language-ts">fnval(fnxtr(csapi([0, 1, 2, 3], [0, 1, 4, 9]), 1), -0.5); // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p>A form's <code>extrapolate</code> flag decides without replacement, and <a href="fnval.html"><code>fnval</code></a> evaluates the extension.</p>
 </div>
 </body>

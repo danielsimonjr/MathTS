@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; concatenate</div>
 </header>
-<h1>concatenate</h1>
+<h1 id="concatenate">concatenate</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/array-manipulation/stacking.ts"><code>functions/src/typed/array-manipulation/stacking.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">concatenate(arrays: readonly ArrayManipulationInput[], axis: number | null = 0): ArrayManipulationOutput</code></pre>
 <p><strong>See Also:</strong> <a href="columnStack.html"><code>columnStack</code></a> · <a href="../d-1/dstack.html"><code>dstack</code></a> · <a href="../h-3/hstack.html"><code>hstack</code></a> · <a href="../s-2/stack.html"><code>stack</code></a> · <a href="../u-v/vertcat.html"><code>vertcat</code></a> · <a href="../u-v/vstack.html"><code>vstack</code></a></p>
 <p>Join arrays along an axis, or flatten when <code>axis</code> is <code>null</code> (<code>numpy.concatenate</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>arrays</code> — Sequence of arrays with matching other axes.</li><li><code>axis</code> — Working axis, default 0; <code>axis: null</code> flattens first. The mathjs-compatible <code>concat</code> stays untouched.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">concatenate([[[1], [2]], [[3]]]); // =&gt; [[1], [2], [3]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-2/stack.html"><code>stack</code></a> adds a new axis, <a href="../h-3/hstack.html"><code>hstack</code></a>/<a href="../u-v/vstack.html"><code>vstack</code></a> fix the axis.</p>
 </div>
 </body>

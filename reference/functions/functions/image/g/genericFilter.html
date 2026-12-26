@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; genericFilter</div>
 </header>
-<h1>genericFilter</h1>
+<h1 id="genericfilter">genericFilter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-ndimage/generic-rank.ts"><code>functions/src/image/img-ndimage/generic-rank.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-ndimage/generic-rank.ts"><code>image/src/img-ndimage/generic-rank.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">genericFilter(input: NDImage, fn: (samples: number[]) =&gt; number, options: NeighborhoodOptions): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="../n-q/percentileFilter.html"><code>percentileFilter</code></a> · <a href="../n-q/quantfilt.html"><code>quantfilt</code></a> · <a href="../r/rankFilter.html"><code>rankFilter</code></a> · <a href="../s-v/vectorizedFilter.html"><code>vectorizedFilter</code></a></p>
 <p>Applies a scalar function to the samples of every window (<code>scipy.ndimage.generic_filter</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>genericFilter(input, fn, options)</code> walks a <code>size</code> or <code>footprint</code> window over every element (row-major sample order), calls <code>fn(samples)</code>, and writes the number back; a non-function or a non-number return throws.</li><li>Options: <code>mode</code> (default <code>'reflect'</code>), <code>cval</code>, <code>origin</code>, and <code>axes</code>.</li><li>The output has the input's shape.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Moving maximum over a 3-window.</p>
 <pre><code class="language-ts">genericFilter(
   [1, 5, 2],
@@ -68,7 +68,7 @@ th { background: var(--surface); }
   },
   { size: 3 }
 ); // =&gt; [5,5,5]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-v/vectorizedFilter.html"><code>vectorizedFilter</code></a> batches the windows, and <a href="../r/rankFilter.html"><code>rankFilter</code></a> is the order-statistic special case.</p>
 </div>
 </body>

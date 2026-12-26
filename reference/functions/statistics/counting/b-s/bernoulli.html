@@ -48,26 +48,26 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">counting</a> &rsaquo; bernoulli</div>
 </header>
-<h1>bernoulli</h1>
+<h1 id="bernoulli">bernoulli</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/counting/counts.ts"><code>statistics/src/counting/counts.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">bernoulli(args_0: number): number
 bernoulli(...args: unknown[]): unknown</code></pre>
-<p><strong>See Also:</strong> <a href="combinations.html"><code>combinations</code></a> · <a href="combinationsWithRep.html"><code>combinationsWithRep</code></a> · <a href="multinomial.html"><code>multinomial</code></a> · <a href="permutations.html"><code>permutations</code></a></p>
+<p><strong>See Also:</strong> <a href="bernoulliNumbers.html"><code>bernoulliNumbers</code></a> · <a href="combinations.html"><code>combinations</code></a> · <a href="combinationsWithRep.html"><code>combinationsWithRep</code></a> · <a href="multinomial.html"><code>multinomial</code></a> · <a href="permutations.html"><code>permutations</code></a></p>
 <p>n-th Bernoulli number, exact as a Fraction or rounded for a number.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>B_0 = 1</code>, <code>B_1 = -1/2</code>, and every odd <code>B_n</code> with <code>n &gt; 1</code> is 0; an even <code>n</code> uses the cotangent-coefficient recursion.</li><li>A bigint or Fraction index gives the exact rational (<code>B_2</code> is the Fraction 1/6, not the double 0.1666...); a BigNumber index rounds the exact value once to the precision.</li><li>For an even <code>n</code> above 258 the value is above the largest double: <code>-Infinity</code> when <code>n / 2</code> is even, <code>Infinity</code> when it is odd.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">bernoulli(0); // =&gt; 1
 bernoulli(1); // =&gt; -0.5
 bernoulli(2); // =&gt; 0.16666666666666666
 bernoulli(4); // =&gt; -0.033333333333333326
 bernoulli(7); // =&gt; 0</code></pre>
-<h2>See Also</h2>
-<p><code>bernoulliNumbers</code> (the array form) is not public; <a href="doubleFactorial.html"><code>doubleFactorial</code></a> is the neighboring sequence.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="bernoulliNumbers.html"><code>bernoulliNumbers</code></a> (the array form) is not public; <a href="doubleFactorial.html"><code>doubleFactorial</code></a> is the neighboring sequence.</p>
 </div>
 </body>
 </html>

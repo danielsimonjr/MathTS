@@ -48,26 +48,26 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; invertimage</div>
 </header>
-<h1>invertimage</h1>
+<h1 id="invertimage">invertimage</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathcad/matrix-image-ops.ts"><code>functions/src/image/img-mathcad/matrix-image-ops.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathcad/matrix-image-ops.ts"><code>image/src/img-mathcad/matrix-image-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">invertimage(image: NDImage, maxValue: number = 255): NDImage</code></pre>
+<pre><code class="language-ts">invertimage(image: NDImage, maxValue?: number): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/blend.html"><code>blend</code></a> · <a href="../c/centsmooth.html"><code>centsmooth</code></a> · <a href="../c/cnvxhull.html"><code>cnvxhull</code></a> · <a href="../d-e/equalize.html"><code>equalize</code></a> · <a href="../f/funcdeconv.html"><code>funcdeconv</code></a> · <a href="../f/funconv.html"><code>funconv</code></a> · <a href="../f/funmap.html"><code>funmap</code></a> · <a href="../g/getnoise.html"><code>getnoise</code></a></p>
 <p>Photographic negative <code>maxValue - v</code> (Mathcad <code>invertimage</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>invertimage(image, maxValue?)</code> subtracts every pixel from the full-scale value, which defaults to <code>255</code> (Mathcad stores gray levels <code>0..255</code>).</li><li>Works on any-rank N-D numeric arrays; there is no saturation, so negative results can leave the gray range.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">invertimage([
   [0, 100],
   [255, 10],
 ]); // =&gt; [[255,155],[0,245]]</code></pre>
-<h3>Options</h3>
+<h3 id="options">Options</h3>
 <p>A <code>maxValue</code> of 10 inverts a <code>0..10</code> image.</p>
 <pre><code class="language-ts">invertimage([[0, 10]], 10); // =&gt; [[10,0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-3/imcomplement.html"><code>imcomplement</code></a> is the MATLAB form with <code>[0, 1]</code> floating-point defaults.</p>
 </div>
 </body>

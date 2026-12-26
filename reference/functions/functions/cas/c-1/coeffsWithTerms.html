@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; coeffsWithTerms</div>
 </header>
-<h1>coeffsWithTerms</h1>
+<h1 id="coeffswithterms">coeffsWithTerms</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/formula/formula-ops.ts"><code>functions/src/cas/formula/formula-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">coeffsWithTerms(expr: string, variable?: string | readonly string[]): CoeffsWithTermsResult</code></pre>
 <p><strong>See Also:</strong> <a href="coeffs.html"><code>coeffs</code></a> · <a href="compose.html"><code>compose</code></a> · <a href="../e/expandDenominator.html"><code>expandDenominator</code></a> · <a href="../e/expandNumerator.html"><code>expandNumerator</code></a> · <a href="../g-h/horner.html"><code>horner</code></a> · <a href="../n-o/numden.html"><code>numden</code></a> · <a href="../p-q/partialFractionElements.html"><code>partialFractionElements</code></a> · <a href="../p-q/polynomialExpressionQ.html"><code>polynomialExpressionQ</code></a></p>
 <p>The coefficients with their monomial terms.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>coeffsWithTerms(expr, variable?)</code> returns the record <code>{ coeffs, terms }</code> of matching length: the coefficient strings and the monomial texts.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">coeffsWithTerms('2*x^2 + 3*x', 'x').coeffs; // =&gt; ['3', '2']
 coeffsWithTerms('2*x^2 + 3*x', 'x').terms; // =&gt; ['x', 'x^2']</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="coeffs.html"><code>coeffs</code></a>, <a href="../m/MonomialList.html"><code>MonomialList</code></a>, <a href="CoefficientRules.html"><code>CoefficientRules</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; spatialBoundaryCorrection</div>
 </header>
-<h1>spatialBoundaryCorrection</h1>
+<h1 id="spatialboundarycorrection">spatialBoundaryCorrection</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/p4-spatial-distances-transforms.ts"><code>geometry/src/regions/p4-spatial-distances-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">spatialBoundaryCorrection(points: readonly (readonly number[])[], region: SpatialRegionObject, radius: number, method?: SpatialBoundaryCorrectionMethod): SpatialBoundaryCorrectionResult</code></pre>
 <p><strong>See Also:</strong> <a href="sokalSneathDissimilarity.html"><code>sokalSneathDissimilarity</code></a> · <a href="spatialPointSelect.html"><code>spatialPointSelect</code></a> · <a href="squaredEuclideanDistance.html"><code>squaredEuclideanDistance</code></a> · <a href="../t-y/transformationFunction.html"><code>transformationFunction</code></a> · <a href="../t-y/transformationMatrix.html"><code>transformationMatrix</code></a> · <a href="../t-y/travelDistance.html"><code>travelDistance</code></a> · <a href="../t-y/travelTime.html"><code>travelTime</code></a> · <a href="../t-y/unconstrainedParameters.html"><code>unconstrainedParameters</code></a></p>
 <p>Edge correction for spatial point-pattern statistics (Mathematica <code>SpatialBoundaryCorrection</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Compensates for unobserved area near the window boundary with <code>method</code>-specific weighting (default <code>'BorderMargin'</code>); unknown methods throw.</li><li>Feeds the intensity estimators that the point-pattern helpers share with <code>RandomPointConfiguration</code>.</li><li>Inputs are 3-D points, the observation region, and a radius.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const bc = spatialBoundaryCorrection([[0.5, 0.5, 0.5]], cuboid([0, 0, 0], [1, 1, 1]), 1);
 Object.keys(bc).length &gt; 0; // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>RandomPointConfiguration</code>, <code>spatialPointSelect</code>, and <code>spatialObservationRegionQ</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../r-1/RandomPointConfiguration.html"><code>RandomPointConfiguration</code></a>, <a href="spatialPointSelect.html"><code>spatialPointSelect</code></a>, and <a href="spatialObservationRegionQ.html"><code>spatialObservationRegionQ</code></a>.</p>
 </div>
 </body>
 </html>

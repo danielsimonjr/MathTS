@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">experimental-design</a> &rsaquo; plackettburman</div>
 </header>
-<h1>plackettburman</h1>
+<h1 id="plackettburman">plackettburman</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/experimental-design/factorial-designs.ts"><code>statistics/src/experimental-design/factorial-designs.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">plackettburman(numFactors: number): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-e/doeBlock.html"><code>doeBlock</code></a> · <a href="ff2n.html"><code>ff2n</code></a> · <a href="foldover.html"><code>foldover</code></a> · <a href="fracfact.html"><code>fracfact</code></a> · <a href="fracfactgen.html"><code>fracfactgen</code></a> · <a href="fractalias.html"><code>fractalias</code></a> · <a href="fractfact.html"><code>fractfact</code></a> · <a href="fractionalFactorialDOE.html"><code>fractionalFactorialDOE</code></a></p>
 <p>Orthogonal Plackett-Burman screening design for <code>numFactors</code> factors.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>N</code> is the smallest Hadamard multiple of 4 above <code>numFactors</code> (exact for all sizes to 47 and beyond); every column sums to 0 and any two columns are orthogonal (<code>X^T X = N I</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">plackettburman(3).length; // =&gt; 4
 plackettburman(3)[0]; // =&gt; [1, 1, -1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="quickscreen.html"><code>quickscreen</code></a> wraps it with replicates and center points; <a href="foldover.html"><code>foldover</code></a> de-aliases it.</p>
 </div>
 </body>

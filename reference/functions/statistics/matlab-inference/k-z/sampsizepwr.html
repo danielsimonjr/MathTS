@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">matlab-inference</a> &rsaquo; sampsizepwr</div>
 </header>
-<h1>sampsizepwr</h1>
+<h1 id="sampsizepwr">sampsizepwr</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/matlab-inference/sample-size.ts"><code>statistics/src/matlab-inference/sample-size.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">sampsizepwr(test: SampleSizeTest, p0: number | readonly number[], p1?: number | null, power?: number | null, n?: number | null, options?: SampsizepwrOptions): number</code></pre>
 <p>Sample size, power or detectable alternative of a test, given the other two.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Give two of <code>p1</code>, <code>power</code> and <code>n</code>; the function returns the absent one, and with only <code>p1</code> it sizes for a power of 0.9.</li><li><code>test</code> picks the family: 'z' (mean, known standard deviation, <code>p0 = [mu, sigma]</code>), 't', 't2' (two samples with pooled variance), 'var' (chi-square variance) and 'p' (exact binomial proportion).</li><li>A size is the smallest integer whose power suffices; the second sample of 't2' has <code>ceil(ratio * n)</code> values. The power of the binomial test is not monotone in <code>n</code>, so sizes above 5,000 search only down to 80 % of a sufficient size; an alternative for <code>tail: 'both'</code> lies above <code>p0</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">sampsizepwr('t', [0, 1], 2, null, 10); // =&gt; 0.9998419874351864
 sampsizepwr('t', [0, 1], 2, 0.9, null); // =&gt; 5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="ztest.html"><code>ztest</code></a> runs the sized test; <a href="vartest.html"><code>vartest</code></a> is the 'var' test; <a href="../../tests-of-significance/a-p/bootstrapCI.html"><code>bootstrapCI</code></a> resamples instead of sizing.</p>
 </div>
 </body>

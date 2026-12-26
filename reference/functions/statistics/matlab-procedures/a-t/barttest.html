@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">matlab-procedures</a> &rsaquo; barttest</div>
 </header>
-<h1>barttest</h1>
+<h1 id="barttest">barttest</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/matlab-procedures/location-scale-tests.ts"><code>statistics/src/matlab-procedures/location-scale-tests.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">barttest(x: number[][] | VectorMatrix, alpha?: number): BarttestResult</code></pre>
 <p><strong>See Also:</strong> <a href="ansaribradley.html"><code>ansaribradley</code></a> · <a href="ttest.html"><code>ttest</code></a> · <a href="ttest2.html"><code>ttest2</code></a></p>
 <p>Bartlett's test of the dimensionality of a data matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>barttest(x, alpha?)</code> tests, for each k, that the last <code>p - k</code> eigenvalues of the covariance matrix are equal; <code>dimension</code> is the first k the level does not reject, and p when none, so the report is about how many components carry the variance.</li><li><code>bartlettTest</code> of tests-of-significance is the different test of equal group variances.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = barttest([
   [1, 2],
   [2, 4.1],
@@ -69,7 +69,7 @@ th { background: var(--surface); }
 ]);
 r.dimension; // =&gt; 2
 r.pValues.length; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../../tests-of-significance/a-p/pca.html"><code>pca</code></a> gives the eigenvalues the test reads; <a href="../../tests-of-significance/a-p/bartlettTest.html"><code>bartlettTest</code></a> is the group-variance test.</p>
 </div>
 </body>

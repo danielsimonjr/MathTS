@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; ScorerGiPrime</div>
 </header>
-<h1>ScorerGiPrime</h1>
+<h1 id="scorergiprime">ScorerGiPrime</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/bessel/scorer-weber.ts"><code>functions/src/special/bessel/scorer-weber.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,11 +58,12 @@ ScorerGiPrime(z: Complex): Complex
 ScorerGiPrime(z: number | Complex): number | Complex</code></pre>
 <p><strong>See Also:</strong> <a href="ScorerGi.html"><code>ScorerGi</code></a> · <a href="ScorerHi.html"><code>ScorerHi</code></a> · <a href="ScorerHiPrime.html"><code>ScorerHiPrime</code></a> · <a href="../w/WeberE.html"><code>WeberE</code></a></p>
 <p>Derivative <code>Gi'(z)</code> of the Scorer function.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Wolfram <code>ScorerGiPrime</code>; the derivative of the decaying solution of <code>w'' - z w = -1/pi</code>.</li><li>For a real argument running to <code>-Infinity</code> the value oscillates with a growing amplitude and the limit does not exist: large negative real <code>z</code> gives <code>NaN</code> for the derivative itself (the other three of the family settle to <code>0</code> or <code>Infinity</code>).</li><li>A real argument gives a <code>number</code>, a <code>Complex</code> argument a <code>Complex</code>.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ScorerGiPrime(0); // =&gt; 0.14942945245127554</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="ScorerGi.html"><code>ScorerGi</code></a>, <a href="ScorerHiPrime.html"><code>ScorerHiPrime</code></a>.</p>
 </div>
 </body>

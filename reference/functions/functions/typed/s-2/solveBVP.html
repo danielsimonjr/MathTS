@@ -48,20 +48,27 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; solveBVP</div>
 </header>
-<h1>solveBVP</h1>
+<h1 id="solvebvp">solveBVP</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/numeric/ode.ts"><code>functions/src/typed/numeric/ode.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">solveBVP(f: (t: f64, y: number[]) =&gt; number[], bc: (y0: number[], yf: number[]) =&gt; number[], meshInput: ScientificVector, y0GuessInput?: ScientificVector): ODESolution</code></pre>
 <p><strong>See Also:</strong> <a href="../e-1/eventDetection.html"><code>eventDetection</code></a> · <a href="../o/odeAdaptiveStep.html"><code>odeAdaptiveStep</code></a> · <a href="solveODESystem.html"><code>solveODESystem</code></a> · <a href="stiffODESolver.html"><code>stiffODESolver</code></a></p>
-<p>Two-point boundary value problem by collocation from a mesh and an initial guess.</p>
-<h2>Details</h2>
-<ul><li><code>f</code> — Right-hand side <code>(t, y)</code>.</li><li><code>bc</code> — Boundary conditions <code>(y0, yf) =&gt; residuals</code>.</li><li><code>mesh</code> — Initial mesh points.</li><li><code>y0Guess</code> — Initial state guess.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">// solveBVP((t, y) =&gt; [y[1], -y[0]], (a, b) =&gt; [a[0], b[0] - 1], [0, 0.5, 1], [1, 0]) solves the BVP on the mesh.</code></pre>
-<h2>See Also</h2>
+<p>Solve a two-point boundary value problem by shooting.</p>
+<h2 id="details">Details</h2>
+<ul><li>For the system <code>y′ = f(t, y)</code>, supply a function <code>bc(a, b)</code> whose components vanish when the endpoint states <code>a</code> and <code>b</code> satisfy the boundary conditions.</li><li>The length of <code>y0Guess</code> sets the state dimension. The default is <code>[0, 0]</code>. Supply one boundary residual per component.</li><li>Only the first and last entries of <code>mesh</code> determine the integration interval. The solver chooses its own time grid.</li><li>Newton iteration adjusts the initial state. Check the final boundary residuals because iteration can stop before convergence.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<p>Recover the initial slope of a straight line with <code>y(0) = 0</code> and <code>y(1) = 1</code>. The state contains the height and slope.</p>
+<pre><code class="language-ts">const line = solveBVP(
+  (t, y) =&gt; [y[1], 0],
+  (a, b) =&gt; [a[0], b[0] - 1],
+  [0, 1]
+);
+Math.abs(line.y[0][1] - 1) &lt; 1e-7; // =&gt; true
+Math.abs(line.y.at(-1)[0] - 1) &lt; 1e-7; // =&gt; true</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="solveODESystem.html"><code>solveODESystem</code></a> handles initial values.</p>
 </div>
 </body>

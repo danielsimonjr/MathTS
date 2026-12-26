@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-functions</a> &rsaquo; bdtr</div>
 </header>
-<h1>bdtr</h1>
+<h1 id="bdtr">bdtr</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-functions/scipy-special-aliases.ts"><code>statistics/src/distribution-functions/scipy-special-aliases.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">bdtr(k: number, n: number, p: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="betaincinv.html"><code>betaincinv</code></a> · <a href="../c-e/chdtri.html"><code>chdtri</code></a> · <a href="../c-e/entr.html"><code>entr</code></a> · <a href="../f-k/gammainccinv.html"><code>gammainccinv</code></a> · <a href="../f-k/gammaincinv.html"><code>gammaincinv</code></a> · <a href="../f-k/gdtr.html"><code>gdtr</code></a> · <a href="../f-k/gdtrix.html"><code>gdtrix</code></a> · <a href="../f-k/klDiv.html"><code>klDiv</code></a></p>
 <p>Binomial cumulative distribution function <code>P(X ≤ k)</code> for <code>n</code> trials at success probability <code>p</code> (<code>scipy.special.bdtr</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>bdtrc</code> is the complement <code>P(X &gt; k)</code>, <code>bdtri</code> inverts the CDF in <code>p</code>, <code>bdtrik</code> solves for a continuous <code>k</code>, and <code>bdtrin</code> for a continuous <code>n</code>.</li><li>A probability outside <code>[0, 1]</code>, a NaN argument, or an equation without a solution returns NaN; the edge of a failed search is not reported.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">bdtr(2, 5, 0.5); // =&gt; 0.5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="bdtrc.html"><code>bdtrc</code></a> and <a href="bdtri.html"><code>bdtri</code></a>.</p>
 </div>
 </body>

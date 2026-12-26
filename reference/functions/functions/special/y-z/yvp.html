@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; yvp</div>
 </header>
-<h1>yvp</h1>
+<h1 id="yvp">yvp</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/bessel/bessel-y-derivatives-zeros.ts"><code>functions/src/special/bessel/bessel-y-derivatives-zeros.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -60,16 +60,16 @@ yvp(v: BroadcastArg, z: BroadcastArg, n?: number): number[]
 yvp(v: BroadcastArg, z: BroadcastArg | Complex, n = 1): number | number[] | Float64Array | Complex</code></pre>
 <p><strong>See Also:</strong> <a href="../s-1/SphericalHankelH1.html"><code>SphericalHankelH1</code></a> · <a href="../s-1/SphericalHankelH2.html"><code>SphericalHankelH2</code></a> · <a href="../w/wrightBessel.html"><code>wrightBessel</code></a> · <a href="y0Zeros.html"><code>y0Zeros</code></a> · <a href="y1Zeros.html"><code>y1Zeros</code></a> · <a href="y1pZeros.html"><code>y1pZeros</code></a> · <a href="ynZeros.html"><code>ynZeros</code></a> · <a href="ynpZeros.html"><code>ynpZeros</code></a></p>
 <p>The <code>n</code>-th derivative with respect to <code>z</code> of the Bessel function of the second kind <code>Y_v(z)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The binomial sum <code>2^-n sum_k (-1)^k C(n, k) Y_{v-n+2k}(z)</code>; <code>n = 0</code> gives <code>Y_v(z)</code> itself.</li><li><code>n</code> must be an integer in <code>[0, 1000]</code>. The default is <code>n = 1</code>, the SciPy <code>yvp(v, z)</code> behaviour.</li><li>At <code>z = 0</code> with <code>v &gt;= 0</code> the result is the one-sided limit from the right, <code>+Infinity</code> for odd <code>n</code> and <code>-Infinity</code> for even; SciPy gives <code>NaN</code> there. A real <code>z &lt; 0</code> gives <code>NaN</code>.</li><li><code>v</code> and <code>z</code> may be flat vectors and broadcast; a complex <code>z</code> gives a <code>Complex</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">yvp(0, 1); // =&gt; 0.7812128213002888</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">yvp(0, 0); // =&gt; -Infinity</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <pre><code class="language-ts">yvp(0, -1); // =&gt; NaN</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../j/jvp.html"><code>jvp</code></a>, <a href="ynpZeros.html"><code>ynpZeros</code></a>.</p>
 </div>
 </body>

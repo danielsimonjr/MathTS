@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; findInitialConditions</div>
 </header>
-<h1>findInitialConditions</h1>
+<h1 id="findinitialconditions">findInitialConditions</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-model/model-views.ts"><code>functions/src/pde/pde-model/model-views.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">findInitialConditions(modelOrList: PDEModelView | readonly PDEInitialCondition[], regionType?: PDERegionTypeInput, regionID?: number | number[]): PDEInitialCondition | undefined</code></pre>
 <p><strong>See Also:</strong> <a href="findBoundaryConditions.html"><code>findBoundaryConditions</code></a> · <a href="findCoefficients.html"><code>findCoefficients</code></a></p>
 <p>Reads back the recorded initial condition of a region.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>findInitialConditions(model, regionType?, regionID?)</code> walks <code>model.InitialConditions</code> and returns the last condition covering the query, or <code>undefined</code> when no assignment matches.</li><li>Also accepts a raw <code>PDEInitialCondition[]</code> instead of a model; any other argument throws <code>TypeError</code>.</li><li>A <code>PDEInitialCondition</code> carries <code>u0</code> (and <code>ut0</code> for the waveform form) plus the <code>RegionType</code> and <code>RegionID</code> scope it was recorded for.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const m = createpde(1);
 setInitialConditions(m, 2);
 const ic = findInitialConditions(m);
 ic.u0; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-w/setInitialConditions.html"><code>setInitialConditions</code></a> writes the conditions, and <a href="findBoundaryConditions.html"><code>findBoundaryConditions</code></a> is the boundary reader.</p>
 </div>
 </body>

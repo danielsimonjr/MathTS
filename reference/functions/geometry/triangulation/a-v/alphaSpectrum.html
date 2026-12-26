@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">triangulation</a> &rsaquo; alphaSpectrum</div>
 </header>
-<h1>alphaSpectrum</h1>
+<h1 id="alphaspectrum">alphaSpectrum</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/triangulation/alpha-shape-obj.ts"><code>geometry/src/triangulation/alpha-shape-obj.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">alphaSpectrum(shp: AlphaShape | AlphaShapeLike): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="alphaTriangulation.html"><code>alphaTriangulation</code></a> · <a href="boundaryFacets.html"><code>boundaryFacets</code></a> · <a href="criticalAlpha.html"><code>criticalAlpha</code></a> · <a href="inShape.html"><code>inShape</code></a></p>
 <p>Alpha spectrum of an alpha shape: the circumradii where the filtration changes.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>alphaSpectrum(shp)</code> takes an <code>AlphaShape</code> instance or an <code>alphaShape()</code> result and returns the sorted <strong>descending</strong> array of unique critical circumradius values <code>[Infinity, r_max, …, r_min]</code> — MATLAB <code>alphaSpectrum</code> parity, with the leading infinity for the unfiltered shape.</li><li>The spectrum is derived from the Delaunay simplices' circumradii, so it shares that triangulation's requirements.</li><li>Call <code>alphaShape(points)</code> (hulls-tessellation) to build the input.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const sp = alphaShape([
   [0, 0],
   [2, 0],
@@ -68,8 +68,8 @@ th { background: var(--surface); }
 ]);
 alphaSpectrum(sp); // =&gt; [Infinity, 1.4142135623730951]</code></pre>
 <p>The square's only distinct circumradius is <code>√2</code>; the leading <code>Infinity</code> is the unfiltered spectrum entry, not a JSON null.</p>
-<h2>See Also</h2>
-<p><code>criticalAlpha</code> picks one threshold from the spectrum; <code>alphaTriangulation</code> materializes the shape at one.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="criticalAlpha.html"><code>criticalAlpha</code></a> picks one threshold from the spectrum; <a href="alphaTriangulation.html"><code>alphaTriangulation</code></a> materializes the shape at one.</p>
 </div>
 </body>
 </html>

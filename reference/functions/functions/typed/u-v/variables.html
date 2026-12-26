@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; variables</div>
 </header>
-<h1>variables</h1>
+<h1 id="variables">variables</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/algebra/expressions.ts"><code>functions/src/typed/algebra/expressions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">variables(expr: string): string[]</code></pre>
 <p><strong>See Also:</strong> <a href="../c-3/collect.html"><code>collect</code></a> · <a href="../e-1/expand.html"><code>expand</code></a></p>
 <p>Free variable names of an expression string, sorted.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>expr</code> — Expression string.</li><li>Function names (math calls) and constants such as <code>pi</code> and <code>e</code> are filtered out.</li><li>Number literals are blanked first, so the exponent of <code>1e+3</code> is not read as the name <code>e+3</code>; a digit inside a name (<code>x2</code>) stays.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">variables('x^2 + 2*y + sin(z)'); // =&gt; ['x', 'y', 'z']
 variables('pi * r^2'); // =&gt; ['r']</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-3/collect.html"><code>collect</code></a> and <a href="../e-1/expand.html"><code>expand</code></a> use the variable set internally.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; graphAutomorphismGroup</div>
 </header>
-<h1>graphAutomorphismGroup</h1>
+<h1 id="graphautomorphismgroup">graphAutomorphismGroup</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/automorphisms.ts"><code>functions/src/graph/parity-1660/automorphisms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">graphAutomorphismGroup(input: GraphInput, options: CombinatorialSearchOptions = {}): PermutationGroup</code></pre>
 <p><strong>See Also:</strong> <a href="../i-1/isEdgeTransitiveGraph.html"><code>isEdgeTransitiveGraph</code></a> · <a href="../i-2/isVertexTransitiveGraph.html"><code>isVertexTransitiveGraph</code></a></p>
 <p>The automorphism group of a graph: the vertex permutations that keep every adjacency.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Direction, loops and edge multiplicities count; weights and vertex names do not.</li><li>Returns a permutation group on the points <code>0 .. n - 1</code>, which works with the permutation-group functions such as <a href="../../combinatorics/f-g/groupOrder.html"><code>groupOrder</code></a>.</li><li><code>options.maxSteps</code> bounds the search, and exceeding it throws <code>RangeError</code>.</li><li>The Petersen graph has <code>120</code> automorphisms and a four-cycle has <code>8</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">groupOrder(graphAutomorphismGroup(cycleGraph(4))); // =&gt; 8n
 groupOrder(graphAutomorphismGroup(petersenGraph())); // =&gt; 120n</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-2/isVertexTransitiveGraph.html"><code>isVertexTransitiveGraph</code></a>, <a href="../i-1/isEdgeTransitiveGraph.html"><code>isEdgeTransitiveGraph</code></a>, <a href="../c/canonicalGraph.html"><code>canonicalGraph</code></a>.</p>
 </div>
 </body>

@@ -48,31 +48,30 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; butter</div>
 </header>
-<h1>butter</h1>
+<h1 id="butter">butter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/filter-design.ts"><code>functions/src/signal/filters/filter-design.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/filter-design.ts"><code>signal/src/signal/filters/filter-design.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">butter(N: number, Wn: number | readonly number[], btype?: FilterBtype | string, opts?: (Omit&lt;IirDesignOptions, 'output'&gt; &amp; { output?: 'ba' }) | 's' | 'z'): BaFilter
-butter(N: number, Wn: number | readonly number[], opts: Omit&lt;IirDesignOptions, 'output'&gt; &amp; { output?: 'ba' }): BaFilter
-butter(N: number, Wn: number | readonly number[], opts: Omit&lt;IirDesignOptions, 'output'&gt; &amp; { output: 'zpk' }): ZpkFilter
-butter(N: number, Wn: number | readonly number[], btype: FilterBtype | string, opts: Omit&lt;IirDesignOptions, 'output'&gt; &amp; { output: 'zpk' }): ZpkFilter
-butter(N: number, Wn: number | readonly number[], opts: Omit&lt;IirDesignOptions, 'output'&gt; &amp; { output: 'sos' }): number[][]
-butter(N: number, Wn: number | readonly number[], btype: FilterBtype | string, opts: Omit&lt;IirDesignOptions, 'output'&gt; &amp; { output: 'sos' }): number[][]
-butter(N: number, Wn: number | readonly number[], btypeOrOpts?: FilterBtype | string | IirDesignOptions, optsOrDomain?: IirDesignOptions | 's' | 'z'): IirDesignResult
+<pre><code class="language-ts">butter(N: number, Wn: number | readonly number[], btype?: FilterBtype | string, opts?: (Omit&lt;IirDesignOptions, 'output'&gt; &amp; { output?: 'ba'; }) | 's' | 'z'): BaFilter
+butter(N: number, Wn: number | readonly number[], opts: Omit&lt;IirDesignOptions, 'output'&gt; &amp; { output?: 'ba'; }): BaFilter
+butter(N: number, Wn: number | readonly number[], opts: Omit&lt;IirDesignOptions, 'output'&gt; &amp; { output: 'zpk'; }): ZpkFilter
+butter(N: number, Wn: number | readonly number[], btype: FilterBtype | string, opts: Omit&lt;IirDesignOptions, 'output'&gt; &amp; { output: 'zpk'; }): ZpkFilter
+butter(N: number, Wn: number | readonly number[], opts: Omit&lt;IirDesignOptions, 'output'&gt; &amp; { output: 'sos'; }): number[][]
+butter(N: number, Wn: number | readonly number[], btype: FilterBtype | string, opts: Omit&lt;IirDesignOptions, 'output'&gt; &amp; { output: 'sos'; }): number[][]
 butter(N: number, Wn: number | readonly number[], btypeOrOpts?: FilterBtype | string | IirDesignOptions, optsOrDomain?: IirDesignOptions | 's' | 'z'): IirDesignResult</code></pre>
 <p><strong>See Also:</strong> <a href="buttap.html"><code>buttap</code></a> · <a href="../f-1/filtic.html"><code>filtic</code></a> · <a href="../f-2/firwin.html"><code>firwin</code></a> · <a href="../k/kaiserAtten.html"><code>kaiserAtten</code></a> · <a href="../k/kaiserBeta.html"><code>kaiserBeta</code></a> · <a href="../l/lfilter.html"><code>lfilter</code></a> · <a href="../l/lfiltic.html"><code>lfiltic</code></a> · <a href="../s-1/sinc.html"><code>sinc</code></a></p>
 <p>Butterworth IIR filter design.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>butter(N, Wn, btypeOrOpts?, optsOrDomain?)</code> designs a digital or analog Butterworth filter of order <code>N</code> at the critical frequencies <code>Wn</code>, matching <code>scipy.signal.butter</code> and MATLAB <code>butter</code>.</li><li><code>Wn</code> is one cutoff or the <code>[low, high]</code> edges of a band filter, normalized to the Nyquist frequency unless <code>fs</code> says otherwise.</li><li><code>btype</code> is <code>'low'</code> (default for one cutoff), <code>'high'</code>, <code>'bandpass'</code>, <code>'bandstop'</code> or an alias; <code>analog: true</code> (or <code>'s'</code>) designs the filter in the s-domain.</li><li><code>output</code> is <code>'ba'</code> (default, <code>{ b, a }</code>), <code>'zpk'</code> (<code>{ z, p, k }</code>) or <code>'sos'</code> (a second-order-section matrix).</li><li>The order must be a positive integer.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const f = butter(2, 0.5);
 f.b; // =&gt; [0.2928932188134524, 0.5857864376269049, 0.2928932188134524]
 f.a; // =&gt; [1, 0, 0.17157287525380985]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">butter(2, 0.4, 'high').a; // =&gt; [1, -0.36952737735124147, 0.1958157126558331]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="buttap.html"><code>buttap</code></a> is the analog prototype, and <a href="../b-1/bilinearZpk.html"><code>bilinearZpk</code></a> is the transform the digital design runs through.</p>
 </div>
 </body>

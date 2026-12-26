@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-functions</a> &rsaquo; fdtridfd</div>
 </header>
-<h1>fdtridfd</h1>
+<h1 id="fdtridfd">fdtridfd</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-functions/cdflib-inverses.ts"><code>statistics/src/distribution-functions/cdflib-inverses.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">fdtridfd(dfn: number, p: number, x: number): number
-fdtridfd(dfn: number | Float64Array&lt;ArrayBufferLike&gt;, p: number | Float64Array&lt;ArrayBufferLike&gt;, x: number | Float64Array&lt;...&gt;): Float64Array
+fdtridfd(dfn: number | Float64Array&lt;ArrayBufferLike&gt;, p: number | Float64Array&lt;ArrayBufferLike&gt;, x: number | Float64Array&lt;ArrayBufferLike&gt;): Float64Array
 fdtridfd(dfn: RealUfuncArg, p: RealUfuncArg, x: RealUfuncArg): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/bdtrc.html"><code>bdtrc</code></a> · <a href="../a-b/bdtri.html"><code>bdtri</code></a> · <a href="../a-b/bdtrik.html"><code>bdtrik</code></a> · <a href="../a-b/bdtrin.html"><code>bdtrin</code></a> · <a href="../a-b/betainccinv.html"><code>betainccinv</code></a> · <a href="../a-b/btdtria.html"><code>btdtria</code></a> · <a href="../a-b/btdtrib.html"><code>btdtrib</code></a> · <a href="../c-e/chdtriv.html"><code>chdtriv</code></a></p>
 <p>Inverse of the F CDF with respect to the second degrees of freedom: solves <code>CDF(x; dfn, dfd) = p</code> for <code>dfd</code> (<code>scipy.special.fdtridfd</code> parity).</p>
-<h2>Details</h2>
-<ul><li>Arguments in the scipy order <code>(dfn, p, x)</code>.</li><li>No solution gives NaN.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li>The numerator degrees of freedom and observed ratio <code>x</code> stay fixed. The F CDF need not be monotone in the denominator degrees of freedom, so a solution need not be unique.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">fdtridfd(3, 0.95, 3.708264819046852); // =&gt; 10</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="fQuantile.html"><code>fQuantile</code></a> inverts in the evaluation point.</p>
 </div>
 </body>

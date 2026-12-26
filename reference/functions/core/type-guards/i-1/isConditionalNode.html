@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">type-guards</a> &rsaquo; isConditionalNode</div>
 </header>
-<h1>isConditionalNode</h1>
+<h1 id="isconditionalnode">isConditionalNode</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-core"><code>@danielsimonjr/mathts-core</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/core/src/type-guards/factory-type-guards.ts"><code>core/src/type-guards/factory-type-guards.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,20 +56,20 @@ th { background: var(--surface); }
 <pre><code class="language-ts">isConditionalNode(x: unknown): x is ConditionalNode</code></pre>
 <p><strong>See Also:</strong> <a href="isAccessorNode.html"><code>isAccessorNode</code></a> · <a href="isArrayNode.html"><code>isArrayNode</code></a> · <a href="isAssignmentNode.html"><code>isAssignmentNode</code></a> · <a href="isBlockNode.html"><code>isBlockNode</code></a> · <a href="isChain.html"><code>isChain</code></a> · <a href="isConstantNode.html"><code>isConstantNode</code></a> · <a href="isFunctionAssignmentNode.html"><code>isFunctionAssignmentNode</code></a> · <a href="isFunctionNode.html"><code>isFunctionNode</code></a></p>
 <p>Test whether a value is an expression-tree conditional node (<code>a ? b : c</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Requires the instance flag <code>isConditionalNode === true</code> and <code>isNode === true</code> on the constructor prototype of the value. A plain object that only sets the instance flag is rejected.</li><li>Returns <code>false</code> for non-objects and for <code>null</code> without throwing.</li><li>The guards duck-type so a node that one instance of the parser built can be checked by another instance.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const node = {
   isConditionalNode: true,
   constructor: { prototype: { isNode: true } },
 };
 isConditionalNode(node); // =&gt; true</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">isConditionalNode({ isConditionalNode: true }); // =&gt; false
 isConditionalNode(true); // =&gt; false</code></pre>
-<h2>See Also</h2>
-<p><code>isNode</code>, <code>isOperatorNode</code>, and <code>isRelationalNode</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="isNode.html"><code>isNode</code></a>, <a href="isOperatorNode.html"><code>isOperatorNode</code></a>, and <a href="../i-2/isRelationalNode.html"><code>isRelationalNode</code></a>.</p>
 </div>
 </body>
 </html>

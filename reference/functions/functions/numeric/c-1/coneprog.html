@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; coneprog</div>
 </header>
-<h1>coneprog</h1>
+<h1 id="coneprog">coneprog</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/mathprog/cone-programming.ts"><code>functions/src/numeric/mathprog/cone-programming.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">coneprog(f: ProgramVector, cones: SecondOrderConeConstraint | readonly SecondOrderConeConstraint[], opts: ConeprogOptions = {}): ConeprogResult</code></pre>
 <p><strong>See Also:</strong> <a href="conicOptimization.html"><code>conicOptimization</code></a> · <a href="../s-1/secondOrderConeOptimization.html"><code>secondOrderConeOptimization</code></a> · <a href="../s-1/secondordercone.html"><code>secondordercone</code></a> · <a href="../s-1/semidefiniteOptimization.html"><code>semidefiniteOptimization</code></a></p>
 <p>Second-order cone programming (MATLAB <code>coneprog</code>).</p>
-<h2>Details</h2>
-<ul><li><code>coneprog(f, cones)</code> minimizes <code>f^T x</code> subject to the second-order cone constraints <code>‖A_i x - b_i‖ &lt;= d_i^T x - gamma_i</code> built with [<code>secondordercone</code>(../s-1/secondordercone.md), plus optional linear constraints and bounds in <code>opts</code> (<code>A</code>, <code>b</code>, <code>Aeq</code>, <code>beq</code>, <code>lb</code>, <code>ub</code>).</li><li>The result <code>{ x, fun, success, status, exitflag, lambda, nit }</code> reports the solution and the multipliers; an infeasible problem has <code>exitflag: -2</code> and an unbounded one <code>-3</code>, and <code>NaN</code> in the solution fields.</li><li>All problem vectors must be finite; an empty <code>cones</code> list means an unbounded problem from the objective alone.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>coneprog(f, cones)</code> minimizes <code>f^T x</code> subject to the second-order cone constraints <code>‖A_i x - b_i‖ &lt;= d_i^T x - gamma_i</code> built with <a href="../s-1/secondordercone.html"><code>secondordercone</code></a>, plus optional linear constraints and bounds in <code>opts</code> (<code>A</code>, <code>b</code>, <code>Aeq</code>, <code>beq</code>, <code>lb</code>, <code>ub</code>).</li><li>The result <code>{ x, fun, success, status, exitflag, lambda, nit }</code> reports the solution and the multipliers; an infeasible problem has <code>exitflag: -2</code> and an unbounded one <code>-3</code>, and <code>NaN</code> in the solution fields.</li><li>All problem vectors must be finite; an empty <code>cones</code> list means an unbounded problem from the objective alone.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Minimize <code>-x0 - x1</code> over the unit disk, which touches at <code>(1/sqrt(2), 1/sqrt(2))</code>:</p>
 <pre><code class="language-ts">const ball = secondordercone(
   [
@@ -72,11 +72,11 @@ th { background: var(--surface); }
 );
 coneprog([-1, -1], ball).x; // =&gt; [0.707106781186546, 0.707106781186546]
 coneprog([-1, -1], ball).exitflag; // =&gt; 1</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <p>A linear objective without any cone on the box is unbounded:</p>
 <pre><code class="language-ts">coneprog([1, 0], []).exitflag; // =&gt; -3</code></pre>
-<h2>See Also</h2>
-<p><a href="conicOptimization.html"><code>secondordercone</code>(../s-1/secondordercone.md) builds the constraints, [<code>conicOptimization</code></a> and <a href="../s-1/semidefiniteOptimization.html"><code>semidefiniteOptimization</code></a> are the Wolfram-style front ends, and <code>fmincon</code> handles general nonlinear programs.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../s-1/secondordercone.html"><code>secondordercone</code></a> builds the constraints, <a href="conicOptimization.html"><code>conicOptimization</code></a> and <a href="../s-1/semidefiniteOptimization.html"><code>semidefiniteOptimization</code></a> are the Wolfram-style front ends, and <a href="../f-2/fmincon.html"><code>fmincon</code></a> handles general nonlinear programs.</p>
 </div>
 </body>
 </html>

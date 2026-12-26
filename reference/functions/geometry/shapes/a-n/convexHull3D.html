@@ -48,17 +48,17 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">shapes</a> &rsaquo; convexHull3D</div>
 </header>
-<h1>convexHull3D</h1>
+<h1 id="convexhull3d">convexHull3D</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/shapes/convex-hull-3d.ts"><code>geometry/src/shapes/convex-hull-3d.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">convexHull3D(pointsInput: NativeMatrixInput&lt;number[][]&gt;): HullFace3D[]</code></pre>
 <p>3-D convex hull by QuickHull, as triangular faces of vertex indices.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns an array of <code>[i, j, k]</code> faces, each indexing the input points, oriented counter-clockwise when viewed from outside the hull.</li><li>At least 4 non-coplanar points are required; fewer, or a degenerate configuration (all points collinear or coplanar, or all sharing one x-coordinate), throws.</li><li>The implementation is an incremental QuickHull (Barber–Dobkin–Huhdanpaa 1996) with an epsilon of <code>1e-12</code> for face visibility; nearly coplanar inputs may drop faces inside that tolerance.</li><li>The 2-D coordinate-array counterpart is <code>convexHull2D</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const cube = [
   [-1, -1, -1],
   [1, -1, -1],
@@ -71,7 +71,7 @@ th { background: var(--surface); }
 ];
 convexHull3D(cube).length; // =&gt; 12</code></pre>
 <p>A cube's hull is its 12 surface triangles.</p>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>Every hull face indices stay within the input range:</p>
 <pre><code class="language-ts">const cube = [
   [-1, -1, -1],
@@ -84,10 +84,10 @@ convexHull3D(cube).length; // =&gt; 12</code></pre>
   [-1, 1, 1],
 ];
 convexHull3D(cube).every((f) =&gt; f.every((i) =&gt; i &gt;= 0 &amp;&amp; i &lt;= 7)); // =&gt; true</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <ul><li>Coplanar input throws instead of returning a degenerate hull: four or more points of one <code>z</code> value fail with <code>convexHull3D: degenerate input (all points co-planar)</code>.</li></ul>
-<h2>See Also</h2>
-<p><code>convexHull</code> (hulls-tessellation) handles 2-D and 3-D with measures; <code>convexHull2D</code> is the 2-D counterpart.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../hulls-tessellation/a-v/convexHull.html"><code>convexHull</code></a> (hulls-tessellation) handles 2-D and 3-D with measures; <a href="convexHull2D.html"><code>convexHull2D</code></a> is the 2-D counterpart.</p>
 </div>
 </body>
 </html>

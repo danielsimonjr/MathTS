@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; FiniteFieldElementTrace</div>
 </header>
-<h1>FiniteFieldElementTrace</h1>
+<h1 id="finitefieldelementtrace">FiniteFieldElementTrace</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/finite-fields/finite-field-maps.ts"><code>functions/src/cas/finite-fields/finite-field-maps.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,12 +58,12 @@ FiniteFieldElementTrace(a: FiniteFieldValue, k: number): FiniteFieldValue
 FiniteFieldElementTrace(a: FiniteFieldValue, k?: number): number | bigint | FiniteFieldValue</code></pre>
 <p><strong>See Also:</strong> <a href="FiniteFieldElementNorm.html"><code>FiniteFieldElementNorm</code></a> · <a href="FiniteFieldElementPrimitiveQ.html"><code>FiniteFieldElementPrimitiveQ</code></a> · <a href="FiniteFieldEmbedding.html"><code>FiniteFieldEmbedding</code></a> · <a href="FiniteFieldIndex.html"><code>FiniteFieldIndex</code></a> · <a href="../f-2/FrobeniusAutomorphism.html"><code>FrobeniusAutomorphism</code></a> · <a href="../f-2/FromFiniteField.html"><code>FromFiniteField</code></a> · <a href="../f-2/FromFiniteFieldIndex.html"><code>FromFiniteFieldIndex</code></a> · <a href="../t-z/ToFiniteField.html"><code>ToFiniteField</code></a></p>
 <p>The trace of an element of a finite field.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>FiniteFieldElementTrace(a, k?)</code> gives the sum of the conjugates of the element <code>a</code>: an integer from 0 to <code>p - 1</code> without <code>k</code>, and an element of the subfield with <code>p^k</code> elements when <code>k</code> divides the field degree.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">FiniteFieldElementTrace(FiniteField(3, 'x^2 + 1').element([1, 1])); // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="FiniteFieldElementNorm.html"><code>FiniteFieldElementNorm</code></a>, <a href="../f-2/FrobeniusAutomorphism.html"><code>FrobeniusAutomorphism</code></a>, <a href="FiniteFieldEmbedding.html"><code>FiniteFieldEmbedding</code></a>.</p>
 </div>
 </body>

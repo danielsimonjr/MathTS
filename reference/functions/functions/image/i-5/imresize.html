@@ -48,20 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imresize</div>
 </header>
-<h1>imresize</h1>
+<h1 id="imresize">imresize</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-geom/resize.ts"><code>functions/src/image/img-geom/resize.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-geom/resize.ts"><code>image/src/img-geom/resize.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">imresize(image: Image2D, size: number | readonly [number, number], options?: ResizeOptions): Image2D
-imresize(image: Image3D, size: number | readonly [number, number], options?: ResizeOptions): Image3D
-imresize(image: Image2D | Image3D, size: number | readonly [number, number], options: ResizeOptions = {}): NDImage</code></pre>
-<p><strong>See Also:</strong> <a href="../i-4/impyramid.html"><code>impyramid</code></a> · <a href="imresize3.html"><code>imresize3</code></a></p>
+imresize(image: Image3D, size: number | readonly [number, number], options?: ResizeOptions): Image3D</code></pre>
+<p><strong>See Also:</strong> <a href="impyramid.html"><code>impyramid</code></a> · <a href="imresize3.html"><code>imresize3</code></a></p>
 <p>Resizes a 2-D or color image by scale or to a target size (MATLAB <code>imresize</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imresize(image, size, options?)</code> maps the spatial axes to <code>size</code> (a scale number or a <code>[rows, cols]</code> pair) with <code>options.method</code> interpolation and a boundary <code>padding</code>.</li><li>Colour images resize the spatial axes only; a 1 scale returns the input.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Scale 1 is the identity.</p>
 <pre><code class="language-ts">imresize(
   [
@@ -70,7 +69,7 @@ imresize(image: Image2D | Image3D, size: number | readonly [number, number], opt
   ],
   1
 ); // =&gt; [[1,2],[3,4]]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <p>Scale 2 upsampled by the default interpolation.</p>
 <pre><code class="language-ts">imresize(
   [
@@ -79,8 +78,8 @@ imresize(image: Image2D | Image3D, size: number | readonly [number, number], opt
   ],
   2
 ); // =&gt; [[0.71875,1.015625,1.609375,1.90625],[1.3125,1.609375,2.203125,2.5],[2.5,2.796875,3.390625,3.6875],[3.09375,3.390625,3.984375,4.28125]]</code></pre>
-<h2>See Also</h2>
-<p><a href="imresize3.html"><code>imresize3</code></a> resizes volumes, <a href="../i-4/impyramid.html"><code>impyramid</code></a> halves or doubles with a pyramid step, and <a href="../n-q/ndZoom.html"><code>ndZoom</code></a> is the SciPy surface.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="imresize3.html"><code>imresize3</code></a> resizes volumes, <a href="impyramid.html"><code>impyramid</code></a> halves or doubles with a pyramid step, and <a href="../n-q/ndZoom.html"><code>ndZoom</code></a> is the SciPy surface.</p>
 </div>
 </body>
 </html>

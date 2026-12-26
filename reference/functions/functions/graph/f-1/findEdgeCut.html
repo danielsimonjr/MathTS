@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; findEdgeCut</div>
 </header>
-<h1>findEdgeCut</h1>
+<h1 id="findedgecut">findEdgeCut</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/cuts-connectivity.ts"><code>functions/src/graph/parity-1660/cuts-connectivity.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,13 +58,13 @@ findEdgeCut(input: GraphInput, s: GraphNodeRef, t: GraphNodeRef, options?: EdgeC
 findEdgeCut(input: GraphInput, s?: GraphNodeRef | EdgeCutOptions, t?: GraphNodeRef, options?: EdgeCutOptions): EdgePair[]</code></pre>
 <p><strong>See Also:</strong> <a href="findEdgeIndependentPaths.html"><code>findEdgeIndependentPaths</code></a> · <a href="findVertexCut.html"><code>findVertexCut</code></a> · <a href="findVertexIndependentPaths.html"><code>findVertexIndependentPaths</code></a> · <a href="../i-2/isKEdgeConnectedGraph.html"><code>isKEdgeConnectedGraph</code></a> · <a href="../i-2/isKVertexConnectedGraph.html"><code>isKVertexConnectedGraph</code></a> · <a href="../j-l/kCoreComponents.html"><code>kCoreComponents</code></a> · <a href="../j-l/kEdgeConnectedComponents.html"><code>kEdgeConnectedComponents</code></a> · <a href="../j-l/kVertexConnectedComponents.html"><code>kVertexConnectedComponents</code></a></p>
 <p>Smallest edge cut: the edges of minimum total weight whose removal disconnects the graph.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>With <code>s</code> and <code>t</code>, the cut removes every path from <code>s</code> to <code>t</code>; without them it disconnects the whole graph.</li><li>A directed graph counts as disconnected when it is no longer strongly connected.</li><li>Returns one <code>[from, to]</code> pair per cut edge, and <code>[]</code> when the graph is already disconnected or has fewer than two vertices.</li><li>A weighted cut with a negative edge weight throws <code>RangeError</code>.</li><li><a href="../m-o/minCut.html"><code>minCut</code></a> gives the cut value and the vertex partition; this function gives the edges.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">findEdgeCut(pathGraph(3)); // =&gt; [[0,1]]
 findEdgeCut(starGraph(5)); // =&gt; [[0,1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m-o/minCut.html"><code>minCut</code></a>, <a href="findVertexCut.html"><code>findVertexCut</code></a>, <a href="../e/edgeConnectivity.html"><code>edgeConnectivity</code></a>.</p>
 </div>
 </body>

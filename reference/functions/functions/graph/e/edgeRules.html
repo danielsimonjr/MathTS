@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; edgeRules</div>
 </header>
-<h1>edgeRules</h1>
+<h1 id="edgerules">edgeRules</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/edge-accessors.ts"><code>functions/src/graph/parity-1660/edge-accessors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">edgeRules(input: GraphInput): [GraphNodeRef, GraphNodeRef][]</code></pre>
 <p><strong>See Also:</strong> <a href="edgeContract.html"><code>edgeContract</code></a> · <a href="edgeDelete.html"><code>edgeDelete</code></a> · <a href="edgeIndex.html"><code>edgeIndex</code></a> · <a href="edgeList.html"><code>edgeList</code></a> · <a href="edgeTaggedGraph.html"><code>edgeTaggedGraph</code></a> · <a href="edgeTags.html"><code>edgeTags</code></a> · <a href="edgeWeight.html"><code>edgeWeight</code></a> · <a href="../h/hasEdge.html"><code>hasEdge</code></a></p>
 <p>Edges of a graph as <code>[from, to]</code> pairs.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>A named vertex is given by its name and an unnamed vertex by its index, so <code>graph({ edges: edgeRules(g) })</code> rebuilds the edge set.</li><li>One pair per edge, in stored order, with parallel edges repeated.</li><li>The weights are not part of a pair; <a href="edgeWeight.html"><code>edgeWeight</code></a> reports them.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">edgeRules(cycleGraph(4)); // =&gt; [[0,1],[1,2],[2,3],[0,3]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="edgeList.html"><code>edgeList</code></a>, <a href="../s/setEdgeWeight.html"><code>setEdgeWeight</code></a>, <a href="edgeTags.html"><code>edgeTags</code></a>.</p>
 </div>
 </body>

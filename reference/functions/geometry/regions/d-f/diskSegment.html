@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; diskSegment</div>
 </header>
-<h1>diskSegment</h1>
+<h1 id="disksegment">diskSegment</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-primitives.ts"><code>geometry/src/regions/region-primitives.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">diskSegment(center?: readonly number[], radii?: number | readonly [number, number], angles?: readonly [number, number]): DiskSegmentRegion</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/affineHalfSpace.html"><code>affineHalfSpace</code></a> · <a href="../a-b/affineSpace.html"><code>affineSpace</code></a> · <a href="../a-b/annulus.html"><code>annulus</code></a> · <a href="../a-b/boundaryMeshRegionQ.html"><code>boundaryMeshRegionQ</code></a> · <a href="../a-b/boundedRegionQ.html"><code>boundedRegionQ</code></a> · <a href="../c/canonicalizeRegion.html"><code>canonicalizeRegion</code></a> · <a href="../c/cone.html"><code>cone</code></a> · <a href="../c/conicHullRegion.html"><code>conicHullRegion</code></a></p>
 <p>Chord-bounded circular or elliptical segment (Mathematica <code>DiskSegment</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The region is bounded by the arc from <code>theta1</code> to <code>theta2</code> and the straight chord between the arc endpoints.</li><li>Area <code>0.5 <em> rx </em> ry * (delta - sin(delta))</code> with <code>delta = theta2 - theta1</code>; default angles <code>[0, pi / 2]</code>.</li><li>Defaults match Wolfram: center <code>[0, 0]</code>, unit radii.</li><li><code>radii</code> <code>[rx, ry]</code> gives an elliptical segment; a scalar radius describes a circle.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">diskSegment().measure(); // =&gt; 0.2853981633974483</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const q = diskSegment([0, 0], [2, 1], [0, Math.PI]);
 q.contains([3, 0]); // =&gt; false</code></pre>
-<h2>See Also</h2>
-<p><code>Disk</code>, <code>annulus</code>, and <code>Circle</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="Disk.html"><code>Disk</code></a>, <a href="../a-b/annulus.html"><code>annulus</code></a>, and <a href="../c/Circle.html"><code>Circle</code></a>.</p>
 </div>
 </body>
 </html>

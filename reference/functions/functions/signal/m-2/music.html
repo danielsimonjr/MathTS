@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; music</div>
 </header>
-<h1>music</h1>
+<h1 id="music">music</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/linear-prediction/subspace-spectra.ts"><code>functions/src/signal/linear-prediction/subspace-spectra.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/linear-prediction/subspace-spectra.ts"><code>signal/src/signal/linear-prediction/subspace-spectra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">music(E: unknown, N: number): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../p-1/peig.html"><code>peig</code></a> · <a href="../p-1/pmusic.html"><code>pmusic</code></a> · <a href="../r-1/rooteig.html"><code>rooteig</code></a> · <a href="../r-1/rootmusic.html"><code>rootmusic</code></a></p>
 <p>MUSIC pseudospectrum from given eigenvectors.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>music(E, N)</code> computes <code>1 / Σ |v_k^H e(f)|²</code> over the last <code>N</code> columns of the square matrix <code>E</code>, whose columns are eigenvectors sorted by decreasing eigenvalue.</li><li>The result is the pseudospectrum at the <code>floor(n / 2) + 1</code> frequencies <code>k / n</code> cycles per sample, for an <code>n</code>-row matrix <code>E</code>.</li><li>The height of a peak marks a frequency; it is not a power.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">music(
   [
     [1, 0, 0],
@@ -68,7 +68,7 @@ th { background: var(--surface); }
   ],
   1
 ); // =&gt; [1, 1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-1/pmusic.html"><code>pmusic</code></a> estimates the eigenvectors from a signal itself, and <a href="../p-1/peig.html"><code>peig</code></a> weights the noise eigenvectors by the reciprocal eigenvalues.</p>
 </div>
 </body>

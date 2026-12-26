@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; dualAnnealing</div>
 </header>
-<h1>dualAnnealing</h1>
+<h1 id="dualannealing">dualAnnealing</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/global-search/dual-annealing.ts"><code>functions/src/numeric/global-search/dual-annealing.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">dualAnnealing(f: (x: number[]) =&gt; number, bounds: SearchBounds, opts: DualAnnealingOptions = {}): OptimizeResult</code></pre>
 <p>Global minimization in a box by dual annealing.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>dualAnnealing(f, bounds, opts?)</code> anneals a Tsallis-style visiting distribution over the finite search box and pairs each annealing stage with a local polish search, returning the best point found in an <code>OptimizeResult</code>.</li><li>Annealing schedule, local search and budgets sit in <code>opts</code> (<code>maxiter</code> default <code>1000</code>, the seed and the bounds); the run is deterministic for a fixed <code>seed</code>.</li><li>An invalid box or an out-of-range option throws a <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A simple parabola over <code>[0, 3]</code> finds its bottom:</p>
 <pre><code class="language-ts">const r = dualAnnealing((x) =&gt; (x[0] - 2) ** 2, [[0, 3]]);
 r.x; // =&gt; [1.9999999999966476]
 r.success; // =&gt; true</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>The Rastrigin benchmark lands at the global minimum:</p>
 <pre><code class="language-ts">const rastrigin = (x) =&gt; x.reduce((s, v) =&gt; s + v * v - 10 * Math.cos(2 * Math.PI * v) + 10, 0);
 dualAnnealing(
@@ -74,8 +74,8 @@ dualAnnealing(
   ],
   { seed: 1 }
 ).fun; // =&gt; 0</code></pre>
-<h2>See Also</h2>
-<p><a href="../s-2/simulatedAnnealing.html"><code>simulatedAnnealing</code></a> is the pure annealing form, <code>differentialEvolution</code> evolves populations instead, and <code>direct</code> is deterministic.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../s-2/simulatedAnnealing.html"><code>simulatedAnnealing</code></a> is the pure annealing form, <a href="differentialEvolution.html"><code>differentialEvolution</code></a> evolves populations instead, and <a href="direct.html"><code>direct</code></a> is deterministic.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">correlation-measures</a> &rsaquo; PillaiTrace</div>
 </header>
-<h1>PillaiTrace</h1>
+<h1 id="pillaitrace">PillaiTrace</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/correlation-measures/descriptive-p2-association.ts"><code>statistics/src/correlation-measures/descriptive-p2-association.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,12 +57,12 @@ th { background: var(--surface); }
 PillaiTrace(manova: PillaiManovaInput): PillaiManovaResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a-n/GoodmanKruskalGamma.html"><code>GoodmanKruskalGamma</code></a> · <a href="../a-n/HoeffdingD.html"><code>HoeffdingD</code></a> · <a href="../a-n/contingtbl.html"><code>contingtbl</code></a> · <a href="../a-n/kendltau.html"><code>kendltau</code></a> · <a href="../a-n/kendltau2.html"><code>kendltau2</code></a> · <a href="../a-n/kendtau.html"><code>kendtau</code></a> · <a href="../a-n/kendtau2.html"><code>kendtau2</code></a> · <a href="pareto.html"><code>pareto</code></a></p>
 <p>Pillai's trace of linear dependence, or the MANOVA form over the <code>H</code> and <code>E</code> matrices.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>PillaiTrace(m1, m2)</code> computes <code>tr(S11^-1 S12 S22^-1 S21)</code> (for two vectors, the squared correlation); <code>PillaiTrace({ H, E, dfH?, dfE? })</code> adds the approximate F and its p-value.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">PillaiTrace([1, 2, 3], [2, 4, 6]); // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../../tests-of-significance/a-p/hotellingT2.html"><code>hotellingT2</code></a> is the mean-shift form.</p>
 </div>
 </body>

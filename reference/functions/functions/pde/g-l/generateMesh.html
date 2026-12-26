@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; generateMesh</div>
 </header>
-<h1>generateMesh</h1>
+<h1 id="generatemesh">generateMesh</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-mesh/mesh-queries.ts"><code>functions/src/pde/pde-mesh/mesh-queries.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">generateMesh(modelOrGeom: MeshableModel | PDEGeometry | BoundaryMeshRegionView, options?: PDEMeshOptions): FEMesh</code></pre>
 <p><strong>See Also:</strong> <a href="../e-f/findElements.html"><code>findElements</code></a> · <a href="../e-f/findNodes.html"><code>findNodes</code></a> · <a href="initmesh.html"><code>initmesh</code></a></p>
 <p>Generates a 2-D/3-D finite-element mesh for a model or geometry (MATLAB <code>generateMesh</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>generateMesh(modelOrGeom, options?)</code> accepts a <code>PDEModel</code>, <code>FEModel</code>, <code>PDEGeometry</code> or boundary mesh region; with a model, the mesh is attached to <code>model.Mesh</code> and still returned.</li><li><code>options.GeometricOrder</code> selects the element shape order (the default quadratic triangles carry midside nodes, linear triangles are set explicitly).</li><li>The result is an <code>FEMesh</code> with <code>Nodes</code>, <code>Elements</code> and <code>Dimension</code> (<code>2</code> or <code>3</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const g = fegeometry({ shape: 'rectangle', x: [0, 2], y: [0, 1] });
 const mesh = generateMesh(g);
 mesh.kind; // =&gt; 'FEMesh'</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const g = fegeometry({ shape: 'rectangle', x: [0, 2], y: [0, 1] });
 const mesh = generateMesh(g, { GeometricOrder: 'linear' });
 mesh.Dimension; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="initmesh.html"><code>initmesh</code></a> for the classic matrices, and <a href="../p-r/refinemesh.html"><code>refinemesh</code></a>.</p>
 </div>
 </body>

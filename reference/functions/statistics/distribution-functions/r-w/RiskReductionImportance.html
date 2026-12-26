@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-functions</a> &rsaquo; RiskReductionImportance</div>
 </header>
-<h1>RiskReductionImportance</h1>
+<h1 id="riskreductionimportance">RiskReductionImportance</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-functions/descriptive-p2-distributions.ts"><code>statistics/src/distribution-functions/descriptive-p2-distributions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">RiskReductionImportance(system: CoherentSystemSpec, reliabilitiesOrDists: readonly number[] | Float64Array | readonly (Distribution | ExtendedDistribution)[], tOrOpts?: number | RiskImportanceOptions, optsArg?: RiskImportanceOptions): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../c-e/CriticalityFailureImportance.html"><code>CriticalityFailureImportance</code></a> · <a href="../c-e/CriticalitySuccessImportance.html"><code>CriticalitySuccessImportance</code></a> · <a href="../f-k/FussellVeselyImportance.html"><code>FussellVeselyImportance</code></a> · <a href="../f-k/ImprovementImportance.html"><code>ImprovementImportance</code></a> · <a href="RiskAchievementImportance.html"><code>RiskAchievementImportance</code></a> · <a href="StructuralImportance.html"><code>StructuralImportance</code></a> · <a href="../c-e/differential_entropy.html"><code>differential_entropy</code></a> · <a href="../c-e/directional_stats.html"><code>directional_stats</code></a></p>
 <p>Risk reduction importance of every component (<code>RiskReductionImportance</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Measures the system failure mass removed by perfecting the component; a parallel system with low component failure can drive the value to <code>Infinity</code>.</li><li>System, reliability, and distribution arguments follow <a href="../c-e/CriticalityFailureImportance.html"><code>CriticalityFailureImportance</code></a>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">RiskReductionImportance('series', [0.9, 0.8]); // =&gt; [1.4, 2.8]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="RiskAchievementImportance.html"><code>RiskAchievementImportance</code></a>.</p>
 </div>
 </body>

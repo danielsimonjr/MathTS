@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">tests-of-significance</a> &rsaquo; kolmogorovSmirnovTest</div>
 </header>
-<h1>kolmogorovSmirnovTest</h1>
+<h1 id="kolmogorovsmirnovtest">kolmogorovSmirnovTest</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/tests-of-significance/kolmogorov-smirnov.ts"><code>statistics/src/tests-of-significance/kolmogorov-smirnov.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -64,14 +64,13 @@ function kolmogorovSmirnovTest(
   opts?: BootstrapOptions
 ): Promise&lt;KSTestResult | KSBootstrapResult&gt;;</code></pre>
 <p>One-sample Kolmogorov-Smirnov test against a CDF function (the SciPy form).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>kolmogorovSmirnovTest(sample, cdfFn?, opts?)</code> tests the sample against the standard normal by default, or against a given CDF function; from 4,096 values the CDF evaluation dispatches through the pool (a custom closure stays on the main thread).</li><li><code>opts.bootstrap &gt; 0</code> resamples the empirical distribution and reports the share of resampled statistics at least as large. The call is asynchronous.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<p>In a caller that awaits the promise:</p>
-<pre><code class="language-ts">// const r = await kolmogorovSmirnovTest([0.1, 0.5, 0.9], (x) =&gt; x);</code></pre>
-<p>That tests the sample against the uniform (0, 1) law; the MATLAB name with exact critical values is <code>kstest</code>.</p>
-<h2>See Also</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">const r = await kolmogorovSmirnovTest([0.1, 0.5, 0.9], (x) =&gt; x);
+r.statistic &gt; 0; // =&gt; true</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../../matlab-inference/k-z/kstest.html"><code>kstest</code></a> is the MATLAB form; <a href="kolmogorovSmirnov2Test.html"><code>kolmogorovSmirnov2Test</code></a> compares two samples.</p>
 </div>
 </body>

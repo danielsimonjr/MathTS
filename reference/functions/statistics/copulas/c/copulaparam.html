@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">copulas</a> &rsaquo; copulaparam</div>
 </header>
-<h1>copulaparam</h1>
+<h1 id="copulaparam">copulaparam</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/copulas/copula-functions.ts"><code>statistics/src/copulas/copula-functions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -59,12 +59,12 @@ copulaparam(family: Exclude&lt;CopulaFamily, 't'&gt;, r: number, options?: Copul
 copulaparam(family: 'Gaussian', r: readonly (readonly number[])[], options?: CopulaRankOptions): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="copulacdf.html"><code>copulacdf</code></a> · <a href="copulapdf.html"><code>copulapdf</code></a> · <a href="copularnd.html"><code>copularnd</code></a> · <a href="copulastat.html"><code>copulastat</code></a></p>
 <p>The copula parameter with a given rank correlation (the inverse of <code>copulastat</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>copulaparam(family, r, ...)</code> solves for the correlation or family parameter of the rank correlation <code>r</code> (Kendall's tau by default); <code>r</code> must lie in [-1, 1], and in [0, 1] for Clayton and Gumbel.</li><li>For the t copula <code>nu</code> comes before the options <code>{ type }</code> as in <code>copulastat</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">copulaparam('Gumbel', 0.5); // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="copulastat.html"><code>copulastat</code></a> is the forward form.</p>
 </div>
 </body>

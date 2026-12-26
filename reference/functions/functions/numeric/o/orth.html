@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; orth</div>
 </header>
-<h1>orth</h1>
+<h1 id="orth">orth</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/linalg-svd-extra.ts"><code>functions/src/numeric/linalg-svd-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">orth(a: number[][], opts?: OrthOptions): number[][]
 orth(a: VectorMatrix, opts?: OrthOptions): OutputMatrix</code></pre>
 <p>Orthonormal basis of a matrix range (MATLAB <code>orth</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>orth(A)</code> returns the columns of an orthonormal basis of <code>A</code>'s range, via the SVD; the count is the numerical rank, and the result satisfies <code>A = Q R</code> up to scaling in the range.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The two columns of this matrix are already near-orthogonal:</p>
 <pre><code class="language-ts">orth([
   [3, 1],
   [4, 2],
 ]); // =&gt; [[0.5760484367663208, 0.8174155604703633], [0.8174155604703633, -0.5760484367663209]]</code></pre>
-<h2>See Also</h2>
-<p><code>svds</code> of the same module reads the singular values, and the matrix package's <code>qr</code> carries the factorized form.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../s-3/svds.html"><code>svds</code></a> of the same module reads the singular values, and the matrix package's <a href="../../factories/m-r/qr.html"><code>qr</code></a> carries the factorized form.</p>
 </div>
 </body>
 </html>

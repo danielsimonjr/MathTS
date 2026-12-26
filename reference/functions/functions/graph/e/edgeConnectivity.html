@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; edgeConnectivity</div>
 </header>
-<h1>edgeConnectivity</h1>
+<h1 id="edgeconnectivity">edgeConnectivity</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1659/structural-measures.ts"><code>functions/src/graph/parity-1659/structural-measures.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">edgeConnectivity(input: GraphInput, s?: GraphNodeRef, t?: GraphNodeRef): number</code></pre>
 <p><strong>See Also:</strong> <a href="../c/condensation.html"><code>condensation</code></a> · <a href="../c/connectedGraphComponents.html"><code>connectedGraphComponents</code></a> · <a href="../d/degreeCentrality.html"><code>degreeCentrality</code></a> · <a href="eccentricityCentrality.html"><code>eccentricityCentrality</code></a> · <a href="edgeBetweennessCentrality.html"><code>edgeBetweennessCentrality</code></a> · <a href="../g-1/globalClusteringCoefficient.html"><code>globalClusteringCoefficient</code></a> · <a href="../g-1/graphAssortativity.html"><code>graphAssortativity</code></a> · <a href="../g-1/graphDiameter.html"><code>graphDiameter</code></a></p>
 <p>Global edge connectivity, or the local edge connectivity between two vertices.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>edgeConnectivity(g)</code> is the smallest number of edges whose removal disconnects the graph.</li><li><code>edgeConnectivity(g, s, t)</code> is the smallest number of edges whose removal disconnects <code>s</code> from <code>t</code>; passing only one endpoint throws <code>TypeError</code>.</li><li>Edge multiplicities count, so a parallel edge raises the value.</li><li>An empty, single-vertex or disconnected graph reports <code>0</code>, and <code>s === t</code> reports <code>0</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">edgeConnectivity(cycleGraph(4)); // =&gt; 2
 edgeConnectivity(pathGraph(4)); // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../v-1/vertexConnectivity.html"><code>vertexConnectivity</code></a>, <a href="../i-2/isKEdgeConnectedGraph.html"><code>isKEdgeConnectedGraph</code></a>, <a href="edgeBetweennessCentrality.html"><code>edgeBetweennessCentrality</code></a>.</p>
 </div>
 </body>

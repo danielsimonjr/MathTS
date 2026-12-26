@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; fromfunction</div>
 </header>
-<h1>fromfunction</h1>
+<h1 id="fromfunction">fromfunction</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/array-creation/grids.ts"><code>functions/src/typed/array-creation/grids.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">fromfunction&lt;T&gt;(fn: (...coords: number[]) =&gt; T, shape: number | readonly number[]): NestedValues&lt;T&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../i-1/indices.html"><code>indices</code></a> · <a href="../m-1/meshgrid.html"><code>meshgrid</code></a> · <a href="../n-1/ndgrid.html"><code>ndgrid</code></a></p>
 <p>Build an array by evaluating a function at every coordinate index (<code>numpy.fromfunction</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fn</code> — Function of one number per axis: <code>fn(i_0, i_1, ...)</code>.</li><li><code>shape</code> — Shape of the grid.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">fromfunction((i, j) =&gt; i + 10 * j, [2, 2]); // =&gt; [[0, 10], [1, 11]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-1/indices.html"><code>indices</code></a> gives the raw index arrays, <a href="../n-1/ndgrid.html"><code>ndgrid</code></a> spreads coordinate vectors.</p>
 </div>
 </body>

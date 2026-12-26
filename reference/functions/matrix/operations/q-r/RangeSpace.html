@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; RangeSpace</div>
 </header>
-<h1>RangeSpace</h1>
+<h1 id="rangespace">RangeSpace</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/exact-forms/rank-forms.ts"><code>matrix/src/operations/exact-forms/rank-forms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,17 +57,17 @@ th { background: var(--surface); }
 RangeSpace(A: ExactMatrixInput, options?: RankToleranceOptions): ExactMatrixEntry[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../d/DrazinInverse.html"><code>DrazinInverse</code></a> · <a href="RankDecomposition.html"><code>RankDecomposition</code></a></p>
 <p>Orthonormal basis of the column space (range) of a matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>RangeSpace(A, options?)</code> returns a basis of <code>range(A)</code> as a list of columns: exact integer/rational inputs go through the reduced echelon form (giving pivot columns), float inputs through the SVD with the rank threshold, complex inputs through an orthonormalized pivot-column set.</li><li>The tolerance follows <code>options</code> (<code>RankToleranceOptions</code>, relative to the largest singular value by default).</li></ul>
-<h2>Options</h2>
-<ul><li><code>options.tolerance</code> / <code>options.relTol</code> — rank threshold of the basis selection.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="options">Options</h2>
+<ul><li><code>options.tolerance</code> sets a relative rank threshold for floating-point data. The default is <code>max(rows, columns) * 2^-52</code>. Exact inputs ignore this threshold.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">RangeSpace([
   [1, 0],
   [1, 0],
 ]).length; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="RankDecomposition.html"><code>RankDecomposition</code></a> factors the matrix instead, and <code>null</code>-space routines in <code>functions</code> give the complementary space.</p>
 </div>
 </body>

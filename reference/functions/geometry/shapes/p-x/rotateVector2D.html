@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">shapes</a> &rsaquo; rotateVector2D</div>
 </header>
-<h1>rotateVector2D</h1>
+<h1 id="rotatevector2d">rotateVector2D</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/shapes/transforms.ts"><code>geometry/src/shapes/transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -57,16 +57,16 @@ th { background: var(--surface); }
 rotateVector2D(a: VectorMatrix, angle: number): OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="projectVector.html"><code>projectVector</code></a> · <a href="reflectVector.html"><code>reflectVector</code></a> · <a href="rotateVector3D.html"><code>rotateVector3D</code></a></p>
 <p>Rotates a 2-D vector by an angle in radians (counter-clockwise).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The rotation matrix <code>[cos, −sin; sin, cos]</code> is applied directly; the input length is preserved.</li><li>The angle follows the standard math convention: positive angles rotate counter-clockwise.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">rotateVector2D([1, 0], Math.PI / 2); // =&gt; [6.123233995736766e-17, 1]</code></pre>
 <p>A quarter turn of the x-axis unit vector lands on the y-axis, up to floating-point error.</p>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">rotateVector2D([1, 0], Math.PI / 4); // =&gt; [0.7071067811865476, 0.7071067811865475]</code></pre>
-<h2>See Also</h2>
-<p><code>rotateVector3D</code> rotates about an axis; <code>angle2D</code> measures the angle between two vectors.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="rotateVector3D.html"><code>rotateVector3D</code></a> rotates about an axis; <a href="../a-n/angle2D.html"><code>angle2D</code></a> measures the angle between two vectors.</p>
 </div>
 </body>
 </html>

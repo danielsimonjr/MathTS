@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; symReshape</div>
 </header>
-<h1>symReshape</h1>
+<h1 id="symreshape">symReshape</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-matrix/symbolic-arrays.ts"><code>functions/src/cas/symbolic-matrix/symbolic-arrays.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">symReshape(A: SymArrayInput, m: number | null, n: number | null): string[][]</code></pre>
 <p><strong>See Also:</strong> <a href="symNthroot.html"><code>symNthroot</code></a> · <a href="symSort.html"><code>symSort</code></a> · <a href="symTranspose.html"><code>symTranspose</code></a> · <a href="symTril.html"><code>symTril</code></a> · <a href="symTriu.html"><code>symTriu</code></a> · <a href="symVertcat.html"><code>symVertcat</code></a></p>
 <p>A symbolic matrix in another shape.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>symReshape(A, m, n)</code> gives the entries in another shape, read and written column by column as in MATLAB; <code>m</code> or <code>n</code> can be <code>null</code> to infer it from the other size.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">symReshape(
   [
     ['a', 'b'],
@@ -68,7 +68,7 @@ th { background: var(--surface); }
   1,
   4
 ); // =&gt; [['a', 'c', 'b', 'd']]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-2/symCat.html"><code>symCat</code></a>, <a href="symSort.html"><code>symSort</code></a>, <a href="../s-2/symDiag.html"><code>symDiag</code></a>.</p>
 </div>
 </body>

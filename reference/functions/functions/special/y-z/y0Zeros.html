@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; y0Zeros</div>
 </header>
-<h1>y0Zeros</h1>
+<h1 id="y0zeros">y0Zeros</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/bessel/bessel-y-derivatives-zeros.ts"><code>functions/src/special/bessel/bessel-y-derivatives-zeros.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,16 +58,16 @@ y0Zeros(nt: number, options: { complex: true }): BesselZeroTable&lt;Complex&gt;
 y0Zeros(nt: number, options: BesselYZerosOptions = {}): BesselZeroTable&lt;number&gt; | BesselZeroTable&lt;Complex&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../s-1/SphericalHankelH1.html"><code>SphericalHankelH1</code></a> · <a href="../s-1/SphericalHankelH2.html"><code>SphericalHankelH2</code></a> · <a href="../w/wrightBessel.html"><code>wrightBessel</code></a> · <a href="y1Zeros.html"><code>y1Zeros</code></a> · <a href="y1pZeros.html"><code>y1pZeros</code></a> · <a href="ynZeros.html"><code>ynZeros</code></a> · <a href="ynpZeros.html"><code>ynpZeros</code></a> · <a href="yvp.html"><code>yvp</code></a></p>
 <p>The first <code>nt</code> zeros of <code>Y_0</code> with the derivative value at each.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>{ zeros, values }</code>: <code>zeros</code> the first <code>nt</code> positive real zeros of <code>Y_0</code>, <code>values</code> the derivative <code>Y_0'</code> at each.</li><li>This is <code>scipy.special.y0_zeros</code>, but the sign of the SciPy value has been corrected: SciPy documents <code>Y_0'(z)</code> and computes <code>Y_1(z)</code>, so the value here is the positive one that <code>Y_0'</code> really takes.</li><li><code>{ complex: true }</code> returns the complex zeros with a positive imaginary part instead, above the negative real axis; the conjugates are zeros on the other side of the branch cut.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">y0Zeros(2).zeros[0]; // =&gt; 0.8935769662791675
 y0Zeros(2).zeros[1]; // =&gt; 3.9576784193148584
 y0Zeros(2).values[0]; // =&gt; 0.8794208024971949</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">y0Zeros(1, { complex: true }).zeros[0].re; // =&gt; -2.403016631993776</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="y1Zeros.html"><code>y1Zeros</code></a>, <a href="ynZeros.html"><code>ynZeros</code></a>.</p>
 </div>
 </body>

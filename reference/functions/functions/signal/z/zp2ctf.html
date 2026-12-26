@@ -48,22 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; zp2ctf</div>
 </header>
-<h1>zp2ctf</h1>
+<h1 id="zp2ctf">zp2ctf</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/systems/ctf.ts"><code>functions/src/signal/systems/ctf.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/systems/ctf.ts"><code>signal/src/signal/systems/ctf.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">zp2ctf(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number | undefined, opts: Zp2CtfOptions &amp; { separateGain: true }): ScaledCtfSections&lt;number&gt;
-zp2ctf(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k?: number, opts?: Zp2CtfOptions): CtfSections
-zp2ctf(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k = 1, opts: Zp2CtfOptions = {}): CtfSections | ScaledCtfSections&lt;number&gt;</code></pre>
+<pre><code class="language-ts">zp2ctf(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number | undefined, opts: Zp2CtfOptions &amp; { separateGain: true; }): ScaledCtfSections&lt;number&gt;
+zp2ctf(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k?: number, opts?: Zp2CtfOptions): CtfSections</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/cascade.html"><code>cascade</code></a> · <a href="../c-2/ctf.html"><code>ctf</code></a> · <a href="../c-2/ctf2zp.html"><code>ctf2zp</code></a> · <a href="../c-3/ctffilt.html"><code>ctffilt</code></a> · <a href="../s-1/sos2ctf.html"><code>sos2ctf</code></a></p>
 <p>Zeros, poles and gain to a cascaded transfer function.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>zp2ctf(z, p, k, opts?)</code> pairs the roots as <code>zpk2sos</code> does and returns the <code>B</code> and <code>A</code> rows of the sections, with <code>sectionOrder</code> grouping more than two orders and the gain spread evenly by default (MATLAB <code>zp2ctf</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">zp2ctf([], [-0.5], 1).B; // =&gt; [[1, 0, 0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-2/ctf2zp.html"><code>ctf2zp</code></a> factors it back.</p>
 </div>
 </body>

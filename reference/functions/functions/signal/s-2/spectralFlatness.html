@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; spectralFlatness</div>
 </header>
-<h1>spectralFlatness</h1>
+<h1 id="spectralflatness">spectralFlatness</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/measurements/spectral-shape.ts"><code>functions/src/signal/measurements/spectral-shape.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/measurements/spectral-shape.ts"><code>signal/src/signal/measurements/spectral-shape.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">spectralFlatness(x: unknown, f: number | SignalInput, opts?: SpectralShapeOptions): SpectralFlatnessResult</code></pre>
 <p><strong>See Also:</strong> <a href="../i-3/instbw.html"><code>instbw</code></a> · <a href="../i-3/instfreq.html"><code>instfreq</code></a> · <a href="spectralCrest.html"><code>spectralCrest</code></a> · <a href="spectralEntropy.html"><code>spectralEntropy</code></a> · <a href="spectralKurtosis.html"><code>spectralKurtosis</code></a> · <a href="spectralSkewness.html"><code>spectralSkewness</code></a></p>
 <p>Spectral flatness.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>spectralFlatness(x, f, opts?)</code> returns <code>{ flatness, spread, centroid }</code>: the geometric mean of the spectrum over its arithmetic mean, per frame (MATLAB <code>spectralFlatness</code>).</li><li>A flat spectrum gives 1 and a single line gives 0.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">spectralFlatness([1, 2, 3], [0, 1, 2]).flatness; // =&gt; [0.9085602964160697]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="spectralEntropy.html"><code>spectralEntropy</code></a> normalizes the same impression by the log of the bin count.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; pidstd</div>
 </header>
-<h1>pidstd</h1>
+<h1 id="pidstd">pidstd</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/model-data/pid-controllers.ts"><code>functions/src/control/model-data/pid-controllers.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">pidstd(Kp: number | LtiModelInput | PidController = 1, Ti: number | PidOptions = Number.POSITIVE_INFINITY, Td = 0, N = Number.POSITIVE_INFINITY, options?: PidOptions): PidController</code></pre>
 <p><strong>See Also:</strong> <a href="pid.html"><code>pid</code></a> · <a href="pid2.html"><code>pid2</code></a> · <a href="piddata.html"><code>piddata</code></a> · <a href="pidstd2.html"><code>pidstd2</code></a> · <a href="pidstddata.html"><code>pidstddata</code></a></p>
 <p>Standard-form PID controller <code>C = Kp (1 + 1/(Ti s) + Td s/(Td/N s + 1))</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>Ti</code> defaults to <code>Infinity</code>, which means no integral action, and <code>Td</code> to <code>0</code>.</li><li><code>N</code> defaults to <code>Infinity</code>, which means no derivative filter.</li><li><code>options</code> sets the sample time and the integrator formulas, as for <a href="pid.html"><code>pid</code></a>.</li><li>The parallel integral gain is <code>Kp / Ti</code>, so <code>pidstd(2, 4)</code> reports <code>Ki = 0.5</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">pidstd(2, 4, 0.5, 10).Ki; // =&gt; 0.5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="pid.html"><code>pid</code></a>, <a href="pidstd2.html"><code>pidstd2</code></a>, <a href="pidstddata.html"><code>pidstddata</code></a>.</p>
 </div>
 </body>

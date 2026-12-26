@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; bartlettHannWindow</div>
 </header>
-<h1>bartlettHannWindow</h1>
+<h1 id="bartletthannwindow">bartlettHannWindow</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/windows-waveforms/windows-extra-families.ts"><code>functions/src/signal/windows-waveforms/windows-extra-families.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/windows-waveforms/windows-extra-families.ts"><code>signal/src/signal/windows-waveforms/windows-extra-families.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">bartlettHannWindow(n: number, opts?: WindowOptions): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="barthann.html"><code>barthann</code></a> · <a href="barthannwin.html"><code>barthannwin</code></a> · <a href="blackmanNuttallWindow.html"><code>blackmanNuttallWindow</code></a> · <a href="../c-1/cauchyWindow.html"><code>cauchyWindow</code></a> · <a href="../c-1/chebwin.html"><code>chebwin</code></a> · <a href="../c-2/connesWindow.html"><code>connesWindow</code></a> · <a href="../c-2/costaper.html"><code>costaper</code></a> · <a href="../d-2/dirichletWindow.html"><code>dirichletWindow</code></a></p>
 <p>Bartlett-Hann window on the Wolfram domain.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>bartlettHannWindow(n, opts?)</code> samples the Bartlett-Hann window on <code>[-1/2, 1/2]</code> as the Wolfram Language does; the result matches <code>barthann</code> for the same length here.</li><li><code>opts</code> carries <code>sym</code> (default <code>true</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">bartlettHannWindow(5); // =&gt; [0, 0.5, 1, 0.5, 0]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="barthann.html"><code>barthann</code></a> is the SciPy form of the same window.</p>
 </div>
 </body>

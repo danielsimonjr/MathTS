@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; copyto</div>
 </header>
-<h1>copyto</h1>
+<h1 id="copyto">copyto</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/array-manipulation/broadcasting.ts"><code>functions/src/typed/array-manipulation/broadcasting.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">copyto&lt;TDst extends unknown[] | NumericTypedArray&gt;(dst: TDst, src: ArrayManipulationInput, whereOrOptions?: CopytoOptions | ArrayManipulationInput): TDst</code></pre>
 <p><strong>See Also:</strong> <a href="../b-2/broadcastArrays.html"><code>broadcastArrays</code></a> · <a href="../b-2/broadcastShapes.html"><code>broadcastShapes</code></a> · <a href="../b-2/broadcastTo.html"><code>broadcastTo</code></a> · <a href="../b-2/bsxfun.html"><code>bsxfun</code></a></p>
 <p>Write flat row-major values into an existing mutable nested array in place, with broadcasting and an optional boolean mask.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><a href="../d-1/dst.html"><code>dst</code></a> — Existing mutable nested array; written in place.</li><li><code>src</code> — Values to write, broadcast to the shape of <a href="../d-1/dst.html"><code>dst</code></a>.</li><li><code>options</code> — Optional <code>{ mask }</code> of truthy/falsy values selecting which entries receive the write.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">copyto([[0, 0]], [7, 8]); // =&gt; [[7, 8]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../b-2/broadcastTo.html"><code>broadcastTo</code></a> produces a fresh array instead.</p>
 </div>
 </body>

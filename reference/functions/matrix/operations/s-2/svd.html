@@ -48,25 +48,35 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; svd</div>
 </header>
-<h1>svd</h1>
+<h1 id="svd">svd</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/svd/svd.ts"><code>matrix/src/operations/svd/svd.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">svd&lt;const TOpts extends SVDOptions | 'econ' | 'full' | undefined = undefined&gt;(matrix: DecompositionMatrixInput, options?: TOpts): SVDReturn&lt;TOpts&gt;</code></pre>
 <p>Singular value decomposition <code>A = U·diag(S)·Vᵀ</code>.</p>
-<h2>Details</h2>
-<ul><li><code>svd(A, options?)</code> returns <code>{ U, S, V }</code> (or <code>{ U, S, Vh? ... }</code> — see the source type <code>SvdResult</code> for the exact keys) for dense 2-D input; <code>fullMatrices</code> (default <code>false</code>) pads the factors to full size and <code>computeUv: false</code> returns only <code>S</code>.</li><li><code>S</code> comes out in descending order.</li></ul>
-<h2>Options</h2>
+<h2 id="details">Details</h2>
+<ul><li><code>svd(A)</code> returns <code>{ U, S, V, rank }</code>. The columns of <code>U</code> and <code>V</code> hold the left and right singular vectors. The estimated rank counts numerically significant singular values.</li><li><code>S</code> comes out in descending order.</li></ul>
+<h2 id="options">Options</h2>
 <ul><li><code>options.fullMatrices</code> — full-size <code>U</code>, <code>V</code> when <code>true</code> (default <code>false</code>).</li><li><code>options.computeUv</code> — skip the factors when <code>false</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = svd([
   [3, 0],
   [0, 4],
 ]);
 r.S; // =&gt; [4, 3]</code></pre>
-<h2>See Also</h2>
+<h3 id="options-1">Options</h3>
+<p>When only the singular values are needed, request the array directly.</p>
+<pre><code class="language-ts">svd(
+  [
+    [3, 0],
+    [0, 4],
+    [0, 0],
+  ],
+  { computeUv: false }
+); // =&gt; [4, 3]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-3/svdvals.html"><code>svdvals</code></a> drops the factors and <a href="svdBatched.html"><code>svdBatched</code></a> batches pages.</p>
 </div>
 </body>

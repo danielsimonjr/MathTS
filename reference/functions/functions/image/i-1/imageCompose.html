@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imageCompose</div>
 </header>
-<h1>imageCompose</h1>
+<h1 id="imagecompose">imageCompose</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/image-frames.ts"><code>functions/src/image/img-objects/image-frames.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/image-frames.ts"><code>image/src/img-objects/image-frames.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">imageCompose&lt;T extends RasterImage&gt;(image: T, overlay: RasterImage, options: ImageComposeOptions = {}): T</code></pre>
+<pre><code class="language-ts">imageCompose&lt;T extends RasterImage&gt;(image: T, overlay: RasterImage, options?: ImageComposeOptions): T</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/borderDimensions.html"><code>borderDimensions</code></a> · <a href="imageAssemble.html"><code>imageAssemble</code></a> · <a href="imageCrop.html"><code>imageCrop</code></a> · <a href="../i-2/imagePad.html"><code>imagePad</code></a> · <a href="../i-2/imagePartition.html"><code>imagePartition</code></a> · <a href="../i-2/imageReflect.html"><code>imageReflect</code></a> · <a href="../i-2/imageResize.html"><code>imageResize</code></a> · <a href="../i-3/imageTake.html"><code>imageTake</code></a></p>
 <p>Lays an overlay image over a base image (Wolfram <code>ImageCompose</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imageCompose(image, overlay, options?)</code> blends <code>(1 - opacity) <em> image + opacity </em> overlay</code> where the overlay covers, centred by <code>options.position</code> (default: the base's centre); the result has the base's size.</li><li><code>options.opacity</code> is a number in <code>[0, 1]</code> (default <code>1</code>) or a per-overlay-pixel alpha plane matching the overlay size.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Half strength.</p>
 <pre><code class="language-ts">imageCompose([[0, 0]], [[1, 1]], { opacity: 0.5 }); // =&gt; [[0.5,0.5]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../b-1/blend.html"><code>blend</code></a> mixes whole images positionally, and <a href="../a/alphaChannel.html"><code>alphaChannel</code></a> carries per-pixel alpha.</p>
 </div>
 </body>

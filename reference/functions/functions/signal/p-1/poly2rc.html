@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; poly2rc</div>
 </header>
-<h1>poly2rc</h1>
+<h1 id="poly2rc">poly2rc</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/linear-prediction/reflection-conversions.ts"><code>functions/src/signal/linear-prediction/reflection-conversions.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/linear-prediction/reflection-conversions.ts"><code>signal/src/signal/linear-prediction/reflection-conversions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">poly2rc(a: SignalInput, e = 0): ReflectionResult</code></pre>
+<pre><code class="language-ts">poly2rc(a: SignalInput, e?: number): ReflectionResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a/ac2poly.html"><code>ac2poly</code></a> · <a href="../a/ac2rc.html"><code>ac2rc</code></a> · <a href="../i-3/is2rc.html"><code>is2rc</code></a> · <a href="../l/lar2rc.html"><code>lar2rc</code></a> · <a href="../l/lsf2poly.html"><code>lsf2poly</code></a> · <a href="poly2ac.html"><code>poly2ac</code></a> · <a href="poly2lsf.html"><code>poly2lsf</code></a> · <a href="../r-1/rc2ac.html"><code>rc2ac</code></a></p>
 <p>Reflection coefficients of a prediction polynomial.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>poly2rc(a, e?)</code> steps the prediction-error filter <code>a</code> down level by level (scaled so that <code>a[0]</code> is 1) and returns the reflection coefficients and the zero-lag autocorrelation <code>r0</code>.</li><li><code>e</code> is the power of the prediction error (default 0, which makes <code>r0</code> 0 as in MATLAB).</li><li>A reflection coefficient of exactly 1 in magnitude on the way down throws a <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">poly2rc([1, 0.5], 1).k; // =&gt; [0.5]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r-1/rc2poly.html"><code>rc2poly</code></a> is the inverse map, <a href="../a/ac2rc.html"><code>ac2rc</code></a> reads the coefficients from an autocorrelation, and <a href="poly2lsf.html"><code>poly2lsf</code></a> is the line-spectral parameter set.</p>
 </div>
 </body>

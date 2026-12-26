@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">finance</a> &rsaquo; cnper</div>
 </header>
-<h1>cnper</h1>
+<h1 id="cnper">cnper</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/finance/tvm.ts"><code>functions/src/finance/tvm.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">cnper(rate: number, pvValue: number, fvValue: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="crate.html"><code>crate</code></a> · <a href="cumint.html"><code>cumint</code></a> · <a href="cumprn.html"><code>cumprn</code></a> · <a href="fv.html"><code>fv</code></a> · <a href="ipmt.html"><code>ipmt</code></a> · <a href="nper.html"><code>nper</code></a> · <a href="../p-t/pmt.html"><code>pmt</code></a> · <a href="../p-t/ppmt.html"><code>ppmt</code></a></p>
 <p>Number of periods for an investment to grow from <code>pv</code> to <code>fv</code> at a fixed rate.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>cnper(rate, pv, fv) = ln(fv / pv) / ln(1 + rate)</code>, matching Mathcad <code>cnper</code> and Excel <code>PDURATION</code>.</li><li><code>pv</code> and <code>fv</code> must share the same sign; returns <code>NaN</code> when <code>rate &lt;= -1</code> or <code>fv / pv &lt;= 0</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">cnper(0.07, 1000, 2000); // =&gt; 10.244768351058719</code></pre>
-<h2>See Also</h2>
-<p><code>crate</code>, <code>nper</code>, and <code>rate</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="crate.html"><code>crate</code></a>, <a href="nper.html"><code>nper</code></a>, and <a href="../p-t/rate.html"><code>rate</code></a>.</p>
 </div>
 </body>
 </html>

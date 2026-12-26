@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">trig-dispatch</a> &rsaquo; asec</div>
 </header>
-<h1>asec</h1>
+<h1 id="asec">asec</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-trigonometry"><code>@danielsimonjr/mathts-trigonometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/trigonometry/src/trig-dispatch/trigonometry.ts"><code>trigonometry/src/trig-dispatch/trigonometry.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,19 +60,21 @@ asec(a: number[]): (number | Complex)[]
 asec(a: number[][]): (number | Complex)[][]
 asec(a: readonly ElementwiseLeaf[]): unknown[]
 asec(a: DenseMatrix): DenseMatrix | (number | Complex)[][]
-asec(a: SparseMatrix): SparseMatrix | (number | Complex)[][]</code></pre>
+asec(a: SparseMatrix): SparseMatrix | (number | Complex)[][]
+asec(a: Fraction): number | Complex
+asec(a: unknown): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="acos.html"><code>acos</code></a> · <a href="acosh.html"><code>acosh</code></a> · <a href="acot.html"><code>acot</code></a> · <a href="acsc.html"><code>acsc</code></a> · <a href="asin.html"><code>asin</code></a> · <a href="asinh.html"><code>asinh</code></a> · <a href="atan.html"><code>atan</code></a> · <a href="atan2.html"><code>atan2</code></a></p>
 <p>Inverse secant (arc secant) in radians.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>A real argument with <code>|x| &gt;= 1</code> returns <code>Math.acos(1 / x)</code>; a real argument with <code>|x| &lt; 1</code> promotes to <code>Complex</code>.</li><li><code>BigNumber</code> returns <code>acos(1 / a)</code> at the configured precision.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">asec(2); // =&gt; 1.0471975511965979
 asec(1); // =&gt; 0</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">acos(1 / 2) === asec(2); // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>sec</code>, <code>acsc</code>, <code>acot</code>, and the degree-based variant <code>asecd</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../c-s/sec.html"><code>sec</code></a>, <a href="acsc.html"><code>acsc</code></a>, <a href="acot.html"><code>acot</code></a>, and the degree-based variant <a href="asecd.html"><code>asecd</code></a>.</p>
 </div>
 </body>
 </html>

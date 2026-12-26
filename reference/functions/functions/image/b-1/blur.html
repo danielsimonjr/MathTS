@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; blur</div>
 </header>
-<h1>blur</h1>
+<h1 id="blur">blur</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/wolfram-filters.ts"><code>functions/src/image/img-objects/wolfram-filters.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/wolfram-filters.ts"><code>image/src/img-objects/wolfram-filters.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">blur&lt;T extends RasterImage&gt;(image: T, radius: number = 2, options: BlurOptions = {}): T</code></pre>
+<pre><code class="language-ts">blur&lt;T extends RasterImage&gt;(image: T, radius?: number, options?: BlurOptions): T</code></pre>
 <p><strong>See Also:</strong> <a href="brightnessEqualize.html"><code>brightnessEqualize</code></a> · <a href="../c/curvatureFlowFilter.html"><code>curvatureFlowFilter</code></a> · <a href="../f/fourierDCTFilter.html"><code>fourierDCTFilter</code></a> · <a href="../g/gaborFilter.html"><code>gaborFilter</code></a> · <a href="../g/gradientOrientationFilter.html"><code>gradientOrientationFilter</code></a> · <a href="../h/histogramTransform.html"><code>histogramTransform</code></a> · <a href="../i-1/imageDeconvolve.html"><code>imageDeconvolve</code></a> · <a href="../k-l/laplacianGaussianFilter.html"><code>laplacianGaussianFilter</code></a></p>
 <p>Gaussian or box blur (Wolfram <code>GaussianBlur</code>/<code>BoxBlur</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>blur(image, radius?, options?)</code> smooths per plane with a Gaussian of pixel-radius <code>radius</code> (default <code>2</code>), or a box average with <code>options.method: 'box'</code>.</li><li>Radius 0 is the identity; colour images blur per plane.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Radius 0 leaves the image alone.</p>
 <pre><code class="language-ts">blur(
   [
@@ -68,7 +68,7 @@ th { background: var(--surface); }
   ],
   0
 ); // =&gt; [[1,0],[0,1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-v/sharpen.html"><code>sharpen</code></a> is the unsharp counterpart, and <a href="../i-4/imgaussfilt.html"><code>imgaussfilt</code></a> is the MATLAB surface.</p>
 </div>
 </body>

@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; pwelch</div>
 </header>
-<h1>pwelch</h1>
+<h1 id="pwelch">pwelch</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/spectral/welch-estimates.ts"><code>functions/src/signal/spectral/welch-estimates.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/spectral/welch-estimates.ts"><code>signal/src/signal/spectral/welch-estimates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">pwelch(x: SignalInput, opts?: AveragedSpectrumOptions): PowerSpectrumResult</code></pre>
 <p><strong>See Also:</strong> <a href="../p-1/PeriodogramArray.html"><code>PeriodogramArray</code></a> · <a href="../c-2/cpsd.html"><code>cpsd</code></a> · <a href="../t/tfestimate.html"><code>tfestimate</code></a> · <a href="../w-y/welch.html"><code>welch</code></a></p>
 <p>Power spectral density by Welch's method (MATLAB defaults).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>pwelch(x, opts?)</code> averages windowed segment periodograms with the defaults of MATLAB <code>pwelch</code>: eight segments with half overlap (<code>nperseg = floor(n / 4.5)</code>), a symmetric Hamming window, no detrend, and a DFT of <code>max(256, nextpow2)</code> points.</li><li>The result is <code>{ psd, frequencies }</code>, one-sided by default.</li><li>Options: <code>nperseg</code>, <code>noverlap</code>, <code>nfft</code>, <code>window</code>, <code>fs</code>, <code>average</code> (<code>'mean'</code> or <code>'median'</code>), <code>onesided</code> and <code>detrend</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">pwelch([0, 1, 0, -1], { nperseg: 4, nfft: 4 }).psd; // =&gt; [0.3972134156515934, 1.2055731686968125, 0.3972134156515934]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../w-y/welch.html"><code>welch</code></a> changes the defaults to those of SciPy.</p>
 </div>
 </body>

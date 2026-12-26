@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; setVertexCapacity</div>
 </header>
-<h1>setVertexCapacity</h1>
+<h1 id="setvertexcapacity">setVertexCapacity</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1661/vertex-accessors.ts"><code>functions/src/graph/parity-1661/vertex-accessors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,14 +58,14 @@ setVertexCapacity(input: GraphInput, vertex: GraphNodeRef, capacity: number): Gr
 setVertexCapacity(input: GraphInput, vertexOrCapacities: GraphNodeRef | readonly number[], capacity?: number): Graph</code></pre>
 <p><strong>See Also:</strong> <a href="../h/hasVertex.html"><code>hasVertex</code></a> · <a href="../i-2/isVertexCover.html"><code>isVertexCover</code></a> · <a href="../i-2/isVertexWeightedGraph.html"><code>isVertexWeightedGraph</code></a> · <a href="../i-2/isWeightedGraph.html"><code>isWeightedGraph</code></a> · <a href="setVertexWeight.html"><code>setVertexWeight</code></a> · <a href="../v-1/vertexAdd.html"><code>vertexAdd</code></a> · <a href="../v-1/vertexCapacity.html"><code>vertexCapacity</code></a> · <a href="../v-1/vertexContract.html"><code>vertexContract</code></a></p>
 <p>Return a new graph with vertex capacities.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>setVertexCapacity(g, capacities)</code> replaces every capacity in vertex order, and <code>setVertexCapacity(g, vertex, capacity)</code> sets one.</li><li>A capacity of <code>Infinity</code> means no limit.</li><li>The capacity is stored in the vertex attribute <code>capacity</code> and read back by <a href="../v-1/vertexCapacity.html"><code>vertexCapacity</code></a>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">numNodes(setVertexCapacity(cycleGraph(4), [1, 1, 1, 1])); // =&gt; 4</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">vertexCapacity(setVertexCapacity(cycleGraph(4), 0, 3), 0); // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../v-1/vertexCapacity.html"><code>vertexCapacity</code></a>, <a href="setVertexWeight.html"><code>setVertexWeight</code></a>, <a href="setEdgeCapacity.html"><code>setEdgeCapacity</code></a>.</p>
 </div>
 </body>

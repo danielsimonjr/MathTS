@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; shortCircuitOr</div>
 </header>
-<h1>shortCircuitOr</h1>
+<h1 id="shortcircuitor">shortCircuitOr</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/array-ops/comparisons.ts"><code>functions/src/typed/array-ops/comparisons.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">shortCircuitOr(a: ShortCircuitOperand, b: ShortCircuitOperand, ...rest: ShortCircuitOperand[]): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="../a-1/allclose.html"><code>allclose</code></a> · <a href="../a-1/arrayEqual.html"><code>arrayEqual</code></a> · <a href="../a-1/arrayEquiv.html"><code>arrayEquiv</code></a> · <a href="../g/greater.html"><code>greater</code></a> · <a href="../g/greaterEqual.html"><code>greaterEqual</code></a> · <a href="../i-1/isapprox.html"><code>isapprox</code></a> · <a href="../i-1/isclose.html"><code>isclose</code></a> · <a href="../l-3/less.html"><code>less</code></a></p>
 <p>MATLAB scalar short-circuit <code>||</code>: evaluate the first operand, and the second only when needed.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>a</code>, <code>b</code> — Operands convertible to logical scalars; non-scalars and <code>NaN</code> throw <code>TypeError</code>. A thunk operand is called lazily.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">shortCircuitOr(false, () =&gt; true); // =&gt; true
 shortCircuitOr(true, () =&gt; {
   throw new Error('not evaluated');
 }); // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>arrayAny</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../o/or.html"><code>or</code></a> combines already evaluated operands.</p>
 </div>
 </body>
 </html>

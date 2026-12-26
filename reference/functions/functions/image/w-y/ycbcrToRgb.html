@@ -48,23 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; ycbcrToRgb</div>
 </header>
-<h1>ycbcrToRgb</h1>
+<h1 id="ycbcrtorgb">ycbcrToRgb</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathcad/color-spaces.ts"><code>functions/src/image/img-mathcad/color-spaces.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathcad/color-spaces.ts"><code>image/src/img-mathcad/color-spaces.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">ycbcrToRgb(image: NDImage, options: YcbcrOptions = {}): NDImage</code></pre>
+<pre><code class="language-ts">ycbcrToRgb(image: NDImage, options?: YcbcrOptions): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="../h/hlsToRgb.html"><code>hlsToRgb</code></a> · <a href="../h/hsvToRgb.html"><code>hsvToRgb</code></a> · <a href="../r/rgbToHls.html"><code>rgbToHls</code></a> · <a href="../r/rgbToHsv.html"><code>rgbToHsv</code></a> · <a href="../r/rgbToYcbcr.html"><code>rgbToYcbcr</code></a> · <a href="../r/rgbToYiq.html"><code>rgbToYiq</code></a> · <a href="yiqToRgb.html"><code>yiqToRgb</code></a></p>
 <p>YCbCr to RGB, the exact inverse of <a href="../r/rgbToYcbcr.html"><code>rgbToYcbcr</code></a> (Mathcad <code>ycbcr_to_rgb</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ycbcrToRgb(image, options?)</code> reads <code>[y, cb, cr]</code> along the last axis of any-rank array and writes <code>[r, g, b]</code> unsaturated.</li><li><code>range: 'full'</code> (default) or <code>range: 'studio'</code> must be the range that produced the input, or the luma offset and chroma scales disagree.</li><li>The output is not clipped, so out-of-gamut chroma can leave <code>[0, 1]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ycbcrToRgb(rgbToYcbcr([0.2, 0.55, 0.9])); // =&gt; [0.2,0.55,0.9]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>The full-range white <code>[1, 0.5, 0.5]</code> returns to <code>[1, 1, 1]</code>.</p>
 <pre><code class="language-ts">ycbcrToRgb([1, 0.5, 0.5]); // =&gt; [1,1,1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r/rgbToYcbcr.html"><code>rgbToYcbcr</code></a> is the forward map, and <a href="yiqToRgb.html"><code>yiqToRgb</code></a> is the NTSC inverse pair.</p>
 </div>
 </body>

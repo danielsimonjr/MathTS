@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; LeastSquaresFit</div>
 </header>
-<h1>LeastSquaresFit</h1>
+<h1 id="leastsquaresfit">LeastSquaresFit</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/regression-fits/named-curve-fits.ts"><code>functions/src/numeric/regression-fits/named-curve-fits.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,15 +58,14 @@ LeastSquaresFit(vx: UnitVectorInput, vy: UnitVectorInput, F: (x: never, b: never
 LeastSquaresFit(vx: UnitVectorInput, vy: UnitVectorInput, F: ((x: number, b: number[]) =&gt; number) | ((x: never, b: never[]) =&gt; NumericOrUnit), guess: UnitVectorInput, conf = 0.95, options: LeastSquaresFitOptions = {}): NumericOrUnit[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../f-1/Fit.html"><code>Fit</code></a> · <a href="../c-1/confidence.html"><code>confidence</code></a> · <a href="../g-h/genfit.html"><code>genfit</code></a> · <a href="lgsfit.html"><code>lgsfit</code></a> · <a href="linfit.html"><code>linfit</code></a> · <a href="lnfit.html"><code>lnfit</code></a> · <a href="../m/medfit.html"><code>medfit</code></a> · <a href="../m/multidfit.html"><code>multidfit</code></a></p>
 <p>Parameter confidence table of a weighted least-squares fit (Mathcad <code>LeastSquaresFit</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>LeastSquaresFit(vx, vy, E, guess, conf?, options?)</code> fits the model <code>E(x, b)</code> by least squares from the guess and returns one row <code>[value, lower, upper]</code> per parameter — the fitted value with its confidence limits at the level <code>conf</code> (default <code>0.95</code>).</li><li><code>options.Stdy</code> carries per-point standard deviations, <code>options.LBUB</code> box bounds, and <code>options.Acc</code> the tolerance.</li><li>Units run end to end like the other Mathcad fits.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A line fit's parameter table:</p>
-<pre><code class="language-ts">LeastSquaresFit([0, 1, 2, 3], [0, 1, 4, 9], (x, b) =&gt; b[0] + b[1] * x, [1, 1]);
-// =&gt; [[-1, -6.0909673656375265, 4.090967365636212], [3, 0.2787634786470874, 5.721236521353541]]</code></pre>
-<h2>See Also</h2>
-<p><code>genfit</code> returns the bare parameters, <a href="../c-1/confidence.html"><code>confidence</code></a> is the two-column variant over raw fits.</p>
+<pre><code class="language-ts">LeastSquaresFit([0, 1, 2, 3], [0, 1, 4, 9], (x, b) =&gt; b[0] + b[1] * x, [1, 1]); // =&gt; [[-1, -6.0909673656375265, 4.090967365636212], [3, 0.2787634786470874, 5.721236521353541]]</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../g-h/genfit.html"><code>genfit</code></a> returns the bare parameters, <a href="../c-1/confidence.html"><code>confidence</code></a> is the two-column variant over raw fits.</p>
 </div>
 </body>
 </html>

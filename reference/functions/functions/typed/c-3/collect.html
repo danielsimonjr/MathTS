@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; collect</div>
 </header>
-<h1>collect</h1>
+<h1 id="collect">collect</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/algebra/expressions.ts"><code>functions/src/typed/algebra/expressions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">collect(expr: string, variable: string | readonly string[]): string</code></pre>
 <p><strong>See Also:</strong> <a href="../e-1/expand.html"><code>expand</code></a> · <a href="../u-v/variables.html"><code>variables</code></a></p>
 <p>Collect like terms of an expression with respect to one variable, several variables, or a symbolic subexpression.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>expr</code> — Expression string.</li><li><code>variable</code> — Variable name, array of variable names, or a symbolic subexpression such as <code>'sin(x)'</code>.</li><li>Terms are grouped by the power of the collected variable; the remaining factors become the coefficient of each power. Non-collected variables and calls free of the collected variable stay symbolic inside the coefficients.</li><li>With an array of variables, terms are first grouped by the first variable, then the coefficient of each power is collected by the rest.</li><li>A polynomial above the degree limit (1000) or with more than 10000 terms throws a <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">collect('a*sin(x) + b*sin(x)', 'sin(x)'); // =&gt; '(a + b)*sin(x)'
 collect('x^2 + 2*x + x', 'x'); // =&gt; 'x^2 + 3*x'
 collect('a*x^2 + b*x^2 + c*x', 'x'); // =&gt; '(a + b)*x^2 + c*x'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e-1/expand.html"><code>expand</code></a> distributes before collecting, and <a href="../f-2/fullSimplify.html"><code>fullSimplify</code></a> runs a full simplification pass.</p>
 </div>
 </body>

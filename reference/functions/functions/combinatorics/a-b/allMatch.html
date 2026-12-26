@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; allMatch</div>
 </header>
-<h1>allMatch</h1>
+<h1 id="allmatch">allMatch</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/predicates.ts"><code>functions/src/combinatorics/predicates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">allMatch&lt;T&gt;(list: readonly T[] | (ArrayLike&lt;T&gt; &amp; ArrayBufferView), pattern: PatternMatcher&lt;T&gt;): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="allTrue.html"><code>allTrue</code></a> · <a href="anyMatch.html"><code>anyMatch</code></a> · <a href="anyTrue.html"><code>anyTrue</code></a> · <a href="../c-e/combinationTable.html"><code>combinationTable</code></a> · <a href="../c-e/containsAll.html"><code>containsAll</code></a> · <a href="../c-e/containsAny.html"><code>containsAny</code></a> · <a href="../c-e/containsExactly.html"><code>containsExactly</code></a> · <a href="../c-e/containsNone.html"><code>containsNone</code></a></p>
 <p>Test whether every element of a list matches a pattern.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>allMatch(list, pattern)</code> returns true exactly when every element matches <code>pattern</code>.</li><li>The pattern can be a predicate, a <code>RegExp</code> for strings, or a literal/structural value; typed arrays are accepted.</li><li>An empty list gives true.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">allMatch(['cat', 'car'], /^ca/); // =&gt; true
 allMatch(['cat', 'dog'], /^ca/); // =&gt; false</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">allMatch([2, 4], (x) =&gt; x &gt; 0); // =&gt; true
 allMatch([], () =&gt; false); // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="anyMatch.html"><code>anyMatch</code></a> for the existential test and <a href="allTrue.html"><code>allTrue</code></a> for a plain predicate.</p>
 </div>
 </body>

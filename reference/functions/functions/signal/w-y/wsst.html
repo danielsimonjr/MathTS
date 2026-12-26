@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; wsst</div>
 </header>
-<h1>wsst</h1>
+<h1 id="wsst">wsst</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/time-scale/coherence-synchrosqueezing.ts"><code>functions/src/signal/time-scale/coherence-synchrosqueezing.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/time-scale/coherence-synchrosqueezing.ts"><code>signal/src/signal/time-scale/coherence-synchrosqueezing.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">wsst(x: SignalInput, opts?: WsstOptions): WsstResult</code></pre>
 <p><strong>See Also:</strong> <a href="wcoherence.html"><code>wcoherence</code></a></p>
 <p>Wavelet synchrosqueezed transform.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>wsst(x, opts?)</code> squeezes the continuous wavelet coefficients along the frequency axis onto the instantaneous ridge, so each component of the signal becomes a sharp line (MATLAB <code>wsst</code>, Daubechies, Lu and Wu 2011).</li><li>The result is <code>{ re, im, frequencies }</code>; the sum of the real parts over all frequencies gives back the signal, except for its mean and what the frequency range cuts off.</li><li>Options: <code>samplingFrequency</code> (default 1), <code>wavelet</code> (<code>'amor'</code> or <code>'bump'</code>), <code>voicesPerOctave</code> (default 32) and <code>extendSignal</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const s = wsst([0, 1, 0, -1], { samplingFrequency: 8 });
 s.frequencies.length; // =&gt; 33</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../t/tfridge.html"><code>tfridge</code></a> traces the ridge instead of squeezing onto it.</p>
 </div>
 </body>

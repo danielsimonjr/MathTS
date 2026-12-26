@@ -48,24 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; iirdesign</div>
 </header>
-<h1>iirdesign</h1>
+<h1 id="iirdesign">iirdesign</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/iir-advanced.ts"><code>functions/src/signal/filters/iir-advanced.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/iir-advanced.ts"><code>signal/src/signal/filters/iir-advanced.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">iirdesign(wp: number | readonly [number, number], ws: number | readonly [number, number], gpass: number, gstop: number, opts?: Omit&lt;IirDesignSpecOptions, 'output'&gt; &amp; { output?: 'ba' }): BaFilter
-iirdesign(wp: number | readonly [number, number], ws: number | readonly [number, number], gpass: number, gstop: number, opts: Omit&lt;IirDesignSpecOptions, 'output'&gt; &amp; { output: 'zpk' }): ZpkFilter
-iirdesign(wp: number | readonly [number, number], ws: number | readonly [number, number], gpass: number, gstop: number, opts: Omit&lt;IirDesignSpecOptions, 'output'&gt; &amp; { output: 'sos' }): number[][]
-iirdesign(wp: number | readonly [number, number], ws: number | readonly [number, number], gpass: number, gstop: number, opts?: IirDesignSpecOptions): IirDesignResult
-iirdesign(wp: number | readonly [number, number], ws: number | readonly [number, number], gpass: number, gstop: number, opts: IirDesignSpecOptions = {}): IirDesignResult</code></pre>
+<pre><code class="language-ts">iirdesign(wp: number | readonly [number, number], ws: number | readonly [number, number], gpass: number, gstop: number, opts?: Omit&lt;IirDesignSpecOptions, 'output'&gt; &amp; { output?: 'ba'; }): BaFilter
+iirdesign(wp: number | readonly [number, number], ws: number | readonly [number, number], gpass: number, gstop: number, opts: Omit&lt;IirDesignSpecOptions, 'output'&gt; &amp; { output: 'zpk'; }): ZpkFilter
+iirdesign(wp: number | readonly [number, number], ws: number | readonly [number, number], gpass: number, gstop: number, opts: Omit&lt;IirDesignSpecOptions, 'output'&gt; &amp; { output: 'sos'; }): number[][]
+iirdesign(wp: number | readonly [number, number], ws: number | readonly [number, number], gpass: number, gstop: number, opts?: IirDesignSpecOptions): IirDesignResult</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/BesselFilterModel.html"><code>BesselFilterModel</code></a> · <a href="../b-1/bessel.html"><code>bessel</code></a> · <a href="../b-1/besselap.html"><code>besselap</code></a> · <a href="../b-1/besself.html"><code>besself</code></a> · <a href="iirfilter.html"><code>iirfilter</code></a> · <a href="../i-3/impinvar.html"><code>impinvar</code></a></p>
 <p>Complete IIR design from passband and stopband specifications.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>iirdesign(wp, ws, gpass, gstop, opts?)</code> estimates the minimum order and the critical frequencies with the order estimator of the family, then designs the filter with <code>iirfilter</code>, matching <code>scipy.signal.iirdesign</code>.</li><li><code>wp</code> and <code>ws</code> are one edge or <code>[low, high]</code> pairs, <code>gpass</code> the maximum passband loss in dB and <code>gstop</code> the minimum stopband attenuation (above <code>gpass</code>).</li><li>Options: <code>ftype</code> (default <code>'ellip'</code>), <code>analog</code>, <code>output</code> (<code>'ba'</code> default, <code>'zpk'</code> or <code>'sos'</code>) and <code>fs</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">iirdesign(0.2, 0.4, 3, 20).b.length; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="iirfilter.html"><code>iirfilter</code></a> designs at a given order, and <a href="../b-2/buttord.html"><code>buttord</code></a> and the other order estimators run inside.</p>
 </div>
 </body>

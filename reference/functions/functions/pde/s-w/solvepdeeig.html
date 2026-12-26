@@ -48,17 +48,17 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; solvepdeeig</div>
 </header>
-<h1>solvepdeeig</h1>
+<h1 id="solvepdeeig">solvepdeeig</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-solvers/solve-eig.ts"><code>functions/src/pde/pde-solvers/solve-eig.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">solvepdeeig(model: PDEModelView | FEModelView, range: readonly [number, number]): EigenResults</code></pre>
 <p>Solves the generalized finite-element eigenvalue problem over an interval (MATLAB <code>solvepdeeig</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>solvepdeeig(model, range)</code> solves <code>K u = λ D u</code> for <code>λ ∈ [range[0], range[1]]</code>; with <code>d = 0</code> and <code>m != 0</code> it solves the squared modal problem <code>K u = λ² M u</code>, and with <code>d = m = 0</code> the unit mass <code>d = 1</code> stands in.</li><li>Returns <code>EigenResults</code> whose <code>Eigenvalues</code> array holds the values found in the interval (one entry on the unit square in the example).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const m = createpde(1);
 m.Geometry = fegeometry({ shape: 'rectangle', x: [0, 1], y: [0, 1] });
 generateMesh(m);
@@ -66,7 +66,7 @@ specifyCoefficients(m, { m: 0, d: 0, c: 1, a: 0, f: 0 });
 applyBoundaryCondition(m, 'dirichlet', 'Edge', [1, 2, 3, 4], { u: 0 });
 const r = solvepdeeig(m, [0, 50]);
 r.kind; // =&gt; 'EigenResults'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="solvepde.html"><code>solvepde</code></a> for the non-eigen solves, and <a href="SchrodingerPDEComponent.html"><code>SchrodingerPDEComponent</code></a> builds <code>H ψ = E ψ</code> models for it.</p>
 </div>
 </body>

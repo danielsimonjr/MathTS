@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; mapAt</div>
 </header>
-<h1>mapAt</h1>
+<h1 id="mapat">mapAt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/wolfram-lists/functional.ts"><code>functions/src/typed/wolfram-lists/functional.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">mapAt&lt;T = unknown&gt;(fn: (value: unknown, index: number) =&gt; unknown, list: readonly T[], pos: WolframPositionSpec): unknown[]</code></pre>
 <p><strong>See Also:</strong> <a href="../b-2/blockMap.html"><code>blockMap</code></a> · <a href="../c-3/composeList.html"><code>composeList</code></a> · <a href="../f-1/foldList.html"><code>foldList</code></a> · <a href="mapApply.html"><code>mapApply</code></a> · <a href="mapIndexed.html"><code>mapIndexed</code></a> · <a href="mapThread.html"><code>mapThread</code></a> · <a href="../n-1/nest.html"><code>nest</code></a> · <a href="../n-1/nestList.html"><code>nestList</code></a></p>
 <p>Map a function at selected positions only.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fn</code> — Function applied at the positions.</li><li><code>expr</code> — Input array.</li><li><code>pos</code> — Positions (or position paths) to map.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">mapAt((x) =&gt; x * 2, [1, 2], [1]); // =&gt; [1, 4]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r-1/replacePart.html"><code>replacePart</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; boundaryMesh</div>
 </header>
-<h1>boundaryMesh</h1>
+<h1 id="boundarymesh">boundaryMesh</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/meshes-polyhedra.ts"><code>geometry/src/regions/meshes-polyhedra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">boundaryMesh(mesh: DiscreteMeshRegionObject | SolidPolyhedronRegionObject): BoundaryMeshRegionObject</code></pre>
 <p><strong>See Also:</strong> <a href="adjacentMeshCells.html"><code>adjacentMeshCells</code></a> · <a href="arrayMesh.html"><code>arrayMesh</code></a> · <a href="augmentedPolyhedron.html"><code>augmentedPolyhedron</code></a> · <a href="beveledPolyhedron.html"><code>beveledPolyhedron</code></a> · <a href="boundaryDiscretizeRegion.html"><code>boundaryDiscretizeRegion</code></a> · <a href="../c/canonicalizePolyhedron.html"><code>canonicalizePolyhedron</code></a> · <a href="../c/concaveHullMesh.html"><code>concaveHullMesh</code></a> · <a href="../c/connectedMeshComponents.html"><code>connectedMeshComponents</code></a></p>
 <p>Extract the <code>(d - 1)</code>-dimensional boundary of a mesh (Mathematica <code>BoundaryMesh</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Accepts a mesh region or polyhedron region; unknown values throw <code>Error</code> (<code>expected a MeshRegion or PolyhedronRegion</code>).</li><li>The result is a <code>BoundaryMeshRegion</code> holding the exterior boundary facets with compacted vertex indices.</li><li>Interior facets (shared by two cells) are removed; boundary facets (one incident cell) are kept.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">boundaryMesh(boundaryDiscretizeRegion(ellipsoid([0, 0, 0], [1, 1, 1]))).kind; // =&gt; &quot;boundaryMesh&quot;</code></pre>
-<h2>See Also</h2>
-<p><code>boundaryDiscretizeRegion</code>, <code>discretizeRegion</code>, and <code>boundaryMeshRegionQ</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="boundaryDiscretizeRegion.html"><code>boundaryDiscretizeRegion</code></a>, <a href="../d-f/discretizeRegion.html"><code>discretizeRegion</code></a>, and <a href="boundaryMeshRegionQ.html"><code>boundaryMeshRegionQ</code></a>.</p>
 </div>
 </body>
 </html>

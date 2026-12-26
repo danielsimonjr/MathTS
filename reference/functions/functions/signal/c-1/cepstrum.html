@@ -48,22 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; cepstrum</div>
 </header>
-<h1>cepstrum</h1>
+<h1 id="cepstrum">cepstrum</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/cepstrum.ts"><code>functions/src/signal/cepstrum.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/cepstrum.ts"><code>signal/src/signal/cepstrum.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">cepstrum(v: readonly number[] | Float64Array): number[]
-cepstrum(v: readonly (readonly number[])[]): number[][]
-cepstrum(v: unknown): number[] | number[][]</code></pre>
+cepstrum(v: readonly (readonly number[])[]): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="cceps.html"><code>cceps</code></a> · <a href="ccepstrum.html"><code>ccepstrum</code></a> · <a href="cepstrogramArray.html"><code>cepstrogramArray</code></a> · <a href="cepstrumArray.html"><code>cepstrumArray</code></a> · <a href="../i-1/icceps.html"><code>icceps</code></a> · <a href="../r-1/rceps.html"><code>rceps</code></a></p>
 <p>Real cepstrum of a vector or matrix columns.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>cepstrum(v)</code> computes <code>Re(IFFT(log(|FFT(v)|)))</code>, matching PTC Mathcad <code>cepstrum(v)</code>.</li><li>A 1-D vector gives a vector; a 2-D matrix processes its columns.</li><li>It delegates to <code>rceps</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">cepstrum([1, 2, 3, 4]); // =&gt; [1.2687934538084569, 0.4023594781085251, 0.22907268296853878, 0.4023594781085251]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r-1/rceps.html"><code>rceps</code></a> adds the minimum-phase reconstruction, and <a href="ccepstrum.html"><code>ccepstrum</code></a> keeps the phase.</p>
 </div>
 </body>

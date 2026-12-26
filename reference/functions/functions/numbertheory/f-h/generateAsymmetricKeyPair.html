@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; generateAsymmetricKeyPair</div>
 </header>
-<h1>generateAsymmetricKeyPair</h1>
+<h1 id="generateasymmetrickeypair">generateAsymmetricKeyPair</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/crypto.ts"><code>functions/src/numbertheory/parity-1662/crypto.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,14 +58,14 @@ th { background: var(--surface); }
 ): Promise&lt;AsymmetricKeyPair&gt;;</code></pre>
 <p><strong>See Also:</strong> <a href="../c-e/decrypt.html"><code>decrypt</code></a> · <a href="../c-e/digitalSignature.html"><code>digitalSignature</code></a> · <a href="../c-e/encrypt.html"><code>encrypt</code></a> · <a href="../p-q/privateKey.html"><code>privateKey</code></a> · <a href="../p-q/publicKey.html"><code>publicKey</code></a> · <a href="../v-z/verifyDigitalSignature.html"><code>verifyDigitalSignature</code></a></p>
 <p>Generate an ECDSA or RSA asymmetric key pair with Web Crypto.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>generateAsymmetricKeyPair(options)</code> returns a Promise for <code>{ publicKey, privateKey }</code>, both portable objects holding JWK data.</li><li>The default is ECDSA on P-256; RSA-OAEP, RSA-PSS, and RSASSA-PKCS1-v1_5 accept a <code>modulusLength</code> such as 2048.</li><li>Curve aliases such as <code>secp256r1</code> are normalized; an unsupported algorithm, curve, or modulus length throws <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-text">const ecdsa = await generateAsymmetricKeyPair({ algorithm: 'ECDSA', curve: 'P-256' });
-ecdsa.publicKey.type; // 'PublicKey'
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">const ecdsa = await generateAsymmetricKeyPair({ algorithm: 'ECDSA', curve: 'P-256' });
+ecdsa.publicKey.type; // =&gt; 'PublicKey'
 const rsa = await generateAsymmetricKeyPair({ algorithm: 'RSA-OAEP', modulusLength: 2048 });</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-q/publicKey.html"><code>publicKey</code></a> and <a href="../p-q/privateKey.html"><code>privateKey</code></a> for wrapping or extracting keys, <a href="../c-e/digitalSignature.html"><code>digitalSignature</code></a> for signing, and <a href="../c-e/encrypt.html"><code>encrypt</code></a> for RSA encryption.</p>
 </div>
 </body>

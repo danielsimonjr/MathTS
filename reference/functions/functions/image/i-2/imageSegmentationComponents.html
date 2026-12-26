@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imageSegmentationComponents</div>
 </header>
-<h1>imageSegmentationComponents</h1>
+<h1 id="imagesegmentationcomponents">imageSegmentationComponents</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-regions/segmentation-components.ts"><code>functions/src/image/img-regions/segmentation-components.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-regions/segmentation-components.ts"><code>image/src/img-regions/segmentation-components.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">imageSegmentationComponents(image: RasterImage, options: ImageSegmentationOptions = {}): Image2D</code></pre>
+<pre><code class="language-ts">imageSegmentationComponents(image: RasterImage, options?: ImageSegmentationOptions): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="imageForestingComponents.html"><code>imageForestingComponents</code></a> · <a href="imageMesh.html"><code>imageMesh</code></a> · <a href="imageSegmentationFilter.html"><code>imageSegmentationFilter</code></a></p>
 <p>Felzenszwalb-Huttenlocher graph segmentation to a label image (Wolfram <code>ImageSegmentationComponents</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imageSegmentationComponents(image, options?)</code> builds the pixel-similarity graph and merges regions with the Felzenszwalb-Huttenlocher rule; <code>options.scale</code> (default <code>1</code>) sizes <code>k</code>, <code>options.sigma</code> (default <code>0.8</code>) smooths first, and <code>options.minSize</code> (default <code>20</code>) removes small regions.</li><li>The output is a label image; non-finite values throw.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Two halves split into two labels.</p>
 <pre><code class="language-ts">imageSegmentationComponents(
   [
@@ -68,7 +68,7 @@ th { background: var(--surface); }
   ],
   { minSize: 1 }
 ).length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="imageSegmentationFilter.html"><code>imageSegmentationFilter</code></a> recolours instead of labelling.</p>
 </div>
 </body>

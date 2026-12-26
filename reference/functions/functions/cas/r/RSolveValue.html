@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; RSolveValue</div>
 </header>
-<h1>RSolveValue</h1>
+<h1 id="rsolvevalue">RSolveValue</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/recurrences/difference-root-reduce.ts"><code>functions/src/cas/recurrences/difference-root-reduce.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">RSolveValue(equations: string | readonly string[], value: string, n = 'n', initialConditions?: Readonly&lt;Record&lt;number, number&gt;&gt;): string</code></pre>
 <p><strong>See Also:</strong> <a href="../d-1/DifferenceRootReduce.html"><code>DifferenceRootReduce</code></a></p>
 <p>The value of an expression at the solution of a recurrence.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>RSolveValue(equations, value, n?, initialConditions?)</code> solves the linear recurrence and returns the requested expression in the sequence as text; free constants are <code>C1</code>, <code>C2</code>, ...</li><li><code>value</code> is an expression in the sequence such as <code>'a(n)'</code>, <code>'a(10)'</code> or <code>'a(n + 1) - a(n)'</code>; <code>n</code> is the index (default <code>'n'</code>).</li><li>Throws a RangeError when <code>value</code> does not contain the sequence of the equations.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">RSolveValue(['a(n+1) == 2*a(n)', 'a(0) == 3'], 'a(n)'); // =&gt; '3*2^n'
 RSolveValue(['a(n+1) == 2*a(n)', 'a(0) == 3'], 'a(5)'); // =&gt; '96'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="RSolve.html"><code>RSolve</code></a>, <a href="RecurrenceTable.html"><code>RecurrenceTable</code></a>, <a href="../s-1/solveRecurrence.html"><code>solveRecurrence</code></a>, <a href="../d-1/DifferenceRootReduce.html"><code>DifferenceRootReduce</code></a>.</p>
 </div>
 </body>

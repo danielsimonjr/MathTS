@@ -48,24 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; spapi</div>
 </header>
-<h1>spapi</h1>
+<h1 id="spapi">spapi</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/bspline-ops.ts"><code>functions/src/numeric/splines-and-interpolation/bspline-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">spapi(knotsOrOrder: number | SplineVectorInput, x: SplineVectorInput, y: SplineVectorInput): BForm
-spapi(knotsOrOrder: readonly [number | SplineVectorInput, number | SplineVectorInput], x: readonly [SplineVectorInput, SplineVectorInput], y: readonly (readonly number[])[]): BForm2D
-spapi(knotsOrOrder: number | SplineVectorInput | readonly [number | SplineVectorInput, number | SplineVectorInput], x: SplineVectorInput | readonly [SplineVectorInput, SplineVectorInput], y: SplineVectorInput | readonly (readonly number[])[])...</code></pre>
+spapi(knotsOrOrder: readonly [number | SplineVectorInput, number | SplineVectorInput], x: readonly [SplineVectorInput, SplineVectorInput], y: readonly (readonly number[])[]): BForm2D</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/Binterp.html"><code>Binterp</code></a> · <a href="../m/make_interp_spline.html"><code>make_interp_spline</code></a> · <a href="spap2.html"><code>spap2</code></a> · <a href="spaps.html"><code>spaps</code></a> · <a href="spcrv.html"><code>spcrv</code></a> · <a href="splev.html"><code>splev</code></a> · <a href="../s-3/splrep.html"><code>splrep</code></a> · <a href="../s-3/spmak.html"><code>spmak</code></a></p>
 <p>Spline interpolation at given knots (MATLAB <code>spapi</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>spapi(k, x, y)</code> interpolates the data with the order-<code>k</code> spline on the Schoenberg-Whitney knots implied by the sites; <code>spapi(knots, x, y)</code> interpolates on explicit knots instead.</li><li>The result is the <code>BForm</code> with one coefficient per site count.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The cubic interpolant of the parabola samples:</p>
 <pre><code class="language-ts">spapi(3, [0, 1, 2, 3], [0, 1, 4, 9]).coefs; // =&gt; [0, 0, 4.5, 9]</code></pre>
-<h2>See Also</h2>
-<p><a href="../c-1/chbpnt.html"><code>chbpnt</code></a>/<code>optknt</code> supply better knots, <a href="spap2.html"><code>spap2</code></a> smooths, and <code>fnval</code> evaluates.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../c-1/chbpnt.html"><code>chbpnt</code></a>/<a href="../o/optknt.html"><code>optknt</code></a> supply better knots, <a href="spap2.html"><code>spap2</code></a> smooths, and <a href="../f-2/fnval.html"><code>fnval</code></a> evaluates.</p>
 </div>
 </body>
 </html>

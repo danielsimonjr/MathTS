@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; lft</div>
 </header>
-<h1>lft</h1>
+<h1 id="lft">lft</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/system-algebra/block-operations.ts"><code>functions/src/control/system-algebra/block-operations.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">lft(sys1: LtiModelInput, sys2: LtiModelInput, nu?: number, ny?: number): StateSpaceModel</code></pre>
 <p><strong>See Also:</strong> <a href="../a-c/appendSystems.html"><code>appendSystems</code></a> · <a href="../d/dualSystemsModel.html"><code>dualSystemsModel</code></a> · <a href="../s-1/systemsConnectionsModel.html"><code>systemsConnectionsModel</code></a> · <a href="../s-1/systemsModelDelete.html"><code>systemsModelDelete</code></a> · <a href="../s-1/systemsModelExtract.html"><code>systemsModelExtract</code></a> · <a href="../s-1/systemsModelMerge.html"><code>systemsModelMerge</code></a> · <a href="../s-1/systemsModelParallelConnect.html"><code>systemsModelParallelConnect</code></a> · <a href="../s-2/systemsModelStateFeedbackConnect.html"><code>systemsModelStateFeedbackConnect</code></a></p>
 <p>Redheffer star product and linear fractional transformation.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The last <code>ny</code> outputs of the first system drive the first <code>ny</code> inputs of the second, and the first <code>nu</code> outputs of the second drive the last <code>nu</code> inputs of the first.</li><li>Without <code>nu</code> and <code>ny</code> the smaller system is absorbed completely, as <code>F_l(sys1, sys2)</code> when it fits into the first system and <code>F_u</code> otherwise.</li><li>Returns a state-space model of the interconnection.</li><li>A static gain <code>0.5</code> fed back through a unit gain gives the closed-loop gain <code>2</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">lft(
   ss(
     [],
@@ -72,7 +72,7 @@ th { background: var(--surface); }
   ),
   ss([], [], [], [[1]])
 ).D; // =&gt; [[2]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-1/systemsConnectionsModel.html"><code>systemsConnectionsModel</code></a>, <a href="../a-c/connect.html"><code>connect</code></a>, <a href="../e-h/feedback.html"><code>feedback</code></a>.</p>
 </div>
 </body>

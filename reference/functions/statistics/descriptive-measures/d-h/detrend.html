@@ -48,23 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; detrend</div>
 </header>
-<h1>detrend</h1>
+<h1 id="detrend">detrend</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/timeseries-basics.ts"><code>statistics/src/descriptive-measures/timeseries-basics.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">detrend(samples: Vec, typeOrOrder?: number | &quot;linear&quot; | &quot;constant&quot; | DetrendOptions, breakpointsOrOpts?: readonly number[] | DetrendOptions, opts?: DetrendOptions): number[]
-detrend(samples: VectorMatrix, typeOrOrder?: number | &quot;linear&quot; | &quot;constant&quot; | DetrendOptions, breakpointsOrOpts?: readonly number[] | DetrendOptions, opts?: DetrendOptions): import(&quot;@danielsimonjr...
-detrend(x: readonly (readonly number[])[], typeOrOrder?: number | &quot;linear&quot; | &quot;constant&quot; | DetrendOptions, breakpointsOrOpts?: readonly number[] | DetrendOptions, opts?: DetrendOptions): number[][]</code></pre>
-<p><strong>See Also:</strong> <a href="../a-c/acf.html"><code>acf</code></a> · <a href="ewma.html"><code>ewma</code></a> · <a href="../m-o/movingAverage.html"><code>movingAverage</code></a></p>
+<pre><code class="language-ts">detrend(samples: Vec, typeOrOrder?: number | &quot;linear&quot; | &quot;constant&quot; | DetrendOptions | undefined, breakpointsOrOpts?: readonly number[] | DetrendOptions | undefined, opts?: DetrendOptions | undefined): number[]
+detrend(samples: VectorMatrix, typeOrOrder?: number | &quot;linear&quot; | &quot;constant&quot; | DetrendOptions | undefined, breakpointsOrOpts?: readonly number[] | DetrendOptions | undefined, opts?: DetrendOptions | undefined): OutputMatrix
+detrend(x: readonly (readonly number[])[], typeOrOrder?: number | &quot;linear&quot; | &quot;constant&quot; | DetrendOptions | undefined, breakpointsOrOpts?: readonly number[] | DetrendOptions | undefined, opts?: DetrendOptions | undefined): number[][]</code></pre>
+<p><strong>See Also:</strong> <a href="../_-c/acf.html"><code>acf</code></a> · <a href="ewma.html"><code>ewma</code></a> · <a href="../m-o/movingAverage.html"><code>movingAverage</code></a></p>
 <p>Remove a polynomial or piecewise trend from a series (<code>detrend</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The type is <code>'linear'</code> (default), <code>'constant'</code>, or a non-negative integer polynomial order, with optional <code>breakpoints</code> for piecewise fits.</li><li>Options: <code>{ continuous }</code> (default <code>true</code>, matching MATLAB; SciPy fits the parts between breakpoints independently), <code>{ samplePoints }</code>, <code>{ skipNaN }</code>/<code>skipna</code>, and <code>{ axis }</code> for matrices (<code>-1</code> rows by default, <code>0</code> columns).</li><li>A series with fewer than two points detrends to zeros under the linear fit.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">detrend([1, 2, 3, 4]); // =&gt; [0, 0, 0, 0]
 detrend([1, 2, 3], 'constant'); // =&gt; [-1, 0, 1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-l/ischange.html"><code>ischange</code></a> finds where the trend shifts.</p>
 </div>
 </body>

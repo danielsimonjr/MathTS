@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; narayana</div>
 </header>
-<h1>narayana</h1>
+<h1 id="narayana">narayana</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/sequences.ts"><code>functions/src/numbertheory/sequences.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,19 +56,19 @@ th { background: var(--surface); }
 <pre><code class="language-ts">narayana(n: number, k: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/binomialMod.html"><code>binomialMod</code></a> · <a href="../c-e/compositionsGen.html"><code>compositionsGen</code></a> · <a href="../c-e/delannoy.html"><code>delannoy</code></a> · <a href="../c-e/eulerianNumber.html"><code>eulerianNumber</code></a> · <a href="../f-h/grayCode.html"><code>grayCode</code></a> · <a href="../i-l/integerPartitionsGen.html"><code>integerPartitionsGen</code></a> · <a href="../i-l/lahNumber.html"><code>lahNumber</code></a> · <a href="motzkin.html"><code>motzkin</code></a></p>
 <p>Compute a Narayana number refining the Catalan numbers.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>narayana(n, k)</code> is <code>(1/n) · C(n,k) · C(n,k-1)</code>, defined for <code>1 &lt;= k &lt;= n</code> and 0 outside that range.</li><li>For fixed <code>n</code>, the sum over <code>k</code> is the Catalan number <code>C_n</code>; the sequence is symmetric under <code>k -&gt; n + 1 - k</code>.</li><li>When <code>min(k, n + 1 - k) &gt;= 262</code> the result is <code>Infinity</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">narayana(5, 2); // =&gt; 10
 narayana(4, 2); // =&gt; 6</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">narayana(1, 1); // =&gt; 1
 narayana(5, 4); // =&gt; 10</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">narayana(3, 0); // =&gt; 0</code></pre>
-<h2>See Also</h2>
-<p><code>catalan</code> for the row sum, <code>binomial</code> for the factors, and <a href="../c-e/eulerianNumber.html"><code>eulerianNumber</code></a> for another refined count.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../typed/c-1/catalan.html"><code>catalan</code></a> for the row sum, <code>binomial</code> for the factors, and <a href="../c-e/eulerianNumber.html"><code>eulerianNumber</code></a> for another refined count.</p>
 </div>
 </body>
 </html>

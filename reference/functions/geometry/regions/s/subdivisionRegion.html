@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; subdivisionRegion</div>
 </header>
-<h1>subdivisionRegion</h1>
+<h1 id="subdivisionregion">subdivisionRegion</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/p4-meshes-polyhedra.ts"><code>geometry/src/regions/p4-meshes-polyhedra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">subdivisionRegion(mesh: SpatialMeshObject | SpatialPolyhedronObject | { readonly vertices: readonly (readonly number[])[]; readonly cells?: SpatialMeshCells; readonly faces?: readonly (readonly number[])[]; }, level?: number, scheme?: SubdivisionScheme):...</code></pre>
+<pre><code class="language-ts">subdivisionRegion(mesh: SpatialMeshObject | SpatialPolyhedronObject | { readonly vertices: readonly (readonly number[])[]; readonly cells?: SpatialMeshCells; readonly faces?: readonly (readonly number[])[]; }, level?: number, scheme?: SubdivisionScheme): SubdivisionRegionObject</code></pre>
 <p><strong>See Also:</strong> <a href="smoothMesh.html"><code>smoothMesh</code></a> · <a href="../t-y/triangulateMesh.html"><code>triangulateMesh</code></a> · <a href="../t-y/truncatedPolyhedron.html"><code>truncatedPolyhedron</code></a> · <a href="../t-y/uniformPolyhedron.html"><code>uniformPolyhedron</code></a></p>
 <p>Subdivide a mesh into smaller cells (Mathematica <code>SubdivisionRegion</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Splits each cell into sub-cells with shared vertices; the result is a mesh-family region.</li><li>Options control the subdivision level for meshes, polyhedra and plain vertex/face inputs.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">subdivisionRegion(boundaryDiscretizeRegion(ellipsoid([0, 0, 0], [1, 1, 1]))).kind; // =&gt; &quot;mesh&quot;</code></pre>
-<h2>See Also</h2>
-<p><code>triangulateMesh</code>, <code>truncatedPolyhedron</code>, and <code>beveledPolyhedron</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../t-y/triangulateMesh.html"><code>triangulateMesh</code></a>, <a href="../t-y/truncatedPolyhedron.html"><code>truncatedPolyhedron</code></a>, and <a href="../a-b/beveledPolyhedron.html"><code>beveledPolyhedron</code></a>.</p>
 </div>
 </body>
 </html>

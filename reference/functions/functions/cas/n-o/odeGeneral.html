@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; odeGeneral</div>
 </header>
-<h1>odeGeneral</h1>
+<h1 id="odegeneral">odeGeneral</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-core/advanced.ts"><code>functions/src/cas/symbolic-core/advanced.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,12 +58,12 @@ odeGeneral(ode: string | readonly string[], y?: string, x?: string): DSolveResul
 odeGeneral(ode: string | readonly string[], y: string = 'y', x: string = 'x', x0?: f64, y0?: f64, xEnd?: f64, steps: number = 100): Array&lt;{ x: f64; y: f64 }&gt; | DSolveResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a-2/asymptotic.html"><code>asymptotic</code></a> · <a href="../c-2/curl.html"><code>curl</code></a> · <a href="../g-h/groebnerBasis-2.html"><code>groebnerBasis</code></a> · <a href="../m/minimalPolynomial.html"><code>minimalPolynomial</code></a> · <a href="../p-q/piecewise.html"><code>piecewise</code></a></p>
 <p>The solution points of a first-order scalar equation.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>odeGeneral(f, y, x, x0, y0, xEnd, steps?)</code> integrates <code>y' = f(x, y)</code> from <code>x0</code> with value <code>y0</code> to <code>xEnd</code> and returns the points <code>{ x, y }</code>; <code>steps</code> defaults to 100, and a second-order start takes <code>[y0, dy0]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">odeGeneral('-y', 'y', 't', 0, 1, 1).length; // =&gt; 101</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="odeFunction.html"><code>odeFunction</code></a>, <a href="NDSolveValue.html"><code>NDSolveValue</code></a>, <a href="../s-1/solveRecurrence.html"><code>solveRecurrence</code></a>.</p>
 </div>
 </body>

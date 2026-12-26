@@ -48,23 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; gammatone</div>
 </header>
-<h1>gammatone</h1>
+<h1 id="gammatone">gammatone</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/iir-comb-gammatone.ts"><code>functions/src/signal/filters/iir-comb-gammatone.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/iir-comb-gammatone.ts"><code>signal/src/signal/filters/iir-comb-gammatone.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">gammatone(freq: number, ftype: 'fir' | 'iir', opts: GammatoneOptions = {}): BaFilter</code></pre>
+<pre><code class="language-ts">gammatone(freq: number, ftype: 'fir' | 'iir', opts?: GammatoneOptions): BaFilter</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bandStopObj.html"><code>bandStopObj</code></a> · <a href="../i-1/iircomb.html"><code>iircomb</code></a></p>
 <p>Gammatone filter, a model of the human auditory filter.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>gammatone(freq, ftype, opts?)</code> designs <code>{ b, a }</code> at the center frequency <code>freq</code>, with the bandwidth <code>1.019 ERB(freq)</code>.</li><li><code>'iir'</code> is Slaney's fourth-order digital filter with five numerator and nine denominator coefficients (<code>{ fs }</code> required for a meaningful bandwidth; default 2).</li><li><code>'fir'</code> samples the gammatone impulse response, with <code>{ order }</code> (1 to 24, default 4) and <code>{ numtaps }</code> (default <code>max(floor(0.015 fs), 15)</code>); they have no meaning for <code>'iir'</code>.</li><li><code>freq</code> must lie between 0 and <code>fs / 2</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">gammatone(440, 'iir', { fs: 16000 }).a.length; // =&gt; 9</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">gammatone(440, 'fir', { fs: 16000, order: 4, numtaps: 15 }).b.length; // =&gt; 15</code></pre>
-<h2>See Also</h2>
-<p><code>iircomb</code> designs the periodic-notch relative of this auditory filter.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../i-1/iircomb.html"><code>iircomb</code></a> designs the periodic-notch relative of this auditory filter.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; factorIntegerPower</div>
 </header>
-<h1>factorIntegerPower</h1>
+<h1 id="factorintegerpower">factorIntegerPower</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/predicates.ts"><code>functions/src/numbertheory/parity-1662/predicates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,16 +58,16 @@ factorIntegerPower(n: bigint): IntegerPowerFactor&lt;bigint&gt;
 factorIntegerPower(n: number | bigint): IntegerPowerFactor&lt;number&gt; | IntegerPowerFactor&lt;bigint&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../c-e/compositeQ.html"><code>compositeQ</code></a> · <a href="../c-e/coprimeQ.html"><code>coprimeQ</code></a> · <a href="../c-e/divisible.html"><code>divisible</code></a> · <a href="../c-e/divisorSum.html"><code>divisorSum</code></a> · <a href="../c-e/evenQ.html"><code>evenQ</code></a> · <a href="gcdExtended.html"><code>gcdExtended</code></a> · <a href="../i-l/isElementOf.html"><code>isElementOf</code></a> · <a href="../i-l/isPrimitiveRoot.html"><code>isPrimitiveRoot</code></a></p>
 <p>Write a positive integer as a base raised to a maximal exponent.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>factorIntegerPower(n)</code> returns <code>{ base, exp }</code> with <code>base^exp = n</code> and <code>exp &gt;= 1</code> as large as possible.</li><li>Unlike <code>isPerfectPower</code>, a non-power returns <code>{ base: n, exp: 1 }</code> instead of <code>null</code>; <code>n = 1</code> gives <code>{ base: 1, exp: 1 }</code>.</li><li>Bigint input returns a bigint base; zero, negative, and fractional inputs throw <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">factorIntegerPower(64); // =&gt; {&quot;base&quot;:2,&quot;exp&quot;:6}
 factorIntegerPower(63); // =&gt; {&quot;base&quot;:63,&quot;exp&quot;:1}</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">factorIntegerPower(1); // =&gt; {&quot;base&quot;:1,&quot;exp&quot;:1}
 factorIntegerPower(3n ** 50n); // =&gt; {&quot;base&quot;:3n,&quot;exp&quot;:50}</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-l/isPerfectPower.html"><code>isPerfectPower</code></a> for the null-returning variant and <a href="factorInteger.html"><code>factorInteger</code></a> for the full factorization.</p>
 </div>
 </body>

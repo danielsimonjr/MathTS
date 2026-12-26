@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; splrep</div>
 </header>
-<h1>splrep</h1>
+<h1 id="splrep">splrep</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/bspline-ops.ts"><code>functions/src/numeric/splines-and-interpolation/bspline-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">splrep(x: SplineVectorInput, y: SplineVectorInput, options: SplrepOptions = {}): BSplineTuple</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/Binterp.html"><code>Binterp</code></a> · <a href="../m/make_interp_spline.html"><code>make_interp_spline</code></a> · <a href="../s-2/spap2.html"><code>spap2</code></a> · <a href="../s-2/spapi.html"><code>spapi</code></a> · <a href="../s-2/spaps.html"><code>spaps</code></a> · <a href="../s-2/spcrv.html"><code>spcrv</code></a> · <a href="../s-2/splev.html"><code>splev</code></a> · <a href="spmak.html"><code>spmak</code></a></p>
 <p>FITPACK spline fit (SciPy <code>splrep</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>splrep(x, y, opts?)</code> fits the spline of degree <code>k</code> (default <code>3</code>) to the data with the FITPACK <code>curfit</code> algorithm: weights <code>w</code>, the interval <code>xb</code>/<code>xe</code>, the smoothing factor <code>s</code> (knots join where the residual is largest until <code>sum (w (y - g(x)))^2 &lt;= s</code>, then the jumps of the highest derivative shrink), and the explicit knots <code>t</code> under <code>task: -1</code>.</li><li>The result <code>{ t, c, k }</code> is the B-form; <code>per</code> closes the spline with the period of the data.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The interpolating fit (<code>s = 0</code>) of the parabola samples clamps both ends:</p>
 <pre><code class="language-ts">splrep([0, 1, 2, 3], [0, 1, 4, 9], { s: 0 }).k; // =&gt; 3
 splrep([0, 1, 2, 3], [0, 1, 4, 9], { s: 0 }).t; // =&gt; [0, 0, 0, 0, 3, 3, 3, 3]</code></pre>
-<h2>See Also</h2>
-<p><a href="../m/make_splrep.html"><code>make_splrep</code></a> is the SciPy-1.18 sibling, <a href="../s-2/splev.html"><code>splev</code></a> evaluates, and <code>spap2</code> fits fixed knots.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../m/make_splrep.html"><code>make_splrep</code></a> is the SciPy-1.18 sibling, <a href="../s-2/splev.html"><code>splev</code></a> evaluates, and <a href="../s-2/spap2.html"><code>spap2</code></a> fits fixed knots.</p>
 </div>
 </body>
 </html>

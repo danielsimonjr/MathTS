@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; surfaceToSurfaceSettings</div>
 </header>
-<h1>surfaceToSurfaceSettings</h1>
+<h1 id="surfacetosurfacesettings">surfaceToSurfaceSettings</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-model/radiation.ts"><code>functions/src/pde/pde-model/radiation.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">surfaceToSurfaceSettings(options?: PDESurfaceToSurfaceInput): PDESurfaceToSurfaceSettings</code></pre>
 <p><strong>See Also:</strong> <a href="setupRadiation.html"><code>setupRadiation</code></a></p>
 <p>Surface-to-surface thermal radiation settings descriptor.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>surfaceToSurfaceSettings(options?)</code> validates and returns the radiation solver settings: <code>AmbientTemperature</code> (Kelvin, default <code>300</code>), <code>ViewFactorTolerance</code> (default <code>1e-4</code>), <code>MaxIterations</code> (default <code>50</code>), <code>RelativeTolerance</code> (default <code>1e-6</code>) and the hemicube/quadrature resolution (default <code>16</code>).</li><li>View factors use Hottel crossed-strings in 2-D and area-weighted enclosure reciprocity factors in 3-D; the SI Stefan-Boltzmann constant used by the radiation solve is exported as <code>STEFAN_BOLTZMANN_SI</code> (<code>5.670374419e-8</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const s = surfaceToSurfaceSettings();
 s.AmbientTemperature; // =&gt; 300
 s.MaxIterations; // =&gt; 50</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="setupRadiation.html"><code>setupRadiation</code></a> attaches the settings to a model.</p>
 </div>
 </body>

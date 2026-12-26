@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">trig-dispatch</a> &rsaquo; atan2</div>
 </header>
-<h1>atan2</h1>
+<h1 id="atan2">atan2</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-trigonometry"><code>@danielsimonjr/mathts-trigonometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/trigonometry/src/trig-dispatch/trigonometry.ts"><code>trigonometry/src/trig-dispatch/trigonometry.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -58,16 +58,17 @@ atan2(args_0: number, args_1: number): number
 atan2(...args: unknown[]): number | BigNumber</code></pre>
 <p><strong>See Also:</strong> <a href="acos.html"><code>acos</code></a> · <a href="acosh.html"><code>acosh</code></a> · <a href="acot.html"><code>acot</code></a> · <a href="acsc.html"><code>acsc</code></a> · <a href="asec.html"><code>asec</code></a> · <a href="asin.html"><code>asin</code></a> · <a href="asinh.html"><code>asinh</code></a> · <a href="atan.html"><code>atan</code></a></p>
 <p>Two-argument arc tangent <code>atan2(y, x)</code> in radians.</p>
-<h2>Details</h2>
-<ul><li>Returns the angle in <code>(-pi, pi]</code> between the positive x-axis and the point <code>(x, y)</code>, as <code>Math.atan2</code>.</li><li><code>BigNumber</code> arguments use <code>y.atan2(x)</code> at the configured precision.</li><li>Arrays and matrices are supported with scalar broadcasting.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li>For number inputs, the angle ranges from <code>-π</code> to <code>π</code>, including both endpoints. On the negative x-axis the sign of zero in <code>y</code> selects the endpoint.</li><li><code>BigNumber</code> arguments use <code>y.atan2(x)</code> at the configured precision.</li><li>Arrays and matrices are supported with scalar broadcasting.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">atan2(1, 1); // =&gt; 0.7853981633974483
-atan2(0, -1); // =&gt; 3.141592653589793</code></pre>
-<h3>Properties &amp; Relations</h3>
+atan2(0, -1); // =&gt; 3.141592653589793
+atan2(-0, -1); // =&gt; -3.141592653589793</code></pre>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">atan2(1, 0) === Math.PI / 2; // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>atan</code>, <code>atan2xy</code> for the reversed argument order, and the degree-based variant <code>atan2d</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="atan.html"><code>atan</code></a>, <a href="atan2xy.html"><code>atan2xy</code></a> for the reversed argument order, and the degree-based variant <a href="atan2d.html"><code>atan2d</code></a>.</p>
 </div>
 </body>
 </html>

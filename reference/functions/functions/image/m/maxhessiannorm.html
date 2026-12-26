@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; maxhessiannorm</div>
 </header>
-<h1>maxhessiannorm</h1>
+<h1 id="maxhessiannorm">maxhessiannorm</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-spatial/derivatives.ts"><code>functions/src/image/img-spatial/derivatives.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-spatial/derivatives.ts"><code>image/src/img-spatial/derivatives.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">maxhessiannorm(image: Image2D, options: MaxHessianNormOptions = {}): number</code></pre>
+<pre><code class="language-ts">maxhessiannorm(image: Image2D, options?: MaxHessianNormOptions): number</code></pre>
 <p><strong>See Also:</strong> <a href="../f/fibermetric.html"><code>fibermetric</code></a> · <a href="../s-v/sobel.html"><code>sobel</code></a></p>
 <p>Maximum Frobenius norm of the 2-D image Hessian, Gaussian-differentiated at <code>sigma</code> (MATLAB <code>maxhessiannorm</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>maxhessiannorm(image, options?)</code> computes the scale-normalized Hessian <code>sigma^2 <em> (Dyy, Dxy, Dxx)</code> and returns the largest <code>sqrt(Dyy^2 + 2 </em> Dxy^2 + Dxx^2)</code> over all pixels.</li><li><code>options.sigma</code> (default <code>1</code>) sets the Gaussian derivative scale; <code>nearest</code> boundary is used internally.</li><li>The flat image returns <code>0</code>; a <code>NaN</code> Hessian entry returns <code>NaN</code>.</li><li>The value is the default basis for <a href="../f/fibermetric.html"><code>fibermetric</code></a>'s <code>structureSensitivity</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A flat image has no curvature.</p>
 <pre><code class="language-ts">maxhessiannorm([
   [0, 0],
@@ -74,7 +74,7 @@ th { background: var(--surface); }
   ],
   { sigma: 0.6 }
 ); // =&gt; 0.623179958319754</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f/fibermetric.html"><code>fibermetric</code></a> consumes this scale for the Frangi vesselness response.</p>
 </div>
 </body>

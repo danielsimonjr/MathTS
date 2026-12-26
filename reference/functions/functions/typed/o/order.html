@@ -48,20 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; order</div>
 </header>
-<h1>order</h1>
+<h1 id="order">order</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/sorting-sets/rows-mathcad.ts"><code>functions/src/typed/sorting-sets/rows-mathcad.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">order(v: SortableInput, options?: MathcadIndexOptions): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../c-4/csort.html"><code>csort</code></a> · <a href="../i-2/issorted.html"><code>issorted</code></a> · <a href="../i-2/issortedrows.html"><code>issortedrows</code></a> · <a href="../r-1/reverse.html"><code>reverse</code></a> · <a href="../r-2/rsort.html"><code>rsort</code></a> · <a href="../s-2/sortrows.html"><code>sortrows</code></a></p>
-<p>Index permutation that sorts a vector ascending.</p>
-<h2>Details</h2>
-<ul><li><code>a</code> — 1-D vector.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<p>Return the permutation that sorts a vector in ascending order.</p>
+<h2 id="details">Details</h2>
+<ul><li>Indices start at zero by default. Equal entries retain their original order, and <code>NaN</code> values come last. Use <code>{ origin: 1 }</code> to count from one.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">order([3, 1, 2]); // =&gt; [1, 2, 0]</code></pre>
-<h2>See Also</h2>
+<h3 id="options">Options</h3>
+<p>With one-based indices, the two tied entries occupy positions two and three in the input.</p>
+<pre><code class="language-ts">order([4, 1, 1], { origin: 1 }); // =&gt; [2, 3, 1]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-2/sortArray.html"><code>sortArray</code></a> sorts the values.</p>
 </div>
 </body>

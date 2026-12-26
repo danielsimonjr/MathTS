@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imageFilter</div>
 </header>
-<h1>imageFilter</h1>
+<h1 id="imagefilter">imageFilter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/neighborhood-stats.ts"><code>functions/src/image/img-objects/neighborhood-stats.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/neighborhood-stats.ts"><code>image/src/img-objects/neighborhood-stats.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">imageFilter&lt;T extends RasterImage&gt;(fn: (neighborhood: Image2D) =&gt; number, image: T, radius: number, options: ImageFilterOptions = {}): T</code></pre>
+<pre><code class="language-ts">imageFilter&lt;T extends RasterImage&gt;(fn: (neighborhood: Image2D) =&gt; number, image: T, radius: number, options?: ImageFilterOptions): T</code></pre>
 <p><strong>See Also:</strong> <a href="../c/commonestFilter.html"><code>commonestFilter</code></a> · <a href="../h/harmonicMeanFilter.html"><code>harmonicMeanFilter</code></a> · <a href="../r/rangeFilter.html"><code>rangeFilter</code></a> · <a href="../s-v/standardDeviationFilter.html"><code>standardDeviationFilter</code></a></p>
 <p>Applies a function to every full neighborhood (Wolfram <code>ImageFilter</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imageFilter(fn, image, radius, options?)</code> calls <code>fn</code> with the <code>(2 <em> radius + 1) x (2 </em> radius + 1)</code> neighborhood matrix of every pixel, channel by channel; <code>options.padding</code> is a boundary mode or fill (default <code>'nearest'</code>). The callback must return one number.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>3x3 local maximum.</p>
 <pre><code class="language-ts">imageFilter(
   function (m) {
@@ -71,7 +71,7 @@ th { background: var(--surface); }
   ],
   1
 ); // =&gt; [[3,3],[3,3]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g/genericFilter.html"><code>genericFilter</code></a> takes flat sample order instead of a matrix.</p>
 </div>
 </body>

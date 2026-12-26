@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; deconvreg</div>
 </header>
-<h1>deconvreg</h1>
+<h1 id="deconvreg">deconvreg</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-deconv/wiener-reg.ts"><code>functions/src/image/img-deconv/wiener-reg.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-deconv/wiener-reg.ts"><code>image/src/img-deconv/wiener-reg.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">deconvreg(image: Image2D, psf: Image2D, options: DeconvregOptions = {}): DeconvregResult</code></pre>
+<pre><code class="language-ts">deconvreg(image: Image2D, psf: Image2D, options?: DeconvregOptions): DeconvregResult</code></pre>
 <p><strong>See Also:</strong> <a href="deconvwnr.html"><code>deconvwnr</code></a></p>
 <p>Constrained least-squares (Tikhonov) frequency-domain deconvolution with a searched regularization strength (MATLAB <code>deconvreg</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>deconvreg(image, psf, options?)</code> solves <code>min ||H*F - G|^2 + lagra*||L*F||^2</code> in the FFT domain, where <code>L</code> is the regularization operator (default: the 3x3 discrete Laplacian <code>[0,-1,0],[-1,4,-1],[0,-1,0]</code>).</li><li>With <code>noisePower &gt; 0</code>, the function finds the Lagrange multiplier <code>lagra</code> inside <code>lrRange</code> (default <code>[1e-9, 1e9]</code>) whose residual power <code>(1/N) * sum|H*F - G|^2</code> matches <code>noisePower</code>, by monotone log-space bisection (60 iterations).</li><li>With <code>noisePower</code> <code>0</code> (default) <code>lagra</code> stays at <code>lrRange[0]</code> (<code>1e-9</code>), which is effectively the pure inverse filter.</li><li><code>noisePower &gt;= the residual power at lrRange[1]</code> pins <code>lagra</code> to the upper end; <code>noisePower &lt;= the residual at lrRange[0]</code> pins it to the lower end.</li><li>Where the frequency denominator <code>|H|^2 + lagra*|L|^2</code> is zero the cell is set to <code>0</code>.</li><li>The result is <code>{ image, lagra }</code>, a fresh image plus the multiplier actually used; a PSF or <code>regOp</code> larger than the image throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">deconvreg(
   [
     [2, 4, 6],
@@ -76,7 +76,7 @@ deconvreg(
   ],
   [[2]]
 ).lagra; // =&gt; 1e-9</code></pre>
-<h3>Options</h3>
+<h3 id="options">Options</h3>
 <p><code>noisePower</code> moves <code>lagra</code> up to match a target residual power.</p>
 <pre><code class="language-ts">deconvreg(
   [
@@ -87,7 +87,7 @@ deconvreg(
   [[2]],
   { noisePower: 1 }
 ).lagra; // =&gt; 0.030668402389269482</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>The default operator is the Laplacian; pass any kernel no larger than the image as <code>regOp</code>.</p>
 <pre><code class="language-ts">deconvreg(
   [
@@ -97,7 +97,7 @@ deconvreg(
   [[2]],
   { regOp: [[1]], lrRange: [0, 0] }
 ).image; // =&gt; [[1,2],[3,4]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="deconvwnr.html"><code>deconvwnr</code></a> fixes the regularization per frequency from an NSR instead of searching one global multiplier, and <a href="deconvlucy.html"><code>deconvlucy</code></a> iterates a likelihood update.</p>
 </div>
 </body>

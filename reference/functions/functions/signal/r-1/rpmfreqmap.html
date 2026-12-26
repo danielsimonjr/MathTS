@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; rpmfreqmap</div>
 </header>
-<h1>rpmfreqmap</h1>
+<h1 id="rpmfreqmap">rpmfreqmap</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/vibration/order-analysis.ts"><code>functions/src/signal/vibration/order-analysis.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/vibration/order-analysis.ts"><code>signal/src/signal/vibration/order-analysis.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">rpmfreqmap(x: SignalInput, fs: number, rpm: SignalInput | number, opts?: RpmMapOptions): RpmFrequencyMap</code></pre>
 <p><strong>See Also:</strong> <a href="../n-o/orderspectrum.html"><code>orderspectrum</code></a> · <a href="../n-o/ordertrack.html"><code>ordertrack</code></a> · <a href="rpmordermap.html"><code>rpmordermap</code></a></p>
 <p>Frequency-RPM map.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rpmfreqmap(x, fs, rpm, res?, opts?)</code> returns <code>{ map, frequencies, rpm, time, resolution }</code>: the short-time spectra of the signal along the measured speed, with <code>res</code> the frequency resolution of each segment (MATLAB <code>rpmfreqmap</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const m = rpmfreqmap([0, 1, 0, -1], 8, 8);
 m.frequencies.length; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r-1/rpmordermap.html"><code>rpmordermap</code></a> re-references the same map to the orders of the shaft.</p>
 </div>
 </body>

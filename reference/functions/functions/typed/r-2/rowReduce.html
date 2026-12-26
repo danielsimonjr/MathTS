@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; rowReduce</div>
 </header>
-<h1>rowReduce</h1>
+<h1 id="rowreduce">rowReduce</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/matrix-ops/polynomial-rank.ts"><code>functions/src/typed/matrix-ops/polynomial-rank.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -58,16 +58,16 @@ rowReduce(AInput: ReadonlyArray&lt;ReadonlyArray&lt;number | Fraction&gt;&gt;): 
 rowReduce(AInput: NativeMatrixInput&lt;number[][]&gt; | ReadonlyArray&lt;ReadonlyArray&lt;number | Fraction&gt;&gt;, tol?: f64): number[][] | Fraction[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/characteristicPolynomial.html"><code>characteristicPolynomial</code></a> · <a href="../m-1/matrixRank.html"><code>matrixRank</code></a></p>
 <p>Reduced row echelon form over the rational numbers (exact <code>Fraction</code> arithmetic).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>A</code> — Coordinate matrix.</li><li>The reduction is exact, so integer-valued results return as decimal doubles of exact rationals.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">rowReduce([
   [1, 2, 3],
   [4, 5, 6],
   [7, 8, 9],
 ]); // =&gt; [[1, 0, -1], [0, 1, 2], [0, 0, 0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m-1/matrixRank.html"><code>matrixRank</code></a> counts the pivots.</p>
 </div>
 </body>

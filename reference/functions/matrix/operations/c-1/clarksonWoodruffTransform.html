@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; clarksonWoodruffTransform</div>
 </header>
-<h1>clarksonWoodruffTransform</h1>
+<h1 id="clarksonwoodrufftransform">clarksonWoodruffTransform</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/decompositions-1703/structured-decomps.ts"><code>matrix/src/operations/decompositions-1703/structured-decomps.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">clarksonWoodruffTransform(A: LinalgMatrixInput, sketchSize: number, options?: ClarksonWoodruffOptions): number[][]</code></pre>
-<p><strong>See Also:</strong> <a href="../a-b/BunchKaufmanDecomposition.html"><code>BunchKaufmanDecomposition</code></a> · <a href="CoreNilpotentDecomposition.html"><code>CoreNilpotentDecomposition</code></a> · <a href="../j-l/JordanDecomposition.html"><code>JordanDecomposition</code></a> · <a href="../a-b/balance.html"><code>balance</code></a> · <a href="../a-b/bunchKaufman.html"><code>bunchKaufman</code></a> · <a href="clarkson_woodruff_transform.html"><code>clarkson_woodruff_transform</code></a> · <a href="../c-2/coreNilpotentDecomposition-2.html"><code>coreNilpotentDecomposition</code></a> · <a href="../d/decomposition.html"><code>decomposition</code></a></p>
+<p><strong>See Also:</strong> <a href="../a-b/BunchKaufmanDecomposition.html"><code>BunchKaufmanDecomposition</code></a> · <a href="CoreNilpotentDecomposition.html"><code>CoreNilpotentDecomposition</code></a> · <a href="../i-j/JordanDecomposition.html"><code>JordanDecomposition</code></a> · <a href="../a-b/balance.html"><code>balance</code></a> · <a href="../a-b/bunchKaufman.html"><code>bunchKaufman</code></a> · <a href="clarkson_woodruff_transform.html"><code>clarkson_woodruff_transform</code></a> · <a href="../c-2/coreNilpotentDecomposition-2.html"><code>coreNilpotentDecomposition</code></a> · <a href="../d/decomposition.html"><code>decomposition</code></a></p>
 <p>Apply the Clarkson–Woodruff sketch (<code>S·A</code>) to reduce a tall matrix to <code>sketchSize</code> rows.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>clarksonWoodruffTransform(A, sketchSize, options?)</code> hashes each row of <code>A</code> to one of <code>sketchSize</code> output rows with a random Rademacher sign and accumulates the signed row; the sketch preserves the least-squares solution up to a known probability bound.</li><li>The default seed makes the run deterministic; <code>{ seed }</code> changes the stream.</li><li><code>sketchSize</code> must be a positive integer; the input must be rectangular.</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>options.seed</code> — seed for the internal pseudo-random stream (default a fixed constant).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">typeof clarksonWoodruffTransform(
   [
     [1, 2],
@@ -70,7 +70,7 @@ th { background: var(--surface); }
   ],
   2
 ); // =&gt; 'object'</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">clarksonWoodruffTransform(
   [
     [1, 2],
@@ -80,8 +80,8 @@ th { background: var(--surface); }
   2,
   { seed: 1 }
 )[0].length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
-<p><a href="clarkson_woodruff_transform.html"><code>clarkson_woodruff_transform</code></a> is the snake-case spelling, and <a href="../s-2/svdsketch.html"><code>svdsketch</code></a> runs the related sketch idea for SVD.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="clarkson_woodruff_transform.html"><code>clarkson_woodruff_transform</code></a> is the snake-case spelling, and <a href="../s-3/svdsketch.html"><code>svdsketch</code></a> runs the related sketch idea for SVD.</p>
 </div>
 </body>
 </html>

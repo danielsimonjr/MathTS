@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; FromFiniteField</div>
 </header>
-<h1>FromFiniteField</h1>
+<h1 id="fromfinitefield">FromFiniteField</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/finite-fields/finite-field-maps.ts"><code>functions/src/cas/finite-fields/finite-field-maps.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -60,13 +60,13 @@ FromFiniteField(a: readonly FiniteFieldValue[], variable: string): string[]
 FromFiniteField(a: FiniteFieldValue | readonly FiniteFieldValue[], variable?: string): number | bigint | string | Array&lt;number | bigint | string&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../f-1/FiniteFieldElementNorm.html"><code>FiniteFieldElementNorm</code></a> · <a href="../f-1/FiniteFieldElementPrimitiveQ.html"><code>FiniteFieldElementPrimitiveQ</code></a> · <a href="../f-1/FiniteFieldElementTrace.html"><code>FiniteFieldElementTrace</code></a> · <a href="../f-1/FiniteFieldEmbedding.html"><code>FiniteFieldEmbedding</code></a> · <a href="../f-1/FiniteFieldIndex.html"><code>FiniteFieldIndex</code></a> · <a href="FrobeniusAutomorphism.html"><code>FrobeniusAutomorphism</code></a> · <a href="FromFiniteFieldIndex.html"><code>FromFiniteFieldIndex</code></a> · <a href="../t-z/ToFiniteField.html"><code>ToFiniteField</code></a></p>
 <p>Elements of a finite field as integers or as polynomials.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>FromFiniteField(a, variable?)</code> converts an element, or a list of elements of one field, back out: an integer from 0 to <code>p - 1</code> when the element lies in the prime field and no variable is named, and a polynomial in <code>variable</code> otherwise.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">FromFiniteField(FiniteField(5, 'x^2 + 2').element([3, 4]), 't'); // =&gt; '4*t + 3'
 FromFiniteField(FiniteField(5, 'x^2 + 2').element(3)); // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../t-z/ToFiniteField.html"><code>ToFiniteField</code></a>, <a href="../f-1/FiniteFieldIndex.html"><code>FiniteFieldIndex</code></a>, <a href="FromFiniteFieldIndex.html"><code>FromFiniteFieldIndex</code></a>.</p>
 </div>
 </body>

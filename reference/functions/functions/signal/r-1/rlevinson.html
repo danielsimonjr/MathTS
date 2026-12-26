@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; rlevinson</div>
 </header>
-<h1>rlevinson</h1>
+<h1 id="rlevinson">rlevinson</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/linear-prediction/levinson-durbin.ts"><code>functions/src/signal/linear-prediction/levinson-durbin.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/linear-prediction/levinson-durbin.ts"><code>signal/src/signal/linear-prediction/levinson-durbin.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">rlevinson(a: SignalInput, e: number): RlevinsonResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a/aryule.html"><code>aryule</code></a> · <a href="../l/levinson.html"><code>levinson</code></a> · <a href="../l/lpc.html"><code>lpc</code></a> · <a href="../s-1/schurrc.html"><code>schurrc</code></a> · <a href="../w-y/yulew.html"><code>yulew</code></a></p>
 <p>Reverse Levinson–Durbin recursion.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rlevinson(a, e)</code> steps the prediction-error filter <code>a</code> (scaled to <code>a[0] = 1</code>) down to order 0 and returns the autocorrelation whose order-<code>p</code> filter is <code>a</code>.</li><li>The result is <code>{ r, u, k, e }</code>: the autocorrelation at the lags <code>0 … p</code>, the upper-triangular matrix <code>u</code> of the lower-order filters (column <code>j</code> holds the order-<code>j</code> filter in reverse), the reflection coefficients, and the error powers of the orders <code>1 … p</code>.</li><li>With <code>R</code> the Toeplitz matrix of <code>r</code> and <code>D = diag([r[0], …, r[p]])</code>, <code>R^-1 = u D^-1 u^T</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const m = rlevinson([1, 0.5], 0.75);
 m.r; // =&gt; [1, -0.5]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../l/levinson.html"><code>levinson</code></a> is the forward recursion, and <a href="../p-1/poly2ac.html"><code>poly2ac</code></a> and <a href="../p-1/poly2rc.html"><code>poly2rc</code></a> are the conversion forms of it.</p>
 </div>
 </body>

@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; rpmordermap</div>
 </header>
-<h1>rpmordermap</h1>
+<h1 id="rpmordermap">rpmordermap</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/vibration/order-analysis.ts"><code>functions/src/signal/vibration/order-analysis.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/vibration/order-analysis.ts"><code>signal/src/signal/vibration/order-analysis.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">rpmordermap(x: SignalInput, fs: number, rpm: SignalInput | number, opts?: RpmMapOptions): RpmOrderMap</code></pre>
 <p><strong>See Also:</strong> <a href="../n-o/orderspectrum.html"><code>orderspectrum</code></a> · <a href="../n-o/ordertrack.html"><code>ordertrack</code></a> · <a href="rpmfreqmap.html"><code>rpmfreqmap</code></a></p>
 <p>Order-RPM map.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rpmordermap(x, fs, rpm, res?, opts?)</code> resamples the signal to a constant number of samples per revolution and returns <code>{ map, orders, rpm, time, resolution }</code>: a vibration locked to the shaft holds a fixed order across the map (MATLAB <code>rpmordermap</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const m = rpmordermap([0, 1, 0, -1], 8, 8);
 m.orders.length; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r-1/rpmfreqmap.html"><code>rpmfreqmap</code></a> keeps the frequency axis instead.</p>
 </div>
 </body>

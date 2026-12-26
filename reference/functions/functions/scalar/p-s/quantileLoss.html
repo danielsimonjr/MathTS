@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; quantileLoss</div>
 </header>
-<h1>quantileLoss</h1>
+<h1 id="quantileloss">quantileLoss</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/scalar-losses.ts"><code>functions/src/scalar/scalar-losses.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,23 @@ th { background: var(--surface); }
 <pre><code class="language-ts">quantileLoss(tau = 0.5): ScalarLossDescriptor</code></pre>
 <p><strong>See Also:</strong> <a href="../a-f/dwdMarginLoss.html"><code>dwdMarginLoss</code></a> · <a href="../a-f/epsilonInsLoss.html"><code>epsilonInsLoss</code></a> · <a href="../a-f/expLoss.html"><code>expLoss</code></a> · <a href="../g-n/hingeLoss.html"><code>hingeLoss</code></a> · <a href="../g-n/huberLoss.html"><code>huberLoss</code></a> · <a href="../g-n/l1DistLoss.html"><code>l1DistLoss</code></a> · <a href="../g-n/l1EpsilonInsLoss.html"><code>l1EpsilonInsLoss</code></a> · <a href="../g-n/l1HingeLoss.html"><code>l1HingeLoss</code></a></p>
 <p>Quantile (pinball) distance loss as a <code>ScalarLossDescriptor</code> (<code>LossFunctions.QuantileLoss(tau)</code>).</p>
-<h2>Details</h2>
-<ul><li><code>L(r) = r * ((pred &gt; obs ? 1 : 0) - tau)</code> for <code>r = pred - obs</code> and <code>tau ∈ (0, 1)</code>. Default <code>tau = 0.5</code>.</li><li>The loss is asymmetric: <code>tau &lt; 0.5</code> penalizes under-prediction, <code>tau &gt; 0.5</code> penalizes over-prediction, and <code>tau = 0.5</code> becomes <code>|r| / 2</code>, the <a href="../g-n/l1DistLoss.html"><code>l1DistLoss</code></a> value scaled by <code>0.5</code>.</li><li>The descriptor is <code>{ name: 'quantile', kind: 'distance', differentiable: true, value, deriv }</code>; the derivative is <code>1 - tau</code> above the observation and <code>-tau</code> below, so it is piecewise constant.</li><li><code>tau</code> must be a finite number in the open interval <code>(0, 1)</code>; <code>0</code>, <code>1</code> or anything non-number throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>L(r) = r * ((pred &gt; obs ? 1 : 0) - tau)</code> for <code>r = pred - obs</code> and <code>tau ∈ (0, 1)</code>. Default <code>tau = 0.5</code>.</li><li>For equal errors, <code>tau &lt; 0.5</code> penalizes overprediction more heavily and <code>tau &gt; 0.5</code> penalizes underprediction more heavily. At <code>tau = 0.5</code> the loss is <code>|r| / 2</code>, the <a href="../g-n/l1DistLoss.html"><code>l1DistLoss</code></a> value scaled by <code>0.5</code>.</li><li>The descriptor is <code>{ name: 'quantile', kind: 'distance', differentiable: true, value, deriv }</code>; the derivative is <code>1 - tau</code> above the observation and <code>-tau</code> below. The loss has a kink at equality.</li><li><code>tau</code> must be a finite number in the open interval <code>(0, 1)</code>; <code>0</code>, <code>1</code> or anything non-number throws.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">quantileLoss().name; // =&gt; 'quantile'
 quantileLoss(0.25).value(2, 1); // =&gt; 0.75
 quantileLoss(0.75).value(2, 1); // =&gt; 0.25
 quantileLoss(0.6).value(1, 2); // =&gt; 0.6</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">quantileLoss(0.75).deriv(2, 1); // =&gt; 0.25
 quantileLoss(0.25).deriv(2, 1); // =&gt; 0.75</code></pre>
-<h2>See Also</h2>
+<h3 id="applications">Applications</h3>
+<p>For a 90th-percentile demand forecast, predicting two units too few costs nine times as much as predicting two too many.</p>
+<pre><code class="language-ts">const demand = quantileLoss(0.9);
+demand.value(8, 10); // =&gt; 1.8
+demand.value(12, 10); // =&gt; 0.2</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g-n/../g-n/l1DistLoss.html"><code>l1DistLoss</code></a>, <a href="../g-n/huberLoss.html"><code>huberLoss</code></a>, and <a href="../g-n/lpDistLoss.html"><code>lpDistLoss</code></a>.</p>
 </div>
 </body>

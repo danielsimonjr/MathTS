@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; multicylinder</div>
 </header>
-<h1>multicylinder</h1>
+<h1 id="multicylinder">multicylinder</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-geometry/multi-solids.ts"><code>functions/src/pde/pde-geometry/multi-solids.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,19 +56,21 @@ th { background: var(--surface); }
 <pre><code class="language-ts">multicylinder(radius: number | readonly number[], height: number | readonly number[], options: PDEMultiSolidOptions = {}): AnalyticGeometry</code></pre>
 <p><strong>See Also:</strong> <a href="multicuboid.html"><code>multicuboid</code></a> · <a href="multisphere.html"><code>multisphere</code></a></p>
 <p>Analytic 3-D geometry of stacked or nested cylinders.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>multicylinder(radius, height, options?)</code> accepts a scalar or arrays per cylinder; the cells must all share one common height or one common radius so the set stays union-consistent, and <code>options</code> can mark cells as voids.</li><li>Every cylinder stands on the same base plane, so equal radii with increasing heights stack concentrically (<code>[1, 2]</code> heights give the total volume <code>2π</code>).</li><li>The result is an <code>AnalyticGeometry</code> whose volume <a href="../g-l/geometryVolume.html"><code>geometryVolume</code></a> reads exactly.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">geometryVolume(multicylinder(1, 1)); // =&gt; 3.141592653589793
 geometryVolume(multicylinder(1, [1, 2])).toFixed(4); // =&gt; '6.2832'</code></pre>
-<h3>Possible Issues</h3>
-<pre><code class="language-ts">try {
+<h3 id="possible-issues">Possible Issues</h3>
+<pre><code class="language-ts">let rejected = false;
+try {
   multicylinder([1, 2], [1, 2]);
 } catch (e) {
-  e instanceof RangeError; // =&gt; true
-}</code></pre>
-<h2>See Also</h2>
+  rejected = e instanceof RangeError;
+}
+rejected; // =&gt; true</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="multicuboid.html"><code>multicuboid</code></a>, <a href="multisphere.html"><code>multisphere</code></a>, and <a href="../g-l/geometryVolume.html"><code>geometryVolume</code></a>.</p>
 </div>
 </body>

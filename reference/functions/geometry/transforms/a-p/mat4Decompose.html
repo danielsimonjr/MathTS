@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">transforms</a> &rsaquo; mat4Decompose</div>
 </header>
-<h1>mat4Decompose</h1>
+<h1 id="mat4decompose">mat4Decompose</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/transforms/mat4.ts"><code>geometry/src/transforms/mat4.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">mat4Decompose(outPosition: KernelOutput, outRotation: KernelOutput, outScale: KernelOutput, m: KernelInput, posOff?: number, rotOff?: number, scaleOff?: number, mOff?: number): void</code></pre>
 <p><strong>See Also:</strong> <a href="mat3ToQuat.html"><code>mat3ToQuat</code></a> · <a href="mat4Compose.html"><code>mat4Compose</code></a> · <a href="mat4Determinant.html"><code>mat4Determinant</code></a> · <a href="mat4Invert.html"><code>mat4Invert</code></a> · <a href="mat4LookAt.html"><code>mat4LookAt</code></a> · <a href="mat4Multiply.html"><code>mat4Multiply</code></a> · <a href="mat4Orthographic.html"><code>mat4Orthographic</code></a> · <a href="mat4Perspective.html"><code>mat4Perspective</code></a></p>
 <p>Splits a 4x4 matrix into position, quaternion and scale (column-major).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Writes <code>position</code> (3 cells at <code>posOff</code>), <code>rotation</code> (a <code>[w, x, y, z]</code> quaternion at <code>rotOff</code>) and <code>scale</code> (3 cells at <code>scaleOff</code>); no <code>out</code> return value.</li><li>The rotation comes from the Shepperd branch selection over the trace and the three diagonal cells, so no division by a small number happens.</li><li>Column-major; every input is read before any write, so the input array can double as an output.</li><li>The inverse operation is <code>mat4Compose</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const pos = [0, 0, 0];
 const rot = [0, 0, 0, 0];
 const scale = [0, 0, 0];
@@ -72,8 +72,8 @@ mat4Decompose(
 pos; // =&gt; [1, 2, 3]
 scale; // =&gt; [2, 2, 2]
 rot; // =&gt; [1, 0, 0, 0]</code></pre>
-<h2>See Also</h2>
-<p><code>mat4Compose</code> is the inverse operation; <code>mat3ToQuat</code> extracts only the quaternion from a 3x3.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="mat4Compose.html"><code>mat4Compose</code></a> is the inverse operation; <a href="mat3ToQuat.html"><code>mat3ToQuat</code></a> extracts only the quaternion from a 3x3.</p>
 </div>
 </body>
 </html>

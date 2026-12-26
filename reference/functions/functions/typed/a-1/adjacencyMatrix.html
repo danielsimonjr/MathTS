@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; adjacencyMatrix</div>
 </header>
-<h1>adjacencyMatrix</h1>
+<h1 id="adjacencymatrix">adjacencyMatrix</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/networks/algorithms.ts"><code>functions/src/typed/networks/algorithms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">adjacencyMatrix(edgesInput: NativeMatrixInput&lt;number[][]&gt;, n: number, directed: boolean = false): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../c-3/connectedComponents.html"><code>connectedComponents</code></a> · <a href="../g/graphDistance.html"><code>graphDistance</code></a> · <a href="../i-1/isConnected.html"><code>isConnected</code></a> · <a href="../m-1/minimumSpanningTree.html"><code>minimumSpanningTree</code></a> · <a href="../s-1/shortestPath.html"><code>shortestPath</code></a> · <a href="../s-2/stronglyConnectedComponents.html"><code>stronglyConnectedComponents</code></a> · <a href="../t-1/topologicalSort.html"><code>topologicalSort</code></a></p>
 <p>Adjacency matrix from an edge list.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><a href="../../../geometry/triangulation/a-v/edges.html"><code>edges</code></a> — One <code>[from, to]</code> pair per edge (integer node ids).</li><li><code>n</code> — Node count.</li><li><code>directed</code> — <code>true</code> keeps the orientation; the default is undirected and symmetric.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">adjacencyMatrix(
   [
     [0, 1],
@@ -67,7 +67,7 @@ th { background: var(--surface); }
   ],
   3
 ); // =&gt; [[0, 1, 0], [1, 0, 1], [0, 1, 0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-1/shortestPath.html"><code>shortestPath</code></a> and <a href="../t-1/topologicalSort.html"><code>topologicalSort</code></a> consume the matrix.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; stmak</div>
 </header>
-<h1>stmak</h1>
+<h1 id="stmak">stmak</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/tpaps-rbf.ts"><code>functions/src/numeric/splines-and-interpolation/tpaps-rbf.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">stmak(centers: readonly (readonly number[])[] | SplineVectorInput, coefs: SplineVectorInput | readonly (readonly number[])[], type: STBasisType = 'tp00', interv?: readonly [number, number][]): STForm</code></pre>
 <p><strong>See Also:</strong> <a href="../t-w/tpaps.html"><code>tpaps</code></a></p>
 <p>Scattered-translates form constructor (MATLAB <code>stmak</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>stmak(centers, coefs, type?, interv?)</code> assembles the <code>st</code> structure of a thin-plate-spline translate expansion: center points, the scalar or vector coefficients, the basis type <code>'tp00'</code> (default), <code>'tp10'</code>, <code>'tp01'</code> or <code>'tp'</code>, and the optional domain intervals.</li><li><code>coefs</code> must carry one value per center (or <code>dim + 1</code> more per MATLAB's polynomial tail), or the call throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Three centers with six scalar coefficients:</p>
 <pre><code class="language-ts">stmak(
   [
@@ -69,10 +69,9 @@ th { background: var(--surface); }
   ],
   [0, 0, 0, 1, 2, 3],
   'tp00'
-);
-// =&gt; { form: 'st', centers: [[0, 0], [1, 0], [0, 1]], coefs: [0, 0, 0, 1, 2, 3], ncenters: 3, number: 6, dim: 1, type: 'tp00', interv: [[0, 1], [0, 1]] }</code></pre>
-<h2>See Also</h2>
-<p><code>tpaps</code> of the same module fits this form to scattered data.</p>
+); // =&gt; { form: 'st', centers: [[0, 0], [1, 0], [0, 1]], coefs: [0, 0, 0, 1, 2, 3], ncenters: 3, number: 6, dim: 1, type: 'tp00', interv: [[0, 1], [0, 1]] }</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../t-w/tpaps.html"><code>tpaps</code></a> of the same module fits this form to scattered data.</p>
 </div>
 </body>
 </html>

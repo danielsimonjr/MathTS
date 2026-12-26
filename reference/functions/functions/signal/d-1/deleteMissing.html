@@ -48,20 +48,29 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; deleteMissing</div>
 </header>
-<h1>deleteMissing</h1>
+<h1 id="deletemissing">deleteMissing</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/windows-waveforms/mathematica-signal-helpers.ts"><code>functions/src/signal/windows-waveforms/mathematica-signal-helpers.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/windows-waveforms/mathematica-signal-helpers.ts"><code>signal/src/signal/windows-waveforms/mathematica-signal-helpers.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">deleteMissing&lt;T&gt;(data: readonly (T | MissingValue | null | undefined)[], opts?: DeleteMissingOptions): T[]</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/binaryReadList.html"><code>binaryReadList</code></a> · <a href="../c-2/contourDetect.html"><code>contourDetect</code></a> · <a href="../c-2/crossingDetect.html"><code>crossingDetect</code></a> · <a href="deleteAnomalies.html"><code>deleteAnomalies</code></a> · <a href="../f-1/findAnomalies.html"><code>findAnomalies</code></a> · <a href="../f-1/findFaces.html"><code>findFaces</code></a> · <a href="../m-1/maxDetect.html"><code>maxDetect</code></a> · <a href="../m-1/minDetect.html"><code>minDetect</code></a></p>
 <p>Delete missing entries from a list.</p>
-<h2>Details</h2>
-<ul><li><code>deleteMissing(data)</code> returns the list with the missing entries (<code>Missing</code>, <code>null</code>, <code>undefined</code>, <code>NaN</code>) removed, as an iterable list object (Wolfram <code>DeleteMissing</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">Array.from(deleteMissing([1, null, 3])).length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="details">Details</h2>
+<ul><li><code>deleteMissing(data)</code> returns the list with the missing entries (<code>Missing</code>, <code>null</code>, <code>undefined</code>, <code>NaN</code>) removed, preserving the order of the remaining values.</li><li>The default cleans only the outer list. Use <code>level: Infinity</code> to clean nested lists recursively. Set <code>treatNaNAsMissing: false</code> to retain NaN.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">deleteMissing([1, null, 3, NaN]); // =&gt; [1, 3]</code></pre>
+<h3 id="options">Options</h3>
+<p>Cleaning nested lists can leave rows of different lengths.</p>
+<pre><code class="language-ts">deleteMissing(
+  [
+    [1, null],
+    [2, 3],
+  ],
+  { level: Infinity }
+); // =&gt; [[1], [2, 3]]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-3/synthesizeMissingValues.html"><code>synthesizeMissingValues</code></a> fills the gaps instead of deleting them.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; hilbertCurve</div>
 </header>
-<h1>hilbertCurve</h1>
+<h1 id="hilbertcurve">hilbertCurve</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/fractals-curves.ts"><code>geometry/src/regions/fractals-curves.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">hilbertCurve(n: number, d?: number): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../c/cantorMesh.html"><code>cantorMesh</code></a> · <a href="../d-f/findCurvePath.html"><code>findCurvePath</code></a> · <a href="../i-l/kochCurve.html"><code>kochCurve</code></a></p>
 <p><code>n</code>-th order Hilbert curve points (Mathematica <code>HilbertCurve</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Maps Hilbert indices through the exact Gray-code decoder, so every consecutive pair of the <code>2^(d * n)</code> points differs by exactly one unit along one axis.</li><li>Points lie on the integer grid <code>[0, 2^n - 1]^d</code> for curve order <code>n</code>, dimension <code>d</code> (default <code>2</code>).</li><li>The curve visits every grid point exactly once.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">hilbertCurve(1); // =&gt; [[0, 0], [0, 1], [1, 1], [1, 0]]</code></pre>
-<h2>See Also</h2>
-<p><code>peanoCurve</code>, <code>kochCurve</code>, and <code>findCurvePath</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../o-p/peanoCurve.html"><code>peanoCurve</code></a>, <a href="../i-l/kochCurve.html"><code>kochCurve</code></a>, and <a href="../d-f/findCurvePath.html"><code>findCurvePath</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; regionConvert</div>
 </header>
-<h1>regionConvert</h1>
+<h1 id="regionconvert">regionConvert</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-queries/region-convert.ts"><code>geometry/src/regions/region-queries/region-convert.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,13 +58,13 @@ regionConvert(region: RegionInput, form: 'Parametric'): ParametricFormRegion
 regionConvert(region: RegionInput, form: 'Mesh' | 'BoundaryMesh'): DiscreteMeshRegionObject</code></pre>
 <p><strong>See Also:</strong> <a href="../r-2/regionResize.html"><code>regionResize</code></a> · <a href="../r-2/regionSymmetricDifference.html"><code>regionSymmetricDifference</code></a></p>
 <p>Representation change for a region (Mathematica <code>RegionConvert</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>regionConvert(region, form)</code> accepts the form <code>'Implicit'</code> and returns a region specification that answers membership through the predicate form.</li><li>Meshes convert through their cells; curved kinds keep an answerable <code>contains</code>.</li><li>Both region families are accepted.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">regionConvert(rectangle([0, 0], [1, 1]), 'Implicit').kind; // =&gt; &quot;derived&quot;</code></pre>
-<h2>See Also</h2>
-<p><code>parametricRegion</code>, <code>canonicalizeRegion</code>, and <code>regionResize</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../o-p/parametricRegion.html"><code>parametricRegion</code></a>, <a href="../c/canonicalizeRegion.html"><code>canonicalizeRegion</code></a>, and <a href="../r-2/regionResize.html"><code>regionResize</code></a>.</p>
 </div>
 </body>
 </html>

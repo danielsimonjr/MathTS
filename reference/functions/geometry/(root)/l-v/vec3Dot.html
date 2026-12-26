@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">(root)</a> &rsaquo; vec3Dot</div>
 </header>
-<h1>vec3Dot</h1>
+<h1 id="vec3dot">vec3Dot</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/kernels.generated.ts"><code>geometry/src/kernels.generated.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,19 @@ th { background: var(--surface); }
 <pre><code class="language-ts">vec3Dot(a: In, b: In, aOff?: number, bOff?: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="mat3Inverse.html"><code>mat3Inverse</code></a> · <a href="mat3MulVec.html"><code>mat3MulVec</code></a> · <a href="mat3Multiply.html"><code>mat3Multiply</code></a> · <a href="mat3Transpose.html"><code>mat3Transpose</code></a> · <a href="quatConjugate.html"><code>quatConjugate</code></a> · <a href="quatIntegrate.html"><code>quatIntegrate</code></a> · <a href="quatMultiply.html"><code>quatMultiply</code></a> · <a href="quatNormalize.html"><code>quatNormalize</code></a></p>
 <p>Dot product of two 3-vectors.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>a0·b0 + a1·b1 + a2·b2</code>, read at <code>aOff</code> and <code>bOff</code> (both default <code>0</code>).</li><li>The kernel takes no <code>out</code> array — the scalar result is the return value.</li><li>Zero for perpendicular vectors; the sign classifies the angle between the vectors.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">vec3Dot([1, 2, 3], [4, 5, 6]); // =&gt; 32</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">vec3Dot([1, 0, 0], [0, 1, 0]); // =&gt; 0</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">const v = [2, 3, 6];
-vec3Dot(v, v); // equals vec3Length(v) squared: 49</code></pre>
-<h2>See Also</h2>
-<p><code>vec2Dot</code> is the 2-D counterpart; <code>vec3Length</code> squares through the same sum; <code>vec3Cross</code> produces a vector perpendicular to both inputs.</p>
+vec3Dot(v, v); // =&gt; 49
+vec3Length(v) ** 2; // =&gt; 49</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="vec2Dot.html"><code>vec2Dot</code></a> is the 2-D counterpart; <a href="vec3Length.html"><code>vec3Length</code></a> squares through the same sum; <a href="vec3Cross.html"><code>vec3Cross</code></a> produces a vector perpendicular to both inputs.</p>
 </div>
 </body>
 </html>

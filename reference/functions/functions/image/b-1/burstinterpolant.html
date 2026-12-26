@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; burstinterpolant</div>
 </header>
-<h1>burstinterpolant</h1>
+<h1 id="burstinterpolant">burstinterpolant</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-enhance/noise-burst.ts"><code>functions/src/image/img-enhance/noise-burst.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-enhance/noise-burst.ts"><code>image/src/img-enhance/noise-burst.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">burstinterpolant(images: readonly Image2D[], transforms?: readonly BurstTransform[], scale: number = 2, options: BurstinterpolantOptions = {}): Image2D</code></pre>
+<pre><code class="language-ts">burstinterpolant(images: readonly Image2D[], transforms?: readonly BurstTransform[], scale?: number, options?: BurstinterpolantOptions): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="../a/addnoise.html"><code>addnoise</code></a> · <a href="../i-4/imnoise.html"><code>imnoise</code></a></p>
 <p>Multi-frame burst super-resolution: aligns frames and splats them onto a higher-resolution grid (MATLAB <code>burstinterpolant</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>burstinterpolant(images, transforms?, scale?, options?)</code> shifts each 2-D frame by its <code>dx</code>/<code>dy</code> (or full 2x3 <code>matrix</code>) in sub-pixel steps, splats sampled values onto an upsampled Gaussian kernel grid, and normalizes by accumulated weights.</li><li><code>transforms</code> is optional (identity alignment when omitted); <code>scale</code> (default <code>2</code>) is the upsample factor and must be positive; frames must share one shape.</li><li>Options: <code>kernelRadius</code> (default <code>1.5 * scale</code>), <code>sigma</code> (default <code>0.5</code>), <code>robustness</code> (<code>&gt; 0</code>, default <code>0.15</code>).</li><li>The output is a single 2-D image of size <code>scale <em> rows x scale </em> cols</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Two identical frames with the default scale produce an image twice as large.</p>
 <pre><code class="language-ts">burstinterpolant(
   [
@@ -75,7 +75,7 @@ th { background: var(--surface); }
   undefined,
   2
 ).length; // =&gt; 4</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-5/imresize.html"><code>imresize</code></a> interpolates one frame without alignment, and <a href="../i-1/imageAlign.html"><code>imageAlign</code></a> registers two images.</p>
 </div>
 </body>

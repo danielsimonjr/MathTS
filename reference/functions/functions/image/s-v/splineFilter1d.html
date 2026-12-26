@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; splineFilter1d</div>
 </header>
-<h1>splineFilter1d</h1>
+<h1 id="splinefilter1d">splineFilter1d</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-geom/nd-transforms.ts"><code>functions/src/image/img-geom/nd-transforms.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-geom/nd-transforms.ts"><code>image/src/img-geom/nd-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">splineFilter1d(input: NDImage, order: number = 3, axis: number = -1, options: SplineFilterOptions = {}): NDImage</code></pre>
+<pre><code class="language-ts">splineFilter1d(input: NDImage, order?: number, axis?: number, options?: SplineFilterOptions): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="../g/geometricTransform.html"><code>geometricTransform</code></a> · <a href="../m/mapCoordinates.html"><code>mapCoordinates</code></a> · <a href="../n-q/ndAffineTransform.html"><code>ndAffineTransform</code></a> · <a href="../n-q/ndRotate.html"><code>ndRotate</code></a> · <a href="../n-q/ndShift.html"><code>ndShift</code></a> · <a href="../n-q/ndZoom.html"><code>ndZoom</code></a> · <a href="splineFilter.html"><code>splineFilter</code></a></p>
 <p>B-spline smoothing filter along one axis (<code>scipy.ndimage.spline_filter1d</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>splineFilter1d(input, order?, axis?, options?)</code> applies the B-spline prefilter of <code>order</code> (default 3) along <code>axis</code> (default <code>-1</code>); <code>options.mode</code> is <code>'mirror'</code> (default), <code>'nearest'</code>, <code>'wrap'</code>, <code>'reflect'</code>, or <code>'constant'</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Order 3 along the last axis.</p>
 <pre><code class="language-ts">splineFilter1d([1, 2, 3], 3, -1, { mode: 'mirror' }); // =&gt; [0.4999999999999994,2.0000000000000004,3.4999999999999987]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="splineFilter.html"><code>splineFilter</code></a> covers every axis, and <a href="../g/gaussianFilter1d.html"><code>gaussianFilter1d</code></a> smooths with a Gaussian.</p>
 </div>
 </body>

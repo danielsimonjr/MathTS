@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; pagectranspose</div>
 </header>
-<h1>pagectranspose</h1>
+<h1 id="pagectranspose">pagectranspose</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/batched-page/page-ops.ts"><code>matrix/src/operations/batched-page/page-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,19 +58,19 @@ pagectranspose(X: DenseMatrix, opts?: PageOrderOptions): DenseMatrix
 pagectranspose(X: PageArrayInput, opts?: PageOrderOptions): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="pageeig.html"><code>pageeig</code></a> · <a href="pageinv.html"><code>pageinv</code></a> · <a href="pagemldivide.html"><code>pagemldivide</code></a> · <a href="pagemrdivide.html"><code>pagemrdivide</code></a> · <a href="pagenorm.html"><code>pagenorm</code></a> · <a href="pagesvd.html"><code>pagesvd</code></a> · <a href="pagetranspose.html"><code>pagetranspose</code></a></p>
 <p>Conjugate-transpose the 2-D pages of a stacked array.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>pagectranspose(X, opts?)</code> conjugates and transposes each <code>m × n</code> page of the last two axes, with the page-order option of the other page functions.</li></ul>
-<h2>Options</h2>
-<ul><li><code>opts.pageOrder</code> — which trailing axes count as pages (see the source type <code>PageOrderOptions</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="options">Options</h2>
+<ul><li><code>opts.pageOrder</code> — <code>'last'</code> (default) transposes the final two axes. Choose <code>'first'</code> for an input of shape <code>(rows, columns, ...batch)</code>.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">pagectranspose([
   [
     [1, 2],
     [3, 4],
   ],
 ]); // =&gt; [[[1, 3], [2, 4]]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="pagetranspose.html"><code>pagetranspose</code></a> drops the conjugation, and <a href="pageinv.html"><code>pageinv</code></a> in the same family inverts pages.</p>
 </div>
 </body>

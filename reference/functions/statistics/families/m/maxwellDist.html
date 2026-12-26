@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; maxwellDist</div>
 </header>
-<h1>maxwellDist</h1>
+<h1 id="maxwelldist">maxwellDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/closed-form-families/lifetime-laws.ts"><code>statistics/src/families/closed-form-families/lifetime-laws.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">maxwellDist(sigma?: number): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="../h-j/inverseChiSquaredDist.html"><code>inverseChiSquaredDist</code></a> · <a href="../k-l/lindleyDist.html"><code>lindleyDist</code></a> · <a href="minStableDist.html"><code>minStableDist</code></a> · <a href="../r/reciprocalInverseGaussianDist.html"><code>reciprocalInverseGaussianDist</code></a> · <a href="../r/reflectedWeibullDist.html"><code>reflectedWeibullDist</code></a> · <a href="../s/shiftedExponentialDist.html"><code>shiftedExponentialDist</code></a> · <a href="../s/shiftedGammaDist.html"><code>shiftedGammaDist</code></a> · <a href="../s/shiftedGompertzDist.html"><code>shiftedGompertzDist</code></a></p>
 <p>Continuous Maxwell (Maxwell–Boltzmann) distribution: the length of a 3-D isotropic normal vector.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The scale <code>sigma</code> must be positive; the standard deviation of each Cartesian component is <code>sigma</code>.</li><li>The density is <code>sqrt(2/pi) x^2/sigma^3 exp(-x^2/(2 sigma^2))</code> on <code>[0, Infinity)</code>.</li><li>The mean is <code>2 sigma sqrt(2/pi)</code> and the variance is <code>(3 pi - 8)/pi sigma^2</code>; the mode is <code>sqrt(2) sigma</code>.</li><li><code>maxwellDist(sigma)</code> is the square root of <code>gammaDist(3/2, { scale: 2 sigma^2 })</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">maxwellDist(2).mean; // =&gt; 3.1915382432114616
 maxwellDist(2).variance; // =&gt; 1.814083642118698
 maxwellDist(2).pdf(2); // =&gt; 0.24197072451914334
 maxwellDist(2).cdf(2); // =&gt; 0.19874804309879915</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">maxwellDist(2).mode; // =&gt; 2.8284271247461903</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-d/chiDist.html"><code>chiDist</code></a>, <a href="../r/rayleighDist.html"><code>rayleighDist</code></a>, <a href="../n-o/normalDist.html"><code>normalDist</code></a>, and <a href="../h-j/hoytDist.html"><code>hoytDist</code></a>.</p>
 </div>
 </body>

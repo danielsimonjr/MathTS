@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; FourierCosCoefficient</div>
 </header>
-<h1>FourierCosCoefficient</h1>
+<h1 id="fouriercoscoefficient">FourierCosCoefficient</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/integral-transforms/fourier-series.ts"><code>functions/src/cas/integral-transforms/fourier-series.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">FourierCosCoefficient(expr: string, t: string, n: string | number, options?: FourierSeriesOptions): string</code></pre>
 <p><strong>See Also:</strong> <a href="FourierCosSeries.html"><code>FourierCosSeries</code></a> · <a href="FourierSinCoefficient.html"><code>FourierSinCoefficient</code></a> · <a href="../f-2/FourierSinSeries.html"><code>FourierSinSeries</code></a> · <a href="../f-2/FourierTrigSeries.html"><code>FourierTrigSeries</code></a></p>
 <p>The coefficient of cos(n t) in the cosine series on [0, pi].</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>FourierCosCoefficient(expr, t, n, options?)</code> returns <code>(2/pi) * integral of f(t)*cos(n*t) dt</code>, with half of it for <code>n = 0</code>.</li><li><code>n</code> is a non-negative integer, or a name: with a name, the result holds for the integers <code>n &gt;= 1</code> at which it is finite.</li><li><code>options.period</code> sets the period of the even extension (default <code>2*pi</code>).</li><li>Throws NoClosedFormError when no rule applies.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">FourierCosCoefficient('t', 't', 1); // =&gt; '-4/pi'
 FourierCosCoefficient('t^2', 't', 2); // =&gt; '1'</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">FourierCosSeries('abs(t)', 't', 2); // =&gt; 'pi/2 - 4*cos(t)/pi'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="FourierCosSeries.html"><code>FourierCosSeries</code></a>, <a href="FourierSinCoefficient.html"><code>FourierSinCoefficient</code></a>, <a href="../f-2/FourierTrigSeries.html"><code>FourierTrigSeries</code></a>.</p>
 </div>
 </body>

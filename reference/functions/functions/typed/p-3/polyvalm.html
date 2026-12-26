@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; polyvalm</div>
 </header>
-<h1>polyvalm</h1>
+<h1 id="polyvalm">polyvalm</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/polynomial/evaluation.ts"><code>functions/src/typed/polynomial/evaluation.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,10 +58,10 @@ polyvalm(p: RealVectorInput, A: NativeMatrixInput&lt;readonly number[][]&gt;, op
 polyvalm(p: RealVectorInput, A: NativeMatrixInput&lt;readonly number[][]&gt;, options?: PolyValmOptions): number[][] | OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="../p-2/polygrid2d.html"><code>polygrid2d</code></a> · <a href="../p-2/polygrid3d.html"><code>polygrid3d</code></a> · <a href="polyval2d.html"><code>polyval2d</code></a> · <a href="polyval3d.html"><code>polyval3d</code></a> · <a href="polyvalfromroots.html"><code>polyvalfromroots</code></a> · <a href="polyvalnd.html"><code>polyvalnd</code></a> · <a href="polyvander.html"><code>polyvander</code></a> · <a href="polyvander2d.html"><code>polyvander2d</code></a></p>
 <p>Evaluate a polynomial at a matrix argument (matrix polynomial).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>c</code> — Ascending coefficient array.</li><li><code>A</code> — Square coordinate matrix.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">polyvalm(
   [2],
   [
@@ -69,7 +69,7 @@ polyvalm(p: RealVectorInput, A: NativeMatrixInput&lt;readonly number[][]&gt;, op
     [0, 1],
   ]
 ); // =&gt; [[2, 0], [0, 2]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m-1/matrixPower.html"><code>matrixPower</code></a> and <a href="../m-1/matrixExpm.html"><code>matrixExpm</code></a>.</p>
 </div>
 </body>

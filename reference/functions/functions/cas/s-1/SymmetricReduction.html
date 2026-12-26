@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; SymmetricReduction</div>
 </header>
-<h1>SymmetricReduction</h1>
+<h1 id="symmetricreduction">SymmetricReduction</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/polynomial-algebra/symmetric-polynomials.ts"><code>functions/src/cas/polynomial-algebra/symmetric-polynomials.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">SymmetricReduction(f: string | number, vars: readonly string[], names?: readonly string[]): [string, string]</code></pre>
 <p><strong>See Also:</strong> <a href="SymmetricPolynomial.html"><code>SymmetricPolynomial</code></a></p>
 <p>A polynomial as a symmetric part plus a remainder.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>SymmetricReduction(poly, vars)</code> returns <code>[symmetric part, remainder]</code> where the symmetric part is a polynomial in the elementary symmetric functions and the remainder no longer contains any nonzero symmetric polynomial.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">SymmetricReduction('x^2 + y^2 + x*y', ['x', 'y']); // =&gt; ['(x + y)^2 - x*y', '0']</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="SymmetricPolynomial.html"><code>SymmetricPolynomial</code></a>, <a href="../c-1/Collect.html"><code>Collect</code></a>, <a href="../g-h/GroebnerBasis.html"><code>GroebnerBasis</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; borelTannerDist</div>
 </header>
-<h1>borelTannerDist</h1>
+<h1 id="boreltannerdist">borelTannerDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/extended-families/integer-laws.ts"><code>statistics/src/families/extended-families/integer-laws.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">borelTannerDist(alpha: number, n?: number): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="benfordDist.html"><code>benfordDist</code></a> · <a href="betaNegativeBinomialDist.html"><code>betaNegativeBinomialDist</code></a> · <a href="boltzmannDist.html"><code>boltzmannDist</code></a> · <a href="../c-d/discreteLaplaceDist.html"><code>discreteLaplaceDist</code></a> · <a href="../e-f/fisherHypergeometricDist.html"><code>fisherHypergeometricDist</code></a></p>
 <p>Borel–Tanner distribution: total progeny of a branching process.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The mean number of children <code>alpha</code> lies in <code>(0, 1)</code>; <code>n</code> is a positive integer (default 1).</li><li>The mean is <code>n/(1-alpha)</code> and the variance is <code>n alpha/(1-alpha)^3</code>.</li><li><code>n = 1</code> is the Borel law.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">borelTannerDist(0.5, 2).mean; // =&gt; 4
 borelTannerDist(0.5, 2).variance; // =&gt; 8</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-q/poissonDist.html"><code>poissonDist</code></a>, <a href="../p-q/poissonConsulDist.html"><code>poissonConsulDist</code></a>, <a href="../g/geometricDist.html"><code>geometricDist</code></a>, and <a href="../n-o/negativeBinomialDist.html"><code>negativeBinomialDist</code></a>.</p>
 </div>
 </body>

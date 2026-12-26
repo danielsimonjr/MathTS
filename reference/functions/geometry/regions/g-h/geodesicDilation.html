@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; geodesicDilation</div>
 </header>
-<h1>geodesicDilation</h1>
+<h1 id="geodesicdilation">geodesicDilation</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/distances-morphology.ts"><code>geometry/src/regions/distances-morphology.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,13 +57,13 @@ th { background: var(--surface); }
 geodesicDilation(marker: readonly (readonly number[])[], mask: readonly (readonly number[])[], opts?: GeodesicMorphologyOptions): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/binaryDistance.html"><code>binaryDistance</code></a> · <a href="../c/canonicalWarpingDistance.html"><code>canonicalWarpingDistance</code></a> · <a href="../d-f/damerauLevenshteinDistance.html"><code>damerauLevenshteinDistance</code></a> · <a href="../d-f/diceDissimilarity.html"><code>diceDissimilarity</code></a> · <a href="../d-f/distanceTransform.html"><code>distanceTransform</code></a> · <a href="../d-f/featureDistance.html"><code>featureDistance</code></a> · <a href="geodesicClosing.html"><code>geodesicClosing</code></a> · <a href="geodesicErosion.html"><code>geodesicErosion</code></a></p>
 <p>Morphological reconstruction by dilation (Mathematica <code>GeodesicDilation</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Dilates the marker under the mask: each pass takes <code>min(mask, dilation(marker))</code> until the marker stops growing (or <code>opts.iterations</code> runs out).</li><li>Neighbourhood is 4-neighbour by default; <code>opts.cornerNeighbors = true</code> includes diagonals.</li><li>Marker, mask and result share one shape; mask entries cap the output.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">geodesicDilation([1, 0], [1, 2]); // =&gt; [1, 1]</code></pre>
-<h2>See Also</h2>
-<p><code>geodesicErosion</code>, <code>geodesicOpening</code>, and <code>distanceTransform</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="geodesicErosion.html"><code>geodesicErosion</code></a>, <a href="geodesicOpening.html"><code>geodesicOpening</code></a>, and <a href="../d-f/distanceTransform.html"><code>distanceTransform</code></a>.</p>
 </div>
 </body>
 </html>

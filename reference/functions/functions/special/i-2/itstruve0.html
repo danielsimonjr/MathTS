@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; itstruve0</div>
 </header>
-<h1>itstruve0</h1>
+<h1 id="itstruve0">itstruve0</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/bessel/bessel-struve-integrals.ts"><code>functions/src/special/bessel/bessel-struve-integrals.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,11 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">itstruve0(x: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="../i-1/it2i0k0.html"><code>it2i0k0</code></a> · <a href="../i-1/it2j0y0.html"><code>it2j0y0</code></a> · <a href="../i-1/it2struve0.html"><code>it2struve0</code></a> · <a href="../i-1/itairy.html"><code>itairy</code></a> · <a href="../i-1/iti0k0.html"><code>iti0k0</code></a> · <a href="../i-1/itj0y0.html"><code>itj0y0</code></a> · <a href="itmodstruve0.html"><code>itmodstruve0</code></a></p>
 <p>Integral of the Struve function of order 0: <code>\u222b_0^x H_0(t) dt</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>This is <code>scipy.special.itstruve0</code>. The result is even in <code>x</code>, because <code>H_0</code> is even.</li><li>For <code>x &gt;= 3</code> the value is the <code>Y_0</code> integral of <a href="../i-1/itj0y0.html">\<code>itj0y0\</code></a> plus a Laplace integral (DLMF 11.5.2), evaluated by a trapezoid rule in the logarithm; below 3 a power series with alternating signs runs.</li><li><code>x = Infinity</code> gives <code>Infinity</code>.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">itstruve0(1); // =&gt; 0.3010904267080555</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-1/it2struve0.html"><code>it2struve0</code></a>, <a href="itmodstruve0.html"><code>itmodstruve0</code></a>.</p>
 </div>
 </body>

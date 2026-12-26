@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; houghpeaks</div>
 </header>
-<h1>houghpeaks</h1>
+<h1 id="houghpeaks">houghpeaks</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-transform/hough-lines.ts"><code>functions/src/image/img-transform/hough-lines.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-transform/hough-lines.ts"><code>image/src/img-transform/hough-lines.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">houghpeaks(H: Image2D, numPeaks: number = 1, options: HoughPeaksOptions = {}): [number, number][]</code></pre>
+<pre><code class="language-ts">houghpeaks(H: Image2D, numPeaks?: number, options?: HoughPeaksOptions): [number, number][]</code></pre>
 <p><strong>See Also:</strong> <a href="hough.html"><code>hough</code></a> · <a href="houghlines.html"><code>houghlines</code></a></p>
 <p>Peak extraction from a Hough accumulator (MATLAB <code>houghpeaks</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>houghpeaks(H, numPeaks?, options?)</code> returns up to <code>numPeaks</code> <code>[rhoIndex, thetaIndex]</code> pairs, the highest accumulator cells that are local maxima inside <code>options.nhoodSize</code> suppression windows and above <code>options.threshold</code>.</li><li>Repeated peaks suppress their neighborhood before the next pick.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The single dominant cell of the accumulator.</p>
 <pre><code class="language-ts">houghpeaks(
   [
@@ -68,7 +68,7 @@ th { background: var(--surface); }
   ],
   1
 ); // =&gt; [[0,1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="hough.html"><code>hough</code></a> builds the accumulator, and <a href="houghlines.html"><code>houghlines</code></a> consumes the peaks.</p>
 </div>
 </body>

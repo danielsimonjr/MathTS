@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; validateClosureSource</div>
 </header>
-<h1>validateClosureSource</h1>
+<h1 id="validateclosuresource">validateClosureSource</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/integration.ts"><code>functions/src/typed/integration.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">validateClosureSource(fnSource: string): void</code></pre>
 <p><strong>See Also:</strong> <a href="../g/gaussQuad.html"><code>gaussQuad</code></a> · <a href="../p-1/parallelGaussQuad.html"><code>parallelGaussQuad</code></a> · <a href="../p-1/parallelRomberg.html"><code>parallelRomberg</code></a> · <a href="../r-2/romberg.html"><code>romberg</code></a> · <a href="../s-2/simpson.html"><code>simpson</code></a> · <a href="../s-2/simpsonF64.html"><code>simpsonF64</code></a> · <a href="../t-1/trapz.html"><code>trapz</code></a></p>
 <p>Check a closure's source against the allow-list used before dispatching it to a worker.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fn</code> — Callable whose source string is inspected.</li><li><code>paramName</code> — Declared parameter name allowed in the body.</li><li>Identifiers outside the numeric/Math allow-list (other than the parameter) trigger rejection, protecting worker capture failures.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">validateClosureSource('(x) =&gt; Math.sin(x)'); // =&gt; undefined
 // validateClosureSource('(x) =&gt; helper(x)') throws for the unknown identifier.</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-1/parallelGaussQuad.html"><code>parallelGaussQuad</code></a> and <a href="../p-1/parallelRomberg.html"><code>parallelRomberg</code></a> apply this check.</p>
 </div>
 </body>

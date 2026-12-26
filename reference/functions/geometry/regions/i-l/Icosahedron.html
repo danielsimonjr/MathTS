@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; Icosahedron</div>
 </header>
-<h1>Icosahedron</h1>
+<h1 id="icosahedron">Icosahedron</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/polyhedra.ts"><code>geometry/src/regions/polyhedra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">Icosahedron(optionsOrCenter?: PlatonicSolidOptions | readonly [number, number, number], edgeLength?: number): PolyhedronRegion</code></pre>
 <p><strong>See Also:</strong> <a href="../d-f/Dodecahedron.html"><code>Dodecahedron</code></a> · <a href="../g-h/Hexahedron.html"><code>Hexahedron</code></a> · <a href="../o-p/Polyhedron.html"><code>Polyhedron</code></a></p>
 <p>Regular 3-D icosahedron, default edge length <code>1</code> (Mathematica <code>Icosahedron</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Defaults to center <code>[0, 0, 0]</code> and edge length <code>1</code>: 12 vertices, 20 equilateral triangular faces.</li><li>Exact volume <code>5 <em> (3 + sqrt(5)) / 12</code> and surface area <code>5 </em> sqrt(3)</code> at the default edge length.</li><li>Accepts a center <code>[cx, cy, cz]</code> or options <code>{ center, edgeLength, radius }</code>; <code>radius</code> (circumradius) and <code>edgeLength</code> are mutually exclusive.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">Icosahedron().measure(); // =&gt; 2.1816949906249117
 Icosahedron().boundaryMeasure(); // =&gt; 8.660254037844389</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">Icosahedron().contains([0, 0, 0]); // =&gt; true
 Icosahedron({ center: [1, 0, 0], edgeLength: 2 }).measure(); // =&gt; 17.453559924999297</code></pre>
-<h2>See Also</h2>
-<p><code>Dodecahedron</code>, <code>tetrahedron</code>, and <code>uniformPolyhedron</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../d-f/Dodecahedron.html"><code>Dodecahedron</code></a>, <a href="../t-y/tetrahedron.html"><code>tetrahedron</code></a>, and <a href="../t-y/uniformPolyhedron.html"><code>uniformPolyhedron</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; compreal</div>
 </header>
-<h1>compreal</h1>
+<h1 id="compreal">compreal</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/state-realizations/canonical.ts"><code>functions/src/control/state-realizations/canonical.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">compreal(sys: LtiModelInput, type: CompanionType = 'c'): StateSpaceModel</code></pre>
 <p><strong>See Also:</strong> <a href="augstate.html"><code>augstate</code></a> · <a href="canon.html"><code>canon</code></a> · <a href="../d/drss.html"><code>drss</code></a> · <a href="../d/dsort.html"><code>dsort</code></a> · <a href="../e-h/esort.html"><code>esort</code></a> · <a href="../i-k/imp2exp.html"><code>imp2exp</code></a> · <a href="../p-r/prescale.html"><code>prescale</code></a> · <a href="../p-r/rss.html"><code>rss</code></a></p>
 <p>Companion realization of a transfer function.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>'c'</code> (default) gives the controllable form: ones on the superdiagonal of <code>A</code>, the negated denominator coefficients in its last row, <code>B</code> the last unit vector, and <code>C</code> the numerator coefficients in ascending powers.</li><li><code>'o'</code> gives the transposed, observable form.</li><li>A multi-channel model gets one block per column for <code>'c'</code> and per row for <code>'o'</code>, built on the common denominator of that channel.</li><li>A type other than <code>'c'</code> or <code>'o'</code> throws <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = compreal(tf([5, 4], [1, 3, 2]));
 r.A; // =&gt; [[0,1],[-2,-3]]
 r.B; // =&gt; [[0],[1]]
 r.C; // =&gt; [[4,5]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="canon.html"><code>canon</code></a>, <a href="../t-z/tf.html"><code>tf</code></a>, <a href="../s-1/ss.html"><code>ss</code></a>.</p>
 </div>
 </body>

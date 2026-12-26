@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; kirchhoffGraph</div>
 </header>
-<h1>kirchhoffGraph</h1>
+<h1 id="kirchhoffgraph">kirchhoffGraph</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/graph-families.ts"><code>functions/src/graph/parity-1660/graph-families.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">kirchhoffGraph(matrix: NativeMatrixInput&lt;number[][]&gt;): Graph</code></pre>
 <p><strong>See Also:</strong> <a href="../e/expressionGraph.html"><code>expressionGraph</code></a> · <a href="../g-2/gridGraph.html"><code>gridGraph</code></a> · <a href="../h/hararyGraph.html"><code>hararyGraph</code></a> · <a href="../h/hypercubeGraph.html"><code>hypercubeGraph</code></a> · <a href="../i-1/incidenceGraph.html"><code>incidenceGraph</code></a> · <a href="knightTourGraph.html"><code>knightTourGraph</code></a> · <a href="../p-r/pathGraph.html"><code>pathGraph</code></a> · <a href="../p-r/petersenGraph.html"><code>petersenGraph</code></a></p>
 <p>Graph with a given Kirchhoff (Laplacian) matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The matrix is <code>D - A</code>: the adjacency matrix subtracted from the diagonal matrix of its row sums, so every row sums to zero.</li><li>An off-diagonal entry <code>-k</code> adds <code>k</code> parallel edges between the two vertices.</li><li>A symmetric matrix gives an undirected graph and any other matrix a directed one.</li><li>A matrix that is not square, or is not a Kirchhoff matrix, throws <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const g = kirchhoffGraph([
   [1, -1, 0],
   [-1, 2, -1],
@@ -67,7 +67,7 @@ th { background: var(--surface); }
 ]);
 numNodes(g); // =&gt; 3
 numEdges(g); // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-1/incidenceGraph.html"><code>incidenceGraph</code></a>, <a href="../i-1/incidence.html"><code>incidence</code></a>, <a href="../g-1/graph.html"><code>graph</code></a>.</p>
 </div>
 </body>

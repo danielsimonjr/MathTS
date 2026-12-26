@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; seqperiod</div>
 </header>
-<h1>seqperiod</h1>
+<h1 id="seqperiod">seqperiod</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/measurements/change-detection.ts"><code>functions/src/signal/measurements/change-detection.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/measurements/change-detection.ts"><code>signal/src/signal/measurements/change-detection.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">seqperiod(x: SignalInput, tol = 1e-10): SeqperiodResult</code></pre>
+<pre><code class="language-ts">seqperiod(x: SignalInput, tol?: number): SeqperiodResult</code></pre>
 <p><strong>See Also:</strong> <a href="../c-3/cusum.html"><code>cusum</code></a> · <a href="../f-1/findchangepts.html"><code>findchangepts</code></a> · <a href="../z/zerocrossrate.html"><code>zerocrossrate</code></a></p>
 <p>Period of a sequence.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>seqperiod(x, tol?)</code> returns <code>{ period, count }</code> for the smallest <code>p</code> whose samples agree with <code>x[i + p]</code> within <code>tol</code> (default <code>1e-10</code>), matching MATLAB <code>seqperiod</code>.</li><li><code>count</code> is <code>x.length / period</code> and can be fractional when the sequence does not hold a whole number of periods.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">seqperiod([1, 2, 1, 2, 1]); // =&gt; { period: 2, count: 2.5 }</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-1/finddelay.html"><code>finddelay</code></a> aligns two sequences instead of comparing one with itself.</p>
 </div>
 </body>

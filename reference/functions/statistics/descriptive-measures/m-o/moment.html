@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; moment</div>
 </header>
-<h1>moment</h1>
+<h1 id="moment">moment</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/moments.ts"><code>statistics/src/descriptive-measures/moments.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">moment(x: Vec | VectorMatrix, k: number, central?: boolean): number</code></pre>
-<p><strong>See Also:</strong> <a href="../i-l/kurtosis.html"><code>kurtosis</code></a> · <a href="../p-r/rankdata.html"><code>rankdata</code></a> · <a href="../s/skewness.html"><code>skewness</code></a></p>
+<p><strong>See Also:</strong> <a href="../_-c/centralMoment.html"><code>centralMoment</code></a> · <a href="../i-l/kurtosis.html"><code>kurtosis</code></a> · <a href="../p-r/rankdata.html"><code>rankdata</code></a> · <a href="../s/skewness.html"><code>skewness</code></a></p>
 <p>The k-th raw or central moment of a sample.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Central by default: <code>Σ(x − mean)ᵏ/n</code>. The third positional argument <code>false</code> gives the raw moment <code>Σxᵏ/n</code>.</li><li>Order 1 central is 0; order 2 central is the population variance.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">moment([1, 2, 3, 4], 2); // =&gt; 1.25
 moment([1, 2, 3, 4], 2, false); // =&gt; 7.5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m-o/MomentEvaluate.html"><code>MomentEvaluate</code></a> evaluates a whole spec of moment kinds.</p>
 </div>
 </body>

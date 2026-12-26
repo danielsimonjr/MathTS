@@ -48,20 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; terminateSignal</div>
 </header>
-<h1>terminateSignal</h1>
+<h1 id="terminatesignal">terminateSignal</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/signal-processing/registry.ts"><code>functions/src/typed/signal-processing/registry.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/typed/signal-processing/registry.ts"><code>signal/src/typed/signal-processing/registry.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">function terminateSignal(): Promise&lt;void&gt;;</code></pre>
 <p><strong>See Also:</strong> <a href="../i-1/initializeSignal.html"><code>initializeSignal</code></a></p>
 <p>Terminate the signal-processing worker pool.</p>
-<h2>Details</h2>
-<ul><li>Returns a <code>Promise&lt;void&gt;</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">// `await terminateSignal()` releases the pool warm-up.</code></pre>
-<h2>See Also</h2>
+<h2 id="details">Details</h2>
+<ul><li>The signal functions share the compute pool. Wait for pending jobs to finish before calling <code>terminateSignal()</code>. Await its promise to finish cleanup.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<p>The completed convolution remains available after shutdown.</p>
+<pre><code class="language-ts">await initializeSignal();
+const filtered = await parallelConv(Float64Array.of(1, 2), Float64Array.of(1, 1));
+await terminateSignal();
+Array.from(filtered); // =&gt; [1, 3, 2]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-1/initializeSignal.html"><code>initializeSignal</code></a>.</p>
 </div>
 </body>

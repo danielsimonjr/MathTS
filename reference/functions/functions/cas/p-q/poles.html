@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; poles</div>
 </header>
-<h1>poles</h1>
+<h1 id="poles">poles</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/equation-solving/equation-tools.ts"><code>functions/src/cas/equation-solving/equation-tools.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">poles(expr: string, variable: string, interval?: readonly [number, number]): PoleResult</code></pre>
 <p><strong>See Also:</strong> <a href="../e/equationsToMatrix.html"><code>equationsToMatrix</code></a> · <a href="../f-2/findDecoupledBlocks.html"><code>findDecoupledBlocks</code></a> · <a href="../f-2/finverse.html"><code>finverse</code></a> · <a href="../i-2/isolate.html"><code>isolate</code></a> · <a href="../s-2/symLinsolve.html"><code>symLinsolve</code></a></p>
 <p>The poles of a rational function.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>poles(expr, variable)</code> returns <code>{ poles, orders, residues }</code> of the rational function, with exact texts for the locations, the orders, and the residues.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">poles('1/((z + 1)^2)', 'z'); // =&gt; { poles: ['-1'], orders: [2], residues: ['0'] }</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-3/functionPoles.html"><code>functionPoles</code></a>, <a href="../r/ResidueSum.html"><code>ResidueSum</code></a>, <a href="../f-2/finverse.html"><code>finverse</code></a>.</p>
 </div>
 </body>

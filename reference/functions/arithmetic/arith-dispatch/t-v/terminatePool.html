@@ -48,26 +48,25 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">arith-dispatch</a> &rsaquo; terminatePool</div>
 </header>
-<h1>terminatePool</h1>
+<h1 id="terminatepool">terminatePool</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/arith-dispatch/pool-lifecycle.ts"><code>arithmetic/src/arith-dispatch/pool-lifecycle.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">function terminatePool(): Promise&lt;void&gt;;</code></pre>
 <p><strong>See Also:</strong> <a href="../a-l/getComputePool.html"><code>getComputePool</code></a> · <a href="../a-l/initializePool.html"><code>initializePool</code></a> · <a href="../m-s/shouldParallelize.html"><code>shouldParallelize</code></a></p>
-<p>Terminate the shared compute pool.</p>
-<h2>Details</h2>
-<ul><li><code>terminatePool()</code> asynchronously calls <code>computePool.terminate()</code>.</li><li>Call it when parallel work is finished so worker resources are released.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">typeof terminatePool; // =&gt; 'function'</code></pre>
-<h3>Scope</h3>
-<pre><code class="language-ts">const pool = getComputePool();
-pool !== undefined; // =&gt; true</code></pre>
-<h3>Properties &amp; Relations</h3>
-<pre><code class="language-ts">terminatePool.constructor.name; // =&gt; 'AsyncFunction'</code></pre>
-<h2>See Also</h2>
-<p><code>initializePool</code>, <code>getComputePool</code>, and <code>shouldParallelize</code>.</p>
+<p>Shut down the shared compute pool after the last task finishes.</p>
+<h2 id="details">Details</h2>
+<ul><li>Await <code>terminatePool()</code> to release workers. The pool stops accepting parallel dispatch until you call <code>initializePool()</code> again.</li><li>All callers share the pool. Shutting it down after each individual operation also affects other callers.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">await initializePool();
+const pool = getComputePool();
+await terminatePool();
+pool.stats().totalWorkers; // =&gt; 0
+shouldParallelize(pool.getConfig().thresholdElements); // =&gt; false</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../a-l/initializePool.html"><code>initializePool</code></a>, <a href="../a-l/getComputePool.html"><code>getComputePool</code></a>, and <a href="../m-s/shouldParallelize.html"><code>shouldParallelize</code></a>.</p>
 </div>
 </body>
 </html>

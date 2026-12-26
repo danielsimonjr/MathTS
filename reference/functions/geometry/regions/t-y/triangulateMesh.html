@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; triangulateMesh</div>
 </header>
-<h1>triangulateMesh</h1>
+<h1 id="triangulatemesh">triangulateMesh</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/p4-meshes-polyhedra.ts"><code>geometry/src/regions/p4-meshes-polyhedra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">triangulateMesh(input: readonly (readonly number[])[] | SpatialMeshObject | SpatialPolyhedronObject | { readonly vertices: readonly (readonly number[])[]; readonly cells?: SpatialMeshCells; readonly faces?: readonly (readonly number[])[]; }, opts?: Tri...</code></pre>
+<pre><code class="language-ts">triangulateMesh(input: readonly (readonly number[])[] | SpatialMeshObject | SpatialPolyhedronObject | { readonly vertices: readonly (readonly number[])[]; readonly cells?: SpatialMeshCells; readonly faces?: readonly (readonly number[])[]; }, opts?: TriangulateMeshOptions): SpatialMeshObject</code></pre>
 <p><strong>See Also:</strong> <a href="../s/smoothMesh.html"><code>smoothMesh</code></a> · <a href="../s/subdivisionRegion.html"><code>subdivisionRegion</code></a> · <a href="truncatedPolyhedron.html"><code>truncatedPolyhedron</code></a> · <a href="uniformPolyhedron.html"><code>uniformPolyhedron</code></a></p>
 <p>Triangulate a point set or refine a mesh (Mathematica <code>TriangulateMesh</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>A 2-D point set gains a Delaunay-conforming triangle mesh; non-simplicial meshes are refined to simplices.</li><li>3-D inputs triangulate the surface mesh of the samples.</li><li>The result is a mesh-family region.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">triangulateMesh([
   [0, 0],
   [1, 0],
@@ -67,8 +67,8 @@ th { background: var(--surface); }
   [1, 1],
   [0.5, 0.5],
 ]).kind; // =&gt; &quot;mesh&quot;</code></pre>
-<h2>See Also</h2>
-<p><code>reconstructionMesh</code>, <code>refineMesh</code>, and <code>polyhedronDecomposition</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../r-1/reconstructionMesh.html"><code>reconstructionMesh</code></a>, <a href="../r-1/refineMesh.html"><code>refineMesh</code></a>, and <a href="../o-p/polyhedronDecomposition.html"><code>polyhedronDecomposition</code></a>.</p>
 </div>
 </body>
 </html>

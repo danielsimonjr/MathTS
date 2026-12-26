@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; mathieuOddCoef</div>
 </header>
-<h1>mathieuOddCoef</h1>
+<h1 id="mathieuoddcoef">mathieuOddCoef</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/ode-functions/mathieu-modified-and-general.ts"><code>functions/src/special/ode-functions/mathieu-modified-and-general.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,11 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">mathieuOddCoef(m: number, q: number): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="mathieuCPrime.html"><code>mathieuCPrime</code></a> · <a href="mathieuCharacteristicExponent.html"><code>mathieuCharacteristicExponent</code></a> · <a href="mathieuEvenCoef.html"><code>mathieuEvenCoef</code></a> · <a href="mathieuModcem1.html"><code>mathieuModcem1</code></a> · <a href="mathieuModcem2.html"><code>mathieuModcem2</code></a> · <a href="mathieuModsem1.html"><code>mathieuModsem1</code></a> · <a href="mathieuModsem2.html"><code>mathieuModsem2</code></a> · <a href="mathieuSPrime.html"><code>mathieuSPrime</code></a></p>
 <p>Fourier coefficients of the odd Mathieu function <code>se_m(z, q)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>scipy.special.mathieu_odd_coef(m, q)</code>: <code>B_2, B_4, ...</code> for an even <code>m</code> and <code>B_1, B_3, ...</code> for an odd one, with <code>se_m = sum B_k sin(k z)</code>. Order limit 99.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">mathieuOddCoef(1, 1)[0]; // =&gt; 0.9939679613989343</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="mathieuEvenCoef.html"><code>mathieuEvenCoef</code></a>.</p>
 </div>
 </body>

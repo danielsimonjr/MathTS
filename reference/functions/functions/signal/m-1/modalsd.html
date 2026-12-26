@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; modalsd</div>
 </header>
-<h1>modalsd</h1>
+<h1 id="modalsd">modalsd</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/vibration/modal-parameters.ts"><code>functions/src/signal/vibration/modal-parameters.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/vibration/modal-parameters.ts"><code>signal/src/signal/vibration/modal-parameters.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">modalsd(frf: FrequencyResponses, f: SignalInput, fs: number, opts?: ModalsdOptions): StabilizationPole[][]</code></pre>
 <p><strong>See Also:</strong> <a href="modalfit.html"><code>modalfit</code></a></p>
 <p>Stabilization diagram of modal analysis.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>modalsd(frf, f, fs, opts?)</code> fits the models with 1, 2, …, <code>maxModes</code> modes to the frequency-response functions and returns the pole clusters of each order (MATLAB <code>modalsd</code>): the poles of the structure stay in place as the order grows and those of the noise move.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const fs16 = [];
 for (let k = 0; k &lt; 12; k++) fs16.push(k * 0.5);
 const d = modalsd(
@@ -81,7 +81,7 @@ const d = modalsd(
   16
 );
 d[0].length; // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m-1/modalfit.html"><code>modalfit</code></a> is the single-order fit behind it.</p>
 </div>
 </body>

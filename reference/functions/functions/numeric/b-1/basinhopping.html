@@ -48,27 +48,27 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; basinhopping</div>
 </header>
-<h1>basinhopping</h1>
+<h1 id="basinhopping">basinhopping</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/global-search/basin-hopping.ts"><code>functions/src/numeric/global-search/basin-hopping.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">basinhopping(f: (x: number[]) =&gt; number, x0: readonly number[], opts: BasinhoppingOptions = {}): OptimizeResult</code></pre>
 <p>Global minimization by basin hopping (random displacement, local hops, Metropolis test).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>basinhopping(f, x0)</code> runs repeated rounds of a random displacement of the current point, a local minimization from the displaced point, and a Metropolis acceptance test on the local minimum, and returns the lowest local minimum found as an <code>OptimizeResult</code> <code>{ x, fun, success, nit, message }</code>.</li><li><code>options.niter</code> (default <code>100</code>) bounds the hops, <code>options.T</code> (default <code>1</code>) is the Metropolis temperature (<code>0</code> keeps only improvements), and <code>options.stepsize</code> (default <code>0.5</code>) is the largest per-coordinate displacement, adapted every <code>options.interval</code> (default <code>50</code>) hops toward the acceptance rate <code>options.targetAcceptRate</code> (default <code>0.5</code>) by <code>options.stepwiseFactor</code> (default <code>0.9</code>).</li><li><code>options.niterSuccess</code> stops the run after that many hops without a better minimum.</li><li><code>options.takeStep</code>, <code>options.acceptTest</code> and <code>options.callback</code> hook custom steps, hop tests (return <code>false</code> to reject or <code>'force accept'</code>) and an early-stop reporter, and <code>options.minimizerOptions</code> forwards settings to the local minimizer; <code>options.seed</code> makes the run deterministic.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The shuffled-Sinewave test function has its global minimum near <code>-0.195</code>:</p>
 <pre><code class="language-ts">const r = basinhopping((x) =&gt; Math.cos(14.5 * x[0] - 0.3) + (x[0] + 0.2) * x[0], [1], {
   niter: 200,
 });
 r.x; // =&gt; [-0.19506755235628703]
 r.fun; // =&gt; -1.0008761844426555</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>A zero temperature keeps only downhill moves:</p>
 <pre><code class="language-ts">basinhopping((x) =&gt; x[0] * x[0], [5], { T: 0, niter: 10 }).fun; // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d/dualAnnealing.html"><code>dualAnnealing</code></a>, <a href="../s-2/simulatedAnnealing.html"><code>simulatedAnnealing</code></a> and <a href="../d/differentialEvolution.html"><code>differentialEvolution</code></a> are the other global searches, and <a href="brute.html"><code>brute</code></a> samples a fixed grid instead.</p>
 </div>
 </body>

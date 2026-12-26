@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; knightTourGraph</div>
 </header>
-<h1>knightTourGraph</h1>
+<h1 id="knighttourgraph">knightTourGraph</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/graph-families.ts"><code>functions/src/graph/parity-1660/graph-families.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">knightTourGraph(rows: number, columns: number): Graph</code></pre>
 <p><strong>See Also:</strong> <a href="../e/expressionGraph.html"><code>expressionGraph</code></a> · <a href="../g-2/gridGraph.html"><code>gridGraph</code></a> · <a href="../h/hararyGraph.html"><code>hararyGraph</code></a> · <a href="../h/hypercubeGraph.html"><code>hypercubeGraph</code></a> · <a href="../i-1/incidenceGraph.html"><code>incidenceGraph</code></a> · <a href="kirchhoffGraph.html"><code>kirchhoffGraph</code></a> · <a href="../p-r/pathGraph.html"><code>pathGraph</code></a> · <a href="../p-r/petersenGraph.html"><code>petersenGraph</code></a></p>
 <p>Knight's tour graph of a rectangular board.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The vertices are the squares of a <code>rows</code> by <code>columns</code> board, in row-major order, and two squares are joined when a knight can move between them.</li><li>Each vertex carries its square in <code>attributes.position</code> as <code>[row, column]</code>.</li><li>Both arguments must be positive integers, and the allocation size is checked first.</li><li>A three-by-three board holds nine squares and eight knight moves.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">numNodes(knightTourGraph(3, 3)); // =&gt; 9
 numEdges(knightTourGraph(3, 3)); // =&gt; 8</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g-2/gridGraph.html"><code>gridGraph</code></a>, <a href="../f-1/findHamiltonianCycle.html"><code>findHamiltonianCycle</code></a>, <a href="../p-r/petersenGraph.html"><code>petersenGraph</code></a>.</p>
 </div>
 </body>

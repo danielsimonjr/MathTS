@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; generateBinaryStructure</div>
 </header>
-<h1>generateBinaryStructure</h1>
+<h1 id="generatebinarystructure">generateBinaryStructure</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-morph/structuring.ts"><code>functions/src/image/img-morph/structuring.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-morph/structuring.ts"><code>image/src/img-morph/structuring.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">generateBinaryStructure(rank: number, connectivity: number): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="../c/conndef.html"><code>conndef</code></a> · <a href="../n-q/offsetstrel.html"><code>offsetstrel</code></a> · <a href="../s-v/strel.html"><code>strel</code></a></p>
 <p>Binary connectivity element over a rank-rank 3^rank neighborhood (SciPy <code>generate_binary_structure</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>generateBinaryStructure(rank, connectivity)</code> writes a 3^rank <code>0</code>/<code>1</code> element whose entries are 1 where <code>sum |index - 1| &lt;= connectivity</code> (connectivity clamped at &gt;= 1); rank at most 8.</li><li><code>generateBinaryStructure(2, 1)</code> is the 4-connected cross, <code>(2, 2)</code> the full 3x3 block — the same elements <a href="../c/conndef.html"><code>conndef</code></a> returns.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">generateBinaryStructure(2, 1); // =&gt; [[0,1,0],[1,1,1],[0,1,0]]
 generateBinaryStructure(2, 2); // =&gt; [[1,1,1],[1,1,1],[1,1,1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c/conndef.html"><code>conndef</code></a> is the MATLAB-side shortcut, and <a href="../s-v/strel.html"><code>strel</code></a> gives named shapes.</p>
 </div>
 </body>

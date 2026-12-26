@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; dblquad</div>
 </header>
-<h1>dblquad</h1>
+<h1 id="dblquad">dblquad</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/quadrature/rules-and-multiple-integrals.ts"><code>functions/src/numeric/quadrature/rules-and-multiple-integrals.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">dblquad(f: (y: number, x: number) =&gt; number, ax: number, bx: number, gy: Limit1, hy: Limit1, opts?: QuadOptions): QuadResult</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/clenshawCurtis.html"><code>clenshawCurtis</code></a> · <a href="../i/integral2.html"><code>integral2</code></a> · <a href="../i/integral3.html"><code>integral3</code></a> · <a href="../n/nquad.html"><code>nquad</code></a> · <a href="../q/quad2d.html"><code>quad2d</code></a> · <a href="../t-w/tanhSinh.html"><code>tanhSinh</code></a> · <a href="../t-w/tplquad.html"><code>tplquad</code></a></p>
 <p>Iterated double integral with an inner variable depending on the outer one (SciPy <code>dblquad</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>dblquad(f, ax, bx, gy, hy)</code> evaluates the iterated integral <code>∫[ax,bx] ∫[gy(x),hy(x)] f(y, x) dy dx</code>; the integrand takes <code>(y, x)</code> in the SciPy order, and each level runs the adaptive <code>quad</code> rule, including infinite limits.</li><li>The inner limits <code>gy</code> and <code>hy</code> are constants or <code>(x) =&gt; number</code> functions; the result <code>{ value, error, converged }</code> carries the estimate, its error estimate and the convergence flag.</li><li><code>opts</code> (tolerances, subdivision caps) forwards to both levels.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Integrate <code>x * y</code> over the unit square, whose value is <code>0.25</code>:</p>
 <pre><code class="language-ts">dblquad((y, x) =&gt; x * y, 0, 1, 0, 1).value; // =&gt; 0.2499999999999985</code></pre>
 <p>The full result reports the error estimate:</p>
 <pre><code class="language-ts">dblquad((y, x) =&gt; x * y, 0, 1, 0, 1).converged; // =&gt; true</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>A triangular region with a variable inner limit:</p>
 <pre><code class="language-ts">dblquad(
   (y, x) =&gt; 1,
@@ -73,8 +73,8 @@ th { background: var(--surface); }
   (x) =&gt; 0,
   (x) =&gt; x
 ).value; // =&gt; 0.499999999999997</code></pre>
-<h2>See Also</h2>
-<p><a href="../c-1/cubature.html"><code>cubature</code></a> subdivides the box directly, <code>tplquad</code> adds a third level, and <a href="../i/integral2.html"><code>integral2</code></a> is the MATLAB-shaped 2-D form.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../c-2/cubature.html"><code>cubature</code></a> subdivides the box directly, <a href="../t-w/tplquad.html"><code>tplquad</code></a> adds a third level, and <a href="../i/integral2.html"><code>integral2</code></a> is the MATLAB-shaped 2-D form.</p>
 </div>
 </body>
 </html>

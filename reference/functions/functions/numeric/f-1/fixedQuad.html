@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; fixedQuad</div>
 </header>
-<h1>fixedQuad</h1>
+<h1 id="fixedquad">fixedQuad</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/quadrature/fixed-and-cotes.ts"><code>functions/src/numeric/quadrature/fixed-and-cotes.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">fixedQuad(f: (x: number) =&gt; number, a: number, b: number, n: number = 5): number</code></pre>
 <p><strong>See Also:</strong> <a href="../n/newtonCotes.html"><code>newtonCotes</code></a></p>
 <p>Fixed-order Gauss-Legendre quadrature.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fixedQuad(f, a, b, n)</code> integrates <code>f</code> over <code>[a, b]</code> with the fixed <code>n</code>-point Gauss-Legendre rule, exact for polynomials up to degree <code>2n - 1</code>, with no adaptivity.</li><li>The limits must be finite, and <code>n</code> a positive point count, or the call throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A degree-2 integrand with 4 points:</p>
 <pre><code class="language-ts">fixedQuad((x) =&gt; x * x, 0, 1, 4); // =&gt; 0.3333333333333333</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-1/clenshawCurtis.html"><code>clenshawCurtis</code></a> and <a href="../t-w/tanhSinh.html"><code>tanhSinh</code></a> are the other fixed rules, and <a href="../i/integral.html"><code>integral</code></a> adapts.</p>
 </div>
 </body>

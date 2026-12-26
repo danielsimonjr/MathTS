@@ -48,25 +48,25 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; CenterArray</div>
 </header>
-<h1>CenterArray</h1>
+<h1 id="centerarray">CenterArray</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/decompositions-1703/matrix-utils.ts"><code>matrix/src/operations/decompositions-1703/matrix-utils.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">CenterArray&lt;T = number&gt;(arr: T | unknown[], dims: number | readonly number[], pad?: T): unknown[]</code></pre>
-<p><strong>See Also:</strong> <a href="../a-b/Adjugate.html"><code>Adjugate</code></a> · <a href="../a-b/Band.html"><code>Band</code></a> · <a href="../m-n/Minors.html"><code>Minors</code></a> · <a href="../p-1/Permanent.html"><code>Permanent</code></a> · <a href="../a-b/adjugate-2.html"><code>adjugate</code></a> · <a href="../a-b/bandwidth.html"><code>bandwidth</code></a> · <a href="cond1.html"><code>cond1</code></a> · <a href="conde.html"><code>conde</code></a></p>
+<p><strong>See Also:</strong> <a href="../a-b/Adjugate.html"><code>Adjugate</code></a> · <a href="../a-b/Band.html"><code>Band</code></a> · <a href="../m/Minors.html"><code>Minors</code></a> · <a href="../p-1/Permanent.html"><code>Permanent</code></a> · <a href="../a-b/adjugate-2.html"><code>adjugate</code></a> · <a href="../a-b/bandwidth.html"><code>bandwidth</code></a> · <a href="cond1.html"><code>cond1</code></a> · <a href="conde.html"><code>conde</code></a></p>
 <p>Center an array inside a larger or smaller target shape, padding or cropping.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>CenterArray(arr, dims, pad?)</code> places <code>arr</code> centered in a <code>dims</code> array, filling the surround with <code>pad</code> (default <code>0</code>); a target larger than the input pads symmetrically, a target smaller crops symmetrically from the center.</li><li>A scalar input becomes a rank-<code>k</code> block of <code>1</code>s first, so <code>CenterArray(7, [2, 2])</code> works.</li><li>The input rank must equal <code>dims.length</code>; dimensions must be non-negative integers.</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>pad</code> — fill value (default <code>0</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">CenterArray([1, 2, 3], 5); // =&gt; [0, 1, 2, 3, 0]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">CenterArray([1, 2, 3], 2); // =&gt; [1, 2]</code></pre>
 <pre><code class="language-ts">CenterArray(7, [2, 2]); // =&gt; [[7, 0], [0, 0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-1/PadLeft.html"><code>PadLeft</code></a> and <a href="../p-1/PadRight.html"><code>PadRight</code></a> pad one axis from a chosen side.</p>
 </div>
 </body>

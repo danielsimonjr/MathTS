@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">trig-dispatch</a> &rsaquo; dmsList</div>
 </header>
-<h1>dmsList</h1>
+<h1 id="dmslist">dmsList</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-trigonometry"><code>@danielsimonjr/mathts-trigonometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/trigonometry/src/trig-dispatch/trig-variants.ts"><code>trigonometry/src/trig-dispatch/trig-variants.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">dmsList(angle: number | string): DMSTriple</code></pre>
 <p><strong>See Also:</strong> <a href="fromDMS.html"><code>fromDMS</code></a> · <a href="gudermannian.html"><code>gudermannian</code></a> · <a href="haversineFn.html"><code>haversineFn</code></a> · <a href="inverseGudermannian.html"><code>inverseGudermannian</code></a> · <a href="inverseHaversine.html"><code>inverseHaversine</code></a> · <a href="sincUnnormalized.html"><code>sincUnnormalized</code></a></p>
 <p>Convert decimal degrees to a <code>[degrees, minutes, seconds]</code> triple.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Places the sign on the first non-zero component for negative angles: <code>dmsList(-12.345)</code> is <code>[-12, 20, 42]</code>.</li><li>Accepts a decimal <code>number</code> or a DMS-formatted <code>string</code>.</li><li>Non-finite numeric input returns <code>[NaN, NaN, NaN]</code>.</li><li>Throws <code>TypeError</code> for a non-number/non-string argument and <code>RangeError</code> for an unparsable string.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">dmsList(12.5); // =&gt; [12, 30, 0]
 dmsList(-0.5); // =&gt; [0, -30, 0]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">dmsList('40:30:0'); // =&gt; [40, 30, 0]</code></pre>
-<h2>See Also</h2>
-<p><code>fromDMS</code> for the inverse conversion.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="fromDMS.html"><code>fromDMS</code></a> for the inverse conversion.</p>
 </div>
 </body>
 </html>

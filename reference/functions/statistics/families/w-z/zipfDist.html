@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; zipfDist</div>
 </header>
-<h1>zipfDist</h1>
+<h1 id="zipfdist">zipfDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/counting-families/power-law-counts.ts"><code>statistics/src/families/counting-families/power-law-counts.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">zipfDist(a: number, loc?: number): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="../k-l/logSeriesDist.html"><code>logSeriesDist</code></a> · <a href="waringYuleDist.html"><code>waringYuleDist</code></a> · <a href="yuleSimonDist.html"><code>yuleSimonDist</code></a> · <a href="zipfianDist.html"><code>zipfianDist</code></a></p>
 <p>Zipf (zeta) distribution.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The exponent <code>a &gt; 1</code> must be finite and above 1; <code>loc</code> is an integer shift.</li><li>The mass is <code>k^-a / zeta(a)</code> at <code>k = 1, 2, ...</code>.</li><li>Moments of order <code>n &lt; a - 1</code> exist.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">zipfDist(2).pmf(1); // =&gt; 0.6079271018540269
 zipfDist(2).mean; // =&gt; Infinity</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../w-z/zipfianDist.html"><code>zipfianDist</code></a>, <a href="../w-z/yuleSimonDist.html"><code>yuleSimonDist</code></a>, <a href="../w-z/waringYuleDist.html"><code>waringYuleDist</code></a>, and <a href="../k-l/logSeriesDist.html"><code>logSeriesDist</code></a>.</p>
 </div>
 </body>

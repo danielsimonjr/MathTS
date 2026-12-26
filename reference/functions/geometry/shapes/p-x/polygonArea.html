@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">shapes</a> &rsaquo; polygonArea</div>
 </header>
-<h1>polygonArea</h1>
+<h1 id="polygonarea">polygonArea</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/shapes/areas.ts"><code>geometry/src/shapes/areas.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">polygonArea(verticesInput: NativeMatrixInput&lt;number[][]&gt;): f64</code></pre>
 <p><strong>See Also:</strong> <a href="triangleArea.html"><code>triangleArea</code></a></p>
 <p>Shoelace area of an ordered 2-D polygon.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Unsigned area: traversal direction (clockwise or counter-clockwise) does not change the result.</li><li>Fewer than 3 vertices return <code>0</code>.</li><li>The polygon must not self-intersect for the answer to be the geometric area; a self-crossing outline cancels regions instead.</li><li>Accepts matrix inputs through <code>NativeMatrixInput</code> conversion.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">polygonArea([
   [0, 0],
   [4, 0],
   [4, 3],
   [0, 3],
 ]); // =&gt; 12</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">polygonArea([
   [0, 0],
   [0, 3],
@@ -74,14 +74,14 @@ th { background: var(--surface); }
   [4, 0],
 ]); // =&gt; 12</code></pre>
 <p>The clockwise ordering gives the same unsigned value.</p>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <ul><li>Degenerate input returns <code>0</code> instead of an error:</li></ul>
 <pre><code class="language-ts">polygonArea([
   [0, 0],
   [1, 1],
 ]); // =&gt; 0</code></pre>
-<h2>See Also</h2>
-<p><code>polygonPerimeter</code> is the boundary length; <code>centroid</code> and <code>area</code> build on the same shoelace decomposition.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="polygonPerimeter.html"><code>polygonPerimeter</code></a> is the boundary length; <a href="../a-n/centroid.html"><code>centroid</code></a> and <a href="../a-n/area.html"><code>area</code></a> build on the same shoelace decomposition.</p>
 </div>
 </body>
 </html>

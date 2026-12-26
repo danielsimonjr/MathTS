@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">random-generators</a> &rsaquo; randomInstance</div>
 </header>
-<h1>randomInstance</h1>
+<h1 id="randominstance">randomInstance</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/random-generators/wolfram-random.ts"><code>statistics/src/random-generators/wolfram-random.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">randomInstance(spec: RandomInstanceSpec, options?: RandomInstanceOptions): RandomInstanceResult</code></pre>
 <p><strong>See Also:</strong> <a href="randomComplex.html"><code>randomComplex</code></a> · <a href="randomGeneratorState.html"><code>randomGeneratorState</code></a> · <a href="randomPermutation.html"><code>randomPermutation</code></a> · <a href="randomSeeding.html"><code>randomSeeding</code></a> · <a href="randomVariate.html"><code>randomVariate</code></a> · <a href="randomWord.html"><code>randomWord</code></a></p>
 <p>A realization of variables that satisfies given constraints (Wolfram <code>RandomInstance</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>spec.variables</code> maps a name to a <code>[min, max]</code> interval or a distribution object; every value is drawn independently until all <code>spec.constraints</code> hold, up to <code>options.maxAttempts</code> (default 10,000).</li><li>The result is <code>{ values, attempts }</code>; a <code>seed</code> or <code>rng</code> option fixes the search.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = randomInstance(
   {
     variables: { x: [0, 10], y: [0, 10] },
@@ -69,7 +69,7 @@ th { background: var(--surface); }
 );
 r.values.x * r.values.x + r.values.y * r.values.y &lt;= 100; // =&gt; true
 r.attempts &lt;= 10000; // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="randomVariate.html"><code>randomVariate</code></a> draws without constraints; <a href="randomComplex.html"><code>randomComplex</code></a> draws points of the plane.</p>
 </div>
 </body>

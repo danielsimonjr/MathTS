@@ -48,22 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; normalizeTransferFunction</div>
 </header>
-<h1>normalizeTransferFunction</h1>
+<h1 id="normalizetransferfunction">normalizeTransferFunction</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/systems/partial-fractions.ts"><code>functions/src/signal/systems/partial-fractions.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/systems/partial-fractions.ts"><code>signal/src/signal/systems/partial-fractions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">normalizeTransferFunction(b: RealVec, a: RealVec): NormalizedTransferFunction&lt;number[]&gt;
-normalizeTransferFunction(b: readonly (readonly number[])[], a: RealVec): NormalizedTransferFunction&lt;number[][]&gt;
-normalizeTransferFunction(b: RealVec | readonly (readonly number[])[], a: RealVec): NormalizedTransferFunction&lt;number[]&gt; | NormalizedTransferFunction&lt;number[][]&gt;</code></pre>
+normalizeTransferFunction(b: readonly (readonly number[])[], a: RealVec): NormalizedTransferFunction&lt;number[][]&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../i-3/invres.html"><code>invres</code></a> · <a href="../i-3/invresz.html"><code>invresz</code></a> · <a href="../u-v/uniqueRoots.html"><code>uniqueRoots</code></a></p>
 <p>Normalize a transfer function.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>normalizeTransferFunction(b, a)</code> scales <code>b</code> and <code>a</code> by <code>a[0]</code> after dropping the leading zeros of <code>a</code> (SciPy <code>normalize</code>).</li><li><code>normalize</code> is the vector normalization of the statistics domain, so this is the transfer-function name of it.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">normalizeTransferFunction([1, 2], [2, 1]).b; // =&gt; [0.5, 1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e/eqtflength.html"><code>eqtflength</code></a> equalizes the lengths first.</p>
 </div>
 </body>

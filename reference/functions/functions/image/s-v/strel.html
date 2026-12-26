@@ -48,9 +48,9 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; strel</div>
 </header>
-<h1>strel</h1>
+<h1 id="strel">strel</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-morph/structuring.ts"><code>functions/src/image/img-morph/structuring.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-morph/structuring.ts"><code>image/src/img-morph/structuring.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">strel(neighborhood: NDImage): StructuringElement
@@ -58,24 +58,23 @@ strel(shape: 'arbitrary', neighborhood: NDImage): StructuringElement
 strel(shape: 'line', length: number, degrees: number): StructuringElement
 strel(shape: 'disk', radius: number, n?: 0 | 4 | 6 | 8): StructuringElement
 strel(shape: 'rectangle' | 'cuboid', size: readonly number[]): StructuringElement
-strel(shape: 'diamond' | 'octagon' | 'square' | 'cube' | 'sphere', size: number): StructuringElement
-strel(shape: 'arbitrary' | StrelShape | NDImage, param?: number | readonly number[] | NDImage, extra?: number): StructuringElement</code></pre>
+strel(shape: 'diamond' | 'octagon' | 'square' | 'cube' | 'sphere', size: number): StructuringElement</code></pre>
 <p><strong>See Also:</strong> <a href="../c/conndef.html"><code>conndef</code></a> · <a href="../g/generateBinaryStructure.html"><code>generateBinaryStructure</code></a> · <a href="../n-q/offsetstrel.html"><code>offsetstrel</code></a></p>
 <p>Builds a structuring element (<code>0</code>/<code>1</code> neighborhood object) with MATLAB shape names.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>strel(neighborhood)</code> or <code>strel('arbitrary', neighborhood)</code> wraps a raw array as <code>{ neighborhood }</code> with entries normalized to 0/1.</li><li>Named shapes follow MATLAB: <code>'square'</code>/<code>'cube'</code>/<code>'rectangle'</code>/<code>'cuboid'</code> (sizes), <code>'disk'</code>/<code>'ball'</code>-like <code>'sphere'</code>, <code>'diamond'</code>, <code>'octagon'</code>, and <code>'line'</code> (length, angle in degrees).</li><li><code>strel('disk', 1)</code> returns the plus-shaped <code>decompose</code> element MATLAB prints for radius 1; the result object always carries <code>neighborhood</code> ready for <code>imdilate</code>/<code>imerode</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">strel('square', 3); // =&gt; {&quot;neighborhood&quot;:[[1,1,1],[1,1,1],[1,1,1]]}
 strel('line', 5, 0); // =&gt; {&quot;neighborhood&quot;:[[1,1,1,1,1]]}</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <p>Arbitrary arrays pass through (normalized).</p>
 <pre><code class="language-ts">strel([
   [0, 1],
   [1, 0],
 ]); // =&gt; {&quot;neighborhood&quot;:[[0,1],[1,0]]}</code></pre>
-<h2>See Also</h2>
-<p><a href="../n-q/offsetstrel.html"><code>offsetstrel</code></a> adds heights, and <a href="../i-3/imdilate.html"><code>imdilate</code></a>/<a href="../i-3/imerode.html"><code>imerode</code></a> consume the element.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../n-q/offsetstrel.html"><code>offsetstrel</code></a> adds heights, and <a href="../i-4/imdilate.html"><code>imdilate</code></a>/<a href="../i-4/imerode.html"><code>imerode</code></a> consume the element.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-functions</a> &rsaquo; scale</div>
 </header>
-<h1>scale</h1>
+<h1 id="scale">scale</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-functions/qmc-discrepancy.ts"><code>statistics/src/distribution-functions/qmc-discrepancy.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">scale(sample: readonly (readonly number[])[], lBounds: number | readonly number[], uBounds: number | readonly number[], options?: ScaleOptions): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../c-e/discrepancy.html"><code>discrepancy</code></a> · <a href="../f-k/geometricDiscrepancy.html"><code>geometricDiscrepancy</code></a> · <a href="updateDiscrepancy.html"><code>updateDiscrepancy</code></a></p>
 <p>Affine map between <code>[0, 1]^d</code> and <code>[lBounds, uBounds]</code> (<code>scipy.stats.qmc.scale</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Maps <code>sample</code> forward by default; <code>{ reverse: true }</code> maps from the bounds back to the unit hypercube.</li><li>Bounds accept scalars or per-dimension vectors; the sample must be a rectangular finite 2-D array.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">scale([[0.2, 0.3]], 2, 3, 4, 5); // =&gt; [[2.2, 2.3]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-e/discrepancy.html"><code>discrepancy</code></a> expects the unit-hypercube output.</p>
 </div>
 </body>

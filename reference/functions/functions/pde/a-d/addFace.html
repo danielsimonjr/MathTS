@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; addFace</div>
 </header>
-<h1>addFace</h1>
+<h1 id="addface">addFace</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-geometry/geometry-ops.ts"><code>functions/src/pde/pde-geometry/geometry-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">addFace(gm: PDEGeometry, faceSpec: | ReadonlyArray&lt;readonly number[]&gt; | { vertices: ReadonlyArray&lt;readonly number[]&gt;; cells?: number[] }): DiscreteGeometry</code></pre>
 <p><strong>See Also:</strong> <a href="addGeometryCell.html"><code>addGeometryCell</code></a> · <a href="addGeometryVertex.html"><code>addGeometryVertex</code></a> · <a href="addVoid.html"><code>addVoid</code></a> · <a href="cellEdges.html"><code>cellEdges</code></a> · <a href="cellFaces.html"><code>cellFaces</code></a> · <a href="deleteCell.html"><code>deleteCell</code></a> · <a href="../e-f/extrude.html"><code>extrude</code></a> · <a href="../e-f/faceEdges.html"><code>faceEdges</code></a></p>
 <p>Adds a face to a geometry from a vertex loop or surface cells.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>addFace(gm, faceSpec)</code> returns a new <code>DiscreteGeometry</code> with one more face; <code>faceSpec</code> is a loop of <code>[x, y]</code> (or <code>[x, y, z]</code>) vertices, or <code>{ vertices, cells? }</code>.</li><li>A triangle over a unit-square face grows the area by <code>0.5</code>, which <a href="../g-l/geometryArea.html"><code>geometryArea</code></a> measures on the result.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const g = fegeometry({ shape: 'rectangle', x: [0, 2], y: [0, 1] });
 const d = addFace(g, [
   [0, 0],
@@ -67,7 +67,7 @@ const d = addFace(g, [
   [1, 1],
 ]);
 geometryArea(d).toFixed(3); // =&gt; '2.500'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="addGeometryCell.html"><code>addGeometryCell</code></a> adds a cell, and <a href="addVoid.html"><code>addVoid</code></a>.</p>
 </div>
 </body>

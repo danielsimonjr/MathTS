@@ -48,26 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; colamd</div>
 </header>
-<h1>colamd</h1>
+<h1 id="colamd">colamd</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/sparse-linalg/sparse-ordering.ts"><code>matrix/src/operations/sparse-linalg/sparse-ordering.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">colamd(A: SparseMatrixInput): number[]</code></pre>
-<p><strong>See Also:</strong> <a href="colperm.html"><code>colperm</code></a> · <a href="../d/dissect.html"><code>dissect</code></a> · <a href="../d/dmperm.html"><code>dmperm</code></a> · <a href="../e-f/equilibrate.html"><code>equilibrate</code></a> · <a href="../e-f/etree.html"><code>etree</code></a> · <a href="../g-i/isSptriangular.html"><code>isSptriangular</code></a> · <a href="../s-1/sparseConnectedComponents.html"><code>sparseConnectedComponents</code></a> · <a href="../s-2/spaugment.html"><code>spaugment</code></a></p>
+<p><strong>See Also:</strong> <a href="colperm.html"><code>colperm</code></a> · <a href="../d/dissect.html"><code>dissect</code></a> · <a href="../d/dmperm.html"><code>dmperm</code></a> · <a href="../e/equilibrate.html"><code>equilibrate</code></a> · <a href="../e/etree.html"><code>etree</code></a> · <a href="../i-j/isSptriangular.html"><code>isSptriangular</code></a> · <a href="../s-1/sparseConnectedComponents.html"><code>sparseConnectedComponents</code></a> · <a href="../s-2/spaugment.html"><code>spaugment</code></a></p>
 <p>Order the columns of a sparse matrix by the approximate minimum-degree heuristic.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>colamd(A)</code> returns a permutation of the columns that keeps fill-in small in a later factorization, computed from the symmetrized adjacency pattern of the nonzero structure.</li><li>Dense rows (more entries than <code>10·sqrt(n)</code> or 16, whichever is larger) are ignored when building the adjacency.</li></ul>
-<h2>Options</h2>
-<ul><li>None.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">colamd([
   [0, 1, 0],
   [1, 0, 1],
   [0, 1, 0],
 ]); // =&gt; [1, 0, 2]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="colperm.html"><code>colperm</code></a> sorts by column counts, and <a href="../s-3/symamd.html"><code>symamd</code></a> runs the symmetric variant.</p>
 </div>
 </body>

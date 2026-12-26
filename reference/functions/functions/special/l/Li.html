@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; Li</div>
 </header>
-<h1>Li</h1>
+<h1 id="li">Li</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/integrals-and-elliptic/dilog-and-offset-li.ts"><code>functions/src/special/integrals-and-elliptic/dilog-and-offset-li.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">Li(x: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="../d/dilog.html"><code>dilog</code></a></p>
 <p>Offset logarithmic integral <code>Li(x) = li(x) - li(2)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The integral from 2 to <code>x</code> of <code>dt / ln(t)</code> (Mathcad <code>Li</code>): 0 at 2, the pole at 1 gives <code>-Infinity</code>, and <code>x &lt; 0</code> gives <code>NaN</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">Li(2); // =&gt; 0
 Li(10); // =&gt; 5.120435724669802</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <pre><code class="language-ts">Li(1); // =&gt; -Infinity</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d/dilog.html"><code>dilog</code></a>.</p>
 </div>
 </body>

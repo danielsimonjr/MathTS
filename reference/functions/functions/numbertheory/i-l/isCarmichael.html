@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; isCarmichael</div>
 </header>
-<h1>isCarmichael</h1>
+<h1 id="iscarmichael">isCarmichael</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/modular.ts"><code>functions/src/numbertheory/modular.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">isCarmichael(n: number): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="legendreSymbol.html"><code>legendreSymbol</code></a> · <a href="../m-o/modPow.html"><code>modPow</code></a> · <a href="../p-q/prevPrime.html"><code>prevPrime</code></a> · <a href="../r-t/sqrtMod.html"><code>sqrtMod</code></a></p>
 <p>Test whether an integer is a Carmichael number using Korselt's criterion.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>isCarmichael(n)</code> is true when <code>n</code> is composite, squarefree, and <code>p - 1</code> divides <code>n - 1</code> for every prime factor <code>p</code> of <code>n</code>.</li><li>It returns false for primes, prime powers with an exponent above 1, and any composite that fails the divisibility condition.</li><li>Values below 2 return false.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">isCarmichael(561); // =&gt; true
 isCarmichael(560); // =&gt; false</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">isCarmichael(7); // =&gt; false
 isCarmichael(1105); // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>isPrime</code> for the primality test, <a href="../f-h/factorInteger.html"><code>factorInteger</code></a> for the squarefree factorization, and <a href="../m-o/modPow.html"><code>modPow</code></a> for the Fermat congruence behind the criterion.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../typed/i-1/isPrime.html"><code>isPrime</code></a> for the primality test, <a href="../f-h/factorInteger.html"><code>factorInteger</code></a> for the squarefree factorization, and <a href="../m-o/modPow.html"><code>modPow</code></a> for the Fermat congruence behind the criterion.</p>
 </div>
 </body>
 </html>

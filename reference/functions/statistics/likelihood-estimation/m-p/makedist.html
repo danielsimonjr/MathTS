@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">likelihood-estimation</a> &rsaquo; makedist</div>
 </header>
-<h1>makedist</h1>
+<h1 id="makedist">makedist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/likelihood-estimation/make-distribution.ts"><code>statistics/src/likelihood-estimation/make-distribution.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,14 +57,14 @@ th { background: var(--surface); }
 makedist(name: string, parameters?: NamedParameters): NamedDistribution
 makedist(name: string, ...parameters: number[]): NamedDistribution</code></pre>
 <p>Creates a distribution object from a family name and named parameters.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>makedist()</code> with no arguments lists the names (157 families).</li><li>The parameter names are those of MATLAB, and absent parameters take the MATLAB default; the name is case-insensitive (makedist('Weibull', 2, 1.5).parameterNames === ['A', 'B']).</li><li>'Multinomial' ({ probabilities }, outcomes 1, 2, ...) and 'PiecewiseLinear' ({ x, Fx }) take vectors; <a href="../../named-distributions/b-h/distributionByName.html"><code>distributionByName</code></a> takes the parameters by position.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">makedist('Normal', { mu: 75, sigma: 10 }).cdf(75); // =&gt; 0.5
 makedist('Weibull', 2, 1.5).parameterNames; // =&gt; ['A', 'B']
 makedist('PiecewiseLinear', { x: [0, 1], Fx: [0, 1] }).mean; // =&gt; 0.5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../../named-distributions/b-h/distributionByName.html"><code>distributionByName</code></a> takes the parameters by position; <a href="../../named-distributions/b-h/fitdist.html"><code>fitdist</code></a> fits from data; <a href="mle.html"><code>mle</code></a> estimates without a distribution object.</p>
 </div>
 </body>

@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; summary</div>
 </header>
-<h1>summary</h1>
+<h1 id="summary">summary</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/group-ops.ts"><code>statistics/src/descriptive-measures/group-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">summary(data: Record&lt;string, readonly unknown[] | Float64Array&gt; | readonly Record&lt;string, unknown&gt;[] | readonly (readonly unknown[])[] | readonly unknown[] | Float64Array): TableSummary</code></pre>
-<p><strong>See Also:</strong> <a href="../a-c/accumarray.html"><code>accumarray</code></a> · <a href="../d-h/discretize.html"><code>discretize</code></a> · <a href="../d-h/findgroups.html"><code>findgroups</code></a> · <a href="../d-h/groupcounts.html"><code>groupcounts</code></a> · <a href="../d-h/groupfilter.html"><code>groupfilter</code></a> · <a href="../d-h/groupsummary.html"><code>groupsummary</code></a> · <a href="../d-h/grouptransform.html"><code>grouptransform</code></a> · <a href="../m-o/normalize.html"><code>normalize</code></a></p>
+<p><strong>See Also:</strong> <a href="../_-c/accumarray.html"><code>accumarray</code></a> · <a href="../d-h/discretize.html"><code>discretize</code></a> · <a href="../d-h/findgroups.html"><code>findgroups</code></a> · <a href="../d-h/groupcounts.html"><code>groupcounts</code></a> · <a href="../d-h/groupfilter.html"><code>groupfilter</code></a> · <a href="../d-h/groupsummary.html"><code>groupsummary</code></a> · <a href="../d-h/grouptransform.html"><code>grouptransform</code></a> · <a href="../m-o/normalize.html"><code>normalize</code></a></p>
 <p>Per-variable summary statistics of a table-like input (<code>summary</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Accepts a 1-D vector, a 2-D matrix (columns become <code>Var1..VarK</code>), a column record, or an array of row records; the result is <code>{ numRows, numVariables, variables }</code>.</li><li>Numeric variables report <code>size</code>, <code>numMissing</code>, <code>min</code>, <code>q25</code>, <code>median</code>, <code>mean</code>, <code>q75</code>, <code>max</code>, and sample <code>std</code>, omitting missing values.</li><li>String, boolean, and mixed variables report <code>size</code>, <code>numMissing</code>, <code>numUnique</code>, and category <code>counts</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">summary([1, 2, NaN, 4]).variables.Var1.mean; // =&gt; 2.3333333333333335
 summary([
   [1, 2],
   [3, 4],
 ]).numVariables; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-h/describe.html"><code>describe</code></a> summarizes one numeric sample.</p>
 </div>
 </body>

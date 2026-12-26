@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; broadcastShapes</div>
 </header>
-<h1>broadcastShapes</h1>
+<h1 id="broadcastshapes">broadcastShapes</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/array-manipulation/broadcasting.ts"><code>functions/src/typed/array-manipulation/broadcasting.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">broadcastShapes(...shapes: readonly (number | readonly number[] | NumericTypedArray)[]): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="broadcastArrays.html"><code>broadcastArrays</code></a> · <a href="broadcastTo.html"><code>broadcastTo</code></a> · <a href="bsxfun.html"><code>bsxfun</code></a> · <a href="../c-3/copyto.html"><code>copyto</code></a></p>
 <p>Broadcasted shape of zero or more input shapes, right-aligned with size-1 axes expanding (<code>numpy.broadcast_shapes</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Each argument may be a non-negative integer (shorthand for a length-1 shape) or an array or TypedArray of non-negative integers.</li><li>Shapes align at the trailing axes; an axis of length <code>1</code> broadcasts to any length, including <code>0</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">broadcastShapes([2, 1], [3]); // =&gt; [2, 3]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="broadcastTo.html"><code>broadcastTo</code></a> expands one array, <a href="broadcastArrays.html"><code>broadcastArrays</code></a> expands several.</p>
 </div>
 </body>

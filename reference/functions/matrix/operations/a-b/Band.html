@@ -48,23 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; Band</div>
 </header>
-<h1>Band</h1>
+<h1 id="band">Band</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/decompositions-1703/matrix-utils.ts"><code>matrix/src/operations/decompositions-1703/matrix-utils.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">Band&lt;T = number&gt;(start: readonly [number, number], values: T | readonly T[] | readonly (readonly T[])[], shape: readonly [number, number], background?: T): T[][]
 Band&lt;T = number&gt;(start: readonly [number, number], values: T | readonly T[] | readonly (readonly T[])[]): BandSpec&lt;T&gt;</code></pre>
-<p><strong>See Also:</strong> <a href="Adjugate.html"><code>Adjugate</code></a> · <a href="../c-1/CenterArray.html"><code>CenterArray</code></a> · <a href="../m-n/Minors.html"><code>Minors</code></a> · <a href="../p-1/Permanent.html"><code>Permanent</code></a> · <a href="adjugate-2.html"><code>adjugate</code></a> · <a href="bandwidth.html"><code>bandwidth</code></a> · <a href="../c-1/cond1.html"><code>cond1</code></a> · <a href="../c-1/conde.html"><code>conde</code></a></p>
+<p><strong>See Also:</strong> <a href="Adjugate.html"><code>Adjugate</code></a> · <a href="../c-1/CenterArray.html"><code>CenterArray</code></a> · <a href="../m/Minors.html"><code>Minors</code></a> · <a href="../p-1/Permanent.html"><code>Permanent</code></a> · <a href="adjugate-2.html"><code>adjugate</code></a> · <a href="bandwidth.html"><code>bandwidth</code></a> · <a href="../c-1/cond1.html"><code>cond1</code></a> · <a href="../c-1/conde.html"><code>conde</code></a></p>
 <p>Place a value, vector, sequence of blocks, or single block along a matrix diagonal.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>Band(start, values, shape, background?)</code> returns a <code>shape[0] × shape[1]</code> matrix filled with <code>background</code> (default <code>0</code>) and the values placed down the diagonal that starts at <code>start = [row, col]</code>.</li><li>A scalar <code>values</code> repeats down the diagonal; a 1-D vector places each entry once; a single 2-D block tiles along the diagonal while it fits; an array of 2-D blocks places them end to end.</li><li>The two-argument form <code>Band(start, values)</code> without <code>shape</code> returns a <code>BandSpec</code> descriptor <code>{ kind: 'Band', start, values }</code> for the symbolic-array algebra, not a matrix.</li><li><code>start</code> must be a pair of non-negative integers, and <code>shape</code> a pair of non-negative integers.</li></ul>
-<h2>Options</h2>
-<ul><li>None.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">Band([0, 0], 5, [3, 3]); // =&gt; [[5, 0, 0], [0, 5, 0], [0, 0, 5]]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">Band([0, 1], [10, 20], [3, 3]); // =&gt; [[0, 10, 0], [0, 0, 20], [0, 0, 0]]</code></pre>
 <pre><code class="language-ts">Band(
   [0, 0],
@@ -74,7 +72,7 @@ Band&lt;T = number&gt;(start: readonly [number, number], values: T | readonly T[
   ],
   [4, 4]
 ); // =&gt; [[1, 2, 0, 0], [3, 4, 0, 0], [0, 0, 1, 2], [0, 0, 3, 4]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d/DiagonalMatrixQ.html"><code>DiagonalMatrixQ</code></a> tests diagonality, <a href="bandwidth.html"><code>bandwidth</code></a> measures band structure, and <a href="../s-2/spdiags.html"><code>spdiags</code></a> builds indexed diagonals of a sparse matrix.</p>
 </div>
 </body>

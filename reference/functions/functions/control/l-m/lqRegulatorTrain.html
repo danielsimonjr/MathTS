@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; lqRegulatorTrain</div>
 </header>
-<h1>lqRegulatorTrain</h1>
+<h1 id="lqregulatortrain">lqRegulatorTrain</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/estimation-regulation/regulator-training.ts"><code>functions/src/control/estimation-regulation/regulator-training.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">lqRegulatorTrain(env: TrainingEnvironment, weights: RegulatorWeights, options: RegulatorTrainOptions = {}): RegulatorTrainResult</code></pre>
 <p>Train a linear-quadratic regulator from transitions of an environment.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The regulator minimizes <code>sum x^T Q x + u^T R u + 2 x^T P u</code> without the model matrices.</li><li>Each iteration applies the present gain with an exploration signal and fits the quadratic action value <code>Q(x, u)</code> to the Bellman equation by least squares.</li><li>For a linear environment the gain converges to the gain of the discrete LQR design.</li><li>Returns <code>{ feedbackGains, kernelMatrix, converged, feedbackGainsSequence, stateResponse, batchLength }</code>.</li><li><code>env</code> is a discrete or sampled continuous model, or <code>{ step, states, inputs }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = lqRegulatorTrain(ss([[1.1]], [[1]], [[1]], [[0]], 1), [1, 1]);
 Object.keys(r).sort(); // =&gt; [&quot;batchLength&quot;,&quot;converged&quot;,&quot;feedbackGains&quot;,&quot;feedbackGainsSequence&quot;,&quot;kernelMatrix&quot;,&quot;stateResponse&quot;]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d/dlqr.html"><code>dlqr</code></a>, <a href="lqr.html"><code>lqr</code></a>, <a href="lqgRegulator.html"><code>lqgRegulator</code></a>.</p>
 </div>
 </body>

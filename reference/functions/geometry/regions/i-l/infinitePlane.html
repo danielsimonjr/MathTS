@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; infinitePlane</div>
 </header>
-<h1>infinitePlane</h1>
+<h1 id="infiniteplane">infinitePlane</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-primitives.ts"><code>geometry/src/regions/region-primitives.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">infinitePlane(pointsOrOrigin: readonly number[] | readonly (readonly number[])[], directions?: readonly [readonly number[], readonly number[]]): InfinitePlaneRegion</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/affineHalfSpace.html"><code>affineHalfSpace</code></a> · <a href="../a-b/affineSpace.html"><code>affineSpace</code></a> · <a href="../a-b/annulus.html"><code>annulus</code></a> · <a href="../a-b/boundaryMeshRegionQ.html"><code>boundaryMeshRegionQ</code></a> · <a href="../a-b/boundedRegionQ.html"><code>boundedRegionQ</code></a> · <a href="../c/canonicalizeRegion.html"><code>canonicalizeRegion</code></a> · <a href="../c/cone.html"><code>cone</code></a> · <a href="../c/conicHullRegion.html"><code>conicHullRegion</code></a></p>
 <p>2-D infinite plane in <code>R^d</code>, <code>d &gt;= 2</code> (Mathematica <code>InfinitePlane</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>infinitePlane([p1, p2, p3])</code> spans the non-collinear points; <code>infinitePlane(p, [v1, v2])</code> spans the two directions from <code>p</code>.</li><li><code>measure()</code> is <code>Infinity</code> (the plane is unbounded); <code>contains</code> tests rank-2 membership within tolerance.</li><li>Degenerate (collinear or zero) inputs throw.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const pl = infinitePlane([
   [0, 0, 0],
   [1, 0, 0],
   [0, 1, 0],
 ]);
 pl.contains([5, 7, 0]); // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>hyperplane</code>, <code>affineSpace</code>, and <code>affineHalfSpace</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../g-h/hyperplane.html"><code>hyperplane</code></a>, <a href="../a-b/affineSpace.html"><code>affineSpace</code></a>, and <a href="../a-b/affineHalfSpace.html"><code>affineHalfSpace</code></a>.</p>
 </div>
 </body>
 </html>

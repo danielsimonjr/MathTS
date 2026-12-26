@@ -48,10 +48,11 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">arith-dispatch</a> &rsaquo; abs</div>
 </header>
-<h1>abs</h1>
+<h1 id="abs">abs</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/arith-dispatch/multiply-divide-unary.ts"><code>arithmetic/src/arith-dispatch/multiply-divide-unary.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
+<p><strong>Optional dispatch:</strong> WASM (<code>array_abs_ptr</code>). Availability depends on the input and runtime policy.</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">abs(a: number): number
 abs(a: bigint): bigint
@@ -60,21 +61,26 @@ abs(a: Fraction): Fraction
 abs(a: BigNumber): BigNumber
 abs(a: Dual): Dual
 abs(a: UnitInstance): UnitInstance
-abs(a: NumberTypedArray): Float64Array</code></pre>
+abs(a: NumberTypedArray): Float64Array
+abs(a: number[]): number[]
+abs(a: number[][]): number[][]
+abs(a: readonly ElementwiseLeaf[]): unknown[]
+abs(a: DenseMatrix): DenseMatrix
+abs(a: SparseMatrix): SparseMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="divide.html"><code>divide</code></a> · <a href="../m-s/multiply.html"><code>multiply</code></a> · <a href="../m-s/sign.html"><code>sign</code></a> · <a href="../t-v/unaryMinus.html"><code>unaryMinus</code></a> · <a href="../t-v/unaryPlus.html"><code>unaryPlus</code></a></p>
 <p>Absolute value or complex magnitude.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>abs(x)</code> returns <code>|x|</code> for numbers and <code>bigint</code>; a <code>Complex</code> returns the scalar magnitude <code>sqrt(re^2 + im^2)</code>.</li><li><code>Fraction</code>, <code>BigNumber</code>, and <code>Unit</code> inputs keep their type.</li><li><code>Float64Array</code>, arrays, and matrices map element-wise; large numeric arrays may use the WASM kernel.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">abs(-3.5); // =&gt; 3.5
 abs(new Complex(3, 4)); // =&gt; 5</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">abs([-1, 2]); // =&gt; [1, 2]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">abs(new Fraction(-3, 4)).toString(); // =&gt; '0.75'</code></pre>
-<h2>See Also</h2>
-<p><code>sign</code>, <code>realAbs</code>, <code>fabs</code>, and <code>norm</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../m-s/sign.html"><code>sign</code></a>, <a href="../../ufuncs/p-s/realAbs.html"><code>realAbs</code></a>, <a href="../../ufuncs/f-n/fabs.html"><code>fabs</code></a>, and <a href="../m-s/norm.html"><code>norm</code></a>.</p>
 </div>
 </body>
 </html>

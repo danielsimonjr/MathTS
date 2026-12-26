@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; alignsignals</div>
 </header>
-<h1>alignsignals</h1>
+<h1 id="alignsignals">alignsignals</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/correlation/signal-alignment.ts"><code>functions/src/signal/correlation/signal-alignment.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/correlation/signal-alignment.ts"><code>signal/src/signal/correlation/signal-alignment.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">alignsignals(x: SignalInput, y: SignalInput, opts?: AlignsignalsOptions): AlignsignalsResult</code></pre>
 <p><strong>See Also:</strong> <a href="../f-1/finddelay.html"><code>finddelay</code></a></p>
 <p>Align two signals by delaying the earlier one.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>alignsignals(x, y, opts?)</code> finds the delay of <code>y</code> relative to <code>x</code> with <code>finddelay</code> and pads the earlier signal with leading zeros.</li><li>Options: <code>maxLag</code> (default <code>max(x.length, y.length) - 1</code>) and <code>truncate</code> (keep the length of the delayed signal by dropping the samples that shift out).</li><li>The result is <code>{ x, y, delay }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = alignsignals([1, 2, 3], [0, 0, 1, 2, 3]);
 r.x; // =&gt; [0, 0, 1, 2, 3]
 r.delay; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-1/finddelay.html"><code>finddelay</code></a> gives the delay alone.</p>
 </div>
 </body>

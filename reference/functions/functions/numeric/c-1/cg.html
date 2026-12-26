@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; cg</div>
 </header>
-<h1>cg</h1>
+<h1 id="cg">cg</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/matrix-numerics/krylov.ts"><code>functions/src/numeric/matrix-numerics/krylov.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">cg(input: LinearOperatorInput, rhs: ScientificVector, opts?: KrylovOptions): KrylovResult</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bicgstab.html"><code>bicgstab</code></a> · <a href="../g-h/gmres.html"><code>gmres</code></a> · <a href="../i/incompleteCholesky.html"><code>incompleteCholesky</code></a> · <a href="../i/incompleteLU.html"><code>incompleteLU</code></a> · <a href="../m/minres.html"><code>minres</code></a></p>
 <p>Conjugate-gradient solver for a symmetric positive-definite linear system.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>cg(A, b)</code> solves <code>A x = b</code> with the conjugate-gradient method; <code>A</code> is a dense matrix or a matvec callback <code>(x) =&gt; A @ x</code>, and symmetric positive definiteness is assumed without being checked.</li><li>The result <code>{ x, iterations, converged, residual }</code> stops when the relative residual falls below <code>options.tol</code> (default <code>1e-10</code>) or after <code>options.maxIter</code> (default <code>min(10 n, 1000)</code>) iterations; <code>options.x0</code> starts a guess and <code>options.preconditioner</code> accepts <code>'jacobi'</code>, <code>'ic'</code> or a custom <code>(r) =&gt; M^-1 r</code> callback.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">cg(
   [
     [4, 1],
@@ -69,8 +69,8 @@ th { background: var(--surface); }
 ); // =&gt; { x: [0.09090909090909091, 0.6363636363636364], iterations: 2, converged: true, residual: 0 }</code></pre>
 <p>A matrix-free symmetric operator solves the same way:</p>
 <pre><code class="language-ts">cg((x) =&gt; [4 * x[0] + x[1], x[0] + 3 * x[1]], [1, 2]).converged; // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><a href="../m/minres.html"><code>minres</code></a> drops the definiteness requirement, <a href="../g-h/gmres.html"><code>bicgstab</code>(../b-1/bicgstab.md) and [<code>gmres</code></a> handle nonsymmetric systems, and [<code>incompleteCholesky</code>(../i/incompleteCholesky.md) builds the <code>'ic'</code> preconditioner.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../m/minres.html"><code>minres</code></a> drops the definiteness requirement, <a href="../b-1/bicgstab.html"><code>bicgstab</code></a> and <a href="../g-h/gmres.html"><code>gmres</code></a> handle nonsymmetric systems, and <a href="../i/incompleteCholesky.html"><code>incompleteCholesky</code></a> builds the <code>'ic'</code> preconditioner.</p>
 </div>
 </body>
 </html>

@@ -48,17 +48,17 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; numericallyEquivalent</div>
 </header>
-<h1>numericallyEquivalent</h1>
+<h1 id="numericallyequivalent">numericallyEquivalent</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/numeric-equivalence.ts"><code>functions/src/scalar/numeric-equivalence.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">numericallyEquivalent(a: ScalarNode, b: ScalarNode, options: NumericEquivalenceOptions): NumericEquivalence</code></pre>
 <p>Samples two scalar trees on a domain and compares the values.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Samples random points from <code>options.domain</code> (one half-open box <code><a href="../a-f/compileScalar.html">lo, hi)</code> per free symbol), evaluates both trees with [<code>compileScalar</code></a>, and compares with the core <code>nearlyEqual</code> tolerances <code>relTol = 1e-9</code>, <code>absTol = 1e-12</code> by default.</li><li>Returns <code>{ verdict: 'consistent', samplesUsed }</code>, <code>{ verdict: 'counterexample', at, a, b }</code> with the failing point and both values, or <code>{ verdict: 'inconclusive', reason: 'too-few-valid-samples' }</code>.</li><li><code>options.rng</code> is required (call <code>next()</code> only); <code>samples</code> (default <code>64</code>) sets the point count; <code>upToConstant: true</code> tolerates one scale factor; <code>logUniform</code> samples the named symbols log-uniformly on a positive box.</li><li>Numerical agreement on samples is evidence, not proof: a <code>consistent</code> verdict never proves symbolic equivalence.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const opts = { domain: { x: [0, 10] }, rng: createSeededRng(0) };
 numericallyEquivalent(
   scalar.op('*', [scalar.symbol('x'), scalar.number(2)]),
@@ -70,13 +70,13 @@ numericallyEquivalent(
   scalar.op('*', [scalar.symbol('x'), scalar.number(2)]),
   { domain: { x: [0, 10] }, rng: createSeededRng(1) }
 ).verdict; // =&gt; 'counterexample'</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">const r0 = numericallyEquivalent(scalar.number(1), scalar.number(1), {
   domain: {},
   rng: createSeededRng(0),
 });
 r0.samplesUsed; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-s/scalarDerivative.html"><code>scalarDerivative</code></a> gives an exact symbolic check, and <a href="../p-s/simplifyConstants.html"><code>simplifyConstants</code></a> folds what is provably equal.</p>
 </div>
 </body>

@@ -48,17 +48,17 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; eigsh</div>
 </header>
-<h1>eigsh</h1>
+<h1 id="eigsh">eigsh</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/matrix-numerics/eigsh.ts"><code>functions/src/numeric/matrix-numerics/eigsh.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">eigsh(a: EigshOperatorInput, k?: number, opts?: EigshOptions): EigshResult</code></pre>
 <p>Largest or smallest eigenpairs of a symmetric operator by Lanczos iteration (SciPy <code>eigsh</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>eigsh(A, k)</code> computes the <code>k</code> eigenpairs of the symmetric matrix or matvec-only operator <code>A</code> with a Lanczos projection, returning <code>{ eigenvalues, eigenvectors }</code> where the eigenvectors sit as columns of an <code>n x k</code> matrix.</li><li><code>opts.which</code> selects <code>'LM'</code> (largest, default) or <code>'SM'</code> (smallest); <code>opts.tol</code> (default <code>1e-10</code>) stops the tridiagonal solve, <code>opts.maxIter</code> caps the Lanczos steps, and <code>opts.n</code> sizes a matrix-free operator.</li><li><code>A</code> must be square, symmetric and hold real data; matvec-only inputs never form the matrix.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">eigsh(
   [
     [2, 1],
@@ -66,8 +66,8 @@ th { background: var(--surface); }
   ],
   2
 ).eigenvalues; // =&gt; [3.6180339887498945, 1.3819660112501047]</code></pre>
-<h2>See Also</h2>
-<p><code>eig</code> of the matrix package computes the full spectrum densely, and <code>svds</code> returns singular values by the same sparse-operator route.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../../matrix/operations/e/eig.html"><code>eig</code></a> of the matrix package computes the full spectrum densely, and <a href="../s-3/svds.html"><code>svds</code></a> returns singular values by the same sparse-operator route.</p>
 </div>
 </body>
 </html>

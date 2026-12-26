@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; FromFiniteFieldIndex</div>
 </header>
-<h1>FromFiniteFieldIndex</h1>
+<h1 id="fromfinitefieldindex">FromFiniteFieldIndex</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/finite-fields/finite-field-maps.ts"><code>functions/src/cas/finite-fields/finite-field-maps.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,12 +58,12 @@ FromFiniteFieldIndex(index: readonly (number | bigint)[], field: FiniteFieldObje
 FromFiniteFieldIndex(index: number | bigint | readonly (number | bigint)[], field: FiniteFieldObject): FiniteFieldValue | FiniteFieldValue[]</code></pre>
 <p><strong>See Also:</strong> <a href="../f-1/FiniteFieldElementNorm.html"><code>FiniteFieldElementNorm</code></a> · <a href="../f-1/FiniteFieldElementPrimitiveQ.html"><code>FiniteFieldElementPrimitiveQ</code></a> · <a href="../f-1/FiniteFieldElementTrace.html"><code>FiniteFieldElementTrace</code></a> · <a href="../f-1/FiniteFieldEmbedding.html"><code>FiniteFieldEmbedding</code></a> · <a href="../f-1/FiniteFieldIndex.html"><code>FiniteFieldIndex</code></a> · <a href="FrobeniusAutomorphism.html"><code>FrobeniusAutomorphism</code></a> · <a href="FromFiniteField.html"><code>FromFiniteField</code></a> · <a href="../t-z/ToFiniteField.html"><code>ToFiniteField</code></a></p>
 <p>The element of a field with an index.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>FromFiniteFieldIndex(index, field)</code> builds the element of <code>field</code> with the given index, the inverse of <code>FiniteFieldIndex</code>; the index is an integer from 0 to <code>p^d - 1</code>, or a list of them for several elements.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">FromFiniteFieldIndex(23, FiniteField(5, 'x^2 + 2')).toString(); // =&gt; '4*g + 3'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-1/FiniteFieldIndex.html"><code>FiniteFieldIndex</code></a>, <a href="../t-z/ToFiniteField.html"><code>ToFiniteField</code></a>, <a href="FromFiniteField.html"><code>FromFiniteField</code></a>.</p>
 </div>
 </body>

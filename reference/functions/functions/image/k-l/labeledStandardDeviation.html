@@ -48,20 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; labeledStandardDeviation</div>
 </header>
-<h1>labeledStandardDeviation</h1>
+<h1 id="labeledstandarddeviation">labeledStandardDeviation</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-ndimage/labeled-reductions.ts"><code>functions/src/image/img-ndimage/labeled-reductions.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-ndimage/labeled-reductions.ts"><code>image/src/img-ndimage/labeled-reductions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">labeledStandardDeviation(input: NDImage, labels?: NDImage, index?: number): number
-labeledStandardDeviation(input: NDImage, labels: NDImage, index: readonly number[]): number[]
-labeledStandardDeviation(input: NDImage, labels?: NDImage, index?: number | readonly number[]): number | number[]</code></pre>
+labeledStandardDeviation(input: NDImage, labels: NDImage, index: readonly number[]): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="labeledExtrema.html"><code>labeledExtrema</code></a> · <a href="labeledHistogram.html"><code>labeledHistogram</code></a> · <a href="labeledMaximum.html"><code>labeledMaximum</code></a> · <a href="labeledMaximumPosition.html"><code>labeledMaximumPosition</code></a> · <a href="labeledMean.html"><code>labeledMean</code></a> · <a href="labeledMedian.html"><code>labeledMedian</code></a> · <a href="labeledMinimum.html"><code>labeledMinimum</code></a> · <a href="labeledMinimumPosition.html"><code>labeledMinimumPosition</code></a></p>
 <p>Labeled standard-deviation reduction (SciPy <code>labeled_standard_deviation</code> family).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>labeledStandardDeviation(input, labels?, index?)</code> returns the population standard deviation of each label group's values; <code>labels</code> broadcasts over the input shape, and an index list returns one value per entry.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">labeledStandardDeviation(
   [
     [3, 4],
@@ -73,7 +72,7 @@ labeledStandardDeviation(input: NDImage, labels?: NDImage, index?: number | read
   ],
   [1]
 ); // =&gt; [0.5]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="labeledVariance.html"><code>labeledVariance</code></a> is the squared form.</p>
 </div>
 </body>

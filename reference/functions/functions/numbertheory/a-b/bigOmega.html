@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; bigOmega</div>
 </header>
-<h1>bigOmega</h1>
+<h1 id="bigomega">bigOmega</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/arithmetic-functions.ts"><code>functions/src/numbertheory/arithmetic-functions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">bigOmega(n: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="../c-e/collatzSteps.html"><code>collatzSteps</code></a> · <a href="../c-e/digitSum.html"><code>digitSum</code></a> · <a href="../c-e/digitalRoot.html"><code>digitalRoot</code></a> · <a href="../i-l/integerNthRoot.html"><code>integerNthRoot</code></a> · <a href="../i-l/isPerfect.html"><code>isPerfect</code></a> · <a href="../i-l/isPerfectPower.html"><code>isPerfectPower</code></a> · <a href="../i-l/isPrimePower.html"><code>isPrimePower</code></a> · <a href="../i-l/isSquarefree.html"><code>isSquarefree</code></a></p>
 <p>Count the prime factors of a positive integer with multiplicity (the arithmetic function Ω).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>bigOmega(n)</code> is <code>Ω(n)</code>, the sum of the exponents in the prime factorization of <code>n</code>.</li><li>It differs from <code>smallOmega</code>, which counts each distinct prime once: <code>bigOmega(12)</code> is 3 because <code>12 = 2^2 · 3</code>.</li><li><code>n</code> must be a positive safe integer; <code>bigOmega(1)</code> is 0 because 1 has no prime factors.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">bigOmega(12); // =&gt; 3
 bigOmega(1); // =&gt; 0</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">bigOmega(1024); // =&gt; 10
 bigOmega(360) === bigOmega(2 ** 3 * 3 ** 2 * 5); // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r-t/smallOmega.html"><code>smallOmega</code></a> for the number of distinct primes, <a href="../f-h/factorInteger.html"><code>factorInteger</code></a> for the factorization itself, <a href="../i-l/liouvilleLambda.html"><code>liouvilleLambda</code></a>, which uses Ω modulo 2, and <a href="../v-z/vonMangoldt.html"><code>vonMangoldt</code></a>, which detects prime powers.</p>
 </div>
 </body>

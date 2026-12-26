@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; designHalfbandFIR</div>
 </header>
-<h1>designHalfbandFIR</h1>
+<h1 id="designhalfbandfir">designHalfbandFIR</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filter-responses/multirate-fir.ts"><code>functions/src/signal/filter-responses/multirate-fir.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filter-responses/multirate-fir.ts"><code>signal/src/signal/filter-responses/multirate-fir.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">designHalfbandFIR(opts?: HalfbandFirOptions): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="designFracDelayFIR.html"><code>designFracDelayFIR</code></a> · <a href="../d-2/designMultirateFIR.html"><code>designMultirateFIR</code></a></p>
 <p>Half-band FIR filter.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>designHalfbandFIR(opts?)</code> designs the equiripple half-band FIR: two of <code>filterOrder</code>, <code>transitionWidth</code> and <code>stopbandAttenuation</code> determine the filter; the default is the smallest order for a transition of 0.1 and an attenuation of 80 dB (MATLAB <code>designHalfbandFIR</code>).</li><li>Every other tap of the result is 0, which is what makes the polyphase half the work.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">designHalfbandFIR().length; // =&gt; 95</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="designHalfbandIIR.html"><code>designHalfbandIIR</code></a> is the allpass-sum IIR form.</p>
 </div>
 </body>

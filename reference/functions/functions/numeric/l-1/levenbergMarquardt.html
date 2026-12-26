@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; levenbergMarquardt</div>
 </header>
-<h1>levenbergMarquardt</h1>
+<h1 id="levenbergmarquardt">levenbergMarquardt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/optimizers/local-optimizers.ts"><code>functions/src/numeric/optimizers/local-optimizers.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -59,15 +59,15 @@ levenbergMarquardt(residual: (x: NumericOrUnit[]) =&gt; readonly NumericOrUnit[]
 levenbergMarquardt(residual: (x: never) =&gt; unknown, initial: readonly number[] | VectorMatrix | NumericOrUnitVector, opts: LMOptions | UnitLMOptions = {}): LMResult | UnitLMResult</code></pre>
 <p><strong>See Also:</strong> <a href="../g-h/gradientDescent.html"><code>gradientDescent</code></a> · <a href="../n/nelderMead.html"><code>nelderMead</code></a></p>
 <p>Levenberg-Marquardt nonlinear least squares.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>levenbergMarquardt(fun, x0, opts?)</code> minimizes <code>||fun(x)||_2^2</code> for the residual vector map with the damped-Gauss method: the step solves <code>(J^T J + lambda diag) d = -J^T r</code>, lambda adapting on each trial step.</li><li>The result <code>{ x, residualNorm, iterations, converged }</code> reports the fit; <code>opts.tol</code>, <code>opts.maxIter</code> and lambda bounds are the usual knobs.</li><li>The method suits ill-conditioned residual systems where pure Gauss-Newton stalls.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = levenbergMarquardt((x) =&gt; [x[0] - 1], [0]);
 r.x; // =&gt; [1]
 r.converged; // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p>[<code>lsqnonlin</code>(../l-2/lsqnonlin.md) exposes the same core as one selectable method, and <code>curveFit</code> wraps it for model fitting.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../l-2/lsqnonlin.html"><code>lsqnonlin</code></a> exposes the same core as one selectable method, and <a href="../c-2/curveFit.html"><code>curveFit</code></a> wraps it for model fitting.</p>
 </div>
 </body>
 </html>

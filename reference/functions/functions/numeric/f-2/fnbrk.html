@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; fnbrk</div>
 </header>
-<h1>fnbrk</h1>
+<h1 id="fnbrk">fnbrk</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/fn-ops.ts"><code>functions/src/numeric/splines-and-interpolation/fn-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">fnbrk(f: SplineForm, part?: string | readonly [number, number]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="fn2fm.html"><code>fn2fm</code></a> · <a href="fnchg.html"><code>fnchg</code></a> · <a href="fncmb.html"><code>fncmb</code></a> · <a href="fnder.html"><code>fnder</code></a> · <a href="fndir.html"><code>fndir</code></a> · <a href="fnint.html"><code>fnint</code></a> · <a href="fnjmp.html"><code>fnjmp</code></a> · <a href="fnmin.html"><code>fnmin</code></a></p>
 <p>Read or address a part of a spline form (MATLAB <code>fnbrk</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fnbrk(f)</code> returns the whole part list of the form <code>f</code>; <code>fnbrk(f, 'breaks')</code>, <code>'coefs'</code>, <code>'order'</code>, <code>'dim'</code>, <code>'pieces'</code> or another part name reads one part.</li><li>A <code>number</code> or <code>[a, b]</code> interval address switches to construction mode: <code>fnbrk</code> reassembles the form restricted to the addressed pieces or interval.</li><li>Every form type — <code>pp</code>, <code>B</code>, rational and 2-D tensor — supports the same part names where they apply.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">fnbrk(spline([0, 1, 2, 3], [0, 1, 4, 9]), 'breaks'); // =&gt; [0, 1, 2, 3]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>Order and coefficient count travel with the form:</p>
 <pre><code class="language-ts">fnbrk(spline([0, 1, 2, 3], [0, 1, 4, 9]), 'order'); // =&gt; 4</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="fnchg.html"><code>fnchg</code></a> writes parts back, and <a href="fn2fm.html"><code>fn2fm</code></a> converts between representations.</p>
 </div>
 </body>

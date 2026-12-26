@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; modalfrf</div>
 </header>
-<h1>modalfrf</h1>
+<h1 id="modalfrf">modalfrf</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/vibration/modal-frequency-response.ts"><code>functions/src/signal/vibration/modal-frequency-response.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/vibration/modal-frequency-response.ts"><code>signal/src/signal/vibration/modal-frequency-response.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">modalfrf(x: SignalChannels, y: SignalChannels, fs: number, window: number | SignalInput, opts?: ModalfrfOptions): ModalfrfResult</code></pre>
 <p>Frequency-response functions for modal analysis.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>modalfrf(x, y, fs, window, opts?)</code> estimates the receptance transfer functions between the inputs <code>x</code> and outputs <code>y</code> from Welch averages, and returns <code>{ frf, frequencies, coherence }</code> (MATLAB <code>modalfrf</code>).</li><li>Outputs that measure an acceleration or a velocity are divided by <code>-ω²</code> or <code>jω</code> (the <code>sensor</code> option); at frequency 0 that limit is finite.</li><li><code>overlap</code> sets the segment overlap.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = modalfrf([1, 2, 1, 2], [1, 0, 1, 0], 8, 2);
 r.frequencies.length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m-1/modalfit.html"><code>modalfit</code></a> fits the modal parameters of these functions.</p>
 </div>
 </body>

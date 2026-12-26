@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">matlab-procedures</a> &rsaquo; gmdistribution</div>
 </header>
-<h1>gmdistribution</h1>
+<h1 id="gmdistribution">gmdistribution</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/matlab-procedures/mixture-and-clusters.ts"><code>statistics/src/matlab-procedures/mixture-and-clusters.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">gmdistribution(mu: Rows, sigma: GmmCovariance | { components: readonly GmmCovariance[]; }, p?: ArrayLike&lt;number&gt;): GaussianMixtureDistribution</code></pre>
 <p><strong>See Also:</strong> <a href="cluster.html"><code>cluster</code></a></p>
 <p>Gaussian mixture distribution built from its parameters.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>gmdistribution(mu, sigma, p?)</code>: <code>mu</code> holds one mean per row, <code>p</code> the mixing proportions (scaled to sum 1, default equal), and <code>sigma</code> is one shared covariance (a matrix or a variance vector) or <code>{ components: [...] }</code> with one per component.</li><li>To estimate a mixture from data use a <code>fitgmdist</code> fit.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const gm = gmdistribution([[0], [4]], [[1]], [0.5, 0.5]);
 gm.cdf([[2]]); // =&gt; [0.5]
 gm.pdf([[0]]); // =&gt; [0.19953805531359878]</code></pre>
-<h2>See Also</h2>
-<p><a href="cluster.html"><code>cluster</code></a> labels the data of a mixture; <code>fitgmdist</code> (not in the public index) estimates one from data.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="cluster.html"><code>cluster</code></a> labels the data of a mixture; <a href="../../spatial-clustering/a-h/fitgmdist.html"><code>fitgmdist</code></a> (not in the public index) estimates one from data.</p>
 </div>
 </body>
 </html>

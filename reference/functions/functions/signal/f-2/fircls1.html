@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; fircls1</div>
 </header>
-<h1>fircls1</h1>
+<h1 id="fircls1">fircls1</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/fir-design-extra.ts"><code>functions/src/signal/filters/fir-design-extra.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/fir-design-extra.ts"><code>signal/src/signal/filters/fir-design-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">fircls1(n: number, wo: number, dp: number, ds: number, wpOrType?: number | 'low' | 'high', ws?: number, ftypeArg?: 'low' | 'high'): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/cfirpm.html"><code>cfirpm</code></a> · <a href="fir1.html"><code>fir1</code></a> · <a href="fir2.html"><code>fir2</code></a> · <a href="fircls.html"><code>fircls</code></a> · <a href="firpm.html"><code>firpm</code></a> · <a href="firpmord.html"><code>firpmord</code></a> · <a href="firtype.html"><code>firtype</code></a> · <a href="firwin2.html"><code>firwin2</code></a></p>
 <p>Constrained least-squares lowpass or highpass FIR design.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fircls1(n, wo, dp, ds, wp?, ws?, ftype?)</code> designs the order-<code>n</code> lowpass (or highpass with the type) whose passband ripple stays under <code>dp</code> and stopband ripple under <code>ds</code> (MATLAB <code>fircls1</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">fircls1(20, 0.4, 0.02, 0.01).length; // =&gt; 21</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="fircls.html"><code>fircls</code></a> designs several bands.</p>
 </div>
 </body>

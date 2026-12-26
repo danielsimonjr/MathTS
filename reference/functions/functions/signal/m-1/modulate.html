@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; modulate</div>
 </header>
-<h1>modulate</h1>
+<h1 id="modulate">modulate</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/windows-waveforms/modulation-pulses.ts"><code>functions/src/signal/windows-waveforms/modulation-pulses.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/windows-waveforms/modulation-pulses.ts"><code>signal/src/signal/windows-waveforms/modulation-pulses.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">modulate(x: RealSeq, fc: number, fs: number, method: ModulationMethod = 'am', opt?: number | RealSeq): number[]</code></pre>
+<pre><code class="language-ts">modulate(x: RealSeq, fc: number, fs: number, method?: ModulationMethod, opt?: number | RealSeq): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../d-1/demod.html"><code>demod</code></a> · <a href="../d-2/diric.html"><code>diric</code></a> · <a href="../g-h/gauspuls.html"><code>gauspuls</code></a> · <a href="../g-h/gmonopuls.html"><code>gmonopuls</code></a> · <a href="marcumq.html"><code>marcumq</code></a> · <a href="../p-2/pulstran.html"><code>pulstran</code></a> · <a href="../r-1/rectpuls.html"><code>rectpuls</code></a> · <a href="../s-1/sawtoothWave.html"><code>sawtoothWave</code></a></p>
 <p>Analog modulation of a baseband signal.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>modulate(x, fc, fs, method?, opt?)</code> caries the baseband message <code>x</code> on the cosine of <code>2π fc n / fs</code>, matching MATLAB <code>modulate</code>; <code>fc</code> must be positive and below <code>fs / 2</code>.</li><li>Methods: <code>'am'</code> and <code>'amdsb-sc'</code> (default, suppressed carrier), <code>'amdsb-tc'</code> (with <code>opt</code> as the carrier offset, default <code>min(x)</code>), <code>'amssb'</code> (single sideband), <code>'fm'</code> (<code>opt</code> scales the cumulative phase), <code>'pm'</code> (<code>opt</code> scales the phase), <code>'qam'</code> (<code>opt</code> is the quadrature vector), <code>'pwm'</code> and <code>'ppm'</code>.</li><li>The input must lie in <code>[0, 1]</code> for <code>'pwm'</code> and <code>'ppm'</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">modulate([1, 0, -1], 2, 8, 'am'); // =&gt; [1, 0, 1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-1/demod.html"><code>demod</code></a> recovers the message, and <a href="../u-v/vco.html"><code>vco</code></a> moves the carrier frequency instead of the amplitude.</p>
 </div>
 </body>

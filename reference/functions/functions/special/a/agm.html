@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; agm</div>
 </header>
-<h1>agm</h1>
+<h1 id="agm">agm</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/integrals-and-elliptic/elliptic-extended.ts"><code>functions/src/special/integrals-and-elliptic/elliptic-extended.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -59,15 +59,15 @@ agm(a: number, b: Complex): Complex
 agm(a: number | Complex, b: number | Complex): number | Complex</code></pre>
 <p><strong>See Also:</strong> <a href="ArithmeticGeometricMean.html"><code>ArithmeticGeometricMean</code></a> · <a href="../e/EllipticTheta.html"><code>EllipticTheta</code></a> · <a href="../i-1/InverseWeierstrassP.html"><code>InverseWeierstrassP</code></a> · <a href="../w/WeierstrassP.html"><code>WeierstrassP</code></a></p>
 <p>Arithmetic-geometric mean <code>agm(a, b)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The limit of halving <code>(a, b)</code> into <code>(mean, geometric mean)</code> (Mathematica <code>ArithmeticGeometricMean</code>; the same function as that page). Non-negative reals give a number; any complex input gives a <code>Complex</code> with the right-branch square-root choice (DLMF 19.8.1).</li><li>Real inputs of the same sign scale: <code>agm(-a, -b) = -agm(a, b)</code>; opposite-sign real inputs give <code>NaN</code>.</li><li>Converges quadratically; the complex branch uses Bulirsch-style sign selection to stay on the branch.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">agm(1, 2); // =&gt; 1.4567910310469068
 ArithmeticGeometricMean(1, 2); // =&gt; 1.4567910310469068</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">agm(1, new Complex(0, 1)).re; // =&gt; 0.5990701173677961</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e/ellipkm1.html"><code>ellipkm1</code></a>.</p>
 </div>
 </body>

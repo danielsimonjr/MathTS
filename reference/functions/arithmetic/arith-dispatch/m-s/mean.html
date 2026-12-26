@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">arith-dispatch</a> &rsaquo; mean</div>
 </header>
-<h1>mean</h1>
+<h1 id="mean">mean</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/arith-dispatch/statistical.ts"><code>arithmetic/src/arith-dispatch/statistical.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,16 +60,34 @@ mean(a: number[] | number[][], b: StatReduceOptions): number | number[]
 mean(a: number[] | number[][], b: number | BigNumber): number | number[]
 mean(a: number[] | number[][], b: number | BigNumber, c: string): number | number[]
 mean(a: number[] | number[][], b: number | BigNumber, c: StatReduceOptions): number | number[]
-mean(a: NumberTypedArray): number</code></pre>
+mean(a: NumberTypedArray): number
+mean(a: NumberTypedArray, b: string): number
+mean(a: NumberTypedArray, b: StatReduceOptions): number
+mean(a: Float32Array): number
+mean(a: Float32Array, b: string): number
+mean(a: Float32Array, b: StatReduceOptions): number
+mean(a: Matrix): number
+mean(a: Matrix, b: string): number
+mean(a: Matrix, b: StatReduceOptions): number | number[]
+mean(a: Matrix, b: number | BigNumber): number | number[]
+mean(a: Matrix, b: number | BigNumber, c: string): number | number[]
+mean(a: Matrix, b: number | BigNumber, c: StatReduceOptions): number | number[]
+mean(...values: bigint[]): Fraction
+mean(...rest: (number | bigint | Fraction | BigNumber | Complex | UnitInstance)[]): number
+mean&lt;T extends Fraction | BigNumber | Complex&gt;(a: ExactData&lt;T&gt;): T
+mean(a: ExactData&lt;bigint&gt;): Fraction
+mean(a: readonly unknown[] | Matrix | MatrixValue, b?: number | BigNumber | StatReduceOptions, c?: StatReduceOptions): unknown
+mean(data: AxisReductionInput, options: AxisReduceOptions): unknown
+mean(data: AxisReductionInput, axis: number, options: AxisReduceOptions): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../a-l/dot.html"><code>dot</code></a> · <a href="../a-l/fsum.html"><code>fsum</code></a> · <a href="nanmean.html"><code>nanmean</code></a> · <a href="nanstd.html"><code>nanstd</code></a> · <a href="nanvariance.html"><code>nanvariance</code></a> · <a href="std.html"><code>std</code></a> · <a href="sum.html"><code>sum</code></a> · <a href="../t-v/variance.html"><code>variance</code></a></p>
 <p>Arithmetic mean of values.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>mean(array)</code> returns the pairwise-summed mean; an empty array returns <code>NaN</code>.</li><li>A dimension argument reduces along that axis; string flags and an options object select <code>omitnan</code>, <code>axis</code>, <code>keepdims</code>, <code>weights</code>, and <code>dtype</code>.</li><li>More than one argument computes the mean of the arguments.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">mean([1, 2, 3]); // =&gt; 2
 mean([1, 2, 3, 4]); // =&gt; 2.5</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">mean(
   [
     [1, 2],
@@ -77,10 +95,10 @@ mean([1, 2, 3, 4]); // =&gt; 2.5</code></pre>
   ],
   0
 ); // =&gt; [2, 3]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">mean([1, 2, 3], 'omitnan'); // =&gt; 2</code></pre>
-<h2>See Also</h2>
-<p><code>sum</code>, <code>median</code>, <code>variance</code>, and <code>std</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="sum.html"><code>sum</code></a>, <a href="../../../statistics/api-bindings/b-s/median.html"><code>median</code></a>, <a href="../t-v/variance.html"><code>variance</code></a>, and <a href="std.html"><code>std</code></a>.</p>
 </div>
 </body>
 </html>

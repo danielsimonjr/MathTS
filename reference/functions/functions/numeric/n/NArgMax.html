@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; NArgMax</div>
 </header>
-<h1>NArgMax</h1>
+<h1 id="nargmax">NArgMax</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/optimizers/global-maximum.ts"><code>functions/src/numeric/optimizers/global-maximum.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">NArgMax(f: (x: number[]) =&gt; number, box: OptimizerBounds, options: GlobalMaximumOptions = {}): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="NMaxValue.html"><code>NMaxValue</code></a></p>
 <p>Point of the global maximum on a box (Wolfram <code>NArgMax</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>NArgMax(f, box, options?)</code> runs the <a href="NMaxValue.html"><code>NMaxValue</code></a> global search and returns the maximizing point, one coordinate per box dimension; the same constraints, <code>seed</code>, <code>maxIter</code> and <code>tol</code> shape the run.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The sine peaks at <code>pi/2</code> inside <code>[0, 3]</code>:</p>
 <pre><code class="language-ts">NArgMax(([x]) =&gt; Math.sin(x), [[0, 3]]); // =&gt; [1.5707963267934457]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="NMaxValue.html"><code>NMaxValue</code></a> answers with the value, and the local searches polish from a given start.</p>
 </div>
 </body>

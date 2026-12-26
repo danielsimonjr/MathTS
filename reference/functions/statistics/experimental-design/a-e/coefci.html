@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">experimental-design</a> &rsaquo; coefci</div>
 </header>
-<h1>coefci</h1>
+<h1 id="coefci">coefci</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/experimental-design/doe-utilities.ts"><code>statistics/src/experimental-design/doe-utilities.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,13 +57,13 @@ th { background: var(--surface); }
 coefci(estimates: readonly number[] | Float64Array, se: readonly number[] | Float64Array, df?: number, alpha?: number): Array&lt;[number, number]&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../r-w/Residual.html"><code>Residual</code></a> · <a href="addReplicates.html"><code>addReplicates</code></a> · <a href="addruns.html"><code>addruns</code></a> · <a href="doelabel.html"><code>doelabel</code></a> · <a href="effects.html"><code>effects</code></a> · <a href="effectsgraph.html"><code>effectsgraph</code></a> · <a href="../r-w/randomize.html"><code>randomize</code></a> · <a href="../r-w/randomizeRunOrder.html"><code>randomizeRunOrder</code></a></p>
 <p>Two-sided confidence intervals of regression coefficients (MATLAB <code>coefci</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>coefci(model, alpha?)</code> reads a fitted model with <code>{ estimates, se, dfError? }</code>; <code>coefci(estimates, se, df?, alpha?)</code> takes the vectors directly, with infinite degrees of freedom giving the normal interval.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">coefci([2], [1], 3); // =&gt; [[-1.1824463052837082, 5.182446305283708]]
 coefci([2], [1], Infinity); // =&gt; [[0.04003601545994617, 3.959963984540054]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r-w/Residual.html"><code>Residual</code></a> computes the residuals behind the interval.</p>
 </div>
 </body>

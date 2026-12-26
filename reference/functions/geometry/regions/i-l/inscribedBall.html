@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; inscribedBall</div>
 </header>
-<h1>inscribedBall</h1>
+<h1 id="inscribedball">inscribedBall</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/triangles-spheres-predicates.ts"><code>geometry/src/regions/triangles-spheres-predicates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">inscribedBall(input: readonly (readonly number[])[] | GeometricRegionSpec): BallRegion</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/aasTriangle.html"><code>aasTriangle</code></a> · <a href="../a-b/asaTriangle.html"><code>asaTriangle</code></a> · <a href="../c/canonicalizePolygon.html"><code>canonicalizePolygon</code></a> · <a href="../c/circleThrough.html"><code>circleThrough</code></a> · <a href="../c/circumscribedBall.html"><code>circumscribedBall</code></a> · <a href="../c/circumsphere.html"><code>circumsphere</code></a> · <a href="../c/collinearPoints.html"><code>collinearPoints</code></a> · <a href="../c/coplanarPoints.html"><code>coplanarPoints</code></a></p>
 <p>Largest inscribed ball (Chebyshev center) of a simplex or convex region (Mathematica <code>InscribedBall</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>For a <code>d</code>-simplex (<code>m === d + 1</code> half-spaces) the center and radius are the exact linear-system solution <code>n_i · c + r = b_i</code>.</li><li>For a general convex polytope the active-set iteration refines the center; bounded convex region inputs are supported.</li><li>Returns a ball specification with <code>center</code> and <code>radius</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">inscribedBall([
   [0, 0, 0],
   [1, 0, 0],
   [0, 1, 0],
   [0, 0, 1],
 ]).radius; // =&gt; 0.21132486540518713</code></pre>
-<h2>See Also</h2>
-<p><code>insphere</code>, <code>inscribedBall</code>-like queries in 2-D (<code>circleThrough</code>), and <code>Icosahedron</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="insphere.html"><code>insphere</code></a>, <a href="inscribedBall.html"><code>inscribedBall</code></a>-like queries in 2-D (<a href="../c/circleThrough.html"><code>circleThrough</code></a>), and <a href="Icosahedron.html"><code>Icosahedron</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; symJordan</div>
 </header>
-<h1>symJordan</h1>
+<h1 id="symjordan">symJordan</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-matrix/symbolic-matrix.ts"><code>functions/src/cas/symbolic-matrix/symbolic-matrix.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">symJordan(A: SymMatrixInput): SymbolicJordanResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a-1/adjoint.html"><code>adjoint</code></a> · <a href="../c-1/colspace.html"><code>colspace</code></a> · <a href="../j-l/jordan.html"><code>jordan</code></a> · <a href="../j-l/logm.html"><code>logm</code></a> · <a href="../j-l/lu.html"><code>lu</code></a> · <a href="symChol.html"><code>symChol</code></a> · <a href="symColspace.html"><code>symColspace</code></a> · <a href="symCond.html"><code>symCond</code></a></p>
 <p>The Jordan form of a symbolic matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>symJordan(A)</code> returns <code>{ J, P }</code> with the Jordan normal form and the generalized eigenvector matrix satisfying <code>A*P = P*J</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">symJordan([
   [1, 1],
   [0, 1],
@@ -68,7 +68,7 @@ symJordan([
   [1, 1],
   [0, 1],
 ]).P; // =&gt; [['1', '0'], ['0', '1']]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="symEig.html"><code>symEig</code></a>, <a href="../j-l/jordan.html"><code>jordan</code></a>, <a href="symExpm.html"><code>symExpm</code></a>.</p>
 </div>
 </body>

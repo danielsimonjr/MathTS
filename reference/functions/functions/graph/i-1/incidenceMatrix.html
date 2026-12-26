@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; incidenceMatrix</div>
 </header>
-<h1>incidenceMatrix</h1>
+<h1 id="incidencematrix">incidenceMatrix</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1659/structural-measures.ts"><code>functions/src/graph/parity-1659/structural-measures.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">incidenceMatrix(input: GraphInput, options: IncidenceMatrixOptions = {}): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../c/condensation.html"><code>condensation</code></a> · <a href="../c/connectedGraphComponents.html"><code>connectedGraphComponents</code></a> · <a href="../d/degreeCentrality.html"><code>degreeCentrality</code></a> · <a href="../e/eccentricityCentrality.html"><code>eccentricityCentrality</code></a> · <a href="../e/edgeBetweennessCentrality.html"><code>edgeBetweennessCentrality</code></a> · <a href="../e/edgeConnectivity.html"><code>edgeConnectivity</code></a> · <a href="../g-1/globalClusteringCoefficient.html"><code>globalClusteringCoefficient</code></a> · <a href="../g-1/graphAssortativity.html"><code>graphAssortativity</code></a></p>
 <p>Vertex-edge incidence matrix with the Mathematica sign convention.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>An undirected edge carries <code>+1</code> at both endpoints and a self-loop carries <code>2</code>.</li><li>A directed edge carries <code>-1</code> at its tail and <code>+1</code> at its head, and a self-loop carries <code>0</code>.</li><li><code>options.oriented</code> overrides the default, which follows the directedness of the graph.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">incidenceMatrix(cycleGraph(3)); // =&gt; [[1,0,1],[1,1,0],[0,1,1]]
 incidenceMatrix(digraph([0, 1], [1, 2])); // =&gt; [[-1,0],[1,-1],[0,1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="incidence.html"><code>incidence</code></a>, <a href="incidenceList.html"><code>incidenceList</code></a>, <a href="../a-b/adjacencyGraph.html"><code>adjacencyGraph</code></a>.</p>
 </div>
 </body>

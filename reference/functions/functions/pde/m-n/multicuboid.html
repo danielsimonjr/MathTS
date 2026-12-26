@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; multicuboid</div>
 </header>
-<h1>multicuboid</h1>
+<h1 id="multicuboid">multicuboid</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-geometry/multi-solids.ts"><code>functions/src/pde/pde-geometry/multi-solids.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">multicuboid(width: number | readonly number[], depth: number | readonly number[], height: number | readonly number[], options: PDEMultiSolidOptions = {}): AnalyticGeometry</code></pre>
 <p><strong>See Also:</strong> <a href="multicylinder.html"><code>multicylinder</code></a> · <a href="multisphere.html"><code>multisphere</code></a></p>
 <p>Analytic 3-D geometry of stacked or nested cuboids.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>multicuboid(width, depth, height, options?)</code> accepts a scalar or arrays per cuboid; the cells must share one common height or one common width×depth cross-section, and strictly nesting is required among cells of one height.</li><li>Equal width and depth with increasing heights stack the boxes (<code>[1, 2]</code> heights give the volume <code>2</code>).</li><li>The result is an <code>AnalyticGeometry</code> whose volume <a href="../g-l/geometryVolume.html"><code>geometryVolume</code></a> reads exactly.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">geometryVolume(multicuboid(1, 1, 1)); // =&gt; 1
 geometryVolume(multicuboid(1, 1, [1, 2])); // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="multicylinder.html"><code>multicylinder</code></a>, <a href="multisphere.html"><code>multisphere</code></a>, and <a href="../e-f/extrude.html"><code>extrude</code></a>.</p>
 </div>
 </body>

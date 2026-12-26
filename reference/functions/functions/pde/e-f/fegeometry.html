@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; fegeometry</div>
 </header>
-<h1>fegeometry</h1>
+<h1 id="fegeometry">fegeometry</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-geometry/geometry-constructors.ts"><code>functions/src/pde/pde-geometry/geometry-constructors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">fegeometry(source: PDEGeometryInput, elements?: number[][]): PDEGeometry</code></pre>
 <p><strong>See Also:</strong> <a href="../g-l/geometryFromEdges.html"><code>geometryFromEdges</code></a> · <a href="../g-l/geometryFromMesh.html"><code>geometryFromMesh</code></a> · <a href="../g-l/importGeometry.html"><code>importGeometry</code></a></p>
 <p>Geometry factory for every accepted 2-D/3-D geometry source.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fegeometry(source, elements?)</code> accepts a <code>PDEGeometry</code>, a shape descriptor (<code>{ shape: 'rectangle', x, y }</code>, <code>'circle'</code>, <code>'cylinder'</code>, ...), a decomposed geometry matrix, STL/OBJ bytes (<code>string</code>, <code>Uint8Array</code> or <code>ArrayBuffer</code>), a <code>{ Nodes, Elements }</code> mesh record, or a duck-typed mesh region; it returns the matching <code>AnalyticGeometry</code> or <code>DiscreteGeometry</code>.</li><li>Shape descriptors build analytic 2-D rectangles/polygons/ellipses and 3-D cuboids/cylinders/spheres from bounds and radii without any meshing step; the STL/OBJ parsing is pure <code>DataView</code>/<code>Uint8Array</code> text, so the package stays browser-safe.</li><li><code>elements</code> completes a nodes-only input; <code>fegeometry</code> validates bounds and positive radii, and an unsupported source throws <code>fegeometry: unsupported geometry source</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const g = fegeometry({ shape: 'rectangle', x: [0, 2], y: [0, 1] });
 geometryArea(g); // =&gt; 2
 g.NumFaces; // =&gt; 1</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const g = fegeometry({ shape: 'circle', radius: 1 });
 g.kind; // =&gt; 'AnalyticGeometry'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g-l/importGeometry.html"><code>importGeometry</code></a> attaches directly to a model, and <a href="../g-l/geometryFromMesh.html"><code>geometryFromMesh</code></a> builds a discrete geometry from raw arrays.</p>
 </div>
 </body>

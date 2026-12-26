@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; laplacian</div>
 </header>
-<h1>laplacian</h1>
+<h1 id="laplacian">laplacian</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-core/calculus.ts"><code>functions/src/cas/symbolic-core/calculus.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,13 +58,13 @@ laplacian(expr: string, vars: string[], scope: Record&lt;string, f64&gt;): f64
 laplacian(expr: string, vars: string[], scope?: Record&lt;string, f64&gt;): f64 | string</code></pre>
 <p><strong>See Also:</strong> <a href="../d-2/directionalDerivative.html"><code>directionalDerivative</code></a> · <a href="../d-2/divergence.html"><code>divergence</code></a> · <a href="../g-h/gradientSymbolic.html"><code>gradientSymbolic</code></a> · <a href="../i-1/integrate.html"><code>integrate</code></a> · <a href="jacobian.html"><code>jacobian</code></a> · <a href="limit-2.html"><code>limit</code></a> · <a href="../p-q/partialDerivative.html"><code>partialDerivative</code></a></p>
 <p>The Laplacian of a scalar field.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>laplacian(expr, vars, scope?)</code> sums the second partials over the variable list; without <code>scope</code> an expression text, with it a number.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">laplacian('x^2 + y^2', ['x', 'y']); // =&gt; '4'
 laplacian('exp(x)', ['x']); // =&gt; 'exp(x)'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-2/divergence.html"><code>divergence</code></a>, <a href="../g-h/gradientSymbolic.html"><code>gradientSymbolic</code></a>, <a href="../g-h/hessian.html"><code>hessian</code></a></p>
 </div>
 </body>

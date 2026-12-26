@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; ridders</div>
 </header>
-<h1>ridders</h1>
+<h1 id="ridders">ridders</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/root-finding/finite-differences.ts"><code>functions/src/numeric/root-finding/finite-differences.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ridders(f: (x: number) =&gt; number, a: number, b: number, opts: ScalarSolveOptions = {}): number</code></pre>
 <p><strong>See Also:</strong> <a href="../f-1/finiteDifferenceCoefficients.html"><code>finiteDifferenceCoefficients</code></a> · <a href="../f-1/fixedPoint.html"><code>fixedPoint</code></a></p>
 <p>Ridders' exponential-sweep root refinement.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ridders(f, a, b, opts?)</code> refines a sign-change bracket by fitting exponentials to three iterates and halving toward the interpolated zero, keeping the bracket valid each round; the result doubles the bracketing rate over bisection.</li><li>The tolerances and iteration budget follow the scalar-root convention; a non-converged run throws unless <code>fullOutput</code> is set.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ridders((x) =&gt; x * x - 4, 0, 10); // =&gt; 2</code></pre>
-<h2>See Also</h2>
-<p><code>riddersDerivative</code> uses the same sweep idea on derivatives, and <code>bisect</code> is the plain bracketing baseline.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="riddersDerivative.html"><code>riddersDerivative</code></a> uses the same sweep idea on derivatives, and <a href="../b-1/bisect.html"><code>bisect</code></a> is the plain bracketing baseline.</p>
 </div>
 </body>
 </html>

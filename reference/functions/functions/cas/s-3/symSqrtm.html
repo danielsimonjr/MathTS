@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; symSqrtm</div>
 </header>
-<h1>symSqrtm</h1>
+<h1 id="symsqrtm">symSqrtm</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-matrix/symbolic-factorizations.ts"><code>functions/src/cas/symbolic-matrix/symbolic-factorizations.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,20 +56,20 @@ th { background: var(--surface); }
 <pre><code class="language-ts">symSqrtm(A: SymMatrixInput): string[][]</code></pre>
 <p><strong>See Also:</strong> <a href="symNorm.html"><code>symNorm</code></a> · <a href="symOrth.html"><code>symOrth</code></a> · <a href="symPinv.html"><code>symPinv</code></a> · <a href="symQr.html"><code>symQr</code></a> · <a href="symRref.html"><code>symRref</code></a> · <a href="symSvd.html"><code>symSvd</code></a></p>
 <p>The principal square root of a symbolic matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>symSqrtm(A)</code> computes the principal square root as the interpolating polynomial of <code>sqrt</code> at the eigenvalues (with derivatives at multiple roots), so the matrix needs no basis of eigenvectors.</li><li>Throws a RangeError when a multiple eigenvalue 0 leaves no square root, or an eigenvalue has degree above 2 over the entries.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">symSqrtm([
   [4, 1],
   [0, 9],
 ]); // =&gt; [['2', '1/5'], ['0', '3']]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">symSqrtm([
   ['a', 1],
   [0, 'a'],
 ]); // =&gt; [['sqrt(a)', '1/(2*sqrt(a))'], ['0', 'sqrt(a)']]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-2/symFunm.html"><code>symFunm</code></a>, <a href="../s-2/symExpm.html"><code>symExpm</code></a>, <a href="symNthroot.html"><code>symNthroot</code></a>.</p>
 </div>
 </body>

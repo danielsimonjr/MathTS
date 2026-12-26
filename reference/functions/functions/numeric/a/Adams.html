@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; Adams</div>
 </header>
-<h1>Adams</h1>
+<h1 id="adams">Adams</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode-1634/adams.ts"><code>functions/src/numeric/ode-1634/adams.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">Adams(y0: number | readonly number[], t0: number, t1: number, npoints: number, D: OdeRhs, options: { rtol?: number; atol?: number | number[]; tol?: number; maxIter?: number } = {}): MathcadOdeResult</code></pre>
 <p><strong>See Also:</strong> <a href="../o/ode113.html"><code>ode113</code></a></p>
 <p>Variable-order Adams-Bashforth-Moulton ODE solver (Mathcad <code>Adams</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>Adams(y0, t0, t1, npoints, D)</code> integrates <code>dy/dt = D(t, y)</code> from <code>t0</code> to <code>t1</code> and samples the solution on <code>npoints + 1</code> equally spaced points.</li><li>The engine is the Shampine and Gordon variable-step, variable-order (1-12) Adams-Bashforth predictor with an Adams-Moulton corrector (PECE), the algorithm of MATLAB <code>ode113</code>.</li><li>The result is <code>{ t, y, table, sol }</code>: <code>table[i]</code> holds <code>[t[i], ...y[i]]</code>, and <code>sol</code> is a dense-output interpolant of the run.</li><li>A scalar <code>y0</code> gives a flat <code>y</code> array of scalars; a vector <code>y0</code> gives one state row per <code>t</code> sample.</li><li><code>options.rtol</code> (default <code>1e-7</code>), <code>options.atol</code> (default <code>1e-10</code>, a scalar or per-component array), <code>options.tol</code> (sets both) and <code>options.maxIter</code> (step limit) tune the run. <code>D</code> must be <code>(t, y) =&gt; dy/dt</code>, and <code>npoints</code> must be a positive integer.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = Adams(1, 0, 1, 4, (t, y) =&gt; y);
 r.t; // =&gt; [0, 0.25, 0.5, 0.75, 1]
 r.y[4]; // =&gt; 2.718281999594805</code></pre>
@@ -67,10 +67,10 @@ r.y[4]; // =&gt; 2.718281999594805</code></pre>
 <pre><code class="language-ts">const r = Adams(1, 0, 1, 4, (t, y) =&gt; y);
 r.table[2]; // =&gt; [0.5, 1.6487211740336]
 r.sol.eval(0.5); // =&gt; [1.6487211740336]</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <p><code>npoints</code> counts intervals, not samples: <code>npoints = 2</code> gives 3 samples.</p>
 <pre><code class="language-ts">Adams(1, 0, 1, 2, (t, y) =&gt; y).y; // =&gt; [1, 1.6487211740336, 2.718281999594805]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="AdamsBDF.html"><code>AdamsBDF</code></a> is the stiff (BDF) counterpart with the same argument order, and <a href="../o/ode113.html"><code>ode113</code></a> is the same Shampine and Gordon engine with the SciPy-style argument order.</p>
 </div>
 </body>

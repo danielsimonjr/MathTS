@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">shapes</a> &rsaquo; projectVector</div>
 </header>
-<h1>projectVector</h1>
+<h1 id="projectvector">projectVector</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/shapes/transforms.ts"><code>geometry/src/shapes/transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -58,19 +58,19 @@ projectVector(a: VectorMatrix, b: number[] | VectorMatrix): OutputMatrix
 projectVector(a: number[], b: VectorMatrix): OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="reflectVector.html"><code>reflectVector</code></a> · <a href="rotateVector2D.html"><code>rotateVector2D</code></a> · <a href="rotateVector3D.html"><code>rotateVector3D</code></a></p>
 <p>Projects a vector onto another vector.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>projectVector(v, onto)</code> returns the orthogonal projection of <code>v</code> onto the span of <code>onto</code>, as a vector parallel to <code>onto</code>.</li><li>A zero <code>onto</code> has no direction: the projection is the zero vector.</li><li>Internally the kernel scales to a power-of-two factor so the dot does not lose digits; the returned components carry <code>onto</code>'s length scaling.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">projectVector([3, 4], [1, 0]); // =&gt; [3, 0]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">projectVector([1, 1], [1, -1]); // =&gt; [0, 0]</code></pre>
 <p>Perpendicular inputs project to the zero vector.</p>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">projectVector([3, 0], [2, 0]); // =&gt; [3, 0]</code></pre>
 <p>Projection onto a parallel vector returns <code>v</code> unchanged.</p>
-<h2>See Also</h2>
-<p><code>reflectVector</code> uses the same projections internally; <code>dot3D</code> gives the projected length for unit directions.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="reflectVector.html"><code>reflectVector</code></a> uses the same projections internally; <a href="../a-n/dot3D.html"><code>dot3D</code></a> gives the projected length for unit directions.</p>
 </div>
 </body>
 </html>

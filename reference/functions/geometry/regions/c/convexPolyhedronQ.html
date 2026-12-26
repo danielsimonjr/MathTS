@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; convexPolyhedronQ</div>
 </header>
-<h1>convexPolyhedronQ</h1>
+<h1 id="convexpolyhedronq">convexPolyhedronQ</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/meshes-polyhedra.ts"><code>geometry/src/regions/meshes-polyhedra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">convexPolyhedronQ(poly: SolidPolyhedronRegionObject | { readonly vertices: readonly (readonly number[])[]; readonly faces: readonly (readonly number[])[]; }, tol?: number): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/adjacentMeshCells.html"><code>adjacentMeshCells</code></a> · <a href="../a-b/arrayMesh.html"><code>arrayMesh</code></a> · <a href="../a-b/augmentedPolyhedron.html"><code>augmentedPolyhedron</code></a> · <a href="../a-b/beveledPolyhedron.html"><code>beveledPolyhedron</code></a> · <a href="../a-b/boundaryDiscretizeRegion.html"><code>boundaryDiscretizeRegion</code></a> · <a href="../a-b/boundaryMesh.html"><code>boundaryMesh</code></a> · <a href="canonicalizePolyhedron.html"><code>canonicalizePolyhedron</code></a> · <a href="concaveHullMesh.html"><code>concaveHullMesh</code></a></p>
 <p>Type guard for a convex closed 3-D polyhedron (Mathematica <code>ConvexPolyhedronQ</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Verifies the closed mesh has positive volume and every face's plane keeps all vertices on one side.</li><li>Works on a <code>PolyhedronRegion</code> or a plain <code>{ vertices, faces }</code>; a non-convex mesh returns <code>false</code>.</li><li>The guard is the polyhedron-specific sibling of <code>convexRegionQ</code> and handles both region families.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">convexPolyhedronQ(Icosahedron()); // =&gt; true</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const nc = Polyhedron(
   [
     [0, 0, 0],
@@ -81,8 +81,8 @@ th { background: var(--surface); }
   ]
 );
 convexPolyhedronQ(nc); // =&gt; false</code></pre>
-<h2>See Also</h2>
-<p><code>convexRegionQ</code>, <code>canonicalizePolyhedron</code>, and <code>simplePolyhedronQ</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="convexRegionQ.html"><code>convexRegionQ</code></a>, <a href="canonicalizePolyhedron.html"><code>canonicalizePolyhedron</code></a>, and <a href="../s/simplePolyhedronQ.html"><code>simplePolyhedronQ</code></a>.</p>
 </div>
 </body>
 </html>

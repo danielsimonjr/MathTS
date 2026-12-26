@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">composite</a> &rsaquo; choleskyDowndate</div>
 </header>
-<h1>choleskyDowndate</h1>
+<h1 id="choleskydowndate">choleskyDowndate</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/composite/linalg-extra2.ts"><code>functions/src/composite/linalg-extra2.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">choleskyDowndate(LInput: NativeMatrixInput&lt;number[][]&gt;, x: Vec): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="choleskyUpdate.html"><code>choleskyUpdate</code></a> · <a href="fractionalMatrixPower.html"><code>fractionalMatrixPower</code></a> · <a href="signm.html"><code>signm</code></a> · <a href="subspaceAngles.html"><code>subspaceAngles</code></a></p>
 <p>Cholesky factor of <code>L Lᵀ − x xᵀ</code>, given the lower-triangular factor <code>L</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns the new lower-triangular factor after a rank-1 downdate.</li><li>Throws a <code>RangeError</code> when the downdated matrix is not positive definite.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">choleskyDowndate(
   [
     [2, 0],
@@ -67,8 +67,8 @@ th { background: var(--surface); }
   ],
   [1, 0]
 ); // =&gt; [[1.7320508075688772, 0], [1.1547005383792517, 0.8164965809277259]]</code></pre>
-<h2>See Also</h2>
-<p><code>choleskyUpdate</code>, <code>cholesky</code>, and <code>fractionalMatrixPower</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="choleskyUpdate.html"><code>choleskyUpdate</code></a>, <a href="../../../matrix/bridge/c/cholesky.html"><code>cholesky</code></a>, and <a href="fractionalMatrixPower.html"><code>fractionalMatrixPower</code></a>.</p>
 </div>
 </body>
 </html>

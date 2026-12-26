@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; cont2discrete</div>
 </header>
-<h1>cont2discrete</h1>
+<h1 id="cont2discrete">cont2discrete</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/systems/system-response.ts"><code>functions/src/signal/systems/system-response.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/systems/system-response.ts"><code>signal/src/signal/systems/system-response.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">cont2discrete(sys: { [Key in keyof StateSpace]: NativeMatrixInput&lt;StateSpace[Key]&gt; }, dt: number, method: DiscretizeMethod = 'zoh'): StateSpace</code></pre>
+<pre><code class="language-ts">cont2discrete(sys: { [Key in keyof StateSpace]: NativeMatrixInput&lt;StateSpace[Key]&gt;; }, dt: number, method?: DiscretizeMethod): StateSpace</code></pre>
 <p><strong>See Also:</strong> <a href="../i-1/iirNotch.html"><code>iirNotch</code></a> · <a href="../i-1/iirPeak.html"><code>iirPeak</code></a> · <a href="../i-3/impulseResponse.html"><code>impulseResponse</code></a> · <a href="../s-1/sos2tf.html"><code>sos2tf</code></a> · <a href="../s-2/ss2tf.html"><code>ss2tf</code></a> · <a href="../s-2/stepResponse.html"><code>stepResponse</code></a> · <a href="../t/tf2ss.html"><code>tf2ss</code></a> · <a href="../t/tf2zpk.html"><code>tf2zpk</code></a></p>
 <p>Discretize a continuous state-space system.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>cont2discrete(sys, dt, method?)</code> converts <code>{ A, B, C, D }</code> to discrete time at the sample period <code>dt</code>.</li><li><code>method</code> is <code>'zoh'</code> (default, the exact zero-order hold), <code>'foh'</code> or <code>'bilinear'</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const d = cont2discrete({ A: [[1]], B: [[1]], C: [[1]], D: [[0]] }, 0.5);
 d.A; // =&gt; [[1.648721270700129]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../b-1/bilinearZpk.html"><code>bilinearZpk</code></a> is the transfer-function form of the <code>'bilinear'</code> method.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; SplineWeights</div>
 </header>
-<h1>SplineWeights</h1>
+<h1 id="splineweights">SplineWeights</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/dierckx-splines/spline-descriptors.ts"><code>functions/src/numeric/dierckx-splines/spline-descriptors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,15 +58,15 @@ SplineWeights(spline: BSpline | BSplineCurve | BSplineFunction): number[]
 SplineWeights(spline: DescribedSpline): number[] | number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="SplineClosed.html"><code>SplineClosed</code></a> · <a href="SplineDegree.html"><code>SplineDegree</code></a> · <a href="SplineKnots.html"><code>SplineKnots</code></a></p>
 <p>Read the basis weights of a spline.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>SplineWeights(spline)</code> returns the positive weights of the (possibly rational) spline; a plain polynomial spline answers all ones.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>All ones on a plain fit:</p>
 <pre><code class="language-ts">const s = Spline2([0, 1, 2, 3, 4, 5, 6], [0, 1, 3.8, 9.2, 15.9, 25.2, 36.1], 2);
 SplineWeights(s.spline); // =&gt; [1, 1, 1]</code></pre>
-<h2>See Also</h2>
-<p><code>SplineKnots</code> and <code>SplineDegree</code> read the other descriptors, and <code>rsmak</code> presets rational weights.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="SplineKnots.html"><code>SplineKnots</code></a> and <a href="SplineDegree.html"><code>SplineDegree</code></a> read the other descriptors, and <a href="../r-2/rsmak.html"><code>rsmak</code></a> presets rational weights.</p>
 </div>
 </body>
 </html>

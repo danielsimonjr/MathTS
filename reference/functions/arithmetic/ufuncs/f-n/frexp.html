@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">ufuncs</a> &rsaquo; frexp</div>
 </header>
-<h1>frexp</h1>
+<h1 id="frexp">frexp</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/ufuncs/float-bits.ts"><code>arithmetic/src/ufuncs/float-bits.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -58,19 +58,19 @@ frexp(args_0: number): [number, number]
 frexp(...args: unknown[]): [unknown, unknown] | [number, number] | [unknown[], unknown[]] | [Float64Array&lt;ArrayBufferLike&gt;, Int32Array&lt;ArrayBufferLike&gt;]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-e/copysign.html"><code>copysign</code></a> · <a href="ldexp.html"><code>ldexp</code></a> · <a href="modf.html"><code>modf</code></a> · <a href="nextafter.html"><code>nextafter</code></a> · <a href="../p-s/signbit.html"><code>signbit</code></a> · <a href="../p-s/spacing.html"><code>spacing</code></a></p>
 <p>Decompose a float into a mantissa and a power-of-two exponent.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>frexp(x)</code> returns <code>[m, e]</code> with <code>x = m * 2^e</code> and <code>0.5 &lt;= |m| &lt; 1</code> for nonzero finite <code>x</code>.</li><li>Zero and non-finite inputs return <code>[x, 0]</code>.</li><li><code>Float64Array</code> inputs return <code>[Float64Array, Int32Array]</code>; arrays and matrices return a pair of matching containers.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">frexp(8); // =&gt; [0.5, 4]
 frexp(0); // =&gt; [0, 0]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">frexp([8, 4]); // =&gt; [[0.5, 0.5], [4, 3]]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">const [m, e] = frexp(12);
 m * 2 ** e; // =&gt; 12</code></pre>
-<h2>See Also</h2>
-<p><code>ldexp</code>, <code>log2</code>, and <code>modf</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="ldexp.html"><code>ldexp</code></a>, <a href="../../arith-dispatch/a-l/log2.html"><code>log2</code></a>, and <a href="modf.html"><code>modf</code></a>.</p>
 </div>
 </body>
 </html>

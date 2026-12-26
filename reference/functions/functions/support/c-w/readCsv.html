@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">support</a> &rsaquo; readCsv</div>
 </header>
-<h1>readCsv</h1>
+<h1 id="readcsv">readCsv</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/support/delimited-text.ts"><code>functions/src/support/delimited-text.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">readCsv&lt;E = string&gt;(text: string, options: ReadCsvOptions&lt;E&gt; = {}): Array&lt;Array&lt;CsvCell | E&gt;&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="readPrn.html"><code>readPrn</code></a> · <a href="writeCsv.html"><code>writeCsv</code></a> · <a href="writePrn.html"><code>writePrn</code></a></p>
 <p>Read CSV text into rows of cells of equal length.</p>
-<h2>Details</h2>
-<ul><li>A cell that is a number gives a number; a quoted cell stays text.</li><li><code>delimiter</code> (default <code>,</code>), <code>rows</code>/<code>cols</code> (counted from 1), <code>empty</code>, and <code>numbers</code> control parsing.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li>Unquoted numeric fields become numbers. Quoted fields remain strings. Set <code>numbers: false</code> to keep numeric-looking identifiers as text.</li><li><code>rows</code> and <code>cols</code> count from one. A single index starts a range that extends to the last row or column. <code>delimiter</code> defaults to a comma, and <code>empty</code> supplies a value for missing cells.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">readCsv('t,&quot;x, m&quot;\n0,1.5\n1,2'); // =&gt; [['t', 'x, m'], [0, 1.5], [1, 2]]</code></pre>
-<h2>See Also</h2>
-<p><code>writeCsv</code>, <code>readPrn</code>, and <code>writePrn</code>.</p>
+<h3 id="options">Options</h3>
+<p>Skip the header row and extract the second column.</p>
+<pre><code class="language-ts">readCsv('id,count\n001,5\n002,8', { rows: 2, cols: 2 }); // =&gt; [[5], [8]]</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="writeCsv.html"><code>writeCsv</code></a>, <a href="readPrn.html"><code>readPrn</code></a>, and <a href="writePrn.html"><code>writePrn</code></a>.</p>
 </div>
 </body>
 </html>

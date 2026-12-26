@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-functions</a> &rsaquo; skellamPMF</div>
 </header>
-<h1>skellamPMF</h1>
+<h1 id="skellampmf">skellamPMF</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-functions/specialized-families.ts"><code>statistics/src/distribution-functions/specialized-families.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">skellamPMF(k: number, mu1: number, mu2: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="../f-k/gevCDF.html"><code>gevCDF</code></a> · <a href="../f-k/gevPDF.html"><code>gevPDF</code></a> · <a href="../f-k/inverseGammaCDF.html"><code>inverseGammaCDF</code></a> · <a href="../f-k/inverseGammaPDF.html"><code>inverseGammaPDF</code></a> · <a href="../n-q/nakagamiPDF.html"><code>nakagamiPDF</code></a> · <a href="../n-q/owensT.html"><code>owensT</code></a> · <a href="ricePDF.html"><code>ricePDF</code></a> · <a href="skewNormalCDF.html"><code>skewNormalCDF</code></a></p>
 <p>Skellam probability mass: the difference of two independent Poissons (<code>skellamPMF</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>e^(−(μ₁+μ₂))·(μ₁/μ₂)^(k/2)·I_{|k|}(2√(μ₁μ₂))</code>, evaluated through the noncentral chi-squared density of Johnson (1959) so large means do not overflow.</li><li>Requires <code>μ₁, μ₂ &gt; 0</code> (throws otherwise): a NaN <code>k</code> gives NaN and a non-integer <code>k</code> gives 0.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">skellamPMF(1, 2, 3); // =&gt; 0.1220155629699651</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-q/pdtr.html"><code>pdtr</code></a> is the Poisson CDF of each arm.</p>
 </div>
 </body>

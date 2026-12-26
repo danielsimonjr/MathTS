@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-functions</a> &rsaquo; dhypergeom</div>
 </header>
-<h1>dhypergeom</h1>
+<h1 id="dhypergeom">dhypergeom</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-functions/mathcad-hypergeometric.ts"><code>statistics/src/distribution-functions/mathcad-hypergeometric.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,12 +57,12 @@ th { background: var(--surface); }
 dhypergeom(m: readonly number[], a: number, b: number, n: number): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../n-q/phypergeom.html"><code>phypergeom</code></a> · <a href="../n-q/qhypergeom.html"><code>qhypergeom</code></a> · <a href="../r-w/rhypergeom.html"><code>rhypergeom</code></a></p>
 <p>Hypergeometric probability of <code>m</code> successes in a sample of <code>n</code> drawn without replacement from <code>a</code> successes and <code>b</code> failures (<code>dhypergeom</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Mathcad's <code>(m, a, b, n)</code> argument order: population <code>a + b</code>, successes <code>a</code>, sample <code>n</code>.</li><li><code>m</code> also accepts an array; an <code>m</code> outside the support gives 0 and a NaN argument gives NaN.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">dhypergeom(3, 7, 13, 12); // =&gt; 0.19865841073271417</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-q/phypergeom.html"><code>phypergeom</code></a> accumulates, <a href="../n-q/qhypergeom.html"><code>qhypergeom</code></a> inverts.</p>
 </div>
 </body>

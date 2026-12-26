@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; InverseWaveletTransform</div>
 </header>
-<h1>InverseWaveletTransform</h1>
+<h1 id="inversewavelettransform">InverseWaveletTransform</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/wavelets/wavelet-data.ts"><code>functions/src/signal/wavelets/wavelet-data.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/wavelets/wavelet-data.ts"><code>signal/src/signal/wavelets/wavelet-data.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">InverseWaveletTransform(data: WaveletData): WaveletCoefficients</code></pre>
 <p><strong>See Also:</strong> <a href="../d-1/DiscreteWaveletPacketTransform.html"><code>DiscreteWaveletPacketTransform</code></a> · <a href="../d-1/DiscreteWaveletTransform.html"><code>DiscreteWaveletTransform</code></a> · <a href="../l/LiftingWaveletTransform.html"><code>LiftingWaveletTransform</code></a> · <a href="../s-1/StationaryWaveletPacketTransform.html"><code>StationaryWaveletPacketTransform</code></a> · <a href="../s-1/StationaryWaveletTransform.html"><code>StationaryWaveletTransform</code></a></p>
 <p>Inverse of the tree wavelet transforms.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>InverseWaveletTransform(data)</code> rebuilds the signal from the <code>basis</code> arrays of a transform result.</li><li>It inverts <code>DiscreteWaveletTransform</code>, <code>DiscreteWaveletPacketTransform</code>, <code>StationaryWaveletTransform</code>, <code>StationaryWaveletPacketTransform</code> and <code>LiftingWaveletTransform</code>, also after <code>WaveletThreshold</code>, <code>WaveletMapIndexed</code> or <code>WaveletBestBasis</code>.</li><li>The result has the shape of the original data.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const d = DiscreteWaveletTransform([1, 2, 3, 4], 'haar', 1);
 InverseWaveletTransform(d); // =&gt; [1, 2, 3, 4]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-1/DiscreteWaveletTransform.html"><code>DiscreteWaveletTransform</code></a> is the forward transform, and <a href="../w-y/WaveletThreshold.html"><code>WaveletThreshold</code></a> changes the coefficients before the inverse.</p>
 </div>
 </body>

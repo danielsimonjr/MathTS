@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; fsamp2</div>
 </header>
-<h1>fsamp2</h1>
+<h1 id="fsamp2">fsamp2</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-kernels/freq-design.ts"><code>functions/src/image/img-kernels/freq-design.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-kernels/freq-design.ts"><code>image/src/img-kernels/freq-design.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">fsamp2(Hd: Image2D): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="freqz2.html"><code>freqz2</code></a> · <a href="ftrans2.html"><code>ftrans2</code></a> · <a href="fwind1.html"><code>fwind1</code></a> · <a href="fwind2.html"><code>fwind2</code></a></p>
 <p>Designs a 2-D FIR filter from a frequency-sampling matrix (MATLAB <code>fsamp2</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fsamp2(Hd)</code> treats <code>Hd</code> as the desired response on the centred frequency grid, inverse-transforms it, and returns the spatial kernel (centred, the same size).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The response matrix sets the kernel's size.</p>
 <pre><code class="language-ts">fsamp2([
   [1, 2],
   [3, 4],
 ])[0].length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="fwind1.html"><code>fwind1</code></a> and <a href="fwind2.html"><code>fwind2</code></a> window the ideal response instead.</p>
 </div>
 </body>

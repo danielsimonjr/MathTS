@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; ContinuedFractionK</div>
 </header>
-<h1>ContinuedFractionK</h1>
+<h1 id="continuedfractionk">ContinuedFractionK</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/discrete-calculus/shift-operators.ts"><code>functions/src/cas/discrete-calculus/shift-operators.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,13 +58,13 @@ ContinuedFractionK(f: string | number, g: string | number, range: readonly [stri
 ContinuedFractionK(f: string | number, g: string | number, range: readonly [string, number, number], options: ContinuedFractionOptions = {}): number | string</code></pre>
 <p><strong>See Also:</strong> <a href="Casoratian.html"><code>Casoratian</code></a> · <a href="../d-1/DiscreteRatio.html"><code>DiscreteRatio</code></a> · <a href="../d-1/DiscreteShift.html"><code>DiscreteShift</code></a> · <a href="../r/RFixedPoints.html"><code>RFixedPoints</code></a> · <a href="../r/RStabilityConditions.html"><code>RStabilityConditions</code></a></p>
 <p>A generalized continued fraction, finite or infinite.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ContinuedFractionK(f, g, [k, first, last], options?)</code> returns the value of the continued fraction <code>f1/(g1 + f2/(g2 + ...))</code> over the index range; <code>last</code> can be <code>Infinity</code>.</li><li>By default the value is a number (relative tolerance 1e-15); <code>options.exact: true</code> returns the exact value as text, with a finite range.</li><li>Throws a RangeError when an infinite fraction does not converge.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ContinuedFractionK('1', '1', ['k', 1, Infinity]); // =&gt; 0.6180339887498943
 ContinuedFractionK('1', 'k', ['k', 1, 4], { exact: true }); // =&gt; '30/43'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="Convergents.html"><code>Convergents</code></a>, <a href="../c-2/confrac.html"><code>confrac</code></a>, <a href="../f-1/FactorSquareFreeList.html"><code>FactorSquareFreeList</code></a>.</p>
 </div>
 </body>

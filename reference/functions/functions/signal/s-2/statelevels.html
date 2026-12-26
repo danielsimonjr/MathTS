@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; statelevels</div>
 </header>
-<h1>statelevels</h1>
+<h1 id="statelevels">statelevels</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/measurements/state-levels.ts"><code>functions/src/signal/measurements/state-levels.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/measurements/state-levels.ts"><code>signal/src/signal/measurements/state-levels.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">statelevels(x: SignalInput, opts?: StateLevelOptions): StateLevelResult</code></pre>
 <p>State levels of a two-level waveform.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>statelevels(x, nbins?, method?, opts?)</code> splits the histogram of the samples around its median bin and returns <code>{ levels, histogram, binLevels }</code>: the mode (or mean) density of each half, over <code>nbins</code> bins of the IEEE Std 181 analysis (MATLAB <code>statelevels</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const s = statelevels([0, 0, 1, 1, 0, 0, 1, 1]);
 s.levels[0].toFixed(3); // =&gt; '0.005'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m-1/midcross.html"><code>midcross</code></a> finds the mid level between these states.</p>
 </div>
 </body>

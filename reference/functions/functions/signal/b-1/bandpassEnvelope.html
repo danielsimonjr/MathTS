@@ -48,23 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; bandpassEnvelope</div>
 </header>
-<h1>bandpassEnvelope</h1>
+<h1 id="bandpassenvelope">bandpassEnvelope</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/measurements/envelopes.ts"><code>functions/src/signal/measurements/envelopes.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/measurements/envelopes.ts"><code>signal/src/signal/measurements/envelopes.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">bandpassEnvelope(z: SignalInput, opts?: BandpassEnvelopeOptions): BandpassEnvelopeResult&lt;number&gt;
-bandpassEnvelope(z: unknown, opts?: BandpassEnvelopeOptions): BandpassEnvelopeResult&lt;number&gt; | BandpassEnvelopeResult&lt;Complex&gt;
 bandpassEnvelope(z: unknown, opts?: BandpassEnvelopeOptions): BandpassEnvelopeResult&lt;number&gt; | BandpassEnvelopeResult&lt;Complex&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../e/envelope.html"><code>envelope</code></a></p>
 <p>Envelope of a frequency band and its residual.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>bandpassEnvelope(z, opts?)</code> returns <code>{ envelope, residual }</code>: the non-negative bins of the band of the real or complex signal, and the signal that remains, matching SciPy's <code>envelope</code> under the MATLAB-style <code>envelope</code> name here.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = bandpassEnvelope([1, 2, 1, 2]);
 Object.keys(r); // =&gt; ['envelope', 'residual']</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e/envelope.html"><code>envelope</code></a> is the MATLAB envelope of the whole band.</p>
 </div>
 </body>

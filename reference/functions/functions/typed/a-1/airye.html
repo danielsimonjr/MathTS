@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; airye</div>
 </header>
-<h1>airye</h1>
+<h1 id="airye">airye</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/special/lambert-integrals-airy.ts"><code>functions/src/typed/special/lambert-integrals-airy.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">airye(args_0: number): [number, number, number, number]
 airye(args_0: bigint): [number, number, number, number]
 airye(args_0: Complex): [Complex, Complex, Complex, Complex]
-airye(args_0: BigNumber): [number, number, number, number]
 airye(args_0: Fraction): [number, number, number, number]
+airye(args_0: BigNumber): [number, number, number, number]
 airye(...args: unknown[]): [number, number, number, number] | [Complex, Complex, Complex, Complex]</code></pre>
 <p><strong>See Also:</strong> <a href="airy.html"><code>airy</code></a> · <a href="airyAi.html"><code>airyAi</code></a> · <a href="airyAiPrime.html"><code>airyAiPrime</code></a> · <a href="airyBi.html"><code>airyBi</code></a> · <a href="airyBiPrime.html"><code>airyBiPrime</code></a> · <a href="../c-4/cosIntegral.html"><code>cosIntegral</code></a> · <a href="../e-1/expIntegralEi.html"><code>expIntegralEi</code></a> · <a href="../f-1/fresnelC.html"><code>fresnelC</code></a></p>
-<p>Exponentially scaled Airy functions <code>[e^(2/3 x^1.5) Ai, ..., e^(-(...) ) Bi', ...]</code> (SciPy <a href="airye.html"><code>airye</code></a>).</p>
-<h2>Details</h2>
+<p>Exponentially scaled Airy functions <code>[e^(2/3 x^1.5) Ai, ..., e^(-(...) ) Bi', ...]</code> (SciPy <code>airye</code>).</p>
+<h2 id="details">Details</h2>
 <ul><li><code>x</code> — Real argument; the scaling keeps large positive arguments finite.</li><li>Returns the four-value list of scaled <code>Ai</code>, <code>Ai'</code>, <code>Bi</code>, <code>Bi'</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">airye(1).length; // =&gt; 4</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="airy.html"><code>airy</code></a>.</p>
 </div>
 </body>

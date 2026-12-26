@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; meshgrid</div>
 </header>
-<h1>meshgrid</h1>
+<h1 id="meshgrid">meshgrid</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/array-creation/grids.ts"><code>functions/src/typed/array-creation/grids.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">meshgrid(...args: readonly (ArrayCreationInput | MeshgridOptions)[]): NestedValues&lt;number&gt;[]</code></pre>
 <p><strong>See Also:</strong> <a href="../f-2/fromfunction.html"><code>fromfunction</code></a> · <a href="../i-1/indices.html"><code>indices</code></a> · <a href="../n-1/ndgrid.html"><code>ndgrid</code></a></p>
 <p>Coordinate grids from 1-D coordinate vectors (<code>numpy.meshgrid</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>...coords</code> — One 1-D coordinate vector per axis.</li><li><code>options</code> — <code>{ indexing: 'xy' | 'ij', sparse }</code>: <code>'xy'</code> (default) swaps the first two axes for Cartesian order; <code>sparse: true</code> returns 1-axis-spread grids.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">meshgrid([1, 2], [3, 4]); // =&gt; [[[1, 2], [1, 2]], [[3, 3], [4, 4]]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-1/ndgrid.html"><code>ndgrid</code></a> always uses matrix <code>'ij'</code> order, <a href="../f-2/fromfunction.html"><code>fromfunction</code></a> builds grids from a function.</p>
 </div>
 </body>

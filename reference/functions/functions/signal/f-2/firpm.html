@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; firpm</div>
 </header>
-<h1>firpm</h1>
+<h1 id="firpm">firpm</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/fir-design-extra.ts"><code>functions/src/signal/filters/fir-design-extra.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/fir-design-extra.ts"><code>signal/src/signal/filters/fir-design-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">firpm(n: number, f: RealVec, a: RealVec, wOrFtype?: RealVec | RemezType, ftypeArg?: RemezType): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/cfirpm.html"><code>cfirpm</code></a> · <a href="fir1.html"><code>fir1</code></a> · <a href="fir2.html"><code>fir2</code></a> · <a href="fircls.html"><code>fircls</code></a> · <a href="fircls1.html"><code>fircls1</code></a> · <a href="firpmord.html"><code>firpmord</code></a> · <a href="firtype.html"><code>firtype</code></a> · <a href="firwin2.html"><code>firwin2</code></a></p>
 <p>Parks-McClellan equiripple FIR design (MATLAB form).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>firpm(n, f, a, w?, ftype?)</code> designs the optimal equiripple filter of <code>n + 1</code> taps: <code>f</code> holds the band-edge pairs in <code>[0, 1]</code>, <code>a</code> the amplitudes at the edges (constant or linear bands), and <code>w</code> one positive weight per band.</li><li><code>ftype</code> is <code>'bandpass'</code> (default), <code>'hilbert'</code> or <code>'differentiator'</code>.</li><li><code>remez</code> is the SciPy form of the same algorithm.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">firpm(8, [0, 0.4, 0.5, 1], [1, 1, 0, 0]).length; // =&gt; 9</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="firpmord.html"><code>firpmord</code></a> estimates the order that <code>n</code> takes.</p>
 </div>
 </body>

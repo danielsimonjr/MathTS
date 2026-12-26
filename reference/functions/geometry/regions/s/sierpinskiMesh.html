@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; sierpinskiMesh</div>
 </header>
-<h1>sierpinskiMesh</h1>
+<h1 id="sierpinskimesh">sierpinskiMesh</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/space-filling.ts"><code>geometry/src/regions/space-filling.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">sierpinskiMesh(n: number, d?: number): DiscreteMeshRegionObject</code></pre>
 <p><strong>See Also:</strong> <a href="../m-n/mengerMesh.html"><code>mengerMesh</code></a> · <a href="../o-p/peanoCurve.html"><code>peanoCurve</code></a> · <a href="sierpinskiCurve.html"><code>sierpinskiCurve</code></a></p>
 <p><code>n</code>-th Sierpinski triangle (2-D) or tetrahedron (3-D) mesh (Mathematica <code>SierpinskiMesh</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>d = 2</code>: <code>3^n</code> unit-side triangles with area <code>(sqrt(3) / 4) * (3 / 4)^n</code>; <code>d = 3</code>: <code>4^n</code> tetrahedra of side <code>2^-n</code>.</li><li>Neighbouring cells share vertices; neighbouring triangles share vertices exactly.</li><li>Iteration bounds: <code>n</code> up to <code>9</code> in 2-D, <code>7</code> in 3-D.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">meshCellCount(sierpinskiMesh(2)); // =&gt; [15, 27, 9]</code></pre>
-<h2>See Also</h2>
-<p><code>mengerMesh</code>, <code>cantorMesh</code>, and <code>sierpinskiCurve</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../m-n/mengerMesh.html"><code>mengerMesh</code></a>, <a href="../c/cantorMesh.html"><code>cantorMesh</code></a>, and <a href="sierpinskiCurve.html"><code>sierpinskiCurve</code></a>.</p>
 </div>
 </body>
 </html>

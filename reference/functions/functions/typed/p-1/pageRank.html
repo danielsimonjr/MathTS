@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; pageRank</div>
 </header>
-<h1>pageRank</h1>
+<h1 id="pagerank">pageRank</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/networks/centrality.ts"><code>functions/src/typed/networks/centrality.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -59,12 +59,19 @@ th { background: var(--surface); }
 ): Promise&lt;PageRankResult | PageRankRestartResult&gt;;</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/betweennessCentrality.html"><code>betweennessCentrality</code></a> · <a href="../e-1/eigenvectorCentrality.html"><code>eigenvectorCentrality</code></a></p>
 <p>PageRank scores per node.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>adjInput</code> — Adjacency matrix input.</li><li><code>opts</code> — Damping and restart options.</li><li>Returns a <code>Promise&lt;PageRankResult&gt;</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">// `await pageRank([[0, 1], [1, 0]])` resolves to a score near 0.5 for each node.</code></pre>
-<h2>See Also</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">Array.from(
+  (
+    await pageRank([
+      [0, 1],
+      [1, 0],
+    ])
+  ).ranks
+); // =&gt; [0.5, 0.5]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e-1/eigenvectorCentrality.html"><code>eigenvectorCentrality</code></a>.</p>
 </div>
 </body>

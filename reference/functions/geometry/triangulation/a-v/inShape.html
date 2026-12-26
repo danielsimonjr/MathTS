@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">triangulation</a> &rsaquo; inShape</div>
 </header>
-<h1>inShape</h1>
+<h1 id="inshape">inShape</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/triangulation/alpha-shape-obj.ts"><code>geometry/src/triangulation/alpha-shape-obj.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,10 +57,10 @@ th { background: var(--surface); }
 inShape(shp: AlphaShape | AlphaShapeLike, queryPoints: readonly (readonly number[])[]): boolean[]</code></pre>
 <p><strong>See Also:</strong> <a href="alphaSpectrum.html"><code>alphaSpectrum</code></a> · <a href="alphaTriangulation.html"><code>alphaTriangulation</code></a> · <a href="boundaryFacets.html"><code>boundaryFacets</code></a> · <a href="criticalAlpha.html"><code>criticalAlpha</code></a></p>
 <p>Point-in-alpha-shape membership test.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>inShape(shp, query)</code> accepts one query point (<code>true</code>/<code>false</code>) or a batch (a boolean array); membership means inside or on the boundary of a kept simplex with non-negative barycentric coordinates.</li><li>The barycentric test holds a small negative tolerance (<code>-1e-11</code>), so a point on a simplex border counts as inside.</li><li>The query must be a non-empty point or point array with the shape's dimension; a non-finite coordinate is outside.</li><li>The first argument can be an <code>AlphaShape</code> instance or a plain <code>alphaShape()</code> result.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const sp = alphaShape([
   [0, 0],
   [2, 0],
@@ -69,7 +69,7 @@ inShape(shp: AlphaShape | AlphaShapeLike, queryPoints: readonly (readonly number
 ]);
 inShape(sp, [1, 1]); // =&gt; true</code></pre>
 <p>The center of the square is inside.</p>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const sp = alphaShape([
   [0, 0],
   [2, 0],
@@ -80,8 +80,8 @@ inShape(sp, [
   [1, 1],
   [5, 5],
 ]); // =&gt; [true, false]</code></pre>
-<h2>See Also</h2>
-<p><code>alphaTriangulation</code> returns the simplices the membership test walks; <code>inpolygon</code> (polyshape) is the 2-D polygon form.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="alphaTriangulation.html"><code>alphaTriangulation</code></a> returns the simplices the membership test walks; <a href="../../polyshape/a-o/inpolygon.html"><code>inpolygon</code></a> (polyshape) is the 2-D polygon form.</p>
 </div>
 </body>
 </html>

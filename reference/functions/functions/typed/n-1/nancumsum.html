@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; nancumsum</div>
 </header>
-<h1>nancumsum</h1>
+<h1 id="nancumsum">nancumsum</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/axis-reductions/nan-aware.ts"><code>functions/src/typed/axis-reductions/nan-aware.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,20 @@ th { background: var(--surface); }
 <pre><code class="language-ts">nancumsum(x: AxisReductionInput, axis?: number | null | NanCumulateOptions, options?: NanCumulateOptions): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../c-4/cumulativeProd.html"><code>cumulativeProd</code></a> · <a href="../c-4/cumulativeSum.html"><code>cumulativeSum</code></a> · <a href="nancumprod.html"><code>nancumprod</code></a> · <a href="nanmax.html"><code>nanmax</code></a> · <a href="nanmin.html"><code>nanmin</code></a> · <a href="nanprod.html"><code>nanprod</code></a> · <a href="nansum.html"><code>nansum</code></a></p>
 <p>Cumulative sum with <code>NaN</code> counted as 0 (<code>numpy.nancumsum</code>); flat data without an axis.</p>
-<h2>Details</h2>
-<ul><li><code>a</code> — Array input.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li>A missing value leaves the running total unchanged, so leading missing values give zero. The default scan flattens the input. Supply an axis to start a separate total along each slice.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">nancumsum([1, NaN, 3]); // =&gt; [1, 1, 4]</code></pre>
-<h2>See Also</h2>
+<h3 id="options">Options</h3>
+<pre><code class="language-ts">nancumsum(
+  [
+    [1, NaN],
+    [2, 3],
+  ],
+  1
+); // =&gt; [[1, 1], [2, 5]]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-4/cumulativeSum.html"><code>cumulativeSum</code></a> keeps <code>NaN</code> flowing through.</p>
 </div>
 </body>

@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; cspline2d</div>
 </header>
-<h1>cspline2d</h1>
+<h1 id="cspline2d">cspline2d</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/spline-filters/bspline-coefficients.ts"><code>functions/src/signal/spline-filters/bspline-coefficients.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/spline-filters/bspline-coefficients.ts"><code>signal/src/signal/spline-filters/bspline-coefficients.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">cspline2d(signal: SplineImage, lamb = 0, precision = -1): number[][]</code></pre>
+<pre><code class="language-ts">cspline2d(signal: SplineImage, lamb?: number, precision?: number): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="cspline1d.html"><code>cspline1d</code></a> · <a href="cspline1dEval.html"><code>cspline1dEval</code></a> · <a href="../g-h/gaussSpline.html"><code>gaussSpline</code></a> · <a href="../q/qspline1d.html"><code>qspline1d</code></a> · <a href="../q/qspline1dEval.html"><code>qspline1dEval</code></a> · <a href="../q/qspline2d.html"><code>qspline2d</code></a> · <a href="../s-1/smoothingSplineFilter.html"><code>smoothingSplineFilter</code></a></p>
 <p>Cubic B-spline coefficients of an image.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>cspline2d(signal, lamb?, precision?)</code> separates the 2-D cubic spline into one recursion per dimension, matching <code>scipy.signal.cspline2d</code>.</li><li>The precision of the boundary solution truncates the iterations (<code>-1</code> is the default).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">cspline2d([
   [0, 1, 0],
   [0, 1, 0],
   [0, 1, 0],
 ]).length; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="cspline1d.html"><code>cspline1d</code></a> is the one-dimensional form.</p>
 </div>
 </body>

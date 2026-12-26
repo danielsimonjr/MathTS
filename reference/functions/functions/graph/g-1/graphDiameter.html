@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; graphDiameter</div>
 </header>
-<h1>graphDiameter</h1>
+<h1 id="graphdiameter">graphDiameter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1659/structural-measures.ts"><code>functions/src/graph/parity-1659/structural-measures.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">graphDiameter(input: GraphInput, options: GraphDiameterOptions = {}): number</code></pre>
 <p><strong>See Also:</strong> <a href="../c/condensation.html"><code>condensation</code></a> · <a href="../c/connectedGraphComponents.html"><code>connectedGraphComponents</code></a> · <a href="../d/degreeCentrality.html"><code>degreeCentrality</code></a> · <a href="../e/eccentricityCentrality.html"><code>eccentricityCentrality</code></a> · <a href="../e/edgeBetweennessCentrality.html"><code>edgeBetweennessCentrality</code></a> · <a href="../e/edgeConnectivity.html"><code>edgeConnectivity</code></a> · <a href="globalClusteringCoefficient.html"><code>globalClusteringCoefficient</code></a> · <a href="graphAssortativity.html"><code>graphAssortativity</code></a></p>
 <p>Diameter of a graph: the largest shortest-path distance over all ordered vertex pairs.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Reports <code>0</code> for a graph of at most one vertex, and <code>Infinity</code> when some pair is unreachable.</li><li><code>options.directed</code> and <code>options.weighted</code> select how distances are read; weights are used by default.</li><li><a href="graphRadius.html"><code>graphRadius</code></a> is the smallest vertex eccentricity and <a href="graphCenter.html"><code>graphCenter</code></a> collects the vertices that reach it.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">graphDiameter(pathGraph(4)); // =&gt; 3
 graphDiameter(cycleGraph(5)); // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="graphRadius.html"><code>graphRadius</code></a>, <a href="graphCenter.html"><code>graphCenter</code></a>, <a href="../v-1/vertexEccentricity.html"><code>vertexEccentricity</code></a>.</p>
 </div>
 </body>

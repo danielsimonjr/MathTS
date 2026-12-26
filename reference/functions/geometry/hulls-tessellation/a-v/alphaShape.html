@@ -48,17 +48,17 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">hulls-tessellation</a> &rsaquo; alphaShape</div>
 </header>
-<h1>alphaShape</h1>
+<h1 id="alphashape">alphaShape</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/hulls-tessellation/alpha-shape.ts"><code>geometry/src/hulls-tessellation/alpha-shape.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">alphaShape(pointsInput: NativeMatrixInput&lt;number[][]&gt;, alpha?: number): AlphaShapeResult</code></pre>
 <p>Alpha shape (concave hull) of a 2-D point set.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>alphaShape(points, alpha?)</code> runs the Delaunay filtration and returns <code>{ triangles, edges, points, alphaRadius, dimension }</code>.</li><li><code>alpha</code> is the inverse radius parameter: the effective circumradius cap is <code>1 / alpha</code>, which shows up in the result as <code>alphaRadius</code>. A non-positive <code>alpha</code> throws.</li><li>Without <code>alpha</code> the plain Delaunay triangles and edges come back (a full hull-ish result at the default radius); filtering drops simplices whose circumradius exceeds the cap.</li><li>For the sample square-with-center set, a tight radius yields empty <code>triangles</code> and <code>edges</code> — only the raw <code>points</code> survive.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const a = alphaShape([
   [0, 0],
   [2, 0],
@@ -68,7 +68,7 @@ th { background: var(--surface); }
 ]);
 a.triangles.length; // =&gt; 4
 a.edges.length; // =&gt; 4</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const a = alphaShape(
   [
     [0, 0],
@@ -82,8 +82,8 @@ a.edges.length; // =&gt; 4</code></pre>
 a.triangles; // =&gt; []
 a.alphaRadius; // =&gt; 0.6666666666666666</code></pre>
 <p>The cap <code>1 / 1.5</code> drops every triangle; the alpha radius used is <code>2/3</code>.</p>
-<h2>See Also</h2>
-<p><code>convexHull</code> is the <code>alpha → 0</code> limit; <code>alphaTriangulation</code> (triangulation) is the structured-class form.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="convexHull.html"><code>convexHull</code></a> is the <code>alpha → 0</code> limit; <a href="../../triangulation/a-v/alphaTriangulation.html"><code>alphaTriangulation</code></a> (triangulation) is the structured-class form.</p>
 </div>
 </body>
 </html>

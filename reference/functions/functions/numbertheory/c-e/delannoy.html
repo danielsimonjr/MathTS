@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; delannoy</div>
 </header>
-<h1>delannoy</h1>
+<h1 id="delannoy">delannoy</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/sequences.ts"><code>functions/src/numbertheory/sequences.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">delannoy(m: number, n: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/binomialMod.html"><code>binomialMod</code></a> · <a href="compositionsGen.html"><code>compositionsGen</code></a> · <a href="eulerianNumber.html"><code>eulerianNumber</code></a> · <a href="../f-h/grayCode.html"><code>grayCode</code></a> · <a href="../i-l/integerPartitionsGen.html"><code>integerPartitionsGen</code></a> · <a href="../i-l/lahNumber.html"><code>lahNumber</code></a> · <a href="../m-o/motzkin.html"><code>motzkin</code></a> · <a href="../m-o/narayana.html"><code>narayana</code></a></p>
 <p>Compute a Delannoy number counting monotone lattice paths.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>delannoy(m, n)</code> is <code>Σ C(m,k) C(n,k) 2^k</code> over <code>k</code>, counting paths with steps east, north, and north-east.</li><li>Both arguments must be non-negative safe integers.</li><li>When <code>min(m, n) &gt;= 405</code> the exact value exceeds the number range and <code>Infinity</code> is returned.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">delannoy(3, 3); // =&gt; 63
 delannoy(2, 2); // =&gt; 13</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">delannoy(0, 0); // =&gt; 1
 delannoy(4, 2); // =&gt; 41</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><code>binomial</code> for the coefficients in the sum and <a href="../m-o/motzkin.html"><code>motzkin</code></a> for a related path count.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">arith-dispatch</a> &rsaquo; round</div>
 </header>
-<h1>round</h1>
+<h1 id="round">round</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/arith-dispatch/rounding-modular.ts"><code>arithmetic/src/arith-dispatch/rounding-modular.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,21 +60,29 @@ round(args_0: Complex): Complex
 round(args_0: Complex, args_1: BigNumber): Complex
 round(args_0: Complex, args_1: number): Complex
 round(args_0: Float64Array&lt;ArrayBufferLike&gt;): Float64Array&lt;ArrayBufferLike&gt;
-round(args_0: Fraction): Fraction</code></pre>
+round(args_0: Fraction): Fraction
+round(args_0: Fraction, args_1: BigNumber): Fraction
+round(args_0: Fraction, args_1: number): Fraction
+round(args_0: bigint): bigint
+round(args_0: bigint, args_1: number | bigint | BigNumber): bigint
+round(args_0: number): number
+round(args_0: number, args_1: BigNumber): BigNumber
+round(args_0: number, args_1: number): number
+round(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../a-l/ceil.html"><code>ceil</code></a> · <a href="../a-l/fix.html"><code>fix</code></a> · <a href="../a-l/floor.html"><code>floor</code></a> · <a href="../a-l/floorDivide.html"><code>floorDivide</code></a> · <a href="../a-l/gcd.html"><code>gcd</code></a> · <a href="../a-l/lcm.html"><code>lcm</code></a> · <a href="mod.html"><code>mod</code></a> · <a href="norm.html"><code>norm</code></a></p>
 <p>Round to a decimal count with half-away-from-zero ties.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>round(x)</code> rounds to an integer; <code>round(x, n)</code> rounds to <code>n</code> decimal places.</li><li>Numbers and <code>BigNumber</code>s snap to the active <code>relTol</code> and then round a tie away from zero.</li><li><code>Fraction</code> and <code>Complex</code> inputs use their own exact or component-wise rounding.</li><li>A <code>Unit</code> can be rounded with a valueless target unit; arrays and matrices map element-wise.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">round(3.22); // =&gt; 3
 round(3.82); // =&gt; 4</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">round([3.2, 3.8, -4.7]); // =&gt; [3, 4, -5]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">round(Math.PI, 3); // =&gt; 3.142</code></pre>
-<h2>See Also</h2>
-<p><code>floor</code>, <code>ceil</code>, <code>fix</code>, and <code>rint</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../a-l/floor.html"><code>floor</code></a>, <a href="../a-l/ceil.html"><code>ceil</code></a>, <a href="../a-l/fix.html"><code>fix</code></a>, and <a href="../../ufuncs/p-s/rint.html"><code>rint</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; HankelTransform</div>
 </header>
-<h1>HankelTransform</h1>
+<h1 id="hankeltransform">HankelTransform</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/integral-transforms/hankel-transforms.ts"><code>functions/src/cas/integral-transforms/hankel-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">HankelTransform(expr: string, r: string, s: string, options?: HankelTransformOptions): string</code></pre>
 <p><strong>See Also:</strong> <a href="../i-1/InverseHankelTransform.html"><code>InverseHankelTransform</code></a></p>
 <p>The Hankel transform of an expression.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>HankelTransform(expr, r, s, options?)</code> computes <code>integral from 0 to infinity of f(r)*besselJ(nu, r*s)*r dr</code> for <code>s &gt; 0</code>.</li><li><code>options.order</code> sets the Bessel order <code>nu</code> (default 0).</li><li>The rules cover powers, exponentials and Gaussians times powers, windows, <code>sqrt(a^2 - r^2)</code>, <code>(r^2 + a^2)^(-m)</code>, <code>sin(b*r)/r</code>, Bessel functions and impulses.</li><li>Throws NoClosedFormError when no rule applies or the integral diverges.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">HankelTransform('exp(-r)', 'r', 's'); // =&gt; '1/(s^2 + 1)^(3/2)'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-1/InverseHankelTransform.html"><code>InverseHankelTransform</code></a>, <a href="../j-l/LaplaceTransform.html"><code>LaplaceTransform</code></a>, <a href="../f-2/FourierTransform.html"><code>FourierTransform</code></a>.</p>
 </div>
 </body>

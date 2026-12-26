@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; HeatTransferPDEComponent</div>
 </header>
-<h1>HeatTransferPDEComponent</h1>
+<h1 id="heattransferpdecomponent">HeatTransferPDEComponent</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-symbolic/pde-components.ts"><code>functions/src/pde/pde-symbolic/pde-components.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">HeatTransferPDEComponent(vars: PDEVariablesInput, pars?: PDEHeatTransferParams): PDEComponentDescriptor</code></pre>
 <p><strong>See Also:</strong> <a href="../a-d/AcousticPDEComponent.html"><code>AcousticPDEComponent</code></a> · <a href="../e-f/ElectricCurrentPDEComponent.html"><code>ElectricCurrentPDEComponent</code></a> · <a href="../e-f/ElectrostaticPDEComponent.html"><code>ElectrostaticPDEComponent</code></a> · <a href="../e-f/FluidFlowPDEComponent.html"><code>FluidFlowPDEComponent</code></a> · <a href="HelmholtzPDEComponent.html"><code>HelmholtzPDEComponent</code></a></p>
 <p>Wolfram-style heat-transfer component <code>ρ c_p ∂T/∂t + ρ c_p (v · ∇T) - ∇·(k ∇T) = Q</code>.</p>
-<h2>Details</h2>
-<ul><li><code>HeatTransferPDEComponent(vars, pars?)</code> builds a frozen <code>PDEComponentDescriptor</code> with <code>kind: 'HeatTransferPDEComponent'</code>.</li><li>Parameters: <code>ThermalConductivity</code> <code>k</code> (default <code>1</code>), <code>MassDensity</code> <code>ρ</code> (default <code>1</code>), <code>SpecificHeatCapacity</code> <code>c_p</code> (default <code>1</code>), an optional advecting velocity <code>HeatTransferVelocity</code> <code>v</code>, <code>Conservative</code> (default <code>false</code>, choosing the convection form) and the volumetric <code>HeatSource</code> <code>Q</code> (default <code>0</code>).</li><li>The descriptor carries the term list (diffusion, optional convection, source) and the mapped assembly coefficients.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>HeatTransferPDEComponent(vars, pars?)</code> builds a <code>PDEComponentDescriptor</code> with <code>kind: 'HeatTransferPDEComponent'</code>.</li><li>Parameters: <code>ThermalConductivity</code> <code>k</code> (default <code>1</code>), <code>MassDensity</code> <code>ρ</code> (default <code>1</code>), <code>SpecificHeatCapacity</code> <code>c_p</code> (default <code>1</code>), an optional advecting velocity <code>HeatTransferVelocity</code> <code>v</code>, <code>Conservative</code> (default <code>false</code>, choosing the convection form) and the volumetric <code>HeatSource</code> <code>Q</code> (default <code>0</code>).</li><li>The descriptor carries the term list (diffusion, optional convection, source) and the mapped assembly coefficients.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const d = HeatTransferPDEComponent(['T', ['x', 'y']], { ThermalConductivity: 2 });
 d.kind; // =&gt; 'HeatTransferPDEComponent'
 d.parameters.ThermalConductivity; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m-n/MassTransportPDEComponent.html"><code>MassTransportPDEComponent</code></a>, and <a href="../m-n/materialProperties.html"><code>materialProperties</code></a> carries the same physics at the model level.</p>
 </div>
 </body>

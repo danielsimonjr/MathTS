@@ -48,24 +48,25 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; medfilt2d</div>
 </header>
-<h1>medfilt2d</h1>
+<h1 id="medfilt2d">medfilt2d</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/smoothing-extra.ts"><code>functions/src/signal/filters/smoothing-extra.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/smoothing-extra.ts"><code>signal/src/signal/filters/smoothing-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">medfilt2d(input: readonly (readonly number[])[], kernelSize: number | readonly [number, number] = 3): number[][]</code></pre>
+<pre><code class="language-ts">medfilt2d(input: readonly (readonly number[])[], kernelSize?: number | readonly [number, number]): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../g-h/hampel.html"><code>hampel</code></a> · <a href="medfilt1.html"><code>medfilt1</code></a> · <a href="multirate.html"><code>multirate</code></a> · <a href="../p-1/phase.html"><code>phase</code></a> · <a href="../p-1/phasecor.html"><code>phasecor</code></a> · <a href="../r-1/resamplePoly.html"><code>resamplePoly</code></a> · <a href="../s-1/savgolCoeffs.html"><code>savgolCoeffs</code></a> · <a href="../s-1/savgolFilter.html"><code>savgolFilter</code></a></p>
 <p>2-D median filter.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>medfilt2d(image, kernelSize?)</code> slides a zero-padded window of <code>kernelSize</code> (an odd integer, or <code>[rows, columns]</code>; default <code>[3, 3]</code>) and outputs the median, matching <code>scipy.signal.medfilt2d</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<p>The center is the median of all nine observations. Each corner sees five padding zeros in the 3 × 3 window.</p>
 <pre><code class="language-ts">medfilt2d([
   [1, 50, 2],
   [3, 4, 5],
   [6, 7, 8],
-]).length; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+]); // =&gt; [[0, 2, 0], [3, 5, 4], [0, 4, 0]]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m-1/medfilt1.html"><code>medfilt1</code></a> is the 1-D form.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; prevPrime</div>
 </header>
-<h1>prevPrime</h1>
+<h1 id="prevprime">prevPrime</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/modular.ts"><code>functions/src/numbertheory/modular.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">prevPrime(n: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="../i-l/isCarmichael.html"><code>isCarmichael</code></a> · <a href="../i-l/legendreSymbol.html"><code>legendreSymbol</code></a> · <a href="../m-o/modPow.html"><code>modPow</code></a> · <a href="../r-t/sqrtMod.html"><code>sqrtMod</code></a></p>
 <p>Find the largest prime strictly below a given integer.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>prevPrime(n)</code> searches downward from <code>n - 1</code> and returns the first prime it finds.</li><li><code>n</code> must be a safe integer greater than 2; <code>n &lt;= 2</code> throws <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">prevPrime(10); // =&gt; 7
 prevPrime(3); // =&gt; 2</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">prevPrime(20); // =&gt; 19
 prevPrime(100); // =&gt; 97</code></pre>
-<h2>See Also</h2>
-<p><code>nextPrime</code> for the next prime above a value and <code>isPrime</code> for the primality test.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../typed/n-1/nextPrime.html"><code>nextPrime</code></a> for the next prime above a value and <a href="../../typed/i-1/isPrime.html"><code>isPrime</code></a> for the primality test.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; Root</div>
 </header>
-<h1>Root</h1>
+<h1 id="root">Root</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/wave-and-other/holonomic-roots.ts"><code>functions/src/special/wave-and-other/holonomic-roots.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">Root(poly: readonly number[] | string, index: number): AlgebraicRoot</code></pre>
 <p><strong>See Also:</strong> <a href="../d/DifferenceRoot.html"><code>DifferenceRoot</code></a> · <a href="../d/DifferentialRoot.html"><code>DifferentialRoot</code></a></p>
 <p>Canonical algebraic-number root object <code>Root(poly, index)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Wolfram <code>Root[poly, k]</code>: the object carries the polynomial and the index of the root in the canonical order; the numeric <code>value</code> is the real root value when <code>isReal</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">Root([0, -2, 0, 1], 2).value; // =&gt; 0</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">Root([0, -2, 0, 1], 2).kind; // =&gt; &quot;Root&quot;</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d/DifferenceRoot.html"><code>DifferenceRoot</code></a>.</p>
 </div>
 </body>

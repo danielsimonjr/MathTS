@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">polyshape</a> &rsaquo; polyXor</div>
 </header>
-<h1>polyXor</h1>
+<h1 id="polyxor">polyXor</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/polyshape/polyshape.ts"><code>geometry/src/polyshape/polyshape.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">polyXor(a: Polyshape, b: Polyshape): Polyshape</code></pre>
 <p><strong>See Also:</strong> <a href="../a-o/addboundary.html"><code>addboundary</code></a> · <a href="../a-o/boundary.html"><code>boundary</code></a> · <a href="../a-o/boundaryshape.html"><code>boundaryshape</code></a> · <a href="../a-o/holes.html"><code>holes</code></a> · <a href="../a-o/inpolygon.html"><code>inpolygon</code></a> · <a href="../a-o/isInterior.html"><code>isInterior</code></a> · <a href="../a-o/ishole.html"><code>ishole</code></a> · <a href="../a-o/isinterior-2.html"><code>isinterior</code></a></p>
 <p>Boolean symmetric difference of two polyshapes.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>polyXor(a, b)</code> returns the area covered by exactly one of the two inputs: <code>union − intersect</code> as a new polyshape.</li><li>The ring engine is <code>booleanPolygonOp</code> with <code>'xor'</code> and the result is always simplified.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const sq = polyshape([
   [0, 0],
   [4, 0],
@@ -67,8 +67,8 @@ th { background: var(--surface); }
   [0, 3],
 ]);
 polyXor(sq, translate(sq, 2, 1)).area(); // =&gt; 16</code></pre>
-<h2>See Also</h2>
-<p><code>polyUnion</code> and <code>polyIntersect</code> compose to the same value; <code>polySubtract</code> keeps one side only.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="polyUnion.html"><code>polyUnion</code></a> and <a href="polyIntersect.html"><code>polyIntersect</code></a> compose to the same value; <a href="polySubtract.html"><code>polySubtract</code></a> keeps one side only.</p>
 </div>
 </body>
 </html>

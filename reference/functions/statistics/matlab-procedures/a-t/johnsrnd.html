@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">matlab-procedures</a> &rsaquo; johnsrnd</div>
 </header>
-<h1>johnsrnd</h1>
+<h1 id="johnsrnd">johnsrnd</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/matlab-procedures/matrix-and-johnson-draws.ts"><code>statistics/src/matlab-procedures/matrix-and-johnson-draws.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">johnsrnd(quantiles: readonly number[] | readonly (readonly number[])[], ...size: (number | readonly number[] | MatlabRandOptions)[]): JohnsonRandomResult</code></pre>
 <p><strong>See Also:</strong> <a href="iwishrnd.html"><code>iwishrnd</code></a></p>
 <p>Random numbers from a member of the Johnson system, picked by four quantiles.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>johnsrnd(quantiles, ...size)</code> fits the member whose quantiles at the standard normal points -1.5, -0.5, 0.5 and 1.5 are the given values; a <code>[normalQuantiles, quantiles]</code> pair sets other symmetric points; <code>size</code> follows <code>rand</code> (a single <code>n</code> is n x n), and <code>seed</code> or <code>stream</code> selects the randomness.</li><li>The result is <code>{ r, type, coefs }</code> with <code>type</code> 'SN', 'SL', 'SB' or 'SU' and the coefficients of the member.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const j = johnsrnd([-1.5, -0.5, 0.5, 1.5], 5, { seed: 1 });
 j.type; // =&gt; 'SN'
 j.coefs; // =&gt; [0, 1, 0, 1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../../correlation-measures/p-x/ppcc_plot.html"><code>ppcc_plot</code></a> screens a sample against a transformation family; <a href="../../named-distributions/i-q/normrnd.html"><code>normrnd</code></a> draws plain normals.</p>
 </div>
 </body>

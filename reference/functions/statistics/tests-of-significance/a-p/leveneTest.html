@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">tests-of-significance</a> &rsaquo; leveneTest</div>
 </header>
-<h1>leveneTest</h1>
+<h1 id="levenetest">leveneTest</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/tests-of-significance/variance-homogeneity.ts"><code>statistics/src/tests-of-significance/variance-homogeneity.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">leveneTest(groupsInput: NativeMatrixInput&lt;f64[][]&gt;, center?: 'median' | 'mean' | 'trimmed'): VarianceTestResult</code></pre>
 <p><strong>See Also:</strong> <a href="bartlettTest.html"><code>bartlettTest</code></a> · <a href="brownForsytheTest.html"><code>brownForsytheTest</code></a></p>
 <p>Levene's test of equal variances, run as a one-way F test on the deviations from each center.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>leveneTest(groups, center?)</code> defaults to the median center (the Brown-Forsythe variant and the SciPy default); 'mean' gives the original form and 'trimmed' the 10 percent trimmed mean.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">leveneTest([
   [8.1, 8.3, 7.9],
   [9.1, 9.5, 8.9],
 ]); // =&gt; { statistic: 0.24999999999999778, pValue: 0.6433299631818639, degreesOfFreedom: [1, 4] }</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="bartlettTest.html"><code>bartlettTest</code></a> is the parametric form; <a href="anova.html"><code>anova</code></a> is the F test it embeds.</p>
 </div>
 </body>

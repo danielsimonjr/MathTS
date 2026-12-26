@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; rewrite</div>
 </header>
-<h1>rewrite</h1>
+<h1 id="rewrite">rewrite</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/algebra/rewrite.ts"><code>functions/src/typed/algebra/rewrite.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">rewrite(expr: string, target: RewriteTarget | string): string</code></pre>
 <p>Symbolic rewrite of a string expression in terms of a target function family.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>expr</code> — Expression string.</li><li><code>target</code> — Target family: <a href="../../../arithmetic/arith-dispatch/m-s/sqrt.html"><code>sqrt</code></a>, <a href="../../../trigonometry/trig-dispatch/c-s/sin.html"><code>sin</code></a>, <a href="../../../trigonometry/trig-dispatch/c-s/cos.html"><code>cos</code></a>, <a href="../../../trigonometry/trig-dispatch/t/tan.html"><code>tan</code></a>, <a href="../../../trigonometry/trig-dispatch/c-s/cot.html"><code>cot</code></a>, <a href="../../../arithmetic/arith-dispatch/a-l/exp.html"><code>exp</code></a>, <code>sincos</code>, <a href="../../../arithmetic/arith-dispatch/m-s/sinh.html"><code>sinh</code></a>, <a href="../../../arithmetic/arith-dispatch/a-l/cosh.html"><code>cosh</code></a>, <a href="../../../arithmetic/arith-dispatch/t-v/tanh.html"><code>tanh</code></a>, <code>sinhcosh</code>, <a href="../../../trigonometry/trig-dispatch/a/asin.html"><code>asin</code></a>, <a href="../../../trigonometry/trig-dispatch/a/acos.html"><code>acos</code></a>, <a href="../../../trigonometry/trig-dispatch/a/atan.html"><code>atan</code></a>, <code>log</code>, <code>ln</code>, <code>gamma</code>, <code>factorial</code>, <a href="../../../arithmetic/arith-dispatch/m-s/sign.html"><code>sign</code></a>, <a href="../../../arithmetic/arith-dispatch/a-l/abs.html"><code>abs</code></a>, <a href="../../../arithmetic/ufuncs/f-n/heaviside.html"><code>heaviside</code></a>, <code>erf</code>, <a href="../../../trigonometry/trig-dispatch/a/asinh.html"><code>asinh</code></a>, <a href="../../../trigonometry/trig-dispatch/a/atanh.html"><code>atanh</code></a>.</li><li>The result is a string expression; an unsupported target throws a <code>RangeError</code> that lists the choices.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">rewrite('x^(1/2)', 'sqrt'); // =&gt; 'sqrt(x)'
 rewrite('cos(x)', 'sin'); // =&gt; 'sin(x + pi/2)'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../t-1/trigReduce.html"><code>trigReduce</code></a> and <a href="../e-1/expToTrig.html"><code>expToTrig</code></a> are the trigonometric special cases of the same engine.</p>
 </div>
 </body>

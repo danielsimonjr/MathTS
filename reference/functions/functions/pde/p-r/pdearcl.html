@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; pdearcl</div>
 </header>
-<h1>pdearcl</h1>
+<h1 id="pdearcl">pdearcl</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-geometry/csg-shapes.ts"><code>functions/src/pde/pde-geometry/csg-shapes.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">pdearcl(p: readonly number[], xy: ReadonlyArray&lt;readonly number[]&gt;, s: readonly number[], s0: number, s1: number): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="pdecirc.html"><code>pdecirc</code></a> · <a href="pdeellip.html"><code>pdeellip</code></a> · <a href="pdepoly.html"><code>pdepoly</code></a> · <a href="pderect.html"><code>pderect</code></a></p>
 <p>Parameter values of points on a curve by arc length (MATLAB <code>pdearcl</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>pdearcl(p, xy, s, s0, s1)</code> treats <code>xy</code> as the polyline of a curve (one row of <code>x</code>, one row of <code>y</code>) whose parameter values are the increasing array <code>p</code>, and interpolates the parameter for each arc length in <code>s</code>; the scale is normalized through <code>s0</code> (start) and <code>s1</code> (end).</li><li>A <code>s</code> value outside <code>[s0, s1]</code> throws <code>RangeError</code>; <code>p</code> must strictly increase, <code>xy</code> needs one column per <code>p</code> entry, and the curve is traversed point by point.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const p = pdearcl(
   [0, 1],
   [
@@ -71,7 +71,7 @@ th { background: var(--surface); }
   1
 );
 p.join(','); // =&gt; '0,0.5,1'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="pdecirc.html"><code>pdecirc</code></a> and <a href="../a-d/decsg.html"><code>decsg</code></a>.</p>
 </div>
 </body>

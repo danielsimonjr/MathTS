@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; QGamma</div>
 </header>
-<h1>QGamma</h1>
+<h1 id="qgamma">QGamma</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/q-analogues.ts"><code>functions/src/special/gamma-zeta/q-analogues.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,11 +58,12 @@ QGamma(z: QArgument, q: QArgument): number | Complex
 QGamma(z: QArgument, q: QArgument): number | Complex</code></pre>
 <p><strong>See Also:</strong> <a href="QBinomial.html"><code>QBinomial</code></a> · <a href="QFactorial.html"><code>QFactorial</code></a> · <a href="QHypergeometricPFQ.html"><code>QHypergeometricPFQ</code></a> · <a href="QPochhammer.html"><code>QPochhammer</code></a> · <a href="QPolyGamma.html"><code>QPolyGamma</code></a></p>
 <p>q-gamma function <code>Gamma_q(z)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Wolfram <code>QGamma</code>, for <code>0 &lt; |q| &lt; 1</code>: the product <code>prod_k (1 - q^(k+1)) / (1 - q^(k+z)) (1-q)^(1-z)</code>. <code>QFactorial</code> of a non-integer goes through this continuation.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">QGamma(2, 0.5); // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="QFactorial.html"><code>QFactorial</code></a>.</p>
 </div>
 </body>

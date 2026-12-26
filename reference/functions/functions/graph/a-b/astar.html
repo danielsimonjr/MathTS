@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; astar</div>
 </header>
-<h1>astar</h1>
+<h1 id="astar">astar</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/optimization.ts"><code>functions/src/graph/optimization.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">astar(adjInput: NativeMatrixInput&lt;number[][]&gt;, start: number, goal: number, heuristic: (node: number) =&gt; number): AStarResult</code></pre>
 <p><strong>See Also:</strong> <a href="../h/hungarian.html"><code>hungarian</code></a> · <a href="../m-o/maxFlow.html"><code>maxFlow</code></a> · <a href="../m-o/minCut.html"><code>minCut</code></a></p>
 <p>A* shortest path on a weighted adjacency matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The heuristic estimates the cost from a vertex to the goal; <code>() =&gt; 0</code> reduces the search to Dijkstra's algorithm.</li><li>Returns <code>{ path, cost }</code>, and <code>{ path: [], cost: Infinity }</code> when the goal is unreachable.</li><li>A directed edge <code>i</code> → <code>j</code> exists when the entry is finite and non-zero, and the weights should be non-negative for optimality.</li><li>An admissible heuristic never overestimates, which keeps the result optimal.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const adj = [
   [0, 1, 4],
   [1, 0, 1],
@@ -67,7 +67,7 @@ th { background: var(--surface); }
 ];
 astar(adj, 0, 2, () =&gt; 0).path; // =&gt; [0,1,2]
 astar(adj, 0, 2, () =&gt; 0).cost; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d/dijkstra.html"><code>dijkstra</code></a>, <a href="../f-1/findPath.html"><code>findPath</code></a>, <a href="bellmanFord.html"><code>bellmanFord</code></a>.</p>
 </div>
 </body>

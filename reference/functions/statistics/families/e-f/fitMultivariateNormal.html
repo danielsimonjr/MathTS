@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; fitMultivariateNormal</div>
 </header>
-<h1>fitMultivariateNormal</h1>
+<h1 id="fitmultivariatenormal">fitMultivariateNormal</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/multivariate-normal.ts"><code>statistics/src/families/multivariate-normal.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">fitMultivariateNormal(data: NativeMatrixInput&lt;number[][]&gt;, options?: FitMultivariateNormalOptions): MultivariateNormalDistribution</code></pre>
 <p><strong>See Also:</strong> <a href="../m/multivariateNormal.html"><code>multivariateNormal</code></a></p>
 <p>Maximum likelihood fit of a multivariate normal to the rows of <code>data</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>data</code> is <code>n</code> observations (rows) of <code>k</code> numbers.</li><li>The mean is the sample mean; the covariance uses the divisor <code>n</code>.</li><li><code>options.fixMean</code> or <code>options.fixCov</code> holds a known parameter.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">fitMultivariateNormal([
   [0, 0],
   [2, 1],
@@ -70,7 +70,7 @@ fitMultivariateNormal([
   [2, 1],
   [1, 2],
 ]).cov; // =&gt; [[0.6666666666666666, 0.3333333333333333], [0.3333333333333333, 0.6666666666666666]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m/multivariateNormal.html"><code>multivariateNormal</code></a>, <a href="../a-b/binormalDist.html"><code>binormalDist</code></a>, <a href="../m/multivariateTDist.html"><code>multivariateTDist</code></a>, and <a href="../m/marginalDist.html"><code>marginalDist</code></a>.</p>
 </div>
 </body>

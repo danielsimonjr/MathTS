@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; rosenHess</div>
 </header>
-<h1>rosenHess</h1>
+<h1 id="rosenhess">rosenHess</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/optimize/rosen.ts"><code>functions/src/numeric/optimize/rosen.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">rosenHess(x: readonly number[] | Float64Array): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="rosen.html"><code>rosen</code></a> · <a href="rosenDer.html"><code>rosenDer</code></a> · <a href="rosenHessProd.html"><code>rosenHessProd</code></a></p>
 <p>Hessian of the Rosenbrock function.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rosenHess([x, y])</code> returns the dense analytic Hessian of the banana function, whose condition grows along the curved valley.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">rosenHess([1, 2]); // =&gt; [[402, -400], [-400, 200]]</code></pre>
-<h2>See Also</h2>
-<p><a href="rosen.html"><code>rosen</code></a> evaluates the function, and <code>rosenHessProd</code> carries the matrix-free product.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="rosen.html"><code>rosen</code></a> evaluates the function, and <a href="rosenHessProd.html"><code>rosenHessProd</code></a> carries the matrix-free product.</p>
 </div>
 </body>
 </html>

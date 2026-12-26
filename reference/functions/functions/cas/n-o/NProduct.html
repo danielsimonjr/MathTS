@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; NProduct</div>
 </header>
-<h1>NProduct</h1>
+<h1 id="nproduct">NProduct</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-sums/numeric-sums.ts"><code>functions/src/cas/symbolic-sums/numeric-sums.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,14 +58,14 @@ NProduct(factor: (k: number) =&gt; number, a: number, b: number, options?: NSumO
 NProduct(expr: string | Term, k: string | number, a: number, b?: number | NSumOptions, options?: NSumOptions): number</code></pre>
 <p><strong>See Also:</strong> <a href="NSum.html"><code>NSum</code></a></p>
 <p>The numerical value of a finite or infinite product.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>NProduct(expr, k, a, b, options?)</code> computes the product of the factor for <code>k = a</code> to <code>b</code>; <code>b</code> can be <code>Infinity</code>, where the tail is summed through the logarithms with the acceleration rules of <code>NSum</code>.</li><li>The factor is a text in the index, or a function of it.</li><li><code>options</code> follows <code>NSumOptions</code>: <code>method</code> (<code>'Automatic'</code> by default), <code>tolerance</code> (default <code>1e-10</code>) and <code>maxTerms</code> (default <code>1000000</code>, and the most factors of a finite product).</li><li>Throws a RangeError when the bounds are not integers, and a NumericError when the product does not converge or the tolerance is not reached.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">NProduct('1 + 1/k^2', 'k', 1, Infinity); // =&gt; 3.6760779103749783</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p><code>NProduct('1 + 1/k^2', 'k', 1, Infinity)</code> is sinh(pi)/pi.</p>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="NSum.html"><code>NSum</code></a>, <a href="../s-3/symbolicProduct.html"><code>symbolicProduct</code></a>, <a href="../a-1/AsymptoticProduct.html"><code>AsymptoticProduct</code></a>.</p>
 </div>
 </body>

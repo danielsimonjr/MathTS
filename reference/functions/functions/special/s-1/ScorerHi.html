@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; ScorerHi</div>
 </header>
-<h1>ScorerHi</h1>
+<h1 id="scorerhi">ScorerHi</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/bessel/scorer-weber.ts"><code>functions/src/special/bessel/scorer-weber.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,13 +58,14 @@ ScorerHi(z: Complex): Complex
 ScorerHi(z: number | Complex): number | Complex</code></pre>
 <p><strong>See Also:</strong> <a href="ScorerGi.html"><code>ScorerGi</code></a> · <a href="ScorerGiPrime.html"><code>ScorerGiPrime</code></a> · <a href="ScorerHiPrime.html"><code>ScorerHiPrime</code></a> · <a href="../w/WeberE.html"><code>WeberE</code></a></p>
 <p>Scorer function <code>Hi(z) = (1/pi) integral_0^inf exp(z t - t^3/3) dt</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Wolfram <code>ScorerHi</code>, DLMF section 9.12: the solution of <code>w'' - z w = 1/pi</code> that decays like <code>-1/(pi z)</code> for large negative <code>z</code>. Also <code>Hi(z) = Bi(z) - Gi(z)</code>.</li><li>The integral is evaluated by double-exponential quadrature with the path turned by a quarter of the argument of <code>-w</code>, so both <code>exp(w t)</code> and <code>exp(-t^3/3)</code> decay along it; other sectors follow from the Airy connection formulas.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ScorerHi(0); // =&gt; 0.4099510849640006</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">ScorerGi(0) + ScorerHi(0); // =&gt; 0.6149266274460009</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="ScorerGi.html"><code>ScorerGi</code></a>, <a href="ScorerHiPrime.html"><code>ScorerHiPrime</code></a>.</p>
 </div>
 </body>

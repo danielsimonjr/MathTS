@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; chebyu</div>
 </header>
-<h1>chebyu</h1>
+<h1 id="chebyu">chebyu</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/orthopoly-objects.ts"><code>functions/src/special/gamma-zeta/orthopoly-objects.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,11 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">chebyu(n: number, monic = false): Poly1d</code></pre>
 <p><strong>See Also:</strong> <a href="chebyc.html"><code>chebyc</code></a> · <a href="chebys.html"><code>chebys</code></a> · <a href="chebyt.html"><code>chebyt</code></a> · <a href="../f-g/gegenbauer.html"><code>gegenbauer</code></a> · <a href="../f-g/genlaguerre.html"><code>genlaguerre</code></a></p>
 <p>Chebyshev polynomial of the second kind <code>U_n</code> as a <code>Poly1d</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Power-basis <code>Poly1d</code> (<code>scipy.special.chebyu</code>), degree limit 500. The Gauss nodes live in <code>rootsChebyshevU</code>.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">chebyu(3).coeffs; // =&gt; [8, 0, -4, 0]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="chebyt.html"><code>chebyt</code></a>.</p>
 </div>
 </body>

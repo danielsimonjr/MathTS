@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">(root)</a> &rsaquo; vec2Length</div>
 </header>
-<h1>vec2Length</h1>
+<h1 id="vec2length">vec2Length</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/kernels.generated.ts"><code>geometry/src/kernels.generated.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,19 @@ th { background: var(--surface); }
 <pre><code class="language-ts">vec2Length(a: In, aOff?: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="mat3Inverse.html"><code>mat3Inverse</code></a> · <a href="mat3MulVec.html"><code>mat3MulVec</code></a> · <a href="mat3Multiply.html"><code>mat3Multiply</code></a> · <a href="mat3Transpose.html"><code>mat3Transpose</code></a> · <a href="quatConjugate.html"><code>quatConjugate</code></a> · <a href="quatIntegrate.html"><code>quatIntegrate</code></a> · <a href="quatMultiply.html"><code>quatMultiply</code></a> · <a href="quatNormalize.html"><code>quatNormalize</code></a></p>
 <p>Euclidean length of a 2-vector.</p>
-<h2>Details</h2>
-<ul><li>Returns <code>sqrt(a0² + a1²)</code>, read at <code>aOff</code> (default <code>0</code>).</li><li>For a plain sum of squares in <code>&gt; SQUARES_SAFE_MIN</code> and <code>&lt; SUM_SQ_MAX</code> the kernel uses one <code>Math.sqrt</code>; otherwise (extreme magnitudes) it falls back to <code>Math.hypot</code>, which never overflows or underflows.</li><li>A vector with components around <code>1e-200</code> still returns the exact length because of that fallback — a plain <code>sqrt(x²)</code> implementation would lose it.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li>Read 2 components starting at <code>aOff</code> (default <code>0</code>) and return the square root of their sum of squares.</li><li>For very small or large components the kernel uses <code>Math.hypot</code> to avoid losing the result when intermediate squares underflow or overflow. A length beyond the finite range still gives <code>Infinity</code>.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">vec2Length([3, 4]); // =&gt; 5</code></pre>
-<h3>Scope</h3>
-<pre><code class="language-ts">vec2Length([1e-200, 0]); // =&gt; 1e-200</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="scope">Scope</h3>
+<pre><code class="language-ts">vec2Length([1e-200, 0]) / 1e-200; // =&gt; 1</code></pre>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">const v = [3, 4];
-vec2Dot(v, v); // equals vec2Length(v) squared: 25</code></pre>
-<h2>See Also</h2>
-<p><code>vec2Normalize</code> divides by this value; <code>vec3Length</code> is the 3-D counterpart.</p>
+vec2Dot(v, v); // =&gt; 25
+vec2Length(v) ** 2; // =&gt; 25</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="vec2Normalize.html"><code>vec2Normalize</code></a> divides by this value; <a href="vec3Length.html"><code>vec3Length</code></a> is the 3-D counterpart.</p>
 </div>
 </body>
 </html>

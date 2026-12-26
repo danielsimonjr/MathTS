@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">arith-dispatch</a> &rsaquo; tanh</div>
 </header>
-<h1>tanh</h1>
+<h1 id="tanh">tanh</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/arith-dispatch/hyperbolic.ts"><code>arithmetic/src/arith-dispatch/hyperbolic.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,20 +60,23 @@ tanh(a: NumberTypedArray): Float64Array
 tanh(a: number[]): number[]
 tanh(a: number[][]): number[][]
 tanh(a: readonly ElementwiseLeaf[]): unknown[]
-tanh(a: DenseMatrix): DenseMatrix</code></pre>
+tanh(a: DenseMatrix): DenseMatrix
+tanh(a: SparseMatrix): SparseMatrix
+tanh(a: Fraction): number
+tanh(a: unknown): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../a-l/cosh.html"><code>cosh</code></a> · <a href="../m-s/sinh.html"><code>sinh</code></a></p>
 <p>Hyperbolic tangent.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>tanh(x)</code> returns <code>tanh(x)</code> for numbers, <code>Complex</code>, <code>BigNumber</code>, and <code>Fraction</code> inputs.</li><li>Arrays and matrices map element-wise; large numeric arrays may use the WASM kernel.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">tanh(0.5); // =&gt; 0.46211715726000974</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">tanh([0, 1]); // =&gt; [0, 0.7615941559557649]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">tanh(0); // =&gt; 0</code></pre>
-<h2>See Also</h2>
-<p><code>sinh</code>, <code>cosh</code>, <code>atanh</code>, and <code>exp</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../m-s/sinh.html"><code>sinh</code></a>, <a href="../a-l/cosh.html"><code>cosh</code></a>, <a href="../../../trigonometry/trig-dispatch/a/atanh.html"><code>atanh</code></a>, and <a href="../a-l/exp.html"><code>exp</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; NSum</div>
 </header>
-<h1>NSum</h1>
+<h1 id="nsum">NSum</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-sums/numeric-sums.ts"><code>functions/src/cas/symbolic-sums/numeric-sums.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,13 +58,13 @@ NSum(term: (k: number) =&gt; number, a: number, b: number, options?: NSumOptions
 NSum(expr: string | Term, k: string | number, a: number, b?: number | NSumOptions, options?: NSumOptions): number</code></pre>
 <p><strong>See Also:</strong> <a href="NProduct.html"><code>NProduct</code></a></p>
 <p>The numerical value of a finite or infinite sum.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>NSum(expr, k, a, b, options?)</code> computes the sum of the term for <code>k = a</code> to <code>b</code>; the term is a text in the index, or a function of it. <code>b</code> can be <code>Infinity</code>.</li><li>A finite sum is added with compensation. An infinite sum is accelerated: Chebyshev weights (Cohen, Rodriguez Villegas and Zagier) for an alternating series, the condensation of van Wijngaarden for terms of one sign, Wynn's epsilon algorithm for other signs, and Levin's u transformation or the Euler-Maclaurin formula as alternatives; <code>'Automatic'</code> selects from the signs and ratios of the terms.</li><li><code>options.method</code> names a rule (<code>'EulerMaclaurin'</code>, <code>'Condensation'</code>, <code>'AlternatingSigns'</code>, <code>'WynnEpsilon'</code>, <code>'LevinU'</code>); <code>options.tolerance</code> (default <code>1e-10</code>) bounds the relative error, and <code>options.maxTerms</code> (default <code>1000000</code>) bounds the terms.</li><li>Throws a RangeError when the bounds are not integers or the term is NaN, and a NumericError when the series diverges or the tolerance is not reached.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">NSum('1/k^2', 'k', 1, Infinity); // =&gt; 1.6449340668482264
 NSum((k) =&gt; (-1) ** k / (k + 1), 0, Infinity); // =&gt; 0.6931471805599453</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="NProduct.html"><code>NProduct</code></a>, <a href="../s-2/summation.html"><code>summation</code></a>, <a href="../a-1/AsymptoticSum.html"><code>AsymptoticSum</code></a>.</p>
 </div>
 </body>

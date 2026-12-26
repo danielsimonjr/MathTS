@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; phaseMargins</div>
 </header>
-<h1>phaseMargins</h1>
+<h1 id="phasemargins">phaseMargins</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/frequency-analysis/stability-margins.ts"><code>functions/src/control/frequency-analysis/stability-margins.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">phaseMargins(sys: LtiModelInput | DelayStateSpaceModel, options: MarginOptions = {}): StabilityMargin[]</code></pre>
 <p><strong>See Also:</strong> <a href="../e-h/feedbackSector.html"><code>feedbackSector</code></a> · <a href="../e-h/gainMargins.html"><code>gainMargins</code></a> · <a href="../e-h/gainPhaseMargins.html"><code>gainPhaseMargins</code></a> · <a href="../n-o/nicholsGridLines.html"><code>nicholsGridLines</code></a> · <a href="../n-o/nyquistGridLines.html"><code>nyquistGridLines</code></a> · <a href="../s-1/stabilityMargins.html"><code>stabilityMargins</code></a></p>
 <p>Phase margins and their frequencies.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns one <code>{ frequency, margin }</code> per gain crossover, where <code>margin</code> is in radians.</li><li>Input, output and internal delays are exact.</li><li><code>options.feedbackType</code> selects the feedback sign.</li><li>An integrator <code>1/s</code> has one gain crossover at <code>1</code> rad/s with a margin of <code>pi / 2</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">Math.round(phaseMargins(tf([1], [1, 0]))[0].margin * 1e6) / 1e6; // =&gt; 1.570796</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e-h/gainMargins.html"><code>gainMargins</code></a>, <a href="../a-c/allmargin.html"><code>allmargin</code></a>, <a href="../l-m/margin.html"><code>margin</code></a>.</p>
 </div>
 </body>

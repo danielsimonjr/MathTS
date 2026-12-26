@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">likelihood-estimation</a> &rsaquo; mlecov</div>
 </header>
-<h1>mlecov</h1>
+<h1 id="mlecov">mlecov</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/likelihood-estimation/custom-likelihood.ts"><code>statistics/src/likelihood-estimation/custom-likelihood.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">mlecov(params: number | ArrayLike&lt;number&gt;, data: ArrayLike&lt;number&gt;, model: LikelihoodModel): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="mle.html"><code>mle</code></a></p>
 <p>Asymptotic covariance of maximum likelihood estimates: the inverse of the Hessian of the negative log-likelihood.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>mlecov(params, data, model)</code> inverts the numeric Hessian of the negative log-likelihood at <code>params</code>; <code>model</code> takes <code>pdf</code>, <code>logpdf</code> or <code>nloglf</code>, with censoring and frequency options.</li><li>Entries are NaN when the Hessian of the negative log-likelihood is not positive definite.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">mlecov([0.5], [1, 2, 3], { logpdf: (x, r) =&gt; Math.log(r) - r * x }); // =&gt; [[0.08333333333320407]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="mle.html"><code>mle</code></a> estimates first; <a href="mlecov.html"><code>mlecov</code></a> needs the estimates that <a href="mle.html"><code>mle</code></a> returns.</p>
 </div>
 </body>

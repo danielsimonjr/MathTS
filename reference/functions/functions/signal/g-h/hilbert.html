@@ -48,25 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; hilbert</div>
 </header>
-<h1>hilbert</h1>
+<h1 id="hilbert">hilbert</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/signal-filter-extra.ts"><code>functions/src/signal/signal-filter-extra.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/signal-filter-extra.ts"><code>signal/src/signal/signal-filter-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">hilbert(x: Vec, nOrOpts?: number | HilbertOptions, axis?: number): Complex[]
 hilbert(x: number[][], nOrOpts?: number | HilbertOptions, axis?: number): Complex[][]
-hilbert(x: unknown, nOrOpts?: number | HilbertOptions, axis?: number): unknown
 hilbert(x: unknown, nOrOpts?: number | HilbertOptions, axis?: number): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../d-1/decimate.html"><code>decimate</code></a> · <a href="../f-1/filtfilt.html"><code>filtfilt</code></a> · <a href="../l/lfilterZi.html"><code>lfilterZi</code></a> · <a href="../s-2/sosfiltfilt.html"><code>sosfiltfilt</code></a></p>
 <p>Analytic signal of a real signal.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>hilbert(x, n?, axis?)</code> returns the complex analytic signal <code>x + j·H(x)</code>, doubling the positive frequencies of the Fourier transform and clearing the negative ones, matching <code>scipy.signal.hilbert</code> and MATLAB <code>hilbert</code>.</li><li><code>n</code> zero-pads the transform; a Matrix input has an <code>axis</code> option.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const a = hilbert([1, 0, -1, 0]);
 a[1].im; // =&gt; 1
 a[1].re; // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-3/instfreq.html"><code>instfreq</code></a> reads the phase of this signal, and <a href="../f-3/fsst.html"><code>fsst</code></a> uses it as its core.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; findEdgeCover</div>
 </header>
-<h1>findEdgeCover</h1>
+<h1 id="findedgecover">findEdgeCover</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/matching-tours.ts"><code>functions/src/graph/parity-1660/matching-tours.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">findEdgeCover(input: GraphInput): EdgePair[]</code></pre>
 <p><strong>See Also:</strong> <a href="findIndependentEdgeSet.html"><code>findIndependentEdgeSet</code></a> · <a href="findPostmanTour.html"><code>findPostmanTour</code></a> · <a href="../m-o/maximumBipartiteMatching.html"><code>maximumBipartiteMatching</code></a></p>
 <p>Minimum edge cover: the fewest edges that touch every vertex.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>By Gallai's theorem the cover holds <code>n - m</code> edges, where <code>m</code> is the size of a maximum matching.</li><li>Returns <code>[from, to]</code> pairs, and <code>[]</code> when a vertex has no edge, because then no cover exists.</li><li>An isolated vertex therefore makes the answer empty rather than short.</li><li>The matching is read by <a href="findIndependentEdgeSet.html"><code>findIndependentEdgeSet</code></a>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">findEdgeCover(cycleGraph(4)); // =&gt; [[0,1],[2,3]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-1/isEdgeCover.html"><code>isEdgeCover</code></a>, <a href="findIndependentEdgeSet.html"><code>findIndependentEdgeSet</code></a>, <a href="findVertexCover.html"><code>findVertexCover</code></a>.</p>
 </div>
 </body>

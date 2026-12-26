@@ -48,20 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; connect</div>
 </header>
-<h1>connect</h1>
+<h1 id="connect">connect</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/interconnect.ts"><code>functions/src/control/interconnect.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">connect(systems: LtiModelInput | readonly LtiModelInput[], connectionsOrInputs: readonly string[] | ConnectNamedSpec | ConnectIndexSpec | readonly (readonly number[])[], outputsOrInputs?: readonly string[] | readonly number[], maybeOutputs?: re...
-connect(systems: DelayStateSpaceModel | readonly DelaySystemInput[], connectionsOrInputs: readonly string[] | ConnectNamedSpec | ConnectIndexSpec | readonly (readonly number[])[], outputsOrInputs?: readonly string[] | readonly number[], maybeOu...
-connect(systems: DelaySystemInput | readonly DelaySystemInput[], connectionsOrInputs: readonly string[] | ConnectNamedSpec | ConnectIndexSpec | readonly (readonly number[])[], outputsOrInputs?: readonly string[] | readonly number[], maybeOutput...</code></pre>
+<pre><code class="language-ts">connect(systems: LtiModelInput | readonly LtiModelInput[], connectionsOrInputs: readonly string[] | ConnectNamedSpec | ConnectIndexSpec | readonly (readonly number[])[], outputsOrInputs?: readonly string[] | readonly number[], maybeOutputs?: readonly number[]): StateSpaceModel
+connect(systems: DelayStateSpaceModel | readonly DelaySystemInput[], connectionsOrInputs: readonly string[] | ConnectNamedSpec | ConnectIndexSpec | readonly (readonly number[])[], outputsOrInputs?: readonly string[] | readonly number[], maybeOutputs?: readonly number[]): StateSpaceModel | DelayStateSpaceModel</code></pre>
 <p><strong>See Also:</strong> <a href="../e-h/feedback.html"><code>feedback</code></a> · <a href="../p-r/parallel.html"><code>parallel</code></a> · <a href="../s-1/seriesConnect.html"><code>seriesConnect</code></a> · <a href="../s-1/systemsModelFeedbackConnect.html"><code>systemsModelFeedbackConnect</code></a> · <a href="../s-2/systemsModelSeriesConnect.html"><code>systemsModelSeriesConnect</code></a></p>
 <p>Block-diagram interconnection of models.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The name-based form wires matching <code>outputName</code> to <code>inputName</code> channels across the blocks, with optional summing junctions in <code>sumBlocks</code>, and exposes the named <code>inputs</code> and <code>outputs</code>.</li><li>The index-based form uses a <code>1</code>-based signed connection matrix <code>Q</code>, where row <code>[uIdx, y1, -y2]</code> means <code>u_{uIdx} = y_1 - y_2</code>, and keeps the <code>1</code>-based external inputs and outputs.</li><li>Sample delays become states; a continuous delay throws unless one block is a <a href="../d/delayss.html"><code>delayss</code></a> model, and the result is then an exact delay model.</li><li>Returns an interconnected state-space model.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const C = tf([2], [1, 0], { inputName: ['e'], outputName: ['u'] });
 const G = tf([1], [1, 1], { inputName: ['u'], outputName: ['y'] });
 const cl = connect([C, G], {
@@ -78,7 +77,7 @@ const cl = connect([C, G], {
   ],
 });
 cl.inputs; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e-h/feedback.html"><code>feedback</code></a>, <a href="../s-1/seriesConnect.html"><code>seriesConnect</code></a>, <a href="../p-r/parallel.html"><code>parallel</code></a>.</p>
 </div>
 </body>

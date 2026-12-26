@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; absorbDelay</div>
 </header>
-<h1>absorbDelay</h1>
+<h1 id="absorbdelay">absorbDelay</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/model-data/delays.ts"><code>functions/src/control/model-data/delays.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">absorbDelay(sys: LtiModelInput): LtiModel</code></pre>
 <p><strong>See Also:</strong> <a href="../d/delayss.html"><code>delayss</code></a> · <a href="../p-r/pade.html"><code>pade</code></a> · <a href="../s-1/smithDelayCompensator.html"><code>smithDelayCompensator</code></a> · <a href="../s-1/systemsModelDelay.html"><code>systemsModelDelay</code></a> · <a href="../s-1/systemsModelDelayApproximate.html"><code>systemsModelDelayApproximate</code></a> · <a href="../t-z/thiran.html"><code>thiran</code></a> · <a href="../t-z/totaldelay.html"><code>totaldelay</code></a></p>
 <p>Replace the delays of a discrete-time model by poles at <code>z = 0</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>A model without delays comes back unchanged.</li><li>A whole-sample input, output or I/O delay becomes that many poles at the origin, so the denominator gains that many zeros.</li><li>A delayed continuous-time model throws, because a continuous delay is not rational; use <a href="../p-r/pade.html"><code>pade</code></a> there.</li><li>The model type is kept.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">absorbDelay(tf([1], [1, -0.5], { dt: 1, inputDelay: [2] })).den; // =&gt; [1,-0.5,0,0]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../t-z/totaldelay.html"><code>totaldelay</code></a>, <a href="../p-r/pade.html"><code>pade</code></a>, <a href="../d/delayss.html"><code>delayss</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; inputOutputResponse</div>
 </header>
-<h1>inputOutputResponse</h1>
+<h1 id="inputoutputresponse">inputOutputResponse</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/system-algebra/input-output-response.ts"><code>functions/src/control/system-algebra/input-output-response.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">inputOutputResponse(sys: | LtiModelInput | DelayStateSpaceModel | DescriptorStateSpaceModel | DiscreteInputOutputModel | SimulatableSystem, u: ResponseInput, t: ControlVectorInput, options: InputOutputResponseOptions = {}): InputOutputResponseResult</code></pre>
 <p><strong>See Also:</strong> <a href="../d/discreteInputOutputModel.html"><code>discreteInputOutputModel</code></a></p>
 <p>Simulate a system for given inputs.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Accepts LTI, delay, descriptor, nonlinear and <a href="../d/discreteInputOutputModel.html"><code>discreteInputOutputModel</code></a> models.</li><li><code>u</code> is a function of time or samples at the times <code>t</code>, and <code>t</code> starts at <code>0</code> and increases.</li><li>A continuous nonlinear model is integrated with the DOP853 method between the requested times, so an input may jump at a time point of <code>t</code>.</li><li><code>options</code> sets <code>x0</code>, <code>rtol</code> and <code>atol</code>; the result holds <code>{ t, y, x, u }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">Math.round(inputOutputResponse(tf([1], [1, 1]), () =&gt; 1, [0, 1]).y[1] * 1e6) / 1e6; // =&gt; 0.632121</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d/discreteInputOutputModel.html"><code>discreteInputOutputModel</code></a>, <a href="../l-m/lsim.html"><code>lsim</code></a>, <a href="../s-1/stateResponse.html"><code>stateResponse</code></a>.</p>
 </div>
 </body>

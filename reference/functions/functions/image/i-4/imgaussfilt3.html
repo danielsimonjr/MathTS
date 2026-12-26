@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imgaussfilt3</div>
 </header>
-<h1>imgaussfilt3</h1>
+<h1 id="imgaussfilt3">imgaussfilt3</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-spatial/gaussian.ts"><code>functions/src/image/img-spatial/gaussian.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-spatial/gaussian.ts"><code>image/src/img-spatial/gaussian.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">imgaussfilt3(volume: Image3D, sigma: number | readonly [number, number, number] = 0.5, options: ImgaussfiltOptions = {}): Image3D</code></pre>
+<pre><code class="language-ts">imgaussfilt3(volume: Image3D, sigma?: number | readonly [number, number, number], options?: ImgaussfiltOptions): Image3D</code></pre>
 <p><strong>See Also:</strong> <a href="../g/gaussianFilter.html"><code>gaussianFilter</code></a> · <a href="../g/gaussianFilter1d.html"><code>gaussianFilter1d</code></a> · <a href="imgaussfilt.html"><code>imgaussfilt</code></a></p>
 <p>Separable Gaussian smoothing of a 3-D volume (MATLAB <code>imgaussfilt3</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imgaussfilt3(volume, sigma, options?)</code> correlates a normalized Gaussian along each of the three axes; the default <code>filterSize</code> is <code>2 <em> ceil(2 </em> sigma) + 1</code> and the default padding is <code>'replicate'</code>.</li><li><code>sigma</code> is positive and may be a per-axis array; <code>options.filterSize</code> and <code>options.padding</code> follow <a href="imgaussfilt.html"><code>imgaussfilt</code></a>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A unit impulse at the volume centre spreads into the separable 3-D kernel.</p>
 <pre><code class="language-ts">imgaussfilt3(
   [
@@ -81,7 +81,7 @@ th { background: var(--surface); }
   ],
   0.5
 ); // =&gt; [[[0.001208187110500601,0.008927362337493866,0.001208187110500601],[0.008927362337493866,0.06596478112722283,0.008927362337493866],[0.001208187110500601,0.008927362337493866,0.001208187110500601]],[[0.008927362337493866,0.06596478112722283,0.008927362337493866],[0.06596478112722283,0.48741746830273136,0.06596478112722283],[0.008927362337493866,0.06596478112722283,0.008927362337493866]],[[0.001208187110500601,0.008927362337493866,0.001208187110500601],[0.008927362337493866,0.06596478112722283,0.008927362337493866],[0.001208187110500601,0.008927362337493866,0.001208187110500601]]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="imgaussfilt.html"><code>imgaussfilt</code></a> is the 2-D form, and <a href="../g/gaussianFilter.html"><code>gaussianFilter</code></a> adds derivative orders on N-D arrays.</p>
 </div>
 </body>

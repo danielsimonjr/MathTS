@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; rangeFilter</div>
 </header>
-<h1>rangeFilter</h1>
+<h1 id="rangefilter">rangeFilter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/neighborhood-stats.ts"><code>functions/src/image/img-objects/neighborhood-stats.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/neighborhood-stats.ts"><code>image/src/img-objects/neighborhood-stats.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">rangeFilter&lt;T extends FilterableData&gt;(data: T, radius: number = 1): T</code></pre>
+<pre><code class="language-ts">rangeFilter&lt;T extends FilterableData&gt;(data: T, radius?: number): T</code></pre>
 <p><strong>See Also:</strong> <a href="../c/commonestFilter.html"><code>commonestFilter</code></a> · <a href="../h/harmonicMeanFilter.html"><code>harmonicMeanFilter</code></a> · <a href="../i-2/imageFilter.html"><code>imageFilter</code></a> · <a href="../s-v/standardDeviationFilter.html"><code>standardDeviationFilter</code></a></p>
 <p>Local range over a box window (Wolfram <code> min</code>/<code>max</code>-difference filter).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rangeFilter(data, radius?)</code> writes <code>max - min</code> over each <code>(2 * radius + 1)</code>-wide window (default radius <code>1</code>), plane-wise; non-numeric windows with <code>NaN</code> propagate it.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Every 3x3 window of this gradient contains <code>0</code> and <code>3</code>.</p>
 <pre><code class="language-ts">rangeFilter(
   [
@@ -68,7 +68,7 @@ th { background: var(--surface); }
   ],
   1
 ); // =&gt; [[3,3],[3,3]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r/rangefilt.html"><code>rangefilt</code></a> is the MATLAB surface, and <a href="../s-v/standardDeviationFilter.html"><code>standardDeviationFilter</code></a> the linear spread measure.</p>
 </div>
 </body>

@@ -48,19 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; windowFunction</div>
 </header>
-<h1>windowFunction</h1>
+<h1 id="windowfunction">windowFunction</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/signal-processing/windows.ts"><code>functions/src/typed/signal-processing/windows.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/typed/signal-processing/windows.ts"><code>signal/src/typed/signal-processing/windows.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">windowFunction(n: i32 | string, type?: string | i32, opts?: WindowFunctionOptions): number[]</code></pre>
 <p>Window function of a named type and length, symmetric by default.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>n</code>, <code>type</code> — Length and window name (either argument order works).</li><li><code>opts</code> — <code>{ periodic, sym }</code> picks the DFT-periodic or symmetric window.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">windowFunction(4, 'hann'); // =&gt; [0, 0.7499999999999999, 0.7500000000000002, 0]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="welchPSD.html"><code>welchPSD</code></a> and <a href="../s-2/spectrogram.html"><code>spectrogram</code></a> apply windows.</p>
 </div>
 </body>

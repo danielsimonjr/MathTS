@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; blockMap</div>
 </header>
-<h1>blockMap</h1>
+<h1 id="blockmap">blockMap</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/wolfram-lists/functional.ts"><code>functions/src/typed/wolfram-lists/functional.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,12 +58,12 @@ blockMap&lt;R = unknown&gt;(fn: (block: unknown, index: number) =&gt; R, list: r
 blockMap(fn: (block: never, index: number) =&gt; unknown, list: readonly unknown[], n: number | UpToSpec | readonly (number | UpToSpec)[], d?: number | readonly number[]): unknown[]</code></pre>
 <p><strong>See Also:</strong> <a href="../c-3/composeList.html"><code>composeList</code></a> · <a href="../f-1/foldList.html"><code>foldList</code></a> · <a href="../m-1/mapApply.html"><code>mapApply</code></a> · <a href="../m-1/mapAt.html"><code>mapAt</code></a> · <a href="../m-1/mapIndexed.html"><code>mapIndexed</code></a> · <a href="../m-1/mapThread.html"><code>mapThread</code></a> · <a href="../n-1/nest.html"><code>nest</code></a> · <a href="../n-1/nestList.html"><code>nestList</code></a></p>
 <p>Map a function over fixed-size blocks of a list.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fn</code> — Called with each block (and its index).</li><li><a href="../l-3/list.html"><code>list</code></a> — Input array.</li><li><code>size</code> — Block size.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">blockMap((x, i) =&gt; x, [[1], [2]], 1); // =&gt; [[[1]], [[2]]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../l-3/listPartition.html"><code>listPartition</code></a>.</p>
 </div>
 </body>

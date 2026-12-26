@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">ufuncs</a> &rsaquo; realSign</div>
 </header>
-<h1>realSign</h1>
+<h1 id="realsign">realSign</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/ufuncs/exp-power-real.ts"><code>arithmetic/src/ufuncs/exp-power-real.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -62,18 +62,18 @@ realSign(args_0: number): number
 realSign(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../a-e/absArg.html"><code>absArg</code></a> · <a href="../a-e/angle.html"><code>angle</code></a> · <a href="../a-e/exp2.html"><code>exp2</code></a> · <a href="../f-n/fabs.html"><code>fabs</code></a> · <a href="../f-n/floatPower.html"><code>floatPower</code></a> · <a href="../f-n/hypotElementwise.html"><code>hypotElementwise</code></a> · <a href="../f-n/i0.html"><code>i0</code></a> · <a href="../f-n/ln0.html"><code>ln0</code></a></p>
 <p>Sign of a real value: <code>-1</code>, <code>0</code>, or <code>1</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>realSign(x)</code> returns <code>-1</code> for a negative value, <code>1</code> for a positive value, and <code>0</code> for zero.</li><li>A <code>NaN</code> input returns <code>NaN</code>; a real-valued <code>Complex</code> returns the sign of its real part.</li><li>A <code>Complex</code> with a non-zero imaginary part throws <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">realSign(-5); // =&gt; -1
 realSign(0); // =&gt; 0</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">realSign([-2, 0, 3]); // =&gt; [-1, 0, 1]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">realSign(-3n); // =&gt; -1n</code></pre>
-<h2>See Also</h2>
-<p><code>sign</code>, <code>realAbs</code>, and <code>unitize</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../arith-dispatch/m-s/sign.html"><code>sign</code></a>, <a href="realAbs.html"><code>realAbs</code></a>, and <a href="../t-v/unitize.html"><code>unitize</code></a>.</p>
 </div>
 </body>
 </html>

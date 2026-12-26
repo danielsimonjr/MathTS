@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; edgeChromaticNumber</div>
 </header>
-<h1>edgeChromaticNumber</h1>
+<h1 id="edgechromaticnumber">edgeChromaticNumber</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/cohesive-coloring-search.ts"><code>functions/src/graph/parity-1660/cohesive-coloring-search.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">edgeChromaticNumber(input: GraphInput, options: CombinatorialSearchOptions = {}): number</code></pre>
 <p><strong>See Also:</strong> <a href="../f-1/findKClan.html"><code>findKClan</code></a> · <a href="../f-1/findKClub.html"><code>findKClub</code></a> · <a href="../f-1/findKPlex.html"><code>findKPlex</code></a> · <a href="../v-1/vertexChromaticNumber.html"><code>vertexChromaticNumber</code></a></p>
 <p>Edge chromatic number (the chromatic index): the fewest colors for edges that share a vertex.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>A simple graph with largest degree <code>D</code> needs <code>D</code> or <code>D + 1</code> colors (Vizing), and a bipartite graph needs exactly <code>D</code> (Kőnig).</li><li>Parallel edges need different colors; loops and direction are ignored.</li><li>Reports <code>0</code> for a graph without edges.</li><li><code>options.maxSteps</code> bounds the search, and exceeding it throws <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">edgeChromaticNumber(petersenGraph()); // =&gt; 4
 edgeChromaticNumber(cycleGraph(4)); // =&gt; 2
 edgeChromaticNumber(completeGraph(4)); // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../v-1/vertexChromaticNumber.html"><code>vertexChromaticNumber</code></a>, <a href="../c/chromaticPolynomial.html"><code>chromaticPolynomial</code></a>, <a href="../j-l/lineGraph.html"><code>lineGraph</code></a>.</p>
 </div>
 </body>

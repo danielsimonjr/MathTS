@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; bicgstab</div>
 </header>
-<h1>bicgstab</h1>
+<h1 id="bicgstab">bicgstab</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/matrix-numerics/krylov.ts"><code>functions/src/numeric/matrix-numerics/krylov.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">bicgstab(input: LinearOperatorInput, rhs: ScientificVector, opts?: KrylovOptions): KrylovResult</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/cg.html"><code>cg</code></a> · <a href="../g-h/gmres.html"><code>gmres</code></a> · <a href="../i/incompleteCholesky.html"><code>incompleteCholesky</code></a> · <a href="../i/incompleteLU.html"><code>incompleteLU</code></a> · <a href="../m/minres.html"><code>minres</code></a></p>
 <p>BiCGSTAB iterative solver for a nonsymmetric linear system.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>bicgstab(A, b)</code> solves the linear system <code>A x = b</code> with the stabilized biconjugate-gradient method; <code>A</code> is a dense matrix, or a matvec callback <code>(x) =&gt; A @ x</code> for a matrix-free operator that never forms <code>A</code>.</li><li>The result <code>{ x, iterations, converged, residual }</code> stops when the relative residual <code>‖b - A x‖₂ / ‖b‖₂</code> falls below <code>options.tol</code> (default <code>1e-10</code>) or after <code>options.maxIter</code> (default <code>min(10 n, 1000)</code>) iterations; <code>options.x0</code> starts an initial guess.</li><li><code>options.preconditioner</code> accepts <code>'jacobi'</code>, <code>'ilu'</code>, <code>'ic'</code> or a custom <code>(r) =&gt; M⁻¹r</code> callback; the matrix-reading built-ins need a dense <code>A</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">bicgstab(
   [
     [3, 1],
@@ -69,7 +69,7 @@ th { background: var(--surface); }
 ); // =&gt; { x: [1, 2], iterations: 2, converged: true, residual: 0 }</code></pre>
 <p>A matvec-only operator works the same way:</p>
 <pre><code class="language-ts">bicgstab((x) =&gt; [3 * x[0] + x[1], x[0] + 2 * x[1]], [5, 5]).x; // =&gt; [1, 2]</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <p>A singular system with no inverse still iterates; the result reports the divergence instead of a solution:</p>
 <pre><code class="language-ts">const r = bicgstab(
   [
@@ -80,7 +80,7 @@ th { background: var(--surface); }
 );
 r.converged; // =&gt; false
 r.residual; // =&gt; 0.33333333333333337</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g-h/gmres.html"><code>gmres</code></a> is the restarted-GMRES alternative for the same operators, <a href="../c-1/cg.html"><code>cg</code></a> requires symmetric positive-definite systems, and <a href="../m/minres.html"><code>minres</code></a> handles symmetric indefinite ones.</p>
 </div>
 </body>

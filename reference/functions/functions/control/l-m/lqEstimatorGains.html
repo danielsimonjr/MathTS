@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; lqEstimatorGains</div>
 </header>
-<h1>lqEstimatorGains</h1>
+<h1 id="lqestimatorgains">lqEstimatorGains</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/estimation-regulation/named-gains.ts"><code>functions/src/control/estimation-regulation/named-gains.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">lqEstimatorGains(sys: LtiModelInput, noise: NoiseCovariances, options: LqEstimatorOptions = {}): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../d/discreteLQEstimatorGains.html"><code>discreteLQEstimatorGains</code></a> · <a href="../d/discreteLQRegulatorGains.html"><code>discreteLQRegulatorGains</code></a> · <a href="../e-h/estimatorGains.html"><code>estimatorGains</code></a> · <a href="../e-h/estimatorRegulator.html"><code>estimatorRegulator</code></a> · <a href="../e-h/fullInformationOutputRegulator.html"><code>fullInformationOutputRegulator</code></a> · <a href="lqOutputRegulatorGains.html"><code>lqOutputRegulatorGains</code></a> · <a href="lqgRegulator.html"><code>lqgRegulator</code></a> · <a href="../s-1/stateOutputEstimator.html"><code>stateOutputEstimator</code></a></p>
 <p>Optimal estimator gain for a plant with process and measurement noise.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The plant is <code>x' = A x + B u + G w</code> with the measurement <code>y = C x + D u + H w + v</code>.</li><li><code>noise</code> holds <code>[W, V]</code> or <code>[W, V, H]</code>, the covariances of <code>w</code> and <code>v</code> and their cross covariance.</li><li>Every input counts as process noise unless <code>options.known</code> lists the deterministic ones, and <code>options.sensors</code> selects the measured outputs.</li><li>Returns an <code>n</code> by <code>p</code> gain; for a first-order lag with unit covariances it is about <code>0.414214</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">Math.round(lqEstimatorGains(ss([[-1]], [[1]], [[1]], [[0]]), [[[1]], [[1]]])[0][0] * 1e6) / 1e6; // =&gt; 0.414214</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-k/kalman.html"><code>kalman</code></a>, <a href="../e-h/estimatorGains.html"><code>estimatorGains</code></a>, <a href="../d/discreteLQEstimatorGains.html"><code>discreteLQEstimatorGains</code></a>.</p>
 </div>
 </body>

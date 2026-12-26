@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; derivativeAt</div>
 </header>
-<h1>derivativeAt</h1>
+<h1 id="derivativeat">derivativeAt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/grad-forward.ts"><code>functions/src/scalar/grad-forward.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -60,15 +60,15 @@ derivativeAt(fn: (x: NumericOrUnit) =&gt; NumericOrUnit, x0: NumericOrUnit): Num
 derivativeAt(fn: (x: never) =&gt; unknown, x0: NumericOrUnit): NumericOrUnit</code></pre>
 <p><strong>See Also:</strong> <a href="../g-n/gradientAt.html"><code>gradientAt</code></a> · <a href="../t-z/valueAndDerivativeAt.html"><code>valueAndDerivativeAt</code></a></p>
 <p>Exact scalar derivative of a typed function at a point (forward-mode AD).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Evaluates <code>fn</code> on a seed <code>Dual</code> from core and reads the derivative lane, so there are no finite differences: <code>derivativeAt((x) =&gt; multiply(sin(x), x), 2)</code> is exactly <code>sin(2) + 2 * cos(2)</code>.</li><li>The function must be written with the typed arithmetic and transcendentals (<code>add</code>, <code>multiply</code>, <code>sin</code>, <code>exp</code>, <code>sqrt</code>, ...), which carry <code>Dual</code> signatures; a plain <code>(x) =&gt; x * x</code> throws <code>TypeError</code> because plain operators do not propagate the lane.</li><li><code>x0</code> is finite by check; a non-function argument throws <code>TypeError</code>.</li><li>When the point or the result carries a physical <code>Unit</code>, the derivative is computed by Ridders' Richardson-extrapolated central difference instead (the <code>Dual</code> lane does not apply to units) and the result carries the composed unit.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">derivativeAt((x) =&gt; multiply(sin(x), x), 2); // =&gt; 0.0770037537313969
 derivativeAt((x) =&gt; add(x, 1), 2); // =&gt; 1</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">valueAndDerivativeAt((x) =&gt; multiply(x, x), 3); // =&gt; { value: 9, deriv: 6 }</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../t-z/valueAndDerivativeAt.html"><code>valueAndDerivativeAt</code></a> returns value and derivative together, <a href="../g-n/gradientAt.html"><code>gradientAt</code></a> differentiates <code>R^n -&gt; R</code>, and <a href="../p-s/scalarDerivative.html"><code>scalarDerivative</code></a> is the symbolic form.</p>
 </div>
 </body>

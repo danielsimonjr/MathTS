@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">spatial-statistics</a> &rsaquo; spatialRandomnessTest</div>
 </header>
-<h1>spatialRandomnessTest</h1>
+<h1 id="spatialrandomnesstest">spatialRandomnessTest</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/spatial-statistics/point-processes.ts"><code>statistics/src/spatial-statistics/point-processes.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">spatialRandomnessTest(points: readonly (readonly f64[])[], bounds: SpatialBounds, opts?: SpatialRandomnessTestOptions): SpatialRandomnessTestResult</code></pre>
 <p><strong>See Also:</strong> <a href="pointDensity.html"><code>pointDensity</code></a> · <a href="ripleyK.html"><code>ripleyK</code></a></p>
 <p>Tests a spatial point pattern for complete spatial randomness.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>method</code> is 'clarkEvans' (default), the Clark-Evans nearest-neighbor test, or 'quadrat', the chi-squared dispersion test on a <code>gridSize</code> squares per axis (default 4, integer &gt;= 2).</li><li><code>alpha</code> (default 0.05) sets the level; the window comes from <code>bounds</code> (points and bounds need at least 3 points).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = spatialRandomnessTest(
   [
     [0.5, 0.5],
@@ -89,7 +89,7 @@ const q = spatialRandomnessTest(
 );
 q.statistic; // =&gt; 12
 q.pValue; // =&gt; 0.6790290570904151</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="ripleyK.html"><code>ripleyK</code></a> measures the spacing directly; <a href="pointDensity.html"><code>pointDensity</code></a> gives the intensity the tests scale by.</p>
 </div>
 </body>

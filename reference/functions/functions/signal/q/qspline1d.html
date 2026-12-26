@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; qspline1d</div>
 </header>
-<h1>qspline1d</h1>
+<h1 id="qspline1d">qspline1d</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/spline-filters/bspline-coefficients.ts"><code>functions/src/signal/spline-filters/bspline-coefficients.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/spline-filters/bspline-coefficients.ts"><code>signal/src/signal/spline-filters/bspline-coefficients.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">qspline1d(signal: SignalInput, lamb = 0): number[]</code></pre>
+<pre><code class="language-ts">qspline1d(signal: SignalInput, lamb?: number): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../c-2/cspline1d.html"><code>cspline1d</code></a> · <a href="../c-2/cspline1dEval.html"><code>cspline1dEval</code></a> · <a href="../c-2/cspline2d.html"><code>cspline2d</code></a> · <a href="../g-h/gaussSpline.html"><code>gaussSpline</code></a> · <a href="qspline1dEval.html"><code>qspline1dEval</code></a> · <a href="qspline2d.html"><code>qspline2d</code></a> · <a href="../s-1/smoothingSplineFilter.html"><code>smoothingSplineFilter</code></a></p>
 <p>Quadratic B-spline coefficients of equidistant samples.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>qspline1d(signal, lamb?)</code> computes the spline coefficients of the quadratic B-spline through the mirrored samples, matching <code>scipy.signal.qspline1d</code>.</li><li><code>lamb &gt; 0</code> smooths the samples.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">qspline1d([1, 2, 3, 2, 1]); // =&gt; [0.8620424207195075, 1.965521795727233, 3.3448268049170826, 1.9655173747702521, 0.8620689464613919]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-2/cspline1d.html"><code>cspline1d</code></a> is the cubic version, and <a href="qspline1dEval.html"><code>qspline1dEval</code></a> evaluates these coefficients.</p>
 </div>
 </body>

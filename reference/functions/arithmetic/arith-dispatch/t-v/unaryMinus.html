@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">arith-dispatch</a> &rsaquo; unaryMinus</div>
 </header>
-<h1>unaryMinus</h1>
+<h1 id="unaryminus">unaryMinus</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/arith-dispatch/multiply-divide-unary.ts"><code>arithmetic/src/arith-dispatch/multiply-divide-unary.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -62,17 +62,17 @@ unaryMinus(args_0: number): number
 unaryMinus(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../a-l/abs.html"><code>abs</code></a> · <a href="../a-l/divide.html"><code>divide</code></a> · <a href="../m-s/multiply.html"><code>multiply</code></a> · <a href="../m-s/sign.html"><code>sign</code></a> · <a href="unaryPlus.html"><code>unaryPlus</code></a></p>
 <p>Negate a value.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>unaryMinus(x)</code> returns <code>-x</code> for numbers, <code>bigint</code>, <code>Complex</code>, <code>Fraction</code>, <code>BigNumber</code>, and <code>Dual</code> values.</li><li>A <code>Unit</code> is copied with its value negated; arrays and matrices map element-wise.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">unaryMinus(3.5); // =&gt; -3.5</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">unaryMinus([1, -2]); // =&gt; [-1, 2]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">unaryMinus(new Complex(1, -2)).toString(); // =&gt; '-1 + 2i'</code></pre>
-<h2>See Also</h2>
-<p><code>unaryPlus</code>, <code>subtract</code>, and <code>sign</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="unaryPlus.html"><code>unaryPlus</code></a>, <a href="../m-s/subtract.html"><code>subtract</code></a>, and <a href="../m-s/sign.html"><code>sign</code></a>.</p>
 </div>
 </body>
 </html>

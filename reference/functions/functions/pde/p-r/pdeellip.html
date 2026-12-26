@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; pdeellip</div>
 </header>
-<h1>pdeellip</h1>
+<h1 id="pdeellip">pdeellip</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-geometry/csg-shapes.ts"><code>functions/src/pde/pde-geometry/csg-shapes.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">pdeellip(xc: number, yc: number, a: number, b: number, phi = 0, label = 'E1'): PDEShape</code></pre>
 <p><strong>See Also:</strong> <a href="pdearcl.html"><code>pdearcl</code></a> · <a href="pdecirc.html"><code>pdecirc</code></a> · <a href="pdepoly.html"><code>pdepoly</code></a> · <a href="pderect.html"><code>pderect</code></a></p>
 <p>Wolfram-style ellipse shape for <code>decsg</code> (MATLAB <code>pdeellip(xc, yc, a, b, phi, label)</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns a <code>PDEShape</code> record <code>{ gd: [4, xc, yc, a, b, phi], label }</code> (type code <code>4</code>); <code>a</code> and <code>b</code> are the semi-axes, <code>phi</code> the rotation in radians (default <code>0</code>).</li><li><code>label</code> defaults to <code>'E1'</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const s = pdeellip(0, 0, 2, 1);
 s.label; // =&gt; 'E1'
 s.gd[0]; // =&gt; 4</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="pdecirc.html"><code>pdecirc</code></a>, <a href="pderect.html"><code>pderect</code></a>, <a href="pdepoly.html"><code>pdepoly</code></a>, and <a href="../a-d/decsg.html"><code>decsg</code></a>.</p>
 </div>
 </body>

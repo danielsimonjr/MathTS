@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; JacobiZN</div>
 </header>
-<h1>JacobiZN</h1>
+<h1 id="jacobizn">JacobiZN</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/integrals-and-elliptic/jacobi-epsilon-zeta.ts"><code>functions/src/special/integrals-and-elliptic/jacobi-epsilon-zeta.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">JacobiZN(u: number, m: number): number | Complex</code></pre>
 <p><strong>See Also:</strong> <a href="JacobiEpsilon.html"><code>JacobiEpsilon</code></a> · <a href="JacobiZeta.html"><code>JacobiZeta</code></a> · <a href="../k-1/KleinInvariantJ.html"><code>KleinInvariantJ</code></a></p>
 <p>Jacobi zeta of the argument <code>u</code>: <code>zn(u | m) = epsilon(u | m) - u E(m)/K(m)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Wolfram <code>JacobiZN</code>; for <code>m &lt;= 1</code> the same function as the MATLAB <code>jacobiZeta</code>. <code>m &gt; 1</code> gives a <code>Complex</code>, because <code>K(m)</code> and <code>E(m)</code> are complex.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">JacobiZN(0.5, 0.3); // =&gt; 0.0666080512158658</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">JacobiZN(0.5, 0.3) === jacobiZeta(0.5, 0.3); // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="JacobiZeta.html"><code>JacobiZeta</code></a>, <a href="JacobiEpsilon.html"><code>JacobiEpsilon</code></a>.</p>
 </div>
 </body>

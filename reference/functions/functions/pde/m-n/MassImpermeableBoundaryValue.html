@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; MassImpermeableBoundaryValue</div>
 </header>
-<h1>MassImpermeableBoundaryValue</h1>
+<h1 id="massimpermeableboundaryvalue">MassImpermeableBoundaryValue</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-symbolic/pde-boundary-fluxes.ts"><code>functions/src/pde/pde-symbolic/pde-boundary-fluxes.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">MassImpermeableBoundaryValue(predicate: PDEBoundaryPredicate, vars: PDEVariablesInput, pars: PDEMassImpermeableParams = {}): PDENeumannDescriptor</code></pre>
 <p><strong>See Also:</strong> <a href="NeumannBoundaryUnitNormal.html"><code>NeumannBoundaryUnitNormal</code></a> · <a href="../s-w/SolidBoundaryLoadValue.html"><code>SolidBoundaryLoadValue</code></a></p>
 <p>Wolfram-style no-flux boundary condition <code>n · (-D ∇c + v c) = 0</code>.</p>
-<h2>Details</h2>
-<ul><li><code>MassImpermeableBoundaryValue(predicate, vars, pars?)</code> builds a frozen <code>PDENeumannDescriptor</code> with <code>kind: 'MassImpermeableBoundaryValue'</code>: no mass crosses the boundary.</li><li><code>predicate</code> selects the boundary subset, <code>vars</code> carries the transported species, and <code>pars</code> may refine <code>MassConvectionVelocity</code> and <code>ModelForm</code> (<code>'NonConservative'</code> default, <code>'Conservative'</code>).</li><li>In the conservative form this is the natural zero-flux condition; in the non-conservative form the natural flux is <code>n · D ∇c</code>, so the descriptor fixes the convection part instead.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>MassImpermeableBoundaryValue(predicate, vars, pars?)</code> builds a <code>PDENeumannDescriptor</code> with <code>kind: 'MassImpermeableBoundaryValue'</code>: no mass crosses the boundary.</li><li><code>predicate</code> selects the boundary subset, <code>vars</code> carries the transported species, and <code>pars</code> may refine <code>MassConvectionVelocity</code> and <code>ModelForm</code> (<code>'NonConservative'</code> default, <code>'Conservative'</code>).</li><li>In the conservative form this is the natural zero-flux condition; in the non-conservative form the natural flux is <code>n · D ∇c</code>, so the descriptor fixes the convection part instead.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const d = MassImpermeableBoundaryValue((x) =&gt; x === 0, ['c', ['x']]);
 d.kind; // =&gt; 'NeumannValue'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="MassTransportPDEComponent.html"><code>MassTransportPDEComponent</code></a> and <a href="NeumannValue.html"><code>NeumannValue</code></a>.</p>
 </div>
 </body>

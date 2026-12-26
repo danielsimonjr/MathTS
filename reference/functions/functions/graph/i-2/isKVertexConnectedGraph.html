@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; isKVertexConnectedGraph</div>
 </header>
-<h1>isKVertexConnectedGraph</h1>
+<h1 id="iskvertexconnectedgraph">isKVertexConnectedGraph</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/cuts-connectivity.ts"><code>functions/src/graph/parity-1660/cuts-connectivity.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">isKVertexConnectedGraph(input: GraphInput, k: number): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="../f-1/findEdgeCut.html"><code>findEdgeCut</code></a> · <a href="../f-1/findEdgeIndependentPaths.html"><code>findEdgeIndependentPaths</code></a> · <a href="../f-1/findVertexCut.html"><code>findVertexCut</code></a> · <a href="../f-1/findVertexIndependentPaths.html"><code>findVertexIndependentPaths</code></a> · <a href="isKEdgeConnectedGraph.html"><code>isKEdgeConnectedGraph</code></a> · <a href="../j-l/kCoreComponents.html"><code>kCoreComponents</code></a> · <a href="../j-l/kEdgeConnectedComponents.html"><code>kEdgeConnectedComponents</code></a> · <a href="../j-l/kVertexConnectedComponents.html"><code>kVertexConnectedComponents</code></a></p>
 <p>Test whether a graph survives the removal of any <code>k - 1</code> vertices.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Reports <code>true</code> when the vertex connectivity is at least <code>k</code>, which also needs more than <code>k</code> vertices.</li><li><code>k</code> must be a positive integer.</li><li>Every cycle of length four or more is 2-vertex-connected and every path is not.</li><li>A complete graph on <code>n</code> vertices has connectivity <code>n - 1</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">isKVertexConnectedGraph(cycleGraph(4), 2); // =&gt; true
 isKVertexConnectedGraph(pathGraph(4), 2); // =&gt; false</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../v-1/vertexConnectivity.html"><code>vertexConnectivity</code></a>, <a href="isKEdgeConnectedGraph.html"><code>isKEdgeConnectedGraph</code></a>, <a href="../a-b/biconnectedComponents.html"><code>biconnectedComponents</code></a>.</p>
 </div>
 </body>

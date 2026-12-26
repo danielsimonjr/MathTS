@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; definiteIntegral</div>
 </header>
-<h1>definiteIntegral</h1>
+<h1 id="definiteintegral">definiteIntegral</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/quadrature/definite-integral.ts"><code>functions/src/numeric/quadrature/definite-integral.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,16 +57,16 @@ th { background: var(--surface); }
 definiteIntegral(f: (x: never) =&gt; unknown, a: NumericOrUnit, b: NumericOrUnit, options?: DefiniteIntegralOptions): NumericOrUnit
 definiteIntegral(f: (x: never) =&gt; unknown, a: NumericOrUnit, b: NumericOrUnit, options: DefiniteIntegralOptions = {}): NumericOrUnit</code></pre>
 <p>Definite integral of a scalar function by a selectable method.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>definiteIntegral(f, a, b, options?)</code> integrates <code>f</code> from <code>a</code> to <code>b</code>; <code>options.method</code> picks the rule (the adaptive Gauss-Kronrod default, <code>'romberg'</code> and the other named rules), <code>options.tol</code> sets the tolerance and <code>options.intervals</code> the panel count.</li><li>Infinite limits are supported where the selected rule allows them, and a non-converging integral throws a <code>RangeError</code> rather than returning a silent estimate.</li><li>Unit-bearing limits call <code>f</code> with quantities, and the result carries <code>f</code>'s units times the limits'.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The Gaussian half-line integral, <code>sqrt(pi)/2</code>:</p>
 <pre><code class="language-ts">definiteIntegral((x) =&gt; Math.exp(-x * x), 0, Infinity); // =&gt; 0.8862269254527553</code></pre>
 <p>Romberg refinement of <code>sin</code> over a half period:</p>
 <pre><code class="language-ts">definiteIntegral(Math.sin, 0, Math.PI, { method: 'romberg' }); // =&gt; 1.9999999999999996</code></pre>
-<h2>See Also</h2>
-<p><a href="../q/quadgk.html"><code>quadgk</code></a> exposes the adaptive rule directly, <a href="../r-1/romb.html"><code>romb</code></a> integrates on samples, and <code>integral</code> dispatches the same computation.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../q/quadgk.html"><code>quadgk</code></a> exposes the adaptive rule directly, <a href="../r-1/romb.html"><code>romb</code></a> integrates on samples, and <a href="../i/integral.html"><code>integral</code></a> dispatches the same computation.</p>
 </div>
 </body>
 </html>

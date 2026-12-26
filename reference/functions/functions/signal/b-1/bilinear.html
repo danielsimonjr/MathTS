@@ -48,9 +48,9 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; bilinear</div>
 </header>
-<h1>bilinear</h1>
+<h1 id="bilinear">bilinear</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/iir-design.ts"><code>functions/src/signal/filters/iir-design.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/iir-design.ts"><code>signal/src/signal/filters/iir-design.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">bilinear(b: Vec | VectorMatrix, a: Vec | VectorMatrix, fs: number, fpOrOpts?: number | BilinearOptions): BaFilter
@@ -59,14 +59,14 @@ bilinear(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: numb
 bilinear(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, fs: number): ZpkFilter</code></pre>
 <p><strong>See Also:</strong> <a href="../b-2/buttord.html"><code>buttord</code></a> · <a href="../c-1/cheb1ap.html"><code>cheb1ap</code></a> · <a href="../c-1/cheb1ord.html"><code>cheb1ord</code></a> · <a href="../c-1/cheb2ap.html"><code>cheb2ap</code></a> · <a href="../c-1/cheb2ord.html"><code>cheb2ord</code></a> · <a href="../c-1/cheby1.html"><code>cheby1</code></a> · <a href="../c-1/cheby2.html"><code>cheby2</code></a> · <a href="../e/ellip.html"><code>ellip</code></a></p>
 <p>Bilinear (Tustin) analog-to-digital transform.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>bilinear(b, a, fs, fpOrOpts?)</code> substitutes <code>s = 2 fs (z - 1) / (z + 1)</code> in the transfer function; with <code>fp</code> (or <code>{ fp }</code>) it prewarps the frequency of MATLAB <code>bilinear</code>.</li><li><code>bilinear({ z, p, k }, fs, fp?)</code> transforms a zero-pole-gain prototype, and <code>bilinear(z, p, k, fs, fp?)</code> is the positional form.</li><li>The result is <code>{ b, a }</code> for transfer-function input and <code>{ z, p, k }</code> for prototype input.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const f = bilinear([1], [1, 1], 4);
 f.b; // =&gt; [0.1111111111111111, 0.1111111111111111]
 f.a; // =&gt; [1, -0.7777777777777778]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="bilinearZpk.html"><code>bilinearZpk</code></a> is the zero-pole-gain kernel.</p>
 </div>
 </body>

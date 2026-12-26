@@ -48,10 +48,11 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">arith-dispatch</a> &rsaquo; log1p</div>
 </header>
-<h1>log1p</h1>
+<h1 id="log1p">log1p</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/arith-dispatch/exp-log.ts"><code>arithmetic/src/arith-dispatch/exp-log.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
+<p><strong>Optional dispatch:</strong> WASM (<code>array_log1p_ptr</code>). Availability depends on the input and runtime policy.</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">log1p(args_0: BigNumber): BigNumber | Complex
 log1p(args_0: Complex): Complex
@@ -60,18 +61,18 @@ log1p(args_0: number): number | Complex
 log1p(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="exp.html"><code>exp</code></a> · <a href="expm1.html"><code>expm1</code></a> · <a href="log10.html"><code>log10</code></a> · <a href="log2.html"><code>log2</code></a></p>
 <p>Compute <code>log(1 + x)</code> with higher precision near zero.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>log1p(x)</code> is the natural logarithm of <code>1 + x</code>, accurate for small <code>x</code>.</li><li>The real domain is <code>x &gt;= -1</code>; values below <code>-1</code> promote to <code>Complex</code> unless <code>predictable</code> is enabled.</li><li>A second argument computes the logarithm in that base: <code>log1p(x, base) = log1p(x) / log(base)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">log1p(2.5); // =&gt; 1.252762968495368
 log1p(1e-8); // =&gt; 9.999999950000001e-9</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">log1p([0, 1]); // =&gt; [0, 0.6931471805599453]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">log1p(0); // =&gt; 0</code></pre>
-<h2>See Also</h2>
-<p><code>log</code>, <code>expm1</code>, <code>log10</code>, and <code>log2</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../../matrix/(root)/d-l/log.html"><code>log</code></a>, <a href="expm1.html"><code>expm1</code></a>, <a href="log10.html"><code>log10</code></a>, and <a href="log2.html"><code>log2</code></a>.</p>
 </div>
 </body>
 </html>

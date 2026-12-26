@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; stateOutputEstimator</div>
 </header>
-<h1>stateOutputEstimator</h1>
+<h1 id="stateoutputestimator">stateOutputEstimator</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/estimation-regulation/named-gains.ts"><code>functions/src/control/estimation-regulation/named-gains.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">stateOutputEstimator(sys: LtiModelInput, L: ControlMatrixInput, options: EstimatorOptions = {}): StateSpaceModel</code></pre>
 <p><strong>See Also:</strong> <a href="../d/discreteLQEstimatorGains.html"><code>discreteLQEstimatorGains</code></a> · <a href="../d/discreteLQRegulatorGains.html"><code>discreteLQRegulatorGains</code></a> · <a href="../e-h/estimatorGains.html"><code>estimatorGains</code></a> · <a href="../e-h/estimatorRegulator.html"><code>estimatorRegulator</code></a> · <a href="../e-h/fullInformationOutputRegulator.html"><code>fullInformationOutputRegulator</code></a> · <a href="../l-m/lqEstimatorGains.html"><code>lqEstimatorGains</code></a> · <a href="../l-m/lqOutputRegulatorGains.html"><code>lqOutputRegulatorGains</code></a> · <a href="../l-m/lqgRegulator.html"><code>lqgRegulator</code></a></p>
 <p>Estimator of the outputs and the states for a given gain.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Every input counts as known unless <code>options.known</code> says otherwise, so the estimator inputs are <code>[u; y]</code> and its outputs <code>[yhat; xhat]</code>.</li><li><code>L</code> is the estimator gain, with one column per measured output.</li><li><a href="../e-h/estim.html"><code>estim</code></a> treats the noise inputs differently.</li><li>A first-order lag with gain <code>2</code> gives an estimator with two inputs.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">stateOutputEstimator(ss([[-1]], [[1]], [[1]], [[0]]), [[2]]).inputs; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e-h/estim.html"><code>estim</code></a>, <a href="../e-h/estimatorRegulator.html"><code>estimatorRegulator</code></a>, <a href="../i-k/kalman.html"><code>kalman</code></a>.</p>
 </div>
 </body>

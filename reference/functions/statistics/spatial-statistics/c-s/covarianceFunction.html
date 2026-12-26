@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">spatial-statistics</a> &rsaquo; covarianceFunction</div>
 </header>
-<h1>covarianceFunction</h1>
+<h1 id="covariancefunction">covarianceFunction</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/spatial-statistics/covariance-function.ts"><code>statistics/src/spatial-statistics/covariance-function.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">covarianceFunction(name: CovarianceKernelName, params?: CovarianceFunctionParams): CovarianceKernel</code></pre>
 <p>Creates a stationary covariance kernel function of a named family.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Families: 'squaredExponential' (alias 'rbf'), 'exponential' (alias 'ornsteinUhlenbeck'), 'matern' (exact for nu 0.5, 1.5, 2.5), 'rationalQuadratic', 'periodic', 'whiteNoise', 'linear', 'brownian', 'fractionalBrownian'.</li><li>Parameters: <code>variance</code> (default 1), <code>lengthScale</code> (default 1), plus <code>nu</code>, <code>alpha</code>, <code>period</code>, <code>hurst</code>, <code>offset</code> for the families that need them; locations may be numbers or vectors of any dimension.</li><li>The kernel object carries <code>name</code>, <code>params</code>, <code>evaluate(x, y)</code> and <code>matrix(xs, ys?)</code>, which builds the Gram matrix.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const k = covarianceFunction('squaredExponential', { variance: 1, lengthScale: 2 });
 k.evaluate(0, 1); // =&gt; 0.8824969025845955
 k.matrix([[0], [1]]); // =&gt; [[1, 0.8824969025845955], [0.8824969025845955, 1]]
 covarianceFunction('whiteNoise').evaluate(0, 0); // =&gt; 1
 covarianceFunction('brownian').evaluate(2, 3); // =&gt; 2</code></pre>
-<h2>See Also</h2>
-<p><code>covarianceFunction</code> builds the kernel that <code>matrix</code> evaluates; <a href="pointDensity.html"><code>pointDensity</code></a> estimates the intensity of the observations instead.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="covarianceFunction.html"><code>covarianceFunction</code></a> builds the kernel that <a href="../../../functions/factories/m-r/matrix.html"><code>matrix</code></a> evaluates; <a href="pointDensity.html"><code>pointDensity</code></a> estimates the intensity of the observations instead.</p>
 </div>
 </body>
 </html>

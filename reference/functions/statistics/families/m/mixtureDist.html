@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; mixtureDist</div>
 </header>
-<h1>mixtureDist</h1>
+<h1 id="mixturedist">mixtureDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/derived/composites.ts"><code>statistics/src/families/derived/composites.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">mixtureDist(components: readonly Distribution[], weights: readonly f64[]): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="../c-d/censoredDist.html"><code>censoredDist</code></a> · <a href="../t-v/transformedDist.html"><code>transformedDist</code></a> · <a href="../t-v/truncatedDist.html"><code>truncatedDist</code></a></p>
 <p>Finite mixture distribution <code>sum_i weights[i] * components[i]</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>components</code> is non-empty and <code>weights</code> non-negative, of the same length; weights are normalized.</li><li>Supports both continuous and discrete mixtures.</li><li>The mean is the weighted mean of the component means; the variance follows the law of total variance.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">mixtureDist([normalDist(0, 1), normalDist(5, 1)], [0.5, 0.5]).mean; // =&gt; 2.5
 mixtureDist([normalDist(0, 1), normalDist(5, 1)], [0.5, 0.5]).variance; // =&gt; 7.25
 mixtureDist([normalDist(0, 1), normalDist(5, 1)], [0.5, 0.5]).pdf(0); // =&gt; 0.1994718835604737</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-d/compoundPoissonDist.html"><code>compoundPoissonDist</code></a>, <a href="../h-j/hyperexponentialDist.html"><code>hyperexponentialDist</code></a>, <a href="../k-l/kernelMixtureDist.html"><code>kernelMixtureDist</code></a>, and <a href="../s/splicedDist.html"><code>splicedDist</code></a>.</p>
 </div>
 </body>

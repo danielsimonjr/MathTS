@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; numberFieldIntegralBasis</div>
 </header>
-<h1>numberFieldIntegralBasis</h1>
+<h1 id="numberfieldintegralbasis">numberFieldIntegralBasis</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/number-field.ts"><code>functions/src/numbertheory/parity-1662/number-field.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">numberFieldIntegralBasis(field: NumberFieldSpec): AlgebraicNumber[]</code></pre>
 <p><strong>See Also:</strong> <a href="numberFieldClassNumber.html"><code>numberFieldClassNumber</code></a> · <a href="numberFieldDiscriminant.html"><code>numberFieldDiscriminant</code></a> · <a href="numberFieldFundamentalUnits.html"><code>numberFieldFundamentalUnits</code></a> · <a href="numberFieldNormRepresentatives.html"><code>numberFieldNormRepresentatives</code></a> · <a href="numberFieldRegulator.html"><code>numberFieldRegulator</code></a> · <a href="numberFieldRootsOfUnity.html"><code>numberFieldRootsOfUnity</code></a> · <a href="numberFieldSignature.html"><code>numberFieldSignature</code></a></p>
 <p>Compute an integral basis of the ring of integers of a number field.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>numberFieldIntegralBasis(field)</code> returns <code>d = [K:Q]</code> algebraic integers that form a basis of <code>O_K</code>.</li><li>Quadratic fields use a closed form: the second basis element is <code>(1 + sqrt(d))/2</code> when the discriminant is 1 modulo 4 and <code>sqrt(d)</code> otherwise.</li><li>Higher degrees use Zassenhaus Round 2; the field must be given by a squarefree defining polynomial or an <code>AlgebraicNumber</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">numberFieldIntegralBasis([-5, 0, 1]).map((x) =&gt; algebraicNumberPolynomial(x, 'x')); // =&gt; [&quot;1&quot;, &quot;1/2 + 1/2*x&quot;]
 numberFieldIntegralBasis([-2, 0, 1]).map((x) =&gt; algebraicNumberPolynomial(x, 'x')); // =&gt; [&quot;1&quot;, &quot;x&quot;]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">numberFieldIntegralBasis([1, 0, 1]).map((x) =&gt; algebraicNumberPolynomial(x, 'x')); // =&gt; [&quot;1&quot;, &quot;x&quot;]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="numberFieldDiscriminant.html"><code>numberFieldDiscriminant</code></a> for the discriminant that selects the quadratic basis and <a href="../a-b/algebraicNumberPolynomial.html"><code>algebraicNumberPolynomial</code></a> for displaying the basis elements.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; weightedMedian</div>
 </header>
-<h1>weightedMedian</h1>
+<h1 id="weightedmedian">weightedMedian</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/weighted-stats.ts"><code>statistics/src/descriptive-measures/weighted-stats.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">weightedMedian(x: Vec, w: Vec): number</code></pre>
 <p><strong>See Also:</strong> <a href="weightedMean.html"><code>weightedMean</code></a> · <a href="weightedQuantile.html"><code>weightedQuantile</code></a> · <a href="weightedVariance.html"><code>weightedVariance</code></a></p>
 <p>Weighted median: the weighted quantile at <code>0.5</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Lower rule: sorting by <code>x</code>, it returns the first value whose cumulative weight reaches half the total.</li><li>Zero-weight points never contribute.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">weightedMedian([1, 2, 3, 4], [1, 1, 1, 1]); // =&gt; 2</code></pre>
-<h2>See Also</h2>
-<p><a href="weightedQuantile.html"><code>weightedQuantile</code></a> generalizes to any probability, and <code>median</code> is the unweighted form.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="weightedQuantile.html"><code>weightedQuantile</code></a> generalizes to any probability, and <a href="../../api-bindings/b-s/median.html"><code>median</code></a> is the unweighted form.</p>
 </div>
 </body>
 </html>

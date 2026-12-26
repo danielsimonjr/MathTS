@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; sprandn</div>
 </header>
-<h1>sprandn</h1>
+<h1 id="sprandn">sprandn</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/sparse-linalg/sparse-construct.ts"><code>matrix/src/operations/sparse-linalg/sparse-construct.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">sprandn(m: number, n: number, p: number, seed?: SparseRngSeed): SparseMatrix</code></pre>
-<p><strong>See Also:</strong> <a href="../d/density.html"><code>density</code></a> · <a href="../d/diags.html"><code>diags</code></a> · <a href="../m-n/nnz.html"><code>nnz</code></a> · <a href="../m-n/nonzeros.html"><code>nonzeros</code></a> · <a href="../s-1/spalloc.html"><code>spalloc</code></a> · <a href="../s-1/sparseBlockDiag.html"><code>sparseBlockDiag</code></a> · <a href="../s-1/sparseBmat.html"><code>sparseBmat</code></a> · <a href="../s-1/sparseEye.html"><code>sparseEye</code></a></p>
+<p><strong>See Also:</strong> <a href="../d/density.html"><code>density</code></a> · <a href="../d/diags.html"><code>diags</code></a> · <a href="../n-o/nnz.html"><code>nnz</code></a> · <a href="../n-o/nonzeros.html"><code>nonzeros</code></a> · <a href="../s-1/spalloc.html"><code>spalloc</code></a> · <a href="../s-1/sparseBlockDiag.html"><code>sparseBlockDiag</code></a> · <a href="../s-1/sparseBmat.html"><code>sparseBmat</code></a> · <a href="../s-1/sparseEye.html"><code>sparseEye</code></a></p>
 <p>Sparse random matrix with normal entries.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>sprandn(m, n, p, seed?)</code> behaves like <code>sprand</code> but draws the nonzero values from a standard normal distribution.</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>seed</code> — number or seed specification for reproducible runs.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">typeof sprandn(2, 2, 0.5); // =&gt; 'object'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="sprand.html"><code>sprand</code></a> draws uniform values.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; solveODESystem</div>
 </header>
-<h1>solveODESystem</h1>
+<h1 id="solveodesystem">solveODESystem</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/numeric/ode.ts"><code>functions/src/typed/numeric/ode.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">solveODESystem(f: (t: f64, y: number[]) =&gt; number[], y0Input: ScientificVector, tspanInput: [f64, f64] | VectorMatrix, opts?: { tol?: f64; maxSteps?: i32; dt?: f64; }): ODESolution</code></pre>
 <p><strong>See Also:</strong> <a href="../e-1/eventDetection.html"><code>eventDetection</code></a> · <a href="../o/odeAdaptiveStep.html"><code>odeAdaptiveStep</code></a> · <a href="solveBVP.html"><code>solveBVP</code></a> · <a href="stiffODESolver.html"><code>stiffODESolver</code></a></p>
 <p>Integrate a system of ODEs over a time span with adaptive step control.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>f</code>, <code>y0</code>, <code>tspan</code> — Right-hand side, initial state, and interval.</li><li><code>options</code> — <code>{ tol, maxSteps, dt }</code>.</li><li>The solution carries the time grid <code>t</code> and the state lines <code>y</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const sol = solveODESystem((t, y) =&gt; [-y[0]], [1], [0, 1]);
 sol.y[sol.y.length - 1][0]; // =&gt; 0.36787953583713157</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../o/odeAdaptiveStep.html"><code>odeAdaptiveStep</code></a> takes one step, <a href="stiffODESolver.html"><code>stiffODESolver</code></a> handles stiff systems.</p>
 </div>
 </body>

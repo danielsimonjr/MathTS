@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; instfreq</div>
 </header>
-<h1>instfreq</h1>
+<h1 id="instfreq">instfreq</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/measurements/spectral-shape.ts"><code>functions/src/signal/measurements/spectral-shape.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/measurements/spectral-shape.ts"><code>signal/src/signal/measurements/spectral-shape.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">instfreq(x: SignalInput | TimeFrequencyDistribution, opts?: InstfreqOptions): InstfreqResult</code></pre>
 <p><strong>See Also:</strong> <a href="instbw.html"><code>instbw</code></a> · <a href="../s-2/spectralCrest.html"><code>spectralCrest</code></a> · <a href="../s-2/spectralEntropy.html"><code>spectralEntropy</code></a> · <a href="../s-2/spectralFlatness.html"><code>spectralFlatness</code></a> · <a href="../s-2/spectralKurtosis.html"><code>spectralKurtosis</code></a> · <a href="../s-2/spectralSkewness.html"><code>spectralSkewness</code></a></p>
 <p>Instantaneous frequency.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>instfreq(x, opts?)</code> returns <code>{ frequency, times }</code>, matching MATLAB <code>instfreq</code>.</li><li><code>method: 'tfmoment'</code> (default) gives the first conditional moment of the spectrogram, one value per frame; <code>'hilbert'</code> gives <code>fs / (2π)</code> times the difference of the unwrapped analytic-signal phase, one value fewer than the signal has samples, at the later sample of each pair.</li><li><code>fs</code>, <code>frequencyLimits</code>, <code>scaleFactor</code> and the time-frequency input (or a distribution such as the result of <code>wvd</code>) shape the estimate.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">instfreq([0, 1, 0, -1, 0, 1, 0, -1], { fs: 8 }).frequency; // =&gt; [2, 2, 2]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="instbw.html"><code>instbw</code></a> is the spread of the same distribution.</p>
 </div>
 </body>

@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; DSolveValue</div>
 </header>
-<h1>DSolveValue</h1>
+<h1 id="dsolvevalue">DSolveValue</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/differential-equations/dsolve-value.ts"><code>functions/src/cas/differential-equations/dsolve-value.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">DSolveValue(equations: string | readonly string[], expr: string, variable: string): string</code></pre>
 <p>The value of a solution expression of an ODE.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>DSolveValue(equations, expr, variable)</code> solves the equation and returns the expression <code>expr</code> such as <code>'y(x)'</code>, <code>&quot;y'(x)&quot;</code> or <code>'y(1)'</code> at the solution; when a nonlinear equation has more than one solution, the result is the first one.</li><li>The equations can carry conditions, as a list or separated by commas: <code>&quot;y'' + y = 0, y(0) = 1, y'(0) = 0&quot;</code>.</li><li>It solves linear equations with constant coefficients, Cauchy–Euler and linear first-order equations, second-order linear equations with an elementary, Bessel or Airy solution, separable, homogeneous, Bernoulli, Riccati and exact first-order equations, and second-order equations without <code>x</code> or without <code>y</code>; each solution is checked against the equation.</li><li>Integration constants are <code>C1</code>, <code>C2</code>, ...</li><li>Throws a RangeError when no rule gives a solution, or no solution satisfies the conditions.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">DSolveValue(&quot;y' = -2*y, y(0) = 1&quot;, 'y(x)', 'x'); // =&gt; 'exp(-2 * x)'
 DSolveValue(&quot;y'' + y = 0&quot;, 'y(x)', 'x'); // =&gt; 'C1 * cos(x) + C2 * sin(x)'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="DSolve.html"><code>DSolve</code></a>, <a href="../a-1/AsymptoticDSolveValue.html"><code>AsymptoticDSolveValue</code></a>, <a href="../n-o/NDSolveValue.html"><code>NDSolveValue</code></a>.</p>
 </div>
 </body>

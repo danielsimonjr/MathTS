@@ -48,25 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; conde</div>
 </header>
-<h1>conde</h1>
+<h1 id="conde">conde</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/decompositions-1703/matrix-utils.ts"><code>matrix/src/operations/decompositions-1703/matrix-utils.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">conde(A: LinalgMatrixInput): number</code></pre>
-<p><strong>See Also:</strong> <a href="../a-b/Adjugate.html"><code>Adjugate</code></a> · <a href="../a-b/Band.html"><code>Band</code></a> · <a href="CenterArray.html"><code>CenterArray</code></a> · <a href="../m-n/Minors.html"><code>Minors</code></a> · <a href="../p-1/Permanent.html"><code>Permanent</code></a> · <a href="../a-b/adjugate-2.html"><code>adjugate</code></a> · <a href="../a-b/bandwidth.html"><code>bandwidth</code></a> · <a href="cond1.html"><code>cond1</code></a></p>
+<p><strong>See Also:</strong> <a href="../a-b/Adjugate.html"><code>Adjugate</code></a> · <a href="../a-b/Band.html"><code>Band</code></a> · <a href="CenterArray.html"><code>CenterArray</code></a> · <a href="../m/Minors.html"><code>Minors</code></a> · <a href="../p-1/Permanent.html"><code>Permanent</code></a> · <a href="../a-b/adjugate-2.html"><code>adjugate</code></a> · <a href="../a-b/bandwidth.html"><code>bandwidth</code></a> · <a href="cond1.html"><code>cond1</code></a></p>
 <p>Frobenius-norm condition number of a square matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>conde(A)</code> returns the condition number in the Frobenius norm: <code>‖A‖_F · ‖A⁻¹‖_F</code> computed through the LU factors.</li><li>Square and finite input required; a singular or non-finite matrix returns <code>Infinity</code> (or <code>NaN</code> for <code>NaN</code> entries).</li></ul>
-<h2>Options</h2>
-<ul><li>None.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">conde([
   [2, 0],
   [0, 1],
 ]); // =&gt; 2.5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="cond1.html"><code>cond1</code></a> uses the 1-norm, and <a href="condeig.html"><code>condeig</code></a> computes per-eigenvalue condition numbers instead.</p>
 </div>
 </body>

@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; simulatedAnnealing</div>
 </header>
-<h1>simulatedAnnealing</h1>
+<h1 id="simulatedannealing">simulatedAnnealing</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/optimizers/global-optimizers.ts"><code>functions/src/numeric/optimizers/global-optimizers.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">simulatedAnnealing(f: (x: number[]) =&gt; number, initial: OptimizerPoint, opts: SimulatedAnnealingOptions = {}): GlobalOptimizeResult</code></pre>
 <p>Simulated annealing with bounded Gaussian steps and polish.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>simulatedAnnealing(f, x0, opts?)</code> cools the temperature <code>T0 -&gt; tol</code>, stepping each coordinate with a Gaussian kernel whose standard deviation scales as <code>0.1 (T / T0)</code> times the bound width (<code>max(1, |x_i|)</code> unbounded); unless <code>polish: false</code>, a bounded Nelder-Mead then refines the best point.</li><li><code>converged</code> holds only when the schedule finished below <code>tol</code> AND the polish stopped on its own tolerance; <code>opts.bundleSize</code>, <code>opts.bundleLimit</code>, <code>opts.maxIter</code>, the seed and the optional <code>bounds</code> complete the knobs.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A displaced parabola from the unit guess:</p>
 <pre><code class="language-ts">simulatedAnnealing((x) =&gt; (x[0] - 3) ** 2, [0], { seed: 7 }).x; // =&gt; [3.000000000000547]</code></pre>
-<h2>See Also</h2>
-<p><code>simulannealbnd</code> is the MATLAB-named bounded form, and <code>basinhopping</code> hops locally instead of cooling.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../s-1/simulannealbnd.html"><code>simulannealbnd</code></a> is the MATLAB-named bounded form, and <a href="../b-1/basinhopping.html"><code>basinhopping</code></a> hops locally instead of cooling.</p>
 </div>
 </body>
 </html>

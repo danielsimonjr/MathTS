@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; transformationMatrix</div>
 </header>
-<h1>transformationMatrix</h1>
+<h1 id="transformationmatrix">transformationMatrix</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/p4-spatial-distances-transforms.ts"><code>geometry/src/regions/p4-spatial-distances-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">transformationMatrix(input: TransformationFunctionObject | { readonly matrix: readonly (readonly number[])[]; readonly translation?: readonly number[]; } | NamedTransformSpec | readonly (readonly number[])[]): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../s/sokalSneathDissimilarity.html"><code>sokalSneathDissimilarity</code></a> · <a href="../s/spatialBoundaryCorrection.html"><code>spatialBoundaryCorrection</code></a> · <a href="../s/spatialPointSelect.html"><code>spatialPointSelect</code></a> · <a href="../s/squaredEuclideanDistance.html"><code>squaredEuclideanDistance</code></a> · <a href="transformationFunction.html"><code>transformationFunction</code></a> · <a href="travelDistance.html"><code>travelDistance</code></a> · <a href="travelTime.html"><code>travelTime</code></a> · <a href="unconstrainedParameters.html"><code>unconstrainedParameters</code></a></p>
 <p>Matrix of a transformation (Mathematica <code>TransformationMatrix</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Accepts a <code>TransformationFunctionObject</code> or <code>{ matrix }</code>; returns the (affine-part) matrix.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">transformationMatrix(
   transformationFunction([
     [1, 0],
     [2, 0],
   ])
 ); // =&gt; [[1, 0], [2, 0]]</code></pre>
-<h2>See Also</h2>
-<p><code>transformationFunction</code>, <code>linearFractionalTransform</code>, and <code>eulerAngles</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="transformationFunction.html"><code>transformationFunction</code></a>, <a href="../i-l/linearFractionalTransform.html"><code>linearFractionalTransform</code></a>, and <a href="../d-f/eulerAngles.html"><code>eulerAngles</code></a>.</p>
 </div>
 </body>
 </html>

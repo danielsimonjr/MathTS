@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; islocalmin2</div>
 </header>
-<h1>islocalmin2</h1>
+<h1 id="islocalmin2">islocalmin2</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/outliers-extrema.ts"><code>statistics/src/descriptive-measures/outliers-extrema.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">islocalmin2(A: readonly (readonly number[])[], opts?: LocalExtrema2Options): boolean[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../d-h/filloutliers.html"><code>filloutliers</code></a> · <a href="ischange.html"><code>ischange</code></a> · <a href="islocalmax.html"><code>islocalmax</code></a> · <a href="islocalmax2.html"><code>islocalmax2</code></a> · <a href="islocalmin.html"><code>islocalmin</code></a> · <a href="isoutlier.html"><code>isoutlier</code></a> · <a href="../p-r/rmoutliers.html"><code>rmoutliers</code></a></p>
 <p>Flag the local minima of a 2-D matrix (<code>islocalmin2</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>A cell is a valley when it is less than its neighbors in every direction, with flat plateaus marked by <code>{ flatSelection }</code>.</li><li>The options match <a href="islocalmax2.html"><code>islocalmax2</code></a>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">islocalmin2([
   [5, 5, 5],
   [5, 0, 5],
   [5, 5, 5],
 ]); // =&gt; [[false, false, false], [false, true, false], [false, false, false]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="islocalmax2.html"><code>islocalmax2</code></a>.</p>
 </div>
 </body>

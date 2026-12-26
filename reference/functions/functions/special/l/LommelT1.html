@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; LommelT1</div>
 </header>
-<h1>LommelT1</h1>
+<h1 id="lommelt1">LommelT1</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/ode-functions/lommel.ts"><code>functions/src/special/ode-functions/lommel.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,11 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">LommelT1(mu: number, nu: number, z: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="LommelS1.html"><code>LommelS1</code></a> · <a href="LommelS2.html"><code>LommelS2</code></a> · <a href="LommelT2.html"><code>LommelT2</code></a> · <a href="../m-1/modfresnelm.html"><code>modfresnelm</code></a> · <a href="../m-2/modfresnelp.html"><code>modfresnelp</code></a></p>
 <p>Modified Lommel function <code>T1_{mu, nu}(z)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Wolfram <code>LommelT1</code>: the power-series solution <code>z^(mu+1)/((mu+1)^2 - nu^2) 1F2(1; (mu-nu+3)/2, (mu+nu+3)/2; z^2/4)</code> of the modified equation <code>z^2 w'' + z w' - (z^2 + nu^2) w = z^(mu+1)</code>.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">LommelT1(1, 1, 2); // =&gt; 1.7322110233343293</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="LommelT2.html"><code>LommelT2</code></a>.</p>
 </div>
 </body>

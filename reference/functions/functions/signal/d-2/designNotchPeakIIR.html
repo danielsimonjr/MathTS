@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; designNotchPeakIIR</div>
 </header>
-<h1>designNotchPeakIIR</h1>
+<h1 id="designnotchpeakiir">designNotchPeakIIR</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filter-responses/response-designs.ts"><code>functions/src/signal/filter-responses/response-designs.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filter-responses/response-designs.ts"><code>signal/src/signal/filter-responses/response-designs.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">designNotchPeakIIR(opts: NotchPeakOptions): DigitalFilter</code></pre>
 <p><strong>See Also:</strong> <a href="../d-1/designBandpassFIR.html"><code>designBandpassFIR</code></a> · <a href="../d-1/designBandpassIIR.html"><code>designBandpassIIR</code></a> · <a href="../d-1/designBandstopFIR.html"><code>designBandstopFIR</code></a> · <a href="../d-1/designBandstopIIR.html"><code>designBandstopIIR</code></a> · <a href="../d-1/designHighpassFIR.html"><code>designHighpassFIR</code></a> · <a href="../d-1/designHighpassIIR.html"><code>designHighpassIIR</code></a> · <a href="../d-1/designLowpassFIR.html"><code>designLowpassFIR</code></a> · <a href="../d-1/designLowpassIIR.html"><code>designLowpassIIR</code></a></p>
 <p>Notch or peak IIR filter of any even order.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>designNotchPeakIIR(opts)</code> designs <code>{ response: 'notch' | 'peak' }</code> at the <code>centerFrequency</code> with the <code>qualityFactor</code>, matching MATLAB <code>designNotchPeakIIR</code>.</li><li>The bandwidth is that at -3 dB of the Butterworth design; with a ripple it is the band edge that the ripple or the attenuation names.</li><li>A filter of order 2 is that of <code>iirNotch</code> and <code>iirPeak</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">designNotchPeakIIR({ centerFrequency: 0.4, qualityFactor: 5 }).filterOrder; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-1/iircomb.html"><code>iircomb</code></a> designs a whole row of notches.</p>
 </div>
 </body>

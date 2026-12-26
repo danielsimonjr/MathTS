@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; particleswarm</div>
 </header>
-<h1>particleswarm</h1>
+<h1 id="particleswarm">particleswarm</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/global-search/particle-swarm.ts"><code>functions/src/numeric/global-search/particle-swarm.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">particleswarm(fun: (x: number[]) =&gt; number, nvars: number, opts: ParticleswarmOptions = {}): SearchResult</code></pre>
 <p>Particle-swarm minimization (MATLAB <code>particleswarm</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>particleswarm(fun, nvars, opts)</code> flies a swarm over the box with inertia, cognitive and social pulls, returning the best point found in an <code>OptimizeResult</code>; every variable needs finite bounds.</li><li>The swarm size, inertia range, self-adjustment and social adjustment, neighbor count, tolerances and seed ride on <code>opts</code>; a fixed seed reproduces the run.</li><li>Nonlinear constraints enter through <code>opts.nonlcon</code> with the penalty scheme of the module.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">particleswarm((x) =&gt; (x[0] - 2) ** 2, 1, { lb: [0], ub: [3] }).x; // =&gt; [2.000000002050455]</code></pre>
-<h2>See Also</h2>
-<p><code>patternsearch</code> is derivative-free without swarms, <code>differentialEvolution</code> the SciPy-named competitor, and <a href="../g-h/gamultiobj.html"><code>gamultiobj</code></a> the vector-objective form.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="patternsearch.html"><code>patternsearch</code></a> is derivative-free without swarms, <a href="../d/differentialEvolution.html"><code>differentialEvolution</code></a> the SciPy-named competitor, and <a href="../g-h/gamultiobj.html"><code>gamultiobj</code></a> the vector-objective form.</p>
 </div>
 </body>
 </html>

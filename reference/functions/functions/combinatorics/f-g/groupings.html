@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; groupings</div>
 </header>
-<h1>groupings</h1>
+<h1 id="groupings">groupings</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/counting-structures.ts"><code>functions/src/combinatorics/counting-structures.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -58,16 +58,16 @@ groupings&lt;T, R&gt;(list: readonly T[], aritySpec: number | readonly number[],
 groupings&lt;T, R&gt;(list: readonly T[], aritySpec: number | readonly number[] = 2, options?: GroupingsOptions&lt;T, R&gt;): GroupingNode&lt;T&gt;[] | (T | R)[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/bellY.html"><code>bellY</code></a> · <a href="../c-e/cycleIndexPolynomial.html"><code>cycleIndexPolynomial</code></a> · <a href="../c-e/deBruijnSequence.html"><code>deBruijnSequence</code></a> · <a href="finiteAbelianGroupCount.html"><code>finiteAbelianGroupCount</code></a> · <a href="finiteGroupCount.html"><code>finiteGroupCount</code></a> · <a href="../h-m/karyTree.html"><code>karyTree</code></a></p>
 <p>Generate all parenthesizations of a list with given arities.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>groupings(list, k)</code> returns every full <code>k</code>-ary tree over the list; the default <code>k = 2</code> gives the <code>Catalan(n-1)</code> binary groupings.</li><li>An array of arities allows mixed-arity groupings, including the little Schröder family for arities <code>2..n</code>.</li><li>The <code>combine</code> option replaces the nested-array nodes with a custom value; the total number of groupings is capped at 100,000.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">groupings(['a', 'b', 'c'], 2, { combine: (xs) =&gt; '(' + xs.join('+') + ')' }); // =&gt; [&quot;(a+(b+c))&quot;, &quot;((a+b)+c)&quot;]
 groupings([1, 2, 3, 4, 5], 3).length; // =&gt; 3</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">groupings(['a', 'b'], 2, { combine: (xs) =&gt; '(' + xs.join('+') + ')' }); // =&gt; [&quot;(a+b)&quot;]</code></pre>
-<h2>See Also</h2>
-<p><code>catalan</code> and <a href="../../numbertheory/m-o/narayana.html"><code>narayana</code></a> for the counts and <a href="../../numbertheory/p-q/permutationsGen.html"><code>permutationsGen</code></a> for ordered arrangements.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../typed/c-1/catalan.html"><code>catalan</code></a> and <a href="../../numbertheory/m-o/narayana.html"><code>narayana</code></a> for the counts and <a href="../../numbertheory/p-q/permutationsGen.html"><code>permutationsGen</code></a> for ordered arrangements.</p>
 </div>
 </body>
 </html>

@@ -48,24 +48,26 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; wrightBessel</div>
 </header>
-<h1>wrightBessel</h1>
+<h1 id="wrightbessel">wrightBessel</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/bessel/bessel-y-derivatives-zeros.ts"><code>functions/src/special/bessel/bessel-y-derivatives-zeros.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">wrightBessel(a: number, b: number, x: number): number
-wrightBessel(a: number | Float64Array&lt;ArrayBufferLike&gt;, b: number | Float64Array&lt;ArrayBufferLike&gt;, x: number | Float64Array&lt;...&gt;): Float64Array
+wrightBessel(a: number | Float64Array&lt;ArrayBufferLike&gt;, b: number | Float64Array&lt;ArrayBufferLike&gt;, x: number | Float64Array&lt;ArrayBufferLike&gt;): Float64Array
 wrightBessel(a: BroadcastArg, b: BroadcastArg, x: BroadcastArg): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../s-1/SphericalHankelH1.html"><code>SphericalHankelH1</code></a> · <a href="../s-1/SphericalHankelH2.html"><code>SphericalHankelH2</code></a> · <a href="../y-z/y0Zeros.html"><code>y0Zeros</code></a> · <a href="../y-z/y1Zeros.html"><code>y1Zeros</code></a> · <a href="../y-z/y1pZeros.html"><code>y1pZeros</code></a> · <a href="../y-z/ynZeros.html"><code>ynZeros</code></a> · <a href="../y-z/ynpZeros.html"><code>ynpZeros</code></a> · <a href="../y-z/yvp.html"><code>yvp</code></a></p>
 <p>Wright's generalized Bessel function <code>Phi(a, b; x) = sum_k x^k / (k! Gamma(a k + b))</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>This is <code>scipy.special.wright_bessel</code>, for real <code>a &gt;= 0</code>, <code>b &gt;= 0</code>, <code>x &gt;= 0</code>; a negative argument gives <code>NaN</code>.</li><li>All terms are non-negative, so the sum is well conditioned: it starts at the largest term, found by bisection on the ratio of neighbouring terms, and runs outwards in both directions.</li><li><code>x = 0</code> gives <code>1/Gamma(b)</code>; <code>a = 0</code> gives <code>exp(x)/Gamma(b)</code>; a value past the largest double gives <code>Infinity</code>.</li><li>The identity <code>Phi(1, v+1; x^2/4) = (2/x)^v I_v(x)</code> ties the function to the modified Bessel <code>I</code>.</li><li>Each argument may be a flat vector; the shapes broadcast.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">wrightBessel(1, 1, 1); // =&gt; 2.279585302336068
 wrightBessel(0, 2, 3); // =&gt; 20.085536923187668</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">wrightBessel(0, 2, 3) === Math.exp(3) / 1; // =&gt; true</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../l/logWrightBessel.html"><code>logWrightBessel</code></a> returns the logarithm of the same series.</p>
 </div>
 </body>
 </html>

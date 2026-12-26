@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">trig-dispatch</a> &rsaquo; sincUnnormalized</div>
 </header>
-<h1>sincUnnormalized</h1>
+<h1 id="sincunnormalized">sincUnnormalized</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-trigonometry"><code>@danielsimonjr/mathts-trigonometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/trigonometry/src/trig-dispatch/trig-variants.ts"><code>trigonometry/src/trig-dispatch/trig-variants.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,20 +60,23 @@ sincUnnormalized(x: NumberTypedArray): Float64Array
 sincUnnormalized(x: number[]): number[]
 sincUnnormalized(x: number[][]): number[][]
 sincUnnormalized(x: readonly ElementwiseLeaf[]): unknown[]
-sincUnnormalized(x: DenseMatrix): DenseMatrix</code></pre>
+sincUnnormalized(x: DenseMatrix): DenseMatrix
+sincUnnormalized(x: SparseMatrix): SparseMatrix
+sincUnnormalized(x: TrigMatrix): TrigMatrix
+sincUnnormalized(x: unknown): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="dmsList.html"><code>dmsList</code></a> · <a href="fromDMS.html"><code>fromDMS</code></a> · <a href="gudermannian.html"><code>gudermannian</code></a> · <a href="haversineFn.html"><code>haversineFn</code></a> · <a href="inverseGudermannian.html"><code>inverseGudermannian</code></a> · <a href="inverseHaversine.html"><code>inverseHaversine</code></a></p>
 <p>Unnormalized cardinal sine <code>sin(x) / x</code> with <code>sincUnnormalized(0) = 1</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>1</code> at <code>0</code> and <code>0</code> at <code>±Infinity</code>.</li><li>For <code>|x| &lt; 1e-4</code> uses a Taylor series to avoid cancellation.</li><li>Supports <code>number</code>, <code>Complex</code>, <code>Fraction</code>, <code>Float64Array</code>, <code>Array</code>, and <code>Matrix</code> inputs.</li><li>Named <code>sincUnnormalized</code> to leave the normalized NumPy-convention <code>sinc</code> untouched.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">sincUnnormalized(0); // =&gt; 1
 sincUnnormalized(1); // =&gt; 0.8414709848078965</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <pre><code class="language-ts">sincUnnormalized(Math.PI); // =&gt; 3.8981718325193755e-17
 sincUnnormalized(Infinity); // =&gt; 0</code></pre>
-<h2>See Also</h2>
-<p><code>sin</code>, <code>haversineFn</code>, and the normalized <code>sinc</code> in the signal package.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="sin.html"><code>sin</code></a>, <a href="haversineFn.html"><code>haversineFn</code></a>, and the normalized <a href="../../../functions/signal/s-1/sinc.html"><code>sinc</code></a> in the signal package.</p>
 </div>
 </body>
 </html>

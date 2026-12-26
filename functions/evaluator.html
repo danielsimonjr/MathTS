@@ -59,10 +59,10 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <p class="cat-desc">Focused re-export of compile and evaluate</p>
 </header>
 
-<input type="text" class="search-box" id="search" placeholder="Filter @danielsimonjr/mathts-evaluator..." oninput="filterFuncs()">
+<input type="text" class="search-box" aria-label="Filter @danielsimonjr/mathts-evaluator" placeholder="Filter @danielsimonjr/mathts-evaluator..." oninput="filterFuncs(this.value)">
 <h2 class="cat-heading" id="cat--root-">(root) <span class="cat-count">3</span></h2>
 <div class="func-card" id="compileExpression" data-name="compileexpression">
-  <div class="func-name">compileExpression</div>
+  <div class="func-name"><a href="../reference/functions/expression/evaluator/c-r/compileExpression.html">compileExpression</a></div>
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -70,7 +70,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   </div>
 </div>
 <div class="func-card" id="compileExpressionWithDeps" data-name="compileexpressionwithdeps">
-  <div class="func-name">compileExpressionWithDeps</div>
+  <div class="func-name"><a href="../reference/functions/expression/evaluator/c-r/compileExpressionWithDeps.html">compileExpressionWithDeps</a></div>
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -87,7 +87,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
 </div>
 <h2 class="cat-heading" id="cat-support">support <span class="cat-count">3</span></h2>
 <div class="func-card" id="compile" data-name="compile">
-  <div class="func-name">compile</div>
+  <div class="func-name"><a href="../reference/functions/expression/compiler/c/compile.html">compile</a></div>
   <div class="func-desc">support</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -114,12 +114,12 @@ parse</div>
 </div>
 
 <footer>
-  <p>Generated 2026-12-25 from <a href="../API.html">the MathTS API index</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
+  <p>Generated 2026-12-26 from <a href="../API.html">the MathTS API index</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
 </footer>
 </div>
 <script>
-function filterFuncs() {
-  const q = document.getElementById('search').value.toLowerCase();
+function filterFuncs(value) {
+  const q = value.toLowerCase();
   document.querySelectorAll('.func-card').forEach(card => {
     card.style.display = (!q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
   });

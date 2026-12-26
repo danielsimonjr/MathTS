@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; vertexContract</div>
 </header>
-<h1>vertexContract</h1>
+<h1 id="vertexcontract">vertexContract</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1661/vertex-accessors.ts"><code>functions/src/graph/parity-1661/vertex-accessors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">vertexContract(input: GraphInput, vertices: readonly GraphNodeRef[] | readonly (readonly GraphNodeRef[])[], options: GraphContractOptions = {}): Graph</code></pre>
 <p><strong>See Also:</strong> <a href="../h/hasVertex.html"><code>hasVertex</code></a> · <a href="../i-2/isVertexCover.html"><code>isVertexCover</code></a> · <a href="../i-2/isVertexWeightedGraph.html"><code>isVertexWeightedGraph</code></a> · <a href="../i-2/isWeightedGraph.html"><code>isWeightedGraph</code></a> · <a href="../s/setVertexCapacity.html"><code>setVertexCapacity</code></a> · <a href="../s/setVertexWeight.html"><code>setVertexWeight</code></a> · <a href="vertexAdd.html"><code>vertexAdd</code></a> · <a href="vertexCapacity.html"><code>vertexCapacity</code></a></p>
 <p>Merge a set of vertices into one vertex.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Edges between the merged vertices disappear, and the merged vertex takes the index, name and attributes of the member with the smallest index.</li><li>The later vertices move down, so the vertex count drops by one per merged set.</li><li><code>vertices</code> is one set, or a list of sets; <code>options</code> selects how the parallel edges that the contraction creates are treated.</li><li><a href="../e/edgeContract.html"><code>edgeContract</code></a> contracts a single edge instead.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">numNodes(vertexContract(cycleGraph(4), [0, 1])); // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e/edgeContract.html"><code>edgeContract</code></a>, <a href="vertexDelete.html"><code>vertexDelete</code></a>, <a href="../s/simplifyGraph.html"><code>simplifyGraph</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; FiniteFieldEmbedding</div>
 </header>
-<h1>FiniteFieldEmbedding</h1>
+<h1 id="finitefieldembedding">FiniteFieldEmbedding</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/finite-fields/finite-field-maps.ts"><code>functions/src/cas/finite-fields/finite-field-maps.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,13 +58,13 @@ FiniteFieldEmbedding(source: FiniteFieldValue, target: FiniteFieldValue): Finite
 FiniteFieldEmbedding(source: FiniteFieldObject | FiniteFieldValue, target: FiniteFieldObject | FiniteFieldValue): FiniteFieldEmbeddingMap</code></pre>
 <p><strong>See Also:</strong> <a href="FiniteFieldElementNorm.html"><code>FiniteFieldElementNorm</code></a> · <a href="FiniteFieldElementPrimitiveQ.html"><code>FiniteFieldElementPrimitiveQ</code></a> · <a href="FiniteFieldElementTrace.html"><code>FiniteFieldElementTrace</code></a> · <a href="FiniteFieldIndex.html"><code>FiniteFieldIndex</code></a> · <a href="../f-2/FrobeniusAutomorphism.html"><code>FrobeniusAutomorphism</code></a> · <a href="../f-2/FromFiniteField.html"><code>FromFiniteField</code></a> · <a href="../f-2/FromFiniteFieldIndex.html"><code>FromFiniteFieldIndex</code></a> · <a href="../t-z/ToFiniteField.html"><code>ToFiniteField</code></a></p>
 <p>An embedding of a finite field into a larger one.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>FiniteFieldEmbedding(F1, F2)</code> gives a function on the elements of the smaller field <code>F1</code>; it maps the generator of <code>F1</code> to the root of its field polynomial in <code>F2</code> with the smallest index in the polynomial representation.</li><li><code>FiniteFieldEmbedding(e1, e2)</code> gives the embedding that maps the element <code>e1</code> to <code>e2</code>; <code>e1</code> must generate its field, and both elements must share a minimal polynomial.</li><li>The returned function carries the properties <code>source</code>, <code>target</code> and <code>image</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const embed = FiniteFieldEmbedding(FiniteField(2, 2), FiniteField(2, 4));
 embed(FiniteField(2, 2).element(2)).toString(); // =&gt; 'g^2 + g'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="FiniteField.html"><code>FiniteField</code></a>, <a href="../f-2/FrobeniusAutomorphism.html"><code>FrobeniusAutomorphism</code></a>, <a href="../f-2/FromFiniteField.html"><code>FromFiniteField</code></a>.</p>
 </div>
 </body>

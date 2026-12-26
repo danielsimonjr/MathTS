@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">trig-dispatch</a> &rsaquo; cart2sph</div>
 </header>
-<h1>cart2sph</h1>
+<h1 id="cart2sph">cart2sph</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-trigonometry"><code>@danielsimonjr/mathts-trigonometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/trigonometry/src/trig-dispatch/coordinates.ts"><code>trigonometry/src/trig-dispatch/coordinates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -62,16 +62,16 @@ cart2sph(x: SparseMatrix, y: SparseMatrix | number, z: SparseMatrix | number): S
 cart2sph(x: NumericCollection, y: NumericCollection, z: NumericCollection): SphericalCoordinates&lt;NumericCollection&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="cart2pol.html"><code>cart2pol</code></a> · <a href="pol2cart.html"><code>pol2cart</code></a> · <a href="sph2cart.html"><code>sph2cart</code></a></p>
 <p>Convert 3-D Cartesian <code>(x, y, z)</code> to spherical <code>{ azimuth, elevation, r }</code> coordinates.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>azimuth = atan2(y, x)</code> in <code>(-pi, pi]</code>; <code>elevation = atan2(z, hypot(x, y))</code> in <code>[-pi/2, pi/2]</code>.</li><li><code>r = hypot(hypot(x, y), z)</code> is the radial distance from the origin.</li><li>Supports scalars, <code>Float64Array</code>, nested arrays, and matrices with scalar broadcasting.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">cart2sph(1, 2, 3).azimuth; // =&gt; 1.1071487177940904
 cart2sph(1, 2, 3).r; // =&gt; 3.741657386773941</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">cart2sph(0, 0, 1).elevation; // =&gt; 1.5707963267948966</code></pre>
-<h2>See Also</h2>
-<p><code>sph2cart</code>, <code>cart2pol</code>, and <code>pol2cart</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="sph2cart.html"><code>sph2cart</code></a>, <a href="cart2pol.html"><code>cart2pol</code></a>, and <a href="pol2cart.html"><code>pol2cart</code></a>.</p>
 </div>
 </body>
 </html>

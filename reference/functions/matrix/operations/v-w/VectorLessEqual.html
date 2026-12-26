@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; VectorLessEqual</div>
 </header>
-<h1>VectorLessEqual</h1>
+<h1 id="vectorlessequal">VectorLessEqual</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/array-structures/vector-order.ts"><code>matrix/src/operations/array-structures/vector-order.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">VectorLessEqual(values: readonly (PageArrayInput | Float64Array | number)[], cone?: OrderingCone): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="VectorGreater.html"><code>VectorGreater</code></a> · <a href="VectorGreaterEqual.html"><code>VectorGreaterEqual</code></a> · <a href="VectorLess.html"><code>VectorLess</code></a></p>
 <p>Test an ordering chain <code>x ≼ y</code> under an ordering cone.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>VectorLessEqual(values, cone?)</code> returns <code>true</code> when each neighboring difference <code>y - x</code> lies in the cone boundary included — for the default cone, every component of <code>x</code> is at most the matching one of <code>y</code>.</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>cone</code> — the ordering cone (default <code>'NonNegativeCone'</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">VectorLessEqual([
   [1, 1],
   [1, 2],
@@ -70,7 +70,7 @@ VectorLessEqual([
   [1, 1],
   [1, 1],
 ]); // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="VectorLess.html"><code>VectorLess</code></a> is the strict form, and <a href="VectorGreaterEqual.html"><code>VectorGreaterEqual</code></a> the mirrored one.</p>
 </div>
 </body>

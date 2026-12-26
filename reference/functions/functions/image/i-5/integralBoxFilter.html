@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; integralBoxFilter</div>
 </header>
-<h1>integralBoxFilter</h1>
+<h1 id="integralboxfilter">integralBoxFilter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-core/integral.ts"><code>functions/src/image/img-core/integral.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-core/integral.ts"><code>image/src/img-core/integral.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">integralBoxFilter(intImage: Image2D, filterSize: number | readonly [number, number] = [3, 3], options: IntegralBoxFilterOptions = {}): Image2D</code></pre>
+<pre><code class="language-ts">integralBoxFilter(intImage: Image2D, filterSize?: number | readonly [number, number], options?: IntegralBoxFilterOptions): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="integralBoxFilter3.html"><code>integralBoxFilter3</code></a> · <a href="integralImage.html"><code>integralImage</code></a> · <a href="integralImage3.html"><code>integralImage3</code></a></p>
 <p>2-D box filter applied in O(1) per pixel over a precomputed integral image (MATLAB <code>integralBoxFilter</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>integralBoxFilter(intImage, filterSize?, options?)</code> re-reads the summed-area table <a href="integralImage.html"><code>integralImage</code></a> built and computes each box sum from four corners, instead of walking the window.</li><li><code>filterSize</code> is a positive odd integer or a <code>[height, width]</code> pair (default <code>[3, 3]</code>); window sizes in each axis greater than the image size throw.</li><li>The output has size <code>(M - height + 1) x (N - width + 1)</code>: only the fully contained windows are written.</li><li>The window mean is produced by dividing by <code>height * width</code>; <code>options.normalizationFactor</code> replaces that factor with an explicit scale, so <code>{normalizationFactor: 1}</code> yields the raw window sums.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">integralBoxFilter(
   integralImage([
     [1, 2],
@@ -68,7 +68,7 @@ th { background: var(--surface); }
   ]),
   [3, 1]
 ); // =&gt; [[3,4]]</code></pre>
-<h3>Options</h3>
+<h3 id="options">Options</h3>
 <p>Pass <code>normalizationFactor: 1</code> to read the unnormalized window sums.</p>
 <pre><code class="language-ts">integralBoxFilter(
   integralImage([
@@ -79,7 +79,7 @@ th { background: var(--surface); }
   [3, 1],
   { normalizationFactor: 1 }
 ); // =&gt; [[9,12]]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>Over a constant image the mean filter reproduces that constant, whatever the window size.</p>
 <pre><code class="language-ts">integralBoxFilter(
   integralImage([
@@ -89,7 +89,7 @@ th { background: var(--surface); }
   ]),
   [3, 1]
 ); // =&gt; [[5,5]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="integralImage.html"><code>integralImage</code></a> builds the table this filter reads, and <a href="integralBoxFilter3.html"><code>integralBoxFilter3</code></a> is the volume version.</p>
 </div>
 </body>

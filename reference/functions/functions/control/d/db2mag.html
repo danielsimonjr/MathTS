@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; db2mag</div>
 </header>
-<h1>db2mag</h1>
+<h1 id="db2mag">db2mag</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/model-data/accessors.ts"><code>functions/src/control/model-data/accessors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,12 +58,17 @@ db2mag(db: ControlVectorInput): number[]
 db2mag(db: number | ControlVectorInput): number | number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../e-h/filt.html"><code>filt</code></a> · <a href="../e-h/gensig.html"><code>gensig</code></a> · <a href="../i-k/isStableSystem.html"><code>isStableSystem</code></a> · <a href="../i-k/isproper.html"><code>isproper</code></a> · <a href="../l-m/mag2db.html"><code>mag2db</code></a> · <a href="../s-1/ssdata.html"><code>ssdata</code></a> · <a href="../t-z/tfdata.html"><code>tfdata</code></a> · <a href="../t-z/zpkdata.html"><code>zpkdata</code></a></p>
 <p>Convert decibels to magnitude: <code>10^(dB / 20)</code>.</p>
-<h2>Details</h2>
-<ul><li>A scalar returns a scalar and an array returns an array of the same shape.</li><li>Twenty decibels is a magnitude of ten, so <code>db2mag(20)</code> reports <code>10</code>.</li><li><a href="../l-m/mag2db.html"><code>mag2db</code></a> is the inverse conversion.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li>A single number gives a number. A flat array of numbers or a <code>Float64Array</code> gives a plain <code>number[]</code> with one entry per input.</li><li>Twenty decibels is a magnitude of ten, so <code>db2mag(20)</code> reports <code>10</code>.</li><li><a href="../l-m/mag2db.html"><code>mag2db</code></a> is the inverse conversion.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">db2mag(20); // =&gt; 10</code></pre>
-<h2>See Also</h2>
+<h3 id="applications">Applications</h3>
+<p>Convert attenuation, unity gain and amplification in one call.</p>
+<pre><code class="language-ts">const gains = db2mag(Float64Array.of(-20, 0, 20));
+gains; // =&gt; [0.1, 1, 10]
+mag2db(gains); // =&gt; [-20, 0, 20]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../l-m/mag2db.html"><code>mag2db</code></a>, <a href="../a-c/bode.html"><code>bode</code></a>, <a href="../s-1/sigma.html"><code>sigma</code></a>.</p>
 </div>
 </body>

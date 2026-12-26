@@ -48,20 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; pixelValue</div>
 </header>
-<h1>pixelValue</h1>
+<h1 id="pixelvalue">pixelValue</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/image-values.ts"><code>functions/src/image/img-objects/image-values.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/image-values.ts"><code>image/src/img-objects/image-values.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">pixelValue(img: RasterImage, positions: PixelPosition): PixelData
-pixelValue(img: RasterImage, positions: readonly PixelPosition[]): PixelData[]
-pixelValue(img: RasterImage, positions: PixelPosition | readonly PixelPosition[]): PixelData | PixelData[]</code></pre>
+pixelValue(img: RasterImage, positions: readonly PixelPosition[]): PixelData[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a/arrayComponents.html"><code>arrayComponents</code></a> · <a href="../c/colorRules.html"><code>colorRules</code></a> · <a href="../d-e/darker.html"><code>darker</code></a> · <a href="../i-1/image.html"><code>image</code></a> · <a href="../i-1/imageAdd.html"><code>imageAdd</code></a> · <a href="../i-1/imageApply.html"><code>imageApply</code></a> · <a href="../i-1/imageApplyIndexed.html"><code>imageApplyIndexed</code></a> · <a href="../i-1/imageClip.html"><code>imageClip</code></a></p>
 <p>Reads pixels at positions (Wolfram <code>PixelValue</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>pixelValue(img, positions)</code> reads <code>[row, column]</code> positions (0-based, fractions allowed); a single position returns one number (or channel vector), a list returns one per position.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Row 1, column 0 of the 2x2 image.</p>
 <pre><code class="language-ts">pixelValue(
   [
@@ -70,7 +69,7 @@ pixelValue(img: RasterImage, positions: PixelPosition | readonly PixelPosition[]
   ],
   [1, 0]
 ); // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-3/imageValue.html"><code>imageValue</code></a> uses <code>ImageValue</code>'s coordinate convention, and <a href="pixelValuePositions.html"><code>pixelValuePositions</code></a> is the inverse map.</p>
 </div>
 </body>

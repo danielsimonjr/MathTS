@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; ddesd</div>
 </header>
-<h1>ddesd</h1>
+<h1 id="ddesd">ddesd</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode-1634/dde-advanced.ts"><code>functions/src/numeric/ode-1634/dde-advanced.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ddesd(ddefun: (t: number, y: number[], Z: number[][]) =&gt; number[] | number, delay: DdesdDelayInput, history: DdeHistoryInput, tspan: readonly number[], options: DdeAdvancedOptions = {}): DdeAdvancedSolution</code></pre>
 <p><strong>See Also:</strong> <a href="ddensd.html"><code>ddensd</code></a></p>
 <p>Delay differential equation solver with general delays (MATLAB <code>ddesd</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ddesd(ddefun, delay, history, tspan)</code> integrates <code>y'(t) = ddefun(t, y(t), Z)</code> where <code>Z[k] = y(d_k)</code> for the delay-time functions <code>delay(t, y) =&gt; d_k</code>, each satisfying <code>d_k &lt;= t</code>, with state-dependent, constant lag (as <code>ODE-delay</code> specs) and distributed delay forms.</li><li><code>history</code> is a function <code>phi(t)</code> for <code>t &lt;= t0</code> or a constant state; the integration runs forward on <code>[t0, tf]</code> and returns a <code>{ t, y, sol, ... }</code> solution whose continuous interpolant <code>deval</code> evaluates.</li><li>Vanishing and small delays are handled with iterative step refinement; <code>options</code> carries tolerances, events and evaluation points.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The machine-shop delay equation <code>y'(t) = -y(t - 1)</code> with history <code>y(t) = 1</code>:</p>
 <pre><code class="language-ts">const r = ddesd(
   (t, y, z) =&gt; -z[0],
@@ -68,7 +68,7 @@ th { background: var(--surface); }
   [0, 4]
 );
 r.y.at(-1); // =&gt; [0.2083332821655558]</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <p>A delay function must return the delayed time <code>d &lt;= t</code>, not a positive lag:</p>
 <pre><code class="language-ts">(() =&gt; {
   try {
@@ -82,8 +82,8 @@ r.y.at(-1); // =&gt; [0.2083332821655558]</code></pre>
     return e.message.includes('future delay');
   }
 })(); // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><a href="ddensd.html"><code>ddensd</code></a> adds neutral derivative delays, <code>odeDelay</code> builds the distributed-delay spec, and <a href="deval.html"><code>deval</code></a> evaluates the solution.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="ddensd.html"><code>ddensd</code></a> adds neutral derivative delays, <a href="../o/odeDelay.html"><code>odeDelay</code></a> builds the distributed-delay spec, and <a href="deval.html"><code>deval</code></a> evaluates the solution.</p>
 </div>
 </body>
 </html>

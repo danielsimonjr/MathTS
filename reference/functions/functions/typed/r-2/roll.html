@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; roll</div>
 </header>
-<h1>roll</h1>
+<h1 id="roll">roll</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/array-manipulation/rearranging.ts"><code>functions/src/typed/array-manipulation/rearranging.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">roll(a: ArrayManipulationInput, shift: number | readonly number[] | NumericTypedArray, axis?: number | readonly number[] | NumericTypedArray | null): ArrayManipulationOutput</code></pre>
 <p><strong>See Also:</strong> <a href="../c-2/circshift.html"><code>circshift</code></a> · <a href="../f-1/flip.html"><code>flip</code></a> · <a href="../f-1/fliplr.html"><code>fliplr</code></a> · <a href="../f-1/flipud.html"><code>flipud</code></a> · <a href="../r-1/repeat.html"><code>repeat</code></a> · <a href="rot90.html"><code>rot90</code></a> · <a href="../t-1/tile.html"><code>tile</code></a></p>
 <p>Roll array elements circularly by per-axis shifts (<code>numpy.roll</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>a</code> — Array to roll.</li><li><code>shift</code> — Shift or per-axis shift list; a shift past the axis length wraps.</li><li><code>axis</code> — Optional axis restriction.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">roll([1, 2, 3], 1); // =&gt; [3, 1, 2]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-2/circshift.html"><code>circshift</code></a> is the MATLAB spelling.</p>
 </div>
 </body>

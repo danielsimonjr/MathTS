@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; medfilt</div>
 </header>
-<h1>medfilt</h1>
+<h1 id="medfilt">medfilt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/signal-processing/median.ts"><code>functions/src/typed/signal-processing/median.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/typed/signal-processing/median.ts"><code>signal/src/typed/signal-processing/median.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">medfilt(x: readonly number[] | Float64Array, n?: number, opts?: MedfiltOptions): number[]
 medfilt(x: VectorMatrix, n?: number, opts?: MedfiltOptions): OutputMatrix</code></pre>
 <p>Median filter with MATLAB <a href="../../signal/m-1/medfilt1.html"><code>medfilt1</code></a> boundary options.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>x</code> — Signal.</li><li><code>n</code> — Window length (default 3, odd).</li><li><code>opts</code> — <code>{ padding: 'zeropad' | 'truncate', nanFlag: 'includenan' | 'omitnan' }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">medfilt([1, 5, 2, 8], 3); // =&gt; [1, 2, 5, 2]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../h-3/hilbertTransform.html"><code>hilbertTransform</code></a> and the filter family.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; nyquist</div>
 </header>
-<h1>nyquist</h1>
+<h1 id="nyquist">nyquist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/frequency-analysis/response-curves.ts"><code>functions/src/control/frequency-analysis/response-curves.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">nyquist(sys: FrequencyCurveInput, w?: ControlVectorInput, options: CurveOptions = {}): NyquistResult</code></pre>
 <p><strong>See Also:</strong> <a href="nichols.html"><code>nichols</code></a> · <a href="../s-1/sigma.html"><code>sigma</code></a> · <a href="../s-1/systemBandwidth.html"><code>systemBandwidth</code></a></p>
 <p>Nyquist frequency response of one channel.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>{ re, im, w }</code>, the real and imaginary parts of the response at each frequency.</li><li><code>w</code> is in rad/s and defaults to an automatic grid.</li><li><code>options</code> selects the output and input channel and the number of points.</li><li>A first-order lag at <code>1</code> rad/s reports <code>0.5 - 0.5 i</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = nyquist(tf([1], [1, 1]), [1]);
 r.re; // =&gt; [0.5]
 r.im; // =&gt; [-0.5]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="nichols.html"><code>nichols</code></a>, <a href="nyquistGridLines.html"><code>nyquistGridLines</code></a>, <a href="../s-1/stabilityMargins.html"><code>stabilityMargins</code></a>.</p>
 </div>
 </body>

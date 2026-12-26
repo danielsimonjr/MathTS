@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; geometryVolume</div>
 </header>
-<h1>geometryVolume</h1>
+<h1 id="geometryvolume">geometryVolume</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-geometry/geometry-volume.ts"><code>functions/src/pde/pde-geometry/geometry-volume.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">geometryVolume(source: PDEGeometry | FEMesh, ids?: number | readonly number[]): number</code></pre>
 <p>Exact volume of a geometry or mesh, or of listed cells.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>geometryVolume(source, ids?)</code> accepts a <code>PDEGeometry</code>, an <code>FEMesh</code>, or an ID selection (single or array) and returns the total volume, or one value per listed 3-D cell.</li><li>Analytic solids report their exact closed form (a unit cylinder is exactly <code>π</code>); meshes integrate their tetrahedra.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">geometryVolume(multicuboid(1, 1, 1)); // =&gt; 1
 geometryVolume(multicylinder(1, 1)); // =&gt; 3.141592653589793</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="geometryArea.html"><code>geometryArea</code></a> for 2-D, and <a href="../m-n/multicylinder.html"><code>multicylinder</code></a>.</p>
 </div>
 </body>

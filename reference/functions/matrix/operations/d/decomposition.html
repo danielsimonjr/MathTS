@@ -48,26 +48,26 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; decomposition</div>
 </header>
-<h1>decomposition</h1>
+<h1 id="decomposition">decomposition</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/decompositions-1703/structured-decomps.ts"><code>matrix/src/operations/decompositions-1703/structured-decomps.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">decomposition(A: LinalgMatrixInput, type?: DecompositionType, options?: DecompositionOptions): MatrixDecomposition</code></pre>
-<p><strong>See Also:</strong> <a href="../a-b/BunchKaufmanDecomposition.html"><code>BunchKaufmanDecomposition</code></a> · <a href="../c-1/CoreNilpotentDecomposition.html"><code>CoreNilpotentDecomposition</code></a> · <a href="../j-l/JordanDecomposition.html"><code>JordanDecomposition</code></a> · <a href="../a-b/balance.html"><code>balance</code></a> · <a href="../a-b/bunchKaufman.html"><code>bunchKaufman</code></a> · <a href="../c-1/clarksonWoodruffTransform.html"><code>clarksonWoodruffTransform</code></a> · <a href="../c-1/clarkson_woodruff_transform.html"><code>clarkson_woodruff_transform</code></a> · <a href="../c-2/coreNilpotentDecomposition-2.html"><code>coreNilpotentDecomposition</code></a></p>
+<p><strong>See Also:</strong> <a href="../a-b/BunchKaufmanDecomposition.html"><code>BunchKaufmanDecomposition</code></a> · <a href="../c-1/CoreNilpotentDecomposition.html"><code>CoreNilpotentDecomposition</code></a> · <a href="../i-j/JordanDecomposition.html"><code>JordanDecomposition</code></a> · <a href="../a-b/balance.html"><code>balance</code></a> · <a href="../a-b/bunchKaufman.html"><code>bunchKaufman</code></a> · <a href="../c-1/clarksonWoodruffTransform.html"><code>clarksonWoodruffTransform</code></a> · <a href="../c-1/clarkson_woodruff_transform.html"><code>clarkson_woodruff_transform</code></a> · <a href="../c-2/coreNilpotentDecomposition-2.html"><code>coreNilpotentDecomposition</code></a></p>
 <p>Build a reusable decomposition object for a matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>decomposition(A, type?, options?)</code> wraps <code>A</code> in a <code>MatrixDecomposition</code> whose <code>solve(b)</code>, <code>solveRight(b)</code>, and <code>factors</code> accessors reuse the chosen factorization: <code>'auto'</code> (default) picks by structure (diagonal, triangular, Hermitian Cholesky, symmetric LDL, LU, or QR), and a named type forces one.</li><li><code>type</code> is one of <code>'auto'</code>, <code>'diagonal'</code>, <code>'triangular'</code>, <code>'chol'</code>, <code>'ldl'</code>, <code>'lu'</code>, <code>'qr'</code>; <code>options.triangular</code> hints <code>'upper'</code> or <code>'lower'</code> for the triangular type.</li><li>Solve calls are read-only on the object, so one factorization serves many right-hand sides.</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>type</code> — the forced decomposition (default <code>'auto'</code>).</li><li><code>options.triangular</code> — upper/lower hint for <code>type: 'triangular'</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const d = decomposition([
   [2, 0],
   [0, 4],
 ]);
 d.solve([2, 8]); // =&gt; [1, 2]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const qrD = decomposition(
   [
     [1, 1],
@@ -76,8 +76,8 @@ d.solve([2, 8]); // =&gt; [1, 2]</code></pre>
   'qr'
 );
 typeof qrD.factors.R; // =&gt; 'object'</code></pre>
-<h2>See Also</h2>
-<p><a href="../../../functions/cas/j-l/lu.html"><code>lu</code></a>, <code>qr</code>, and <code>chol</code> in the matrix/bridge category expose the single decompositions directly.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../../functions/cas/j-l/lu.html"><code>lu</code></a>, <a href="../../../functions/factories/m-r/qr.html"><code>qr</code></a>, and <a href="../c-1/chol.html"><code>chol</code></a> in the matrix/bridge category expose the single decompositions directly.</p>
 </div>
 </body>
 </html>

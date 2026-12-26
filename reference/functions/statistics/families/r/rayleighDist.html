@@ -48,26 +48,26 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; rayleighDist</div>
 </header>
-<h1>rayleighDist</h1>
+<h1 id="rayleighdist">rayleighDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/rayleigh.ts"><code>statistics/src/families/rayleigh.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">rayleighDist(sigma: number): Distribution</code></pre>
 <p>Continuous Rayleigh distribution with scale <code>sigma</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The scale <code>sigma</code> must be positive.</li><li>The density is <code>(x/sigma^2) exp(-x^2/(2 sigma^2))</code> on <code>[0, Infinity)</code>.</li><li>The mean is <code>sigma sqrt(pi/2)</code> and the variance is <code>(4-pi)/2 sigma^2</code>; the mode is <code>sigma</code>.</li><li><code>rayleighDist(sigma)</code> is the distribution of the Euclidean norm of a two-dimensional isotropic normal with standard deviation <code>sigma</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">rayleighDist(2).mean; // =&gt; 2.5066282746310002
 rayleighDist(2).variance; // =&gt; 1.7168146928204138
 rayleighDist(2).pdf(2); // =&gt; 0.3032653298563167
 rayleighDist(2).cdf(2); // =&gt; 0.3934693402873666</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">rayleighDist(2).mode; // =&gt; 2
 rayleighDist(2).median(); // =&gt; 2.3548200450309493
 rayleighDist(2).skewness; // =&gt; 0.6311106578189364</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../w-z/weibullDist.html"><code>weibullDist</code></a>, <a href="../m/maxwellDist.html"><code>maxwellDist</code></a>, <a href="../r/riceDist.html"><code>riceDist</code></a>, and <a href="../h-j/hoytDist.html"><code>hoytDist</code></a>.</p>
 </div>
 </body>

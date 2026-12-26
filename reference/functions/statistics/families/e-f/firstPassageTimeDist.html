@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; firstPassageTimeDist</div>
 </header>
-<h1>firstPassageTimeDist</h1>
+<h1 id="firstpassagetimedist">firstPassageTimeDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/extended-families/passage-laws.ts"><code>statistics/src/families/extended-families/passage-laws.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">firstPassageTimeDist(process: DiscreteMarkovProcessSpec | ContinuousMarkovProcessSpec, targets: number | readonly number[]): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="../c-d/coxianDist.html"><code>coxianDist</code></a></p>
 <p>Distribution of the first-passage time of a finite Markov chain.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The process is a <code>DiscreteMarkovProcess</code> or <code>ContinuousMarkovProcess</code>; <code>targets</code> is a 0-based state or list.</li><li>The chain must reach a target with probability 1.</li><li>The time is a discrete law for a discrete-time chain and a phase-type law for a continuous-time chain.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">firstPassageTimeDist(
   DiscreteMarkovProcess(0, [
     [0.5, 0.5],
@@ -67,8 +67,8 @@ th { background: var(--surface); }
   ]),
   1
 ).mean; // =&gt; 2</code></pre>
-<h2>See Also</h2>
-<p><a href="../c-d/coxianDist.html"><code>coxianDist</code></a>, <a href="../h-j/hypoexponentialDist.html"><code>hypoexponentialDist</code></a>, <a href="../g/geometricDist.html"><code>geometricDist</code></a>, and <code>DiscreteMarkovProcess</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../c-d/coxianDist.html"><code>coxianDist</code></a>, <a href="../h-j/hypoexponentialDist.html"><code>hypoexponentialDist</code></a>, <a href="../g/geometricDist.html"><code>geometricDist</code></a>, and <a href="../../stochastic-processes/a-d/DiscreteMarkovProcess.html"><code>DiscreteMarkovProcess</code></a>.</p>
 </div>
 </body>
 </html>

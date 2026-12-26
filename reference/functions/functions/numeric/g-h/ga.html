@@ -48,23 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; ga</div>
 </header>
-<h1>ga</h1>
+<h1 id="ga">ga</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/global-search/genetic-search.ts"><code>functions/src/numeric/global-search/genetic-search.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">ga(fun: (x: number[]) =&gt; number, nvars: number, opts: GaOptions = {}): GaResult</code></pre>
 <p>Genetic algorithm minimization with constraints (MATLAB <code>ga</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ga(fun, nvars, opts?)</code> evolves a population over the bounds and linear constraints, with Deb's 2000 rule for nonlinear constraints (feasible beats infeasible, smaller violation wins), and returns the best member with the last population.</li><li><code>opts.lb</code>/<code>opts.ub</code> bound, <code>opts.intcon</code> (zero-based indices) forces integrality as far as rounding allows, and the <code>A</code>/<code>b</code>/<code>Aeq</code>/<code>beq</code> fields name the linear constraints; the result carries the fields of the MATLAB <code>ga</code> output where the solver reports them.</li><li>A fixed seed reproduces the run; an unknown option throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Integer minimization finds the exact <code>(0, 2)</code>:</p>
 <pre><code class="language-ts">ga((x) =&gt; x[0] ** 2 + (x[1] - 2) ** 2, 2, { lb: [-5, -5], ub: [5, 5], intcon: [0, 1], seed: 1 }).x; // =&gt; [0, 2]</code></pre>
 <p>Without integrality the result approximates:</p>
-<pre><code class="language-ts">ga((x) =&gt; x[0] ** 2 + (x[1] - 2) ** 2, 2, { lb: [-5, -5], ub: [5, 5] }).x;
-// =&gt; [0.000060925300925722116, 1.9998201161190554]</code></pre>
-<h2>See Also</h2>
+<pre><code class="language-ts">ga((x) =&gt; x[0] ** 2 + (x[1] - 2) ** 2, 2, { lb: [-5, -5], ub: [5, 5] }).x; // =&gt; [0.000060925300925722116, 1.9998201161190554]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="gamultiobj.html"><code>gamultiobj</code></a> evolves a Pareto front, <a href="../d/differentialEvolution.html"><code>differentialEvolution</code></a> is the SciPy-style cousin, and <a href="../p/particleswarm.html"><code>particleswarm</code></a> is the other population search.</p>
 </div>
 </body>

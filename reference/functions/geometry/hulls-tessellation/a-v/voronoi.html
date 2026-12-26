@@ -48,17 +48,17 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">hulls-tessellation</a> &rsaquo; voronoi</div>
 </header>
-<h1>voronoi</h1>
+<h1 id="voronoi">voronoi</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/hulls-tessellation/voronoi.ts"><code>geometry/src/hulls-tessellation/voronoi.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">voronoi(pointsInput: NativeMatrixInput&lt;number[][]&gt;): VoronoiResult</code></pre>
 <p>2-D Voronoi diagram as a structured result.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>voronoi(points)</code> returns <code>{ vertices, simplices, regions }</code>: finite circumcenter vertices, the Delaunay simplices each vertex belongs to, and per-point region vertex lists.</li><li>Regions are the raw circumcenter adjacency, <strong>not</strong> clipped to a box (unlike <code>voronoiDiagram</code> in shapes, which clips against bounds).</li><li>Point indices in a region order by insertion, not by a walk around the cell.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const v = voronoi([
   [0, 0],
   [2, 0],
@@ -68,8 +68,8 @@ th { background: var(--surface); }
 v.vertices.length; // =&gt; 2
 v.regions; // =&gt; [[0, 1], [0], [0, 1], [1]]</code></pre>
 <p>The four corner cells share the two circumcenter vertices at the square's center.</p>
-<h2>See Also</h2>
-<p><code>voronoin</code> (spatial) extends to N-D with the infinity vertex; <code>voronoiDiagram</code> (shapes) clips to a box.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../spatial/b-v/voronoin.html"><code>voronoin</code></a> (spatial) extends to N-D with the infinity vertex; <a href="../../shapes/p-x/voronoiDiagram.html"><code>voronoiDiagram</code></a> (shapes) clips to a box.</p>
 </div>
 </body>
 </html>

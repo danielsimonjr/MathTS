@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; chromaticPolynomial</div>
 </header>
-<h1>chromaticPolynomial</h1>
+<h1 id="chromaticpolynomial">chromaticPolynomial</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1659/paths-cycles-covers.ts"><code>functions/src/graph/parity-1659/paths-cycles-covers.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,13 +58,13 @@ chromaticPolynomial(input: GraphInput, k: number): number
 chromaticPolynomial(input: GraphInput, k?: number): number[] | number</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/allCycles.html"><code>allCycles</code></a> · <a href="../a-b/allPaths.html"><code>allPaths</code></a> · <a href="canonicalGraph.html"><code>canonicalGraph</code></a> · <a href="../f-1/findEulerianCycle.html"><code>findEulerianCycle</code></a> · <a href="../f-1/findHamiltonianCycle.html"><code>findHamiltonianCycle</code></a> · <a href="../f-1/findIndependentVertexSet.html"><code>findIndependentVertexSet</code></a> · <a href="../f-1/findVertexCover.html"><code>findVertexCover</code></a> · <a href="../i-1/isHamiltonianGraph.html"><code>isHamiltonianGraph</code></a></p>
 <p>Chromatic polynomial of a graph.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Without <code>k</code>, returns the exact coefficients in ascending power order, so <code>P(G, k) = sum_i c_i k^i</code>.</li><li>With <code>k</code>, evaluates the polynomial at that value.</li><li>A graph with a self-loop has the polynomial <code>0</code>, because no proper coloring exists.</li><li>The triangle gives <code>k^3 - 3k^2 + 2k</code>, whose coefficients are <code>[0, 2, -3, 1]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">chromaticPolynomial(completeGraph(3)); // =&gt; [0,2,-3,1]
 chromaticPolynomial(cycleGraph(3), 4); // =&gt; 24</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../v-1/vertexChromaticNumber.html"><code>vertexChromaticNumber</code></a>, <a href="../e/edgeChromaticNumber.html"><code>edgeChromaticNumber</code></a>, <a href="../g-1/graphColoring.html"><code>graphColoring</code></a>.</p>
 </div>
 </body>

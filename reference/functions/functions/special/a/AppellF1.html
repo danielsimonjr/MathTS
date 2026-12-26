@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; AppellF1</div>
 </header>
-<h1>AppellF1</h1>
+<h1 id="appellf1">AppellF1</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/integrals-and-elliptic/appell-series.ts"><code>functions/src/special/integrals-and-elliptic/appell-series.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">AppellF1(a: number, b1: number, b2: number, c: number, x: Scalar, y: Scalar): Scalar</code></pre>
 <p><strong>See Also:</strong> <a href="AppellF2.html"><code>AppellF2</code></a> · <a href="AppellF3.html"><code>AppellF3</code></a> · <a href="AppellF4.html"><code>AppellF4</code></a></p>
 <p>Appell hypergeometric function <code>F1(a; b1, b2; c; x, y)</code> of two variables.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>DLMF chapter 16 (Mathematica <code>AppellF1</code>). Near the origin the double series is summed; outside it is continued along the ray <code>t (x, y)</code>, <code>0 &lt; t &lt;= 1</code>, by solving the linear differential system that the partial differential equations of DLMF 16.14 give.</li><li>The parameters are real. Singular arguments of the continuation are passed below the real axis.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">AppellF1(1, 1, 1, 1, 0.2, 0.3); // =&gt; 1.785714285714283</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="AppellF2.html"><code>AppellF2</code></a>, <a href="AppellF3.html"><code>AppellF3</code></a>.</p>
 </div>
 </body>

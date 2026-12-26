@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; dirichletEta</div>
 </header>
-<h1>dirichletEta</h1>
+<h1 id="dirichleteta">dirichletEta</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/hurwitz-eta-bernoulli-euler.ts"><code>functions/src/special/gamma-zeta/hurwitz-eta-bernoulli-euler.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">dirichletEta(s: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="../h-2/hurwitzZeta.html"><code>hurwitzZeta</code></a></p>
 <p>Dirichlet eta function <code>eta(s) = (1 - 2^(1-s)) zeta(s)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>All real <code>s</code>: Borwein's alternating-series algorithm for <code>s &gt;= 0</code> and the functional equation of <code>zeta</code> for <code>s &lt; 0</code>, where the alternating series cancels. <code>eta(1) = ln 2</code>, and the pole of <code>zeta</code> at 1 is removed.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">dirichletEta(1); // =&gt; 0.6931471805599453
 dirichletEta(2); // =&gt; 0.8224670334241134</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../h-2/hurwitzZeta.html"><code>hurwitzZeta</code></a>.</p>
 </div>
 </body>

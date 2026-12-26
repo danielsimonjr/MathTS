@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">survival-analysis</a> &rsaquo; survival</div>
 </header>
-<h1>survival</h1>
+<h1 id="survival">survival</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/survival-analysis/kaplan-meier.ts"><code>statistics/src/survival-analysis/kaplan-meier.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,22 @@ th { background: var(--surface); }
 <pre><code class="language-ts">survival(times: readonly number[] | Float64Array, opts?: SurvivalOptions): SurvivalResult</code></pre>
 <p><strong>See Also:</strong> <a href="survivalModelFit.html"><code>survivalModelFit</code></a></p>
 <p>Kaplan-Meier survival curve, Nelson-Aalen cumulative hazard and Greenwood bounds of right-censored times.</p>
-<h2>Details</h2>
-<ul><li><code>survival(times, opts)</code> returns <code>{ time, survival, cumHazard, se, lower, upper, atRisk, events, censored, medianSurvival, evaluate }</code>; <code>evaluate(point, fn)</code> evaluates the curve.</li><li><code>censoring</code> (<code>1</code> event, <code>0</code> censored) or the Wolfram form <code>event</code> marks the observations; <code>weights</code> gives one strictly positive weight per time, <code>alpha</code> (default 0.05) the bound level and <code>confType</code> the bound method.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">const r = survival([1, 1.5, 2.5, 4, 6], [1, 0, 1, 1, 1]);
-r.survival; // =&gt; [0.8, 0.6000000000000001, 0.4000000000000001, 0.20000000000000004, 0]
-r.cumHazard; // =&gt; [0.2, 0.45, 0.7833333333333333, 1.2833333333333332, 2.283333333333333]</code></pre>
-<h2>See Also</h2>
+<h2 id="details">Details</h2>
+<ul><li><code>survival(times, opts)</code> returns <code>{ time, survival, cumHazard, se, lower, upper, atRisk, events, censored, medianSurvival, evaluate }</code>; <code>evaluate(t)</code> gives the estimated survival probability at time <code>t</code>.</li><li>Use at most one indicator vector. In <code>event</code>, 1 means an observed event and 0 means right-censored. In <code>censoring</code>, 1 means right-censored and 0 means an observed event. Without either vector, all times count as events.</li><li><code>weights</code> gives one strictly positive weight per time. <code>alpha</code> defaults to 0.05 for 95% pointwise confidence intervals. <code>confType</code> selects <code>'log-log'</code> (default), <code>'plain'</code> or <code>'log'</code>.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">const r = survival([1, 1.5, 2.5, 4, 6], { event: [1, 0, 1, 1, 1] });
+r.time; // =&gt; [1, 2.5, 4, 6]
+r.atRisk; // =&gt; [5, 3, 2, 1]
+r.survival; // =&gt; [0.8, 0.5333333333333334, 0.2666666666666667, 0]
+r.medianSurvival; // =&gt; 4</code></pre>
+<h3 id="options">Options</h3>
+<p>The same observation leaves follow-up at time 1.5. Censoring reduces the number at risk at the next event, while the survival estimate stays at 0.8 until then.</p>
+<pre><code class="language-ts">const fit = survival([1, 1.5, 2.5, 4, 6], { censoring: [0, 1, 0, 0, 0] });
+fit.numCensored; // =&gt; 1
+fit.evaluate(1.5); // =&gt; 0.8
+fit.evaluate(2.5); // =&gt; 0.5333333333333334</code></pre>
+<h2 id="see-also">See Also</h2>
 <p>The Wolfram object form is <a href="survivalModelFit.html"><code>survivalModelFit</code></a>; <a href="coxphfit.html"><code>coxphfit</code></a> fits a regression on the same times; <a href="distfcn.html"><code>distfcn</code></a> evaluates a fitted law.</p>
 </div>
 </body>

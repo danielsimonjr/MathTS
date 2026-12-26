@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; h2Norm</div>
 </header>
-<h1>h2Norm</h1>
+<h1 id="h2norm">h2Norm</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/analysis.ts"><code>functions/src/control/analysis.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">h2Norm(sys: LtiModelInput): number</code></pre>
 <p><strong>See Also:</strong> <a href="../a-c/controllabilityMatrix.html"><code>controllabilityMatrix</code></a> · <a href="../a-c/ctrb.html"><code>ctrb</code></a> · <a href="../d/damp.html"><code>damp</code></a> · <a href="../d/dcgain.html"><code>dcgain</code></a> · <a href="hinfNorm.html"><code>hinfNorm</code></a> · <a href="../l-m/ltiNorm.html"><code>ltiNorm</code></a> · <a href="../n-o/observabilityMatrix.html"><code>observabilityMatrix</code></a> · <a href="../n-o/obsv.html"><code>obsv</code></a></p>
 <p>H2 system norm of a model.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>Infinity</code> for an unstable model, and for a continuous-time model that is not strictly proper.</li><li>The norm of <code>1 / (s + 1)</code> is <code>1 / sqrt(2)</code>.</li><li>The model may be continuous or discrete time.</li><li><a href="../l-m/ltiNorm.html"><code>ltiNorm</code></a> selects the norm by argument.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">h2Norm(tf([1], [1, 1])); // =&gt; 0.7071067811865476</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../l-m/ltiNorm.html"><code>ltiNorm</code></a>, <a href="hinfNorm.html"><code>hinfNorm</code></a>, <a href="../i-k/isStableSystem.html"><code>isStableSystem</code></a>.</p>
 </div>
 </body>

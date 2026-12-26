@@ -48,25 +48,25 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; binomialDist</div>
 </header>
-<h1>binomialDist</h1>
+<h1 id="binomialdist">binomialDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/binomial.ts"><code>statistics/src/families/binomial.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">binomialDist(n: number, p: f64): Distribution</code></pre>
 <p>Discrete binomial distribution: the number of successes in <code>n</code> independent trials.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>n</code> must be a non-negative integer and <code>p</code> must lie in <code>[0, 1]</code>; otherwise the constructor throws.</li><li>The PMF is <code>C(n,k) p^k (1-p)^(n-k)</code>; the CDF is a regularized incomplete beta function.</li><li>The mean is <code>n*p</code> and the variance is <code>n*p*(1-p)</code>; the skewness is <code>(1-2p)/sqrt(n p (1-p))</code>.</li><li>The mode is <code>floor((n+1)p)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">binomialDist(10, 0.5).mean; // =&gt; 5
 binomialDist(10, 0.5).pmf(5); // =&gt; 0.24609374999999936
 binomialDist(10, 0.5).cdf(5); // =&gt; 0.6230468749999991</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">binomialDist(10, 0.5).variance; // =&gt; 2.5
 binomialDist(10, 0.5).skewness; // =&gt; 0
 binomialDist(10, 0.5).mode; // =&gt; 5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-b/bernoulliDist.html"><code>bernoulliDist</code></a>, <a href="../p-q/poissonDist.html"><code>poissonDist</code></a>, <a href="../n-o/negativeBinomialDist.html"><code>negativeBinomialDist</code></a>, and <a href="../a-b/betaBinomialDist.html"><code>betaBinomialDist</code></a>.</p>
 </div>
 </body>

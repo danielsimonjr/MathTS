@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-api</a> &rsaquo; trainClassifier</div>
 </header>
-<h1>trainClassifier</h1>
+<h1 id="trainclassifier">trainClassifier</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-api/reliability-classifier.ts"><code>statistics/src/distribution-api/reliability-classifier.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">trainClassifier(features: readonly (readonly f64[])[], labels: readonly (string | number)[], opts?: TrainClassifierOptions): ClassifierFunction</code></pre>
 <p><strong>See Also:</strong> <a href="../b-i/birnbaumImportance.html"><code>birnbaumImportance</code></a></p>
 <p>Train a classifier from labeled feature vectors (Gaussian Naive Bayes, LDA or kNN).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>trainClassifier(features, labels, opts?)</code> takes an <code>n x d</code> feature matrix and one label per row; <code>method</code> is 'naiveBayes' (default), 'lda' or 'knn' (with <code>k</code>), and <code>regularization</code> guards the covariance.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">trainClassifier(
   [
     [1, 1],
@@ -70,7 +70,7 @@ th { background: var(--surface); }
   ['a', 'a', 'b', 'b'],
   { method: 'knn', k: 1 }
 ).method; // =&gt; 'knn'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><code>ClassifierFunction</code> is the trained object.</p>
 </div>
 </body>

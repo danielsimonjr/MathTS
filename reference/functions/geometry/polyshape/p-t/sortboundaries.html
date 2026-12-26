@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">polyshape</a> &rsaquo; sortboundaries</div>
 </header>
-<h1>sortboundaries</h1>
+<h1 id="sortboundaries">sortboundaries</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/polyshape/polyshape.ts"><code>geometry/src/polyshape/polyshape.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">sortboundaries(ps: Polyshape, criterion?: PolyshapeSortCriterion, direction?: PolyshapeSortDirection): Polyshape</code></pre>
 <p><strong>See Also:</strong> <a href="../a-o/addboundary.html"><code>addboundary</code></a> · <a href="../a-o/boundary.html"><code>boundary</code></a> · <a href="../a-o/boundaryshape.html"><code>boundaryshape</code></a> · <a href="../a-o/holes.html"><code>holes</code></a> · <a href="../a-o/inpolygon.html"><code>inpolygon</code></a> · <a href="../a-o/isInterior.html"><code>isInterior</code></a> · <a href="../a-o/ishole.html"><code>ishole</code></a> · <a href="../a-o/isinterior-2.html"><code>isinterior</code></a></p>
 <p>Sorts the boundaries of a polyshape by a criterion.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>sortboundaries(ps, criterion?, direction?)</code> orders the stored boundary rings by <code>'area'</code> (default), <code>'centroid'</code> (distance from the origin) or <code>'perimeter'</code>, ascending (default) or <code>'descend'</code>.</li><li>The result polyshape keeps the same simplified flag; the boundary indices used elsewhere re-number to the new order.</li><li>Unknown criteria or directions throw.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const withHole = polyshape([
   [0, 0],
   [4, 0],
@@ -73,9 +73,9 @@ th { background: var(--surface); }
 ]);
 sortboundaries(withHole).numboundaries(); // =&gt; 2</code></pre>
 <p>Sorting re-orders the rings (hole last, being the smaller area) without changing the surface.</p>
-<h2>See Also</h2>
-<p><code>sortregions</code> orders the split regions instead; <code>boundary</code> reads the rings in the stored order.</p>
-<h2>Possible Issues</h2>
+<h2 id="see-also">See Also</h2>
+<p><a href="sortregions.html"><code>sortregions</code></a> orders the split regions instead; <a href="../a-o/boundary.html"><code>boundary</code></a> reads the rings in the stored order.</p>
+<h2 id="possible-issues">Possible Issues</h2>
 <ul><li>Re-ordering a polyshape invalidates the boundary indices any earlier <code>boundary(ps, id)</code> call relied on.</li></ul>
 </div>
 </body>

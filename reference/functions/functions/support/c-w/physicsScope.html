@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">support</a> &rsaquo; physicsScope</div>
 </header>
-<h1>physicsScope</h1>
+<h1 id="physicsscope">physicsScope</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/support/evaluate.ts"><code>functions/src/support/evaluate.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">physicsScope(scope?: Record&lt;string, unknown&gt; | Scope, options?: PhysicsScopeOptions): Record&lt;string, unknown&gt; | Scope</code></pre>
 <p><strong>See Also:</strong> <a href="compileExpr.html"><code>compileExpr</code></a> · <code>createInstanceEvaluator</code> · <a href="evaluate.html"><code>evaluate</code></a> · <a href="parse.html"><code>parse</code></a> · <a href="parser.html"><code>parser</code></a> · <a href="reviver.html"><code>reviver</code></a></p>
 <p>A scope with CODATA physics constants (<code>e0</code>, <code>G</code>, <code>c</code>, <code>hbar</code>, …).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The default scope reads <code>G</code>, <code>c</code>, and <code>hbar</code> as units (gauss, speed of light, hectobar); <code>physicsScope</code> binds them to the constants.</li><li>Bare <code>e</code> is not rebound (it stays Euler's number); <code>charge: 'scalar'</code> binds <code>e0</code> as the plain SI magnitude.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">evaluate('e0', physicsScope(undefined, { charge: 'scalar' })); // =&gt; 1.602176634e-19</code></pre>
-<h2>See Also</h2>
-<p><code>evaluate</code>, <code>config</code>, and <code>unitTable</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="evaluate.html"><code>evaluate</code></a>, <a href="config.html"><code>config</code></a>, and <a href="unitTable.html"><code>unitTable</code></a>.</p>
 </div>
 </body>
 </html>

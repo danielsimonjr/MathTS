@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; WeierstrassP</div>
 </header>
-<h1>WeierstrassP</h1>
+<h1 id="weierstrassp">WeierstrassP</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/integrals-and-elliptic/elliptic-extended.ts"><code>functions/src/special/integrals-and-elliptic/elliptic-extended.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -60,14 +60,14 @@ WeierstrassP(z: Complex, g2: number, g3: number): Complex
 WeierstrassP(z: number | Complex, g2OrPair: number | readonly [number, number], g3Opt?: number): number | Complex</code></pre>
 <p><strong>See Also:</strong> <a href="../a/ArithmeticGeometricMean.html"><code>ArithmeticGeometricMean</code></a> · <a href="../e/EllipticTheta.html"><code>EllipticTheta</code></a> · <a href="../i-1/InverseWeierstrassP.html"><code>InverseWeierstrassP</code></a> · <a href="../a/agm.html"><code>agm</code></a></p>
 <p>Weierstrass elliptic function <code>P(z | g2, g3)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Invariants <code>(g2, g3)</code> may be positive, negative or have a zero discriminant; the implementation switches between Jacobi elliptic functions and Carlson <code>RF</code> with an incomplete first kind (DLMF chapter 23). Real arguments give a number, complex ones a <code>Complex</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">WeierstrassP(1.5, 1, 0); // =&gt; 0.5668205194485405</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">WeierstrassP(1, 2, 3); // =&gt; 1.2144337093687325</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-1/InverseWeierstrassP.html"><code>InverseWeierstrassP</code></a>, <a href="WeierstrassZeta.html"><code>WeierstrassZeta</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; fromDigits</div>
 </header>
-<h1>fromDigits</h1>
+<h1 id="fromdigits">fromDigits</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/digits.ts"><code>functions/src/numbertheory/parity-1662/digits.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -59,19 +59,19 @@ fromDigits(input: readonly number[] | RealDigitsResult | string, base?: number |
 fromDigits(input: readonly (number | bigint)[] | RealDigitsResult | string, base: number | bigint | MixedRadixBase = 10): number | bigint</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/baseDecode.html"><code>baseDecode</code></a> · <a href="../a-b/baseEncode.html"><code>baseEncode</code></a> · <a href="../a-b/byteArray.html"><code>byteArray</code></a> · <a href="../c-e/characterCounts.html"><code>characterCounts</code></a> · <a href="../c-e/digitCount.html"><code>digitCount</code></a> · <a href="fromCharacterCode.html"><code>fromCharacterCode</code></a> · <a href="fromRomanNumeral.html"><code>fromRomanNumeral</code></a> · <a href="../i-l/integerExponent.html"><code>integerExponent</code></a></p>
 <p>Reconstruct a number from digits, a real-digits object, or a based string.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fromDigits(input, base)</code> evaluates digits in the given radix, which defaults to 10; carries outside <code>0..base-1</code> are folded naturally.</li><li>It accepts a digit array, a <code>{ digits, exponent }</code> result from <code>realDigits</code>, or a string with optional sign and radix point.</li><li>A bigint digit array or bigint base returns an exact bigint; a <code>MixedRadixBase</code> supports mixed-radix digits.</li><li>An invalid string digit or base below 2 throws <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">fromDigits([1, 2, 3, 4]); // =&gt; 1234
 fromDigits([1, 15], 10); // =&gt; 25</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">fromDigits([1n, 0n, 1n], 2n); // =&gt; 5n
 fromDigits('ff', 16); // =&gt; 255</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">fromDigits('-101.1', 2); // =&gt; -5.5</code></pre>
-<h2>See Also</h2>
-<p><a href="../r-t/realDigits.html"><code>realDigits</code></a> and <code>integerDigits</code> for the inverse direction, and <a href="../m-o/mixedRadix.html"><code>mixedRadix</code></a> for a list of radices.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../r-t/realDigits.html"><code>realDigits</code></a> and <a href="../../typed/i-1/integerDigits.html"><code>integerDigits</code></a> for the inverse direction, and <a href="../m-o/mixedRadix.html"><code>mixedRadix</code></a> for a list of radices.</p>
 </div>
 </body>
 </html>

@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; sobel</div>
 </header>
-<h1>sobel</h1>
+<h1 id="sobel">sobel</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-spatial/derivatives.ts"><code>functions/src/image/img-spatial/derivatives.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-spatial/derivatives.ts"><code>image/src/img-spatial/derivatives.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">sobel(input: NDImage, options: SobelOptions = {}): NDImage</code></pre>
+<pre><code class="language-ts">sobel(input: NDImage, options?: SobelOptions): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="../f/fibermetric.html"><code>fibermetric</code></a> · <a href="../m/maxhessiannorm.html"><code>maxhessiannorm</code></a></p>
 <p>Sobel derivative filter along one axis, or the gradient magnitude (<code>scipy.ndimage.sobel</code>, Mathcad <code>sobel</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>sobel(input, options?)</code> correlates <code>[-1, 0, 1]</code> along the differentiation axis and <code>[1, 2, 1]</code> along every orthogonal axis.</li><li><code>options.axis</code> is an integer (default <code>-1</code>, the last axis) or the string <code>'magnitude'</code>, which computes the Euclidean norm of the per-axis derivatives (Mathcad parity).</li><li>Options: <code>mode</code> (default <code>'reflect'</code>) and <code>cval</code>; an empty input returns an empty array, and an out-of-bounds axis throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The vertical derivative of two columns two apart.</p>
 <pre><code class="language-ts">sobel(
   [
@@ -68,7 +68,7 @@ th { background: var(--surface); }
   ],
   { mode: 'constant', cval: 0 }
 ); // =&gt; [[6,0,-6],[6,0,-6]]</code></pre>
-<h3>Options</h3>
+<h3 id="options">Options</h3>
 <p>The magnitude of the 3x3 delta.</p>
 <pre><code class="language-ts">sobel(
   [
@@ -78,7 +78,7 @@ th { background: var(--surface); }
   ],
   { axis: 'magnitude' }
 ); // =&gt; [[1.4142135623730951,2,1.4142135623730951],[2,0,2],[1.4142135623730951,2,1.4142135623730951]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-q/prewitt.html"><code>prewitt</code></a> replaces the smoothing taps <code>[1, 2, 1]</code> with <code>[1, 1, 1]</code>, and <a href="../g/gaussianGradientMagnitude.html"><code>gaussianGradientMagnitude</code></a> smooths the gradient at a scale.</p>
 </div>
 </body>

@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; binaryPropagation</div>
 </header>
-<h1>binaryPropagation</h1>
+<h1 id="binarypropagation">binaryPropagation</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-morph/nd-binary.ts"><code>functions/src/image/img-morph/nd-binary.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-morph/nd-binary.ts"><code>image/src/img-morph/nd-binary.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">binaryPropagation(input: NDImage, options: NDPropagationOptions = {}): NDImage</code></pre>
+<pre><code class="language-ts">binaryPropagation(input: NDImage, options?: NDPropagationOptions): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="binaryClosing.html"><code>binaryClosing</code></a> · <a href="binaryDilation.html"><code>binaryDilation</code></a> · <a href="binaryErosion.html"><code>binaryErosion</code></a> · <a href="binaryFillHoles.html"><code>binaryFillHoles</code></a> · <a href="binaryHitOrMiss.html"><code>binaryHitOrMiss</code></a> · <a href="binaryOpening.html"><code>binaryOpening</code></a></p>
 <p>Floods from seeds under a mask: dilates until the mask is stable (<code>scipy.ndimage.binary_propagation</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>binaryPropagation(input, options?)</code> dilates <code>input</code> repeatedly inside <code>mask</code> until nothing changes; the result is the mask region connected to the seeds.</li><li>Options follow <a href="binaryDilation.html"><code>binaryDilation</code></a> with <code>iterations</code> forced to run to the stable state: <code>structure</code>, <code>mask</code> (required to bound the growth), <code>borderValue</code>, <code>origin</code>, and <code>axes</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>One seed in a fully-true mask floods to the whole block.</p>
 <pre><code class="language-ts">binaryPropagation(
   [
@@ -76,8 +76,8 @@ th { background: var(--surface); }
     borderValue: 0,
   }
 ); // =&gt; [[1,1,1],[1,1,1],[1,1,1]]</code></pre>
-<h2>See Also</h2>
-<p><a href="binaryFillHoles.html"><code>binaryFillHoles</code></a> floods the background instead, and <a href="../i-4/imreconstruct.html"><code>imreconstruct</code></a> is the grey reconstruction.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="binaryFillHoles.html"><code>binaryFillHoles</code></a> floods the background instead, and <a href="../i-5/imreconstruct.html"><code>imreconstruct</code></a> is the grey reconstruction.</p>
 </div>
 </body>
 </html>

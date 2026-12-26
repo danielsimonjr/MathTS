@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; BiquadraticFilterModel</div>
 </header>
-<h1>BiquadraticFilterModel</h1>
+<h1 id="biquadraticfiltermodel">BiquadraticFilterModel</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/wolfram-filter-design.ts"><code>functions/src/signal/filters/wolfram-filter-design.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/wolfram-filter-design.ts"><code>signal/src/signal/filters/wolfram-filter-design.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">BiquadraticFilterModel(spec: | readonly [omega: number, q: number] | readonly [type: BiquadraticType, params: readonly [number, number]] | readonly [type: BiquadraticGainType, params: readonly [number, number], gain: number]): BiquadraticFilterModelResult</code></pre>
+<pre><code class="language-ts">BiquadraticFilterModel(spec: readonly [omega: number, q: number] | readonly [type: BiquadraticType, params: readonly [number, number]] | readonly [type: BiquadraticGainType, params: readonly [number, number], gain: number]): BiquadraticFilterModelResult</code></pre>
 <p><strong>See Also:</strong> <a href="../d-1/DifferentiatorFilter.html"><code>DifferentiatorFilter</code></a> · <a href="../e/EquirippleFilterKernel.html"><code>EquirippleFilterKernel</code></a> · <a href="../f-1/FrequencySamplingFilterKernel.html"><code>FrequencySamplingFilterKernel</code></a> · <a href="../g-h/HilbertFilter.html"><code>HilbertFilter</code></a></p>
 <p>Second-order analog biquad filter model.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>BiquadraticFilterModel([{omega, q}])</code> designs the analog second-order filter with denominator <code>s² + (omega / q) s + omega²</code>, matching the Wolfram <code>BiquadraticFilterModel</code>.</li><li>The first element can also name the response: <code>'Lowpass'</code> (numerator <code>omega²</code>), <code>'Highpass'</code> (<code>s²</code>), <code>'Bandpass'</code> (<code>(omega / q) s</code>), <code>'Bandstop'</code> (<code>s² + omega²</code>), <code>'Allpass'</code> (<code>s² - (omega / q) s + omega²</code>), or <code>Peaking</code>, <code>LowShelf</code> and <code>HighShelf</code>, which take the amplitude gain <code>g</code> as their second parameter.</li><li>The result carries both <code>{ b, a }</code> and the zero-pole-gain form.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const f = BiquadraticFilterModel([2, 3]);
 f.b; // =&gt; [4]
 f.a; // =&gt; [1, 0.6666666666666666, 4]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">BiquadraticFilterModel(['Lowpass', [2, 3]]).b; // =&gt; [4]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e/EquirippleFilterKernel.html"><code>EquirippleFilterKernel</code></a> designs the FIR form of the same responses.</p>
 </div>
 </body>

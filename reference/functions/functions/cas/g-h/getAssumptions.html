@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; getAssumptions</div>
 </header>
-<h1>getAssumptions</h1>
+<h1 id="getassumptions">getAssumptions</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-core/assumptions.ts"><code>functions/src/cas/symbolic-core/assumptions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">getAssumptions(varName: string): Set&lt;string&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../a-1/assume.html"><code>assume</code></a> · <a href="../a-2/assumeAlso.html"><code>assumeAlso</code></a> · <a href="../a-2/assumeFunction.html"><code>assumeFunction</code></a> · <a href="../c-1/clearAssumptions.html"><code>clearAssumptions</code></a> · <a href="getAssumptionBounds.html"><code>getAssumptionBounds</code></a> · <a href="hasAssumption.html"><code>hasAssumption</code></a></p>
 <p>The stored assumptions of a symbol.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>getAssumptions(varName)</code> returns the set of stored properties of the variable or function; the set is empty without assumptions.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">assume('x', 'PositiveReals');
 [...getAssumptions('x')].join(','); // =&gt; 'PositiveReals'
 clearAssumptions('x');</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="hasAssumption.html"><code>hasAssumption</code></a>, <a href="../c-1/clearAssumptions.html"><code>clearAssumptions</code></a>, <a href="../a-1/assume.html"><code>assume</code></a>.</p>
 </div>
 </body>

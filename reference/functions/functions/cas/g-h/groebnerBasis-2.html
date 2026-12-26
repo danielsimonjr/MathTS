@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; groebnerBasis-2</div>
 </header>
-<h1>groebnerBasis</h1>
+<h1 id="groebnerbasis">groebnerBasis</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-core/advanced.ts"><code>functions/src/cas/symbolic-core/advanced.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">groebnerBasis(polys: string[], vars: string[], options?: BuchbergerOptions): string[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-2/asymptotic.html"><code>asymptotic</code></a> · <a href="../c-2/curl.html"><code>curl</code></a> · <a href="../m/minimalPolynomial.html"><code>minimalPolynomial</code></a> · <a href="../n-o/odeGeneral.html"><code>odeGeneral</code></a> · <a href="../p-q/piecewise.html"><code>piecewise</code></a></p>
 <p>The reduced Gröbner basis (lowercase name).</p>
-<h2>Details</h2>
-<ul><li><code>groebnerBasis(polys, vars, options?)</code> computes the reduced Gröbner basis; <code>options.monomialOrder</code> is <code>'lex'</code>, <code>'grlex'</code> or <code>'grevlex'</code> and <code>options.modulus</code> is an optional prime. It is the same computation as <a href="#groebnerbasis">GroebnerBasis</a>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>groebnerBasis(polys, vars, options?)</code> computes the reduced Gröbner basis; <code>options.monomialOrder</code> is <code>'lex'</code>, <code>'grlex'</code> or <code>'grevlex'</code> and <code>options.modulus</code> is an optional prime. It is the same computation as <a href="GroebnerBasis.html"><code>GroebnerBasis</code></a>.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">groebnerBasis(['x^2 - y', 'y - 1'], ['x', 'y']); // =&gt; ['x^2 - 1', 'y - 1']</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="GroebnerBasis.html"><code>GroebnerBasis</code></a>, <a href="../e/Eliminate.html"><code>Eliminate</code></a>, <a href="../p-q/PolynomialReduce.html"><code>PolynomialReduce</code></a>.</p>
 </div>
 </body>

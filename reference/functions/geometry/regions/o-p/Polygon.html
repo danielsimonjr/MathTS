@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; Polygon</div>
 </header>
-<h1>Polygon</h1>
+<h1 id="polygon">Polygon</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/primitives.ts"><code>geometry/src/regions/primitives.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,25 +56,25 @@ th { background: var(--surface); }
 <pre><code class="language-ts">Polygon(verticesInput: NativeMatrixInput&lt;number[][]&gt;, holesInput?: readonly (readonly (readonly number[])[])[]): PolygonRegion</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/Ball.html"><code>Ball</code></a> · <a href="../c/Circle.html"><code>Circle</code></a> · <a href="../d-f/Disk.html"><code>Disk</code></a> · <a href="../g-h/HalfLine.html"><code>HalfLine</code></a> · <a href="../i-l/ImplicitRegion.html"><code>ImplicitRegion</code></a> · <a href="../i-l/InfiniteLine.html"><code>InfiniteLine</code></a> · <a href="../m-n/MeshRegion.html"><code>MeshRegion</code></a> · <a href="../r-1/RegularPolygon.html"><code>RegularPolygon</code></a></p>
 <p>2-D polygon region with optional holes (Mathematica <code>Polygon</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>verticesInput</code> is the outer ring (<code>N x 2</code>, <code>N &gt;= 3</code>); <code>holesInput</code> optionally holds additional hole rings.</li><li><code>measure()</code> is the exact area (outer ring minus holes); <code>boundaryMeasure()</code> is the total edge length over every ring.</li><li><code>contains</code> uses an exact point-in-rings test; <code>signedDistance</code> is the signed distance to the nearest edge (negative strictly inside, positive outside or inside a hole).</li><li>Sampling is exact area-weighted and uniform.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">Polygon([
   [0, 0],
   [2, 0],
   [2, 1],
   [0, 1],
 ]).measure(); // =&gt; 2</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">Polygon([
   [0, 0],
   [2, 0],
   [2, 1],
   [0, 1],
 ]).boundaryMeasure(); // =&gt; 6</code></pre>
-<h2>See Also</h2>
-<p><code>RegularPolygon</code>, <code>Triangle</code>, and <code>simplePolygonQ</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../r-1/RegularPolygon.html"><code>RegularPolygon</code></a>, <a href="../t-y/Triangle.html"><code>Triangle</code></a>, and <a href="../s/simplePolygonQ.html"><code>simplePolygonQ</code></a>.</p>
 </div>
 </body>
 </html>

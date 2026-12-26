@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; indexGraph</div>
 </header>
-<h1>indexGraph</h1>
+<h1 id="indexgraph">indexGraph</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/edge-accessors.ts"><code>functions/src/graph/parity-1660/edge-accessors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">indexGraph(input: GraphInput, start = 0): Graph</code></pre>
 <p><strong>See Also:</strong> <a href="../e/edgeContract.html"><code>edgeContract</code></a> · <a href="../e/edgeDelete.html"><code>edgeDelete</code></a> · <a href="../e/edgeIndex.html"><code>edgeIndex</code></a> · <a href="../e/edgeList.html"><code>edgeList</code></a> · <a href="../e/edgeRules.html"><code>edgeRules</code></a> · <a href="../e/edgeTaggedGraph.html"><code>edgeTaggedGraph</code></a> · <a href="../e/edgeTags.html"><code>edgeTags</code></a> · <a href="../e/edgeWeight.html"><code>edgeWeight</code></a></p>
 <p>Replace the vertex names by indices.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The default <code>start</code> of <code>0</code> removes the names, because an unnamed vertex is already its 0-based index.</li><li>Any other start names the vertices <code>String(start)</code>, <code>String(start + 1)</code>, and so on.</li><li>Edges, weights and attributes stay; a start that is not an integer throws <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">indexGraph(pathGraph(['a', 'b', 'c']), 1).nodes.map((n) =&gt; n.name); // =&gt; [&quot;1&quot;,&quot;2&quot;,&quot;3&quot;]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../v-2/vertexReplace.html"><code>vertexReplace</code></a>, <a href="indexEdgeTaggedGraph.html"><code>indexEdgeTaggedGraph</code></a>, <a href="../f-1/findNode.html"><code>findNode</code></a>.</p>
 </div>
 </body>

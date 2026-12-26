@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; Symmetrize</div>
 </header>
-<h1>Symmetrize</h1>
+<h1 id="symmetrize">Symmetrize</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/array-structures/symmetrized-array.ts"><code>matrix/src/operations/array-structures/symmetrized-array.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">Symmetrize(tensor: PageArrayInput, symmetry?: ArraySymmetry): SymmetrizedArrayObject</code></pre>
 <p><strong>See Also:</strong> <a href="SymmetrizedArray.html"><code>SymmetrizedArray</code></a> · <a href="../t-u/TensorWedge.html"><code>TensorWedge</code></a></p>
 <p>Project an array onto a symmetry class.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>Symmetrize(tensor, symmetry?)</code> returns a <code>SymmetrizedArray</code> object of the projected array: the rules list the independent entries after the group action of the symmetries (default <code>'Symmetric'</code>), with signs and conjugations from the class.</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>symmetry</code> — the <code>ArraySymmetry</code> specification (default <code>'Symmetric'</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">Symmetrize([
   [1, 2],
   [3, 4],
 ]).rules; // =&gt; [{ index: [0, 0], value: 1 }, { index: [0, 1], value: 2.5 }, { index: [1, 1], value: 4 }]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="SymmetrizedArray.html"><code>SymmetrizedArray</code></a> builds one from rules directly, and <a href="../t-u/TensorWedge.html"><code>TensorWedge</code></a> antisymmetrizes a product.</p>
 </div>
 </body>

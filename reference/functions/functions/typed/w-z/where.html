@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; where</div>
 </header>
-<h1>where</h1>
+<h1 id="where">where</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/array-ops/reductions-selection.ts"><code>functions/src/typed/array-ops/reductions-selection.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,13 +58,13 @@ where(condition: ArrayOpsInput, x: ArrayOpsInput, y: ArrayOpsInput): NestedValue
 where(condition: ArrayOpsInput, x?: ArrayOpsInput, y?: ArrayOpsInput): number[][] | NestedValues&lt;unknown&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../c-2/choose.html"><code>choose</code></a> · <a href="../f-1/findSubscripts.html"><code>findSubscripts</code></a> · <a href="../n-1/nonzero.html"><code>nonzero</code></a> · <a href="../s-1/select.html"><code>select</code></a></p>
 <p>Elements chosen from <code>x</code> or <code>y</code> by a condition; the 1-argument form gives <code>nonzero(condition)</code> (<code>numpy.where</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Three-argument form: <code>condition</code>, <code>x</code>, <code>y</code> broadcast together with right-aligned rules.</li><li>One-argument form: the per-axis indices of the truthy elements.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">where([true, false], [1, 2], [10, 20]); // =&gt; [1, 20]
 where([true, false, true]); // =&gt; [[0, 2]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-1/select.html"><code>select</code></a> chains several conditions, <a href="../n-1/nonzero.html"><code>nonzero</code></a> gives indices only.</p>
 </div>
 </body>

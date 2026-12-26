@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; statespace</div>
 </header>
-<h1>statespace</h1>
+<h1 id="statespace">statespace</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode/mathcad-ode.ts"><code>functions/src/numeric/ode/mathcad-ode.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">statespace(AInput: NativeMatrixInput&lt;number[][]&gt;, BInput: NativeMatrixInput&lt;number[][]&gt; | ScientificVector, CInput: NativeMatrixInput&lt;number[][]&gt; | ScientificVector, DInput: NativeMatrixInput&lt;number[][]&gt; | number, uInput: StateSpaceInputForcing, t...</code></pre>
+<pre><code class="language-ts">statespace(AInput: NativeMatrixInput&lt;number[][]&gt;, BInput: NativeMatrixInput&lt;number[][]&gt; | ScientificVector, CInput: NativeMatrixInput&lt;number[][]&gt; | ScientificVector, DInput: NativeMatrixInput&lt;number[][]&gt; | number, uInput: StateSpaceInputForcing, tspanInput: ScientificVector, x0Input?: ScientificVector, options?: StateSpaceOptions): StateSpaceSolution</code></pre>
 <p><strong>See Also:</strong> <a href="../s-1/Stiffb.html"><code>Stiffb</code></a> · <a href="../s-1/Stiffr.html"><code>Stiffr</code></a> · <a href="../s-1/sbval.html"><code>sbval</code></a></p>
 <p>Exact linear state-space ODE solver.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>statespace(A, B, C, D, u, tspan, x0?, options?)</code> integrates <code>x' = A x + B u(t)</code>, <code>y = C x + D u</code> exactly by the Van Loan block exponential — zero, constant or zero-order-hold inputs propagate through <code>exp([[A, B], [0, 0]] dt)</code>, sampled arrays take the piecewise-linear first-order hold matching <code>scipy.signal.lsim</code>, and a callable input rides a Legendre quadrature over <code>exp(A dt)</code>; stiff <code>A</code> stays stable.</li><li>The result <code>{ t, x, y, u, A, B, C, D }</code> reports the trajectory; the span takes an explicit grid too.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A unit input through a two-state system:</p>
 <pre><code class="language-ts">const r = statespace(
   [
@@ -75,8 +75,8 @@ th { background: var(--surface); }
 );
 r.y.at(-1)[0]; // =&gt; 1.3146209522228678
 r.t.at(-1); // =&gt; 1</code></pre>
-<h2>See Also</h2>
-<p><code>matrixExpm</code>-style kernels ride under this, and <code>stiffb</code> treats nonlinear stiff systems.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../typed/m-1/matrixExpm.html"><code>matrixExpm</code></a>-style kernels ride under this, and <code>stiffb</code> treats nonlinear stiff systems.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; dualPolyhedron</div>
 </header>
-<h1>dualPolyhedron</h1>
+<h1 id="dualpolyhedron">dualPolyhedron</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/meshes-polyhedra.ts"><code>geometry/src/regions/meshes-polyhedra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">dualPolyhedron(poly: SolidPolyhedronRegionObject | { readonly vertices: readonly (readonly number[])[]; readonly faces: readonly (readonly number[])[]; }, opts?: DualPolyhedronOptions): SolidPolyhedronRegionObject</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/adjacentMeshCells.html"><code>adjacentMeshCells</code></a> · <a href="../a-b/arrayMesh.html"><code>arrayMesh</code></a> · <a href="../a-b/augmentedPolyhedron.html"><code>augmentedPolyhedron</code></a> · <a href="../a-b/beveledPolyhedron.html"><code>beveledPolyhedron</code></a> · <a href="../a-b/boundaryDiscretizeRegion.html"><code>boundaryDiscretizeRegion</code></a> · <a href="../a-b/boundaryMesh.html"><code>boundaryMesh</code></a> · <a href="../c/canonicalizePolyhedron.html"><code>canonicalizePolyhedron</code></a> · <a href="../c/concaveHullMesh.html"><code>concaveHullMesh</code></a></p>
 <p>Dual of a polyhedron: one vertex per face, joined along shared edges (Mathematica <code>DualPolyhedron</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Vertices of the dual sit at the face centroids; two dual vertices connect when the parent faces share an edge.</li><li>The dual of a closed convex polyhedron is closed and convex; the parent polyhedron drives orientation.</li><li>Accepts a <code>PolyhedronRegion</code> or <code>{ vertices, faces }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">dualPolyhedron(Icosahedron()).measure(); // =&gt; 4.774575140626308</code></pre>
-<h2>See Also</h2>
-<p><code>augmentedPolyhedron</code>, <code>beveledPolyhedron</code>, and <code>uniformPolyhedron</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../a-b/augmentedPolyhedron.html"><code>augmentedPolyhedron</code></a>, <a href="../a-b/beveledPolyhedron.html"><code>beveledPolyhedron</code></a>, and <a href="../t-y/uniformPolyhedron.html"><code>uniformPolyhedron</code></a>.</p>
 </div>
 </body>
 </html>

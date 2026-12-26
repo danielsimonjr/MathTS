@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; specifyCoefficients</div>
 </header>
-<h1>specifyCoefficients</h1>
+<h1 id="specifycoefficients">specifyCoefficients</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-model/pde-model.ts"><code>functions/src/pde/pde-model/pde-model.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,21 +56,21 @@ th { background: var(--surface); }
 <pre><code class="language-ts">specifyCoefficients(model: PDEModel, options: PDECoefficientsOptions): PDECoefficientAssignment</code></pre>
 <p><strong>See Also:</strong> <a href="../a-d/applyBoundaryCondition.html"><code>applyBoundaryCondition</code></a> · <a href="../a-d/createpde.html"><code>createpde</code></a> · <a href="setInitialConditions.html"><code>setInitialConditions</code></a></p>
 <p>Specifies the PDE coefficients <code>m, d, c, a, f</code> globally or per subdomain.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>specifyCoefficients(model, options)</code> records one assignment over <code>m</code> (inertia), <code>d</code> (damping), <code>c</code> (stiffness flux), <code>a</code> (reaction) and <code>f</code> (source); the assignment stays on <code>model.EquationCoefficients</code> in record order, and the last matching assignment wins at assembly time.</li><li>Scope: <code>options.Face</code> (2-D) or <code>options.Cell</code> (3-D) restricts to subdomain IDs; giving both throws; neither applies the assignment to every region (<code>All</code>).</li><li><code>options.Elasticity</code> switches the assignment to the linear-elasticity parameter set (Young's modulus, Poisson's ratio, plane type, mass density) for structural models.</li><li>Coefficient values may be constants, functions of location, or interpolation handles, matching the MATLAB acceptances; <a href="../e-f/findCoefficients.html"><code>findCoefficients</code></a> returns the last matching assignment for a region.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const m = createpde(1);
 const a = specifyCoefficients(m, { m: 0, d: 1, c: 1, a: 0, f: 1 });
 a.m; // =&gt; 0
 a.c; // =&gt; 1
 a.f; // =&gt; 1</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const m = createpde(1);
 specifyCoefficients(m, { Face: 1, m: 0, d: 1, c: 1, a: 0, f: 2 });
 const r = findCoefficients(m, 'Face', 1);
 [r.c, r.f]; // =&gt; [1, 2]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e-f/findCoefficients.html"><code>findCoefficients</code></a> reads assignments back, and <a href="../m-n/materialProperties.html"><code>materialProperties</code></a> carries region-wise material data instead.</p>
 </div>
 </body>

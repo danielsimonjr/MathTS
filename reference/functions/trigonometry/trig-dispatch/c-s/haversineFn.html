@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">trig-dispatch</a> &rsaquo; haversineFn</div>
 </header>
-<h1>haversineFn</h1>
+<h1 id="haversinefn">haversineFn</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-trigonometry"><code>@danielsimonjr/mathts-trigonometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/trigonometry/src/trig-dispatch/trig-variants.ts"><code>trigonometry/src/trig-dispatch/trig-variants.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,19 +60,21 @@ haversineFn(x: number[]): number[]
 haversineFn(x: number[][]): number[][]
 haversineFn(x: readonly ElementwiseLeaf[]): unknown[]
 haversineFn(x: DenseMatrix): DenseMatrix
-haversineFn(x: SparseMatrix): SparseMatrix</code></pre>
+haversineFn(x: SparseMatrix): SparseMatrix
+haversineFn(x: TrigMatrix): TrigMatrix
+haversineFn(x: unknown): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="dmsList.html"><code>dmsList</code></a> · <a href="fromDMS.html"><code>fromDMS</code></a> · <a href="gudermannian.html"><code>gudermannian</code></a> · <a href="inverseGudermannian.html"><code>inverseGudermannian</code></a> · <a href="inverseHaversine.html"><code>inverseHaversine</code></a> · <a href="sincUnnormalized.html"><code>sincUnnormalized</code></a></p>
 <p>Trigonometric haversine <code>hav(z) = sin(z / 2)^2</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Computed as <code>sin(z / 2)^2</code>, accurate near <code>z = 0</code> without cancellation.</li><li>Returns values in <code>[0, 1]</code>.</li><li>Named <code>haversineFn</code> to leave the geodesic great-circle <code>haversine</code> function untouched.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">haversineFn(0); // =&gt; 0
 haversineFn(Math.PI); // =&gt; 1</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">haversineFn(Math.PI) === 1; // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>inverseHaversine</code> for the inverse mapping.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="inverseHaversine.html"><code>inverseHaversine</code></a> for the inverse mapping.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; cycleIndexPolynomial</div>
 </header>
-<h1>cycleIndexPolynomial</h1>
+<h1 id="cycleindexpolynomial">cycleIndexPolynomial</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/counting-structures.ts"><code>functions/src/combinatorics/counting-structures.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">cycleIndexPolynomial(group: GroupInput, vars?: readonly string[]): CycleIndexPolynomialResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/bellY.html"><code>bellY</code></a> · <a href="deBruijnSequence.html"><code>deBruijnSequence</code></a> · <a href="../f-g/finiteAbelianGroupCount.html"><code>finiteAbelianGroupCount</code></a> · <a href="../f-g/finiteGroupCount.html"><code>finiteGroupCount</code></a> · <a href="../f-g/groupings.html"><code>groupings</code></a> · <a href="../h-m/karyTree.html"><code>karyTree</code></a></p>
 <p>Compute the Pólya cycle index polynomial of a permutation group.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>cycleIndexPolynomial(group)</code> returns the cycle index <code>Z(G; x1, ...)</code> with <code>.evaluate()</code>, <code>.polyaCount()</code>, and a canonical <code>.expression</code>.</li><li>It uses closed-form divisor formulas for cyclic and dihedral groups and exact BSGS enumeration for other permutation groups.</li><li><code>.polyaCount(k)</code> counts distinct <code>k</code>-colorings under the group action as an exact bigint.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">cycleIndexPolynomial(cyclicGroup(4)).polyaCount(2); // =&gt; 6n
 cycleIndexPolynomial(cyclicGroup(4)).groupOrder; // =&gt; 4n</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">cycleIndexPolynomial(dihedralGroup(4)).polyaCount(2); // =&gt; 6n
 cycleIndexPolynomial(cyclicGroup(3)).degree; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-g/groupOrder.html"><code>groupOrder</code></a> and <a href="../f-g/groupElements.html"><code>groupElements</code></a> for the group behind the index, and <a href="cyclicGroup.html"><code>cyclicGroup</code></a> and <a href="dihedralGroup.html"><code>dihedralGroup</code></a> for the built-in groups.</p>
 </div>
 </body>

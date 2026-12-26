@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">tests-of-significance</a> &rsaquo; studentTTestPaired</div>
 </header>
-<h1>studentTTestPaired</h1>
+<h1 id="studentttestpaired">studentTTestPaired</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/tests-of-significance/paired-and-proportions.ts"><code>statistics/src/tests-of-significance/paired-and-proportions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">studentTTestPaired(first: ScientificVector, second: ScientificVector): TTestResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a-p/binomialTest.html"><code>binomialTest</code></a> · <a href="../a-p/pairedZTest.html"><code>pairedZTest</code></a> · <a href="../a-p/proportionZTest.html"><code>proportionZTest</code></a></p>
 <p>Paired (dependent-samples) t test of the mean of the differences.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>studentTTestPaired(x, y)</code> requires the same length (at least 2) and tests the differences <code>x_i - y_i</code> against 0; the statistic is rescaled by an exact power of 2 when the variance of the differences leaves [2^-400, 2^400].</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">studentTTestPaired([1.2, 2.3, 3.1], [1.0, 2.0, 3.5]); // =&gt; { statistic: 0.1524985703326045, pValue: 0.8927887465162205, degreesOfFreedom: 2 }</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-p/pairedZTest.html"><code>pairedZTest</code></a> fixes the standard deviation; <a href="studentTTest.html"><code>studentTTest</code></a> is the independent form.</p>
 </div>
 </body>

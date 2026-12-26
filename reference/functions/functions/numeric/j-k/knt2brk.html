@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; knt2brk</div>
 </header>
-<h1>knt2brk</h1>
+<h1 id="knt2brk">knt2brk</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/knots.ts"><code>functions/src/numeric/splines-and-interpolation/knots.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">knt2brk(t: SplineVectorInput): Knt2BrkResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a/aptknt.html"><code>aptknt</code></a> · <a href="../a/augknt.html"><code>augknt</code></a> · <a href="../a/aveknt.html"><code>aveknt</code></a> · <a href="../b-1/brk2knt.html"><code>brk2knt</code></a> · <a href="../c-1/chbpnt.html"><code>chbpnt</code></a> · <a href="knt2mlt.html"><code>knt2mlt</code></a> · <a href="../n/newknt.html"><code>newknt</code></a> · <a href="../o/optknt.html"><code>optknt</code></a></p>
 <p>Breakpoints and multiplicities of a knot sequence (MATLAB <code>knt2brk</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>knt2brk(t)</code> splits the knot sequence <code>t</code> into the strictly increasing breakpoints and the multiplicity of each — the inverse of <code>brk2knt</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">knt2brk([0, 0, 0, 1, 2, 2, 2]); // =&gt; { breaks: [0, 1, 2], mults: [3, 1, 3] }</code></pre>
-<h2>See Also</h2>
-<p><code>brk2knt</code> re-expands what this reports, and <a href="knt2mlt.html"><code>knt2mlt</code></a> reads the multiplicities in place.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../b-1/brk2knt.html"><code>brk2knt</code></a> re-expands what this reports, and <a href="knt2mlt.html"><code>knt2mlt</code></a> reads the multiplicities in place.</p>
 </div>
 </body>
 </html>

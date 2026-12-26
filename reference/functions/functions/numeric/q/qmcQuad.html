@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; qmcQuad</div>
 </header>
-<h1>qmcQuad</h1>
+<h1 id="qmcquad">qmcQuad</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/quadrature/qmc-quad.ts"><code>functions/src/numeric/quadrature/qmc-quad.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">qmcQuad(func: (x: number[]) =&gt; number, a: number | readonly number[], b: number | readonly number[], opts: QmcQuadOptions = {}): QmcQuadResult</code></pre>
 <p>Quasi-Monte-Carlo quadrature (SciPy <code>qmc_quad</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>qmcQuad(f, a, b, opts?)</code> estimates the integral over the box by low-discrepancy sequences: <code>opts.nEstimates</code> replicates of <code>opts.nPoints</code> scrambled points, each mapped from <code>[0, 1)^d</code> to <code>[a, b]</code>, averaged as <code>{ integral, standardError }</code>; reversed bounds flip the sign.</li><li><code>opts.qrng</code> picks the sequence (Sobol by default), and <code>opts.log</code>/<code>opts.seed</code> complete the options; bounds must be finite and matched.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Integrate <code>x^2 + y^2</code> over the unit square, whose value is <code>2/3</code>:</p>
 <pre><code class="language-ts">qmcQuad((x) =&gt; x[0] * x[0] + x[1] * x[1], [0, 0], [1, 1], { seed: 42 }).integral; // =&gt; 0.6664380248014707</code></pre>
-<h2>See Also</h2>
-<p><code>monteCarloIntegrate</code> is the pseudo-random sibling, and <code>cubature</code> adapts deterministically.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../m/monteCarloIntegrate.html"><code>monteCarloIntegrate</code></a> is the pseudo-random sibling, and <a href="../c-2/cubature.html"><code>cubature</code></a> adapts deterministically.</p>
 </div>
 </body>
 </html>

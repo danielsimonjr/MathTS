@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; bernoulliPolynomial</div>
 </header>
-<h1>bernoulliPolynomial</h1>
+<h1 id="bernoullipolynomial">bernoulliPolynomial</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/bernoulli-euler-polynomials.ts"><code>functions/src/special/gamma-zeta/bernoulli-euler-polynomials.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">bernoulliPolynomial(n: number, x: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="../e/eulerPolynomial.html"><code>eulerPolynomial</code></a></p>
 <p>Bernoulli polynomial <code>B_n(x)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The textbook sum over Bernoulli numbers loses all digits from a degree of about 40; above degree 10 the value is expanded about the centre of symmetry <code>x = 1/2</code>, whose terms do not cancel on <code>[0, 1]</code>, and moved by the difference equation (DLMF 24.4.1).</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">bernoulliPolynomial(2, 0.5); // =&gt; -0.08333333333333334
 bernoulliPolynomial(1, 0); // =&gt; -0.5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e/eulerPolynomial.html"><code>eulerPolynomial</code></a>.</p>
 </div>
 </body>

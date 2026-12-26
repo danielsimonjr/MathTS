@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; ArrayFilter</div>
 </header>
-<h1>ArrayFilter</h1>
+<h1 id="arrayfilter">ArrayFilter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/batched-page/array-symbolic.ts"><code>matrix/src/operations/batched-page/array-symbolic.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ArrayFilter(f: (patch: unknown) =&gt; number, array: PageArrayInput, radius: number | readonly number[], options?: ArrayFilterOptions | ArrayFilterPadding): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="ArrayDot.html"><code>ArrayDot</code></a> · <a href="ArrayExpand.html"><code>ArrayExpand</code></a> · <a href="ArrayResample.html"><code>ArrayResample</code></a> · <a href="ArrayRules.html"><code>ArrayRules</code></a> · <a href="ArraySimplify.html"><code>ArraySimplify</code></a> · <a href="ArraySymbol.html"><code>ArraySymbol</code></a> · <a href="Arrays.html"><code>Arrays</code></a> · <a href="../c-1/ComponentExpand.html"><code>ComponentExpand</code></a></p>
 <p>Apply a function to every centered neighborhood (patch) of an N-D array.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ArrayFilter(f, array, radius, options?)</code> builds the patch of size <code>2r+1</code> around each position of <code>array</code>, hands it to <code>f</code> as a nested array, and stores the returned number at that position. Works in 1-D, 2-D, or N-D.</li><li><code>radius</code> is one number or one number per axis. <code>f</code> receives a nested array of the same rank as <code>array</code>.</li><li>Out-of-range patch positions map through the padding mode (see Options); the output keeps the shape of <code>array</code>.</li><li>A rank-0 input applies <code>f</code> to the single value and returns the result.</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>options.padding</code> — <code>'fixed'</code> clamps to the edge index (default), <code>'periodic'</code> wraps by modulo, <code>'reversed'</code> reflects with period <code>2·len</code>, and a number is the constant fill value. <code>options</code> may also be the padding value itself.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ArrayFilter((p) =&gt; p[0] + p[2], [1, 2, 3], 1); // =&gt; [3, 4, 5]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">ArrayFilter((p) =&gt; p.reduce((a, b) =&gt; a + b, 0), [1, 2, 3], 1); // =&gt; [4, 6, 8]</code></pre>
 <pre><code class="language-ts">ArrayFilter(
   (p) =&gt; p[1][1],
@@ -73,10 +73,10 @@ th { background: var(--surface); }
   ],
   1
 ); // =&gt; [[1, 2], [3, 4]]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope-1">Scope</h3>
 <pre><code class="language-ts">ArrayFilter((p) =&gt; p[0] + p[2], [1, 2, 3], 1, 0); // =&gt; [2, 4, 2]</code></pre>
-<h2>See Also</h2>
-<p><a href="ArrayResample.html"><code>ArrayResample</code></a> resizes arrays, and <a href="BoxMatrix.html"><code>BoxMatrix</code></a>, <a href="../g-i/GaussianMatrix.html"><code>GaussianMatrix</code></a>, and <a href="../d/DiamondMatrix.html"><code>DiamondMatrix</code></a> build filter kernels.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="ArrayResample.html"><code>ArrayResample</code></a> resizes arrays, and <a href="BoxMatrix.html"><code>BoxMatrix</code></a>, <a href="../f-h/GaussianMatrix.html"><code>GaussianMatrix</code></a>, and <a href="../d/DiamondMatrix.html"><code>DiamondMatrix</code></a> build filter kernels.</p>
 </div>
 </body>
 </html>

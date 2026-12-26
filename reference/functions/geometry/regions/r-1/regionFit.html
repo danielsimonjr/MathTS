@@ -48,17 +48,17 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; regionFit</div>
 </header>
-<h1>regionFit</h1>
+<h1 id="regionfit">regionFit</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-queries/region-fit.ts"><code>geometry/src/regions/region-queries/region-fit.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">regionFit(points: readonly (readonly number[])[], shape: RegionFitShape): RegionFitResult</code></pre>
 <p>Fit a line, plane, circle, sphere, ellipsoid or cylinder to points (Mathematica <code>RegionFit</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Shapes: <code>'Line'</code>, <code>'InfiniteLine'</code>, <code>'InfinitePlane'</code>, <code>'Circle'</code>, <code>'Sphere'</code>, <code>'Ellipsoid'</code>, <code>'Cylinder'</code>.</li><li>The result carries <code>region</code> (the fitted region) and <code>rms</code>, the root mean square of the orthogonal distances to the shape's line, plane or surface.</li><li>The shape must match the point dimension (a circle needs 2-D points, a sphere at least 2-D).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">regionFit(
   [
     [0, 0],
@@ -66,8 +66,8 @@ th { background: var(--surface); }
   ],
   'Line'
 ).region.kind; // =&gt; &quot;Simplex&quot;</code></pre>
-<h2>See Also</h2>
-<p><code>ripleyRassonRegion</code>, <code>inscribedBall</code>, and <code>circumscribedBall</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../r-2/ripleyRassonRegion.html"><code>ripleyRassonRegion</code></a>, <a href="../i-l/inscribedBall.html"><code>inscribedBall</code></a>, and <a href="../c/circumscribedBall.html"><code>circumscribedBall</code></a>.</p>
 </div>
 </body>
 </html>

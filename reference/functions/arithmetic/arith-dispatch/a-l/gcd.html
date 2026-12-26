@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">arith-dispatch</a> &rsaquo; gcd</div>
 </header>
-<h1>gcd</h1>
+<h1 id="gcd">gcd</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/arith-dispatch/rounding-modular.ts"><code>arithmetic/src/arith-dispatch/rounding-modular.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,18 +60,18 @@ gcd(a: Fraction, b: Fraction, ...rest: Fraction[]): Fraction
 gcd(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="ceil.html"><code>ceil</code></a> · <a href="fix.html"><code>fix</code></a> · <a href="floor.html"><code>floor</code></a> · <a href="floorDivide.html"><code>floorDivide</code></a> · <a href="lcm.html"><code>lcm</code></a> · <a href="../m-s/mod.html"><code>mod</code></a> · <a href="../m-s/norm.html"><code>norm</code></a> · <a href="../m-s/round.html"><code>round</code></a></p>
 <p>Greatest common divisor of integers.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>gcd(a, b, ...)</code> accepts integers and folds pairwise; a non-integer number throws <code>Error</code>.</li><li><code>gcd(vector)</code> reduces a one-dimensional array; a matrix with two or more dimensions throws <code>TypeError</code>.</li><li>Arrays and matrices with two operands map element-wise.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">gcd(8, 12); // =&gt; 4
 gcd(25, 15, -10); // =&gt; 5</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">gcd([8, -4], [12, 6]); // =&gt; [4, 2]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">gcd(8n, 12n); // =&gt; 4n</code></pre>
-<h2>See Also</h2>
-<p><code>lcm</code>, <code>xgcd</code>, <code>mod</code>, and <code>quotient</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="lcm.html"><code>lcm</code></a>, <a href="../../arith-factories/x/xgcd.html"><code>xgcd</code></a>, <a href="../m-s/mod.html"><code>mod</code></a>, and <a href="../../ufuncs/p-s/quotient.html"><code>quotient</code></a>.</p>
 </div>
 </body>
 </html>

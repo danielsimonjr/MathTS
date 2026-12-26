@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; allpasslp2lp</div>
 </header>
-<h1>allpasslp2lp</h1>
+<h1 id="allpasslp2lp">allpasslp2lp</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/frequency-transforms/allpass-mappings.ts"><code>functions/src/signal/frequency-transforms/allpass-mappings.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/frequency-transforms/allpass-mappings.ts"><code>signal/src/signal/frequency-transforms/allpass-mappings.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">allpasslp2lp(wo: number, wt: number): AllpassMapping</code></pre>
 <p><strong>See Also:</strong> <a href="allpassbpc2bpc.html"><code>allpassbpc2bpc</code></a> · <a href="allpasslp2bp.html"><code>allpasslp2bp</code></a> · <a href="allpasslp2bpc.html"><code>allpasslp2bpc</code></a> · <a href="allpasslp2bs.html"><code>allpasslp2bs</code></a> · <a href="allpasslp2bsc.html"><code>allpasslp2bsc</code></a> · <a href="allpasslp2hp.html"><code>allpasslp2hp</code></a> · <a href="allpasslp2mb.html"><code>allpasslp2mb</code></a> · <a href="allpasslp2mbc.html"><code>allpasslp2mbc</code></a></p>
 <p>Real lowpass to lowpass allpass mapping.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>allpasslp2lp(wo, wt)</code> builds <code>A(z) = (1 - α z^-1) / (z^-1 - α)</code> with <code>α = sin(π (wo - wt) / 2) / sin(π (wo + wt) / 2)</code>, matching MATLAB <code>allpasslp2lp</code>; <code>wo</code> and <code>wt</code> lie in <code>(0, 1)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const a = allpasslp2lp(0.5, 0.25);
 a.num; // =&gt; [1, -0.4142135623730951]
 a.den; // =&gt; [-0.4142135623730951, 1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="allpasslp2hp.html"><code>allpasslp2hp</code></a> is the highpass mapping of the same family.</p>
 </div>
 </body>

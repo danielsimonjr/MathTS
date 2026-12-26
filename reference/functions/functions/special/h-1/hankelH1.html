@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; hankelH1</div>
 </header>
-<h1>hankelH1</h1>
+<h1 id="hankelh1">hankelH1</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/bessel/spherical-bessel.ts"><code>functions/src/special/bessel/spherical-bessel.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">hankelH1(nu: number, x: number): Complex</code></pre>
 <p><strong>See Also:</strong> <a href="../b/besselJZeros.html"><code>besselJZeros</code></a> · <a href="hankelH2.html"><code>hankelH2</code></a> · <a href="../s-2/sphericalBesselI.html"><code>sphericalBesselI</code></a> · <a href="../s-2/sphericalBesselJ.html"><code>sphericalBesselJ</code></a> · <a href="../s-2/sphericalBesselK.html"><code>sphericalBesselK</code></a> · <a href="../s-2/sphericalBesselY.html"><code>sphericalBesselY</code></a></p>
 <p>Hankel function of the first kind <code>H1_nu(x) = J_nu(x) + i Y_nu(x)</code>, real order and argument.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The result is always a <code>Complex</code> because the function is complex away from the positive real axis. The order can be any real number.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">hankelH1(0, 1).re; // =&gt; 0.7651976865579666
 hankelH1(0, 1).im; // =&gt; 0.088256964215677</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="hankelH2.html"><code>hankelH2</code></a>, <a href="hankel1e.html"><code>hankel1e</code></a>.</p>
 </div>
 </body>

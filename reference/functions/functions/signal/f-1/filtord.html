@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; filtord</div>
 </header>
-<h1>filtord</h1>
+<h1 id="filtord">filtord</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/filter-objects.ts"><code>functions/src/signal/filters/filter-objects.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/filter-objects.ts"><code>signal/src/signal/filters/filter-objects.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">filtord(bOrSosOrFilter: DigitalFilter | Vec | NativeMatrixInput&lt;readonly (readonly number[])[]&gt;, a?: Vec): number</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bandpass.html"><code>bandpass</code></a> · <a href="../b-1/bandstop.html"><code>bandstop</code></a> · <a href="../d-2/designfilt.html"><code>designfilt</code></a> · <a href="../d-2/digitalFilter.html"><code>digitalFilter</code></a> · <a href="../g-h/highpass.html"><code>highpass</code></a> · <a href="../l/lowpass.html"><code>lowpass</code></a></p>
 <p>Filter order of a transfer function, SOS matrix or filter object.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>filtord(bOrSosOrFilter, a?)</code> returns the order: <code>len(b) - 1</code> as the degree of a transfer function when <code>a</code> is given, the SOS section count times 2 for a <code>nSections x 6</code> matrix, or the stored <code>filterOrder</code> of a <code>DigitalFilter</code> (MATLAB <code>filtord</code>).</li><li>The order is a non-negative integer.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">filtord([1, 2, 3], [1, 0.5]); // =&gt; 2</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">filtord(digitalFilter({ b: [1, 2, 3], a: [1, 0.5] })); // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-2/digitalFilter.html"><code>digitalFilter</code></a> wraps the object form.</p>
 </div>
 </body>

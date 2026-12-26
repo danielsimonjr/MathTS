@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; nlfilter</div>
 </header>
-<h1>nlfilter</h1>
+<h1 id="nlfilter">nlfilter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-rank/local-stats.ts"><code>functions/src/image/img-rank/local-stats.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-rank/local-stats.ts"><code>image/src/img-rank/local-stats.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">nlfilter(image: Image2D, blockSize: number | readonly [number, number], fun: (block: Image2D) =&gt; number): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="../d-e/entropyfilt.html"><code>entropyfilt</code></a> · <a href="../r/rangefilt.html"><code>rangefilt</code></a> · <a href="../r/roifilt2.html"><code>roifilt2</code></a> · <a href="../s-v/stdfilt.html"><code>stdfilt</code></a> · <a href="../w-y/wiener2.html"><code>wiener2</code></a></p>
 <p>Applies a function to a sliding rectangular block (MATLAB <code>nlfilter</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>nlfilter(image, blockSize, fun)</code> calls <code>fun(block)</code> for every overlapping <code>bh x bw</code> block (symmetric boundary padding) and writes the returned number at the block's reference pixel, keeping the image size.</li><li><code>fun</code> must return one number per block; a non-function throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Column maxima of a 3-tall block.</p>
 <pre><code class="language-ts">nlfilter(
   [
@@ -72,7 +72,7 @@ th { background: var(--surface); }
     return Math.max(b[0][0], b[1][0], b[2][0]);
   }
 ); // =&gt; [[4,5,6],[7,8,9],[7,8,9]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g/genericFilter.html"><code>genericFilter</code></a> is the N-D window-walk with sample order, and <a href="../r/roifilt2.html"><code>roifilt2</code></a> filters one region instead of every block.</p>
 </div>
 </body>

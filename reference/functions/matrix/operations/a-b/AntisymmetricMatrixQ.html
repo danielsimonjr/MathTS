@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; AntisymmetricMatrixQ</div>
 </header>
-<h1>AntisymmetricMatrixQ</h1>
+<h1 id="antisymmetricmatrixq">AntisymmetricMatrixQ</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/special-matrices/matrix-predicates.ts"><code>matrix/src/operations/special-matrices/matrix-predicates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">AntisymmetricMatrixQ(A: ComplexOrRealMatrixInput, tol?: number): boolean</code></pre>
-<p><strong>See Also:</strong> <a href="AntihermitianMatrixQ.html"><code>AntihermitianMatrixQ</code></a> · <a href="../d/DiagonalMatrixQ.html"><code>DiagonalMatrixQ</code></a> · <a href="../d/DiagonalizableMatrixQ.html"><code>DiagonalizableMatrixQ</code></a> · <a href="../g-i/HermitianMatrixQ.html"><code>HermitianMatrixQ</code></a> · <a href="../g-i/IndefiniteMatrixQ.html"><code>IndefiniteMatrixQ</code></a> · <a href="../j-l/LowerTriangularMatrixQ.html"><code>LowerTriangularMatrixQ</code></a> · <a href="../m-n/NegativeDefiniteMatrixQ.html"><code>NegativeDefiniteMatrixQ</code></a> · <a href="../m-n/NegativeSemidefiniteMatrixQ.html"><code>NegativeSemidefiniteMatrixQ</code></a></p>
+<p><strong>See Also:</strong> <a href="AntihermitianMatrixQ.html"><code>AntihermitianMatrixQ</code></a> · <a href="../d/DiagonalMatrixQ.html"><code>DiagonalMatrixQ</code></a> · <a href="../d/DiagonalizableMatrixQ.html"><code>DiagonalizableMatrixQ</code></a> · <a href="../f-h/HermitianMatrixQ.html"><code>HermitianMatrixQ</code></a> · <a href="../i-j/IndefiniteMatrixQ.html"><code>IndefiniteMatrixQ</code></a> · <a href="../l/LowerTriangularMatrixQ.html"><code>LowerTriangularMatrixQ</code></a> · <a href="../n-o/NegativeDefiniteMatrixQ.html"><code>NegativeDefiniteMatrixQ</code></a> · <a href="../n-o/NegativeSemidefiniteMatrixQ.html"><code>NegativeSemidefiniteMatrixQ</code></a></p>
 <p>Test whether <code>Aᵀ = -A</code> within a tolerance (skew-symmetric test).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>AntisymmetricMatrixQ(A, tol?)</code> returns <code>true</code> when <code>Aᵀ = -A</code> entrywise: the diagonal entries must be <code>0</code>, and <code>A[i][j] = -A[j][i]</code> must hold within the tolerance.</li><li>The input must be square and hold only finite entries; a non-square input or one holding <code>NaN</code> returns <code>false</code>, and a 0 × 0 matrix returns <code>true</code>.</li><li>Complex entries conjugate to nothing here: only the real transpose is compared, so a matrix with nonzero imaginary diagonal parts fails the test.</li><li>The default tolerance is <code>1e-12 · max(1, max|A[i][j]|)</code>; an explicit <code>tol</code> is absolute.</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>tol</code> — absolute comparison tolerance for the entrywise test.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">AntisymmetricMatrixQ([
   [0, 1],
   [-1, 0],
@@ -70,12 +70,12 @@ AntisymmetricMatrixQ([
   [0, 1],
   [1, 0],
 ]); // =&gt; false</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">AntisymmetricMatrixQ([
   [new Complex(0, 1), 0],
   [0, new Complex(0, -1)],
 ]); // =&gt; false</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-1/SymmetricMatrixQ.html"><code>SymmetricMatrixQ</code></a> tests <code>Aᵀ = A</code>, and <a href="AntihermitianMatrixQ.html"><code>AntihermitianMatrixQ</code></a> tests the conjugate form.</p>
 </div>
 </body>

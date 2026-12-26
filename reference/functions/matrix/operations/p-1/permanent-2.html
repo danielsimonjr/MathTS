@@ -48,26 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; permanent-2</div>
 </header>
-<h1>permanent</h1>
+<h1 id="permanent">permanent</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/decompositions-1703/matrix-utils.ts"><code>matrix/src/operations/decompositions-1703/matrix-utils.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">permanent(A: LinalgMatrixInput): number</code></pre>
-<p><strong>See Also:</strong> <a href="../a-b/Adjugate.html"><code>Adjugate</code></a> · <a href="../a-b/Band.html"><code>Band</code></a> · <a href="../c-1/CenterArray.html"><code>CenterArray</code></a> · <a href="../m-n/Minors.html"><code>Minors</code></a> · <a href="Permanent.html"><code>Permanent</code></a> · <a href="../a-b/adjugate-2.html"><code>adjugate</code></a> · <a href="../a-b/bandwidth.html"><code>bandwidth</code></a> · <a href="../c-1/cond1.html"><code>cond1</code></a></p>
+<p><strong>See Also:</strong> <a href="../a-b/Adjugate.html"><code>Adjugate</code></a> · <a href="../a-b/Band.html"><code>Band</code></a> · <a href="../c-1/CenterArray.html"><code>CenterArray</code></a> · <a href="../m/Minors.html"><code>Minors</code></a> · <a href="Permanent.html"><code>Permanent</code></a> · <a href="../a-b/adjugate-2.html"><code>adjugate</code></a> · <a href="../a-b/bandwidth.html"><code>bandwidth</code></a> · <a href="../c-1/cond1.html"><code>cond1</code></a></p>
 <p>Compute the permanent of a square matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>permanent(A)</code> computes the matrix permanent (the determinant with the sign pattern removed) by Ryser's Gray-code formula in <code>O(n·2ⁿ)</code>; the exact routine handles orders up to <code>24</code> and throws beyond.</li></ul>
-<h2>Options</h2>
-<ul><li>None.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">permanent([
   [1, 2],
   [3, 4],
 ]); // =&gt; 10</code></pre>
-<h2>See Also</h2>
-<p><a href="Permanent.html"><code>Permanent</code></a> is the capitalized spelling, and <code>det</code> in the bridge category carries the sign pattern.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="Permanent.html"><code>Permanent</code></a> is the capitalized spelling, and <a href="../../../functions/factories/d-h/det.html"><code>det</code></a> in the bridge category carries the sign pattern.</p>
 </div>
 </body>
 </html>

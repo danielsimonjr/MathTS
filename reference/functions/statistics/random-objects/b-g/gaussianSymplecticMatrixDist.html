@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">random-objects</a> &rsaquo; gaussianSymplecticMatrixDist</div>
 </header>
-<h1>gaussianSymplecticMatrixDist</h1>
+<h1 id="gaussiansymplecticmatrixdist">gaussianSymplecticMatrixDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/random-objects/matrix-ensembles.ts"><code>statistics/src/random-objects/matrix-ensembles.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">gaussianSymplecticMatrixDist(n: number, sigma?: number): GaussianMatrixDistribution&lt;Complex&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="circularOrthogonalMatrixDist.html"><code>circularOrthogonalMatrixDist</code></a> · <a href="circularQuaternionMatrixDist.html"><code>circularQuaternionMatrixDist</code></a> · <a href="circularRealMatrixDist.html"><code>circularRealMatrixDist</code></a> · <a href="circularSymplecticMatrixDist.html"><code>circularSymplecticMatrixDist</code></a> · <a href="circularUnitaryMatrixDist.html"><code>circularUnitaryMatrixDist</code></a> · <a href="gaussianOrthogonalMatrixDist.html"><code>gaussianOrthogonalMatrixDist</code></a> · <a href="gaussianUnitaryMatrixDist.html"><code>gaussianUnitaryMatrixDist</code></a></p>
 <p>Gaussian symplectic ensemble: self-adjoint quaternion matrices, drawn as complex Hermitian matrices of order <code>2n</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>A draw has the form <code>[[A, B], [-conj(B), conj(A)]]</code>; off the diagonal each of the four quaternion parts has the variance <code>sigma^2 / 4</code>, and a diagonal entry is real with the variance <code>sigma^2 / 2</code>. Every eigenvalue is double.</li><li>Wolfram: <code>GaussianSymplecticMatrixDistribution[sigma, n]</code>, with <code>sigma</code> second here; <code>n</code> is the quaternion order.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">gaussianSymplecticMatrixDist(2).shape; // =&gt; [4, 4]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="gaussianUnitaryMatrixDist.html"><code>gaussianUnitaryMatrixDist</code></a> has simple eigenvalues; <a href="circularQuaternionMatrixDist.html"><code>circularQuaternionMatrixDist</code></a> is the circular form.</p>
 </div>
 </body>

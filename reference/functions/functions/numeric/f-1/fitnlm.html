@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; fitnlm</div>
 </header>
-<h1>fitnlm</h1>
+<h1 id="fitnlm">fitnlm</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/regression-fits/nonlinear-regression.ts"><code>functions/src/numeric/regression-fits/nonlinear-regression.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,16 +58,16 @@ fitnlm(x: readonly (readonly number[])[], y: SplineVectorInput, model: Regressio
 fitnlm(x: PredictorInput, y: SplineVectorInput, model: AnyRegressionModel | string, beta0: SplineVectorInput, options: FitnlmOptions = {}): NonLinearModel</code></pre>
 <p><strong>See Also:</strong> <a href="../n/nlinfit.html"><code>nlinfit</code></a> · <a href="../n/nlparci.html"><code>nlparci</code></a> · <a href="../n/nlpredci.html"><code>nlpredci</code></a> · <a href="../p/profileLikelihood.html"><code>profileLikelihood</code></a></p>
 <p>Nonlinear regression model fit with inference (MATLAB <code>fitnlm</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fitnlm(x, y, model, beta0, options?)</code> fits the nonlinear model — formula string such as <code>'b1*x/(b2+x)'</code>, a function, or a <code>NonLinearModel</code> — from the starting coefficients <code>beta0</code>, returning a model object with <code>coefficients</code>, <code>rSquared</code> and predictions.</li><li><code>coefficients</code> rows carry the <code>estimate</code>, standard error <code>se</code>, <code>tStat</code> and <code>pValue</code> of each parameter, so the fit doubles as a hypothesis report.</li><li><code>options.weights</code>, <code>exclude</code>, <code>coefficientNames</code>, <code>maxIter</code> and <code>tol</code> tune the fit; the model must be finite at the start.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The Michaelis-Menten style fit, with adjusted R-squared near 1:</p>
 <pre><code class="language-ts">const mdl = fitnlm([1, 2, 3, 4, 5], [2.9, 4.2, 4.8, 5.4, 5.6], 'b1*x/(b2+x)', [7, 1]);
 mdl.rSquared.adjusted; // =&gt; 0.9997940863963629
 mdl.coefficients[0].estimate; // =&gt; 7.355683431051115</code></pre>
-<h2>See Also</h2>
-<p><code>nlinfit</code> returns the raw least-squares output without the inference wrapper, <a href="../c-1/confidence.html"><code>confidence</code></a> bounds raw parameters, and <code>profileLikelihood</code> reads likelihood profiles off the fit.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../n/nlinfit.html"><code>nlinfit</code></a> returns the raw least-squares output without the inference wrapper, <a href="../c-1/confidence.html"><code>confidence</code></a> bounds raw parameters, and <a href="../p/profileLikelihood.html"><code>profileLikelihood</code></a> reads likelihood profiles off the fit.</p>
 </div>
 </body>
 </html>

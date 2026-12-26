@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; PolynomialSmithReduce</div>
 </header>
-<h1>PolynomialSmithReduce</h1>
+<h1 id="polynomialsmithreduce">PolynomialSmithReduce</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/exact-forms/polynomial-forms.ts"><code>matrix/src/operations/exact-forms/polynomial-forms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,17 +57,17 @@ th { background: var(--surface); }
 PolynomialSmithReduce(A: PolynomialMatrixInput, options?: PolynomialMatrixOptions): string[][]</code></pre>
 <p><strong>See Also:</strong> <a href="PolynomialHermiteDecomposition.html"><code>PolynomialHermiteDecomposition</code></a> · <a href="PolynomialHermiteReduce.html"><code>PolynomialHermiteReduce</code></a> · <a href="PolynomialSmithDecomposition.html"><code>PolynomialSmithDecomposition</code></a> · <a href="PopovDecomposition.html"><code>PopovDecomposition</code></a></p>
 <p>Smith diagonal form of a polynomial matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>PolynomialSmithReduce(A, options?)</code> returns the diagonal invariant-factor form <code>S</code> of the polynomial matrix <code>A</code> (see <a href="PolynomialSmithDecomposition.html"><code>PolynomialSmithDecomposition</code></a> for the transformations and options).</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>options.variable</code> — the polynomial variable (default <code>'x'</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">PolynomialSmithReduce([
   ['x', 0],
   [0, 'x'],
 ])[0][0]; // =&gt; 'x'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="PolynomialSmithDecomposition.html"><code>PolynomialSmithDecomposition</code></a> adds the transformations, and <a href="../s-1/SmithReduce.html"><code>SmithReduce</code></a> handles the integer ring.</p>
 </div>
 </body>

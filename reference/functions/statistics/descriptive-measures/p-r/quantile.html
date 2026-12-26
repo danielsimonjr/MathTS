@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; quantile</div>
 </header>
-<h1>quantile</h1>
+<h1 id="quantile">quantile</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/quantile-extra.ts"><code>statistics/src/descriptive-measures/quantile-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,14 +58,14 @@ quantile(x: NumericSequence | Distribution, q: readonly number[] | Float64Array,
 quantile(x: NumericMatrix2D, q: number | readonly number[] | Float64Array, opts?: QuantileOptions): number | number[] | number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../i-l/InterquartileRange.html"><code>InterquartileRange</code></a> · <a href="Quartiles.html"><code>Quartiles</code></a> · <a href="../m-o/median_abs_deviation.html"><code>median_abs_deviation</code></a> · <a href="percentileofscore.html"><code>percentileofscore</code></a> · <a href="prctile.html"><code>prctile</code></a> · <a href="../t-v/trimmean.html"><code>trimmean</code></a> · <a href="../w-z/wolframQuantile.html"><code>wolframQuantile</code></a></p>
 <p>Sample or distribution quantiles with NumPy, SciPy, and Wolfram method support (<code>Quantile</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>q</code> is a probability in <code>[0, 1]</code> or an array; a scalar gives a scalar, an array an array.</li><li><code>{ method }</code> is the default <code>'linear'</code>, any NumPy method name (including <code>'harrell-davis'</code> and the <code>'round_*'</code> family), or a Hyndman-Fan type number 1 to 9.</li><li><code>{ params }</code> evaluates the Wolfram <code>[[a, b], [c, d]]</code> definition and overrides <code>method</code>.</li><li><code>{ weights }</code> must be non-negative and match the sample length; <code>{ axis }</code>/<code>{ dim }</code> reduces a 2D input; <code>{ nanPolicy }</code> / <code>{ skipNaN }</code> follow the SciPy policies.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">quantile([1, 2, 3, 4, 5], 0.5); // =&gt; 3
 quantile([1, 2, 3, 4, 5], [0.25, 0.75]); // =&gt; [2, 4]
 quantile([1, 2, 3, 4, 5], 0.5, { method: 'harrell-davis' }); // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="prctile.html"><code>prctile</code></a> is the <code>[0, 100]</code> scale twin, and <a href="../w-z/wolframQuantile.html"><code>wolframQuantile</code></a> evaluates the parameterized form directly.</p>
 </div>
 </body>

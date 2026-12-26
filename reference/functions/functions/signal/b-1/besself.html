@@ -48,25 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; besself</div>
 </header>
-<h1>besself</h1>
+<h1 id="besself">besself</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/iir-advanced.ts"><code>functions/src/signal/filters/iir-advanced.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/iir-advanced.ts"><code>signal/src/signal/filters/iir-advanced.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">besself(N: number, Wo: number | readonly number[], btype?: FilterBtype | string, opts?: Omit&lt;BesselDesignOptions, 'output'&gt; &amp; { output?: 'ba' }): BaFilter
-besself(N: number, Wo: number | readonly number[], opts: Omit&lt;BesselDesignOptions, 'output'&gt; &amp; { output?: 'ba' }): BaFilter
-besself(N: number, Wo: number | readonly number[], opts: Omit&lt;BesselDesignOptions, 'output'&gt; &amp; { output: 'zpk' }): ZpkFilter
-besself(N: number, Wo: number | readonly number[], btype: FilterBtype | string, opts: Omit&lt;BesselDesignOptions, 'output'&gt; &amp; { output: 'zpk' }): ZpkFilter
-besself(N: number, Wo: number | readonly number[], btypeOrOpts?: FilterBtype | string | BesselDesignOptions, opts?: BesselDesignOptions): IirDesignResult
+<pre><code class="language-ts">besself(N: number, Wo: number | readonly number[], btype?: FilterBtype | string, opts?: Omit&lt;BesselDesignOptions, 'output'&gt; &amp; { output?: 'ba'; }): BaFilter
+besself(N: number, Wo: number | readonly number[], opts: Omit&lt;BesselDesignOptions, 'output'&gt; &amp; { output?: 'ba'; }): BaFilter
+besself(N: number, Wo: number | readonly number[], opts: Omit&lt;BesselDesignOptions, 'output'&gt; &amp; { output: 'zpk'; }): ZpkFilter
+besself(N: number, Wo: number | readonly number[], btype: FilterBtype | string, opts: Omit&lt;BesselDesignOptions, 'output'&gt; &amp; { output: 'zpk'; }): ZpkFilter
 besself(N: number, Wo: number | readonly number[], btypeOrOpts?: FilterBtype | string | BesselDesignOptions, opts?: BesselDesignOptions): IirDesignResult</code></pre>
 <p><strong>See Also:</strong> <a href="BesselFilterModel.html"><code>BesselFilterModel</code></a> · <a href="bessel.html"><code>bessel</code></a> · <a href="besselap.html"><code>besselap</code></a> · <a href="../i-1/iirdesign.html"><code>iirdesign</code></a> · <a href="../i-1/iirfilter.html"><code>iirfilter</code></a> · <a href="../i-3/impinvar.html"><code>impinvar</code></a></p>
 <p>Analog Bessel filter design.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>besself(N, Wo, btype?, opts?)</code> designs the analog Bessel filter of order <code>N</code> at the cutoff <code>Wo</code> in rad/s, with <code>analog: true</code> and <code>norm: 'delay'</code> (unit group delay at <code>Wo</code>) by default, matching MATLAB <code>besself</code>.</li><li><code>Wo</code> is one cutoff or band edges; <code>output</code> is <code>'ba'</code> (default) or <code>'zpk'</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">besself(2, [0.2, 0.4], 'bandpass').b.length; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="bessel.html"><code>bessel</code></a> designs the digital filter, and <a href="besselap.html"><code>besselap</code></a> is the prototype.</p>
 </div>
 </body>

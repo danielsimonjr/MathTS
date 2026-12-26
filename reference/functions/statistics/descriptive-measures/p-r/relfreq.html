@@ -48,23 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; relfreq</div>
 </header>
-<h1>relfreq</h1>
+<h1 id="relfreq">relfreq</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/descriptive-p2-moments.ts"><code>statistics/src/descriptive-measures/descriptive-p2-moments.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">relfreq(a: NumericSeq, numbinsOrOpts?: number | FreqHistogramOptions, defaultreallimits?: readonly [number, number] | null, weights?: readonly number[] | Float64Array | null): RelfreqResult</code></pre>
-<p><strong>See Also:</strong> <a href="../a-c/ContraharmonicMean.html"><code>ContraharmonicMean</code></a> · <a href="../d-h/FactorialMoment.html"><code>FactorialMoment</code></a> · <a href="../m-o/MomentEvaluate.html"><code>MomentEvaluate</code></a> · <a href="PowerSymmetricPolynomial.html"><code>PowerSymmetricPolynomial</code></a> · <a href="QnDispersion.html"><code>QnDispersion</code></a> · <a href="QuartileDeviation.html"><code>QuartileDeviation</code></a> · <a href="QuartileSkewness.html"><code>QuartileSkewness</code></a> · <a href="../s/SnDispersion.html"><code>SnDispersion</code></a></p>
+<p><strong>See Also:</strong> <a href="../_-c/ContraharmonicMean.html"><code>ContraharmonicMean</code></a> · <a href="../d-h/FactorialMoment.html"><code>FactorialMoment</code></a> · <a href="../m-o/MomentEvaluate.html"><code>MomentEvaluate</code></a> · <a href="PowerSymmetricPolynomial.html"><code>PowerSymmetricPolynomial</code></a> · <a href="QnDispersion.html"><code>QnDispersion</code></a> · <a href="QuartileDeviation.html"><code>QuartileDeviation</code></a> · <a href="QuartileSkewness.html"><code>QuartileSkewness</code></a> · <a href="../s/SnDispersion.html"><code>SnDispersion</code></a></p>
 <p>Relative frequency histogram of a sample (<code>scipy.stats.relfreq</code> parity).</p>
-<h2>Details</h2>
-<ul><li>Returns <code>{ frequency, lowerlimit, binsize, extrapoints }</code>; <code>frequency</code> divides each bin count by the total weight.</li><li>Shares the <code>numbins</code>, <code>defaultreallimits</code>, and <code>weights</code> options of <a href="../a-c/cumfreq.html"><code>cumfreq</code></a>, with the same auto-expanded limits and <code>extrapoints</code> behavior.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li>Returns <code>{ frequency, lowerlimit, binsize, extrapoints }</code>; <code>frequency</code> divides each bin count by the total weight.</li><li>Shares the <code>numbins</code>, <code>defaultreallimits</code>, and <code>weights</code> options of <a href="../_-c/cumfreq.html"><code>cumfreq</code></a>, with the same auto-expanded limits and <code>extrapoints</code> behavior.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = relfreq([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 4);
 r.frequency; // =&gt; [0.2, 0.3, 0.3, 0.2]
 r.lowerlimit; // =&gt; -0.5</code></pre>
-<h2>See Also</h2>
-<p><a href="../a-c/cumfreq.html"><code>cumfreq</code></a> cumulates the same counts.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../_-c/cumfreq.html"><code>cumfreq</code></a> cumulates the same counts.</p>
 </div>
 </body>
 </html>

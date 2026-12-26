@@ -48,9 +48,9 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; crossCorrelation</div>
 </header>
-<h1>crossCorrelation</h1>
+<h1 id="crosscorrelation">crossCorrelation</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/signal-processing/convolution.ts"><code>functions/src/typed/signal-processing/convolution.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/typed/signal-processing/convolution.ts"><code>signal/src/typed/signal-processing/convolution.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">crossCorrelation(a: number[], b: number[]): number[]
@@ -58,12 +58,12 @@ crossCorrelation(a: VectorMatrix, b: number[] | VectorMatrix): OutputMatrix
 crossCorrelation(a: number[], b: VectorMatrix): OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="../a-2/autoCorrelation.html"><code>autoCorrelation</code></a> · <a href="../p-1/parallelAutoCorr.html"><code>parallelAutoCorr</code></a> · <a href="../p-1/parallelConv.html"><code>parallelConv</code></a> · <a href="../p-1/parallelXCorr.html"><code>parallelXCorr</code></a></p>
 <p>Cross-correlation of two real signals by sliding dot product.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>a</code>, <code>b</code> — Signals; the result has length <code>a.length + b.length - 1</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">crossCorrelation([1, 2], [1, 0]); // =&gt; [0, 1, 2]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-3/correlate.html"><code>correlate</code></a>.</p>
 </div>
 </body>

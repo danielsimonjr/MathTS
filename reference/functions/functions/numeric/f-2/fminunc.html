@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; fminunc</div>
 </header>
-<h1>fminunc</h1>
+<h1 id="fminunc">fminunc</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/optimize/unconstrained.ts"><code>functions/src/numeric/optimize/unconstrained.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">fminunc(fun: (x: number[]) =&gt; number, x0: readonly number[], opts: FminuncOptions = {}): OptimizeResult</code></pre>
 <p><strong>See Also:</strong> <a href="../f-1/fminCg.html"><code>fminCg</code></a> · <a href="../f-1/fminLbfgsB.html"><code>fminLbfgsB</code></a> · <a href="../f-1/fminNcg.html"><code>fminNcg</code></a> · <a href="../f-1/fminPowell.html"><code>fminPowell</code></a> · <a href="../f-1/fminTnc.html"><code>fminTnc</code></a></p>
 <p>Unconstrained nonlinear minimization (MATLAB <code>fminunc</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fminunc(fun, x0, opts?)</code> minimizes the smooth objective with one of three algorithms: <code>'quasi-newton'</code> (BFGS with strong Wolfe lines, the default), <code>'trust-region'</code> (Newton with an analytic <code>opts.hess</code>/<code>opts.hessp</code>, exact or Steihaug-Toint dogleg), or <code>'l-bfgs'</code>.</li><li><code>opts.grad</code> supplies the analytic gradient, <code>opts.tol</code> the gradient-norm tolerance (default <code>1e-6</code>) and <code>opts.maxIter</code> (default <code>400</code>) the budget.</li><li>Supplying a Hessian switches the default algorithm to <code>'trust-region'</code>; the result is an <code>OptimizeResult</code> tagged with the method that ran.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">fminunc((x) =&gt; (x[0] - 2) ** 2, [0]).x; // =&gt; [2]</code></pre>
 <p>The trust-region Newton path uses the Hessian:</p>
 <pre><code class="language-ts">fminunc((x) =&gt; (x[0] - 2) ** 2 + (x[1] + 1) ** 2, [0, 0], {
@@ -69,8 +69,8 @@ th { background: var(--surface); }
     [0, 2],
   ],
 }).success; // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>fminsearch</code> is derivative-free, <a href="../b-1/bfgs.html"><code>bfgs</code></a> is the plain BFGS form, and <a href="../f-1/fmincon.html"><code>fmincon</code></a> adds constraints.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="fminsearch.html"><code>fminsearch</code></a> is derivative-free, <a href="../b-1/bfgs.html"><code>bfgs</code></a> is the plain BFGS form, and <a href="fmincon.html"><code>fmincon</code></a> adds constraints.</p>
 </div>
 </body>
 </html>

@@ -48,20 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; has</div>
 </header>
-<h1>has</h1>
+<h1 id="has">has</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-toolbox/sym-core.ts"><code>functions/src/cas/symbolic-toolbox/sym-core.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">has(expr: SymInput, subexpr: SymInput | readonly SymInput[]): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="../a-1/argnames.html"><code>argnames</code></a> · <a href="../f-2/findSymType.html"><code>findSymType</code></a> · <a href="../f-2/floatDigits.html"><code>floatDigits</code></a> · <a href="../f-2/formula.html"><code>formula</code></a> · <a href="hasSymType.html"><code>hasSymType</code></a> · <a href="../i-2/isSymType.html"><code>isSymType</code></a> · <a href="../m/mapSymType.html"><code>mapSymType</code></a> · <a href="../s-2/sym.html"><code>sym</code></a></p>
-<p>Whether an expression holds a symbol.</p>
-<h2>Details</h2>
-<ul><li><code>has(expr, name)</code> is true when the expression holds the name anywhere.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<p>Test whether a symbol occurs in an expression.</p>
+<h2 id="details">Details</h2>
+<ul><li><code>has(expr, name)</code> searches the expression for the whole symbol. A match can occur inside a function argument or in an exponent.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">has('x^2 + 1', 'x'); // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h3 id="possible-issues">Possible Issues</h3>
+<p>A longer identifier can contain the same letters without using the symbol.</p>
+<pre><code class="language-ts">has('sin(x)', 'x'); // =&gt; true
+has('xy + 2', 'x'); // =&gt; false</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-2/findSymType.html"><code>findSymType</code></a>, <a href="hasSymType.html"><code>hasSymType</code></a>, <a href="../s-4/syms.html"><code>syms</code></a>.</p>
 </div>
 </body>

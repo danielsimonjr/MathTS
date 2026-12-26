@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; filter2</div>
 </header>
-<h1>filter2</h1>
+<h1 id="filter2">filter2</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/conv-extra.ts"><code>functions/src/signal/conv-extra.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/conv-extra.ts"><code>signal/src/signal/conv-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">filter2(h: unknown, x: unknown, mode: ConvMode = 'same'): number[][]</code></pre>
+<pre><code class="language-ts">filter2(h: unknown, x: unknown, mode?: ConvMode): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/cconv.html"><code>cconv</code></a> · <a href="../c-2/convmtx.html"><code>convmtx</code></a> · <a href="../c-2/convn.html"><code>convn</code></a> · <a href="../c-2/corrmtx.html"><code>corrmtx</code></a> · <a href="fftconvolve.html"><code>fftconvolve</code></a> · <a href="fftfilt.html"><code>fftfilt</code></a> · <a href="../n-o/oaconvolve.html"><code>oaconvolve</code></a> · <a href="../w-y/xcorr2.html"><code>xcorr2</code></a></p>
 <p>2-D FIR filter of a matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>filter2(h, x, mode?)</code> rotates the kernel <code>h</code> by 180 degrees and applies the 2-D convolution <code>conv2(x, rot180(h), mode)</code>, matching MATLAB <code>filter2</code>; the mode defaults to <code>'same'</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">filter2(
   [
     [1, 0],
@@ -70,7 +70,7 @@ th { background: var(--surface); }
     [3, 4],
   ]
 ); // =&gt; [[1, 2], [3, 5]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-2/conv2.html"><code>conv2</code></a> is the convolution it runs on.</p>
 </div>
 </body>

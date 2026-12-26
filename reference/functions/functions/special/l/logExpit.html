@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; logExpit</div>
 </header>
-<h1>logExpit</h1>
+<h1 id="logexpit">logExpit</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/stable-scalars.ts"><code>functions/src/special/gamma-zeta/stable-scalars.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,13 +57,20 @@ th { background: var(--surface); }
 logExpit(x: readonly number[]): number[]
 logExpit(x: Float64Array): Float64Array</code></pre>
 <p><strong>See Also:</strong> <a href="../m-2/multigammaln.html"><code>multigammaln</code></a> · <a href="../n-o/ndtriExp.html"><code>ndtriExp</code></a> · <a href="../p/powm1.html"><code>powm1</code></a> · <a href="../p/pseudoHuber.html"><code>pseudoHuber</code></a> · <a href="../q-r/radian.html"><code>radian</code></a> · <a href="../q-r/relEntr.html"><code>relEntr</code></a> · <a href="../q-r/rgamma.html"><code>rgamma</code></a></p>
-<p>Natural logarithm of the logistic sigmoid, computed without cancellation.</p>
-<h2>Details</h2>
-<ul><li><code>ln(logistic(x))</code> computed directly from the stable tail, so a deep negative <code>x</code> gives the exact log probability and not a rounded logarithm of <code>1</code>.</li></ul>
-<h2>Examples</h2>
+<p>Compute the natural logarithm of the logistic function.</p>
+<h2 id="details">Details</h2>
+<ul><li>The direct formula <code>log(1 / (1 + exp(-x)))</code> can lose precision or overflow in the exponential. <code>logExpit</code> evaluates the logarithm using a small exponential in each tail.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">logExpit(0); // =&gt; -0.6931471805599453
 logExpit(1); // =&gt; -0.31326168751822286
 logExpit(-1); // =&gt; -1.3132616875182228</code></pre>
+<h3 id="possible-issues">Possible Issues</h3>
+<p>The probability can underflow even when its logarithm fits in a number.</p>
+<pre><code class="language-ts">Math.log(1 / (1 + Math.exp(1000))); // =&gt; -Infinity
+logExpit(-1000); // =&gt; -1000</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../typed/e-2/expit.html"><code>expit</code></a> returns the logistic probability itself.</p>
 </div>
 </body>
 </html>

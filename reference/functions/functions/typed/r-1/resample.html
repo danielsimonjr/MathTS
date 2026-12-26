@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; resample</div>
 </header>
-<h1>resample</h1>
+<h1 id="resample">resample</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/signal-processing/resample.ts"><code>functions/src/typed/signal-processing/resample.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/typed/signal-processing/resample.ts"><code>signal/src/typed/signal-processing/resample.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">resample(samples: number[], newRate: number, oldRate?: number, opts?: ResampleOptions): number[]
-resample(samples: VectorMatrix, newRate: number, oldRate?: number, opts?: ResampleOptions): OutputMatrix</code></pre>
+<pre><code class="language-ts">resample(samples: number[], newRate: number, oldRate?: number | undefined, opts?: ResampleOptions | undefined): number[]
+resample(samples: VectorMatrix, newRate: number, oldRate?: number | undefined, opts?: ResampleOptions | undefined): OutputMatrix</code></pre>
 <p>Resample a signal to a new rate, by Fourier resampling or anti-aliased polyphase FIR.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>samples</code> — Signal.</li><li><code>newRate</code> — Target rate (or length in the 2-arg form).</li><li><code>oldRate</code>, <code>opts</code> — source rate and <code>{ method: 'linear' | 'poly' }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">resample([1, 2, 3, 4], 2).length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../h-3/hilbertTransform.html"><code>hilbertTransform</code></a>.</p>
 </div>
 </body>

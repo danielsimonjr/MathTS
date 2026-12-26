@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; TensorWedge</div>
 </header>
-<h1>TensorWedge</h1>
+<h1 id="tensorwedge">TensorWedge</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/array-structures/symmetrized-array.ts"><code>matrix/src/operations/array-structures/symmetrized-array.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">TensorWedge(...tensors: readonly (PageArrayInput | SymmetrizedArrayObject | number)[]): SymmetrizedArrayObject</code></pre>
 <p><strong>See Also:</strong> <a href="../s-1/Symmetrize.html"><code>Symmetrize</code></a> · <a href="../s-1/SymmetrizedArray.html"><code>SymmetrizedArray</code></a></p>
 <p>Antisymmetrize the product of arrays (the wedge / exterior product).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>TensorWedge(...tensors)</code> flattens each operand, multiplies them out, and projects the result to the <code>'Antisymmetric'</code> symmetry class with the factorial normalization; a plain number multiplies the running product.</li><li>The result is a <code>SymmetrizedArray</code> object; fully antisymmetrized arrays collapse when their dimension is too small to hold a nonzero value.</li></ul>
-<h2>Options</h2>
-<ul><li>None.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">TensorWedge([1, 0], [0, 1]).rules; // =&gt; [{ index: [0, 1], value: 1 }]</code></pre>
-<h2>See Also</h2>
-<p><a href="../s-1/Symmetrize.html"><code>Symmetrize</code></a> projects to any class, and <code>cross</code>-style products in <code>functions</code> are the <code>3</code>-dimensional special case.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../s-1/Symmetrize.html"><code>Symmetrize</code></a> projects to any class, and <a href="../../../functions/factories/a-c/cross.html"><code>cross</code></a>-style products in <code>functions</code> are the <code>3</code>-dimensional special case.</p>
 </div>
 </body>
 </html>

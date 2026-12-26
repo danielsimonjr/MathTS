@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; contourIntegrate</div>
 </header>
-<h1>contourIntegrate</h1>
+<h1 id="contourintegrate">contourIntegrate</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-toolbox/contour-integrate.ts"><code>functions/src/cas/symbolic-toolbox/contour-integrate.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">contourIntegrate(expr: string, varName: string, contour: CirclePath | PolygonPath | readonly (number | Complex)[]): ContourIntegrateResult</code></pre>
 <p>The contour integral in the complex plane.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>contourIntegrate(expr, varName, contour)</code> integrates the expression along a contour: a circle <code>{ center, radius, turns? }</code>, a polygon <code>{ points, closed? }</code>, or an array of points (open unless the last point is the first).</li><li>For a closed contour the poles inside come from <code>functionPoles</code>, and the value is <code>2*pi*i <em> sum winding </em> residue</code>; an adaptive Gauss-Legendre quadrature along the contour checks it, and gives the value itself when the integrand is not meromorphic inside or the contour is open.</li><li>Returns a record whose <code>value</code> is a <code>Complex</code>.</li><li>Throws a RangeError when a pole lies on the contour, or the integral does not converge.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">contourIntegrate('exp(z) / z^3', 'z', { center: 0, radius: 1 }).value.im; // =&gt; 3.1415926535897896</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <p>The result value is a complex record; read its parts:</p>
 <pre><code class="language-ts">contourIntegrate('exp(z) / z^3', 'z', { center: 0, radius: 1 }).value.re; // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r/ResidueSum.html"><code>ResidueSum</code></a>, <a href="../f-3/functionPoles.html"><code>functionPoles</code></a>, <a href="../s-3/symbolicPrincipalValue.html"><code>symbolicPrincipalValue</code></a>.</p>
 </div>
 </body>

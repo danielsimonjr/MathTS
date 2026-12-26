@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; nearestFace</div>
 </header>
-<h1>nearestFace</h1>
+<h1 id="nearestface">nearestFace</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-geometry/nearest-entities.ts"><code>functions/src/pde/pde-geometry/nearest-entities.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,17 +58,17 @@ nearestFace(gm: PDEGeometry, points: ReadonlyArray&lt;readonly number[]&gt;): nu
 nearestFace(gm: PDEGeometry, points: readonly number[] | ReadonlyArray&lt;readonly number[]&gt;): number | number[]</code></pre>
 <p><strong>See Also:</strong> <a href="nearestEdge.html"><code>nearestEdge</code></a></p>
 <p>Nearest cell face (3-D) or face (2-D) of a geometry to query points.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>nearestFace(gm, points)</code> returns the 1-based face ID closest to each query point — one number for a single point, an array for a list.</li><li>Points that lie inside a 2-D face measure to that face's boundary; ties break by edge ID order.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const g = fegeometry({ shape: 'rectangle', x: [0, 4], y: [0, 1] });
 nearestFace(g, [0.5, 0.5]); // =&gt; 1
 nearestFace(g, [
   [0.5, 0.5],
   [3.5, 0.5],
 ]); // =&gt; [1, 1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="nearestEdge.html"><code>nearestEdge</code></a> and <a href="../e-f/findCell.html"><code>findCell</code></a>.</p>
 </div>
 </body>

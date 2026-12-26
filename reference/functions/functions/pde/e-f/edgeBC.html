@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; edgeBC</div>
 </header>
-<h1>edgeBC</h1>
+<h1 id="edgebc">edgeBC</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-model/fe-descriptors.ts"><code>functions/src/pde/pde-model/fe-descriptors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">edgeBC(options: PDEBCInput): PDEBCDescriptor</code></pre>
 <p><strong>See Also:</strong> <a href="../a-d/cellIC.html"><code>cellIC</code></a> · <a href="../a-d/cellLoad.html"><code>cellLoad</code></a> · <a href="edgeIC.html"><code>edgeIC</code></a> · <a href="edgeLoad.html"><code>edgeLoad</code></a> · <a href="faceBC.html"><code>faceBC</code></a> · <a href="faceIC.html"><code>faceIC</code></a> · <a href="faceLoad.html"><code>faceLoad</code></a> · <a href="farFieldBC.html"><code>farFieldBC</code></a></p>
 <p>Edge boundary condition descriptor for an <code>FEModel</code> (MATLAB <code>edgeBC</code>).</p>
-<h2>Details</h2>
-<ul><li><code>edgeBC(options)</code> validates the condition fields (<code>u</code>, <code>h</code>, <code>g</code>, <code>q</code>, <code>Constraint</code>, <code>XDisplacement</code>/<code>YDisplacement</code>/<code>ZDisplacement</code>, <code>ElectricPotential</code>, <code>Temperature</code>, <code>HeatFlux</code>, <code>Emissivity</code>) and returns a frozen descriptor with <code>kind: 'edgeBC'</code>; a scalar <code>u</code> is stored as <code>Value</code>.</li><li>The descriptor only carries the values — attach it to a 2-D model region through the model API; the regions come from the model, not from the descriptor.</li><li>The sibling descriptors <a href="faceBC.html"><code>faceBC</code></a> (3-D faces) and <a href="../s-w/vertexBC.html"><code>vertexBC</code></a> validate the same fields.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>edgeBC(options)</code> validates the condition fields (<code>u</code>, <code>h</code>, <code>g</code>, <code>q</code>, <code>Constraint</code>, <code>XDisplacement</code>/<code>YDisplacement</code>/<code>ZDisplacement</code>, <code>ElectricPotential</code>, <code>Temperature</code>, <code>HeatFlux</code>, <code>Emissivity</code>) and returns a descriptor with <code>kind: 'edgeBC'</code>; a scalar <code>u</code> is stored as <code>Value</code>.</li><li>The descriptor only carries the values — attach it to a 2-D model region through the model API; the regions come from the model, not from the descriptor.</li><li>The sibling descriptors <a href="faceBC.html"><code>faceBC</code></a> (3-D faces) and <a href="../s-w/vertexBC.html"><code>vertexBC</code></a> validate the same fields.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const d = edgeBC({ u: 0 });
 d.kind; // =&gt; 'edgeBC'
 d.Value; // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="faceBC.html"><code>faceBC</code></a> and <a href="../s-w/vertexBC.html"><code>vertexBC</code></a>, and <a href="farFieldBC.html"><code>farFieldBC</code></a> for exterior problems.</p>
 </div>
 </body>

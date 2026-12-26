@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; PrimeZetaP</div>
 </header>
-<h1>PrimeZetaP</h1>
+<h1 id="primezetap">PrimeZetaP</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/zeta-constants-zeros.ts"><code>functions/src/special/gamma-zeta/zeta-constants-zeros.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">PrimeZetaP(s: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="../s-1/StieltjesGamma.html"><code>StieltjesGamma</code></a> · <a href="../y-z/ZetaZero.html"><code>ZetaZero</code></a></p>
 <p>Prime zeta function <code>P(s) = sum over the primes p of p^(-s)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Valid for <code>s &gt; 1</code>, where the series converges. The value comes from Moebius inversion: <code>P(s) = sum_{k&gt;=1} (mu(k)/k) ln zeta(k s)</code>, with <code>ln zeta</code> formed through <code>log1p</code> of the Hurwitz tail so large <code>k s</code> loses no precision.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">PrimeZetaP(2); // =&gt; 0.45224742004106555
 PrimeZetaP(3); // =&gt; 0.17476263929944355</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-1/StieltjesGamma.html"><code>StieltjesGamma</code></a>.</p>
 </div>
 </body>

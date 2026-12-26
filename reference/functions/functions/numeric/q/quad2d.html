@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; quad2d</div>
 </header>
-<h1>quad2d</h1>
+<h1 id="quad2d">quad2d</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/quadrature/rules-and-multiple-integrals.ts"><code>functions/src/numeric/quadrature/rules-and-multiple-integrals.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">quad2d(f: (x: number, y: number) =&gt; number, a: number, b: number, c: Limit1, d: Limit1, opts?: MultiIntegralOptions): QuadResult</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/clenshawCurtis.html"><code>clenshawCurtis</code></a> · <a href="../d/dblquad.html"><code>dblquad</code></a> · <a href="../i/integral2.html"><code>integral2</code></a> · <a href="../i/integral3.html"><code>integral3</code></a> · <a href="../n/nquad.html"><code>nquad</code></a> · <a href="../t-w/tanhSinh.html"><code>tanhSinh</code></a> · <a href="../t-w/tplquad.html"><code>tplquad</code></a></p>
 <p>Adaptive 2-D quadrature over a box (MATLAB <code>integral2</code> engine).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>quad2d(f, xa, xb, ya, yb)</code> integrates the point-valued integrand over the box with the iterated adaptive rule of the module; constant inner limits only.</li><li>The result <code>{ value, error, converged }</code> reports the estimate; tolerances and panel limits ride on <code>opts</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Integrate <code>x + y</code> over the unit square, exactly <code>1</code>:</p>
 <pre><code class="language-ts">quad2d((x, y) =&gt; x + y, 0, 1, 0, 1).value; // =&gt; 0.999999999999994</code></pre>
-<h2>See Also</h2>
-<p><code>integral2</code> adds variable inner limits, <code>dblquad</code> is the SciPy-ordered form, and <code>cubature</code> subdivides N-D boxes directly.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../i/integral2.html"><code>integral2</code></a> adds variable inner limits, <a href="../d/dblquad.html"><code>dblquad</code></a> is the SciPy-ordered form, and <a href="../c-2/cubature.html"><code>cubature</code></a> subdivides N-D boxes directly.</p>
 </div>
 </body>
 </html>

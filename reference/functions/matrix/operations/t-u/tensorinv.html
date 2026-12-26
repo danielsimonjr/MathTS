@@ -48,23 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; tensorinv</div>
 </header>
-<h1>tensorinv</h1>
+<h1 id="tensorinv">tensorinv</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/batched-page/array-products.ts"><code>matrix/src/operations/batched-page/array-products.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">tensorinv(a: PageArrayInput, ind?: number): unknown</code></pre>
-<p><strong>See Also:</strong> <a href="../m-n/matvec.html"><code>matvec</code></a> · <a href="../m-n/multiDot.html"><code>multiDot</code></a> · <a href="../p-1/pagelsqminnorm.html"><code>pagelsqminnorm</code></a> · <a href="../p-1/pagepinv.html"><code>pagepinv</code></a> · <a href="tensorsolve.html"><code>tensorsolve</code></a> · <a href="../v-w/vecdot.html"><code>vecdot</code></a> · <a href="../v-w/vecmat.html"><code>vecmat</code></a></p>
+<p><strong>See Also:</strong> <a href="../m/matvec.html"><code>matvec</code></a> · <a href="../m/multiDot.html"><code>multiDot</code></a> · <a href="../p-1/pagelsqminnorm.html"><code>pagelsqminnorm</code></a> · <a href="../p-1/pagepinv.html"><code>pagepinv</code></a> · <a href="tensorsolve.html"><code>tensorsolve</code></a> · <a href="../v-w/vecdot.html"><code>vecdot</code></a> · <a href="../v-w/vecmat.html"><code>vecmat</code></a></p>
 <p>Inverse of an array as a linear map between tensors.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>tensorinv(a, ind?)</code> treats <code>a</code> as the flattened <code>head × tail</code> linear map (<code>head</code> = the first <code>ind</code> axes, default <code>2</code>) and returns the inverse with the axes swapped: shape <code>a.shape[ind:] + a.shape[:ind]</code>.</li><li>The head and tail products must agree and the map must be nonsingular.</li></ul>
-<h2>Options</h2>
-<ul><li>None.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">tensorinv([[4]]); // =&gt; [[0.25]]</code></pre>
-<h2>See Also</h2>
-<p><a href="tensorsolve.html"><code>tensorsolve</code></a> solves one system, and <code>inv</code>-style dense inverses live in the bridge category.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="tensorsolve.html"><code>tensorsolve</code></a> solves one system, and <a href="../../../functions/factories/i-l/inv.html"><code>inv</code></a>-style dense inverses live in the bridge category.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; Subresultants</div>
 </header>
-<h1>Subresultants</h1>
+<h1 id="subresultants">Subresultants</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/polynomial-algebra/subresultants.ts"><code>functions/src/cas/polynomial-algebra/subresultants.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">Subresultants(p: string | number, q: string | number, variable?: string): string[]</code></pre>
 <p><strong>See Also:</strong> <a href="SubresultantPolynomialRemainders.html"><code>SubresultantPolynomialRemainders</code></a> · <a href="SubresultantPolynomials.html"><code>SubresultantPolynomials</code></a></p>
 <p>The principal subresultant coefficients of two polynomials.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>Subresultants(p, q, variable?)</code> returns the principal subresultant coefficients: the first <code>k</code> are zero exactly when the polynomials have <code>k</code> common roots, counted with multiplicity, and the first is the resultant.</li><li>The list has one entry per degree up to the smaller degree of the two polynomials.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">Subresultants('a*x^2 + b*x + c', '2*a*x + b', 'x'); // =&gt; ['4*a^2*c - a*b^2', '2*a']</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r/Resultant.html"><code>Resultant</code></a>, <a href="SubresultantPolynomials.html"><code>SubresultantPolynomials</code></a>, <a href="../d-1/Discriminant.html"><code>Discriminant</code></a>.</p>
 </div>
 </body>

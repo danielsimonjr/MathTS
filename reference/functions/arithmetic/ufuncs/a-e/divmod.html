@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">ufuncs</a> &rsaquo; divmod</div>
 </header>
-<h1>divmod</h1>
+<h1 id="divmod">divmod</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/ufuncs/division-rounding.ts"><code>arithmetic/src/ufuncs/division-rounding.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -63,18 +63,23 @@ divmod(args_0: number, args_1: number): [number, number]
 divmod(...args: unknown[]): [unknown, unknown] | [number, number] | [bigint, bigint] | [BigNumber, BigNumber] | [Float64Array&lt;ArrayBufferLike&gt;, Float64Array&lt;ArrayBufferLike&gt;] | [Fraction, Fraction]</code></pre>
 <p><strong>See Also:</strong> <a href="around.html"><code>around</code></a> · <a href="ceilTo.html"><code>ceilTo</code></a> · <a href="../f-n/floorTo.html"><code>floorTo</code></a> · <a href="../f-n/fmod.html"><code>fmod</code></a> · <a href="../f-n/fractionalPart.html"><code>fractionalPart</code></a> · <a href="../f-n/idivide.html"><code>idivide</code></a> · <a href="../f-n/integerPart.html"><code>integerPart</code></a> · <a href="../f-n/mixedFractionParts.html"><code>mixedFractionParts</code></a></p>
 <p>Return the floored quotient and remainder of two values.</p>
-<h2>Details</h2>
-<ul><li><code>divmod(x1, x2)</code> returns <code>[q, r]</code> with <code>x1 = q * x2 + r</code>.</li><li>The remainder has the sign of <code>x2</code>, and the quotient is floored.</li><li><code>bigint</code> and <code>Fraction</code> division by zero throws <code>RangeError</code>; collections broadcast element-wise.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>divmod(x1, x2)</code> returns <code>[q, r]</code> with <code>x1 = q * x2 + r</code>.</li><li>For a nonzero divisor, a nonzero remainder has the sign of <code>x2</code>. The quotient rounds toward negative infinity.</li><li><code>bigint</code> and <code>Fraction</code> division by zero throws <code>RangeError</code>; collections broadcast element-wise.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">divmod(-7, 2); // =&gt; [-4, 1]
 divmod(7, -2); // =&gt; [-4, -1]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">divmod([7, -7], 2); // =&gt; [[3, -4], [1, 1]]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">divmod(-7n, 2n); // =&gt; [-4n, 1n]</code></pre>
-<h2>See Also</h2>
-<p><code>quotient</code>, <code>floorDivide</code>, <code>mod</code>, and <code>fmod</code>.</p>
+<h3 id="applications">Applications</h3>
+<pre><code class="language-ts">const [week, day] = divmod(-1, 7);
+week; // =&gt; -1
+day; // =&gt; 6
+7 * week + day; // =&gt; -1</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../p-s/quotient.html"><code>quotient</code></a>, <a href="../../arith-dispatch/a-l/floorDivide.html"><code>floorDivide</code></a>, <a href="../../arith-dispatch/m-s/mod.html"><code>mod</code></a>, and <a href="../f-n/fmod.html"><code>fmod</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; repairMesh</div>
 </header>
-<h1>repairMesh</h1>
+<h1 id="repairmesh">repairMesh</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-queries/mesh-surgery.ts"><code>geometry/src/regions/region-queries/mesh-surgery.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">repairMesh(mesh: MeshInput, opts?: RepairMeshOptions): DiscreteMeshRegionObject</code></pre>
 <p><strong>See Also:</strong> <a href="../r-1/reconstructionMesh.html"><code>reconstructionMesh</code></a> · <a href="remesh.html"><code>remesh</code></a> · <a href="../s/simplifyMesh.html"><code>simplifyMesh</code></a></p>
 <p>Repair a mesh's topology (Mathematica <code>RepairMesh</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Merges duplicate vertices, fills boundary holes and fixes inconsistent orientation so the mesh becomes a clean closed manifold where possible.</li><li>Repair is the counterpart of the defect lists of <code>findMeshDefects</code>.</li><li>The result is a mesh-family region.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">repairMesh(boundaryDiscretizeRegion(ellipsoid([0, 0, 0], [1, 1, 1]))).kind; // =&gt; &quot;mesh&quot;</code></pre>
-<h2>See Also</h2>
-<p><code>findMeshDefects</code>, <code>remesh</code>, and <code>boundaryMesh</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../d-f/findMeshDefects.html"><code>findMeshDefects</code></a>, <a href="remesh.html"><code>remesh</code></a>, and <a href="../a-b/boundaryMesh.html"><code>boundaryMesh</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">shapes</a> &rsaquo; centroid</div>
 </header>
-<h1>centroid</h1>
+<h1 id="centroid">centroid</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/shapes/extended.ts"><code>geometry/src/shapes/extended.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,27 +56,27 @@ th { background: var(--surface); }
 <pre><code class="language-ts">centroid(verticesInput: NativeMatrixInput&lt;number[][]&gt;): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="area.html"><code>area</code></a> · <a href="chebyshevDistance.html"><code>chebyshevDistance</code></a> · <a href="coordinateTransform.html"><code>coordinateTransform</code></a> · <a href="delaunayTriangulation.html"><code>delaunayTriangulation</code></a> · <a href="kdTree.html"><code>kdTree</code></a> · <a href="kdTreeNearest.html"><code>kdTreeNearest</code></a> · <a href="manhattanDistance.html"><code>manhattanDistance</code></a> · <a href="minkowskiDistance.html"><code>minkowskiDistance</code></a></p>
 <p>Centroid of a polygon by the shoelace (triangle-decomposition) formula.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Vertices are <code>[x, y]</code> pairs in traversal order (either orientation works).</li><li>With one or two vertices the centroid is just the average of the points.</li><li>A polygon that closes on itself with zero signed area makes the division <code>1/0</code> yield NaN or Infinity — the function does not detect self-intersection.</li><li>Works for concave outlines but not self-crossing ones.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">centroid([
   [0, 0],
   [4, 0],
   [4, 3],
   [0, 3],
 ]); // =&gt; [2, 1.5]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">centroid([
   [0, 0],
   [4, 0],
   [0, 3],
 ]); // =&gt; [1.3333333333333333, 1]</code></pre>
 <p>For a triangle this is the average of the three vertices.</p>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <ul><li>A degenerate polygon (zero signed area) produces non-finite components rather than an error.</li></ul>
-<h2>See Also</h2>
-<p><code>polygonArea</code> computes the area the centroid divides; <code>massProperties</code> extends both to moments of inertia.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../p-x/polygonArea.html"><code>polygonArea</code></a> computes the area the centroid divides; <a href="../../polygons-predicates/a-p/massProperties.html"><code>massProperties</code></a> extends both to moments of inertia.</p>
 </div>
 </body>
 </html>

@@ -48,20 +48,37 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; eventDetection</div>
 </header>
-<h1>eventDetection</h1>
+<h1 id="eventdetection">eventDetection</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/numeric/ode.ts"><code>functions/src/typed/numeric/ode.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">eventDetection(f: (t: f64, y: number[]) =&gt; number[], y0Input: ScientificVector, tspanInput: [f64, f64] | VectorMatrix, event: (t: f64, y: number[]) =&gt; f64): ODESolution &amp; { eventTime?: f64; }</code></pre>
 <p><strong>See Also:</strong> <a href="../o/odeAdaptiveStep.html"><code>odeAdaptiveStep</code></a> · <a href="../s-2/solveBVP.html"><code>solveBVP</code></a> · <a href="../s-2/solveODESystem.html"><code>solveODESystem</code></a> · <a href="../s-2/stiffODESolver.html"><code>stiffODESolver</code></a></p>
-<p>Integrate an ODE and return the state at each crossing of an event function.</p>
-<h2>Details</h2>
-<ul><li><code>f</code> — Right-hand side <code>(t, y) =&gt; dy/dt</code>.</li><li><code>y0</code> — Initial state.</li><li><code>tspan</code> — Integration interval.</li><li><code>event</code> — Event function of <code>(t, y)</code>; zero crossings report.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">// eventDetection((t, y) =&gt; [-y[0]], [1], [0, 1], (t, y) =&gt; y[0] - 0.5) reports the crossing times.</code></pre>
-<h2>See Also</h2>
+<p>Integrate a system of ODEs until the first detected sign change of an event function.</p>
+<h2 id="details">Details</h2>
+<ul><li><code>eventDetection(f, y0, tspan, event)</code> starts from the vector <code>y0</code> and advances with 1,000 equal Runge–Kutta steps over <code>tspan</code>. The callback <code>f(t, y)</code> supplies the derivatives.</li><li>When consecutive values of <code>event(t, y)</code> have opposite signs, bisection locates the crossing. The last entries of <code>t</code> and <code>y</code> give the event time and state. The result also includes <code>eventTime</code>.</li><li>A zero at a step endpoint or a tangency can go undetected. If no step brackets a sign change, the solution runs to the end of the interval and omits <code>eventTime</code>.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<p>Find the half-life of a quantity that decays at unit rate.</p>
+<pre><code class="language-ts">const decay = eventDetection(
+  (t, y) =&gt; [-y[0]],
+  [1],
+  [0, 1],
+  (t, y) =&gt; y[0] - 0.5
+);
+Math.abs(decay.eventTime - Math.log(2)) &lt; 1e-8; // =&gt; true
+Math.abs(decay.y.at(-1)[0] - 0.5) &lt; 1e-8; // =&gt; true</code></pre>
+<h3 id="possible-issues">Possible Issues</h3>
+<p>Squaring the residual removes the sign change at the target.</p>
+<pre><code class="language-ts">const touch = eventDetection(
+  () =&gt; [1],
+  [0],
+  [0, 1],
+  (t, y) =&gt; (y[0] - 0.5) ** 2
+);
+touch.eventTime === undefined; // =&gt; true</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-2/solveODESystem.html"><code>solveODESystem</code></a> integrates without events.</p>
 </div>
 </body>

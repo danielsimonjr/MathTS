@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; generate_knots</div>
 </header>
-<h1>generate_knots</h1>
+<h1 id="generate_knots">generate_knots</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/dierckx-splines/smoothing-curves.ts"><code>functions/src/numeric/dierckx-splines/smoothing-curves.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">generate_knots(x: SplineVectorInput, y: SplineVectorInput | readonly SplineVectorInput[], options: GenerateKnotsOptions = {}): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../m/make_lsq_spline.html"><code>make_lsq_spline</code></a> · <a href="../m/make_smoothing_spline.html"><code>make_smoothing_spline</code></a> · <a href="../m/make_splprep.html"><code>make_splprep</code></a> · <a href="../m/make_splrep.html"><code>make_splrep</code></a> · <a href="../s-3/splprep.html"><code>splprep</code></a></p>
 <p>Knot vectors of an adaptive least-squares spline fit (SciPy <code>generate_knots</code>).</p>
-<h2>Details</h2>
-<ul><li><code>generate_knots(x, y, options?)</code> grows the interior knots of a least-squares spline where the residual is largest and returns every knot vector tried, in order, until the residual reaches <code>s</code> or the spline interpolates.</li><li>SciPy exposes a generator; this entry returns the array of all knot vectors, each usable with [<code>spap2</code>(../s-2/spap2.md).</li><li><code>options</code> carries the weights <code>w</code>, the interval <code>xb</code>/<code>xe</code>, the degree <code>k</code>, the target <code>s</code>, the knot cap <code>nest</code> and the boundary conditions <code>bc_type</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>generate_knots(x, y, options?)</code> grows the interior knots of a least-squares spline where the residual is largest and returns every knot vector tried, in order, until the residual reaches <code>s</code> or the spline interpolates.</li><li>SciPy exposes a generator; this entry returns the array of all knot vectors, each usable with <a href="../s-2/spap2.html"><code>spap2</code></a>.</li><li><code>options</code> carries the weights <code>w</code>, the interval <code>xb</code>/<code>xe</code>, the degree <code>k</code>, the target <code>s</code>, the knot cap <code>nest</code> and the boundary conditions <code>bc_type</code>.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The first (and for a quadratic, only) knot vector of an exact parabola fit:</p>
 <pre><code class="language-ts">generate_knots([0, 1, 2, 3, 4], [0, 1, 4, 9, 16]); // =&gt; [[0, 0, 0, 0, 2, 4, 4, 4, 4]]</code></pre>
-<h2>See Also</h2>
-<p><a href="../n/newknt.html"><code>spap2</code>(../s-2/spap2.md) fits the least-squares spline on these knots, and [<code>newknt</code></a> refines from a single fit.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../s-2/spap2.html"><code>spap2</code></a> fits the least-squares spline on these knots, and <a href="../n/newknt.html"><code>newknt</code></a> refines from a single fit.</p>
 </div>
 </body>
 </html>

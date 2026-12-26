@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; circulantGraph</div>
 </header>
-<h1>circulantGraph</h1>
+<h1 id="circulantgraph">circulantGraph</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1659/graph-generators.ts"><code>functions/src/graph/parity-1659/graph-generators.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">circulantGraph(n: number, jumps: number | readonly number[], options: FamilyGraphOptions = {}): Graph</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/buckyballGraph.html"><code>buckyballGraph</code></a> · <a href="../a-b/butterflyGraph.html"><code>butterflyGraph</code></a> · <a href="cayleyGraph.html"><code>cayleyGraph</code></a> · <a href="completeGraph.html"><code>completeGraph</code></a> · <a href="completeKaryTree.html"><code>completeKaryTree</code></a> · <a href="cycleGraph.html"><code>cycleGraph</code></a> · <a href="../d/deBruijnGraph.html"><code>deBruijnGraph</code></a> · <a href="../p-r/randomGraph.html"><code>randomGraph</code></a></p>
 <p>Construct a circulant graph $C_n(j_1, j_2, \dots)$ from a set of jump offsets.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Each vertex <code>i</code> joins <code>(i + j) mod n</code> for every jump <code>j</code>; an undirected graph also joins <code>(i - j) mod n</code>, and parallel edges are removed.</li><li><code>jumps</code> is one integer or an array of integers; each jump must be a safe integer, and <code>n</code> a non-negative integer.</li><li>The vertex count is <code>n</code>; the edge count follows the distinct neighbour set of each vertex, so a jump that doubles another jump adds nothing.</li><li><code>options.directed</code> builds a <a href="../d/digraph.html"><code>digraph</code></a> and keeps only the <code>+j</code> arcs.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const c = circulantGraph(8, [1, 3]);
 numNodes(c); // =&gt; 8
 numEdges(c); // =&gt; 16</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <p>A single jump joins each vertex to two neighbours:</p>
 <pre><code class="language-ts">const c = circulantGraph(6, 2);
 numEdges(c); // =&gt; 6</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="cycleGraph.html"><code>cycleGraph</code></a>, <a href="completeGraph.html"><code>completeGraph</code></a>.</p>
 </div>
 </body>

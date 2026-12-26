@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; ss2zp</div>
 </header>
-<h1>ss2zp</h1>
+<h1 id="ss2zp">ss2zp</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/systems/system-analysis.ts"><code>functions/src/signal/systems/system-analysis.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/systems/system-analysis.ts"><code>signal/src/signal/systems/system-analysis.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">ss2zp(AInput: NativeMatrixInput&lt;number[][]&gt;, BInput: NativeMatrixInput&lt;number[][]&gt;, CInput: NativeMatrixInput&lt;number[][]&gt;, DInput: NativeMatrixInput&lt;number[][]&gt;, iu = 0): ZpkFilter</code></pre>
+<pre><code class="language-ts">ss2zp(AInput: NativeMatrixInput&lt;number[][]&gt;, BInput: NativeMatrixInput&lt;number[][]&gt;, CInput: NativeMatrixInput&lt;number[][]&gt;, DInput: NativeMatrixInput&lt;number[][]&gt;, iu?: number): ZpkFilter</code></pre>
 <p><strong>See Also:</strong> <a href="../e/eqtflength.html"><code>eqtflength</code></a> · <a href="../f-1/filternorm.html"><code>filternorm</code></a> · <a href="../f-3/freqs.html"><code>freqs</code></a> · <a href="../f-3/freqz_sos.html"><code>freqz_sos</code></a> · <a href="../i-3/impz.html"><code>impz</code></a> · <a href="../i-3/impzlength.html"><code>impzlength</code></a> · <a href="../i-3/isallpass.html"><code>isallpass</code></a> · <a href="../i-3/isfir.html"><code>isfir</code></a></p>
 <p>State space to zero-pole-gain.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ss2zp(A, B, C, D, iu?)</code> converts the state-space system (or its input column <code>iu</code>) to <code>{ z, p, k }</code>, matching MATLAB <code>ss2zp</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ss2zp([[1]], [[0]], [[0]], [[1]]).k; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="ss2sos.html"><code>ss2sos</code></a> factors the sections instead.</p>
 </div>
 </body>

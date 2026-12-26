@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; aasTriangle</div>
 </header>
-<h1>aasTriangle</h1>
+<h1 id="aastriangle">aasTriangle</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/triangles-spheres-predicates.ts"><code>geometry/src/regions/triangles-spheres-predicates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">aasTriangle(alpha: number, beta: number, a: number): TriangleRegion</code></pre>
 <p><strong>See Also:</strong> <a href="asaTriangle.html"><code>asaTriangle</code></a> · <a href="../c/canonicalizePolygon.html"><code>canonicalizePolygon</code></a> · <a href="../c/circleThrough.html"><code>circleThrough</code></a> · <a href="../c/circumscribedBall.html"><code>circumscribedBall</code></a> · <a href="../c/circumsphere.html"><code>circumsphere</code></a> · <a href="../c/collinearPoints.html"><code>collinearPoints</code></a> · <a href="../c/coplanarPoints.html"><code>coplanarPoints</code></a> · <a href="../c/crossingCount.html"><code>crossingCount</code></a></p>
 <p>Angle-Angle-Side triangle (Mathematica <code>AAS</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Constructs from angles <code>alpha</code>, <code>beta</code> (radians, <code>alpha + beta &lt; pi</code>) and the side <code>a</code> opposite the angles' included vertex pair, via the sine rule: <code>b = a <em> sin(beta) / sin(alpha)</code>, <code>c = a </em> sin(gamma) / sin(alpha)</code> with <code>gamma = pi - alpha - beta</code>.</li><li>Vertices: <code>[0, 0]</code>, <code>[c, 0]</code>, <code>[b <em> cos(alpha), b </em> sin(alpha)]</code>; the area is <code>0.5 <em> b </em> c * sin(alpha)</code>.</li><li>The result carries <code>sides</code> and <code>angles</code> alongside the exact measures.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">aasTriangle(1, 0.5, 2).measure(); // =&gt; 1.1366394797720025</code></pre>
-<h2>See Also</h2>
-<p><code>asaTriangle</code>, <code>Triangle</code>, and <code>triangleCenter</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="asaTriangle.html"><code>asaTriangle</code></a>, <a href="../t-y/Triangle.html"><code>Triangle</code></a>, and <a href="../t-y/triangleCenter.html"><code>triangleCenter</code></a>.</p>
 </div>
 </body>
 </html>

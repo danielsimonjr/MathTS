@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; negativelyOrientedPoints</div>
 </header>
-<h1>negativelyOrientedPoints</h1>
+<h1 id="negativelyorientedpoints">negativelyOrientedPoints</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-queries/point-constructions.ts"><code>geometry/src/regions/region-queries/point-constructions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">negativelyOrientedPoints(points: readonly (readonly number[])[]): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="midpoint.html"><code>midpoint</code></a> · <a href="nearestFunction.html"><code>nearestFunction</code></a> · <a href="../o-p/perpendicularBisector.html"><code>perpendicularBisector</code></a> · <a href="../o-p/positivelyOrientedPoints.html"><code>positivelyOrientedPoints</code></a></p>
 <p>Whether <code>d + 1</code> points are negatively oriented (Mathematica <code>NegativelyOrientedPoints</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>true</code> iff <code>det[p1 - p0, ..., pd - p0] &lt; 0</code>; in 2-D this means clockwise order.</li><li>The sign is computed from exact dyadic mantissas, so degenerate (flat) point sets are neither positive nor negative.</li><li>Point count must be <code>d + 1</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">negativelyOrientedPoints([
   [0, 0],
   [0, 2],
   [2, 0],
 ]); // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>positivelyOrientedPoints</code>, <code>windingCount</code>, and <code>crossingCount</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../o-p/positivelyOrientedPoints.html"><code>positivelyOrientedPoints</code></a>, <a href="../t-y/windingCount.html"><code>windingCount</code></a>, and <a href="../c/crossingCount.html"><code>crossingCount</code></a>.</p>
 </div>
 </body>
 </html>

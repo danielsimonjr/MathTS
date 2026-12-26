@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; bindScalarParameters</div>
 </header>
-<h1>bindScalarParameters</h1>
+<h1 id="bindscalarparameters">bindScalarParameters</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/scalar-export.ts"><code>functions/src/scalar/scalar-export.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">bindScalarParameters(node: ScalarNode, parameterNames?: readonly string[], parameters?: ArrayLike&lt;number&gt;): ScalarNode</code></pre>
 <p><strong>See Also:</strong> <a href="frontToCsv.html"><code>frontToCsv</code></a> · <a href="../p-s/parseEquationCsv.html"><code>parseEquationCsv</code></a> · <a href="../p-s/scalarToEquationString.html"><code>scalarToEquationString</code></a> · <a href="../p-s/sympy2jax.html"><code>sympy2jax</code></a> · <a href="../p-s/sympy2torch.html"><code>sympy2torch</code></a> · <a href="../t-z/toJaxSource.html"><code>toJaxSource</code></a> · <a href="../t-z/toJsSource.html"><code>toJsSource</code></a> · <a href="../t-z/toOnnxGraph.html"><code>toOnnxGraph</code></a></p>
 <p>Replaces parameter symbols of a tree with numeric constants.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>bindScalarParameters(node, parameterNames, parameters)</code> returns a new tree where each symbol named in <code>parameterNames</code> becomes the matching number; the input tree is not modified.</li><li>Called without <code>parameterNames</code> (or with an empty list) it returns only the validated copy of the node: every builder call validates the tree through <code>scalar.from(...)</code> and rejects unknown node kinds.</li><li>A length mismatch between <code>parameterNames</code> and <code>parameters</code> throws <code>RangeError</code>; a symbol that is not listed keeps its place, which is how export helpers bind only the fitted parameters.</li><li><code>parameterNames</code> may be omitted together to get the validation-only pass; pass a list of <code>[]</code> or omit both arguments.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const node = scalar.op('+', [scalar.symbol('a'), scalar.symbol('x')]);
 const out = bindScalarParameters(node, ['a'], [5]);
 scalarToEquationString(out); // =&gt; '(5 + x)'
 scalarToEquationString(node); // =&gt; '(a + x)'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-s/scalarToEquationString.html"><code>scalarToEquationString</code></a> and the four <code>to*Source</code> helpers, which bind parameters on the way.</p>
 </div>
 </body>

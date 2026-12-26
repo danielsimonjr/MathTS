@@ -48,23 +48,25 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; voigtProfile</div>
 </header>
-<h1>voigtProfile</h1>
+<h1 id="voigtprofile">voigtProfile</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/scipy-scalar-tail.ts"><code>functions/src/special/gamma-zeta/scipy-scalar-tail.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">voigtProfile(x: number, sigma: number, gamma: number): number
-voigtProfile(x: number | Float64Array&lt;ArrayBufferLike&gt;, sigma: number | Float64Array&lt;ArrayBufferLike&gt;, gamma: number | Float64Array&lt;...&gt;): Float64Array
+voigtProfile(x: number | Float64Array&lt;ArrayBufferLike&gt;, sigma: number | Float64Array&lt;ArrayBufferLike&gt;, gamma: number | Float64Array&lt;ArrayBufferLike&gt;): Float64Array
 voigtProfile(x: BroadcastArg, sigma: BroadcastArg, gamma: BroadcastArg): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../s-1/sindg.html"><code>sindg</code></a> · <a href="../s-2/softplus.html"><code>softplus</code></a> · <a href="tandg.html"><code>tandg</code></a> · <a href="../y-z/zetac.html"><code>zetac</code></a></p>
 <p>Voigt profile: the density of the sum of a Gaussian and a Cauchy variable.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>Re(w((x + i gamma) / (sigma sqrt(2)))) / (sigma sqrt(2 pi))</code> with the Faddeeva function <code>w</code> (<code>scipy.special.voigt_profile</code>).</li><li><code>sigma = 0</code> gives the Cauchy density <code>gamma / (pi (x^2 + gamma^2))</code> and <code>gamma = 0</code> the normal density; both zero gives <code>Infinity</code> at <code>x = 0</code> and <code>0</code> elsewhere. A negative <code>sigma</code> or <code>gamma</code> gives <code>NaN</code>.</li><li>Each argument may be a flat vector.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">voigtProfile(0, 1, 0.5); // =&gt; 0.27895547038929436</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <pre><code class="language-ts">voigtProfile(0, -1, 0.5); // =&gt; NaN</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../../statistics/probability-laws/b-w/wofz.html"><code>wofz</code></a> evaluates the Faddeeva function in the profile formula.</p>
 </div>
 </body>
 </html>

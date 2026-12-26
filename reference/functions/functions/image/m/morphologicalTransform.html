@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; morphologicalTransform</div>
 </header>
-<h1>morphologicalTransform</h1>
+<h1 id="morphologicaltransform">morphologicalTransform</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-regions/wolfram-morphology.ts"><code>functions/src/image/img-regions/wolfram-morphology.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-regions/wolfram-morphology.ts"><code>image/src/img-regions/wolfram-morphology.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">morphologicalTransform(image: Image2D, rule: MorphologicalRule, n: number = 1): Image2D</code></pre>
+<pre><code class="language-ts">morphologicalTransform(image: Image2D, rule: MorphologicalRule, n?: number): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bottomHatTransform.html"><code>bottomHatTransform</code></a> · <a href="../c/closing.html"><code>closing</code></a> · <a href="../d-e/dilation.html"><code>dilation</code></a> · <a href="../d-e/erosion.html"><code>erosion</code></a> · <a href="../f/fillingTransform.html"><code>fillingTransform</code></a> · <a href="../h/hitMissTransform.html"><code>hitMissTransform</code></a> · <a href="../n-q/opening.html"><code>opening</code></a> · <a href="../s-v/topHatTransform.html"><code>topHatTransform</code></a></p>
 <p>Runs a 3x3 rule over every pixel (Wolfram <code>MorphologicalTransform</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>morphologicalTransform(image, rule, n?)</code> applies a rule <code>n</code> times (default <code>1</code>): the named rules <code>'bridge'</code>, <code>'clean'</code>, <code>'diagonal'</code>, <code>'endPoints'</code>, <code>'fill'</code>, <code>'majority'</code> and <code>'remove'</code>, or a callback <code>(neighborhood) =&gt; number | boolean</code>, or an explicit table (an array or <code>bigint</code> bit pattern).</li><li>Pixels outside the image read 0; the image is normalized to 0/1.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p><code>'clean'</code> removes an isolated pixel.</p>
 <pre><code class="language-ts">morphologicalTransform(
   [
@@ -79,7 +79,7 @@ th { background: var(--surface); }
   'fill',
   1
 ); // =&gt; [[1,1,1],[1,1,1],[1,1,1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../b-1/bwmorph.html"><code>bwmorph</code></a> runs the MATLAB rule set, and <a href="../b-1/binaryHitOrMiss.html"><code>binaryHitOrMiss</code></a> is the two-pattern form.</p>
 </div>
 </body>

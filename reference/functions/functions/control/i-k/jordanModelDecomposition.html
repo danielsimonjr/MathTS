@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; jordanModelDecomposition</div>
 </header>
-<h1>jordanModelDecomposition</h1>
+<h1 id="jordanmodeldecomposition">jordanModelDecomposition</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/system-algebra/model-queries.ts"><code>functions/src/control/system-algebra/model-queries.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">jordanModelDecomposition(sys: LtiModelInput): ModelDecomposition</code></pre>
 <p><strong>See Also:</strong> <a href="../a-c/controllableDecomposition.html"><code>controllableDecomposition</code></a> · <a href="../a-c/controllableModelQ.html"><code>controllableModelQ</code></a> · <a href="internallyBalancedDecomposition.html"><code>internallyBalancedDecomposition</code></a> · <a href="../l-m/minimalStateSpaceModel.html"><code>minimalStateSpaceModel</code></a> · <a href="../n-o/observableDecomposition.html"><code>observableDecomposition</code></a> · <a href="../n-o/observableModelQ.html"><code>observableModelQ</code></a> · <a href="../n-o/outputControllabilityMatrix.html"><code>outputControllabilityMatrix</code></a> · <a href="../n-o/outputControllableModelQ.html"><code>outputControllableModelQ</code></a></p>
 <p>Jordan (modal) form of a state-space model.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>A real eigenvalue gives a Jordan block, and a simple complex pair <code>sigma +/- j omega</code> gives the real block <code>[sigma omega; -omega sigma]</code>, so the model stays real.</li><li>Returns <code>{ P, sys }</code> with <code>sys.A = P^-1 A P</code>.</li><li>A repeated and defective complex pair throws <code>RangeError</code>.</li><li>The model with poles <code>-2</code> and <code>-1</code> diagonalizes to <code>diag(-2, -1)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">jordanModelDecomposition(
   ss(
     [
@@ -71,7 +71,7 @@ th { background: var(--surface); }
     [[0]]
   )
 ).sys.A; // =&gt; [[-2,0],[0,-1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../l-m/modalreal.html"><code>modalreal</code></a>, <a href="internallyBalancedDecomposition.html"><code>internallyBalancedDecomposition</code></a>, <a href="../a-c/canon.html"><code>canon</code></a>.</p>
 </div>
 </body>

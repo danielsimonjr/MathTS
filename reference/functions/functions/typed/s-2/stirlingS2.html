@@ -48,28 +48,28 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; stirlingS2</div>
 </header>
-<h1>stirlingS2</h1>
+<h1 id="stirlings2">stirlingS2</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/exact/counting.ts"><code>functions/src/typed/exact/counting.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">stirlingS2(args_0: bigint, args_1: bigint): bigint
+<pre><code class="language-ts">stirlingS2(args_0: BigNumber, args_1: Fraction): never
 stirlingS2(args_0: Fraction, args_1: BigNumber): never
-stirlingS2(args_0: BigNumber, args_1: Fraction): never
-stirlingS2(args_0: bigint, args_1: Fraction): Fraction
-stirlingS2(args_0: number, args_1: bigint): bigint
-stirlingS2(args_0: bigint, args_1: number): bigint
 stirlingS2(args_0: Fraction, args_1: bigint | Fraction): Fraction
+stirlingS2(args_0: bigint, args_1: Fraction): Fraction
+stirlingS2(args_0: bigint, args_1: bigint): bigint
+stirlingS2(args_0: bigint, args_1: number): bigint
+stirlingS2(args_0: number, args_1: bigint): bigint
 stirlingS2(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bellNumbers.html"><code>bellNumbers</code></a> · <a href="../c-1/catalan.html"><code>catalan</code></a> · <a href="../c-3/composition.html"><code>composition</code></a> · <a href="../i-1/invmod.html"><code>invmod</code></a> · <a href="../i-1/isPrime.html"><code>isPrime</code></a></p>
 <p>Stirling numbers of the second kind: partitions of <code>n</code> elements into <code>k</code> non-empty subsets.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>n</code>, <code>k</code> — Integers.</li><li>Exact arguments (bigint <code>n</code>) return exact bigint results on the Bell triangle.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">stirlingS2(5, 3); // =&gt; 25
 stirlingS2(5n, 3n); // =&gt; 25n</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../b-1/bellNumbers.html"><code>bellNumbers</code></a> sums over <code>k</code>.</p>
 </div>
 </body>

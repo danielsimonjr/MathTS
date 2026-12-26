@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; polyfitc</div>
 </header>
-<h1>polyfitc</h1>
+<h1 id="polyfitc">polyfitc</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/regression-fits/polynomial-regression.ts"><code>functions/src/numeric/regression-fits/polynomial-regression.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">polyfitc(X: PredictorInput, Y: SplineVectorInput, terms: PolynomialTerms, conf = 0.95): PolynomialTermStatistics[]</code></pre>
 <p><strong>See Also:</strong> <a href="polycoeff.html"><code>polycoeff</code></a> · <a href="polyfitstat.html"><code>polyfitstat</code></a></p>
 <p>Polynomial regression coefficient table.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>polyfitc(vx, vy, degree)</code> fits the polynomial of the given degree and returns one row per term — powers of the single variable <code>A</code> — carrying <code>term</code>, <code>coefficient</code>, <code>stdError</code>, the confidence limits <code>ciLow</code>/<code>ciHigh</code>, the variance-inflation factor <code>vif</code>, the t statistic and its <code>p</code> value.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The parabola through <code>y = x^2</code> data recovers its AA coefficient:</p>
 <pre><code class="language-ts">polyfitc([0, 1, 2, 3], [0, 1, 4, 9], 2)[2].coefficient; // =&gt; 1.0000000000000009</code></pre>
-<h2>See Also</h2>
-<p><a href="polyfitstat.html"><code>polyfitstat</code></a> adds the ANOVA and diagnostics, and <code>linfit</code> is the free-basis form.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="polyfitstat.html"><code>polyfitstat</code></a> adds the ANOVA and diagnostics, and <a href="../l-1/linfit.html"><code>linfit</code></a> is the free-basis form.</p>
 </div>
 </body>
 </html>

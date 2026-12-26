@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; deconvblind</div>
 </header>
-<h1>deconvblind</h1>
+<h1 id="deconvblind">deconvblind</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-deconv/lucy-blind.ts"><code>functions/src/image/img-deconv/lucy-blind.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-deconv/lucy-blind.ts"><code>image/src/img-deconv/lucy-blind.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">deconvblind(image: Image2D, initPsf: Image2D, options: DeconvLucyOptions = {}): DeconvblindResult</code></pre>
+<pre><code class="language-ts">deconvblind(image: Image2D, initPsf: Image2D, options?: DeconvLucyOptions): DeconvblindResult</code></pre>
 <p><strong>See Also:</strong> <a href="deconvlucy.html"><code>deconvlucy</code></a></p>
 <p>Blind Richardson-Lucy deconvolution: restores the image and estimates the PSF together (MATLAB <code>deconvblind</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>deconvblind(image, initPsf, options?)</code> alternates the Richardson-Lucy image update with a PSF update, then clamps the PSF non-negative, crops it to <code>initPsf</code>'s size, and renormalizes it to unit sum each iteration.</li><li><code>initPsf</code> is the initial PSF guess (sums need not be 1; a zero-sum guess becomes uniform). The estimated PSF never grows beyond <code>initPsf</code>'s size.</li><li>Options: <code>numit</code> (iteration count, default <code>10</code>), <code>dampar</code> (default <code>0</code>), and <code>weight</code> (per-pixel confidence mask matching <code>image</code>).</li><li>The result is <code>{ image, psf }</code> with a fresh image and normalized PSF; the image is clamped non-negative on entry, and a PSF larger than the image throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Starting near the true blur recovers a unit-weight kernel.</p>
 <pre><code class="language-ts">const r = deconvblind(
   [
@@ -71,9 +71,9 @@ th { background: var(--surface); }
   { numit: 5 }
 );
 r.psf; // =&gt; [[0,1,0]]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>When <code>initPsf</code> already holds the PSF and needs no estimation, <a href="deconvlucy.html"><code>deconvlucy</code></a> is the fixed-PSF variant of the same loop.</p>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="deconvlucy.html"><code>deconvlucy</code></a> for a known PSF, <a href="deconvwnr.html"><code>deconvwnr</code></a> for a single-shot linear restore, and <a href="edgetaper.html"><code>edgetaper</code></a> to pre-taper ringing before Fourier methods.</p>
 </div>
 </body>

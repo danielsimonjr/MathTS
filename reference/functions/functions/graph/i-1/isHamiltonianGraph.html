@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; isHamiltonianGraph</div>
 </header>
-<h1>isHamiltonianGraph</h1>
+<h1 id="ishamiltoniangraph">isHamiltonianGraph</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1659/paths-cycles-covers.ts"><code>functions/src/graph/parity-1659/paths-cycles-covers.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">isHamiltonianGraph(input: GraphInput, options: HamiltonianOptions = {}): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/allCycles.html"><code>allCycles</code></a> · <a href="../a-b/allPaths.html"><code>allPaths</code></a> · <a href="../c/canonicalGraph.html"><code>canonicalGraph</code></a> · <a href="../c/chromaticPolynomial.html"><code>chromaticPolynomial</code></a> · <a href="../f-1/findEulerianCycle.html"><code>findEulerianCycle</code></a> · <a href="../f-1/findHamiltonianCycle.html"><code>findHamiltonianCycle</code></a> · <a href="../f-1/findIndependentVertexSet.html"><code>findIndependentVertexSet</code></a> · <a href="../f-1/findVertexCover.html"><code>findVertexCover</code></a></p>
 <p>Test whether a graph holds a Hamiltonian cycle.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Runs <a href="../f-1/findHamiltonianCycle.html"><code>findHamiltonianCycle</code></a> and reports whether it found a witness, so the same <code>maxSteps</code> budget applies.</li><li><code>options.directed</code> selects the reading of a matrix.</li><li>A negative answer at the step budget means the search gave up, not that no cycle exists.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">isHamiltonianGraph(cycleGraph(4)); // =&gt; true
 isHamiltonianGraph(pathGraph(4)); // =&gt; false</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-1/findHamiltonianCycle.html"><code>findHamiltonianCycle</code></a>, <a href="../i-1/isEulerianGraph.html"><code>isEulerianGraph</code></a>, <a href="../h/hasCycles.html"><code>hasCycles</code></a>.</p>
 </div>
 </body>

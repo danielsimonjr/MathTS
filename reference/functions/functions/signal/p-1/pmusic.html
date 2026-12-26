@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; pmusic</div>
 </header>
-<h1>pmusic</h1>
+<h1 id="pmusic">pmusic</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/linear-prediction/subspace-spectra.ts"><code>functions/src/signal/linear-prediction/subspace-spectra.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/linear-prediction/subspace-spectra.ts"><code>signal/src/signal/linear-prediction/subspace-spectra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">pmusic(x: unknown, p: number, opts?: PseudospectrumOptions): PseudospectrumResult</code></pre>
 <p><strong>See Also:</strong> <a href="../m-2/music.html"><code>music</code></a> · <a href="peig.html"><code>peig</code></a> · <a href="../r-1/rooteig.html"><code>rooteig</code></a> · <a href="../r-1/rootmusic.html"><code>rootmusic</code></a></p>
 <p>MUSIC pseudospectrum of a signal.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>pmusic(x, p, opts?)</code> computes <code>1 / Σ |v_k^H e(f)|²</code> over the noise eigenvectors of the autocorrelation matrix of <code>x</code>.</li><li><code>p</code> is the number of complex exponentials: 2 for each real sinusoid.</li><li>The input is a signal vector, a matrix whose rows are observations (sensor snapshots), or, with <code>corr: true</code>, an autocorrelation matrix.</li><li>Options: <code>fs</code> (sample rate, default 1), <code>corr</code>, <code>threshold</code> (at least 1: an eigenvalue below <code>threshold</code> times the smallest one is noise even when it is among the <code>p</code> largest), <code>nperseg</code> (segment length of a vector signal, default <code>2 p</code>), <code>noverlap</code> (default <code>nperseg - 1</code>), <code>window</code> (default rectangular), <code>nfft</code> (default 256) and <code>onesided</code> (default <code>true</code> for a real input).</li><li>The result is <code>{ pseudospectrum, frequencies, eigenvalues }</code>; the height of a peak is not a power.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = pmusic([0, 1, 0, -1, 0, 1, 0, -1], 2, { nfft: 8 });
 r.frequencies; // =&gt; [0, 0.125, 0.25, 0.375, 0.5]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const r = pmusic([0, 1, 0, -1, 0, 1, 0, -1], 2, { nfft: 8 });
 r.pseudospectrum[2] &gt; r.pseudospectrum[0] * 1e30; // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m-2/music.html"><code>music</code></a> takes given eigenvectors, <a href="peig.html"><code>peig</code></a> is the weighted form, and <a href="../r-1/rootmusic.html"><code>rootmusic</code></a> returns the frequencies and powers themselves.</p>
 </div>
 </body>

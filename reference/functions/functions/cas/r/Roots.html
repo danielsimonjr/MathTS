@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; Roots</div>
 </header>
-<h1>Roots</h1>
+<h1 id="roots">Roots</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/equation-solving/root-forms.ts"><code>functions/src/cas/equation-solving/root-forms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">Roots(equation: string, variable: string, options: RadicalOptions = {}): string</code></pre>
 <p><strong>See Also:</strong> <a href="../n-o/NRoots.html"><code>NRoots</code></a> · <a href="../n-o/NSolve.html"><code>NSolve</code></a> · <a href="RootReduce.html"><code>RootReduce</code></a> · <a href="../t-z/ToRadicals.html"><code>ToRadicals</code></a></p>
 <p>The roots of a polynomial equation as a disjunction.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>Roots(equation, variable, options?)</code> returns one <code>x = value</code> per root, real roots first in ascending order, each repeated by its multiplicity; a factor of degree 5 or more without a radical form gives <code>Root([c0, c1, ...], k)</code> texts.</li><li>Returns <code>'false'</code> when a constant equation has no solution.</li><li>Throws a RangeError when the equation is not a polynomial, or when every value solves it.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">Roots('x^3 = 2*x^2', 'x'); // =&gt; 'x = 0 || x = 0 || x = 2'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-1/Solve.html"><code>Solve</code></a>, <a href="../t-z/ToRadicals.html"><code>ToRadicals</code></a>, <a href="../n-o/NRoots.html"><code>NRoots</code></a>.</p>
 </div>
 </body>

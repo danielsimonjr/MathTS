@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">(root)</a> &rsaquo; vec3ScaleAndAdd</div>
 </header>
-<h1>vec3ScaleAndAdd</h1>
+<h1 id="vec3scaleandadd">vec3ScaleAndAdd</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/kernels.generated.ts"><code>geometry/src/kernels.generated.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">vec3ScaleAndAdd(out: Out, a: In, b: In, s: number, outOff?: number, aOff?: number, bOff?: number): Out</code></pre>
 <p><strong>See Also:</strong> <a href="mat3Inverse.html"><code>mat3Inverse</code></a> · <a href="mat3MulVec.html"><code>mat3MulVec</code></a> · <a href="mat3Multiply.html"><code>mat3Multiply</code></a> · <a href="mat3Transpose.html"><code>mat3Transpose</code></a> · <a href="quatConjugate.html"><code>quatConjugate</code></a> · <a href="quatIntegrate.html"><code>quatIntegrate</code></a> · <a href="quatMultiply.html"><code>quatMultiply</code></a> · <a href="quatNormalize.html"><code>quatNormalize</code></a></p>
 <p>Adds <code>s · b</code> to <code>a</code> component-wise, in 3-D, with an out-first kernel signature.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Computes <code>(a0 + s·b0, a1 + s·b1, a2 + s·b2)</code>; <code>out</code> can be the same array as <code>a</code> or <code>b</code>.</li><li>Reads and writes go through <code>outOff</code>, <code>aOff</code> and <code>bOff</code> (all default <code>0</code>).</li><li>With <code>s = 1</code> the kernel is exactly <code>vec3Add</code>; with <code>s = 0</code> it copies <code>a</code>; allocation-free.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">vec3ScaleAndAdd([0, 0, 0], [1, 0, 0], [0, 1, 0], 2); // =&gt; [1, 2, 0]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const p = [1, 1, 1];
 vec3ScaleAndAdd(p, p, [0, 0, 1], 3); // p ← p + 3·z
 p; // =&gt; [1, 1, 4]</code></pre>
-<h2>See Also</h2>
-<p><code>vec3Add</code> and <code>vec3Scale</code> compose into the same arithmetic; <code>vec2ScaleAndAdd</code> is the 2-D counterpart.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="vec3Add.html"><code>vec3Add</code></a> and <a href="vec3Scale.html"><code>vec3Scale</code></a> compose into the same arithmetic; <a href="vec2ScaleAndAdd.html"><code>vec2ScaleAndAdd</code></a> is the 2-D counterpart.</p>
 </div>
 </body>
 </html>

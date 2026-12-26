@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">type-guards</a> &rsaquo; isMap</div>
 </header>
-<h1>isMap</h1>
+<h1 id="ismap">isMap</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-core"><code>@danielsimonjr/mathts-core</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/core/src/type-guards/shared.ts"><code>core/src/type-guards/shared.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">isMap(object: unknown): object is Map&lt;unknown, unknown&gt;</code></pre>
 <p>Test whether a value is a <code>Map</code> or a map-like facade.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>true</code> for a real <code>Map</code> (<code>instanceof Map</code>) and, without <code>instanceof</code>, for any object that carries <code>set</code>, <code>get</code>, <code>keys</code> and <code>has</code> functions, so <code>ObjectWrappingMap</code> and <code>PartitionedMap</code> pass.</li><li>A <code>DenseMatrix</code> and every plain object without the four methods return <code>false</code>.</li><li>The duck-typing branch keeps the guard honest for <code>Map</code> facades that another instance built.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">isMap(new Map()); // =&gt; true</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">isMap(new ObjectWrappingMap({ a: 1 })); // =&gt; true
 isMap({ set: 1, get: 1, keys: 1, has: 1 }); // =&gt; false
 isMap({}); // =&gt; false</code></pre>
-<h2>See Also</h2>
-<p><code>isObject</code>, <code>isObjectWrappingMap</code>, and <code>isPartitionedMap</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="isObject.html"><code>isObject</code></a>, <a href="../../collections/i/isObjectWrappingMap.html"><code>isObjectWrappingMap</code></a>, and <a href="isPartitionedMap.html"><code>isPartitionedMap</code></a>.</p>
 </div>
 </body>
 </html>

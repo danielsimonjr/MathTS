@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; smithNormalForm</div>
 </header>
-<h1>smithNormalForm</h1>
+<h1 id="smithnormalform">smithNormalForm</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/integer-matrices.ts"><code>functions/src/numbertheory/integer-matrices.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">smithNormalForm(A: ReadonlyArray&lt;readonly (number | bigint)[]&gt;): { D: bigint[][]; invariants: bigint[]; }</code></pre>
 <p><strong>See Also:</strong> <a href="../f-h/hermiteNormalForm.html"><code>hermiteNormalForm</code></a> · <a href="../i-l/lll.html"><code>lll</code></a></p>
 <p>Reduce an integer matrix to diagonal Smith normal form and list its invariant factors.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>smithNormalForm(A)</code> returns <code>{ D, invariants }</code>, where <code>D</code> is diagonal with <code>d1 | d2 | ...</code> and zeros allowed as padding.</li><li>The diagonal entries in <code>invariants</code> are the nonzero invariant factors; the form is equivalent to <code>A</code> under unimodular row and column operations.</li><li>Number and bigint entries are accepted and the results are bigint matrices.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">smithNormalForm([
   [2, 0],
   [0, 4],
@@ -68,12 +68,12 @@ smithNormalForm([
   [1, 0],
   [0, 1],
 ]); // =&gt; {&quot;D&quot;:[[1n,0n],[0n,1n]],&quot;invariants&quot;:[1n,1n]}</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">smithNormalForm([
   [2, 0],
   [0, 3],
 ]).invariants; // =&gt; [1n, 6n]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-h/hermiteNormalForm.html"><code>hermiteNormalForm</code></a> for the row-only normal form and <a href="../i-l/lll.html"><code>lll</code></a> for lattice reduction.</p>
 </div>
 </body>

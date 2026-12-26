@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; outerPolygon</div>
 </header>
-<h1>outerPolygon</h1>
+<h1 id="outerpolygon">outerPolygon</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-queries/polygon-polyhedron.ts"><code>geometry/src/regions/region-queries/polygon-polyhedron.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">outerPolygon(polygon: PolygonInput): GeometricRegionSpec</code></pre>
 <p><strong>See Also:</strong> <a href="outerPolyhedron.html"><code>outerPolyhedron</code></a> · <a href="polygonCoordinates.html"><code>polygonCoordinates</code></a> · <a href="polyhedronCoordinates.html"><code>polyhedronCoordinates</code></a> · <a href="polyhedronDecomposition.html"><code>polyhedronDecomposition</code></a> · <a href="polyhedronGenus.html"><code>polyhedronGenus</code></a> · <a href="../r-2/ripleyRassonRegion.html"><code>ripleyRassonRegion</code></a> · <a href="../s/simplePolygonQ.html"><code>simplePolygonQ</code></a> · <a href="../s/simplePolyhedronQ.html"><code>simplePolyhedronQ</code></a></p>
 <p>Outer boundary polygon of a region (Mathematica <code>OuterPolygon</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Reduces a polygonal region to its outer boundary ring, dropping holes and inner rings.</li><li>Accepts a vertex ring or a polygon region; the result is a polygon region specification.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">outerPolygon([
   [0, 0],
   [4, 0],
@@ -68,14 +68,14 @@ th { background: var(--surface); }
   [2, 2],
   [0, 2],
 ]).measure(); // =&gt; 12</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">outerPolygon([
   [0, 0],
   [2, 0],
   [1, 1],
 ]).measure(); // =&gt; 1</code></pre>
-<h2>See Also</h2>
-<p><code>innerPolygon</code>, <code>polygonCoordinates</code>, and <code>simplePolygonQ</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../i-l/innerPolygon.html"><code>innerPolygon</code></a>, <a href="polygonCoordinates.html"><code>polygonCoordinates</code></a>, and <a href="../s/simplePolygonQ.html"><code>simplePolygonQ</code></a>.</p>
 </div>
 </body>
 </html>

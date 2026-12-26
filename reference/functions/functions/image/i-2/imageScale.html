@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imageScale</div>
 </header>
-<h1>imageScale</h1>
+<h1 id="imagescale">imageScale</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathimage/plane-edit.ts"><code>functions/src/image/img-mathimage/plane-edit.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathimage/plane-edit.ts"><code>image/src/img-mathimage/plane-edit.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">imageScale(M: Image2D, min: number = 0, max: number = 255): number[][]</code></pre>
+<pre><code class="language-ts">imageScale(M: Image2D, min?: number, max?: number): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../d-e/extractColorPlane.html"><code>extractColorPlane</code></a> · <a href="../g/grayToRgb.html"><code>grayToRgb</code></a> · <a href="../h/horzflip.html"><code>horzflip</code></a> · <a href="../i-1/imageBinarize.html"><code>imageBinarize</code></a> · <a href="../i-3/imageThreshold.html"><code>imageThreshold</code></a> · <a href="../i-3/imageTranslate.html"><code>imageTranslate</code></a> · <a href="../n-q/putregion.html"><code>putregion</code></a> · <a href="../r/rgbToGray.html"><code>rgbToGray</code></a></p>
 <p>Rescales gray levels linearly (Mathcad <code>scale</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imageScale(M, min?, max?)</code> maps the smallest pixel to <code>min</code> and the largest to <code>max</code> (defaults <code>0</code> and <code>255</code>); a constant image becomes <code>min</code>.</li><li>The image must be finite.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">imageScale([[1, 2, 3]]); // =&gt; [[0,127.5,255]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-1/imageAdjust.html"><code>imageAdjust</code></a> is the Wolfram rescale, and <a href="../i-1/imadjust.html"><code>imadjust</code></a> the MATLAB surface.</p>
 </div>
 </body>

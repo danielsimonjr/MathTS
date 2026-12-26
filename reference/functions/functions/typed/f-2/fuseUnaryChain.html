@@ -48,20 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; fuseUnaryChain</div>
 </header>
-<h1>fuseUnaryChain</h1>
+<h1 id="fuseunarychain">fuseUnaryChain</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/fast-paths/fused.ts"><code>functions/src/typed/fast-paths/fused.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
+<p><strong>Optional dispatch:</strong> WASM (<code>fused_chain</code>). Availability depends on the input and runtime policy.</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">fuseUnaryChain(ops: WasmElementwiseOp[], xs: Float64Array): Float64Array</code></pre>
 <p><strong>See Also:</strong> <a href="fuseUnaryChainAsync.html"><code>fuseUnaryChainAsync</code></a> · <a href="fuseUnaryChainReduceAsync.html"><code>fuseUnaryChainReduceAsync</code></a></p>
 <p>Apply a chain of unary elementwise operations with the array resident in WASM memory across the whole chain.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ops</code> — Names of the chain steps (for example <code>['sin', 'exp']</code> gives <code>exp(sin(x))</code>).</li><li><code>xs</code> — <code>Float64Array</code> input.</li><li>One copy in and one copy out amortizes across the chain; below threshold or without WASM a sequential scalar pass runs, so the result stays correct.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">fuseUnaryChain(['sin', 'exp'], Float64Array.of(0, 1)); // =&gt; [1, 2.319776824715853]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="fuseUnaryChainAsync.html"><code>fuseUnaryChainAsync</code></a> may run the chain on the GPU.</p>
 </div>
 </body>

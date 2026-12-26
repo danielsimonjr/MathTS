@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; PrimitivePolynomialQ</div>
 </header>
-<h1>PrimitivePolynomialQ</h1>
+<h1 id="primitivepolynomialq">PrimitivePolynomialQ</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/finite-fields/finite-field-core.ts"><code>functions/src/cas/finite-fields/finite-field-core.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">PrimitivePolynomialQ(polynomial: string | readonly (number | bigint)[], p: number | bigint): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="../f-1/FiniteField.html"><code>FiniteField</code></a> · <a href="../f-1/FiniteFieldElement.html"><code>FiniteFieldElement</code></a></p>
 <p>Whether a polynomial over a finite field is primitive.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>PrimitivePolynomialQ(poly, p)</code> is true when the polynomial is irreducible and its root generates the multiplicative group of <code>GF(p^d)</code>.</li><li><code>poly</code> is the coefficient list (lowest degree first) or a polynomial text; <code>p</code> is the characteristic, a prime.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">PrimitivePolynomialQ(FiniteField(3, 2).modulus, 3); // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-1/IrreduciblePolynomialQ.html"><code>IrreduciblePolynomialQ</code></a>, <a href="../f-1/FiniteField.html"><code>FiniteField</code></a>, <a href="../c-1/Cyclotomic.html"><code>Cyclotomic</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; yeojohnson_normplot</div>
 </header>
-<h1>yeojohnson_normplot</h1>
+<h1 id="yeojohnson_normplot">yeojohnson_normplot</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/yeojohnson.ts"><code>statistics/src/descriptive-measures/yeojohnson.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">yeojohnson_normplot(x: DescriptiveVector, la: number, lb: number, N?: number): YeoJohnsonNormplotResult</code></pre>
 <p><strong>See Also:</strong> <a href="yeojohnson.html"><code>yeojohnson</code></a> · <a href="yeojohnson_llf.html"><code>yeojohnson_llf</code></a> · <a href="yeojohnson_normmax.html"><code>yeojohnson_normmax</code></a></p>
 <p>Probability-plot correlation coefficients over a Yeo-Johnson lambda grid (<code>scipy.stats.yeojohnson_normplot</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>{ lmbdas, ppcc }</code>, evaluating Filliben-based PPCC at <code>N</code> (default <code>80</code>) linearly spaced lambdas across <code>[la, lb]</code>; <code>ppcc</code> peaks at the normalizing lambda.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const p = yeojohnson_normplot([1, 2, 3, 4, 5], -1, 1, 3);
 p.lmbdas; // =&gt; [-1, 0, 1]
 p.ppcc; // =&gt; [0.9531470183320522, 0.9871157771822954, 0.9983523729245841]</code></pre>
-<h2>See Also</h2>
-<p><a href="yeojohnson_normmax.html"><code>yeojohnson_normmax</code></a> locates the peak, and <a href="../a-c/boxcox_normplot.html"><code>boxcox_normplot</code></a> the positive-data version.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="yeojohnson_normmax.html"><code>yeojohnson_normmax</code></a> locates the peak, and <a href="../_-c/boxcox_normplot.html"><code>boxcox_normplot</code></a> the positive-data version.</p>
 </div>
 </body>
 </html>

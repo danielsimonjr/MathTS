@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">random-objects</a> &rsaquo; barabasiAlbertGraphDist</div>
 </header>
-<h1>barabasiAlbertGraphDist</h1>
+<h1 id="barabasialbertgraphdist">barabasiAlbertGraphDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/random-objects/graph-models.ts"><code>statistics/src/random-objects/graph-models.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">barabasiAlbertGraphDist(n: number, k: number): GraphDistribution</code></pre>
 <p><strong>See Also:</strong> <a href="bernoulliGraphDist.html"><code>bernoulliGraphDist</code></a> · <a href="degreeGraphDist.html"><code>degreeGraphDist</code></a></p>
 <p>Barabasi-Albert preferential-attachment random graph.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The graph starts as a triangle; each new vertex gets <code>k</code> edges (all edges while there are fewer than <code>k</code>) to different vertices, drawn with probabilities proportional to the vertex degrees before the step.</li><li>Wolfram: <code>BarabasiAlbertGraphDistribution[n, k]</code> with the start <code>CycleGraph[3]</code>; <code>n</code> is an integer &gt;= 3 and <code>k</code> a positive integer. The <code>pmf</code> takes the vertex labels as the order of arrival and is limited to steps with <code>k &lt;= 22</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">barabasiAlbertGraphDist(4, 1).pmf([
   [0, 1],
   [1, 2],
   [0, 2],
   [2, 3],
 ]); // =&gt; 0.3333333333333333</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="bernoulliGraphDist.html"><code>bernoulliGraphDist</code></a> draws edges independently; <a href="degreeGraphDist.html"><code>degreeGraphDist</code></a> fixes the degrees.</p>
 </div>
 </body>

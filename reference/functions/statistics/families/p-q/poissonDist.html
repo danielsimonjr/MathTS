@@ -48,25 +48,25 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; poissonDist</div>
 </header>
-<h1>poissonDist</h1>
+<h1 id="poissondist">poissonDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/poisson.ts"><code>statistics/src/families/poisson.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">poissonDist(lambda: f64): Distribution</code></pre>
 <p>Discrete Poisson distribution with rate <code>lambda</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The rate <code>lambda</code> must be positive.</li><li>The PMF is <code>lambda^k e^-lambda / k!</code>; the CDF is the regularized upper incomplete gamma <code>Q(k+1, lambda)</code>.</li><li>The mean and variance are both <code>lambda</code>; the skewness is <code>1/sqrt(lambda)</code> and the excess kurtosis is <code>1/lambda</code>.</li><li>Every cumulant equals <code>lambda</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">poissonDist(5).mean; // =&gt; 5
 poissonDist(5).pmf(3); // =&gt; 0.1403738958142805
 poissonDist(5).cdf(3); // =&gt; 0.26502591529736164</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">poissonDist(5).variance; // =&gt; 5
 poissonDist(5).skewness; // =&gt; 0.4472135954999579
 poissonDist(5).kurtosis; // =&gt; 0.2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-b/binomialDist.html"><code>binomialDist</code></a>, <a href="../c-d/compoundPoissonDist.html"><code>compoundPoissonDist</code></a>, <a href="../g/geometricDist.html"><code>geometricDist</code></a>, and <a href="../p-q/poissonBinomialDist.html"><code>poissonBinomialDist</code></a>.</p>
 </div>
 </body>

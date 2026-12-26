@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; ndLaplace</div>
 </header>
-<h1>ndLaplace</h1>
+<h1 id="ndlaplace">ndLaplace</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-ndimage/nd-derivatives.ts"><code>functions/src/image/img-ndimage/nd-derivatives.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-ndimage/nd-derivatives.ts"><code>image/src/img-ndimage/nd-derivatives.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">ndLaplace(input: NDImage, options: NdDerivativeOptions = {}): NDImage</code></pre>
+<pre><code class="language-ts">ndLaplace(input: NDImage, options?: NdDerivativeOptions): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="../g/gaussianGradientMagnitude.html"><code>gaussianGradientMagnitude</code></a> · <a href="../g/gaussianLaplace.html"><code>gaussianLaplace</code></a> · <a href="../g/genericGradientMagnitude.html"><code>genericGradientMagnitude</code></a> · <a href="../g/genericLaplace.html"><code>genericLaplace</code></a> · <a href="prewitt.html"><code>prewitt</code></a></p>
 <p>N-D Laplacian from the second difference <code>[1, -2, 1]</code> (<code>scipy.ndimage.laplace</code> parity; the name <code>laplace</code> is the symbolic transform).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ndLaplace(input, options?)</code> sums the second difference along every axis in <code>options.axes</code> (default all), so a constant region reads 0.</li><li>Options: <code>mode</code> (default <code>'reflect'</code>), <code>cval</code>, and <code>axes</code>; with an empty <code>axes</code> array the input is returned unchanged.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ndLaplace([1, 4, 9, 16]); // =&gt; [3,2,2,-7]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g/gaussianLaplace.html"><code>gaussianLaplace</code></a> smooths before differentiating, and <a href="../g/genericLaplace.html"><code>genericLaplace</code></a> takes any second-derivative callback.</p>
 </div>
 </body>

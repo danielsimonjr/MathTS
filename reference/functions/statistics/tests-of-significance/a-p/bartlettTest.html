@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">tests-of-significance</a> &rsaquo; bartlettTest</div>
 </header>
-<h1>bartlettTest</h1>
+<h1 id="bartletttest">bartlettTest</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/tests-of-significance/variance-homogeneity.ts"><code>statistics/src/tests-of-significance/variance-homogeneity.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">bartlettTest(groupsInput: NativeMatrixInput&lt;f64[][]&gt;): VarianceTestResult</code></pre>
 <p><strong>See Also:</strong> <a href="brownForsytheTest.html"><code>brownForsytheTest</code></a> · <a href="leveneTest.html"><code>leveneTest</code></a></p>
 <p>Bartlett's test of equal variances across at least two groups.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>bartlettTest(groups)</code> is more powerful than Levene under normality but sensitive to departures from it; the statistic is chi-square with <code>k - 1</code> degrees of freedom, each group needs at least 2 observations.</li><li>Each group whose variance leaves [2^-400, 2^400] gets its own exact power-of-2 scale, so one extreme group cannot drift the statistic.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">bartlettTest([
   [8.1, 8.3, 7.9],
   [9.1, 9.5, 8.9],
 ]); // =&gt; { statistic: 0.27896541943164277, pValue: 0.5973801205246079, degreesOfFreedom: 1 }</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="leveneTest.html"><code>leveneTest</code></a> is the robust form; <a href="../../matlab-procedures/a-t/barttest.html"><code>barttest</code></a> is the dimensionality test of a different kind.</p>
 </div>
 </body>

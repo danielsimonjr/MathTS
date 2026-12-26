@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">polyshape</a> &rsaquo; pointInRingsStatus</div>
 </header>
-<h1>pointInRingsStatus</h1>
+<h1 id="pointinringsstatus">pointInRingsStatus</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/polyshape/polygon-boolean.ts"><code>geometry/src/polyshape/polygon-boolean.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">pointInRingsStatus(px: number, py: number, rings: readonly (readonly (readonly number[])[])[], tol?: number): PointInPolygonStatus</code></pre>
 <p><strong>See Also:</strong> <a href="../a-o/booleanPolygonOp.html"><code>booleanPolygonOp</code></a> · <a href="pointOnSegment2D.html"><code>pointOnSegment2D</code></a> · <a href="pointToSegmentDist2D.html"><code>pointToSegmentDist2D</code></a> · <a href="ringCentroid.html"><code>ringCentroid</code></a> · <a href="ringPerimeter.html"><code>ringPerimeter</code></a> · <a href="signedRingArea.html"><code>signedRingArea</code></a></p>
 <p>Even-odd point-in-rings status with an exact boundary flag.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>pointInRingsStatus(px, py, rings, tol?)</code> tests one point against a collection of closed rings (holes included) and returns <code>{ inPolygon, onBoundary }</code>.</li><li>Classification is even-odd parity over the rings; a point within the boundary snap tolerance (default <code>1e-11</code>) of an edge sets <code>onBoundary</code> — and membership includes the boundary.</li><li>The primitive underneath <code>inpolygon</code> and <code>isinterior</code>; it takes raw scalar coordinates, no polyshape object.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">pointInRingsStatus(1, 1, [
   [
     [0, 0],
@@ -67,9 +67,8 @@ th { background: var(--surface); }
     [4, 3],
     [0, 3],
   ],
-]);
-// =&gt; { inPolygon: true, onBoundary: false }</code></pre>
-<h3>Scope</h3>
+]); // =&gt; { inPolygon: true, onBoundary: false }</code></pre>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">pointInRingsStatus(9, 9, [
   [
     [0, 0],
@@ -77,10 +76,9 @@ th { background: var(--surface); }
     [4, 3],
     [0, 3],
   ],
-]);
-// =&gt; { inPolygon: false, onBoundary: false }</code></pre>
-<h2>See Also</h2>
-<p><code>inpolygon</code> is the batch MATLAB-parity form; <code>pointOnSegment2D</code> and <code>pointToSegmentDist2D</code> are the single-edge primitives.</p>
+]); // =&gt; { inPolygon: false, onBoundary: false }</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../a-o/inpolygon.html"><code>inpolygon</code></a> is the batch MATLAB-parity form; <a href="pointOnSegment2D.html"><code>pointOnSegment2D</code></a> and <a href="pointToSegmentDist2D.html"><code>pointToSegmentDist2D</code></a> are the single-edge primitives.</p>
 </div>
 </body>
 </html>

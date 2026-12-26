@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; Arrays</div>
 </header>
-<h1>Arrays</h1>
+<h1 id="arrays">Arrays</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/batched-page/array-symbolic.ts"><code>matrix/src/operations/batched-page/array-symbolic.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">Arrays(dims: readonly number[], domain?: ArrayDomainName, symmetry?: ArraySymmetryName): ArrayDomainSpec</code></pre>
 <p><strong>See Also:</strong> <a href="ArrayDot.html"><code>ArrayDot</code></a> · <a href="ArrayExpand.html"><code>ArrayExpand</code></a> · <a href="ArrayFilter.html"><code>ArrayFilter</code></a> · <a href="ArrayResample.html"><code>ArrayResample</code></a> · <a href="ArrayRules.html"><code>ArrayRules</code></a> · <a href="ArraySimplify.html"><code>ArraySimplify</code></a> · <a href="ArraySymbol.html"><code>ArraySymbol</code></a> · <a href="../c-1/ComponentExpand.html"><code>ComponentExpand</code></a></p>
 <p>Build an array-domain descriptor with a membership test.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>Arrays(dims, domain?, symmetry?)</code> returns <code>{ kind: 'Arrays', dims, domain, symmetry, contains }</code>, the descriptor that states which arrays an expression ranges over.</li><li><code>contains(value)</code> parses <code>value</code> as a complex N-D array, requires the shape to equal <code>dims</code>, and then checks the domain: <code>'Reals'</code> needs zero imaginary parts and <code>'Integers'</code> needs integer real parts. <code>'Complexes'</code> accepts any finite entry.</li><li>A declared symmetry other than <code>'None'</code> requires a square 2-D array and checks it within <code>1e-12</code> of the entry size: <code>'Symmetric'</code> means <code>A = Aᵀ</code>, <code>'Antisymmetric'</code> means <code>Re(A) = -Re(Aᵀ)</code> and <code>Im(A) = Im(Aᵀ)</code>, and <code>'Hermitian'</code> is the conjugate form.</li><li>Any parse failure makes <code>contains</code> return <code>false</code> rather than throw.</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>domain</code> — <code>'Reals'</code>, <code>'Integers'</code>, or <code>'Complexes'</code> (default <code>'Reals'</code>).</li><li><code>symmetry</code> — <code>'None'</code>, <code>'Symmetric'</code>, <code>'Antisymmetric'</code>, or <code>'Hermitian'</code> (default <code>'None'</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">Arrays([2, 2]).contains([
   [1, 2],
   [3, 4],
@@ -74,7 +74,7 @@ th { background: var(--surface); }
   [1, 2],
   [2, 3],
 ]); // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="ArraySymbol.html"><code>ArraySymbol</code></a> builds the symbolic leaf and <a href="../s-1/SymmetrizedArray.html"><code>SymmetrizedArray</code></a> builds a concrete array with declared symmetry.</p>
 </div>
 </body>

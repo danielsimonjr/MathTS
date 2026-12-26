@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; ndRotate</div>
 </header>
-<h1>ndRotate</h1>
+<h1 id="ndrotate">ndRotate</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-geom/nd-transforms.ts"><code>functions/src/image/img-geom/nd-transforms.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-geom/nd-transforms.ts"><code>image/src/img-geom/nd-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">ndRotate(input: NDImage, angle: number, options: NDRotateOptions = {}): NDImage</code></pre>
+<pre><code class="language-ts">ndRotate(input: NDImage, angle: number, options?: NDRotateOptions): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="../g/geometricTransform.html"><code>geometricTransform</code></a> · <a href="../m/mapCoordinates.html"><code>mapCoordinates</code></a> · <a href="ndAffineTransform.html"><code>ndAffineTransform</code></a> · <a href="ndShift.html"><code>ndShift</code></a> · <a href="ndZoom.html"><code>ndZoom</code></a> · <a href="../s-v/splineFilter.html"><code>splineFilter</code></a> · <a href="../s-v/splineFilter1d.html"><code>splineFilter1d</code></a></p>
 <p>Rotates an N-D array in a plane (<code>scipy.ndimage.rotate</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ndRotate(input, angle, options?)</code> rotates the plane spanned by <code>options.axes</code> (default <code>[1, 0]</code>) by <code>angle</code> degrees about that plane's centre and interpolates; inputs with fewer than 2 axes throw.</li><li>Options: <code>axes</code>, <code>reshape</code> (default true, output canvas grows), <code>mode</code>, <code>cval</code>, and <code>order</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A 90-degree rotation of a 2x2 array (zero fill).</p>
 <pre><code class="language-ts">ndRotate(
   [
@@ -69,7 +69,7 @@ th { background: var(--surface); }
   90,
   { mode: 'constant', cval: 0, order: 1 }
 ); // =&gt; [[2,4],[1,3]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="ndAffineTransform.html"><code>ndAffineTransform</code></a> generalizes the transform, and <a href="../i-5/imrotate.html"><code>imrotate</code></a> is the MATLAB surface.</p>
 </div>
 </body>

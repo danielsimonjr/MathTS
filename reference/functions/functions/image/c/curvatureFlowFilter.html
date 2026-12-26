@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; curvatureFlowFilter</div>
 </header>
-<h1>curvatureFlowFilter</h1>
+<h1 id="curvatureflowfilter">curvatureFlowFilter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/wolfram-filters.ts"><code>functions/src/image/img-objects/wolfram-filters.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/wolfram-filters.ts"><code>image/src/img-objects/wolfram-filters.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">curvatureFlowFilter&lt;T extends RasterImage&gt;(image: T, time: number = 5, k: number = Infinity): T</code></pre>
+<pre><code class="language-ts">curvatureFlowFilter&lt;T extends RasterImage&gt;(image: T, time?: number, k?: number): T</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/blur.html"><code>blur</code></a> · <a href="../b-1/brightnessEqualize.html"><code>brightnessEqualize</code></a> · <a href="../f/fourierDCTFilter.html"><code>fourierDCTFilter</code></a> · <a href="../g/gaborFilter.html"><code>gaborFilter</code></a> · <a href="../g/gradientOrientationFilter.html"><code>gradientOrientationFilter</code></a> · <a href="../h/histogramTransform.html"><code>histogramTransform</code></a> · <a href="../i-1/imageDeconvolve.html"><code>imageDeconvolve</code></a> · <a href="../k-l/laplacianGaussianFilter.html"><code>laplacianGaussianFilter</code></a></p>
 <p>Curvature smoothing over a diffusion time (Wolfram <code>CurvatureFlowFilter</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>curvatureFlowFilter(image, time?, k?)</code> runs 0.1-time-step curvature diffusion for <code>time</code> units (default 5); <code>k</code> bounds the edge contrast kept (default <code>Infinity</code>), and negative times throw.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Time 0 is the identity.</p>
 <pre><code class="language-ts">curvatureFlowFilter([[0.2, 0.8]], 0); // =&gt; [[0.2,0.8]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-3/imdiffusefilt.html"><code>imdiffusefilt</code></a> is the MATLAB anisotropic surface.</p>
 </div>
 </body>

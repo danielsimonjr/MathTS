@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; periodicLoss</div>
 </header>
-<h1>periodicLoss</h1>
+<h1 id="periodicloss">periodicLoss</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/scalar-losses.ts"><code>functions/src/scalar/scalar-losses.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,22 @@ th { background: var(--surface); }
 <pre><code class="language-ts">periodicLoss(c = 1): ScalarLossDescriptor</code></pre>
 <p><strong>See Also:</strong> <a href="../a-f/dwdMarginLoss.html"><code>dwdMarginLoss</code></a> · <a href="../a-f/epsilonInsLoss.html"><code>epsilonInsLoss</code></a> · <a href="../a-f/expLoss.html"><code>expLoss</code></a> · <a href="../g-n/hingeLoss.html"><code>hingeLoss</code></a> · <a href="../g-n/huberLoss.html"><code>huberLoss</code></a> · <a href="../g-n/l1DistLoss.html"><code>l1DistLoss</code></a> · <a href="../g-n/l1EpsilonInsLoss.html"><code>l1EpsilonInsLoss</code></a> · <a href="../g-n/l1HingeLoss.html"><code>l1HingeLoss</code></a></p>
 <p>Periodic circular distance loss as a <code>ScalarLossDescriptor</code> (<code>LossFunctions.PeriodicLoss(c)</code>).</p>
-<h2>Details</h2>
-<ul><li><code>L(r) = 1 - cos(2 <em> pi </em> (pred - obs) / c)</code> for a circumference <code>c &gt; 0</code>; the implementation writes it as <code>2 <em> sin²(pi </em> r / c)</code>, which is algebraically the same and stays finite for every residual. Default <code>c = 1</code>.</li><li>Use it to fit angles, clock readings or any other value that wraps around a period; a residual of one full period costs nothing.</li><li>The descriptor is <code>{ name: 'periodic', kind: 'distance', differentiable: true, value, deriv }</code>; the derivative is <code>(2 <em> pi / c) </em> sin(2 <em> pi </em> r / c)</code>.</li><li><code>c</code> must be a finite number <code>&gt; 0</code>; anything else throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>L(r) = 1 - cos(2 <em> pi </em> (pred - obs) / c)</code> for a circumference <code>c &gt; 0</code>; the implementation writes it as <code>2 <em> sin²(pi </em> r / c)</code>, which avoids subtracting nearly equal numbers for small residuals. Default <code>c = 1</code>.</li><li>Use it to fit angles, clock readings or any other value that wraps around a period; a residual of one full period costs nothing.</li><li>The descriptor is <code>{ name: 'periodic', kind: 'distance', differentiable: true, value, deriv }</code>; the derivative is <code>(2 <em> pi / c) </em> sin(2 <em> pi </em> r / c)</code>.</li><li><code>c</code> must be a finite number <code>&gt; 0</code>; anything else throws.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">periodicLoss().name; // =&gt; 'periodic'
 periodicLoss(1).value(0.25, 0); // =&gt; 0.9999999999999998
 periodicLoss(1).value(1, 0); // =&gt; 0</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">periodicLoss(2).value(0.5, 0); // =&gt; 1.0000000000000002
 periodicLoss(1).value(-0.75, 0); // =&gt; 1.0000000000000002</code></pre>
-<h2>See Also</h2>
+<h3 id="applications">Applications</h3>
+<p>On a 24-hour clock, 23:00 and 01:00 are two hours apart.</p>
+<pre><code class="language-ts">const clock = periodicLoss(24);
+clock.value(23, 1); // =&gt; 0.13397459621556135
+clock.value(3, 1); // =&gt; 0.13397459621556135</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g-n/l2DistLoss.html"><code>l2DistLoss</code></a> for a fit without wrap-around, and <a href="quantileLoss.html"><code>quantileLoss</code></a> for an asymmetric fit.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">triangulation</a> &rsaquo; incenter</div>
 </header>
-<h1>incenter</h1>
+<h1 id="incenter">incenter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/triangulation/triangulation.ts"><code>geometry/src/triangulation/triangulation.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">incenter(tr: Triangulation, ids?: readonly number[]): CentersAndRadii</code></pre>
 <p><strong>See Also:</strong> <a href="barycentricToCartesian.html"><code>barycentricToCartesian</code></a> · <a href="circumcenter.html"><code>circumcenter</code></a> · <a href="edgeAttachments.html"><code>edgeAttachments</code></a> · <a href="edges.html"><code>edges</code></a> · <a href="faceNormal.html"><code>faceNormal</code></a> · <a href="featureEdges.html"><code>featureEdges</code></a> · <a href="freeBoundary.html"><code>freeBoundary</code></a> · <a href="nearestvertex.html"><code>nearestvertex</code></a></p>
 <p>Incenters and inradii of the triangulation's simplices.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>incenter(tr, ids?)</code> returns <code>{ centers, radii }</code>: the incenter coordinates and inradius (inscribed circle or sphere) per simplex, distance-weighted by the face/edge lengths.</li><li><code>ids</code> selects simplex indices; the default covers all simplices.</li><li>Works for 2-D triangles and 3-D triangles and tetrahedra alike; requires a valid <code>Triangulation</code> instance.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const tr = triangulation(
   [
     [0, 1, 2],
@@ -73,7 +73,7 @@ th { background: var(--surface); }
   ]
 );
 incenter(tr); // =&gt; { centers: [[0.7071067811865475, 0.2928932188134525], [0.2928932188134525, 0.7071067811865475]], radii: [0.2928932188134525, 0.2928932188134525] }</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const tr = triangulation(
   [[0, 1, 2]],
   [
@@ -84,8 +84,8 @@ incenter(tr); // =&gt; { centers: [[0.7071067811865475, 0.2928932188134525], [0.
   ]
 );
 incenter(tr, [0]); // =&gt; { centers: [[0.7071067811865475, 0.2928932188134525]], radii: [0.2928932188134525] }</code></pre>
-<h2>See Also</h2>
-<p><code>circumcenter</code> gives the circumscribed counterparts; <code>pointLocation</code> locates points by simplex ID.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="circumcenter.html"><code>circumcenter</code></a> gives the circumscribed counterparts; <a href="pointLocation.html"><code>pointLocation</code></a> locates points by simplex ID.</p>
 </div>
 </body>
 </html>

@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; freichen</div>
 </header>
-<h1>freichen</h1>
+<h1 id="freichen">freichen</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathcad/template-gradients.ts"><code>functions/src/image/img-mathcad/template-gradients.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathcad/template-gradients.ts"><code>image/src/img-mathcad/template-gradients.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">freichen(image: Image2D, options: TemplateGradientOptions = {}): Image2D</code></pre>
+<pre><code class="language-ts">freichen(image: Image2D, options?: TemplateGradientOptions): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="../c/canny.html"><code>canny</code></a> · <a href="../c/colgrad.html"><code>colgrad</code></a> · <a href="../c/compgrad.html"><code>compgrad</code></a> · <a href="../k-l/kirsch.html"><code>kirsch</code></a> · <a href="../r/roberts.html"><code>roberts</code></a> · <a href="../r/robinson3.html"><code>robinson3</code></a> · <a href="../r/robinson5.html"><code>robinson5</code></a> · <a href="../r/rowgrad.html"><code>rowgrad</code></a></p>
 <p>Frei-Chen isotropic gradient magnitude (Mathcad <code>freichen</code>), masks <code>[[1, 0, -1], [sqrt2, 0, -sqrt2], [1, 0, -1]]</code> and its transpose.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>freichen(image, options?)</code> correlates the two masks, takes the magnitude of the pair, and never applies normalization unless <code>normalize: true</code> divides by <code>2 + sqrt(2)</code>.</li><li>The boundary follows <code>options.mode</code> (default <code>'nearest'</code>; <code>'constant'</code> uses <code>options.cval</code>).</li><li>The output has the image size and is never negative.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A single lit pixel lights its 3x3 neighbourhood except the corners of the unlit side.</p>
 <pre><code class="language-ts">freichen(
   [
@@ -69,7 +69,7 @@ th { background: var(--surface); }
   ],
   { cval: 0, mode: 'constant' }
 ); // =&gt; [[0,1.4142135623730951,1.4142135623730951],[0,1.4142135623730951,0],[0,1.4142135623730951,1.4142135623730951]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r/roberts.html"><code>roberts</code></a> is the 2x2 diagonal form, and <a href="../s-v/sobel.html"><code>sobel</code></a> the 3x3 smoothed form.</p>
 </div>
 </body>

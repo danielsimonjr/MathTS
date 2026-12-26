@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; truncatedNormalDist</div>
 </header>
-<h1>truncatedNormalDist</h1>
+<h1 id="truncatednormaldist">truncatedNormalDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/shape-families/truncated-normal.ts"><code>statistics/src/families/shape-families/truncated-normal.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">truncatedNormalDist(a: f64, b: f64, mu?: f64, sigma?: f64): Distribution</code></pre>
 <p>Normal distribution conditioned on the interval <code>[a, b]</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The bounds must satisfy <code>a &lt; b</code>; either may be infinite. <code>mu</code> finite and <code>sigma</code> positive.</li><li>The parent normal is <code>N(mu, sigma^2)</code>; the bounds are on the scale of the data.</li><li><code>truncatedNormalDist(0, Infinity)</code> is the half-normal law.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">truncatedNormalDist(0, Infinity).mean; // =&gt; 0.7978845608028662
 truncatedNormalDist(0, Infinity).variance; // =&gt; 0.36338022763241873</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-o/normalDist.html"><code>normalDist</code></a>, <a href="../h-j/halfNormalDist.html"><code>halfNormalDist</code></a>, <a href="../t-v/truncatedDist.html"><code>truncatedDist</code></a>, and <a href="../c-d/censoredDist.html"><code>censoredDist</code></a>.</p>
 </div>
 </body>

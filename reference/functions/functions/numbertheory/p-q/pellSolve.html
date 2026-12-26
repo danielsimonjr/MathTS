@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; pellSolve</div>
 </header>
-<h1>pellSolve</h1>
+<h1 id="pellsolve">pellSolve</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/diophantine.ts"><code>functions/src/numbertheory/diophantine.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">pellSolve(d: number): { x: bigint; y: bigint } | null</code></pre>
 <p><strong>See Also:</strong> <a href="../c-e/egyptianFraction.html"><code>egyptianFraction</code></a> · <a href="../f-h/fareySequence.html"><code>fareySequence</code></a> · <a href="../f-h/frobeniusNumber.html"><code>frobeniusNumber</code></a> · <a href="../i-l/linearDiophantine.html"><code>linearDiophantine</code></a> · <a href="../r-t/sumOfTwoSquares.html"><code>sumOfTwoSquares</code></a> · <a href="../v-z/zeckendorf.html"><code>zeckendorf</code></a></p>
 <p>Find the fundamental integer solution of Pell's equation x^2 - d y^2 = 1.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>pellSolve(d)</code> returns <code>{ x, y }</code> as bigints for the fundamental (smallest positive) solution of <code>x^2 - d y^2 = 1</code>.</li><li>It uses the continued fraction of <code>sqrt(d)</code> and stops at the end of the first period with the correct parity.</li><li>A non-positive or perfect-square <code>d</code> returns <code>null</code>; more than 100,000 continued-fraction steps throws <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">pellSolve(2); // =&gt; {&quot;x&quot;:3n,&quot;y&quot;:2n}
 pellSolve(3); // =&gt; {&quot;x&quot;:2n,&quot;y&quot;:1n}</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">pellSolve(61); // =&gt; {&quot;x&quot;:1766319049n,&quot;y&quot;:226153980n}
 pellSolve(4); // =&gt; null</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">pellSolve(2).x ** 2n - 2n * pellSolve(2).y ** 2n; // =&gt; 1n</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-e/continuedFraction.html"><code>continuedFraction</code></a> for the expansion that drives the algorithm and <a href="../i-l/linearDiophantine.html"><code>linearDiophantine</code></a> for the linear analogue.</p>
 </div>
 </body>

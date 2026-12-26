@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; lqry</div>
 </header>
-<h1>lqry</h1>
+<h1 id="lqry">lqry</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/estimation-regulation/regulators.ts"><code>functions/src/control/estimation-regulation/regulators.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">lqry(sys: LtiModelInput, Qy: WeightMatrixInput, R: WeightMatrixInput, N?: ControlMatrixInput): LqrResult</code></pre>
 <p><strong>See Also:</strong> <a href="../e-h/estim.html"><code>estim</code></a> · <a href="../i-k/kalman.html"><code>kalman</code></a> · <a href="../i-k/kalmd.html"><code>kalmd</code></a> · <a href="lqg.html"><code>lqg</code></a> · <a href="lqgreg.html"><code>lqgreg</code></a> · <a href="lqgtrack.html"><code>lqgtrack</code></a> · <a href="lqi.html"><code>lqi</code></a> · <a href="lqrd.html"><code>lqrd</code></a></p>
 <p>Linear-quadratic regulator with weights on the outputs.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Minimizes the integral, or the sum in discrete time, of <code>y^T Qy y + u^T R u + 2 y^T N u</code> with <code>y = C x + D u</code>.</li><li><code>Qy</code> has one row and column per output and <code>R</code> one per input; a scalar means a multiple of the identity.</li><li>Returns <code>{ K, S, E }</code> with <code>u = -K x</code>.</li><li>A first-order lag with unit weights gives a gain of about <code>0.414214</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">Math.round(lqry(ss([[-1]], [[1]], [[1]], [[0]]), 1, 1).K[0][0] * 1e6) / 1e6; // =&gt; 0.414214</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="lqOutputRegulatorGains.html"><code>lqOutputRegulatorGains</code></a>, <a href="lqr.html"><code>lqr</code></a>, <a href="lqi.html"><code>lqi</code></a>.</p>
 </div>
 </body>

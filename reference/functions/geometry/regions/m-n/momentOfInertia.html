@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; momentOfInertia</div>
 </header>
-<h1>momentOfInertia</h1>
+<h1 id="momentofinertia">momentOfInertia</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-queries/region-measures.ts"><code>geometry/src/regions/region-queries/region-measures.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,15 +57,15 @@ th { background: var(--surface); }
 momentOfInertia(region: RegionInput, point?: readonly number[]): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../r-1/regionBounds.html"><code>regionBounds</code></a> · <a href="../r-1/regionDistanceFunction.html"><code>regionDistanceFunction</code></a> · <a href="../r-1/regionEmbeddingDimension.html"><code>regionEmbeddingDimension</code></a> · <a href="../r-1/regionFarthestDistance.html"><code>regionFarthestDistance</code></a> · <a href="../r-2/regionMemberFunction.html"><code>regionMemberFunction</code></a> · <a href="../r-2/regionMoment.html"><code>regionMoment</code></a> · <a href="../r-2/regionNearestFunction.html"><code>regionNearestFunction</code></a> · <a href="../r-2/regionQ.html"><code>regionQ</code></a></p>
 <p>Moment of inertia of a region with unit density (Mathematica <code>MomentOfInertia</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>momentOfInertia(region)</code> is the inertia matrix about the centroid, <code>momentOfInertia(region, point)</code> about <code>point</code>, and <code>momentOfInertia(region, point, axis)</code> the scalar moment about the line through <code>point</code> along <code>axis</code>.</li><li>The matrix is <code>integral(|r|^2 I - r r^T)</code> with <code>r</code> measured from the reference point.</li><li>Bounded 2-D and 3-D regions.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">momentOfInertia(Disk([0, 0], 1))[0][0]; // =&gt; 0.7853981633974482</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">momentOfInertia(cuboid([0, 0, 0], [1, 1, 1]))[0][0]; // =&gt; 0.16666666666666655</code></pre>
-<h2>See Also</h2>
-<p><code>regionMoment</code>, <code>volume</code>, and <code>surfaceArea</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../r-2/regionMoment.html"><code>regionMoment</code></a>, <a href="../t-y/volume.html"><code>volume</code></a>, and <a href="../s/surfaceArea.html"><code>surfaceArea</code></a>.</p>
 </div>
 </body>
 </html>

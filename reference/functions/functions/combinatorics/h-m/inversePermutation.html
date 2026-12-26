@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; inversePermutation</div>
 </header>
-<h1>inversePermutation</h1>
+<h1 id="inversepermutation">inversePermutation</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/permutations.ts"><code>functions/src/combinatorics/permutations.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -59,15 +59,15 @@ inversePermutation(perm: PermutationInput): number[] | CyclesObject
 inversePermutation(perm: PermutationInput): number[] | CyclesObject</code></pre>
 <p><strong>See Also:</strong> <a href="../c-e/cycles.html"><code>cycles</code></a> · <a href="../f-g/findPermutation.html"><code>findPermutation</code></a> · <a href="hammingDistance.html"><code>hammingDistance</code></a> · <a href="matchingDissimilarity.html"><code>matchingDissimilarity</code></a> · <a href="../n-r/permutationCycles.html"><code>permutationCycles</code></a> · <a href="../n-r/permuteList.html"><code>permuteList</code></a> · <a href="../s-u/signature.html"><code>signature</code></a></p>
 <p>Compute the inverse of a permutation.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>inversePermutation(perm)</code> returns the permutation that undoes <code>perm</code>, in the same representation as the input.</li><li>An array input returns a 0-based array and a <code>CyclesObject</code> input returns canonical cycles.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">inversePermutation([1, 2, 0]); // =&gt; [2, 0, 1]
 permutationList(inversePermutation([1, 2, 0])); // =&gt; [2, 0, 1]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">permutationCycles(inversePermutation([1, 0, 2])); // =&gt; {&quot;type&quot;:&quot;Cycles&quot;,&quot;cycles&quot;:[[0,1]]}</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-r/permutationPower.html"><code>permutationPower</code></a> for a negative power, <a href="../n-r/permutationProduct.html"><code>permutationProduct</code></a> for composition, and <a href="../n-r/permutationCycles.html"><code>permutationCycles</code></a> for the cycle form.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">polygons-predicates</a> &rsaquo; minkowskiSum</div>
 </header>
-<h1>minkowskiSum</h1>
+<h1 id="minkowskisum">minkowskiSum</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/polygons-predicates/polygon-ops.ts"><code>geometry/src/polygons-predicates/polygon-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">minkowskiSum(a: readonly Pt[], b: readonly Pt[]): Pt[]</code></pre>
 <p><strong>See Also:</strong> <a href="earClipping.html"><code>earClipping</code></a> · <a href="polygonClip.html"><code>polygonClip</code></a></p>
 <p>Minkowski sum of two convex polygons.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>minkowskiSum(a, b)</code> sums every pair of vertices and returns the counter-clockwise convex hull of the sums, via <code>convexHull2D</code>.</li><li>The input polygons must be convex for the result to be the true Minkowski sum (the pairwise-sum construction is only exact on convex inputs).</li><li>The result's vertices are coordinate pairs, not indices into the inputs.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">minkowskiSum(
   [
     [0, 0],
@@ -72,8 +72,8 @@ th { background: var(--surface); }
   ]
 ); // =&gt; [[0, 1], [1, 0], [3, 0], [0, 3]]</code></pre>
 <p>Summing a triangle with the unit segment pair dilates it to the triangle plus a hull of the offsets.</p>
-<h2>See Also</h2>
-<p><code>convexHull2D</code> supplies the final hull; <code>polybuffer</code> (polyshape) offsets a polygon by a distance instead of a polytope.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../shapes/a-n/convexHull2D.html"><code>convexHull2D</code></a> supplies the final hull; <a href="../../polyshape/p-t/polybuffer.html"><code>polybuffer</code></a> (polyshape) offsets a polygon by a distance instead of a polytope.</p>
 </div>
 </body>
 </html>

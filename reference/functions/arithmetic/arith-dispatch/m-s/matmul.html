@@ -48,25 +48,26 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">arith-dispatch</a> &rsaquo; matmul</div>
 </header>
-<h1>matmul</h1>
+<h1 id="matmul">matmul</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/arith-dispatch/matrix-operations.ts"><code>arithmetic/src/arith-dispatch/matrix-operations.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
+<p><strong>Optional dispatch:</strong> WASM (matrix multiplication). Availability depends on the input and runtime policy.</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">matmul(a: Float64Array, aRows: i32, aCols: i32, b: Float64Array, bCols: i32): Float64Array</code></pre>
 <p><strong>See Also:</strong> <a href="outer.html"><code>outer</code></a> · <a href="../t-v/transpose.html"><code>transpose</code></a></p>
 <p>Synchronous matrix multiplication of row-major <code>Float64Array</code> data.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>matmul(a, aRows, aCols, b, bCols)</code> returns <code>A <em> B</code> as a row-major <code>Float64Array</code> of length <code>aRows </em> bCols</code>.</li><li>The call is synchronous at every size; large products may use the initialized WASM SIMD kernel.</li><li>Shape arguments must match the data lengths; mismatches throw.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">Array.from(matmul(new Float64Array([1, 2, 3, 4]), 2, 2, new Float64Array([1, 0, 0, 1]), 2)); // =&gt; [1, 2, 3, 4]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">Array.from(matmul(new Float64Array([1, 2]), 1, 2, new Float64Array([3, 4]), 1)); // =&gt; [11]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">matmul(new Float64Array([1, 2, 3, 4]), 2, 2, new Float64Array([1, 0, 0, 1]), 2).length; // =&gt; 4</code></pre>
-<h2>See Also</h2>
-<p><code>multiply</code>, <code>dot</code>, <code>transpose</code>, and <code>outer</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="multiply.html"><code>multiply</code></a>, <a href="../a-l/dot.html"><code>dot</code></a>, <a href="../t-v/transpose.html"><code>transpose</code></a>, and <a href="outer.html"><code>outer</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">ufuncs</a> &rsaquo; exp2</div>
 </header>
-<h1>exp2</h1>
+<h1 id="exp2">exp2</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/ufuncs/exp-power-real.ts"><code>arithmetic/src/ufuncs/exp-power-real.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,18 +60,18 @@ exp2(args_0: number): number
 exp2(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="absArg.html"><code>absArg</code></a> · <a href="angle.html"><code>angle</code></a> · <a href="../f-n/fabs.html"><code>fabs</code></a> · <a href="../f-n/floatPower.html"><code>floatPower</code></a> · <a href="../f-n/hypotElementwise.html"><code>hypotElementwise</code></a> · <a href="../f-n/i0.html"><code>i0</code></a> · <a href="../f-n/ln0.html"><code>ln0</code></a> · <a href="../f-n/logaddexp.html"><code>logaddexp</code></a></p>
 <p>Compute <code>2^x</code> element-wise for real, complex, and dual inputs.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>exp2(x)</code> evaluates <code>2^x</code> for a scalar, a <code>Float64Array</code>, an <code>Array</code>, or a <code>Matrix</code>.</li><li>A <code>Complex</code> argument returns <code>exp(x <em> ln(2))</code>; a <code>Dual</code> argument propagates the derivative <code>2^x ln(2) </em> x'</code>.</li><li><code>BigNumber</code> inputs return the power at the configured precision; a <code>Fraction</code> input uses the number path.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">exp2(3); // =&gt; 8
 exp2(-1); // =&gt; 0.5</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">exp2([0, 1, 2]); // =&gt; [1, 2, 4]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">exp2(10) === 2 ** 10; // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>exp</code>, <code>log2</code>, <code>pow</code>, and <code>logaddexp2</code> for the logarithm of a sum of base-2 powers.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../arith-dispatch/a-l/exp.html"><code>exp</code></a>, <a href="../../arith-dispatch/a-l/log2.html"><code>log2</code></a>, <a href="../../arith-dispatch/m-s/pow.html"><code>pow</code></a>, and <a href="../f-n/logaddexp2.html"><code>logaddexp2</code></a> for the logarithm of a sum of base-2 powers.</p>
 </div>
 </body>
 </html>

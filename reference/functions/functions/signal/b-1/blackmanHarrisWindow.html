@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; blackmanHarrisWindow</div>
 </header>
-<h1>blackmanHarrisWindow</h1>
+<h1 id="blackmanharriswindow">blackmanHarrisWindow</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/windows-waveforms/windows.ts"><code>functions/src/signal/windows-waveforms/windows.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/windows-waveforms/windows.ts"><code>signal/src/signal/windows-waveforms/windows.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">blackmanHarrisWindow(n: number, opts?: WindowOptions): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="bohmanWindow.html"><code>bohmanWindow</code></a> · <a href="../c-2/cosineWindow.html"><code>cosineWindow</code></a> · <a href="../e/exponentialWindow.html"><code>exponentialWindow</code></a> · <a href="../f-2/flattopWindow.html"><code>flattopWindow</code></a> · <a href="../g-h/gaussianWindow.html"><code>gaussianWindow</code></a> · <a href="../g-h/getWindow.html"><code>getWindow</code></a> · <a href="../k/kaiserWindow.html"><code>kaiserWindow</code></a> · <a href="../n-o/nuttallWindow.html"><code>nuttallWindow</code></a></p>
 <p>Blackman-Harris 4-term window.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>blackmanHarrisWindow(n, opts?)</code> builds the 4-term cosine-sum window with the SciPy coefficients.</li><li><code>opts</code> carries <code>sym</code> (default <code>true</code>); <code>sym: false</code> builds the DFT-periodic form.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">blackmanHarrisWindow(4); // =&gt; [0.000060000000000001025, 0.5205749999999999, 0.5205750000000002, 0.000060000000000001025]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-o/nuttallWindow.html"><code>nuttallWindow</code></a> is the Blackman-Nuttall 4-term window, and <a href="../f-2/flattopWindow.html"><code>flattopWindow</code></a> is the 5-term flat-top window.</p>
 </div>
 </body>

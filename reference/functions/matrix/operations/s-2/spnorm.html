@@ -48,25 +48,25 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; spnorm</div>
 </header>
-<h1>spnorm</h1>
+<h1 id="spnorm">spnorm</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/sparse-linalg/sparse-direct.ts"><code>matrix/src/operations/sparse-linalg/sparse-direct.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">spnorm(A: SparseMatrixInput, ord?: SparseNormOrd): number</code></pre>
-<p><strong>See Also:</strong> <a href="../e-f/factorized.html"><code>factorized</code></a> · <a href="../s-1/sparseExpm.html"><code>sparseExpm</code></a> · <a href="sparseInv.html"><code>sparseInv</code></a> · <a href="sparseMatrixPower.html"><code>sparseMatrixPower</code></a> · <a href="spilu.html"><code>spilu</code></a> · <a href="splu.html"><code>splu</code></a> · <a href="spsolve.html"><code>spsolve</code></a> · <a href="spsolveTriangular.html"><code>spsolveTriangular</code></a></p>
+<p><strong>See Also:</strong> <a href="../f-h/factorized.html"><code>factorized</code></a> · <a href="../s-1/sparseExpm.html"><code>sparseExpm</code></a> · <a href="sparseInv.html"><code>sparseInv</code></a> · <a href="sparseMatrixPower.html"><code>sparseMatrixPower</code></a> · <a href="spilu.html"><code>spilu</code></a> · <a href="splu.html"><code>splu</code></a> · <a href="spsolve.html"><code>spsolve</code></a> · <a href="spsolveTriangular.html"><code>spsolveTriangular</code></a></p>
 <p>Sparse matrix norm in the supported orders.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>spnorm(A, ord?)</code> computes the Frobenius norm (default) or the induced <code>1</code>, <code>-1</code>, <code>Infinity</code>, <code>-Infinity</code> norm straight from the stored structure; unsupported orders throw and <code>NaN</code> entries propagate.</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>ord</code> — <code>'fro'</code> (default), <code>1</code>, <code>-1</code>, <code>Infinity</code>/<code>'inf'</code>, or <code>-Infinity</code>/<code>'-inf'</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">spnorm([
   [3, 0],
   [0, 4],
 ]); // =&gt; 5</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">spnorm(
   [
     [3, 0],
@@ -74,8 +74,8 @@ th { background: var(--surface); }
   ],
   1
 ); // =&gt; 4</code></pre>
-<h2>See Also</h2>
-<p><a href="../m-n/matrixNorm.html"><code>matrixNorm</code></a> is the dense entry, and <a href="../o/onenormest.html"><code>onenormest</code></a> estimates without exact counts.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../m/matrixNorm.html"><code>matrixNorm</code></a> is the dense entry, and <a href="../n-o/onenormest.html"><code>onenormest</code></a> estimates without exact counts.</p>
 </div>
 </body>
 </html>

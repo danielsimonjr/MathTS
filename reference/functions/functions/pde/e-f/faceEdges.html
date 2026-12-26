@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; faceEdges</div>
 </header>
-<h1>faceEdges</h1>
+<h1 id="faceedges">faceEdges</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-geometry/geometry-ops.ts"><code>functions/src/pde/pde-geometry/geometry-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">faceEdges(gm: PDEGeometry, faceID: number | number[]): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-d/addFace.html"><code>addFace</code></a> · <a href="../a-d/addGeometryCell.html"><code>addGeometryCell</code></a> · <a href="../a-d/addGeometryVertex.html"><code>addGeometryVertex</code></a> · <a href="../a-d/addVoid.html"><code>addVoid</code></a> · <a href="../a-d/cellEdges.html"><code>cellEdges</code></a> · <a href="../a-d/cellFaces.html"><code>cellFaces</code></a> · <a href="../a-d/deleteCell.html"><code>deleteCell</code></a> · <a href="extrude.html"><code>extrude</code></a></p>
 <p>Sorted 1-based edge IDs bounding one or more faces.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>faceEdges(gm, faceID)</code> accepts a single ID or an array of IDs (each must be a positive integer) and returns the sorted bounding edges.</li><li>On a 2-D geometry the single face holds every boundary edge, so the result is the full boundary ring.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const g = fegeometry({ shape: 'rectangle', x: [0, 2], y: [0, 1] });
 faceEdges(g, 1); // =&gt; [1, 2, 3, 4]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-d/cellEdges.html"><code>cellEdges</code></a> and <a href="facesAttachedToEdges.html"><code>facesAttachedToEdges</code></a>.</p>
 </div>
 </body>

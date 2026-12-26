@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; integral</div>
 </header>
-<h1>integral</h1>
+<h1 id="integral">integral</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/quadrature/quad-vec.ts"><code>functions/src/numeric/quadrature/quad-vec.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -59,14 +59,14 @@ integral(f: (x: number) =&gt; QuadVecOutput, xmin: number, xmax: number, opts?: 
 integral(f: (x: number) =&gt; QuadVecOutput, xmin: number, xmax: number, opts: IntegralOptions = {}): NDNumericArray</code></pre>
 <p><strong>See Also:</strong> <a href="../q/quadVec.html"><code>quadVec</code></a> · <a href="../q/quadgk.html"><code>quadgk</code></a></p>
 <p>Adaptive numerical integration, scalar or array-valued (MATLAB <code>integral</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>integral(f, xmin, xmax, opts?)</code> integrates the scalar or array-valued integrand over finite or infinite limits, adapting panels with interior waypoints; the auto-detection treats an array return as array-valued, or <code>opts.arrayValued</code> forces it.</li><li>The options carry <code>absTol</code>, <code>relTol</code>, <code>waypoints</code>, <code>arrayValued</code> and <code>maxPanels</code>; a non-finite improper estimate throws.</li><li><code>definiteIntegral</code> is the method-selector wrapper over the same engine.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The full-line Gaussian, whose value is <code>sqrt(pi)</code>:</p>
 <pre><code class="language-ts">integral((x) =&gt; Math.exp(-x * x), -Infinity, Infinity); // =&gt; 1.7724538509055163
 Math.sqrt(Math.PI); // =&gt; 1.7724538509055159</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="integral2.html"><code>integral2</code></a> and <a href="integral3.html"><code>integral3</code></a> go multi-dimensional, <a href="../q/quadgk.html"><code>quadgk</code></a> exposes the rule, and <a href="../d/definiteIntegral.html"><code>definiteIntegral</code></a> selects methods.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; halley</div>
 </header>
-<h1>halley</h1>
+<h1 id="halley">halley</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/root-finding/open-root-finders.ts"><code>functions/src/numeric/root-finding/open-root-finders.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -60,14 +60,14 @@ halley(f: (x: NumericOrUnit) =&gt; NumericOrUnit, x0: NumericOrUnit, opts?: Hall
 halley(f: (x: never) =&gt; unknown, x0: NumericOrUnit, opts?: HalleyOptions&lt;never&gt;): NumericOrUnit</code></pre>
 <p><strong>See Also:</strong> <a href="../n/newton.html"><code>newton</code></a> · <a href="../s-1/secant.html"><code>secant</code></a></p>
 <p>Root of a scalar function by Halley's cubic method.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>halley(f, x0, opts?)</code> iterates <code>x &lt;- x - 2 f f' / (2 f'^2 - f f'')</code>, converging cubically near a simple root.</li><li>Missing derivatives come from central differences with step <code>max(1, |x|) * cbrt(eps)</code>; <code>opts.fprime</code> and <code>opts.fprime2</code> take analytic derivatives, and <code>opts.tol</code>/<code>opts.maxIter</code> bound the run.</li><li>Plain numbers and unit-bearing values both pass end to end.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The cube root of 2 in one step from 1:</p>
 <pre><code class="language-ts">halley((x) =&gt; x ** 3 - 2, 1); // =&gt; 1.2599210498948732</code></pre>
-<h2>See Also</h2>
-<p><code>newton</code> is the quadratic-order form, <code>secant</code> the derivative-free one, and <a href="../b-1/bisect.html"><code>bisect</code></a> the bracketing fallback.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../n/newton.html"><code>newton</code></a> is the quadratic-order form, <a href="../s-1/secant.html"><code>secant</code></a> the derivative-free one, and <a href="../b-1/bisect.html"><code>bisect</code></a> the bracketing fallback.</p>
 </div>
 </body>
 </html>

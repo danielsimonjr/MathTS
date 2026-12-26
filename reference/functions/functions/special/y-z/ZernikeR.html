@@ -48,21 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; ZernikeR</div>
 </header>
-<h1>ZernikeR</h1>
+<h1 id="zerniker">ZernikeR</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/shifted-orthopoly.ts"><code>functions/src/special/gamma-zeta/shifted-orthopoly.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">ZernikeR(n: number, m: number, r: number): number
-ZernikeR(n: number | Float64Array&lt;ArrayBufferLike&gt;, m: number | Float64Array&lt;ArrayBufferLike&gt;, r: number | Float64Array&lt;...&gt;): Float64Array
+ZernikeR(n: number | Float64Array&lt;ArrayBufferLike&gt;, m: number | Float64Array&lt;ArrayBufferLike&gt;, r: number | Float64Array&lt;ArrayBufferLike&gt;): Float64Array
 ZernikeR(n: BroadcastArg, m: BroadcastArg, r: BroadcastArg): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../s-1/shChebyt.html"><code>shChebyt</code></a> · <a href="../s-1/shChebyu.html"><code>shChebyu</code></a> · <a href="../s-1/shJacobi.html"><code>shJacobi</code></a> · <a href="../s-1/shLegendre.html"><code>shLegendre</code></a></p>
 <p>Radial Zernike polynomial <code>R_n^m(r)</code>, normalised to <code>R_n^m(1) = 1</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Wolfram <code>ZernikeR[n, m, r]</code>: <code>r^m P_((n-m)/2)^(0, m)(2 r^2 - 1)</code>. It is <code>0</code> when <code>n - |m|</code> is negative or odd, and the polynomials are orthogonal on the unit disk with <code>integral_0^1 R^2 r dr = 1/(2n + 2)</code>.</li><li>Each argument may be a flat vector.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ZernikeR(2, 0, 0.5); // =&gt; -0.5
 ZernikeR(2, 2, 0.5); // =&gt; 0.25</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../j/jacobiP.html"><code>jacobiP</code></a> evaluates the Jacobi polynomial in the radial formula.</p>
 </div>
 </body>
 </html>

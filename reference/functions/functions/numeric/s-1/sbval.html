@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; sbval</div>
 </header>
-<h1>sbval</h1>
+<h1 id="sbval">sbval</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode/mathcad-ode.ts"><code>functions/src/numeric/ode/mathcad-ode.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">sbval(vInput: ScientificVector, x1: number, x2: number, D: (x: number, y: number[]) =&gt; number[], load: (x1: number, v: number[]) =&gt; number[], score: (x2: number, y: number[]) =&gt; number[], options: SbvalOptions = {}): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="Stiffb.html"><code>Stiffb</code></a> · <a href="Stiffr.html"><code>Stiffr</code></a> · <a href="../s-3/statespace.html"><code>statespace</code></a></p>
 <p>Mathcad two-point BVP shooting solver (<code>sbval</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>sbval(v, x1, x2, D, load, score, options?)</code> shoots the ODE <code>dy/dx = D(x, y)</code> from the initial state <code>load(x1, v)</code> built from the unknowns <code>v</code>, integrates to <code>x2</code>, and drives the boundary residual <code>score(x2, y(x2))</code> to zero by damped Newton with Armijo backtracking.</li><li>The result is the converged initial-parameter vector of length <code>k</code>; the endpoints must differ.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Recover a zero initial value that decays to zero:</p>
 <pre><code class="language-ts">sbval(
   [1],
@@ -69,8 +69,8 @@ th { background: var(--surface); }
   (x, v) =&gt; [v[0]],
   (x, yEnd) =&gt; [yEnd[0]]
 ); // =&gt; [-9.683127748674931e-17]</code></pre>
-<h2>See Also</h2>
-<p><code>bvalfit</code> matches at an interior point instead, and <code>bvp4c</code> collocates over the whole interval.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../b-2/bvalfit.html"><code>bvalfit</code></a> matches at an interior point instead, and <a href="../b-2/bvp4c.html"><code>bvp4c</code></a> collocates over the whole interval.</p>
 </div>
 </body>
 </html>

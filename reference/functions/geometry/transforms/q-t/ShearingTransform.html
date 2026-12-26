@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">transforms</a> &rsaquo; ShearingTransform</div>
 </header>
-<h1>ShearingTransform</h1>
+<h1 id="shearingtransform">ShearingTransform</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/transforms/mirror-shear-rescale.ts"><code>geometry/src/transforms/mirror-shear-rescale.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ShearingTransform(theta: number, v: readonly number[], n: readonly number[], point?: readonly number[]): GeometricTransform</code></pre>
 <p><strong>See Also:</strong> <a href="ReflectionTransform.html"><code>ReflectionTransform</code></a> · <a href="RescalingTransform.html"><code>RescalingTransform</code></a> · <a href="rollPitchYawAngles.html"><code>rollPitchYawAngles</code></a></p>
 <p>Shear along a direction by an angle, holding a fixed plane.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ShearingTransform(theta, v, n, point?)</code> moves a point at signed distance <code>h</code> from the plane through <code>p</code> with normal <code>n</code> by <code>h·tan(theta)</code> along <code>v</code>; matches Mathematica <code>ShearingTransform</code>.</li><li>Only the part of <code>v</code> orthogonal to <code>n</code> acts; a direction parallel to the normal throws.</li><li>The determinant is always <code>1</code> — a shear preserves volume and the plane through <code>p</code> is pointwise fixed.</li><li>Angles are radians; non-finite <code>theta</code> throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const sh = ShearingTransform(Math.PI / 4, [1, 0], [0, 1]);
 sh.apply([1, 1]); // =&gt; [2, 1]
 sh.determinant(); // =&gt; 1</code></pre>
 <p>The 45° shear moves the point one unit up in height parallel to <code>x</code>.</p>
-<h2>See Also</h2>
-<p><code>ReflectionTransform</code> mirrors; <code>RescalingTransform</code> maps box ranges to box ranges; <code>AffineTransform</code> is the general form.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="ReflectionTransform.html"><code>ReflectionTransform</code></a> mirrors; <a href="RescalingTransform.html"><code>RescalingTransform</code></a> maps box ranges to box ranges; <a href="../a-p/AffineTransform.html"><code>AffineTransform</code></a> is the general form.</p>
 </div>
 </body>
 </html>

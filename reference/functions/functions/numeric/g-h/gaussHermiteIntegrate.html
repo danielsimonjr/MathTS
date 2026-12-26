@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; gaussHermiteIntegrate</div>
 </header>
-<h1>gaussHermiteIntegrate</h1>
+<h1 id="gausshermiteintegrate">gaussHermiteIntegrate</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/quadrature/weighted-gauss-nodes.ts"><code>functions/src/numeric/quadrature/weighted-gauss-nodes.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">gaussHermiteIntegrate(f: (x: number) =&gt; number, n: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="gaussLaguerreIntegrate.html"><code>gaussLaguerreIntegrate</code></a> · <a href="../r-1/rootsChebyshevC.html"><code>rootsChebyshevC</code></a> · <a href="../r-1/rootsChebyshevT.html"><code>rootsChebyshevT</code></a> · <a href="../r-1/rootsChebyshevU.html"><code>rootsChebyshevU</code></a> · <a href="../r-1/rootsHermite.html"><code>rootsHermite</code></a> · <a href="../r-1/rootsJacobi.html"><code>rootsJacobi</code></a> · <a href="../r-1/rootsLaguerre.html"><code>rootsLaguerre</code></a></p>
 <p>Gauss-Hermite quadrature with the exponential weight.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>gaussHermiteIntegrate(f, n)</code> approximates the integral over the whole real line of <code>exp(-x^2) f(x)</code> with <code>n</code> nodes on the Hermite roots, exact for <code>f</code> a polynomial up to degree <code>2n - 1</code>.</li><li>The function <code>f</code> alone is integrated; the weight <code>exp(-x^2)</code> is built into the nodes and weights.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Integrate <code>x^2 e^{-x^2}</code>, which equals <code>sqrt(pi)/2</code> exactly for 5 points or more:</p>
 <pre><code class="language-ts">gaussHermiteIntegrate((x) =&gt; x * x, 5); // =&gt; 0.8862269254527579
 Math.sqrt(Math.PI) / 2; // =&gt; 0.8862269254527579</code></pre>
-<h2>See Also</h2>
-<p><a href="gaussLaguerreIntegrate.html"><code>gaussLaguerreIntegrate</code></a> carries the half-line weight, and <code>gaussLegendre4</code> is the unweighted fixed rule.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="gaussLaguerreIntegrate.html"><code>gaussLaguerreIntegrate</code></a> carries the half-line weight, and <a href="gaussLegendre4.html"><code>gaussLegendre4</code></a> is the unweighted fixed rule.</p>
 </div>
 </body>
 </html>

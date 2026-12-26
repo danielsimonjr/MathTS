@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">triangulation</a> &rsaquo; faceNormal</div>
 </header>
-<h1>faceNormal</h1>
+<h1 id="facenormal">faceNormal</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/triangulation/triangulation.ts"><code>geometry/src/triangulation/triangulation.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">faceNormal(tr: Triangulation, ids?: readonly number[]): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="barycentricToCartesian.html"><code>barycentricToCartesian</code></a> · <a href="circumcenter.html"><code>circumcenter</code></a> · <a href="edgeAttachments.html"><code>edgeAttachments</code></a> · <a href="edges.html"><code>edges</code></a> · <a href="featureEdges.html"><code>featureEdges</code></a> · <a href="freeBoundary.html"><code>freeBoundary</code></a> · <a href="incenter.html"><code>incenter</code></a> · <a href="nearestvertex.html"><code>nearestvertex</code></a></p>
 <p>Unit normal of each 3-D triangular face.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>faceNormal(tr, ids?)</code> requires a 3-D triangular surface triangulation (2-D or tetrahedral input throws).</li><li>The normal is the cross product of two edges normalized to unit length; a zero-area face gives <code>[NaN, NaN, NaN]</code>.</li><li>Orientation follows the connectivity order: counter-clockwise as stored gives the outward direction for consistently wound faces.</li><li><code>ids</code> selects face indices; out-of-range indices throw.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const tr = triangulation(
   [[0, 1, 2]],
   [
@@ -70,8 +70,8 @@ th { background: var(--surface); }
 );
 faceNormal(tr); // =&gt; [[0, 0, 1]]</code></pre>
 <p>The face in the xy-plane with counter-clockwise vertices faces <code>+z</code>.</p>
-<h2>See Also</h2>
-<p><code>vertexNormal</code> averages incident faces per vertex; <code>featureEdges</code> compares face normals across shared edges.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="vertexNormal.html"><code>vertexNormal</code></a> averages incident faces per vertex; <a href="featureEdges.html"><code>featureEdges</code></a> compares face normals across shared edges.</p>
 </div>
 </body>
 </html>

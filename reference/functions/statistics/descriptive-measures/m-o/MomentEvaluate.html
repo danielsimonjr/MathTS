@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; MomentEvaluate</div>
 </header>
-<h1>MomentEvaluate</h1>
+<h1 id="momentevaluate">MomentEvaluate</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/descriptive-p2-moments.ts"><code>statistics/src/descriptive-measures/descriptive-p2-moments.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,25 +56,24 @@ th { background: var(--surface); }
 <pre><code class="language-ts">MomentEvaluate(spec: MomentDescriptor, input: NumericSeq | Distribution): number
 MomentEvaluate(spec: readonly MomentDescriptor[], input: NumericSeq | Distribution): number[]
 MomentEvaluate(spec: (ctx: MomentContext) =&gt; number, input: NumericSeq | Distribution): number</code></pre>
-<p><strong>See Also:</strong> <a href="../a-c/ContraharmonicMean.html"><code>ContraharmonicMean</code></a> · <a href="../d-h/FactorialMoment.html"><code>FactorialMoment</code></a> · <a href="../p-r/PowerSymmetricPolynomial.html"><code>PowerSymmetricPolynomial</code></a> · <a href="../p-r/QnDispersion.html"><code>QnDispersion</code></a> · <a href="../p-r/QuartileDeviation.html"><code>QuartileDeviation</code></a> · <a href="../p-r/QuartileSkewness.html"><code>QuartileSkewness</code></a> · <a href="../s/SnDispersion.html"><code>SnDispersion</code></a> · <a href="../a-c/cumfreq.html"><code>cumfreq</code></a></p>
+<p><strong>See Also:</strong> <a href="../_-c/ContraharmonicMean.html"><code>ContraharmonicMean</code></a> · <a href="../d-h/FactorialMoment.html"><code>FactorialMoment</code></a> · <a href="../p-r/PowerSymmetricPolynomial.html"><code>PowerSymmetricPolynomial</code></a> · <a href="../p-r/QnDispersion.html"><code>QnDispersion</code></a> · <a href="../p-r/QuartileDeviation.html"><code>QuartileDeviation</code></a> · <a href="../p-r/QuartileSkewness.html"><code>QuartileSkewness</code></a> · <a href="../s/SnDispersion.html"><code>SnDispersion</code></a> · <a href="../_-c/cumfreq.html"><code>cumfreq</code></a></p>
 <p>Evaluate a moment or cumulant expression over a sample or distribution (Wolfram <code>MomentEvaluate</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The spec is one <code>{ kind, order }</code> descriptor, an array of them, or a callback that receives the context <code>{ raw, central, factorial, cumulant, kstat, mean, variance }</code>.</li><li><code>kind</code> is <code>'raw'</code>, <code>'central'</code>, <code>'factorial'</code>, <code>'cumulant'</code>, or <code>'kstat'</code>; <code>order</code> is a non-negative integer.</li><li>Over a distribution the raw and central moments come from quadrature; cumulants derive from the raw moments.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">MomentEvaluate({ kind: 'raw', order: 1 }, [1, 2, 3, 4]); // =&gt; 2.5
 MomentEvaluate({ kind: 'central', order: 2 }, [1, 2, 3, 4]); // =&gt; 1.25</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">MomentEvaluate(
   [
     { kind: 'raw', order: 1 },
     { kind: 'central', order: 2 },
   ],
   [1, 2, 3, 4]
-);
-// =&gt; [2.5, 1.25]</code></pre>
-<h2>See Also</h2>
-<p><a href="../d-h/FactorialMoment.html"><code>FactorialMoment</code></a>, <a href="../a-c/Cumulant.html"><code>Cumulant</code></a>, and <a href="../i-l/kstat.html"><code>kstat</code></a>.</p>
+); // =&gt; [2.5, 1.25]</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../d-h/FactorialMoment.html"><code>FactorialMoment</code></a>, <a href="../_-c/Cumulant.html"><code>Cumulant</code></a>, and <a href="../i-l/kstat.html"><code>kstat</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; cheb2ap</div>
 </header>
-<h1>cheb2ap</h1>
+<h1 id="cheb2ap">cheb2ap</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/iir-design.ts"><code>functions/src/signal/filters/iir-design.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/iir-design.ts"><code>signal/src/signal/filters/iir-design.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">cheb2ap(N: number, rs: number): ZpkFilter</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bilinear.html"><code>bilinear</code></a> · <a href="../b-2/buttord.html"><code>buttord</code></a> · <a href="cheb1ap.html"><code>cheb1ap</code></a> · <a href="cheb1ord.html"><code>cheb1ord</code></a> · <a href="cheb2ord.html"><code>cheb2ord</code></a> · <a href="cheby1.html"><code>cheby1</code></a> · <a href="cheby2.html"><code>cheby2</code></a> · <a href="../e/ellip.html"><code>ellip</code></a></p>
 <p>Analog Chebyshev Type II prototype.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>cheb2ap(N, rs)</code> returns <code>{ z, p, k }</code> of the order-<code>N</code> analog lowpass with <code>rs</code> dB of stopband attenuation and a monotone passband, matching <code>scipy.signal.cheb2ap</code>.</li><li><code>N</code> is a non-negative integer and <code>rs</code> is positive.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">cheb2ap(2, 20).p.length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="cheby2.html"><code>cheby2</code></a> designs the digital filter.</p>
 </div>
 </body>

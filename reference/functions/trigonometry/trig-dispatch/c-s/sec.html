@@ -48,10 +48,11 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">trig-dispatch</a> &rsaquo; sec</div>
 </header>
-<h1>sec</h1>
+<h1 id="sec">sec</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-trigonometry"><code>@danielsimonjr/mathts-trigonometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/trigonometry/src/trig-dispatch/trigonometry.ts"><code>trigonometry/src/trig-dispatch/trigonometry.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
+<p><strong>Optional dispatch:</strong> WASM (<code>array_sec_ptr</code>). Availability depends on the input and runtime policy.</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">sec(a: number): number
 sec(a: Complex): Complex
@@ -60,21 +61,25 @@ sec(a: UnitInstance): number | Complex | BigNumber
 sec(a: NumberTypedArray): Float64Array
 sec(a: number[]): number[]
 sec(a: number[][]): number[][]
-sec(a: readonly ElementwiseLeaf[]): unknown[]</code></pre>
+sec(a: readonly ElementwiseLeaf[]): unknown[]
+sec(a: DenseMatrix): DenseMatrix
+sec(a: SparseMatrix): SparseMatrix
+sec(a: Fraction): number
+sec(a: unknown): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../a/acos.html"><code>acos</code></a> · <a href="../a/acosh.html"><code>acosh</code></a> · <a href="../a/acot.html"><code>acot</code></a> · <a href="../a/acsc.html"><code>acsc</code></a> · <a href="../a/asec.html"><code>asec</code></a> · <a href="../a/asin.html"><code>asin</code></a> · <a href="../a/asinh.html"><code>asinh</code></a> · <a href="../a/atan.html"><code>atan</code></a></p>
 <p>Secant of an angle in radians, <code>1 / cos(x)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Computed as <code>1 / Math.cos(x)</code> for a <code>number</code> and <code>cos(z).inverse()</code> for a <code>Complex</code> argument.</li><li><code>BigNumber</code> arguments use <code>new BigNumber(1).divide(a.cos())</code>; <code>Fraction</code> is read as its numeric value.</li><li>A <code>Unit</code> argument is treated as an angle unit and converted to radians first.</li><li><code>Float64Array</code>, nested <code>Array</code>, and <code>Matrix</code> arguments apply <code>sec</code> element-wise.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">sec(0); // =&gt; 1
 sec(Math.PI / 3); // =&gt; 2</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">1 / cos(0.5) === sec(0.5); // =&gt; true</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <pre><code class="language-ts">sec(Math.PI / 2); // =&gt; 16331239353195370</code></pre>
-<h2>See Also</h2>
-<p><code>cos</code>, <code>csc</code>, <code>cot</code>, and the degree-based variant <code>secd</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="cos.html"><code>cos</code></a>, <a href="csc.html"><code>csc</code></a>, <a href="cot.html"><code>cot</code></a>, and the degree-based variant <a href="secd.html"><code>secd</code></a>.</p>
 </div>
 </body>
 </html>

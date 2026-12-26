@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; smoothdata</div>
 </header>
-<h1>smoothdata</h1>
+<h1 id="smoothdata">smoothdata</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/smoothing-decomp.ts"><code>statistics/src/descriptive-measures/smoothing-decomp.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">smoothdata(x: Vec | VectorMatrix, method?: SmoothDataMethod, window?: MovWindowSpec, opts?: SmoothDataOptions): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="smoothdata2.html"><code>smoothdata2</code></a> · <a href="../t-v/trenddecomp.html"><code>trenddecomp</code></a></p>
 <p>Smooth a noisy 1-D series (<code>smoothdata</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Methods: <code>'movmean'</code> (default), <code>'movmedian'</code>, <code>'gaussian'</code>, <code>'lowess'</code>, <code>'loess'</code>, <code>'rlowess'</code>, <code>'rloess'</code>, and <code>'sgolay'</code> (with <code>{ degree }</code>, default <code>2</code>).</li><li>The window is an optional width argument (scalar or <code>[kb, kf]</code>); omitted, MATLAB picks roughly one tenth of the series length (odd).</li><li><code>{ nanFlag }</code> defaults to <code>'omitnan'</code> (MATLAB); <code>{ samplePoints }</code> set the x-axis and <code>{ skipNaN }</code>/<code>skipna</code> mean the same as <code>'omitnan'</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">smoothdata([1, 5, 2, 8, 3], 'movmedian'); // =&gt; [3, 2, 5, 3, 5.5]
 smoothdata([1, 5, 2, 8, 3], 'movmedian', 5); // =&gt; [2, 3.5, 3, 4, 3]
 smoothdata([1, 2, 3, 4, 5], 'gaussian'); // =&gt; [1.1995851986537327, 2.0000000000000004, 3.0000000000000004, 4.000000000000001, 4.8004148013462675]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m-o/movmean.html"><code>movmean</code></a> and <a href="../m-o/movmedian.html"><code>movmedian</code></a> are the raw window reductions.</p>
 </div>
 </body>

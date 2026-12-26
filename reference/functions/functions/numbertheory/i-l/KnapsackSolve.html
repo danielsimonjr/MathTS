@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; KnapsackSolve</div>
 </header>
-<h1>KnapsackSolve</h1>
+<h1 id="knapsacksolve">KnapsackSolve</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/integer-programs.ts"><code>functions/src/numbertheory/integer-programs.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">KnapsackSolve(items: ReadonlyArray&lt;number | KnapsackItem&gt;, capacity: number | readonly number[]): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../f-h/FrobeniusSolve.html"><code>FrobeniusSolve</code></a></p>
 <p>Choose item counts that maximize total payoff without exceeding the capacity.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>KnapsackSolve(items, capacity)</code> returns the count of each item in an optimal unbounded knapsack solution.</li><li>An item can be a number <code>c</code>, meaning payoff and cost <code>c</code>, or <code>[payoff, cost]</code> with unlimited count, or <code>[payoff, cost, max]</code> with a count limit.</li><li>Several cost constraints are given as a cost list per item and a capacity list; integer costs use dynamic programming and other costs use exact branch-and-bound.</li><li>Negative payoff or cost throws, and a zero-cost item with positive payoff must have a finite count limit.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">KnapsackSolve(
   [
     [60, 10, 1],
@@ -69,7 +69,7 @@ th { background: var(--surface); }
   50
 ); // =&gt; [0, 1, 1]
 KnapsackSolve([], 10); // =&gt; []</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">KnapsackSolve(
   [
     [2, 1],
@@ -77,7 +77,7 @@ KnapsackSolve([], 10); // =&gt; []</code></pre>
   ],
   4
 ); // =&gt; [4, 0]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-h/FrobeniusSolve.html"><code>FrobeniusSolve</code></a> for exact-cost solutions and <a href="linearDiophantine.html"><code>linearDiophantine</code></a> for a single linear constraint.</p>
 </div>
 </body>

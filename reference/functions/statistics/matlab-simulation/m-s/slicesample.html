@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">matlab-simulation</a> &rsaquo; slicesample</div>
 </header>
-<h1>slicesample</h1>
+<h1 id="slicesample">slicesample</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/matlab-simulation/markov-chain-samplers.ts"><code>statistics/src/matlab-simulation/markov-chain-samplers.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">slicesample(initial: number | ArrayLike&lt;number&gt;, nsamples: number, options: SlicesampleOptions): SlicesampleResult</code></pre>
 <p><strong>See Also:</strong> <a href="mhsample.html"><code>mhsample</code></a> · <a href="posterior.html"><code>posterior</code></a></p>
 <p>Slice sampler after Neal (2003) (MATLAB <code>slicesample</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>slicesample(initial, nsamples, options)</code> draws a level under the density, steps out from an interval of the given <code>width</code> until both ends leave the slice, and shrinks to an accepted point; <code>burnin</code> and <code>thin</code> shape the chain, and <code>width</code> affects only the speed.</li><li>The result carries the chain and the mean number of density evaluations.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const s = slicesample(1, 50, { pdf: ([x]) =&gt; (x &gt; 0 ? Math.exp(-x) : 0), seed: 1 });
 s.samples.length; // =&gt; 50</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="mhsample.html"><code>mhsample</code></a> needs a proposal instead of the stepping rule.</p>
 </div>
 </body>

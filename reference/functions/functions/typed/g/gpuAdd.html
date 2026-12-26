@@ -48,22 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; gpuAdd</div>
 </header>
-<h1>gpuAdd</h1>
+<h1 id="gpuadd">gpuAdd</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/fast-paths/gpu.ts"><code>functions/src/typed/fast-paths/gpu.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
+<p><strong>Optional dispatch:</strong> WebGPU (f32). Availability depends on the input and runtime policy.</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">function gpuAdd(a: DenseMatrix, b: DenseMatrix): Promise&lt;DenseMatrix&gt;;</code></pre>
 <p><strong>See Also:</strong> <a href="gpuMatmul.html"><code>gpuMatmul</code></a> · <a href="gpuScale.html"><code>gpuScale</code></a> · <a href="gpuTranspose.html"><code>gpuTranspose</code></a></p>
 <p>Matrix addition on the WebGPU backend, falling back to the CPU when no device or the matrices are small.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>A</code>, <code>B</code> — <code>DenseMatrix</code> operands.</li><li>Returns a <code>Promise&lt;DenseMatrix&gt;</code>. WGSL shaders run in f32, so results carry about 7 significant digits, unlike the f64 CPU path.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const A = new DenseMatrix([[1, 2]]);
 const B = new DenseMatrix([[3, 4]]);
-// `await gpuAdd(A, B)` gives a DenseMatrix of [[4, 6]].</code></pre>
-<h2>See Also</h2>
+const result = await gpuAdd(A, B);
+result.toArray(); // =&gt; [[4,6]]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="gpuScale.html"><code>gpuScale</code></a> and <a href="gpuTranspose.html"><code>gpuTranspose</code></a> are the other GPU operations.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; between</div>
 </header>
-<h1>between</h1>
+<h1 id="between">between</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/formula/equations.ts"><code>functions/src/cas/formula/equations.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -59,14 +59,14 @@ between(expr: string, bounds: readonly [number | string, number | string]): stri
 between(first: number | string | ClosedInterval | readonly ClosedInterval[], second?: ClosedInterval | readonly ClosedInterval[] | readonly [number | string, number | string]): boolean | string | ((x: number) =&gt; boolean)</code></pre>
 <p><strong>See Also:</strong> <a href="../a-1/addSides.html"><code>addSides</code></a> · <a href="../a-1/applySides.html"><code>applySides</code></a> · <a href="../d-2/divideSides.html"><code>divideSides</code></a> · <a href="../i-2/isStrictInequality.html"><code>isStrictInequality</code></a> · <a href="../j-l/lhs.html"><code>lhs</code></a> · <a href="../m/multiplySides.html"><code>multiplySides</code></a> · <a href="../r/regionFunction.html"><code>regionFunction</code></a> · <a href="../r/rhs.html"><code>rhs</code></a></p>
 <p>Whether a value, or an expression, lies in an interval.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>between(x, bounds)</code> is true when the number <code>x</code> lies in each interval of <code>bounds</code> (closed ends); <code>bounds</code> is one <code>[min, max]</code> pair or a list of them.</li><li><code>between(bounds)</code> returns the predicate <code>(x) =&gt; boolean</code> of that form.</li><li><code>between(expr, bounds)</code> builds the symbolic inequality string, with ends as numbers or exact text.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">between(2, [0, 3]); // =&gt; true
 between([0, 3])(1.5); // =&gt; true
 between('x', [0, '2*pi']); // =&gt; '0 &lt;= x &amp;&amp; x &lt;= 2*pi'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r/Reduce.html"><code>Reduce</code></a>, <a href="../f-2/FunctionDomain.html"><code>FunctionDomain</code></a>, <a href="../s-1/strictInequalities.html"><code>strictInequalities</code></a>.</p>
 </div>
 </body>

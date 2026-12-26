@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; gradientFittedMesh</div>
 </header>
-<h1>gradientFittedMesh</h1>
+<h1 id="gradientfittedmesh">gradientFittedMesh</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/meshes-polyhedra.ts"><code>geometry/src/regions/meshes-polyhedra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">gradientFittedMesh(points: readonly (readonly number[])[], opts?: GradientFittedMeshOptions): DiscreteMeshRegionObject</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/adjacentMeshCells.html"><code>adjacentMeshCells</code></a> · <a href="../a-b/arrayMesh.html"><code>arrayMesh</code></a> · <a href="../a-b/augmentedPolyhedron.html"><code>augmentedPolyhedron</code></a> · <a href="../a-b/beveledPolyhedron.html"><code>beveledPolyhedron</code></a> · <a href="../a-b/boundaryDiscretizeRegion.html"><code>boundaryDiscretizeRegion</code></a> · <a href="../a-b/boundaryMesh.html"><code>boundaryMesh</code></a> · <a href="../c/canonicalizePolyhedron.html"><code>canonicalizePolyhedron</code></a> · <a href="../c/concaveHullMesh.html"><code>concaveHullMesh</code></a></p>
 <p>Reconstruct a mesh fitted to a point cloud with local gradient estimation (Mathematica <code>GradientFittedMesh</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>2-D input: local outward normals from radial/centroid-oriented k-NN PCA feed a marching-squares isosurface extraction, giving a boundary mesh of the outline.</li><li>3-D input: a closed triangulated surface mesh fitted to the cloud.</li><li><code>opts</code> accepts <code>{ neighbors?, resolution? }</code>; at least 3 distinct 2-D points or 4 distinct 3-D points are needed.</li><li>The result is a mesh-family region that passes <code>boundaryMeshRegionQ</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">gradientFittedMesh(
   [
     [0, 0],
@@ -70,8 +70,8 @@ th { background: var(--surface); }
   ],
   { neighbors: 3 }
 ).kind; // =&gt; &quot;boundaryMesh&quot;</code></pre>
-<h2>See Also</h2>
-<p><code>reconstructionMesh</code>, <code>concaveHullMesh</code>, and <code>smoothMesh</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../r-1/reconstructionMesh.html"><code>reconstructionMesh</code></a>, <a href="../c/concaveHullMesh.html"><code>concaveHullMesh</code></a>, and <a href="../s/smoothMesh.html"><code>smoothMesh</code></a>.</p>
 </div>
 </body>
 </html>

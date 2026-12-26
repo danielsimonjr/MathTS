@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; prony</div>
 </header>
-<h1>prony</h1>
+<h1 id="prony">prony</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/linear-prediction/rational-fit.ts"><code>functions/src/signal/linear-prediction/rational-fit.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/linear-prediction/rational-fit.ts"><code>signal/src/signal/linear-prediction/rational-fit.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">prony(h: SignalInput, nb: number, na: number): RationalFilter</code></pre>
 <p><strong>See Also:</strong> <a href="../i-3/invfreqs.html"><code>invfreqs</code></a> · <a href="../i-3/invfreqz.html"><code>invfreqz</code></a> · <a href="../s-2/stmcb.html"><code>stmcb</code></a></p>
 <p>IIR filter whose impulse response matches <code>h</code> by Prony's method.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>prony(h, nb, na)</code> fits <code>B(z) / A(z)</code> so the first <code>nb + 1</code> samples of the response match exactly; the denominator is the least-squares fit of the tail.</li><li>The orders run from 0; a short response is padded with zeros.</li><li>The result is <code>{ b, a }</code> with <code>a[0] = 1</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const f = prony([1, 0.5, 0.25, 0.125], 0, 1);
 f.a; // =&gt; [1, -0.5]
 f.b; // =&gt; [1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-2/stmcb.html"><code>stmcb</code></a> refines the fit on the output error, and <a href="../i-3/invfreqz.html"><code>invfreqz</code></a> fits a frequency response instead.</p>
 </div>
 </body>

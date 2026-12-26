@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; sympy2torch</div>
 </header>
-<h1>sympy2torch</h1>
+<h1 id="sympy2torch">sympy2torch</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/scalar-export.ts"><code>functions/src/scalar/scalar-export.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">sympy2torch(node: ScalarNode, options?: ScalarCodeExportOptions): TorchExport</code></pre>
 <p><strong>See Also:</strong> <a href="../a-f/bindScalarParameters.html"><code>bindScalarParameters</code></a> · <a href="../a-f/frontToCsv.html"><code>frontToCsv</code></a> · <a href="parseEquationCsv.html"><code>parseEquationCsv</code></a> · <a href="scalarToEquationString.html"><code>scalarToEquationString</code></a> · <a href="sympy2jax.html"><code>sympy2jax</code></a> · <a href="../t-z/toJaxSource.html"><code>toJaxSource</code></a> · <a href="../t-z/toJsSource.html"><code>toJsSource</code></a> · <a href="../t-z/toOnnxGraph.html"><code>toOnnxGraph</code></a></p>
 <p>Export bundle for PyTorch: expression plus wrapped module source in one object.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>{ expression, source, variables, parameterNames, parameters }</code>: <code>expression</code> is the pure <code>torch.*</code> body, <code>source</code> the complete <code>torch.nn.Module</code> subclass definition.</li><li><code>variables</code> defaults to the tree's remaining symbols after parameter binding, in symbol order; <code>options.variables</code> overrides the order.</li><li><code>parameterNames</code> and <code>parameters</code> come from the options and are echoed in the bundle; parameters are bound inside both outputs.</li><li>This is what <code>SymbolicRegressor.pytorch()</code> returns internally.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const ex = sympy2torch(scalar.op('+', [scalar.symbol('x'), scalar.number(1)]));
 ex.expression; // =&gt; '(x + 1)'
 ex.variables.join(','); // =&gt; 'x'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../t-z/toTorchSource.html"><code>toTorchSource</code></a> for each output alone, and <a href="sympy2jax.html"><code>sympy2jax</code></a> for JAX.</p>
 </div>
 </body>

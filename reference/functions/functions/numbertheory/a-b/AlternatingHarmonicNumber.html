@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; AlternatingHarmonicNumber</div>
 </header>
-<h1>AlternatingHarmonicNumber</h1>
+<h1 id="alternatingharmonicnumber">AlternatingHarmonicNumber</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/harmonic-numbers.ts"><code>functions/src/numbertheory/harmonic-numbers.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">AlternatingHarmonicNumber(n: number, r = 1): number</code></pre>
 <p><strong>See Also:</strong> <a href="AlternatingFactorial.html"><code>AlternatingFactorial</code></a> · <a href="../f-h/Fibonorial.html"><code>Fibonorial</code></a> · <a href="../f-h/HyperHarmonicNumber.html"><code>HyperHarmonicNumber</code></a> · <a href="../m-o/MultipleHarmonicNumber.html"><code>MultipleHarmonicNumber</code></a></p>
 <p>Evaluate the alternating harmonic number of order r.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>AlternatingHarmonicNumber(n, r)</code> is <code>1 - 1/2^r + 1/3^r - ... ± 1/n^r</code>; the order defaults to 1.</li><li>The terms are summed with an accurate summation method, and <code>n</code> is a non-negative integer.</li><li><code>n = Infinity</code> is accepted only for order 1, where the value is <code>ln(2)</code>; an invalid order throws <code>TypeError</code> or <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">AlternatingHarmonicNumber(4); // =&gt; 0.5833333333333333
 AlternatingHarmonicNumber(4, 2); // =&gt; 0.7986111111111112</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">AlternatingHarmonicNumber(Infinity) === Math.LN2; // =&gt; true
 AlternatingHarmonicNumber(0); // =&gt; 0</code></pre>
-<h2>See Also</h2>
-<p><a href="../f-h/HyperHarmonicNumber.html"><code>HyperHarmonicNumber</code></a> for positive harmonic sums and <code>harmonicNumber</code>, when present, for the ordinary harmonic number.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../f-h/HyperHarmonicNumber.html"><code>HyperHarmonicNumber</code></a> for positive harmonic sums and <a href="../../typed/h-1/harmonicNumber.html"><code>harmonicNumber</code></a>, when present, for the ordinary harmonic number.</p>
 </div>
 </body>
 </html>

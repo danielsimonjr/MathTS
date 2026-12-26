@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; FindGeneratingFunction</div>
 </header>
-<h1>FindGeneratingFunction</h1>
+<h1 id="findgeneratingfunction">FindGeneratingFunction</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/recurrences/linear-recurrences.ts"><code>functions/src/cas/recurrences/linear-recurrences.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">FindGeneratingFunction(list: readonly ExactEntry[], x: string): string | null</code></pre>
 <p><strong>See Also:</strong> <a href="FindLinearRecurrence.html"><code>FindLinearRecurrence</code></a> · <a href="../j-l/LinearRecurrence.html"><code>LinearRecurrence</code></a></p>
 <p>A generating function for the first terms of a sequence.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>FindGeneratingFunction(list, x)</code> looks for <code>sum of a(n) x^n</code> for the first terms <code>a(0), a(1), ...</code> and returns its text, or <code>null</code> when none is found.</li><li>The search finds rational functions (sequences with a linear recurrence) and the series whose ratio of terms is a rational function of <code>n</code>, such as <code>exp(x)</code>, <code>(1 - x)^(-1/2)</code> and <code>log(1 - x)</code>, also with zeros at regular places as in <code>sin(x)</code>.</li><li>The rule must hold for all given entries, with more entries than free coefficients. A number that is no integer stands for the simplest fraction that rounds to it.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">FindGeneratingFunction([1, 1, 2, 3, 5, 8, 13], 'x'); // =&gt; '1/(1 - x^2 - x)'
 FindGeneratingFunction([1, 1, 1 / 2, 1 / 6, 1 / 24, 1 / 120], 'x'); // =&gt; 'exp(x)'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g-h/GeneratingFunction.html"><code>GeneratingFunction</code></a>, <a href="../j-l/LinearRecurrence.html"><code>LinearRecurrence</code></a>, <a href="FindSequenceFunction.html"><code>FindSequenceFunction</code></a>.</p>
 </div>
 </body>

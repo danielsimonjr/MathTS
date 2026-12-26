@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">spatial-statistics</a> &rsaquo; pointDensity</div>
 </header>
-<h1>pointDensity</h1>
+<h1 id="pointdensity">pointDensity</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/spatial-statistics/point-processes.ts"><code>statistics/src/spatial-statistics/point-processes.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -57,10 +57,10 @@ th { background: var(--surface); }
 pointDensity(points: readonly (readonly f64[])[], bounds: SpatialBounds | undefined, opts: { at: readonly (readonly f64[])[]; bandwidth?: f64; }): f64[]</code></pre>
 <p><strong>See Also:</strong> <a href="ripleyK.html"><code>ripleyK</code></a> · <a href="spatialRandomnessTest.html"><code>spatialRandomnessTest</code></a></p>
 <p>Mean intensity of a spatial point pattern, or Gaussian kernel local intensities at query points.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>pointDensity(points)</code> is <code>n / |W|</code> over the bounding box of the points; <code>bounds</code> fixes the window instead.</li><li><code>opts.at</code> lists query locations; with a <code>bandwidth</code> the result is the Gaussian kernel intensity estimate at each query location.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">pointDensity([
   [0, 0],
   [2, 0],
@@ -95,7 +95,7 @@ pointDensity(
     bandwidth: 1,
   }
 ); // =&gt; [0.20514852616062085, 2.5525443879047016e-29]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="PointDensityFunction.html"><code>PointDensityFunction</code></a> wraps the same estimates in a callable; <a href="ripleyK.html"><code>ripleyK</code></a> measures the spacing at several radii.</p>
 </div>
 </body>

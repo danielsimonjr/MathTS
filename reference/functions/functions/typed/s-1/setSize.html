@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; setSize</div>
 </header>
-<h1>setSize</h1>
+<h1 id="setsize">setSize</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/set.ts"><code>functions/src/typed/set.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,12 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">setSize(...args: unknown[]): number</code></pre>
 <p><strong>See Also:</strong> <a href="setCartesian.html"><code>setCartesian</code></a> · <a href="setDifference.html"><code>setDifference</code></a> · <a href="setDisjoint.html"><code>setDisjoint</code></a> · <a href="setDistinct.html"><code>setDistinct</code></a> · <a href="setEqual.html"><code>setEqual</code></a> · <a href="setIntersect.html"><code>setIntersect</code></a> · <a href="setIsSubset.html"><code>setIsSubset</code></a> · <a href="setIsSuperset.html"><code>setIsSuperset</code></a></p>
 <p>Element count of the multiset.</p>
-<h2>Details</h2>
-<ul><li><code>a</code> — Array input (duplicates count).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li>Nested arrays are flattened before counting. By default each occurrence counts separately. Pass <code>true</code> as the second argument to count distinct values only.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">setSize([1, 2, 2]); // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h3 id="options">Options</h3>
+<pre><code class="language-ts">setSize([1, 2, 2], true); // =&gt; 2</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-2/numunique.html"><code>numunique</code></a> counts distinct values.</p>
 </div>
 </body>

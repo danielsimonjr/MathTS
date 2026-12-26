@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; geometricAssertion</div>
 </header>
-<h1>geometricAssertion</h1>
+<h1 id="geometricassertion">geometricAssertion</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/scene-transforms.ts"><code>geometry/src/regions/scene-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">geometricAssertion(objects: unknown, property: GeometricPropertyName | ((objects: unknown) =&gt; boolean), opts?: GeometricAssertionOptions): GeometricAssertionObject</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/annotation.html"><code>annotation</code></a> · <a href="geometricSolveValues.html"><code>geometricSolveValues</code></a> · <a href="geometricStep.html"><code>geometricStep</code></a> · <a href="geometricTest.html"><code>geometricTest</code></a> · <a href="geometricTransformation.html"><code>geometricTransformation</code></a> · <a href="../i-l/inverseFunction.html"><code>inverseFunction</code></a> · <a href="../i-l/linearFractionalTransform.html"><code>linearFractionalTransform</code></a></p>
 <p>Declarative geometric assertion (Mathematica <code>GeometricAssertion</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Wraps objects with a property test: a named property (<code>'Collinear'</code>, <code>'Coplanar'</code>, <code>'Concyclic'</code>, side/angle properties and more, case-insensitive) or a custom predicate.</li><li>The result is a frozen assertion object <code>{ _type, objects, property, tolerance, check }</code> usable in <code>geometricTest</code>.</li><li>Default tolerance is <code>1e-9</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const a = geometricAssertion(
   [
     [0, 0],
@@ -70,8 +70,8 @@ th { background: var(--surface); }
 );
 a.property; // =&gt; &quot;Collinear&quot;
 a.check(); // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>geometricTest</code>, <code>GeometricScene</code>, and <code>annotation</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="geometricTest.html"><code>geometricTest</code></a>, <a href="GeometricScene.html"><code>GeometricScene</code></a>, and <a href="../a-b/annotation.html"><code>annotation</code></a>.</p>
 </div>
 </body>
 </html>

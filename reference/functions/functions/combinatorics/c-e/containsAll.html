@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; containsAll</div>
 </header>
-<h1>containsAll</h1>
+<h1 id="containsall">containsAll</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/predicates.ts"><code>functions/src/combinatorics/predicates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">containsAll&lt;T&gt;(list1: readonly T[] | (ArrayLike&lt;T&gt; &amp; ArrayBufferView), list2: readonly T[] | (ArrayLike&lt;T&gt; &amp; ArrayBufferView), test?: (a: T, b: T) =&gt; boolean): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/allMatch.html"><code>allMatch</code></a> · <a href="../a-b/allTrue.html"><code>allTrue</code></a> · <a href="../a-b/anyMatch.html"><code>anyMatch</code></a> · <a href="../a-b/anyTrue.html"><code>anyTrue</code></a> · <a href="combinationTable.html"><code>combinationTable</code></a> · <a href="containsAny.html"><code>containsAny</code></a> · <a href="containsExactly.html"><code>containsExactly</code></a> · <a href="containsNone.html"><code>containsNone</code></a></p>
 <p>Test whether a list contains every element of another list.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>containsAll(list1, list2)</code> is true when each element of <code>list2</code> occurs in <code>list1</code>, ignoring order and multiplicity.</li><li>An optional equality predicate customizes comparison.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">containsAll([1, 2, 3], [3, 1]); // =&gt; true
 containsAll([1, 2], [1, 3]); // =&gt; false</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">containsAll(['A', 'B'], ['a'], (x, y) =&gt; x.toLowerCase() === y.toLowerCase()); // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-u/subsetQ.html"><code>subsetQ</code></a> for the Wolfram argument order, <a href="containsOnly.html"><code>containsOnly</code></a> for the reverse inclusion, and <a href="containsAny.html"><code>containsAny</code></a> for overlap.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; totaldelay</div>
 </header>
-<h1>totaldelay</h1>
+<h1 id="totaldelay">totaldelay</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/model-data/delays.ts"><code>functions/src/control/model-data/delays.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">totaldelay(sys: LtiModelInput): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-c/absorbDelay.html"><code>absorbDelay</code></a> · <a href="../d/delayss.html"><code>delayss</code></a> · <a href="../p-r/pade.html"><code>pade</code></a> · <a href="../s-1/smithDelayCompensator.html"><code>smithDelayCompensator</code></a> · <a href="../s-1/systemsModelDelay.html"><code>systemsModelDelay</code></a> · <a href="../s-1/systemsModelDelayApproximate.html"><code>systemsModelDelayApproximate</code></a> · <a href="thiran.html"><code>thiran</code></a></p>
 <p>Total delay from every input to every output.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Sums the input, output and I/O delays, in seconds for continuous time and in samples for discrete time.</li><li>Returns a matrix with one row per output and one column per input.</li><li>An input delay of two and an output delay of three give a total of five.</li><li><a href="../a-c/absorbDelay.html"><code>absorbDelay</code></a> removes the delays of a discrete-time model.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">totaldelay(tf([1], [1, 1], { inputDelay: [2], outputDelay: [3] })); // =&gt; [[5]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-c/absorbDelay.html"><code>absorbDelay</code></a>, <a href="../s-1/systemsModelDelay.html"><code>systemsModelDelay</code></a>, <a href="../d/delayss.html"><code>delayss</code></a>.</p>
 </div>
 </body>

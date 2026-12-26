@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; RootSum</div>
 </header>
-<h1>RootSum</h1>
+<h1 id="rootsum">RootSum</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/polynomial-algebra/root-sum.ts"><code>functions/src/cas/polynomial-algebra/root-sum.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">RootSum(poly: string | number, variable: string, summand: string | number): RootSumResult</code></pre>
 <p><strong>See Also:</strong> <a href="../s-1/SolveAlways.html"><code>SolveAlways</code></a></p>
 <p>A sum over the roots of a polynomial.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>RootSum(poly, variable, summand)</code> sums the summand over all roots of the polynomial, repeated by multiplicity, and returns a record with <code>exact</code> (the exact value, or <code>null</code>), <code>value</code> (the numeric value, or <code>null</code> when the sum holds parameters) and the text through <code>String(result)</code>.</li><li>A rational function of the root gives an exact value without the roots (the trace of a matrix); another summand, such as <code>exp(x)</code>, gives a numeric value.</li><li>Throws a RangeError when the summand has a pole at a root.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">RootSum('x^3 - x + 1', 'x', '1/(x + 2)').exact; // =&gt; '11/5'
 RootSum('x^2 - 2', 'x', 'exp(x)').value; // =&gt; 4.356367113217141</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="Roots.html"><code>Roots</code></a>, <a href="Resultant.html"><code>Resultant</code></a>, <a href="RootReduce.html"><code>RootReduce</code></a>.</p>
 </div>
 </body>

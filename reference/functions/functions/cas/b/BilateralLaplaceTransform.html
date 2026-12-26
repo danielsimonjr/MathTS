@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; BilateralLaplaceTransform</div>
 </header>
-<h1>BilateralLaplaceTransform</h1>
+<h1 id="bilaterallaplacetransform">BilateralLaplaceTransform</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/integral-transforms/laplace-transforms.ts"><code>functions/src/cas/integral-transforms/laplace-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">BilateralLaplaceTransform(expr: string, t: string, s: string): string</code></pre>
 <p><strong>See Also:</strong> <a href="../i-1/InverseBilateralLaplaceTransform.html"><code>InverseBilateralLaplaceTransform</code></a> · <a href="../i-1/InverseLaplaceTransform.html"><code>InverseLaplaceTransform</code></a> · <a href="../j-l/LaplaceTransform.html"><code>LaplaceTransform</code></a> · <a href="../i-1/ilaplace.html"><code>ilaplace</code></a></p>
 <p>The two-sided Laplace transform: an integral over the whole line.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>BilateralLaplaceTransform(expr, t, s)</code> computes <code>integral over the line of f(t)*exp(-s*t) dt</code> as an expression in <code>s</code>.</li><li>Each term must decay on both sides, for example by a step, <code>abs</code> or a Gaussian factor.</li><li>The result holds on the strip where all terms converge.</li><li>Throws NoClosedFormError when no rule applies or no strip of convergence exists.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">BilateralLaplaceTransform('exp(-t)*heaviside(t)', 't', 's'); // =&gt; '1/(s + 1)'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../j-l/LaplaceTransform.html"><code>LaplaceTransform</code></a>, <a href="../i-1/InverseLaplaceTransform.html"><code>InverseLaplaceTransform</code></a>, <a href="BilateralZTransform.html"><code>BilateralZTransform</code></a>.</p>
 </div>
 </body>

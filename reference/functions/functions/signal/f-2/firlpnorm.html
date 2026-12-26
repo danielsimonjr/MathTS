@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; firlpnorm</div>
 </header>
-<h1>firlpnorm</h1>
+<h1 id="firlpnorm">firlpnorm</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/iir-optimization/lp-norm-designs.ts"><code>functions/src/signal/iir-optimization/lp-norm-designs.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/iir-optimization/lp-norm-designs.ts"><code>signal/src/signal/iir-optimization/lp-norm-designs.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">firlpnorm(n: number, f: SignalInput, edges: SignalInput, a: SignalInput, w?: SignalInput, opts?: FirLpNormOptions): { b: number[]; error: number }</code></pre>
+<pre><code class="language-ts">firlpnorm(n: number, f: SignalInput, edges: SignalInput, a: SignalInput, w?: SignalInput, opts?: FirLpNormOptions): { b: number[]; error: number; }</code></pre>
 <p><strong>See Also:</strong> <a href="../i-2/iirgrpdelay.html"><code>iirgrpdelay</code></a> · <a href="../i-2/iirlpnorm.html"><code>iirlpnorm</code></a> · <a href="../i-2/iirlpnormc.html"><code>iirlpnormc</code></a> · <a href="../i-2/iirls.html"><code>iirls</code></a></p>
 <p>FIR design in the least p-th norm.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>firlpnorm(n, f, edges, a, w?, opts?)</code> fits the magnitude of an order-<code>n</code> filter with a free phase to the magnitudes <code>a</code> at the frequencies <code>f</code> inside the <code>edges</code> bands, minimizing the least <code>p</code>-th (default 128) norm (MATLAB <code>firlpnorm</code>).</li><li>The result is <code>{ b, error }</code>; <code>{ minphase: true }</code> restricts the roots.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">firlpnorm(4, [0, 0.4, 0.6, 1], [0.4, 0.6], [1, 1, 0, 0]).b.length; // =&gt; 5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-2/iirlpnorm.html"><code>iirlpnorm</code></a> is the IIR form of the same fit.</p>
 </div>
 </body>

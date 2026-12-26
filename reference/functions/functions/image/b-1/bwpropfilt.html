@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; bwpropfilt</div>
 </header>
-<h1>bwpropfilt</h1>
+<h1 id="bwpropfilt">bwpropfilt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-enhance/binary-props.ts"><code>functions/src/image/img-enhance/binary-props.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-enhance/binary-props.ts"><code>image/src/img-enhance/binary-props.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">bwpropfilt(bw: Image2D, property: RegionProperty, rangeOrN: number | readonly [number, number], options: BwpropfiltOptions = {}): Image2D</code></pre>
+<pre><code class="language-ts">bwpropfilt(bw: Image2D, property: RegionProperty, rangeOrN: number | readonly [number, number], options?: BwpropfiltOptions): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="bwareafilt.html"><code>bwareafilt</code></a></p>
 <p>Keeps the connected regions of a binary image by a region property (MATLAB <code>bwpropfilt</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>bwpropfilt(bw, property, rangeOrN, options?)</code> scores each 4- or 8-connected component by the property, then keeps the <code>n</code> largest or those in the <code>[minVal, maxVal]</code> range; <code>keep</code> orders <code>'largest'</code> (default) or <code>'smallest'</code>.</li><li>Properties include <code>'Area'</code>, <code>'Centroid'</code>, <code>'Eccentricity'</code>, <code>'EquivDiameter'</code>, <code>'Extent'</code>, <code>'MeanIntensity'</code> (with <code>options.intensityImage</code>), and more; unknown names throw.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The largest component is the 4-pixel block.</p>
 <pre><code class="language-ts">bwpropfilt(
   [
@@ -70,7 +70,7 @@ th { background: var(--surface); }
   'Area',
   1
 ); // =&gt; [[1,1,0],[1,1,0],[0,1,0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="bwareafilt.html"><code>bwareafilt</code></a> fixes the property to area, and <a href="bwpropfilt3.html"><code>bwpropfilt3</code></a> works on volumes.</p>
 </div>
 </body>

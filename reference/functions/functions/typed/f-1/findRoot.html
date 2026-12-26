@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; findRoot</div>
 </header>
-<h1>findRoot</h1>
+<h1 id="findroot">findRoot</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/numeric/root-finding.ts"><code>functions/src/typed/numeric/root-finding.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,12 +60,12 @@ findRoot(f: (x: NumericOrUnit) =&gt; NumericOrUnit, a: NumericOrUnit, b: Numeric
 findRoot(f: (x: never) =&gt; unknown, a: NumericOrUnit, b: NumericOrUnit, opts?: FindRootOptions): NumericOrUnit</code></pre>
 <p><strong>See Also:</strong> <a href="../l-3/linsolve.html"><code>linsolve</code></a></p>
 <p>Root of a function within a bracket, by Brent-style bracketing with residual and width tolerances.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>f</code> — Function of one argument.</li><li><code>a</code>, <code>b</code> — Bracket with a sign change.</li><li><code>options</code> — <code>{ tol, xTol, method }</code>; <code>tol</code> bounds the residual (default 1e-12), and <code>xTol</code> the bracket width.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">findRoot((x) =&gt; x * x - 2, 1, 2); // =&gt; 1.4142135623730951</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r-1/realRoots.html"><code>realRoots</code></a> handles polynomials, <a href="../l-3/linsolve.html"><code>linsolve</code></a> solves linear systems.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; hyperbolicDist</div>
 </header>
-<h1>hyperbolicDist</h1>
+<h1 id="hyperbolicdist">hyperbolicDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/extended-families/bessel-laws.ts"><code>statistics/src/families/extended-families/bessel-laws.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">hyperbolicDist(alpha: number, beta: number, delta: number, mu?: number, lambda?: number): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="../c-d/davisDist.html"><code>davisDist</code></a> · <a href="../g/generalizedHyperbolicDist.html"><code>generalizedHyperbolicDist</code></a> · <a href="../g/generalizedInverseGaussianDist.html"><code>generalizedInverseGaussianDist</code></a></p>
 <p>Hyperbolic distribution.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The tail decay <code>alpha &gt; 0</code>, asymmetry <code>beta</code> with <code>|beta| &lt; alpha</code>, and scale <code>delta &gt; 0</code>.</li><li>The log density is <code>-alpha sqrt(delta^2 + (x - mu)^2) + beta (x - mu)</code> up to a constant.</li><li>The default order <code>lambda = 1</code> is the hyperbolic law.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">hyperbolicDist(2, 0, 1).cdf(0); // =&gt; 0.5
 hyperbolicDist(2, 0, 1).mean; // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g/generalizedHyperbolicDist.html"><code>generalizedHyperbolicDist</code></a>, <a href="../n-o/normalInverseGaussianDist.html"><code>normalInverseGaussianDist</code></a>, <a href="../t-v/varianceGammaDist.html"><code>varianceGammaDist</code></a>, and <a href="../n-o/normalDist.html"><code>normalDist</code></a>.</p>
 </div>
 </body>

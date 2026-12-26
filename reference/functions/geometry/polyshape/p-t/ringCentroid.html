@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">polyshape</a> &rsaquo; ringCentroid</div>
 </header>
-<h1>ringCentroid</h1>
+<h1 id="ringcentroid">ringCentroid</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/polyshape/polygon-boolean.ts"><code>geometry/src/polyshape/polygon-boolean.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ringCentroid(ring: readonly (readonly number[])[]): [number, number]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-o/booleanPolygonOp.html"><code>booleanPolygonOp</code></a> · <a href="pointInRingsStatus.html"><code>pointInRingsStatus</code></a> · <a href="pointOnSegment2D.html"><code>pointOnSegment2D</code></a> · <a href="pointToSegmentDist2D.html"><code>pointToSegmentDist2D</code></a> · <a href="ringPerimeter.html"><code>ringPerimeter</code></a> · <a href="signedRingArea.html"><code>signedRingArea</code></a></p>
 <p>Area-weighted centroid of a simple 2-D ring.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ringCentroid(ring)</code> applies the shoelace centroid formula to the closed vertex loop; the ring does not need to repeat its first vertex.</li><li>For a degenerate (zero-area) ring the division blows up rather than throwing — check the area first when the input can be degenerate.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ringCentroid([
   [0, 0],
   [4, 0],
   [4, 3],
   [0, 3],
 ]); // =&gt; [2, 1.5]</code></pre>
-<h2>See Also</h2>
-<p><code>centroid</code> (shapes) is the public polygon form; <code>signedRingArea</code> supplies the weight.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../shapes/a-n/centroid.html"><code>centroid</code></a> (shapes) is the public polygon form; <a href="signedRingArea.html"><code>signedRingArea</code></a> supplies the weight.</p>
 </div>
 </body>
 </html>

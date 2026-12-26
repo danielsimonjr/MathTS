@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; regionMoment</div>
 </header>
-<h1>regionMoment</h1>
+<h1 id="regionmoment">regionMoment</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-queries/region-measures.ts"><code>geometry/src/regions/region-queries/region-measures.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">regionMoment(region: RegionInput, powers: readonly number[]): number</code></pre>
 <p><strong>See Also:</strong> <a href="../m-n/momentOfInertia.html"><code>momentOfInertia</code></a> · <a href="../r-1/regionBounds.html"><code>regionBounds</code></a> · <a href="../r-1/regionDistanceFunction.html"><code>regionDistanceFunction</code></a> · <a href="../r-1/regionEmbeddingDimension.html"><code>regionEmbeddingDimension</code></a> · <a href="../r-1/regionFarthestDistance.html"><code>regionFarthestDistance</code></a> · <a href="regionMemberFunction.html"><code>regionMemberFunction</code></a> · <a href="regionNearestFunction.html"><code>regionNearestFunction</code></a> · <a href="regionQ.html"><code>regionQ</code></a></p>
 <p>Polynomial moment over a region (Mathematica <code>RegionMoment</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>regionMoment(region, powers)</code> integrates <code>x1^k1 <em> ... </em> xd^kd</code> over the region with unit density.</li><li>Closed forms for piecewise-linear regions, balls, spheres and ellipsoids, Gauss–Legendre charts for other curved kinds, and a grid mesh for implicit regions and Boolean combinations of curved kind.</li><li>powers are non-negative integer exponents, one per coordinate.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">regionMoment(rectangle([0, 0], [1, 2]), [0, 0]); // =&gt; 2</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">regionMoment(cuboid([0, 0, 0], [1, 1, 2]), [0, 0, 0]); // =&gt; 1.9999999999999998</code></pre>
-<h2>See Also</h2>
-<p><code>momentOfInertia</code>, <code>volume</code>, and <code>regionBounds</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../m-n/momentOfInertia.html"><code>momentOfInertia</code></a>, <a href="../t-y/volume.html"><code>volume</code></a>, and <a href="../r-1/regionBounds.html"><code>regionBounds</code></a>.</p>
 </div>
 </body>
 </html>

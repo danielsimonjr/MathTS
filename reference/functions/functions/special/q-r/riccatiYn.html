@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; riccatiYn</div>
 </header>
-<h1>riccatiYn</h1>
+<h1 id="riccatiyn">riccatiYn</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/bessel/lambda-riccati-wright.ts"><code>functions/src/special/bessel/lambda-riccati-wright.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">riccatiYn(n: number, x: number): ValueDerivativeSequence</code></pre>
 <p><strong>See Also:</strong> <a href="../l/lmbda.html"><code>lmbda</code></a> · <a href="../l/logWrightBessel.html"><code>logWrightBessel</code></a> · <a href="riccatiJn.html"><code>riccatiJn</code></a></p>
 <p>Riccati-Bessel functions of the second kind <code>x y_k(x)</code> and their derivatives for <code>k = 0..n</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>This is <code>scipy.special.riccati_yn(n, x)</code>: returns <code>[values, derivatives]</code>, each of length <code>n + 1</code>.</li><li>At <code>x = 0</code> order 0 gives <code>-1</code> with derivative <code>0</code> and every order <code>k &gt;= 1</code> is <code>-Infinity</code> with derivative <code>Infinity</code>. A non-finite <code>x</code> gives all <code>NaN</code>.</li><li>Upward recurrence from <code>x y_0 = -cos(x)</code>; <code>x &lt; 0</code> carries the parity: the value flips for odd <code>k</code>, the derivative for even.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">riccatiYn(1, 1)[0][0]; // =&gt; -0.5403023058681398
 riccatiYn(1, 1)[0][1]; // =&gt; -1.3817732906760363
 riccatiYn(1, 1)[1][0]; // =&gt; 0.8414709848078965</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="riccatiJn.html"><code>riccatiJn</code></a>.</p>
 </div>
 </body>

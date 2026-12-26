@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">random-variables</a> &rsaquo; randomInt</div>
 </header>
-<h1>randomInt</h1>
+<h1 id="randomint">randomInt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/random-variables/random.ts"><code>statistics/src/random-variables/random.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,15 +60,18 @@ randomInt(args_0: number, args_1: number): number
 randomInt(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="pickRandom.html"><code>pickRandom</code></a> · <a href="random.html"><code>random</code></a> · <a href="seedProbabilityRng.html"><code>seedProbabilityRng</code></a></p>
 <p>Uniform random integers from the shared seeded generator.</p>
-<h2>Details</h2>
-<ul><li>Signatures: <code>randomInt()</code> is 0 or 1, <code>randomInt(max)</code> in [0, max), <code>randomInt(min, max)</code> in [min, max); <code>max</code> must be an integer at least 1 and <code>max &gt; min</code>.</li><li>Bigint intervals draw whole words of the native generator, and a size argument fills an array or matrix: <code>randomInt([2, 2], max)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>randomInt()</code> gives 0 or 1. A single positive integer <code>max</code> sets the range <code>[0, max)</code>. With two integer arguments, the range is <code>[min, max)</code> with <code>min &lt; max</code>.</li><li>Bigint intervals draw whole words of the native generator, and a size argument fills an array or matrix: <code>randomInt([2, 2], max)</code>.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">seedProbabilityRng(1);
 [randomInt(), randomInt(10), randomInt(30, 40)]; // =&gt; [0, 4, 38]
 randomInt([2, 2], 10); // =&gt; [[2, 5], [5, 7]]</code></pre>
-<h2>See Also</h2>
-<p><a href="random.html"><code>random</code></a> draws real numbers, <a href="../../random-generators/d-r/randperm.html"><code>randperm</code></a> permutates instead of drawing, and <a href="seedProbabilityRng.html"><code>seedProbabilityRng</code></a> re-seeds.</p>
+<h3 id="scope">Scope</h3>
+<p>Both bounds can be negative. Here only −3 is eligible because the upper endpoint is excluded.</p>
+<pre><code class="language-ts">randomInt(-3, -2); // =&gt; -3</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="random.html"><code>random</code></a> draws real numbers, <a href="../../random-generators/d-r/randperm.html"><code>randperm</code></a> shuffles a range without replacement, and <a href="seedProbabilityRng.html"><code>seedProbabilityRng</code></a> re-seeds.</p>
 </div>
 </body>
 </html>

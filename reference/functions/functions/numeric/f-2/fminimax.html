@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; fminimax</div>
 </header>
-<h1>fminimax</h1>
+<h1 id="fminimax">fminimax</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/mathprog/minimax.ts"><code>functions/src/numeric/mathprog/minimax.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">fminimax(fun: (x: number[]) =&gt; number[], x0: readonly number[], opts: FminimaxOptions = {}): FminimaxResult</code></pre>
 <p><strong>See Also:</strong> <a href="../f-1/fgoalattain.html"><code>fgoalattain</code></a></p>
 <p>Minimize the worst of several objectives (MATLAB <code>fminimax</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fminimax(fun, x0, opts)</code> minimizes <code>max_i F_i(x)</code> with a smooth reformulation — one extra variable and a constraint per objective — and returns <code>{ x, fval, maxfval, success, exitflag, ... }</code> where <code>fval</code> lists the objective values.</li><li>Zero-weight objectives are hard maxima; the result's <code>maxfval</code> is the largest objective at the solution, and <code>objectiveMultipliers</code> the per-objective weights the dual reports.</li><li>Linear and nonlinear constraints and Jacobians ride on <code>opts</code> as in <code>fmincon</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Two parabolas along one variable balance at the midpoint:</p>
 <pre><code class="language-ts">const r = fminimax((x) =&gt; [x[0] * x[0], (x[0] - 2) ** 2], [0]);
 r.x; // =&gt; [1]
 r.fval; // =&gt; [1, 1]
 r.maxfval; // =&gt; 1</code></pre>
-<h2>See Also</h2>
-<p><a href="../f-1/fgoalattain.html"><code>fgoalattain</code></a> balances against goals instead of the worst case, and <a href="../f-1/fmincon.html"><code>fmincon</code></a> carries one objective.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../f-1/fgoalattain.html"><code>fgoalattain</code></a> balances against goals instead of the worst case, and <a href="fmincon.html"><code>fmincon</code></a> carries one objective.</p>
 </div>
 </body>
 </html>

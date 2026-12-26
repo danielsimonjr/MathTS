@@ -48,21 +48,30 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; issorted</div>
 </header>
-<h1>issorted</h1>
+<h1 id="issorted">issorted</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/sorting-sets/rows-mathcad.ts"><code>functions/src/typed/sorting-sets/rows-mathcad.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">issorted(a: SortableInput, directionOrAxis?: IssortedDirection | number | IssortedOptions, directionOrOptions?: IssortedDirection | IssortedOptions): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="../c-4/csort.html"><code>csort</code></a> · <a href="issortedrows.html"><code>issortedrows</code></a> · <a href="../o/order.html"><code>order</code></a> · <a href="../r-1/reverse.html"><code>reverse</code></a> · <a href="../r-2/rsort.html"><code>rsort</code></a> · <a href="../s-2/sortrows.html"><code>sortrows</code></a></p>
-<p>Whether a vector is sorted ascending.</p>
-<h2>Details</h2>
-<ul><li><code>a</code> — 1-D vector.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<p>Test whether every slice along an axis is sorted.</p>
+<h2 id="details">Details</h2>
+<ul><li>The default is ascending order with ties allowed. For a matrix the default axis <code>0</code> checks each column, and axis <code>1</code> checks each row.</li><li>Use <code>'descend'</code> for decreasing order or <code>'monotonic'</code> to allow either direction. Prefix the direction with <code>strict</code> to reject ties.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">issorted([1, 2, 3]); // =&gt; true
 issorted([2, 1]); // =&gt; false</code></pre>
-<h2>See Also</h2>
+<h3 id="options">Options</h3>
+<p>Require a strict increase or check a particular axis.</p>
+<pre><code class="language-ts">issorted([1, 1], 'strictascend'); // =&gt; false
+const rows = [
+  [1, 2],
+  [0, 3],
+];
+issorted(rows); // =&gt; false
+issorted(rows, 1); // =&gt; true</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="issortedrows.html"><code>issortedrows</code></a> checks rows.</p>
 </div>
 </body>

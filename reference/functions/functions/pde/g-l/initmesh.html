@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; initmesh</div>
 </header>
-<h1>initmesh</h1>
+<h1 id="initmesh">initmesh</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-mesh/mesh-queries.ts"><code>functions/src/pde/pde-mesh/mesh-queries.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">initmesh(g: number[][] | PDEGeometry, options?: PDEMeshOptions): PDEInitMeshResult</code></pre>
 <p><strong>See Also:</strong> <a href="../e-f/findElements.html"><code>findElements</code></a> · <a href="../e-f/findNodes.html"><code>findNodes</code></a> · <a href="generateMesh.html"><code>generateMesh</code></a></p>
 <p>Legacy 2-D mesh generator returning the classic <code>{ p, e, t }</code> matrices.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>initmesh(g, options?)</code> accepts a decomposed geometry matrix <code>dl</code> or a 2-D <code>PDEGeometry</code> (a 3-D geometry throws) and returns <code>PDEInitMeshResult</code> with rows <code>p</code>, <code>e</code>, <code>t</code>.</li><li><code>p</code> holds point coordinates, <code>e</code> the boundary edge segments, and <code>t</code> the triangles with their subdomain column — the matrices <a href="../p-r/refinemesh.html"><code>refinemesh</code></a> and <a href="../s-w/solvepde.html"><code>solvepde</code></a> accept.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const dl = decsg([1, 0, 0, 1], 'C1', ['C1']).dl;
 const m = initmesh(dl);
 m.p[0].length; // =&gt; 61</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="generateMesh.html"><code>generateMesh</code></a> for the <code>FEMesh</code> object, and <a href="../p-r/refinemesh.html"><code>refinemesh</code></a>.</p>
 </div>
 </body>

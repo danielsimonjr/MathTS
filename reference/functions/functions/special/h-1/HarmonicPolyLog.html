@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; HarmonicPolyLog</div>
 </header>
-<h1>HarmonicPolyLog</h1>
+<h1 id="harmonicpolylog">HarmonicPolyLog</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/heun-lame/harmonic-polylog.ts"><code>functions/src/special/heun-lame/harmonic-polylog.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">HarmonicPolyLog(letters: readonly number[], x: ScalarOrComplex, x0?: ScalarOrComplex): number | Complex</code></pre>
 <p>Harmonic polylogarithm <code>H(a1, ..., an; x)</code>, the iterated integral.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Kernels <code>f_0 = 1/t</code>, <code>f_1 = 1/(1-t)</code> and <code>f_-1 = 1/(1+t)</code> (Remiddi and Vermaseren 2000; Wolfram <code>HarmonicPolyLog</code>). All tails of the letter word are carried together: near 0 by series in <code>x</code> and <code>ln x</code>, then by Taylor steps where every kernel is a geometric series.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">HarmonicPolyLog([0, 1], 0.5); // =&gt; 0.5822405264650125</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">MultiplePolyLog([1], [0.5]); // =&gt; 0.6931471805599453</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m-1/MultiplePolyLog.html"><code>MultiplePolyLog</code></a>, <a href="../f-g/GeneralizedPolyLog.html"><code>GeneralizedPolyLog</code></a>.</p>
 </div>
 </body>

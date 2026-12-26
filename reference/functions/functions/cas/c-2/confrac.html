@@ -48,19 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; confrac</div>
 </header>
-<h1>confrac</h1>
+<h1 id="confrac">confrac</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/expression-forms/function-continued-fraction.ts"><code>functions/src/cas/expression-forms/function-continued-fraction.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">confrac(expr: SymInput, options: ConfracOptions = {}): ConfracResult</code></pre>
 <p>The continued fraction of a number.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>confrac(x, maxTerms?)</code> expands a finite number into the partial quotients of its continued fraction, and returns a record with <code>numerators</code>, <code>denominators</code>, the flag <code>exact</code>, and the last <code>convergent</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">confrac(Math.PI, 4).denominators; // =&gt; ['3', '7', '15', '1', '292', '1', '1', '1', '2', '1']</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-1/Convergents.html"><code>Convergents</code></a>, <a href="../c-1/ContinuedFractionK.html"><code>ContinuedFractionK</code></a>, <a href="../f-1/FindSequenceFunction.html"><code>FindSequenceFunction</code></a>.</p>
 </div>
 </body>

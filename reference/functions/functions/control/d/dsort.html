@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; dsort</div>
 </header>
-<h1>dsort</h1>
+<h1 id="dsort">dsort</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/state-realizations/canonical.ts"><code>functions/src/control/state-realizations/canonical.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">dsort(poles: readonly ControlComplexInput[]): PoleSortResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a-c/augstate.html"><code>augstate</code></a> · <a href="../a-c/canon.html"><code>canon</code></a> · <a href="../a-c/compreal.html"><code>compreal</code></a> · <a href="drss.html"><code>drss</code></a> · <a href="../e-h/esort.html"><code>esort</code></a> · <a href="../i-k/imp2exp.html"><code>imp2exp</code></a> · <a href="../p-r/prescale.html"><code>prescale</code></a> · <a href="../p-r/rss.html"><code>rss</code></a></p>
 <p>Sort discrete-time poles by decreasing magnitude.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Unstable poles come first, because their magnitude exceeds one.</li><li>Returns <code>{ s, ndx }</code>: the sorted poles and their zero-based positions in the input.</li><li>A real or complex pole is accepted in either form.</li><li><a href="../e-h/esort.html"><code>esort</code></a> sorts continuous-time poles by real part.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">dsort([0.1, -2, 0.5]).ndx; // =&gt; [1,2,0]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e-h/esort.html"><code>esort</code></a>, <a href="drss.html"><code>drss</code></a>, <a href="../p-r/pole.html"><code>pole</code></a>.</p>
 </div>
 </body>

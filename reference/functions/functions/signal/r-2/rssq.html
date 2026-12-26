@@ -48,22 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; rssq</div>
 </header>
-<h1>rssq</h1>
+<h1 id="rssq">rssq</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/measurements/decibels.ts"><code>functions/src/signal/measurements/decibels.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/measurements/decibels.ts"><code>signal/src/signal/measurements/decibels.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">rssq(x: SignalInput, opts?: LevelOptions): number
-rssq(x: unknown, opts?: LevelOptions): number | number[]
 rssq(x: unknown, opts?: LevelOptions): number | number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../d-1/db.html"><code>db</code></a> · <a href="../d-1/db2pow.html"><code>db2pow</code></a> · <a href="../e/enbw.html"><code>enbw</code></a> · <a href="../p-1/peak2rms.html"><code>peak2rms</code></a> · <a href="../p-2/pow2db.html"><code>pow2db</code></a> · <a href="../u-v/vectorstrength.html"><code>vectorstrength</code></a></p>
 <p>Root sum of squares.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rssq(x, opts?)</code> computes <code>sqrt(Σ |x|²)</code>, the MATLAB <code>rssq</code>, along the lines of a vector or the columns of a matrix.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">rssq([1, 2, 2]); // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-1/peak2rms.html"><code>peak2rms</code></a> is the ratio of the peak of the same signal to its RMS.</p>
 </div>
 </body>

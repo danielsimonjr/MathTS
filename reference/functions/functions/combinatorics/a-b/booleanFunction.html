@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; booleanFunction</div>
 </header>
-<h1>booleanFunction</h1>
+<h1 id="booleanfunction">booleanFunction</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/boolean-algebra.ts"><code>functions/src/combinatorics/boolean-algebra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">booleanFunction(spec: number | bigint | readonly boolean[] | readonly (readonly [readonly boolean[], boolean])[], arity?: number): BooleanFunctionObject</code></pre>
 <p><strong>See Also:</strong> <a href="booleanConsecutiveFunction.html"><code>booleanConsecutiveFunction</code></a> · <a href="booleanConvert.html"><code>booleanConvert</code></a> · <a href="booleanCountingFunction.html"><code>booleanCountingFunction</code></a> · <a href="booleanMaxterms.html"><code>booleanMaxterms</code></a> · <a href="booleanMinimize.html"><code>booleanMinimize</code></a> · <a href="booleanMinterms.html"><code>booleanMinterms</code></a> · <a href="booleanTable.html"><code>booleanTable</code></a> · <a href="booleanVariables.html"><code>booleanVariables</code></a></p>
 <p>Construct a Boolean function from a rule index, truth table, or rule list.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>booleanFunction(k, n)</code> selects the <code>n</code>-variable function whose rule index is <code>k</code>; bit <code>m</code> of <code>k</code> gives the output on binary input <code>m</code>.</li><li>A <code>boolean[]</code> supplies truth values in Wolfram order, and an array of <code>[inputs, output]</code> pairs supplies a rule list.</li><li>The result has <code>arity</code>, <code>index</code>, <code>evaluate</code>, <code>truthTable</code>, and <code>toExpr</code>; <code>arity</code> is required for an integer index.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">booleanFunction(30, 3).truthTable('ascending'); // =&gt; [false, true, true, true, true, false, false, false]
 booleanFunction(30, 3).index; // =&gt; 30n</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">booleanFunction([true, false, false, true]).truthTable(); // =&gt; [true, false, false, true]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">booleanFunction(30, 3).arity; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="booleanTable.html"><code>booleanTable</code></a> for the truth values, <a href="booleanConvert.html"><code>booleanConvert</code></a> for a normal form, and <a href="../s-u/satisfiabilityCount.html"><code>satisfiabilityCount</code></a> for the number of true rows.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">(root)</a> &rsaquo; quatIntegrate</div>
 </header>
-<h1>quatIntegrate</h1>
+<h1 id="quatintegrate">quatIntegrate</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/kernels.generated.ts"><code>geometry/src/kernels.generated.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,21 +56,21 @@ th { background: var(--surface); }
 <pre><code class="language-ts">quatIntegrate(out: Out, q: In, w: In, dt: number, outOff?: number, qOff?: number, wOff?: number): Out</code></pre>
 <p><strong>See Also:</strong> <a href="mat3Inverse.html"><code>mat3Inverse</code></a> · <a href="mat3MulVec.html"><code>mat3MulVec</code></a> · <a href="mat3Multiply.html"><code>mat3Multiply</code></a> · <a href="mat3Transpose.html"><code>mat3Transpose</code></a> · <a href="quatConjugate.html"><code>quatConjugate</code></a> · <a href="quatMultiply.html"><code>quatMultiply</code></a> · <a href="quatNormalize.html"><code>quatNormalize</code></a> · <a href="quatRotate.html"><code>quatRotate</code></a></p>
 <p>Steps a quaternion forward over a time step with a world-frame angular velocity, in place.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Computes <code>q ← normalize(exp([0, w·dt/2]) ⊗ q)</code>. <code>q</code> is a Hamilton-order <code>[w, x, y, z]</code> quaternion and <code>w</code> is the angular-velocity 3-vector in world frame.</li><li>The exponential-map step is exact for a constant angular velocity over the step — unlike linear interpolation, no accuracy is lost at large angles.</li><li>A zero velocity leaves <code>q</code> normalized but unchanged.</li><li>Writes at <code>outOff</code>; <code>out</code> can be the same array as <code>q</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const half = Math.PI / 2;
-quatIntegrate([0, 0, 0, 0], [1, 0, 0, 0], [0, 0, half], 1); // ω = π/2 rad/s about z, 1 s
-// =&gt; [0.7071067811865476, 0, 0, 0.7071067811865475]</code></pre>
+// ω = π/2 rad/s about z, 1 s
+quatIntegrate([0, 0, 0, 0], [1, 0, 0, 0], [0, 0, half], 1); // =&gt; [0.7071067811865476, 0, 0, 0.7071067811865475]</code></pre>
 <p>A 90°/s angular velocity over one second is the 90° quaternion about <code>z</code>.</p>
-<h3>Scope</h3>
-<pre><code class="language-ts">quatIntegrate([0, 0, 0, 0], [1, 0, 0, 0], [0, 0, 0], 0.016); // no motion
-// =&gt; [1, 0, 0, 0]</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="scope">Scope</h3>
+<pre><code class="language-ts">// no motion
+quatIntegrate([0, 0, 0, 0], [1, 0, 0, 0], [0, 0, 0], 0.016); // =&gt; [1, 0, 0, 0]</code></pre>
+<h3 id="possible-issues">Possible Issues</h3>
 <ul><li><code>w</code> is a world-frame velocity: the axis is taken in the same frame the quaternion maps body vectors to. For a body-frame velocity conjugate first, or supply the axis in world frame.</li></ul>
-<h2>See Also</h2>
-<p><code>quatRotate</code> applies one rotation; <code>quatMultiply</code> composes two; <code>slerp</code> in <code>transforms</code> interpolates between two.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="quatRotate.html"><code>quatRotate</code></a> applies one rotation; <a href="quatMultiply.html"><code>quatMultiply</code></a> composes two; <a href="../../transforms/q-t/slerp.html"><code>slerp</code></a> in <code>transforms</code> interpolates between two.</p>
 </div>
 </body>
 </html>

@@ -48,20 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imgaussfilt</div>
 </header>
-<h1>imgaussfilt</h1>
+<h1 id="imgaussfilt">imgaussfilt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-spatial/gaussian.ts"><code>functions/src/image/img-spatial/gaussian.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-spatial/gaussian.ts"><code>image/src/img-spatial/gaussian.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">imgaussfilt(image: Image2D, sigma?: number | readonly [number, number], options?: ImgaussfiltOptions): Image2D
-imgaussfilt(image: Image3D, sigma?: number | readonly [number, number], options?: ImgaussfiltOptions): Image3D
-imgaussfilt(image: Image2D | Image3D, sigma: number | readonly [number, number] = 0.5, options: ImgaussfiltOptions = {}): Image2D | Image3D</code></pre>
+imgaussfilt(image: Image3D, sigma?: number | readonly [number, number], options?: ImgaussfiltOptions): Image3D</code></pre>
 <p><strong>See Also:</strong> <a href="../g/gaussianFilter.html"><code>gaussianFilter</code></a> · <a href="../g/gaussianFilter1d.html"><code>gaussianFilter1d</code></a> · <a href="imgaussfilt3.html"><code>imgaussfilt3</code></a></p>
 <p>Separable Gaussian smoothing of a grayscale or color image (MATLAB <code>imgaussfilt</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imgaussfilt(image, sigma, options?)</code> correlates a normalized Gaussian along each axis; the default <code>filterSize</code> is <code>2 <em> ceil(2 </em> sigma) + 1</code> per axis and the default padding is <code>'replicate'</code>, matching MATLAB.</li><li><code>sigma</code> is a positive number, or a per-axis array; <code>options.filterSize</code> is a positive odd integer or per-axis array, and <code>options.padding</code> is a fill number or a boundary mode name.</li><li>Color images (<code>H x W x C</code>) filter channel by channel; the output keeps the input's shape.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A unit impulse spreads into the normalized Gaussian kernel.</p>
 <pre><code class="language-ts">imgaussfilt(
   [
@@ -71,7 +70,7 @@ imgaussfilt(image: Image2D | Image3D, sigma: number | readonly [number, number] 
   ],
   0.5
 ); // =&gt; [[0.01134373655849507,0.08381950580221058,0.01134373655849507],[0.08381950580221058,0.6193470305571771,0.08381950580221058],[0.01134373655849507,0.08381950580221058,0.01134373655849507]]</code></pre>
-<h3>Options</h3>
+<h3 id="options">Options</h3>
 <p>A numeric padding zero-fills instead of replicating; on this centered delta the two paddings agree.</p>
 <pre><code class="language-ts">imgaussfilt(
   [
@@ -82,7 +81,7 @@ imgaussfilt(image: Image2D | Image3D, sigma: number | readonly [number, number] 
   0.5,
   { padding: 0 }
 ); // =&gt; [[0.01134373655849507,0.08381950580221058,0.01134373655849507],[0.08381950580221058,0.6193470305571771,0.08381950580221058],[0.01134373655849507,0.08381950580221058,0.01134373655849507]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="imgaussfilt3.html"><code>imgaussfilt3</code></a> is the volume form, and <a href="../g/gaussianFilter.html"><code>gaussianFilter</code></a> is the SciPy surface with derivative orders.</p>
 </div>
 </body>

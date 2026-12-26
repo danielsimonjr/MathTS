@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; InverseFourierSinTransform</div>
 </header>
-<h1>InverseFourierSinTransform</h1>
+<h1 id="inversefouriersintransform">InverseFourierSinTransform</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/integral-transforms/fourier-transforms.ts"><code>functions/src/cas/integral-transforms/fourier-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">InverseFourierSinTransform(expr: string, w: string, t: string, options?: FourierTransformOptions): string</code></pre>
 <p><strong>See Also:</strong> <a href="../f-1/FourierCosTransform.html"><code>FourierCosTransform</code></a> · <a href="../f-2/FourierSinTransform.html"><code>FourierSinTransform</code></a> · <a href="../f-2/FourierTransform.html"><code>FourierTransform</code></a> · <a href="InverseFourierCosTransform.html"><code>InverseFourierCosTransform</code></a> · <a href="InverseFourierTransform.html"><code>InverseFourierTransform</code></a> · <a href="ifourier.html"><code>ifourier</code></a> · <a href="../s-3/symbolicFourier.html"><code>symbolicFourier</code></a></p>
 <p>The inverse Fourier sine transform.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>InverseFourierSinTransform(expr, w, t, options?)</code> computes the inverse Fourier sine transform as an expression in <code>t</code>, with <code>options.fourierParameters</code> <code>[a, b]</code> (default <code>[0, 1]</code>, the unitary convention).</li><li>Throws NoClosedFormError when no rule applies or the integral diverges.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">InverseFourierSinTransform('w/(1 + w^2)', 'w', 't'); // =&gt; 'sqrt(pi)*sqrt(2)*exp(-abs(t))*sign(t)/2'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-2/FourierSinTransform.html"><code>FourierSinTransform</code></a>, <a href="InverseFourierTransform.html"><code>InverseFourierTransform</code></a>, <a href="InverseFourierCosTransform.html"><code>InverseFourierCosTransform</code></a>.</p>
 </div>
 </body>

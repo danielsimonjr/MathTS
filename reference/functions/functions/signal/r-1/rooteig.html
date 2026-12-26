@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; rooteig</div>
 </header>
-<h1>rooteig</h1>
+<h1 id="rooteig">rooteig</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/linear-prediction/subspace-spectra.ts"><code>functions/src/signal/linear-prediction/subspace-spectra.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/linear-prediction/subspace-spectra.ts"><code>signal/src/signal/linear-prediction/subspace-spectra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">rooteig(x: unknown, p: number, opts?: SubspaceOptions): RootSubspaceResult</code></pre>
 <p><strong>See Also:</strong> <a href="../m-2/music.html"><code>music</code></a> · <a href="../p-1/peig.html"><code>peig</code></a> · <a href="../p-1/pmusic.html"><code>pmusic</code></a> · <a href="rootmusic.html"><code>rootmusic</code></a></p>
 <p>Frequencies and powers of complex exponentials by the root eigenvector method.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rooteig(x, p, opts?)</code> is root MUSIC with the noise eigenvectors weighted by the reciprocal of their eigenvalues.</li><li>The options and input forms are those of <code>pmusic</code>, except <code>nfft</code> and <code>onesided</code>.</li><li>The result is <code>{ frequencies, powers }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = rooteig([0, 1, 0, -1, 0, 1, 0, -1], 2);
 r.frequencies; // =&gt; [0.25, -0.25]
 r.powers; // =&gt; [0.25, 0.25]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="rootmusic.html"><code>rootmusic</code></a> is the unweighted form, and <a href="../p-1/peig.html"><code>peig</code></a> gives the pseudospectrum instead.</p>
 </div>
 </body>

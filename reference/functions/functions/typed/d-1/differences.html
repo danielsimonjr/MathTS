@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; differences</div>
 </header>
-<h1>differences</h1>
+<h1 id="differences">differences</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/algebra/finite-differences.ts"><code>functions/src/typed/algebra/finite-differences.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -57,15 +57,15 @@ th { background: var(--surface); }
 differences(input: VectorMatrix, orderOrOpts?: number | DifferencesOptions): OutputMatrix
 differences(input: NDNumericInput, orderOrOpts?: number | DifferencesOptions, axis?: number): NDNumericArray | OutputMatrix</code></pre>
 <p>Discrete finite differences of a 1-D or N-D array, mirroring <code>numpy.diff</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>arr</code> — 1-D or N-D numeric input: array, TypedArray, or Matrix.</li><li><code>nOrOpts</code> — Difference order <code>n</code> (default 1), or an object <code>{ n, axis, prepend, append }</code> with the full <code>numpy.diff</code> options.</li><li><code>axis</code> — Axis for positional form, negative axes supported.</li><li>The result has the same axes with each reduced axis shorter by <code>n</code>. A 1-D Matrix input keeps its row- or column-vector storage when no <code>axis</code> option is given.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">differences([1, 4, 9, 16]); // =&gt; [3, 5, 7]
 differences([1, 4, 9, 16], 2); // =&gt; [2, 2]
 differences([1, 2, 4, 7], { prepend: 0, append: 10 }); // =&gt; [1, 1, 2, 3, 3]</code></pre>
-<h2>See Also</h2>
-<p><code>gradient</code> computes derivatives of sampled data.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../factories/d-h/diff.html"><code>diff</code></a> computes first differences along a chosen dimension.</p>
 </div>
 </body>
 </html>

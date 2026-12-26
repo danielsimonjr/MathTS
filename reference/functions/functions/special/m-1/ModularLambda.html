@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; ModularLambda</div>
 </header>
-<h1>ModularLambda</h1>
+<h1 id="modularlambda">ModularLambda</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/integrals-and-elliptic/neville-modular.ts"><code>functions/src/special/integrals-and-elliptic/neville-modular.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ModularLambda(tau: number | Complex): Complex</code></pre>
 <p><strong>See Also:</strong> <a href="../n-o/NevilleThetaC.html"><code>NevilleThetaC</code></a> · <a href="../n-o/NevilleThetaD.html"><code>NevilleThetaD</code></a> · <a href="../n-o/NevilleThetaN.html"><code>NevilleThetaN</code></a> · <a href="../n-o/NevilleThetaS.html"><code>NevilleThetaS</code></a></p>
 <p>Modular lambda function <code>lambda(tau) = theta_2(0, q)^4 / theta_3(0, q)^4</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Wolfram <code>ModularLambda</code> for <code>Im tau &gt; 0</code>; the elliptic parameter <code>m</code> for which <code>i K(1-m)/K(m) = tau</code>. Scaled modular transformations reduce <code>tau</code> into the fundamental domain, each doubling <code>Im tau</code> in practice.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ModularLambda(new Complex(0, 2)).re; // =&gt; 0.029437251522859385
 ModularLambda(new Complex(0, 2)).im; // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e/EllipticNomeQ.html"><code>EllipticNomeQ</code></a>.</p>
 </div>
 </body>

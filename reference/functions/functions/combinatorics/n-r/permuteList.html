@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; permuteList</div>
 </header>
-<h1>permuteList</h1>
+<h1 id="permutelist">permuteList</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/permutations.ts"><code>functions/src/combinatorics/permutations.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,15 +56,20 @@ th { background: var(--surface); }
 <pre><code class="language-ts">permuteList&lt;T&gt;(list: readonly T[], perm: PermutationInput): T[]</code></pre>
 <p><strong>See Also:</strong> <a href="../c-e/cycles.html"><code>cycles</code></a> · <a href="../f-g/findPermutation.html"><code>findPermutation</code></a> · <a href="../h-m/hammingDistance.html"><code>hammingDistance</code></a> · <a href="../h-m/inversePermutation.html"><code>inversePermutation</code></a> · <a href="../h-m/matchingDissimilarity.html"><code>matchingDissimilarity</code></a> · <a href="permutationCycles.html"><code>permutationCycles</code></a> · <a href="../s-u/signature.html"><code>signature</code></a></p>
 <p>Move the elements of a list according to a permutation.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>permuteList(list, perm)</code> places <code>list[i]</code> at index <code>perm[i]</code>; trailing elements stay fixed when the permutation is shorter.</li><li>Composing permutations composes the actions: <code>permuteList(permuteList(list, p), q)</code> equals <code>permuteList(list, p * q)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">permuteList(['a', 'b', 'c'], [1, 2, 0]); // =&gt; [&quot;c&quot;, &quot;a&quot;, &quot;b&quot;]
 permuteList(['a', 'b', 'c'], cycles([[0, 2]])); // =&gt; [&quot;c&quot;, &quot;b&quot;, &quot;a&quot;]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">permuteList(['a', 'b', 'c'], [1, 0]); // =&gt; [&quot;b&quot;, &quot;a&quot;, &quot;c&quot;]</code></pre>
-<h2>See Also</h2>
+<h3 id="properties-and-relations">Properties and Relations</h3>
+<p>Apply the inverse permutation to put the elements back in their original positions.</p>
+<pre><code class="language-ts">const p = [1, 2, 0];
+const moved = permuteList(['a', 'b', 'c'], p);
+permuteList(moved, inversePermutation(p)); // =&gt; ['a', 'b', 'c']</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="permutationProduct.html"><code>permutationProduct</code></a> for the composition and <a href="../f-g/findPermutation.html"><code>findPermutation</code></a> for a sorting permutation.</p>
 </div>
 </body>

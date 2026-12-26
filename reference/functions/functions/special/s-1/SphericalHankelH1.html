@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; SphericalHankelH1</div>
 </header>
-<h1>SphericalHankelH1</h1>
+<h1 id="sphericalhankelh1">SphericalHankelH1</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/bessel/bessel-y-derivatives-zeros.ts"><code>functions/src/special/bessel/bessel-y-derivatives-zeros.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">SphericalHankelH1(n: number, z: number | Complex): Complex</code></pre>
 <p><strong>See Also:</strong> <a href="SphericalHankelH2.html"><code>SphericalHankelH2</code></a> · <a href="../w/wrightBessel.html"><code>wrightBessel</code></a> · <a href="../y-z/y0Zeros.html"><code>y0Zeros</code></a> · <a href="../y-z/y1Zeros.html"><code>y1Zeros</code></a> · <a href="../y-z/y1pZeros.html"><code>y1pZeros</code></a> · <a href="../y-z/ynZeros.html"><code>ynZeros</code></a> · <a href="../y-z/ynpZeros.html"><code>ynpZeros</code></a> · <a href="../y-z/yvp.html"><code>yvp</code></a></p>
 <p>Spherical Hankel function of the first kind <code>h_n^(1)(z) = j_n(z) + i y_n(z)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>An integer order <code>n &gt;= 0</code> uses <code>sphericalBesselJ</code> and <code>sphericalBesselY</code> for a real <code>z</code> and the upward recurrence of the decaying kind for a complex one; another real order uses <code>sqrt(pi/(2z)) H^(1)_{n+1/2}(z)</code>.</li><li><code>z = 0</code> is a pole and gives <code>NaN</code>; non-finite real <code>z</code> gives <code>0</code>.</li><li>The result is always a <code>Complex</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">SphericalHankelH1(0, 1).re; // =&gt; 0.8414709848078965
 SphericalHankelH1(0, 1).im; // =&gt; -0.5403023058681398</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <pre><code class="language-ts">SphericalHankelH1(0, 0).re; // =&gt; NaN</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="SphericalHankelH2.html"><code>SphericalHankelH2</code></a>, <a href="../s-2/sphericalBesselJ.html"><code>sphericalBesselJ</code></a>.</p>
 </div>
 </body>

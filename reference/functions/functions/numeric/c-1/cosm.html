@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; cosm</div>
 </header>
-<h1>cosm</h1>
+<h1 id="cosm">cosm</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/matrix-numerics/complex-matrix-functions.ts"><code>functions/src/numeric/matrix-numerics/complex-matrix-functions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">cosm(AInput: NativeMatrixInput&lt;number[][]&gt;): ComplexMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="complexCos.html"><code>complexCos</code></a> · <a href="complexSin.html"><code>complexSin</code></a> · <a href="../f-2/funm.html"><code>funm</code></a> · <a href="../s-2/sinm.html"><code>sinm</code></a></p>
 <p>Matrix cosine of a real square matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>cosm(A)</code> evaluates <code>cos(A)</code> for a square matrix <code>A</code> through <code>funm</code> with the <a href="complexCos.html"><code>complexCos</code></a> kernel and its analytic derivatives, so results may be complex for matrices with complex eigenvalues.</li><li>A diagonalizable spectrum with distinct eigenvalues uses the Lagrange-Sylvester formula; repeated eigenvalues use confluent Hermite interpolation with exact derivative data (<code>f^(k)(λ)</code>), so the defective branch is machine-precise.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The skew rotation-generator matrix <code>[[0, \u03c0/2], [-\u03c0/2, 0]]</code> has eigenvalues <code>\u00b1i\u03c0/2</code>, so its cosine is <code>cosh(\u03c0/2) I</code>:</p>
 <pre><code class="language-ts">cosm([
   [0, Math.PI / 2],
   [-Math.PI / 2, 0],
 ]).re; // =&gt; [[2.5091784786580567, 0], [0, 2.5091784786580567]]</code></pre>
-<h2>See Also</h2>
-<p><code>sinm</code> is the sine counterpart, <code>funm</code> evaluates arbitrary analytic <code>f(A)</code>, and <code>sqrtm</code> is the real-only special case.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../s-2/sinm.html"><code>sinm</code></a> is the sine counterpart, <a href="../f-2/funm.html"><code>funm</code></a> evaluates arbitrary analytic <code>f(A)</code>, and <a href="../../factories/s-t/sqrtm.html"><code>sqrtm</code></a> is the real-only special case.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; FindRepeat</div>
 </header>
-<h1>FindRepeat</h1>
+<h1 id="findrepeat">FindRepeat</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/discrete-calculus/find-patterns.ts"><code>functions/src/cas/discrete-calculus/find-patterns.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,13 +58,13 @@ FindRepeat&lt;T&gt;(list: readonly T[]): T[]
 FindRepeat&lt;T&gt;(list: string | readonly T[]): string | T[]</code></pre>
 <p><strong>See Also:</strong> <a href="FindSequenceFunction.html"><code>FindSequenceFunction</code></a> · <a href="FindTransientRepeat.html"><code>FindTransientRepeat</code></a></p>
 <p>The shortest block that gives a list when it repeats.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>FindRepeat(list)</code> scans a list or a string for the shortest block that reproduces it by repetition; the last repetition can be incomplete.</li><li>The whole list comes back when nothing repeats.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">FindRepeat([1, 2, 3, 1, 2, 3, 1]); // =&gt; [1, 2, 3]
 FindRepeat('abababa'); // =&gt; 'ab'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="FindTransientRepeat.html"><code>FindTransientRepeat</code></a>, <a href="FindSequenceFunction.html"><code>FindSequenceFunction</code></a>, <a href="../j-l/LinearRecurrence.html"><code>LinearRecurrence</code></a>.</p>
 </div>
 </body>

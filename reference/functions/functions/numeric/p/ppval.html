@@ -48,25 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; ppval</div>
 </header>
-<h1>ppval</h1>
+<h1 id="ppval">ppval</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/ppoly.ts"><code>functions/src/numeric/splines-and-interpolation/ppoly.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/numeric/splines-and-interpolation/ppoly.ts"><code>signal/src/numeric/splines-and-interpolation/ppoly.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">ppval(pp: PPForm | PPoly, xx: number): number | number[]
 ppval(pp: PPForm | PPoly, xx: SplineVectorInput): number[] | number[][]
-ppval(pp: PPForm2D, xx: readonly [number, number] | readonly [SplineVectorInput, SplineVectorInput]): number | number[][]
-ppval(pp: PPForm | PPForm2D | PPoly, xx: | number | SplineVectorInput | readonly [number, number] | readonly [SplineVectorInput, SplineVectorInput]): number | number[] | number[][]</code></pre>
+ppval(pp: PPForm2D, xx: readonly [number, number] | readonly [SplineVectorInput, SplineVectorInput]): number | number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../m/mkpp.html"><code>mkpp</code></a> · <a href="ppmak.html"><code>ppmak</code></a> · <a href="../t-w/unmkpp.html"><code>unmkpp</code></a></p>
 <p>Evaluate a piecewise-polynomial form (MATLAB <code>ppval</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ppval(pp, xx)</code> evaluates the <code>pp</code> form at the query point or points, picking the piece by binary search in the breaks; a matrix query evaluates elementwise for vector-valued (<code>dim &gt; 1</code>) forms.</li><li>Outside the breaks the form's extrapolation flag governs; <code>fnval</code> is the form-agnostic entry.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The interpolant of <code>x^2</code> at the midpoint:</p>
 <pre><code class="language-ts">ppval(csapi([0, 1, 2], [0, 1, 4]), 0.5); // =&gt; 0.25</code></pre>
-<h2>See Also</h2>
-<p><code>mkpp</code> builds forms by hand, and <a href="../f-2/fnval.html"><code>fnval</code></a> evaluates any spline form.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../m/mkpp.html"><code>mkpp</code></a> builds forms by hand, and <a href="../f-2/fnval.html"><code>fnval</code></a> evaluates any spline form.</p>
 </div>
 </body>
 </html>

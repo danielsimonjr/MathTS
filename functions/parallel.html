@@ -59,80 +59,8 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <p class="cat-desc">Parallel execution via ComputePool</p>
 </header>
 
-<input type="text" class="search-box" id="search" placeholder="Filter @danielsimonjr/mathts-parallel..." oninput="filterFuncs()">
-<h2 class="cat-heading" id="cat--root-">(root) <span class="cat-count">88</span></h2>
-<div class="func-card" id="assertArrayData" data-name="assertarraydata">
-  <div class="func-name">assertArrayData</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">assertArrayData(…)</div>
-  </div>
-</div>
-<div class="func-card" id="calculateChunks" data-name="calculatechunks">
-  <div class="func-name">calculateChunks</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">calculateChunks(…)</div>
-  </div>
-</div>
-<div class="func-card" id="calculateOptimalChunks" data-name="calculateoptimalchunks">
-  <div class="func-name">calculateOptimalChunks</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">calculateOptimalChunks(…)</div>
-  </div>
-</div>
-<div class="func-card" id="canUseSharedMemory" data-name="canusesharedmemory">
-  <div class="func-name">canUseSharedMemory</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">canUseSharedMemory(…)</div>
-  </div>
-</div>
-<div class="func-card" id="canUseWasm" data-name="canusewasm">
-  <div class="func-name">canUseWasm</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">canUseWasm(…)</div>
-  </div>
-</div>
-<div class="func-card" id="chunkArray" data-name="chunkarray">
-  <div class="func-name">chunkArray</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">chunkArray(…)</div>
-  </div>
-</div>
-<div class="func-card" id="chunkFloat64Array" data-name="chunkfloat64array">
-  <div class="func-name">chunkFloat64Array</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">chunkFloat64Array(…)</div>
-  </div>
-</div>
-<div class="func-card" id="chunkPairTyped" data-name="chunkpairtyped">
-  <div class="func-name">chunkPairTyped</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">chunkPairTyped(…)</div>
-  </div>
-</div>
-<div class="func-card" id="chunkTyped" data-name="chunktyped">
-  <div class="func-name">chunkTyped</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">chunkTyped(…)</div>
-  </div>
-</div>
+<input type="text" class="search-box" aria-label="Filter @danielsimonjr/mathts-parallel" placeholder="Filter @danielsimonjr/mathts-parallel..." oninput="filterFuncs(this.value)">
+<h2 class="cat-heading" id="cat--root-">(root) <span class="cat-count">6</span></h2>
 <div class="func-card" id="computePool" data-name="computepool">
   <div class="func-name">computePool</div>
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
@@ -146,23 +74,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc"><span class="prose"><strong><code>parallel</code></strong> — <code>ComputePool</code> may dispatch to worker threads when the typed path passes an <strong>op name</strong> and length meets that op's <code>DEFAULT_THRESHOLD_BY_OP</code> entry (for example <code>matmul</code> at 7,077,888 multiply-adds via <code>poolOptions(..., 'matmul')</code> — 192³, the smallest measured size where workers took at most 0.90 of…</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ComputePool(…)</div>
-  </div>
-</div>
-<div class="func-card" id="createSharedBuffer" data-name="createsharedbuffer">
-  <div class="func-name">createSharedBuffer</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">createSharedBuffer(…)</div>
-  </div>
-</div>
-<div class="func-card" id="createSharedFloat64Array" data-name="createsharedfloat64array">
-  <div class="func-name">createSharedFloat64Array</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">createSharedFloat64Array(…)</div>
+    <div class="example">new (config?: Partial&lt;ComputePoolConfig&gt;)</div>
   </div>
 </div>
 <div class="func-card" id="DEFAULT_POOL_CONFIG" data-name="default_pool_config">
@@ -181,580 +93,12 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
     <div class="example">DEFAULT_THRESHOLD_BY_OP(…)</div>
   </div>
 </div>
-<div class="func-card" id="DEFAULT_THRESHOLDS" data-name="default_thresholds">
-  <div class="func-name">DEFAULT_THRESHOLDS</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">DEFAULT_THRESHOLDS(…)</div>
-  </div>
-</div>
-<div class="func-card" id="DEFAULT_WORKER_CONFIG" data-name="default_worker_config">
-  <div class="func-name">DEFAULT_WORKER_CONFIG</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">DEFAULT_WORKER_CONFIG(…)</div>
-  </div>
-</div>
-<div class="func-card" id="dispatch" data-name="dispatch">
-  <div class="func-name">dispatch</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">dispatch(…)</div>
-  </div>
-</div>
-<div class="func-card" id="forEachMultiIndex" data-name="foreachmultiindex">
-  <div class="func-name">forEachMultiIndex</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">forEachMultiIndex(…)</div>
-  </div>
-</div>
-<div class="func-card" id="getCapabilities" data-name="getcapabilities">
-  <div class="func-name">getCapabilities</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">getCapabilities(…)</div>
-  </div>
-</div>
-<div class="func-card" id="getPoolStats" data-name="getpoolstats">
-  <div class="func-name">getPoolStats</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">getPoolStats(…)</div>
-  </div>
-</div>
-<div class="func-card" id="getWasmFeatures" data-name="getwasmfeatures">
-  <div class="func-name">getWasmFeatures</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">getWasmFeatures(…)</div>
-  </div>
-</div>
-<div class="func-card" id="initWorkerWasm" data-name="initworkerwasm">
-  <div class="func-name">initWorkerWasm</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">initWorkerWasm(…)</div>
-  </div>
-</div>
-<div class="func-card" id="isSharedBuffer" data-name="issharedbuffer">
-  <div class="func-name">isSharedBuffer</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">isSharedBuffer(…)</div>
-  </div>
-</div>
-<div class="func-card" id="isWorkerWasmAvailable" data-name="isworkerwasmavailable">
-  <div class="func-name">isWorkerWasmAvailable</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">isWorkerWasmAvailable(…)</div>
-  </div>
-</div>
-<div class="func-card" id="mathWorkerPool" data-name="mathworkerpool">
-  <div class="func-name">mathWorkerPool</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">mathWorkerPool(…)</div>
-  </div>
-</div>
-<div class="func-card" id="MathWorkerPool" data-name="mathworkerpool">
-  <div class="func-name">MathWorkerPool</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">MathWorkerPool(…)</div>
-  </div>
-</div>
-<div class="func-card" id="matmulSequential" data-name="matmulsequential">
-  <div class="func-name">matmulSequential</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">matmulSequential(…)</div>
-  </div>
-</div>
-<div class="func-card" id="mergeArrayChunks" data-name="mergearraychunks">
-  <div class="func-name">mergeArrayChunks</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">mergeArrayChunks(…)</div>
-  </div>
-</div>
-<div class="func-card" id="mergeFloat64Chunks" data-name="mergefloat64chunks">
-  <div class="func-name">mergeFloat64Chunks</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">mergeFloat64Chunks(…)</div>
-  </div>
-</div>
-<div class="func-card" id="MIN_WORKER_CHUNK" data-name="min_worker_chunk">
-  <div class="func-name">MIN_WORKER_CHUNK</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">MIN_WORKER_CHUNK(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelAbs" data-name="parallelabs">
-  <div class="func-name">parallelAbs</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelAbs(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelAdd" data-name="paralleladd">
-  <div class="func-name">parallelAdd</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelAdd(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelCos" data-name="parallelcos">
-  <div class="func-name">parallelCos</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelCos(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelCount" data-name="parallelcount">
-  <div class="func-name">parallelCount</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelCount(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelDistance" data-name="paralleldistance">
-  <div class="func-name">parallelDistance</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelDistance(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelDivide" data-name="paralleldivide">
-  <div class="func-name">parallelDivide</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelDivide(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelDot" data-name="paralleldot">
-  <div class="func-name">parallelDot</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelDot(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelElementwise" data-name="parallelelementwise">
-  <div class="func-name">parallelElementwise</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelElementwise(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelEvery" data-name="parallelevery">
-  <div class="func-name">parallelEvery</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelEvery(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelExp" data-name="parallelexp">
-  <div class="func-name">parallelExp</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelExp(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelFilter" data-name="parallelfilter">
-  <div class="func-name">parallelFilter</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelFilter(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelFind" data-name="parallelfind">
-  <div class="func-name">parallelFind</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelFind(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelForEach" data-name="parallelforeach">
-  <div class="func-name">parallelForEach</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelForEach(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelHistogram" data-name="parallelhistogram">
-  <div class="func-name">parallelHistogram</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelHistogram(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelLog" data-name="parallellog">
-  <div class="func-name">parallelLog</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelLog(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelMap" data-name="parallelmap">
-  <div class="func-name">parallelMap</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelMap(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelMatmul" data-name="parallelmatmul">
-  <div class="func-name">parallelMatmul</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelMatmul(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelMatvec" data-name="parallelmatvec">
-  <div class="func-name">parallelMatvec</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelMatvec(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelMax" data-name="parallelmax">
-  <div class="func-name">parallelMax</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelMax(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelMean" data-name="parallelmean">
-  <div class="func-name">parallelMean</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelMean(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelMin" data-name="parallelmin">
-  <div class="func-name">parallelMin</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelMin(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelMinMax" data-name="parallelminmax">
-  <div class="func-name">parallelMinMax</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelMinMax(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelMultiply" data-name="parallelmultiply">
-  <div class="func-name">parallelMultiply</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelMultiply(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelNegate" data-name="parallelnegate">
-  <div class="func-name">parallelNegate</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelNegate(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelNorm" data-name="parallelnorm">
-  <div class="func-name">parallelNorm</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelNorm(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelOuter" data-name="parallelouter">
-  <div class="func-name">parallelOuter</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelOuter(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelReduce" data-name="parallelreduce">
-  <div class="func-name">parallelReduce</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelReduce(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelScale" data-name="parallelscale">
-  <div class="func-name">parallelScale</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelScale(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelSin" data-name="parallelsin">
-  <div class="func-name">parallelSin</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelSin(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelSome" data-name="parallelsome">
-  <div class="func-name">parallelSome</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelSome(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelSort" data-name="parallelsort">
-  <div class="func-name">parallelSort</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelSort(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelSqrt" data-name="parallelsqrt">
-  <div class="func-name">parallelSqrt</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelSqrt(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelSquare" data-name="parallelsquare">
-  <div class="func-name">parallelSquare</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelSquare(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelStd" data-name="parallelstd">
-  <div class="func-name">parallelStd</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelStd(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelSubtract" data-name="parallelsubtract">
-  <div class="func-name">parallelSubtract</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelSubtract(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelSum" data-name="parallelsum">
-  <div class="func-name">parallelSum</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelSum(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelTan" data-name="paralleltan">
-  <div class="func-name">parallelTan</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelTan(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelTranspose" data-name="paralleltranspose">
-  <div class="func-name">parallelTranspose</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelTranspose(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelUnary" data-name="parallelunary">
-  <div class="func-name">parallelUnary</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelUnary(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parallelVariance" data-name="parallelvariance">
-  <div class="func-name">parallelVariance</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parallelVariance(…)</div>
-  </div>
-</div>
-<div class="func-card" id="partition2D" data-name="partition2d">
-  <div class="func-name">partition2D</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">partition2D(…)</div>
-  </div>
-</div>
-<div class="func-card" id="partitionRange" data-name="partitionrange">
-  <div class="func-name">partitionRange</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">partitionRange(…)</div>
-  </div>
-</div>
-<div class="func-card" id="resolveDefaultWorkerScript" data-name="resolvedefaultworkerscript">
-  <div class="func-name">resolveDefaultWorkerScript</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">resolveDefaultWorkerScript(…)</div>
-  </div>
-</div>
 <div class="func-card" id="resolveOpThreshold" data-name="resolveopthreshold">
-  <div class="func-name">resolveOpThreshold</div>
+  <div class="func-name"><a href="../reference/functions/parallel/(root)/r/resolveOpThreshold.html">resolveOpThreshold</a></div>
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">resolveOpThreshold(…)</div>
-  </div>
-</div>
-<div class="func-card" id="shouldChunkParallelize" data-name="shouldchunkparallelize">
-  <div class="func-name">shouldChunkParallelize</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">shouldChunkParallelize(…)</div>
-  </div>
-</div>
-<div class="func-card" id="tensordotRange" data-name="tensordotrange">
-  <div class="func-name">tensordotRange</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">tensordotRange(…)</div>
-  </div>
-</div>
-<div class="func-card" id="thresholdDispatcher" data-name="thresholddispatcher">
-  <div class="func-name">thresholdDispatcher</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">thresholdDispatcher(…)</div>
-  </div>
-</div>
-<div class="func-card" id="ThresholdDispatcher" data-name="thresholddispatcher">
-  <div class="func-name">ThresholdDispatcher</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">ThresholdDispatcher(…)</div>
-  </div>
-</div>
-<div class="func-card" id="toArrayData" data-name="toarraydata">
-  <div class="func-name">toArrayData</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">toArrayData(…)</div>
-  </div>
-</div>
-<div class="func-card" id="toFloat64Data" data-name="tofloat64data">
-  <div class="func-name">toFloat64Data</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">toFloat64Data(…)</div>
-  </div>
-</div>
-<div class="func-card" id="toInt32Data" data-name="toint32data">
-  <div class="func-name">toInt32Data</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">toInt32Data(…)</div>
-  </div>
-</div>
-<div class="func-card" id="Transfer" data-name="transfer">
-  <div class="func-name">Transfer</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">Transfer(…)</div>
-  </div>
-</div>
-<div class="func-card" id="transferArrayBuffer" data-name="transferarraybuffer">
-  <div class="func-name">transferArrayBuffer</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">transferArrayBuffer(…)</div>
-  </div>
-</div>
-<div class="func-card" id="transferFloat64" data-name="transferfloat64">
-  <div class="func-name">transferFloat64</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">transferFloat64(…)</div>
-  </div>
-</div>
-<div class="func-card" id="transferTypedArray" data-name="transfertypedarray">
-  <div class="func-name">transferTypedArray</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">transferTypedArray(…)</div>
-  </div>
-</div>
-<div class="func-card" id="viteDepsWorkerFallback" data-name="vitedepsworkerfallback">
-  <div class="func-name">viteDepsWorkerFallback</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">viteDepsWorkerFallback(…)</div>
+    <div class="example">(t: OpThreshold): number</div>
   </div>
 </div>
 <div class="func-card" id="WorkerPool" data-name="workerpool">
@@ -762,35 +106,10 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">WorkerPool(…)</div>
+    <div class="example">new (workerScript: string, maxWorkers?: number, options?: WorkerPoolOptions)</div>
   </div>
 </div>
-<h2 class="cat-heading" id="cat-arith-dispatch">arith-dispatch <span class="cat-count">3</span></h2>
-<div class="func-card" id="initializePool" data-name="initializepool">
-  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/a-l/initializePool.html">initializePool</a></div>
-  <div class="func-desc">typed</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">initializePool</div>
-  </div>
-</div>
-<div class="func-card" id="shouldParallelize" data-name="shouldparallelize">
-  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/m-s/shouldParallelize.html">shouldParallelize</a></div>
-  <div class="func-desc">typed</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">shouldParallelize</div>
-  </div>
-</div>
-<div class="func-card" id="terminatePool" data-name="terminatepool">
-  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/t-v/terminatePool.html">terminatePool</a></div>
-  <div class="func-desc">typed</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">terminatePool</div>
-  </div>
-</div>
-<h2 class="cat-heading" id="cat-typed">typed <span class="cat-count">7</span></h2>
+<h2 class="cat-heading" id="cat-operations">operations <span class="cat-count">47</span></h2>
 <div class="func-card" id="bitAnd" data-name="bitand">
   <div class="func-name"><a href="../reference/functions/functions/typed/b-1/bitAnd.html">bitAnd</a></div>
   <div class="func-desc">Bitwise AND</div>
@@ -841,6 +160,326 @@ leftShift</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, BigNumber, Int32Array</span></span></div>
 </div>
+<div class="func-card" id="parallelAbs" data-name="parallelabs">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-1/parallelAbs.html">parallelAbs</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(data: Float64Array, options?: ElementwiseOptions): Promise&lt;ParallelResult&lt;Float64Array&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelAdd" data-name="paralleladd">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-1/parallelAdd.html">parallelAdd</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(a: Float64Array, b: Float64Array, options?: ElementwiseOptions): Promise&lt;ParallelResult&lt;Float64Array&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelCos" data-name="parallelcos">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-1/parallelCos.html">parallelCos</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(data: Float64Array, options?: ElementwiseOptions): Promise&lt;ParallelResult&lt;Float64Array&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelCount" data-name="parallelcount">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-1/parallelCount.html">parallelCount</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">&lt;T&gt;(data: T[], predicate?: (item: T) =&gt; boolean, options?: MapOptions): Promise&lt;ParallelResult&lt;number&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelDistance" data-name="paralleldistance">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-1/parallelDistance.html">parallelDistance</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(a: Float64Array, b: Float64Array, options?: ReduceOptions): Promise&lt;ParallelResult&lt;number&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelDivide" data-name="paralleldivide">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-1/parallelDivide.html">parallelDivide</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(a: Float64Array, b: Float64Array, options?: ElementwiseOptions): Promise&lt;ParallelResult&lt;Float64Array&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelDot" data-name="paralleldot">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-1/parallelDot.html">parallelDot</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(a: Float64Array, b: Float64Array, options?: MatmulOptions): Promise&lt;ParallelResult&lt;number&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelElementwise" data-name="parallelelementwise">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-1/parallelElementwise.html">parallelElementwise</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(a: Float64Array, b: Float64Array, op: 'add' | 'subtract' | 'multiply' | 'divide', options?: ElementwiseOptions): Promise&lt;ParallelResult&lt;Float64Array&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelEvery" data-name="parallelevery">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-1/parallelEvery.html">parallelEvery</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">&lt;T&gt;(data: T[], predicate: (item: T) =&gt; boolean, options?: MapOptions): Promise&lt;ParallelResult&lt;boolean&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelExp" data-name="parallelexp">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-1/parallelExp.html">parallelExp</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(data: Float64Array, options?: ElementwiseOptions): Promise&lt;ParallelResult&lt;Float64Array&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelFilter" data-name="parallelfilter">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-1/parallelFilter.html">parallelFilter</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">&lt;T&gt;(data: T[], predicate: (item: T) =&gt; boolean, options?: MapOptions): Promise&lt;ParallelResult&lt;T[]&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelFind" data-name="parallelfind">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-1/parallelFind.html">parallelFind</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">&lt;T&gt;(data: T[], predicate: (item: T) =&gt; boolean, options?: MapOptions): Promise&lt;ParallelResult&lt;{ found: boolean; value?: T; index?: number; }&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelForEach" data-name="parallelforeach">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-1/parallelForEach.html">parallelForEach</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">&lt;T&gt;(data: T[], fn: (item: T) =&gt; void, options?: MapOptions): Promise&lt;ParallelResult&lt;void[]&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelHistogram" data-name="parallelhistogram">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-1/parallelHistogram.html">parallelHistogram</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(data: Float64Array, bins: number, min?: number, max?: number, options?: ReduceOptions): Promise&lt;ParallelResult&lt;number[]&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelLog" data-name="parallellog">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-1/parallelLog.html">parallelLog</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(data: Float64Array, options?: ElementwiseOptions): Promise&lt;ParallelResult&lt;Float64Array&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMap" data-name="parallelmap">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-1/parallelMap.html">parallelMap</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">&lt;T, R&gt;(data: T[], fn: (item: T) =&gt; R, options?: MapOptions): Promise&lt;ParallelResult&lt;R[]&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMatmul" data-name="parallelmatmul">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-1/parallelMatmul.html">parallelMatmul</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(a: Float64Array, aRows: number, aCols: number, b: Float64Array, bCols: number, options?: MatmulOptions): Promise&lt;ParallelResult&lt;Float64Array&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMatvec" data-name="parallelmatvec">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-1/parallelMatvec.html">parallelMatvec</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(matrix: Float64Array, rows: number, cols: number, vector: Float64Array, options?: MatmulOptions): Promise&lt;ParallelResult&lt;Float64Array&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMax" data-name="parallelmax">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-1/parallelMax.html">parallelMax</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(data: Float64Array, options?: ReduceOptions): Promise&lt;ParallelResult&lt;number&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMean" data-name="parallelmean">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-1/parallelMean.html">parallelMean</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(data: Float64Array, options?: ReduceOptions): Promise&lt;ParallelResult&lt;number&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMin" data-name="parallelmin">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-1/parallelMin.html">parallelMin</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(data: Float64Array, options?: ReduceOptions): Promise&lt;ParallelResult&lt;number&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMinMax" data-name="parallelminmax">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-1/parallelMinMax.html">parallelMinMax</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(data: Float64Array, options?: ReduceOptions): Promise&lt;ParallelResult&lt;{ min: number; max: number; minIdx: number; maxIdx: number; }&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMultiply" data-name="parallelmultiply">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-1/parallelMultiply.html">parallelMultiply</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(a: Float64Array, b: Float64Array, options?: ElementwiseOptions): Promise&lt;ParallelResult&lt;Float64Array&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelNegate" data-name="parallelnegate">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-1/parallelNegate.html">parallelNegate</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(data: Float64Array, options?: ElementwiseOptions): Promise&lt;ParallelResult&lt;Float64Array&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelNorm" data-name="parallelnorm">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-1/parallelNorm.html">parallelNorm</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(data: Float64Array, options?: ReduceOptions): Promise&lt;ParallelResult&lt;number&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelOuter" data-name="parallelouter">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-2/parallelOuter.html">parallelOuter</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(a: Float64Array, b: Float64Array, options?: MatmulOptions): Promise&lt;ParallelResult&lt;Float64Array&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelReduce" data-name="parallelreduce">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-2/parallelReduce.html">parallelReduce</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">&lt;T, R&gt;(data: T[], fn: (acc: R, item: T) =&gt; R, initial: R, options?: ReduceOptions): Promise&lt;ParallelResult&lt;R&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelScale" data-name="parallelscale">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-2/parallelScale.html">parallelScale</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(data: Float64Array, scalar: number, options?: ElementwiseOptions): Promise&lt;ParallelResult&lt;Float64Array&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelSin" data-name="parallelsin">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-2/parallelSin.html">parallelSin</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(data: Float64Array, options?: ElementwiseOptions): Promise&lt;ParallelResult&lt;Float64Array&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelSome" data-name="parallelsome">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-2/parallelSome.html">parallelSome</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">&lt;T&gt;(data: T[], predicate: (item: T) =&gt; boolean, options?: MapOptions): Promise&lt;ParallelResult&lt;boolean&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelSort" data-name="parallelsort">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-2/parallelSort.html">parallelSort</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">&lt;T&gt;(data: T[], compare?: (a: T, b: T) =&gt; number, options?: MapOptions): Promise&lt;ParallelResult&lt;T[]&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelSqrt" data-name="parallelsqrt">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-2/parallelSqrt.html">parallelSqrt</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(data: Float64Array, options?: ElementwiseOptions): Promise&lt;ParallelResult&lt;Float64Array&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelSquare" data-name="parallelsquare">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-2/parallelSquare.html">parallelSquare</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(data: Float64Array, options?: ElementwiseOptions): Promise&lt;ParallelResult&lt;Float64Array&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelStd" data-name="parallelstd">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-2/parallelStd.html">parallelStd</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(data: Float64Array, options?: ReduceOptions): Promise&lt;ParallelResult&lt;number&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelSubtract" data-name="parallelsubtract">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-2/parallelSubtract.html">parallelSubtract</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(a: Float64Array, b: Float64Array, options?: ElementwiseOptions): Promise&lt;ParallelResult&lt;Float64Array&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelSum" data-name="parallelsum">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-2/parallelSum.html">parallelSum</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(data: Float64Array, options?: ReduceOptions): Promise&lt;ParallelResult&lt;number&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelTan" data-name="paralleltan">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-2/parallelTan.html">parallelTan</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(data: Float64Array, options?: ElementwiseOptions): Promise&lt;ParallelResult&lt;Float64Array&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelTranspose" data-name="paralleltranspose">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-2/parallelTranspose.html">parallelTranspose</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(data: Float64Array, rows: number, cols: number, options?: MatmulOptions): Promise&lt;ParallelResult&lt;Float64Array&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelUnary" data-name="parallelunary">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-2/parallelUnary.html">parallelUnary</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(data: Float64Array, fn: 'abs' | 'sqrt' | 'exp' | 'log' | 'sin' | 'cos' | 'tan' | 'negate' | 'square', options?: ElementwiseOptions): Promise&lt;ParallelResult&lt;Float64Array&gt;&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="parallelVariance" data-name="parallelvariance">
+  <div class="func-name"><a href="../reference/functions/parallel/operations/p-2/parallelVariance.html">parallelVariance</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(data: Float64Array, options?: ReduceOptions): Promise&lt;ParallelResult&lt;{ mean: number; variance: number; std: number; }&gt;&gt;</div>
+  </div>
+</div>
 <div class="func-card" id="rightArithShift" data-name="rightarithshift">
   <div class="func-name"><a href="../reference/functions/functions/typed/r-1/rightArithShift.html">rightArithShift</a></div>
   <div class="func-desc">Arithmetic (sign-preserving) right shift</div>
@@ -861,14 +500,376 @@ rightLogShift</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Int32Array</span></span></div>
 </div>
+<h2 class="cat-heading" id="cat-strategies">strategies <span class="cat-count">14</span></h2>
+<div class="func-card" id="calculateChunks" data-name="calculatechunks">
+  <div class="func-name"><a href="../reference/functions/parallel/strategies/c-p/calculateChunks.html">calculateChunks</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(elementCount: number, category?: OperationCategory): number</div>
+  </div>
+</div>
+<div class="func-card" id="calculateOptimalChunks" data-name="calculateoptimalchunks">
+  <div class="func-name"><a href="../reference/functions/parallel/strategies/c-p/calculateOptimalChunks.html">calculateOptimalChunks</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(totalElements: number, options?: ChunkOptions): number</div>
+  </div>
+</div>
+<div class="func-card" id="chunkArray" data-name="chunkarray">
+  <div class="func-name"><a href="../reference/functions/parallel/strategies/c-p/chunkArray.html">chunkArray</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">&lt;T&gt;(data: T[], options?: ChunkOptions): ChunkResult&lt;T[]&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="chunkFloat64Array" data-name="chunkfloat64array">
+  <div class="func-name"><a href="../reference/functions/parallel/strategies/c-p/chunkFloat64Array.html">chunkFloat64Array</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(data: Float64Array, options?: ChunkOptions): ChunkResult&lt;Float64Array&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="DEFAULT_THRESHOLDS" data-name="default_thresholds">
+  <div class="func-name">DEFAULT_THRESHOLDS</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">DEFAULT_THRESHOLDS(…)</div>
+  </div>
+</div>
+<div class="func-card" id="dispatch" data-name="dispatch">
+  <div class="func-name"><a href="../reference/functions/parallel/strategies/c-p/dispatch.html">dispatch</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(elementCount: number, category?: OperationCategory): DispatchResult</div>
+  </div>
+</div>
+<div class="func-card" id="mergeArrayChunks" data-name="mergearraychunks">
+  <div class="func-name"><a href="../reference/functions/parallel/strategies/c-p/mergeArrayChunks.html">mergeArrayChunks</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">&lt;T&gt;(chunks: T[][]): T[]</div>
+  </div>
+</div>
+<div class="func-card" id="mergeFloat64Chunks" data-name="mergefloat64chunks">
+  <div class="func-name"><a href="../reference/functions/parallel/strategies/c-p/mergeFloat64Chunks.html">mergeFloat64Chunks</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(chunks: Float64Array[]): Float64Array</div>
+  </div>
+</div>
+<div class="func-card" id="partition2D" data-name="partition2d">
+  <div class="func-name"><a href="../reference/functions/parallel/strategies/c-p/partition2D.html">partition2D</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(rows: number, cols: number, options?: ChunkOptions): Array&lt;[number, number, number, number]&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="partitionRange" data-name="partitionrange">
+  <div class="func-name"><a href="../reference/functions/parallel/strategies/c-p/partitionRange.html">partitionRange</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(start: number, end: number, options?: ChunkOptions): Array&lt;[number, number]&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="shouldChunkParallelize" data-name="shouldchunkparallelize">
+  <div class="func-name">shouldChunkParallelize</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(elementCount: number, threshold?: number): boolean</div>
+  </div>
+</div>
+<div class="func-card" id="shouldParallelize" data-name="shouldparallelize">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/m-s/shouldParallelize.html">shouldParallelize</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">shouldParallelize</div>
+  </div>
+</div>
+<div class="func-card" id="thresholdDispatcher" data-name="thresholddispatcher">
+  <div class="func-name">thresholdDispatcher</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">thresholdDispatcher(…)</div>
+  </div>
+</div>
+<div class="func-card" id="ThresholdDispatcher" data-name="thresholddispatcher">
+  <div class="func-name">ThresholdDispatcher</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">new (thresholds?: Partial&lt;ThresholdConfig&gt;, pool?: ComputePool)</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-workerpool">workerpool <span class="cat-count">31</span></h2>
+<div class="func-card" id="assertArrayData" data-name="assertarraydata">
+  <div class="func-name"><a href="../reference/functions/parallel/workerpool/a-v/assertArrayData.html">assertArrayData</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(op: string, x: unknown): void</div>
+  </div>
+</div>
+<div class="func-card" id="canUseSharedMemory" data-name="canusesharedmemory">
+  <div class="func-name"><a href="../reference/functions/parallel/workerpool/a-v/canUseSharedMemory.html">canUseSharedMemory</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(): boolean</div>
+  </div>
+</div>
+<div class="func-card" id="canUseWasm" data-name="canusewasm">
+  <div class="func-name"><a href="../reference/functions/parallel/workerpool/a-v/canUseWasm.html">canUseWasm</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(): boolean</div>
+  </div>
+</div>
+<div class="func-card" id="chunkPairTyped" data-name="chunkpairtyped">
+  <div class="func-name"><a href="../reference/functions/parallel/workerpool/a-v/chunkPairTyped.html">chunkPairTyped</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">&lt;T extends Float64Array | Int32Array&gt;(a: T, b: T, chunkSize: number): [T, T][]</div>
+  </div>
+</div>
+<div class="func-card" id="chunkTyped" data-name="chunktyped">
+  <div class="func-name"><a href="../reference/functions/parallel/workerpool/a-v/chunkTyped.html">chunkTyped</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">&lt;T extends Float64Array | Int32Array&gt;(data: T, chunkSize: number): T[]</div>
+  </div>
+</div>
+<div class="func-card" id="createSharedBuffer" data-name="createsharedbuffer">
+  <div class="func-name"><a href="../reference/functions/parallel/workerpool/a-v/createSharedBuffer.html">createSharedBuffer</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(byteLength: number): SharedArrayBuffer</div>
+  </div>
+</div>
+<div class="func-card" id="createSharedFloat64Array" data-name="createsharedfloat64array">
+  <div class="func-name"><a href="../reference/functions/parallel/workerpool/a-v/createSharedFloat64Array.html">createSharedFloat64Array</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(length: number): Float64Array</div>
+  </div>
+</div>
+<div class="func-card" id="DEFAULT_WORKER_CONFIG" data-name="default_worker_config">
+  <div class="func-name">DEFAULT_WORKER_CONFIG</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">DEFAULT_WORKER_CONFIG(…)</div>
+  </div>
+</div>
+<div class="func-card" id="forEachMultiIndex" data-name="foreachmultiindex">
+  <div class="func-name"><a href="../reference/functions/parallel/workerpool/a-v/forEachMultiIndex.html">forEachMultiIndex</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(sizes: readonly number[], cb: (idx: number[]) =&gt; void): void</div>
+  </div>
+</div>
+<div class="func-card" id="getCapabilities" data-name="getcapabilities">
+  <div class="func-name"><a href="../reference/functions/parallel/workerpool/a-v/getCapabilities.html">getCapabilities</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(): WorkerpoolCapabilities</div>
+  </div>
+</div>
+<div class="func-card" id="getPoolStats" data-name="getpoolstats">
+  <div class="func-name"><a href="../reference/functions/parallel/workerpool/a-v/getPoolStats.html">getPoolStats</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(): PoolStats</div>
+  </div>
+</div>
+<div class="func-card" id="getWasmFeatures" data-name="getwasmfeatures">
+  <div class="func-name"><a href="../reference/functions/parallel/workerpool/a-v/getWasmFeatures.html">getWasmFeatures</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(): WasmFeatureStatus | null</div>
+  </div>
+</div>
+<div class="func-card" id="initializePool" data-name="initializepool">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/a-l/initializePool.html">initializePool</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">initializePool</div>
+  </div>
+</div>
+<div class="func-card" id="initWorkerWasm" data-name="initworkerwasm">
+  <div class="func-name"><a href="../reference/functions/parallel/workerpool/a-v/initWorkerWasm.html">initWorkerWasm</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(): Promise&lt;WasmFeatureStatus | null&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="isSharedBuffer" data-name="issharedbuffer">
+  <div class="func-name"><a href="../reference/functions/parallel/workerpool/a-v/isSharedBuffer.html">isSharedBuffer</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(value: unknown): value is SharedArrayBuffer | ArrayBufferView</div>
+  </div>
+</div>
+<div class="func-card" id="isWorkerWasmAvailable" data-name="isworkerwasmavailable">
+  <div class="func-name"><a href="../reference/functions/parallel/workerpool/a-v/isWorkerWasmAvailable.html">isWorkerWasmAvailable</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(): boolean</div>
+  </div>
+</div>
+<div class="func-card" id="mathWorkerPool" data-name="mathworkerpool">
+  <div class="func-name">mathWorkerPool</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">mathWorkerPool(…)</div>
+  </div>
+</div>
+<div class="func-card" id="MathWorkerPool" data-name="mathworkerpool">
+  <div class="func-name">MathWorkerPool</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">new (config?: Partial&lt;WorkerPoolConfig&gt;)</div>
+  </div>
+</div>
+<div class="func-card" id="matmulSequential" data-name="matmulsequential">
+  <div class="func-name"><a href="../reference/functions/parallel/workerpool/a-v/matmulSequential.html">matmulSequential</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(a: Float64Array, aRows: number, aCols: number, b: Float64Array, bCols: number): Float64Array</div>
+  </div>
+</div>
+<div class="func-card" id="MIN_WORKER_CHUNK" data-name="min_worker_chunk">
+  <div class="func-name">MIN_WORKER_CHUNK</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">MIN_WORKER_CHUNK(…)</div>
+  </div>
+</div>
+<div class="func-card" id="resolveDefaultWorkerScript" data-name="resolvedefaultworkerscript">
+  <div class="func-name"><a href="../reference/functions/parallel/workerpool/a-v/resolveDefaultWorkerScript.html">resolveDefaultWorkerScript</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(): Promise&lt;string | undefined&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="tensordotRange" data-name="tensordotrange">
+  <div class="func-name"><a href="../reference/functions/parallel/workerpool/a-v/tensordotRange.html">tensordotRange</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(a: Float64Array, aShape: readonly number[], b: Float64Array, bShape: readonly number[], axesA: readonly number[], axesB: readonly number[], resultShape: readonly number[], outStart: number, outEnd: number): Float64Array</div>
+  </div>
+</div>
+<div class="func-card" id="terminatePool" data-name="terminatepool">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/t-v/terminatePool.html">terminatePool</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">terminatePool</div>
+  </div>
+</div>
+<div class="func-card" id="toArrayData" data-name="toarraydata">
+  <div class="func-name"><a href="../reference/functions/parallel/workerpool/a-v/toArrayData.html">toArrayData</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">&lt;T = unknown&gt;(op: string, x: unknown): T[]</div>
+  </div>
+</div>
+<div class="func-card" id="toFloat64Data" data-name="tofloat64data">
+  <div class="func-name"><a href="../reference/functions/parallel/workerpool/a-v/toFloat64Data.html">toFloat64Data</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(op: string, x: unknown): Float64Array</div>
+  </div>
+</div>
+<div class="func-card" id="toInt32Data" data-name="toint32data">
+  <div class="func-name"><a href="../reference/functions/parallel/workerpool/a-v/toInt32Data.html">toInt32Data</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(op: string, x: unknown): Int32Array</div>
+  </div>
+</div>
+<div class="func-card" id="Transfer" data-name="transfer">
+  <div class="func-name">Transfer</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">new &lt;T = unknown&gt;(message: T, transfer: TransferableLike[]): TransferDescriptor&lt;T&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="transferArrayBuffer" data-name="transferarraybuffer">
+  <div class="func-name"><a href="../reference/functions/parallel/workerpool/a-v/transferArrayBuffer.html">transferArrayBuffer</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(buffer: ArrayBuffer): Transfer</div>
+  </div>
+</div>
+<div class="func-card" id="transferFloat64" data-name="transferfloat64">
+  <div class="func-name"><a href="../reference/functions/parallel/workerpool/a-v/transferFloat64.html">transferFloat64</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(array: Float64Array): Transfer</div>
+  </div>
+</div>
+<div class="func-card" id="transferTypedArray" data-name="transfertypedarray">
+  <div class="func-name"><a href="../reference/functions/parallel/workerpool/a-v/transferTypedArray.html">transferTypedArray</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(typedArray: ArrayBufferView &amp; { buffer: ArrayBuffer; }): Transfer</div>
+  </div>
+</div>
+<div class="func-card" id="viteDepsWorkerFallback" data-name="vitedepsworkerfallback">
+  <div class="func-name"><a href="../reference/functions/parallel/workerpool/a-v/viteDepsWorkerFallback.html">viteDepsWorkerFallback</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(sibling: { readonly href: string; }): string</div>
+  </div>
+</div>
 
 <footer>
-  <p>Generated 2026-12-25 from <a href="../API.html">the MathTS API index</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
+  <p>Generated 2026-12-26 from <a href="../API.html">the MathTS API index</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
 </footer>
 </div>
 <script>
-function filterFuncs() {
-  const q = document.getElementById('search').value.toLowerCase();
+function filterFuncs(value) {
+  const q = value.toLowerCase();
   document.querySelectorAll('.func-card').forEach(card => {
     card.style.display = (!q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
   });

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; vectorPotential</div>
 </header>
-<h1>vectorPotential</h1>
+<h1 id="vectorpotential">vectorPotential</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/vector-fields/symbolic-operators.ts"><code>functions/src/cas/vector-fields/symbolic-operators.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">vectorPotential(field: readonly SymInput[], vars: readonly string[]): [string, string, string] | null</code></pre>
 <p><strong>See Also:</strong> <a href="../a-1/ArcCurvature.html"><code>ArcCurvature</code></a> · <a href="../n-o/Normalize.html"><code>Normalize</code></a> · <a href="../g-h/hessian.html"><code>hessian</code></a> · <a href="../p-q/potential.html"><code>potential</code></a></p>
 <p>The vector potential of a divergence-free field.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>vectorPotential(field, vars)</code> finds the components <code>A</code> with <code>curl(A) = field</code> for a 3-component field and three variables; it returns <code>null</code> when the divergence of the field is not 0 or there is no closed form.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">vectorPotential([0, 0, '2*y'], ['x', 'y', 'z']); // =&gt; ['-y^2', '0', '0']</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-q/potential.html"><code>potential</code></a>, <a href="../c-2/curl.html"><code>curl</code></a>, <a href="../d-2/divergence.html"><code>divergence</code></a></p>
 </div>
 </body>

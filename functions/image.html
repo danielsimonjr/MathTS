@@ -1,0 +1,3095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>@danielsimonjr/mathts-image — MathTS Reference</title>
+<style>
+:root { --bg: #f2f4f8; --surface: #eff0f1; --surface-active: #d6d8da; --border: #c5c7c9;
+  --text: #222; --text-strong: #000; --text2: #5e5e5e; --accent: #1f70c2; --focus: #3584e4;
+  --green: #108024; --purple: #572be7; --orange: #a55c0e; --pink: #be3989; --red: #cf222e;
+  --code-bg: #eff0f1; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg: #2b2e33; --surface: #1e2024; --surface-active: #5d5d6a; --border: #9096a2;
+  --text: #f5f5f5; --text-strong: #fff; --text2: #dddddd; --accent: #00aff4; --focus: #4c97f2;
+  --green: #6cff87; --purple: #a280ff; --orange: #e07d13; --pink: #ff4db8; --red: #ff6b6b;
+  --code-bg: #1e2024; color-scheme: dark; } }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; font-size: 16px; background: var(--bg); color: var(--text); line-height: 1.6; }
+h1, h2, h3 { line-height: 1.2; color: var(--text-strong); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+*:focus-visible { outline: 2px solid var(--focus); }
+code, pre, .mono { font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+code { background: var(--code-bg); padding: 0.2em 0.4em; border-radius: 0.8em; font-size: 0.875rem; }
+.search-box { width: 100%; padding: 0.6rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 0.8em; color: var(--text); font-size: 1rem; margin: 1.5rem 0; }
+.search-box:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
+header { border-bottom: 1px solid var(--border); }
+footer { margin-top: 3rem; padding: 1rem 0; border-top: 1px solid var(--border); color: var(--text2); font-size: 0.85rem; text-align: center; }
+.container { max-width: 960px; margin: 0 auto; padding: 2rem; }
+header { padding-bottom: 1rem; margin-bottom: 2rem; }
+h1 { font-size: 1.75rem; font-weight: 600; }
+h1 span { color: var(--accent); }
+.breadcrumb { font-size: 0.85rem; color: var(--text2); margin-bottom: 0.5rem; }
+.breadcrumb a { color: var(--accent); text-decoration: none; }
+.cat-desc { color: var(--text2); margin-top: 0.5rem; }
+.cat-count { color: var(--text2); font-size: 0.75rem; font-weight: 400; }
+.func-card { background: var(--bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 1.25rem; margin-bottom: 1rem; }
+.func-card:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.func-name { font-size: 1.15rem; font-weight: 700; color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+.func-name a { color: inherit; }
+.func-desc { margin: 0.5rem 0; color: var(--text); }
+.func-section { margin-top: 0.75rem; }
+.func-section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text2); letter-spacing: 0.05em; margin-bottom: 0.25rem; }
+.example { background: var(--code-bg); border: 1px solid var(--border); padding: 10px; border-radius: 0.8em; font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; font-size: 0.875rem; margin-top: 0.25rem; color: var(--text); white-space: pre-wrap; }
+.meta { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.85rem; margin-top: 0.5rem; }
+.meta .k { color: var(--text2); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; margin-right: 0.35rem; }
+.types { color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+.accel { color: var(--orange); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+.undocumented { color: var(--text2); font-style: italic; }
+.prose { color: var(--text2); }
+h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div class="breadcrumb"><a href="../index.html">MathTS Reference</a> &rsaquo; @danielsimonjr/mathts-image</div>
+  <h1><span>@danielsimonjr/mathts-image</span> (375)</h1>
+  <p class="cat-desc">Image processing, morphology and transforms</p>
+</header>
+
+<input type="text" class="search-box" aria-label="Filter @danielsimonjr/mathts-image" placeholder="Filter @danielsimonjr/mathts-image..." oninput="filterFuncs(this.value)">
+<h2 class="cat-heading" id="cat-image">image <span class="cat-count">3</span></h2>
+<div class="func-card" id="maximumFilter" data-name="maximumfilter">
+  <div class="func-name"><a href="../reference/functions/functions/image/m/maximumFilter.html">maximumFilter</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">maximumFilter</div>
+  </div>
+</div>
+<div class="func-card" id="minimumFilter" data-name="minimumfilter">
+  <div class="func-name"><a href="../reference/functions/functions/image/m/minimumFilter.html">minimumFilter</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">minimumFilter</div>
+  </div>
+</div>
+<div class="func-card" id="padarray" data-name="padarray">
+  <div class="func-name"><a href="../reference/functions/functions/image/n-q/padarray.html">padarray</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">padarray</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-img-core">img-core <span class="cat-count">8</span></h2>
+<div class="func-card" id="centerOfMass" data-name="centerofmass">
+  <div class="func-name"><a href="../reference/functions/functions/image/c/centerOfMass.html">centerOfMass</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">centerOfMass</div>
+  </div>
+</div>
+<div class="func-card" id="convmtx2" data-name="convmtx2">
+  <div class="func-name"><a href="../reference/functions/functions/image/c/convmtx2.html">convmtx2</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">convmtx2</div>
+  </div>
+</div>
+<div class="func-card" id="integralBoxFilter" data-name="integralboxfilter">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-5/integralBoxFilter.html">integralBoxFilter</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">integralBoxFilter</div>
+  </div>
+</div>
+<div class="func-card" id="integralBoxFilter3" data-name="integralboxfilter3">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-5/integralBoxFilter3.html">integralBoxFilter3</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">integralBoxFilter3</div>
+  </div>
+</div>
+<div class="func-card" id="integralImage" data-name="integralimage">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-5/integralImage.html">integralImage</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">integralImage</div>
+  </div>
+</div>
+<div class="func-card" id="integralImage3" data-name="integralimage3">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-5/integralImage3.html">integralImage3</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">integralImage3</div>
+  </div>
+</div>
+<div class="func-card" id="otf2psf" data-name="otf2psf">
+  <div class="func-name"><a href="../reference/functions/functions/image/n-q/otf2psf.html">otf2psf</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">otf2psf</div>
+  </div>
+</div>
+<div class="func-card" id="psf2otf" data-name="psf2otf">
+  <div class="func-name"><a href="../reference/functions/functions/image/n-q/psf2otf.html">psf2otf</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">psf2otf</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-img-deconv">img-deconv <span class="cat-count">5</span></h2>
+<div class="func-card" id="deconvblind" data-name="deconvblind">
+  <div class="func-name"><a href="../reference/functions/functions/image/d-e/deconvblind.html">deconvblind</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">deconvblind</div>
+  </div>
+</div>
+<div class="func-card" id="deconvlucy" data-name="deconvlucy">
+  <div class="func-name"><a href="../reference/functions/functions/image/d-e/deconvlucy.html">deconvlucy</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">deconvlucy</div>
+  </div>
+</div>
+<div class="func-card" id="deconvreg" data-name="deconvreg">
+  <div class="func-name"><a href="../reference/functions/functions/image/d-e/deconvreg.html">deconvreg</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">deconvreg</div>
+  </div>
+</div>
+<div class="func-card" id="deconvwnr" data-name="deconvwnr">
+  <div class="func-name"><a href="../reference/functions/functions/image/d-e/deconvwnr.html">deconvwnr</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">deconvwnr</div>
+  </div>
+</div>
+<div class="func-card" id="edgetaper" data-name="edgetaper">
+  <div class="func-name"><a href="../reference/functions/functions/image/d-e/edgetaper.html">edgetaper</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">edgetaper</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-img-enhance">img-enhance <span class="cat-count">29</span></h2>
+<div class="func-card" id="adapthisteq" data-name="adapthisteq">
+  <div class="func-name"><a href="../reference/functions/functions/image/a/adapthisteq.html">adapthisteq</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">adapthisteq</div>
+  </div>
+</div>
+<div class="func-card" id="addnoise" data-name="addnoise">
+  <div class="func-name"><a href="../reference/functions/functions/image/a/addnoise.html">addnoise</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">addnoise</div>
+  </div>
+</div>
+<div class="func-card" id="burstinterpolant" data-name="burstinterpolant">
+  <div class="func-name"><a href="../reference/functions/functions/image/b-1/burstinterpolant.html">burstinterpolant</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">burstinterpolant</div>
+  </div>
+</div>
+<div class="func-card" id="bwareafilt" data-name="bwareafilt">
+  <div class="func-name"><a href="../reference/functions/functions/image/b-1/bwareafilt.html">bwareafilt</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bwareafilt</div>
+  </div>
+</div>
+<div class="func-card" id="bwpropfilt" data-name="bwpropfilt">
+  <div class="func-name"><a href="../reference/functions/functions/image/b-1/bwpropfilt.html">bwpropfilt</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bwpropfilt</div>
+  </div>
+</div>
+<div class="func-card" id="decorrstretch" data-name="decorrstretch">
+  <div class="func-name"><a href="../reference/functions/functions/image/d-e/decorrstretch.html">decorrstretch</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">decorrstretch</div>
+  </div>
+</div>
+<div class="func-card" id="histeq" data-name="histeq">
+  <div class="func-name"><a href="../reference/functions/functions/image/h/histeq.html">histeq</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">histeq</div>
+  </div>
+</div>
+<div class="func-card" id="imabsdiff" data-name="imabsdiff">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-1/imabsdiff.html">imabsdiff</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imabsdiff</div>
+  </div>
+</div>
+<div class="func-card" id="imadd" data-name="imadd">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-1/imadd.html">imadd</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imadd</div>
+  </div>
+</div>
+<div class="func-card" id="imadjust" data-name="imadjust">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-1/imadjust.html">imadjust</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imadjust</div>
+  </div>
+</div>
+<div class="func-card" id="imadjustn" data-name="imadjustn">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-1/imadjustn.html">imadjustn</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imadjustn</div>
+  </div>
+</div>
+<div class="func-card" id="imapplymatrix" data-name="imapplymatrix">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-3/imapplymatrix.html">imapplymatrix</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imapplymatrix</div>
+  </div>
+</div>
+<div class="func-card" id="imcomplement" data-name="imcomplement">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-3/imcomplement.html">imcomplement</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imcomplement</div>
+  </div>
+</div>
+<div class="func-card" id="imdivide" data-name="imdivide">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-4/imdivide.html">imdivide</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imdivide</div>
+  </div>
+</div>
+<div class="func-card" id="imflatfield" data-name="imflatfield">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-4/imflatfield.html">imflatfield</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imflatfield</div>
+  </div>
+</div>
+<div class="func-card" id="imhistmatch" data-name="imhistmatch">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-4/imhistmatch.html">imhistmatch</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imhistmatch</div>
+  </div>
+</div>
+<div class="func-card" id="imhistmatchn" data-name="imhistmatchn">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-4/imhistmatchn.html">imhistmatchn</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imhistmatchn</div>
+  </div>
+</div>
+<div class="func-card" id="imlincomb" data-name="imlincomb">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-4/imlincomb.html">imlincomb</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imlincomb</div>
+  </div>
+</div>
+<div class="func-card" id="imlocalbrighten" data-name="imlocalbrighten">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-4/imlocalbrighten.html">imlocalbrighten</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imlocalbrighten</div>
+  </div>
+</div>
+<div class="func-card" id="immultiply" data-name="immultiply">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-4/immultiply.html">immultiply</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">immultiply</div>
+  </div>
+</div>
+<div class="func-card" id="imnoise" data-name="imnoise">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-4/imnoise.html">imnoise</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imnoise</div>
+  </div>
+</div>
+<div class="func-card" id="imreducehaze" data-name="imreducehaze">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-5/imreducehaze.html">imreducehaze</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imreducehaze</div>
+  </div>
+</div>
+<div class="func-card" id="imsharpen" data-name="imsharpen">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-5/imsharpen.html">imsharpen</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imsharpen</div>
+  </div>
+</div>
+<div class="func-card" id="imsubtract" data-name="imsubtract">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-5/imsubtract.html">imsubtract</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imsubtract</div>
+  </div>
+</div>
+<div class="func-card" id="intlut" data-name="intlut">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-5/intlut.html">intlut</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">intlut</div>
+  </div>
+</div>
+<div class="func-card" id="localcontrast" data-name="localcontrast">
+  <div class="func-name"><a href="../reference/functions/functions/image/k-l/localcontrast.html">localcontrast</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">localcontrast</div>
+  </div>
+</div>
+<div class="func-card" id="locallapfilt" data-name="locallapfilt">
+  <div class="func-name"><a href="../reference/functions/functions/image/k-l/locallapfilt.html">locallapfilt</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">locallapfilt</div>
+  </div>
+</div>
+<div class="func-card" id="localtonemap" data-name="localtonemap">
+  <div class="func-name"><a href="../reference/functions/functions/image/k-l/localtonemap.html">localtonemap</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">localtonemap</div>
+  </div>
+</div>
+<div class="func-card" id="stretchlim" data-name="stretchlim">
+  <div class="func-name"><a href="../reference/functions/functions/image/s-v/stretchlim.html">stretchlim</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">stretchlim</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-img-features">img-features <span class="cat-count">9</span></h2>
+<div class="func-card" id="barcodeRecognize" data-name="barcoderecognize">
+  <div class="func-name"><a href="../reference/functions/functions/image/b-1/barcodeRecognize.html">barcodeRecognize</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">barcodeRecognize</div>
+  </div>
+</div>
+<div class="func-card" id="imageAlign" data-name="imagealign">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-1/imageAlign.html">imageAlign</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageAlign</div>
+  </div>
+</div>
+<div class="func-card" id="imageCorners" data-name="imagecorners">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-1/imageCorners.html">imageCorners</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageCorners</div>
+  </div>
+</div>
+<div class="func-card" id="imageCorrespondingPoints" data-name="imagecorrespondingpoints">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-1/imageCorrespondingPoints.html">imageCorrespondingPoints</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageCorrespondingPoints</div>
+  </div>
+</div>
+<div class="func-card" id="imageDisplacements" data-name="imagedisplacements">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-1/imageDisplacements.html">imageDisplacements</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageDisplacements</div>
+  </div>
+</div>
+<div class="func-card" id="imageFeatureTrack" data-name="imagefeaturetrack">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-2/imageFeatureTrack.html">imageFeatureTrack</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageFeatureTrack</div>
+  </div>
+</div>
+<div class="func-card" id="imageKeypoints" data-name="imagekeypoints">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-2/imageKeypoints.html">imageKeypoints</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageKeypoints</div>
+  </div>
+</div>
+<div class="func-card" id="imageLines" data-name="imagelines">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-2/imageLines.html">imageLines</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageLines</div>
+  </div>
+</div>
+<div class="func-card" id="imageStitch" data-name="imagestitch">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-3/imageStitch.html">imageStitch</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageStitch</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-img-geom">img-geom <span class="cat-count">16</span></h2>
+<div class="func-card" id="geometricTransform" data-name="geometrictransform">
+  <div class="func-name"><a href="../reference/functions/functions/image/g/geometricTransform.html">geometricTransform</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">geometricTransform</div>
+  </div>
+</div>
+<div class="func-card" id="imcrop" data-name="imcrop">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-3/imcrop.html">imcrop</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imcrop</div>
+  </div>
+</div>
+<div class="func-card" id="imcrop3" data-name="imcrop3">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-3/imcrop3.html">imcrop3</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imcrop3</div>
+  </div>
+</div>
+<div class="func-card" id="impyramid" data-name="impyramid">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-5/impyramid.html">impyramid</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">impyramid</div>
+  </div>
+</div>
+<div class="func-card" id="imresize" data-name="imresize">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-5/imresize.html">imresize</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imresize</div>
+  </div>
+</div>
+<div class="func-card" id="imresize3" data-name="imresize3">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-5/imresize3.html">imresize3</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imresize3</div>
+  </div>
+</div>
+<div class="func-card" id="imrotate" data-name="imrotate">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-5/imrotate.html">imrotate</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imrotate</div>
+  </div>
+</div>
+<div class="func-card" id="imrotate3" data-name="imrotate3">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-5/imrotate3.html">imrotate3</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imrotate3</div>
+  </div>
+</div>
+<div class="func-card" id="imtranslate" data-name="imtranslate">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-5/imtranslate.html">imtranslate</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imtranslate</div>
+  </div>
+</div>
+<div class="func-card" id="mapCoordinates" data-name="mapcoordinates">
+  <div class="func-name"><a href="../reference/functions/functions/image/m/mapCoordinates.html">mapCoordinates</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">mapCoordinates</div>
+  </div>
+</div>
+<div class="func-card" id="ndAffineTransform" data-name="ndaffinetransform">
+  <div class="func-name"><a href="../reference/functions/functions/image/n-q/ndAffineTransform.html">ndAffineTransform</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ndAffineTransform</div>
+  </div>
+</div>
+<div class="func-card" id="ndRotate" data-name="ndrotate">
+  <div class="func-name"><a href="../reference/functions/functions/image/n-q/ndRotate.html">ndRotate</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ndRotate</div>
+  </div>
+</div>
+<div class="func-card" id="ndShift" data-name="ndshift">
+  <div class="func-name"><a href="../reference/functions/functions/image/n-q/ndShift.html">ndShift</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ndShift</div>
+  </div>
+</div>
+<div class="func-card" id="ndZoom" data-name="ndzoom">
+  <div class="func-name"><a href="../reference/functions/functions/image/n-q/ndZoom.html">ndZoom</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ndZoom</div>
+  </div>
+</div>
+<div class="func-card" id="splineFilter" data-name="splinefilter">
+  <div class="func-name"><a href="../reference/functions/functions/image/s-v/splineFilter.html">splineFilter</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">splineFilter</div>
+  </div>
+</div>
+<div class="func-card" id="splineFilter1d" data-name="splinefilter1d">
+  <div class="func-name"><a href="../reference/functions/functions/image/s-v/splineFilter1d.html">splineFilter1d</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">splineFilter1d</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-img-kernels">img-kernels <span class="cat-count">9</span></h2>
+<div class="func-card" id="freqz2" data-name="freqz2">
+  <div class="func-name"><a href="../reference/functions/functions/image/f/freqz2.html">freqz2</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">freqz2</div>
+  </div>
+</div>
+<div class="func-card" id="fsamp2" data-name="fsamp2">
+  <div class="func-name"><a href="../reference/functions/functions/image/f/fsamp2.html">fsamp2</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fsamp2</div>
+  </div>
+</div>
+<div class="func-card" id="fspecial" data-name="fspecial">
+  <div class="func-name"><a href="../reference/functions/functions/image/f/fspecial.html">fspecial</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fspecial</div>
+  </div>
+</div>
+<div class="func-card" id="fspecial3" data-name="fspecial3">
+  <div class="func-name"><a href="../reference/functions/functions/image/f/fspecial3.html">fspecial3</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fspecial3</div>
+  </div>
+</div>
+<div class="func-card" id="ftrans2" data-name="ftrans2">
+  <div class="func-name"><a href="../reference/functions/functions/image/f/ftrans2.html">ftrans2</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ftrans2</div>
+  </div>
+</div>
+<div class="func-card" id="fwind1" data-name="fwind1">
+  <div class="func-name"><a href="../reference/functions/functions/image/f/fwind1.html">fwind1</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fwind1</div>
+  </div>
+</div>
+<div class="func-card" id="fwind2" data-name="fwind2">
+  <div class="func-name"><a href="../reference/functions/functions/image/f/fwind2.html">fwind2</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fwind2</div>
+  </div>
+</div>
+<div class="func-card" id="gabor" data-name="gabor">
+  <div class="func-name"><a href="../reference/functions/functions/image/g/gabor.html">gabor</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">gabor</div>
+  </div>
+</div>
+<div class="func-card" id="imgaborfilt" data-name="imgaborfilt">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-4/imgaborfilt.html">imgaborfilt</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imgaborfilt</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-img-label">img-label <span class="cat-count">9</span></h2>
+<div class="func-card" id="distanceTransformBf" data-name="distancetransformbf">
+  <div class="func-name"><a href="../reference/functions/functions/image/d-e/distanceTransformBf.html">distanceTransformBf</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">distanceTransformBf</div>
+  </div>
+</div>
+<div class="func-card" id="distanceTransformCdt" data-name="distancetransformcdt">
+  <div class="func-name"><a href="../reference/functions/functions/image/d-e/distanceTransformCdt.html">distanceTransformCdt</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">distanceTransformCdt</div>
+  </div>
+</div>
+<div class="func-card" id="distanceTransformEdt" data-name="distancetransformedt">
+  <div class="func-name"><a href="../reference/functions/functions/image/d-e/distanceTransformEdt.html">distanceTransformEdt</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">distanceTransformEdt</div>
+  </div>
+</div>
+<div class="func-card" id="findObjects" data-name="findobjects">
+  <div class="func-name"><a href="../reference/functions/functions/image/f/findObjects.html">findObjects</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">findObjects</div>
+  </div>
+</div>
+<div class="func-card" id="labeledComprehension" data-name="labeledcomprehension">
+  <div class="func-name"><a href="../reference/functions/functions/image/k-l/labeledComprehension.html">labeledComprehension</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">labeledComprehension</div>
+  </div>
+</div>
+<div class="func-card" id="ndLabel" data-name="ndlabel">
+  <div class="func-name"><a href="../reference/functions/functions/image/n-q/ndLabel.html">ndLabel</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ndLabel</div>
+  </div>
+</div>
+<div class="func-card" id="sumLabels" data-name="sumlabels">
+  <div class="func-name"><a href="../reference/functions/functions/image/s-v/sumLabels.html">sumLabels</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sumLabels</div>
+  </div>
+</div>
+<div class="func-card" id="valueIndices" data-name="valueindices">
+  <div class="func-name"><a href="../reference/functions/functions/image/s-v/valueIndices.html">valueIndices</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">valueIndices</div>
+  </div>
+</div>
+<div class="func-card" id="watershedIft" data-name="watershedift">
+  <div class="func-name"><a href="../reference/functions/functions/image/w-y/watershedIft.html">watershedIft</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">watershedIft</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-img-mathcad">img-mathcad <span class="cat-count">35</span></h2>
+<div class="func-card" id="blend" data-name="blend">
+  <div class="func-name"><a href="../reference/functions/functions/image/b-1/blend.html">blend</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">blend</div>
+  </div>
+</div>
+<div class="func-card" id="canny" data-name="canny">
+  <div class="func-name"><a href="../reference/functions/functions/image/c/canny.html">canny</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">canny</div>
+  </div>
+</div>
+<div class="func-card" id="centsmooth" data-name="centsmooth">
+  <div class="func-name"><a href="../reference/functions/functions/image/c/centsmooth.html">centsmooth</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">centsmooth</div>
+  </div>
+</div>
+<div class="func-card" id="cnvxhull" data-name="cnvxhull">
+  <div class="func-name"><a href="../reference/functions/functions/image/c/cnvxhull.html">cnvxhull</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">cnvxhull</div>
+  </div>
+</div>
+<div class="func-card" id="colgrad" data-name="colgrad">
+  <div class="func-name"><a href="../reference/functions/functions/image/c/colgrad.html">colgrad</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">colgrad</div>
+  </div>
+</div>
+<div class="func-card" id="compgrad" data-name="compgrad">
+  <div class="func-name"><a href="../reference/functions/functions/image/c/compgrad.html">compgrad</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">compgrad</div>
+  </div>
+</div>
+<div class="func-card" id="equalize" data-name="equalize">
+  <div class="func-name"><a href="../reference/functions/functions/image/d-e/equalize.html">equalize</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">equalize</div>
+  </div>
+</div>
+<div class="func-card" id="freichen" data-name="freichen">
+  <div class="func-name"><a href="../reference/functions/functions/image/f/freichen.html">freichen</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">freichen</div>
+  </div>
+</div>
+<div class="func-card" id="funcdeconv" data-name="funcdeconv">
+  <div class="func-name"><a href="../reference/functions/functions/image/f/funcdeconv.html">funcdeconv</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">funcdeconv</div>
+  </div>
+</div>
+<div class="func-card" id="funconv" data-name="funconv">
+  <div class="func-name"><a href="../reference/functions/functions/image/f/funconv.html">funconv</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">funconv</div>
+  </div>
+</div>
+<div class="func-card" id="funmap" data-name="funmap">
+  <div class="func-name"><a href="../reference/functions/functions/image/f/funmap.html">funmap</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">funmap</div>
+  </div>
+</div>
+<div class="func-card" id="getnoise" data-name="getnoise">
+  <div class="func-name"><a href="../reference/functions/functions/image/g/getnoise.html">getnoise</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">getnoise</div>
+  </div>
+</div>
+<div class="func-card" id="hist2d" data-name="hist2d">
+  <div class="func-name"><a href="../reference/functions/functions/image/h/hist2d.html">hist2d</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">hist2d</div>
+  </div>
+</div>
+<div class="func-card" id="hlsToRgb" data-name="hlstorgb">
+  <div class="func-name"><a href="../reference/functions/functions/image/h/hlsToRgb.html">hlsToRgb</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">hlsToRgb</div>
+  </div>
+</div>
+<div class="func-card" id="hsvToRgb" data-name="hsvtorgb">
+  <div class="func-name"><a href="../reference/functions/functions/image/h/hsvToRgb.html">hsvToRgb</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">hsvToRgb</div>
+  </div>
+</div>
+<div class="func-card" id="imhist" data-name="imhist">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-4/imhist.html">imhist</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imhist</div>
+  </div>
+</div>
+<div class="func-card" id="imhist2" data-name="imhist2">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-4/imhist2.html">imhist2</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imhist2</div>
+  </div>
+</div>
+<div class="func-card" id="invertimage" data-name="invertimage">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-5/invertimage.html">invertimage</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">invertimage</div>
+  </div>
+</div>
+<div class="func-card" id="kirsch" data-name="kirsch">
+  <div class="func-name"><a href="../reference/functions/functions/image/k-l/kirsch.html">kirsch</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">kirsch</div>
+  </div>
+</div>
+<div class="func-card" id="levelmap" data-name="levelmap">
+  <div class="func-name"><a href="../reference/functions/functions/image/k-l/levelmap.html">levelmap</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">levelmap</div>
+  </div>
+</div>
+<div class="func-card" id="mask" data-name="mask">
+  <div class="func-name"><a href="../reference/functions/functions/image/m/mask.html">mask</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">mask</div>
+  </div>
+</div>
+<div class="func-card" id="matconv" data-name="matconv">
+  <div class="func-name"><a href="../reference/functions/functions/image/m/matconv.html">matconv</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matconv</div>
+  </div>
+</div>
+<div class="func-card" id="matdeconv" data-name="matdeconv">
+  <div class="func-name"><a href="../reference/functions/functions/image/m/matdeconv.html">matdeconv</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matdeconv</div>
+  </div>
+</div>
+<div class="func-card" id="replaceGray" data-name="replacegray">
+  <div class="func-name"><a href="../reference/functions/functions/image/r/replaceGray.html">replaceGray</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">replaceGray</div>
+  </div>
+</div>
+<div class="func-card" id="rgbToHls" data-name="rgbtohls">
+  <div class="func-name"><a href="../reference/functions/functions/image/r/rgbToHls.html">rgbToHls</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">rgbToHls</div>
+  </div>
+</div>
+<div class="func-card" id="rgbToHsv" data-name="rgbtohsv">
+  <div class="func-name"><a href="../reference/functions/functions/image/r/rgbToHsv.html">rgbToHsv</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">rgbToHsv</div>
+  </div>
+</div>
+<div class="func-card" id="rgbToYcbcr" data-name="rgbtoycbcr">
+  <div class="func-name"><a href="../reference/functions/functions/image/r/rgbToYcbcr.html">rgbToYcbcr</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">rgbToYcbcr</div>
+  </div>
+</div>
+<div class="func-card" id="rgbToYiq" data-name="rgbtoyiq">
+  <div class="func-name"><a href="../reference/functions/functions/image/r/rgbToYiq.html">rgbToYiq</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">rgbToYiq</div>
+  </div>
+</div>
+<div class="func-card" id="roberts" data-name="roberts">
+  <div class="func-name"><a href="../reference/functions/functions/image/r/roberts.html">roberts</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">roberts</div>
+  </div>
+</div>
+<div class="func-card" id="robinson3" data-name="robinson3">
+  <div class="func-name"><a href="../reference/functions/functions/image/r/robinson3.html">robinson3</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">robinson3</div>
+  </div>
+</div>
+<div class="func-card" id="robinson5" data-name="robinson5">
+  <div class="func-name"><a href="../reference/functions/functions/image/r/robinson5.html">robinson5</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">robinson5</div>
+  </div>
+</div>
+<div class="func-card" id="rowgrad" data-name="rowgrad">
+  <div class="func-name"><a href="../reference/functions/functions/image/r/rowgrad.html">rowgrad</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">rowgrad</div>
+  </div>
+</div>
+<div class="func-card" id="subcolor" data-name="subcolor">
+  <div class="func-name"><a href="../reference/functions/functions/image/s-v/subcolor.html">subcolor</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">subcolor</div>
+  </div>
+</div>
+<div class="func-card" id="ycbcrToRgb" data-name="ycbcrtorgb">
+  <div class="func-name"><a href="../reference/functions/functions/image/w-y/ycbcrToRgb.html">ycbcrToRgb</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ycbcrToRgb</div>
+  </div>
+</div>
+<div class="func-card" id="yiqToRgb" data-name="yiqtorgb">
+  <div class="func-name"><a href="../reference/functions/functions/image/w-y/yiqToRgb.html">yiqToRgb</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">yiqToRgb</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-img-mathimage">img-mathimage <span class="cat-count">26</span></h2>
+<div class="func-card" id="concomp" data-name="concomp">
+  <div class="func-name"><a href="../reference/functions/functions/image/c/concomp.html">concomp</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">concomp</div>
+  </div>
+</div>
+<div class="func-card" id="distform" data-name="distform">
+  <div class="func-name"><a href="../reference/functions/functions/image/d-e/distform.html">distform</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">distform</div>
+  </div>
+</div>
+<div class="func-card" id="extractColorPlane" data-name="extractcolorplane">
+  <div class="func-name"><a href="../reference/functions/functions/image/d-e/extractColorPlane.html">extractColorPlane</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">extractColorPlane</div>
+  </div>
+</div>
+<div class="func-card" id="grayClose" data-name="grayclose">
+  <div class="func-name"><a href="../reference/functions/functions/image/g/grayClose.html">grayClose</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">grayClose</div>
+  </div>
+</div>
+<div class="func-card" id="grayDilate" data-name="graydilate">
+  <div class="func-name"><a href="../reference/functions/functions/image/g/grayDilate.html">grayDilate</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">grayDilate</div>
+  </div>
+</div>
+<div class="func-card" id="grayErode" data-name="grayerode">
+  <div class="func-name"><a href="../reference/functions/functions/image/g/grayErode.html">grayErode</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">grayErode</div>
+  </div>
+</div>
+<div class="func-card" id="grayOpen" data-name="grayopen">
+  <div class="func-name"><a href="../reference/functions/functions/image/g/grayOpen.html">grayOpen</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">grayOpen</div>
+  </div>
+</div>
+<div class="func-card" id="grayToRgb" data-name="graytorgb">
+  <div class="func-name"><a href="../reference/functions/functions/image/g/grayToRgb.html">grayToRgb</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">grayToRgb</div>
+  </div>
+</div>
+<div class="func-card" id="horzflip" data-name="horzflip">
+  <div class="func-name"><a href="../reference/functions/functions/image/h/horzflip.html">horzflip</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">horzflip</div>
+  </div>
+</div>
+<div class="func-card" id="imageBinarize" data-name="imagebinarize">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-1/imageBinarize.html">imageBinarize</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageBinarize</div>
+  </div>
+</div>
+<div class="func-card" id="imageClose" data-name="imageclose">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-1/imageClose.html">imageClose</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageClose</div>
+  </div>
+</div>
+<div class="func-card" id="imageDilate" data-name="imagedilate">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-1/imageDilate.html">imageDilate</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageDilate</div>
+  </div>
+</div>
+<div class="func-card" id="imageErode" data-name="imageerode">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-2/imageErode.html">imageErode</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageErode</div>
+  </div>
+</div>
+<div class="func-card" id="imageOpen" data-name="imageopen">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-2/imageOpen.html">imageOpen</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageOpen</div>
+  </div>
+</div>
+<div class="func-card" id="imageScale" data-name="imagescale">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-2/imageScale.html">imageScale</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageScale</div>
+  </div>
+</div>
+<div class="func-card" id="imageSkeleton" data-name="imageskeleton">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-3/imageSkeleton.html">imageSkeleton</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageSkeleton</div>
+  </div>
+</div>
+<div class="func-card" id="imageThin" data-name="imagethin">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-3/imageThin.html">imageThin</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageThin</div>
+  </div>
+</div>
+<div class="func-card" id="imageThreshold" data-name="imagethreshold">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-3/imageThreshold.html">imageThreshold</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageThreshold</div>
+  </div>
+</div>
+<div class="func-card" id="imageTranslate" data-name="imagetranslate">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-3/imageTranslate.html">imageTranslate</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageTranslate</div>
+  </div>
+</div>
+<div class="func-card" id="momentInvariant" data-name="momentinvariant">
+  <div class="func-name"><a href="../reference/functions/functions/image/m/momentInvariant.html">momentInvariant</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">momentInvariant</div>
+  </div>
+</div>
+<div class="func-card" id="putregion" data-name="putregion">
+  <div class="func-name"><a href="../reference/functions/functions/image/n-q/putregion.html">putregion</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">putregion</div>
+  </div>
+</div>
+<div class="func-card" id="regGrow" data-name="reggrow">
+  <div class="func-name"><a href="../reference/functions/functions/image/r/regGrow.html">regGrow</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">regGrow</div>
+  </div>
+</div>
+<div class="func-card" id="rgbToGray" data-name="rgbtogray">
+  <div class="func-name"><a href="../reference/functions/functions/image/r/rgbToGray.html">rgbToGray</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">rgbToGray</div>
+  </div>
+</div>
+<div class="func-card" id="SHAPE_FEATURE_COLUMNS" data-name="shape_feature_columns">
+  <div class="func-name">SHAPE_FEATURE_COLUMNS</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">SHAPE_FEATURE_COLUMNS</div>
+  </div>
+</div>
+<div class="func-card" id="shapeFeatures" data-name="shapefeatures">
+  <div class="func-name"><a href="../reference/functions/functions/image/s-v/shapeFeatures.html">shapeFeatures</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">shapeFeatures</div>
+  </div>
+</div>
+<div class="func-card" id="vertflip" data-name="vertflip">
+  <div class="func-name"><a href="../reference/functions/functions/image/s-v/vertflip.html">vertflip</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">vertflip</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-img-morph">img-morph <span class="cat-count">45</span></h2>
+<div class="func-card" id="applylut" data-name="applylut">
+  <div class="func-name"><a href="../reference/functions/functions/image/a/applylut.html">applylut</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">applylut</div>
+  </div>
+</div>
+<div class="func-card" id="binaryClosing" data-name="binaryclosing">
+  <div class="func-name"><a href="../reference/functions/functions/image/b-1/binaryClosing.html">binaryClosing</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">binaryClosing</div>
+  </div>
+</div>
+<div class="func-card" id="binaryDilation" data-name="binarydilation">
+  <div class="func-name"><a href="../reference/functions/functions/image/b-1/binaryDilation.html">binaryDilation</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">binaryDilation</div>
+  </div>
+</div>
+<div class="func-card" id="binaryErosion" data-name="binaryerosion">
+  <div class="func-name"><a href="../reference/functions/functions/image/b-1/binaryErosion.html">binaryErosion</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">binaryErosion</div>
+  </div>
+</div>
+<div class="func-card" id="binaryFillHoles" data-name="binaryfillholes">
+  <div class="func-name"><a href="../reference/functions/functions/image/b-1/binaryFillHoles.html">binaryFillHoles</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">binaryFillHoles</div>
+  </div>
+</div>
+<div class="func-card" id="binaryHitOrMiss" data-name="binaryhitormiss">
+  <div class="func-name"><a href="../reference/functions/functions/image/b-1/binaryHitOrMiss.html">binaryHitOrMiss</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">binaryHitOrMiss</div>
+  </div>
+</div>
+<div class="func-card" id="binaryOpening" data-name="binaryopening">
+  <div class="func-name"><a href="../reference/functions/functions/image/b-1/binaryOpening.html">binaryOpening</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">binaryOpening</div>
+  </div>
+</div>
+<div class="func-card" id="binaryPropagation" data-name="binarypropagation">
+  <div class="func-name"><a href="../reference/functions/functions/image/b-1/binaryPropagation.html">binaryPropagation</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">binaryPropagation</div>
+  </div>
+</div>
+<div class="func-card" id="bwhitmiss" data-name="bwhitmiss">
+  <div class="func-name"><a href="../reference/functions/functions/image/b-1/bwhitmiss.html">bwhitmiss</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bwhitmiss</div>
+  </div>
+</div>
+<div class="func-card" id="bwlookup" data-name="bwlookup">
+  <div class="func-name"><a href="../reference/functions/functions/image/b-1/bwlookup.html">bwlookup</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bwlookup</div>
+  </div>
+</div>
+<div class="func-card" id="bwmorph" data-name="bwmorph">
+  <div class="func-name"><a href="../reference/functions/functions/image/b-1/bwmorph.html">bwmorph</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bwmorph</div>
+  </div>
+</div>
+<div class="func-card" id="bwmorph3" data-name="bwmorph3">
+  <div class="func-name"><a href="../reference/functions/functions/image/b-1/bwmorph3.html">bwmorph3</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bwmorph3</div>
+  </div>
+</div>
+<div class="func-card" id="bwpack" data-name="bwpack">
+  <div class="func-name"><a href="../reference/functions/functions/image/b-1/bwpack.html">bwpack</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bwpack</div>
+  </div>
+</div>
+<div class="func-card" id="bwperim" data-name="bwperim">
+  <div class="func-name"><a href="../reference/functions/functions/image/b-1/bwperim.html">bwperim</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bwperim</div>
+  </div>
+</div>
+<div class="func-card" id="bwskel" data-name="bwskel">
+  <div class="func-name"><a href="../reference/functions/functions/image/b-2/bwskel.html">bwskel</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bwskel</div>
+  </div>
+</div>
+<div class="func-card" id="bwulterode" data-name="bwulterode">
+  <div class="func-name"><a href="../reference/functions/functions/image/b-2/bwulterode.html">bwulterode</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bwulterode</div>
+  </div>
+</div>
+<div class="func-card" id="bwunpack" data-name="bwunpack">
+  <div class="func-name"><a href="../reference/functions/functions/image/b-2/bwunpack.html">bwunpack</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bwunpack</div>
+  </div>
+</div>
+<div class="func-card" id="conndef" data-name="conndef">
+  <div class="func-name"><a href="../reference/functions/functions/image/c/conndef.html">conndef</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">conndef</div>
+  </div>
+</div>
+<div class="func-card" id="generateBinaryStructure" data-name="generatebinarystructure">
+  <div class="func-name"><a href="../reference/functions/functions/image/g/generateBinaryStructure.html">generateBinaryStructure</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">generateBinaryStructure</div>
+  </div>
+</div>
+<div class="func-card" id="greyClosing" data-name="greyclosing">
+  <div class="func-name"><a href="../reference/functions/functions/image/g/greyClosing.html">greyClosing</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">greyClosing</div>
+  </div>
+</div>
+<div class="func-card" id="greyDilation" data-name="greydilation">
+  <div class="func-name"><a href="../reference/functions/functions/image/g/greyDilation.html">greyDilation</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">greyDilation</div>
+  </div>
+</div>
+<div class="func-card" id="greyErosion" data-name="greyerosion">
+  <div class="func-name"><a href="../reference/functions/functions/image/g/greyErosion.html">greyErosion</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">greyErosion</div>
+  </div>
+</div>
+<div class="func-card" id="greyOpening" data-name="greyopening">
+  <div class="func-name"><a href="../reference/functions/functions/image/g/greyOpening.html">greyOpening</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">greyOpening</div>
+  </div>
+</div>
+<div class="func-card" id="imbothat" data-name="imbothat">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-3/imbothat.html">imbothat</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imbothat</div>
+  </div>
+</div>
+<div class="func-card" id="imclearborder" data-name="imclearborder">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-3/imclearborder.html">imclearborder</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imclearborder</div>
+  </div>
+</div>
+<div class="func-card" id="imclose" data-name="imclose">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-3/imclose.html">imclose</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imclose</div>
+  </div>
+</div>
+<div class="func-card" id="imdilate" data-name="imdilate">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-4/imdilate.html">imdilate</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imdilate</div>
+  </div>
+</div>
+<div class="func-card" id="imerode" data-name="imerode">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-4/imerode.html">imerode</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imerode</div>
+  </div>
+</div>
+<div class="func-card" id="imextendedmax" data-name="imextendedmax">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-4/imextendedmax.html">imextendedmax</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imextendedmax</div>
+  </div>
+</div>
+<div class="func-card" id="imextendedmin" data-name="imextendedmin">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-4/imextendedmin.html">imextendedmin</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imextendedmin</div>
+  </div>
+</div>
+<div class="func-card" id="imfill" data-name="imfill">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-4/imfill.html">imfill</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imfill</div>
+  </div>
+</div>
+<div class="func-card" id="imhmax" data-name="imhmax">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-4/imhmax.html">imhmax</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imhmax</div>
+  </div>
+</div>
+<div class="func-card" id="imhmin" data-name="imhmin">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-4/imhmin.html">imhmin</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imhmin</div>
+  </div>
+</div>
+<div class="func-card" id="imimposemin" data-name="imimposemin">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-4/imimposemin.html">imimposemin</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imimposemin</div>
+  </div>
+</div>
+<div class="func-card" id="imkeepborder" data-name="imkeepborder">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-4/imkeepborder.html">imkeepborder</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imkeepborder</div>
+  </div>
+</div>
+<div class="func-card" id="imopen" data-name="imopen">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-5/imopen.html">imopen</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imopen</div>
+  </div>
+</div>
+<div class="func-card" id="imreconstruct" data-name="imreconstruct">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-5/imreconstruct.html">imreconstruct</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imreconstruct</div>
+  </div>
+</div>
+<div class="func-card" id="imregionalmax" data-name="imregionalmax">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-5/imregionalmax.html">imregionalmax</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imregionalmax</div>
+  </div>
+</div>
+<div class="func-card" id="imregionalmin" data-name="imregionalmin">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-5/imregionalmin.html">imregionalmin</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imregionalmin</div>
+  </div>
+</div>
+<div class="func-card" id="imtophat" data-name="imtophat">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-5/imtophat.html">imtophat</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imtophat</div>
+  </div>
+</div>
+<div class="func-card" id="makelut" data-name="makelut">
+  <div class="func-name"><a href="../reference/functions/functions/image/m/makelut.html">makelut</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">makelut</div>
+  </div>
+</div>
+<div class="func-card" id="morphologicalGradient" data-name="morphologicalgradient">
+  <div class="func-name"><a href="../reference/functions/functions/image/m/morphologicalGradient.html">morphologicalGradient</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">morphologicalGradient</div>
+  </div>
+</div>
+<div class="func-card" id="morphologicalLaplace" data-name="morphologicallaplace">
+  <div class="func-name"><a href="../reference/functions/functions/image/m/morphologicalLaplace.html">morphologicalLaplace</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">morphologicalLaplace</div>
+  </div>
+</div>
+<div class="func-card" id="offsetstrel" data-name="offsetstrel">
+  <div class="func-name"><a href="../reference/functions/functions/image/n-q/offsetstrel.html">offsetstrel</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">offsetstrel</div>
+  </div>
+</div>
+<div class="func-card" id="strel" data-name="strel">
+  <div class="func-name"><a href="../reference/functions/functions/image/s-v/strel.html">strel</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">strel</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-img-ndimage">img-ndimage <span class="cat-count">31</span></h2>
+<div class="func-card" id="blackTophat" data-name="blacktophat">
+  <div class="func-name"><a href="../reference/functions/functions/image/b-1/blackTophat.html">blackTophat</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">blackTophat</div>
+  </div>
+</div>
+<div class="func-card" id="convolve1d" data-name="convolve1d">
+  <div class="func-name"><a href="../reference/functions/functions/image/c/convolve1d.html">convolve1d</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">convolve1d</div>
+  </div>
+</div>
+<div class="func-card" id="correlate1d" data-name="correlate1d">
+  <div class="func-name"><a href="../reference/functions/functions/image/c/correlate1d.html">correlate1d</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">correlate1d</div>
+  </div>
+</div>
+<div class="func-card" id="gaussianGradientMagnitude" data-name="gaussiangradientmagnitude">
+  <div class="func-name"><a href="../reference/functions/functions/image/g/gaussianGradientMagnitude.html">gaussianGradientMagnitude</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">gaussianGradientMagnitude</div>
+  </div>
+</div>
+<div class="func-card" id="gaussianLaplace" data-name="gaussianlaplace">
+  <div class="func-name"><a href="../reference/functions/functions/image/g/gaussianLaplace.html">gaussianLaplace</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">gaussianLaplace</div>
+  </div>
+</div>
+<div class="func-card" id="genericFilter" data-name="genericfilter">
+  <div class="func-name"><a href="../reference/functions/functions/image/g/genericFilter.html">genericFilter</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">genericFilter</div>
+  </div>
+</div>
+<div class="func-card" id="genericFilter1d" data-name="genericfilter1d">
+  <div class="func-name"><a href="../reference/functions/functions/image/g/genericFilter1d.html">genericFilter1d</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">genericFilter1d</div>
+  </div>
+</div>
+<div class="func-card" id="genericGradientMagnitude" data-name="genericgradientmagnitude">
+  <div class="func-name"><a href="../reference/functions/functions/image/g/genericGradientMagnitude.html">genericGradientMagnitude</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">genericGradientMagnitude</div>
+  </div>
+</div>
+<div class="func-card" id="genericLaplace" data-name="genericlaplace">
+  <div class="func-name"><a href="../reference/functions/functions/image/g/genericLaplace.html">genericLaplace</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">genericLaplace</div>
+  </div>
+</div>
+<div class="func-card" id="iterateStructure" data-name="iteratestructure">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-5/iterateStructure.html">iterateStructure</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">iterateStructure</div>
+  </div>
+</div>
+<div class="func-card" id="labeledExtrema" data-name="labeledextrema">
+  <div class="func-name"><a href="../reference/functions/functions/image/k-l/labeledExtrema.html">labeledExtrema</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">labeledExtrema</div>
+  </div>
+</div>
+<div class="func-card" id="labeledHistogram" data-name="labeledhistogram">
+  <div class="func-name"><a href="../reference/functions/functions/image/k-l/labeledHistogram.html">labeledHistogram</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">labeledHistogram</div>
+  </div>
+</div>
+<div class="func-card" id="labeledMaximum" data-name="labeledmaximum">
+  <div class="func-name"><a href="../reference/functions/functions/image/k-l/labeledMaximum.html">labeledMaximum</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">labeledMaximum</div>
+  </div>
+</div>
+<div class="func-card" id="labeledMaximumPosition" data-name="labeledmaximumposition">
+  <div class="func-name"><a href="../reference/functions/functions/image/k-l/labeledMaximumPosition.html">labeledMaximumPosition</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">labeledMaximumPosition</div>
+  </div>
+</div>
+<div class="func-card" id="labeledMean" data-name="labeledmean">
+  <div class="func-name"><a href="../reference/functions/functions/image/k-l/labeledMean.html">labeledMean</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">labeledMean</div>
+  </div>
+</div>
+<div class="func-card" id="labeledMedian" data-name="labeledmedian">
+  <div class="func-name"><a href="../reference/functions/functions/image/k-l/labeledMedian.html">labeledMedian</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">labeledMedian</div>
+  </div>
+</div>
+<div class="func-card" id="labeledMinimum" data-name="labeledminimum">
+  <div class="func-name"><a href="../reference/functions/functions/image/k-l/labeledMinimum.html">labeledMinimum</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">labeledMinimum</div>
+  </div>
+</div>
+<div class="func-card" id="labeledMinimumPosition" data-name="labeledminimumposition">
+  <div class="func-name"><a href="../reference/functions/functions/image/k-l/labeledMinimumPosition.html">labeledMinimumPosition</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">labeledMinimumPosition</div>
+  </div>
+</div>
+<div class="func-card" id="labeledStandardDeviation" data-name="labeledstandarddeviation">
+  <div class="func-name"><a href="../reference/functions/functions/image/k-l/labeledStandardDeviation.html">labeledStandardDeviation</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">labeledStandardDeviation</div>
+  </div>
+</div>
+<div class="func-card" id="labeledSum" data-name="labeledsum">
+  <div class="func-name"><a href="../reference/functions/functions/image/k-l/labeledSum.html">labeledSum</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">labeledSum</div>
+  </div>
+</div>
+<div class="func-card" id="labeledVariance" data-name="labeledvariance">
+  <div class="func-name"><a href="../reference/functions/functions/image/k-l/labeledVariance.html">labeledVariance</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">labeledVariance</div>
+  </div>
+</div>
+<div class="func-card" id="maximumFilter1d" data-name="maximumfilter1d">
+  <div class="func-name"><a href="../reference/functions/functions/image/m/maximumFilter1d.html">maximumFilter1d</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">maximumFilter1d</div>
+  </div>
+</div>
+<div class="func-card" id="minimumFilter1d" data-name="minimumfilter1d">
+  <div class="func-name"><a href="../reference/functions/functions/image/m/minimumFilter1d.html">minimumFilter1d</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">minimumFilter1d</div>
+  </div>
+</div>
+<div class="func-card" id="ndLaplace" data-name="ndlaplace">
+  <div class="func-name"><a href="../reference/functions/functions/image/n-q/ndLaplace.html">ndLaplace</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ndLaplace</div>
+  </div>
+</div>
+<div class="func-card" id="percentileFilter" data-name="percentilefilter">
+  <div class="func-name"><a href="../reference/functions/functions/image/n-q/percentileFilter.html">percentileFilter</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">percentileFilter</div>
+  </div>
+</div>
+<div class="func-card" id="prewitt" data-name="prewitt">
+  <div class="func-name"><a href="../reference/functions/functions/image/n-q/prewitt.html">prewitt</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">prewitt</div>
+  </div>
+</div>
+<div class="func-card" id="quantfilt" data-name="quantfilt">
+  <div class="func-name"><a href="../reference/functions/functions/image/n-q/quantfilt.html">quantfilt</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">quantfilt</div>
+  </div>
+</div>
+<div class="func-card" id="rankFilter" data-name="rankfilter">
+  <div class="func-name"><a href="../reference/functions/functions/image/r/rankFilter.html">rankFilter</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">rankFilter</div>
+  </div>
+</div>
+<div class="func-card" id="uniformFilter1d" data-name="uniformfilter1d">
+  <div class="func-name"><a href="../reference/functions/functions/image/s-v/uniformFilter1d.html">uniformFilter1d</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">uniformFilter1d</div>
+  </div>
+</div>
+<div class="func-card" id="vectorizedFilter" data-name="vectorizedfilter">
+  <div class="func-name"><a href="../reference/functions/functions/image/s-v/vectorizedFilter.html">vectorizedFilter</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">vectorizedFilter</div>
+  </div>
+</div>
+<div class="func-card" id="whiteTophat" data-name="whitetophat">
+  <div class="func-name"><a href="../reference/functions/functions/image/w-y/whiteTophat.html">whiteTophat</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">whiteTophat</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-img-objects">img-objects <span class="cat-count">63</span></h2>
+<div class="func-card" id="arrayComponents" data-name="arraycomponents">
+  <div class="func-name"><a href="../reference/functions/functions/image/a/arrayComponents.html">arrayComponents</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">arrayComponents</div>
+  </div>
+</div>
+<div class="func-card" id="blur" data-name="blur">
+  <div class="func-name"><a href="../reference/functions/functions/image/b-1/blur.html">blur</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">blur</div>
+  </div>
+</div>
+<div class="func-card" id="borderDimensions" data-name="borderdimensions">
+  <div class="func-name"><a href="../reference/functions/functions/image/b-1/borderDimensions.html">borderDimensions</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">borderDimensions</div>
+  </div>
+</div>
+<div class="func-card" id="brightnessEqualize" data-name="brightnessequalize">
+  <div class="func-name"><a href="../reference/functions/functions/image/b-1/brightnessEqualize.html">brightnessEqualize</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">brightnessEqualize</div>
+  </div>
+</div>
+<div class="func-card" id="colorRules" data-name="colorrules">
+  <div class="func-name"><a href="../reference/functions/functions/image/c/colorRules.html">colorRules</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">colorRules</div>
+  </div>
+</div>
+<div class="func-card" id="commonestFilter" data-name="commonestfilter">
+  <div class="func-name"><a href="../reference/functions/functions/image/c/commonestFilter.html">commonestFilter</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">commonestFilter</div>
+  </div>
+</div>
+<div class="func-card" id="currentImage" data-name="currentimage">
+  <div class="func-name"><a href="../reference/functions/functions/image/c/currentImage.html">currentImage</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">currentImage</div>
+  </div>
+</div>
+<div class="func-card" id="curvatureFlowFilter" data-name="curvatureflowfilter">
+  <div class="func-name"><a href="../reference/functions/functions/image/c/curvatureFlowFilter.html">curvatureFlowFilter</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">curvatureFlowFilter</div>
+  </div>
+</div>
+<div class="func-card" id="darker" data-name="darker">
+  <div class="func-name"><a href="../reference/functions/functions/image/d-e/darker.html">darker</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">darker</div>
+  </div>
+</div>
+<div class="func-card" id="fourierDCTFilter" data-name="fourierdctfilter">
+  <div class="func-name"><a href="../reference/functions/functions/image/f/fourierDCTFilter.html">fourierDCTFilter</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fourierDCTFilter</div>
+  </div>
+</div>
+<div class="func-card" id="gaborFilter" data-name="gaborfilter">
+  <div class="func-name"><a href="../reference/functions/functions/image/g/gaborFilter.html">gaborFilter</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">gaborFilter</div>
+  </div>
+</div>
+<div class="func-card" id="gradientOrientationFilter" data-name="gradientorientationfilter">
+  <div class="func-name"><a href="../reference/functions/functions/image/g/gradientOrientationFilter.html">gradientOrientationFilter</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">gradientOrientationFilter</div>
+  </div>
+</div>
+<div class="func-card" id="harmonicMeanFilter" data-name="harmonicmeanfilter">
+  <div class="func-name"><a href="../reference/functions/functions/image/h/harmonicMeanFilter.html">harmonicMeanFilter</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">harmonicMeanFilter</div>
+  </div>
+</div>
+<div class="func-card" id="histogramTransform" data-name="histogramtransform">
+  <div class="func-name"><a href="../reference/functions/functions/image/h/histogramTransform.html">histogramTransform</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">histogramTransform</div>
+  </div>
+</div>
+<div class="func-card" id="image" data-name="image">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-1/image.html">image</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">image</div>
+  </div>
+</div>
+<div class="func-card" id="imageAdd" data-name="imageadd">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-1/imageAdd.html">imageAdd</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageAdd</div>
+  </div>
+</div>
+<div class="func-card" id="imageApply" data-name="imageapply">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-1/imageApply.html">imageApply</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageApply</div>
+  </div>
+</div>
+<div class="func-card" id="imageApplyIndexed" data-name="imageapplyindexed">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-1/imageApplyIndexed.html">imageApplyIndexed</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageApplyIndexed</div>
+  </div>
+</div>
+<div class="func-card" id="imageAssemble" data-name="imageassemble">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-1/imageAssemble.html">imageAssemble</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageAssemble</div>
+  </div>
+</div>
+<div class="func-card" id="imageCases" data-name="imagecases">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-1/imageCases.html">imageCases</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageCases</div>
+  </div>
+</div>
+<div class="func-card" id="imageClip" data-name="imageclip">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-1/imageClip.html">imageClip</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageClip</div>
+  </div>
+</div>
+<div class="func-card" id="imageCompose" data-name="imagecompose">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-1/imageCompose.html">imageCompose</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageCompose</div>
+  </div>
+</div>
+<div class="func-card" id="imageContents" data-name="imagecontents">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-1/imageContents.html">imageContents</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageContents</div>
+  </div>
+</div>
+<div class="func-card" id="imageCrop" data-name="imagecrop">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-1/imageCrop.html">imageCrop</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageCrop</div>
+  </div>
+</div>
+<div class="func-card" id="imageDeconvolve" data-name="imagedeconvolve">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-1/imageDeconvolve.html">imageDeconvolve</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageDeconvolve</div>
+  </div>
+</div>
+<div class="func-card" id="imageDistance" data-name="imagedistance">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-2/imageDistance.html">imageDistance</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageDistance</div>
+  </div>
+</div>
+<div class="func-card" id="imageEffect" data-name="imageeffect">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-2/imageEffect.html">imageEffect</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageEffect</div>
+  </div>
+</div>
+<div class="func-card" id="imageFilter" data-name="imagefilter">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-2/imageFilter.html">imageFilter</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageFilter</div>
+  </div>
+</div>
+<div class="func-card" id="imageForwardTransformation" data-name="imageforwardtransformation">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-2/imageForwardTransformation.html">imageForwardTransformation</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageForwardTransformation</div>
+  </div>
+</div>
+<div class="func-card" id="imageIdentify" data-name="imageidentify">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-2/imageIdentify.html">imageIdentify</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageIdentify</div>
+  </div>
+</div>
+<div class="func-card" id="imageMeasurements" data-name="imagemeasurements">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-2/imageMeasurements.html">imageMeasurements</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageMeasurements</div>
+  </div>
+</div>
+<div class="func-card" id="imageMultiply" data-name="imagemultiply">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-2/imageMultiply.html">imageMultiply</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageMultiply</div>
+  </div>
+</div>
+<div class="func-card" id="imagePad" data-name="imagepad">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-2/imagePad.html">imagePad</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imagePad</div>
+  </div>
+</div>
+<div class="func-card" id="imagePartition" data-name="imagepartition">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-2/imagePartition.html">imagePartition</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imagePartition</div>
+  </div>
+</div>
+<div class="func-card" id="imagePerspectiveTransformation" data-name="imageperspectivetransformation">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-2/imagePerspectiveTransformation.html">imagePerspectiveTransformation</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imagePerspectiveTransformation</div>
+  </div>
+</div>
+<div class="func-card" id="imageReflect" data-name="imagereflect">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-2/imageReflect.html">imageReflect</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageReflect</div>
+  </div>
+</div>
+<div class="func-card" id="imageResize" data-name="imageresize">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-2/imageResize.html">imageResize</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageResize</div>
+  </div>
+</div>
+<div class="func-card" id="imageScan" data-name="imagescan">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-2/imageScan.html">imageScan</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageScan</div>
+  </div>
+</div>
+<div class="func-card" id="imageSubtract" data-name="imagesubtract">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-3/imageSubtract.html">imageSubtract</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageSubtract</div>
+  </div>
+</div>
+<div class="func-card" id="imageSynthesize" data-name="imagesynthesize">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-3/imageSynthesize.html">imageSynthesize</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageSynthesize</div>
+  </div>
+</div>
+<div class="func-card" id="imageTake" data-name="imagetake">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-3/imageTake.html">imageTake</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageTake</div>
+  </div>
+</div>
+<div class="func-card" id="imageTransformation" data-name="imagetransformation">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-3/imageTransformation.html">imageTransformation</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageTransformation</div>
+  </div>
+</div>
+<div class="func-card" id="imageTrim" data-name="imagetrim">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-3/imageTrim.html">imageTrim</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageTrim</div>
+  </div>
+</div>
+<div class="func-card" id="imageType" data-name="imagetype">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-3/imageType.html">imageType</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageType</div>
+  </div>
+</div>
+<div class="func-card" id="imageValue" data-name="imagevalue">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-3/imageValue.html">imageValue</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageValue</div>
+  </div>
+</div>
+<div class="func-card" id="imageValuePositions" data-name="imagevaluepositions">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-3/imageValuePositions.html">imageValuePositions</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageValuePositions</div>
+  </div>
+</div>
+<div class="func-card" id="inpaint" data-name="inpaint">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-5/inpaint.html">inpaint</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">inpaint</div>
+  </div>
+</div>
+<div class="func-card" id="laplacianGaussianFilter" data-name="laplaciangaussianfilter">
+  <div class="func-name"><a href="../reference/functions/functions/image/k-l/laplacianGaussianFilter.html">laplacianGaussianFilter</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">laplacianGaussianFilter</div>
+  </div>
+</div>
+<div class="func-card" id="lighter" data-name="lighter">
+  <div class="func-name"><a href="../reference/functions/functions/image/k-l/lighter.html">lighter</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">lighter</div>
+  </div>
+</div>
+<div class="func-card" id="nonlocalMeansFilter" data-name="nonlocalmeansfilter">
+  <div class="func-name"><a href="../reference/functions/functions/image/n-q/nonlocalMeansFilter.html">nonlocalMeansFilter</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">nonlocalMeansFilter</div>
+  </div>
+</div>
+<div class="func-card" id="peronaMalikFilter" data-name="peronamalikfilter">
+  <div class="func-name"><a href="../reference/functions/functions/image/n-q/peronaMalikFilter.html">peronaMalikFilter</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">peronaMalikFilter</div>
+  </div>
+</div>
+<div class="func-card" id="pixelValue" data-name="pixelvalue">
+  <div class="func-name"><a href="../reference/functions/functions/image/n-q/pixelValue.html">pixelValue</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pixelValue</div>
+  </div>
+</div>
+<div class="func-card" id="pixelValuePositions" data-name="pixelvaluepositions">
+  <div class="func-name"><a href="../reference/functions/functions/image/n-q/pixelValuePositions.html">pixelValuePositions</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pixelValuePositions</div>
+  </div>
+</div>
+<div class="func-card" id="randomImage" data-name="randomimage">
+  <div class="func-name"><a href="../reference/functions/functions/image/r/randomImage.html">randomImage</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">randomImage</div>
+  </div>
+</div>
+<div class="func-card" id="rangeFilter" data-name="rangefilter">
+  <div class="func-name"><a href="../reference/functions/functions/image/r/rangeFilter.html">rangeFilter</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">rangeFilter</div>
+  </div>
+</div>
+<div class="func-card" id="removeAlphaChannel" data-name="removealphachannel">
+  <div class="func-name"><a href="../reference/functions/functions/image/r/removeAlphaChannel.html">removeAlphaChannel</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">removeAlphaChannel</div>
+  </div>
+</div>
+<div class="func-card" id="removeBackground" data-name="removebackground">
+  <div class="func-name"><a href="../reference/functions/functions/image/r/removeBackground.html">removeBackground</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">removeBackground</div>
+  </div>
+</div>
+<div class="func-card" id="replaceImageValue" data-name="replaceimagevalue">
+  <div class="func-name"><a href="../reference/functions/functions/image/r/replaceImageValue.html">replaceImageValue</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">replaceImageValue</div>
+  </div>
+</div>
+<div class="func-card" id="replacePixelValue" data-name="replacepixelvalue">
+  <div class="func-name"><a href="../reference/functions/functions/image/r/replacePixelValue.html">replacePixelValue</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">replacePixelValue</div>
+  </div>
+</div>
+<div class="func-card" id="setAlphaChannel" data-name="setalphachannel">
+  <div class="func-name"><a href="../reference/functions/functions/image/s-v/setAlphaChannel.html">setAlphaChannel</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">setAlphaChannel</div>
+  </div>
+</div>
+<div class="func-card" id="sharpen" data-name="sharpen">
+  <div class="func-name"><a href="../reference/functions/functions/image/s-v/sharpen.html">sharpen</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sharpen</div>
+  </div>
+</div>
+<div class="func-card" id="standardDeviationFilter" data-name="standarddeviationfilter">
+  <div class="func-name"><a href="../reference/functions/functions/image/s-v/standardDeviationFilter.html">standardDeviationFilter</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">standardDeviationFilter</div>
+  </div>
+</div>
+<div class="func-card" id="thumbnail" data-name="thumbnail">
+  <div class="func-name"><a href="../reference/functions/functions/image/s-v/thumbnail.html">thumbnail</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">thumbnail</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-img-rank">img-rank <span class="cat-count">17</span></h2>
+<div class="func-card" id="entropyfilt" data-name="entropyfilt">
+  <div class="func-name"><a href="../reference/functions/functions/image/d-e/entropyfilt.html">entropyfilt</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">entropyfilt</div>
+  </div>
+</div>
+<div class="func-card" id="imbilatfilt" data-name="imbilatfilt">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-3/imbilatfilt.html">imbilatfilt</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imbilatfilt</div>
+  </div>
+</div>
+<div class="func-card" id="imdiffuseest" data-name="imdiffuseest">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-3/imdiffuseest.html">imdiffuseest</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imdiffuseest</div>
+  </div>
+</div>
+<div class="func-card" id="imdiffusefilt" data-name="imdiffusefilt">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-3/imdiffusefilt.html">imdiffusefilt</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imdiffusefilt</div>
+  </div>
+</div>
+<div class="func-card" id="imguidedfilter" data-name="imguidedfilter">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-4/imguidedfilter.html">imguidedfilter</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imguidedfilter</div>
+  </div>
+</div>
+<div class="func-card" id="imnlmfilt" data-name="imnlmfilt">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-4/imnlmfilt.html">imnlmfilt</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imnlmfilt</div>
+  </div>
+</div>
+<div class="func-card" id="medfilt2" data-name="medfilt2">
+  <div class="func-name"><a href="../reference/functions/functions/image/m/medfilt2.html">medfilt2</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">medfilt2</div>
+  </div>
+</div>
+<div class="func-card" id="medfilt3" data-name="medfilt3">
+  <div class="func-name"><a href="../reference/functions/functions/image/m/medfilt3.html">medfilt3</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">medfilt3</div>
+  </div>
+</div>
+<div class="func-card" id="medianFilter" data-name="medianfilter">
+  <div class="func-name"><a href="../reference/functions/functions/image/m/medianFilter.html">medianFilter</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">medianFilter</div>
+  </div>
+</div>
+<div class="func-card" id="modefilt" data-name="modefilt">
+  <div class="func-name"><a href="../reference/functions/functions/image/m/modefilt.html">modefilt</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">modefilt</div>
+  </div>
+</div>
+<div class="func-card" id="nlfilter" data-name="nlfilter">
+  <div class="func-name"><a href="../reference/functions/functions/image/n-q/nlfilter.html">nlfilter</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">nlfilter</div>
+  </div>
+</div>
+<div class="func-card" id="ordfilt2" data-name="ordfilt2">
+  <div class="func-name"><a href="../reference/functions/functions/image/n-q/ordfilt2.html">ordfilt2</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ordfilt2</div>
+  </div>
+</div>
+<div class="func-card" id="rangefilt" data-name="rangefilt">
+  <div class="func-name"><a href="../reference/functions/functions/image/r/rangefilt.html">rangefilt</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">rangefilt</div>
+  </div>
+</div>
+<div class="func-card" id="roifilt2" data-name="roifilt2">
+  <div class="func-name"><a href="../reference/functions/functions/image/r/roifilt2.html">roifilt2</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">roifilt2</div>
+  </div>
+</div>
+<div class="func-card" id="stdfilt" data-name="stdfilt">
+  <div class="func-name"><a href="../reference/functions/functions/image/s-v/stdfilt.html">stdfilt</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">stdfilt</div>
+  </div>
+</div>
+<div class="func-card" id="wiener2" data-name="wiener2">
+  <div class="func-name"><a href="../reference/functions/functions/image/w-y/wiener2.html">wiener2</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">wiener2</div>
+  </div>
+</div>
+<div class="func-card" id="wiener2d" data-name="wiener2d">
+  <div class="func-name">wiener2d</div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">wiener2d</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-img-regions">img-regions <span class="cat-count">29</span></h2>
+<div class="func-card" id="bottomHatTransform" data-name="bottomhattransform">
+  <div class="func-name"><a href="../reference/functions/functions/image/b-1/bottomHatTransform.html">bottomHatTransform</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bottomHatTransform</div>
+  </div>
+</div>
+<div class="func-card" id="bwpropfilt3" data-name="bwpropfilt3">
+  <div class="func-name"><a href="../reference/functions/functions/image/b-1/bwpropfilt3.html">bwpropfilt3</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bwpropfilt3</div>
+  </div>
+</div>
+<div class="func-card" id="bwvolumefilt" data-name="bwvolumefilt">
+  <div class="func-name"><a href="../reference/functions/functions/image/b-2/bwvolumefilt.html">bwvolumefilt</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bwvolumefilt</div>
+  </div>
+</div>
+<div class="func-card" id="chanVeseBinarize" data-name="chanvesebinarize">
+  <div class="func-name"><a href="../reference/functions/functions/image/c/chanVeseBinarize.html">chanVeseBinarize</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">chanVeseBinarize</div>
+  </div>
+</div>
+<div class="func-card" id="closing" data-name="closing">
+  <div class="func-name"><a href="../reference/functions/functions/image/c/closing.html">closing</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">closing</div>
+  </div>
+</div>
+<div class="func-card" id="dilation" data-name="dilation">
+  <div class="func-name"><a href="../reference/functions/functions/image/d-e/dilation.html">dilation</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">dilation</div>
+  </div>
+</div>
+<div class="func-card" id="erosion" data-name="erosion">
+  <div class="func-name"><a href="../reference/functions/functions/image/d-e/erosion.html">erosion</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">erosion</div>
+  </div>
+</div>
+<div class="func-card" id="fillingTransform" data-name="fillingtransform">
+  <div class="func-name"><a href="../reference/functions/functions/image/f/fillingTransform.html">fillingTransform</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fillingTransform</div>
+  </div>
+</div>
+<div class="func-card" id="findThreshold" data-name="findthreshold">
+  <div class="func-name"><a href="../reference/functions/functions/image/f/findThreshold.html">findThreshold</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">findThreshold</div>
+  </div>
+</div>
+<div class="func-card" id="hitMissTransform" data-name="hitmisstransform">
+  <div class="func-name"><a href="../reference/functions/functions/image/h/hitMissTransform.html">hitMissTransform</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">hitMissTransform</div>
+  </div>
+</div>
+<div class="func-card" id="imageForestingComponents" data-name="imageforestingcomponents">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-2/imageForestingComponents.html">imageForestingComponents</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageForestingComponents</div>
+  </div>
+</div>
+<div class="func-card" id="imageMesh" data-name="imagemesh">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-2/imageMesh.html">imageMesh</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageMesh</div>
+  </div>
+</div>
+<div class="func-card" id="imageSegmentationComponents" data-name="imagesegmentationcomponents">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-2/imageSegmentationComponents.html">imageSegmentationComponents</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageSegmentationComponents</div>
+  </div>
+</div>
+<div class="func-card" id="imageSegmentationFilter" data-name="imagesegmentationfilter">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-2/imageSegmentationFilter.html">imageSegmentationFilter</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageSegmentationFilter</div>
+  </div>
+</div>
+<div class="func-card" id="inverseDistanceTransform" data-name="inversedistancetransform">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-5/inverseDistanceTransform.html">inverseDistanceTransform</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">inverseDistanceTransform</div>
+  </div>
+</div>
+<div class="func-card" id="localAdaptiveBinarize" data-name="localadaptivebinarize">
+  <div class="func-name"><a href="../reference/functions/functions/image/k-l/localAdaptiveBinarize.html">localAdaptiveBinarize</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">localAdaptiveBinarize</div>
+  </div>
+</div>
+<div class="func-card" id="morphologicalBinarize" data-name="morphologicalbinarize">
+  <div class="func-name"><a href="../reference/functions/functions/image/m/morphologicalBinarize.html">morphologicalBinarize</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">morphologicalBinarize</div>
+  </div>
+</div>
+<div class="func-card" id="morphologicalBranchPoints" data-name="morphologicalbranchpoints">
+  <div class="func-name"><a href="../reference/functions/functions/image/m/morphologicalBranchPoints.html">morphologicalBranchPoints</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">morphologicalBranchPoints</div>
+  </div>
+</div>
+<div class="func-card" id="morphologicalComponents" data-name="morphologicalcomponents">
+  <div class="func-name"><a href="../reference/functions/functions/image/m/morphologicalComponents.html">morphologicalComponents</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">morphologicalComponents</div>
+  </div>
+</div>
+<div class="func-card" id="morphologicalEulerNumber" data-name="morphologicaleulernumber">
+  <div class="func-name"><a href="../reference/functions/functions/image/m/morphologicalEulerNumber.html">morphologicalEulerNumber</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">morphologicalEulerNumber</div>
+  </div>
+</div>
+<div class="func-card" id="morphologicalPerimeter" data-name="morphologicalperimeter">
+  <div class="func-name"><a href="../reference/functions/functions/image/m/morphologicalPerimeter.html">morphologicalPerimeter</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">morphologicalPerimeter</div>
+  </div>
+</div>
+<div class="func-card" id="morphologicalTransform" data-name="morphologicaltransform">
+  <div class="func-name"><a href="../reference/functions/functions/image/m/morphologicalTransform.html">morphologicalTransform</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">morphologicalTransform</div>
+  </div>
+</div>
+<div class="func-card" id="opening" data-name="opening">
+  <div class="func-name"><a href="../reference/functions/functions/image/n-q/opening.html">opening</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">opening</div>
+  </div>
+</div>
+<div class="func-card" id="pruning" data-name="pruning">
+  <div class="func-name"><a href="../reference/functions/functions/image/n-q/pruning.html">pruning</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pruning</div>
+  </div>
+</div>
+<div class="func-card" id="regionBinarize" data-name="regionbinarize">
+  <div class="func-name"><a href="../reference/functions/functions/image/r/regionBinarize.html">regionBinarize</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">regionBinarize</div>
+  </div>
+</div>
+<div class="func-card" id="selectComponents" data-name="selectcomponents">
+  <div class="func-name"><a href="../reference/functions/functions/image/s-v/selectComponents.html">selectComponents</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">selectComponents</div>
+  </div>
+</div>
+<div class="func-card" id="skeletonTransform" data-name="skeletontransform">
+  <div class="func-name"><a href="../reference/functions/functions/image/s-v/skeletonTransform.html">skeletonTransform</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">skeletonTransform</div>
+  </div>
+</div>
+<div class="func-card" id="thinning" data-name="thinning">
+  <div class="func-name"><a href="../reference/functions/functions/image/s-v/thinning.html">thinning</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">thinning</div>
+  </div>
+</div>
+<div class="func-card" id="topHatTransform" data-name="tophattransform">
+  <div class="func-name"><a href="../reference/functions/functions/image/s-v/topHatTransform.html">topHatTransform</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">topHatTransform</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-img-spatial">img-spatial <span class="cat-count">15</span></h2>
+<div class="func-card" id="convolveND" data-name="convolvend">
+  <div class="func-name"><a href="../reference/functions/functions/image/c/convolveND.html">convolveND</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">convolveND</div>
+  </div>
+</div>
+<div class="func-card" id="correlateND" data-name="correlatend">
+  <div class="func-name"><a href="../reference/functions/functions/image/c/correlateND.html">correlateND</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">correlateND</div>
+  </div>
+</div>
+<div class="func-card" id="fibermetric" data-name="fibermetric">
+  <div class="func-name"><a href="../reference/functions/functions/image/f/fibermetric.html">fibermetric</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fibermetric</div>
+  </div>
+</div>
+<div class="func-card" id="gaussianFilter" data-name="gaussianfilter">
+  <div class="func-name"><a href="../reference/functions/functions/image/g/gaussianFilter.html">gaussianFilter</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">gaussianFilter</div>
+  </div>
+</div>
+<div class="func-card" id="gaussianFilter1d" data-name="gaussianfilter1d">
+  <div class="func-name"><a href="../reference/functions/functions/image/g/gaussianFilter1d.html">gaussianFilter1d</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">gaussianFilter1d</div>
+  </div>
+</div>
+<div class="func-card" id="imboxfilt" data-name="imboxfilt">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-3/imboxfilt.html">imboxfilt</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imboxfilt</div>
+  </div>
+</div>
+<div class="func-card" id="imboxfilt3" data-name="imboxfilt3">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-3/imboxfilt3.html">imboxfilt3</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imboxfilt3</div>
+  </div>
+</div>
+<div class="func-card" id="imfilter" data-name="imfilter">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-4/imfilter.html">imfilter</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imfilter</div>
+  </div>
+</div>
+<div class="func-card" id="imgaussfilt" data-name="imgaussfilt">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-4/imgaussfilt.html">imgaussfilt</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imgaussfilt</div>
+  </div>
+</div>
+<div class="func-card" id="imgaussfilt3" data-name="imgaussfilt3">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-4/imgaussfilt3.html">imgaussfilt3</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imgaussfilt3</div>
+  </div>
+</div>
+<div class="func-card" id="maxhessiannorm" data-name="maxhessiannorm">
+  <div class="func-name"><a href="../reference/functions/functions/image/m/maxhessiannorm.html">maxhessiannorm</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">maxhessiannorm</div>
+  </div>
+</div>
+<div class="func-card" id="ndConvolve" data-name="ndconvolve">
+  <div class="func-name"><a href="../reference/functions/functions/image/n-q/ndConvolve.html">ndConvolve</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ndConvolve</div>
+  </div>
+</div>
+<div class="func-card" id="ndCorrelate" data-name="ndcorrelate">
+  <div class="func-name"><a href="../reference/functions/functions/image/n-q/ndCorrelate.html">ndCorrelate</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ndCorrelate</div>
+  </div>
+</div>
+<div class="func-card" id="sobel" data-name="sobel">
+  <div class="func-name"><a href="../reference/functions/functions/image/s-v/sobel.html">sobel</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sobel</div>
+  </div>
+</div>
+<div class="func-card" id="uniformFilter" data-name="uniformfilter">
+  <div class="func-name"><a href="../reference/functions/functions/image/s-v/uniformFilter.html">uniformFilter</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">uniformFilter</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-img-transform">img-transform <span class="cat-count">19</span></h2>
+<div class="func-card" id="dct2" data-name="dct2">
+  <div class="func-name"><a href="../reference/functions/functions/image/d-e/dct2.html">dct2</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">dct2</div>
+  </div>
+</div>
+<div class="func-card" id="dctmtx" data-name="dctmtx">
+  <div class="func-name"><a href="../reference/functions/functions/image/d-e/dctmtx.html">dctmtx</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">dctmtx</div>
+  </div>
+</div>
+<div class="func-card" id="fan2para" data-name="fan2para">
+  <div class="func-name"><a href="../reference/functions/functions/image/f/fan2para.html">fan2para</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fan2para</div>
+  </div>
+</div>
+<div class="func-card" id="fanbeam" data-name="fanbeam">
+  <div class="func-name"><a href="../reference/functions/functions/image/f/fanbeam.html">fanbeam</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fanbeam</div>
+  </div>
+</div>
+<div class="func-card" id="fourierEllipsoid" data-name="fourierellipsoid">
+  <div class="func-name"><a href="../reference/functions/functions/image/f/fourierEllipsoid.html">fourierEllipsoid</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fourierEllipsoid</div>
+  </div>
+</div>
+<div class="func-card" id="fourierGaussian" data-name="fouriergaussian">
+  <div class="func-name"><a href="../reference/functions/functions/image/f/fourierGaussian.html">fourierGaussian</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fourierGaussian</div>
+  </div>
+</div>
+<div class="func-card" id="fourierShift" data-name="fouriershift">
+  <div class="func-name"><a href="../reference/functions/functions/image/f/fourierShift.html">fourierShift</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fourierShift</div>
+  </div>
+</div>
+<div class="func-card" id="fourierUniform" data-name="fourieruniform">
+  <div class="func-name"><a href="../reference/functions/functions/image/f/fourierUniform.html">fourierUniform</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fourierUniform</div>
+  </div>
+</div>
+<div class="func-card" id="hough" data-name="hough">
+  <div class="func-name"><a href="../reference/functions/functions/image/h/hough.html">hough</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">hough</div>
+  </div>
+</div>
+<div class="func-card" id="houghlines" data-name="houghlines">
+  <div class="func-name"><a href="../reference/functions/functions/image/h/houghlines.html">houghlines</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">houghlines</div>
+  </div>
+</div>
+<div class="func-card" id="houghpeaks" data-name="houghpeaks">
+  <div class="func-name"><a href="../reference/functions/functions/image/h/houghpeaks.html">houghpeaks</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">houghpeaks</div>
+  </div>
+</div>
+<div class="func-card" id="idct2" data-name="idct2">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-1/idct2.html">idct2</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">idct2</div>
+  </div>
+</div>
+<div class="func-card" id="ifanbeam" data-name="ifanbeam">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-1/ifanbeam.html">ifanbeam</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ifanbeam</div>
+  </div>
+</div>
+<div class="func-card" id="iradon" data-name="iradon">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-5/iradon.html">iradon</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">iradon</div>
+  </div>
+</div>
+<div class="func-card" id="iwave2d" data-name="iwave2d">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-5/iwave2d.html">iwave2d</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">iwave2d</div>
+  </div>
+</div>
+<div class="func-card" id="para2fan" data-name="para2fan">
+  <div class="func-name"><a href="../reference/functions/functions/image/n-q/para2fan.html">para2fan</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">para2fan</div>
+  </div>
+</div>
+<div class="func-card" id="radon" data-name="radon">
+  <div class="func-name"><a href="../reference/functions/functions/image/r/radon.html">radon</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">radon</div>
+  </div>
+</div>
+<div class="func-card" id="wave2d" data-name="wave2d">
+  <div class="func-name"><a href="../reference/functions/functions/image/w-y/wave2d.html">wave2d</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">wave2d</div>
+  </div>
+</div>
+<div class="func-card" id="wavescale" data-name="wavescale">
+  <div class="func-name"><a href="../reference/functions/functions/image/w-y/wavescale.html">wavescale</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">wavescale</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-img-wolfram">img-wolfram <span class="cat-count">7</span></h2>
+<div class="func-card" id="alphaChannel" data-name="alphachannel">
+  <div class="func-name"><a href="../reference/functions/functions/image/a/alphaChannel.html">alphaChannel</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">alphaChannel</div>
+  </div>
+</div>
+<div class="func-card" id="binarize" data-name="binarize">
+  <div class="func-name"><a href="../reference/functions/functions/image/b-1/binarize.html">binarize</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">binarize</div>
+  </div>
+</div>
+<div class="func-card" id="edgeDetect" data-name="edgedetect">
+  <div class="func-name"><a href="../reference/functions/functions/image/d-e/edgeDetect.html">edgeDetect</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">edgeDetect</div>
+  </div>
+</div>
+<div class="func-card" id="imageAdjust" data-name="imageadjust">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-1/imageAdjust.html">imageAdjust</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageAdjust</div>
+  </div>
+</div>
+<div class="func-card" id="imagePeriodogram" data-name="imageperiodogram">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-2/imagePeriodogram.html">imagePeriodogram</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imagePeriodogram</div>
+  </div>
+</div>
+<div class="func-card" id="imageRotate" data-name="imagerotate">
+  <div class="func-name"><a href="../reference/functions/functions/image/i-2/imageRotate.html">imageRotate</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageRotate</div>
+  </div>
+</div>
+<div class="func-card" id="threshold" data-name="threshold">
+  <div class="func-name"><a href="../reference/functions/functions/image/s-v/threshold.html">threshold</a></div>
+  <div class="func-desc">image</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">threshold</div>
+  </div>
+</div>
+
+<footer>
+  <p>Generated 2026-12-26 from <a href="../API.html">the MathTS API index</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
+</footer>
+</div>
+<script>
+function filterFuncs(value) {
+  const q = value.toLowerCase();
+  document.querySelectorAll('.func-card').forEach(card => {
+    card.style.display = (!q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

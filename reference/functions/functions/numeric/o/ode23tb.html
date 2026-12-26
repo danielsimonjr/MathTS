@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; ode23tb</div>
 </header>
-<h1>ode23tb</h1>
+<h1 id="ode23tb">ode23tb</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode-1634/trapezoidal.ts"><code>functions/src/numeric/ode-1634/trapezoidal.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ode23tb(fun: OdeRhs, tSpan: readonly number[], y0: number | readonly number[], options: Omit&lt;SolveIvpOptions, 'method'&gt; = {}): SolveIvpResult</code></pre>
 <p><strong>See Also:</strong> <a href="ode23t.html"><code>ode23t</code></a></p>
 <p>TR-BDF2 stiff ODE solver (MATLAB <code>ode23tb</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ode23tb(fun, tSpan, y0, options?)</code> applies a trapezoidal step followed by a BDF2 correction — the TR-BDF2 pair, second order and L-stable, robust on stiff systems without a heavy Jacobian factorization.</li><li>The result is the common <code>SolveIvpResult</code>; <code>options.jac</code> and the shared option set apply.</li><li>Diffusion and circuit problems are its natural territory; the error estimator drives the step size.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ode23tb((t, y) =&gt; y, [0, 1], [1]).y.at(-1)[0]; // =&gt; 2.724432490292419</code></pre>
-<h2>See Also</h2>
-<p><code>ode23t</code> is the undamped trapezoidal form, and <code>ode15i</code> solves the fully implicit DAE.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="ode23t.html"><code>ode23t</code></a> is the undamped trapezoidal form, and <a href="ode15i.html"><code>ode15i</code></a> solves the fully implicit DAE.</p>
 </div>
 </body>
 </html>

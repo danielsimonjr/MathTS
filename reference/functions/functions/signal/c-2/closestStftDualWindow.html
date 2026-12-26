@@ -48,19 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; closestStftDualWindow</div>
 </header>
-<h1>closestStftDualWindow</h1>
+<h1 id="closeststftdualwindow">closestStftDualWindow</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/spectral/short-time-fft.ts"><code>functions/src/signal/spectral/short-time-fft.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/spectral/short-time-fft.ts"><code>signal/src/signal/spectral/short-time-fft.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">closestStftDualWindow(win: unknown, hop: number, desiredDual?: unknown, opts?: { scaled?: boolean }): ClosestDualWindowResult</code></pre>
+<pre><code class="language-ts">closestStftDualWindow(win: unknown, hop: number, desiredDual?: unknown, opts?: { scaled?: boolean; }): ClosestDualWindowResult</code></pre>
 <p>Dual window of an STFT.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>closestStftDualWindow(win, hop, desiredDual?, opts?)</code> returns the dual window that inverts the STFT of <code>win</code> with the <code>hop</code> and lies closest to <code>alpha</code> times <code>desiredDual</code>, solving the least-squares fit over the invertible windows (SciPy <code>closest_STFT_dual_window</code>).</li><li>The result is <code>{ dual, alpha }</code>; the scale is 1 when <code>{ scaled: false }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">closestStftDualWindow([1, 1, 1, 1], 2).dual.length; // =&gt; 4</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-3/istft.html"><code>istft</code></a> is the consumer of the dual window.</p>
 </div>
 </body>

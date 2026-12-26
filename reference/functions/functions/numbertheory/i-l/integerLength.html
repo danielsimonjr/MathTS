@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; integerLength</div>
 </header>
-<h1>integerLength</h1>
+<h1 id="integerlength">integerLength</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/digits.ts"><code>functions/src/numbertheory/parity-1662/digits.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">integerLength(n: number | bigint, base = 10): number</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/baseDecode.html"><code>baseDecode</code></a> · <a href="../a-b/baseEncode.html"><code>baseEncode</code></a> · <a href="../a-b/byteArray.html"><code>byteArray</code></a> · <a href="../c-e/characterCounts.html"><code>characterCounts</code></a> · <a href="../c-e/digitCount.html"><code>digitCount</code></a> · <a href="../f-h/fromCharacterCode.html"><code>fromCharacterCode</code></a> · <a href="../f-h/fromDigits.html"><code>fromDigits</code></a> · <a href="../f-h/fromRomanNumeral.html"><code>fromRomanNumeral</code></a></p>
 <p>Count the digits of an integer in a chosen base.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>integerLength(n, base)</code> returns the number of digits of <code>|n|</code>; the base defaults to 10.</li><li><code>integerLength(0, base)</code> is 0 for every supported base, and a negative <code>n</code> uses its absolute value.</li><li>The base must be an integer at least 2; bigint input is supported.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">integerLength(12345); // =&gt; 5
 integerLength(0); // =&gt; 0</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">integerLength(-99); // =&gt; 2
 integerLength(8, 2); // =&gt; 4</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-e/digitCount.html"><code>digitCount</code></a> for per-digit counts and <a href="integerExponent.html"><code>integerExponent</code></a> for trailing zero powers of the base.</p>
 </div>
 </body>

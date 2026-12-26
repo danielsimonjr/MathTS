@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; rootsLegendre</div>
 </header>
-<h1>rootsLegendre</h1>
+<h1 id="rootslegendre">rootsLegendre</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/quadrature/gauss-nodes.ts"><code>functions/src/numeric/quadrature/gauss-nodes.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">rootsLegendre(n: number): RootsLegendreResult</code></pre>
 <p>Gauss-Legendre quadrature nodes and weights on [-1, 1].</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rootsLegendre(n)</code> returns the <code>n</code> nodes (ascending) and weights of the Gauss-Legendre rule: the roots of <code>P_n</code> refined by Newton from the asymptotic guess, with weights <code>2 / ((1 - x^2) P'_n(x)^2)</code> corrected in double-double at each node (about <code>1e-15</code> relative for <code>n</code> up to 64).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">rootsLegendre(4); // =&gt; { nodes: [-0.8611363115940526, -0.3399810435848563, 0.3399810435848563, 0.8611363115940526], weights: [0.3478548451374538, 0.6521451548625462, 0.6521451548625462, 0.3478548451374538] }</code></pre>
-<h2>See Also</h2>
-<p><code>rootsJacobi</code> generalizes the alpha-beta weights, <code>rootsChebyshevT</code> is the Chebyshev case, and <code>fixedQuad</code> consumes a rule.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="rootsJacobi.html"><code>rootsJacobi</code></a> generalizes the alpha-beta weights, <a href="rootsChebyshevT.html"><code>rootsChebyshevT</code></a> is the Chebyshev case, and <a href="../f-1/fixedQuad.html"><code>fixedQuad</code></a> consumes a rule.</p>
 </div>
 </body>
 </html>

@@ -48,26 +48,28 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; besselpoly</div>
 </header>
-<h1>besselpoly</h1>
+<h1 id="besselpoly">besselpoly</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/bessel/bessel-integrals-anger.ts"><code>functions/src/special/bessel/bessel-integrals-anger.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">besselpoly(a: number, lmb: number, nu: number): number
-besselpoly(a: number | Float64Array&lt;ArrayBufferLike&gt;, lmb: number | Float64Array&lt;ArrayBufferLike&gt;, nu: number | Float64Array&lt;...&gt;): Float64Array
-besselpoly(a: RealUfuncArg, lmb: RealUfuncArg, nu: RealUfuncArg)...</code></pre>
+besselpoly(a: number | Float64Array&lt;ArrayBufferLike&gt;, lmb: number | Float64Array&lt;ArrayBufferLike&gt;, nu: number | Float64Array&lt;ArrayBufferLike&gt;): Float64Array
+besselpoly(a: RealUfuncArg, lmb: RealUfuncArg, nu: RealUfuncArg): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a/AngerJ.html"><code>AngerJ</code></a> · <a href="../h-1/h1vp.html"><code>h1vp</code></a></p>
 <p>Weighted Bessel integral <code>integral_0^1 x^lmb J_nu(2 a x) dx</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>This is <code>scipy.special.besselpoly(a, lmb, nu)</code>. The integral converges when <code>lmb + nu &gt; -1</code> (for a negative integer <code>nu</code>, <code>lmb + |nu| &gt; -1</code>); without it the result is <code>NaN</code>.</li><li>Small upper limits use the power series of the moment; larger ones use Gauss-Legendre panels of the scaled integral, renormalised by <code>(2a)^-(lmb+1)</code>.</li><li><code>a &lt; 0</code> extends by the same sign factor as <code>J_nu(-t)</code>; with a non-integer <code>nu</code> a negative <code>a</code> gives <code>NaN</code>. <code>a = 0</code> gives <code>1/(lmb+1)</code> for <code>nu = 0</code> and <code>0</code> otherwise.</li><li>Accepts numbers, number arrays and <code>Float64Array</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">besselpoly(1, 0, 0); // =&gt; 0.712885146598514
 besselpoly(2, 1, 0); // =&gt; -0.016510832005887252</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">besselpoly(0, 1, 0); // =&gt; 0.5</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <pre><code class="language-ts">besselpoly(1, -2, 0); // =&gt; NaN</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../typed/b-1/besselJ.html"><code>besselJ</code></a> evaluates the Bessel factor in the integrand.</p>
 </div>
 </body>
 </html>

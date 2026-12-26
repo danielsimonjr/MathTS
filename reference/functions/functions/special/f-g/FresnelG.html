@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; FresnelG</div>
 </header>
-<h1>FresnelG</h1>
+<h1 id="fresnelg">FresnelG</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/integrals-and-elliptic/erf-fresnel-extra.ts"><code>functions/src/special/integrals-and-elliptic/erf-fresnel-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -59,12 +59,13 @@ FresnelG(z: number | Complex): number | Complex
 FresnelG(z: number | Complex): number | Complex</code></pre>
 <p><strong>See Also:</strong> <a href="FresnelF.html"><code>FresnelF</code></a> · <a href="../e/erfZeros.html"><code>erfZeros</code></a> · <a href="fresnelZeros.html"><code>fresnelZeros</code></a> · <a href="fresnelcZeros.html"><code>fresnelcZeros</code></a> · <a href="fresnelsZeros.html"><code>fresnelsZeros</code></a></p>
 <p>Auxiliary Fresnel function <code>g(z)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>g(z) = (1/2 - C(z)) cos(pi z^2 / 2) + (1/2 - S(z)) sin(pi z^2 / 2)</code> (Mathematica <code>FresnelG</code>, DLMF 7.2.11). <code>g(0) = 1/2</code>.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">FresnelG(0); // =&gt; 0.5
 FresnelG(1); // =&gt; 0.061740852609645264</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="FresnelF.html"><code>FresnelF</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; PolynomialHermiteDecomposition</div>
 </header>
-<h1>PolynomialHermiteDecomposition</h1>
+<h1 id="polynomialhermitedecomposition">PolynomialHermiteDecomposition</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/exact-forms/polynomial-forms.ts"><code>matrix/src/operations/exact-forms/polynomial-forms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,19 +56,19 @@ th { background: var(--surface); }
 <pre><code class="language-ts">PolynomialHermiteDecomposition(A: PolynomialMatrixInput, options: CoefficientOutputOptions): PolynomialHermiteResult&lt;Fraction[]&gt;
 PolynomialHermiteDecomposition(A: PolynomialMatrixInput, options?: PolynomialMatrixOptions): PolynomialHermiteResult</code></pre>
 <p><strong>See Also:</strong> <a href="PolynomialHermiteReduce.html"><code>PolynomialHermiteReduce</code></a> · <a href="PolynomialSmithDecomposition.html"><code>PolynomialSmithDecomposition</code></a> · <a href="PolynomialSmithReduce.html"><code>PolynomialSmithReduce</code></a> · <a href="PopovDecomposition.html"><code>PopovDecomposition</code></a></p>
-<p>Column (Hermite) form of a polynomial matrix with its transformation.</p>
-<h2>Details</h2>
-<ul><li><code>PolynomialHermiteDecomposition(A, options?)</code> returns <code>{ U, H }</code> for a matrix of polynomials in the chosen variable: <code>U</code> is a unimodular polynomial transformation and <code>H</code> the column Hermite form, so <code>U·A = H</code>.</li><li><code>options.variable</code> names the polynomial variable (default <code>'x'</code>), and a coefficient-output option returns numeric coefficient lists instead of strings.</li></ul>
-<h2>Options</h2>
-<ul><li><code>options.variable</code> — the polynomial variable (default <code>'x'</code>).</li><li>Coefficient-output options — return coefficient arrays in place of strings (see the source type <code>CoefficientOutputOptions</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<p>Row Hermite form of a polynomial matrix with its transformation.</p>
+<h2 id="details">Details</h2>
+<ul><li><code>PolynomialHermiteDecomposition(A, options?)</code> returns <code>{ U, H }</code> for a matrix of polynomials in the chosen variable: <code>U</code> is a unimodular polynomial transformation and <code>H</code> the row Hermite form, so <code>U·A = H</code>.</li><li><code>options.variable</code> names the polynomial variable (default <code>'x'</code>), and a coefficient-output option returns numeric coefficient lists instead of strings.</li></ul>
+<h2 id="options">Options</h2>
+<ul><li><code>options.variable</code> — the polynomial variable (default <code>'x'</code>).</li><li><code>options.output: 'coefficients'</code> gives lists of <code>Fraction</code> coefficients in ascending order of degree.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">PolynomialHermiteDecomposition([
   ['x', 0],
   [0, 'x'],
-]).H;</code></pre>
-<h2>See Also</h2>
-<p><a href="PolynomialHermiteReduce.html"><code>PolynomialHermiteReduce</code></a> returns only the form, and <a href="../g-i/HermiteDecomposition.html"><code>HermiteDecomposition</code></a> handles the integer ring.</p>
+]).H; // =&gt; [['x', '0'], ['0', 'x']]</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="PolynomialHermiteReduce.html"><code>PolynomialHermiteReduce</code></a> returns only the form, and <a href="../f-h/HermiteDecomposition.html"><code>HermiteDecomposition</code></a> handles the integer ring.</p>
 </div>
 </body>
 </html>

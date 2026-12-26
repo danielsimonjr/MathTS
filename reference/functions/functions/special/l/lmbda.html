@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; lmbda</div>
 </header>
-<h1>lmbda</h1>
+<h1 id="lmbda">lmbda</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/bessel/lambda-riccati-wright.ts"><code>functions/src/special/bessel/lambda-riccati-wright.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">lmbda(v: number, x: number): ValueDerivativeSequence</code></pre>
 <p><strong>See Also:</strong> <a href="logWrightBessel.html"><code>logWrightBessel</code></a> · <a href="../q-r/riccatiJn.html"><code>riccatiJn</code></a> · <a href="../q-r/riccatiYn.html"><code>riccatiYn</code></a></p>
 <p>Jahnke-Emden lambda function <code>Lambda_v(x) = Gamma(v+1) (x/2)^(-v) J_v(x)</code> with its derivative, for all orders <code>v0, v0+1, ..., v</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>This is <code>scipy.special.lmbda(v, x)</code>: returns <code>[values, derivatives]</code>, each of length <code>floor(v) + 1</code>, one pair per order from the fractional residue <code>v0 = v - floor(v)</code> up to <code>v</code>.</li><li>The highest order comes from a downward-stable series plus recurrence; large <code>x</code> (above 30) switches to the <code>lgamma</code>-scaled J form. The derivative follows <code>Lambda'_v = -x / (2 (v+1)) Lambda_{v+1}</code>, which is why the recurrence carries one order more than asked.</li><li><code>v</code> must be a finite number <code>&gt;= 0</code>; the result is even in <code>x</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">lmbda(1, 2)[0][0]; // =&gt; 0.22389077914123567
 lmbda(1, 2)[0][1]; // =&gt; 0.5767248077568734
 lmbda(1, 2)[1][0]; // =&gt; -0.5767248077568734
 lmbda(1, 2)[1][1]; // =&gt; -0.35283402861563773</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">lmbda(1, 2)[0].length; // =&gt; 2</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../typed/b-1/besselJ.html"><code>besselJ</code></a> evaluates the unscaled Bessel function.</p>
 </div>
 </body>
 </html>

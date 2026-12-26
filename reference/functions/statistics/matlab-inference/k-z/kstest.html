@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">matlab-inference</a> &rsaquo; kstest</div>
 </header>
-<h1>kstest</h1>
+<h1 id="kstest">kstest</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/matlab-inference/kolmogorov-tests.ts"><code>statistics/src/matlab-inference/kolmogorov-tests.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">kstest(x: Sample, options?: KstestOptions): KstestResult</code></pre>
 <p><strong>See Also:</strong> <a href="lillietest.html"><code>lillietest</code></a></p>
 <p>One-sample Kolmogorov-Smirnov test with exact p-values.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>kstest(x, options)</code> compares the sample with a hypothesized law: <code>cdf</code> takes a distribution object, a function or a cumulative table; without it the standard normal is used.</li><li><code>tail</code> is 'unequal' (default), 'larger' or 'smaller'; <code>alpha</code> (default 0.05) sets the level. The p-value and the critical value are exact for every sample size and the chosen tail.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">kstest([-1, 0, 1]).statistic; // =&gt; 0.17467807940187619
 kstest([1, 2, 3, 4, 5]).pValue; // =&gt; 0.00020104917170277222</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="lillietest.html"><code>lillietest</code></a> estimates the parameters first; <a href="../../matlab-two-sample/k-r/rjtest.html"><code>rjtest</code></a> correlates with normal scores; <a href="../../tests-of-significance/a-p/kolmogorovSmirnovTest.html"><code>kolmogorovSmirnovTest</code></a> is the SciPy form.</p>
 </div>
 </body>

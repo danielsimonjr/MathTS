@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">arith-dispatch</a> &rsaquo; lcm</div>
 </header>
-<h1>lcm</h1>
+<h1 id="lcm">lcm</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/arith-dispatch/rounding-modular.ts"><code>arithmetic/src/arith-dispatch/rounding-modular.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -62,18 +62,18 @@ lcm(args_0: number, args_1: number): number
 lcm(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="ceil.html"><code>ceil</code></a> · <a href="fix.html"><code>fix</code></a> · <a href="floor.html"><code>floor</code></a> · <a href="floorDivide.html"><code>floorDivide</code></a> · <a href="gcd.html"><code>gcd</code></a> · <a href="../m-s/mod.html"><code>mod</code></a> · <a href="../m-s/norm.html"><code>norm</code></a> · <a href="../m-s/round.html"><code>round</code></a></p>
 <p>Least common multiple of integers.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>lcm(a, b, ...)</code> accepts integers and folds pairwise; a non-integer number throws <code>Error</code>.</li><li>The result is <code>abs(a * b) / gcd(a, b)</code>; if either operand is zero, the result is zero.</li><li>Arrays and matrices with two operands map element-wise.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">lcm(4, 6); // =&gt; 12
 lcm(6, 21, 5); // =&gt; 210</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">lcm([4, 6], [6, 21]); // =&gt; [12, 42]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">lcm(4n, 6n); // =&gt; 12n</code></pre>
-<h2>See Also</h2>
-<p><code>gcd</code>, <code>xgcd</code>, <code>mod</code>, and <code>multiply</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="gcd.html"><code>gcd</code></a>, <a href="../../arith-factories/x/xgcd.html"><code>xgcd</code></a>, <a href="../m-s/mod.html"><code>mod</code></a>, and <a href="../m-s/multiply.html"><code>multiply</code></a>.</p>
 </div>
 </body>
 </html>

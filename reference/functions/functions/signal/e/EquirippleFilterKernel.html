@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; EquirippleFilterKernel</div>
 </header>
-<h1>EquirippleFilterKernel</h1>
+<h1 id="equiripplefilterkernel">EquirippleFilterKernel</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/wolfram-filter-design.ts"><code>functions/src/signal/filters/wolfram-filter-design.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/wolfram-filter-design.ts"><code>signal/src/signal/filters/wolfram-filter-design.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">EquirippleFilterKernel(spec: EquirippleSpec | readonly [type: EquirippleType, spec: EquirippleSpec], n: number): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/BiquadraticFilterModel.html"><code>BiquadraticFilterModel</code></a> · <a href="../d-1/DifferentiatorFilter.html"><code>DifferentiatorFilter</code></a> · <a href="../f-1/FrequencySamplingFilterKernel.html"><code>FrequencySamplingFilterKernel</code></a> · <a href="../g-h/HilbertFilter.html"><code>HilbertFilter</code></a></p>
 <p>Optimal equiripple FIR kernel (Parks-McClellan).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>EquirippleFilterKernel(spec, n)</code> designs the FIR kernel of length <code>n</code> with the Remez exchange, matching the Wolfram <code>EquirippleFilterKernel</code>.</li><li>The plain spec is <code>{ bands, amplitudes, weights }</code> with bands as <code>[left, right]</code> edge pairs in angular frequency from 0 to π; the form <code>[{type, spec}, n]</code> is <code>'Multiband'</code> (default), <code>'Differentiator'</code> (error weight <code>1 / w</code>) or <code>'Hilbert'</code> (a 90-degree phase shift).</li><li><code>remez</code> and <code>firpm</code> are the SciPy and MATLAB names of the same algorithm.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">EquirippleFilterKernel([[[0, 0.4]], [1], [1]], 9).length; // =&gt; 9</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-1/FrequencySamplingFilterKernel.html"><code>FrequencySamplingFilterKernel</code></a> designs from sample values instead.</p>
 </div>
 </body>

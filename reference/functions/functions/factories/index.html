@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>factories — MathTS Reference</title>
+<style>
+:root { --bg: #f2f4f8; --surface: #eff0f1; --surface-active: #d6d8da; --border: #c5c7c9;
+  --text: #222; --text-strong: #000; --text2: #5e5e5e; --accent: #1f70c2; --focus: #3584e4;
+  --green: #108024; --purple: #572be7; --orange: #a55c0e; --pink: #be3989; --red: #cf222e;
+  --code-bg: #eff0f1; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg: #2b2e33; --surface: #1e2024; --surface-active: #5d5d6a; --border: #9096a2;
+  --text: #f5f5f5; --text-strong: #fff; --text2: #dddddd; --accent: #00aff4; --focus: #4c97f2;
+  --green: #6cff87; --purple: #a280ff; --orange: #e07d13; --pink: #ff4db8; --red: #ff6b6b;
+  --code-bg: #1e2024; color-scheme: dark; } }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; font-size: 16px; background: var(--bg); color: var(--text); line-height: 1.6; }
+h1, h2, h3 { line-height: 1.2; color: var(--text-strong); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+*:focus-visible { outline: 2px solid var(--focus); }
+code, pre, .mono { font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+code { background: var(--code-bg); padding: 0.2em 0.4em; border-radius: 0.8em; font-size: 0.875rem; }
+.search-box { width: 100%; padding: 0.6rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 0.8em; color: var(--text); font-size: 1rem; margin: 1.5rem 0; }
+.search-box:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
+header { border-bottom: 1px solid var(--border); }
+footer { margin-top: 3rem; padding: 1rem 0; border-top: 1px solid var(--border); color: var(--text2); font-size: 0.85rem; text-align: center; }
+.container { max-width: 960px; margin: 0 auto; padding: 2rem 16px; }
+header { padding-bottom: 1rem; margin-bottom: 2rem; }
+.breadcrumb { font-size: 0.85rem; color: var(--text2); margin-bottom: 0.5rem; }
+.breadcrumb a { color: var(--accent); }
+h1 { font-size: 1.75rem; font-weight: 600; margin-bottom: 1rem; }
+h2 { font-size: 1.25rem; margin: 1.5rem 0 0.5rem; }
+h3 { font-size: 1.05rem; margin: 1.25rem 0 0.5rem; }
+p { margin: 0.5rem 0; }
+ul, ol { margin: 0.5rem 0 0.5rem 1.5rem; }
+li { margin: 0.25rem 0; }
+pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 0.75rem 1rem; overflow-x: auto; margin: 0.75rem 0; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; margin: 0.75rem 0; width: 100%; }
+th, td { border: 1px solid var(--border); padding: 0.4rem 0.6rem; text-align: left; }
+th { background: var(--surface); }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div class="breadcrumb"><a href="../../../../index.html">MathTS Reference</a></div>
+</header>
+<h1 id="factories">factories</h1>
+<p>Generated index of every function in this category. See <a href="../../../../API.html">Function Reference</a> for the overview.</p>
+<h2 id="a-c">a-c</h2>
+<ul><li><a href="a-c/acoth.html"><code>acoth</code></a></li><li><a href="a-c/acsch.html"><code>acsch</code></a></li><li><a href="a-c/addScalar.html"><code>addScalar</code></a></li><li><a href="a-c/asech.html"><code>asech</code></a></li><li><a href="a-c/bigint.html"><code>bigint</code></a></li><li><a href="a-c/bignumber.html"><code>bignumber</code></a></li><li><a href="a-c/boolean.html"><code>boolean</code></a></li><li><a href="a-c/clone.html"><code>clone</code></a></li><li><a href="a-c/column.html"><code>column</code></a></li><li><a href="a-c/complex.html"><code>complex</code></a></li><li><a href="a-c/concat.html"><code>concat</code></a></li><li><a href="a-c/coth.html"><code>coth</code></a></li><li><a href="a-c/count.html"><code>count</code></a></li><li><a href="a-c/cross.html"><code>cross</code></a></li><li><a href="a-c/csAmd.html"><code>csAmd</code></a></li><li><a href="a-c/csChol.html"><code>csChol</code></a></li><li><a href="a-c/csCounts.html"><code>csCounts</code></a></li><li><a href="a-c/csLu.html"><code>csLu</code></a></li><li><a href="a-c/csSpsolve.html"><code>csSpsolve</code></a></li><li><a href="a-c/csSqr.html"><code>csSqr</code></a></li><li><a href="a-c/csSymperm.html"><code>csSymperm</code></a></li><li><a href="a-c/csch.html"><code>csch</code></a></li><li><a href="a-c/ctranspose.html"><code>ctranspose</code></a></li><li><a href="a-c/cumsum.html"><code>cumsum</code></a></li></ul>
+<h2 id="d-h">d-h</h2>
+<ul><li><a href="d-h/derivative.html"><code>derivative</code></a></li><li><a href="d-h/det.html"><code>det</code></a></li><li><a href="d-h/diag.html"><code>diag</code></a></li><li><a href="d-h/diff.html"><code>diff</code></a></li><li><a href="d-h/distance.html"><code>distance</code></a></li><li><a href="d-h/divideScalar.html"><code>divideScalar</code></a></li><li><a href="d-h/dotDivide.html"><code>dotDivide</code></a></li><li><a href="d-h/dotMultiply.html"><code>dotMultiply</code></a></li><li><a href="d-h/dotPow.html"><code>dotPow</code></a></li><li><a href="d-h/eigs.html"><code>eigs</code></a></li><li><a href="d-h/erf.html"><code>erf</code></a></li><li><a href="d-h/fft.html"><code>fft</code></a></li><li><a href="d-h/filter.html"><code>filter</code></a></li><li><a href="d-h/flatten.html"><code>flatten</code></a></li><li><a href="d-h/forEach.html"><code>forEach</code></a></li><li><a href="d-h/fraction.html"><code>fraction</code></a></li><li><a href="d-h/freqz.html"><code>freqz</code></a></li><li><a href="d-h/getMatrixDataType.html"><code>getMatrixDataType</code></a></li><li><a href="d-h/hasNumericValue.html"><code>hasNumericValue</code></a></li></ul>
+<h2 id="i-l">i-l</h2>
+<ul><li><a href="i-l/identity.html"><code>identity</code></a></li><li><a href="i-l/ifft.html"><code>ifft</code></a></li><li><a href="i-l/indexFn.html"><code>indexFn</code></a></li><li><a href="i-l/intersect.html"><code>intersect</code></a></li><li><a href="i-l/inv.html"><code>inv</code></a></li><li><a href="i-l/isBounded.html"><code>isBounded</code></a></li><li><a href="i-l/isFinite.html"><code>isFinite</code></a></li><li><a href="i-l/isInteger.html"><code>isInteger</code></a></li><li><a href="i-l/isNaN.html"><code>isNaN</code></a></li><li><a href="i-l/isNegative.html"><code>isNegative</code></a></li><li><a href="i-l/isNumeric.html"><code>isNumeric</code></a></li><li><a href="i-l/isPositive.html"><code>isPositive</code></a></li><li><a href="i-l/isZero.html"><code>isZero</code></a></li><li><a href="i-l/kron.html"><code>kron</code></a></li><li><a href="i-l/leafCount.html"><code>leafCount</code></a></li><li><a href="i-l/lsolve.html"><code>lsolve</code></a></li><li><a href="i-l/lsolveAll.html"><code>lsolveAll</code></a></li><li><a href="i-l/lup.html"><code>lup</code></a></li><li><a href="i-l/lusolve.html"><code>lusolve</code></a></li><li><a href="i-l/lyap.html"><code>lyap</code></a></li></ul>
+<h2 id="m-r">m-r</h2>
+<ul><li><a href="m-r/map.html"><code>map</code></a></li><li><a href="m-r/mapSlices.html"><code>mapSlices</code></a></li><li><a href="m-r/matrix.html"><code>matrix</code></a></li><li><a href="m-r/matrixFromColumns.html"><code>matrixFromColumns</code></a></li><li><a href="m-r/matrixFromFunction.html"><code>matrixFromFunction</code></a></li><li><a href="m-r/matrixFromRows.html"><code>matrixFromRows</code></a></li><li><a href="m-r/multiplyScalar.html"><code>multiplyScalar</code></a></li><li><a href="m-r/nodeToScalar.html"><code>nodeToScalar</code></a></li><li><a href="m-r/nthRoots.html"><code>nthRoots</code></a></li><li><a href="m-r/number.html"><code>number</code></a></li><li><a href="m-r/numeric.html"><code>numeric</code></a></li><li><a href="m-r/ones.html"><code>ones</code></a></li><li><a href="m-r/parseNumberWithConfig.html"><code>parseNumberWithConfig</code></a></li><li><a href="m-r/partitionSelect.html"><code>partitionSelect</code></a></li><li><a href="m-r/polynomialRoot.html"><code>polynomialRoot</code></a></li><li><a href="m-r/qr.html"><code>qr</code></a></li><li><a href="m-r/range.html"><code>range</code></a></li><li><a href="m-r/rationalize.html"><code>rationalize</code></a></li><li><a href="m-r/reshape.html"><code>reshape</code></a></li><li><a href="m-r/resize.html"><code>resize</code></a></li><li><a href="m-r/resolve.html"><code>resolve</code></a></li><li><a href="m-r/rotate.html"><code>rotate</code></a></li><li><a href="m-r/rotationMatrix.html"><code>rotationMatrix</code></a></li><li><a href="m-r/row.html"><code>row</code></a></li></ul>
+<h2 id="s-t">s-t</h2>
+<ul><li><a href="s-t/scalarToNode.html"><code>scalarToNode</code></a></li><li><a href="s-t/scalarToTex.html"><code>scalarToTex</code></a></li><li><a href="s-t/schur.html"><code>schur</code></a></li><li><a href="s-t/sech.html"><code>sech</code></a></li><li><a href="s-t/simplify.html"><code>simplify</code></a></li><li><a href="s-t/simplifyConstant.html"><code>simplifyConstant</code></a></li><li><a href="s-t/simplifyCore.html"><code>simplifyCore</code></a></li><li><a href="s-t/simplifyScalar.html"><code>simplifyScalar</code></a></li><li><a href="s-t/size.html"><code>size</code></a></li><li><a href="s-t/slu.html"><code>slu</code></a></li><li><a href="s-t/solveODE.html"><code>solveODE</code></a></li><li><a href="s-t/sort.html"><code>sort</code></a></li><li><a href="s-t/sparse.html"><code>sparse</code></a></li><li><a href="s-t/splitUnit.html"><code>splitUnit</code></a></li><li><a href="s-t/sqrtm.html"><code>sqrtm</code></a></li><li><a href="s-t/squeeze.html"><code>squeeze</code></a></li><li><a href="s-t/string.html"><code>string</code></a></li><li><a href="s-t/subset.html"><code>subset</code></a></li><li><a href="s-t/substitute.html"><code>substitute</code></a></li><li><a href="s-t/subtractScalar.html"><code>subtractScalar</code></a></li><li><a href="s-t/sylvester.html"><code>sylvester</code></a></li><li><a href="s-t/symbolicEqual.html"><code>symbolicEqual</code></a></li><li><a href="s-t/trace.html"><code>trace</code></a></li><li><a href="s-t/typeOf.html"><code>typeOf</code></a></li></ul>
+<h2 id="u-z">u-z</h2>
+<ul><li><a href="u-z/unit.html"><code>unit</code></a></li><li><a href="u-z/usolve.html"><code>usolve</code></a></li><li><a href="u-z/usolveAll.html"><code>usolveAll</code></a></li><li><a href="u-z/zeros.html"><code>zeros</code></a></li><li><a href="u-z/zeta.html"><code>zeta</code></a></li><li><a href="u-z/zpk2tf.html"><code>zpk2tf</code></a></li></ul>
+</div>
+</body>
+</html>

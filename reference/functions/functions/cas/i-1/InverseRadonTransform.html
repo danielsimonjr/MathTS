@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; InverseRadonTransform</div>
 </header>
-<h1>InverseRadonTransform</h1>
+<h1 id="inverseradontransform">InverseRadonTransform</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/integral-transforms/radon-transforms.ts"><code>functions/src/cas/integral-transforms/radon-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">InverseRadonTransform(expr: string, from: readonly [string, string], to: readonly [string, string]): string</code></pre>
 <p><strong>See Also:</strong> <a href="../r/RadonTransform.html"><code>RadonTransform</code></a></p>
 <p>The inverse Radon transform.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>InverseRadonTransform(F, from, to)</code> inverts the Radon transform: the variables are the line pair <code>[p, phi]</code> first, then the plane pair <code>[x, y]</code>.</li><li>Throws NoClosedFormError when no rule applies.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">InverseRadonTransform(
   RadonTransform('exp(-x^2 - y^2)', ['x', 'y'], ['p', 'phi']),
   ['p', 'phi'],
   ['x', 'y']
 ); // =&gt; 'exp(-x^2 - y^2)'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r/RadonTransform.html"><code>RadonTransform</code></a>, <a href="../f-2/FourierTransform.html"><code>FourierTransform</code></a>, <a href="../g-h/htrans.html"><code>htrans</code></a>.</p>
 </div>
 </body>

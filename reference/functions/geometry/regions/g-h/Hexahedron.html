@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; Hexahedron</div>
 </header>
-<h1>Hexahedron</h1>
+<h1 id="hexahedron">Hexahedron</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/polyhedra.ts"><code>geometry/src/regions/polyhedra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,19 +56,19 @@ th { background: var(--surface); }
 <pre><code class="language-ts">Hexahedron(vertices?: NativeMatrixInput&lt;number[][]&gt;): PolyhedronRegion</code></pre>
 <p><strong>See Also:</strong> <a href="../d-f/Dodecahedron.html"><code>Dodecahedron</code></a> · <a href="../i-l/Icosahedron.html"><code>Icosahedron</code></a> · <a href="../o-p/Polyhedron.html"><code>Polyhedron</code></a></p>
 <p>3-D hexahedron, defaulting to the unit cube <code>[-0.5, 0.5]^3</code> (Mathematica <code>Hexahedron</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>With no arguments the region is the canonical unit cube: edge length <code>1</code>, volume <code>1</code>, surface area <code>6</code>.</li><li>With 8 vertices (<code>[p0..p3]</code> bottom face, <code>[p4..p7]</code> top face) the region is the corresponding polyhedron, built on the general <code>Polyhedron</code> machinery.</li><li>Volume, surface area, containment and signed distance come from the exact polyhedron kernels.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">Hexahedron().measure(); // =&gt; 1
 Hexahedron().boundaryMeasure(); // =&gt; 6
 Hexahedron().dimension; // =&gt; 3</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">Hexahedron().contains([0.4, 0.4, 0.4]); // =&gt; true</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <ul><li>Passing vertices requires the 8-vertex bottom-then-top ordering; other orders produce a differently shaped (possibly invalid) polyhedron.</li></ul>
-<h2>See Also</h2>
-<p><code>Polyhedron</code>, <code>cuboid</code>, and <code>parallelepiped</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../o-p/Polyhedron.html"><code>Polyhedron</code></a>, <a href="../c/cuboid.html"><code>cuboid</code></a>, and <a href="../o-p/parallelepiped.html"><code>parallelepiped</code></a>.</p>
 </div>
 </body>
 </html>

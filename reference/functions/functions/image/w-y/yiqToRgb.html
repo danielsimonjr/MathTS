@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; yiqToRgb</div>
 </header>
-<h1>yiqToRgb</h1>
+<h1 id="yiqtorgb">yiqToRgb</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathcad/color-spaces.ts"><code>functions/src/image/img-mathcad/color-spaces.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathcad/color-spaces.ts"><code>image/src/img-mathcad/color-spaces.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">yiqToRgb(image: NDImage): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="../h/hlsToRgb.html"><code>hlsToRgb</code></a> · <a href="../h/hsvToRgb.html"><code>hsvToRgb</code></a> · <a href="../r/rgbToHls.html"><code>rgbToHls</code></a> · <a href="../r/rgbToHsv.html"><code>rgbToHsv</code></a> · <a href="../r/rgbToYcbcr.html"><code>rgbToYcbcr</code></a> · <a href="../r/rgbToYiq.html"><code>rgbToYiq</code></a> · <a href="ycbcrToRgb.html"><code>ycbcrToRgb</code></a></p>
 <p>YIQ to RGB, the matrix inverse of <a href="../r/rgbToYiq.html"><code>rgbToYiq</code></a> (Mathcad <code>yiq_to_rgb</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>yiqToRgb(image)</code> reads <code>[y, i, q]</code> along the last axis of any-rank array and writes <code>[r, g, b]</code> unsaturated, via the exact cofactor inverse of the NTSC matrix.</li><li>The output is not clipped; out-of-gamut I/Q can leave <code>[0, 1]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">yiqToRgb(rgbToYiq([0.2, 0.55, 0.9])); // =&gt; [0.20000000000000012,0.55,0.9]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>The luma row of the RGB-to-YIQ matrix is <code>[0.299, 0.587, 0.114]</code>, so a gray pixel keeps <code>y = r</code> and I/Q of 0.</p>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r/rgbToYiq.html"><code>rgbToYiq</code></a> is the forward map, and <a href="ycbcrToRgb.html"><code>ycbcrToRgb</code></a> is the BT.601 inverse pair.</p>
 </div>
 </body>

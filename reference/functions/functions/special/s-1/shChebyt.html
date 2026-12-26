@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; shChebyt</div>
 </header>
-<h1>shChebyt</h1>
+<h1 id="shchebyt">shChebyt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/shifted-orthopoly.ts"><code>functions/src/special/gamma-zeta/shifted-orthopoly.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,11 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">shChebyt(n: number, monic = false): Poly1d</code></pre>
 <p><strong>See Also:</strong> <a href="../y-z/ZernikeR.html"><code>ZernikeR</code></a> · <a href="shChebyu.html"><code>shChebyu</code></a> · <a href="shJacobi.html"><code>shJacobi</code></a> · <a href="shLegendre.html"><code>shLegendre</code></a></p>
 <p>Shifted Chebyshev polynomial of the first kind <code>T_n(2x - 1)</code> as a <code>Poly1d</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>scipy.special.sh_chebyt</code>, degree up to 400. The coefficients are computed with exact integer arithmetic, so each one is the double nearest the true value (SciPy multiplies out roots and carries rounding).</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">shChebyt(3).coeffs; // =&gt; [32, -48, 18, -1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e/evalShChebyt.html"><code>evalShChebyt</code></a>.</p>
 </div>
 </body>

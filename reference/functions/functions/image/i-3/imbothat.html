@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imbothat</div>
 </header>
-<h1>imbothat</h1>
+<h1 id="imbothat">imbothat</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-morph/strel-morph.ts"><code>functions/src/image/img-morph/strel-morph.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-morph/strel-morph.ts"><code>image/src/img-morph/strel-morph.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">imbothat(image: NDImage, se: StrelInput): NDImage</code></pre>
-<p><strong>See Also:</strong> <a href="../b-1/bwhitmiss.html"><code>bwhitmiss</code></a> · <a href="imclose.html"><code>imclose</code></a> · <a href="imdilate.html"><code>imdilate</code></a> · <a href="imerode.html"><code>imerode</code></a> · <a href="../i-4/imopen.html"><code>imopen</code></a> · <a href="../i-5/imtophat.html"><code>imtophat</code></a></p>
+<p><strong>See Also:</strong> <a href="../b-1/bwhitmiss.html"><code>bwhitmiss</code></a> · <a href="imclose.html"><code>imclose</code></a> · <a href="../i-4/imdilate.html"><code>imdilate</code></a> · <a href="../i-4/imerode.html"><code>imerode</code></a> · <a href="../i-5/imopen.html"><code>imopen</code></a> · <a href="../i-5/imtophat.html"><code>imtophat</code></a></p>
 <p>Bottom-hat: the closing minus the image (MATLAB <code>imbothat</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imbothat(image, se)</code> computes <code>imclose(image, se) - image</code>, keeping dark features thinner than the element; the result is never negative.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A dark pit of one pixel stands out by its full depth.</p>
 <pre><code class="language-ts">imbothat(
   [
@@ -69,7 +69,7 @@ th { background: var(--surface); }
   ],
   strel('square', 3)
 ); // =&gt; [[0,0,0],[0,5,0],[0,0,0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-5/imtophat.html"><code>imtophat</code></a> is the bright-feature dual, and <a href="../b-1/blackTophat.html"><code>blackTophat</code></a> is the SciPy N-D form.</p>
 </div>
 </body>

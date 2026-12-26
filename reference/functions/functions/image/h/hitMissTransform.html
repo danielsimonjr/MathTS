@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; hitMissTransform</div>
 </header>
-<h1>hitMissTransform</h1>
+<h1 id="hitmisstransform">hitMissTransform</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-regions/wolfram-morphology.ts"><code>functions/src/image/img-regions/wolfram-morphology.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-regions/wolfram-morphology.ts"><code>image/src/img-regions/wolfram-morphology.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">hitMissTransform(image: Image2D, kernel: Image2D): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bottomHatTransform.html"><code>bottomHatTransform</code></a> · <a href="../c/closing.html"><code>closing</code></a> · <a href="../d-e/dilation.html"><code>dilation</code></a> · <a href="../d-e/erosion.html"><code>erosion</code></a> · <a href="../f/fillingTransform.html"><code>fillingTransform</code></a> · <a href="../m/morphologicalTransform.html"><code>morphologicalTransform</code></a> · <a href="../n-q/opening.html"><code>opening</code></a> · <a href="../s-v/topHatTransform.html"><code>topHatTransform</code></a></p>
 <p>Hit-or-miss transform of a binary image (Wolfram <code>HitMissTransform</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>hitMissTransform(image, kernel)</code> keeps the pixels whose neighborhood matches the kernel: <code>1</code> cells must be foreground, <code>-1</code> cells background, <code>0</code> cells free; entries outside <code>{1, 0, -1}</code> throw.</li><li>Pattern cells outside the image read background.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The single-cell kernel <code>[[1]]</code> matches every foreground pixel.</p>
 <pre><code class="language-ts">hitMissTransform(
   [
@@ -69,7 +69,7 @@ th { background: var(--surface); }
   ],
   [[1]]
 ); // =&gt; [[0,0,0],[0,1,0],[0,0,0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../b-1/bwhitmiss.html"><code>bwhitmiss</code></a> separates the two patterns, and <a href="../b-1/binaryHitOrMiss.html"><code>binaryHitOrMiss</code></a> is the SciPy form.</p>
 </div>
 </body>

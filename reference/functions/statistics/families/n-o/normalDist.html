@@ -48,21 +48,25 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; normalDist</div>
 </header>
-<h1>normalDist</h1>
+<h1 id="normaldist">normalDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/normal.ts"><code>statistics/src/families/normal.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">normalDist(mu?: f64, sigma?: f64): Distribution</code></pre>
 <p>Normal (Gaussian) distribution with mean <code>mu</code> and standard deviation <code>sigma</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The mean <code>mu</code> defaults to 0; the standard deviation <code>sigma</code> (default 1) must be positive.</li><li>The variance is <code>sigma^2</code>; the skewness is 0 and the excess kurtosis 0.</li><li>The median and mode equal <code>mu</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">normalDist(0, 1).pdf(0); // =&gt; 0.3989422804014327
 normalDist(0, 1).cdf(0); // =&gt; 0.5
 normalDist(0, 1).mean; // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h3 id="applications">Applications</h3>
+<p>Assume fill weights are normal with mean 500 g and standard deviation 2 g. The probability of a package weighing between 498 g and 502 g is the difference of the two cumulative probabilities.</p>
+<pre><code class="language-ts">const fill = normalDist(500, 2);
+fill.cdf(502) - fill.cdf(498); // =&gt; 0.6826894921370859</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../k-l/logNormalDist.html"><code>logNormalDist</code></a>, <a href="../h-j/halfNormalDist.html"><code>halfNormalDist</code></a>, <a href="../t-v/truncatedNormalDist.html"><code>truncatedNormalDist</code></a>, and <a href="../s/skewNormalDist.html"><code>skewNormalDist</code></a>.</p>
 </div>
 </body>

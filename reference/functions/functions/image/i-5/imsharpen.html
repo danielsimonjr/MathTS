@@ -48,20 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imsharpen</div>
 </header>
-<h1>imsharpen</h1>
+<h1 id="imsharpen">imsharpen</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-enhance/contrast.ts"><code>functions/src/image/img-enhance/contrast.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-enhance/contrast.ts"><code>image/src/img-enhance/contrast.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">imsharpen(image: Image2D, options?: ImsharpenOptions): Image2D
-imsharpen(image: Image3D, options?: ImsharpenOptions): Image3D
-imsharpen(image: Image2D | Image3D, options: ImsharpenOptions = {}): Image2D | Image3D</code></pre>
+imsharpen(image: Image3D, options?: ImsharpenOptions): Image3D</code></pre>
 <p><strong>See Also:</strong> <a href="../d-e/decorrstretch.html"><code>decorrstretch</code></a> · <a href="../i-1/imadjust.html"><code>imadjust</code></a> · <a href="../i-1/imadjustn.html"><code>imadjustn</code></a> · <a href="../i-4/imflatfield.html"><code>imflatfield</code></a> · <a href="../s-v/stretchlim.html"><code>stretchlim</code></a></p>
 <p>Unsharp-mask sharpening with thresholding (MATLAB <code>imsharpen</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imsharpen(image, options?)</code> computes <code>detail = image - imgaussfilt(image, radius)</code> and adds <code>amount <em> detail</code> where <code>|detail| &gt;= threshold </em> (image range)</code>.</li><li>Options: <code>radius</code> (Gaussian sigma, <code>&gt; 0</code>, default <code>1</code>), <code>amount</code> (sharpening strength, <code>&gt;= 0</code>, default <code>0.8</code>), <code>threshold</code> (edge-picking threshold in <code>[0, 1]</code>, default <code>0</code>: all pixels sharpen).</li><li><code>threshold</code> is compared against <code>threshold * (max - min)</code> of the image; a constant image keeps its value (<code>detail</code> is 0) whatever <code>amount</code> does.</li><li>Works on 2-D grayscale and <code>H x W x C</code> color images.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>An edge gets overshoot under it.</p>
 <pre><code class="language-ts">imsharpen(
   [
@@ -70,9 +69,9 @@ imsharpen(image: Image2D | Image3D, options: ImsharpenOptions = {}): Image2D | I
   ],
   { radius: 0.5, amount: 1 }
 ); // =&gt; [[-0.10650697891920072,-0.10650697891920072],[1.1065069789192012,1.1065069789192012]]</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <p>Large <code>radius</code> values smear the lowpass over most of the image, so <code>detail</code> approaches 0 and sharpening weakens.</p>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-4/imgaussfilt.html"><code>imgaussfilt</code></a> is the lowpass inside the unsharp mask, and <a href="../i-1/imadjust.html"><code>imadjust</code></a> moves ranges instead of adding contrast.</p>
 </div>
 </body>

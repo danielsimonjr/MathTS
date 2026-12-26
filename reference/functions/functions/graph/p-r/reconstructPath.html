@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; reconstructPath</div>
 </header>
-<h1>reconstructPath</h1>
+<h1 id="reconstructpath">reconstructPath</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1659/csgraph.ts"><code>functions/src/graph/parity-1659/csgraph.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">reconstructPath(input: GraphInput, predecessors: readonly number[], directed?: boolean): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/breadthFirstOrder.html"><code>breadthFirstOrder</code></a> · <a href="../a-b/breadthFirstTree.html"><code>breadthFirstTree</code></a> · <a href="../c/constructDistMatrix.html"><code>constructDistMatrix</code></a> · <a href="../c/csgraphBellmanFord.html"><code>csgraphBellmanFord</code></a> · <a href="../c/csgraphConnectedComponents.html"><code>csgraphConnectedComponents</code></a> · <a href="../c/csgraphShortestPath.html"><code>csgraphShortestPath</code></a> · <a href="../d/depthFirstOrder.html"><code>depthFirstOrder</code></a> · <a href="../d/depthFirstTree.html"><code>depthFirstTree</code></a></p>
 <p>Build the predecessor-tree matrix from a one-dimensional predecessor array.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Each entry <code>predecessors[j]</code> becomes the edge <code>predecessors[j]</code> → <code>j</code>, with its weight read from the input graph.</li><li>A negative entry means the vertex has no predecessor, so it contributes no edge.</li><li><code>directed</code> (default <code>true</code>) selects whether the edge direction is followed.</li><li>A predecessor array whose length differs from the vertex count throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">reconstructPath(pathGraph(4), [-9999, 0, 1, 2]); // =&gt; [[0,1,0,0],[0,0,1,0],[0,0,0,1],[0,0,0,0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c/constructDistMatrix.html"><code>constructDistMatrix</code></a>, <a href="../s/shortestPathTree.html"><code>shortestPathTree</code></a>, <a href="../f-1/findPath.html"><code>findPath</code></a>.</p>
 </div>
 </body>

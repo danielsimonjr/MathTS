@@ -48,21 +48,29 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; symfunmatrix</div>
 </header>
-<h1>symfunmatrix</h1>
+<h1 id="symfunmatrix">symfunmatrix</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-toolbox/sym-matrix-variables.ts"><code>functions/src/cas/symbolic-toolbox/sym-matrix-variables.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">symfunmatrix(formula: SymMatrixOperand, inputs: SymMatrixExpr | readonly SymMatrixExpr[], name = 'f'): SymMatrixFunction</code></pre>
 <p><strong>See Also:</strong> <a href="../s-4/symfunmatrix2symfun.html"><code>symfunmatrix2symfun</code></a> · <a href="../s-4/symmatrix-2.html"><code>symmatrix</code></a> · <a href="../s-4/symmatrix2sym.html"><code>symmatrix2sym</code></a></p>
-<p>A function of matrix variables.</p>
-<h2>Details</h2>
+<p>Build a symbolic function whose inputs are matrix variables.</p>
+<h2 id="details">Details</h2>
 <ul><li><code>symfunmatrix(formula, inputs, name?)</code> builds the <code>SymMatrixFunction</code> of the matrix variables built by <code>symmatrix</code>; <code>call(...)</code> applies it and <code>toArray()</code> reads the entries.</li><li>Each input must be a matrix variable from <code>symmatrix</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">symfunmatrix(symmatrix('A', 2).det(), [symmatrix('A', 2)]);</code></pre>
-<h2>See Also</h2>
-<p><a href="../s-4/symfunmatrix2symfun.html"><code>symfunmatrix2symfun</code></a>, <code>symmatrix</code>, <a href="symfun.html"><code>symfun</code></a></p>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<p>A scalar determinant is stored as a one-by-one array of symbolic expressions.</p>
+<pre><code class="language-ts">const A = symmatrix('A', 2);
+const determinant = symfunmatrix(A.det(), [A]);
+determinant
+  .call([
+    [2, 0],
+    [0, 3],
+  ])
+  .toArray(); // =&gt; [['6']]</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../s-4/symfunmatrix2symfun.html"><code>symfunmatrix2symfun</code></a>, <a href="../s-4/symmatrix-2.html"><code>symmatrix</code></a>, <a href="symfun.html"><code>symfun</code></a></p>
 </div>
 </body>
 </html>

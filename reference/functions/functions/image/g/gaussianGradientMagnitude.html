@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; gaussianGradientMagnitude</div>
 </header>
-<h1>gaussianGradientMagnitude</h1>
+<h1 id="gaussiangradientmagnitude">gaussianGradientMagnitude</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-ndimage/nd-derivatives.ts"><code>functions/src/image/img-ndimage/nd-derivatives.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-ndimage/nd-derivatives.ts"><code>image/src/img-ndimage/nd-derivatives.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">gaussianGradientMagnitude(input: NDImage, sigma: number | readonly number[], options: GaussianDerivativeOptions = {}): NDImage</code></pre>
+<pre><code class="language-ts">gaussianGradientMagnitude(input: NDImage, sigma: number | readonly number[], options?: GaussianDerivativeOptions): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="gaussianLaplace.html"><code>gaussianLaplace</code></a> · <a href="genericGradientMagnitude.html"><code>genericGradientMagnitude</code></a> · <a href="genericLaplace.html"><code>genericLaplace</code></a> · <a href="../n-q/ndLaplace.html"><code>ndLaplace</code></a> · <a href="../n-q/prewitt.html"><code>prewitt</code></a></p>
 <p>Gradient magnitude from first-order Gaussian derivatives (<code>scipy.ndimage.gaussian_gradient_magnitude</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>gaussianGradientMagnitude(input, sigma, options?)</code> takes the axis-1 Gaussian derivative along each axis in <code>options.axes</code> and returns <code>sqrt(sum of squares)</code>.</li><li>As in SciPy, <code>axes</code> selects only the derivative axes: the Gaussian smooths every axis. Options <code>mode</code> (default <code>'reflect'</code>), <code>cval</code>, <code>truncate</code>, and <code>radius</code> follow <a href="gaussianFilter.html"><code>gaussianFilter</code></a>.</li><li>The output is non-negative and has the input's shape.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>An edge between a dark and a bright half responds on the two rows crossing it.</p>
 <pre><code class="language-ts">gaussianGradientMagnitude(
   [
@@ -71,7 +71,7 @@ th { background: var(--surface); }
   0.5,
   { mode: 'nearest' }
 ); // =&gt; [[0.002110920661898833,0.002110920661898833,0.002110920661898833,0.002110920661898833],[0.4279140085562649,0.4279140085562649,0.4279140085562649,0.4279140085562649],[0.4279140085562649,0.4279140085562649,0.4279140085562649,0.4279140085562649],[0.002110920661898833,0.002110920661898833,0.002110920661898833,0.002110920661898833]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="gaussianLaplace.html"><code>gaussianLaplace</code></a> is the second-order version, and <a href="genericGradientMagnitude.html"><code>genericGradientMagnitude</code></a> takes any derivative callback.</p>
 </div>
 </body>

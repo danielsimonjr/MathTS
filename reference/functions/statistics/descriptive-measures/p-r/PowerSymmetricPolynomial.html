@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; PowerSymmetricPolynomial</div>
 </header>
-<h1>PowerSymmetricPolynomial</h1>
+<h1 id="powersymmetricpolynomial">PowerSymmetricPolynomial</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/descriptive-p2-moments.ts"><code>statistics/src/descriptive-measures/descriptive-p2-moments.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">PowerSymmetricPolynomial(r: number | readonly number[], x: NumericSeq): number</code></pre>
-<p><strong>See Also:</strong> <a href="../a-c/ContraharmonicMean.html"><code>ContraharmonicMean</code></a> · <a href="../d-h/FactorialMoment.html"><code>FactorialMoment</code></a> · <a href="../m-o/MomentEvaluate.html"><code>MomentEvaluate</code></a> · <a href="QnDispersion.html"><code>QnDispersion</code></a> · <a href="QuartileDeviation.html"><code>QuartileDeviation</code></a> · <a href="QuartileSkewness.html"><code>QuartileSkewness</code></a> · <a href="../s/SnDispersion.html"><code>SnDispersion</code></a> · <a href="../a-c/cumfreq.html"><code>cumfreq</code></a></p>
+<p><strong>See Also:</strong> <a href="../_-c/ContraharmonicMean.html"><code>ContraharmonicMean</code></a> · <a href="../d-h/FactorialMoment.html"><code>FactorialMoment</code></a> · <a href="../m-o/MomentEvaluate.html"><code>MomentEvaluate</code></a> · <a href="QnDispersion.html"><code>QnDispersion</code></a> · <a href="QuartileDeviation.html"><code>QuartileDeviation</code></a> · <a href="QuartileSkewness.html"><code>QuartileSkewness</code></a> · <a href="../s/SnDispersion.html"><code>SnDispersion</code></a> · <a href="../_-c/cumfreq.html"><code>cumfreq</code></a></p>
 <p>Power-sum symmetric polynomial of a data vector: <code>p_r(x) = Σ xᵢ^r</code> (Wolfram <code>PowerSymmetricPolynomial</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>r</code> is a non-negative integer, or an array of them whose product <code>p_{r₁}·p_{r₂}·…</code> is returned.</li><li>Order 0 returns the sample size.</li><li>A NaN in the input returns NaN.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">PowerSymmetricPolynomial(2, [1, 2, 3]); // =&gt; 14
 PowerSymmetricPolynomial([1, 2], [1, 2, 3]); // =&gt; 84</code></pre>
-<h2>See Also</h2>
-<p><a href="../a-c/AugmentedSymmetricPolynomial.html"><code>AugmentedSymmetricPolynomial</code></a> composes these power sums into the augmented polynomial.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../_-c/AugmentedSymmetricPolynomial.html"><code>AugmentedSymmetricPolynomial</code></a> composes these power sums into the augmented polynomial.</p>
 </div>
 </body>
 </html>

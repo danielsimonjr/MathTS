@@ -59,126 +59,111 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <p class="cat-desc">`.mtsw` reactive notebook runtime + `mtsw` CLI</p>
 </header>
 
-<input type="text" class="search-box" id="search" placeholder="Filter @danielsimonjr/mathts-workbook..." oninput="filterFuncs()">
-<h2 class="cat-heading" id="cat--root-">(root) <span class="cat-count">26</span></h2>
-<div class="func-card" id="buildDependencyGraph" data-name="builddependencygraph">
-  <div class="func-name">buildDependencyGraph</div>
+<input type="text" class="search-box" aria-label="Filter @danielsimonjr/mathts-workbook" placeholder="Filter @danielsimonjr/mathts-workbook..." oninput="filterFuncs(this.value)">
+<h2 class="cat-heading" id="cat--root-">(root) <span class="cat-count">2</span></h2>
+<div class="func-card" id="runWorkbookWithTimeout" data-name="runworkbookwithtimeout">
+  <div class="func-name"><a href="../reference/functions/workbook/(root)/r/runWorkbookWithTimeout.html">runWorkbookWithTimeout</a></div>
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">buildDependencyGraph(…)</div>
+    <div class="example">(source: string, options: RunWorkbookWithTimeoutOptions): Promise&lt;SerializedRunResult&gt;</div>
   </div>
 </div>
-<div class="func-card" id="createExecutor" data-name="createexecutor">
-  <div class="func-name">createExecutor</div>
+<div class="func-card" id="WorkbookTimeoutError" data-name="workbooktimeouterror">
+  <div class="func-name">WorkbookTimeoutError</div>
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">createExecutor(…)</div>
+    <div class="example">new (timeoutMs: number)</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-document">document <span class="cat-count">19</span></h2>
+<div class="func-card" id="addCell" data-name="addcell">
+  <div class="func-name"><a href="../reference/functions/workbook/document/a-t/addCell.html">addCell</a></div>
+  <div class="func-desc">pde</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">addCell</div>
+  </div>
+</div>
+<div class="func-card" id="buildDependencyGraph" data-name="builddependencygraph">
+  <div class="func-name"><a href="../reference/functions/workbook/document/a-t/buildDependencyGraph.html">buildDependencyGraph</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(cells: Cell[]): DependencyGraph</div>
   </div>
 </div>
 <div class="func-card" id="detectCellType" data-name="detectcelltype">
-  <div class="func-name">detectCellType</div>
+  <div class="func-name"><a href="../reference/functions/workbook/document/a-t/detectCellType.html">detectCellType</a></div>
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">detectCellType(…)</div>
+    <div class="example">(cell: Record&lt;string, unknown&gt;): CellType</div>
   </div>
 </div>
 <div class="func-card" id="detectCycles" data-name="detectcycles">
-  <div class="func-name">detectCycles</div>
+  <div class="func-name"><a href="../reference/functions/workbook/document/a-t/detectCycles.html">detectCycles</a></div>
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">detectCycles(…)</div>
+    <div class="example">(graph: DependencyGraph): string[][]</div>
   </div>
 </div>
 <div class="func-card" id="editCell" data-name="editcell">
-  <div class="func-name">editCell</div>
+  <div class="func-name"><a href="../reference/functions/workbook/document/a-t/editCell.html">editCell</a></div>
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">editCell(…)</div>
-  </div>
-</div>
-<div class="func-card" id="formatResult" data-name="formatresult">
-  <div class="func-name">formatResult</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">formatResult(…)</div>
+    <div class="example">(wb: Workbook, id: string, changes: { content?: string; type?: CellType; dependsOn?: string[]; }): Workbook</div>
   </div>
 </div>
 <div class="func-card" id="getAncestors" data-name="getancestors">
-  <div class="func-name">getAncestors</div>
+  <div class="func-name"><a href="../reference/functions/workbook/document/a-t/getAncestors.html">getAncestors</a></div>
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">getAncestors(…)</div>
+    <div class="example">(graph: DependencyGraph, id: string): string[]</div>
   </div>
 </div>
 <div class="func-card" id="getDependents" data-name="getdependents">
-  <div class="func-name">getDependents</div>
+  <div class="func-name"><a href="../reference/functions/workbook/document/a-t/getDependents.html">getDependents</a></div>
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">getDependents(…)</div>
-  </div>
-</div>
-<div class="func-card" id="handleRequest" data-name="handlerequest">
-  <div class="func-name">handleRequest</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">handleRequest(…)</div>
-  </div>
-</div>
-<div class="func-card" id="mathMLToSVG" data-name="mathmltosvg">
-  <div class="func-name">mathMLToSVG</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">mathMLToSVG(…)</div>
+    <div class="example">(graph: DependencyGraph, cellId: string): string[]</div>
   </div>
 </div>
 <div class="func-card" id="moveCell" data-name="movecell">
-  <div class="func-name">moveCell</div>
+  <div class="func-name"><a href="../reference/functions/workbook/document/a-t/moveCell.html">moveCell</a></div>
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">moveCell(…)</div>
+    <div class="example">(wb: Workbook, id: string, position: CellPosition): Workbook</div>
   </div>
 </div>
 <div class="func-card" id="parseWorkbook" data-name="parseworkbook">
-  <div class="func-name">parseWorkbook</div>
+  <div class="func-name"><a href="../reference/functions/workbook/document/a-t/parseWorkbook.html">parseWorkbook</a></div>
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">parseWorkbook(…)</div>
+    <div class="example">(content: string): ParseResult</div>
   </div>
 </div>
 <div class="func-card" id="removeCell" data-name="removecell">
-  <div class="func-name">removeCell</div>
+  <div class="func-name"><a href="../reference/functions/workbook/document/a-t/removeCell.html">removeCell</a></div>
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">removeCell(…)</div>
+    <div class="example">(wb: Workbook, id: string, options?: { force?: boolean; }): RemoveResult</div>
   </div>
 </div>
 <div class="func-card" id="renameCell" data-name="renamecell">
-  <div class="func-name">renameCell</div>
+  <div class="func-name"><a href="../reference/functions/workbook/document/a-t/renameCell.html">renameCell</a></div>
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">renameCell(…)</div>
-  </div>
-</div>
-<div class="func-card" id="runWorkbookWithTimeout" data-name="runworkbookwithtimeout">
-  <div class="func-name">runWorkbookWithTimeout</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">runWorkbookWithTimeout(…)</div>
+    <div class="example">(wb: Workbook, oldId: string, newId: string): Workbook</div>
   </div>
 </div>
 <div class="func-card" id="SCHEMA_VERSION" data-name="schema_version">
@@ -190,59 +175,52 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   </div>
 </div>
 <div class="func-card" id="serializeWorkbook" data-name="serializeworkbook">
-  <div class="func-name">serializeWorkbook</div>
+  <div class="func-name"><a href="../reference/functions/workbook/document/a-t/serializeWorkbook.html">serializeWorkbook</a></div>
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">serializeWorkbook(…)</div>
-  </div>
-</div>
-<div class="func-card" id="Session" data-name="session">
-  <div class="func-name">Session</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">Session(…)</div>
+    <div class="example">(workbook: Workbook): string</div>
   </div>
 </div>
 <div class="func-card" id="setMetadata" data-name="setmetadata">
-  <div class="func-name">setMetadata</div>
+  <div class="func-name"><a href="../reference/functions/workbook/document/a-t/setMetadata.html">setMetadata</a></div>
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">setMetadata(…)</div>
+    <div class="example">(wb: Workbook, changes: { title?: string; author?: string; description?: string; tags?: string[]; }): Workbook</div>
   </div>
 </div>
 <div class="func-card" id="stripOutputs" data-name="stripoutputs">
-  <div class="func-name">stripOutputs</div>
+  <div class="func-name"><a href="../reference/functions/workbook/document/a-t/stripOutputs.html">stripOutputs</a></div>
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">stripOutputs(…)</div>
+    <div class="example">(workbook: Workbook): Workbook</div>
   </div>
 </div>
 <div class="func-card" id="toDOT" data-name="todot">
-  <div class="func-name">toDOT</div>
+  <div class="func-name"><a href="../reference/functions/workbook/document/a-t/toDOT.html">toDOT</a></div>
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">toDOT(…)</div>
+    <div class="example">(graph: DependencyGraph): string</div>
   </div>
 </div>
 <div class="func-card" id="toMermaid" data-name="tomermaid">
-  <div class="func-name">toMermaid</div>
+  <div class="func-name"><a href="../reference/functions/workbook/document/a-t/toMermaid.html">toMermaid</a></div>
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">toMermaid(…)</div>
+    <div class="example">(graph: DependencyGraph): string</div>
   </div>
 </div>
-<div class="func-card" id="toTeX" data-name="totex">
-  <div class="func-name">toTeX</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+<div class="func-card" id="topologicalSort" data-name="topologicalsort">
+  <div class="func-name"><a href="../reference/functions/functions/typed/t-1/topologicalSort.html">topologicalSort</a></div>
+  <div class="func-desc">Topological order (DAGs)</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">toTeX(…)</div>
+    <div class="example">topologicalSort(adj)
+topologicalSort</div>
   </div>
 </div>
 <div class="func-card" id="VERSION" data-name="version">
@@ -253,49 +231,72 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
     <div class="example">VERSION(…)</div>
   </div>
 </div>
+<h2 class="cat-heading" id="cat-execution">execution <span class="cat-count">4</span></h2>
+<div class="func-card" id="createExecutor" data-name="createexecutor">
+  <div class="func-name"><a href="../reference/functions/workbook/execution/c-h/createExecutor.html">createExecutor</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(workbook: Workbook): WorkbookExecutor</div>
+  </div>
+</div>
+<div class="func-card" id="handleRequest" data-name="handlerequest">
+  <div class="func-name"><a href="../reference/functions/workbook/execution/c-h/handleRequest.html">handleRequest</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(session: Session, request: JsonRpcRequest): Promise&lt;HandleResult&gt;</div>
+  </div>
+</div>
+<div class="func-card" id="Session" data-name="session">
+  <div class="func-name">Session</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">new (): Session</div>
+  </div>
+</div>
 <div class="func-card" id="WorkbookExecutor" data-name="workbookexecutor">
   <div class="func-name">WorkbookExecutor</div>
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">WorkbookExecutor(…)</div>
+    <div class="example">new (workbook: Workbook)</div>
   </div>
 </div>
-<div class="func-card" id="WorkbookTimeoutError" data-name="workbooktimeouterror">
-  <div class="func-name">WorkbookTimeoutError</div>
+<h2 class="cat-heading" id="cat-render">render <span class="cat-count">3</span></h2>
+<div class="func-card" id="formatResult" data-name="formatresult">
+  <div class="func-name"><a href="../reference/functions/workbook/render/f-t/formatResult.html">formatResult</a></div>
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">WorkbookTimeoutError(…)</div>
+    <div class="example">(value: unknown): string</div>
   </div>
 </div>
-<h2 class="cat-heading" id="cat-pde">pde <span class="cat-count">1</span></h2>
-<div class="func-card" id="addCell" data-name="addcell">
-  <div class="func-name">addCell</div>
-  <div class="func-desc">pde</div>
+<div class="func-card" id="mathMLToSVG" data-name="mathmltosvg">
+  <div class="func-name"><a href="../reference/functions/workbook/render/f-t/mathMLToSVG.html">mathMLToSVG</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">addCell</div>
+    <div class="example">(mathml: string, options?: MathSvgOptions): string</div>
   </div>
 </div>
-<h2 class="cat-heading" id="cat-typed">typed <span class="cat-count">1</span></h2>
-<div class="func-card" id="topologicalSort" data-name="topologicalsort">
-  <div class="func-name"><a href="../reference/functions/functions/typed/t-1/topologicalSort.html">topologicalSort</a></div>
-  <div class="func-desc">Topological order (DAGs)</div>
+<div class="func-card" id="toTeX" data-name="totex">
+  <div class="func-name"><a href="../reference/functions/workbook/render/f-t/toTeX.html">toTeX</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">topologicalSort(adj)
-topologicalSort</div>
+    <div class="example">(doc: RenderDoc, options?: ToTexOptions): string</div>
   </div>
 </div>
 
 <footer>
-  <p>Generated 2026-12-25 from <a href="../API.html">the MathTS API index</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
+  <p>Generated 2026-12-26 from <a href="../API.html">the MathTS API index</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
 </footer>
 </div>
 <script>
-function filterFuncs() {
-  const q = document.getElementById('search').value.toLowerCase();
+function filterFuncs(value) {
+  const q = value.toLowerCase();
   document.querySelectorAll('.func-card').forEach(card => {
     card.style.display = (!q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
   });

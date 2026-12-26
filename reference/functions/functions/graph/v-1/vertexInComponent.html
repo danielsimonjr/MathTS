@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; vertexInComponent</div>
 </header>
-<h1>vertexInComponent</h1>
+<h1 id="vertexincomponent">vertexInComponent</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1661/vertex-neighborhoods.ts"><code>functions/src/graph/parity-1661/vertex-neighborhoods.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">vertexInComponent(input: GraphInput, vertices: GraphNodeRef | readonly GraphNodeRef[], distance: NeighborhoodDistance = Infinity): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../i-2/isWeaklyConnectedGraph.html"><code>isWeaklyConnectedGraph</code></a> · <a href="../m-o/neighborhoodGraph.html"><code>neighborhoodGraph</code></a> · <a href="vertexComponent.html"><code>vertexComponent</code></a> · <a href="vertexCorrelationSimilarity.html"><code>vertexCorrelationSimilarity</code></a> · <a href="vertexCosineSimilarity.html"><code>vertexCosineSimilarity</code></a> · <a href="vertexDiceSimilarity.html"><code>vertexDiceSimilarity</code></a> · <a href="vertexInComponentGraph.html"><code>vertexInComponentGraph</code></a> · <a href="vertexJaccardSimilarity.html"><code>vertexJaccardSimilarity</code></a></p>
 <p>Vertices from which the given vertices can be reached.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Walks the edges backwards, so a source of the graph may be absent from the answer.</li><li>Returns the vertex indices in ascending order, the given vertices included.</li><li><code>distance</code> bounds the distance, and <code>[k]</code> selects exactly distance <code>k</code> instead of at most <code>k</code>.</li><li>At distance one only the direct predecessors are added.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const d = digraph([0, 1, 2], [1, 2, 3]);
 vertexInComponent(d, 3, 1); // =&gt; [2,3]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="vertexOutComponent.html"><code>vertexOutComponent</code></a>, <a href="vertexComponent.html"><code>vertexComponent</code></a>, <a href="vertexInComponentGraph.html"><code>vertexInComponentGraph</code></a>.</p>
 </div>
 </body>

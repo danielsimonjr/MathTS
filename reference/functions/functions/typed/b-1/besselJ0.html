@@ -48,26 +48,30 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; besselJ0</div>
 </header>
-<h1>besselJ0</h1>
+<h1 id="besselj0">besselJ0</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/special/bessel.ts"><code>functions/src/typed/special/bessel.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">besselJ0(args_0: number): number
 besselJ0(args_0: bigint): number
-besselJ0(args_0: Complex): Complex
-besselJ0(args_0: BigNumber): number
-besselJ0(args_0: Fraction): number
 besselJ0(args_0: Float64Array&lt;ArrayBufferLike&gt;): Float64Array&lt;ArrayBufferLike&gt;
+besselJ0(args_0: Complex): Complex
+besselJ0(args_0: Fraction): number
+besselJ0(args_0: BigNumber): number
 besselJ0(...args: unknown[]): number | Float64Array&lt;ArrayBufferLike&gt; | Complex</code></pre>
 <p><strong>See Also:</strong> <a href="besselI.html"><code>besselI</code></a> · <a href="besselIe.html"><code>besselIe</code></a> · <a href="besselJ.html"><code>besselJ</code></a> · <a href="besselJ1.html"><code>besselJ1</code></a> · <a href="besselJe.html"><code>besselJe</code></a> · <a href="besselK.html"><code>besselK</code></a> · <a href="besselKe.html"><code>besselKe</code></a> · <a href="besselY.html"><code>besselY</code></a></p>
 <p>Bessel <code>J_0(x)</code>, order 0 of the first kind.</p>
-<h2>Details</h2>
-<ul><li><code>x</code> — Argument.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li>This order-zero function is even in its real argument. Its value at the origin is one, making it useful for radially symmetric solutions in a disk.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">besselJ0(1); // =&gt; 0.7651976865579666</code></pre>
-<h2>See Also</h2>
+<h3 id="properties-and-relations">Properties and Relations</h3>
+<p>Reflecting the argument leaves the value unchanged.</p>
+<pre><code class="language-ts">besselJ0(0); // =&gt; 1
+besselJ0(-1) - besselJ0(1); // =&gt; 0</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="besselJ.html"><code>besselJ</code></a> <code>(0, x)</code>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">triangulation</a> &rsaquo; featureEdges</div>
 </header>
-<h1>featureEdges</h1>
+<h1 id="featureedges">featureEdges</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/triangulation/triangulation.ts"><code>geometry/src/triangulation/triangulation.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">featureEdges(tr: Triangulation, filterAngle?: number): [number, number][]</code></pre>
 <p><strong>See Also:</strong> <a href="barycentricToCartesian.html"><code>barycentricToCartesian</code></a> · <a href="circumcenter.html"><code>circumcenter</code></a> · <a href="edgeAttachments.html"><code>edgeAttachments</code></a> · <a href="edges.html"><code>edges</code></a> · <a href="faceNormal.html"><code>faceNormal</code></a> · <a href="freeBoundary.html"><code>freeBoundary</code></a> · <a href="incenter.html"><code>incenter</code></a> · <a href="nearestvertex.html"><code>nearestvertex</code></a></p>
 <p>Sharp feature edges of a 3-D surface mesh by dihedral angle.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>featureEdges(tr, filterAngle?)</code> returns interior edges <code>[u, v]</code> (<code>u &lt; v</code>, sorted) whose two incident faces' normal angle strictly exceeds <code>filterAngle</code> (default <code>Math.PI / 6</code>, 30°, matching MATLAB).</li><li>Boundary edges (one incident face) and smooth edges (small angle) are excluded.</li><li>Requires a 3-D triangular surface triangulation; the angle must be finite and non-negative.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const tr = triangulation(
   [[0, 1, 2]],
   [
@@ -70,7 +70,7 @@ th { background: var(--surface); }
 );
 featureEdges(tr); // =&gt; []</code></pre>
 <p>A single flat face has no interior edges, so no feature edges.</p>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const tr = triangulation(
   [
     [0, 1, 2],
@@ -85,8 +85,8 @@ featureEdges(tr); // =&gt; []</code></pre>
 );
 featureEdges(tr); // =&gt; []</code></pre>
 <p>Both coplanar faces share a 0° dihedral angle; no edge is sharp at the default filter.</p>
-<h2>See Also</h2>
-<p><code>faceNormal</code> supplies the normals the filter compares; <code>freeBoundary</code> returns open boundary edges.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="faceNormal.html"><code>faceNormal</code></a> supplies the normals the filter compares; <a href="freeBoundary.html"><code>freeBoundary</code></a> returns open boundary edges.</p>
 </div>
 </body>
 </html>

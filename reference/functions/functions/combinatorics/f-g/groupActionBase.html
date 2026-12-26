@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; groupActionBase</div>
 </header>
-<h1>groupActionBase</h1>
+<h1 id="groupactionbase">groupActionBase</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/permutation-groups.ts"><code>functions/src/combinatorics/permutation-groups.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">groupActionBase(group: GroupInput): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/abelianGroup.html"><code>abelianGroup</code></a> · <a href="../a-b/alternatingGroup.html"><code>alternatingGroup</code></a> · <a href="../c-e/cyclicGroup.html"><code>cyclicGroup</code></a> · <a href="../c-e/dihedralGroup.html"><code>dihedralGroup</code></a> · <a href="groupCentralizer.html"><code>groupCentralizer</code></a> · <a href="groupElementFromWord.html"><code>groupElementFromWord</code></a> · <a href="groupElementPosition.html"><code>groupElementPosition</code></a> · <a href="groupElementQ.html"><code>groupElementQ</code></a></p>
 <p>Find a base for the action of a permutation group.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>groupActionBase(group)</code> returns points whose pointwise stabilizer in the group is trivial.</li><li>The base comes from the levels of a Schreier–Sims stabilizer chain.</li><li>A group that is only symbolic, without generators, throws <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">groupActionBase(symmetricGroup(3)); // =&gt; [0, 1]
 groupActionBase(cyclicGroup(4)); // =&gt; [0]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">groupActionBase(dihedralGroup(4)); // =&gt; [0, 1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="groupStabilizerChain.html"><code>groupStabilizerChain</code></a> for the chain that supplies the base and <a href="groupStabilizer.html"><code>groupStabilizer</code></a> for fixing base points.</p>
 </div>
 </body>

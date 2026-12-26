@@ -48,29 +48,28 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imadjust</div>
 </header>
-<h1>imadjust</h1>
+<h1 id="imadjust">imadjust</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-enhance/contrast.ts"><code>functions/src/image/img-enhance/contrast.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-enhance/contrast.ts"><code>image/src/img-enhance/contrast.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">imadjust(image: Image2D, lowHighIn?: readonly [number, number], lowHighOut?: readonly [number, number], gamma?: number): Image2D
-imadjust(image: Image3D, lowHighIn?: readonly [number, number] | readonly [readonly number[], readonly number[]], lowHighOut?: readonly [number, number] | readonly [readonly number[], readonly number[]], gamma?: number | readonly number[]): Image3D
-imadjust(image: Image2D | Image3D, lowHighIn?: readonly [number, number] | readonly [readonly number[], readonly number[]], lowHighOut: readonly [number, number] | readonly [readonly number[], readonly number[]] = [0, 1], gamma: number | readonl...</code></pre>
+imadjust(image: Image3D, lowHighIn?: readonly [number, number] | readonly [readonly number[], readonly number[]], lowHighOut?: readonly [number, number] | readonly [readonly number[], readonly number[]], gamma?: number | readonly number[]): Image3D</code></pre>
 <p><strong>See Also:</strong> <a href="../d-e/decorrstretch.html"><code>decorrstretch</code></a> · <a href="imadjustn.html"><code>imadjustn</code></a> · <a href="../i-4/imflatfield.html"><code>imflatfield</code></a> · <a href="../i-5/imsharpen.html"><code>imsharpen</code></a> · <a href="../s-v/stretchlim.html"><code>stretchlim</code></a></p>
 <p>Contrast-adjusts intensities by linear remapping with a gamma curve (MATLAB <code>imadjust</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imadjust(image, lowHighIn?, lowHighOut?, gamma?)</code> maps <code>v</code> to <code>lowOut + (highOut - lowOut) * clamp((v - lowIn)/(highIn - lowIn), 0, 1)^gamma</code>.</li><li><code>lowHighIn</code> defaults to <a href="../s-v/stretchlim.html"><code>stretchlim</code></a> on the image; <code>lowHighOut</code> defaults to <code>[0, 1]</code>; <code>gamma</code> defaults to <code>1</code> (identity slope) and must be positive.</li><li>An <code>H x W x 3</code> RGB image takes per-channel ranges <code>[[lows], [highs]]</code> and a per-channel gamma array.</li><li><code>NaN</code> pixels pass through as <code>NaN</code>; <code>lowHighIn</code> with <code>low &gt;= high</code> throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Map the input range <code>[0.25, 0.75]</code> onto <code>[0, 1]</code>.</p>
 <pre><code class="language-ts">imadjust([[0, 0.25, 0.5, 0.75, 1]], [0.25, 0.75], [0, 1]); // =&gt; [[0,0,0.5,1,1]]</code></pre>
-<h3>Options</h3>
+<h3 id="options">Options</h3>
 <p>Gamma compresses midtones.</p>
 <pre><code class="language-ts">imadjust([[0, 0.25, 0.5, 0.75, 1]], [0.25, 0.75], [0, 1], 2); // =&gt; [[0,0,0.25,1,1]]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <p>The default input range comes from <code>stretchlim</code> (the 1% tails).</p>
 <pre><code class="language-ts">imadjust([[0.05, 0.05, 0.05, 0.05, 0.5, 0.05, 0.95, 0.95, 0.95, 0.95]]); // =&gt; [[0,0,0,0,0.5000000000000001,0,1,1,1,1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="imadjustn.html"><code>imadjustn</code></a> does the same on N-D volumes, and <a href="../h/histeq.html"><code>histeq</code></a> equalizes the histogram instead of rescaling a range.</p>
 </div>
 </body>

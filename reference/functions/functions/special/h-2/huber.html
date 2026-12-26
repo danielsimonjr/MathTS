@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; huber</div>
 </header>
-<h1>huber</h1>
+<h1 id="huber">huber</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/box-cox-huber.ts"><code>functions/src/special/gamma-zeta/box-cox-huber.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,11 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">huber&lt;T extends RealInput&gt;(delta: number, r: T): RealResult&lt;T&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../i-1/invBoxcox.html"><code>invBoxcox</code></a> · <a href="../i-1/invBoxcox1p.html"><code>invBoxcox1p</code></a></p>
 <p>Huber function: quadratic for <code>|r| &lt;= delta</code>, linear above.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>r^2/2</code> for <code>|r| &lt;= delta</code>, <code>delta (|r| - delta/2)</code> above, and <code>Infinity</code> for a negative <code>delta</code> (<code>scipy.special.huber</code>). <code>huberLoss</code> builds a loss descriptor for the scalar optimisers from this kernel.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">huber(1, 2); // =&gt; 1.5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p/pseudoHuber.html"><code>pseudoHuber</code></a>.</p>
 </div>
 </body>

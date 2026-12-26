@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; vonMisesDist</div>
 </header>
-<h1>vonMisesDist</h1>
+<h1 id="vonmisesdist">vonMisesDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/shape-families/von-mises.ts"><code>statistics/src/families/shape-families/von-mises.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">vonMisesDist(mu?: f64, kappa?: f64): Distribution</code></pre>
 <p>Von Mises (circular normal) distribution with mean direction <code>mu</code> and concentration <code>kappa</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>mu</code> must be finite (radians) and <code>kappa</code> a finite non-negative number.</li><li>The density is <code>exp(kappa cos(x - mu))/(2 pi I0(kappa))</code> on <code>[mu - pi, mu + pi]</code>.</li><li><code>kappa = 0</code> is the uniform law on the circle; the <code>variance</code> is the variance on the line, not the circular variance.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">vonMisesDist(0, 2).cdf(0); // =&gt; 0.5
 vonMisesDist(0, 2).mean; // =&gt; 0
 vonMisesDist(0, 2).variance; // =&gt; 0.7644618798111271</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../w-z/wrappedCauchyDist.html"><code>wrappedCauchyDist</code></a>, <a href="../n-o/normalDist.html"><code>normalDist</code></a>, <a href="../t-v/uniformDirectionDist.html"><code>uniformDirectionDist</code></a>, and <a href="../t-v/vonMisesFisherDist.html"><code>vonMisesFisherDist</code></a>.</p>
 </div>
 </body>

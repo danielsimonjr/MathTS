@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; StepMonitor</div>
 </header>
-<h1>StepMonitor</h1>
+<h1 id="stepmonitor">StepMonitor</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode/ode-options.ts"><code>functions/src/numeric/ode/ode-options.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,14 +57,14 @@ th { background: var(--surface); }
 StepMonitor(callback: StepMonitorCallback): StepMonitorSpec</code></pre>
 <p><strong>See Also:</strong> <a href="../t-w/WorkingPrecision.html"><code>WorkingPrecision</code></a></p>
 <p>Step monitor handle for the ODE solvers (MATLAB <code>OutputFcn</code> analog).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>StepMonitor(userFn?, optionName?)</code> packs a per-step callback <code>(t, y, info?) =&gt; void</code> into the option record the IVP solvers read in <code>options.evaluationMonitor</code>-style hooks; the handle tags <code>kind: 'StepMonitor'</code> so the solvers verify its type.</li><li>The callback receives a snapshot of the state so later mutation cannot corrupt history.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A handle is ready to pass into the option:</p>
 <pre><code class="language-ts">StepMonitor((t, y) =&gt; [y[0]], 0).kind; // =&gt; 'StepMonitor'</code></pre>
-<h2>See Also</h2>
-<p><code>evaluationMonitor</code> is the recording variant, and the solver option sets name where the handle goes.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../e/evaluationMonitor.html"><code>evaluationMonitor</code></a> is the recording variant, and the solver option sets name where the handle goes.</p>
 </div>
 </body>
 </html>

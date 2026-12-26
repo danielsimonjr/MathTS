@@ -48,23 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imageTransformation</div>
 </header>
-<h1>imageTransformation</h1>
+<h1 id="imagetransformation">imageTransformation</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/image-warps.ts"><code>functions/src/image/img-objects/image-warps.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/image-warps.ts"><code>image/src/img-objects/image-warps.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">imageTransformation&lt;T extends RasterImage&gt;(image: T, map: PositionMap, options: ImageTransformationOptions = {}): T</code></pre>
+<pre><code class="language-ts">imageTransformation&lt;T extends RasterImage&gt;(image: T, map: PositionMap, options?: ImageTransformationOptions): T</code></pre>
 <p><strong>See Also:</strong> <a href="../i-2/imageForwardTransformation.html"><code>imageForwardTransformation</code></a> · <a href="../i-2/imagePerspectiveTransformation.html"><code>imagePerspectiveTransformation</code></a></p>
 <p>Warps an image by a backward position map (Wolfram <code>ImageTransformation</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imageTransformation(image, map, options?)</code> samples, at every cell <code>p</code> of the result, the image at <code>map(p)</code>; <code>map</code> is a <code>[row, column] =&gt; [row, column]</code> callback, <code>options.size</code> (default the image size) shapes the result, <code>options.resampling</code> (default <code>'bilinear'</code>) interpolates, and <code>options.padding</code> fills outside (default <code>0</code>).</li><li>Non-finite mapped positions take the padding.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A horizontal mirror.</p>
 <pre><code class="language-ts">imageTransformation([[1, 2, 3]], function (p) {
   return [p[0], 2 - p[1]];
 }); // =&gt; [[3,2,1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-2/imageForwardTransformation.html"><code>imageForwardTransformation</code></a> maps old to new positions, and <a href="../n-q/ndAffineTransform.html"><code>ndAffineTransform</code></a> is the affine case.</p>
 </div>
 </body>

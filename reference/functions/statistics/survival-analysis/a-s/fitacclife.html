@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">survival-analysis</a> &rsaquo; fitacclife</div>
 </header>
-<h1>fitacclife</h1>
+<h1 id="fitacclife">fitacclife</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/survival-analysis/accelerated-life.ts"><code>statistics/src/survival-analysis/accelerated-life.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">fitacclife(times: readonly number[] | Float64Array, stress: readonly number[] | Float64Array | readonly (readonly number[])[], opts?: FitAccLifeOptions): AcceleratedLifeModel</code></pre>
 <p><strong>See Also:</strong> <a href="accelfactor.html"><code>accelfactor</code></a> · <a href="distfcn.html"><code>distfcn</code></a> · <a href="meanfailtime.html"><code>meanfailtime</code></a></p>
 <p>Parametric accelerated life (AFT) model fitted by right-censored maximum likelihood.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fitacclife(times, stress, opts?)</code> fits a lifetime law <code>distribution</code> whose scale depends on the stress through <code>stressModel</code>: 'arrhenius', 'inverse-power', 'exponential', 'eyring' or 'linear' (1 stress or an n x k matrix).</li><li><code>opts</code> takes <code>censoring</code> or <code>event</code>, <code>distribution</code>, <code>stressModel</code>, <code>maxIter</code> and <code>tol</code>; at least 3 strictly positive times are needed.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const m = fitacclife([10, 12, 14, 100, 120, 140], [80, 80, 80, 40, 40, 40]);
 meanfailtime(m, 80); // =&gt; 12.012467962095565
 meanfailtime(m, 40); // =&gt; 120.12467962095565</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="accelfactor.html"><code>accelfactor</code></a> reads the fitted stress effect; <a href="meanfailtime.html"><code>meanfailtime</code></a> predicts its mean; <a href="../../likelihood-estimation/m-p/mle.html"><code>mle</code></a> fits without a stress model.</p>
 </div>
 </body>

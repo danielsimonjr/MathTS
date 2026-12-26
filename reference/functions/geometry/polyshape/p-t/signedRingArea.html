@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">polyshape</a> &rsaquo; signedRingArea</div>
 </header>
-<h1>signedRingArea</h1>
+<h1 id="signedringarea">signedRingArea</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/polyshape/polygon-boolean.ts"><code>geometry/src/polyshape/polygon-boolean.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">signedRingArea(ring: readonly (readonly number[])[]): number</code></pre>
 <p><strong>See Also:</strong> <a href="../a-o/booleanPolygonOp.html"><code>booleanPolygonOp</code></a> · <a href="pointInRingsStatus.html"><code>pointInRingsStatus</code></a> · <a href="pointOnSegment2D.html"><code>pointOnSegment2D</code></a> · <a href="pointToSegmentDist2D.html"><code>pointToSegmentDist2D</code></a> · <a href="ringCentroid.html"><code>ringCentroid</code></a> · <a href="ringPerimeter.html"><code>ringPerimeter</code></a></p>
 <p>Signed shoelace area of a 2-D ring: positive CCW, negative CW.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>signedRingArea(ring)</code> integrates the vertex loop without taking the absolute value; the sign encodes the orientation the polyshape winding conventions rely on (outer CCW, holes CW).</li><li>A degenerate ring returns <code>0</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">signedRingArea([
   [0, 0],
   [4, 0],
@@ -73,8 +73,8 @@ signedRingArea([
   [4, 0],
 ]); // =&gt; -12</code></pre>
 <p>The reversed vertex order flips the sign, not the magnitude.</p>
-<h2>See Also</h2>
-<p><code>ishole</code> reads this sign; <code>ringCentroid</code> and <code>ringPerimeter</code> measure the same loop.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../a-o/ishole.html"><code>ishole</code></a> reads this sign; <a href="ringCentroid.html"><code>ringCentroid</code></a> and <a href="ringPerimeter.html"><code>ringPerimeter</code></a> measure the same loop.</p>
 </div>
 </body>
 </html>

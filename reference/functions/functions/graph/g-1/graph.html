@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; graph</div>
 </header>
-<h1>graph</h1>
+<h1 id="graph">graph</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1659/graph-object.ts"><code>functions/src/graph/parity-1659/graph-object.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -59,23 +59,36 @@ graph(spec: GraphSpec): Graph
 graph(edges: readonly GraphEdgeInput[], options?: GraphConstructOptions): Graph
 graph(adj: NativeMatrixInput&lt;number[][]&gt;, optionsOrNames?: GraphConstructOptions | readonly string[]): Graph
 graph(s: readonly GraphNodeRef[], t: readonly GraphNodeRef[], weights?: number | readonly number[], numNodesOrNames?: number | readonly string[] | GraphConstructOptions, options?: GraphConstructOptions): Graph
-graph(existing: GraphLike): Graph
-graph(...args: unknown[]): Graph</code></pre>
+graph(existing: GraphLike): Graph</code></pre>
 <p><strong>See Also:</strong> <a href="../d/digraph.html"><code>digraph</code></a> · <a href="../d/directedEdge.html"><code>directedEdge</code></a></p>
 <p>Construct an immutable undirected graph (MATLAB <code>graph</code>, Mathematica <code>Graph</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Supported call forms: <code>graph()</code> gives the empty graph, <code>graph(n)</code> an edgeless graph on <code>n</code> vertices, <code>graph(adj)</code> reads a symmetric adjacency matrix, <code>graph(s, t, weights?, numNodes?)</code> reads parallel endpoint arrays, <code>graph(edges)</code> reads <code>{ from, to, weight?, capacity?, attributes? }</code> objects, and <code>graph(spec)</code> reads <code>{ edges, numNodes, nodeNames, nodes, annotations, omitSelfLoops }</code>.</li><li>A symmetric pair in an adjacency matrix adds one edge; the edge-array form stores one edge per element, so a repeated or reversed endpoint pair becomes a parallel edge that <a href="../i-2/isMultigraph.html"><code>isMultigraph</code></a> reports.</li><li>The graph object carries the immutable fields <code>isGraph</code>, <code>directed</code>, <code>nodes</code>, <code>edges</code> and <code>annotations</code>; the accessors such as <a href="../m-o/numNodes.html"><code>numNodes</code></a> and <a href="../e/edgeList.html"><code>edgeList</code></a> read them.</li><li>Every edge stores a weight that defaults to <code>1</code>, and a node or edge may carry an attribute record.</li><li>The result satisfies <a href="../i-1/isGraph.html"><code>isGraph</code></a>; <code>directed</code> is <code>false</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const g = graph(4);
 numNodes(g); // =&gt; 4
 numEdges(g); // =&gt; 0</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const g = graph([0, 1, 2], [1, 2, 0]);
 numNodes(g); // =&gt; 3
 numEdges(g); // =&gt; 3
 isDirectedGraph(g); // =&gt; false</code></pre>
-<h2>See Also</h2>
+<h3 id="options">Options</h3>
+<p>Discard loops while preserving repeated undirected edges and an isolated vertex.</p>
+<pre><code class="language-ts">const g = graph({
+  numNodes: 3,
+  edges: [
+    [0, 1],
+    [1, 0],
+    [2, 2],
+  ],
+  omitSelfLoops: true,
+});
+numNodes(g); // =&gt; 3
+numEdges(g); // =&gt; 2
+isMultigraph(g); // =&gt; true</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d/digraph.html"><code>digraph</code></a>, <a href="../m-o/numNodes.html"><code>numNodes</code></a>, <a href="../m-o/numEdges.html"><code>numEdges</code></a>, <a href="../e/edgeList.html"><code>edgeList</code></a>.</p>
 </div>
 </body>

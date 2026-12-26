@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">transforms</a> &rsaquo; rollPitchYawAngles</div>
 </header>
-<h1>rollPitchYawAngles</h1>
+<h1 id="rollpitchyawangles">rollPitchYawAngles</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/transforms/mirror-shear-rescale.ts"><code>geometry/src/transforms/mirror-shear-rescale.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,20 +56,20 @@ th { background: var(--surface); }
 <pre><code class="language-ts">rollPitchYawAngles(matrix: readonly (readonly number[])[], axes?: readonly [1 | 2 | 3, 1 | 2 | 3, 1 | 2 | 3]): [number, number, number]</code></pre>
 <p><strong>See Also:</strong> <a href="ReflectionTransform.html"><code>ReflectionTransform</code></a> · <a href="RescalingTransform.html"><code>RescalingTransform</code></a> · <a href="ShearingTransform.html"><code>ShearingTransform</code></a></p>
 <p>Roll, pitch and yaw angles of a 3x3 rotation matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rollPitchYawAngles(m, axes?)</code> with default <code>axes = [1, 2, 3]</code> returns <code>[alpha, beta, gamma]</code> satisfying <code>m = R_c(gamma)·R_b(beta)·R_a(alpha)</code> — fixed-axis rotations, first about <code>a</code>, then <code>b</code>, then <code>c</code>.</li><li>The matrix is validated: off-orthogonality or a negative determinant throws <code>the matrix is not a rotation</code>.</li><li>In gimbal lock the split between the outer angles is not unique and one solution is returned.</li><li>Matches Mathematica <code>RollPitchYawAngles</code>; the axis order is <code>[a, b, c]</code> for the rotation sequence.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const rz90 = quaternionToRotationMatrix([Math.SQRT1_2, 0, 0, Math.SQRT1_2]);
 rollPitchYawAngles(rz90); // =&gt; [0, 0, 1.5707963267948963]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">rollPitchYawAngles([
   [1, 0, 0],
   [0, 1, 0],
   [0, 0, 1],
 ]); // =&gt; [0, 0, 0]</code></pre>
-<h2>See Also</h2>
-<p><code>quaternionToEuler</code> extracts body-fixed ZYX angles; <code>quaternionFromRotationMatrix</code> recovers a quaternion.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="quaternionToEuler.html"><code>quaternionToEuler</code></a> extracts body-fixed ZYX angles; <a href="quaternionFromRotationMatrix.html"><code>quaternionFromRotationMatrix</code></a> recovers a quaternion.</p>
 </div>
 </body>
 </html>

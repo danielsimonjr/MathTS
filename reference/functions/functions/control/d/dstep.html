@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; dstep</div>
 </header>
-<h1>dstep</h1>
+<h1 id="dstep">dstep</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/simulation.ts"><code>functions/src/control/simulation.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">dstep(system: LtiModelInput, opts: TimeResponseOptions = {}): ControlTimeResponseResult</code></pre>
 <p><strong>See Also:</strong> <a href="dimpulse.html"><code>dimpulse</code></a> · <a href="dlsim.html"><code>dlsim</code></a> · <a href="../i-k/impulse.html"><code>impulse</code></a> · <a href="../i-k/initial.html"><code>initial</code></a> · <a href="../l-m/lsim.html"><code>lsim</code></a> · <a href="../l-m/lsiminfo.html"><code>lsiminfo</code></a> · <a href="../s-1/stateResponse.html"><code>stateResponse</code></a> · <a href="../s-1/step.html"><code>step</code></a></p>
 <p>Unit step response of a discrete-time model.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>{ t, y, x }</code>, and the sample times follow the sample time of the model.</li><li><code>opts</code> sets the time vector, the number of samples (<code>n</code>, default <code>100</code>), the initial state and the input channel.</li><li>A continuous-time model throws <code>RangeError</code>.</li><li>A first-order lag with pole <code>0.5</code> settles at <code>1</code> over samples <code>0, 0.5, 0.75</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = dstep(dlti([0.5], [1, -0.5], { dt: 0.1 }), { n: 3 });
 r.t; // =&gt; [0,0.10000000000000002,0.20000000000000004]
 r.y; // =&gt; [0,0.5,0.75]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="dimpulse.html"><code>dimpulse</code></a>, <a href="dlsim.html"><code>dlsim</code></a>, <a href="../s-1/step.html"><code>step</code></a>.</p>
 </div>
 </body>

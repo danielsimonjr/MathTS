@@ -48,20 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-functions</a> &rsaquo; pdtri</div>
 </header>
-<h1>pdtri</h1>
+<h1 id="pdtri">pdtri</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-functions/noncentral-discrete-inverses.ts"><code>statistics/src/distribution-functions/noncentral-discrete-inverses.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">pdtri(k: number, y: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="nbdtrc.html"><code>nbdtrc</code></a> · <a href="nbdtri.html"><code>nbdtri</code></a> · <a href="nbdtrik.html"><code>nbdtrik</code></a> · <a href="nbdtrin.html"><code>nbdtrin</code></a> · <a href="ncfdtri.html"><code>ncfdtri</code></a> · <a href="ncfdtridfd.html"><code>ncfdtridfd</code></a> · <a href="ncfdtridfn.html"><code>ncfdtridfn</code></a> · <a href="ncfdtrinc.html"><code>ncfdtrinc</code></a></p>
-<p>Inverse of the Poisson CDF with respect to the mean: solves <code>P(X ≤ k) = p</code> for <code>m</code> (<code>scipy.special.pdtri</code> parity).</p>
-<h2>Details</h2>
-<ul><li>A probability outside <code>[0, 1]</code> gives NaN.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<p>Finds the Poisson mean <code>m</code> for which the cumulative probability through count <code>k</code> equals <code>y</code>.</p>
+<h2 id="details">Details</h2>
+<ul><li>The first argument is a nonnegative count threshold rounded down to an integer. At threshold zero the recovered mean is <code>-log(y)</code>, since the probability of zero events is <code>exp(-m)</code>.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">pdtri(2, 0.5); // =&gt; 2.6740603137235626</code></pre>
-<h2>See Also</h2>
+<h3 id="applications">Applications</h3>
+<p>For a probability of one half of observing no events, the expected count is the natural logarithm of 2.</p>
+<pre><code class="language-ts">pdtri(0, 0.5); // =&gt; 0.6931471805599453</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="pdtrik.html"><code>pdtrik</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; extremeValueDist</div>
 </header>
-<h1>extremeValueDist</h1>
+<h1 id="extremevaluedist">extremeValueDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/parametric-families/extreme-value-families.ts"><code>statistics/src/families/parametric-families/extreme-value-families.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">extremeValueDist(mu?: number, sigma?: number): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="../g/generalizedParetoDist.html"><code>generalizedParetoDist</code></a> · <a href="../g/gevDist.html"><code>gevDist</code></a> · <a href="../g/gevQuantile.html"><code>gevQuantile</code></a></p>
 <p>Type I smallest extreme-value distribution (the minimum form of the Gumbel law).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The location <code>mu</code> is the mode and the scale <code>sigma</code> must be positive.</li><li>The CDF is <code>1 - exp(-exp((x - mu)/sigma))</code>.</li><li>The mean is <code>mu - sigma gamma</code> (Euler's constant) and the variance is <code>pi^2 sigma^2/6</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">extremeValueDist(0, 1).cdf(0); // =&gt; 0.6321205588285577
 extremeValueDist(0, 1).mean; // =&gt; -0.5772156649015329</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g/gumbelDist.html"><code>gumbelDist</code></a>, <a href="../g/gevDist.html"><code>gevDist</code></a>, <a href="../w-z/weibullDist.html"><code>weibullDist</code></a>, and <a href="../e-f/frechetDist.html"><code>frechetDist</code></a>.</p>
 </div>
 </body>

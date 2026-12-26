@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; PolynomialSmithDecomposition</div>
 </header>
-<h1>PolynomialSmithDecomposition</h1>
+<h1 id="polynomialsmithdecomposition">PolynomialSmithDecomposition</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/exact-forms/polynomial-forms.ts"><code>matrix/src/operations/exact-forms/polynomial-forms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,17 +57,17 @@ th { background: var(--surface); }
 PolynomialSmithDecomposition(A: PolynomialMatrixInput, options?: PolynomialMatrixOptions): PolynomialSmithResult</code></pre>
 <p><strong>See Also:</strong> <a href="PolynomialHermiteDecomposition.html"><code>PolynomialHermiteDecomposition</code></a> · <a href="PolynomialHermiteReduce.html"><code>PolynomialHermiteReduce</code></a> · <a href="PolynomialSmithReduce.html"><code>PolynomialSmithReduce</code></a> · <a href="PopovDecomposition.html"><code>PopovDecomposition</code></a></p>
 <p>Diagonal (Smith) form of a polynomial matrix with both transformations.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>PolynomialSmithDecomposition(A, options?)</code> returns <code>{ U, S, V }</code> with <code>U·A·V = S</code> diagonal, over the polynomial ring of the chosen variable; the diagonal entries are the invariant polynomial factors.</li></ul>
-<h2>Options</h2>
-<ul><li><code>options.variable</code> — the polynomial variable (default <code>'x'</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="options">Options</h2>
+<ul><li><code>options.variable</code> names the variable (default <code>'x'</code>).</li><li><code>options.output: 'coefficients'</code> gives the coefficients of each entry in ascending order of degree.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">PolynomialSmithDecomposition([
   ['x', 0],
   [0, 'x'],
-]).S;</code></pre>
-<h2>See Also</h2>
+]).S; // =&gt; [['x', '0'], ['0', 'x']]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="PolynomialSmithReduce.html"><code>PolynomialSmithReduce</code></a> returns only the diagonal, and <a href="../s-1/SmithDecomposition.html"><code>SmithDecomposition</code></a> handles the integer ring.</p>
 </div>
 </body>

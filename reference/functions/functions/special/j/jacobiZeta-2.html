@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; jacobiZeta-2</div>
 </header>
-<h1>jacobiZeta</h1>
+<h1 id="jacobizeta">jacobiZeta</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/integrals-and-elliptic/jacobi-elliptic.ts"><code>functions/src/special/integrals-and-elliptic/jacobi-elliptic.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/special/integrals-and-elliptic/jacobi-elliptic.ts"><code>signal/src/special/integrals-and-elliptic/jacobi-elliptic.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">jacobiZeta(u: number, m: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="JacobiAmplitude.html"><code>JacobiAmplitude</code></a> · <a href="jacobiAM.html"><code>jacobiAM</code></a> · <a href="jacobiCD.html"><code>jacobiCD</code></a> · <a href="jacobiCN.html"><code>jacobiCN</code></a> · <a href="jacobiCS.html"><code>jacobiCS</code></a> · <a href="jacobiDC.html"><code>jacobiDC</code></a> · <a href="jacobiDN.html"><code>jacobiDN</code></a> · <a href="jacobiDS.html"><code>jacobiDS</code></a></p>
 <p>Jacobi zeta function <code>Z(u | m)</code>, the MATLAB name.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>MATLAB <code>jacobiZeta(u, m)</code> with <code>m = k^2</code>: the AGM Landen series of DLMF 22.16.33, which preserves full precision even for large <code>|u|</code>. This page holds the <code>jacobiZeta</code> spelling; <a href="JacobiZeta.html"><code>JacobiZeta</code></a> holds the Wolfram amplitude form.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">jacobiZeta(0.5, 0.3); // =&gt; 0.0666080512158658</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">JacobiZeta(jacobiAM(0.5, 0.3), 0.3); // =&gt; 0.06660805121586583</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="JacobiZeta.html"><code>JacobiZeta</code></a>, <a href="JacobiZN.html"><code>JacobiZN</code></a>.</p>
 </div>
 </body>

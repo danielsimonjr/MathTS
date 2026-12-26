@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; zetac</div>
 </header>
-<h1>zetac</h1>
+<h1 id="zetac">zetac</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/scipy-scalar-tail.ts"><code>functions/src/special/gamma-zeta/scipy-scalar-tail.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,18 +58,16 @@ zetac(x: number | Float64Array&lt;ArrayBufferLike&gt;): Float64Array
 zetac(x: BroadcastArg): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../s-1/sindg.html"><code>sindg</code></a> · <a href="../s-2/softplus.html"><code>softplus</code></a> · <a href="../t-v/tandg.html"><code>tandg</code></a> · <a href="../t-v/voigtProfile.html"><code>voigtProfile</code></a></p>
 <p><code>zetac(x) = zeta(x) - 1</code> for <code>x</code> above <code>-2</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>This is <code>scipy.special.zetac</code>. Subtracting the <code>1</code> first keeps full precision near <code>x = Infinity</code>, where <code>zeta(x) - 1</code> is tiny; the tail is evaluated by Euler-Maclaurin summation.</li><li><code>zetac(2)</code> is <code>pi^2/6 - 1</code>; <code>zetac(0)</code> is <code>-1.5</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">zetac(2); // =&gt; 0.6449340668482264
 zetac(0); // =&gt; -1.5</code></pre>
-<h3>Possible Issues</h3>
-<p>zetac(-0.5); // =&gt; -1.2078862249773599</p>
-<pre><code class="language-">
-## See Also
-
-[`riemannXi`](../q-r/riemannXi.md).</code></pre>
+<h3 id="possible-issues">Possible Issues</h3>
+<pre><code class="language-ts">zetac(-0.5); // =&gt; -1.2078862249773599</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../q-r/riemannXi.html"><code>riemannXi</code></a>.</p>
 </div>
 </body>
 </html>

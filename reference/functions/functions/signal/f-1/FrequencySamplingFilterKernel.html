@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; FrequencySamplingFilterKernel</div>
 </header>
-<h1>FrequencySamplingFilterKernel</h1>
+<h1 id="frequencysamplingfilterkernel">FrequencySamplingFilterKernel</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/wolfram-filter-design.ts"><code>functions/src/signal/filters/wolfram-filter-design.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/wolfram-filter-design.ts"><code>signal/src/signal/filters/wolfram-filter-design.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">FrequencySamplingFilterKernel(amplitudes: readonly number[] | Float64Array, type: 1 | 2 | 3 | 4 = 1): number[]</code></pre>
+<pre><code class="language-ts">FrequencySamplingFilterKernel(amplitudes: readonly number[] | Float64Array, type?: 1 | 2 | 3 | 4): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/BiquadraticFilterModel.html"><code>BiquadraticFilterModel</code></a> · <a href="../d-1/DifferentiatorFilter.html"><code>DifferentiatorFilter</code></a> · <a href="../e/EquirippleFilterKernel.html"><code>EquirippleFilterKernel</code></a> · <a href="../g-h/HilbertFilter.html"><code>HilbertFilter</code></a></p>
 <p>FIR kernel from frequency-sampling amplitudes.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>FrequencySamplingFilterKernel(amplitudes, type?)</code> designs the FIR kernel whose frequency response takes the given amplitudes at equally spaced frequencies, matching the Wolfram <code>FrequencySamplingFilterKernel</code>.</li><li>The linear-phase type <code>1</code> (default) is even-symmetric with length <code>2k - 1</code>, type <code>2</code> even-symmetric with length <code>2k</code>, type <code>3</code> odd-symmetric with length <code>2k + 1</code>, and type <code>4</code> odd-symmetric with length <code>2k</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">FrequencySamplingFilterKernel([0, 1, 0]); // =&gt; [-0.3236067977499789, 0.12360679774997899, 0.4, 0.12360679774997899, -0.3236067977499789]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e/EquirippleFilterKernel.html"><code>EquirippleFilterKernel</code></a> is the optimal-equiripple form.</p>
 </div>
 </body>

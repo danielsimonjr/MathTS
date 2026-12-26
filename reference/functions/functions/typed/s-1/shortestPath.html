@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; shortestPath</div>
 </header>
-<h1>shortestPath</h1>
+<h1 id="shortestpath">shortestPath</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/networks/algorithms.ts"><code>functions/src/typed/networks/algorithms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">shortestPath(adjInput: NativeMatrixInput&lt;number[][]&gt;, start: number, end: number): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-1/adjacencyMatrix.html"><code>adjacencyMatrix</code></a> · <a href="../c-3/connectedComponents.html"><code>connectedComponents</code></a> · <a href="../g/graphDistance.html"><code>graphDistance</code></a> · <a href="../i-1/isConnected.html"><code>isConnected</code></a> · <a href="../m-1/minimumSpanningTree.html"><code>minimumSpanningTree</code></a> · <a href="../s-2/stronglyConnectedComponents.html"><code>stronglyConnectedComponents</code></a> · <a href="../t-1/topologicalSort.html"><code>topologicalSort</code></a></p>
 <p>Dijkstra shortest path from <code>start</code> to <code>end</code> over a non-negative adjacency matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>adj</code> — Adjacency matrix with positive entries as edge weights.</li><li><code>start</code>, <code>end</code> — Node ids.</li><li>Only edges <code>adj[u][v] &gt; 0</code> relax; the node sequence returns.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">shortestPath(
   [
     [0, 1, 0],
@@ -69,7 +69,7 @@ th { background: var(--surface); }
   0,
   2
 ); // =&gt; [0, 1, 2]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g/graphDistance.html"><code>graphDistance</code></a> gives the distance alone.</p>
 </div>
 </body>

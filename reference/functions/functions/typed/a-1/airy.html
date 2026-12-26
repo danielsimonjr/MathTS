@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; airy</div>
 </header>
-<h1>airy</h1>
+<h1 id="airy">airy</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/special/lambert-integrals-airy.ts"><code>functions/src/typed/special/lambert-integrals-airy.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,18 +56,22 @@ th { background: var(--surface); }
 <pre><code class="language-ts">airy(args_0: number): [number, number, number, number]
 airy(args_0: bigint): [number, number, number, number]
 airy(args_0: Complex): [Complex, Complex, Complex, Complex]
-airy(args_0: BigNumber): [number, number, number, number]
 airy(args_0: Fraction): [number, number, number, number]
+airy(args_0: BigNumber): [number, number, number, number]
 airy(...args: unknown[]): [number, number, number, number] | [Complex, Complex, Complex, Complex]</code></pre>
 <p><strong>See Also:</strong> <a href="airyAi.html"><code>airyAi</code></a> · <a href="airyAiPrime.html"><code>airyAiPrime</code></a> · <a href="airyBi.html"><code>airyBi</code></a> · <a href="airyBiPrime.html"><code>airyBiPrime</code></a> · <a href="airye.html"><code>airye</code></a> · <a href="../c-4/cosIntegral.html"><code>cosIntegral</code></a> · <a href="../e-1/expIntegralEi.html"><code>expIntegralEi</code></a> · <a href="../f-1/fresnelC.html"><code>fresnelC</code></a></p>
-<p>Airy functions in one call: <code>[Ai(x), Ai'(x), Bi(x), Bi'(x)]</code>.</p>
-<h2>Details</h2>
-<ul><li><code>x</code> — Real argument.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<p>Evaluate the two Airy functions and their first derivatives together.</p>
+<h2 id="details">Details</h2>
+<ul><li>For a real argument <code>x</code>, the result is <code>[Ai(x), Ai′(x), Bi(x), Bi′(x)]</code>. The first and third entries are independent solutions of <code>y″ = x y</code>.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">airy(0).length; // =&gt; 4
 airy(0)[0]; // =&gt; 0.3550280538878172</code></pre>
-<h2>See Also</h2>
+<h3 id="properties-and-relations">Properties and Relations</h3>
+<p>The Wronskian of the two solutions is constant and equals <code>1/π</code>.</p>
+<pre><code class="language-ts">const [ai, dai, bi, dbi] = airy(0);
+ai * dbi - dai * bi; // =&gt; 0.3183098861837907</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="airyAi.html"><code>airyAi</code></a>, <a href="airyBi.html"><code>airyBi</code></a>, <a href="../d-1/DAi.html"><code>DAi</code></a>, <a href="../d-1/DBi.html"><code>DBi</code></a>.</p>
 </div>
 </body>

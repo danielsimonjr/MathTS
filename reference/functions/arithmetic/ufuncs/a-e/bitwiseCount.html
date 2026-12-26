@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">ufuncs</a> &rsaquo; bitwiseCount</div>
 </header>
-<h1>bitwiseCount</h1>
+<h1 id="bitwisecount">bitwiseCount</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/ufuncs/bits-and-predicates.ts"><code>arithmetic/src/ufuncs/bits-and-predicates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -59,18 +59,18 @@ bitwiseCount(args_0: number): number
 bitwiseCount(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="bitget.html"><code>bitget</code></a> · <a href="bitset.html"><code>bitset</code></a> · <a href="boole.html"><code>boole</code></a> · <a href="cantorStaircase.html"><code>cantorStaircase</code></a> · <a href="../f-n/functionInjective.html"><code>functionInjective</code></a> · <a href="../f-n/functionSign.html"><code>functionSign</code></a> · <a href="../f-n/heaviside.html"><code>heaviside</code></a> · <a href="../f-n/numericalOrder.html"><code>numericalOrder</code></a></p>
 <p>Count the 1-bits in the absolute value of an integer.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>bitwiseCount(x)</code> returns the population count of <code>|x|</code>.</li><li>The signed-integer convention matches NumPy 2.x: <code>bitwiseCount(-7) === bitwiseCount(7)</code>.</li><li>Integer typed arrays return a <code>Uint8Array</code>; arrays and matrices map element-wise.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">bitwiseCount(7); // =&gt; 3
 bitwiseCount(-7); // =&gt; 3</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">bitwiseCount([0, 1, 15]); // =&gt; [0, 1, 4]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">bitwiseCount(-255n); // =&gt; 8</code></pre>
-<h2>See Also</h2>
-<p><code>bitget</code>, <code>bitset</code>, and <code>packbits</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="bitget.html"><code>bitget</code></a>, <a href="bitset.html"><code>bitset</code></a>, and <a href="../p-s/packbits.html"><code>packbits</code></a>.</p>
 </div>
 </body>
 </html>

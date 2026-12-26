@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; logLogisticDist</div>
 </header>
-<h1>logLogisticDist</h1>
+<h1 id="loglogisticdist">logLogisticDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/shape-families/logistic.ts"><code>statistics/src/families/shape-families/logistic.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">logLogisticDist(shape: f64, scale?: f64): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="logisticDist.html"><code>logisticDist</code></a></p>
 <p>Log-logistic (Fisk) distribution.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The shape and scale must be finite and positive; the scale is the median.</li><li>The CDF is <code>1/(1 + (x/scale)^(-shape))</code> for <code>x &gt; 0</code>.</li><li>The mean is infinite for <code>shape &lt;= 1</code> and the variance for <code>shape &lt;= 2</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">logLogisticDist(2, 3).median(); // =&gt; 3
 logLogisticDist(2, 3).mean; // =&gt; 4.71238898038469</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../k-l/logisticDist.html"><code>logisticDist</code></a>, <a href="../k-l/logNormalDist.html"><code>logNormalDist</code></a>, <a href="../k-l/lomaxDist.html"><code>lomaxDist</code></a>, and <a href="../a-b/burrDist.html"><code>burrDist</code></a>.</p>
 </div>
 </body>

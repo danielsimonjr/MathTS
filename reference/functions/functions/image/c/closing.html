@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; closing</div>
 </header>
-<h1>closing</h1>
+<h1 id="closing">closing</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-regions/wolfram-morphology.ts"><code>functions/src/image/img-regions/wolfram-morphology.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-regions/wolfram-morphology.ts"><code>image/src/img-regions/wolfram-morphology.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">closing&lt;T extends RasterImage&gt;(image: T, kernel: StructuringKernel = 1): T</code></pre>
+<pre><code class="language-ts">closing&lt;T extends RasterImage&gt;(image: T, kernel?: StructuringKernel): T</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bottomHatTransform.html"><code>bottomHatTransform</code></a> · <a href="../d-e/dilation.html"><code>dilation</code></a> · <a href="../d-e/erosion.html"><code>erosion</code></a> · <a href="../f/fillingTransform.html"><code>fillingTransform</code></a> · <a href="../h/hitMissTransform.html"><code>hitMissTransform</code></a> · <a href="../m/morphologicalTransform.html"><code>morphologicalTransform</code></a> · <a href="../n-q/opening.html"><code>opening</code></a> · <a href="../s-v/topHatTransform.html"><code>topHatTransform</code></a></p>
 <p>Morphological closing of a gray, binary or colour image (Wolfram <code>Closing</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>closing(image, kernel?)</code> dilates then erodes with the same element, filling dark details smaller than the structuring element; the result never decreases the image.</li><li><code>kernel</code> is a box radius (default <code>1</code>) or a structuring matrix; colour images process per plane.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A single dark pixel fills to the neighbours' level.</p>
 <pre><code class="language-ts">closing(
   [
@@ -69,7 +69,7 @@ th { background: var(--surface); }
   ],
   1
 ); // =&gt; [[1,1,1],[1,1,1],[1,1,1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-q/opening.html"><code>opening</code></a> is the dual, and <a href="../i-3/imclose.html"><code>imclose</code></a> is the MATLAB surface.</p>
 </div>
 </body>

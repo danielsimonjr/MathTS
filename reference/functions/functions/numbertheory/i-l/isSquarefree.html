@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; isSquarefree</div>
 </header>
-<h1>isSquarefree</h1>
+<h1 id="issquarefree">isSquarefree</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/arithmetic-functions.ts"><code>functions/src/numbertheory/arithmetic-functions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">isSquarefree(n: number): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/bigOmega.html"><code>bigOmega</code></a> · <a href="../c-e/collatzSteps.html"><code>collatzSteps</code></a> · <a href="../c-e/digitSum.html"><code>digitSum</code></a> · <a href="../c-e/digitalRoot.html"><code>digitalRoot</code></a> · <a href="integerNthRoot.html"><code>integerNthRoot</code></a> · <a href="isPerfect.html"><code>isPerfect</code></a> · <a href="isPerfectPower.html"><code>isPerfectPower</code></a> · <a href="isPrimePower.html"><code>isPrimePower</code></a></p>
 <p>Test whether a positive integer has no squared prime factor.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>isSquarefree(n)</code> is true exactly when every exponent in the factorization of <code>n</code> is 1.</li><li>It is true for 1 and for products of distinct primes, and false when any prime divides <code>n</code> at least twice.</li><li>The argument must be a positive safe integer.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">isSquarefree(30); // =&gt; true
 isSquarefree(12); // =&gt; false</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">isSquarefree(1); // =&gt; true
 isSquarefree(49); // =&gt; false</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-h/factorInteger.html"><code>factorInteger</code></a> for the exponents, <a href="../r-t/radical.html"><code>radical</code></a> for the product of distinct primes, and <code>mobiusMu</code> for the related Möbius function.</p>
 </div>
 </body>

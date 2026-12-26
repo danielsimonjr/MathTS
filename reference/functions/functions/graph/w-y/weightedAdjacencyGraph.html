@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; weightedAdjacencyGraph</div>
 </header>
-<h1>weightedAdjacencyGraph</h1>
+<h1 id="weightedadjacencygraph">weightedAdjacencyGraph</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1661/graph-conversions.ts"><code>functions/src/graph/parity-1661/graph-conversions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">weightedAdjacencyGraph(matrix: NativeMatrixInput&lt;number[][]&gt;, options: WeightedAdjacencyGraphOptions = {}): Graph</code></pre>
 <p><strong>See Also:</strong> <a href="../i-2/isMixedGraph.html"><code>isMixedGraph</code></a> · <a href="../i-2/isPathGraph.html"><code>isPathGraph</code></a> · <a href="../i-2/isSimpleGraph.html"><code>isSimpleGraph</code></a> · <a href="../i-2/isTreeGraph.html"><code>isTreeGraph</code></a> · <a href="../i-2/isUndirectedGraph.html"><code>isUndirectedGraph</code></a> · <a href="../p-r/reverseGraph.html"><code>reverseGraph</code></a> · <a href="../s/simpleGraph.html"><code>simpleGraph</code></a> · <a href="../t-u/transitiveClosureGraph.html"><code>transitiveClosureGraph</code></a></p>
 <p>Graph from a matrix of edge weights.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>An entry of <code>Infinity</code> means no edge; <code>options</code> sets the direction, the vertex names and the meaning of <code>0</code>.</li><li>A weight of <code>3</code> between two vertices comes back as an edge of weight <code>3</code>.</li><li>The default reading follows the symmetry of the matrix, so a symmetric matrix gives an undirected graph.</li><li><a href="weightedAdjacencyMatrix.html"><code>weightedAdjacencyMatrix</code></a> is the inverse.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">weightedAdjacencyGraph([
   [Infinity, 3],
   [3, Infinity],
 ]).edges[0].weight; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="weightedAdjacencyMatrix.html"><code>weightedAdjacencyMatrix</code></a>, <a href="../a-b/adjacencyGraph.html"><code>adjacencyGraph</code></a>, <a href="../e/edgeWeight.html"><code>edgeWeight</code></a>.</p>
 </div>
 </body>

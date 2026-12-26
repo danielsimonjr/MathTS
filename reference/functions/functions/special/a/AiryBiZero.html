@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; AiryBiZero</div>
 </header>
-<h1>AiryBiZero</h1>
+<h1 id="airybizero">AiryBiZero</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/bessel/airy-zeros.ts"><code>functions/src/special/bessel/airy-zeros.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">AiryBiZero(k: number, x0?: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="AiryAiZero.html"><code>AiryAiZero</code></a> · <a href="aiZeros.html"><code>aiZeros</code></a> · <a href="../b/biZeros.html"><code>biZeros</code></a></p>
 <p>The <code>k</code>-th real zero of the Airy function <code>Bi</code>, or the <code>k</code>-th real zero below <code>x0</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Index from 1: <code>AiryBiZero(1)</code> is about <code>-1.1737</code>; <code>Bi</code> also has complex zeros, which these calls do not return.</li><li>With the second argument <code>x0</code> the count restarts below that bound, the two-argument form of Mathematica <code>AiryBiZero[k, x0]</code>.</li><li>Uses the same asymptotic start and Newton refinement as the <code>Bi</code> zero of <code>aiZeros</code>.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">AiryBiZero(1); // =&gt; -1.173713222709128
 AiryBiZero(2); // =&gt; -3.271093302836353</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="AiryAiZero.html"><code>AiryAiZero</code></a>, <a href="../b/biZeros.html"><code>biZeros</code></a>.</p>
 </div>
 </body>

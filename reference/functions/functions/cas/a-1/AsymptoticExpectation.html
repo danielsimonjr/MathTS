@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; AsymptoticExpectation</div>
 </header>
-<h1>AsymptoticExpectation</h1>
+<h1 id="asymptoticexpectation">AsymptoticExpectation</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/asymptotic-analysis/asymptotic-integrals.ts"><code>functions/src/cas/asymptotic-analysis/asymptotic-integrals.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">AsymptoticExpectation(f: SymInput, variable: string, distribution: AsymptoticDistribution, parameter: string, to: SymInput = 'Infinity', options?: AsymptoticOptions): string</code></pre>
 <p><strong>See Also:</strong> <a href="AsymptoticIntegrate.html"><code>AsymptoticIntegrate</code></a> · <a href="AsymptoticProbability.html"><code>AsymptoticProbability</code></a> · <a href="../d-1/DiscreteAsymptotic.html"><code>DiscreteAsymptotic</code></a></p>
 <p>Asymptotic expansion of the expectation of a function of a random variable.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>AsymptoticExpectation(f, variable, distribution, parameter, to?, options?)</code> expands the expectation for <code>parameter -&gt; to</code> (default <code>'Infinity'</code>), largest term first.</li><li><code>distribution</code> is <code>[name, ...parameters]</code> in the Wolfram order: <code>'Normal'</code>, <code>'Exponential'</code>, <code>'Gamma'</code>, <code>'Beta'</code>, <code>'Uniform'</code>, <code>'ChiSquare'</code>, <code>'StudentT'</code>, <code>'Cauchy'</code>, <code>'Laplace'</code>, <code>'Weibull'</code>, <code>'Pareto'</code>, <code>'LogNormal'</code>, <code>'Poisson'</code>, <code>'Binomial'</code>, <code>'Geometric'</code>.</li><li><code>options.terms</code> gives the number of terms (1 to 20, default 1); <code>options.direction</code> applies at a finite point and defaults to <code>'FromAbove'</code>.</li><li>Free parameters count as positive.</li><li>Throws a RangeError when the expectation does not exist or no rule gives an expansion.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">AsymptoticExpectation('x^4', 'x', ['Poisson', 'm'], 'm', 'Infinity', { terms: 2 }); // =&gt; 'm^4 + 6 * m^3'
 AsymptoticExpectation('1/(1 + x)', 'x', ['Exponential', 'r'], 'r', 'Infinity', { terms: 2 }); // =&gt; '1 - 1 / r'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-1/AsymptoticProbability.html"><code>AsymptoticProbability</code></a> expands the probability of an event, and <a href="../a-1/AsymptoticIntegrate.html"><code>AsymptoticIntegrate</code></a> expands an integral over a parameter.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; toJaxSource</div>
 </header>
-<h1>toJaxSource</h1>
+<h1 id="tojaxsource">toJaxSource</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/scalar-export.ts"><code>functions/src/scalar/scalar-export.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">toJaxSource(node: ScalarNode, options?: ScalarCodeExportOptions): string</code></pre>
 <p><strong>See Also:</strong> <a href="../a-f/bindScalarParameters.html"><code>bindScalarParameters</code></a> · <a href="../a-f/frontToCsv.html"><code>frontToCsv</code></a> · <a href="../p-s/parseEquationCsv.html"><code>parseEquationCsv</code></a> · <a href="../p-s/scalarToEquationString.html"><code>scalarToEquationString</code></a> · <a href="../p-s/sympy2jax.html"><code>sympy2jax</code></a> · <a href="../p-s/sympy2torch.html"><code>sympy2torch</code></a> · <a href="toJsSource.html"><code>toJsSource</code></a> · <a href="toOnnxGraph.html"><code>toOnnxGraph</code></a></p>
 <p>Emits JAX source for a <code>ScalarNode</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>An unwrapped call returns a pure <code>jnp.*</code> expression: <code>jnp.power(x, 2)</code> for <code>x^2</code>. <code>wrapFunction: true</code> with <code>variables</code> returns a complete <code>def predict(X, params=None): ...</code> Python module.</li><li>Parameters are substituted as numbers first; <code>precision</code> formats literals; <code>extraMappings</code> overrides function names for JAX.</li><li>For an object with expression, module source, variables and parameters together use <a href="../p-s/sympy2jax.html"><code>sympy2jax</code></a>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">toJaxSource(scalar.op('^', [scalar.symbol('x'), scalar.number(2)])); // =&gt; 'jnp.power(x, 2)'
 toJaxSource(scalar.op('*', [scalar.symbol('a'), scalar.symbol('x')]), {
   parameterNames: ['a'],
@@ -67,7 +67,7 @@ toJaxSource(scalar.op('*', [scalar.symbol('a'), scalar.symbol('x')]), {
   variables: ['x'],
   wrapFunction: true,
 });</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-s/sympy2jax.html"><code>sympy2jax</code></a> for the bundle, and <a href="toTorchSource.html"><code>toTorchSource</code></a> for the PyTorch counterpart.</p>
 </div>
 </body>

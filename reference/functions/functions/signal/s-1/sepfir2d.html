@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; sepfir2d</div>
 </header>
-<h1>sepfir2d</h1>
+<h1 id="sepfir2d">sepfir2d</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/correlation/correlate-2d.ts"><code>functions/src/signal/correlation/correlate-2d.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/correlation/correlate-2d.ts"><code>signal/src/signal/correlation/correlate-2d.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">sepfir2d(input: readonly (readonly number[])[], hrow: readonly number[] | Float64Array, hcol: readonly number[] | Float64Array): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../c-2/correlate2d.html"><code>correlate2d</code></a> · <a href="../c-2/correlationLags.html"><code>correlationLags</code></a> · <a href="../n-o/orderFilter.html"><code>orderFilter</code></a></p>
 <p>Convolve a 2-D array with a separable FIR filter.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>sepfir2d(input, hrow, hcol)</code> filters along each row with <code>hrow</code> and then along each column with <code>hcol</code>, matching <code>scipy.signal.sepfir2d</code>.</li><li>The input is extended by mirror images that repeat the edge sample; the result has the size of <code>input</code>.</li><li>Both filters must have odd length.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">sepfir2d(
   [
     [0, 0, 0],
@@ -69,7 +69,7 @@ th { background: var(--surface); }
   [1, 2, 1],
   [1, 2, 1]
 ); // =&gt; [[1, 2, 1], [2, 4, 2], [1, 2, 1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-2/correlate2d.html"><code>correlate2d</code></a> works with the general, not separable, 2-D filter.</p>
 </div>
 </body>

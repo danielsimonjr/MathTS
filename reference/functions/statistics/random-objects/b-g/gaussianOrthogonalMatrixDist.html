@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">random-objects</a> &rsaquo; gaussianOrthogonalMatrixDist</div>
 </header>
-<h1>gaussianOrthogonalMatrixDist</h1>
+<h1 id="gaussianorthogonalmatrixdist">gaussianOrthogonalMatrixDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/random-objects/matrix-ensembles.ts"><code>statistics/src/random-objects/matrix-ensembles.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">gaussianOrthogonalMatrixDist(n: number, sigma?: number): GaussianMatrixDistribution&lt;number&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="circularOrthogonalMatrixDist.html"><code>circularOrthogonalMatrixDist</code></a> · <a href="circularQuaternionMatrixDist.html"><code>circularQuaternionMatrixDist</code></a> · <a href="circularRealMatrixDist.html"><code>circularRealMatrixDist</code></a> · <a href="circularSymplecticMatrixDist.html"><code>circularSymplecticMatrixDist</code></a> · <a href="circularUnitaryMatrixDist.html"><code>circularUnitaryMatrixDist</code></a> · <a href="gaussianSymplecticMatrixDist.html"><code>gaussianSymplecticMatrixDist</code></a> · <a href="gaussianUnitaryMatrixDist.html"><code>gaussianUnitaryMatrixDist</code></a></p>
 <p>Gaussian orthogonal ensemble: real symmetric matrices with independent normal entries.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Off the diagonal the variance is <code>sigma^2</code> and on it <code>2 sigma^2</code>; the density is proportional to <code>exp(-tr(H^2) / (4 sigma^2))</code>. Wolfram: <code>GaussianOrthogonalMatrixDistribution[sigma, n]</code>, with <code>sigma</code> second here.</li><li><code>gaussianOrthogonalMatrixDist(n, sigma?)</code> gives a <code>GaussianMatrixDistribution</code> with <code>shape</code>, <code>pdf</code>, <code>sampleWith</code> and <code>eigenangleLogDensity</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">gaussianOrthogonalMatrixDist(1).pdf([[0]]); // =&gt; 0.28209479177387814</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="gaussianUnitaryMatrixDist.html"><code>gaussianUnitaryMatrixDist</code></a> is the complex form; <a href="circularOrthogonalMatrixDist.html"><code>circularOrthogonalMatrixDist</code></a> the circular one.</p>
 </div>
 </body>

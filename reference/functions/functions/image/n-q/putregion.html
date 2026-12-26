@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; putregion</div>
 </header>
-<h1>putregion</h1>
+<h1 id="putregion">putregion</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathimage/plane-edit.ts"><code>functions/src/image/img-mathimage/plane-edit.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathimage/plane-edit.ts"><code>image/src/img-mathimage/plane-edit.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">putregion(M: Image2D, N: Image2D, row: number, col: number): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../d-e/extractColorPlane.html"><code>extractColorPlane</code></a> · <a href="../g/grayToRgb.html"><code>grayToRgb</code></a> · <a href="../h/horzflip.html"><code>horzflip</code></a> · <a href="../i-1/imageBinarize.html"><code>imageBinarize</code></a> · <a href="../i-2/imageScale.html"><code>imageScale</code></a> · <a href="../i-3/imageThreshold.html"><code>imageThreshold</code></a> · <a href="../i-3/imageTranslate.html"><code>imageTranslate</code></a> · <a href="../r/rgbToGray.html"><code>rgbToGray</code></a></p>
 <p>Puts one image into another (Mathcad <code>putregion</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>putregion(M, N, row, col)</code> copies <code>N</code> into <code>M</code> starting at <code>[row][col]</code>; the insertion must lie inside <code>M</code>, otherwise the call throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">putregion(
   [
     [0, 0],
@@ -69,7 +69,7 @@ th { background: var(--surface); }
   1,
   0
 ); // =&gt; [[0,0],[7,8]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-3/imageTranslate.html"><code>imageTranslate</code></a> moves content, and <a href="../m/mask.html"><code>mask</code></a> zeroes it instead.</p>
 </div>
 </body>

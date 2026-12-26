@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; AcousticPDEComponent</div>
 </header>
-<h1>AcousticPDEComponent</h1>
+<h1 id="acousticpdecomponent">AcousticPDEComponent</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-symbolic/pde-components.ts"><code>functions/src/pde/pde-symbolic/pde-components.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">AcousticPDEComponent(vars: PDEVariablesInput, pars?: PDEAcousticParams): PDEComponentDescriptor</code></pre>
 <p><strong>See Also:</strong> <a href="../e-f/ElectricCurrentPDEComponent.html"><code>ElectricCurrentPDEComponent</code></a> · <a href="../e-f/ElectrostaticPDEComponent.html"><code>ElectrostaticPDEComponent</code></a> · <a href="../e-f/FluidFlowPDEComponent.html"><code>FluidFlowPDEComponent</code></a> · <a href="../g-l/HeatTransferPDEComponent.html"><code>HeatTransferPDEComponent</code></a> · <a href="../g-l/HelmholtzPDEComponent.html"><code>HelmholtzPDEComponent</code></a></p>
 <p>Wolfram-style acoustic pressure component.</p>
-<h2>Details</h2>
-<ul><li><code>AcousticPDEComponent(vars, pars?)</code> builds a frozen <code>PDEComponentDescriptor</code> with <code>kind: 'AcousticPDEComponent'</code>.</li><li>Parameters: <code>SoundSpeed</code> <code>c_s</code> (m/s, default <code>343</code>, the medium default of air), <code>MassDensity</code> <code>ρ</code> (kg/m³, default <code>1.225</code>), <code>Frequency</code> <code>ω</code> and the acoustic source <code>Q</code> (default <code>0</code>).</li><li>Time domain (a time variable present): <code>(1/(ρ c²)) ∂²p/∂t² - ∇·((1/ρ) ∇p) = Q</code>. Frequency domain (no time variable): <code>-∇·((1/ρ) ∇p) - (ω²/(ρ c²)) p = Q</code>, the Helmholtz form.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>AcousticPDEComponent(vars, pars?)</code> builds a <code>PDEComponentDescriptor</code> with <code>kind: 'AcousticPDEComponent'</code>.</li><li>Parameters: <code>SoundSpeed</code> <code>c_s</code> (m/s, default <code>343</code>, the medium default of air), <code>MassDensity</code> <code>ρ</code> (kg/m³, default <code>1.225</code>), <code>Frequency</code> <code>ω</code> and the acoustic source <code>Q</code> (default <code>0</code>).</li><li>Time domain (a time variable present): <code>(1/(ρ c²)) ∂²p/∂t² - ∇·((1/ρ) ∇p) = Q</code>. Frequency domain (no time variable): <code>-∇·((1/ρ) ∇p) - (ω²/(ρ c²)) p = Q</code>, the Helmholtz form.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const d = AcousticPDEComponent(['u', ['x', 'y']], { WaveSpeed: 343 });
 d.parameters.SoundSpeed; // =&gt; 343</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const d = AcousticPDEComponent(['u', ['x', 'y']]);
 d.parameters.MassDensity; // =&gt; 1.225</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g-l/HelmholtzPDEComponent.html"><code>HelmholtzPDEComponent</code></a> for the plain frequency-domain form, and <a href="../e-f/farFieldBC.html"><code>farFieldBC</code></a> for the exterior boundary.</p>
 </div>
 </body>

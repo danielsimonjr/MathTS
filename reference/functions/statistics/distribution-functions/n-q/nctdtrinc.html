@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-functions</a> &rsaquo; nctdtrinc</div>
 </header>
-<h1>nctdtrinc</h1>
+<h1 id="nctdtrinc">nctdtrinc</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-functions/noncentral-discrete-inverses.ts"><code>statistics/src/distribution-functions/noncentral-discrete-inverses.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">nctdtrinc(df: number, p: number, t: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="nbdtrc.html"><code>nbdtrc</code></a> · <a href="nbdtri.html"><code>nbdtri</code></a> · <a href="nbdtrik.html"><code>nbdtrik</code></a> · <a href="nbdtrin.html"><code>nbdtrin</code></a> · <a href="ncfdtri.html"><code>ncfdtri</code></a> · <a href="ncfdtridfd.html"><code>ncfdtridfd</code></a> · <a href="ncfdtridfn.html"><code>ncfdtridfn</code></a> · <a href="ncfdtrinc.html"><code>ncfdtrinc</code></a></p>
 <p>Inverse of the noncentral t CDF with respect to the noncentrality: solves <code>CDF(t; df, nc) = p</code> for <code>nc</code> (<code>scipy.special.nctdtrinc</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>A value can be negative: the noncentrality shifts the distribution's location.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">nctdtrinc(2, 0.9, 1.142418071780239); // =&gt; -0.4286117195031244</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="nctdtrit.html"><code>nctdtrit</code></a>.</p>
 </div>
 </body>

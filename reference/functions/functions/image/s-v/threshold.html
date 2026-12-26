@@ -48,26 +48,26 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; threshold</div>
 </header>
-<h1>threshold</h1>
+<h1 id="threshold">threshold</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-wolfram/wolfram-image.ts"><code>functions/src/image/img-wolfram/wolfram-image.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-wolfram/wolfram-image.ts"><code>image/src/img-wolfram/wolfram-image.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">threshold(data: NDImage, spec: number | ThresholdOptions = {}): NDImage</code></pre>
+<pre><code class="language-ts">threshold(data: NDImage, spec?: number | ThresholdOptions): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="../a/alphaChannel.html"><code>alphaChannel</code></a> · <a href="../b-1/binarize.html"><code>binarize</code></a> · <a href="../d-e/edgeDetect.html"><code>edgeDetect</code></a> · <a href="../i-1/imageAdjust.html"><code>imageAdjust</code></a> · <a href="../i-2/imagePeriodogram.html"><code>imagePeriodogram</code></a> · <a href="../i-2/imageRotate.html"><code>imageRotate</code></a></p>
 <p>Wavelet-style thresholding of values above a rule (Wolfram <code>Threshold</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>threshold(data, spec?)</code> applies the named rule with the scalar <code>value</code> (default <code>1e-10</code> for <code>'hard'</code>/<code>'soft'</code>); <code>'hard'</code> zeroes below the value, <code>'soft'</code> shrinks toward zero by it, <code>'firm'</code> uses <code>upperValue</code>, <code>'largest'</code> keeps the top <code>value</code> magnitudes, and <code>'median'</code> uses the median.</li><li>A bare number <code>spec</code> reads as <code>{method: 'hard', value: spec}</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Hard at 0.1 keeps <code>0.2</code> and zeroes <code>0.001</code> (note <code>0.001 &gt; 1e-10</code>, so the default keeps both).</p>
 <pre><code class="language-ts">threshold([[0.001, 0.2]], { method: 'hard', value: 0.1 }); // =&gt; [[0,0.2]]</code></pre>
-<h3>Options</h3>
+<h3 id="options">Options</h3>
 <p>Soft shrinkage pulls <code>0.6</code> down by the threshold 0.5.</p>
 <pre><code class="language-ts">threshold([[0.6]], { method: 'soft', value: 0.5 }); // =&gt; [[0.09999999999999998]]</code></pre>
 <p>Keep only the single largest magnitude.</p>
 <pre><code class="language-ts">threshold([[0.1, 0.5, 0.9]], { method: 'largest', value: 1 }); // =&gt; [[0,0,0.9]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../b-1/binarize.html"><code>binarize</code></a> outputs pure 0/1.</p>
 </div>
 </body>

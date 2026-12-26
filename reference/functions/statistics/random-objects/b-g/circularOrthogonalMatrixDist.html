@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">random-objects</a> &rsaquo; circularOrthogonalMatrixDist</div>
 </header>
-<h1>circularOrthogonalMatrixDist</h1>
+<h1 id="circularorthogonalmatrixdist">circularOrthogonalMatrixDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/random-objects/matrix-ensembles.ts"><code>statistics/src/random-objects/matrix-ensembles.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">circularOrthogonalMatrixDist(n: number): CircularMatrixDistribution&lt;Complex&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="circularQuaternionMatrixDist.html"><code>circularQuaternionMatrixDist</code></a> · <a href="circularRealMatrixDist.html"><code>circularRealMatrixDist</code></a> · <a href="circularSymplecticMatrixDist.html"><code>circularSymplecticMatrixDist</code></a> · <a href="circularUnitaryMatrixDist.html"><code>circularUnitaryMatrixDist</code></a> · <a href="gaussianOrthogonalMatrixDist.html"><code>gaussianOrthogonalMatrixDist</code></a> · <a href="gaussianSymplecticMatrixDist.html"><code>gaussianSymplecticMatrixDist</code></a> · <a href="gaussianUnitaryMatrixDist.html"><code>gaussianUnitaryMatrixDist</code></a></p>
 <p>Circular orthogonal ensemble: the law of <code>U^T U</code> for a Haar unitary <code>U</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>A draw is symmetric and unitary, in general not orthogonal; Wolfram: <code>CircularOrthogonalMatrixDistribution[n]</code>.</li><li>The object carries <code>shape</code>, <code>sampleWith</code> and <code>eigenangleLogDensity</code> (the Dyson density with parameter 1).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">circularOrthogonalMatrixDist(3).shape; // =&gt; [3, 3]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="circularRealMatrixDist.html"><code>circularRealMatrixDist</code></a> is the Haar measure on the orthogonal group itself; <a href="circularUnitaryMatrixDist.html"><code>circularUnitaryMatrixDist</code></a> is the unitary parent.</p>
 </div>
 </body>

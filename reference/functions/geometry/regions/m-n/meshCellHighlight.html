@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; meshCellHighlight</div>
 </header>
-<h1>meshCellHighlight</h1>
+<h1 id="meshcellhighlight">meshCellHighlight</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-queries/mesh-annotations.ts"><code>geometry/src/regions/region-queries/mesh-annotations.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,18 +58,18 @@ meshCellHighlight(mesh: DiscreteMeshRegionObject, arg: MeshCellSpec): MeshCellSt
 meshCellHighlight(mesh: DiscreteMeshRegionObject): MeshCellAnnotation&lt;MeshCellStyleSpec&gt;[]</code></pre>
 <p><strong>See Also:</strong> <a href="meshCellLabel.html"><code>meshCellLabel</code></a> · <a href="meshCellMarker.html"><code>meshCellMarker</code></a> · <a href="meshCellShapeFunction.html"><code>meshCellShapeFunction</code></a> · <a href="meshCellStyle.html"><code>meshCellStyle</code></a></p>
 <p>Highlight marks per mesh cell (Mathematica <code>MeshCellHighlight</code> / <code>HighlightMesh</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The rule value <code>true</code> highlights with no extra style; an object gives the highlight style, merged over the cell's <code>meshCellStyle</code> when read.</li><li>Read forms: one cell returns its highlight style (<code>undefined</code> when not highlighted); no second argument lists every highlighted cell.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const m = arrayMesh([
   [1, 0],
   [0, 1],
 ]);
 const hi = meshCellHighlight(m, [{ cells: 2, value: true }]);
 meshCellHighlight(hi)[0].value; // =&gt; {}</code></pre>
-<h2>See Also</h2>
-<p><code>meshCellStyle</code>, <code>meshCellLabel</code>, and <code>meshCellMarker</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="meshCellStyle.html"><code>meshCellStyle</code></a>, <a href="meshCellLabel.html"><code>meshCellLabel</code></a>, and <a href="meshCellMarker.html"><code>meshCellMarker</code></a>.</p>
 </div>
 </body>
 </html>

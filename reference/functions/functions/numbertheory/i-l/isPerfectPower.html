@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; isPerfectPower</div>
 </header>
-<h1>isPerfectPower</h1>
+<h1 id="isperfectpower">isPerfectPower</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/arithmetic-functions.ts"><code>functions/src/numbertheory/arithmetic-functions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">isPerfectPower(n: number): { base: number; exp: number } | null</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/bigOmega.html"><code>bigOmega</code></a> · <a href="../c-e/collatzSteps.html"><code>collatzSteps</code></a> · <a href="../c-e/digitSum.html"><code>digitSum</code></a> · <a href="../c-e/digitalRoot.html"><code>digitalRoot</code></a> · <a href="integerNthRoot.html"><code>integerNthRoot</code></a> · <a href="isPerfect.html"><code>isPerfect</code></a> · <a href="isPrimePower.html"><code>isPrimePower</code></a> · <a href="isSquarefree.html"><code>isSquarefree</code></a></p>
 <p>Find the integer base and the largest exponent that write a number as a perfect power.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>isPerfectPower(n)</code> returns <code>{ base, exp }</code> with <code>n = base^exp</code>, <code>base &gt; 1</code>, and the largest possible exponent; otherwise it returns <code>null</code>.</li><li>The exponent is searched downward from <code>floor(log2(n))</code>, and the root is verified with exact bigint arithmetic.</li><li>Values below 2 and non-safe integers return <code>null</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">isPerfectPower(64); // =&gt; {&quot;base&quot;:2,&quot;exp&quot;:6}
 isPerfectPower(12); // =&gt; null</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">isPerfectPower(81); // =&gt; {&quot;base&quot;:3,&quot;exp&quot;:4}
 isPerfectPower(1); // =&gt; null</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="isPrimePower.html"><code>isPrimePower</code></a> for the prime-base case, <a href="integerNthRoot.html"><code>integerNthRoot</code></a> for exact roots, and <a href="../f-h/factorInteger.html"><code>factorInteger</code></a> for the factorization.</p>
 </div>
 </body>

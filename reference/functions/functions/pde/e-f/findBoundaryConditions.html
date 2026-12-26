@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; findBoundaryConditions</div>
 </header>
-<h1>findBoundaryConditions</h1>
+<h1 id="findboundaryconditions">findBoundaryConditions</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-model/model-views.ts"><code>functions/src/pde/pde-model/model-views.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">findBoundaryConditions(modelOrList: PDEModelView | readonly PDEBoundaryCondition[], regionType: PDERegionTypeInput, regionID: number | number[]): PDEBoundaryCondition[]</code></pre>
 <p><strong>See Also:</strong> <a href="findCoefficients.html"><code>findCoefficients</code></a> · <a href="findInitialConditions.html"><code>findInitialConditions</code></a></p>
 <p>Reads back the recorded boundary conditions of a region.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>findBoundaryConditions(model, regionType, regionID)</code> returns every recorded condition whose region covers the queried IDs (an empty array when none does — the reader never throws on an unmatched region).</li><li>Also accepts a raw <code>PDEBoundaryCondition[]</code> instead of a model, so a caller with the recorded rows alone can run the same filter.</li><li>The result preserves record order, so a later, narrower assignment appears after the one it refines.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const m = createpde(1);
 applyBoundaryCondition(m, 'dirichlet', 'Edge', 1, { u: 0 });
 findBoundaryConditions(m, 'Edge', 1).length; // =&gt; 1</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const m = createpde(1);
 applyBoundaryCondition(m, 'neumann', 'Edge', 2, { g: 1, q: 0 });
 findBoundaryConditions(m, 'Edge', 9).length; // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-d/applyBoundaryCondition.html"><code>applyBoundaryCondition</code></a> writes the conditions, and <a href="findInitialConditions.html"><code>findInitialConditions</code></a> is the sibling reader.</p>
 </div>
 </body>

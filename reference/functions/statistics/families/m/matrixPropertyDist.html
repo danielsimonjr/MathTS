@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; matrixPropertyDist</div>
 </header>
-<h1>matrixPropertyDist</h1>
+<h1 id="matrixpropertydist">matrixPropertyDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/matrix-families/random-matrices.ts"><code>statistics/src/families/matrix-families/random-matrices.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">matrixPropertyDist&lt;M&gt;(property: (matrix: M) =&gt; number, dist: { sampleWith: MatrixSampler&lt;M&gt;; }, options?: MatrixPropertyOptions): MatrixPropertyDistribution</code></pre>
 <p><strong>See Also:</strong> <a href="../n-o/orthogonalGroupDist.html"><code>orthogonalGroupDist</code></a> · <a href="../r/randomCorrelationDist.html"><code>randomCorrelationDist</code></a> · <a href="../r/randomTableDist.html"><code>randomTableDist</code></a> · <a href="../s/specialOrthogonalGroupDist.html"><code>specialOrthogonalGroupDist</code></a> · <a href="../t-v/unitaryGroupDist.html"><code>unitaryGroupDist</code></a></p>
 <p>Distribution of a number computed from a random matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>property</code> is a function of the matrix returning a finite number; <code>dist</code> must have <code>sampleWith</code>.</li><li>The probabilities and moments come from <code>samples</code> random matrices (default 10,000), so they carry sampling error.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">matrixPropertyDist(
   (m) =&gt; m[0][0] + m[1][1],
   wishartDist(4, [
@@ -67,7 +67,7 @@ th { background: var(--surface); }
     [0, 1],
   ])
 ).sampleCount; // =&gt; 10000</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../w-z/wishartDist.html"><code>wishartDist</code></a>, <a href="../r/randomCorrelationDist.html"><code>randomCorrelationDist</code></a>, <a href="../m/matrixNormalDist.html"><code>matrixNormalDist</code></a>, and <a href="../e-f/empiricalDist.html"><code>empiricalDist</code></a>.</p>
 </div>
 </body>

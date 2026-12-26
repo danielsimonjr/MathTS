@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">shapes</a> &rsaquo; coordinateTransform</div>
 </header>
-<h1>coordinateTransform</h1>
+<h1 id="coordinatetransform">coordinateTransform</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/shapes/extended.ts"><code>geometry/src/shapes/extended.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -57,17 +57,17 @@ th { background: var(--surface); }
 coordinateTransform(a: VectorMatrix, from: &quot;cartesian&quot; | &quot;cylindrical&quot; | &quot;polar&quot; | &quot;spherical&quot;, to: &quot;cartesian&quot; | &quot;cylindrical&quot; | &quot;polar&quot; | &quot;spherical&quot;): OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="area.html"><code>area</code></a> · <a href="centroid.html"><code>centroid</code></a> · <a href="chebyshevDistance.html"><code>chebyshevDistance</code></a> · <a href="delaunayTriangulation.html"><code>delaunayTriangulation</code></a> · <a href="kdTree.html"><code>kdTree</code></a> · <a href="kdTreeNearest.html"><code>kdTreeNearest</code></a> · <a href="manhattanDistance.html"><code>manhattanDistance</code></a> · <a href="minkowskiDistance.html"><code>minkowskiDistance</code></a></p>
 <p>Converts between Cartesian, polar, spherical and cylindrical coordinate systems.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>coordinateTransform(point, from, to)</code> converts <code>point</code> from system <code>from</code> to system <code>to</code>; every angle is in radians.</li><li>The conversion routes through Cartesian internally, so any pair of the four systems is supported.</li><li>The polar and spherical conventions match <code>xy2pol</code> and <code>xyz2sph</code>: spherical is <code>(rho, theta, phi)</code> with <code>phi</code> the polar angle from <code>+z</code>, cylindrical is <code>(r, theta, z)</code>.</li><li>A 2-D result is returned for polar and for Cartesian points with <code>z = 0</code>; 3-D results keep three components.</li><li>Unknown system names throw.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">coordinateTransform([1, 1], 'cartesian', 'polar'); // =&gt; [1.4142135623730951, 0.7853981633974483]
 coordinateTransform([3, 0, 7], 'cartesian', 'cylindrical'); // =&gt; [3, 0, 7]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">coordinateTransform([2, 0, 0], 'cartesian', 'spherical'); // =&gt; [2, 0, 1.5707963267948966]
 coordinateTransform([2, Math.PI / 2], 'polar', 'cartesian'); // =&gt; [1.2246467991473532e-16, 2]</code></pre>
-<h2>See Also</h2>
-<p><code>xy2pol</code>, <code>xyz2sph</code>, <code>xyz2cyl</code>, <code>pol2xy</code>, <code>sph2xyz</code>, <code>cyl2xyz</code> are the single-pair converters.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../p-x/xy2pol.html"><code>xy2pol</code></a>, <a href="../p-x/xyz2sph.html"><code>xyz2sph</code></a>, <a href="../p-x/xyz2cyl.html"><code>xyz2cyl</code></a>, <a href="../p-x/pol2xy.html"><code>pol2xy</code></a>, <a href="../p-x/sph2xyz.html"><code>sph2xyz</code></a>, <a href="cyl2xyz.html"><code>cyl2xyz</code></a> are the single-pair converters.</p>
 </div>
 </body>
 </html>

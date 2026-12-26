@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; ss2zpk</div>
 </header>
-<h1>ss2zpk</h1>
+<h1 id="ss2zpk">ss2zpk</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/conversions.ts"><code>functions/src/control/conversions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ss2zpk(A: AbcdMatrixInput, B: AbcdMatrixInput, C: AbcdMatrixInput, D: AbcdMatrixInput, input = 0): ZpkRecord</code></pre>
 <p><strong>See Also:</strong> <a href="../a-c/abcdNormalize.html"><code>abcdNormalize</code></a> · <a href="../a-c/abcd_normalize.html"><code>abcd_normalize</code></a> · <a href="../t-z/zpk2ss.html"><code>zpk2ss</code></a></p>
 <p>Convert a state-space system to zeros, poles and gain, as <code>scipy.signal.ss2zpk</code> does.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The poles are the eigenvalues of <code>A</code>.</li><li>The zeros and the gain come from the single-input single-output transfer function of the selected input channel.</li><li><code>input</code> selects the channel for a multi-input system and defaults to <code>0</code>.</li><li><code>C</code> must have one row and <code>D</code> one row, because the conversion reads one output channel.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = ss2zpk(
   [
     [-3, -2],
@@ -72,7 +72,7 @@ th { background: var(--surface); }
 r.z; // =&gt; []
 r.p; // =&gt; [{&quot;re&quot;:-2,&quot;im&quot;:0},{&quot;re&quot;:-1,&quot;im&quot;:0}]
 r.k; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../t-z/zpk2ss.html"><code>zpk2ss</code></a>, <a href="ssdata.html"><code>ssdata</code></a>, <a href="../t-z/zpkdata.html"><code>zpkdata</code></a>.</p>
 </div>
 </body>

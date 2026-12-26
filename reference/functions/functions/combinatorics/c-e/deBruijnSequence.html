@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; deBruijnSequence</div>
 </header>
-<h1>deBruijnSequence</h1>
+<h1 id="debruijnsequence">deBruijnSequence</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/counting-structures.ts"><code>functions/src/combinatorics/counting-structures.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -59,16 +59,16 @@ deBruijnSequence&lt;T&gt;(alphabet: readonly T[], n: number): T[]
 deBruijnSequence&lt;T&gt;(alphabetOrK: number | string | readonly T[], n: number): number[] | string | T[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/bellY.html"><code>bellY</code></a> · <a href="cycleIndexPolynomial.html"><code>cycleIndexPolynomial</code></a> · <a href="../f-g/finiteAbelianGroupCount.html"><code>finiteAbelianGroupCount</code></a> · <a href="../f-g/finiteGroupCount.html"><code>finiteGroupCount</code></a> · <a href="../f-g/groupings.html"><code>groupings</code></a> · <a href="../h-m/karyTree.html"><code>karyTree</code></a></p>
 <p>Generate a cyclic de Bruijn sequence that contains every n-word exactly once.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>deBruijnSequence(k, n)</code> uses the alphabet <code>0..k-1</code> and returns a sequence of length <code>k^n</code>; consecutive cyclic windows of length <code>n</code> are all distinct.</li><li>An array alphabet returns an array over those symbols and a string alphabet returns a string.</li><li>It uses the Fredricksen–Kessler–Maiorana Lyndon-word algorithm; <code>k^n</code> must not exceed 1,000,000.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">deBruijnSequence(2, 3); // =&gt; [0, 0, 0, 1, 0, 1, 1, 1]
 deBruijnSequence('ab', 2); // =&gt; &quot;aabb&quot;</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">deBruijnSequence(2, 0); // =&gt; []
 deBruijnSequence([0, 1], 2); // =&gt; [0, 0, 1, 1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../../numbertheory/f-h/grayCode.html"><code>grayCode</code></a> for another exhaustive binary sequence and <a href="../../numbertheory/p-q/permutationsGen.html"><code>permutationsGen</code></a> for explicit tuples.</p>
 </div>
 </body>

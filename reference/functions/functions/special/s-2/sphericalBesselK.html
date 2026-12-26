@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; sphericalBesselK</div>
 </header>
-<h1>sphericalBesselK</h1>
+<h1 id="sphericalbesselk">sphericalBesselK</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/bessel/spherical-bessel.ts"><code>functions/src/special/bessel/spherical-bessel.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">sphericalBesselK(n: number, x: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="../b/besselJZeros.html"><code>besselJZeros</code></a> · <a href="../h-1/hankelH1.html"><code>hankelH1</code></a> · <a href="../h-1/hankelH2.html"><code>hankelH2</code></a> · <a href="sphericalBesselI.html"><code>sphericalBesselI</code></a> · <a href="sphericalBesselJ.html"><code>sphericalBesselJ</code></a> · <a href="sphericalBesselY.html"><code>sphericalBesselY</code></a></p>
 <p>Modified spherical Bessel function of the second kind <code>k_n(x) = sqrt(pi/(2x)) K_{n+1/2}(x)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The order <code>n</code> must be a non-negative integer. <code>k_0(x) = (pi/2) e^{-x}/x</code> decays exponentially, so the downward recurrence is rescaled to keep values representable.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">sphericalBesselK(0, 1); // =&gt; 0.5778636748954609
 sphericalBesselK(1, 1); // =&gt; 1.1557273497909217</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="sphericalBesselI.html"><code>sphericalBesselI</code></a>.</p>
 </div>
 </body>

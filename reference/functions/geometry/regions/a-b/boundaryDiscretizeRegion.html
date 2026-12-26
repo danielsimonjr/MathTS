@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; boundaryDiscretizeRegion</div>
 </header>
-<h1>boundaryDiscretizeRegion</h1>
+<h1 id="boundarydiscretizeregion">boundaryDiscretizeRegion</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/meshes-polyhedra.ts"><code>geometry/src/regions/meshes-polyhedra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,20 @@ th { background: var(--surface); }
 <pre><code class="language-ts">boundaryDiscretizeRegion(reg: GeometricRegionSpec, opts?: RegionDiscretizeOptions): BoundaryMeshRegionObject</code></pre>
 <p><strong>See Also:</strong> <a href="adjacentMeshCells.html"><code>adjacentMeshCells</code></a> · <a href="arrayMesh.html"><code>arrayMesh</code></a> · <a href="augmentedPolyhedron.html"><code>augmentedPolyhedron</code></a> · <a href="beveledPolyhedron.html"><code>beveledPolyhedron</code></a> · <a href="boundaryMesh.html"><code>boundaryMesh</code></a> · <a href="../c/canonicalizePolyhedron.html"><code>canonicalizePolyhedron</code></a> · <a href="../c/concaveHullMesh.html"><code>concaveHullMesh</code></a> · <a href="../c/connectedMeshComponents.html"><code>connectedMeshComponents</code></a></p>
 <p>Discretize the boundary of a region into a surface <code>BoundaryMeshRegion</code> (Mathematica <code>BoundaryDiscretizeRegion</code> parity).</p>
-<h2>Details</h2>
-<ul><li>Produces a <code>(d - 1)</code>-dimensional boundary mesh: triangles for a 3-D solid, segments for a 2-D region.</li><li>Built-ins use analytic meshes (UV sphere for an ellipsoid surface, lattice segments for a cuboid); other bounded regions triangulate their boundary.</li><li><code>opts</code> accepts a resolution knob for mesh density (an ellipsoid with default settings yields 1250 vertices and 1248 triangles).</li><li>The result passes <code>boundaryMeshRegionQ</code>; volume queries are not available on the boundary mesh, only surface measures.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li>The boundary of a 2-D region consists of edges. For a 3-D solid, the result contains faces. The boundary mesh has one fewer dimension than the solid.</li><li>Existing polygon edges and polyhedron faces can be used directly. A cuboid, for example, has six quadrilateral boundary faces.</li><li><code>opts.resolution</code> controls sampling where needed. Supply an integer from <code>3</code> through <code>512</code>. The default is <code>32</code> in two dimensions and <code>16</code> in three.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">boundaryDiscretizeRegion(cuboid([0, 0, 0], [1, 1, 1])).kind; // =&gt; &quot;boundaryMesh&quot;
 meshCellCount(boundaryDiscretizeRegion(ellipsoid([0, 0, 0], [2, 1, 1]))); // =&gt; [1250, 2496, 1248]</code></pre>
-<h2>See Also</h2>
-<p><code>discretizeRegion</code>, <code>boundaryMesh</code>, and <code>boundaryMeshRegionQ</code>.</p>
+<h3 id="options">Options</h3>
+<p>Compare vertex counts at two resolutions for the same curved surface.</p>
+<pre><code class="language-ts">const sphere = ellipsoid([0, 0, 0], [1, 1, 1]);
+const coarse = boundaryDiscretizeRegion(sphere, { resolution: 4 });
+const fine = boundaryDiscretizeRegion(sphere, { resolution: 8 });
+meshCellCount(coarse, 0) &lt; meshCellCount(fine, 0); // =&gt; true</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../d-f/discretizeRegion.html"><code>discretizeRegion</code></a>, <a href="boundaryMesh.html"><code>boundaryMesh</code></a>, and <a href="boundaryMeshRegionQ.html"><code>boundaryMeshRegionQ</code></a>.</p>
 </div>
 </body>
 </html>

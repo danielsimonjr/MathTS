@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; evaluateOptimExpr</div>
 </header>
-<h1>evaluateOptimExpr</h1>
+<h1 id="evaluateoptimexpr">evaluateOptimExpr</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/optim-problem/optim-queries.ts"><code>functions/src/numeric/optim-problem/optim-queries.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,13 +58,13 @@ evaluateOptimExpr(target: OptimizationProblem | EquationProblem, point: OptimPoi
 evaluateOptimExpr(target: OptimizationExpression | OptimizationProblem | EquationProblem, point: OptimPoint): NestedNumbers | OptimizationValue</code></pre>
 <p><strong>See Also:</strong> <a href="../f-1/findiis.html"><code>findiis</code></a> · <a href="../f-1/findindex.html"><code>findindex</code></a> · <a href="../i/infeasibility.html"><code>infeasibility</code></a> · <a href="../i/issatisfied.html"><code>issatisfied</code></a> · <a href="../o/optimvalues.html"><code>optimvalues</code></a> · <a href="../p/prob2struct.html"><code>prob2struct</code></a> · <a href="../s-2/solveOptimProblem.html"><code>solveOptimProblem</code></a> · <a href="../s-2/solvers.html"><code>solvers</code></a></p>
 <p>Numeric value of an optimization expression or problem at a point.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>evaluateOptimExpr(expr, point)</code> evaluates an expression tree built from <code>optimvar</code> variables — a sum, a weighted sum, a norm — at the point keyed by variable name, returning a number or nested arrays.</li><li>Given a problem instead of an expression, the call returns the <code>OptimizationValue</code> of its objective and constraints.</li><li>The name avoids <code>evaluate</code> of the expression parser, which owns that word.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">evaluateOptimExpr(optimvar('x', 2).sum(), { x: [1, 2] }); // =&gt; 3</code></pre>
-<h2>See Also</h2>
-<p><code>optimvar</code> declares the variables, <code>optimproblem</code> assembles problems, and <code>solveOptimProblem</code> solves them.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../o/optimvar.html"><code>optimvar</code></a> declares the variables, <a href="../o/optimproblem.html"><code>optimproblem</code></a> assembles problems, and <a href="../s-2/solveOptimProblem.html"><code>solveOptimProblem</code></a> solves them.</p>
 </div>
 </body>
 </html>

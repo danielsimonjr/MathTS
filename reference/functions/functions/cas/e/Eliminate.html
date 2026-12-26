@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; Eliminate</div>
 </header>
-<h1>Eliminate</h1>
+<h1 id="eliminate">Eliminate</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-polynomial/groebner-ext.ts"><code>functions/src/cas/symbolic-polynomial/groebner-ext.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">Eliminate(system: string[], vars: string | string[]): string[]</code></pre>
 <p><strong>See Also:</strong> <a href="../g-h/GroebnerBasis.html"><code>GroebnerBasis</code></a></p>
 <p>Remove variables from a system of polynomial equations.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>Eliminate(system, vars)</code> removes one or more variables from the equations by a Gröbner basis and returns the surviving equations as <code>'&lt;poly&gt; = 0'</code> strings.</li><li>Each entry of <code>system</code> is an equation (<code>'x + y = 1'</code>) or a bare polynomial ( <code>'x + y - 1'</code>, treated as <code>= 0</code>); <code>vars</code> is the name or the list of names to eliminate.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">Eliminate(['x + y = 1', 'x - y = 3'], 'y'); // =&gt; ['x - 2 = 0']</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g-h/GroebnerBasis.html"><code>GroebnerBasis</code></a>, <a href="../s-1/Solve.html"><code>Solve</code></a>, <a href="../r/Reduce.html"><code>Reduce</code></a>.</p>
 </div>
 </body>

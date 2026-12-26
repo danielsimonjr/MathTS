@@ -48,22 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; buttord</div>
 </header>
-<h1>buttord</h1>
+<h1 id="buttord">buttord</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/iir-design.ts"><code>functions/src/signal/filters/iir-design.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/iir-design.ts"><code>signal/src/signal/filters/iir-design.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">buttord(wp: number, ws: number, gpass: number, gstop: number, analogOrOpts?: boolean | IirOrdOptions, fs?: number): { N: number; Wn: number }
-buttord(wp: readonly [number, number], ws: readonly [number, number], gpass: number, gstop: number, analogOrOpts?: boolean | IirOrdOptions, fs?: number): { N: number; Wn: [number, number] }
-buttord(wp: number | readonly [number, number], ws: number | readonly [number, number], gpass: number, gstop: number, analogOrOpts?: boolean | IirOrdOptions, fs?: number): { N: number; Wn: number | [number, number] }</code></pre>
+<pre><code class="language-ts">buttord(wp: number, ws: number, gpass: number, gstop: number, analogOrOpts?: boolean | IirOrdOptions, fs?: number): { N: number; Wn: number; }
+buttord(wp: readonly [number, number], ws: readonly [number, number], gpass: number, gstop: number, analogOrOpts?: boolean | IirOrdOptions, fs?: number): { N: number; Wn: [number, number]; }</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bilinear.html"><code>bilinear</code></a> · <a href="../c-1/cheb1ap.html"><code>cheb1ap</code></a> · <a href="../c-1/cheb1ord.html"><code>cheb1ord</code></a> · <a href="../c-1/cheb2ap.html"><code>cheb2ap</code></a> · <a href="../c-1/cheb2ord.html"><code>cheb2ord</code></a> · <a href="../c-1/cheby1.html"><code>cheby1</code></a> · <a href="../c-1/cheby2.html"><code>cheby2</code></a> · <a href="../e/ellip.html"><code>ellip</code></a></p>
 <p>Minimum Butterworth order for a specification.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>buttord(wp, ws, gpass, gstop, analogOrOpts?, fs?)</code> returns <code>{ N, Wn }</code>: the smallest order <code>N</code> and the natural frequency <code>Wn</code> that keep the passband loss at or below <code>gpass</code> dB and the stopband attenuation at or above <code>gstop</code> dB, matching <code>scipy.signal.buttord</code>.</li><li><code>wp</code> and <code>ws</code> are one edge or <code>[low, high]</code> pairs; with <code>fs</code> they lie in Hz, otherwise they are normalized to the Nyquist frequency.</li><li><code>analog: true</code> (or the options object) designs the order for the s-domain.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">buttord(0.2, 0.4, 3, 20).N; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="butter.html"><code>butter</code></a> designs the filter of that order, and <a href="../c-1/cheb1ord.html"><code>cheb1ord</code></a>, <a href="../c-1/cheb2ord.html"><code>cheb2ord</code></a> and <a href="../e/ellipord.html"><code>ellipord</code></a> are the other order estimators.</p>
 </div>
 </body>

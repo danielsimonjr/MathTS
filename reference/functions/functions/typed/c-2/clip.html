@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; clip</div>
 </header>
-<h1>clip</h1>
+<h1 id="clip">clip</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/array-ops/extrema-rounding.ts"><code>functions/src/typed/array-ops/extrema-rounding.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">clip(a: ArrayOpsInput, aMin: ArrayOpsInput | null | undefined, aMax: ArrayOpsInput | null | undefined): NestedValues&lt;number&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../d-1/dotLeftDivide.html"><code>dotLeftDivide</code></a> · <a href="../f-1/fmax.html"><code>fmax</code></a> · <a href="../f-1/fmin.html"><code>fmin</code></a> · <a href="../l-2/leftDivide.html"><code>leftDivide</code></a> · <a href="../m-1/maximum.html"><code>maximum</code></a> · <a href="../m-1/minimum.html"><code>minimum</code></a> · <a href="../n-1/nanToNum.html"><code>nanToNum</code></a> · <a href="../r-2/roundOptions.html"><code>roundOptions</code></a></p>
 <p>Clip array values into <code>[min, max]</code> with NumPy broadcasting (<code>numpy.clip</code>).</p>
-<h2>Details</h2>
-<ul><li><code>a</code> — Array-like input.</li><li><a href="../../../arithmetic/arith-dispatch/m-s/min.html"><code>min</code></a>, <a href="../../../arithmetic/arith-dispatch/m-s/max.html"><code>max</code></a> — Lower and upper bounds, broadcast against <code>a</code>; mathjs <a href="../../../statistics/descriptive-measures/a-c/clamp.html"><code>clamp</code></a> stays untouched.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>a</code> — Array-like input.</li><li><a href="../../../arithmetic/arith-dispatch/m-s/min.html"><code>min</code></a>, <a href="../../../arithmetic/arith-dispatch/m-s/max.html"><code>max</code></a> — Lower and upper bounds, broadcast against <code>a</code>; mathjs <a href="../../../statistics/descriptive-measures/_-c/clamp.html"><code>clamp</code></a> stays untouched.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">clip([1, 5, 9], 2, 8); // =&gt; [2, 5, 8]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m-1/maximum.html"><code>maximum</code></a> and <a href="../m-1/minimum.html"><code>minimum</code></a> are the two-operand forms.</p>
 </div>
 </body>

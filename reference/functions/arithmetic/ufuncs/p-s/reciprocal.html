@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">ufuncs</a> &rsaquo; reciprocal</div>
 </header>
-<h1>reciprocal</h1>
+<h1 id="reciprocal">reciprocal</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/ufuncs/exp-power-real.ts"><code>arithmetic/src/ufuncs/exp-power-real.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -61,17 +61,17 @@ reciprocal(args_0: number): number
 reciprocal(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../a-e/absArg.html"><code>absArg</code></a> · <a href="../a-e/angle.html"><code>angle</code></a> · <a href="../a-e/exp2.html"><code>exp2</code></a> · <a href="../f-n/fabs.html"><code>fabs</code></a> · <a href="../f-n/floatPower.html"><code>floatPower</code></a> · <a href="../f-n/hypotElementwise.html"><code>hypotElementwise</code></a> · <a href="../f-n/i0.html"><code>i0</code></a> · <a href="../f-n/ln0.html"><code>ln0</code></a></p>
 <p>Return the element-wise multiplicative inverse <code>1 / x</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>reciprocal(x)</code> returns <code>1 / x</code> for numbers and uses the inverse operation for <code>Complex</code>, <code>Fraction</code>, and <code>BigNumber</code> inputs.</li><li>The <code>Dual</code> derivative is <code>-x' / x^2</code>.</li><li><code>Float64Array</code>, nested <code>Array</code>, and <code>Matrix</code> inputs map the reciprocal over their elements.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">reciprocal(4); // =&gt; 0.25</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">reciprocal([2, 4]); // =&gt; [0.5, 0.25]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">reciprocal(8) * 8; // =&gt; 1</code></pre>
-<h2>See Also</h2>
-<p><code>divide</code>, <code>pow</code>, and <code>inv</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../arith-dispatch/a-l/divide.html"><code>divide</code></a>, <a href="../../arith-dispatch/m-s/pow.html"><code>pow</code></a>, and <a href="../../../functions/factories/i-l/inv.html"><code>inv</code></a>.</p>
 </div>
 </body>
 </html>

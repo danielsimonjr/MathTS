@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; meshCellLabel</div>
 </header>
-<h1>meshCellLabel</h1>
+<h1 id="meshcelllabel">meshCellLabel</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-queries/mesh-annotations.ts"><code>geometry/src/regions/region-queries/mesh-annotations.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,25 +58,25 @@ meshCellLabel(mesh: DiscreteMeshRegionObject, arg: MeshCellSpec): string | numbe
 meshCellLabel(mesh: DiscreteMeshRegionObject): MeshCellAnnotation&lt;string | number | number[]&gt;[]</code></pre>
 <p><strong>See Also:</strong> <a href="meshCellHighlight.html"><code>meshCellHighlight</code></a> · <a href="meshCellMarker.html"><code>meshCellMarker</code></a> · <a href="meshCellShapeFunction.html"><code>meshCellShapeFunction</code></a> · <a href="meshCellStyle.html"><code>meshCellStyle</code></a></p>
 <p>Per-cell label annotations (Mathematica <code>MeshCellLabel</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Three forms: rules <code>{ cells, value }</code> return an annotated copy of the mesh; a single <code>[dim, index]</code> cell returns its resolved label; omitting the second argument lists every annotated cell.</li><li>Label names <code>'Index'</code>, <code>'Measure'</code>, <code>'Centroid'</code> and <code>'Quality'</code> resolve to that property of the cell; other text or numbers pass through.</li><li>A rule for named cells takes precedence over a whole-dimension rule; equally specific rules resolve last-wins.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const m = arrayMesh([
   [1, 0],
   [0, 1],
 ]);
 const labeled = meshCellLabel(m, [{ cells: 2, value: 'Index' }]);
 meshCellLabel(labeled, [2, 0]); // =&gt; [2, 0]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const m = arrayMesh([
   [1, 0],
   [0, 1],
 ]);
 const labeled = meshCellLabel(m, [{ cells: 2, value: 'Index' }]);
 meshCellLabel(labeled).length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
-<p><code>meshCellMarker</code>, <code>meshCellStyle</code>, and <code>meshCellHighlight</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="meshCellMarker.html"><code>meshCellMarker</code></a>, <a href="meshCellStyle.html"><code>meshCellStyle</code></a>, and <a href="meshCellHighlight.html"><code>meshCellHighlight</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; chirpZTransform</div>
 </header>
-<h1>chirpZTransform</h1>
+<h1 id="chirpztransform">chirpZTransform</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/signal-processing/power-spectrum.ts"><code>functions/src/typed/signal-processing/power-spectrum.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/typed/signal-processing/power-spectrum.ts"><code>signal/src/typed/signal-processing/power-spectrum.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">chirpZTransform(samples: number[] | Float64Array&lt;ArrayBufferLike&gt;, m: number, phiStart?: number, phiStep?: number): { re: Float64Array; im: Float64Array; }
-chirpZTransform(samples: VectorMatrix, m: number, phiStart?: number, phiStep?: number): { re: Float64Array; im: Float64Array; }</code></pre>
+<pre><code class="language-ts">chirpZTransform(samples: number[] | Float64Array&lt;ArrayBufferLike&gt;, m: number, phiStart?: number | undefined, phiStep?: number | undefined): { re: Float64Array; im: Float64Array; }
+chirpZTransform(samples: VectorMatrix, m: number, phiStart?: number | undefined, phiStep?: number | undefined): { re: Float64Array; im: Float64Array; }</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bartlettPSD.html"><code>bartlettPSD</code></a> · <a href="../g/goertzel.html"><code>goertzel</code></a> · <a href="../m-2/multiTaperPSD.html"><code>multiTaperPSD</code></a> · <a href="../w-z/welchPSD.html"><code>welchPSD</code></a></p>
 <p>Chirp-Z (Bluestein) transform: M points of the z-transform along a chirp contour.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>samples</code> — Signal.</li><li><code>m</code> — Output point count.</li><li><code>phiStart</code>, <code>phiStep</code> — Contour start angle and step (radians).</li><li>Returns <code>{ re, im }</code> as <code>Float64Array</code>s.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">chirpZTransform([1, 2, 3], 4).re.length; // =&gt; 4</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g/goertzel.html"><code>goertzel</code></a> is the single-bin form.</p>
 </div>
 </body>

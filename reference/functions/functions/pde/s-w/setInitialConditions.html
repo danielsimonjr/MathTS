@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; setInitialConditions</div>
 </header>
-<h1>setInitialConditions</h1>
+<h1 id="setinitialconditions">setInitialConditions</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-model/pde-model.ts"><code>functions/src/pde/pde-model/pde-model.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">setInitialConditions(model: PDEModel, u0: PDEInitialValue | StationaryResults | TimeDependentResults, ut0OrOptions?: PDEInitialValue | PDEInitialConditionOptions, regionTypeArg?: PDERegionTypeInput, regionIDArg?: number | number[]): PDEInitialCondition</code></pre>
 <p><strong>See Also:</strong> <a href="../a-d/applyBoundaryCondition.html"><code>applyBoundaryCondition</code></a> · <a href="../a-d/createpde.html"><code>createpde</code></a> · <a href="specifyCoefficients.html"><code>specifyCoefficients</code></a></p>
 <p>Sets the initial values of a transient model.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>setInitialConditions(model, u0)</code> records <code>{ u0, RegionType: 'All', RegionID: [] }</code> on <code>model.InitialConditions</code>; <code>u0</code> may be a number, an array (one value per coupled equation), a function of the location, or a previous results object.</li><li><code>setInitialConditions(model, u0, ut0)</code> supplies the initial velocity <code>ut0</code> for the waveform <code>m ∂²u/∂t²</code> term; the region-scoped form moves those two arguments to <code>regionType</code>, <code>regionID</code>.</li><li>Passing a previous <code>StationaryResults</code> or <code>TimeDependentResults</code> as <code>u0</code> warm-starts a transient simulation: the interpolant of those results supplies the initial values per node.</li><li>Returns the recorded <code>PDEInitialCondition</code>; <a href="../e-f/findInitialConditions.html"><code>findInitialConditions</code></a> reads the list back.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const m = createpde(1);
 const ic = setInitialConditions(m, 2);
 JSON.stringify(ic); // =&gt; '{&quot;u0&quot;:2,&quot;RegionType&quot;:&quot;All&quot;,&quot;RegionID&quot;:[]}'
 m.InitialConditions.length; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e-f/findInitialConditions.html"><code>findInitialConditions</code></a>, and <a href="../a-d/cellIC.html"><code>cellIC</code></a>, <a href="../e-f/edgeIC.html"><code>edgeIC</code></a>, <a href="../e-f/faceIC.html"><code>faceIC</code></a>, <a href="vertexIC.html"><code>vertexIC</code></a> for the descriptor form.</p>
 </div>
 </body>

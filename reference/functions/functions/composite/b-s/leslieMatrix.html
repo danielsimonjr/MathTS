@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">composite</a> &rsaquo; leslieMatrix</div>
 </header>
-<h1>leslieMatrix</h1>
+<h1 id="lesliematrix">leslieMatrix</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/composite/linalg-special-matrices.ts"><code>functions/src/composite/linalg-special-matrices.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">leslieMatrix(f: Vec, s: Vec): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="HadamardMatrix.html"><code>HadamardMatrix</code></a> · <a href="blockDiag.html"><code>blockDiag</code></a> · <a href="dftMatrix.html"><code>dftMatrix</code></a> · <a href="fiedlerMatrix.html"><code>fiedlerMatrix</code></a> · <a href="hadamardMatrix-2.html"><code>hadamardMatrix</code></a> · <a href="hankelMatrix.html"><code>hankelMatrix</code></a> · <a href="helmertMatrix.html"><code>helmertMatrix</code></a> · <a href="hilbertMatrix.html"><code>hilbertMatrix</code></a></p>
 <p>Leslie matrix from fecundities <code>f</code> and survival rates <code>s</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The first row is <code>f</code>; the subdiagonal holds <code>s</code>.</li><li>Throws a <code>RangeError</code> unless <code>s.length === f.length − 1</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">leslieMatrix([0, 4], [0.5]); // =&gt; [[0, 4], [0.5, 0]]</code></pre>
-<h2>See Also</h2>
-<p><code>fiedlerMatrix</code>, <code>blockDiag</code>, and <code>helmertMatrix</code>.</p>
+<h3 id="applications">Applications</h3>
+<p>Project a population of 100 juveniles and 20 adults forward one period. Each adult produces four juveniles, and half the juveniles survive to adulthood.</p>
+<pre><code class="language-ts">const projection = leslieMatrix([0, 4], [0.5]);
+multiply(projection, [100, 20]); // =&gt; [80, 50]</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="fiedlerMatrix.html"><code>fiedlerMatrix</code></a>, <a href="blockDiag.html"><code>blockDiag</code></a>, and <a href="helmertMatrix.html"><code>helmertMatrix</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; RootReduce</div>
 </header>
-<h1>RootReduce</h1>
+<h1 id="rootreduce">RootReduce</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/equation-solving/root-forms.ts"><code>functions/src/cas/equation-solving/root-forms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">RootReduce(value: string | number | AlgebraicRoot): AlgebraicRoot</code></pre>
 <p><strong>See Also:</strong> <a href="../n-o/NRoots.html"><code>NRoots</code></a> · <a href="../n-o/NSolve.html"><code>NSolve</code></a> · <a href="Roots.html"><code>Roots</code></a> · <a href="../t-z/ToRadicals.html"><code>ToRadicals</code></a></p>
 <p>One root of the minimal polynomial of an algebraic constant.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>RootReduce(value)</code> reduces an exact constant to a <code>Root</code> object of its primitive irreducible integer polynomial; <code>.poly</code> holds the coefficients, lowest degree first, and the degree equals the degree of the number (1 for a rational).</li><li><code>value</code> may hold rational numbers, <code>i</code>, radicals (nested too), <code>sin</code>, <code>cos</code> and <code>tan</code> of rational multiples of <code>pi</code>, and <code>Root([c0, c1, ...], k)</code> texts.</li><li>Throws a RangeError when the number is not algebraic in this sense, or needs a field of degree above 64.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">RootReduce('sqrt(2) + sqrt(3)').poly; // =&gt; [1, 0, -10, 0, 1]
 RootReduce('cos(2*pi/7)').poly; // =&gt; [-1, -4, 4, 8]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="RootApproximant.html"><code>RootApproximant</code></a>, <a href="../t-z/ToRadicals.html"><code>ToRadicals</code></a>, <a href="../t-z/ToNumberField.html"><code>ToNumberField</code></a>, <a href="../i-1/IsolatingInterval.html"><code>IsolatingInterval</code></a>.</p>
 </div>
 </body>

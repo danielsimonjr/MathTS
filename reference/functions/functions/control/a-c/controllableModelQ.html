@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; controllableModelQ</div>
 </header>
-<h1>controllableModelQ</h1>
+<h1 id="controllablemodelq">controllableModelQ</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/system-algebra/model-queries.ts"><code>functions/src/control/system-algebra/model-queries.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">controllableModelQ(sys: LtiModelInput, tol = DEFAULT_TOL): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="controllableDecomposition.html"><code>controllableDecomposition</code></a> · <a href="../i-k/internallyBalancedDecomposition.html"><code>internallyBalancedDecomposition</code></a> · <a href="../i-k/jordanModelDecomposition.html"><code>jordanModelDecomposition</code></a> · <a href="../l-m/minimalStateSpaceModel.html"><code>minimalStateSpaceModel</code></a> · <a href="../n-o/observableDecomposition.html"><code>observableDecomposition</code></a> · <a href="../n-o/observableModelQ.html"><code>observableModelQ</code></a> · <a href="../n-o/outputControllabilityMatrix.html"><code>outputControllabilityMatrix</code></a> · <a href="../n-o/outputControllableModelQ.html"><code>outputControllableModelQ</code></a></p>
 <p>Whether every state of a model is controllable.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>A transfer function is tested in its state-space realization.</li><li><code>tol</code> is the relative rank tolerance and defaults to <code>1e-12</code>.</li><li>A state with no input path reports <code>false</code>, and a single-input single-output realisation of a transfer function reports <code>true</code>.</li><li><a href="controllableDecomposition.html"><code>controllableDecomposition</code></a> returns the controllable part instead.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">controllableModelQ(
   ss(
     [
@@ -72,7 +72,7 @@ th { background: var(--surface); }
   )
 ); // =&gt; false
 controllableModelQ(tf([1], [1, 1])); // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="controllableDecomposition.html"><code>controllableDecomposition</code></a>, <a href="../n-o/observableModelQ.html"><code>observableModelQ</code></a>, <a href="../n-o/outputControllableModelQ.html"><code>outputControllableModelQ</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; solveParabolicPDE</div>
 </header>
-<h1>solveParabolicPDE</h1>
+<h1 id="solveparabolicpde">solveParabolicPDE</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode/solveParabolicPDE.ts"><code>functions/src/numeric/ode/solveParabolicPDE.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -57,10 +57,10 @@ th { background: var(--surface); }
 solveParabolicPDE(options: SolveParabolicPDEOptions): ParabolicPDESolution | UnitParabolicPDESolution
 solveParabolicPDE(options: SolveParabolicPDEOptions): ParabolicPDESolution | UnitParabolicPDESolution</code></pre>
 <p>Method-of-lines 1-D parabolic PDE solver.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>solveParabolicPDE(opts)</code> solves <code>u_t = D(x) u_xx + c(x) u_x + f(x, t, u)</code> by the method of lines onto the BDF stiff solver; <code>opts</code> names the diffusion, advection and source, the initial field <code>u0(x)</code>, the interval <code>[x0, x1]</code>, the target time <code>T</code>, the point count <code>nx</code> and the Dirichlet or Neumann boundary conditions at both ends.</li><li>Plain numbers and consistent units run end to end, the diffusion in <code>L^2 / tau</code>, Neumann values in <code>U / L</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The heat kernel check <code>u_t = u_xx</code>, <code>u(x, 0) = sin(pi x)</code>; the 81-point solve sits just off <code>e^(-pi^2 T)</code>:</p>
 <pre><code class="language-ts">const sol = solveParabolicPDE({
   diffusion: 1,
@@ -74,8 +74,8 @@ solveParabolicPDE(options: SolveParabolicPDEOptions): ParabolicPDESolution | Uni
 });
 sol.u[sol.t.length - 1][40]; // =&gt; 0.3727548330366349
 Math.exp(-Math.PI * Math.PI * 0.1); // =&gt; 0.37270783885343794</code></pre>
-<h2>See Also</h2>
-<p><code>multigrid</code> solves the elliptic steady state, and <code>relax</code> sweeps it by SOR.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../m/multigrid.html"><code>multigrid</code></a> solves the elliptic steady state, and <a href="../r-1/relax.html"><code>relax</code></a> sweeps it by SOR.</p>
 </div>
 </body>
 </html>

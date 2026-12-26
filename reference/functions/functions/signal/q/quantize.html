@@ -48,24 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; quantize</div>
 </header>
-<h1>quantize</h1>
+<h1 id="quantize">quantize</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/windows-waveforms/framing-quantize.ts"><code>functions/src/signal/windows-waveforms/framing-quantize.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/windows-waveforms/framing-quantize.ts"><code>signal/src/signal/windows-waveforms/framing-quantize.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">quantize(v: RealSeq, levelsSpec: number | RealSeq): number[]
-quantize(v: readonly (readonly number[])[], levelsSpec: number | RealSeq): number[][]
-quantize(v: RealSeq | readonly (readonly number[])[], levelsSpec: number | RealSeq): number[] | number[][]</code></pre>
+quantize(v: readonly (readonly number[])[], levelsSpec: number | RealSeq): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/buffer.html"><code>buffer</code></a> · <a href="../f-3/framesig.html"><code>framesig</code></a> · <a href="../g-h/gaussn.html"><code>gaussn</code></a> · <a href="../l/lcorr.html"><code>lcorr</code></a> · <a href="../n-o/onefn.html"><code>onefn</code></a> · <a href="../p-1/plcorr.html"><code>plcorr</code></a> · <a href="../s-1/shiftdata.html"><code>shiftdata</code></a> · <a href="../s-2/standardize.html"><code>standardize</code></a></p>
 <p>Snap values to quantization levels.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>quantize(v, levelsSpec)</code> quantizes a vector or a matrix to a codebook.</li><li>A positive integer <code>levelsSpec</code> divides the range <code>[min(v), max(v)]</code> into <code>levelsSpec</code> levels; an ascending array of levels snaps each entry to the nearest one (PTC Mathcad <code>quantize</code>).</li><li>The shape of the input is kept; a constant or empty input returns itself.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">quantize([1, 2, 3], 2); // =&gt; [1, 1, 3]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">quantize([1, 2, 3], [1, 4]); // =&gt; [1, 1, 4]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../u-v/uencode.html"><code>uencode</code></a> quantizes to an integer bit depth instead.</p>
 </div>
 </body>

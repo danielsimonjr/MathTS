@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; arrayPiecewise</div>
 </header>
-<h1>arrayPiecewise</h1>
+<h1 id="arraypiecewise">arrayPiecewise</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/indexing-binning/selection.ts"><code>functions/src/typed/indexing-binning/selection.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">arrayPiecewise&lt;T = number&gt;(x: ArrayOpsInput, conditions: readonly ArrayOpsInput[], branches: readonly ArrayPiecewiseBranch&lt;T&gt;[]): NestedValues&lt;unknown&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../a-1/applyAlongAxis.html"><code>applyAlongAxis</code></a> · <a href="../a-1/applyOverAxes.html"><code>applyOverAxes</code></a> · <a href="../a-1/argwhere.html"><code>argwhere</code></a> · <a href="../a-1/arrayExtract.html"><code>arrayExtract</code></a> · <a href="arrayPlace.html"><code>arrayPlace</code></a> · <a href="../c-3/compress.html"><code>compress</code></a> · <a href="../f-1/fillDiagonal.html"><code>fillDiagonal</code></a> · <a href="../f-1/flatnonzero.html"><code>flatnonzero</code></a></p>
 <p>Evaluate a function defined by cases (<code>numpy.piecewise</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>x</code> — Data array.</li><li><code>conditions</code> — One condition (or condition list) per branch, with the shape of <code>x</code>; the first true condition wins.</li><li><code>branches</code> — A constant or a function receiving the selected elements; elements matching no branch give 0.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">arrayPiecewise(
   [-1, 0, 1],
   [
@@ -68,7 +68,7 @@ th { background: var(--surface); }
   ],
   [0, (vals) =&gt; vals[0] * vals[0]]
 ); // =&gt; [0, 0, 1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../w-z/where.html"><code>where</code></a> is the two-way selection.</p>
 </div>
 </body>

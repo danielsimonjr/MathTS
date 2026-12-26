@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; FindGeometricConjectures</div>
 </header>
-<h1>FindGeometricConjectures</h1>
+<h1 id="findgeometricconjectures">FindGeometricConjectures</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/geometric-scene.ts"><code>geometry/src/regions/geometric-scene.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">FindGeometricConjectures(scene: GeometricSceneObject, options?: FindGeometricConjecturesOptions): GeometricConjecturesResult</code></pre>
 <p><strong>See Also:</strong> <a href="../g-h/GeometricScene.html"><code>GeometricScene</code></a></p>
 <p>Numeric conjecture discovery over a realized scene (Mathematica <code>FindGeometricConjectures</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Tests collinearity, midpoints, equal segment lengths, parallel/perpendicular segment pairs, and concyclic quadruples against the scene's realized coordinates, within <code>options.tol</code> (default <code>1e-8</code>).</li><li>Returns <code>{ scene, conclusions }</code>: the discovered conjectures are sorted deterministically, so repeated calls agree.</li><li>Requires <code>scene.kind === 'GeometricScene'</code>; other values throw <code>TypeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const t = GeometricScene({ a: [0, 0], b: [2, 0], c: [1, 2], d: [3, 2] });
 FindGeometricConjectures(t).conclusions.length; // =&gt; 6
 FindGeometricConjectures(t).conclusions[0].type; // =&gt; &quot;EqualDistance&quot;</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const sq = GeometricScene({ a: [0, 0], b: [1, 0], c: [1, 1], d: [0, 1] });
 FindGeometricConjectures(sq).conclusions.length; // =&gt; 15</code></pre>
-<h2>See Also</h2>
-<p><code>GeometricScene</code>, <code>geometricAssertion</code>, and <code>geometricTest</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../g-h/GeometricScene.html"><code>GeometricScene</code></a>, <a href="../g-h/geometricAssertion.html"><code>geometricAssertion</code></a>, and <a href="../g-h/geometricTest.html"><code>geometricTest</code></a>.</p>
 </div>
 </body>
 </html>

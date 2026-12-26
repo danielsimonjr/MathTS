@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; firwin2d</div>
 </header>
-<h1>firwin2d</h1>
+<h1 id="firwin2d">firwin2d</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/fir-2d-minimum-phase.ts"><code>functions/src/signal/filters/fir-2d-minimum-phase.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/fir-2d-minimum-phase.ts"><code>signal/src/signal/filters/fir-2d-minimum-phase.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">firwin2d(hsize: readonly [number, number], window: readonly [FirWindowSpec, FirWindowSpec] | FirWindowSpec, opts: Firwin2dOptions): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../m-1/minimumPhase.html"><code>minimumPhase</code></a></p>
 <p>2-D FIR design by the window method.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>firwin2d(hsize, window, opts)</code> designs the <code>rows x columns</code> filter: the outer product of two 1-D <code>firwin</code> designs by default, or a circular window for a radial cutoff (SciPy <code>firwin_2d</code>).</li><li><code>opts</code> requires <code>fc</code> and carries <code>fs</code>, <code>circular</code>, <code>passZero</code> and <code>scale</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">firwin2d([3, 3], ['hamming', 'hamming'], { fc: 0.4 }).length; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-2/firwin.html"><code>firwin</code></a> is the 1-D designer it composes.</p>
 </div>
 </body>

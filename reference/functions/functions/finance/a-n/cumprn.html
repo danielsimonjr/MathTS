@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">finance</a> &rsaquo; cumprn</div>
 </header>
-<h1>cumprn</h1>
+<h1 id="cumprn">cumprn</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/finance/tvm.ts"><code>functions/src/finance/tvm.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">cumprn(rate: number, nper: number, pvValue: number, startPeriod: number, endPeriod: number, type: PaymentTiming = 0): number</code></pre>
 <p><strong>See Also:</strong> <a href="cnper.html"><code>cnper</code></a> · <a href="crate.html"><code>crate</code></a> · <a href="cumint.html"><code>cumint</code></a> · <a href="fv.html"><code>fv</code></a> · <a href="ipmt.html"><code>ipmt</code></a> · <a href="nper.html"><code>nper</code></a> · <a href="../p-t/pmt.html"><code>pmt</code></a> · <a href="../p-t/ppmt.html"><code>ppmt</code></a></p>
 <p>Cumulative principal paid on a loan between two periods, inclusive.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Satisfies <code>cumint(...) + cumprn(...) === (end − start + 1) · pmt(...)</code>.</li><li>Matches Excel <code>CUMPRINC</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">cumprn(0.06 / 12, 60, 10000, 1, 60); // =&gt; -10000</code></pre>
-<h2>See Also</h2>
-<p><code>cumint</code>, <code>ppmt</code>, and <code>pmt</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="cumint.html"><code>cumint</code></a>, <a href="../p-t/ppmt.html"><code>ppmt</code></a>, and <a href="../p-t/pmt.html"><code>pmt</code></a>.</p>
 </div>
 </body>
 </html>

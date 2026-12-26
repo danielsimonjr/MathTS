@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; ellipticF</div>
 </header>
-<h1>ellipticF</h1>
+<h1 id="ellipticf">ellipticF</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/special/carlson.ts"><code>functions/src/typed/special/carlson.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -58,12 +58,15 @@ ellipticF(args_0: Float64Array&lt;ArrayBufferLike&gt;, args_1: Float64Array&lt;A
 ellipticF(...args: unknown[]): number | Float64Array&lt;ArrayBufferLike&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/carlsonRC.html"><code>carlsonRC</code></a> · <a href="../c-1/carlsonRD.html"><code>carlsonRD</code></a> · <a href="../c-1/carlsonRF.html"><code>carlsonRF</code></a> · <a href="../c-1/carlsonRJ.html"><code>carlsonRJ</code></a> · <a href="ellipticEIncomplete.html"><code>ellipticEIncomplete</code></a> · <a href="ellipticPi.html"><code>ellipticPi</code></a></p>
 <p>Incomplete elliptic integral of the first kind <code>F(phi, m)</code> in radians.</p>
-<h2>Details</h2>
-<ul><li><code>phi</code> — Amplitude in radians.</li><li><code>m</code> — Parameter.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li>The amplitude <code>phi</code> is in radians. When the parameter <code>m = k²</code> is zero the integral equals the amplitude. At <code>phi = π/2</code> it gives the complete integral <code>K(m)</code>.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ellipticF(0.5, 0.5); // =&gt; 0.5104671356280048</code></pre>
-<h2>See Also</h2>
+<h3 id="properties-and-relations">Properties and Relations</h3>
+<p>Set the amplitude to a right angle.</p>
+<pre><code class="language-ts">ellipticF(Math.PI / 2, 0.5) - ellipticK(0.5); // =&gt; 0</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="ellipticEIncomplete.html"><code>ellipticEIncomplete</code></a> is the second kind, <a href="ellipticK.html"><code>ellipticK</code></a> completes.</p>
 </div>
 </body>

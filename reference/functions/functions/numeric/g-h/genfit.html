@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; genfit</div>
 </header>
-<h1>genfit</h1>
+<h1 id="genfit">genfit</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/regression-fits/named-curve-fits.ts"><code>functions/src/numeric/regression-fits/named-curve-fits.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -60,10 +60,10 @@ genfit(vx: UnitVectorInput, vy: UnitVectorInput, vg: UnitVectorInput, F: General
 genfit(vx: UnitVectorInput, vy: UnitVectorInput, vg: UnitVectorInput, F: GeneralModel | GeneralModel&lt;never&gt;, options: GenfitOptions = {}): NumericOrUnit[] | GeneralFitResult&lt;NumericOrUnit&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../f-1/Fit.html"><code>Fit</code></a> · <a href="../l-1/LeastSquaresFit.html"><code>LeastSquaresFit</code></a> · <a href="../c-1/confidence.html"><code>confidence</code></a> · <a href="../l-1/lgsfit.html"><code>lgsfit</code></a> · <a href="../l-1/linfit.html"><code>linfit</code></a> · <a href="../l-1/lnfit.html"><code>lnfit</code></a> · <a href="../m/medfit.html"><code>medfit</code></a> · <a href="../m/multidfit.html"><code>multidfit</code></a></p>
 <p>General nonlinear least-squares fit (Mathcad <code>genfit</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>genfit(vx, vy, vg, F, options?)</code> fits the model <code>F(x, u)</code> to the data by Gauss-Newton from the guess <code>vg</code>; <code>F</code> may return the value alone or <code>[value, du0, du1, ...]</code> with analytic derivatives.</li><li>The data, the guesses and the model may carry units end to end; the parameters and predictions keep them.</li><li><code>fullOutput: true</code> returns a <code>{ params, sigma, jacobian, ... }</code> style result instead of the bare parameter vector; <code>maxIter</code> bounds the loop.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The exponential decay <code>u0 <em> exp(-u1 </em> x)</code> from the guess <code>(1, 1)</code>:</p>
 <pre><code class="language-ts">genfit([0, 1, 2, 3], [3, 1.8, 1.1, 0.7], [1, 1], (x, u) =&gt; u[0] * Math.exp(-u[1] * x)); // =&gt; [2.9909774472254624, 0.49677545577069326]</code></pre>
 <p>Analytic derivatives land on the same values:</p>
@@ -71,10 +71,9 @@ genfit(vx: UnitVectorInput, vy: UnitVectorInput, vg: UnitVectorInput, F: General
   u[0] * Math.exp(-u[1] * x),
   Math.exp(-u[1] * x),
   -x * u[0] * Math.exp(-u[1] * x),
-]);
-// =&gt; [2.9909774472254673, 0.49677545577069604]</code></pre>
-<h2>See Also</h2>
-<p><code>linfit</code> fits linear bases, <a href="../c-1/confidence.html"><code>confidence</code></a> bounds the parameters, and <code>multidfit</code> handles several independent variables.</p>
+]); // =&gt; [2.9909774472254673, 0.49677545577069604]</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../l-1/linfit.html"><code>linfit</code></a> fits linear bases, <a href="../c-1/confidence.html"><code>confidence</code></a> bounds the parameters, and <a href="../m/multidfit.html"><code>multidfit</code></a> handles several independent variables.</p>
 </div>
 </body>
 </html>

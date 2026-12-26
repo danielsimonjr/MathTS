@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; AlternatingFactorial</div>
 </header>
-<h1>AlternatingFactorial</h1>
+<h1 id="alternatingfactorial">AlternatingFactorial</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/harmonic-numbers.ts"><code>functions/src/numbertheory/harmonic-numbers.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,17 +58,17 @@ AlternatingFactorial(n: bigint): bigint
 AlternatingFactorial(n: number | bigint): number | bigint</code></pre>
 <p><strong>See Also:</strong> <a href="AlternatingHarmonicNumber.html"><code>AlternatingHarmonicNumber</code></a> · <a href="../f-h/Fibonorial.html"><code>Fibonorial</code></a> · <a href="../f-h/HyperHarmonicNumber.html"><code>HyperHarmonicNumber</code></a> · <a href="../m-o/MultipleHarmonicNumber.html"><code>MultipleHarmonicNumber</code></a></p>
 <p>Evaluate the alternating factorial n! - (n-1)! + ... ± 1!.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>AlternatingFactorial(n)</code> is the alternating sum <code>n! - (n-1)! + (n-2)! - ... + (-1)^(n-1) · 1!</code>.</li><li>A <code>number</code> argument gives a number and a <code>bigint</code> argument gives an exact bigint; <code>n</code> must be a non-negative integer.</li><li>The number result overflows to <code>Infinity</code> for large <code>n</code>; the bigint path keeps growing exactly.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">AlternatingFactorial(5); // =&gt; 101
 AlternatingFactorial(6); // =&gt; 619</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">AlternatingFactorial(10n); // =&gt; 3301819n
 AlternatingFactorial(0); // =&gt; 0</code></pre>
-<h2>See Also</h2>
-<p><code>factorial</code> for the ordinary factorial and <a href="../f-h/Fibonorial.html"><code>Fibonorial</code></a> for a Fibonacci analogue.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../../statistics/counting/b-s/factorial.html"><code>factorial</code></a> for the ordinary factorial and <a href="../f-h/Fibonorial.html"><code>Fibonorial</code></a> for a Fibonacci analogue.</p>
 </div>
 </body>
 </html>

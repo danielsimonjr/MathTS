@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">correlation-measures</a> &rsaquo; weightedtau</div>
 </header>
-<h1>weightedtau</h1>
+<h1 id="weightedtau">weightedtau</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/correlation-measures/association-tests.ts"><code>statistics/src/correlation-measures/association-tests.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">weightedtau(x: Vec | VectorMatrix, y: Vec | VectorMatrix, opts?: WeightedTauOptions): AssociationTestResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a-n/blomqvistBetaTest.html"><code>blomqvistBetaTest</code></a> · <a href="../a-n/chatterjeexi.html"><code>chatterjeexi</code></a> · <a href="../a-n/goodmanKruskalGammaTest.html"><code>goodmanKruskalGammaTest</code></a> · <a href="../a-n/hoeffdingDTest.html"><code>hoeffdingDTest</code></a> · <a href="../a-n/multiscaleGraphcorr.html"><code>multiscaleGraphcorr</code></a> · <a href="pearsonCorrelationTest.html"><code>pearsonCorrelationTest</code></a> · <a href="pointbiserialr.html"><code>pointbiserialr</code></a> · <a href="somersd.html"><code>somersd</code></a></p>
 <p>Weighted Kendall tau with hyperbolic rank weights (Vigna 2015).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>weightedtau(x, y, opts?)</code> combines the weights <code>1 / (r + 1)</code> additively and averages the two symmetric rank orderings (<code>rank: true</code>); SciPy defines no closed null p-value, so the result carries <code>pValue: NaN</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">weightedtau([1, 2, 3, 4, 5], [2, 4, 5, 8, 10]).statistic; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-n/kendalltau.html"><code>kendalltau</code></a> is the unweighted form.</p>
 </div>
 </body>

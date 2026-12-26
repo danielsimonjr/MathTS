@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; LaplaceTransform</div>
 </header>
-<h1>LaplaceTransform</h1>
+<h1 id="laplacetransform">LaplaceTransform</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/integral-transforms/laplace-transforms.ts"><code>functions/src/cas/integral-transforms/laplace-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">LaplaceTransform(expr: string, t: string, s: string): string</code></pre>
 <p><strong>See Also:</strong> <a href="../b/BilateralLaplaceTransform.html"><code>BilateralLaplaceTransform</code></a> · <a href="../i-1/InverseBilateralLaplaceTransform.html"><code>InverseBilateralLaplaceTransform</code></a> · <a href="../i-1/InverseLaplaceTransform.html"><code>InverseLaplaceTransform</code></a> · <a href="../i-1/ilaplace.html"><code>ilaplace</code></a></p>
 <p>The one-sided Laplace transform.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>LaplaceTransform(expr, t, s)</code> computes <code>integral from 0 to infinity of f(t)*exp(-s*t) dt</code> as an expression in <code>s</code>.</li><li>The rules cover polynomials, exponentials, sines and cosines with parameters, hyperbolic functions, step and impulse functions, and rational functions.</li><li>Throws NoClosedFormError when no rule applies.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">LaplaceTransform('exp(-2*t)', 't', 's'); // =&gt; '1/(s + 2)'
 LaplaceTransform('cos(k*t)', 't', 's'); // =&gt; 's/(k^2 + s^2)'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-1/InverseLaplaceTransform.html"><code>InverseLaplaceTransform</code></a>, <a href="../i-1/ilaplace.html"><code>ilaplace</code></a>, <a href="../b/BilateralLaplaceTransform.html"><code>BilateralLaplaceTransform</code></a>.</p>
 </div>
 </body>

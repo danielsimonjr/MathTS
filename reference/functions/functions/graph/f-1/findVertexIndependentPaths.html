@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; findVertexIndependentPaths</div>
 </header>
-<h1>findVertexIndependentPaths</h1>
+<h1 id="findvertexindependentpaths">findVertexIndependentPaths</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/cuts-connectivity.ts"><code>functions/src/graph/parity-1660/cuts-connectivity.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">findVertexIndependentPaths(input: GraphInput, s: GraphNodeRef, t: GraphNodeRef, k = Infinity): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="findEdgeCut.html"><code>findEdgeCut</code></a> · <a href="findEdgeIndependentPaths.html"><code>findEdgeIndependentPaths</code></a> · <a href="findVertexCut.html"><code>findVertexCut</code></a> · <a href="../i-2/isKEdgeConnectedGraph.html"><code>isKEdgeConnectedGraph</code></a> · <a href="../i-2/isKVertexConnectedGraph.html"><code>isKVertexConnectedGraph</code></a> · <a href="../j-l/kCoreComponents.html"><code>kCoreComponents</code></a> · <a href="../j-l/kEdgeConnectedComponents.html"><code>kEdgeConnectedComponents</code></a> · <a href="../j-l/kVertexConnectedComponents.html"><code>kVertexConnectedComponents</code></a></p>
 <p>Paths from one vertex to another that share no inner vertex.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns the paths as vertex lists, shortest first, and <code>[]</code> when the target is unreachable.</li><li><code>k</code> caps the number of paths; its default <code>Infinity</code> gives a maximum set, whose size equals the local vertex connectivity.</li><li>Parallel edges give one path, because a second copy shares both endpoints.</li><li><a href="findEdgeIndependentPaths.html"><code>findEdgeIndependentPaths</code></a> forbids a shared edge instead.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">findVertexIndependentPaths(cycleGraph(4), 0, 2).length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="findEdgeIndependentPaths.html"><code>findEdgeIndependentPaths</code></a>, <a href="../v-1/vertexConnectivity.html"><code>vertexConnectivity</code></a>, <a href="findVertexCut.html"><code>findVertexCut</code></a>.</p>
 </div>
 </body>

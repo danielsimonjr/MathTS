@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; designHalfbandIIR</div>
 </header>
-<h1>designHalfbandIIR</h1>
+<h1 id="designhalfbandiir">designHalfbandIIR</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filter-responses/halfband-iir.ts"><code>functions/src/signal/filter-responses/halfband-iir.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filter-responses/halfband-iir.ts"><code>signal/src/signal/filter-responses/halfband-iir.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">designHalfbandIIR(opts: HalfbandIirOptions): HalfbandIir</code></pre>
 <p><strong>See Also:</strong> <a href="../i-2/iirlinphase.html"><code>iirlinphase</code></a></p>
 <p>Half-band IIR filter as a sum of two allpasses.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>designHalfbandIIR(opts)</code> designs the half-band IIR whose low and high outputs are power complementary: <code>|H(f)|² + |H(1 - f)|² = 1</code> (MATLAB <code>designHalfbandIIR</code>).</li><li><code>'ellip'</code> (default) has the steepest transition, <code>'butter'</code> the flattest bands, and <code>'quasilinphase'</code> makes <code>A1</code> a pure delay, so the phase is nearly linear.</li><li>The result is <code>{ filter, a0, a1 }</code> for the total filter and its two allpass branches.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const h = designHalfbandIIR({ transitionWidth: 0.1, stopbandAttenuation: 80 });
 h.filter.filterOrder; // =&gt; 13</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="designHalfbandFIR.html"><code>designHalfbandFIR</code></a> is the FIR form, and <a href="../i-2/iirlinphase.html"><code>iirlinphase</code></a> fixes the phase design.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; Limit</div>
 </header>
-<h1>Limit</h1>
+<h1 id="limit">Limit</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/limits/exact-limit.ts"><code>functions/src/cas/limits/exact-limit.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">Limit(expr: string | number, variable: string, point: string | number, options: LimitOptions = {}): string</code></pre>
 <p><strong>See Also:</strong> <a href="../d-1/DiscreteLimit.html"><code>DiscreteLimit</code></a> · <a href="../d-1/DiscreteMaxLimit.html"><code>DiscreteMaxLimit</code></a> · <a href="../d-1/DiscreteMinLimit.html"><code>DiscreteMinLimit</code></a></p>
 <p>The exact limit of an expression.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>Limit(expr, x, point, options?)</code> gives the exact limit as exact text; <code>'Infinity'</code> or <code>'-Infinity'</code> when the value is unbounded, and <code>'Indeterminate'</code> when the two sides differ or the expression oscillates.</li><li>The method is exact series expansion, so <code>(1 + a/x)^x</code> gives <code>exp(a)</code>.</li><li><code>point</code> is a number, exact text such as <code>'pi/2'</code>, or <code>Infinity</code>/<code>-Infinity</code>; <code>options.direction</code> is <code>'both'</code> (default), <code>'left'</code> or <code>'right'</code>; <code>options.assumptions</code> carries facts about the parameters.</li><li>Throws a RangeError when the method cannot decide, for example when the sign of a parameter matters and no assumption gives it.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">Limit('(1 + a/x)^x', 'x', Infinity); // =&gt; 'exp(a)'
 Limit('a*x', 'x', Infinity, { assumptions: 'a &lt; 0' }); // =&gt; '-Infinity'
 Limit('abs(x)/x', 'x', 0, { direction: 'left' }); // =&gt; '-1'</code></pre>
-<h2>See Also</h2>
-<p><code>limit</code>, <a href="../d-1/DiscreteLimit.html"><code>DiscreteLimit</code></a>, <a href="../m/MaxLimit.html"><code>MaxLimit</code></a>, <a href="../m/MinLimit.html"><code>MinLimit</code></a>, <a href="../a-1/AsymptoticEqual.html"><code>AsymptoticEqual</code></a>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="limit-2.html"><code>limit</code></a>, <a href="../d-1/DiscreteLimit.html"><code>DiscreteLimit</code></a>, <a href="../m/MaxLimit.html"><code>MaxLimit</code></a>, <a href="../m/MinLimit.html"><code>MinLimit</code></a>, <a href="../a-1/AsymptoticEqual.html"><code>AsymptoticEqual</code></a>.</p>
 </div>
 </body>
 </html>

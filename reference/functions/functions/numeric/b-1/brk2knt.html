@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; brk2knt</div>
 </header>
-<h1>brk2knt</h1>
+<h1 id="brk2knt">brk2knt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/knots.ts"><code>functions/src/numeric/splines-and-interpolation/knots.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">brk2knt(breaks: SplineVectorInput, mults: number | SplineVectorInput): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a/aptknt.html"><code>aptknt</code></a> · <a href="../a/augknt.html"><code>augknt</code></a> · <a href="../a/aveknt.html"><code>aveknt</code></a> · <a href="../c-1/chbpnt.html"><code>chbpnt</code></a> · <a href="../j-k/knt2brk.html"><code>knt2brk</code></a> · <a href="../j-k/knt2mlt.html"><code>knt2mlt</code></a> · <a href="../n/newknt.html"><code>newknt</code></a> · <a href="../o/optknt.html"><code>optknt</code></a></p>
 <p>Knot sequence from a breakpoint list and per-breakpoint multiplicities.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>brk2knt(brk, mults)</code> expands the strictly increasing breakpoints <code>brk</code> into the knot sequence where <code>brk[i]</code> appears <code>mults[i]</code> times, in increasing order.</li><li><code>mults</code> must hold one non-negative integer per breakpoint; a multiplicity of <code>0</code> drops that breakpoint.</li><li>The result is the standard knot vector of <a href="../s-3/spmak.html"><code>spmak</code></a>, and the reverse operation reads back with <a href="../j-k/knt2brk.html"><code>knt2brk</code></a>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">brk2knt([0, 1, 2], [3, 1, 3]); // =&gt; [0, 0, 0, 1, 2, 2, 2]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p><code>augknt</code> with a full-length multiplicity array forwards here:</p>
 <pre><code class="language-ts">augknt([0, 1, 2], 3, [3, 1, 3]); // =&gt; [0, 0, 0, 1, 2, 2, 2]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a/augknt.html"><code>augknt</code></a> builds clamped endpoint knots from a plain breakpoint list, <a href="../j-k/knt2brk.html"><code>knt2brk</code></a> and <a href="../j-k/knt2mlt.html"><code>knt2mlt</code></a> extract breakpoints and multiplicities back out.</p>
 </div>
 </body>

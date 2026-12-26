@@ -48,25 +48,25 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; cnvxhull</div>
 </header>
-<h1>cnvxhull</h1>
+<h1 id="cnvxhull">cnvxhull</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathcad/matrix-image-ops.ts"><code>functions/src/image/img-mathcad/matrix-image-ops.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathcad/matrix-image-ops.ts"><code>image/src/img-mathcad/matrix-image-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">cnvxhull(image: Image2D): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/blend.html"><code>blend</code></a> · <a href="centsmooth.html"><code>centsmooth</code></a> · <a href="../d-e/equalize.html"><code>equalize</code></a> · <a href="../f/funcdeconv.html"><code>funcdeconv</code></a> · <a href="../f/funconv.html"><code>funconv</code></a> · <a href="../f/funmap.html"><code>funmap</code></a> · <a href="../g/getnoise.html"><code>getnoise</code></a> · <a href="../h/hist2d.html"><code>hist2d</code></a></p>
 <p>Filled convex hull of the foreground of a binary image (Mathcad <code>cnvxhull</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>cnvxhull(image)</code> returns a binary <code>0</code>/<code>1</code> image with a pixel set when its centre is inside or on the convex hull of the foreground pixel centres.</li><li>A pixel belongs to the hull when its centre falls inside or on the hull boundary of the foreground pixel-centre point set; <code>convexHull</code> in the geometry package gives the hull of a point list.</li><li>Nonzero values are foreground.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Four corners fill to the full square.</p>
 <pre><code class="language-ts">cnvxhull([
   [1, 0, 1],
   [0, 0, 0],
   [1, 0, 1],
 ]); // =&gt; [[1,1,1],[1,1,1],[1,1,1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../../../geometry/hulls-tessellation/a-v/convexHull.html"><code>convexHull</code></a> gives the convex hull of a point list.</p>
 </div>
 </body>

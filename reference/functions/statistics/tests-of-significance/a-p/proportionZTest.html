@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">tests-of-significance</a> &rsaquo; proportionZTest</div>
 </header>
-<h1>proportionZTest</h1>
+<h1 id="proportionztest">proportionZTest</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/tests-of-significance/paired-and-proportions.ts"><code>statistics/src/tests-of-significance/paired-and-proportions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">proportionZTest(countInput: number | [number, number] | VectorMatrix, nobsInput: number | [number, number] | VectorMatrix, value?: number): ProportionZResult</code></pre>
 <p><strong>See Also:</strong> <a href="binomialTest.html"><code>binomialTest</code></a> · <a href="pairedZTest.html"><code>pairedZTest</code></a> · <a href="../s-t/studentTTestPaired.html"><code>studentTTestPaired</code></a></p>
 <p>Large-sample z test of one proportion or of two proportions.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>One-sample: <code>proportionZTest(successes, n, p0)</code> tests the observed share against <code>p0</code> (default 0.5).</li><li>Two-sample: <code>proportionZTest([s1, s2], [n1, n2])</code> tests equal shares with the pooled-variance z.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">proportionZTest(40, 100, 0.5); // =&gt; { statistic: -1.9999999999999996, pValue: 0.04550026389635864 }
 proportionZTest([40, 30], [100, 100]); // =&gt; { statistic: 1.4824986333222028, pValue: 0.13820766697402576 }</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="binomialTest.html"><code>binomialTest</code></a> is the exact form; <a href="proportionCI.html"><code>proportionCI</code></a> gives the interval.</p>
 </div>
 </body>

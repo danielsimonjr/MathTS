@@ -48,9 +48,9 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; lfilter</div>
 </header>
-<h1>lfilter</h1>
+<h1 id="lfilter">lfilter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/filter-design.ts"><code>functions/src/signal/filters/filter-design.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/filter-design.ts"><code>signal/src/signal/filters/filter-design.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">lfilter(b: FilterInput, a: FilterInput, x: Vec): number[]
@@ -62,15 +62,22 @@ lfilter(b: FilterInput, a: FilterInput, x: VectorMatrix, zi: FilterInput | Lfilt
 lfilter(b: FilterInput, a: FilterInput, x: unknown, ziOrOpts?: unknown): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../b-2/buttap.html"><code>buttap</code></a> · <a href="../b-2/butter.html"><code>butter</code></a> · <a href="../f-1/filtic.html"><code>filtic</code></a> · <a href="../f-2/firwin.html"><code>firwin</code></a> · <a href="../k/kaiserAtten.html"><code>kaiserAtten</code></a> · <a href="../k/kaiserBeta.html"><code>kaiserBeta</code></a> · <a href="lfiltic.html"><code>lfiltic</code></a> · <a href="../s-1/sinc.html"><code>sinc</code></a></p>
 <p>Filter data with a transfer function.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>lfilter(b, a, x, ziOrOpts?)</code> implements the direct-form II transposed filter with numerator <code>b</code> and denominator <code>a</code> (<code>a[0] !== 0</code>).</li><li>The fourth argument is the initial state <code>zi</code> or <code>{ zi?, axis? }</code>; with <code>zi</code> the result is <code>{ y, zf }</code>, where <code>zf</code> continues the sequence.</li><li>A vector returns a vector; matrices and N-D arrays filter along the axis (default: the last).</li><li><code>filtic</code> builds the <code>zi</code> from past samples.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">lfilter([1, -0.5], [1], [1, 2, 3]); // =&gt; [1, 1.5, 2]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const s = lfilter([1], [1, -1], [1, 1, 1], { zi: [1] });
 s.y; // =&gt; [2, 3, 4]</code></pre>
-<h2>See Also</h2>
+<h3 id="applications">Applications</h3>
+<p>Continue a running sum across blocks. Pass the first block’s final state to the second block to keep the accumulated value.</p>
+<pre><code class="language-ts">const first = lfilter([1], [1, -1], [1, 2], { zi: [0] });
+const next = lfilter([1], [1, -1], [3, 4], { zi: first.zf });
+first.y; // =&gt; [1, 3]
+next.y; // =&gt; [6, 10]
+lfilter([1], [1, -1], [1, 2, 3, 4]); // =&gt; [1, 3, 6, 10]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-1/filtic.html"><code>filtic</code></a> computes the initial state, and <a href="../f-2/firwin.html"><code>firwin</code></a> designs a filter for it.</p>
 </div>
 </body>

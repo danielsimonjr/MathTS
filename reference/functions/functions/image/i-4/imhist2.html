@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imhist2</div>
 </header>
-<h1>imhist2</h1>
+<h1 id="imhist2">imhist2</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathcad/matrix-image-ops.ts"><code>functions/src/image/img-mathcad/matrix-image-ops.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathcad/matrix-image-ops.ts"><code>image/src/img-mathcad/matrix-image-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">imhist2(image: NDImage, bins: number, range: readonly [number, number] = [0, 256]): number[]</code></pre>
+<pre><code class="language-ts">imhist2(image: NDImage, bins: number, range?: readonly [number, number]): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/blend.html"><code>blend</code></a> · <a href="../c/centsmooth.html"><code>centsmooth</code></a> · <a href="../c/cnvxhull.html"><code>cnvxhull</code></a> · <a href="../d-e/equalize.html"><code>equalize</code></a> · <a href="../f/funcdeconv.html"><code>funcdeconv</code></a> · <a href="../f/funconv.html"><code>funconv</code></a> · <a href="../f/funmap.html"><code>funmap</code></a> · <a href="../g/getnoise.html"><code>getnoise</code></a></p>
 <p>Histogram with equal bins over an arbitrary gray range (Mathcad <code>imhist2</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imhist2(image, bins, range?)</code> bins pixel values into <code>bins</code> equal-width bins over <code>range</code> (default <code>[0, 256]</code>); the last bin is closed at <code>high</code>.</li><li>Values outside the range are not counted; a non-increasing range or non-positive <code>bins</code> throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">imhist2([[0, 1, 2.5, 5]], 3, [0, 6]); // =&gt; [2,1,1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="imhist.html"><code>imhist</code></a> counts integer levels one by one, and <a href="../h/hist2d.html"><code>hist2d</code></a> makes a joint histogram of two images.</p>
 </div>
 </body>

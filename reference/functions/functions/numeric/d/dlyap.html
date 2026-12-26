@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; dlyap</div>
 </header>
-<h1>dlyap</h1>
+<h1 id="dlyap">dlyap</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/matrix-numerics/control-equations.ts"><code>functions/src/numeric/matrix-numerics/control-equations.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">dlyap&lt;Values extends [AInput: EquationInput, QInput: EquationInput, CInput?: OptionalInput, EInput?: OptionalInput]&gt;(...args: Values): Extract&lt;Values[number], VectorMatrix&gt; extends never ? number[][] : OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/care.html"><code>care</code></a> · <a href="dare.html"><code>dare</code></a></p>
 <p>Discrete-time algebraic Lyapunov equation.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>dlyap(A, Q)</code> solves <code>A X A^T - X + Q = 0</code> for the symmetric <code>X</code>, the covariance propagation equation of a stable discrete linear system, by the exact Kronecker-product linear solve.</li><li><code>A</code> and <code>Q</code> must be square of the same size; the dense solve costs <code>O(n^6)</code>, which suits the small matrices this targets.</li><li>The continuous-time form is <code>lyap</code> of the core; <code>dare</code> adds the Riccati cross term.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>For <code>A = 0.5 I</code> the solution doubles <code>Q</code>:</p>
 <pre><code class="language-ts">dlyap(
   [
@@ -71,8 +71,8 @@ th { background: var(--surface); }
     [0, 1],
   ]
 ).map((r) =&gt; r.map((v) =&gt; +v.toFixed(6))); // =&gt; [[1.333333, 0], [0, 1.333333]]</code></pre>
-<h2>See Also</h2>
-<p><code>dare</code> and <code>icare</code> carry the Riccati terms, and <code>lyap</code> of the core package solves the continuous equation.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="dare.html"><code>dare</code></a> and <a href="../../control/i-k/icare.html"><code>icare</code></a> carry the Riccati terms, and <a href="../../factories/i-l/lyap.html"><code>lyap</code></a> of the core package solves the continuous equation.</p>
 </div>
 </body>
 </html>

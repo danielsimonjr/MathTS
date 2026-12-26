@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; incidenceGraph</div>
 </header>
-<h1>incidenceGraph</h1>
+<h1 id="incidencegraph">incidenceGraph</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/graph-families.ts"><code>functions/src/graph/parity-1660/graph-families.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">incidenceGraph(matrix: NativeMatrixInput&lt;number[][]&gt;): Graph</code></pre>
 <p><strong>See Also:</strong> <a href="../e/expressionGraph.html"><code>expressionGraph</code></a> · <a href="../g-2/gridGraph.html"><code>gridGraph</code></a> · <a href="../h/hararyGraph.html"><code>hararyGraph</code></a> · <a href="../h/hypercubeGraph.html"><code>hypercubeGraph</code></a> · <a href="../j-l/kirchhoffGraph.html"><code>kirchhoffGraph</code></a> · <a href="../j-l/knightTourGraph.html"><code>knightTourGraph</code></a> · <a href="../p-r/pathGraph.html"><code>pathGraph</code></a> · <a href="../p-r/petersenGraph.html"><code>petersenGraph</code></a></p>
 <p>Graph with a given vertex-edge incidence matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Rows are vertices and columns are edges; the edges keep the column order.</li><li>A column with two entries <code>1</code> is an undirected edge, a column with one entry <code>2</code> is a loop, and a column with <code>-1</code> and <code>1</code> is a directed edge from the <code>-1</code> row to the <code>1</code> row.</li><li>A matrix with any negative entry gives a directed graph, which is the convention of <a href="incidenceMatrix.html"><code>incidenceMatrix</code></a>.</li><li>A column that describes no edge throws <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const g = incidenceGraph([
   [1, 1],
   [1, 0],
@@ -68,7 +68,7 @@ th { background: var(--surface); }
 numNodes(g); // =&gt; 3
 numEdges(g); // =&gt; 2
 isDirectedGraph(g); // =&gt; false</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="incidenceMatrix.html"><code>incidenceMatrix</code></a>, <a href="incidence.html"><code>incidence</code></a>, <a href="../j-l/kirchhoffGraph.html"><code>kirchhoffGraph</code></a>.</p>
 </div>
 </body>

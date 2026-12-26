@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; tf</div>
 </header>
-<h1>tf</h1>
+<h1 id="tf">tf</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/models.ts"><code>functions/src/control/models.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">tf(numOrSys: | LtiModel | StateSpaceRecord | number | ControlVectorInput | readonly (readonly ControlVectorInput[])[], denOrDt?: ControlVectorInput | readonly (readonly ControlVectorInput[])[] | DtOrOptions, dtOrOpts?: DtOrOptions): Transf...</code></pre>
+<pre><code class="language-ts">tf(numOrSys: LtiModel | StateSpaceRecord | number | ControlVectorInput | readonly (readonly ControlVectorInput[])[], denOrDt?: ControlVectorInput | readonly (readonly ControlVectorInput[])[] | DtOrOptions, dtOrOpts?: DtOrOptions): TransferFunctionModel</code></pre>
 <p><strong>See Also:</strong> <a href="../d/dlti.html"><code>dlti</code></a> · <a href="../i-k/isLtiModel.html"><code>isLtiModel</code></a> · <a href="../l-m/lti.html"><code>lti</code></a> · <a href="../s-1/ss.html"><code>ss</code></a> · <a href="zpk.html"><code>zpk</code></a></p>
 <p>Build a transfer-function model, or convert an existing model to one.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>tf(num, den)</code> builds the model from coefficient arrays in descending powers of <code>s</code> or <code>z</code>.</li><li><code>tf(k)</code> builds a static gain, and <code>tf(sys)</code> converts another model.</li><li>The last argument is the sample period, where <code>0</code> means continuous and a positive value discrete, or a model options record.</li><li><a href="tfdata.html"><code>tfdata</code></a> reads the coefficients back.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const g = tf([1], [1, 3, 2]);
 g.den; // =&gt; [1,3,2]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <p>A positive sample period makes the model discrete:</p>
 <pre><code class="language-ts">tf([0.5], [1, -0.5], 0.1).dt; // =&gt; 0.1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-1/ss.html"><code>ss</code></a>, <a href="zpk.html"><code>zpk</code></a>, <a href="tfdata.html"><code>tfdata</code></a>, <a href="../e-h/filt.html"><code>filt</code></a>.</p>
 </div>
 </body>

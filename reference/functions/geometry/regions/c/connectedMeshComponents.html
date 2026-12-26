@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; connectedMeshComponents</div>
 </header>
-<h1>connectedMeshComponents</h1>
+<h1 id="connectedmeshcomponents">connectedMeshComponents</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/meshes-polyhedra.ts"><code>geometry/src/regions/meshes-polyhedra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,20 +56,20 @@ th { background: var(--surface); }
 <pre><code class="language-ts">connectedMeshComponents(mesh: DiscreteMeshRegionObject | SolidPolyhedronRegionObject): DiscreteMeshRegionObject[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/adjacentMeshCells.html"><code>adjacentMeshCells</code></a> · <a href="../a-b/arrayMesh.html"><code>arrayMesh</code></a> · <a href="../a-b/augmentedPolyhedron.html"><code>augmentedPolyhedron</code></a> · <a href="../a-b/beveledPolyhedron.html"><code>beveledPolyhedron</code></a> · <a href="../a-b/boundaryDiscretizeRegion.html"><code>boundaryDiscretizeRegion</code></a> · <a href="../a-b/boundaryMesh.html"><code>boundaryMesh</code></a> · <a href="canonicalizePolyhedron.html"><code>canonicalizePolyhedron</code></a> · <a href="concaveHullMesh.html"><code>concaveHullMesh</code></a></p>
 <p>Split a mesh into topologically connected components (Mathematica <code>ConnectedMeshComponents</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>A component is a maximal set of cells linked by shared vertices (default sharing mode).</li><li>The result array holds one mesh per component with compacted vertex indices, in deterministic order.</li><li>Accepts a mesh region or polyhedron region from the mesh family (<code>discretizeRegion</code>, <code>boundaryDiscretizeRegion</code>, <code>arrayMesh</code>, ...).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">connectedMeshComponents(boundaryDiscretizeRegion(cuboid([0, 0, 0], [1, 1, 1]))).length; // =&gt; 1</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">connectedMeshComponents(
   arrayMesh([
     [1, 0],
     [0, 1],
   ])
 ).length; // =&gt; 1</code></pre>
-<h2>See Also</h2>
-<p><code>dimensionalMeshComponents</code>, <code>adjacentMeshCells</code>, and <code>findMeshDefects</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../d-f/dimensionalMeshComponents.html"><code>dimensionalMeshComponents</code></a>, <a href="../a-b/adjacentMeshCells.html"><code>adjacentMeshCells</code></a>, and <a href="../d-f/findMeshDefects.html"><code>findMeshDefects</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; mapApply</div>
 </header>
-<h1>mapApply</h1>
+<h1 id="mapapply">mapApply</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/wolfram-lists/functional.ts"><code>functions/src/typed/wolfram-lists/functional.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">mapApply&lt;Args extends readonly unknown[], R&gt;(fn: (...args: Args) =&gt; R, list: readonly Args[]): R[]</code></pre>
 <p><strong>See Also:</strong> <a href="../b-2/blockMap.html"><code>blockMap</code></a> · <a href="../c-3/composeList.html"><code>composeList</code></a> · <a href="../f-1/foldList.html"><code>foldList</code></a> · <a href="mapAt.html"><code>mapAt</code></a> · <a href="mapIndexed.html"><code>mapIndexed</code></a> · <a href="mapThread.html"><code>mapThread</code></a> · <a href="../n-1/nest.html"><code>nest</code></a> · <a href="../n-1/nestList.html"><code>nestList</code></a></p>
 <p>Apply a function to each sublist as its argument list (Wolfram <code>MapApply</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fn</code> — Function taking spread arguments.</li><li><a href="../l-3/list.html"><code>list</code></a> — List of argument lists.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">mapApply(Math.max, [
   [1, 5],
   [2, 3],
 ]); // =&gt; [5, 3]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="mapThread.html"><code>mapThread</code></a> zips instead.</p>
 </div>
 </body>

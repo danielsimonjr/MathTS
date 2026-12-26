@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; make_smoothing_spline</div>
 </header>
-<h1>make_smoothing_spline</h1>
+<h1 id="make_smoothing_spline">make_smoothing_spline</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/dierckx-splines/smoothing-curves.ts"><code>functions/src/numeric/dierckx-splines/smoothing-curves.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">make_smoothing_spline(x: SplineVectorInput, y: SplineVectorInput, w?: SplineVectorInput, lam?: number): BSpline</code></pre>
 <p><strong>See Also:</strong> <a href="../g-h/generate_knots.html"><code>generate_knots</code></a> · <a href="make_lsq_spline.html"><code>make_lsq_spline</code></a> · <a href="make_splprep.html"><code>make_splprep</code></a> · <a href="make_splrep.html"><code>make_splrep</code></a> · <a href="../s-3/splprep.html"><code>splprep</code></a></p>
 <p>Smoothing spline with automatic parameter (SciPy <code>make_smoothing_spline</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>make_smoothing_spline(x, y, w?, lam?)</code> builds the cubic smoothing spline that trades residual size against second-derivative energy, returning its B-form; the smoothing parameter comes from the generalized cross-validation default when <code>lam</code> is omitted.</li><li>At least 5 strictly increasing sites are needed; explicit weights and a fixed <code>lam</code> overwrite the default choice.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Fit the parabola samples and read the coefficient list:</p>
 <pre><code class="language-ts">make_smoothing_spline([0, 1, 2, 3, 4], [0, 1, 4, 9, 16]).c.at(-1); // =&gt; 15.999999991867602</code></pre>
-<h2>See Also</h2>
-<p><a href="make_interp_spline.html"><code>make_interp_spline</code></a> interpolates, <a href="../c-1/csaps.html"><code>csaps</code></a> takes an explicit parameter, and [<code>spaps</code>(../s-2/spaps.md) targets a residual.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="make_interp_spline.html"><code>make_interp_spline</code></a> interpolates, <a href="../c-1/csaps.html"><code>csaps</code></a> takes an explicit parameter, and <a href="../s-2/spaps.html"><code>spaps</code></a> targets a residual.</p>
 </div>
 </body>
 </html>

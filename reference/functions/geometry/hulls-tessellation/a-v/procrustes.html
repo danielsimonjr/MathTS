@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">hulls-tessellation</a> &rsaquo; procrustes</div>
 </header>
-<h1>procrustes</h1>
+<h1 id="procrustes">procrustes</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/hulls-tessellation/point-sets.ts"><code>geometry/src/hulls-tessellation/point-sets.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">procrustes(AInput: NativeMatrixInput&lt;number[][]&gt;, BInput: NativeMatrixInput&lt;number[][]&gt;): ProcrustesResult</code></pre>
 <p><strong>See Also:</strong> <a href="boundingBox.html"><code>boundingBox</code></a> · <a href="kdTreeKNN.html"><code>kdTreeKNN</code></a> · <a href="kdTreeRadius.html"><code>kdTreeRadius</code></a></p>
 <p>Optimal Procrustes alignment of two point sets.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>procrustes(A, B)</code> fits the rigid transform (rotation or reflection <code>R</code>, uniform <code>scale</code>) that best maps <code>A</code> onto <code>B</code>, minimizing the residual after centering and unit-normalizing each set.</li><li>Returns <code>{ R, scale, disparity }</code>: <code>R</code> is an orthogonal <code>d × d</code> matrix, <code>disparity</code> the residual sum of squares after alignment (centered, unit-normalized inputs).</li><li><code>A</code> and <code>B</code> must have the same non-zero number of rows; both go through <code>NativeMatrixInput</code> conversion.</li><li>The <code>disparity</code> is scale-free: two identical sets give a residual at the level of floating-point rounding.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const pr = procrustes(
   [
     [0, 0],
@@ -76,8 +76,8 @@ pr.R; // =&gt; [[0, -0.9999999999999999], [1, -2.7755575615628914e-16]]
 pr.scale; // =&gt; 0.9999999999999998
 pr.disparity; // =&gt; 6.162975822039155e-32</code></pre>
 <p>The <code>B</code> set is <code>A</code> rotated by 90°, so the fit is exact.</p>
-<h2>See Also</h2>
-<p><code>ReflectionTransform</code> (transforms) applies a fixed reflection instead of fitting one; <code>rotateTensor</code> (transforms) applies a known rotation to a tensor.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../transforms/q-t/ReflectionTransform.html"><code>ReflectionTransform</code></a> (transforms) applies a fixed reflection instead of fitting one; <a href="../../transforms/q-t/rotateTensor.html"><code>rotateTensor</code></a> (transforms) applies a known rotation to a tensor.</p>
 </div>
 </body>
 </html>

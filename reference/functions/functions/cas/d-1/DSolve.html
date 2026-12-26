@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; DSolve</div>
 </header>
-<h1>DSolve</h1>
+<h1 id="dsolve">DSolve</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/differential-equations/dsolve.ts"><code>functions/src/cas/differential-equations/dsolve.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">DSolve(equations: string | readonly string[], functions: string | readonly string[], variable: string): DSolveResult</code></pre>
 <p>Exact solutions of ordinary differential equations and systems.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>DSolve(equations, functions, variable)</code> returns a record whose <code>solutions</code> list holds one record of the unknown functions per solution, with integration constants <code>C1, C2, ...</code>.</li><li>Methods: linear equations with constant coefficients of any order (roots with a radical form), first-order linear, separable, Bernoulli, homogeneous and exact equations (also with an integrating factor of one variable), <code>y' = F(a*x + b*y)</code>, Cauchy-Euler, Bessel and Airy equations, second-order linear with one simple known solution, equations without <code>y</code> or without <code>x</code>, and linear systems with constant coefficients or solvable one function at a time.</li><li>Derivatives are <code>y'</code>, <code>y''</code>, <code>y'(x)</code>, <code>diff(y, x)</code> or <code>diff(y(x), x, 2)</code>; conditions are <code>y(0) = 1</code>, <code>y'(0) = 2</code>; other symbols are parameters.</li><li>Every explicit solution is put back into the equation before it is returned.</li><li>Throws a RangeError when no method applies, or an integral has no closed form here.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">DSolve(&quot;y'' + y = 0&quot;, 'y', 'x').solutions; // =&gt; [{ y: 'C1*cos(x) + C2*sin(x)' }]
 DSolve([&quot;y' = 2*x*y&quot;, 'y(0) = 3'], 'y', 'x').solutions; // =&gt; [{ y: '3*exp(x^2)' }]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="DSolveValue.html"><code>DSolveValue</code></a>, <a href="../a-1/AsymptoticDSolveValue.html"><code>AsymptoticDSolveValue</code></a>, <a href="../n-o/NDSolve.html"><code>NDSolve</code></a>, <a href="../p-q/ParametricNDSolve.html"><code>ParametricNDSolve</code></a>.</p>
 </div>
 </body>

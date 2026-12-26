@@ -48,9 +48,9 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; findPeaks</div>
 </header>
-<h1>findPeaks</h1>
+<h1 id="findpeaks">findPeaks</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/spectral/spectral-peaks.ts"><code>functions/src/signal/spectral/spectral-peaks.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/spectral/spectral-peaks.ts"><code>signal/src/signal/spectral/spectral-peaks.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">findPeaks(x: ArrayLike&lt;number&gt;, opts: FindPeaksOptions &amp; { properties: true; }): FindPeaksResult
@@ -58,15 +58,15 @@ findPeaks(x: ArrayLike&lt;number&gt;, opts?: FindPeaksOptions &amp; { properties
 findPeaks(x: VectorMatrix, opts?: FindPeaksOptions &amp; { properties?: false; }): OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="../c-2/coherence.html"><code>coherence</code></a> · <a href="../c-2/csd.html"><code>csd</code></a> · <a href="../i-3/istft.html"><code>istft</code></a> · <a href="../p-1/peakWidths.html"><code>peakWidths</code></a> · <a href="../s-2/stft.html"><code>stft</code></a></p>
 <p>Local-maxima peak indices under SciPy conditions.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>findPeaks(x, opts?)</code> finds the strict peaks and flat plateaus (reported at their middle sample) and keeps those that meet the conditions in the order of SciPy: <code>plateauSize</code>, <code>height</code>, <code>threshold</code>, <code>distance</code>, <code>prominence</code>, <code>width</code>.</li><li>Of two equal peaks that are too close, the later one stays.</li><li><code>{ properties: true }</code> returns <code>{ peaks, properties }</code> with the computed peak properties of SciPy's <code>find_peaks</code>; without it the result is the array of indices.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">findPeaks([1, 3, 2, 4, 1, 0]); // =&gt; [1, 3]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const p = findPeaks([1, 3, 2, 4, 1, 0], { properties: true });
 p.peaks; // =&gt; [1, 3]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-1/peakWidths.html"><code>peakWidths</code></a> and <a href="../p-1/peakProminences.html"><code>peakProminences</code></a> measure the peaks afterwards, and <a href="../a/argrelmax.html"><code>argrelmax</code></a> is the unfiltered form.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">polygons-predicates</a> &rsaquo; pointInTriangle</div>
 </header>
-<h1>pointInTriangle</h1>
+<h1 id="pointintriangle">pointInTriangle</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/polygons-predicates/predicates.ts"><code>geometry/src/polygons-predicates/predicates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">pointInTriangle(pInput: PointInput, aInput: PointInput, bInput: PointInput, cInput: PointInput): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="barycentricCoordinates.html"><code>barycentricCoordinates</code></a> · <a href="inCircle.html"><code>inCircle</code></a> · <a href="orient2D.html"><code>orient2D</code></a> · <a href="orient3D.html"><code>orient3D</code></a> · <a href="polygonIsConvex.html"><code>polygonIsConvex</code></a></p>
 <p>Point-in-or-on-triangle test, for either vertex orientation.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>pointInTriangle(p, a, b, c)</code> is true when <code>p</code> lies inside or on the boundary of the triangle, whichever way the vertices are wound.</li><li>A degenerate (collinear) triangle contains no points: everything returns <code>false</code>.</li><li>The implementation is orientation products only — three <code>orient2D</code> signs — so it is exact up to floating-point cancellation.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">pointInTriangle([0.2, 0.2], [0, 0], [1, 0], [0, 1]); // =&gt; true</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">pointInTriangle([0.8, 0.8], [0, 0], [1, 0], [0, 1]); // =&gt; false</code></pre>
 <p>Beyond the hypotenuse <code>x + y = 1</code> the test rejects.</p>
-<h2>See Also</h2>
-<p><code>barycentricCoordinates</code> localizes the point inside the simplex; <code>pointInPolygon</code> (shapes) is the polygon-level test.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="barycentricCoordinates.html"><code>barycentricCoordinates</code></a> localizes the point inside the simplex; <a href="../../shapes/p-x/pointInPolygon.html"><code>pointInPolygon</code></a> (shapes) is the polygon-level test.</p>
 </div>
 </body>
 </html>

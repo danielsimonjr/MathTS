@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; integral3</div>
 </header>
-<h1>integral3</h1>
+<h1 id="integral3">integral3</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/quadrature/rules-and-multiple-integrals.ts"><code>functions/src/numeric/quadrature/rules-and-multiple-integrals.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">integral3(f: (x: number, y: number, z: number) =&gt; number, xmin: number, xmax: number, ymin: Limit1, ymax: Limit1, zmin: Limit2, zmax: Limit2, opts?: MultiIntegralOptions): QuadResult</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/clenshawCurtis.html"><code>clenshawCurtis</code></a> · <a href="../d/dblquad.html"><code>dblquad</code></a> · <a href="integral2.html"><code>integral2</code></a> · <a href="../n/nquad.html"><code>nquad</code></a> · <a href="../q/quad2d.html"><code>quad2d</code></a> · <a href="../t-w/tanhSinh.html"><code>tanhSinh</code></a> · <a href="../t-w/tplquad.html"><code>tplquad</code></a></p>
 <p>Iterated triple integral (MATLAB <code>integral3</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>integral3(f, ax, bx, gy, hy, gz, hz)</code> integrates <code>f(x, y, z)</code> over the variable-limit box <code>[ax, bx] x [gy(x), hy(x)] x [gz(x, y), hz(x, y)]</code>; the inner limits are constants or functions of the outer variables.</li><li>The result <code>{ value, error, converged }</code> carries estimate, error and convergence, and <code>opts</code> tunes each nesting level.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The volume of the unit cube:</p>
 <pre><code class="language-ts">integral3((x, y, z) =&gt; 1, 0, 1, 0, 1, 0, 1).value; // =&gt; 0.9999999999999909</code></pre>
-<h2>See Also</h2>
-<p><a href="integral2.html"><code>integral2</code></a> is the 2-D form, and <a href="../c-1/cubature.html"><code>cubature</code></a> splits the box directly for higher dimensions.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="integral2.html"><code>integral2</code></a> is the 2-D form, and <a href="../c-2/cubature.html"><code>cubature</code></a> splits the box directly for higher dimensions.</p>
 </div>
 </body>
 </html>

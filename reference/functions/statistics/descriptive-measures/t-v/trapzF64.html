@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; trapzF64</div>
 </header>
-<h1>trapzF64</h1>
+<h1 id="trapzf64">trapzF64</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/trapezoid.ts"><code>statistics/src/descriptive-measures/trapezoid.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">trapzF64(y: Float64Array, dx?: number): number</code></pre>
 <p>Trapezoidal integration of uniformly spaced samples (<code>trapz</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Integrates the values <code>y</code> with uniform spacing <code>dx</code> (default <code>1</code>); the input needs at least two samples.</li><li>Sums the trapezoidal terms with pairwise summation.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">trapzF64(new Float64Array([0, 1, 0])); // =&gt; 1
 trapzF64(new Float64Array([1, 2, 3])); // =&gt; 4</code></pre>
-<h2>See Also</h2>
-<p><a href="../a-c/cumfreq.html"><code>cumfreq</code></a> accumulates counts instead of areas.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../_-c/cumfreq.html"><code>cumfreq</code></a> accumulates counts instead of areas.</p>
 </div>
 </body>
 </html>

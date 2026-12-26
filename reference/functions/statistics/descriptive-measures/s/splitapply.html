@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; splitapply</div>
 </header>
-<h1>splitapply</h1>
+<h1 id="splitapply">splitapply</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/group-ops.ts"><code>statistics/src/descriptive-measures/group-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">splitapply&lt;R&gt;(func: (...groupSlices: number[][]) =&gt; R, ...args: readonly (NumericVec | readonly number[])[]): R[]</code></pre>
-<p><strong>See Also:</strong> <a href="../a-c/accumarray.html"><code>accumarray</code></a> · <a href="../d-h/discretize.html"><code>discretize</code></a> · <a href="../d-h/findgroups.html"><code>findgroups</code></a> · <a href="../d-h/groupcounts.html"><code>groupcounts</code></a> · <a href="../d-h/groupfilter.html"><code>groupfilter</code></a> · <a href="../d-h/groupsummary.html"><code>groupsummary</code></a> · <a href="../d-h/grouptransform.html"><code>grouptransform</code></a> · <a href="../m-o/normalize.html"><code>normalize</code></a></p>
+<p><strong>See Also:</strong> <a href="../_-c/accumarray.html"><code>accumarray</code></a> · <a href="../d-h/discretize.html"><code>discretize</code></a> · <a href="../d-h/findgroups.html"><code>findgroups</code></a> · <a href="../d-h/groupcounts.html"><code>groupcounts</code></a> · <a href="../d-h/groupfilter.html"><code>groupfilter</code></a> · <a href="../d-h/groupsummary.html"><code>groupsummary</code></a> · <a href="../d-h/grouptransform.html"><code>grouptransform</code></a> · <a href="../m-o/normalize.html"><code>normalize</code></a></p>
 <p>Apply a reduction per group to one or more data arrays (<code>splitapply</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Call as <code>splitapply(func, x, groups)</code> or <code>splitapply(func, x1, x2, ..., groups)</code>; the final argument is the 1-based group vector, such as <a href="../d-h/findgroups.html"><code>findgroups</code></a> returns.</li><li>Observations with NaN group numbers are ignored; group numbers must be consecutive positive integers <code>1..K</code> without gaps, and all arrays equal length.</li><li><code>func</code> receives the group slices of each data array and its return value becomes that group's entry.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">splitapply((g) =&gt; g.length, [10, 20, 30, 40], [1, 2, 1, 2]); // =&gt; [2, 2]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-h/findgroups.html"><code>findgroups</code></a> builds the group vector.</p>
 </div>
 </body>

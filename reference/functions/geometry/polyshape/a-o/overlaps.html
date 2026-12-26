@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">polyshape</a> &rsaquo; overlaps</div>
 </header>
-<h1>overlaps</h1>
+<h1 id="overlaps">overlaps</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/polyshape/polyshape.ts"><code>geometry/src/polyshape/polyshape.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,10 +57,10 @@ th { background: var(--surface); }
 overlaps(shapes: readonly Polyshape[]): boolean[][]</code></pre>
 <p><strong>See Also:</strong> <a href="addboundary.html"><code>addboundary</code></a> · <a href="boundary.html"><code>boundary</code></a> · <a href="boundaryshape.html"><code>boundaryshape</code></a> · <a href="holes.html"><code>holes</code></a> · <a href="inpolygon.html"><code>inpolygon</code></a> · <a href="isInterior.html"><code>isInterior</code></a> · <a href="ishole.html"><code>ishole</code></a> · <a href="isinterior-2.html"><code>isinterior</code></a></p>
 <p>Overlap test between two polyshapes, or the pairwise matrix for a set.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>overlaps(a, b)</code> returns <code>true</code> when the intersection of the two polyshapes has positive area (threshold <code>1e-12</code>); the bounding boxes are tested first as a cheap rejection.</li><li><code>overlaps(shapes)</code> on an array returns the symmetric boolean matrix <code>m[i][j]</code> of pairwise overlaps; the diagonal is the shape's own positive-area flag.</li><li>Edge-touching (zero-area) contact does not count as overlapping.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const sq = polyshape([
   [0, 0],
   [4, 0],
@@ -69,17 +69,16 @@ overlaps(shapes: readonly Polyshape[]): boolean[][]</code></pre>
 ]);
 overlaps(sq, translate(sq, 2, 1)); // =&gt; true
 overlaps(sq, translate(sq, 10, 0)); // =&gt; false</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const sq = polyshape([
   [0, 0],
   [4, 0],
   [4, 3],
   [0, 3],
 ]);
-overlaps([sq, translate(sq, 2, 1), translate(sq, 10, 0)]);
-// =&gt; [[true, true, false], [true, true, false], [false, false, true]]</code></pre>
-<h2>See Also</h2>
-<p><code>polyIntersect</code> computes the intersection itself; <code>rectint</code> is the rectangle-only area form.</p>
+overlaps([sq, translate(sq, 2, 1), translate(sq, 10, 0)]); // =&gt; [[true, true, false], [true, true, false], [false, false, true]]</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../p-t/polyIntersect.html"><code>polyIntersect</code></a> computes the intersection itself; <a href="../p-t/rectint.html"><code>rectint</code></a> is the rectangle-only area form.</p>
 </div>
 </body>
 </html>

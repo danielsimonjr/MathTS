@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; BooleanRegion</div>
 </header>
-<h1>BooleanRegion</h1>
+<h1 id="booleanregion">BooleanRegion</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/boolean-regions.ts"><code>geometry/src/regions/boolean-regions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">BooleanRegion(predicate: (...memberships: boolean[]) =&gt; boolean, regionsInput: readonly (RegionObject | Polyshape)[]): RegionObject</code></pre>
 <p><strong>See Also:</strong> <a href="../r-1/RegionDifference.html"><code>RegionDifference</code></a> · <a href="../r-1/RegionUnion.html"><code>RegionUnion</code></a> · <a href="../t-y/TransformedRegion.html"><code>TransformedRegion</code></a></p>
 <p>General boolean combination through a predicate on operand membership (Mathematica <code>BooleanRegion</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The predicate receives the <code>contains</code> verdicts of the children in order: <code>(inRegion1, inRegion2, ...) =&gt; boolean</code>.</li><li><code>measure()</code>, <code>boundaryMeasure()</code> and <code>signedDistance()</code> follow the boolean combinator's structure — exact for polygonal operands in exact branches, seeded Monte Carlo otherwise.</li><li>Children must share one embedding dimension.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const b = BooleanRegion((a, c) =&gt; a &amp;&amp; c, [Disk([0, 0], 1), Disk([0.5, 0], 1)]);
 b.contains([0.2, 0]); // =&gt; true
 b.contains([-0.8, 0]); // =&gt; false</code></pre>
-<h2>See Also</h2>
-<p><code>RegionUnion</code>, <code>RegionDifference</code>, and <code>csgRegion</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../r-1/RegionUnion.html"><code>RegionUnion</code></a>, <a href="../r-1/RegionDifference.html"><code>RegionDifference</code></a>, and <a href="../c/csgRegion.html"><code>csgRegion</code></a>.</p>
 </div>
 </body>
 </html>

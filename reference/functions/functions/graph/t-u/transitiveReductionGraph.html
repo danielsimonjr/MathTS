@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; transitiveReductionGraph</div>
 </header>
-<h1>transitiveReductionGraph</h1>
+<h1 id="transitivereductiongraph">transitiveReductionGraph</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1661/graph-conversions.ts"><code>functions/src/graph/parity-1661/graph-conversions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">transitiveReductionGraph(input: GraphInput): Graph</code></pre>
 <p><strong>See Also:</strong> <a href="../i-2/isMixedGraph.html"><code>isMixedGraph</code></a> · <a href="../i-2/isPathGraph.html"><code>isPathGraph</code></a> · <a href="../i-2/isSimpleGraph.html"><code>isSimpleGraph</code></a> · <a href="../i-2/isTreeGraph.html"><code>isTreeGraph</code></a> · <a href="../i-2/isUndirectedGraph.html"><code>isUndirectedGraph</code></a> · <a href="../p-r/reverseGraph.html"><code>reverseGraph</code></a> · <a href="../s/simpleGraph.html"><code>simpleGraph</code></a> · <a href="transitiveClosureGraph.html"><code>transitiveClosureGraph</code></a></p>
 <p>Transitive reduction: the fewest edges with the same reachability.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>For an acyclic directed graph the result is unique and is a subgraph of the input.</li><li>A strongly connected component becomes a cycle, whose edges need not be edges of the input.</li><li>An undirected graph becomes a spanning forest of its own edges, so a cycle loses one edge.</li><li><a href="transReduction.html"><code>transReduction</code></a> returns a matrix for a matrix input.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">numEdges(transitiveReductionGraph(digraph([0, 1, 0], [1, 2, 2]))); // =&gt; 2
 numEdges(transitiveReductionGraph(cycleGraph(4))); // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="transReduction.html"><code>transReduction</code></a>, <a href="transitiveClosureGraph.html"><code>transitiveClosureGraph</code></a>, <a href="../c/condensation.html"><code>condensation</code></a>.</p>
 </div>
 </body>

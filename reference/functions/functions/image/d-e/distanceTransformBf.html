@@ -48,20 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; distanceTransformBf</div>
 </header>
-<h1>distanceTransformBf</h1>
+<h1 id="distancetransformbf">distanceTransformBf</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-label/distance-maps.ts"><code>functions/src/image/img-label/distance-maps.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-label/distance-maps.ts"><code>image/src/img-label/distance-maps.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">distanceTransformBf(input: NDImage, options?: DistanceBfOptions &amp; { returnIndices?: false }): NDImage
-distanceTransformBf(input: NDImage, options: DistanceBfOptions &amp; { returnIndices: true }): DistanceTransformResult
-distanceTransformBf(input: NDImage, options: DistanceBfOptions = {}): NDImage | DistanceTransformResult</code></pre>
+<pre><code class="language-ts">distanceTransformBf(input: NDImage, options?: DistanceBfOptions &amp; { returnIndices?: false; }): NDImage
+distanceTransformBf(input: NDImage, options: DistanceBfOptions &amp; { returnIndices: true; }): DistanceTransformResult</code></pre>
 <p><strong>See Also:</strong> <a href="distanceTransformCdt.html"><code>distanceTransformCdt</code></a> · <a href="distanceTransformEdt.html"><code>distanceTransformEdt</code></a></p>
 <p>Brute-force distance transform with a chosen metric (SciPy <code>distance_transform_bf</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>distanceTransformBf(input, options?)</code> walks the zero elements of the boundary band at every foreground pixel and keeps the closest; <code>metric</code> is <code>'euclidean'</code> (default), <code>'taxicab'</code>/<code>'cityblock'</code>/<code>'manhattan'</code>, or <code>'chessboard'</code>.</li><li><code>options.sampling</code> scales axes (non-Euclidean metrics ignore the scale and read 1); <code>options.returnIndices: true</code> adds the closest zero's flat index.</li><li>An array without a zero element gives <code>Infinity</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Taxicab distance to the single zero.</p>
 <pre><code class="language-ts">distanceTransformBf(
   [
@@ -70,7 +69,7 @@ distanceTransformBf(input: NDImage, options: DistanceBfOptions = {}): NDImage | 
   ],
   { metric: 'taxicab' }
 ); // =&gt; [[0,0],[0,1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="distanceTransformEdt.html"><code>distanceTransformEdt</code></a> is the exact fast form, and <a href="distanceTransformCdt.html"><code>distanceTransformCdt</code></a> counts chamfer steps.</p>
 </div>
 </body>

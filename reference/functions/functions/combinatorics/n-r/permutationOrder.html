@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; permutationOrder</div>
 </header>
-<h1>permutationOrder</h1>
+<h1 id="permutationorder">permutationOrder</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/permutation-tools.ts"><code>functions/src/combinatorics/permutation-tools.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">permutationOrder(perm: PermutationInput): bigint</code></pre>
 <p><strong>See Also:</strong> <a href="permutationCyclesQ.html"><code>permutationCyclesQ</code></a> · <a href="permutationGroup.html"><code>permutationGroup</code></a> · <a href="permutationLength.html"><code>permutationLength</code></a> · <a href="permutationList.html"><code>permutationList</code></a> · <a href="permutationListQ.html"><code>permutationListQ</code></a> · <a href="permutationMax.html"><code>permutationMax</code></a> · <a href="permutationMin.html"><code>permutationMin</code></a> · <a href="permutationPower.html"><code>permutationPower</code></a></p>
 <p>Compute the order of a permutation as the least common multiple of its cycle lengths.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>permutationOrder(perm)</code> returns the smallest <code>m &gt; 0</code> with <code>perm^m</code> the identity.</li><li>It is the exact bigint LCM of the cycle lengths; the identity has order 1.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">permutationOrder([1, 2, 0]); // =&gt; 3n
 permutationOrder(
   cycles([
@@ -67,10 +67,18 @@ permutationOrder(
     [2, 3],
   ])
 ); // =&gt; 2n</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">permutationOrder([]); // =&gt; 1n
 permutationOrder([1, 0]); // =&gt; 2n</code></pre>
-<h2>See Also</h2>
+<h3 id="applications">Applications</h3>
+<p>A pair of independent rotations of lengths two and three first return together after six steps.</p>
+<pre><code class="language-ts">permutationOrder(
+  cycles([
+    [0, 1],
+    [2, 3, 4],
+  ])
+); // =&gt; 6n</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="permutationPower.html"><code>permutationPower</code></a> for applying a power and <a href="permutationCycles.html"><code>permutationCycles</code></a> for the cycle lengths.</p>
 </div>
 </body>

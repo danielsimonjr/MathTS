@@ -48,17 +48,17 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; bfgs</div>
 </header>
-<h1>bfgs</h1>
+<h1 id="bfgs">bfgs</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/optimizers/bfgs.ts"><code>functions/src/numeric/optimizers/bfgs.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">bfgs(f: (x: number[]) =&gt; number, initial: ScientificVector, opts: BfgsOptions = {}): BfgsResult</code></pre>
 <p>BFGS quasi-Newton minimization of a smooth scalar objective.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>bfgs(f, x0)</code> minimizes <code>f(x)</code> from the initial vector <code>x0</code> with the Broyden-Fletcher-Goldfarb-Shanno quasi-Newton method: the inverse Hessian starts at the identity and every accepted step updates it from the gradient pair.</li><li><code>options.grad</code> supplies an analytic gradient; without it a central-difference gradient with per-coordinate step <code>max(1, |x_i|) * cbrt(2.220446049250313e-16)</code> runs.</li><li><code>options.bounds</code> holds per-coordinate <code>[lo, hi]</code> box bounds, applied by clipping after each accepted step (a lightweight projected method, not the full active-set method).</li><li>The result <code>{ x, fval, iterations, converged }</code> converges when <code>‖grad‖∞ &lt; tol</code> (<code>tol</code> default <code>1e-8</code>, <code>maxIter</code> default <code>500</code>); each iteration runs a backtracking Armijo line search.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = bfgs((x) =&gt; x[0] * x[0] + 2 * x[1] * x[1], [3, 4]);
 r.x; // =&gt; [3.461491325691065e-14, 1.1979287311178007e-12]
 r.fval; // =&gt; 2.8712646818947916e-24
@@ -66,8 +66,8 @@ r.iterations; // =&gt; 8
 r.converged; // =&gt; true</code></pre>
 <p>Box bounds keep the iterates inside:</p>
 <pre><code class="language-ts">bfgs((x) =&gt; x[0] * x[0] + x[0] + 5, [-10], { bounds: [[-3, 3]] }).x; // =&gt; [-0.5000000000144524]</code></pre>
-<h2>See Also</h2>
-<p><a href="../g-h/gradientDescent.html"><code>gradientDescent</code></a> is the first-order method, <a href="broyden1.html"><code>broyden1</code></a> targets nonlinear systems rather than objectives, and [<code>findMinimum</code>(../f-1/findMinimum.md) dispatches elementwise minimization.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../g-h/gradientDescent.html"><code>gradientDescent</code></a> is the first-order method, <a href="broyden1.html"><code>broyden1</code></a> targets nonlinear systems rather than objectives, and <a href="../f-1/findMinimum.html"><code>findMinimum</code></a> dispatches elementwise minimization.</p>
 </div>
 </body>
 </html>

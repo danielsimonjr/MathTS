@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">(root)</a> &rsaquo; vec3Sub</div>
 </header>
-<h1>vec3Sub</h1>
+<h1 id="vec3sub">vec3Sub</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/kernels.generated.ts"><code>geometry/src/kernels.generated.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">vec3Sub(out: Out, a: In, b: In, outOff?: number, aOff?: number, bOff?: number): Out</code></pre>
 <p><strong>See Also:</strong> <a href="mat3Inverse.html"><code>mat3Inverse</code></a> · <a href="mat3MulVec.html"><code>mat3MulVec</code></a> · <a href="mat3Multiply.html"><code>mat3Multiply</code></a> · <a href="mat3Transpose.html"><code>mat3Transpose</code></a> · <a href="quatConjugate.html"><code>quatConjugate</code></a> · <a href="quatIntegrate.html"><code>quatIntegrate</code></a> · <a href="quatMultiply.html"><code>quatMultiply</code></a> · <a href="quatNormalize.html"><code>quatNormalize</code></a></p>
 <p>Subtracts <code>b</code> from <code>a</code> component-wise, in 3-D, with an out-first kernel signature.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Computes <code>(a0 − b0, a1 − b1, a2 − b2)</code>; <code>out</code> can alias an input.</li><li>Offsets default to <code>0</code>; allocation-free.</li><li>The difference of two points is the vector that carries one to the other; the difference of two vectors is not a point.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">vec3Sub([0, 0, 0], [1, 2, 3], [1, 1, 1]); // =&gt; [0, 1, 2]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">const a = [1, 2, 3];
 const restored = vec3Sub([0, 0, 0], vec3Add([0, 0, 0], a, [4, 5, 6]), [4, 5, 6]);
 restored; // =&gt; [1, 2, 3]</code></pre>
-<h2>See Also</h2>
-<p><code>vec3Add</code> inverts the operation; <code>vec2Sub</code> is the 2-D counterpart.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="vec3Add.html"><code>vec3Add</code></a> inverts the operation; <a href="vec2Sub.html"><code>vec2Sub</code></a> is the 2-D counterpart.</p>
 </div>
 </body>
 </html>

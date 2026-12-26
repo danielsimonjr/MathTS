@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; dht</div>
 </header>
-<h1>dht</h1>
+<h1 id="dht">dht</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/transforms-extra.ts"><code>functions/src/signal/transforms-extra.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/transforms-extra.ts"><code>signal/src/signal/transforms-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">dht(x: unknown, opts?: DhtOptions): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bitrevorder.html"><code>bitrevorder</code></a> · <a href="digitrevorder.html"><code>digitrevorder</code></a> · <a href="../f-1/fht.html"><code>fht</code></a> · <a href="../f-1/fhtoffset.html"><code>fhtoffset</code></a> · <a href="../f-3/fourierParameters.html"><code>fourierParameters</code></a> · <a href="../f-3/fwht.html"><code>fwht</code></a> · <a href="../i-1/idht.html"><code>idht</code></a> · <a href="../i-1/ifht.html"><code>ifht</code></a></p>
 <p>Discrete Hartley Transform.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>dht(x, opts?)</code> computes <code>H[k] = Σ x[j] · cas(2πjk / n)</code> with <code>cas(θ) = cos(θ) + sin(θ)</code>, in O(n log n).</li><li>Options: <code>n</code> (transform length, zero-padded or cropped) and <code>norm</code>: <code>'backward'</code> (default, unscaled), <code>'ortho'</code> (scaled by <code>1 / √n</code>) or <code>'forward'</code> (scaled by <code>1 / n</code>).</li><li>The input is a real 1-D signal.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">dht([1, 2, 3, 4]); // =&gt; [10, -4, -2, 0]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">dht([1, 2, 3, 4], { norm: 'ortho' }); // =&gt; [5, -2, -1, 0]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-1/idht.html"><code>idht</code></a> inverts it, and <a href="../f-1/fht.html"><code>fht</code></a> is the logarithmic Hankel transform.</p>
 </div>
 </body>

@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; shortestCurveDistance</div>
 </header>
-<h1>shortestCurveDistance</h1>
+<h1 id="shortestcurvedistance">shortestCurveDistance</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-offsets/shortest-curve.ts"><code>geometry/src/regions/region-offsets/shortest-curve.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">shortestCurveDistance(region: RegionInput, p: readonly number[], q: readonly number[]): number</code></pre>
 <p>Shortest path length inside a region between two points (Mathematica <code>ShortestCurveDistance</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>For convex regions the straight segment is admissible, so the value equals the plain distance.</li><li>Non-convex regions route the path around holes and concavities; 1-D regions constrain the path to the curve.</li><li>Both region families are accepted.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">shortestCurveDistance(Disk([0, 0], 1), [1, 0], [-1, 0]); // =&gt; 2</code></pre>
-<h2>See Also</h2>
-<p><code>regionErosion</code>, <code>regionDistanceFunction</code>, and <code>surfaceArea</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../r-1/regionErosion.html"><code>regionErosion</code></a>, <a href="../r-1/regionDistanceFunction.html"><code>regionDistanceFunction</code></a>, and <a href="surfaceArea.html"><code>surfaceArea</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">matlab-fitting</a> &rsaquo; wbllike</div>
 </header>
-<h1>wbllike</h1>
+<h1 id="wbllike">wbllike</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/matlab-fitting/negative-log-likelihoods.ts"><code>statistics/src/matlab-fitting/negative-log-likelihoods.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">wbllike(params: ArrayLike&lt;number&gt;, data: ArrayLike&lt;number&gt;, options?: LikelihoodOptions): LikelihoodValue</code></pre>
 <p><strong>See Also:</strong> <a href="betalike.html"><code>betalike</code></a> · <a href="evlike.html"><code>evlike</code></a> · <a href="explike.html"><code>explike</code></a> · <a href="gamlike.html"><code>gamlike</code></a> · <a href="gevlike.html"><code>gevlike</code></a> · <a href="gplike.html"><code>gplike</code></a> · <a href="lognlike.html"><code>lognlike</code></a> · <a href="normlike.html"><code>normlike</code></a></p>
 <p>Negative log-likelihood of the Weibull law at <code>[a, b]</code> with the scale <code>a</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>A non-positive parameter or a non-positive observation gives NaN; <code>censoring</code> and <code>frequency</code> work as in <code>normlike</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">wbllike([2, 1], [1, 2, 3])[0]; // =&gt; 5.079441541679836</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="wblfit.html"><code>wblfit</code></a> estimates the parameters; <a href="../../survival-analysis/a-s/fitacclife.html"><code>fitacclife</code></a> adds a stress model.</p>
 </div>
 </body>

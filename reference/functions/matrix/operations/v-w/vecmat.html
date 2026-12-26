@@ -48,21 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; vecmat</div>
 </header>
-<h1>vecmat</h1>
+<h1 id="vecmat">vecmat</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/batched-page/array-products.ts"><code>matrix/src/operations/batched-page/array-products.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">vecmat(x: readonly number[] | Float64Array, A: readonly (readonly number[])[]): number[]
 vecmat(x: PageArrayInput | Float64Array, A: PageArrayInput): unknown</code></pre>
-<p><strong>See Also:</strong> <a href="../m-n/matvec.html"><code>matvec</code></a> · <a href="../m-n/multiDot.html"><code>multiDot</code></a> · <a href="../p-1/pagelsqminnorm.html"><code>pagelsqminnorm</code></a> · <a href="../p-1/pagepinv.html"><code>pagepinv</code></a> · <a href="../t-u/tensorinv.html"><code>tensorinv</code></a> · <a href="../t-u/tensorsolve.html"><code>tensorsolve</code></a> · <a href="vecdot.html"><code>vecdot</code></a></p>
+<p><strong>See Also:</strong> <a href="../m/matvec.html"><code>matvec</code></a> · <a href="../m/multiDot.html"><code>multiDot</code></a> · <a href="../p-1/pagelsqminnorm.html"><code>pagelsqminnorm</code></a> · <a href="../p-1/pagepinv.html"><code>pagepinv</code></a> · <a href="../t-u/tensorinv.html"><code>tensorinv</code></a> · <a href="../t-u/tensorsolve.html"><code>tensorsolve</code></a> · <a href="vecdot.html"><code>vecdot</code></a></p>
 <p>Vector-matrix product <code>xᴴ·A</code> (conjugating the vector).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>vecmat(x, A)</code> computes the row-vector product with <code>x</code> conjugated: <code>(..., m)</code> vector over <code>(..., m, n)</code> matrix gives <code>(..., n)</code>, with the batch axes broadcasting; a length mismatch throws.</li></ul>
-<h2>Options</h2>
-<ul><li>None.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">vecmat(
   [1, 1],
   [
@@ -70,8 +68,8 @@ vecmat(x: PageArrayInput | Float64Array, A: PageArrayInput): unknown</code></pre
     [3, 4],
   ]
 ); // =&gt; [4, 6]</code></pre>
-<h2>See Also</h2>
-<p><a href="vecdot.html"><code>vecdot</code></a> is the vector-vector case, and <a href="../m-n/matvec.html"><code>matvec</code></a> in this category applies from the left.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="vecdot.html"><code>vecdot</code></a> is the vector-vector case, and <a href="../m/matvec.html"><code>matvec</code></a> in this category applies from the left.</p>
 </div>
 </body>
 </html>

@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; dpss</div>
 </header>
-<h1>dpss</h1>
+<h1 id="dpss">dpss</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/windows-waveforms/windows-extra-families.ts"><code>functions/src/signal/windows-waveforms/windows-extra-families.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/windows-waveforms/windows-extra-families.ts"><code>signal/src/signal/windows-waveforms/windows-extra-families.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">dpss(n: number, nw: number, kmaxOrOpts?: number | DpssOptions, opts?: DpssOptions): number[] | number[][] | DpssResult</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/barthann.html"><code>barthann</code></a> · <a href="../b-1/barthannwin.html"><code>barthannwin</code></a> · <a href="../b-1/bartlettHannWindow.html"><code>bartlettHannWindow</code></a> · <a href="../b-1/blackmanNuttallWindow.html"><code>blackmanNuttallWindow</code></a> · <a href="../c-1/cauchyWindow.html"><code>cauchyWindow</code></a> · <a href="../c-1/chebwin.html"><code>chebwin</code></a> · <a href="../c-2/connesWindow.html"><code>connesWindow</code></a> · <a href="../c-2/costaper.html"><code>costaper</code></a></p>
 <p>Discrete Prolate Spheroidal Sequences (Slepian tapers).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>dpss(n, nw, kmaxOrOpts?, opts?)</code> solves Slepian's commuting symmetric tridiagonal eigenproblem and returns the <code>kmax</code> tapers of the highest spectral concentration.</li><li><code>nw = M · W</code> is the standardized half-bandwidth, with <code>0 &lt; nw &lt; n / 2</code>; <code>kmax</code> (default 1) runs from 1 to <code>n</code>.</li><li>The tapers carry the Percival-Walden sign convention.</li><li>The default result is a single taper for <code>kmax: 1</code> (or a matrix <code>[kmax][n]</code> otherwise); <code>{ returnRatios: true }</code> returns <code>{ windows, ratios }</code> with the exact spectral concentration ratios.</li><li><code>norm</code> is <code>2</code> (default with several tapers; each vector has norm 2), <code>'approximate'</code> (default for one taper) or <code>'subsample'</code>; <code>opts</code> also carries <code>sym</code> (default <code>true</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">dpss(8, 2).length; // =&gt; 8</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">dpss(8, 2, 3, { returnRatios: true }).ratios.length; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><code>multitaper</code> averages spectra over the tapers of many windows.</p>
 </div>
 </body>

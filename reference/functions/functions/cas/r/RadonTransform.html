@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; RadonTransform</div>
 </header>
-<h1>RadonTransform</h1>
+<h1 id="radontransform">RadonTransform</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/integral-transforms/radon-transforms.ts"><code>functions/src/cas/integral-transforms/radon-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">RadonTransform(expr: string, from: readonly [string, string], to: readonly [string, string]): string</code></pre>
 <p><strong>See Also:</strong> <a href="../i-1/InverseRadonTransform.html"><code>InverseRadonTransform</code></a></p>
 <p>The Radon transform of a plane function.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>RadonTransform(expr, from, to)</code> integrates <code>f(x, y)</code> over the line <code>x*cos(phi) + y*sin(phi) = p</code>; <code>from</code> is the plane variable pair <code>[x, y]</code> and <code>to</code> the line pair <code>[p, phi]</code>.</li><li>The rules cover Gaussians times polynomials, powers <code>(x^2 + y^2 + a)^(-n)</code>, a polynomial on a disk <code>heaviside(a^2 - x^2 - y^2)</code>, and impulses.</li><li>Throws NoClosedFormError when no rule applies or the integral diverges.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">RadonTransform('exp(-x^2 - y^2)', ['x', 'y'], ['p', 'phi']); // =&gt; 'sqrt(pi)*exp(-p^2)'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-1/InverseRadonTransform.html"><code>InverseRadonTransform</code></a>, <a href="../f-2/FourierTransform.html"><code>FourierTransform</code></a>, <a href="../g-h/htrans.html"><code>htrans</code></a>.</p>
 </div>
 </body>

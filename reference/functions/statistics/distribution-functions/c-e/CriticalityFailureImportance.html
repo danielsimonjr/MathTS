@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-functions</a> &rsaquo; CriticalityFailureImportance</div>
 </header>
-<h1>CriticalityFailureImportance</h1>
+<h1 id="criticalityfailureimportance">CriticalityFailureImportance</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-functions/descriptive-p2-distributions.ts"><code>statistics/src/distribution-functions/descriptive-p2-distributions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">CriticalityFailureImportance(system: CoherentSystemSpec, reliabilitiesOrDists: readonly number[] | Float64Array | readonly (Distribution | ExtendedDistribution)[], t?: number): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="CriticalitySuccessImportance.html"><code>CriticalitySuccessImportance</code></a> · <a href="../f-k/FussellVeselyImportance.html"><code>FussellVeselyImportance</code></a> · <a href="../f-k/ImprovementImportance.html"><code>ImprovementImportance</code></a> · <a href="../r-w/RiskAchievementImportance.html"><code>RiskAchievementImportance</code></a> · <a href="../r-w/RiskReductionImportance.html"><code>RiskReductionImportance</code></a> · <a href="../r-w/StructuralImportance.html"><code>StructuralImportance</code></a> · <a href="differential_entropy.html"><code>differential_entropy</code></a> · <a href="directional_stats.html"><code>directional_stats</code></a></p>
 <p>Criticality failure importance of every component, the conditional probability that a component caused system failure (<code>CriticalityFailureImportance</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>Iᵢ = Birnbaumᵢ·Fᵢ/F_S</code> over the exact reliability polynomial of the system.</li><li>The system is <code>'series'</code>, <code>'parallel'</code>, a <code>{ kind: 'kOfN', k, n }</code> spec, or a Boolean structure supporting up to 20 components.</li><li>Components pass reliabilities in <code>[0, 1]</code>, or lifetime distributions with the evaluation time <code>t</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">CriticalityFailureImportance('series', [0.9, 0.8]); // =&gt; [0.28571428571428575, 0.6428571428571429]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="CriticalitySuccessImportance.html"><code>CriticalitySuccessImportance</code></a> is the success-side dual.</p>
 </div>
 </body>

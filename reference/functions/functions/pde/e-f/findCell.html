@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; findCell</div>
 </header>
-<h1>findCell</h1>
+<h1 id="findcell">findCell</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-geometry/geometry-ops.ts"><code>functions/src/pde/pde-geometry/geometry-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">findCell(gm: PDEGeometry, coordinates: readonly number[] | ReadonlyArray&lt;readonly number[]&gt;): number | number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-d/addFace.html"><code>addFace</code></a> · <a href="../a-d/addGeometryCell.html"><code>addGeometryCell</code></a> · <a href="../a-d/addGeometryVertex.html"><code>addGeometryVertex</code></a> · <a href="../a-d/addVoid.html"><code>addVoid</code></a> · <a href="../a-d/cellEdges.html"><code>cellEdges</code></a> · <a href="../a-d/cellFaces.html"><code>cellFaces</code></a> · <a href="../a-d/deleteCell.html"><code>deleteCell</code></a> · <a href="extrude.html"><code>extrude</code></a></p>
 <p>Locates the cell containing query points.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>findCell(gm, coordinates)</code> returns the 1-based cell ID (3-D) or face ID (2-D) containing each query point — a single number for one point, an array for a list of points.</li><li>A point outside the geometry gives <code>0</code>; a non-finite coordinate gives <code>NaN</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const g = fegeometry({ shape: 'rectangle', x: [0, 2], y: [0, 1] });
 findCell(g, [0.5, 0.5]); // =&gt; 1
 findCell(g, [5, 5]); // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m-n/nearestFace.html"><code>nearestFace</code></a> and <a href="../m-n/nearestEdge.html"><code>nearestEdge</code></a>.</p>
 </div>
 </body>

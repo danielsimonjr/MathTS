@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; tube</div>
 </header>
-<h1>tube</h1>
+<h1 id="tube">tube</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/p4-shapes-winding.ts"><code>geometry/src/regions/p4-shapes-winding.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">tube(points: readonly (readonly number[])[], radius?: number): TubeRegion</code></pre>
 <p><strong>See Also:</strong> <a href="../s/solidRegionQ.html"><code>solidRegionQ</code></a> · <a href="../s/spatialObservationRegionQ.html"><code>spatialObservationRegionQ</code></a> · <a href="../s/sphere.html"><code>sphere</code></a> · <a href="../s/sphericalShell.html"><code>sphericalShell</code></a> · <a href="../s/sssTriangle.html"><code>sssTriangle</code></a> · <a href="tetrahedron.html"><code>tetrahedron</code></a> · <a href="torus.html"><code>torus</code></a> · <a href="triangleCenter.html"><code>triangleCenter</code></a></p>
 <p>Solid tube along a polyline (Mathematica <code>Tube</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Sweeps a radius along the segments between consecutive points, with caps; the measure integrates the swept volume exactly for the supported cases.</li><li>The polyline needs at least two distinct 3-D points.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">tube(
   [
     [0, 0, 0],
@@ -67,8 +67,8 @@ th { background: var(--surface); }
   ],
   0.5
 ).measure(); // =&gt; 2.0943951023931953</code></pre>
-<h2>See Also</h2>
-<p><code>cylinder</code>, <code>filledTorus</code>, and <code>sphere</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../c/cylinder.html"><code>cylinder</code></a>, <a href="../d-f/filledTorus.html"><code>filledTorus</code></a>, and <a href="../s/sphere.html"><code>sphere</code></a>.</p>
 </div>
 </body>
 </html>

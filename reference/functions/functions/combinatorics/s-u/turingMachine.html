@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; turingMachine</div>
 </header>
-<h1>turingMachine</h1>
+<h1 id="turingmachine">turingMachine</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/turing-machine.ts"><code>functions/src/combinatorics/turing-machine.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">turingMachine(rule: TuringMachineRuleNumber | readonly TuringMachineRule[], init: TuringMachineInitial, steps = 1): TuringMachineState[]</code></pre>
 <p><strong>See Also:</strong> <a href="turingMachineRules.html"><code>turingMachineRules</code></a></p>
 <p>Evolve a one-dimensional Turing machine and return its configurations.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>turingMachine(rule, init, steps)</code> returns the configurations after <code>0, 1, ..., steps</code> steps; <code>steps</code> defaults to 1.</li><li>A rule is a number or an array of explicit <code>{ state, color, nextState, nextColor, move }</code> rules; <code>turingMachineRules</code> exposes the numbered rules.</li><li>The tape can be a cyclic array or <code>{ cells, background }</code> with a head position; the run stops early when no rule matches.</li><li>Each result entry carries the state, head position, and tape.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">turingMachine(2506, { tape: { cells: [], background: 0 } }, 3).map((c) =&gt; c.state); // =&gt; [1, 2, 1, 2]
 turingMachine(2506, { tape: { cells: [], background: 0 } }, 3).length; // =&gt; 4</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">turingMachine(0, { tape: [1] }, 0).length; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="turingMachineRules.html"><code>turingMachineRules</code></a> for the explicit rule list and <a href="../../numbertheory/c-e/cellularAutomaton.html"><code>cellularAutomaton</code></a> for a different discrete evolution model.</p>
 </div>
 </body>

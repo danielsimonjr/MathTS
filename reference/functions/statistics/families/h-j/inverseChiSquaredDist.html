@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; inverseChiSquaredDist</div>
 </header>
-<h1>inverseChiSquaredDist</h1>
+<h1 id="inversechisquareddist">inverseChiSquaredDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/closed-form-families/lifetime-laws.ts"><code>statistics/src/families/closed-form-families/lifetime-laws.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">inverseChiSquaredDist(nu: number, xi?: number): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="../k-l/lindleyDist.html"><code>lindleyDist</code></a> · <a href="../m/maxwellDist.html"><code>maxwellDist</code></a> · <a href="../m/minStableDist.html"><code>minStableDist</code></a> · <a href="../r/reciprocalInverseGaussianDist.html"><code>reciprocalInverseGaussianDist</code></a> · <a href="../r/reflectedWeibullDist.html"><code>reflectedWeibullDist</code></a> · <a href="../s/shiftedExponentialDist.html"><code>shiftedExponentialDist</code></a> · <a href="../s/shiftedGammaDist.html"><code>shiftedGammaDist</code></a> · <a href="../s/shiftedGompertzDist.html"><code>shiftedGompertzDist</code></a></p>
 <p>Inverse chi-squared distribution: the law of <code>1/Y</code> for a chi-squared <code>Y</code> with <code>nu</code> degrees of freedom.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The degrees of freedom <code>nu</code> and scale <code>xi</code> must be positive; <code>xi</code> defaults to <code>1/nu</code>.</li><li>With <code>xi = 1/nu</code>, the mean is <code>1/(nu-2)</code> for <code>nu &gt; 2</code> and the variance is <code>2/((nu-2)^2 (nu-4))</code> for <code>nu &gt; 4</code>.</li><li>It is the special case <code>inverseGammaDist(nu/2, (nu xi)/2)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">inverseChiSquaredDist(6).mean; // =&gt; 0.25
 inverseChiSquaredDist(6).variance; // =&gt; 0.0625
 inverseChiSquaredDist(6).pdf(1); // =&gt; 0.037908166232039554</code></pre>
-<h2>See Also</h2>
-<p><a href="../c-d/chiSquaredDist.html"><code>chiSquaredDist</code></a>, <a href="../h-j/inverseGammaDist.html"><code>inverseGammaDist</code></a>, <a href="../h-j/invGaussDist.html"><code>inverseGaussianDist</code></a>, and <a href="../c-d/chiDist.html"><code>chiDist</code></a>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../c-d/chiSquaredDist.html"><code>chiSquaredDist</code></a>, <a href="../h-j/inverseGammaDist.html"><code>inverseGammaDist</code></a>, <a href="../h-j/invGaussDist.html"><code>invGaussDist</code></a>, and <a href="../c-d/chiDist.html"><code>chiDist</code></a>.</p>
 </div>
 </body>
 </html>

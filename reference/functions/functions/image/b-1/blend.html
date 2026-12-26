@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; blend</div>
 </header>
-<h1>blend</h1>
+<h1 id="blend">blend</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathcad/matrix-image-ops.ts"><code>functions/src/image/img-mathcad/matrix-image-ops.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathcad/matrix-image-ops.ts"><code>image/src/img-mathcad/matrix-image-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">blend(a: NDImage, b: NDImage, options: BlendOptions = {}): NDImage</code></pre>
+<pre><code class="language-ts">blend(a: NDImage, b: NDImage, options?: BlendOptions): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="../c/centsmooth.html"><code>centsmooth</code></a> · <a href="../c/cnvxhull.html"><code>cnvxhull</code></a> · <a href="../d-e/equalize.html"><code>equalize</code></a> · <a href="../f/funcdeconv.html"><code>funcdeconv</code></a> · <a href="../f/funconv.html"><code>funconv</code></a> · <a href="../f/funmap.html"><code>funmap</code></a> · <a href="../g/getnoise.html"><code>getnoise</code></a> · <a href="../h/hist2d.html"><code>hist2d</code></a></p>
 <p>Blends two images of the same shape (Mathcad <code>blend</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>blend(a, b, options?)</code> in <code>'normal'</code> mode returns <code>(1 - alpha) a + alpha b</code>; <code>'screen'</code> returns <code>a + b - a b / maxValue</code>; <code>'multiply'</code> returns <code>a b / maxValue</code>.</li><li><code>options.alpha</code> is the weight of the second image in <code>[0, 1]</code> (default <code>0.5</code>) and only affects <code>'normal'</code>; <code>options.maxValue</code> is the full-scale value (default <code>255</code>).</li><li>Both images must have the same shape; <code>alpha</code> outside <code>[0, 1]</code> throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">blend([[0, 100]], [[100, 200]]); // =&gt; [[50,150]]</code></pre>
-<h3>Options</h3>
+<h3 id="options">Options</h3>
 <pre><code class="language-ts">blend([[0, 100]], [[100, 200]], { alpha: 0.25 }); // =&gt; [[25,125]]
 blend([[100, 50]], [[100, 50]], { mode: 'multiply' }); // =&gt; [[39.21568627450981,9.803921568627452]]
 blend([[100, 50]], [[100, 50]], { mode: 'screen' }); // =&gt; [[160.7843137254902,90.19607843137254]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-4/imlincomb.html"><code>imlincomb</code></a> mixes any number of images with weights.</p>
 </div>
 </body>

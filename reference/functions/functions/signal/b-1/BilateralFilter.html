@@ -48,22 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; BilateralFilter</div>
 </header>
-<h1>BilateralFilter</h1>
+<h1 id="bilateralfilter">BilateralFilter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/image-spatial-filters.ts"><code>functions/src/signal/filters/image-spatial-filters.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/image-spatial-filters.ts"><code>signal/src/signal/filters/image-spatial-filters.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">BilateralFilter(data: readonly number[] | Float64Array, r: number, mu: number, opts?: BilateralFilterOptions): number[]
-BilateralFilter(data: readonly (readonly number[])[], r: number, mu: number, opts?: BilateralFilterOptions): number[][]
-BilateralFilter(data: SpatialData, r: number, mu: number, opts?: BilateralFilterOptions): number[] | number[][]</code></pre>
+BilateralFilter(data: readonly (readonly number[])[], r: number, mu: number, opts?: BilateralFilterOptions): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../g-h/GradientFilter.html"><code>GradientFilter</code></a> · <a href="../l/LaplacianFilter.html"><code>LaplacianFilter</code></a> · <a href="../m-1/MeanShiftFilter.html"><code>MeanShiftFilter</code></a> · <a href="../t/TotalVariationFilter.html"><code>TotalVariationFilter</code></a></p>
 <p>Edge-preserving bilateral filter.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>BilateralFilter(data, r, mu, opts?)</code> weights each neighbor by <code>exp(-dist² / (2 r²)) · exp(-(v_q - v_p)² / (2 mu²))</code>, so flat regions smooth while sharp edges keep their height (Wolfram <code>BilateralFilter</code>).</li><li><code>r</code> is the spatial radius and <code>mu</code> the range width; a vector, a 2-D array or a higher-rank array works.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">BilateralFilter([0, 0, 10, 10, 0, 0], 1, 2); // =&gt; [0.0000023129714704259057, 0.00001567200222328933, 9.999979136305472, 9.999979136305472, 0.00001567200222328933, 0.0000023129714704259057]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m-1/MeanShiftFilter.html"><code>MeanShiftFilter</code></a> and <a href="../t/TotalVariationFilter.html"><code>TotalVariationFilter</code></a> preserve edges by other means.</p>
 </div>
 </body>

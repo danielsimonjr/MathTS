@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; frontToCsv</div>
 </header>
-<h1>frontToCsv</h1>
+<h1 id="fronttocsv">frontToCsv</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/scalar-export.ts"><code>functions/src/scalar/scalar-export.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">frontToCsv(scored: readonly ScoredCandidate&lt;ScalarNode&gt;[], options?: FrontCsvOptions): string</code></pre>
 <p><strong>See Also:</strong> <a href="bindScalarParameters.html"><code>bindScalarParameters</code></a> · <a href="../p-s/parseEquationCsv.html"><code>parseEquationCsv</code></a> · <a href="../p-s/scalarToEquationString.html"><code>scalarToEquationString</code></a> · <a href="../p-s/sympy2jax.html"><code>sympy2jax</code></a> · <a href="../p-s/sympy2torch.html"><code>sympy2torch</code></a> · <a href="../t-z/toJaxSource.html"><code>toJaxSource</code></a> · <a href="../t-z/toJsSource.html"><code>toJsSource</code></a> · <a href="../t-z/toOnnxGraph.html"><code>toOnnxGraph</code></a></p>
 <p>Serializes a scored Pareto front into PySR's <code>Complexity,Loss,Equation</code> CSV.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Input is a <code>ScoredCandidate&lt;ScalarNode&gt;[]</code> as <a href="../p-s/scoreFront.html"><code>scoreFront</code></a> returns; each row writes its complexity, loss and equation string in that order, with the header line first.</li><li><code>options.precision</code> round-formats numeric literals of the equations (integer <code>1..100</code>); omitted, exact JS spelling.</li><li><code>options.fittedParameters</code> writes a fourth header column with one bracketed parameter vector per row, aligned with <code>scored</code> — a length mismatch throws <code>RangeError</code>.</li><li><a href="../p-s/parseEquationCsv.html"><code>parseEquationCsv</code></a> is the exact inverse on the three-column form.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const front = paretoFront([
   { loss: 2, complexity: 1, item: scalar.op('*', [scalar.symbol('x'), scalar.number(2)]) },
   { loss: 1, complexity: 2, item: scalar.op('+', [scalar.symbol('x'), scalar.number(1)]) },
 ]);
 frontToCsv(scoreFront(front)); // =&gt; 'Complexity,Loss,Equation\n1,2,(x * 2)\n2,1,(x + 1)'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-s/parseEquationCsv.html"><code>parseEquationCsv</code></a> parses the file back, and <a href="../p-s/paretoFront.html"><code>paretoFront</code></a> grows the front.</p>
 </div>
 </body>

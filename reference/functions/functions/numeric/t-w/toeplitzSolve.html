@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; toeplitzSolve</div>
 </header>
-<h1>toeplitzSolve</h1>
+<h1 id="toeplitzsolve">toeplitzSolve</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/matrix-numerics/structured-solvers.ts"><code>functions/src/numeric/matrix-numerics/structured-solvers.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,14 +60,14 @@ toeplitzSolve(c: ScientificVector, r: ScientificVector, b: VectorMatrix): Output
 toeplitzSolve(c: ScientificVector, r: ScientificVector, b: ScientificVector): number[] | OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="../l-1/ldl.html"><code>ldl</code></a> · <a href="../s-2/solveBanded.html"><code>solveBanded</code></a> · <a href="thomasSolve.html"><code>thomasSolve</code></a></p>
 <p>Levinson-Durbin Toeplitz solve.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>toeplitzSolve(c, r, b)</code> solves <code>T x = b</code> for the Toeplitz matrix whose first column is <code>c</code> and first row <code>r</code> — <code>c[0]</code> and <code>r[0]</code> must agree — by the Levinson-Durbin recursion in O(n^2); a breakdown (zero pivot) is an error.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A symmetric system:</p>
 <pre><code class="language-ts">toeplitzSolve([-1, 4], [-1, 4], [1, 0]); // =&gt; [0.06666666666666665, 0.26666666666666666]</code></pre>
-<h2>See Also</h2>
-<p><code>thomasSolve</code> covers the tridiagonal band, and <code>circulant</code> shares the displacement structure.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="thomasSolve.html"><code>thomasSolve</code></a> covers the tridiagonal band, and <a href="../c-1/circulant.html"><code>circulant</code></a> shares the displacement structure.</p>
 </div>
 </body>
 </html>

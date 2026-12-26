@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; morphologicalBinarize</div>
 </header>
-<h1>morphologicalBinarize</h1>
+<h1 id="morphologicalbinarize">morphologicalBinarize</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-regions/binarize-methods.ts"><code>functions/src/image/img-regions/binarize-methods.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-regions/binarize-methods.ts"><code>image/src/img-regions/binarize-methods.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">morphologicalBinarize(image: RasterImage, thresholds?: number | readonly [number, number], options: CornerNeighborsOptions = {}): Image2D</code></pre>
+<pre><code class="language-ts">morphologicalBinarize(image: RasterImage, thresholds?: number | readonly [number, number], options?: CornerNeighborsOptions): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="../c/chanVeseBinarize.html"><code>chanVeseBinarize</code></a> · <a href="../f/findThreshold.html"><code>findThreshold</code></a> · <a href="../k-l/localAdaptiveBinarize.html"><code>localAdaptiveBinarize</code></a> · <a href="../r/regionBinarize.html"><code>regionBinarize</code></a></p>
 <p>Hysteresis binarization with two thresholds (Wolfram <code>MorphologicalBinarize</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>morphologicalBinarize(image, thresholds?, options?)</code> marks every pixel above <code>high</code> and every pixel above <code>low</code> CONNECTED to one of them through pixels above <code>low</code>; a single number sets <code>high</code> and halves it to <code>low</code>, and the default <code>high</code> is Otsu's threshold.</li><li><code>options.cornerNeighbors</code> (default true) selects the 8- or 4-connected walk.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The <code>0.6</code> pixels between the thresholds survive through the strong <code>0.9</code> pixel; isolated weak pixels do not.</p>
 <pre><code class="language-ts">morphologicalBinarize(
   [
@@ -69,7 +69,7 @@ th { background: var(--surface); }
   ],
   [0.5, 0.8]
 ); // =&gt; [[1,1,0],[1,1,0],[0,0,0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../b-1/binarize.html"><code>binarize</code></a> is the plain threshold, and <a href="../f/findThreshold.html"><code>findThreshold</code></a> finds the pair.</p>
 </div>
 </body>

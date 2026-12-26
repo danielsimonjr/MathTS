@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; powerbw</div>
 </header>
-<h1>powerbw</h1>
+<h1 id="powerbw">powerbw</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/measurements/power-bands.ts"><code>functions/src/signal/measurements/power-bands.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/measurements/power-bands.ts"><code>signal/src/signal/measurements/power-bands.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">powerbw(x: SignalOrSpectrum, opts?: PowerbwOptions): PowerBandwidthResult</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bandpower.html"><code>bandpower</code></a> · <a href="../m-1/meanfreq.html"><code>meanfreq</code></a> · <a href="../m-1/medfreq.html"><code>medfreq</code></a> · <a href="../n-o/obw.html"><code>obw</code></a></p>
 <p>Power bandwidth.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>powerbw(x, opts?)</code> returns the distance between the frequencies where the spectrum falls below a reference level by <code>dropDb</code> (default 3), matching MATLAB <code>powerbw</code>.</li><li>The reference is the spectrum maximum, or the mean level in <code>freqRange</code>; the edges interpolate linearly in dB.</li><li>The result is <code>{ bandwidth, lo, hi, power }</code>; options are <code>fs</code>, <code>freqRange</code> and <code>dropDb</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = powerbw([0, 1, 0, -1], { fs: 8 });
 r.bandwidth &gt;= 0; // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-o/obw.html"><code>obw</code></a> holds a fixed share of the power instead.</p>
 </div>
 </body>

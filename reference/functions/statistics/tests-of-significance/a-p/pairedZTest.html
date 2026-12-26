@@ -48,20 +48,27 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">tests-of-significance</a> &rsaquo; pairedZTest</div>
 </header>
-<h1>pairedZTest</h1>
+<h1 id="pairedztest">pairedZTest</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/tests-of-significance/paired-and-proportions.ts"><code>statistics/src/tests-of-significance/paired-and-proportions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">pairedZTest(sample1: ScientificVector | Float64Array, sample2: ScientificVector | Float64Array, sigma: number, opts?: PairedZTestOptions): ProportionZResult</code></pre>
 <p><strong>See Also:</strong> <a href="binomialTest.html"><code>binomialTest</code></a> · <a href="proportionZTest.html"><code>proportionZTest</code></a> · <a href="../s-t/studentTTestPaired.html"><code>studentTTestPaired</code></a></p>
-<p>Paired z test of the differences with a known standard deviation.</p>
-<h2>Details</h2>
-<ul><li><code>pairedZTest(x, y, sigma, opts?)</code> computes <code>z = (mean(x - y) - mu0) / (sigma / sqrt(n))</code>; <code>mu0</code> (default 0) and <code>alternative</code> ('two-sided' default, 'less' or 'greater') shape the null.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<p>Tests the mean of within-pair differences against a specified value.</p>
+<h2 id="details">Details</h2>
+<ul><li>Pair <code>x[i]</code> with <code>y[i]</code> in the same order. The pairs should be independent. Use the known population standard deviation of the differences for <code>sigma</code>.</li><li><code>pairedZTest(x, y, sigma, opts?)</code> computes <code>z = (mean(x - y) - mu0) / (sigma / sqrt(n))</code>; <code>mu0</code> (default 0) and <code>alternative</code> ('two-sided' default, 'less' or 'greater') shape the null.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">pairedZTest([1, 2], [0.5, 1.5], 1); // =&gt; { statistic: 0.7071067811865476, pValue: 0.4795001221869535 }</code></pre>
-<h2>See Also</h2>
+<h3 id="applications">Applications</h3>
+<p>Test for a positive mean change by putting the after measurements first. Assume a known standard deviation of 1 for the changes.</p>
+<pre><code class="language-ts">const before = [7, 9, 11, 9];
+const after = [8, 10, 12, 10];
+const result = pairedZTest(after, before, 1, { alternative: 'greater' });
+result.statistic; // =&gt; 2
+result.pValue; // =&gt; 0.02275013194817932</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-t/studentTTestPaired.html"><code>studentTTestPaired</code></a> estimates the dispersion; <a href="../../matlab-inference/k-z/ztest.html"><code>ztest</code></a> is the one-sample MATLAB form.</p>
 </div>
 </body>

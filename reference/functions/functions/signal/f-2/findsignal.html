@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; findsignal</div>
 </header>
-<h1>findsignal</h1>
+<h1 id="findsignal">findsignal</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/correlation/edit-distance.ts"><code>functions/src/signal/correlation/edit-distance.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/correlation/edit-distance.ts"><code>signal/src/signal/correlation/edit-distance.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">findsignal(data: unknown, signal: unknown, opts?: FindsignalOptions): FindsignalResult</code></pre>
 <p><strong>See Also:</strong> <a href="../e/edr.html"><code>edr</code></a></p>
 <p>Segments of <code>data</code> that are most like <code>signal</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>findsignal(data, signal, opts?)</code> returns the candidates of the local minima of the distance as the signal moves along the data, ordered by distance, as <code>{ start, stop, distance }</code>.</li><li>The metric is <code>'squared'</code> (default), <code>'absolute'</code>, <code>'euclidean'</code> or <code>'symmkl'</code>.</li><li><code>normalization</code> rescales the signal and the data segment before the comparison: <code>'none'</code> (default), <code>'center'</code> subtracts the local mean, <code>'power'</code> divides by the local power (mean of the absolute values), <code>'zscore'</code> subtracts the mean and divides by the standard deviation. <code>normalizationLength</code> sets the moving window (default: the length of the signal).</li><li><code>timeAlignment</code> is <code>'fixed'</code> (default), <code>'dtw'</code> or <code>'edr'</code>; <code>'edr'</code> needs <code>edrTolerance</code>.</li><li><code>maxNumSegments</code> caps the number of segments (default 1, or none with <code>maxDistance</code>); <code>maxDistance</code> caps the distance of a segment.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">findsignal([0, 0, 1, 2, 1, 0], [1, 2, 1]); // =&gt; { start: [2], stop: [4], distance: [0] }</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-2/dtw.html"><code>dtw</code></a> warps the whole time axis, and <a href="../e/edr.html"><code>edr</code></a> counts edits under a tolerance.</p>
 </div>
 </body>

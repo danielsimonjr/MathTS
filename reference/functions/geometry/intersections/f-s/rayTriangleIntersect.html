@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">intersections</a> &rsaquo; rayTriangleIntersect</div>
 </header>
-<h1>rayTriangleIntersect</h1>
+<h1 id="raytriangleintersect">rayTriangleIntersect</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/intersections/intersect3d.ts"><code>geometry/src/intersections/intersect3d.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,17 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">rayTriangleIntersect(originInput: PointInput, dirInput: PointInput, v0Input: PointInput, v1Input: PointInput, v2Input: PointInput): RayHit | null</code></pre>
 <p><strong>See Also:</strong> <a href="rayPlaneIntersect.html"><code>rayPlaneIntersect</code></a> · <a href="segmentSegmentClosest.html"><code>segmentSegmentClosest</code></a></p>
 <p>Ray↔triangle intersection by the Möller–Trumbore algorithm.</p>
-<h2>Details</h2>
-<ul><li><code>rayTriangleIntersect(origin, dir, v0, v1, v2)</code> returns <code>{ point, t }</code> or <code>null</code>.</li><li>The <code>null</code> cases: ray parallel to the triangle's plane (<code>|det| &lt; 1e-12</code>), barycentric rejection (<code>u &lt; 0</code>, <code>v &lt; 0</code>, <code>u + v &gt; 1</code>), or a hit behind the origin (<code>t &lt; 0</code>).</li><li>Edge-inclusive only up to the tolerance: a hit exactly on an edge inside <code>1e-12</code> is accepted, beyond it rejected.</li><li>Points and vectors are length-3 number arrays.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">rayTriangleIntersect([0.25, 0.25, -1], [0, 0, 1], [0, 0, 0], [1, 0, 0], [0, 1, 0]);
-// =&gt; { point: [0.25, 0.25, 0], t: 1 }</code></pre>
-<h3>Possible Issues</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>rayTriangleIntersect(origin, dir, v0, v1, v2)</code> returns <code>{ point, t }</code> or <code>null</code>.</li><li>The <code>null</code> cases: ray parallel to the triangle's plane (<code>|det| &lt; 1e-12</code>), barycentric rejection (<code>u &lt; 0</code>, <code>v &lt; 0</code>, <code>u + v &gt; 1</code>), or a hit behind the origin (<code>t &lt; 0</code>).</li><li>The determinant tolerance applies only to the parallel test. Barycentric comparisons include the edges and vertices exactly, without a margin.</li><li>Points and vectors are length-3 number arrays.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">rayTriangleIntersect([0.25, 0.25, -1], [0, 0, 1], [0, 0, 0], [1, 0, 0], [0, 1, 0]); // =&gt; { point: [0.25, 0.25, 0], t: 1 }</code></pre>
+<h3 id="possible-issues">Possible Issues</h3>
 <ul><li>A ray through a point outside the triangle returns <code>null</code>:</li></ul>
 <pre><code class="language-ts">rayTriangleIntersect([2, 0.25, -1], [0, 0, 1], [0, 0, 0], [1, 0, 0], [0, 1, 0]); // =&gt; null</code></pre>
-<h2>See Also</h2>
-<p><code>rayPlaneIntersect</code> drops the triangle bounds; <code>segmentSegmentClosest</code> handles segment pairs.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="rayPlaneIntersect.html"><code>rayPlaneIntersect</code></a> drops the triangle bounds; <a href="segmentSegmentClosest.html"><code>segmentSegmentClosest</code></a> handles segment pairs.</p>
 </div>
 </body>
 </html>

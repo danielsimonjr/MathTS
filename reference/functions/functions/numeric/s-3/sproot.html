@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; sproot</div>
 </header>
-<h1>sproot</h1>
+<h1 id="sproot">sproot</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/dierckx-splines/spline-calculus.ts"><code>functions/src/numeric/dierckx-splines/spline-calculus.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,15 +58,15 @@ sproot(tck: CurveTckInput, mest?: number): number[] | number[][]
 sproot(tck: CurveTckInput, mest?: number): number[] | number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../s-2/spalde.html"><code>spalde</code></a> · <a href="../s-2/splantider.html"><code>splantider</code></a> · <a href="../s-2/splder.html"><code>splder</code></a> · <a href="../s-2/splinsert.html"><code>splinsert</code></a> · <a href="../s-2/splint.html"><code>splint</code></a></p>
 <p>Zeros of a spline inside its base interval (SciPy <code>sproot</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>sproot(tck, mest?)</code> returns the increasing zeros of the piecewise polynomial inside the base interval; a constant-zero interval has none, and exceeding the limit <code>mest</code> is an error rather than a truncated list.</li><li>A cubic with at least 8 knots is expected; a curve answers one list per coordinate.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The interpolant of cos vanishes at pi/2:</p>
 <pre><code class="language-ts">const r = splrep([0, 0.5, 1, 1.5, 2, 2.5, 3], [0, 0.5, 1, 1.5, 2, 2.5, 3].map(Math.cos), { s: 0 });
 sproot(r); // =&gt; [1.570767568995818]</code></pre>
-<h2>See Also</h2>
-<p><code>fnzeros</code> is the MATLAB-named counterpart, and <code>fnmin</code> locates extrema.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../f-2/fnzeros.html"><code>fnzeros</code></a> is the MATLAB-named counterpart, and <a href="../f-2/fnmin.html"><code>fnmin</code></a> locates extrema.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; kernelMixtureDist</div>
 </header>
-<h1>kernelMixtureDist</h1>
+<h1 id="kernelmixturedist">kernelMixtureDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/parametric-families/data-families.ts"><code>statistics/src/families/parametric-families/data-families.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">kernelMixtureDist(data: ArrayLike&lt;number&gt;, options?: KernelMixtureOptions): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="../e-f/empiricalDist.html"><code>empiricalDist</code></a> · <a href="kernelDist.html"><code>kernelDist</code></a></p>
 <p>Kernel mixture distribution: the exact mixture of one kernel per observation.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>data</code> is finite and non-empty; <code>options.kernel</code> (default <code>'gaussian'</code>), <code>bandwidth</code> and <code>weights</code> are optional.</li><li>The variance is <code>Var(data) + h^2 Var(kernel)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">kernelMixtureDist([0], { bandwidth: 1 }).pdf(0); // =&gt; 0.3989422804014327
 kernelMixtureDist([0], { bandwidth: 1 }).mean; // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../k-l/kernelDist.html"><code>kernelDist</code></a>, <a href="../s/smoothKernelDistribution.html"><code>smoothKernelDistribution</code></a>, <a href="../e-f/empiricalDist.html"><code>empiricalDist</code></a>, and <a href="../m/mixtureDist.html"><code>mixtureDist</code></a>.</p>
 </div>
 </body>

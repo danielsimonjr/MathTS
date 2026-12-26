@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; MellinConvolve</div>
 </header>
-<h1>MellinConvolve</h1>
+<h1 id="mellinconvolve">MellinConvolve</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/integral-transforms/mellin-transforms.ts"><code>functions/src/cas/integral-transforms/mellin-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">MellinConvolve(f: string, g: string, x: string, y: string): string</code></pre>
 <p><strong>See Also:</strong> <a href="../i-1/InverseMellinTransform.html"><code>InverseMellinTransform</code></a> · <a href="MellinTransform.html"><code>MellinTransform</code></a></p>
 <p>The Mellin convolution of two expressions.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>MellinConvolve(f, g, x, y)</code> computes <code>integral from 0 to infinity of f(x)*g(y/x)/x dx</code>, as a function of <code>y</code>.</li><li>It is the inverse Mellin transform of the product of the transforms of <code>f</code> and <code>g</code>, so both need a transform with a common strip.</li><li>Throws NoClosedFormError when no rule applies or the integral diverges.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">MellinConvolve('exp(-x)', 'exp(-2*x)', 'x', 'y'); // =&gt; '2*besselK(0, 2*sqrt(y)*sqrt(2))'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="MellinTransform.html"><code>MellinTransform</code></a>, <a href="../i-1/InverseMellinTransform.html"><code>InverseMellinTransform</code></a>, <a href="../t-z/UnilateralConvolve.html"><code>UnilateralConvolve</code></a>.</p>
 </div>
 </body>

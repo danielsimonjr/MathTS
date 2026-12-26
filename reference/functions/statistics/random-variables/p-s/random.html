@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">random-variables</a> &rsaquo; random</div>
 </header>
-<h1>random</h1>
+<h1 id="random">random</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/random-variables/random.ts"><code>statistics/src/random-variables/random.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -58,16 +58,16 @@ random(args_0: number, args_1: number): number
 random(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="pickRandom.html"><code>pickRandom</code></a> · <a href="randomInt.html"><code>randomInt</code></a> · <a href="seedProbabilityRng.html"><code>seedProbabilityRng</code></a></p>
 <p>Uniform random numbers from the shared seeded generator.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Signatures: <code>random()</code> draws in [0, 1), <code>random(max)</code> in [0, max), <code>random(min, max)</code> in [min, max); <code>max &lt; min</code> throws.</li><li>A size (an array of dimension lengths or a matrix) fills an array or matrix of that size: <code>random([2, 2], min, max)</code>.</li><li>Bigint arguments give integer draws; <code>random</code> re-seeds through <code>seedProbabilityRng</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">seedProbabilityRng(1);
 random(); // =&gt; 0.2694488477791326
 random(100); // =&gt; 43.440878183925165
 random(30, 40); // =&gt; 38.74077930087387
 random([2, 2]); // =&gt; [[0.24815964810523447, 0.5475022964720837], [0.5186533177082818, 0.7480239601540962]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="randomInt.html"><code>randomInt</code></a> draws integers, <a href="pickRandom.html"><code>pickRandom</code></a> samples from arrays, and <a href="seedProbabilityRng.html"><code>seedProbabilityRng</code></a> re-seeds the process.</p>
 </div>
 </body>

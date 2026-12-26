@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; tanhSinh</div>
 </header>
-<h1>tanhSinh</h1>
+<h1 id="tanhsinh">tanhSinh</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/quadrature/rules-and-multiple-integrals.ts"><code>functions/src/numeric/quadrature/rules-and-multiple-integrals.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -61,14 +61,14 @@ tanhSinh(f: (x: NumericOrUnit) =&gt; NumericOrUnit, a: NumericOrUnit, b: Numeric
 tanhSinh(f: (x: never) =&gt; unknown, a: NumericOrUnit, b: NumericOrUnit, opts: TanhSinhOptions = {}): QuadResult | UnitQuadResult</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/clenshawCurtis.html"><code>clenshawCurtis</code></a> · <a href="../d/dblquad.html"><code>dblquad</code></a> · <a href="../i/integral2.html"><code>integral2</code></a> · <a href="../i/integral3.html"><code>integral3</code></a> · <a href="../n/nquad.html"><code>nquad</code></a> · <a href="../q/quad2d.html"><code>quad2d</code></a> · <a href="tplquad.html"><code>tplquad</code></a></p>
 <p>Tanh-sinh (double-exponential) quadrature.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>tanhSinh(f, a, b, opts?)</code> integrates the scalar or unit-bearing integrand over finite or infinite limits by the double-exponential rule, whose endpoint-zero nodes tame endpoint singularities; the result <code>{ value, error, converged }</code> carries the estimate.</li><li>Tolerances, the level cap and the unit adapter ride on <code>opts</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The sine integral over a unit interval:</p>
 <pre><code class="language-ts">tanhSinh(Math.sin, 0, 1).value; // =&gt; 0.45969769413186046</code></pre>
-<h2>See Also</h2>
-<p><a href="../c-1/clenshawCurtis.html"><code>clenshawCurtis</code></a> and <code>romb</code> cover smooth finite intervals, and <code>quadgk</code> adapts.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../c-1/clenshawCurtis.html"><code>clenshawCurtis</code></a> and <a href="../r-1/romb.html"><code>romb</code></a> cover smooth finite intervals, and <a href="../q/quadgk.html"><code>quadgk</code></a> adapts.</p>
 </div>
 </body>
 </html>

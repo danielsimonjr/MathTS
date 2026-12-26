@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; PopovDecomposition</div>
 </header>
-<h1>PopovDecomposition</h1>
+<h1 id="popovdecomposition">PopovDecomposition</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/exact-forms/polynomial-forms.ts"><code>matrix/src/operations/exact-forms/polynomial-forms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,17 +57,17 @@ th { background: var(--surface); }
 PopovDecomposition(A: PolynomialMatrixInput, options?: PolynomialMatrixOptions): PopovDecompositionResult</code></pre>
 <p><strong>See Also:</strong> <a href="PolynomialHermiteDecomposition.html"><code>PolynomialHermiteDecomposition</code></a> · <a href="PolynomialHermiteReduce.html"><code>PolynomialHermiteReduce</code></a> · <a href="PolynomialSmithDecomposition.html"><code>PolynomialSmithDecomposition</code></a> · <a href="PolynomialSmithReduce.html"><code>PolynomialSmithReduce</code></a></p>
 <p>Popov (row-reduced) form of a polynomial matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>PopovDecomposition(A, options?)</code> returns <code>{ U, P }</code> with <code>U</code> unimodular and <code>P</code> the Popov form — the row-reduced form with maximal degree separation — of the polynomial matrix <code>A</code> over the chosen variable.</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>options.variable</code> — the polynomial variable (default <code>'x'</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">typeof PopovDecomposition([
   ['x', 0],
   [0, 'x'],
 ]).P; // =&gt; 'object'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="PolynomialSmithDecomposition.html"><code>PolynomialSmithDecomposition</code></a> diagonalizes instead, and <a href="PolynomialHermiteReduce.html"><code>PolynomialHermiteReduce</code></a> gives the column form.</p>
 </div>
 </body>

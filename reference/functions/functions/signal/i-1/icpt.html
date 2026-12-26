@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; icpt</div>
 </header>
-<h1>icpt</h1>
+<h1 id="icpt">icpt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/time-frequency.ts"><code>functions/src/signal/time-frequency.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/time-frequency.ts"><code>signal/src/signal/time-frequency.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">icpt(coeffs: unknown, originalLength?: number): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../c-2/cpt.html"><code>cpt</code></a> · <a href="../e/emd.html"><code>emd</code></a> · <a href="../f-3/fsst.html"><code>fsst</code></a> · <a href="../g-h/hht.html"><code>hht</code></a> · <a href="ifsst.html"><code>ifsst</code></a> · <a href="../p-2/pspectrum.html"><code>pspectrum</code></a> · <a href="../s-2/stftmag2sig.html"><code>stftmag2sig</code></a> · <a href="../u-v/vmd.html"><code>vmd</code></a></p>
 <p>Inverse local cosine packet transform.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>icpt(coeffs, originalLength?)</code> inverts <code>cpt</code> block for block and trims the zero padding with <code>originalLength</code> (the length it fills with the last block, when given).</li><li>The result is the real signal.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const c = cpt([1, 2, 3, 4], { blockSize: 2 });
 icpt(c, 4); // =&gt; [1, 2, 3, 4]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-2/cpt.html"><code>cpt</code></a> is the forward transform.</p>
 </div>
 </body>

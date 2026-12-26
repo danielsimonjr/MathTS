@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; asarray</div>
 </header>
-<h1>asarray</h1>
+<h1 id="asarray">asarray</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/array-creation/coercion.ts"><code>functions/src/typed/array-creation/coercion.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">asarray(a: ArrayCreationInput, options?: ArrayCoercionOptions): unknown[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-1/array.html"><code>array</code></a> · <a href="asarrayChkfinite.html"><code>asarrayChkfinite</code></a> · <a href="ascontiguousarray.html"><code>ascontiguousarray</code></a> · <a href="../c-3/copyArray.html"><code>copyArray</code></a></p>
 <p>Convert input to a plain nested JS array without copying an already-plain nested array.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>a</code> — Scalar, nested array, TypedArray, matrix, or tensor.</li><li>When <code>a</code> is a plain nested JS array with no inner TypedArrays and <code>ndmin</code> is satisfied, the same reference returns.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">asarray(5); // =&gt; [5]
 asarray([[1, 2]]); // =&gt; [[1, 2]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-1/array.html"><code>array</code></a> always copies by default, <a href="asarrayChkfinite.html"><code>asarrayChkfinite</code></a> also checks values.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; polyfitstat</div>
 </header>
-<h1>polyfitstat</h1>
+<h1 id="polyfitstat">polyfitstat</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/regression-fits/polynomial-regression.ts"><code>functions/src/numeric/regression-fits/polynomial-regression.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">polyfitstat(X: PredictorInput, Y: SplineVectorInput, terms: PolynomialTerms, conf = 0.95): PolynomialFitStatistics</code></pre>
 <p><strong>See Also:</strong> <a href="polycoeff.html"><code>polycoeff</code></a> · <a href="polyfitc.html"><code>polyfitc</code></a></p>
 <p>Full polynomial regression report.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>polyfitstat(vx, vy, degree)</code> extends the coefficient table of <code>polyfitc</code> with the fit statistics: <code>rSquared</code>, <code>adjustedRSquared</code>, <code>predictedRSquared</code>, <code>press</code>, <code>stdError</code>, the ANOVA block (regression, residual, total) and the per-run diagnostics (leverage, studentized residuals, Cook's distance).</li><li>Every entry of <code>coefficients</code> matches <code>polyfitc</code>'s rows, so the call returns the whole regression report in one object.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A perfect parabola fit reports R-squared 1:</p>
 <pre><code class="language-ts">polyfitstat([0, 1, 2, 3], [0, 1, 4, 9], 2).rSquared; // =&gt; 1
 polyfitstat([0, 1, 2, 3], [0, 1, 4, 9], 2).adjustedRSquared; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="polyfitc.html"><code>polyfitc</code></a> carries the coefficient table alone.</p>
 </div>
 </body>

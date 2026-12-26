@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; prescale</div>
 </header>
-<h1>prescale</h1>
+<h1 id="prescale">prescale</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/state-realizations/canonical.ts"><code>functions/src/control/state-realizations/canonical.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">prescale(sys: LtiModelInput): PrescaleResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a-c/augstate.html"><code>augstate</code></a> · <a href="../a-c/canon.html"><code>canon</code></a> · <a href="../a-c/compreal.html"><code>compreal</code></a> · <a href="../d/drss.html"><code>drss</code></a> · <a href="../d/dsort.html"><code>dsort</code></a> · <a href="../e-h/esort.html"><code>esort</code></a> · <a href="../i-k/imp2exp.html"><code>imp2exp</code></a> · <a href="rss.html"><code>rss</code></a></p>
 <p>Scale the states of a model to improve numerical accuracy.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Powers of two equalize the row and column norms of <code>[A B; C 0]</code> for every state, which is the balancing of SLICOT <code>TB01ID</code>.</li><li>The transfer function does not change, and the scaling itself causes no rounding.</li><li>Returns <code>{ sys, SL, SR }</code> with <code>A_scaled = diag(SL) A diag(SR)</code>.</li><li>A record or model is converted to state space first.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = prescale(
   ss(
     [
@@ -72,7 +72,7 @@ th { background: var(--surface); }
   )
 );
 r.SL.length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-1/ss2ss.html"><code>ss2ss</code></a>, <a href="../a-c/canon.html"><code>canon</code></a>, <a href="../l-m/modalreal.html"><code>modalreal</code></a>.</p>
 </div>
 </body>

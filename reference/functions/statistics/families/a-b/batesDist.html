@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; batesDist</div>
 </header>
-<h1>batesDist</h1>
+<h1 id="batesdist">batesDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/extended-families/uniform-means.ts"><code>statistics/src/families/extended-families/uniform-means.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">batesDist(n: number, a?: number, b?: number): Distribution</code></pre>
 <p>Bates distribution: the mean of <code>n</code> independent uniform variates on <code>[a, b]</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>n</code> is an integer from 1 to 1000; <code>b &gt; a</code>.</li><li>The variance is <code>(b-a)^2/(12 n)</code>.</li><li><code>batesDist(2)</code> is the triangular law.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">batesDist(2).pdf(0.5); // =&gt; 2
 batesDist(2).mean; // =&gt; 0.5
 batesDist(2).variance; // =&gt; 0.041666666666666664</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../t-v/uniformDist.html"><code>uniformDist</code></a>, <a href="../t-v/uniformSumDist.html"><code>uniformSumDist</code></a>, <a href="../t-v/triangularDist.html"><code>triangularDist</code></a>, and <a href="../n-o/normalDist.html"><code>normalDist</code></a>.</p>
 </div>
 </body>

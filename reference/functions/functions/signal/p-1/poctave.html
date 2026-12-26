@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; poctave</div>
 </header>
-<h1>poctave</h1>
+<h1 id="poctave">poctave</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/spectral/octave-bands.ts"><code>functions/src/signal/spectral/octave-bands.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/spectral/octave-bands.ts"><code>signal/src/signal/spectral/octave-bands.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">poctave(x: SignalOrSpectrum, opts?: PoctaveOptions): PoctaveResult</code></pre>
 <p><strong>See Also:</strong> <a href="../f-3/freqoctspace.html"><code>freqoctspace</code></a></p>
 <p>Power in octave bands.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>poctave(x, opts?)</code> filters the signal with a Butterworth band filter for each band and takes the mean square of the output, or integrates a spectrum object <code>{ psd, frequencies }</code> band by band (MATLAB <code>poctave</code>).</li><li>A band whose upper edge is above <code>fs / 2</code> is left out.</li><li>Options include <code>fs</code>, <code>bandsPerOctave</code> per octave (default 1), <code>freqLimits</code> of the center frequencies and <code>filterOrder</code> of the band filters for a signal, with IEC 61672-1 <code>weighting</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">poctave([0, 1, 0, -1], { fs: 64 }).power; // =&gt; [0.00013766890112274784, 0.0006962859088561201, 0.030573591489771845]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-3/freqoctspace.html"><code>freqoctspace</code></a> lays out the bands.</p>
 </div>
 </body>

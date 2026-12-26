@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; shLegendre</div>
 </header>
-<h1>shLegendre</h1>
+<h1 id="shlegendre">shLegendre</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/shifted-orthopoly.ts"><code>functions/src/special/gamma-zeta/shifted-orthopoly.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,11 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">shLegendre(n: number, monic = false): Poly1d</code></pre>
 <p><strong>See Also:</strong> <a href="../y-z/ZernikeR.html"><code>ZernikeR</code></a> · <a href="shChebyt.html"><code>shChebyt</code></a> · <a href="shChebyu.html"><code>shChebyu</code></a> · <a href="shJacobi.html"><code>shJacobi</code></a></p>
 <p>Shifted Legendre polynomial <code>P_n(2x - 1)</code> as a <code>Poly1d</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>scipy.special.sh_legendre</code>, degree up to 400. The coefficient of <code>x^k</code> is <code>(-1)^(n+k) C(n,k) C(n+k,k)</code>.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">shLegendre(2).coeffs; // =&gt; [6, -6, 1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e/evalShLegendre.html"><code>evalShLegendre</code></a>.</p>
 </div>
 </body>

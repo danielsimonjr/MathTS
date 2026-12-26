@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; findGraphPartition</div>
 </header>
-<h1>findGraphPartition</h1>
+<h1 id="findgraphpartition">findGraphPartition</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/graph-partition.ts"><code>functions/src/graph/parity-1660/graph-partition.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">findGraphPartition(input: GraphInput, parts: number | readonly number[] = 2, options: GraphPartitionOptions = {}): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="findMaximumCut.html"><code>findMaximumCut</code></a></p>
 <p>Partition the vertices into parts of nearly equal size with a small cut.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>A number <code>k</code> gives parts whose sizes differ by at most one; a list of proportions sets the sizes, rounded by largest remainder.</li><li>A heuristic finds a first partition, and a branch-and-bound search improves it to an optimum when it finishes within <code>maxSteps</code>, which is the usual case up to about 25 vertices.</li><li>Direction and loops are ignored; the parts come back largest first, each ascending.</li><li><code>parts</code> defaults to <code>2</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">findGraphPartition(pathGraph(4)); // =&gt; [[0,1],[2,3]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="findMaximumCut.html"><code>findMaximumCut</code></a>, <a href="../m-o/minCut.html"><code>minCut</code></a>, <a href="../g-1/graphColoring.html"><code>graphColoring</code></a>.</p>
 </div>
 </body>

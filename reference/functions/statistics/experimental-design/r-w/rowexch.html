@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">experimental-design</a> &rsaquo; rowexch</div>
 </header>
-<h1>rowexch</h1>
+<h1 id="rowexch">rowexch</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/experimental-design/optimal-designs.ts"><code>statistics/src/experimental-design/optimal-designs.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">rowexch(numFactors: number, numRuns: number, model?: DoeModelSpec, opts?: RowExchOptions): RowExchResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a-e/candexch.html"><code>candexch</code></a> · <a href="../a-e/candgen.html"><code>candgen</code></a> · <a href="../a-e/cordexch.html"><code>cordexch</code></a> · <a href="../a-e/daugment.html"><code>daugment</code></a> · <a href="../a-e/dcovary.html"><code>dcovary</code></a> · <a href="../f-q/optimalDOE.html"><code>optimalDOE</code></a></p>
 <p>D-optimal design from candidate generation plus Fedorov exchange (MATLAB <code>rowexch</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rowexch(numFactors, numRuns, model?, opts?)</code> returns <code>{ settings, modelMatrix, rowIndices, logDet, dEfficiency }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">rowexch(2, 4, 'linear').settings.length; // =&gt; 4</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-e/cordexch.html"><code>cordexch</code></a> exchanges coordinates instead of rows.</p>
 </div>
 </body>

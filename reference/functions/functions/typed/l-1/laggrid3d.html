@@ -48,19 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; laggrid3d</div>
 </header>
-<h1>laggrid3d</h1>
+<h1 id="laggrid3d">laggrid3d</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/polynomial/orthogonal-series/laguerre-series.ts"><code>functions/src/typed/polynomial/orthogonal-series/laguerre-series.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">laggrid3d(x: number, y: number, z: number, c: readonly (readonly (readonly number[])[])[]): number
-laggrid3d(x: SeriesOperand, y: SeriesOperand, z: SeriesOperand, c: SeriesOperand): SeriesValue | import(&quot;@danie...</code></pre>
+laggrid3d(x: SeriesOperand, y: SeriesOperand, z: SeriesOperand, c: SeriesOperand): SeriesValue | OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="lag2poly.html"><code>lag2poly</code></a> · <a href="lagadd.html"><code>lagadd</code></a> · <a href="lagcompanion.html"><code>lagcompanion</code></a> · <a href="lagder.html"><code>lagder</code></a> · <a href="lagdiv.html"><code>lagdiv</code></a> · <a href="lagfit.html"><code>lagfit</code></a> · <a href="lagfromroots.html"><code>lagfromroots</code></a> · <a href="laggrid2d.html"><code>laggrid2d</code></a></p>
 <p>Values of a 3-D Laguerre series on the Cartesian product of <code>x</code>, <code>y</code> and <code>z</code>, as <code>numpy.polynomial.laguerre.laggrid3d</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>x</code> — First coordinates.</li><li><code>y</code> — Second coordinates.</li><li><code>z</code> — Third coordinates.</li><li><code>c</code> — Coefficients <code>c[i][j][k]</code>.</li><li>Returns the values, with the shape <code>[...x.shape, ...y.shape, ...z.shape]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">laggrid3d(
   [1, 2],
   [2],
@@ -76,7 +76,7 @@ laggrid3d(x: SeriesOperand, y: SeriesOperand, z: SeriesOperand, c: SeriesOperand
     ],
   ]
 ); // =&gt; [[[2]], [[0]]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="lagadd.html"><code>lagadd</code></a>, <a href="lagsub.html"><code>lagsub</code></a>, <a href="lagmulx.html"><code>lagmulx</code></a>, <a href="lagmul.html"><code>lagmul</code></a> of the same series family.</p>
 </div>
 </body>

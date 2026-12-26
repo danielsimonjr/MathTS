@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; rsmak</div>
 </header>
-<h1>rsmak</h1>
+<h1 id="rsmak">rsmak</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/matlab-forms.ts"><code>functions/src/numeric/splines-and-interpolation/matlab-forms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,16 +58,16 @@ rsmak(shape: RsmakShape, radius?: number, center?: readonly [number, number], an
 rsmak(knotsOrShape: SplineVectorInput | RsmakShape, coefsOrRadius?: readonly (readonly number[])[] | number, center: readonly [number, number] = [0, 0], angles: readonly [number, number] = [0, Math.PI / 2]): RBForm</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/csaps.html"><code>csaps</code></a> · <a href="../c-1/cscvn.html"><code>cscvn</code></a> · <a href="rpmak.html"><code>rpmak</code></a> · <a href="rscvn.html"><code>rscvn</code></a></p>
 <p>Rational spline shape constructor (MATLAB <code>rsmak</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rsmak(knots, coefs)</code> builds a rational B-form from the knot vector and the <code>[dim + 1, number]</code> coefficient stack (last row the weights); the shape calls <code>rsmak('circle', radius?, center?)</code> and <code>rsmak('arc', radius?, center?, angles?)</code> preset the standard NURBS circles and arcs.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A radius-2 circle as a rational B-form:</p>
 <pre><code class="language-ts">rsmak('circle', 2).dim; // =&gt; 2</code></pre>
 <p>A half-arc of the same radius:</p>
 <pre><code class="language-ts">rsmak('arc', 2, [0, 0], [0, Math.PI]).number; // =&gt; 5</code></pre>
-<h2>See Also</h2>
-<p><code>cscvn</code> fits through points, and <code>rpmak</code> is the piecewise-rational builder.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../c-1/cscvn.html"><code>cscvn</code></a> fits through points, and <a href="rpmak.html"><code>rpmak</code></a> is the piecewise-rational builder.</p>
 </div>
 </body>
 </html>

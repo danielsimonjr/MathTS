@@ -48,21 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">api-bindings</a> &rsaquo; kldivergence</div>
 </header>
-<h1>kldivergence</h1>
+<h1 id="kldivergence">kldivergence</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/api-bindings/bindings.ts"><code>statistics/src/api-bindings/bindings.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
-<p><strong>Usage</strong></p>
-<pre><code class="language-ts">kldivergence(name: string, signatures: { [x: string]: (...args: never[]) =&gt; unknown; } | TypedFunction, ...moreSignatures: Array&lt;{ [x: string]: (...args: never[]) =&gt; unknown; } | import(&quot;@daniel...
-kldivergence(...args: unknown[]): unknown</code></pre>
+<p><strong>Usage</strong> (registered argument types)</p>
+<pre><code class="language-text">kldivergence(Array, Array)
+kldivergence(Matrix, Array)
+kldivergence(Array, Matrix)
+kldivergence(Matrix, Matrix)</code></pre>
 <p><strong>See Also:</strong> <a href="corr.html"><code>corr</code></a> · <a href="gamma.html"><code>gamma</code></a> · <a href="mad.html"><code>mad</code></a> · <a href="median.html"><code>median</code></a> · <a href="mode.html"><code>mode</code></a> · <a href="prod.html"><code>prod</code></a> · <a href="quantileSeq.html"><code>quantileSeq</code></a></p>
 <p>Kullback-Leibler divergence <code>D(P || Q)</code> of two discrete distributions.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>kldivergence(P, Q)</code> takes two probability vectors of equal length; the base is the natural logarithm, so the unit is the nat.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">kldivergence([0.5, 0.5], [0.9, 0.1]); // =&gt; 0.5108256237659907</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="jsDivergence.html"><code>jsDivergence</code></a> is the symmetric form; <a href="entropy.html"><code>entropy</code></a> is the self-divergence.</p>
 </div>
 </body>

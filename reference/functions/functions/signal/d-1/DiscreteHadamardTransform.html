@@ -48,23 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; DiscreteHadamardTransform</div>
 </header>
-<h1>DiscreteHadamardTransform</h1>
+<h1 id="discretehadamardtransform">DiscreteHadamardTransform</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/transforms/orthogonal-matrices.ts"><code>functions/src/signal/transforms/orthogonal-matrices.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/transforms/orthogonal-matrices.ts"><code>signal/src/signal/transforms/orthogonal-matrices.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">DiscreteHadamardTransform(data: readonly number[] | Float64Array, options?: HadamardTransformOptions): number[]
-DiscreteHadamardTransform(data: ReadonlyArray&lt;readonly number[]&gt;, options?: HadamardTransformOptions): number[][]
-DiscreteHadamardTransform(data: unknown, options: HadamardTransformOptions = {}): number[] | number[][]</code></pre>
+DiscreteHadamardTransform(data: ReadonlyArray&lt;readonly number[]&gt;, options?: HadamardTransformOptions): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../f-1/FourierDCTMatrix.html"><code>FourierDCTMatrix</code></a> · <a href="../f-1/FourierDSTMatrix.html"><code>FourierDSTMatrix</code></a></p>
 <p>Orthonormal discrete Hadamard (Walsh) transform.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>DiscreteHadamardTransform(data, options?)</code> applies the Hadamard transform, which is its own inverse; a length that is not a power of 2 gets zeros at the end.</li><li>A vector gives a vector; a matrix transforms along its last axis.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">DiscreteHadamardTransform([1, 2, 3, 4]); // =&gt; [5, -2, 0, -1]</code></pre>
-<h2>See Also</h2>
-<p><a href="../w-y/walsh.html"><code>Walsh</code></a> is the Mathcad form of the same basis.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../w-y/walsh.html"><code>walsh</code></a> is the Mathcad form of the same basis.</p>
 </div>
 </body>
 </html>

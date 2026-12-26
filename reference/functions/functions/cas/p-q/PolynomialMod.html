@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; PolynomialMod</div>
 </header>
-<h1>PolynomialMod</h1>
+<h1 id="polynomialmod">PolynomialMod</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/polynomial-algebra/polynomial-division.ts"><code>functions/src/cas/polynomial-algebra/polynomial-division.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">PolynomialMod(p: string | number, m: string | number | bigint | readonly (string | number | bigint)[]): string</code></pre>
 <p><strong>See Also:</strong> <a href="PolynomialExtendedGCD.html"><code>PolynomialExtendedGCD</code></a> · <a href="PolynomialQuotientRemainder.html"><code>PolynomialQuotientRemainder</code></a> · <a href="PolynomialReduce.html"><code>PolynomialReduce</code></a> · <a href="PolynomialReduction.html"><code>PolynomialReduction</code></a> · <a href="polynomialReduce-2.html"><code>polynomialReduce</code></a></p>
 <p>Reduce a polynomial modulo an integer or polynomials.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>PolynomialMod(p, m)</code> reduces the coefficients of <code>p</code> modulo an integer <code>m</code> (to <code>0 .. m-1</code>; it need not be prime, but must be coprime to the denominators) and subtracts polynomial moduli, times a polynomial, as long as their leading monomial divides a monomial.</li><li>A polynomial whose leading coefficient holds a symbol never causes a division by that symbol.</li><li><code>m</code> is an integer, a polynomial, or a list of them.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">PolynomialMod('3*x^2 + 2*x + 1', 2); // =&gt; 'x^2 + 1'
 PolynomialMod('x^2', 'a*x + 1'); // =&gt; 'x^2'
 PolynomialMod('x^3 + 1', ['x^2 + 1', 5]); // =&gt; '4*x + 1'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="PolynomialQuotientRemainder.html"><code>PolynomialQuotientRemainder</code></a>, <a href="PolynomialReduce.html"><code>PolynomialReduce</code></a>, <a href="../f-1/Factor.html"><code>Factor</code></a>.</p>
 </div>
 </body>

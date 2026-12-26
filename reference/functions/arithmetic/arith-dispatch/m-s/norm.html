@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">arith-dispatch</a> &rsaquo; norm</div>
 </header>
-<h1>norm</h1>
+<h1 id="norm">norm</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/arith-dispatch/rounding-modular.ts"><code>arithmetic/src/arith-dispatch/rounding-modular.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,16 +60,16 @@ norm(args_0: number): number
 norm(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../a-l/ceil.html"><code>ceil</code></a> · <a href="../a-l/fix.html"><code>fix</code></a> · <a href="../a-l/floor.html"><code>floor</code></a> · <a href="../a-l/floorDivide.html"><code>floorDivide</code></a> · <a href="../a-l/gcd.html"><code>gcd</code></a> · <a href="../a-l/lcm.html"><code>lcm</code></a> · <a href="mod.html"><code>mod</code></a> · <a href="round.html"><code>round</code></a></p>
 <p>Norm of a scalar, vector, or matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>norm(x)</code> returns the absolute value for a scalar and the 2-norm for a vector.</li><li>Vector <code>p</code> values include <code>0</code>, positive and negative numbers, <code>Infinity</code>, and <code>-Infinity</code>; <code>'inf'</code> and <code>'-inf'</code> are aliases.</li><li>Matrix norms include the spectral 2-norm (default), <code>1</code>, <code>-1</code>, <code>Infinity</code>, <code>-Infinity</code>, <code>'fro'</code>, and <code>'nuc'</code>.</li><li>The options object supports <code>ord</code>, <code>p</code>, <code>axis</code>, and <code>keepdims</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">norm([3, 4]); // =&gt; 5
 norm(new Complex(3, -4)); // =&gt; 5</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">norm([1, 2, -3], Infinity); // =&gt; 3
 norm([1, 2, -3], -Infinity); // =&gt; 1</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">norm(
   [
     [1, 2],
@@ -77,8 +77,8 @@ norm([1, 2, -3], -Infinity); // =&gt; 1</code></pre>
   ],
   'fro'
 ); // =&gt; 5.477225575051661</code></pre>
-<h2>See Also</h2>
-<p><code>abs</code>, <code>dot</code>, <code>hypot</code>, and <code>singularValues</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../a-l/abs.html"><code>abs</code></a>, <a href="../a-l/dot.html"><code>dot</code></a>, <a href="../../../trigonometry/trig-dispatch/c-s/hypot.html"><code>hypot</code></a>, and <a href="../../../functions/typed/s-2/singularValues.html"><code>singularValues</code></a>.</p>
 </div>
 </body>
 </html>

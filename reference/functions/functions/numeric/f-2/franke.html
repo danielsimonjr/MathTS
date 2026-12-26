@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; franke</div>
 </header>
-<h1>franke</h1>
+<h1 id="franke">franke</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/surfaces-and-smoothing.ts"><code>functions/src/numeric/splines-and-interpolation/surfaces-and-smoothing.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -59,14 +59,14 @@ franke(x: readonly (readonly number[])[], y: readonly (readonly number[])[]): nu
 franke(x: number | SplineVectorInput | readonly (readonly number[])[], y: number | SplineVectorInput | readonly (readonly number[])[]): number | number[] | number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../e/EstimatedBackground.html"><code>EstimatedBackground</code></a> · <a href="../d/datastats.html"><code>datastats</code></a> · <a href="../s-2/smooth.html"><code>smooth</code></a></p>
 <p>The Franke bivariate test function.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>franke(x, y)</code> evaluates Frank's 1979 two-gaussian-and-two-edge blending function on the unit square, the standard surface for testing 2-D interpolation and fitting.</li><li>Values stay in about <code>[0, 1.2]</code> for inputs in <code>[0, 1]</code>; outside the square the formula extends smoothly.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>At the center of the square:</p>
 <pre><code class="language-ts">franke(0.5, 0.5); // =&gt; 0.3257620892806842</code></pre>
-<h2>See Also</h2>
-<p><code>griddatan</code> and <code>Bicubic2D</code> interpolate scattered and gridded surfaces such as this one.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../g-h/griddatan.html"><code>griddatan</code></a> and <a href="../b-1/Bicubic2D.html"><code>Bicubic2D</code></a> interpolate scattered and gridded surfaces such as this one.</p>
 </div>
 </body>
 </html>

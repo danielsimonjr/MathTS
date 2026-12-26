@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; convmtx2</div>
 </header>
-<h1>convmtx2</h1>
+<h1 id="convmtx2">convmtx2</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-core/geometry-matrix.ts"><code>functions/src/image/img-core/geometry-matrix.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-core/geometry-matrix.ts"><code>image/src/img-core/geometry-matrix.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">convmtx2(H: Image2D, mOrDims: number | readonly [number, number], n?: number): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="centerOfMass.html"><code>centerOfMass</code></a></p>
 <p>2-D convolution matrix for kernel <code>H</code> acting on an <code>m x n</code> image, in MATLAB <code>convmtx2</code> layout.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>convmtx2(H, [m, n])</code> (or <code>convmtx2(H, m, n)</code>) returns <code>T</code> of shape <code>((p + m - 1)(q + n - 1)) x (m * n)</code> for a <code>p x q</code> kernel, so <code>T @ x</code> reproduces <code>conv2(H, X)</code> for <code>x = X(:)</code> in MATLAB column-major order.</li><li>The matrix is dense: <code>T</code> grows as <code>O((p + m)(q + n) <em> m </em> n)</code>, so build it only for small tiles; FFT convolution via <a href="../i-4/imfilter.html"><code>imfilter</code></a> or <a href="../n-q/ndConvolve.html"><code>ndConvolve</code></a> is the fast path for large images.</li><li>Kernel rows map through <code>H(hr, hc)</code> at output row <code>(c + hc) <em> (p + m - 1) + (r + hr)</code> for pixel column index <code>colIdx = c </em> m + r</code> — the MATLAB column-major convention, not row-major <code>r * n + c</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">convmtx2(
   [
     [1, 1],
@@ -68,7 +68,7 @@ th { background: var(--surface); }
   1,
   2
 ); // =&gt; [[1,0],[1,0],[1,1],[1,1],[0,1],[0,1]]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>The matrix shape is <code>((p + m - 1)(q + n - 1)) x (m * n)</code>.</p>
 <pre><code class="language-ts">convmtx2(
   [
@@ -84,7 +84,7 @@ convmtx2(
   ],
   [2, 2]
 )[0].length; // =&gt; 4</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-q/ndConvolve.html"><code>ndConvolve</code></a> and <a href="../i-4/imfilter.html"><code>imfilter</code></a> convolve without materialising a matrix, which is the fast path for real images.</p>
 </div>
 </body>

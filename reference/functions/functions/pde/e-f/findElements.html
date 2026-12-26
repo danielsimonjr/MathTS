@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; findElements</div>
 </header>
-<h1>findElements</h1>
+<h1 id="findelements">findElements</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-mesh/mesh-queries.ts"><code>functions/src/pde/pde-mesh/mesh-queries.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">findElements(mesh: FEMesh, queryType: 'box' | 'radius' | 'region' | 'attached', ...args: unknown[]): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="findNodes.html"><code>findNodes</code></a> · <a href="../g-l/generateMesh.html"><code>generateMesh</code></a> · <a href="../g-l/initmesh.html"><code>initmesh</code></a></p>
 <p>Finds mesh elements by a topological or geometric query.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>findElements(mesh, queryType, ...args)</code> supports <code>'box'</code>, <code>'radius'</code>, <code>'region'</code> and <code>'attached'</code>: the box and radius queries select by coordinates, the region query by boundary edge (2-D) or face (3-D) IDs, and the attached query by node IDs.</li><li>Returns the sorted list of matching 1-based element IDs.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const g = fegeometry({ shape: 'rectangle', x: [0, 2], y: [0, 1] });
 const mesh = generateMesh(g, { GeometricOrder: 'linear' });
 findElements(mesh, 'box', [0, 0.6], [0, 0.6]).length; // =&gt; 12</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="findNodes.html"><code>findNodes</code></a> is the node counterpart, and <a href="../m-n/meshQuality.html"><code>meshQuality</code></a> scores elements.</p>
 </div>
 </body>

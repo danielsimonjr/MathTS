@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; sphericalShell</div>
 </header>
-<h1>sphericalShell</h1>
+<h1 id="sphericalshell">sphericalShell</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/p4-shapes-winding.ts"><code>geometry/src/regions/p4-shapes-winding.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">sphericalShell(center?: readonly number[], radii?: number | readonly [number, number]): SphericalShellRegion</code></pre>
 <p><strong>See Also:</strong> <a href="solidRegionQ.html"><code>solidRegionQ</code></a> · <a href="spatialObservationRegionQ.html"><code>spatialObservationRegionQ</code></a> · <a href="sphere.html"><code>sphere</code></a> · <a href="sssTriangle.html"><code>sssTriangle</code></a> · <a href="../t-y/tetrahedron.html"><code>tetrahedron</code></a> · <a href="../t-y/torus.html"><code>torus</code></a> · <a href="../t-y/triangleCenter.html"><code>triangleCenter</code></a> · <a href="../t-y/tube.html"><code>tube</code></a></p>
 <p>Volume between two concentric spheres (Mathematica <code>SphericalShell</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>sphericalShell(center, [rInner, rOuter])</code>; a scalar <code>r</code> is read as <code>[r / 2, r]</code> like <code>annulus</code>.</li><li>The measure is <code>4 pi (rOuter^3 - rInner^3) / 3</code> in 3-D.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">sphericalShell([0, 0, 0], [0.5, 1]).kind; // =&gt; &quot;sphericalShell&quot;</code></pre>
-<h2>See Also</h2>
-<p><code>sphere</code>, <code>filledTorus</code>, and <code>torus</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="sphere.html"><code>sphere</code></a>, <a href="../d-f/filledTorus.html"><code>filledTorus</code></a>, and <a href="../t-y/torus.html"><code>torus</code></a>.</p>
 </div>
 </body>
 </html>

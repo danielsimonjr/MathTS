@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">trig-dispatch</a> &rsaquo; pol2cart</div>
 </header>
-<h1>pol2cart</h1>
+<h1 id="pol2cart">pol2cart</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-trigonometry"><code>@danielsimonjr/mathts-trigonometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/trigonometry/src/trig-dispatch/coordinates.ts"><code>trigonometry/src/trig-dispatch/coordinates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,19 +60,28 @@ pol2cart(theta: number, rho: Float64Array): Cartesian2DCoordinates&lt;Float64Arr
 pol2cart(theta: Float64Array | number, rho: Float64Array | number, z: Float64Array | number): Cartesian3DCoordinates&lt;Float64Array | number&gt;
 pol2cart(theta: number[], rho: number[] | number): Cartesian2DCoordinates&lt;number[]&gt;
 pol2cart(theta: number, rho: number[]): Cartesian2DCoordinates&lt;number[]&gt;
-pol2cart(theta: number[] | number, rho: number[] | number, z: number[] | number): Cartesian3DCoordinates&lt;number[] | number&gt;</code></pre>
+pol2cart(theta: number[] | number, rho: number[] | number, z: number[] | number): Cartesian3DCoordinates&lt;number[] | number&gt;
+pol2cart(theta: number[][], rho: number[][] | number): Cartesian2DCoordinates&lt;number[][]&gt;
+pol2cart(theta: number, rho: number[][]): Cartesian2DCoordinates&lt;number[][]&gt;
+pol2cart(theta: DenseMatrix, rho: DenseMatrix | number): Cartesian2DCoordinates&lt;DenseMatrix&gt;
+pol2cart(theta: number, rho: DenseMatrix): Cartesian2DCoordinates&lt;DenseMatrix&gt;
+pol2cart(theta: SparseMatrix, rho: SparseMatrix | number): Cartesian2DCoordinates&lt;SparseMatrix&gt;
+pol2cart(theta: number, rho: SparseMatrix): Cartesian2DCoordinates&lt;SparseMatrix&gt;
+pol2cart(theta: TrigMatrix, rho: TrigMatrix | number): Cartesian2DCoordinates&lt;TrigMatrix&gt;
+pol2cart(theta: NumericCollection, rho: NumericCollection): Cartesian2DCoordinates&lt;NumericCollection&gt;
+pol2cart(theta: NumericCollection, rho: NumericCollection, z: NumericCollection): Cartesian3DCoordinates&lt;NumericCollection&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="cart2pol.html"><code>cart2pol</code></a> · <a href="cart2sph.html"><code>cart2sph</code></a> · <a href="sph2cart.html"><code>sph2cart</code></a></p>
 <p>Convert polar (<code>pol2cart(theta, rho)</code>) or cylindrical (<code>pol2cart(theta, rho, z)</code>) coordinates to Cartesian.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>x = rho <em> cos(theta)</code>, <code>y = rho </em> sin(theta)</code>; a third argument <code>z</code> is preserved for cylindrical output.</li><li>Supports scalars, <code>Float64Array</code>, nested arrays, and matrices with scalar broadcasting.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">pol2cart(Math.PI / 2, 1).y; // =&gt; 1
 pol2cart(0, 1).x; // =&gt; 1</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <pre><code class="language-ts">pol2cart(Math.PI / 2, 1).x; // =&gt; 6.123233995736766e-17</code></pre>
-<h2>See Also</h2>
-<p><code>cart2pol</code>, <code>sph2cart</code>, and <code>cart2sph</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="cart2pol.html"><code>cart2pol</code></a>, <a href="sph2cart.html"><code>sph2cart</code></a>, and <a href="cart2sph.html"><code>cart2sph</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; c2d</div>
 </header>
-<h1>c2d</h1>
+<h1 id="c2d">c2d</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/model-data/discretization.ts"><code>functions/src/control/model-data/discretization.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">c2d(sys: LtiModelInput, Ts: number, method: C2dMethod | C2dOptions = 'zoh'): LtiModel</code></pre>
 <p><strong>See Also:</strong> <a href="../d/d2c.html"><code>d2c</code></a> · <a href="../d/d2d.html"><code>d2d</code></a> · <a href="../t-z/toContinuousTimeModel.html"><code>toContinuousTimeModel</code></a></p>
 <p>Convert a continuous-time model to discrete time.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>'zoh'</code> (default) and <code>'foh'</code> are exact for piecewise-constant and piecewise-linear inputs.</li><li><code>'tustin'</code>, <code>'bilinear'</code> and <code>'prewarp'</code> substitute <code>s = beta (z - 1)/(z + 1)</code>, and <code>'matched'</code> maps poles and zeros by <code>exp(s Ts)</code> and matches the DC gain.</li><li><code>'impulse'</code>, <code>'forward'</code> and <code>'backward'</code> are the remaining methods.</li><li>The model type is kept, and a delay that is a whole multiple of <code>Ts</code> becomes a sample delay.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const d = c2d(tf([1], [1, 1]), 0.1);
 d.den; // =&gt; [1,-0.9048374180359595]
 d.dt; // =&gt; 0.1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d/d2c.html"><code>d2c</code></a>, <a href="../d/d2d.html"><code>d2d</code></a>, <a href="../e-h/filt.html"><code>filt</code></a>, <a href="../t-z/toContinuousTimeModel.html"><code>toContinuousTimeModel</code></a>.</p>
 </div>
 </body>

@@ -48,22 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; wdf2allpass</div>
 </header>
-<h1>wdf2allpass</h1>
+<h1 id="wdf2allpass">wdf2allpass</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/frequency-transforms/coupled-allpass.ts"><code>functions/src/signal/frequency-transforms/coupled-allpass.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/frequency-transforms/coupled-allpass.ts"><code>signal/src/signal/frequency-transforms/coupled-allpass.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">wdf2allpass(w: readonly number[]): number[]
-wdf2allpass(w: Sections): number[][]
-wdf2allpass(w: readonly number[] | Sections): number[] | number[][]</code></pre>
+wdf2allpass(w: Sections): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../a/allpass2wdf.html"><code>allpass2wdf</code></a> · <a href="../c-1/ca2tf.html"><code>ca2tf</code></a> · <a href="../c-2/cl2tf.html"><code>cl2tf</code></a> · <a href="../i-2/iirpowcomp.html"><code>iirpowcomp</code></a> · <a href="../t/tf2ca.html"><code>tf2ca</code></a> · <a href="../t/tf2cl.html"><code>tf2cl</code></a></p>
 <p>Wave digital filter coefficients to allpass coefficients.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>wdf2allpass(w)</code> turns the reflection coefficients of <code>allpass2wdf</code> back into the allpass denominator coefficients (MATLAB <code>wdf2allpass</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">wdf2allpass([0.25, 0.4]); // =&gt; [0.5, 0.25]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a/allpass2wdf.html"><code>allpass2wdf</code></a> is the forward map.</p>
 </div>
 </body>

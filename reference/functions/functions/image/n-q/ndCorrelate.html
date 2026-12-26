@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; ndCorrelate</div>
 </header>
-<h1>ndCorrelate</h1>
+<h1 id="ndcorrelate">ndCorrelate</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-spatial/nd-convolve.ts"><code>functions/src/image/img-spatial/nd-convolve.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-spatial/nd-convolve.ts"><code>image/src/img-spatial/nd-convolve.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">ndCorrelate(input: NDImage, weights: NDImage, options: NDFilterOptions = {}): NDImage</code></pre>
+<pre><code class="language-ts">ndCorrelate(input: NDImage, weights: NDImage, options?: NDFilterOptions): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="../c/convolveND.html"><code>convolveND</code></a> · <a href="../c/correlateND.html"><code>correlateND</code></a> · <a href="../i-4/imfilter.html"><code>imfilter</code></a> · <a href="ndConvolve.html"><code>ndConvolve</code></a></p>
 <p>Multidimensional correlation with SciPy boundary modes (<code>scipy.ndimage.correlate</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ndCorrelate(input, weights, options?)</code> slides the kernel (flipped in neither axis) over the input with mode <code>'reflect'</code> (default), <code>'constant'</code> (<code>cval</code>), <code>'nearest'</code>, <code>'mirror'</code>, or <code>'wrap'</code>, and a per-axis <code>origin</code> offset.</li><li>Kernel and input must share rank; empty weights throw; the output has the input's shape.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A symmetric impulse row returns the kernel.</p>
 <pre><code class="language-ts">ndCorrelate([0, 0, 9, 0, 0], [1, 2, 1], { mode: 'constant', cval: 0 }); // =&gt; [0,9,18,9,0]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="ndConvolve.html"><code>ndConvolve</code></a> flips the kernel first, and <a href="../i-4/imfilter.html"><code>imfilter</code></a> is the MATLAB surface.</p>
 </div>
 </body>

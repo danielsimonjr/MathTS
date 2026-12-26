@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">shapes</a> &rsaquo; distanceND</div>
 </header>
-<h1>distanceND</h1>
+<h1 id="distancend">distanceND</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/shapes/distances.ts"><code>geometry/src/shapes/distances.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">distanceND(aInput: ScientificVector, bInput: ScientificVector): f64</code></pre>
 <p><strong>See Also:</strong> <a href="distance2D.html"><code>distance2D</code></a> · <a href="distance3D.html"><code>distance3D</code></a> · <a href="distancePointToLine2D.html"><code>distancePointToLine2D</code></a></p>
 <p>Euclidean distance between two N-dimensional points.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Sums squares over <code>min(a.length, b.length)</code> dimensions; extra coordinates of the longer vector are ignored.</li><li>The normal range takes the fast <code>sqrt</code> path; subnormal sums fall back to <code>scaledDistance</code>, which neither loses digits nor overflows (#1259, #1280).</li><li>Coincident points return exactly <code>0</code>; a non-array input keeps the <code>0</code> of an empty loop — lengths are not validated.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">distanceND([1, 2, 3, 4], [2, 4, 6, 8]); // =&gt; 5.477225575051661</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">distanceND([0, 0, 0], [1, 0, 0, 0]); // =&gt; 1</code></pre>
 <p>The fourth coordinate of the longer vector does not enter the sum.</p>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <ul><li>Mismatched lengths are silently truncated to the shorter one rather than rejected.</li></ul>
-<h2>See Also</h2>
-<p><code>distance2D</code> and <code>distance3D</code> are the fixed-dimension fast forms; <code>distanceMatrix</code> computes all pairs.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="distance2D.html"><code>distance2D</code></a> and <a href="distance3D.html"><code>distance3D</code></a> are the fixed-dimension fast forms; <a href="distanceMatrix.html"><code>distanceMatrix</code></a> computes all pairs.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; bcTree</div>
 </header>
-<h1>bcTree</h1>
+<h1 id="bctree">bcTree</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1659/biconnected-dominators.ts"><code>functions/src/graph/parity-1659/biconnected-dominators.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">bcTree(input: GraphInput): BlockCutTreeResult</code></pre>
 <p><strong>See Also:</strong> <a href="biconnectedComponents.html"><code>biconnectedComponents</code></a> · <a href="../c/cycleBasis.html"><code>cycleBasis</code></a> · <a href="../d/dominatorTreeGraph.html"><code>dominatorTreeGraph</code></a> · <a href="../d/dominatorVertexList.html"><code>dominatorVertexList</code></a> · <a href="../m-o/matchPairs.html"><code>matchPairs</code></a></p>
 <p>Block-cut tree of an undirected graph (MATLAB <code>bctree</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>{ tree, cutVertices, blocks, edgeBlocks }</code>.</li><li>Cut-vertex nodes occupy indices <code>0 .. cutVertices.length - 1</code> and carry <code>attributes.kind === 'cut'</code>; block nodes follow and carry <code>'block'</code>.</li><li>An edge joins a cut vertex to each block that contains it.</li><li>The blocks and cut vertices come from <a href="biconnectedComponents.html"><code>biconnectedComponents</code></a>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const t = bcTree(pathGraph(4));
 numNodes(t.tree); // =&gt; 5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="biconnectedComponents.html"><code>biconnectedComponents</code></a>, <a href="bcTree.html"><code>bcTree</code></a>.</p>
 </div>
 </body>

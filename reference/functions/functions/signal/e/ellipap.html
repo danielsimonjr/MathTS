@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; ellipap</div>
 </header>
-<h1>ellipap</h1>
+<h1 id="ellipap">ellipap</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/iir-design.ts"><code>functions/src/signal/filters/iir-design.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/iir-design.ts"><code>signal/src/signal/filters/iir-design.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">ellipap(N: number, rp: number, rs: number): ZpkFilter</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bilinear.html"><code>bilinear</code></a> · <a href="../b-2/buttord.html"><code>buttord</code></a> · <a href="../c-1/cheb1ap.html"><code>cheb1ap</code></a> · <a href="../c-1/cheb1ord.html"><code>cheb1ord</code></a> · <a href="../c-1/cheb2ap.html"><code>cheb2ap</code></a> · <a href="../c-1/cheb2ord.html"><code>cheb2ord</code></a> · <a href="../c-1/cheby1.html"><code>cheby1</code></a> · <a href="../c-1/cheby2.html"><code>cheby2</code></a></p>
 <p>Analog elliptic (Cauer) prototype.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ellipap(N, rp, rs)</code> returns <code>{ z, p, k }</code> of the order-<code>N</code> analog lowpass with <code>rp</code> dB of passband ripple and <code>rs</code> dB of stopband attenuation, matching <code>scipy.signal.ellipap</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ellipap(2, 1, 20).p.length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="ellip.html"><code>ellip</code></a> designs the digital filter.</p>
 </div>
 </body>

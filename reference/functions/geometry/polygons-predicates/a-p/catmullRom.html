@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">polygons-predicates</a> &rsaquo; catmullRom</div>
 </header>
-<h1>catmullRom</h1>
+<h1 id="catmullrom">catmullRom</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/polygons-predicates/curves.ts"><code>geometry/src/polygons-predicates/curves.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">catmullRom(p0: Pt, p1: Pt, p2: Pt, p3: Pt, t: number, alpha?: number): Pt</code></pre>
 <p><strong>See Also:</strong> <a href="arcLength.html"><code>arcLength</code></a> · <a href="closestPair.html"><code>closestPair</code></a> · <a href="curvature.html"><code>curvature</code></a> · <a href="douglasPeucker.html"><code>douglasPeucker</code></a> · <a href="frechetDistance.html"><code>frechetDistance</code></a> · <a href="hausdorffDistance.html"><code>hausdorffDistance</code></a> · <a href="minimumEnclosingCircle.html"><code>minimumEnclosingCircle</code></a></p>
 <p>One segment of a centripetal Catmull–Rom spline.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>catmullRom(p0, p1, p2, p3, t)</code> interpolates between <code>p1</code> and <code>p2</code> with <code>t ∈ [0, 1]</code>, using the centripetal parameterization (<code>alpha = 0.5</code> by default).</li><li><code>alpha = 0</code> is the uniform variant, <code>alpha = 1</code> the chordal one; the control points <code>p0</code> and <code>p3</code> shape the tangents at the ends only.</li><li>The result is one <code>[x, y]</code> point per call; to draw a full curve, chain the calls over consecutive control quadruples.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">catmullRom([0, 0], [1, 0], [2, 0], [3, 0], 0.5); // =&gt; [1.5, 0]</code></pre>
 <p>Collinear controls interpolate straight along the knot spacing.</p>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">catmullRom([0, 0], [1, 0], [2, 0], [3, 0], 0.5, 0); // =&gt; [1.5, 0]</code></pre>
 <p>The uniform parameterization lands on the same point for straight inputs.</p>
-<h2>See Also</h2>
-<p><code>arcLength</code> and <code>curvature</code> measure the resulting path; <code>kochCurve</code> and <code>hilbertCurve</code> (regions) are the fractal generators.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="arcLength.html"><code>arcLength</code></a> and <a href="curvature.html"><code>curvature</code></a> measure the resulting path; <a href="../../regions/i-l/kochCurve.html"><code>kochCurve</code></a> and <a href="../../regions/g-h/hilbertCurve.html"><code>hilbertCurve</code></a> (regions) are the fractal generators.</p>
 </div>
 </body>
 </html>

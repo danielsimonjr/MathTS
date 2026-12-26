@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; edgeCycleMatrix</div>
 </header>
-<h1>edgeCycleMatrix</h1>
+<h1 id="edgecyclematrix">edgeCycleMatrix</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/cycles-polynomials.ts"><code>functions/src/graph/parity-1660/cycles-polynomials.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">edgeCycleMatrix(input: GraphInput): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../f-1/findFundamentalCycles.html"><code>findFundamentalCycles</code></a> · <a href="../f-2/flowPolynomial.html"><code>flowPolynomial</code></a> · <a href="../t-u/tuttePolynomial.html"><code>tuttePolynomial</code></a></p>
 <p>Edge-cycle matrix: one row per fundamental cycle and one column per edge.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The rows follow the order of <a href="../f-1/findFundamentalCycles.html"><code>findFundamentalCycles</code></a> and the columns the stored edge order.</li><li>An entry is <code>1</code> when the cycle uses the edge, and <code>-1</code> when a directed cycle uses it against its direction.</li><li>The rows form a basis of the cycle space, so the incidence matrix times the transposed matrix is zero, or zero modulo two for an undirected graph.</li><li>A forest returns an empty matrix.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">edgeCycleMatrix(cycleGraph(3)); // =&gt; [[1,1,1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-1/findFundamentalCycles.html"><code>findFundamentalCycles</code></a>, <a href="../c/cycleBasis.html"><code>cycleBasis</code></a>, <a href="../i-1/incidenceMatrix.html"><code>incidenceMatrix</code></a>.</p>
 </div>
 </body>

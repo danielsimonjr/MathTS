@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; pidtune</div>
 </header>
-<h1>pidtune</h1>
+<h1 id="pidtune">pidtune</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/estimation-regulation/pid-tuning.ts"><code>functions/src/control/estimation-regulation/pid-tuning.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">pidtune(sys: LtiModelInput, type: PidTuneType, options: PidTuneOptions = {}): PidTuneResult</code></pre>
 <p>Tune a PID controller for a plant.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>'phaseMargin'</code> (default) makes the loop gain unit at the crossover <code>wc</code>, with the target phase margin; the PID types also use <code>Ti = 4 Td</code>.</li><li>Without <code>crossoverFrequency</code> the tuner takes the crossover that gives the largest integral gain among stable loops with gains of one sign and a gain margin of at least <code>2</code>.</li><li><code>'zieglerNichols'</code> applies the ultimate-gain table and <code>'cohenCoon'</code> the reaction-curve table with a first-order-plus-dead-time fit.</li><li>The types with free setpoint weights use <code>c = 0</code> and the largest <code>b</code> that keeps the peak gain from setpoint to output within <code>1.05</code>, unless <code>feedforward</code> gives the weights.</li><li>The gains differ from those of MATLAB, whose algorithm is not published.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = pidtune(tf([1], [1, 1]), 'PI', { crossoverFrequency: 1 });
 r.info.phaseMargin; // =&gt; 60
 Math.round(r.controller.Kp * 1e4) / 1e4; // =&gt; 0.366
 Math.round(r.controller.Ki * 1e4) / 1e4; // =&gt; 1.366</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="pid.html"><code>pid</code></a>, <a href="pidstd.html"><code>pidstd</code></a>, <a href="../l-m/margin.html"><code>margin</code></a>.</p>
 </div>
 </body>

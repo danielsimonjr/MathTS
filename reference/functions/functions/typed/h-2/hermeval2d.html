@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; hermeval2d</div>
 </header>
-<h1>hermeval2d</h1>
+<h1 id="hermeval2d">hermeval2d</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/polynomial/orthogonal-series/hermite-e-series.ts"><code>functions/src/typed/polynomial/orthogonal-series/hermite-e-series.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,15 +57,15 @@ th { background: var(--surface); }
 hermeval2d(x: SeriesOperand, y: SeriesOperand, c: SeriesOperand): SeriesValue | OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="../h-1/herme2poly.html"><code>herme2poly</code></a> · <a href="../h-1/hermeadd.html"><code>hermeadd</code></a> · <a href="../h-1/hermecompanion.html"><code>hermecompanion</code></a> · <a href="../h-1/hermeder.html"><code>hermeder</code></a> · <a href="../h-1/hermediv.html"><code>hermediv</code></a> · <a href="../h-1/hermefit.html"><code>hermefit</code></a> · <a href="../h-1/hermefromroots.html"><code>hermefromroots</code></a> · <a href="../h-1/hermegauss.html"><code>hermegauss</code></a></p>
 <p>Values of the 2-D HermiteE series <code>sum c[i][j] He_i(x) He_j(y)</code> at paired points, as <code>numpy.polynomial.hermite_e.hermeval2d</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>x</code> — First coordinates.</li><li><code>y</code> — Second coordinates, with the shape of <code>x</code>.</li><li><code>c</code> — Coefficients <code>c[i][j]</code>.</li><li>Returns the values, with the shape of <code>x</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">hermeval2d(2, 3, [
   [1, 2],
   [3, 4],
 ]); // =&gt; 37</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../h-1/hermeadd.html"><code>hermeadd</code></a>, <a href="../h-1/hermesub.html"><code>hermesub</code></a>, <a href="../h-1/hermemulx.html"><code>hermemulx</code></a>, <a href="../h-1/hermemul.html"><code>hermemul</code></a> of the same series family.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; isEdgeCover</div>
 </header>
-<h1>isEdgeCover</h1>
+<h1 id="isedgecover">isEdgeCover</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/edge-accessors.ts"><code>functions/src/graph/parity-1660/edge-accessors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">isEdgeCover(input: GraphInput, edges: GraphEdgeRef | readonly GraphEdgeRef[]): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="../e/edgeContract.html"><code>edgeContract</code></a> · <a href="../e/edgeDelete.html"><code>edgeDelete</code></a> · <a href="../e/edgeIndex.html"><code>edgeIndex</code></a> · <a href="../e/edgeList.html"><code>edgeList</code></a> · <a href="../e/edgeRules.html"><code>edgeRules</code></a> · <a href="../e/edgeTaggedGraph.html"><code>edgeTaggedGraph</code></a> · <a href="../e/edgeTags.html"><code>edgeTags</code></a> · <a href="../e/edgeWeight.html"><code>edgeWeight</code></a></p>
 <p>Test whether a set of edges covers every vertex.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Every reference must be an edge of the graph, and every vertex must be an endpoint of one of them.</li><li>A two-number array is read as one <code>[from, to]</code> pair.</li><li>An isolated vertex makes the answer <code>false</code>, because no edge can reach it.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">isEdgeCover(cycleGraph(4), [
   [0, 1],
   [2, 3],
 ]); // =&gt; true
 isEdgeCover(cycleGraph(4), [[0, 1]]); // =&gt; false</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-1/findEdgeCover.html"><code>findEdgeCover</code></a>, <a href="../i-2/isVertexCover.html"><code>isVertexCover</code></a>, <a href="isIndependentEdgeSet.html"><code>isIndependentEdgeSet</code></a>.</p>
 </div>
 </body>

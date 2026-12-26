@@ -48,19 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; DiscreteChirpZTransform</div>
 </header>
-<h1>DiscreteChirpZTransform</h1>
+<h1 id="discretechirpztransform">DiscreteChirpZTransform</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/transforms/chirp-spiral.ts"><code>functions/src/signal/transforms/chirp-spiral.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/transforms/chirp-spiral.ts"><code>signal/src/signal/transforms/chirp-spiral.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">DiscreteChirpZTransform(data: unknown, options: ChirpSpiralOptions = {}): { re: number[]; im: number[] }</code></pre>
+<pre><code class="language-ts">DiscreteChirpZTransform(data: unknown, options?: ChirpSpiralOptions): { re: number[]; im: number[]; }</code></pre>
 <p>Discrete chirp z-transform.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>DiscreteChirpZTransform(data, options?)</code> evaluates <code>X(z) = Σ x[k] z^-k</code> at the points <code>z_j = start · ratio^-j</code>, the convention of <code>scipy.signal.czt</code>; the defaults give the discrete Fourier transform.</li><li>The result is <code>{ re, im }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">DiscreteChirpZTransform([1, 2, 3, 4]); // =&gt; { re: [10, -2, -2, -2], im: [0, 2, 0, -2] }</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-3/czt.html"><code>czt</code></a> is the same transform under the SciPy call form.</p>
 </div>
 </body>

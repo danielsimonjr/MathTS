@@ -48,20 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; freqzZpk</div>
 </header>
-<h1>freqzZpk</h1>
+<h1 id="freqzzpk">freqzZpk</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/systems/zpk-responses.ts"><code>functions/src/signal/systems/zpk-responses.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/systems/zpk-responses.ts"><code>signal/src/signal/systems/zpk-responses.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">freqzZpk(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, worN?: number | RealVec, optsOrWhole?: DigitalResponseOptions | boolean | 'whole' | 'half', fs?: number): SystemFreqResponse</code></pre>
 <p><strong>See Also:</strong> <a href="../f-1/findfreqs.html"><code>findfreqs</code></a> · <a href="freqsZpk.html"><code>freqsZpk</code></a> · <a href="../s-2/sos2zpk.html"><code>sos2zpk</code></a></p>
 <p>Digital frequency response of a zero-pole-gain filter.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>freqzZpk(z, p, k, worN?, whole?, fs?)</code> evaluates <code>H(e^jw) = k Π (e^jw - z) / Π (e^jw - p)</code> on the grid, matching <code>scipy.signal.freqz_zpk</code>.</li><li>The result is <code>{ w, h }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">freqzZpk([], [-0.5], 1, 3).w.length; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<p>Evaluate the response at DC and Nyquist in radians per sample. A zero at 1 makes the DC response vanish.</p>
+<pre><code class="language-ts">const response = freqzZpk([1], [0.5], 2, [0, Math.PI]);
+response.h.map((z) =&gt; z.re); // =&gt; [0, 2.6666666666666665]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="freqz_sos.html"><code>freqz_sos</code></a> is the sections form.</p>
 </div>
 </body>

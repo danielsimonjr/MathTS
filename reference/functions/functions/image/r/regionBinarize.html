@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; regionBinarize</div>
 </header>
-<h1>regionBinarize</h1>
+<h1 id="regionbinarize">regionBinarize</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-regions/binarize-methods.ts"><code>functions/src/image/img-regions/binarize-methods.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-regions/binarize-methods.ts"><code>image/src/img-regions/binarize-methods.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">regionBinarize(image: RasterImage, marker: Image2D, d: number, options: CornerNeighborsOptions = {}): Image2D</code></pre>
+<pre><code class="language-ts">regionBinarize(image: RasterImage, marker: Image2D, d: number, options?: CornerNeighborsOptions): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="../c/chanVeseBinarize.html"><code>chanVeseBinarize</code></a> · <a href="../f/findThreshold.html"><code>findThreshold</code></a> · <a href="../k-l/localAdaptiveBinarize.html"><code>localAdaptiveBinarize</code></a> · <a href="../m/morphologicalBinarize.html"><code>morphologicalBinarize</code></a></p>
 <p>Grows a binary region from marker pixels within a distance <code>d</code> (Wolfram <code>regionBinarize</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>regionBinarize(image, marker, d, options?)</code> floods from the nonzero cells of <code>marker</code> into pixels whose intensity stays within <code>d</code> of the marked region's value; the marker must match the image's height and width.</li><li><code>options.cornerNeighbors</code> (default true) selects the 4- or 8-connected flood.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The marked <code>0.9</code> region grows over pixels within 0.4 of it.</p>
 <pre><code class="language-ts">regionBinarize(
   [
@@ -74,7 +74,7 @@ th { background: var(--surface); }
   ],
   0.4
 ); // =&gt; [[1,1,0],[1,1,0],[0,0,0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="regGrow.html"><code>regGrow</code></a> returns the same flood with region statistics, and <a href="../f/findThreshold.html"><code>findThreshold</code></a> picks global thresholds instead.</p>
 </div>
 </body>

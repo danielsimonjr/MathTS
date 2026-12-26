@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; pdesolve</div>
 </header>
-<h1>pdesolve</h1>
+<h1 id="pdesolve">pdesolve</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-solvers/numol-pdesolve.ts"><code>functions/src/pde/pde-solvers/numol-pdesolve.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">pdesolve(options: PDESolveOptions): PDESolveResult</code></pre>
 <p><strong>See Also:</strong> <a href="../m-n/numol.html"><code>numol</code></a></p>
 <p>Structured 1-D PDE solver with smooth evaluators (Mathcad <code>Pdesolve</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>pdesolve(options)</code> runs the same method-of-lines core as <a href="../m-n/numol.html"><code>numol</code></a> from a friendlier option record: <code>pde</code> is the right-hand side (returning <code>u_tt</code> when <code>order === 2</code>), <code>bcLeft</code>/<code>bcRight</code> are the boundary entries, <code>u0</code> (and <code>ut0</code> for waves) seed the state, and <code>xPts</code>/<code>tPts</code> default to <code>41</code>/<code>21</code>.</li><li>The result carries smooth callable evaluators <code>evaluate(x, t)</code> and <code>ux(x, t)</code> over the solution, so any point can be read off the grid.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = pdesolve({
   xEndpts: [0, 1],
   tEndpts: [0, 0.1],
@@ -71,7 +71,7 @@ th { background: var(--surface); }
   u0: () =&gt; 0,
 });
 r.x.length; // =&gt; 11</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m-n/numol.html"><code>numol</code></a> exposes the raw component matrices, and <a href="pdepe.html"><code>pdepe</code></a> the finite-volume form.</p>
 </div>
 </body>

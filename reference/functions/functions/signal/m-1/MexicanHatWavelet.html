@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; MexicanHatWavelet</div>
 </header>
-<h1>MexicanHatWavelet</h1>
+<h1 id="mexicanhatwavelet">MexicanHatWavelet</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/wavelets/wavelet-families.ts"><code>functions/src/signal/wavelets/wavelet-families.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/wavelets/wavelet-families.ts"><code>signal/src/signal/wavelets/wavelet-families.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">MexicanHatWavelet(sigma = 1): Wavelet</code></pre>
+<pre><code class="language-ts">MexicanHatWavelet(sigma?: number): Wavelet</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/BattleLemarieWavelet.html"><code>BattleLemarieWavelet</code></a> · <a href="../b-1/BiorthogonalSplineWavelet.html"><code>BiorthogonalSplineWavelet</code></a> · <a href="../c-1/CDFWavelet.html"><code>CDFWavelet</code></a> · <a href="../c-1/CoifletWavelet.html"><code>CoifletWavelet</code></a> · <a href="../d-1/DGaussianWavelet.html"><code>DGaussianWavelet</code></a> · <a href="../g-h/GaborWavelet.html"><code>GaborWavelet</code></a> · <a href="MeyerWavelet.html"><code>MeyerWavelet</code></a> · <a href="MorletWavelet.html"><code>MorletWavelet</code></a></p>
 <p>Mexican hat (Ricker) wavelet.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>MexicanHatWavelet(sigma)</code> builds the wavelet <code>2 / (sqrt(3 σ) π^(1/4)) · (1 - x²/σ²) exp(-x² / (2 σ²))</code>.</li><li><code>sigma</code> is the width and must be positive (default 1).</li><li>There is no scaling function: this family has only the wavelet in closed form.</li><li>Returns a wavelet object with <code>family</code> <code>'MexicanHat'</code> and <code>parameters</code> <code>[sigma]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const w = MexicanHatWavelet();
 w.family; // =&gt; 'MexicanHat'
 w.parameters; // =&gt; [1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-1/DGaussianWavelet.html"><code>DGaussianWavelet</code></a> generalizes this wavelet to every derivative order.</p>
 </div>
 </body>

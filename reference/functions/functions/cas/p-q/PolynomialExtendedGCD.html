@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; PolynomialExtendedGCD</div>
 </header>
-<h1>PolynomialExtendedGCD</h1>
+<h1 id="polynomialextendedgcd">PolynomialExtendedGCD</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/polynomial-algebra/polynomial-division.ts"><code>functions/src/cas/polynomial-algebra/polynomial-division.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">PolynomialExtendedGCD(p: string | number, q: string | number, variable?: string, options: PolynomialModulusOption = {}): [string, [string, string]]</code></pre>
 <p><strong>See Also:</strong> <a href="PolynomialMod.html"><code>PolynomialMod</code></a> · <a href="PolynomialQuotientRemainder.html"><code>PolynomialQuotientRemainder</code></a> · <a href="PolynomialReduce.html"><code>PolynomialReduce</code></a> · <a href="PolynomialReduction.html"><code>PolynomialReduction</code></a> · <a href="polynomialReduce-2.html"><code>polynomialReduce</code></a></p>
 <p>The extended greatest common divisor of two polynomials.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>PolynomialExtendedGCD(p, q, variable?, options?)</code> returns <code>[g, [a, b]]</code> with <code>g = a*p + b*q</code> the monic GCD.</li><li><code>variable</code> is optional when the polynomials hold one symbol; other symbols are parameters with rational coefficients.</li><li><code>options.modulus</code> is a prime number for coefficients in <code>GF(p)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">PolynomialExtendedGCD('x^2 + 1', 'x - 1', 'x'); // =&gt; ['1', ['1/2', '-x/2 - 1/2']]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="PolynomialGCD.html"><code>PolynomialGCD</code></a>, <a href="PolynomialQuotientRemainder.html"><code>PolynomialQuotientRemainder</code></a>, <a href="PolynomialMod.html"><code>PolynomialMod</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">shapes</a> &rsaquo; reflectVector</div>
 </header>
-<h1>reflectVector</h1>
+<h1 id="reflectvector">reflectVector</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/shapes/transforms.ts"><code>geometry/src/shapes/transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -58,20 +58,20 @@ reflectVector(a: VectorMatrix, b: number[] | VectorMatrix): OutputMatrix
 reflectVector(a: number[], b: VectorMatrix): OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="projectVector.html"><code>projectVector</code></a> · <a href="rotateVector2D.html"><code>rotateVector2D</code></a> · <a href="rotateVector3D.html"><code>rotateVector3D</code></a></p>
 <p>Reflects a vector across a plane through the origin defined by a normal.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>reflectVector(v, normal)</code> returns <code>v − 2·proj(v)</code> where <code>proj</code> is the projection onto the (normalized) normal; the result stays in the plane spanned with the normal.</li><li>A zero normal leaves <code>v</code> unchanged (no direction to reflect across).</li><li>The normal is normalized internally, so its length does not matter.</li><li>In 2-D the &quot;plane&quot; is the line through the origin with the given normal.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">reflectVector([3, 4], [1, 0]); // =&gt; [-3, 4]
 reflectVector([1, 0], [1, 0]); // =&gt; [-1, 0]</code></pre>
 <p>Reflection across the y-axis (<code>normal = [1, 0]</code>) negates the <code>x</code> component.</p>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">reflectVector([1, 2], [0, 1]); // =&gt; [1, -2]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>Reflecting twice restores <code>v</code>:</p>
 <pre><code class="language-ts">reflectVector(reflectVector([3, 4], [1, 0]), [1, 0]); // =&gt; [3, 4]</code></pre>
-<h2>See Also</h2>
-<p><code>projectVector</code> supplies the internal projection; <code>ReflectionTransform</code> (transforms) is the matrix form.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="projectVector.html"><code>projectVector</code></a> supplies the internal projection; <a href="../../transforms/q-t/ReflectionTransform.html"><code>ReflectionTransform</code></a> (transforms) is the matrix form.</p>
 </div>
 </body>
 </html>

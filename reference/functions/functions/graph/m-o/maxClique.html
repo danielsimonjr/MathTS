@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; maxClique</div>
 </header>
-<h1>maxClique</h1>
+<h1 id="maxclique">maxClique</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/community-coloring.ts"><code>functions/src/graph/community-coloring.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">maxClique(adjInput: NativeMatrixInput&lt;number[][]&gt;): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../g-1/graphColoring.html"><code>graphColoring</code></a> · <a href="../i-1/isIsomorphic.html"><code>isIsomorphic</code></a> · <a href="../j-l/katzCentrality.html"><code>katzCentrality</code></a> · <a href="../j-l/louvainCommunities.html"><code>louvainCommunities</code></a></p>
 <p>Maximum clique by the Bron–Kerbosch algorithm with pivoting.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Explores every maximal clique and keeps the largest, so the answer is exact.</li><li>Returns the vertex indices in ascending order.</li><li>The worst case is exponential, so the search suits small and moderate graphs.</li><li>The matrix is read as undirected.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">maxClique([
   [0, 1, 1, 1],
   [1, 0, 1, 0],
   [1, 1, 0, 0],
   [1, 0, 0, 0],
 ]); // =&gt; [0,1,2]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-1/findIndependentVertexSet.html"><code>findIndependentVertexSet</code></a>, <a href="../f-1/findKClub.html"><code>findKClub</code></a>, <a href="../v-1/vertexChromaticNumber.html"><code>vertexChromaticNumber</code></a>.</p>
 </div>
 </body>

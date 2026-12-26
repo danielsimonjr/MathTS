@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; innerPolygon</div>
 </header>
-<h1>innerPolygon</h1>
+<h1 id="innerpolygon">innerPolygon</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/triangles-spheres-predicates.ts"><code>geometry/src/regions/triangles-spheres-predicates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">innerPolygon(poly: readonly (readonly number[])[] | PlanarPolygonRegionObject): PlanarPolygonRegionObject</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/aasTriangle.html"><code>aasTriangle</code></a> · <a href="../a-b/asaTriangle.html"><code>asaTriangle</code></a> · <a href="../c/canonicalizePolygon.html"><code>canonicalizePolygon</code></a> · <a href="../c/circleThrough.html"><code>circleThrough</code></a> · <a href="../c/circumscribedBall.html"><code>circumscribedBall</code></a> · <a href="../c/circumsphere.html"><code>circumsphere</code></a> · <a href="../c/collinearPoints.html"><code>collinearPoints</code></a> · <a href="../c/coplanarPoints.html"><code>coplanarPoints</code></a></p>
 <p>Kernel of a 2-D polygon (Mathematica <code>InnerPolygon</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>For a convex polygon the kernel is the polygon itself; a non-convex polygon is clipped against the half-planes of its edges, and the result is the visibility kernel.</li><li>Returns a polygon region specification with exact area and membership.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">innerPolygon([
   [0, 0],
   [2, 0],
   [2, 2],
   [0, 2],
 ]).measure(); // =&gt; 4</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">innerPolygon([
   [0, 0],
   [2, 0],
@@ -75,8 +75,8 @@ th { background: var(--surface); }
   [2, 2],
   [0, 2],
 ]).measure(); // =&gt; 2</code></pre>
-<h2>See Also</h2>
-<p><code>outerPolygon</code>, <code>Polygon</code>, and <code>simplePolygonQ</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../o-p/outerPolygon.html"><code>outerPolygon</code></a>, <a href="../o-p/Polygon.html"><code>Polygon</code></a>, and <a href="../s/simplePolygonQ.html"><code>simplePolygonQ</code></a>.</p>
 </div>
 </body>
 </html>

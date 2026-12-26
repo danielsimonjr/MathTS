@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; remesh</div>
 </header>
-<h1>remesh</h1>
+<h1 id="remesh">remesh</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-queries/mesh-surgery.ts"><code>geometry/src/regions/region-queries/mesh-surgery.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">remesh(region: RegionInput, opts?: MeshRefinementOptions): DiscreteMeshRegionObject</code></pre>
 <p><strong>See Also:</strong> <a href="../r-1/reconstructionMesh.html"><code>reconstructionMesh</code></a> · <a href="repairMesh.html"><code>repairMesh</code></a> · <a href="../s/simplifyMesh.html"><code>simplifyMesh</code></a></p>
 <p>Isotropic remeshing of a mesh (Mathematica <code>Remesh</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Splits long edges, collapses short edges and relocates interior vertices toward their neighbours for uniform sizing; refinement options pass through.</li><li>Mesh inputs keep their topology; plain bounded regions are meshed first.</li><li>The result is a mesh-family region.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">remesh(boundaryDiscretizeRegion(ellipsoid([0, 0, 0], [1, 1, 1]))).kind; // =&gt; &quot;mesh&quot;</code></pre>
-<h2>See Also</h2>
-<p><code>simplifyMesh</code>, <code>repairMesh</code>, and <code>refineMesh</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../s/simplifyMesh.html"><code>simplifyMesh</code></a>, <a href="repairMesh.html"><code>repairMesh</code></a>, and <a href="../r-1/refineMesh.html"><code>refineMesh</code></a>.</p>
 </div>
 </body>
 </html>

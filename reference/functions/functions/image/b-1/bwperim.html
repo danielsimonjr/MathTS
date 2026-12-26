@@ -48,25 +48,25 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; bwperim</div>
 </header>
-<h1>bwperim</h1>
+<h1 id="bwperim">bwperim</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-morph/binary-tools.ts"><code>functions/src/image/img-morph/binary-tools.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-morph/binary-tools.ts"><code>image/src/img-morph/binary-tools.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">bwperim(bw: NDImage, conn: ImageConnectivity = 'minimal'): NDImage</code></pre>
+<pre><code class="language-ts">bwperim(bw: NDImage, conn?: ImageConnectivity): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="bwpack.html"><code>bwpack</code></a> · <a href="../b-2/bwulterode.html"><code>bwulterode</code></a> · <a href="../b-2/bwunpack.html"><code>bwunpack</code></a></p>
 <p>Perimeter pixels of a binary image (MATLAB <code>bwperim</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>bwperim(bw, conn?)</code> marks every true pixel with at least one false neighbor under <code>'minimal'</code> (default) or <code>'maximal'</code> connectivity; border pixels treat outside as false.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A filled square keeps its frame.</p>
 <pre><code class="language-ts">bwperim([
   [1, 1, 1],
   [1, 1, 1],
   [1, 1, 1],
 ]); // =&gt; [[1,1,1],[1,0,1],[1,1,1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../b-2/bwulterode.html"><code>bwulterode</code></a> runs the distance transform inside objects.</p>
 </div>
 </body>

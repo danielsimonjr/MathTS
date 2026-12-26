@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; baseDecode</div>
 </header>
-<h1>baseDecode</h1>
+<h1 id="basedecode">baseDecode</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/digits.ts"><code>functions/src/numbertheory/parity-1662/digits.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">baseDecode(str: string, encoding: BaseEncoding = 'Base64'): Uint8Array</code></pre>
 <p><strong>See Also:</strong> <a href="baseEncode.html"><code>baseEncode</code></a> · <a href="byteArray.html"><code>byteArray</code></a> · <a href="../c-e/characterCounts.html"><code>characterCounts</code></a> · <a href="../c-e/digitCount.html"><code>digitCount</code></a> · <a href="../f-h/fromCharacterCode.html"><code>fromCharacterCode</code></a> · <a href="../f-h/fromDigits.html"><code>fromDigits</code></a> · <a href="../f-h/fromRomanNumeral.html"><code>fromRomanNumeral</code></a> · <a href="../i-l/integerExponent.html"><code>integerExponent</code></a></p>
 <p>Decode a base-encoded string into a Uint8Array.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>baseDecode(str, encoding)</code> inverts <code>baseEncode</code>; the default encoding is <code>Base64</code>.</li><li>It supports <code>Base64</code>, <code>Base64URL</code>, <code>Base32</code>, <code>Base16</code> (alias <code>Hex</code>), and <code>Base85</code>.</li><li>Invalid characters, length, or padding throws <code>RangeError</code>; an unknown encoding or non-string input throws <code>TypeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">Array.from(baseDecode('SGVsbG8=')); // =&gt; [72, 101, 108, 108, 111]
 Array.from(baseDecode('FF00AA', 'Base16')); // =&gt; [255, 0, 170]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">Array.from(baseDecode('Zm9vYmFy')); // =&gt; [102, 111, 111, 98, 97, 114]
 Array.from(baseDecode('ff00ab', 'Hex')); // =&gt; [255, 0, 171]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="baseEncode.html"><code>baseEncode</code></a> for the inverse, <a href="byteArray.html"><code>byteArray</code></a> for a Base64 byte constructor, and <a href="../r-t/toCharacterCode.html"><code>toCharacterCode</code></a> for text encodings.</p>
 </div>
 </body>

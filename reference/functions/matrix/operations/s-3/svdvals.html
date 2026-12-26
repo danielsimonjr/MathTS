@@ -48,26 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; svdvals</div>
 </header>
-<h1>svdvals</h1>
+<h1 id="svdvals">svdvals</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/decompositions-1703/eigh-svd.ts"><code>matrix/src/operations/decompositions-1703/eigh-svd.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">svdvals(A: LinalgMatrixInput | readonly unknown[]): number[] | unknown[]</code></pre>
-<p><strong>See Also:</strong> <a href="../c-1/condeig.html"><code>condeig</code></a> · <a href="../e-f/eigh.html"><code>eigh</code></a> · <a href="../e-f/eigsK.html"><code>eigsK</code></a> · <a href="../e-f/eigvalsh.html"><code>eigvalsh</code></a> · <a href="../g-i/gsvd.html"><code>gsvd</code></a> · <a href="../s-2/svdappend.html"><code>svdappend</code></a> · <a href="../s-2/svdsketch.html"><code>svdsketch</code></a></p>
+<p><strong>See Also:</strong> <a href="../c-1/condeig.html"><code>condeig</code></a> · <a href="../e/eigh.html"><code>eigh</code></a> · <a href="../e/eigsK.html"><code>eigsK</code></a> · <a href="../e/eigvalsh.html"><code>eigvalsh</code></a> · <a href="../f-h/gsvd.html"><code>gsvd</code></a> · <a href="svdappend.html"><code>svdappend</code></a> · <a href="svdsketch.html"><code>svdsketch</code></a></p>
 <p>Singular values of a matrix or a batched stack.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>svdvals(A)</code> returns the descending singular values of a 2-D matrix (length <code>min(m, n)</code>); a batched <code>(..., m, n)</code> nested input returns a <code>(..., min(m, n))</code> array of per-page lists.</li></ul>
-<h2>Options</h2>
-<ul><li>None.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">svdvals([
   [3, 0],
   [0, 4],
 ]); // =&gt; [4, 3]</code></pre>
-<h2>See Also</h2>
-<p><a href="../s-2/svd.html"><code>svd</code></a> adds the factors, and <a href="../m-n/normest.html"><code>normest</code></a>-style estimators approximate the top one.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../s-2/svd.html"><code>svd</code></a> adds the factors, and <a href="../n-o/normest.html"><code>normest</code></a>-style estimators approximate the top one.</p>
 </div>
 </body>
 </html>

@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; legint</div>
 </header>
-<h1>legint</h1>
+<h1 id="legint">legint</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/polynomial/orthogonal-series/legendre-series.ts"><code>functions/src/typed/polynomial/orthogonal-series/legendre-series.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">legint(c: RealSeriesOperand, m?: number | (SeriesIntegralOptions &amp; { k?: number | readonly number[]; }), k?: number | readonly number[], lbnd?: number, scl?: number, axis?: number):...
-legint(c: SeriesOperand, m?: number | SeriesIntegralOptions, k?: PolynomialScalar | readonly PolynomialScalar[], lbnd?: number, scl?: num...</code></pre>
+<pre><code class="language-ts">legint(c: RealSeriesOperand, m?: number | (SeriesIntegralOptions &amp; { k?: number | readonly number[]; }), k?: number | readonly number[], lbnd?: number, scl?: number, axis?: number): number[]
+legint(c: SeriesOperand, m?: number | SeriesIntegralOptions, k?: PolynomialScalar | readonly PolynomialScalar[], lbnd?: number, scl?: number, axis?: number): SeriesValue | OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="leg2poly.html"><code>leg2poly</code></a> · <a href="legadd.html"><code>legadd</code></a> · <a href="legcompanion.html"><code>legcompanion</code></a> · <a href="legder.html"><code>legder</code></a> · <a href="legdiv.html"><code>legdiv</code></a> · <a href="legfit.html"><code>legfit</code></a> · <a href="legfromroots.html"><code>legfromroots</code></a> · <a href="leggrid2d.html"><code>leggrid2d</code></a></p>
 <p>Integral of a Legendre series as a Legendre series, as <code>numpy.polynomial.legendre.legint</code>. After each integration the result has the value <code>k[i]</code> at <code>lbnd</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>c</code> — Coefficients of <code>P_0, P_1, ...</code>, real or complex, in ascending degree.</li><li><code>m</code> — Number of integrations (default 1), or an options object <code>{ m, k, lbnd, scl, axis }</code>.</li><li><code>k</code> — Integration constants, at most <code>m</code> of them (default 0).</li><li><code>lbnd</code> — Lower bound of the integral (default 0).</li><li><code>scl</code> — Factor applied at each integration (default 1).</li><li><code>axis</code> — Axis of <code>c</code> that holds the degrees (default 0).</li><li>Returns the coefficients of the integral.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">legint([1, 2, 3]); // =&gt; [0.3333333333333333, 0.4, 0.6666666666666666, 0.6]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="legadd.html"><code>legadd</code></a>, <a href="legsub.html"><code>legsub</code></a>, <a href="legmulx.html"><code>legmulx</code></a>, <a href="legmul.html"><code>legmul</code></a> of the same series family.</p>
 </div>
 </body>

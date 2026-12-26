@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; systemsModelExtract</div>
 </header>
-<h1>systemsModelExtract</h1>
+<h1 id="systemsmodelextract">systemsModelExtract</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/system-algebra/block-operations.ts"><code>functions/src/control/system-algebra/block-operations.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">systemsModelExtract(sys: LtiModelInput, selection: ModelSelection): LtiModel</code></pre>
 <p><strong>See Also:</strong> <a href="../a-c/appendSystems.html"><code>appendSystems</code></a> · <a href="../d/dualSystemsModel.html"><code>dualSystemsModel</code></a> · <a href="../l-m/lft.html"><code>lft</code></a> · <a href="systemsConnectionsModel.html"><code>systemsConnectionsModel</code></a> · <a href="systemsModelDelete.html"><code>systemsModelDelete</code></a> · <a href="systemsModelMerge.html"><code>systemsModelMerge</code></a> · <a href="systemsModelParallelConnect.html"><code>systemsModelParallelConnect</code></a> · <a href="../s-2/systemsModelStateFeedbackConnect.html"><code>systemsModelStateFeedbackConnect</code></a></p>
 <p>Extract inputs, outputs and states of a system.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>selection</code> holds zero-based <code>{ inputs, outputs, states }</code>; an omitted list keeps every channel.</li><li>Channels follow the order of the list, while kept states stay in their original order.</li><li>The result is a subsystem of the same model type.</li><li>Extracting the second input of a two-input model keeps its gain of <code>2</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">systemsModelExtract(ss([[-1]], [[1, 2]], [[1]], [[0, 0]]), { inputs: [1] }).toSs().B; // =&gt; [[2]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="systemsModelDelete.html"><code>systemsModelDelete</code></a>, <a href="../d/dualSystemsModel.html"><code>dualSystemsModel</code></a>, <a href="ss2ss.html"><code>ss2ss</code></a>.</p>
 </div>
 </body>

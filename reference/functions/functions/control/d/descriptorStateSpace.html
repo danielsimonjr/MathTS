@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; descriptorStateSpace</div>
 </header>
-<h1>descriptorStateSpace</h1>
+<h1 id="descriptorstatespace">descriptorStateSpace</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/model-data/descriptor.ts"><code>functions/src/control/model-data/descriptor.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">descriptorStateSpace(sys: LtiModelInput | DescriptorStateSpaceModel): DescriptorStateSpaceModel</code></pre>
 <p><strong>See Also:</strong> <a href="dss.html"><code>dss</code></a> · <a href="dss2ss.html"><code>dss2ss</code></a> · <a href="dssdata.html"><code>dssdata</code></a> · <a href="../i-k/kroneckerModelDecomposition.html"><code>kroneckerModelDecomposition</code></a></p>
 <p>Descriptor form of any LTI model, improper transfer functions included.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The polynomial part of an improper channel becomes a nilpotent chain with a singular <code>E</code>, and a proper model gets <code>E = I</code>.</li><li>A descriptor model comes back unchanged.</li><li>The transfer function is preserved, so a pure differentiator keeps a singular <code>E</code>.</li><li><a href="dss2ss.html"><code>dss2ss</code></a> converts a proper descriptor model back to explicit form.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">descriptorStateSpace(tf([1, 0], [1])).E; // =&gt; [[0,0],[1,0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="dss.html"><code>dss</code></a>, <a href="dss2ss.html"><code>dss2ss</code></a>, <a href="dssdata.html"><code>dssdata</code></a>.</p>
 </div>
 </body>

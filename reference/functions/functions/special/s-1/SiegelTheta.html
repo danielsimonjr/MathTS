@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; SiegelTheta</div>
 </header>
-<h1>SiegelTheta</h1>
+<h1 id="siegeltheta">SiegelTheta</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/integrals-and-elliptic/siegel-theta.ts"><code>functions/src/special/integrals-and-elliptic/siegel-theta.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,13 +57,13 @@ th { background: var(--surface); }
 SiegelTheta(characteristics: ThetaCharacteristics, omega: ThetaMatrix, s: ThetaVector): Complex
 SiegelTheta(first: ThetaMatrix | ThetaCharacteristics, second: ThetaVector | ThetaMatrix, third?: ThetaVector): Complex</code></pre>
 <p>Siegel (Riemann) theta function of any genus.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>sum over t in Z^p of exp(i pi t.Omega.t + 2 pi i t.s)</code> (Wolfram <code>SiegelTheta</code>), with <code>Omega</code> a symmetric <code>p x p</code> matrix whose imaginary part is positive definite and <code>s</code> a vector of length <code>p</code>. A characteristics form <code>SiegelTheta([nu1, nu2], Omega, s)</code> shifts the lattice by <code>nu1</code> and the phase by <code>nu2</code>.</li><li>The sum runs over the lattice points of an ellipsoid whose complement rounds away; more than five million points throws.</li><li>For <code>p = 1</code> this is <code>theta_3(pi s, exp(i pi Omega))</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">SiegelTheta([[new Complex(0, 1)]], [0]).re; // =&gt; 1.0864348112133082
 SiegelTheta([[new Complex(0, 1)]], [0]).im; // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e/EllipticTheta.html"><code>EllipticTheta</code></a>.</p>
 </div>
 </body>

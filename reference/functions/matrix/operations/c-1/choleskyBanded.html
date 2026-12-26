@@ -48,25 +48,25 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; choleskyBanded</div>
 </header>
-<h1>choleskyBanded</h1>
+<h1 id="choleskybanded">choleskyBanded</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/decompositions-1703/cholesky-ext.ts"><code>matrix/src/operations/decompositions-1703/cholesky-ext.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">choleskyBanded(ab: LinalgMatrixInput, options?: ChoFactorOptions): number[][]</code></pre>
-<p><strong>See Also:</strong> <a href="choFactor.html"><code>choFactor</code></a> · <a href="choSolve.html"><code>choSolve</code></a> · <a href="choSolveBanded.html"><code>choSolveBanded</code></a> · <a href="cho_factor.html"><code>cho_factor</code></a> · <a href="cho_solve.html"><code>cho_solve</code></a> · <a href="cho_solve_banded.html"><code>cho_solve_banded</code></a> · <a href="cholFlag.html"><code>cholFlag</code></a> · <a href="cholesky_banded.html"><code>cholesky_banded</code></a></p>
+<p><strong>See Also:</strong> <a href="choFactor.html"><code>choFactor</code></a> · <a href="choSolve.html"><code>choSolve</code></a> · <a href="choSolveBanded.html"><code>choSolveBanded</code></a> · <a href="cho_factor.html"><code>cho_factor</code></a> · <a href="cho_solve.html"><code>cho_solve</code></a> · <a href="cho_solve_banded.html"><code>cho_solve_banded</code></a> · <a href="chol.html"><code>chol</code></a> · <a href="cholFlag.html"><code>cholFlag</code></a></p>
 <p>Factor a banded Hermitian positive-definite matrix in band storage.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>choleskyBanded(ab, options?)</code> factors a matrix stored band-wise. With half-bandwidth <code>u</code> and <code>bw1 = u+1</code> band rows, a lower-stored entry <code>A[i, j]</code> lives at <code>ab[i - j][j]</code> (diagonal at row 0) and an upper-stored entry at <code>ab[u + i - j][j]</code> (diagonal at row <code>u</code>).</li><li>Returns the factor <code>cb</code> in the same band layout: <code>U</code> by default, <code>L</code> with <code>{ lower: true }</code>.</li><li>A non-positive leading minor (the matrix stops positive definite) throws.</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>options.lower</code> — read and return the lower band factor when <code>true</code> (default <code>false</code>).</li><li><code>options.checkFinite</code> — reject a non-finite input when <code>true</code> (default <code>true</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">choleskyBanded([
   [0, 1],
   [4, 3],
 ]); // =&gt; [[0, 0.5], [2, 1.6583123951777]]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">choleskyBanded(
   [
     [4, 3],
@@ -74,8 +74,8 @@ th { background: var(--surface); }
   ],
   { lower: true }
 ); // =&gt; [[2, 1.6583123951777], [0.5, 0]]</code></pre>
-<h2>See Also</h2>
-<p><a href="choSolveBanded.html"><code>choSolveBanded</code></a> solves with the factor, and <code>chol</code> factors unstructured matrices.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="choSolveBanded.html"><code>choSolveBanded</code></a> solves with the factor, and <a href="chol.html"><code>chol</code></a> factors unstructured matrices.</p>
 </div>
 </body>
 </html>

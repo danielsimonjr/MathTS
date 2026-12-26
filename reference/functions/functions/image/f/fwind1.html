@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; fwind1</div>
 </header>
-<h1>fwind1</h1>
+<h1 id="fwind1">fwind1</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-kernels/freq-design.ts"><code>functions/src/image/img-kernels/freq-design.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-kernels/freq-design.ts"><code>image/src/img-kernels/freq-design.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">fwind1(Hd: Image2D, win1: readonly number[], win2?: readonly number[]): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="freqz2.html"><code>freqz2</code></a> · <a href="fsamp2.html"><code>fsamp2</code></a> · <a href="ftrans2.html"><code>ftrans2</code></a> · <a href="fwind2.html"><code>fwind2</code></a></p>
 <p>Designs a 2-D FIR filter with a separable window (MATLAB <code>fwind1</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fwind1(Hd, win1, win2?)</code> samples the ideal response <code>Hd</code> and weights it by the 1-D windows (their outer product, or the 2-D window formed from <code>win1</code>/<code>win2</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A single-tap window returns the unwindowed ideal, up to centring.</p>
 <pre><code class="language-ts">fwind1(
   [
@@ -68,7 +68,7 @@ th { background: var(--surface); }
   ],
   [1]
 ).length; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="fwind2.html"><code>fwind2</code></a> takes a 2-D window directly, and <a href="fsamp2.html"><code>fsamp2</code></a> samples without a window.</p>
 </div>
 </body>

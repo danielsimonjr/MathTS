@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; brightnessEqualize</div>
 </header>
-<h1>brightnessEqualize</h1>
+<h1 id="brightnessequalize">brightnessEqualize</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/wolfram-filters.ts"><code>functions/src/image/img-objects/wolfram-filters.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/wolfram-filters.ts"><code>image/src/img-objects/wolfram-filters.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">brightnessEqualize&lt;T extends RasterImage&gt;(image: T, options: BrightnessEqualizeOptions = {}): T</code></pre>
+<pre><code class="language-ts">brightnessEqualize&lt;T extends RasterImage&gt;(image: T, options?: BrightnessEqualizeOptions): T</code></pre>
 <p><strong>See Also:</strong> <a href="blur.html"><code>blur</code></a> · <a href="../c/curvatureFlowFilter.html"><code>curvatureFlowFilter</code></a> · <a href="../f/fourierDCTFilter.html"><code>fourierDCTFilter</code></a> · <a href="../g/gaborFilter.html"><code>gaborFilter</code></a> · <a href="../g/gradientOrientationFilter.html"><code>gradientOrientationFilter</code></a> · <a href="../h/histogramTransform.html"><code>histogramTransform</code></a> · <a href="../i-1/imageDeconvolve.html"><code>imageDeconvolve</code></a> · <a href="../k-l/laplacianGaussianFilter.html"><code>laplacianGaussianFilter</code></a></p>
 <p>Brightness field equalization (Wolfram <code>BrightnessEqualize</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>brightnessEqualize(image, options?)</code> rescales each plane so its luminance field is even, optionally weighting <code>options.</code> fields; the output keeps the raster.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The output keeps the input size.</p>
 <pre><code class="language-ts">brightnessEqualize([[0.2, 0.8]]).length; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-1/imageAdjust.html"><code>imageAdjust</code></a> rescales the range, and <a href="../h/histeq.html"><code>histeq</code></a> equalizes the histogram.</p>
 </div>
 </body>

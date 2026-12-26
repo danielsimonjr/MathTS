@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; symDiag</div>
 </header>
-<h1>symDiag</h1>
+<h1 id="symdiag">symDiag</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-matrix/symbolic-matrix.ts"><code>functions/src/cas/symbolic-matrix/symbolic-matrix.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">symDiag(v: readonly SymEntryInput[] | SymMatrixInput, k = 0): string[] | string[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-1/adjoint.html"><code>adjoint</code></a> · <a href="../c-1/colspace.html"><code>colspace</code></a> · <a href="../j-l/jordan.html"><code>jordan</code></a> · <a href="../j-l/logm.html"><code>logm</code></a> · <a href="../j-l/lu.html"><code>lu</code></a> · <a href="symChol.html"><code>symChol</code></a> · <a href="symColspace.html"><code>symColspace</code></a> · <a href="symCond.html"><code>symCond</code></a></p>
 <p>A diagonal matrix, or the diagonal of one.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>symDiag(v, k?)</code> builds a diagonal matrix from a 1D list of entries; given a matrix it extracts its diagonal, with <code>k</code> the offset (0 main diagonal, positive superdiagonal, negative subdiagonal).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">symDiag(['a', 'b']); // =&gt; [['a', '0'], ['0', 'b']]
 symDiag([
   [1, 2],
@@ -72,7 +72,7 @@ symDiag(
   ],
   1
 ); // =&gt; ['2']</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-3/symTril.html"><code>symTril</code></a>, <a href="../s-3/symTriu.html"><code>symTriu</code></a>, <a href="../s-3/symVertcat.html"><code>symVertcat</code></a>.</p>
 </div>
 </body>

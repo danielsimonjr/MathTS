@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; closenessCentrality</div>
 </header>
-<h1>closenessCentrality</h1>
+<h1 id="closenesscentrality">closenessCentrality</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/traversal-centrality.ts"><code>functions/src/graph/traversal-centrality.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -57,16 +57,16 @@ th { background: var(--surface); }
 closenessCentrality(input: VectorMatrix): OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/bellmanFord.html"><code>bellmanFord</code></a> · <a href="../a-b/bfs.html"><code>bfs</code></a> · <a href="../d/dfs.html"><code>dfs</code></a> · <a href="../f-2/floydWarshall.html"><code>floydWarshall</code></a> · <a href="../h/harmonicCentrality.html"><code>harmonicCentrality</code></a></p>
 <p>Closeness centrality with the networkx convention for disconnected graphs.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Computes <code>((r - 1) / (n - 1)) * ((r - 1) / sum(d))</code>, where <code>r</code> counts the vertices that reach <code>u</code> and <code>sum(d)</code> sums their distances to <code>u</code>.</li><li>A connected graph reduces the value to <code>(n - 1) / sum(d)</code>, and an isolated vertex scores <code>0</code>.</li><li>A directed graph measures the incoming distance to <code>u</code>, which is the networkx default.</li><li>The matrix is read as directed.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">closenessCentrality([
   [0, 1, Infinity],
   [1, 0, 1],
   [Infinity, 1, 0],
 ]); // =&gt; [0.6666666666666666,1,0.6666666666666666]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../h/harmonicCentrality.html"><code>harmonicCentrality</code></a>, <a href="../p-r/radialityCentrality.html"><code>radialityCentrality</code></a>, <a href="../d/degreeCentrality.html"><code>degreeCentrality</code></a>.</p>
 </div>
 </body>

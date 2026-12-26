@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; finiteAbelianGroupCount</div>
 </header>
-<h1>finiteAbelianGroupCount</h1>
+<h1 id="finiteabeliangroupcount">finiteAbelianGroupCount</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/counting-structures.ts"><code>functions/src/combinatorics/counting-structures.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">finiteAbelianGroupCount(n: number | bigint): bigint</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/bellY.html"><code>bellY</code></a> · <a href="../c-e/cycleIndexPolynomial.html"><code>cycleIndexPolynomial</code></a> · <a href="../c-e/deBruijnSequence.html"><code>deBruijnSequence</code></a> · <a href="finiteGroupCount.html"><code>finiteGroupCount</code></a> · <a href="groupings.html"><code>groupings</code></a> · <a href="../h-m/karyTree.html"><code>karyTree</code></a></p>
 <p>Count non-isomorphic finite abelian groups of a given order.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>finiteAbelianGroupCount(n)</code> returns the exact number of abelian groups of order <code>n</code> as a bigint.</li><li>For <code>n = ∏ p^e</code> it multiplies the integer partition counts <code>p(e)</code> over the prime-power factors.</li><li><code>n</code> must be a positive integer; order 1 gives 1.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">finiteAbelianGroupCount(16); // =&gt; 5n
 finiteAbelianGroupCount(12); // =&gt; 2n</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">finiteAbelianGroupCount(1); // =&gt; 1n
 finiteAbelianGroupCount(64n); // =&gt; 11n</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="finiteGroupCount.html"><code>finiteGroupCount</code></a> for all groups, not only abelian groups, and <a href="../../numbertheory/i-l/integerPartitionsGen.html"><code>integerPartitionsGen</code></a> for the partition counts.</p>
 </div>
 </body>

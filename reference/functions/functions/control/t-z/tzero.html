@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; tzero</div>
 </header>
-<h1>tzero</h1>
+<h1 id="tzero">tzero</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/frequency-analysis/extremal-gains.ts"><code>functions/src/control/frequency-analysis/extremal-gains.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">tzero(sysOrA: LtiModelInput | DescriptorStateSpaceModel | ControlMatrixInput, B?: ControlMatrixInput, C?: ControlMatrixInput, D?: ControlMatrixInput, E?: ControlMatrixInput): TransmissionZerosResult</code></pre>
 <p><strong>See Also:</strong> <a href="../e-h/getPassiveIndex.html"><code>getPassiveIndex</code></a> · <a href="../e-h/getPeakGain.html"><code>getPeakGain</code></a> · <a href="../i-k/isPassive.html"><code>isPassive</code></a> · <a href="../s-1/spectralfact.html"><code>spectralfact</code></a></p>
 <p>Finite invariant zeros and the normal rank of a model.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Handles multi-input multi-output, non-square and descriptor models through the Emami-Naeini/Van Dooren reduction of the system pencil.</li><li>Returns <code>{ z, nrank }</code>: the finite zeros and the normal rank.</li><li>For a minimal realization the invariant zeros are the transmission zeros.</li><li>Accepts a model, or the matrices <code>A</code>, <code>B</code>, <code>C</code>, <code>D</code> and an optional <code>E</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = tzero(tf([1, 3], [1, 3, 2]));
 r.z; // =&gt; [{&quot;re&quot;:-3,&quot;im&quot;:0}]
 r.nrank; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="zero.html"><code>zero</code></a>, <a href="../p-r/pole.html"><code>pole</code></a>, <a href="../s-1/spectralfact.html"><code>spectralfact</code></a>.</p>
 </div>
 </body>

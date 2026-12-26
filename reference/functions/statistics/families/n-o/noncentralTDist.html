@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; noncentralTDist</div>
 </header>
-<h1>noncentralTDist</h1>
+<h1 id="noncentraltdist">noncentralTDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/shape-families/noncentral.ts"><code>statistics/src/families/shape-families/noncentral.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">noncentralTDist(df: f64, nc: f64): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="noncentralChiSquaredDist.html"><code>noncentralChiSquaredDist</code></a> · <a href="noncentralFDist.html"><code>noncentralFDist</code></a></p>
 <p>Noncentral t distribution.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The degrees of freedom <code>df</code> must be positive and the noncentrality <code>nc</code> finite.</li><li>It is the law of <code>(Z + nc)/sqrt(V/df)</code> for a standard normal <code>Z</code> and chi-squared <code>V</code>.</li><li>The mean is <code>NaN</code> for <code>df &lt;= 1</code>; the variance is infinite for <code>df &lt;= 2</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">noncentralTDist(10, 2).cdf(1.5); // =&gt; 0.30478544737604285
 noncentralTDist(10, 2).mean; // =&gt; 2.167444615878291</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../t-v/tDist.html"><code>tDist</code></a>, <a href="../n-o/noncentralChiSquaredDist.html"><code>noncentralChiSquaredDist</code></a>, <a href="../n-o/noncentralFDist.html"><code>noncentralFDist</code></a>, and <a href="../n-o/normalDist.html"><code>normalDist</code></a>.</p>
 </div>
 </body>

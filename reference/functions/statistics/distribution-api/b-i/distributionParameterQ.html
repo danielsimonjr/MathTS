@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-api</a> &rsaquo; distributionParameterQ</div>
 </header>
-<h1>distributionParameterQ</h1>
+<h1 id="distributionparameterq">distributionParameterQ</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-api/parameter-assumptions.ts"><code>statistics/src/distribution-api/parameter-assumptions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">distributionParameterQ(family: string, params: readonly unknown[] | Record&lt;string, unknown&gt;): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="distributionParameterAssumptions.html"><code>distributionParameterAssumptions</code></a> · <a href="fitLocScale.html"><code>fitLocScale</code></a></p>
 <p>Test whether parameters satisfy the family's domain assumptions (Wolfram).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>distributionParameterQ(family, params)</code> returns <code>false</code> instead of throwing for out-of-domain values; <code>params</code> is the positional array or a named record, and cross-parameter constraints (for example <code>a &lt; b</code> of the uniform) are checked too.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">distributionParameterQ('Normal', [0, 1]); // =&gt; true
 distributionParameterQ('Normal', [0, -1]); // =&gt; false</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="distributionParameterAssumptions.html"><code>distributionParameterAssumptions</code></a> lists the domains.</p>
 </div>
 </body>

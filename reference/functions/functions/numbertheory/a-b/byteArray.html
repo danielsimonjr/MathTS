@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; byteArray</div>
 </header>
-<h1>byteArray</h1>
+<h1 id="bytearray">byteArray</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/digits.ts"><code>functions/src/numbertheory/parity-1662/digits.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">byteArray(input: readonly number[] | Uint8Array | string): Uint8Array</code></pre>
 <p><strong>See Also:</strong> <a href="baseDecode.html"><code>baseDecode</code></a> · <a href="baseEncode.html"><code>baseEncode</code></a> · <a href="../c-e/characterCounts.html"><code>characterCounts</code></a> · <a href="../c-e/digitCount.html"><code>digitCount</code></a> · <a href="../f-h/fromCharacterCode.html"><code>fromCharacterCode</code></a> · <a href="../f-h/fromDigits.html"><code>fromDigits</code></a> · <a href="../f-h/fromRomanNumeral.html"><code>fromRomanNumeral</code></a> · <a href="../i-l/integerExponent.html"><code>integerExponent</code></a></p>
 <p>Construct a validated Uint8Array from bytes, another byte array, or Base64 text.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>byteArray(input)</code> returns a newly allocated <code>Uint8Array</code>; a <code>Uint8Array</code> input is copied.</li><li>An array input must hold integers in <code>[0, 255]</code>; a string is decoded as standard Base64.</li><li>A non-array, non-string input throws <code>TypeError</code>; an invalid byte or Base64 string throws <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">Array.from(byteArray([72, 105])); // =&gt; [72, 105]
 Array.from(byteArray('SGk=')); // =&gt; [72, 105]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">Array.from(byteArray(new Uint8Array([1, 2, 3]))); // =&gt; [1, 2, 3]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="baseEncode.html"><code>baseEncode</code></a> and <a href="baseDecode.html"><code>baseDecode</code></a> for text encodings, and <a href="../f-h/fromCharacterCode.html"><code>fromCharacterCode</code></a> for text-to-byte conversions.</p>
 </div>
 </body>

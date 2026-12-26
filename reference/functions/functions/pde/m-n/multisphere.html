@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; multisphere</div>
 </header>
-<h1>multisphere</h1>
+<h1 id="multisphere">multisphere</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-geometry/multi-solids.ts"><code>functions/src/pde/pde-geometry/multi-solids.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">multisphere(radius: number | readonly number[], options: PDEMultisphereOptions = {}): AnalyticGeometry</code></pre>
 <p><strong>See Also:</strong> <a href="multicuboid.html"><code>multicuboid</code></a> · <a href="multicylinder.html"><code>multicylinder</code></a></p>
 <p>Analytic 3-D geometry of nested spheres sharing one center.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>multisphere(radius, options?)</code> accepts a scalar or an array of radii, all centered at the same origin, producing one cell per distinct radius; <code>options</code> can mark cells as voids.</li><li>Nesting is by construction — a larger sphere fully contains a smaller one — making the pair the standard setup for a shell domain.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">geometryVolume(multisphere(1)).toFixed(4); // =&gt; '4.1888'
 geometryVolume(multisphere([1, 2])).toFixed(4); // =&gt; '33.5103'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="multicylinder.html"><code>multicylinder</code></a> and <a href="multicuboid.html"><code>multicuboid</code></a>.</p>
 </div>
 </body>

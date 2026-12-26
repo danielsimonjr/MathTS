@@ -48,26 +48,25 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; localcontrast</div>
 </header>
-<h1>localcontrast</h1>
+<h1 id="localcontrast">localcontrast</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-enhance/tone-dehaze.ts"><code>functions/src/image/img-enhance/tone-dehaze.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-enhance/tone-dehaze.ts"><code>image/src/img-enhance/tone-dehaze.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">localcontrast(image: Image2D, edgeThreshold?: number, amount?: number): Image2D
-localcontrast(image: Image3D, edgeThreshold?: number, amount?: number): Image3D
-localcontrast(image: Image2D | Image3D, edgeThreshold: number = 0.3, amount: number = 0.5): Image2D | Image3D</code></pre>
-<p><strong>See Also:</strong> <a href="../i-4/imlocalbrighten.html"><code>imlocalbrighten</code></a> · <a href="../i-4/imreducehaze.html"><code>imreducehaze</code></a> · <a href="locallapfilt.html"><code>locallapfilt</code></a> · <a href="localtonemap.html"><code>localtonemap</code></a></p>
+localcontrast(image: Image3D, edgeThreshold?: number, amount?: number): Image3D</code></pre>
+<p><strong>See Also:</strong> <a href="../i-4/imlocalbrighten.html"><code>imlocalbrighten</code></a> · <a href="../i-5/imreducehaze.html"><code>imreducehaze</code></a> · <a href="locallapfilt.html"><code>locallapfilt</code></a> · <a href="localtonemap.html"><code>localtonemap</code></a></p>
 <p>Edge-aware local contrast enhancement (MATLAB <code>localcontrast</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>localcontrast(image, edgeThreshold?, amount?)</code> separates each pixel's neighborhood into edges (contrast above <code>edgeThreshold</code>) and detail, then scales detail by <code>1 + amount</code> to boost or invert contrast locally.</li><li><code>edgeThreshold</code> (default <code>0.3</code>) is a positive amplitude; <code>amount</code> is a value in <code>[-1, 1]</code> (default <code>0.5</code>); <code>0</code> leaves the image unchanged.</li><li>Works on 2-D grayscale and <code>H x W x 3</code> color, values in <code>[0, 1]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p><code>amount = 0</code> is the identity.</p>
 <pre><code class="language-ts">localcontrast([[0, 0.5, 1]], 0.3, 0); // =&gt; [[0,0.5,1]]</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <p>A small <code>edgeThreshold</code> treats most of the image as &quot;edges&quot; and leaves flat regions alone.</p>
-<h2>See Also</h2>
-<p><a href="locallapfilt.html"><code>locallapfilt</code></a> gives finer control over detail vs. edges with its <code>alpha</code>/<code>beta</code> knobs, and <a href="../i-5/imsharpen.html"><code>imsharpen</code></a> sharpens with an unsharp mask.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="locallapfilt.html"><code>locallapfilt</code></a> gives finer control over detail vs. edges with its <code>alpha</code>/<a href="../../../statistics/probability-laws/b-w/beta.html"><code>beta</code></a> knobs, and <a href="../i-5/imsharpen.html"><code>imsharpen</code></a> sharpens with an unsharp mask.</p>
 </div>
 </body>
 </html>

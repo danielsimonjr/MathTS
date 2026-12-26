@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; EllipticExpPrime</div>
 </header>
-<h1>EllipticExpPrime</h1>
+<h1 id="ellipticexpprime">EllipticExpPrime</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/integrals-and-elliptic/elliptic-curve-log.ts"><code>functions/src/special/integrals-and-elliptic/elliptic-curve-log.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,12 +58,13 @@ EllipticExpPrime(u: Scalar, coefficients: readonly [Scalar, Scalar]): [Scalar, S
 EllipticExpPrime(u: Scalar, coefficients: readonly [Scalar, Scalar]): [Scalar, Scalar]</code></pre>
 <p><strong>See Also:</strong> <a href="EllipticExp.html"><code>EllipticExp</code></a> · <a href="EllipticLog.html"><code>EllipticLog</code></a></p>
 <p>Derivative of the elliptic exponential with respect to <code>u</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Mathematica <code>EllipticExpPrime[u, {a, b}]</code>: <code>[2 y, 3 x^2 + 2 a x + b]</code> at the point <code>EllipticExp(u)</code>.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">EllipticExpPrime(-0.5, [1, 2])[0]; // =&gt; 16.284564792588174
 EllipticExpPrime(-0.5, [1, 2])[1]; // =&gt; 47.82480632698961</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="EllipticExp.html"><code>EllipticExp</code></a>.</p>
 </div>
 </body>

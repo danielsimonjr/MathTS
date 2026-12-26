@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">polyshape</a> &rsaquo; polyRotate</div>
 </header>
-<h1>polyRotate</h1>
+<h1 id="polyrotate">polyRotate</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/polyshape/polyshape.ts"><code>geometry/src/polyshape/polyshape.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">polyRotate(ps: Polyshape, theta: number, refPoint?: readonly [number, number], options?: PolyRotateOptions): Polyshape</code></pre>
 <p><strong>See Also:</strong> <a href="../a-o/addboundary.html"><code>addboundary</code></a> · <a href="../a-o/boundary.html"><code>boundary</code></a> · <a href="../a-o/boundaryshape.html"><code>boundaryshape</code></a> · <a href="../a-o/holes.html"><code>holes</code></a> · <a href="../a-o/inpolygon.html"><code>inpolygon</code></a> · <a href="../a-o/isInterior.html"><code>isInterior</code></a> · <a href="../a-o/ishole.html"><code>ishole</code></a> · <a href="../a-o/isinterior-2.html"><code>isinterior</code></a></p>
 <p>Rotates a polyshape counter-clockwise by an angle.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>polyRotate(ps, theta, refPoint?, options?)</code> rotates every vertex about <code>refPoint</code> (default <code>[0, 0]</code>); <code>theta</code> is in radians unless <code>{ degrees: true }</code>.</li><li>Area, hole flags and simplified status carry over; rotation never re-simplifies.</li><li>Non-finite angles or refPoints throw.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const sq = polyshape([
   [0, 0],
   [4, 0],
@@ -68,7 +68,7 @@ th { background: var(--surface); }
 ]);
 polyRotate(sq, Math.PI / 2).boundingbox(); // =&gt; { xlim: [-3, 2.4492935982947064e-16], ylim: [0, 4] }</code></pre>
 <p>A quarter turn maps the <code>4 x 3</code> box to a <code>3 x 4</code> upright box about the origin.</p>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const sq = polyshape([
   [0, 0],
   [4, 0],
@@ -77,8 +77,8 @@ polyRotate(sq, Math.PI / 2).boundingbox(); // =&gt; { xlim: [-3, 2.4492935982947
 ]);
 polyRotate(sq, 90, [0, 0], { degrees: true }).area(); // =&gt; 12</code></pre>
 <p>The <code>degrees: true</code> option reads the angle in degrees; the area is invariant.</p>
-<h2>See Also</h2>
-<p><code>polyScale</code> and <code>translate</code> are the other Euclidean edits; <code>rotateVector2D</code> (shapes) rotates single vectors.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="polyScale.html"><code>polyScale</code></a> and <a href="translate.html"><code>translate</code></a> are the other Euclidean edits; <a href="../../shapes/p-x/rotateVector2D.html"><code>rotateVector2D</code></a> (shapes) rotates single vectors.</p>
 </div>
 </body>
 </html>

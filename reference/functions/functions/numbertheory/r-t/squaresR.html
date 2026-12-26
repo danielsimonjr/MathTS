@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; squaresR</div>
 </header>
-<h1>squaresR</h1>
+<h1 id="squaresr">squaresR</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/sequences.ts"><code>functions/src/numbertheory/parity-1662/sequences.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,19 +58,19 @@ squaresR(d: number, n: bigint): bigint
 squaresR(d: number, n: number | bigint): number | bigint</code></pre>
 <p><strong>See Also:</strong> <a href="../c-e/cellularAutomaton.html"><code>cellularAutomaton</code></a> · <a href="../m-o/mersennePrimeExponent.html"><code>mersennePrimeExponent</code></a> · <a href="../m-o/mersennePrimeExponentQ.html"><code>mersennePrimeExponentQ</code></a> · <a href="../p-q/partitionsQ.html"><code>partitionsQ</code></a> · <a href="../p-q/perfectNumber.html"><code>perfectNumber</code></a> · <a href="../p-q/polygonalNumber.html"><code>polygonalNumber</code></a> · <a href="riemannR.html"><code>riemannR</code></a> · <a href="rudinShapiro.html"><code>rudinShapiro</code></a></p>
 <p>Count representations of an integer as a sum of a given number of squares.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>squaresR(d, n)</code> counts ordered integer tuples <code>(x1, ..., xd)</code> with <code>Σ xi^2 = n</code>, including signs and order.</li><li>It uses exact Jacobi formulas for <code>d = 2, 4, 6, 8</code>, Legendre's obstruction for <code>d = 3</code>, and theta-series exponentiation for general <code>d</code>.</li><li><code>d</code> must be a non-negative integer; negative <code>n</code> gives 0, and bigint input gives an exact bigint count.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">squaresR(2, 5); // =&gt; 8
 squaresR(4, 10); // =&gt; 144</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">squaresR(3, 7); // =&gt; 0
 squaresR(4, 1); // =&gt; 8</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">squaresR(2, 5n); // =&gt; 8n
 squaresR(0, 0); // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="sumOfTwoSquares.html"><code>sumOfTwoSquares</code></a> for the explicit pairs when <code>d = 2</code> and <a href="../i-l/isPrimePower.html"><code>isPrimePower</code></a> for the structure of represented integers.</p>
 </div>
 </body>

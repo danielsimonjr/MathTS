@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; firpmord</div>
 </header>
-<h1>firpmord</h1>
+<h1 id="firpmord">firpmord</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/fir-design-extra.ts"><code>functions/src/signal/filters/fir-design-extra.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/fir-design-extra.ts"><code>signal/src/signal/filters/fir-design-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">firpmord(f: RealVec, a: RealVec, dev: RealVec, fs = 2): FirpmordResult</code></pre>
+<pre><code class="language-ts">firpmord(f: RealVec, a: RealVec, dev: RealVec, fs?: number): FirpmordResult</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/cfirpm.html"><code>cfirpm</code></a> · <a href="fir1.html"><code>fir1</code></a> · <a href="fir2.html"><code>fir2</code></a> · <a href="fircls.html"><code>fircls</code></a> · <a href="fircls1.html"><code>fircls1</code></a> · <a href="firpm.html"><code>firpm</code></a> · <a href="firtype.html"><code>firtype</code></a> · <a href="firwin2.html"><code>firwin2</code></a></p>
 <p>Order estimate for a Parks-McClellan design.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>firpmord(f, a, dev, fs?)</code> returns the Herrmann-Rabiner-Chan order estimate <code>{ n, fo, ao, w }</code> for the equiripple design of the bands <code>f</code> at the amplitudes <code>a</code> with the deviations <code>dev</code> (MATLAB <code>firpmord</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">firpmord([200, 300], [1, 0], [0.02, 0.05], 2000).n; // =&gt; 27</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="firpm.html"><code>firpm</code></a> designs the filter of that order.</p>
 </div>
 </body>

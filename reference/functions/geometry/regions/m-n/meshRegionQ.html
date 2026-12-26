@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; meshRegionQ</div>
 </header>
-<h1>meshRegionQ</h1>
+<h1 id="meshregionq">meshRegionQ</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-queries/mesh-cells.ts"><code>geometry/src/regions/region-queries/mesh-cells.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">meshRegionQ(value: unknown): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="maxCellMeasure.html"><code>maxCellMeasure</code></a> · <a href="meshCellCentroid.html"><code>meshCellCentroid</code></a> · <a href="meshCellCount.html"><code>meshCellCount</code></a> · <a href="meshCellIndex.html"><code>meshCellIndex</code></a> · <a href="meshCellMeasure.html"><code>meshCellMeasure</code></a> · <a href="meshCellQuality.html"><code>meshCellQuality</code></a> · <a href="meshCells.html"><code>meshCells</code></a> · <a href="meshCoordinates.html"><code>meshCoordinates</code></a></p>
 <p>Whether a value is a mesh region (Mathematica <code>MeshRegionQ</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Recognition covers the mesh family: <code>discretizeRegion</code>, <code>boundaryDiscretizeRegion</code>, <code>arrayMesh</code>, fractal meshes and boundary meshes.</li><li>A <code>RegionObject</code> from the primitives family is not a mesh region and yields <code>false</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">meshRegionQ(
   arrayMesh([
     [1, 0],
@@ -67,8 +67,8 @@ th { background: var(--surface); }
   ])
 ); // =&gt; true
 meshRegionQ(Disk()); // =&gt; false</code></pre>
-<h2>See Also</h2>
-<p><code>boundaryMeshRegionQ</code>, <code>regionQ</code>, and <code>discretizeRegion</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../a-b/boundaryMeshRegionQ.html"><code>boundaryMeshRegionQ</code></a>, <a href="../r-2/regionQ.html"><code>regionQ</code></a>, and <a href="../d-f/discretizeRegion.html"><code>discretizeRegion</code></a>.</p>
 </div>
 </body>
 </html>

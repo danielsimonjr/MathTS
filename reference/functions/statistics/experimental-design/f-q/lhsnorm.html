@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">experimental-design</a> &rsaquo; lhsnorm</div>
 </header>
-<h1>lhsnorm</h1>
+<h1 id="lhsnorm">lhsnorm</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/experimental-design/sampling-designs.ts"><code>statistics/src/experimental-design/sampling-designs.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">lhsnorm(mu: readonly number[] | Float64Array, sigma: readonly (readonly number[])[], n: number, opts?: LhsNormOptions): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="LogNormal.html"><code>LogNormal</code></a> · <a href="Normal.html"><code>Normal</code></a> · <a href="../r-w/Uniform.html"><code>Uniform</code></a> · <a href="../r-w/Weibull.html"><code>Weibull</code></a> · <a href="lhsdesign.html"><code>lhsdesign</code></a> · <a href="montecarlo.html"><code>montecarlo</code></a></p>
 <p>Latin hypercube sample from a multivariate normal <code>N(mu, sigma)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>lhsnorm(mu, sigma, n, opts?)</code> uses the Iman-Conover rank correlation: every marginal column lands one sample in each normal stratum and the covariance stays close to <code>sigma</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">lhsnorm(
   [0, 0],
   [
@@ -69,7 +69,7 @@ th { background: var(--surface); }
   3,
   { seed: 2 }
 ).length; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="lhsdesign.html"><code>lhsdesign</code></a> is the unit-cube form; <a href="montecarlo.html"><code>montecarlo</code></a> propagates the draws.</p>
 </div>
 </body>

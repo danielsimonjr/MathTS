@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">trig-dispatch</a> &rsaquo; acscd</div>
 </header>
-<h1>acscd</h1>
+<h1 id="acscd">acscd</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-trigonometry"><code>@danielsimonjr/mathts-trigonometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/trigonometry/src/trig-dispatch/degree-trig.ts"><code>trigonometry/src/trig-dispatch/degree-trig.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,19 +60,22 @@ acscd(x: NumberTypedArray): Float64Array
 acscd(x: number[]): (number | Complex)[]
 acscd(x: number[][]): (number | Complex)[][]
 acscd(x: readonly ElementwiseLeaf[]): unknown[]
-acscd(x: DenseMatrix): DenseMatrix | (number | Complex)[][]</code></pre>
+acscd(x: DenseMatrix): DenseMatrix | (number | Complex)[][]
+acscd(x: SparseMatrix): SparseMatrix | (number | Complex)[][]
+acscd(x: TrigMatrix): unknown
+acscd(x: unknown): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="acosd.html"><code>acosd</code></a> · <a href="acotd.html"><code>acotd</code></a> · <a href="asecd.html"><code>asecd</code></a> · <a href="asind.html"><code>asind</code></a> · <a href="atan2d.html"><code>atan2d</code></a> · <a href="atand.html"><code>atand</code></a> · <a href="../c-s/cosd.html"><code>cosd</code></a> · <a href="../c-s/cospi.html"><code>cospi</code></a></p>
 <p>Inverse cosecant in degrees (MATLAB <code>acscd</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Real inputs with <code>|x| &gt;= 1</code> return values in <code>[-90, 90]</code> with exact results at <code>±1</code>, <code>±2</code>, and <code>±Infinity</code>.</li><li>Real inputs with <code>|x| &lt; 1</code> promote to <code>Complex</code>.</li><li><code>Float64Array</code> inputs return <code>NaN</code> for <code>|x| &lt; 1</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">acscd(2); // =&gt; 30
 acscd(1); // =&gt; 90</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <pre><code class="language-ts">acscd(Infinity); // =&gt; 0</code></pre>
-<h2>See Also</h2>
-<p><code>asecd</code>, <code>acotd</code>, and the radian-based <code>acsc</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="asecd.html"><code>asecd</code></a>, <a href="acotd.html"><code>acotd</code></a>, and the radian-based <a href="acsc.html"><code>acsc</code></a>.</p>
 </div>
 </body>
 </html>

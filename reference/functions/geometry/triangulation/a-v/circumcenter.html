@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">triangulation</a> &rsaquo; circumcenter</div>
 </header>
-<h1>circumcenter</h1>
+<h1 id="circumcenter">circumcenter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/triangulation/triangulation.ts"><code>geometry/src/triangulation/triangulation.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,13 +57,13 @@ th { background: var(--surface); }
 circumcenter(a: readonly number[], b: readonly number[], c: readonly number[], d?: readonly number[]): { center: number[]; radius: number; } | null</code></pre>
 <p><strong>See Also:</strong> <a href="barycentricToCartesian.html"><code>barycentricToCartesian</code></a> · <a href="edgeAttachments.html"><code>edgeAttachments</code></a> · <a href="edges.html"><code>edges</code></a> · <a href="faceNormal.html"><code>faceNormal</code></a> · <a href="featureEdges.html"><code>featureEdges</code></a> · <a href="freeBoundary.html"><code>freeBoundary</code></a> · <a href="incenter.html"><code>incenter</code></a> · <a href="nearestvertex.html"><code>nearestvertex</code></a></p>
 <p>Circumcenters and circumradii of simplices or of a raw triangle.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Overloads: <code>circumcenter(tr, ids?)</code> returns <code>{ centers, radii }</code> per simplex of a <code>Triangulation</code>; <code>circumcenter(a, b, c)</code> returns <code>{ center, radius }</code> for one 2-D or 3-D triangle from vertex coordinates; adding a fourth vertex <code>d</code> gives the circumsphere of a tetrahedron.</li><li>Degenerate input (collinear or coplanar vertices) returns <code>null</code> in the raw-vertex form.</li><li>In the triangulation form <code>ids</code> selects simplex indices; the default covers all.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">circumcenter([0, 0], [2, 0], [0, 2]); // =&gt; { center: [1, 1], radius: 1.4142135623730951 }</code></pre>
 <p>The right triangle's circumcenter sits on the hypotenuse midpoint.</p>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const tr = triangulation(
   [
     [0, 1, 2],
@@ -78,8 +78,8 @@ circumcenter(a: readonly number[], b: readonly number[], c: readonly number[], d
 );
 circumcenter(tr); // =&gt; { centers: [[0.5, 0.5], [0.5, 0.5]], radii: [0.7071067811865476, 0.7071067811865476] }</code></pre>
 <p>Both triangles of the unit square share the center circumcenter.</p>
-<h2>See Also</h2>
-<p><code>incenter</code> gives the inscribed counterparts; <code>circumcircle</code> (polygons-predicates) exposes the raw 2-D circle.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="incenter.html"><code>incenter</code></a> gives the inscribed counterparts; <a href="../../polygons-predicates/a-p/circumcircle.html"><code>circumcircle</code></a> (polygons-predicates) exposes the raw 2-D circle.</p>
 </div>
 </body>
 </html>

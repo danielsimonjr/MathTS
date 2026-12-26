@@ -48,20 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; fillgaps</div>
 </header>
-<h1>fillgaps</h1>
+<h1 id="fillgaps">fillgaps</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/multirate/interpolate-signal.ts"><code>functions/src/signal/multirate/interpolate-signal.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/multirate/interpolate-signal.ts"><code>signal/src/signal/multirate/interpolate-signal.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">fillgaps(x: SignalInput, opts?: FillgapsOptions): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../i-3/interpolateSignal.html"><code>interpolateSignal</code></a></p>
 <p>Fill gaps in a signal from both sides.</p>
-<h2>Details</h2>
-<ul><li><code>fillgaps(x, opts?)</code> replaces the <code>NaN</code> samples by estimates from Burg autoregressive models of the samples on both sides, matching MATLAB <code>fillgaps</code>.</li><li>The model before each gap predicts forwards, the one after it backwards, and the estimate moves linearly from the first prediction to the second; a gap at an end has one prediction.</li><li>The samples between two gaps belong to both models, and only given samples enter a model.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">fillgaps([1, NaN, 3]).length; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="details">Details</h2>
+<ul><li><code>fillgaps(x, opts?)</code> replaces the <code>NaN</code> samples by estimates from Burg autoregressive models of the samples on both sides, matching MATLAB <code>fillgaps</code>.</li><li>The model before each gap predicts forwards, the one after it backwards, and the estimate moves linearly from the first prediction to the second; a gap at an end has one prediction.</li><li>The samples between two gaps belong to both models, and only given samples enter a model.</li><li><code>maxlen</code> limits the number of observed samples on each side used to estimate a gap. The default <code>order</code> is <code>'aic'</code> for automatic model selection. An entirely missing signal raises a <code>RangeError</code>.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">fillgaps([1, 1, 1, NaN, 1, 1, 1], { order: 1 }); // =&gt; [1, 1, 1, 1, 1, 1, 1]</code></pre>
+<h3 id="possible-issues">Possible Issues</h3>
+<p>With only one observation on each side, autoregression has too little history to infer a trend. For a straight line between endpoints, select linear interpolation.</p>
+<pre><code class="language-ts">fillgaps([1, NaN, 3]); // =&gt; [1, 0, 3]
+synthesizeMissingValues([1, NaN, 3]); // =&gt; [1, 2, 3]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-3/interpolateSignal.html"><code>interpolateSignal</code></a> raises the sample rate instead of closing gaps.</p>
 </div>
 </body>

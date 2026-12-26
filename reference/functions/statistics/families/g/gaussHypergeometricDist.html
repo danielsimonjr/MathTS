@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; gaussHypergeometricDist</div>
 </header>
-<h1>gaussHypergeometricDist</h1>
+<h1 id="gausshypergeometricdist">gaussHypergeometricDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/extended-families/gauss-hypergeometric.ts"><code>statistics/src/families/extended-families/gauss-hypergeometric.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">gaussHypergeometricDist(a: number, b: number, c: number, z: number, loc?: number, scale?: number): Distribution</code></pre>
 <p>Gauss hypergeometric distribution on <code>[0, 1]</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The shapes <code>a &gt; 0</code> and <code>b &gt; 0</code>, exponent <code>c</code> real, and coefficient <code>z &gt; -1</code>.</li><li>The density is proportional to <code>x^(a-1) (1-x)^(b-1) (1 + z x)^(-c)</code>.</li><li>With <code>c = 0</code> it is a beta law.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">gaussHypergeometricDist(2, 3, 0, 1).mean; // =&gt; 0.4
 gaussHypergeometricDist(2, 3, 0, 1).variance; // =&gt; 0.04</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-b/betaDist.html"><code>betaDist</code></a>, <a href="../k-l/kumaraswamyDist.html"><code>kumaraswamyDist</code></a>, <a href="../a-b/arcsineDist.html"><code>arcsineDist</code></a>, and <a href="../p-q/powerFunctionDist.html"><code>powerFunctionDist</code></a>.</p>
 </div>
 </body>

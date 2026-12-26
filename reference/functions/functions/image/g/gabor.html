@@ -48,26 +48,25 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; gabor</div>
 </header>
-<h1>gabor</h1>
+<h1 id="gabor">gabor</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-kernels/gabor.ts"><code>functions/src/image/img-kernels/gabor.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-kernels/gabor.ts"><code>image/src/img-kernels/gabor.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">gabor(wavelength: number, orientation: number, options?: GaborOptions): GaborFilter
-gabor(wavelength: number | readonly number[], orientation: number | readonly number[], options?: GaborOptions): GaborFilter | GaborFilter[]
-gabor(wavelength: number | readonly number[], orientation: number | readonly number[], options: GaborOptions = {}): GaborFilter | GaborFilter[]</code></pre>
+gabor(wavelength: number | readonly number[], orientation: number | readonly number[], options?: GaborOptions): GaborFilter | GaborFilter[]</code></pre>
 <p><strong>See Also:</strong> <a href="../i-4/imgaborfilt.html"><code>imgaborfilt</code></a></p>
 <p>Builds a Gabor filter bank (MATLAB <code>gabor</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>gabor(wavelength, orientation, options?)</code> builds one or more Gabor filters <code>{ wavelength, orientation, spatialAspectRatio, spatialFrequencyBandwidth, spatialKernelReal, spatialKernelImag }</code>; an array in either argument fans out to a bank (the cross product of lengths).</li><li><code>options.spatialAspectRatio</code> (default <code>0.5</code>) and <code>options.spatialFrequencyBandwidth</code> (default <code>1</code>) shape the ellipse.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>One filter for one wavelength and orientation.</p>
 <pre><code class="language-ts">gabor(2, 0).wavelength; // =&gt; 2</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <p>Two wavelengths and two orientations build four filters.</p>
 <pre><code class="language-ts">gabor([2, 2], [0, 90]).length; // =&gt; 4</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-4/imgaborfilt.html"><code>imgaborfilt</code></a> applies the filters.</p>
 </div>
 </body>

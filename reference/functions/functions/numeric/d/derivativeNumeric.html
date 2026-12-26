@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; derivativeNumeric</div>
 </header>
-<h1>derivativeNumeric</h1>
+<h1 id="derivativenumeric">derivativeNumeric</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/differentiation/derivative-numeric.ts"><code>functions/src/numeric/differentiation/derivative-numeric.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,15 +57,15 @@ th { background: var(--surface); }
 derivativeNumeric(f: (x: never) =&gt; unknown, x: NumericOrUnit, order?: number, options?: Omit&lt;RiddersDerivativeOptions, 'order'&gt;): NumericOrUnit
 derivativeNumeric(f: (x: never) =&gt; unknown, x: NumericOrUnit, order: number = 1, options: Omit&lt;RiddersDerivativeOptions, 'order'&gt; = {}): NumericOrUnit</code></pre>
 <p>Classical numerical derivative of a scalar function.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>derivativeNumeric(f, x, order?)</code> returns the <code>order</code>-th derivative of <code>f</code> at <code>x</code> (default <code>1</code>), estimated with adaptive central-difference stencils.</li><li>Higher orders are supported and lose accuracy in a controlled way; the function name marks the difference from the analytic <code>differentiate</code> family.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">derivativeNumeric(Math.sin, 0.5); // =&gt; 0.8775825618903683
 Math.cos(0.5); // =&gt; 0.8775825618903728</code></pre>
 <p>Second derivative of <code>sin</code>, which is <code>-sin</code>:</p>
 <pre><code class="language-ts">derivativeNumeric(Math.sin, 0.5, 2); // =&gt; -0.4794255386041532</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="differentiate.html"><code>differentiate</code></a> is the adaptive Fornberg version with error estimates.</p>
 </div>
 </body>

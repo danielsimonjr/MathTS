@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; probabilityDist</div>
 </header>
-<h1>probabilityDist</h1>
+<h1 id="probabilitydist">probabilityDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/composed-families/user-density.ts"><code>statistics/src/families/composed-families/user-density.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">probabilityDist(spec: JointDensitySpec): JointDistribution
 probabilityDist(spec: UnivariateDensitySpec): Distribution</code></pre>
 <p>Distribution of a user-defined density or hazard.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>spec</code> gives one of <code>pdf</code>, <code>cdf</code>, <code>sf</code> or <code>hazard</code>, with a <code>support</code> (and optionally <code>step</code> for a discrete law).</li><li>With <code>normalize: true</code> the <code>pdf</code> is scaled to total 1.</li><li>A multi-interval <code>support</code> gives a joint law.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">probabilityDist({ pdf: (x) =&gt; x * x, support: [0, 1], normalize: true }).mean; // =&gt; 0.75
 probabilityDist({ hazard: () =&gt; 2, support: [0, Infinity] }).mean; // =&gt; 0.5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r/rvContinuous.html"><code>rvContinuous</code></a>, <a href="../r/rvDiscrete.html"><code>rvDiscrete</code></a>, <a href="../t-v/transformedDist.html"><code>transformedDist</code></a>, and <a href="../m/mixtureDist.html"><code>mixtureDist</code></a>.</p>
 </div>
 </body>

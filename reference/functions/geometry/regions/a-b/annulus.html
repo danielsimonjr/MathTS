@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; annulus</div>
 </header>
-<h1>annulus</h1>
+<h1 id="annulus">annulus</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-primitives.ts"><code>geometry/src/regions/region-primitives.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">annulus(center?: readonly number[], radii?: number | readonly [number, number], angles?: readonly [number, number]): AnnulusRegion</code></pre>
 <p><strong>See Also:</strong> <a href="affineHalfSpace.html"><code>affineHalfSpace</code></a> · <a href="affineSpace.html"><code>affineSpace</code></a> · <a href="boundaryMeshRegionQ.html"><code>boundaryMeshRegionQ</code></a> · <a href="boundedRegionQ.html"><code>boundedRegionQ</code></a> · <a href="../c/canonicalizeRegion.html"><code>canonicalizeRegion</code></a> · <a href="../c/cone.html"><code>cone</code></a> · <a href="../c/conicHullRegion.html"><code>conicHullRegion</code></a> · <a href="../c/constantRegionQ.html"><code>constantRegionQ</code></a></p>
 <p>2-D annulus or annular sector (Mathematica <code>Annulus</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Defaults match Wolfram: center <code>[0, 0]</code>, radii <code>[0.5, 1]</code>, full-angle <code>[0, 2 * pi]</code>; area <code>π (rOuter² − rInner²)</code> for a full annulus.</li><li>A scalar <code>radii</code> value <code>r</code> is read as <code>[r / 2, r]</code>.</li><li><code>angles = [theta1, theta2]</code> (radians) restricts the wedge; angles are taken modulo <code>2 * pi</code>.</li><li>Area-weighted uniform sampling.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">annulus().measure(); // =&gt; 2.356194490192345
 annulus([0, 0], [1, 2]).measure(); // =&gt; 9.42477796076938</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">annulus([0, 0], 1).measure(); // =&gt; 2.356194490192345</code></pre>
-<h2>See Also</h2>
-<p><code>Disk</code>, <code>Circle</code>, and <code>diskSegment</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../d-f/Disk.html"><code>Disk</code></a>, <a href="../c/Circle.html"><code>Circle</code></a>, and <a href="../d-f/diskSegment.html"><code>diskSegment</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; weightedVariance</div>
 </header>
-<h1>weightedVariance</h1>
+<h1 id="weightedvariance">weightedVariance</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/weighted-stats.ts"><code>statistics/src/descriptive-measures/weighted-stats.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">weightedVariance(x: Vec, w: Vec, opts?: { ddof?: 0 | 1; }): number</code></pre>
 <p><strong>See Also:</strong> <a href="weightedMean.html"><code>weightedMean</code></a> · <a href="weightedMedian.html"><code>weightedMedian</code></a> · <a href="weightedQuantile.html"><code>weightedQuantile</code></a></p>
 <p>Weighted variance of a sample: <code>Σw(x − m)²/Σw</code> (<code>ddof = 0</code> default).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>{ ddof: 1 }</code> replaces the denominator <code>Σw</code> with <code>Σw − 1</code>.</li><li>Weights are non-negative, of the data length, and not summing to zero.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">weightedVariance([1, 2, 3], [1, 1, 1]); // =&gt; 0.6666666666666666
 weightedVariance([1, 2, 3], [1, 1, 1], { ddof: 1 }); // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="weightedMean.html"><code>weightedMean</code></a> and <a href="weightedQuantile.html"><code>weightedQuantile</code></a>.</p>
 </div>
 </body>

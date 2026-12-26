@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; medfilt2</div>
 </header>
-<h1>medfilt2</h1>
+<h1 id="medfilt2">medfilt2</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-rank/median-order.ts"><code>functions/src/image/img-rank/median-order.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-rank/median-order.ts"><code>image/src/img-rank/median-order.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">medfilt2(image: Image2D, windowSize: number | readonly [number, number] = [3, 3], padding: MatlabPadOption = 'zeros'): Image2D</code></pre>
+<pre><code class="language-ts">medfilt2(image: Image2D, windowSize?: number | readonly [number, number], padding?: MatlabPadOption): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="medfilt3.html"><code>medfilt3</code></a> · <a href="medianFilter.html"><code>medianFilter</code></a> · <a href="modefilt.html"><code>modefilt</code></a> · <a href="../n-q/ordfilt2.html"><code>ordfilt2</code></a></p>
 <p>2-D median filter with MATLAB padding keywords (MATLAB <code>medfilt2</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>medfilt2(image, windowSize?, padding?)</code> applies an <code>mh x nw</code> median window (default <code>[3, 3]</code>) with the MATLAB centre <code>floor((m - 1) / 2)</code> per axis.</li><li><code>padding</code> is <code>'zeros'</code> (default), <code>'symmetric'</code>, and the canonical modes (<code>'replicate'</code>, <code>'symmetric'</code>, ...).</li><li>The output keeps the image size; odd window sizes are expected from <code>normalizeAxisParam</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A <code>[3, 1]</code> window median-filters each column.</p>
 <pre><code class="language-ts">medfilt2(
   [
@@ -69,7 +69,7 @@ th { background: var(--surface); }
   ],
   [3, 1]
 ); // =&gt; [[1,2,3],[4,5,6],[4,5,6]]</code></pre>
-<h3>Options</h3>
+<h3 id="options">Options</h3>
 <p><code>'symmetric'</code> padding without zeros.</p>
 <pre><code class="language-ts">medfilt2(
   [
@@ -79,8 +79,8 @@ th { background: var(--surface); }
   [3, 3],
   'symmetric'
 ); // =&gt; [[2,5],[5,2]]</code></pre>
-<h2>See Also</h2>
-<p><a href="medianFilter.html"><code>medianFilter</code></a> is the SciPy surface with <code>mode</code>/<code>origin</code>, and <a href="medfilt3.html"><code>medfilt3</code></a> is the volume form.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="medianFilter.html"><code>medianFilter</code></a> is the SciPy surface with <a href="../../../statistics/api-bindings/b-s/mode.html"><code>mode</code></a>/<code>origin</code>, and <a href="medfilt3.html"><code>medfilt3</code></a> is the volume form.</p>
 </div>
 </body>
 </html>

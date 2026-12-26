@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; impinvar</div>
 </header>
-<h1>impinvar</h1>
+<h1 id="impinvar">impinvar</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/iir-advanced.ts"><code>functions/src/signal/filters/iir-advanced.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/iir-advanced.ts"><code>signal/src/signal/filters/iir-advanced.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">impinvar(b: RealVec, a: RealVec, fs = 1, tol = 1e-3): BaFilter</code></pre>
+<pre><code class="language-ts">impinvar(b: RealVec, a: RealVec, fs?: number, tol?: number): BaFilter</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/BesselFilterModel.html"><code>BesselFilterModel</code></a> · <a href="../b-1/bessel.html"><code>bessel</code></a> · <a href="../b-1/besselap.html"><code>besselap</code></a> · <a href="../b-1/besself.html"><code>besself</code></a> · <a href="../i-1/iirdesign.html"><code>iirdesign</code></a> · <a href="../i-1/iirfilter.html"><code>iirfilter</code></a></p>
 <p>Impulse-invariance analog-to-digital conversion.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>impinvar(b, a, fs?, tol?)</code> converts the strictly proper analog filter <code>B(s) / A(s)</code> to the digital filter whose impulse response samples the scaled analog one: <code>h_d[n] = h_a(n / fs) / fs</code>, matching MATLAB <code>impinvar</code>.</li><li><code>fs</code> is the sampling frequency in Hz (default 1) and <code>tol</code> the relative tolerance for grouping repeated poles (default <code>1e-3</code>).</li><li>The result <code>{ b, a }</code> is normalized to <code>a[0] = 1</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">impinvar([1], [1, 1], 4).a; // =&gt; [1, -0.7788007830714049]</code></pre>
-<h2>See Also</h2>
-<p>The <code>bilinear</code> variant preserves the frequency response shape instead of the impulse samples.</p>
+<h2 id="see-also">See Also</h2>
+<p>The <a href="../b-1/bilinear.html"><code>bilinear</code></a> variant preserves the frequency response shape instead of the impulse samples.</p>
 </div>
 </body>
 </html>

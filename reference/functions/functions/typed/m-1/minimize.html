@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; minimize</div>
 </header>
-<h1>minimize</h1>
+<h1 id="minimize">minimize</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/numeric/optimization.ts"><code>functions/src/typed/numeric/optimization.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,12 +60,12 @@ minimize(f: UnitObjective, x0: readonly UnitInstance[] | readonly NumericOrUnit[
 minimize(f: UnitObjective, x0: UnitOptimizerPoint, opts?: MinimizeOptions &amp; { fullOutput?: false; }): NumericOrUnit[] | OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="../g/globalMinimize.html"><code>globalMinimize</code></a> · <a href="../l-2/leastSquares.html"><code>leastSquares</code></a> · <a href="maximize.html"><code>maximize</code></a> · <a href="../p-1/parallelGlobalMinimize.html"><code>parallelGlobalMinimize</code></a></p>
 <p>Minimize a function of several variables (Nelder-Mead by default, with the SciPy method list).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>f</code> — Objective of one coordinate array.</li><li><code>x0</code> — Starting point.</li><li><code>options</code> — <code>{ tol, maxIter, step, method, bounds }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">minimize((x) =&gt; (x[0] - 1) * (x[0] - 1) + (x[1] - 2) * (x[1] - 2), [0, 0]); // =&gt; [1.0000000042295538, 2.000000001672977]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="maximize.html"><code>maximize</code></a> negates the objective, <a href="../g/globalMinimize.html"><code>globalMinimize</code></a> searches globally.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; odextend</div>
 </header>
-<h1>odextend</h1>
+<h1 id="odextend">odextend</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode-1634/solve-ivp.ts"><code>functions/src/numeric/ode-1634/solve-ivp.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">odextend(sol: SolveIvpResult, odefun: OdeRhs, tfinal: number, initval?: number | readonly number[], options: SolveIvpOptions = {}): SolveIvpResult</code></pre>
 <p><strong>See Also:</strong> <a href="odesolve.html"><code>odesolve</code></a> · <a href="../s-2/solveIvp.html"><code>solveIvp</code></a></p>
 <p>Extend an ODE solution to a later time (MATLAB <code>odextend</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>odextend(sol, odefun, tfinal, initval?, options?)</code> restarts from the last point of the solution <code>sol</code>, integrates to <code>tfinal</code> in the same direction, and concatenates time, states and dense-output segments into one <code>SolveIvpResult</code>; an <code>initval</code> overrides the restart state.</li><li>The <code>options</code> default to the previous method with dense output on; a <code>tfinal</code> inside the old range throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Extend the exponential from 1 to 2, which doubles the state:</p>
 <pre><code class="language-ts">const r = solveIvp((t, y) =&gt; y, [0, 1], [1], { denseOutput: true });
 odextend(r, (t, y) =&gt; y, 2).y.at(-1)[0]; // =&gt; 7.389301679954718</code></pre>
-<h2>See Also</h2>
-<p><code>solveIvp</code> produces the solution this extends, and <code>deval</code> reads the extended interpolant.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../s-2/solveIvp.html"><code>solveIvp</code></a> produces the solution this extends, and <a href="../d/deval.html"><code>deval</code></a> reads the extended interpolant.</p>
 </div>
 </body>
 </html>

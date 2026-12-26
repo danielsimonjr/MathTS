@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">arith-dispatch</a> &rsaquo; fsum</div>
 </header>
-<h1>fsum</h1>
+<h1 id="fsum">fsum</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/arith-dispatch/statistical.ts"><code>arithmetic/src/arith-dispatch/statistical.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -57,17 +57,19 @@ th { background: var(--surface); }
 fsum(...args: unknown[]): number</code></pre>
 <p><strong>See Also:</strong> <a href="dot.html"><code>dot</code></a> · <a href="../m-s/mean.html"><code>mean</code></a> · <a href="../m-s/nanmean.html"><code>nanmean</code></a> · <a href="../m-s/nanstd.html"><code>nanstd</code></a> · <a href="../m-s/nanvariance.html"><code>nanvariance</code></a> · <a href="../m-s/std.html"><code>std</code></a> · <a href="../m-s/sum.html"><code>sum</code></a> · <a href="../t-v/variance.html"><code>variance</code></a></p>
 <p>Accurately summed values using Neumaier compensation.</p>
-<h2>Details</h2>
-<ul><li><code>fsum(array)</code> returns a sum that recovers low-order bits lost to cancellation.</li><li><code>fsum([1e16, 1, -1e16])</code> is <code>1</code>, while pairwise <code>sum</code> returns <code>0</code>.</li><li><code>Float64Array</code> inputs are supported; the operation is opt-in because it costs more than <code>sum</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>fsum(array)</code> tracks a correction for low-order bits lost to cancellation. The correction can itself round, so the result can still differ from the mathematical sum.</li><li><code>fsum([1e16, 1, -1e16])</code> is <code>1</code>, while pairwise <code>sum</code> returns <code>0</code>.</li><li><code>Float64Array</code> inputs are supported; the operation is opt-in because it costs more than <code>sum</code>.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">fsum([1e16, 1, -1e16]); // =&gt; 1</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">fsum([0.1, 0.2, 0.3]); // =&gt; 0.6</code></pre>
-<h3>Properties &amp; Relations</h3>
-<pre><code class="language-ts">fsum([1, 2, 3]); // =&gt; 6</code></pre>
-<h2>See Also</h2>
-<p><code>sum</code>, <code>mean</code>, and <code>add</code>.</p>
+<h3 id="properties-and-relations">Properties and Relations</h3>
+<pre><code class="language-ts">const terms = new Float64Array([1e16, 1, -1e16]);
+sum(terms); // =&gt; 0
+fsum(terms); // =&gt; 1</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../m-s/sum.html"><code>sum</code></a>, <a href="../m-s/mean.html"><code>mean</code></a>, and <a href="add.html"><code>add</code></a>.</p>
 </div>
 </body>
 </html>

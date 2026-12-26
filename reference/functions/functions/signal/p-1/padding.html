@@ -48,22 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; padding</div>
 </header>
-<h1>padding</h1>
+<h1 id="padding">padding</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/windows-waveforms/mathematica-signal-helpers.ts"><code>functions/src/signal/windows-waveforms/mathematica-signal-helpers.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/windows-waveforms/mathematica-signal-helpers.ts"><code>signal/src/signal/windows-waveforms/mathematica-signal-helpers.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">padding(data: RealSeq, padWidth: number | readonly [number, number], mode?: PaddingMode): number[]
-padding(data: readonly (readonly number[])[], padWidth: | number | readonly [number, number] | readonly [readonly [number, number], readonly [number, number]], mode?: PaddingMode): number[][]
-padding(data: RealSeq | readonly (readonly number[])[], padWidth: | number | readonly [number, number] | readonly [readonly [number, number], readonly [number, number]], mode: PaddingMode = 0): number[] | number[][]</code></pre>
+padding(data: readonly (readonly number[])[], padWidth: number | readonly [number, number] | readonly [readonly [number, number], readonly [number, number]], mode?: PaddingMode): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/binaryReadList.html"><code>binaryReadList</code></a> · <a href="../c-2/contourDetect.html"><code>contourDetect</code></a> · <a href="../c-2/crossingDetect.html"><code>crossingDetect</code></a> · <a href="../d-1/deleteAnomalies.html"><code>deleteAnomalies</code></a> · <a href="../d-1/deleteMissing.html"><code>deleteMissing</code></a> · <a href="../f-1/findAnomalies.html"><code>findAnomalies</code></a> · <a href="../f-1/findFaces.html"><code>findFaces</code></a> · <a href="../m-1/maxDetect.html"><code>maxDetect</code></a></p>
 <p>Pad an array by a padding rule.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>padding(data, padLength, rule?, opts?)</code> extends a vector or matrix with the rule <code>'fixed'</code> (a constant), <code>'periodic'</code>, <code>'reflected'</code>, <code>'reversed'</code>, <code>'reversedNegated'</code> or <code>'extrapolated'</code> (Wolfram <code>Padding</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">padding([1, 2, 3], 1, 'reflected'); // =&gt; [2, 1, 2, 3, 2]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m-1/missing.html"><code>missing</code></a> is the sentinel of the same Wolfram family.</p>
 </div>
 </body>

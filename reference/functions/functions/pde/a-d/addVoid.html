@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; addVoid</div>
 </header>
-<h1>addVoid</h1>
+<h1 id="addvoid">addVoid</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-geometry/geometry-ops.ts"><code>functions/src/pde/pde-geometry/geometry-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">addVoid(gm: PDEGeometry, voidGeom: PDEGeometry | ReadonlyArray&lt;readonly [number, number]&gt;): DiscreteGeometry</code></pre>
 <p><strong>See Also:</strong> <a href="addFace.html"><code>addFace</code></a> · <a href="addGeometryCell.html"><code>addGeometryCell</code></a> · <a href="addGeometryVertex.html"><code>addGeometryVertex</code></a> · <a href="cellEdges.html"><code>cellEdges</code></a> · <a href="cellFaces.html"><code>cellFaces</code></a> · <a href="deleteCell.html"><code>deleteCell</code></a> · <a href="../e-f/extrude.html"><code>extrude</code></a> · <a href="../e-f/faceEdges.html"><code>faceEdges</code></a></p>
 <p>Cuts a void into a geometry (MATLAB <code>addVoid</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>addVoid(gm, voidGeom)</code> accepts a void <code>PDEGeometry</code> or a polygon point list and returns a new geometry where the void's overlap with the existing cells is removed; an overlap of zero leaves the region unchanged.</li><li>The result is the boolean difference: a <code>0.4 × 0.3</code> void punched into a <code>2 × 1</code> rectangle lowers the area to <code>1.88</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const g = fegeometry({ shape: 'rectangle', x: [0, 2], y: [0, 1] });
 const d = addVoid(g, [
   [0.2, 0.2],
@@ -68,7 +68,7 @@ const d = addVoid(g, [
   [0.2, 0.5],
 ]);
 geometryArea(d).toFixed(3); // =&gt; '1.880'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g-l/geometrySubtract.html"><code>geometrySubtract</code></a> is the general boolean difference, and <a href="addGeometryCell.html"><code>addGeometryCell</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; TruncateSum</div>
 </header>
-<h1>TruncateSum</h1>
+<h1 id="truncatesum">TruncateSum</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-sums/symbolic-sums.ts"><code>functions/src/cas/symbolic-sums/symbolic-sums.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">TruncateSum(expr: string, n: number): string</code></pre>
 <p><strong>See Also:</strong> <a href="../s-4/symprod.html"><code>symprod</code></a> · <a href="../s-4/symsum.html"><code>symsum</code></a></p>
 <p>Truncate sums and products in an expression.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>TruncateSum(expr, n)</code> replaces each <code>symsum</code>/<code>Sum</code>/<code>symbolicSum</code> and <code>symprod</code>/<code>Product</code>/<code>symbolicProd</code> in the expression by its first <code>n</code> factors; a sum with fewer than <code>n</code> terms is written out in full, and the first index must be finite.</li><li><code>n</code> is an integer from 0 to 10000.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">TruncateSum('1 + symsum(x^k/k!, k, 0, Infinity)', 3); // =&gt; 'x^2/2 + x + 2'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-4/symsum.html"><code>symsum</code></a>, <a href="../s-3/symbolicSum.html"><code>symbolicSum</code></a>, <a href="../a-1/AsymptoticSum.html"><code>AsymptoticSum</code></a>, <a href="../n-o/NSum.html"><code>NSum</code></a></p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">support</a> &rsaquo; formatClockTime</div>
 </header>
-<h1>formatClockTime</h1>
+<h1 id="formatclocktime">formatClockTime</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/support/measure-text.ts"><code>functions/src/support/measure-text.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">formatClockTime(time: number | UnitInstance, options: MixedNotationOptions = {}): string</code></pre>
 <p><strong>See Also:</strong> <a href="formatDMS.html"><code>formatDMS</code></a> · <a href="formatFeetInches.html"><code>formatFeetInches</code></a> · <a href="parseClockTime.html"><code>parseClockTime</code></a> · <a href="parseFeetInches.html"><code>parseFeetInches</code></a> · <a href="systemTime.html"><code>systemTime</code></a></p>
 <p>Write a time in hours, minutes, and seconds.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Takes a quantity with a unit of time, or a number of seconds.</li><li><code>digits</code> (default <code>6</code>) sets the digits after the point of the seconds.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">formatClockTime(unit(1.5, 'hour')); // =&gt; '1:30:00'</code></pre>
-<h2>See Also</h2>
-<p><code>parseClockTime</code>, <code>formatDMS</code>, and <code>formatFeetInches</code>.</p>
+<h3 id="options">Options</h3>
+<p>Rounded seconds can carry into the next minute.</p>
+<pre><code class="language-ts">formatClockTime(59.99, { digits: 1 }); // =&gt; '0:01:00'</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="parseClockTime.html"><code>parseClockTime</code></a>, <a href="formatDMS.html"><code>formatDMS</code></a>, and <a href="formatFeetInches.html"><code>formatFeetInches</code></a>.</p>
 </div>
 </body>
 </html>

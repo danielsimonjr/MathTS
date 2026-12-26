@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imageFeatureTrack</div>
 </header>
-<h1>imageFeatureTrack</h1>
+<h1 id="imagefeaturetrack">imageFeatureTrack</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-features/optical-flow.ts"><code>functions/src/image/img-features/optical-flow.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-features/optical-flow.ts"><code>image/src/img-features/optical-flow.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">imageFeatureTrack(images: readonly RasterImage[], options: ImageFeatureTrackOptions = {}): ([number, number] | null)[][]</code></pre>
+<pre><code class="language-ts">imageFeatureTrack(images: readonly RasterImage[], options?: ImageFeatureTrackOptions): ([number, number] | null)[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../i-1/imageDisplacements.html"><code>imageDisplacements</code></a></p>
 <p>Tracks points across frames (Wolfram <code>ImageFeatureTrack</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imageFeatureTrack(images, options?)</code> seeds from <code>options.points</code> (default: the corners of the first frame) and follows each by the optical flow over <code>options.radius</code> (default <code>7</code>), <code>options.iterations</code> (default <code>30</code>), <code>options.levels</code> (default <code>3</code>); the result holds one list per tracked point with a <code>{[row, column]}</code>-position per frame or <code>null</code> where the track drops.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A flat image has no seed corners, so nothing tracks.</p>
 <pre><code class="language-ts">imageFeatureTrack([[[1, 1]], [[1, 1]]], { radius: 3, iterations: 2 }).length; // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-1/imageCorners.html"><code>imageCorners</code></a> seeds the default points, and <a href="../i-1/imageDisplacements.html"><code>imageDisplacements</code></a> gives the whole field.</p>
 </div>
 </body>

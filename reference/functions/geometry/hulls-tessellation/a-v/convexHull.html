@@ -48,17 +48,17 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">hulls-tessellation</a> &rsaquo; convexHull</div>
 </header>
-<h1>convexHull</h1>
+<h1 id="convexhull">convexHull</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/hulls-tessellation/hull.ts"><code>geometry/src/hulls-tessellation/hull.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">convexHull(pointsInput: NativeMatrixInput&lt;number[][]&gt;): ConvexHullResult</code></pre>
 <p>Structured convex hull (indices plus measures, 2-D and 3-D).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>{ vertices, simplices, equations, area, volume }</code>: vertex indices into the input; in 2-D a simplex is an edge (perimeter in <code>area</code>, region in <code>volume</code>), in 3-D a triangle.</li><li>In 2-D the monotone-chain hull vertices come out counter-clockwise; facet equations carry <code>[n₀…, offset]</code> with <code>n·x + offset ≤ 0</code> inside.</li><li>Interior or collinear points are excluded from <code>vertices</code> but stay in the input; the algorithm is QuickHull (monotone chain in 2-D, incremental in 3-D).</li><li>The coordinate-array forms are <code>convexHull2D</code> / <code>convexHull3D</code> (shapes); the N-D SciPy-parity class is <code>ConvexHull</code> behind <code>convhulln</code> (spatial).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const h = convexHull([
   [0, 0],
   [2, 0],
@@ -70,7 +70,7 @@ h.vertices; // =&gt; [0, 1, 2, 3]
 h.area; // =&gt; 8
 h.volume; // =&gt; 4</code></pre>
 <p>The interior point <code>[1, 1]</code> drops from the vertex list.</p>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const h = convexHull([
   [0, 0],
   [2, 0],
@@ -79,8 +79,8 @@ h.volume; // =&gt; 4</code></pre>
   [1, 1],
 ]);
 h.simplices; // =&gt; [[0, 1], [1, 2], [2, 3], [3, 0]]</code></pre>
-<h2>See Also</h2>
-<p><code>alphaShape</code> relaxes the hull to concave shapes; <code>convhulln</code> (spatial) is the N-D MATLAB-parity wrapper.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="alphaShape.html"><code>alphaShape</code></a> relaxes the hull to concave shapes; <a href="../../spatial/b-v/convhulln.html"><code>convhulln</code></a> (spatial) is the N-D MATLAB-parity wrapper.</p>
 </div>
 </body>
 </html>

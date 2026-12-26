@@ -48,28 +48,28 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; fitScalarParameters</div>
 </header>
-<h1>fitScalarParameters</h1>
+<h1 id="fitscalarparameters">fitScalarParameters</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/fit-scalar.ts"><code>functions/src/scalar/fit-scalar.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">fitScalarParameters(node: ScalarNode, columns: readonly Float64Array[], observed: Float64Array, variables: readonly string[], options: FitScalarOptions): FitScalarResult</code></pre>
 <p>Fits free parameters of a scalar expression to columnar data.</p>
-<h2>Details</h2>
-<ul><li>Compiles the tree with gradients and drives <code>Levenberg–Marquardt</code>, <code>bfgs</code> and <code>nelderMead</code> over the residual; loss sums use core <code>pairwiseSum</code>/<code>pairwiseDot</code> for deterministic order.</li><li><code>options.loss</code> accepts a loss name, a parameterized specification object, a <a href="../g-n/huberLoss.html"><code>ScalarLossDescriptor</code></a>, or a custom <code>(pred, obs, weight) =&gt; number</code>; <code>'l2'</code> is the default. <code>rowWeights</code> re-weights rows, <code>reduction</code> aggregates <code>'sum'</code> (default) or <code>'mean'</code>.</li><li><code>restarts</code> (default 2) seeds restarts; <code>initial</code> supplies a starting vector; <code>algorithm</code> pins one optimizer; <code>maxIterations</code> (default 8) and <code>maxEvaluations</code> bound each fit.</li><li><code>invalidRows: 'reject'</code> scores every invalid row at <code>+Infinity</code>; <code>'penalize'</code> adds a fixed per-row penalty instead. Returns <code>{ node, parameters, loss, ... }</code> on the fitted tree.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li>Compiles the tree with gradients and drives <code>Levenberg–Marquardt</code>, <code>bfgs</code> and <code>nelderMead</code> over the residual; loss sums use core <code>pairwiseSum</code>/<code>pairwiseDot</code> for deterministic order.</li><li><code>options.loss</code> accepts a loss name, a parameterized specification object, a <code>ScalarLossDescriptor</code>, or a custom <code>(pred, obs, weight) =&gt; number</code>; <code>'l2'</code> is the default. <code>rowWeights</code> re-weights rows, <code>reduction</code> aggregates <code>'sum'</code> (default) or <code>'mean'</code>.</li><li><code>restarts</code> (default 2) seeds restarts; <code>initial</code> supplies a starting vector; <code>algorithm</code> pins one optimizer; <code>maxIterations</code> (default 8) and <code>maxEvaluations</code> bound each fit.</li><li><code>invalidRows: 'reject'</code> scores every invalid row at <code>+Infinity</code>; <code>'penalize'</code> adds a fixed per-row penalty instead. Returns <code>{ node, parameters, loss, ... }</code> on the fitted tree.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const node = scalar.op('*', [scalar.symbol('a'), scalar.symbol('x')]);
 const x = new Float64Array([1, 2, 3]);
 const y = new Float64Array([2, 4, 6]);
 const { parameters } = fitScalarParameters(node, [x], y, ['x'], { parameters: ['a'], restarts: 0 });
 parameters[0]; // =&gt; 2</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">const node = scalar.op('*', [scalar.symbol('a'), scalar.symbol('x')]);
 const x = new Float64Array([1, 2, 3]);
 const y = new Float64Array([2, 4, 6]);
 fitScalarParameters(node, [x], y, ['x'], { parameters: ['a'], restarts: 0 }).loss; // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="compileScalarGradient.html"><code>compileScalarGradient</code></a> supplies the gradients, and <a href="../p-s/searchScalars.html"><code>searchScalars</code></a> evolves whole trees with this fitter inside the loop.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; hermeroots</div>
 </header>
-<h1>hermeroots</h1>
+<h1 id="hermeroots">hermeroots</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/polynomial/orthogonal-series/hermite-e-series.ts"><code>functions/src/typed/polynomial/orthogonal-series/hermite-e-series.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">hermeroots(c: SeriesOperand): Complex[]</code></pre>
 <p><strong>See Also:</strong> <a href="herme2poly.html"><code>herme2poly</code></a> · <a href="hermeadd.html"><code>hermeadd</code></a> · <a href="hermecompanion.html"><code>hermecompanion</code></a> · <a href="hermeder.html"><code>hermeder</code></a> · <a href="hermediv.html"><code>hermediv</code></a> · <a href="hermefit.html"><code>hermefit</code></a> · <a href="hermefromroots.html"><code>hermefromroots</code></a> · <a href="hermegauss.html"><code>hermegauss</code></a></p>
 <p>All roots of a HermiteE series, as <code>numpy.polynomial.hermite_e.hermeroots</code>, sorted by real part and then by imaginary part. The roots are eigenvalues of the companion matrix, refined by Newton steps.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>c</code> — Coefficients of <code>He_0, He_1, ...</code>, real or complex, in ascending degree.</li><li>Returns the roots as <code>Complex</code> numbers; empty for a constant series.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">hermeroots([1, 2]).map((c) =&gt; c.re); // =&gt; [-0.5]
 hermeroots([1, 2]).map((c) =&gt; c.im); // =&gt; [0]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="hermeadd.html"><code>hermeadd</code></a>, <a href="hermesub.html"><code>hermesub</code></a>, <a href="hermemulx.html"><code>hermemulx</code></a>, <a href="hermemul.html"><code>hermemul</code></a> of the same series family.</p>
 </div>
 </body>

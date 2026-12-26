@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-functions</a> &rsaquo; differential_entropy</div>
 </header>
-<h1>differential_entropy</h1>
+<h1 id="differential_entropy">differential_entropy</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-functions/descriptive-p2-distributions.ts"><code>statistics/src/distribution-functions/descriptive-p2-distributions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">differential_entropy(values: DistNumericSeq, opts?: DifferentialEntropyOptions): number</code></pre>
 <p><strong>See Also:</strong> <a href="CriticalityFailureImportance.html"><code>CriticalityFailureImportance</code></a> · <a href="CriticalitySuccessImportance.html"><code>CriticalitySuccessImportance</code></a> · <a href="../f-k/FussellVeselyImportance.html"><code>FussellVeselyImportance</code></a> · <a href="../f-k/ImprovementImportance.html"><code>ImprovementImportance</code></a> · <a href="../r-w/RiskAchievementImportance.html"><code>RiskAchievementImportance</code></a> · <a href="../r-w/RiskReductionImportance.html"><code>RiskReductionImportance</code></a> · <a href="../r-w/StructuralImportance.html"><code>StructuralImportance</code></a> · <a href="directional_stats.html"><code>directional_stats</code></a></p>
 <p>Sample differential entropy of a continuous distribution (<code>scipy.stats.differential_entropy</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>All four SciPy estimators: <code>'vasicek'</code>, <code>'van es'</code>, <code>'ebrahimi'</code>, <code>'correa'</code>, with <code>'auto'</code> selecting by size (<code>n &lt;= 10</code> van es, <code>n &lt;= 1000</code> ebrahimi, else vasicek).</li><li><code>{ window_length }</code> m must satisfy <code>1 &lt;= m &lt; n/2</code> (default <code>floor(√n + 1/2)</code>); <code>{ base }</code> changes the logarithm base.</li><li>Needs at least 2 non-NaN observations.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">differential_entropy([1, 2, 3, 4, 5, 6, 7, 8]); // =&gt; 2.3164694315252525</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="entr.html"><code>entr</code></a> is the per-observation entropy term.</p>
 </div>
 </body>

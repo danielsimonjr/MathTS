@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">matlab-procedures</a> &rsaquo; chi2gof</div>
 </header>
-<h1>chi2gof</h1>
+<h1 id="chi2gof">chi2gof</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/matlab-procedures/goodness-of-fit.ts"><code>statistics/src/matlab-procedures/goodness-of-fit.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">chi2gof(x: Sample, options?: Chi2GofOptions): Chi2GofResult</code></pre>
 <p><strong>See Also:</strong> <a href="jbtest.html"><code>jbtest</code></a></p>
 <p>Chi-square goodness-of-fit test with automatic binning.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>chi2gof(x, options)</code> counts the values in bins (<code>nbins</code>, <code>ctrs</code> or <code>edges</code>) and compares them with expected counts from <code>expected</code> or a <code>cdf</code> (default a normal law fitted to the data); outer bins with an expected count below <code>emin</code> (default 5) are pooled, and <code>nparams</code> discounts the degrees of freedom for fitted parameters.</li><li><code>frequency</code> weights the values and <code>alpha</code> (default 0.05) sets the level; NaN values are left out.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = chi2gof([1, 2, 2, 3, 3, 3, 4, 4, 5], {
   edges: [0.5, 2.5, 3.5, 5.5],
   expected: [3, 3, 3],
@@ -67,7 +67,7 @@ th { background: var(--surface); }
 });
 r.statistic; // =&gt; 0
 r.pValue; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../../tests-of-significance/a-p/chiSquareTest.html"><code>chiSquareTest</code></a> tests counts that are already there; <a href="../../matlab-inference/k-z/lillietest.html"><code>lillietest</code></a> is the continuous form; <a href="../../named-distributions/b-h/chi2inv.html"><code>chi2inv</code></a> reads the critical value.</p>
 </div>
 </body>

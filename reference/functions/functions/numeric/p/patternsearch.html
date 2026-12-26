@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; patternsearch</div>
 </header>
-<h1>patternsearch</h1>
+<h1 id="patternsearch">patternsearch</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/global-search/pattern-search.ts"><code>functions/src/numeric/global-search/pattern-search.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">patternsearch(fun: (x: number[]) =&gt; number, x0: readonly number[], opts: PatternsearchOptions = {}): SearchResult</code></pre>
 <p>Derivative-free pattern search minimization (MATLAB <code>patternsearch</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>patternsearch(fun, x0, opts)</code> polls a mesh of scaled directions around the current point, expands on success and contracts on failure — no gradient evaluations at all.</li><li><code>opts.lb</code>/<code>ub</code> bound, the mesh tolerances and poll scheme tune the run, and nonlinear constraints enter through <code>opts.nonlcon</code>; the result is an <code>OptimizeResult</code> whose <code>exitflag</code> mirrors MATLAB's.</li><li>A search step (optional <code>opts.searchfcn</code>) probes promising directions before the poll, which cuts the evaluation count on smooth problems.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">patternsearch((x) =&gt; (x[0] - 2) ** 2, [0], { lb: [0], ub: [3] }).x; // =&gt; [2]</code></pre>
-<h2>See Also</h2>
-<p><code>fminsearch</code> simplex-walks instead, <a href="paretosearch.html"><code>paretosearch</code></a> fronts vector objectives, and <a href="../d/direct.html"><code>direct</code></a> partitions the box deterministically.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../f-2/fminsearch.html"><code>fminsearch</code></a> simplex-walks instead, <a href="paretosearch.html"><code>paretosearch</code></a> fronts vector objectives, and <a href="../d/direct.html"><code>direct</code></a> partitions the box deterministically.</p>
 </div>
 </body>
 </html>

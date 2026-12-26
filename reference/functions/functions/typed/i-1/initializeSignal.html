@@ -48,20 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; initializeSignal</div>
 </header>
-<h1>initializeSignal</h1>
+<h1 id="initializesignal">initializeSignal</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/signal-processing/registry.ts"><code>functions/src/typed/signal-processing/registry.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/typed/signal-processing/registry.ts"><code>signal/src/typed/signal-processing/registry.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">function initializeSignal(): Promise&lt;void&gt;;</code></pre>
 <p><strong>See Also:</strong> <a href="../t-1/terminateSignal.html"><code>terminateSignal</code></a></p>
 <p>Initialize the signal-processing worker pool.</p>
-<h2>Details</h2>
-<ul><li>Returns a <code>Promise&lt;void&gt;</code>; call it before parallel signal functions for explicit warm-up.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">// `await initializeSignal()` warms the pool; terminateSignal() releases it.</code></pre>
-<h2>See Also</h2>
+<h2 id="details">Details</h2>
+<ul><li>Await initialization before the first signal-processing job to warm up the shared worker pool. Await all outstanding jobs before shutting it down.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">await initializeSignal();
+const spectrum = await parallelFFT(Float64Array.of(1, 0));
+Array.from(spectrum.real); // =&gt; [1, 1]
+await terminateSignal();</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../t-1/terminateSignal.html"><code>terminateSignal</code></a>.</p>
 </div>
 </body>

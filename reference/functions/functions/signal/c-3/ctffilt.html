@@ -48,26 +48,25 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; ctffilt</div>
 </header>
-<h1>ctffilt</h1>
+<h1 id="ctffilt">ctffilt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/systems/ctf.ts"><code>functions/src/signal/systems/ctf.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/systems/ctf.ts"><code>signal/src/signal/systems/ctf.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">ctffilt(sys: CtfInput, x: Vec, opts: CtffiltOptions &amp; { zi: readonly (readonly number[])[] }): CtffiltStateResult
+<pre><code class="language-ts">ctffilt(sys: CtfInput, x: Vec, opts: CtffiltOptions &amp; { zi: readonly (readonly number[])[]; }): CtffiltStateResult
 ctffilt(sys: CtfInput, x: Vec, opts?: CtffiltOptions): number[]
 ctffilt(sys: CtfInput, x: number[][], opts?: CtffiltOptions): number[][]
-ctffilt(B: number[][], A: number[][], x: Vec, opts: CtffiltOptions &amp; { zi: readonly (readonly number[])[] }): CtffiltStateResult
+ctffilt(B: number[][], A: number[][], x: Vec, opts: CtffiltOptions &amp; { zi: readonly (readonly number[])[]; }): CtffiltStateResult
 ctffilt(B: number[][], A: number[][], x: Vec, opts?: CtffiltOptions): number[]
-ctffilt(B: number[][], A: number[][], x: number[][], opts?: CtffiltOptions): number[][]
-ctffilt(first: CtfInput | number[][], second: number[][] | Vec, third?: Vec | number[][] | CtffiltOptions, fourth?: CtffiltOptions): number[] | number[][] | CtffiltStateResult</code></pre>
+ctffilt(B: number[][], A: number[][], x: number[][], opts?: CtffiltOptions): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/cascade.html"><code>cascade</code></a> · <a href="../c-2/ctf.html"><code>ctf</code></a> · <a href="../c-2/ctf2zp.html"><code>ctf2zp</code></a> · <a href="../s-1/sos2ctf.html"><code>sos2ctf</code></a> · <a href="../z/zp2ctf.html"><code>zp2ctf</code></a></p>
 <p>Filter with a cascaded transfer function.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ctffilt(B, A, x, zi?)</code> filters section by section with the direct-form II transposed structure, feeding each section's output into the next (MATLAB <code>ctffilt</code>); with <code>zi</code> the result also holds <code>zf</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ctffilt({ B: [[1, 1]], A: [[1, 0.5]] }, [1, 2, 3]); // =&gt; [1, 2.5, 3.75]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-2/ctf.html"><code>ctf</code></a> names the cascade rows.</p>
 </div>
 </body>

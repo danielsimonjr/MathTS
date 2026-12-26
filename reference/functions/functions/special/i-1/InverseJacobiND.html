@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; InverseJacobiND</div>
 </header>
-<h1>InverseJacobiND</h1>
+<h1 id="inversejacobind">InverseJacobiND</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/integrals-and-elliptic/jacobi-inverse.ts"><code>functions/src/special/integrals-and-elliptic/jacobi-inverse.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,11 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">InverseJacobiND(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex</code></pre>
 <p><strong>See Also:</strong> <a href="InverseJacobiCD.html"><code>InverseJacobiCD</code></a> · <a href="InverseJacobiCN.html"><code>InverseJacobiCN</code></a> · <a href="InverseJacobiCS.html"><code>InverseJacobiCS</code></a> · <a href="InverseJacobiDC.html"><code>InverseJacobiDC</code></a> · <a href="InverseJacobiDN.html"><code>InverseJacobiDN</code></a> · <a href="InverseJacobiDS.html"><code>InverseJacobiDS</code></a> · <a href="InverseJacobiNC.html"><code>InverseJacobiNC</code></a> · <a href="InverseJacobiNS.html"><code>InverseJacobiNS</code></a></p>
 <p>Inverse Jacobi elliptic function <code>nd^-1(v | m)</code>.</p>
-<h2>Details</h2>
-<ul><li>Wolfram <code>InverseJacobiND</code>.</li></ul>
-<h2>Examples</h2>
+<h2 id="details">Details</h2>
+<ul><li>The result solves <code>1 / dn(u, m) = v</code>. The parameter is <code>m = k²</code>. Because the forward function is periodic, the inverse selects one branch and can return a complex value.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">InverseJacobiND(0.5, 0.3).re; // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h3 id="properties-and-relations">Properties and Relations</h3>
+<p>Recover an argument on the principal branch.</p>
+<pre><code class="language-ts">InverseJacobiND(jacobiND(0.5, 0.3), 0.3); // =&gt; 0.5</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="InverseJacobiSN.html"><code>InverseJacobiSN</code></a>, <a href="../j/jacobiND.html"><code>jacobiND</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; nichols</div>
 </header>
-<h1>nichols</h1>
+<h1 id="nichols">nichols</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/frequency-analysis/response-curves.ts"><code>functions/src/control/frequency-analysis/response-curves.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">nichols(sys: FrequencyCurveInput, w?: ControlVectorInput, options: CurveOptions = {}): NicholsResult</code></pre>
 <p><strong>See Also:</strong> <a href="nyquist.html"><code>nyquist</code></a> · <a href="../s-1/sigma.html"><code>sigma</code></a> · <a href="../s-1/systemBandwidth.html"><code>systemBandwidth</code></a></p>
 <p>Nichols frequency response of one channel.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>{ mag, phase, w }</code>, with the magnitude in decibels and the unwrapped phase in degrees.</li><li><code>w</code> is in rad/s and defaults to an automatic grid.</li><li><code>options</code> selects the output and input channel and the number of points.</li><li>A first-order lag reports <code>-45</code> degrees at its corner frequency.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">nichols(tf([1], [1, 1]), [1]).phase; // =&gt; [-45]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="nyquist.html"><code>nyquist</code></a>, <a href="nicholsGridLines.html"><code>nicholsGridLines</code></a>, <a href="../a-c/bode.html"><code>bode</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">ufuncs</a> &rsaquo; signbit</div>
 </header>
-<h1>signbit</h1>
+<h1 id="signbit">signbit</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/ufuncs/float-bits.ts"><code>arithmetic/src/ufuncs/float-bits.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -61,18 +61,18 @@ signbit(args_0: number): boolean
 signbit(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../a-e/copysign.html"><code>copysign</code></a> · <a href="../f-n/frexp.html"><code>frexp</code></a> · <a href="../f-n/ldexp.html"><code>ldexp</code></a> · <a href="../f-n/modf.html"><code>modf</code></a> · <a href="../f-n/nextafter.html"><code>nextafter</code></a> · <a href="spacing.html"><code>spacing</code></a></p>
 <p>Test the IEEE-754 sign bit of a real value.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>signbit(x)</code> returns <code>true</code> when the sign bit is set, including for <code>-0</code> and <code>-Infinity</code>.</li><li><code>bigint</code>, <code>BigNumber</code>, and <code>Fraction</code> inputs report whether the value is negative.</li><li><code>Float64Array</code> inputs return a boolean array; nested arrays and matrices return the same shape.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">signbit(-0); // =&gt; true
 signbit(0); // =&gt; false</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">signbit([0, -1]); // =&gt; [false, true]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">signbit(-3.5); // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>copysign</code>, <code>realSign</code>, and <code>fabs</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../a-e/copysign.html"><code>copysign</code></a>, <a href="realSign.html"><code>realSign</code></a>, and <a href="../f-n/fabs.html"><code>fabs</code></a>.</p>
 </div>
 </body>
 </html>

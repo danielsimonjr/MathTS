@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">shapes</a> &rsaquo; delaunayTriangulation</div>
 </header>
-<h1>delaunayTriangulation</h1>
+<h1 id="delaunaytriangulation">delaunayTriangulation</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/shapes/extended.ts"><code>geometry/src/shapes/extended.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,24 +56,24 @@ th { background: var(--surface); }
 <pre><code class="language-ts">delaunayTriangulation(pointsInput: NativeMatrixInput&lt;number[][]&gt;): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="area.html"><code>area</code></a> · <a href="centroid.html"><code>centroid</code></a> · <a href="chebyshevDistance.html"><code>chebyshevDistance</code></a> · <a href="coordinateTransform.html"><code>coordinateTransform</code></a> · <a href="kdTree.html"><code>kdTree</code></a> · <a href="kdTreeNearest.html"><code>kdTreeNearest</code></a> · <a href="manhattanDistance.html"><code>manhattanDistance</code></a> · <a href="minkowskiDistance.html"><code>minkowskiDistance</code></a></p>
 <p>Delaunay triangulation of 2-D points by the Bowyer–Watson algorithm, as vertex-index triangles.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns an array of <code>[i, j, k]</code> triangles indexing the input points.</li><li>Super-triangle vertices (indices <code>n..n+2</code>) are removed before the result, so all indices stay inside the input.</li><li>With fewer than 3 points the result is <code>[]</code>.</li><li>The implementation stays on the pure JS Bowyer–Watson path: the retired native-WASM <code>delaunay_wasm</code> kernel returned bogus triangle counts and is disabled, and the AssemblyScript binary exports no Delaunay kernel.</li><li>For most point sets (including all point counts up through the test suites) this is equivalent to the structured <code>delaunay</code> engine of <code>hulls-tessellation</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">delaunayTriangulation([
   [0, 0],
   [4, 0],
   [4, 3],
   [0, 3],
 ]); // =&gt; [[0, 1, 2], [0, 2, 3]]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">delaunayTriangulation([
   [0, 0],
   [1, 1],
 ]); // =&gt; []</code></pre>
 <p>Fewer than three points triangulate to nothing.</p>
-<h2>See Also</h2>
-<p><code>voronoiDiagram</code> is the dual diagram; <code>delaunayn</code> (<code>spatial</code>) is the MATLAB-parity wrapper; <code>delaunay</code> (hulls-tessellation) is the structured engine.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../p-x/voronoiDiagram.html"><code>voronoiDiagram</code></a> is the dual diagram; <a href="../../spatial/b-v/delaunayn.html"><code>delaunayn</code></a> (<code>spatial</code>) is the MATLAB-parity wrapper; <a href="../../hulls-tessellation/a-v/delaunay.html"><code>delaunay</code></a> (hulls-tessellation) is the structured engine.</p>
 </div>
 </body>
 </html>

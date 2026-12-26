@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">correlation-measures</a> &rsaquo; corrcoef</div>
 </header>
-<h1>corrcoef</h1>
+<h1 id="corrcoef">corrcoef</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/correlation-measures/covariance.ts"><code>statistics/src/correlation-measures/covariance.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -60,17 +60,17 @@ corrcoef(x: Vec, opts?: CovLayoutOptions): number
 corrcoef(x: VectorMatrix, opts?: CovLayoutOptions): OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="cov.html"><code>cov</code></a></p>
 <p>Pearson correlation-coefficient matrix with a unit diagonal.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>corrcoef(x, y)</code> gives <code>[[1, r], [r, 1]]</code> for two vectors; <code>corrcoef(matrix)</code> correlates the columns, and <code>{ rowvar: true }</code> reads the rows as variables.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">corrcoef([1, 2, 3, 4, 5], [2, 4, 5, 8, 10]); // =&gt; [[1, 0.9901475429766744], [0.9901475429766744, 1]]
 corrcoef([
   [1, 2],
   [3, 4],
   [5, 6],
 ]); // =&gt; [[1, 1], [1, 1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="cov.html"><code>cov</code></a> is the un-normalized form.</p>
 </div>
 </body>

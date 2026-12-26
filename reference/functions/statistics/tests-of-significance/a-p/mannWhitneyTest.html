@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">tests-of-significance</a> &rsaquo; mannWhitneyTest</div>
 </header>
-<h1>mannWhitneyTest</h1>
+<h1 id="mannwhitneytest">mannWhitneyTest</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/tests-of-significance/mann-whitney.ts"><code>statistics/src/tests-of-significance/mann-whitney.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -64,14 +64,13 @@ function mannWhitneyTest(
   opts?: MannWhitneyOptions
 ): Promise&lt;MannWhitneyResult | MWBootstrapResult&gt;;</code></pre>
 <p>Mann-Whitney U test of two independent samples (the SciPy form).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>mannWhitneyTest(x, y, opts?)</code> supports <code>alternative</code> ('two-sided' default, 'less', 'greater'), <code>method</code> ('auto', 'exact', 'asymptotic') and <code>useContinuity</code> (default true); for the two-sided alternative the reported <code>uStatistic</code> is <code>min(U1, U2)</code>, and for one-sided it is <code>U1</code>.</li><li>From 4,096 values the rank sum dispatches through the pool, and <code>opts.bootstrap &gt; 0</code> resamples; the call is asynchronous.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<p>In a caller that awaits the promise:</p>
-<pre><code class="language-ts">// const r = await mannWhitneyTest([1, 2, 3], [4, 5, 6], { alternative: 'less', method: 'exact' });</code></pre>
-<p>The MATLAB name with tie-exact subsets is <code>ranksum</code>.</p>
-<h2>See Also</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">const r = await mannWhitneyTest([1, 2, 3], [4, 5, 6], { alternative: 'less', method: 'exact' });
+r.pValue; // =&gt; 0.05</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../../matlab-inference/k-z/ranksum.html"><code>ranksum</code></a> is the MATLAB form; <a href="kolmogorovSmirnov2Test.html"><code>kolmogorovSmirnov2Test</code></a> compares the CDFs.</p>
 </div>
 </body>

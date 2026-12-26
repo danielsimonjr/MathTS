@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; mathieuGroupM11</div>
 </header>
-<h1>mathieuGroupM11</h1>
+<h1 id="mathieugroupm11">mathieuGroupM11</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/mathieu-and-pariah-groups.ts"><code>functions/src/combinatorics/mathieu-and-pariah-groups.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">mathieuGroupM11(): SporadicGroupObject</code></pre>
 <p><strong>See Also:</strong> <a href="lyonsGroupLy.html"><code>lyonsGroupLy</code></a> · <a href="mathieuGroupM12.html"><code>mathieuGroupM12</code></a> · <a href="mathieuGroupM22.html"><code>mathieuGroupM22</code></a> · <a href="mathieuGroupM23.html"><code>mathieuGroupM23</code></a> · <a href="mathieuGroupM24.html"><code>mathieuGroupM24</code></a> · <a href="mcLaughlinGroupMcL.html"><code>mcLaughlinGroupMcL</code></a> · <a href="monsterGroupM.html"><code>monsterGroupM</code></a> · <a href="../n-r/oNanGroupON.html"><code>oNanGroupON</code></a></p>
 <p>Return the Mathieu sporadic simple group M11.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>mathieuGroupM11()</code> returns the ATLAS group <code>M11</code> of order <code>7,920</code>.</li><li>It is a first-generation Mathieu group from 1861 and acts on 11 points through ATLAS standard generators.</li><li>The point stabilizer of <code>M11</code> has order 720, and the three-point stabilizer has order 8.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">mathieuGroupM11().order; // =&gt; 7920n
 mathieuGroupM11().degree; // =&gt; 11</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">groupOrder(groupStabilizer(mathieuGroupM11(), [0, 1, 2])); // =&gt; 8n
 mathieuGroupM11().atlasName; // =&gt; &quot;M11&quot;</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">mathieuGroupM11().minimalBrauerDegree; // =&gt; 5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="mathieuGroupM12.html"><code>mathieuGroupM12</code></a> for the next Mathieu group and <a href="../f-g/groupStabilizer.html"><code>groupStabilizer</code></a> for the stabilizer chain.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">type-guards</a> &rsaquo; isChain</div>
 </header>
-<h1>isChain</h1>
+<h1 id="ischain">isChain</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-core"><code>@danielsimonjr/mathts-core</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/core/src/type-guards/factory-type-guards.ts"><code>core/src/type-guards/factory-type-guards.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">isChain(x: unknown): x is Chain</code></pre>
 <p><strong>See Also:</strong> <a href="isAccessorNode.html"><code>isAccessorNode</code></a> · <a href="isArrayNode.html"><code>isArrayNode</code></a> · <a href="isAssignmentNode.html"><code>isAssignmentNode</code></a> · <a href="isBlockNode.html"><code>isBlockNode</code></a> · <a href="isConditionalNode.html"><code>isConditionalNode</code></a> · <a href="isConstantNode.html"><code>isConstantNode</code></a> · <a href="isFunctionAssignmentNode.html"><code>isFunctionAssignmentNode</code></a> · <a href="isFunctionNode.html"><code>isFunctionNode</code></a></p>
 <p>Test whether a value is a method-chain wrapper.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Requires <code>isChain === true</code> on the constructor prototype of the value. An instance flag on a plain object is not enough, because fake instances bypass the real class and are rejected on purpose.</li><li>Returns <code>false</code> for non-objects and for <code>null</code> without throwing.</li><li>Chain wrappers are produced by <code>chain(...)</code> in the factory substrate, not at the top level.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">isChain(5); // =&gt; false</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">isChain({ isChain: true }); // =&gt; false</code></pre>
-<h2>See Also</h2>
-<p><code>isResultSet</code>, <code>isHelp</code>, and <code>isNode</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../i-2/isResultSet.html"><code>isResultSet</code></a>, <a href="isHelp.html"><code>isHelp</code></a>, and <a href="isNode.html"><code>isNode</code></a>.</p>
 </div>
 </body>
 </html>

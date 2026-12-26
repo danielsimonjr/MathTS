@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; tuttePolynomial</div>
 </header>
-<h1>tuttePolynomial</h1>
+<h1 id="tuttepolynomial">tuttePolynomial</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/cycles-polynomials.ts"><code>functions/src/graph/parity-1660/cycles-polynomials.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,14 +58,14 @@ tuttePolynomial(input: GraphInput, x: number, y: number, options?: GraphPolynomi
 tuttePolynomial(input: GraphInput, x?: number | GraphPolynomialOptions, y?: number, options?: GraphPolynomialOptions): number[][] | number</code></pre>
 <p><strong>See Also:</strong> <a href="../e/edgeCycleMatrix.html"><code>edgeCycleMatrix</code></a> · <a href="../f-1/findFundamentalCycles.html"><code>findFundamentalCycles</code></a> · <a href="../f-2/flowPolynomial.html"><code>flowPolynomial</code></a></p>
 <p>Tutte polynomial <code>T(x, y)</code> of a graph.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Without <code>x</code> and <code>y</code> the call returns the coefficient matrix <code>t</code>, where <code>t[i][j]</code> is the coefficient of <code>x^i y^j</code>; both values must be given together to evaluate.</li><li>For a connected graph <code>T(1, 1)</code> counts the spanning trees and <code>T(2, 1)</code> the forests, and <code>T(2, 2)</code> is always <code>2^m</code>.</li><li>Direction and weights are ignored, and loops and parallel edges count.</li><li>The computation is exact; long narrow graphs are easy, and a dense graph above about twelve vertices can exceed <code>options.maxStates</code> and throw <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">tuttePolynomial(cycleGraph(3)); // =&gt; [[0,1],[1,0],[1,0]]
 tuttePolynomial(cycleGraph(3), 1, 1); // =&gt; 3
 tuttePolynomial(pathGraph(3), 2, 2); // =&gt; 4</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-2/flowPolynomial.html"><code>flowPolynomial</code></a>, <a href="../c/chromaticPolynomial.html"><code>chromaticPolynomial</code></a>, <a href="../c/cycleBasis.html"><code>cycleBasis</code></a>.</p>
 </div>
 </body>

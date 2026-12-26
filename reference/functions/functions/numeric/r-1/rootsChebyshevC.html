@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; rootsChebyshevC</div>
 </header>
-<h1>rootsChebyshevC</h1>
+<h1 id="rootschebyshevc">rootsChebyshevC</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/quadrature/weighted-gauss-nodes.ts"><code>functions/src/numeric/quadrature/weighted-gauss-nodes.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">rootsChebyshevC(n: number): GaussRule</code></pre>
 <p><strong>See Also:</strong> <a href="../g-h/gaussHermiteIntegrate.html"><code>gaussHermiteIntegrate</code></a> · <a href="../g-h/gaussLaguerreIntegrate.html"><code>gaussLaguerreIntegrate</code></a> · <a href="rootsChebyshevT.html"><code>rootsChebyshevT</code></a> · <a href="rootsChebyshevU.html"><code>rootsChebyshevU</code></a> · <a href="rootsHermite.html"><code>rootsHermite</code></a> · <a href="rootsJacobi.html"><code>rootsJacobi</code></a> · <a href="rootsLaguerre.html"><code>rootsLaguerre</code></a></p>
 <p>Gauss rule for the rational-weight Chebyshev polynomial.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rootsChebyshevC(n, beta)</code> returns <code>{ nodes, weights }</code> for the weight <code>((1 - x) / 2)^beta / sqrt(1 - x^2)</code>-style rule of the <code>C_n</code> family over <code>[-1, 1]</code>; the parameter <code>beta</code> shapes the edge singularity.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Three nodes with a half-weight edge:</p>
 <pre><code class="language-ts">rootsChebyshevC(3, 0.5).nodes; // =&gt; [-1.7320508075688772, 0, 1.7320508075688772]</code></pre>
-<h2>See Also</h2>
-<p><code>rootsChebyshevT</code> is the classic first-kind rule, and <code>rootsJacobi</code> the general asymmetry.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="rootsChebyshevT.html"><code>rootsChebyshevT</code></a> is the classic first-kind rule, and <a href="rootsJacobi.html"><code>rootsJacobi</code></a> the general asymmetry.</p>
 </div>
 </body>
 </html>

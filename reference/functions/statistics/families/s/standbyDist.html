@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; standbyDist</div>
 </header>
-<h1>standbyDist</h1>
+<h1 id="standbydist">standbyDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/composed-families/standby.ts"><code>statistics/src/families/composed-families/standby.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">standbyDist(first: Distribution, spares: readonly Distribution[], options?: StandbyOptions): Distribution</code></pre>
 <p>Lifetime of a cold standby system: a component runs until it fails, then the next starts.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>first</code> and each <code>spares</code> entry is a continuous lifetime law on non-negative numbers.</li><li><code>options.switch</code> is the probability the switch works (default 1), or the switch's lifetime law.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">standbyDist(exponentialDist(1), [exponentialDist(1)]).mean; // =&gt; 2
 standbyDist(exponentialDist(1), [exponentialDist(1)]).variance; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e-f/exponentialDist.html"><code>exponentialDist</code></a>, <a href="../e-f/erlangDist.html"><code>erlangDist</code></a>, <a href="../h-j/hypoexponentialDist.html"><code>hypoexponentialDist</code></a>, and <a href="../s/survivalDist.html"><code>survivalDist</code></a>.</p>
 </div>
 </body>

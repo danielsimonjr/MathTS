@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">polyshape</a> &rsaquo; ringPerimeter</div>
 </header>
-<h1>ringPerimeter</h1>
+<h1 id="ringperimeter">ringPerimeter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/polyshape/polygon-boolean.ts"><code>geometry/src/polyshape/polygon-boolean.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ringPerimeter(ring: readonly (readonly number[])[]): number</code></pre>
 <p><strong>See Also:</strong> <a href="../a-o/booleanPolygonOp.html"><code>booleanPolygonOp</code></a> · <a href="pointInRingsStatus.html"><code>pointInRingsStatus</code></a> · <a href="pointOnSegment2D.html"><code>pointOnSegment2D</code></a> · <a href="pointToSegmentDist2D.html"><code>pointToSegmentDist2D</code></a> · <a href="ringCentroid.html"><code>ringCentroid</code></a> · <a href="signedRingArea.html"><code>signedRingArea</code></a></p>
 <p>Closed perimeter length of a 2-D ring.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ringPerimeter(ring)</code> sums the edge lengths over the vertex loop, closing from the last vertex back to the first; the ring need not repeat its first vertex.</li><li>The result is orientation-independent.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ringPerimeter([
   [0, 0],
   [4, 0],
   [4, 3],
   [0, 3],
 ]); // =&gt; 14</code></pre>
-<h2>See Also</h2>
-<p><code>polygonPerimeter</code> (shapes) is the public polygon form; <code>ringCentroid</code> weights the same loop by area.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../shapes/p-x/polygonPerimeter.html"><code>polygonPerimeter</code></a> (shapes) is the public polygon form; <a href="ringCentroid.html"><code>ringCentroid</code></a> weights the same loop by area.</p>
 </div>
 </body>
 </html>

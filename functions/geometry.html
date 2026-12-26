@@ -59,7 +59,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <p class="cat-desc">Geometry, spatial queries and transforms</p>
 </header>
 
-<input type="text" class="search-box" id="search" placeholder="Filter @danielsimonjr/mathts-geometry..." oninput="filterFuncs()">
+<input type="text" class="search-box" aria-label="Filter @danielsimonjr/mathts-geometry" placeholder="Filter @danielsimonjr/mathts-geometry..." oninput="filterFuncs(this.value)">
 <h2 class="cat-heading" id="cat--root-">(root) <span class="cat-count">24</span></h2>
 <div class="func-card" id="mat3Inverse" data-name="mat3inverse">
   <div class="func-name"><a href="../reference/functions/geometry/(root)/l-v/mat3Inverse.html">mat3Inverse</a></div>
@@ -3685,12 +3685,12 @@ slerp</div>
 </div>
 
 <footer>
-  <p>Generated 2026-12-25 from <a href="../API.html">the MathTS API index</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
+  <p>Generated 2026-12-26 from <a href="../API.html">the MathTS API index</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
 </footer>
 </div>
 <script>
-function filterFuncs() {
-  const q = document.getElementById('search').value.toLowerCase();
+function filterFuncs(value) {
+  const q = value.toLowerCase();
   document.querySelectorAll('.func-card').forEach(card => {
     card.style.display = (!q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
   });

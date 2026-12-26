@@ -48,19 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; Convergents</div>
 </header>
-<h1>Convergents</h1>
+<h1 id="convergents">Convergents</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-polynomial/convergents.ts"><code>functions/src/cas/symbolic-polynomial/convergents.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">Convergents(input: readonly number[] | number, maxTerms = 10): Fraction[]</code></pre>
 <p>The cumulative convergents of a continued fraction.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>Convergents(input, maxTerms?)</code> returns the convergents <code>p_k/q_k</code> as exact Fractions, from the partial-quotient list <code>[a0, a1, ...]</code> or from a finite real number (expanded with up to <code>maxTerms</code> partial quotients, default 10).</li><li>The recurrence runs on BigInts, so the values never lose precision.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">Convergents([3, 7, 15, 1]).map((f) =&gt; [f.numerator, f.denominator]); // =&gt; [[3n, 1n], [22n, 7n], [333n, 106n], [355n, 113n]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="ContinuedFractionK.html"><code>ContinuedFractionK</code></a>, <a href="../c-2/confrac.html"><code>confrac</code></a>, <a href="../../numbertheory/c-e/continuedFraction.html"><code>continuedFraction</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">matlab-procedures</a> &rsaquo; bootstrp</div>
 </header>
-<h1>bootstrp</h1>
+<h1 id="bootstrp">bootstrp</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/matlab-procedures/resampling.ts"><code>statistics/src/matlab-procedures/resampling.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,13 +57,13 @@ th { background: var(--surface); }
 bootstrp&lt;S extends readonly (readonly unknown[])[]&gt;(nboot: number, bootfun: (...samples: { -readonly [K in keyof S]: S[K][number][]; }) =&gt; unknown, data: { sets: readonly [...S]; }, options?: BootstrpOptions): BootstrpResult</code></pre>
 <p><strong>See Also:</strong> <a href="datasample.html"><code>datasample</code></a></p>
 <p>Bootstrap replicates of a statistic under resampling with replacement.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>bootstrp(nboot, bootfun, data, options?)</code> draws <code>nboot</code> resamples and applies <code>bootfun</code> to each; an observation is an element of a vector or a row of a matrix, and <code>{ sets: [...] }</code> keeps several data sets that resample the same observations, so pairs stay together.</li><li><code>weights</code> resamples unevenly, and <code>seed</code> or <code>stream</code> fixes the run; the result carries the statistic values in <code>bootstat</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const mean = (x) =&gt; x.reduce((a, b) =&gt; a + b, 0) / x.length;
 bootstrp(100, mean, [1, 2, 3, 4], { seed: 1 }).bootstat.length; // =&gt; 100</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../../tests-of-significance/a-p/bootstrapCI.html"><code>bootstrapCI</code></a> gives the interval form; <a href="datasample.html"><code>datasample</code></a> shows the resamples themselves.</p>
 </div>
 </body>

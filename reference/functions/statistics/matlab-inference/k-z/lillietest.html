@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">matlab-inference</a> &rsaquo; lillietest</div>
 </header>
-<h1>lillietest</h1>
+<h1 id="lillietest">lillietest</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/matlab-inference/kolmogorov-tests.ts"><code>statistics/src/matlab-inference/kolmogorov-tests.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">lillietest(x: Sample, options?: LillietestOptions): KstestResult</code></pre>
 <p><strong>See Also:</strong> <a href="kstest.html"><code>kstest</code></a></p>
 <p>Lilliefors test: a Kolmogorov-Smirnov test against a family whose parameters the data estimate.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>distribution</code> is 'normal' (default), 'exponential' or 'extreme value'. The null distribution has no closed form: by default the p-value and the critical value come from a simulated table (its generator is <code>statistics/scripts/tables/lilliefors-table.py</code>), so a p-value is in [0.001, 0.99] and its standard error near 0.05 is 0.0004 to 0.001.</li><li><code>replicates</code> simulates the null distribution for the size of the sample instead, with <code>seed</code> or <code>stream</code>; at least 4 values are needed and the values must not all be equal.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">lillietest([1, 2, 3, 4, 5, 6, 7, 8, 9, 30]).h; // =&gt; true
 lillietest([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]).statistic; // =&gt; 0.09551932898156279</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="kstest.html"><code>kstest</code></a> tests against a fixed law; <a href="../../matlab-procedures/a-t/jbtest.html"><code>jbtest</code></a> weighs the skewness and kurtosis; <a href="../../tests-of-significance/a-p/andersonDarlingTest.html"><code>andersonDarlingTest</code></a> weighs the tails.</p>
 </div>
 </body>

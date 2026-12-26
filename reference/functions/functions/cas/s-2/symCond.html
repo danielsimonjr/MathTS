@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; symCond</div>
 </header>
-<h1>symCond</h1>
+<h1 id="symcond">symCond</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-matrix/symbolic-matrix.ts"><code>functions/src/cas/symbolic-matrix/symbolic-matrix.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">symCond(A: SymMatrixInput, p: 1 | 2 | 'fro' | typeof Infinity = 2): string</code></pre>
 <p><strong>See Also:</strong> <a href="../a-1/adjoint.html"><code>adjoint</code></a> · <a href="../c-1/colspace.html"><code>colspace</code></a> · <a href="../j-l/jordan.html"><code>jordan</code></a> · <a href="../j-l/logm.html"><code>logm</code></a> · <a href="../j-l/lu.html"><code>lu</code></a> · <a href="symChol.html"><code>symChol</code></a> · <a href="symColspace.html"><code>symColspace</code></a> · <a href="symCtranspose.html"><code>symCtranspose</code></a></p>
 <p>The condition number of a symbolic matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>symCond(A, p?)</code> returns the symbolic condition number expression for the norm <code>p</code> (<code>2</code> by default, also <code>1</code>, <code>Infinity</code>, <code>'fro'</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">symCond([
   [2, 0],
   [0, 1],
 ]); // =&gt; 'max(2, 1)/min(2, 1)'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-3/symNorm.html"><code>symNorm</code></a>, <a href="symDet.html"><code>symDet</code></a>, <a href="symInv.html"><code>symInv</code></a>.</p>
 </div>
 </body>

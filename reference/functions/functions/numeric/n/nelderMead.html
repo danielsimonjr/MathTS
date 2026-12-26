@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; nelderMead</div>
 </header>
-<h1>nelderMead</h1>
+<h1 id="neldermead">nelderMead</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/optimizers/local-optimizers.ts"><code>functions/src/numeric/optimizers/local-optimizers.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">nelderMead(f: (x: number[]) =&gt; number, initial: readonly number[] | VectorMatrix, opts: NelderMeadOptions = {}): OptimizeResult</code></pre>
 <p><strong>See Also:</strong> <a href="../g-h/gradientDescent.html"><code>gradientDescent</code></a> · <a href="../l-1/levenbergMarquardt.html"><code>levenbergMarquardt</code></a></p>
 <p>Nelder-Mead simplex minimization.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>nelderMead(f, x0, opts?)</code> descends a simplex of <code>n + 1</code> points by reflection, expansion and contraction steps, derivative-free; <code>opts.tol</code> and <code>opts.maxIter</code> bound it.</li><li>The result is an <code>OptimizeResult</code> tagged <code>'Nelder-Mead'</code>.</li><li>Non-differentiable objectives are fair game; the method makes no use of gradients at all.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A displaced parabola bottom:</p>
 <pre><code class="language-ts">nelderMead((x) =&gt; (x[0] - 1) ** 2 + (x[1] + 2) ** 2, [0, 0]).x; // =&gt; [0.9999999931161436, -1.9999999974101494]</code></pre>
-<h2>See Also</h2>
-<p><code>fminsearch</code> is the MATLAB-named version, <code>fminPowell</code> the direction-set alternative.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../f-2/fminsearch.html"><code>fminsearch</code></a> is the MATLAB-named version, <a href="../f-1/fminPowell.html"><code>fminPowell</code></a> the direction-set alternative.</p>
 </div>
 </body>
 </html>

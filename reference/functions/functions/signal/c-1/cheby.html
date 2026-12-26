@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; cheby</div>
 </header>
-<h1>cheby</h1>
+<h1 id="cheby">cheby</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/mathcad-iir.ts"><code>functions/src/signal/filters/mathcad-iir.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/mathcad-iir.ts"><code>signal/src/signal/filters/mathcad-iir.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">cheby&lt;O extends 'matrix' | 'ba' | 'zpk' = 'matrix'&gt;(n: number, ripple: number, opts?: MathcadChebyOptions&lt;O&gt;): MathcadIirResult&lt;O&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../i-2/iirhigh.html"><code>iirhigh</code></a> · <a href="../i-2/iirlow.html"><code>iirlow</code></a> · <a href="../i-2/iirpass.html"><code>iirpass</code></a> · <a href="../i-2/iirstop.html"><code>iirstop</code></a></p>
 <p>Analog Chebyshev prototype (Mathcad).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>cheby(n, ripple, opts?)</code> builds the order-<code>n</code> analog Chebyshev Type I prototype with the unit cutoff, as the section matrix by default, or <code>{ b, a }</code> with <code>output: 'ba'</code> and <code>{ z, p, k }</code> with <code>'zpk'</code> (PTC Mathcad <code>cheby(n, e)</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">cheby(2, 1, { output: 'ba' }).b; // =&gt; [0.5000000000000001]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-2/iirlow.html"><code>iirlow</code></a> and its siblings map this prototype to a digital filter.</p>
 </div>
 </body>

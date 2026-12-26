@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; majority</div>
 </header>
-<h1>majority</h1>
+<h1 id="majority">majority</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/boolean-satisfiability.ts"><code>functions/src/combinatorics/boolean-satisfiability.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">majority(...args: readonly unknown[]): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="../s-u/satisfiabilityCount.html"><code>satisfiabilityCount</code></a> · <a href="../s-u/satisfiabilityInstances.html"><code>satisfiabilityInstances</code></a> · <a href="../s-u/unateQ.html"><code>unateQ</code></a></p>
 <p>Take a strict-majority vote over truthy and falsy operands.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>majority(...args)</code> is true when more than half of the arguments are truthy.</li><li>A tie and the empty call give false; <code>NaN</code>, zero, <code>null</code>, and <code>undefined</code> count as false.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">majority(true, false, true); // =&gt; true
 majority(true, false); // =&gt; false</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">majority(NaN, null, 1); // =&gt; false
 majority(); // =&gt; false</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-e/conjunction.html"><code>conjunction</code></a>, <a href="../c-e/disjunction.html"><code>disjunction</code></a>, and <a href="../a-b/allTrue.html"><code>allTrue</code></a> for other aggregate truth tests.</p>
 </div>
 </body>

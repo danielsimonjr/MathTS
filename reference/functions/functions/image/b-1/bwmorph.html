@@ -48,17 +48,17 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; bwmorph</div>
 </header>
-<h1>bwmorph</h1>
+<h1 id="bwmorph">bwmorph</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-morph/bwmorph.ts"><code>functions/src/image/img-morph/bwmorph.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-morph/bwmorph.ts"><code>image/src/img-morph/bwmorph.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">bwmorph(bw: Image2D, operation: BwmorphOperation, n: number = 1): number[][]</code></pre>
+<pre><code class="language-ts">bwmorph(bw: Image2D, operation: BwmorphOperation, n?: number): number[][]</code></pre>
 <p>Runs one of 21 morphological operations on a 2-D binary image (MATLAB <code>bwmorph</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>bwmorph(bw, operation, n?)</code> applies the named operation <code>n</code> times (default <code>1</code>; <code>Infinity</code> for the stable state). The list: <code>'bothat'</code>, <code>'branchpoints'</code>, <code>'bridge'</code>, <code>'clean'</code>, <code>'close'</code>, <code>'diag'</code>, <code>'dilate'</code>, <code>'endpoints'</code>, <code>'erode'</code>, <code>'fill'</code>, <code>'hbreak'</code>, <code>'majority'</code>, <code>'open'</code>, <code>'remove'</code>, <code>'shrink'</code>, <code>'skel'</code>, <code>'spur'</code>, <code>'thicken'</code>, <code>'thin'</code>, <code>'tophat'</code>.</li><li><code>'shrink'</code>, <code>'skel'</code> and <code>'thicken'</code> use the pattern tables of Pratt, <em>Digital Image Processing</em>; <code>'thin'</code> uses the parallel Guo-Hall algorithm.</li><li>The image is normalized to 0/1; <code>n = 0</code> returns the input unchanged.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>An isolated pixel is removed by <code>'clean'</code>.</p>
 <pre><code class="language-ts">bwmorph(
   [
@@ -68,7 +68,7 @@ th { background: var(--surface); }
   ],
   'clean'
 ); // =&gt; [[0,0,0],[0,0,0],[0,0,0]]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <p>Four <code>'skel'</code> steps of a full 3x3 block leave the corner frame and centre.</p>
 <pre><code class="language-ts">bwmorph(
   [
@@ -79,7 +79,7 @@ th { background: var(--surface); }
   'skel',
   4
 ); // =&gt; [[1,0,1],[0,1,0],[1,0,1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../b-1/bwmorph3.html"><code>bwmorph3</code></a> is the 3-D variant, and <a href="../s-v/thinning.html"><code>thinning</code></a> covers the Wolfram skeleton surface.</p>
 </div>
 </body>

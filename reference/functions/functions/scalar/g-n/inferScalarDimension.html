@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; inferScalarDimension</div>
 </header>
-<h1>inferScalarDimension</h1>
+<h1 id="inferscalardimension">inferScalarDimension</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/scalar-dimension.ts"><code>functions/src/scalar/scalar-dimension.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">inferScalarDimension(node: ScalarNode, dims: Readonly&lt;Record&lt;string, RationalDimension&gt;&gt;): DimensionInference</code></pre>
 <p><strong>See Also:</strong> <a href="../p-s/solveParameterDimensions.html"><code>solveParameterDimensions</code></a> · <a href="../t-z/unitToRationalDimension.html"><code>unitToRationalDimension</code></a></p>
 <p>Infers the SI dimension of a scalar tree from the dimensions of its symbols.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Walks the tree with exact <code>Fraction</code> exponents on the seven base dimensions; <code>dims</code> maps each symbol name to a <code>RationalDimension</code> (as <a href="../t-z/../t-z/unitToRationalDimension.html"><code>unitToRationalDimension</code></a> builds).</li><li>Returns <code>{ ok: true, dimension }</code> on success, or <code>{ ok: false, violation, path }</code> with one of <code>'add-mismatch'</code>, <code>'transcendental-arg-not-dimensionless'</code>, <code>'non-literal-exponent-on-dimensional-base'</code>, <code>'unknown-symbol'</code>.</li><li>Adding quantities of different dimensions is a mismatch; the argument of a transcendental call and a non-literal exponent must be dimensionless.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const dims = { x: unitToRationalDimension('m'), y: unitToRationalDimension('m') };
 inferScalarDimension(scalar.op('+', [scalar.symbol('x'), scalar.symbol('y')]), dims).ok; // =&gt; true</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <pre><code class="language-ts">const dims = { x: unitToRationalDimension('m'), y: unitToRationalDimension('s') };
 const d = inferScalarDimension(scalar.op('+', [scalar.symbol('x'), scalar.symbol('y')]), dims);
 d.ok; // =&gt; false
 d.violation; // =&gt; 'add-mismatch'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-s/solveParameterDimensions.html"><code>solveParameterDimensions</code></a> solves unknown parameter dimensions, and <a href="../t-z/../t-z/unitToRationalDimension.html"><code>unitToRationalDimension</code></a> converts a unit name to the vector form.</p>
 </div>
 </body>

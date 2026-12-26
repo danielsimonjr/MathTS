@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; iirhigh</div>
 </header>
-<h1>iirhigh</h1>
+<h1 id="iirhigh">iirhigh</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/mathcad-iir.ts"><code>functions/src/signal/filters/mathcad-iir.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/mathcad-iir.ts"><code>signal/src/signal/filters/mathcad-iir.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">iirhigh&lt;O extends MathcadIirOutput = 'matrix'&gt;(proto: MathcadPrototype, f: number, opts?: MathcadIirOptions&lt;O&gt;): MathcadIirResult&lt;O&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/cheby.html"><code>cheby</code></a> · <a href="iirlow.html"><code>iirlow</code></a> · <a href="iirpass.html"><code>iirpass</code></a> · <a href="iirstop.html"><code>iirstop</code></a></p>
 <p>Digital highpass of the Mathcad mapping.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>iirhigh(proto, f, opts?)</code> maps the analog prototype to the digital highpass of the normalized cutoff <code>f</code> in <code>(0, 0.5)</code>, as the section matrix or one of the output forms (PTC Mathcad <code>iirhigh</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">iirhigh(buttap(2), 0.25, { output: 'ba' }).b; // =&gt; [0.2928932188134525, -0.585786437626905, 0.2928932188134525]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-2/iirlow.html"><code>iirlow</code></a> is the lowpass mapping.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; QHypergeometricPFQ</div>
 </header>
-<h1>QHypergeometricPFQ</h1>
+<h1 id="qhypergeometricpfq">QHypergeometricPFQ</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/q-analogues.ts"><code>functions/src/special/gamma-zeta/q-analogues.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,11 +58,12 @@ QHypergeometricPFQ(a: readonly QArgument[], b: readonly QArgument[], q: QArgumen
 QHypergeometricPFQ(a: readonly QArgument[], b: readonly QArgument[], q: QArgument, z: QArgument): number | Complex</code></pre>
 <p><strong>See Also:</strong> <a href="QBinomial.html"><code>QBinomial</code></a> · <a href="QFactorial.html"><code>QFactorial</code></a> · <a href="QGamma.html"><code>QGamma</code></a> · <a href="QPochhammer.html"><code>QPochhammer</code></a> · <a href="QPolyGamma.html"><code>QPolyGamma</code></a></p>
 <p>Basic hypergeometric series <code>rphis(a; b; q; z)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Wolfram <code>QHypergeometricPFQ</code>: <code>sum_n prod(a_i; q)_n / (prod(b_j; q)_n (q; q)_n) ((-1)^n q^(n(n-1)/2))^(1+s-r) z^n</code>.</li><li>When the terms cancel, the sum re-runs in exact fixed-point <code>bigint</code> arithmetic with enough bits, so the value stays accurate at the limits of double arithmetic.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">QHypergeometricPFQ([1], [2], 0.5, 0.25); // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../h-1/HypergeometricPFQRegularized.html"><code>HypergeometricPFQRegularized</code></a>.</p>
 </div>
 </body>

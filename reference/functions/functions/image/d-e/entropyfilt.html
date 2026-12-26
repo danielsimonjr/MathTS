@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; entropyfilt</div>
 </header>
-<h1>entropyfilt</h1>
+<h1 id="entropyfilt">entropyfilt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-rank/local-stats.ts"><code>functions/src/image/img-rank/local-stats.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-rank/local-stats.ts"><code>image/src/img-rank/local-stats.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">entropyfilt(image: Image2D, nhood: Image2D = ones2D(9, 9)): Image2D</code></pre>
+<pre><code class="language-ts">entropyfilt(image: Image2D, nhood?: Image2D): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="../n-q/nlfilter.html"><code>nlfilter</code></a> · <a href="../r/rangefilt.html"><code>rangefilt</code></a> · <a href="../r/roifilt2.html"><code>roifilt2</code></a> · <a href="../s-v/stdfilt.html"><code>stdfilt</code></a> · <a href="../w-y/wiener2.html"><code>wiener2</code></a></p>
 <p>Local texture entropy within a neighborhood (MATLAB <code>entropyfilt</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>entropyfilt(image, nhood?)</code> quantizes pixels to 256 levels, counts the histogram of each neighborhood window (default <code>nhood</code> is 9x9 all-ones), and writes the Shannon entropy of that histogram in bits.</li><li>A constant window has entropy 0; a window split evenly over two levels has entropy 1.</li><li>The neighborhood mask must contain at least one nonzero entry; a <code>NaN</code> pixel passes through <code>NaN</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The default 9x9 window over a small image always sees the same four pixels, so the full-window entropy reaches the two-level maximum.</p>
 <pre><code class="language-ts">entropyfilt(
   [
@@ -71,7 +71,7 @@ th { background: var(--surface); }
     [1, 1],
   ]
 ); // =&gt; [[1,1],[1,0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-v/stdfilt.html"><code>stdfilt</code></a> is the linear texture measure, and <a href="../i-4/imhist.html"><code>imhist</code></a> builds whole-image histograms.</p>
 </div>
 </body>

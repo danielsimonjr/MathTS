@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; chebyshevU-2</div>
 </header>
-<h1>chebyshevU</h1>
+<h1 id="chebyshevu">chebyshevU</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/special/orthogonal-polynomials.ts"><code>functions/src/typed/special/orthogonal-polynomials.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -58,14 +58,17 @@ chebyshevU(args_0: number, args_1: Float64Array&lt;ArrayBufferLike&gt;): Float64
 chebyshevU(args_0: number, args_1: string): string
 chebyshevU(...args: unknown[]): string | number | number[] | Float64Array&lt;ArrayBufferLike&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../a-2/assocLegendreP.html"><code>assocLegendreP</code></a> · <a href="../b-1/bernstein.html"><code>bernstein</code></a> · <a href="../b-1/bernsteinMatrix.html"><code>bernsteinMatrix</code></a> · <a href="chebyshevT.html"><code>chebyshevT</code></a> · <a href="../h-2/hermiteH.html"><code>hermiteH</code></a> · <a href="../l-1/laguerreL.html"><code>laguerreL</code></a> · <a href="../l-2/legendre.html"><code>legendre</code></a> · <a href="../l-2/legendreP.html"><code>legendreP</code></a></p>
-<p>Mathematica alias for <code>chebyshevU</code>, the second-kind Chebyshev polynomial.</p>
-<h2>Details</h2>
-<ul><li><code>n</code>, <code>x</code> — Degree and evaluation point.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">ChebyshevU(2, 0.5); // =&gt; 0</code></pre>
-<h2>See Also</h2>
-<p><a href="../c-1/ChebyshevU.html"><code>chebyshevU</code></a>, <a href="../e-1/eval_chebyu.html"><code>eval_chebyu</code></a>, and <a href="../u-v/Ucheb.html"><code>Ucheb</code></a>.</p>
+<p>Evaluate the Chebyshev polynomial of the second kind <code>Uₙ(x)</code>.</p>
+<h2 id="details">Details</h2>
+<ul><li>The sequence starts at <code>U₀(x) = 1</code> and <code>U₁(x) = 2x</code>. Each subsequent term is <code>2x</code> times the preceding term minus the term before that.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">chebyshevU(2, 0.5); // =&gt; 0</code></pre>
+<h3 id="properties-and-relations">Properties and Relations</h3>
+<p>At the endpoint <code>x = 1</code>, the value is <code>n + 1</code>.</p>
+<pre><code class="language-ts">chebyshevU(3, 1); // =&gt; 4</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../c-1/ChebyshevU.html"><code>ChebyshevU</code></a>, <a href="../e-1/eval_chebyu.html"><code>eval_chebyu</code></a>, and <a href="../u-v/Ucheb.html"><code>Ucheb</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; compositeQ</div>
 </header>
-<h1>compositeQ</h1>
+<h1 id="compositeq">compositeQ</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/predicates.ts"><code>functions/src/numbertheory/parity-1662/predicates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">compositeQ(x: unknown): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="coprimeQ.html"><code>coprimeQ</code></a> · <a href="divisible.html"><code>divisible</code></a> · <a href="divisorSum.html"><code>divisorSum</code></a> · <a href="evenQ.html"><code>evenQ</code></a> · <a href="../f-h/factorIntegerPower.html"><code>factorIntegerPower</code></a> · <a href="../f-h/gcdExtended.html"><code>gcdExtended</code></a> · <a href="../i-l/isElementOf.html"><code>isElementOf</code></a> · <a href="../i-l/isPrimitiveRoot.html"><code>isPrimitiveRoot</code></a></p>
 <p>Test whether a value is a positive composite integer.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>compositeQ(x)</code> is true exactly when <code>x</code> is an integer at least 4 that is not prime.</li><li>It returns false for 0, 1, primes, negative integers, non-integers, infinities, and non-numeric values.</li><li>Bigint input is tested exactly with trial division and Miller–Rabin.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">compositeQ(4); // =&gt; true
 compositeQ(7); // =&gt; false</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">compositeQ(1); // =&gt; false
 compositeQ(-4); // =&gt; false</code></pre>
-<h2>See Also</h2>
-<p><code>isPrime</code> for the complementary primality test and <a href="../i-l/isPrimePower.html"><code>isPrimePower</code></a> for composites with one distinct prime factor.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../typed/i-1/isPrime.html"><code>isPrime</code></a> for the complementary primality test and <a href="../i-l/isPrimePower.html"><code>isPrimePower</code></a> for composites with one distinct prime factor.</p>
 </div>
 </body>
 </html>

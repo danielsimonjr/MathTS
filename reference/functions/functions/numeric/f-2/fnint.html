@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; fnint</div>
 </header>
-<h1>fnint</h1>
+<h1 id="fnint">fnint</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/fn-ops.ts"><code>functions/src/numeric/splines-and-interpolation/fn-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">fnint(f: SplineForm, value: number | SplineVectorInput = 0): PPForm | BForm | PPoly | BSpline | BPoly</code></pre>
 <p><strong>See Also:</strong> <a href="fn2fm.html"><code>fn2fm</code></a> · <a href="fnbrk.html"><code>fnbrk</code></a> · <a href="fnchg.html"><code>fnchg</code></a> · <a href="fncmb.html"><code>fncmb</code></a> · <a href="fnder.html"><code>fnder</code></a> · <a href="fndir.html"><code>fndir</code></a> · <a href="fnjmp.html"><code>fnjmp</code></a> · <a href="fnmin.html"><code>fnmin</code></a></p>
 <p>Integrate a spline form (MATLAB <code>fnint</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fnint(f)</code> returns the spline form of the indefinite integral of <code>f</code>, starting at the first break, with one polynomial order more per piece.</li><li>A second argument changes the integration start, so a definite integral is <code>fnval(fnint(f), b) - fnval(fnint(f), a)</code>.</li><li>Integrating and differentiating round-trip to a form equal up to the constant.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Integrate the quadratic interpolant of <code>x^2</code> and read the value at <code>3</code>:</p>
 <pre><code class="language-ts">const F = fnint(spline([0, 1, 2, 3], [0, 1, 4, 9]));
 fnval(F, 3); // =&gt; 9</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>Two thirds of the way to 3, the antiderivative sits at <code>x^3/3</code>:</p>
 <pre><code class="language-ts">fnval(fnint(spline([0, 1, 2, 3], [0, 1, 4, 9])), 2); // =&gt; 2.6666666666666665</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="fnder.html"><code>fnder</code></a> differentiates, and <a href="fnval.html"><code>fnval</code></a> evaluates both directions.</p>
 </div>
 </body>

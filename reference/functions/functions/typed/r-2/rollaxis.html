@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; rollaxis</div>
 </header>
-<h1>rollaxis</h1>
+<h1 id="rollaxis">rollaxis</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/array-manipulation/reshaping.ts"><code>functions/src/typed/array-manipulation/reshaping.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">rollaxis(a: ArrayManipulationInput, axis: number, start = 0): ArrayManipulationOutput</code></pre>
 <p><strong>See Also:</strong> <a href="../a-2/atleast1d.html"><code>atleast1d</code></a> · <a href="../a-2/atleast2d.html"><code>atleast2d</code></a> · <a href="../a-2/atleast3d.html"><code>atleast3d</code></a> · <a href="../e-1/expandDims.html"><code>expandDims</code></a> · <a href="../i-1/ipermute.html"><code>ipermute</code></a> · <a href="../m-1/matrixTranspose.html"><code>matrixTranspose</code></a> · <a href="../m-1/moveaxis.html"><code>moveaxis</code></a> · <a href="../p-1/permuteArray.html"><code>permuteArray</code></a></p>
 <p>Roll an axis backwards until it lies before <code>start</code> (<code>numpy.rollaxis</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>a</code> — Array input.</li><li><code>axis</code> — 0-based axis to roll.</li><li><code>start</code> — Target position (default 0).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">rollaxis(
   [
     [1, 2],
@@ -67,7 +67,7 @@ th { background: var(--surface); }
   ],
   1
 ); // =&gt; [[1, 3], [2, 4]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m-1/moveaxis.html"><code>moveaxis</code></a> positions axes explicitly.</p>
 </div>
 </body>

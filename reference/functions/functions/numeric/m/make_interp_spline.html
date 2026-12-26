@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; make_interp_spline</div>
 </header>
-<h1>make_interp_spline</h1>
+<h1 id="make_interp_spline">make_interp_spline</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/bspline-ops.ts"><code>functions/src/numeric/splines-and-interpolation/bspline-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">make_interp_spline(x: SplineVectorInput, y: SplineVectorInput, k = 3, options: MakeInterpSplineOptions = {}): BSpline</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/Binterp.html"><code>Binterp</code></a> · <a href="../s-2/spap2.html"><code>spap2</code></a> · <a href="../s-2/spapi.html"><code>spapi</code></a> · <a href="../s-2/spaps.html"><code>spaps</code></a> · <a href="../s-2/spcrv.html"><code>spcrv</code></a> · <a href="../s-2/splev.html"><code>splev</code></a> · <a href="../s-3/splrep.html"><code>splrep</code></a> · <a href="../s-3/spmak.html"><code>spmak</code></a></p>
 <p>SciPy-style interpolating B-spline (SciPy <code>make_interp_spline</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>make_interp_spline(x, y, k, ...)</code> builds the B-spline of degree <code>k</code> (default <code>3</code>) through the samples under the SciPy 1.18 knot conventions: piecewise constant for <code>k = 0</code>, linear for <code>k = 1</code>, midpoint knots for <code>k = 2</code>, and not-a-knot cubic for the default <code>k = 3</code> unless <code>bc_type</code> supplies boundary conditions.</li><li>The result is the <code>{ t, c, k }</code> B-form tuple with the <code>extrapolate</code> flag; evaluate through <code>splev</code>/<code>bsplineEval</code> of the same tuple.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The default cubic over four parabola samples:</p>
 <pre><code class="language-ts">make_interp_spline([0, 1, 2, 3], [0, 1, 4, 9], 3).k; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="make_smoothing_spline.html"><code>make_smoothing_spline</code></a> and <a href="make_lsq_spline.html"><code>make_lsq_spline</code></a> trade data fidelity, and <a href="../s-2/splev.html"><code>splev</code></a> evaluates.</p>
 </div>
 </body>

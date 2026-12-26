@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; schurrc</div>
 </header>
-<h1>schurrc</h1>
+<h1 id="schurrc">schurrc</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/linear-prediction/levinson-durbin.ts"><code>functions/src/signal/linear-prediction/levinson-durbin.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/linear-prediction/levinson-durbin.ts"><code>signal/src/signal/linear-prediction/levinson-durbin.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">schurrc(r: SignalInput): SchurRecursionResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a/aryule.html"><code>aryule</code></a> · <a href="../l/levinson.html"><code>levinson</code></a> · <a href="../l/lpc.html"><code>lpc</code></a> · <a href="../r-1/rlevinson.html"><code>rlevinson</code></a> · <a href="../w-y/yulew.html"><code>yulew</code></a></p>
 <p>Reflection coefficients by the Schur algorithm.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>schurrc(r)</code> runs the Schur recursion on the autocorrelation <code>r</code> at the lags <code>0, 1, …</code>.</li><li>It computes no filter coefficients, and gives the <code>k</code> and <code>e</code> of <code>levinson</code> for the order <code>r.length - 1</code>.</li><li>The result is <code>{ k, e }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">schurrc([1, 0.5, 0.25]).k; // =&gt; [-0.5, 0]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../l/levinson.html"><code>levinson</code></a> also returns the filter, and <a href="../a/ac2rc.html"><code>ac2rc</code></a> is the conversion with the zero-lag autocorrelation.</p>
 </div>
 </body>

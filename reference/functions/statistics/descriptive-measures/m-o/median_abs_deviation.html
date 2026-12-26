@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; median_abs_deviation</div>
 </header>
-<h1>median_abs_deviation</h1>
+<h1 id="median_abs_deviation">median_abs_deviation</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/quantile-extra.ts"><code>statistics/src/descriptive-measures/quantile-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,14 +57,14 @@ th { background: var(--surface); }
 median_abs_deviation(x: NumericMatrix2D, opts?: MedianAbsDeviationOptions): number | number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../i-l/InterquartileRange.html"><code>InterquartileRange</code></a> · <a href="../p-r/Quartiles.html"><code>Quartiles</code></a> · <a href="../p-r/percentileofscore.html"><code>percentileofscore</code></a> · <a href="../p-r/prctile.html"><code>prctile</code></a> · <a href="../p-r/quantile.html"><code>quantile</code></a> · <a href="../t-v/trimmean.html"><code>trimmean</code></a> · <a href="../w-z/wolframQuantile.html"><code>wolframQuantile</code></a></p>
 <p>Median absolute deviation of a sample (<code>scipy.stats.median_abs_deviation</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Computes <code>median(|x − center|) / scale</code>, with <code>center</code> <code>'median'</code> (default), <code>'mean'</code>, or a custom function.</li><li><code>scale</code> is <code>1</code> (raw, default) or <code>'normal'</code> (<code>/0.6744897501960817</code>), or a positive number.</li><li><code>{ axis }</code> reduces a 2D matrix (<code>0</code>, <code>1</code>, or <code>null</code> to flatten); <code>nanPolicy</code>/<code>nan_policy</code> is <code>'propagate'</code> (default), <code>'omit'</code>, or <code>'raise'</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">median_abs_deviation([1, 2, 3, 4, 5]); // =&gt; 1
 median_abs_deviation([1, 2, 3, 4, 5], { scale: 'normal' }); // =&gt; 1.482602218505602</code></pre>
-<h2>See Also</h2>
-<p><a href="../a-c/BiweightMidvariance.html"><code>BiweightMidvariance</code></a> is the smooth robust counterpart.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../_-c/BiweightMidvariance.html"><code>BiweightMidvariance</code></a> is the smooth robust counterpart.</p>
 </div>
 </body>
 </html>

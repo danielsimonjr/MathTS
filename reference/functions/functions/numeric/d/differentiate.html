@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; differentiate</div>
 </header>
-<h1>differentiate</h1>
+<h1 id="differentiate">differentiate</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/differentiation/differentiate.ts"><code>functions/src/numeric/differentiation/differentiate.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,15 +58,15 @@ differentiate(f: (x: number) =&gt; number, x: readonly number[] | Float64Array, 
 differentiate(f: (x: number) =&gt; number, x: number | readonly number[] | Float64Array, opts: DifferentiateOptions = {}): DifferentiateResult&lt;number&gt; | DifferentiateResult&lt;number[]&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="differentiateHessian.html"><code>differentiateHessian</code></a> · <a href="differentiateJacobian.html"><code>differentiateJacobian</code></a> · <a href="../r-1/riddersDerivative.html"><code>riddersDerivative</code></a></p>
 <p>Adaptive numerical differentiation of a scalar function (SciPy <code>differentiate</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>differentiate(f, x)</code> estimates <code>f'(x)</code> with high-order Fornberg finite-difference stencils (default accuracy <code>order = 8</code>) and Richardson step reduction, returning <code>{ df, error, success, status, nit, nfev, x }</code>.</li><li>A vector <code>x</code> evaluates elementwise and returns an array <code>df</code>; <code>opts</code> carries <code>rtol</code>, <code>atol</code>, <code>tolerances</code>, <code>maxiter</code>, <code>order</code>, <code>initialStep</code>, <code>stepFactor</code>, <code>stepDirection</code> and the stencil width <code>n</code>.</li><li>Invalid step, order, tolerance or iteration settings throw.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">differentiate(Math.sin, 0.5).df; // =&gt; 0.8775825618900489</code></pre>
 <p>Elementwise over an array:</p>
 <pre><code class="language-ts">differentiate(Math.exp, [0, 1]).df; // =&gt; [0.9999999999996325, 2.71828182845804]</code></pre>
-<h2>See Also</h2>
-<p><a href="derivativeNumeric.html"><code>derivativeNumeric</code></a> is the simple classical estimate, and <code>differentiateJacobian</code> generalizes to vector functions.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="derivativeNumeric.html"><code>derivativeNumeric</code></a> is the simple classical estimate, and <a href="differentiateJacobian.html"><code>differentiateJacobian</code></a> generalizes to vector functions.</p>
 </div>
 </body>
 </html>

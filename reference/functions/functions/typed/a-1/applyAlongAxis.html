@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; applyAlongAxis</div>
 </header>
-<h1>applyAlongAxis</h1>
+<h1 id="applyalongaxis">applyAlongAxis</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/indexing-binning/selection.ts"><code>functions/src/typed/indexing-binning/selection.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">applyAlongAxis&lt;T = number&gt;(fn: (slice: T[]) =&gt; unknown, axis: number, a: ArrayOpsInput): NestedValues&lt;unknown&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="applyOverAxes.html"><code>applyOverAxes</code></a> · <a href="argwhere.html"><code>argwhere</code></a> · <a href="arrayExtract.html"><code>arrayExtract</code></a> · <a href="../a-2/arrayPiecewise.html"><code>arrayPiecewise</code></a> · <a href="../a-2/arrayPlace.html"><code>arrayPlace</code></a> · <a href="../c-3/compress.html"><code>compress</code></a> · <a href="../f-1/fillDiagonal.html"><code>fillDiagonal</code></a> · <a href="../f-1/flatnonzero.html"><code>flatnonzero</code></a></p>
 <p>Apply a function to 1-D slices along an axis (<code>numpy.apply_along_axis</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>func</code> — Called with each slice as an array and returns anything.</li><li><code>axis</code> — Working axis.</li><li><code>arr</code> — Array input.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">applyAlongAxis((x) =&gt; x[0] + x[x.length - 1], 1, [[1, 5]]); // =&gt; [6]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="applyOverAxes.html"><code>applyOverAxes</code></a> works over whole axes.</p>
 </div>
 </body>

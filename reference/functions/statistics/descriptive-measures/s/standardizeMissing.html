@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; standardizeMissing</div>
 </header>
-<h1>standardizeMissing</h1>
+<h1 id="standardizemissing">standardizeMissing</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/missing-data.ts"><code>statistics/src/descriptive-measures/missing-data.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,14 +57,14 @@ th { background: var(--surface); }
 standardizeMissing(data: readonly (readonly number[])[], indicators: readonly number[], replacement?: number): number[][]
 standardizeMissing&lt;T&gt;(data: readonly T[], indicators: readonly unknown[], replacement?: T): unknown[]
 standardizeMissing&lt;T&gt;(data: readonly (readonly T[])[], indicators: readonly unknown[], replacement?: T): unknown[][]</code></pre>
-<p><strong>See Also:</strong> <a href="../a-c/allbetween.html"><code>allbetween</code></a> · <a href="../a-c/anymissing.html"><code>anymissing</code></a> · <a href="../d-h/fillmissing.html"><code>fillmissing</code></a> · <a href="../d-h/fillmissing2.html"><code>fillmissing2</code></a> · <a href="../i-l/isbetween.html"><code>isbetween</code></a> · <a href="../i-l/ismissing.html"><code>ismissing</code></a> · <a href="../p-r/rmmissing.html"><code>rmmissing</code></a></p>
+<p><strong>See Also:</strong> <a href="../_-c/allbetween.html"><code>allbetween</code></a> · <a href="../_-c/anymissing.html"><code>anymissing</code></a> · <a href="../d-h/fillmissing.html"><code>fillmissing</code></a> · <a href="../d-h/fillmissing2.html"><code>fillmissing2</code></a> · <a href="../i-l/isbetween.html"><code>isbetween</code></a> · <a href="../i-l/ismissing.html"><code>ismissing</code></a> · <a href="../p-r/rmmissing.html"><code>rmmissing</code></a></p>
 <p>Replace custom missing indicators with the standard missing values (<code>standardizeMissing</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Numeric indicators become NaN and string indicators become <code>&quot;&quot;</code>; other entries pass through.</li><li><code>indicators</code> is the array of sentinel values to convert.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">standardizeMissing([1, -99, 3], [-99]); // =&gt; [1, NaN, 3]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-l/ismissing.html"><code>ismissing</code></a> tests for the standard missings.</p>
 </div>
 </body>

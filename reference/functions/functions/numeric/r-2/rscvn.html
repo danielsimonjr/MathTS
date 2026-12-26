@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; rscvn</div>
 </header>
-<h1>rscvn</h1>
+<h1 id="rscvn">rscvn</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/matlab-forms.ts"><code>functions/src/numeric/splines-and-interpolation/matlab-forms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">rscvn(points: readonly (readonly number[])[], tangents?: readonly (readonly number[])[]): RBForm</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/csaps.html"><code>csaps</code></a> · <a href="../c-1/cscvn.html"><code>cscvn</code></a> · <a href="rpmak.html"><code>rpmak</code></a> · <a href="rsmak.html"><code>rsmak</code></a></p>
 <p>Rational cubic spline curve through points (MATLAB <code>rscvn</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rscvn(points)</code> fits the quadratic-rational (conic) spline curve through the planar or spatial point sequence with tangent continuity, returning a vector-valued <code>rB</code> form; each row of <code>points</code> is one point.</li><li>The conic construction keeps circles conic-exact where a polynomial spline would wobble.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A curve through three plane points:</p>
 <pre><code class="language-ts">rscvn([
   [0, 0],
   [1, 1],
   [2, 0],
 ]).form; // =&gt; 'rB'</code></pre>
-<h2>See Also</h2>
-<p><code>cscvn</code> is the polynomial counterpart, and <code>rsmak</code> presets standard shapes.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../c-1/cscvn.html"><code>cscvn</code></a> is the polynomial counterpart, and <a href="rsmak.html"><code>rsmak</code></a> presets standard shapes.</p>
 </div>
 </body>
 </html>

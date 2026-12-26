@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; ArrayDot</div>
 </header>
-<h1>ArrayDot</h1>
+<h1 id="arraydot">ArrayDot</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/batched-page/array-symbolic.ts"><code>matrix/src/operations/batched-page/array-symbolic.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ArrayDot(a: PageArrayInput, b: PageArrayInput, depth?: number): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="ArrayExpand.html"><code>ArrayExpand</code></a> · <a href="ArrayFilter.html"><code>ArrayFilter</code></a> · <a href="ArrayResample.html"><code>ArrayResample</code></a> · <a href="ArrayRules.html"><code>ArrayRules</code></a> · <a href="ArraySimplify.html"><code>ArraySimplify</code></a> · <a href="ArraySymbol.html"><code>ArraySymbol</code></a> · <a href="Arrays.html"><code>Arrays</code></a> · <a href="../c-1/ComponentExpand.html"><code>ComponentExpand</code></a></p>
 <p>Contract the last <code>depth</code> axes of one array with the first <code>depth</code> axes of another.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ArrayDot(a, b, depth?)</code> multiplies <code>a</code> and <code>b</code> over <code>depth</code> shared axes: the trailing axes of <code>a</code> pair with the leading axes of <code>b</code> in order, and the output shape is <code>a</code>'s leading shape followed by <code>b</code>'s trailing shape.</li><li><code>depth</code> defaults to <code>1</code>, so plain matrix multiplication is <code>ArrayDot(a, b)</code>; <code>depth = 0</code> gives the outer product; when no axis survives, a scalar number returns.</li><li>Inputs are read as real arrays; zero entries of <code>a</code> are skipped in the inner loop. Contracted dimensions must agree, and <code>depth</code> cannot exceed either operand's rank.</li></ul>
-<h2>Options</h2>
-<ul><li>None; <code>depth</code> is a positional argument.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ArrayDot(
   [
     [1, 2],
@@ -72,7 +70,7 @@ th { background: var(--surface); }
     [7, 8],
   ]
 ); // =&gt; [[19, 22], [43, 50]]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">ArrayDot(
   [
     [1, 2],
@@ -84,8 +82,8 @@ th { background: var(--surface); }
   ],
   2
 ); // =&gt; 5</code></pre>
-<h2>See Also</h2>
-<p><a href="../t-u/tensorinv.html"><code>tensorinv</code></a> and <a href="../t-u/tensorsolve.html"><code>tensorsolve</code></a> invert and solve linear systems over tensors, and <a href="../../../arithmetic/arith-dispatch/a-l/dot.html"><code>dot</code></a> in the <code>functions</code> package computes related products.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../t-u/tensorinv.html"><code>tensorinv</code></a> and <a href="../t-u/tensorsolve.html"><code>tensorsolve</code></a> invert and solve linear systems over tensors, and <a href="../../../arithmetic/arith-dispatch/a-l/dot.html"><code>dot</code></a> computes related vector products.</p>
 </div>
 </body>
 </html>

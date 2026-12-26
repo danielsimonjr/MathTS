@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; symsum</div>
 </header>
-<h1>symsum</h1>
+<h1 id="symsum">symsum</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-sums/symbolic-sums.ts"><code>functions/src/cas/symbolic-sums/symbolic-sums.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">symsum(expr: string, k: string, a?: SumBound, b?: SumBound): string</code></pre>
 <p><strong>See Also:</strong> <a href="../t-z/TruncateSum.html"><code>TruncateSum</code></a> · <a href="symprod.html"><code>symprod</code></a></p>
 <p>A closed-form sum (MATLAB name).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>symsum(expr, k, a?, b?)</code> returns the text of the closed-form sum over the range; without bounds it runs over the symbolic index, <code>b</code> can be <code>Infinity</code>, and a sum that grows without bound gives <code>'Infinity'</code>.</li><li>Throws NoClosedFormError when no rule applies, the sum oscillates, or a term is singular.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">symsum('k^2', 'k', 1, 'n'); // =&gt; 'n^3/3 + n^2/2 + n/6'
 symsum('1/k^2', 'k', 1, Infinity); // =&gt; 'pi^2/6'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-3/symbolicSum.html"><code>symbolicSum</code></a>, <a href="../n-o/NSum.html"><code>NSum</code></a>, <a href="symprod.html"><code>symprod</code></a></p>
 </div>
 </body>

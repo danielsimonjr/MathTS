@@ -48,9 +48,9 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; bsplineEval</div>
 </header>
-<h1>bsplineEval</h1>
+<h1 id="bsplineeval">bsplineEval</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/elementwise-and-fitting/bspline.ts"><code>functions/src/numeric/elementwise-and-fitting/bspline.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/numeric/elementwise-and-fitting/bspline.ts"><code>signal/src/numeric/elementwise-and-fitting/bspline.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">bsplineEval(spline: SplineInput, xnew: number): number
@@ -58,14 +58,14 @@ bsplineEval(spline: SplineInput, xnew: readonly number[]): number[]
 bsplineEval(spline: SplineInput, xnew: VectorMatrix): OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="bsplineFit.html"><code>bsplineFit</code></a></p>
 <p>Evaluation of a B-spline tuple in SciPy <code>tck</code> form.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>bsplineEval(spline, xnew)</code> evaluates the B-spline <code>{ t, c, k }</code> (knot vector, coefficients, degree — the shape <a href="bsplineFit.html"><code>bsplineFit</code></a> returns) at <code>xnew</code>; the arguments are <code>(spline, x)</code>, in this order.</li><li>A number <code>xnew</code> gives a number; an array gives one value per element, wrapped for matrix-like inputs.</li><li>Evaluation is the de Boor recursion <code>sum_j N[j] * c[span - k + j]</code>, so a tuple of degree <code>k</code> over knots <code>t</code> covers only <code>[t[k], t[t.length - k - 1]]</code>; outside that range the result is undefined.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const tck = bsplineFit([0, 1, 2, 3], [0, 1, 4, 9]);
 bsplineEval(tck, 0.5); // =&gt; 0.25
 bsplineEval(tck, [0.5, 1]); // =&gt; [0.25, 1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="bsplineFit.html"><code>bsplineFit</code></a> builds the tuple this evaluates, and <a href="../s-2/splev.html"><code>splev</code></a> evaluates the same tuple with the MATLAB argument order <code>(x, tck)</code>.</p>
 </div>
 </body>

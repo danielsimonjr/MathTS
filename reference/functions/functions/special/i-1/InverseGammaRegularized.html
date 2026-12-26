@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; InverseGammaRegularized</div>
 </header>
-<h1>InverseGammaRegularized</h1>
+<h1 id="inversegammaregularized">InverseGammaRegularized</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/everyday-scalars.ts"><code>functions/src/special/gamma-zeta/everyday-scalars.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,14 +58,14 @@ InverseGammaRegularized(a: number, z0: number, s: number): number
 InverseGammaRegularized(a: number, sOrZ0: number, sOpt?: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="InverseBetaRegularized.html"><code>InverseBetaRegularized</code></a> · <a href="../l/leviCivita.html"><code>leviCivita</code></a></p>
 <p>Inverse of the regularized gamma tail: the <code>z</code> with <code>Q(a, z) = s</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The 2-argument form is the Mathematica <code>InverseGammaRegularized(a, s)</code>: the upper tail inverse of <code>GammaRegularized</code>, for a positive shape <code>a</code>.</li><li>The 3-argument form is <code>InverseGammaRegularized(a, z0, s)</code>, the <code>z</code> with <code>Q(a, z0) - Q(a, z) = s</code>, the interval inverse.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">InverseGammaRegularized(2, 0.5); // =&gt; 1.6783469900166608</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">InverseGammaRegularized(2, 0.1, 0.5); // =&gt; 1.6933256502856318</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="InverseBetaRegularized.html"><code>InverseBetaRegularized</code></a>.</p>
 </div>
 </body>

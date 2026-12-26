@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">trig-dispatch</a> &rsaquo; asin</div>
 </header>
-<h1>asin</h1>
+<h1 id="asin">asin</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-trigonometry"><code>@danielsimonjr/mathts-trigonometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/trigonometry/src/trig-dispatch/trigonometry.ts"><code>trigonometry/src/trig-dispatch/trigonometry.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,23 +60,26 @@ asin(a: NumberTypedArray): Float64Array
 asin(a: number[]): (number | Complex)[]
 asin(a: number[][]): (number | Complex)[][]
 asin(a: readonly ElementwiseLeaf[]): unknown[]
-asin(a: DenseMatrix): DenseMatrix | (number | Complex)[][]</code></pre>
+asin(a: DenseMatrix): DenseMatrix | (number | Complex)[][]
+asin(a: SparseMatrix): SparseMatrix | (number | Complex)[][]
+asin(a: Fraction): number | Complex
+asin(a: unknown): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="acos.html"><code>acos</code></a> · <a href="acosh.html"><code>acosh</code></a> · <a href="acot.html"><code>acot</code></a> · <a href="acsc.html"><code>acsc</code></a> · <a href="asec.html"><code>asec</code></a> · <a href="asinh.html"><code>asinh</code></a> · <a href="atan.html"><code>atan</code></a> · <a href="atan2.html"><code>atan2</code></a></p>
 <p>Inverse sine (arc sine) in radians.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>A real argument in <code>[-1, 1]</code> returns <code>Math.asin(x)</code>; a real argument with <code>|x| &gt; 1</code> promotes to <code>Complex</code>.</li><li>A <code>Complex</code> argument returns the complex arc sine; <code>BigNumber</code> returns the arc sine at the configured precision.</li><li><code>Float64Array</code> inputs return <code>NaN</code> outside <code>[-1, 1]</code>, as <code>Math.asin</code> does.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">asin(0); // =&gt; 0
 asin(0.5); // =&gt; 0.5235987755982989</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">asin(2).im; // =&gt; -1.3169578969248166</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">Math.asin(0.5) === asin(0.5); // =&gt; true</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <pre><code class="language-ts">asin(2).re; // =&gt; 1.5707963267948966</code></pre>
-<h2>See Also</h2>
-<p><code>sin</code>, <code>acos</code>, <code>atan</code>, and the degree-based variant <code>asind</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../c-s/sin.html"><code>sin</code></a>, <a href="acos.html"><code>acos</code></a>, <a href="atan.html"><code>atan</code></a>, and the degree-based variant <a href="asind.html"><code>asind</code></a>.</p>
 </div>
 </body>
 </html>

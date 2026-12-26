@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; dctmtx</div>
 </header>
-<h1>dctmtx</h1>
+<h1 id="dctmtx">dctmtx</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-transform/dct2d.ts"><code>functions/src/image/img-transform/dct2d.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-transform/dct2d.ts"><code>image/src/img-transform/dct2d.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">dctmtx(n: number): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="dct2.html"><code>dct2</code></a> · <a href="../i-1/idct2.html"><code>idct2</code></a></p>
 <p>Orthonormal DCT matrix (MATLAB <code>dctmtx</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>dctmtx(n)</code> returns the <code>n x n</code> orthonormal cosine-transform matrix, so <code>D <em> A </em> D'</code> equals <code>dct2(A)</code> for a square image <code>A</code>.</li><li>Row 0 carries <code>1 / sqrt(n)</code>; later rows are <code>sqrt(2 / n)</code> scaled cosines.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The 2x2 matrix carries the DC row and one cosine row.</p>
 <pre><code class="language-ts">dctmtx(2); // =&gt; [[0.7071067811865475,0.7071067811865475],[0.7071067811865476,-0.7071067811865475]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="dct2.html"><code>dct2</code></a> is the transform itself.</p>
 </div>
 </body>

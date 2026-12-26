@@ -48,26 +48,26 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; besselY0</div>
 </header>
-<h1>besselY0</h1>
+<h1 id="bessely0">besselY0</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/special/bessel.ts"><code>functions/src/typed/special/bessel.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">besselY0(args_0: number): number
 besselY0(args_0: bigint): number
-besselY0(args_0: Complex): Complex
-besselY0(args_0: BigNumber): number
-besselY0(args_0: Fraction): number
 besselY0(args_0: Float64Array&lt;ArrayBufferLike&gt;): Float64Array&lt;ArrayBufferLike&gt;
+besselY0(args_0: Complex): Complex
+besselY0(args_0: Fraction): number
+besselY0(args_0: BigNumber): number
 besselY0(...args: unknown[]): number | Float64Array&lt;ArrayBufferLike&gt; | Complex</code></pre>
 <p><strong>See Also:</strong> <a href="besselI.html"><code>besselI</code></a> · <a href="besselIe.html"><code>besselIe</code></a> · <a href="besselJ.html"><code>besselJ</code></a> · <a href="besselJ0.html"><code>besselJ0</code></a> · <a href="besselJ1.html"><code>besselJ1</code></a> · <a href="besselJe.html"><code>besselJe</code></a> · <a href="besselK.html"><code>besselK</code></a> · <a href="besselKe.html"><code>besselKe</code></a></p>
 <p>Bessel <code>Y_0(x)</code>.</p>
-<h2>Details</h2>
-<ul><li><code>x</code> — Positive argument.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li>The order-zero solution of Bessel’s equation has a logarithmic singularity at the origin. Use positive arguments for real finite values.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">besselY0(1); // =&gt; 0.088256964215677</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="besselY.html"><code>besselY</code></a>.</p>
 </div>
 </body>

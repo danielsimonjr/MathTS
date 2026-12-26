@@ -48,26 +48,26 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imageThin</div>
 </header>
-<h1>imageThin</h1>
+<h1 id="imagethin">imageThin</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathimage/plane-morphology.ts"><code>functions/src/image/img-mathimage/plane-morphology.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathimage/plane-morphology.ts"><code>image/src/img-mathimage/plane-morphology.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">imageThin(M: Image2D, threshold?: number): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../g/grayClose.html"><code>grayClose</code></a> · <a href="../g/grayDilate.html"><code>grayDilate</code></a> · <a href="../g/grayErode.html"><code>grayErode</code></a> · <a href="../g/grayOpen.html"><code>grayOpen</code></a> · <a href="../i-1/imageClose.html"><code>imageClose</code></a> · <a href="../i-1/imageDilate.html"><code>imageDilate</code></a> · <a href="../i-2/imageErode.html"><code>imageErode</code></a> · <a href="../i-2/imageOpen.html"><code>imageOpen</code></a></p>
 <p>Thins a binary image (Mathcad <code>thin</code>), Zhang-Suen algorithm.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imageThin(M, threshold?)</code> binarizes at <code>threshold</code> (default 0.5) and repeats the two Zhang-Suen sub-iterations until nothing changes, leaving one- or two-pixel-wide lines.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A full block thins to its centre.</p>
 <pre><code class="language-ts">imageThin([
   [1, 1, 1],
   [1, 1, 1],
   [1, 1, 1],
 ]); // =&gt; [[0,0,0],[0,1,0],[0,0,0]]</code></pre>
-<h2>See Also</h2>
-<p><a href="../i-2/imageSkeleton.html"><code>imageSkeleton</code></a> keeps endpoints on the medial axis, and <a href="../s-v/thinning.html"><code>thinning</code></a> is the Wolfram surface.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="imageSkeleton.html"><code>imageSkeleton</code></a> keeps endpoints on the medial axis, and <a href="../s-v/thinning.html"><code>thinning</code></a> is the Wolfram surface.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">(root)</a> &rsaquo; vec3Add</div>
 </header>
-<h1>vec3Add</h1>
+<h1 id="vec3add">vec3Add</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/kernels.generated.ts"><code>geometry/src/kernels.generated.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">vec3Add(out: Out, a: In, b: In, outOff?: number, aOff?: number, bOff?: number): Out</code></pre>
 <p><strong>See Also:</strong> <a href="mat3Inverse.html"><code>mat3Inverse</code></a> · <a href="mat3MulVec.html"><code>mat3MulVec</code></a> · <a href="mat3Multiply.html"><code>mat3Multiply</code></a> · <a href="mat3Transpose.html"><code>mat3Transpose</code></a> · <a href="quatConjugate.html"><code>quatConjugate</code></a> · <a href="quatIntegrate.html"><code>quatIntegrate</code></a> · <a href="quatMultiply.html"><code>quatMultiply</code></a> · <a href="quatNormalize.html"><code>quatNormalize</code></a></p>
 <p>Adds two 3-vectors component-wise, writing the sum into a caller-supplied output array.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>out</code>, <code>a</code> and <code>b</code> are three-component flat arrays; <code>out</code> can be the same array as <code>a</code> or <code>b</code>.</li><li>Reads and writes support <code>outOff</code>, <code>aOff</code> and <code>bOff</code> (all default <code>0</code>).</li><li>Allocation-free: only the three target components are written.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">vec3Add([0, 0, 0], [1, 2, 3], [10, 20, 30]); // =&gt; [11, 22, 33]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>Adding then subtracting the same vector restores the original:</p>
 <pre><code class="language-ts">const a = [1, 2, 3];
 const restored = vec3Sub([0, 0, 0], vec3Add([0, 0, 0], a, [4, 5, 6]), [4, 5, 6]);
 restored; // =&gt; [1, 2, 3]</code></pre>
-<h2>See Also</h2>
-<p><code>vec3Sub</code>, <code>vec3Scale</code>, <code>vec3ScaleAndAdd</code> share the out-first kernel pattern.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="vec3Sub.html"><code>vec3Sub</code></a>, <a href="vec3Scale.html"><code>vec3Scale</code></a>, <a href="vec3ScaleAndAdd.html"><code>vec3ScaleAndAdd</code></a> share the out-first kernel pattern.</p>
 </div>
 </body>
 </html>

@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; synthesizeMissingValues</div>
 </header>
-<h1>synthesizeMissingValues</h1>
+<h1 id="synthesizemissingvalues">synthesizeMissingValues</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/windows-waveforms/mathematica-signal-helpers.ts"><code>functions/src/signal/windows-waveforms/mathematica-signal-helpers.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/windows-waveforms/mathematica-signal-helpers.ts"><code>signal/src/signal/windows-waveforms/mathematica-signal-helpers.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">synthesizeMissingValues(data: readonly (number | MissingValue | null | undefined)[], opts?: SynthesizeMissingOptions): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/binaryReadList.html"><code>binaryReadList</code></a> · <a href="../c-2/contourDetect.html"><code>contourDetect</code></a> · <a href="../c-2/crossingDetect.html"><code>crossingDetect</code></a> · <a href="../d-1/deleteAnomalies.html"><code>deleteAnomalies</code></a> · <a href="../d-1/deleteMissing.html"><code>deleteMissing</code></a> · <a href="../f-1/findAnomalies.html"><code>findAnomalies</code></a> · <a href="../f-1/findFaces.html"><code>findFaces</code></a> · <a href="../m-1/maxDetect.html"><code>maxDetect</code></a></p>
 <p>Impute missing entries.</p>
-<h2>Details</h2>
-<ul><li><code>synthesizeMissingValues(data)</code> replaces the missing entries (<code>Missing</code>, <code>null</code>, <code>undefined</code>, <code>NaN</code>) of a 1-D numeric sequence by linear interpolations between the known neighbours, matching Wolfram <code>SynthesizeMissingValues</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">synthesizeMissingValues([1, null, 3]).length; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="details">Details</h2>
+<ul><li><code>synthesizeMissingValues(data)</code> replaces the missing entries (<code>Missing</code>, <code>null</code>, <code>undefined</code>, <code>NaN</code>) of a 1-D numeric sequence using linear interpolation between known neighbors by default. Before the first observation and after the last, linear interpolation extends the nearest observed value.</li><li>Other <code>method</code> choices are <code>'nearest'</code>, <code>'mean'</code>, <code>'median'</code> and <code>'spline'</code>.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">synthesizeMissingValues([null, 1, null, 3, null]); // =&gt; [1, 1, 2, 3, 3]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-1/fillgaps.html"><code>fillgaps</code></a> models the gaps with autoregression instead.</p>
 </div>
 </body>

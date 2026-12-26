@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; sigmoidLoss</div>
 </header>
-<h1>sigmoidLoss</h1>
+<h1 id="sigmoidloss">sigmoidLoss</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/scalar-losses.ts"><code>functions/src/scalar/scalar-losses.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">sigmoidLoss(): ScalarLossDescriptor</code></pre>
 <p><strong>See Also:</strong> <a href="../a-f/dwdMarginLoss.html"><code>dwdMarginLoss</code></a> · <a href="../a-f/epsilonInsLoss.html"><code>epsilonInsLoss</code></a> · <a href="../a-f/expLoss.html"><code>expLoss</code></a> · <a href="../g-n/hingeLoss.html"><code>hingeLoss</code></a> · <a href="../g-n/huberLoss.html"><code>huberLoss</code></a> · <a href="../g-n/l1DistLoss.html"><code>l1DistLoss</code></a> · <a href="../g-n/l1EpsilonInsLoss.html"><code>l1EpsilonInsLoss</code></a> · <a href="../g-n/l1HingeLoss.html"><code>l1HingeLoss</code></a></p>
 <p>Sigmoid margin loss as a <code>ScalarLossDescriptor</code> (<code>LossFunctions.SigmoidLoss()</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>L(a) = 2 / (1 + exp(2 <em> a)) = 1 - tanh(a)</code> where <code>a = obs </em> pred</code> and <code>obs ∈ {-1, +1}</code>; the loss stays in <code>(0, 2)</code>, so a very wrong prediction still costs at most about <code>2</code>, not linearly or exponentially more.</li><li>The descriptor is <code>{ name: 'sigmoid', kind: 'margin', differentiable: true, value, deriv }</code>. The derivative w.r.t. <code>pred</code> is computed with the numerically stable form <code>-4 <em> exp(-2 </em> |a|) / (1 + exp(-2 * |a|))²</code> times <code>obs</code>, avoiding overflows for large <code>|a|</code>.</li><li><code>value(pred, obs, weight?)</code> and <code>deriv(pred, obs, weight?)</code> multiply by an optional <code>weight</code> (default <code>1</code>).</li><li>Pass the descriptor as <code>options.loss</code> to <code>fitScalarParameters</code> or <code>searchScalars</code>; the plain string <code>'sigmoid'</code> is equivalent.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">sigmoidLoss().name; // =&gt; 'sigmoid'
 sigmoidLoss().value(0.5, 1); // =&gt; 0.5378828427399902
 sigmoidLoss().value(2, 1); // =&gt; 0.03597241992418312
 sigmoidLoss().value(0, 1); // =&gt; 1</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">sigmoidLoss().deriv(0.5, 1); // =&gt; -0.7864477329659275
 sigmoidLoss().value(0.5, 1) === 2 / (1 + Math.exp(1)); // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-f/expLoss.html"><code>expLoss</code></a> for the unbounded counterpart and <a href="../g-n/logitMarginLoss.html"><code>logitMarginLoss</code></a>.</p>
 </div>
 </body>

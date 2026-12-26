@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">tests-of-significance</a> &rsaquo; andersonDarlingTest</div>
 </header>
-<h1>andersonDarlingTest</h1>
+<h1 id="andersondarlingtest">andersonDarlingTest</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/tests-of-significance/normality.ts"><code>statistics/src/tests-of-significance/normality.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">andersonDarlingTest(dataInput: ScientificVector, optsOrDist?: AndersonDarlingOptions | AndersonDarlingDist): AndersonDarlingResult</code></pre>
 <p><strong>See Also:</strong> <a href="dagostinoTest.html"><code>dagostinoTest</code></a> · <a href="kurtosistest.html"><code>kurtosistest</code></a> · <a href="../s-t/skewtest.html"><code>skewtest</code></a></p>
 <p>Anderson-Darling goodness-of-fit test of the named family.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>andersonDarlingTest(x)</code> is the normality form with the D'Agostino-Stephens p-value (at least 8 observations); <code>andersonDarlingTest(x, { dist })</code> adds the SciPy <code>criticalValues</code> and <code>significanceLevel</code> for 'norm', 'expon', 'logistic', the 'gumbel' forms or 'weibull_min'.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">andersonDarlingTest([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]); // =&gt; { statistic: 0.14110924785979506, pValue: 0.9566579384676879 }</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../../matlab-inference/k-z/lillietest.html"><code>lillietest</code></a> and <a href="../../matlab-procedures/a-t/jbtest.html"><code>jbtest</code></a> are the other normality tables; <a href="dagostinoTest.html"><code>dagostinoTest</code></a> sums the shape z-scores.</p>
 </div>
 </body>

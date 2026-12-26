@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; linearFractionalTransform</div>
 </header>
-<h1>linearFractionalTransform</h1>
+<h1 id="linearfractionaltransform">linearFractionalTransform</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/scene-transforms.ts"><code>geometry/src/regions/scene-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">linearFractionalTransform(spec: readonly (readonly number[])[] | LinearFractionalBlocks): LinearFractionalTransformObject</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/annotation.html"><code>annotation</code></a> · <a href="../g-h/geometricAssertion.html"><code>geometricAssertion</code></a> · <a href="../g-h/geometricSolveValues.html"><code>geometricSolveValues</code></a> · <a href="../g-h/geometricStep.html"><code>geometricStep</code></a> · <a href="../g-h/geometricTest.html"><code>geometricTest</code></a> · <a href="../g-h/geometricTransformation.html"><code>geometricTransformation</code></a> · <a href="inverseFunction.html"><code>inverseFunction</code></a></p>
 <p>Linear fractional (projective) transform (Mathematica <code>LinearFractionalTransform</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Accepts a <code>(d + 1) x (d + 1)</code> homogeneous matrix or <code>{ a, b, c, d }</code> blocks; the last row must be invertible-scaled (<code>c, d</code> not both zero).</li><li>The object exposes <code>apply</code>, <code>inverse</code>, and <code>compose</code>; <code>apply([x, y])</code> multiplies the homogeneous coordinates and divides by the projective weight.</li><li>Blocks: <code>A</code> the linear part, <code>b</code> the translation, <code>c</code> the projective covector, <code>d</code> the scale.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const lft = linearFractionalTransform([
   [2, 0, 1],
   [0, 2, 0],
   [0, 0, 1],
 ]);
 lft.apply([1, 1]); // =&gt; [3, 2]</code></pre>
-<h2>See Also</h2>
-<p><code>inverseFunction</code>, <code>geometricTransformation</code>, and <code>transformationFunction</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="inverseFunction.html"><code>inverseFunction</code></a>, <a href="../g-h/geometricTransformation.html"><code>geometricTransformation</code></a>, and <a href="../t-y/transformationFunction.html"><code>transformationFunction</code></a>.</p>
 </div>
 </body>
 </html>

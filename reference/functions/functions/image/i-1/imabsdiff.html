@@ -48,21 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imabsdiff</div>
 </header>
-<h1>imabsdiff</h1>
+<h1 id="imabsdiff">imabsdiff</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-enhance/arithmetic.ts"><code>functions/src/image/img-enhance/arithmetic.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-enhance/arithmetic.ts"><code>image/src/img-enhance/arithmetic.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">imabsdiff(a: number, b: number, options?: ImageArithmeticOptions): number
 imabsdiff(a: NDImage, b: NDImage | number, options?: ImageArithmeticOptions): NDImage
-imabsdiff(a: number, b: NDImage, options?: ImageArithmeticOptions): NDImage
-imabsdiff(a: number | NDImage, b: number | NDImage, options: ImageArithmeticOptions = {}): number | NDImage</code></pre>
-<p><strong>See Also:</strong> <a href="imadd.html"><code>imadd</code></a> · <a href="../i-3/imapplymatrix.html"><code>imapplymatrix</code></a> · <a href="../i-3/imcomplement.html"><code>imcomplement</code></a> · <a href="../i-3/imdivide.html"><code>imdivide</code></a> · <a href="../i-4/imlincomb.html"><code>imlincomb</code></a> · <a href="../i-4/immultiply.html"><code>immultiply</code></a> · <a href="../i-5/imsubtract.html"><code>imsubtract</code></a> · <a href="../i-5/intlut.html"><code>intlut</code></a></p>
+imabsdiff(a: number, b: NDImage, options?: ImageArithmeticOptions): NDImage</code></pre>
+<p><strong>See Also:</strong> <a href="imadd.html"><code>imadd</code></a> · <a href="../i-3/imapplymatrix.html"><code>imapplymatrix</code></a> · <a href="../i-3/imcomplement.html"><code>imcomplement</code></a> · <a href="../i-4/imdivide.html"><code>imdivide</code></a> · <a href="../i-4/imlincomb.html"><code>imlincomb</code></a> · <a href="../i-4/immultiply.html"><code>immultiply</code></a> · <a href="../i-5/imsubtract.html"><code>imsubtract</code></a> · <a href="../i-5/intlut.html"><code>intlut</code></a></p>
 <p>Elementwise absolute difference of two images (MATLAB <code>imabsdiff</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imabsdiff(a, b, options?)</code> computes <code>|a - b|</code>; scalars and same-shape N-D arrays mix freely, and the result is never negative even before saturation.</li><li>The default dtype <code>'float64'</code> does no clipping; an integer <code>options.dtype</code> rounds and saturates to the dtype range.</li><li>Mismatched array shapes throw.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">imabsdiff(
   [
     [10, 20],
@@ -73,10 +72,10 @@ imabsdiff(a: number | NDImage, b: number | NDImage, options: ImageArithmeticOpti
     [15, 15],
   ]
 ); // =&gt; [[5,5],[15,25]]</code></pre>
-<h3>Options</h3>
+<h3 id="options">Options</h3>
 <p>Under <code>dtype: 'uint8'</code> the absolute differences round and saturate.</p>
 <pre><code class="language-ts">imabsdiff([[10, 250]], [[15, 240]], { dtype: 'uint8' }); // =&gt; [[5,10]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-5/imsubtract.html"><code>imsubtract</code></a> keeps the sign (clamped by dtype).</p>
 </div>
 </body>

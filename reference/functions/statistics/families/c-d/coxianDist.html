@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; coxianDist</div>
 </header>
-<h1>coxianDist</h1>
+<h1 id="coxiandist">coxianDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/extended-families/passage-laws.ts"><code>statistics/src/families/extended-families/passage-laws.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">coxianDist(alphas: ArrayLike&lt;number&gt;, rates: ArrayLike&lt;number&gt;): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="../e-f/firstPassageTimeDist.html"><code>firstPassageTimeDist</code></a></p>
 <p>Coxian distribution: the time through exponential phases with continuation probabilities.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>alphas</code> has <code>m - 1</code> probabilities in <code>[0, 1]</code> and <code>rates</code> has <code>m</code> positive rates.</li><li>From phase <code>i</code> the process goes on to phase <code>i + 1</code> with probability <code>alphas[i]</code> and ends with <code>1 - alphas[i]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">coxianDist([0.5], [1, 2]).mean; // =&gt; 1.25
 coxianDist([0.5], [1, 2]).variance; // =&gt; 1.1875</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e-f/erlangDist.html"><code>erlangDist</code></a>, <a href="../h-j/hypoexponentialDist.html"><code>hypoexponentialDist</code></a>, <a href="../h-j/hyperexponentialDist.html"><code>hyperexponentialDist</code></a>, and <code>phaseTypeDist</code>.</p>
 </div>
 </body>

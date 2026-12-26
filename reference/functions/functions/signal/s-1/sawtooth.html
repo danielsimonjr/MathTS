@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; sawtooth</div>
 </header>
-<h1>sawtooth</h1>
+<h1 id="sawtooth">sawtooth</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/windows-waveforms/waveforms.ts"><code>functions/src/signal/windows-waveforms/waveforms.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/windows-waveforms/waveforms.ts"><code>signal/src/signal/windows-waveforms/waveforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">sawtooth(samples: Vec, width?: number): number[]
-sawtooth(samples: VectorMatrix, width?: number): OutputMatrix</code></pre>
+<pre><code class="language-ts">sawtooth(samples: Vec, width?: number | undefined): number[]
+sawtooth(samples: VectorMatrix, width?: number | undefined): OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/chirp.html"><code>chirp</code></a> · <a href="../g-h/gaussPulse.html"><code>gaussPulse</code></a> · <a href="../s-2/squareWave.html"><code>squareWave</code></a> · <a href="../s-2/sweepPoly.html"><code>sweepPoly</code></a> · <a href="../u-v/unitImpulse.html"><code>unitImpulse</code></a></p>
 <p>Sawtooth wave of SciPy.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>sawtooth(t, width?)</code> rises from <code>-1</code> at phase 0 to <code>+1</code> at phase <code>2π · width</code>, then falls back to <code>-1</code> at <code>2π</code>.</li><li><code>width</code> in <code>[0, 1]</code> (default 1) is the fraction of the period spent rising: 1 is a rising ramp and 0.5 a triangle.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">sawtooth([0, Math.PI / 2, Math.PI, 2 * Math.PI]); // =&gt; [-1, -0.5, 0, -1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="sawtoothWave.html"><code>sawtoothWave</code></a> is the Wolfram unit-period form, and <a href="../s-2/squareWave.html"><code>squareWave</code></a> is the two-level wave.</p>
 </div>
 </body>

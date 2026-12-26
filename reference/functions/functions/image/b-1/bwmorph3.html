@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; bwmorph3</div>
 </header>
-<h1>bwmorph3</h1>
+<h1 id="bwmorph3">bwmorph3</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-morph/thinning-3d.ts"><code>functions/src/image/img-morph/thinning-3d.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-morph/thinning-3d.ts"><code>image/src/img-morph/thinning-3d.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">bwmorph3(volume: Image3D, operation: Bwmorph3Operation): Image3D</code></pre>
 <p><strong>See Also:</strong> <a href="../b-2/bwskel.html"><code>bwskel</code></a></p>
 <p>Morphological operations on a binary volume (MATLAB <code>bwmorph3</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>bwmorph3(volume, operation)</code> applies one of six operations with voxels outside the volume read as 0: <code>'branchpoints'</code> (at least three set 26-neighbours), <code>'clean'</code> (clears isolated voxels), <code>'endpoints'</code> (exactly one set neighbour, for skeletons), <code>'fill'</code> (six face neighbours all set), <code>'majority'</code> (at least 14 set neighbours in the 3x3x3 box), <code>'remove'</code> (clears a voxel with all six face neighbours set).</li><li>The input is normalized to 0/1; the first and third operations expect a skeleton such as <a href="../b-2/bwskel.html"><code>bwskel</code></a> leaves.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A single voxel has no set neighbour and <code>'clean'</code> clears it.</p>
 <pre><code class="language-ts">bwmorph3(
   [
@@ -78,7 +78,7 @@ th { background: var(--surface); }
   ],
   'clean'
 ); // =&gt; [[[0,0],[0,0]],[[0,0],[0,0]],[[0,0],[0,0]]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../b-1/bwmorph.html"><code>bwmorph</code></a> is the 2-D variant, and <a href="../b-2/bwskel.html"><code>bwskel</code></a> builds skeletons to prune.</p>
 </div>
 </body>

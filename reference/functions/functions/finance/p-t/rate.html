@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">finance</a> &rsaquo; rate</div>
 </header>
-<h1>rate</h1>
+<h1 id="rate">rate</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/finance/tvm.ts"><code>functions/src/finance/tvm.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">rate(nper: number, pmtValue: number, pvValue: number, fvValue = 0, type: PaymentTiming = 0, guess = 0.1): number</code></pre>
 <p><strong>See Also:</strong> <a href="../a-n/cnper.html"><code>cnper</code></a> · <a href="../a-n/crate.html"><code>crate</code></a> · <a href="../a-n/cumint.html"><code>cumint</code></a> · <a href="../a-n/cumprn.html"><code>cumprn</code></a> · <a href="../a-n/fv.html"><code>fv</code></a> · <a href="../a-n/ipmt.html"><code>ipmt</code></a> · <a href="../a-n/nper.html"><code>nper</code></a> · <a href="pmt.html"><code>pmt</code></a></p>
 <p>Periodic interest rate per compounding period for an annuity or loan.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Solves the TVM equation for <code>r &gt; -1</code> by safeguarded Newton-Raphson with a Brent fallback.</li><li>Throws a <code>NumericError</code> when the cash flows lack a sign change (all the same sign).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">rate(60, -193.3280152942811, 10000); // =&gt; 0.005</code></pre>
-<h2>See Also</h2>
-<p><code>nper</code>, <code>pmt</code>, <code>cnper</code>, and <code>crate</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../a-n/nper.html"><code>nper</code></a>, <a href="pmt.html"><code>pmt</code></a>, <a href="../a-n/cnper.html"><code>cnper</code></a>, and <a href="../a-n/crate.html"><code>crate</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; innerPolyhedron</div>
 </header>
-<h1>innerPolyhedron</h1>
+<h1 id="innerpolyhedron">innerPolyhedron</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/meshes-polyhedra.ts"><code>geometry/src/regions/meshes-polyhedra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">innerPolyhedron(poly: SolidPolyhedronRegionObject | { readonly vertices: readonly (readonly number[])[]; readonly faces: readonly (readonly number[])[]; }): SolidPolyhedronRegionObject</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/adjacentMeshCells.html"><code>adjacentMeshCells</code></a> · <a href="../a-b/arrayMesh.html"><code>arrayMesh</code></a> · <a href="../a-b/augmentedPolyhedron.html"><code>augmentedPolyhedron</code></a> · <a href="../a-b/beveledPolyhedron.html"><code>beveledPolyhedron</code></a> · <a href="../a-b/boundaryDiscretizeRegion.html"><code>boundaryDiscretizeRegion</code></a> · <a href="../a-b/boundaryMesh.html"><code>boundaryMesh</code></a> · <a href="../c/canonicalizePolyhedron.html"><code>canonicalizePolyhedron</code></a> · <a href="../c/concaveHullMesh.html"><code>concaveHullMesh</code></a></p>
 <p>Inscribed polyhedron obtained by insetting each face (Mathematica <code>InnerPolyhedron</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Each face is inset toward the polyhedron's interior and the inset faces are stitched into a closed inner polyhedron.</li><li>Accepts a <code>PolyhedronRegion</code> or a <code>{ vertices, faces }</code>; works for convex inputs; a closed manifold result is guaranteed only for convex inputs.</li><li>The companion <code>outerPolyhedron</code> builds the beveled outer shell instead.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">innerPolyhedron(Icosahedron()).vertices.length; // =&gt; 12</code></pre>
-<h2>See Also</h2>
-<p><code>outerPolyhedron</code>, <code>beveledPolyhedron</code>, and <code>insphere</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../o-p/outerPolyhedron.html"><code>outerPolyhedron</code></a>, <a href="../a-b/beveledPolyhedron.html"><code>beveledPolyhedron</code></a>, and <a href="insphere.html"><code>insphere</code></a>.</p>
 </div>
 </body>
 </html>

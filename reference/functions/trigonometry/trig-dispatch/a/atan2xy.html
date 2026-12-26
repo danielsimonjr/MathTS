@@ -48,23 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">trig-dispatch</a> &rsaquo; atan2xy</div>
 </header>
-<h1>atan2xy</h1>
+<h1 id="atan2xy">atan2xy</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-trigonometry"><code>@danielsimonjr/mathts-trigonometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/trigonometry/src/trig-dispatch/atan2xy.ts"><code>trigonometry/src/trig-dispatch/atan2xy.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">atan2xy(...args: unknown[]): unknown</code></pre>
 <p>Angle of the point <code>(x, y)</code> in <code>(-pi, pi]</code>, with the abscissa first.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>atan2xy(x, y)</code> equals <code>atan2(y, x)</code>, matching Mathcad <code>atan2(x, y)</code> and Wolfram <code>ArcTan[x, y]</code>.</li><li>Accepts the argument types of <code>atan2</code> (number, BigNumber, arrays and matrices with broadcasting).</li><li>At the origin <code>atan2xy(0, 0)</code> is <code>0</code>, where Wolfram gives <code>Indeterminate</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">atan2xy(1, 2); // =&gt; 1.1071487177940904
 atan2xy(0, 0); // =&gt; 0</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">atan2xy(1, 2) === atan2(2, 1); // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>atan2</code> for the conventional <code>(y, x)</code> argument order.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="atan2.html"><code>atan2</code></a> for the conventional <code>(y, x)</code> argument order.</p>
 </div>
 </body>
 </html>

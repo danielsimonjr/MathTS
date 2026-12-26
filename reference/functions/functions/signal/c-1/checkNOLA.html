@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; checkNOLA</div>
 </header>
-<h1>checkNOLA</h1>
+<h1 id="checknola">checkNOLA</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/windows-waveforms/overlap-mls.ts"><code>functions/src/signal/windows-waveforms/overlap-mls.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/windows-waveforms/overlap-mls.ts"><code>signal/src/signal/windows-waveforms/overlap-mls.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">checkNOLA(window: OverlapWindow, nperseg: number, noverlap: number, tol: number = 1e-10): boolean</code></pre>
+<pre><code class="language-ts">checkNOLA(window: OverlapWindow, nperseg: number, noverlap: number, tol?: number): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="../k/KaiserBesselWindow.html"><code>KaiserBesselWindow</code></a> · <a href="checkCOLA.html"><code>checkCOLA</code></a> · <a href="../m-1/maxLenSeq.html"><code>maxLenSeq</code></a></p>
 <p>Whether a window meets the nonzero overlap-add constraint.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>checkNOLA(window, nperseg, noverlap, tol?)</code> holds when the sum of the shifted squared windows stays above <code>tol</code> (default <code>1e-10</code>) at every sample; the inverse STFT needs it.</li><li>The window is a name or <code>[name, ...params]</code> (built in the DFT-periodic form), or its samples of length <code>nperseg</code>.</li><li>A window with a first sample of 0 does not meet NOLA at <code>noverlap = 0</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">checkNOLA('hann', 64, 0); // =&gt; false</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="checkCOLA.html"><code>checkCOLA</code></a> sums the windows themselves, and <a href="../i-3/istft.html"><code>istft</code></a> is the consumer of the constraint.</p>
 </div>
 </body>

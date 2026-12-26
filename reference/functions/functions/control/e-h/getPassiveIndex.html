@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; getPassiveIndex</div>
 </header>
-<h1>getPassiveIndex</h1>
+<h1 id="getpassiveindex">getPassiveIndex</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/frequency-analysis/extremal-gains.ts"><code>functions/src/control/frequency-analysis/extremal-gains.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">getPassiveIndex(sys: LtiModelInput, type: PassivityIndexType = 'relative'): PassivityIndexResult</code></pre>
 <p><strong>See Also:</strong> <a href="getPeakGain.html"><code>getPeakGain</code></a> · <a href="../i-k/isPassive.html"><code>isPassive</code></a> · <a href="../s-1/spectralfact.html"><code>spectralfact</code></a> · <a href="../t-z/tzero.html"><code>tzero</code></a></p>
 <p>Passivity index of a square LTI model.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>'relative'</code> (default) is the peak gain of <code>(I - G)(I + G)^-1</code>, and the system is passive when it is at most <code>1</code>; it is <code>Infinity</code> when <code>I + G</code> is not minimum phase.</li><li><code>'input'</code> is the largest <code>nu</code> with <code>(G + G^H)/2 &gt;= nu I</code>, and <code>'output'</code> the largest <code>rho</code> with <code>(G + G^H)/2 &gt;= rho G^H G</code>; <code>'io'</code> uses <code>tau (I + G^H G)</code>.</li><li>A negative index means a shortage of passivity.</li><li>The last three are <code>-Infinity</code> for an unstable model.</li><li>Returns <code>{ index, frequency }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">Math.round(getPassiveIndex(tf([1], [1, 1]), 'output').index * 1e6) / 1e6; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-k/isPassive.html"><code>isPassive</code></a>, <a href="getPeakGain.html"><code>getPeakGain</code></a>, <a href="hinfNorm.html"><code>hinfNorm</code></a>.</p>
 </div>
 </body>

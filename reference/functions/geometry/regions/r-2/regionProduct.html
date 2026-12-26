@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; regionProduct</div>
 </header>
-<h1>regionProduct</h1>
+<h1 id="regionproduct">regionProduct</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-queries/region-constructors.ts"><code>geometry/src/regions/region-queries/region-constructors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">regionProduct(...regions: RegionInput[]): GeometricRegionSpec</code></pre>
 <p><strong>See Also:</strong> <a href="../o-p/octahedron.html"><code>octahedron</code></a> · <a href="../o-p/parallelepiped.html"><code>parallelepiped</code></a> · <a href="../o-p/parallelogram.html"><code>parallelogram</code></a> · <a href="../o-p/parametricRegion.html"><code>parametricRegion</code></a> · <a href="../o-p/prism.html"><code>prism</code></a> · <a href="../o-p/pyramid.html"><code>pyramid</code></a> · <a href="../r-1/rectangle.html"><code>rectangle</code></a></p>
 <p>Cartesian product of regions (Mathematica <code>RegionProduct</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The factors must be region specifications of the spec family; the product stores the factor regions.</li><li>The measure multiplies the factor measures; membership checks every factor.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const rp = regionProduct(Disk([0, 0], 1), rectangle([0, 0], [0, 1]));
 rp.kind; // =&gt; &quot;derived&quot;
 rp.measure(); // =&gt; 3.1415926535897927</code></pre>
-<h2>See Also</h2>
-<p><code>parametricRegion</code>, <code>regionConvert</code>, and <code>parallelepiped</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../o-p/parametricRegion.html"><code>parametricRegion</code></a>, <a href="../r-1/regionConvert.html"><code>regionConvert</code></a>, and <a href="../o-p/parallelepiped.html"><code>parallelepiped</code></a>.</p>
 </div>
 </body>
 </html>

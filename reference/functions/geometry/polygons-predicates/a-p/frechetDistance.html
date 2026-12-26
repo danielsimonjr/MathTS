@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">polygons-predicates</a> &rsaquo; frechetDistance</div>
 </header>
-<h1>frechetDistance</h1>
+<h1 id="frechetdistance">frechetDistance</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/polygons-predicates/curves.ts"><code>geometry/src/polygons-predicates/curves.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">frechetDistance(p: readonly Pt[], q: readonly Pt[]): number</code></pre>
 <p><strong>See Also:</strong> <a href="arcLength.html"><code>arcLength</code></a> · <a href="catmullRom.html"><code>catmullRom</code></a> · <a href="closestPair.html"><code>closestPair</code></a> · <a href="curvature.html"><code>curvature</code></a> · <a href="douglasPeucker.html"><code>douglasPeucker</code></a> · <a href="hausdorffDistance.html"><code>hausdorffDistance</code></a> · <a href="minimumEnclosingCircle.html"><code>minimumEnclosingCircle</code></a></p>
 <p>Discrete Fréchet distance between two polylines.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>frechetDistance(p, q)</code> runs the Eiter–Mannila dynamic program over the vertex pairs, walking both curves in their own order — the &quot;dog on a leash&quot; distance.</li><li>Unlike the Hausdorff distance it respects the traversal order, so a reversed curve generally measures differently.</li><li>Empty inputs throw <code>frechetDistance: empty curve</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">frechetDistance(
   [
     [0, 0],
@@ -71,7 +71,7 @@ th { background: var(--surface); }
   ]
 ); // =&gt; 2</code></pre>
 <p>Two parallel unit segments two units apart.</p>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>Reversing one curve changes the coupling order and the result:</p>
 <pre><code class="language-ts">frechetDistance(
   [
@@ -84,8 +84,8 @@ th { background: var(--surface); }
   ]
 ); // =&gt; 2.23606797749979</code></pre>
 <p>The diagonal coupling of antiparallel walks distances farther than the parallel one.</p>
-<h2>See Also</h2>
-<p><code>hausdorffDistance</code> drops the traversal order; <code>canonicalWarpingDistance</code> (regions) aligns series by warping instead.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="hausdorffDistance.html"><code>hausdorffDistance</code></a> drops the traversal order; <a href="../../regions/c/canonicalWarpingDistance.html"><code>canonicalWarpingDistance</code></a> (regions) aligns series by warping instead.</p>
 </div>
 </body>
 </html>

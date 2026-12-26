@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; KleinInvariantJ</div>
 </header>
-<h1>KleinInvariantJ</h1>
+<h1 id="kleininvariantj">KleinInvariantJ</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/integrals-and-elliptic/jacobi-epsilon-zeta.ts"><code>functions/src/special/integrals-and-elliptic/jacobi-epsilon-zeta.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">KleinInvariantJ(tau: Complex): Complex</code></pre>
 <p><strong>See Also:</strong> <a href="../j/JacobiEpsilon.html"><code>JacobiEpsilon</code></a> · <a href="../j/JacobiZN.html"><code>JacobiZN</code></a> · <a href="../j/JacobiZeta.html"><code>JacobiZeta</code></a></p>
 <p>Klein's absolute invariant <code>J(tau) = j(tau)/1728</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Wolfram <code>KleinInvariantJ</code>, normalised so <code>J(i) = 1</code> and <code>J(exp(2 pi i/3)) = 0</code>. <code>tau</code> moves to the fundamental domain by <code>tau -&gt; tau + 1</code> and <code>tau -&gt; -1/tau</code>; there <code>J = E4^3/(1728 Delta)</code>.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">KleinInvariantJ(new Complex(0, 1)).re; // =&gt; 1.0000000000000024
 KleinInvariantJ(new Complex(0, 1)).im; // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m-1/ModularLambda.html"><code>ModularLambda</code></a>.</p>
 </div>
 </body>

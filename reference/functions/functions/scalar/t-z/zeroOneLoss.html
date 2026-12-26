@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; zeroOneLoss</div>
 </header>
-<h1>zeroOneLoss</h1>
+<h1 id="zerooneloss">zeroOneLoss</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/scalar-losses.ts"><code>functions/src/scalar/scalar-losses.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,19 +56,19 @@ th { background: var(--surface); }
 <pre><code class="language-ts">zeroOneLoss(): ScalarLossDescriptor</code></pre>
 <p><strong>See Also:</strong> <a href="../a-f/dwdMarginLoss.html"><code>dwdMarginLoss</code></a> · <a href="../a-f/epsilonInsLoss.html"><code>epsilonInsLoss</code></a> · <a href="../a-f/expLoss.html"><code>expLoss</code></a> · <a href="../g-n/hingeLoss.html"><code>hingeLoss</code></a> · <a href="../g-n/huberLoss.html"><code>huberLoss</code></a> · <a href="../g-n/l1DistLoss.html"><code>l1DistLoss</code></a> · <a href="../g-n/l1EpsilonInsLoss.html"><code>l1EpsilonInsLoss</code></a> · <a href="../g-n/l1HingeLoss.html"><code>l1HingeLoss</code></a></p>
 <p>Zero-one margin loss as a <code>ScalarLossDescriptor</code> (<code>LossFunctions.ZeroOneLoss()</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>L(a) = 0</code> for <code>a &gt; 0</code>, <code>1</code> otherwise, where <code>a = obs * pred</code> and <code>obs ∈ {-1, +1}</code>; the loss counts misclassifications and ignores how far off the prediction is.</li><li>The descriptor is <code>{ name: 'zero-one', kind: 'margin', differentiable: false }</code> — the only built-in loss flagged <code>differentiable: false</code>, so the gradient machinery skips it; the derivative is <code>0</code> on the whole line.</li><li>Margin losses validate their targets: <code>obs</code> must be exactly <code>-1</code> or <code>+1</code>.</li><li><code>value(pred, obs, weight?)</code> multiplies by an optional <code>weight</code> (default <code>1</code>).</li><li>Pass the descriptor as <code>options.loss</code> to <code>fitScalarParameters</code> or <code>searchScalars</code>; the plain string <code>'zero-one'</code> is equivalent.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">zeroOneLoss().name; // =&gt; 'zero-one'
 zeroOneLoss().differentiable; // =&gt; false
 zeroOneLoss().value(0.5, 1); // =&gt; 0
 zeroOneLoss().value(-0.5, 1); // =&gt; 1</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">zeroOneLoss().value(2, 1); // =&gt; 0
 zeroOneLoss().value(-2, 1); // =&gt; 1
 zeroOneLoss().deriv(0.5, 1); // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-s/perceptronLoss.html"><code>perceptronLoss</code></a> for the linear penalty that the gradient machinery can use.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">arith-dispatch</a> &rsaquo; equal</div>
 </header>
-<h1>equal</h1>
+<h1 id="equal">equal</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/arith-dispatch/comparison.ts"><code>arithmetic/src/arith-dispatch/comparison.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -61,18 +61,18 @@ equal(args_0: number, args_1: number): boolean
 equal(...args: unknown[]): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="compare.html"><code>compare</code></a> · <a href="larger.html"><code>larger</code></a> · <a href="largerEq.html"><code>largerEq</code></a> · <a href="../m-s/max.html"><code>max</code></a> · <a href="../m-s/min.html"><code>min</code></a> · <a href="../m-s/smaller.html"><code>smaller</code></a> · <a href="../m-s/smallerEq.html"><code>smallerEq</code></a></p>
 <p>Tolerance-aware equality for scalars and collections.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>equal(a, b)</code> returns a boolean for numbers, <code>bigint</code>, <code>Complex</code>, <code>Fraction</code>, <code>BigNumber</code>, and <code>Unit</code> operands.</li><li>Number and <code>BigNumber</code> comparisons use the active <code>relTol</code> and <code>absTol</code>, so <code>equal(0.1 + 0.2, 0.3)</code> is true.</li><li>Arrays and matrices compare element-wise.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">equal(0.1 + 0.2, 0.3); // =&gt; true
 equal(1, 2); // =&gt; false</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">equal([1, 2], [1, 2]); // =&gt; [true, true]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">equal(new Fraction(1, 2), new Fraction(2, 4)); // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>compare</code>, <code>smallerEq</code>, <code>largerEq</code>, and <code>unequal</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="compare.html"><code>compare</code></a>, <a href="../m-s/smallerEq.html"><code>smallerEq</code></a>, <a href="largerEq.html"><code>largerEq</code></a>, and <a href="../../../functions/typed/u-v/unequal.html"><code>unequal</code></a>.</p>
 </div>
 </body>
 </html>

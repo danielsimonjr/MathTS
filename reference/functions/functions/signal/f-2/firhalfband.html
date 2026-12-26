@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; firhalfband</div>
 </header>
-<h1>firhalfband</h1>
+<h1 id="firhalfband">firhalfband</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/equiripple/nyquist-fir.ts"><code>functions/src/signal/equiripple/nyquist-fir.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/equiripple/nyquist-fir.ts"><code>signal/src/signal/equiripple/nyquist-fir.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">firhalfband(n: number | 'minorder', opts: FirhalfbandOptions): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="fireqint.html"><code>fireqint</code></a> · <a href="firnyquist.html"><code>firnyquist</code></a> · <a href="firpr2chfb.html"><code>firpr2chfb</code></a></p>
 <p>Half-band FIR design (MATLAB form).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>firhalfband(n, opts)</code> designs the order-<code>n</code> half-band FIR from the <code>passband</code> edge and <code>ripple</code> (in that form the window option), or <code>firhalfband(n, win)</code> from a window; <code>'minorder'</code> searches the smallest order that meets a ripple (MATLAB <code>firhalfband</code>).</li><li>Except at the center, every second tap is 0, and the amplitudes at <code>f</code> and <code>1 - f</code> add to 1.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">firhalfband(10, { passband: 0.4 }).length; // =&gt; 11</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-1/designHalfbandFIR.html"><code>designHalfbandFIR</code></a> is the equiripple form with the transition-width options.</p>
 </div>
 </body>

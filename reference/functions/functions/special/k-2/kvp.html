@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; kvp</div>
 </header>
-<h1>kvp</h1>
+<h1 id="kvp">kvp</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/bessel/bessel-scaled-derivatives.ts"><code>functions/src/special/bessel/bessel-scaled-derivatives.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">kvp&lt;T extends ComplexInput&gt;(nu: number, z: T, n = 1): ComplexResult&lt;T&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../h-1/h2vp.html"><code>h2vp</code></a> · <a href="../h-1/hankel1e.html"><code>hankel1e</code></a> · <a href="../h-1/hankel2e.html"><code>hankel2e</code></a> · <a href="../i-1/i0e.html"><code>i0e</code></a> · <a href="../i-1/i1e.html"><code>i1e</code></a> · <a href="../i-2/ive.html"><code>ive</code></a> · <a href="../i-2/ivp.html"><code>ivp</code></a> · <a href="../j/jve.html"><code>jve</code></a></p>
 <p>The <code>n</code>-th derivative of the modified Bessel function of the second kind <code>K_nu</code> with respect to <code>z</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Uses the DLMF 10.29.5 binomial sum of <code>K</code> at orders <code>nu - n, ..., nu + n</code>, evaluated with <code>|order|</code> because <code>K</code> is even in its order.</li><li><code>n = 0</code> gives <code>K_nu(z)</code> itself; <code>n</code> must be an integer from 0 to 500. Real negative <code>z</code> gives <code>NaN</code>.</li><li>Real <code>z</code> gives a <code>number</code>, complex <code>z</code> a <code>Complex</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">kvp(0, 1); // =&gt; -0.6019072301972346
 kvp(1, 1); // =&gt; -1.0229316684379428</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <pre><code class="language-ts">kvp(0, -1); // =&gt; NaN</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-2/ivp.html"><code>ivp</code></a>, <a href="../j/jvp.html"><code>jvp</code></a>.</p>
 </div>
 </body>

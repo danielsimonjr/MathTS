@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; runScalarSearch</div>
 </header>
-<h1>runScalarSearch</h1>
+<h1 id="runscalarsearch">runScalarSearch</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/scalar-search.ts"><code>functions/src/scalar/scalar-search.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -59,14 +59,21 @@ th { background: var(--surface); }
 ): Promise&lt;ScalarSearchResult&gt;;</code></pre>
 <p><strong>See Also:</strong> <a href="searchScalars.html"><code>searchScalars</code></a></p>
 <p>Drives the scalar symbolic regression to its final result in one awaited call.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>Promise&lt;ScalarSearchResult&gt;</code>; internally it consumes the <a href="searchScalars.html"><code>searchScalars</code></a> generator, so the option surface is the same (<code>seed</code> or <code>rng</code>, never both; <code>loss</code>, <code>maxEvaluations</code>, <code>restarts</code>, <code>expressionSpec</code>, ...).</li><li><code>options.resumeFrom</code> takes a JSON-serializable snapshot of an earlier run and continues from its state; the snapshot carries its own seed and continues the same stream.</li><li>A bad option (a non-finite <code>bestLossFactor</code>, a variable with no <code>Float64Array</code> column, both <code>seed</code> and <code>rng</code>) throws <code>RangeError</code> before any evolution starts.</li><li>The result carries the Pareto <code>front</code>, the <code>stopReason</code> (<code>'max-evaluations'</code>, <code>'max-iterations'</code>, <code>'early-stop'</code>, <code>'cancelled'</code>, ...) and the evaluation count.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<p>In a caller that awaits the promise (the doc-test does not await yet, so this page carries no <code>ts</code> example):</p>
-<pre><code class="language-ts">// const result = await runScalarSearch(problem, options);
-// String(result.expressions?.at(-1));</code></pre>
-<h2>See Also</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">const x = Float64Array.of(1, 2, 3);
+const result = await runScalarSearch(
+  { variables: ['x'], columns: [x], observed: x.map((v) =&gt; v * v) },
+  {
+    grammar: { variables: ['x'], binary: ['*'], unary: [], literals: [1], maxSize: 5 },
+    seed: 1,
+    maxEvaluations: 200,
+  }
+);
+result.front.at(-1).loss; // =&gt; 0</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="searchScalars.html"><code>searchScalars</code></a> exposes the generation-by-generation progress, and <a href="../a-f/fitScalarParameters.html"><code>fitScalarParameters</code></a> fits one tree.</p>
 </div>
 </body>

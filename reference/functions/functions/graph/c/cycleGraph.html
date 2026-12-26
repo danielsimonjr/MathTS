@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; cycleGraph</div>
 </header>
-<h1>cycleGraph</h1>
+<h1 id="cyclegraph">cycleGraph</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1659/graph-generators.ts"><code>functions/src/graph/parity-1659/graph-generators.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">cycleGraph(n: number, options: FamilyGraphOptions = {}): Graph</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/buckyballGraph.html"><code>buckyballGraph</code></a> · <a href="../a-b/butterflyGraph.html"><code>butterflyGraph</code></a> · <a href="cayleyGraph.html"><code>cayleyGraph</code></a> · <a href="circulantGraph.html"><code>circulantGraph</code></a> · <a href="completeGraph.html"><code>completeGraph</code></a> · <a href="completeKaryTree.html"><code>completeKaryTree</code></a> · <a href="../d/deBruijnGraph.html"><code>deBruijnGraph</code></a> · <a href="../p-r/randomGraph.html"><code>randomGraph</code></a></p>
 <p>Construct a cycle graph $C_n$ on <code>n</code> vertices.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The vertices sit on one ring, and each vertex joins its two neighbours, so the edge count is <code>n</code> for <code>n &gt;= 3</code>.</li><li><code>n</code> must be a non-negative integer; <code>cycleGraph(0)</code> is the empty graph.</li><li><code>options.directed</code> builds a <a href="../d/digraph.html"><code>digraph</code></a> with the ring traversed in one direction.</li><li>The small orders are special: <code>n = 1</code> holds one self-loop, and <code>n = 2</code> holds two parallel edges (undirected) or the two opposite arcs (directed).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const c = cycleGraph(5);
 numNodes(c); // =&gt; 5
 numEdges(c); // =&gt; 5</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <pre><code class="language-ts">cycleGraph(1);
 numEdges(cycleGraph(1)); // =&gt; 1
 numEdges(cycleGraph(2)); // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-r/pathGraph.html"><code>pathGraph</code></a>, <a href="completeGraph.html"><code>completeGraph</code></a>, <a href="circulantGraph.html"><code>circulantGraph</code></a>.</p>
 </div>
 </body>

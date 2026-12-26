@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; paretosearch</div>
 </header>
-<h1>paretosearch</h1>
+<h1 id="paretosearch">paretosearch</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/global-search/pareto-search.ts"><code>functions/src/numeric/global-search/pareto-search.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">paretosearch(fun: (x: number[]) =&gt; number[], nvars: number, opts: ParetosearchOptions = {}): ParetoSearchResult</code></pre>
 <p><strong>See Also:</strong> <a href="../g-h/gamultiobj.html"><code>gamultiobj</code></a></p>
 <p>Pareto front search by pattern search (MATLAB <code>paretosearch</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>paretosearch(fun, nvars, opts)</code> evolves a population of pattern-search steps toward the non-dominated front of the vector objective, returning <code>{ x, fval, exitflag, message }</code> with one point per front member sorted along the first objective.</li><li>Every variable needs finite bounds (<code>lb</code>/<code>ub</code>), and the tolerances, population size and the seed tune the run; the search stops when the front moves less than <code>paretoSetChangeTolerance</code>.</li><li>Multiobjective pattern steps keep the derivative-free property of the underlying <code>patternsearch</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The front of the two-parabola problem spreads over <code>[0, 2]</code>:</p>
 <pre><code class="language-ts">const r = paretosearch((x) =&gt; [x[0] * x[0], (x[0] - 2) ** 2], 1, { lb: [0], ub: [3] });
 r.x.length; // =&gt; 60
 r.success; // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><a href="../g-h/gamultiobj.html"><code>gamultiobj</code></a> evolves the front instead, <code>fminimax</code> scalarizes with goals, and <code>particleswarm</code> optimizes one objective.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../g-h/gamultiobj.html"><code>gamultiobj</code></a> evolves the front instead, <a href="../f-2/fminimax.html"><code>fminimax</code></a> scalarizes with goals, and <a href="particleswarm.html"><code>particleswarm</code></a> optimizes one objective.</p>
 </div>
 </body>
 </html>

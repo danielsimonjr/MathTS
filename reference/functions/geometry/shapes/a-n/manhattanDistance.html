@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">shapes</a> &rsaquo; manhattanDistance</div>
 </header>
-<h1>manhattanDistance</h1>
+<h1 id="manhattandistance">manhattanDistance</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/shapes/extended.ts"><code>geometry/src/shapes/extended.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">manhattanDistance(aInput: ScientificVector, bInput: ScientificVector): f64</code></pre>
 <p><strong>See Also:</strong> <a href="area.html"><code>area</code></a> · <a href="centroid.html"><code>centroid</code></a> · <a href="chebyshevDistance.html"><code>chebyshevDistance</code></a> · <a href="coordinateTransform.html"><code>coordinateTransform</code></a> · <a href="delaunayTriangulation.html"><code>delaunayTriangulation</code></a> · <a href="kdTree.html"><code>kdTree</code></a> · <a href="kdTreeNearest.html"><code>kdTreeNearest</code></a> · <a href="minkowskiDistance.html"><code>minkowskiDistance</code></a></p>
 <p>Manhattan (L1) distance between two points.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Sums absolute coordinate differences over <code>min(a.length, b.length)</code> dimensions.</li><li>No dimensional check: extra coordinates of the longer vector are ignored.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">manhattanDistance([1, 5, 2], [4, 1, 8]); // =&gt; 13</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">const a = [1, 5, 2];
 manhattanDistance(a, a); // =&gt; 0
 minkowskiDistance(a, [4, 1, 8], 1); // equals manhattanDistance: 13</code></pre>
-<h2>See Also</h2>
-<p><code>minkowskiDistance</code> with <code>p = 1</code> reduces here; <code>chebyshevDistance</code> is the L∞ bound.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="minkowskiDistance.html"><code>minkowskiDistance</code></a> with <code>p = 1</code> reduces here; <a href="chebyshevDistance.html"><code>chebyshevDistance</code></a> is the L∞ bound.</p>
 </div>
 </body>
 </html>

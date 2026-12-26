@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; iirlow</div>
 </header>
-<h1>iirlow</h1>
+<h1 id="iirlow">iirlow</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/mathcad-iir.ts"><code>functions/src/signal/filters/mathcad-iir.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/mathcad-iir.ts"><code>signal/src/signal/filters/mathcad-iir.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">iirlow&lt;O extends MathcadIirOutput = 'matrix'&gt;(proto: MathcadPrototype, f: number, opts?: MathcadIirOptions&lt;O&gt;): MathcadIirResult&lt;O&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/cheby.html"><code>cheby</code></a> · <a href="iirhigh.html"><code>iirhigh</code></a> · <a href="iirpass.html"><code>iirpass</code></a> · <a href="iirstop.html"><code>iirstop</code></a></p>
 <p>Digital lowpass of the Mathcad mapping.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>iirlow(proto, f, opts?)</code> maps the analog prototype (a section matrix, <code>{ b, a }</code> or <code>{ z, p, k }</code>) through the Tustin bilinear transform to the digital lowpass of the normalized frequency <code>f</code> in <code>(0, 0.5)</code> (PTC Mathcad <code>iirlow</code>).</li><li><code>{ output }</code> chooses the section matrix by default, or <code>'ba'</code> and <code>'zpk'</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">iirlow(buttap(2), 0.25, { output: 'ba' }).b; // =&gt; [0.2928932188134524, 0.5857864376269049, 0.2928932188134524]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-2/iirhigh.html"><code>iirhigh</code></a>, <a href="../i-2/iirpass.html"><code>iirpass</code></a> and <a href="../i-2/iirstop.html"><code>iirstop</code></a> are the other band mappings.</p>
 </div>
 </body>

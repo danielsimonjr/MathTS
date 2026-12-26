@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">shapes</a> &rsaquo; voronoiDiagram</div>
 </header>
-<h1>voronoiDiagram</h1>
+<h1 id="voronoidiagram">voronoiDiagram</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/shapes/extended.ts"><code>geometry/src/shapes/extended.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">voronoiDiagram(pointsInput: NativeMatrixInput&lt;number[][]&gt;, bounds: [f64, f64, f64, f64]): { vertices: number[][]; regions: number[][]; }</code></pre>
 <p><strong>See Also:</strong> <a href="../a-n/area.html"><code>area</code></a> · <a href="../a-n/centroid.html"><code>centroid</code></a> · <a href="../a-n/chebyshevDistance.html"><code>chebyshevDistance</code></a> · <a href="../a-n/coordinateTransform.html"><code>coordinateTransform</code></a> · <a href="../a-n/delaunayTriangulation.html"><code>delaunayTriangulation</code></a> · <a href="../a-n/kdTree.html"><code>kdTree</code></a> · <a href="../a-n/kdTreeNearest.html"><code>kdTreeNearest</code></a> · <a href="../a-n/manhattanDistance.html"><code>manhattanDistance</code></a></p>
 <p>Clipped 2-D Voronoi diagram: circumcenter vertices and per-point regions.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>voronoiDiagram(points, bounds)</code> builds the Delaunay triangulation and returns <code>{ vertices, regions }</code>. <code>regions[p]</code> lists the vertex indices (into <code>vertices</code>) of the cell of point <code>p</code>.</li><li><code>bounds</code> is the required clipping box <code>[xMin, yMin, xMax, yMax]</code>; circumcenters outside it are pulled to the box edge.</li><li>Degenerate (near-collinear) triangles are skipped, so their circumcenter contributes no vertex; a singleton region <code>[]</code> marks points with no clipped cell vertices.</li><li>Region indices are gathered per triangle, so their order is not sorted around the cell.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const vd = voronoiDiagram(
   [
     [0, 0],
@@ -72,10 +72,10 @@ th { background: var(--surface); }
 vd.vertices; // =&gt; [[2, 1.5], [2, 1.5]]
 vd.regions; // =&gt; [[0, 1], [0], [0, 1], [1]]</code></pre>
 <p>Both triangles of the rectangle share the center <code>[2, 1.5]</code>, so two vertices coincide at the center.</p>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <ul><li>Region index lists are not ordered around the cell outline; sort or traverse the Delaunay edges for a walkable boundary.</li></ul>
-<h2>See Also</h2>
-<p><code>delaunayTriangulation</code> computes the dual triangulation; <code>voronoi</code> (hulls-tessellation) and <code>voronoin</code> (<code>spatial</code>) are the structured and MATLAB-parity forms.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../a-n/delaunayTriangulation.html"><code>delaunayTriangulation</code></a> computes the dual triangulation; <a href="../../hulls-tessellation/a-v/voronoi.html"><code>voronoi</code></a> (hulls-tessellation) and <a href="../../spatial/b-v/voronoin.html"><code>voronoin</code></a> (<code>spatial</code>) are the structured and MATLAB-parity forms.</p>
 </div>
 </body>
 </html>

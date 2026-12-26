@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; genericGradientMagnitude</div>
 </header>
-<h1>genericGradientMagnitude</h1>
+<h1 id="genericgradientmagnitude">genericGradientMagnitude</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-ndimage/nd-derivatives.ts"><code>functions/src/image/img-ndimage/nd-derivatives.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-ndimage/nd-derivatives.ts"><code>image/src/img-ndimage/nd-derivatives.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">genericGradientMagnitude(input: NDImage, derivative: AxisDerivative, options: NdDerivativeOptions = {}): NDImage</code></pre>
+<pre><code class="language-ts">genericGradientMagnitude(input: NDImage, derivative: AxisDerivative, options?: NdDerivativeOptions): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="gaussianGradientMagnitude.html"><code>gaussianGradientMagnitude</code></a> · <a href="gaussianLaplace.html"><code>gaussianLaplace</code></a> · <a href="genericLaplace.html"><code>genericLaplace</code></a> · <a href="../n-q/ndLaplace.html"><code>ndLaplace</code></a> · <a href="../n-q/prewitt.html"><code>prewitt</code></a></p>
 <p>Gradient magnitude from a caller-supplied derivative (<code>scipy.ndimage.generic_gradient_magnitude</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>genericGradientMagnitude(input, derivative, options?)</code> calls <code>derivative(input, axis, {mode, cval})</code> per axis in <code>options.axes</code> (default all), squares and sums, and takes the root.</li><li>With <a href="../s-v/sobel.html"><code>sobel</code></a> as the callback this reproduces <code>sobel(..., {axis: 'magnitude'})</code>; any callback returning an array of the input's shape works, and a non-function throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Sobel as the derivative callback gives the Sobel magnitude.</p>
 <pre><code class="language-ts">genericGradientMagnitude(
   [
@@ -72,7 +72,7 @@ th { background: var(--surface); }
   },
   { mode: 'constant', cval: 0 }
 ); // =&gt; [[1.4142135623730951,2,1.4142135623730951],[2,0,2],[1.4142135623730951,2,1.4142135623730951]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="genericLaplace.html"><code>genericLaplace</code></a> is the second-order counterpart, and <a href="../s-v/sobel.html"><code>sobel</code></a> has a built-in <code>'magnitude'</code> mode.</p>
 </div>
 </body>

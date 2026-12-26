@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; shgo</div>
 </header>
-<h1>shgo</h1>
+<h1 id="shgo">shgo</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/global-search/simplicial-homology.ts"><code>functions/src/numeric/global-search/simplicial-homology.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">shgo(f: (x: number[]) =&gt; number, bounds: SearchBounds, opts: ShgoOptions = {}): ShgoResult</code></pre>
 <p>Simplicial homotopy global optimization (SciPy <code>shgo</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>shgo(f, bounds, opts?)</code> maps the low-error local minima of the objective over the box by simplicial homotopy, returning <code>{ x, fun, xl, funl, minimizerPool, ... }</code> — the best point, the distinct minima list and the pool; every bound must hold <code>lo &lt; hi</code>.</li><li>The homotopy iterations and simplex sampling ride on <code>opts</code> (<code>n</code>, <code>iters</code>, sampling method and the local solver); <code>success</code> marks a tolerance stop, not a budget.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A displaced parabola:</p>
 <pre><code class="language-ts">shgo((x) =&gt; (x[0] - 1) ** 2, [[0, 2]]).x; // =&gt; [1.0000000000000524]</code></pre>
-<h2>See Also</h2>
-<p><a href="../d/direct.html"><code>direct</code></a> partitions the box without homotopies, and <code>simulannealbnd</code> anneals instead.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../d/direct.html"><code>direct</code></a> partitions the box without homotopies, and <a href="simulannealbnd.html"><code>simulannealbnd</code></a> anneals instead.</p>
 </div>
 </body>
 </html>

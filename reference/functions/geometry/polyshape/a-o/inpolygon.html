@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">polyshape</a> &rsaquo; inpolygon</div>
 </header>
-<h1>inpolygon</h1>
+<h1 id="inpolygon">inpolygon</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/polyshape/polyshape.ts"><code>geometry/src/polyshape/polyshape.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,14 +57,13 @@ th { background: var(--surface); }
 inpolygon(queryPoints: readonly number[] | readonly (readonly number[])[], polygonVertices: NativeMatrixInput&lt;number[][]&gt;): InpolygonResult</code></pre>
 <p><strong>See Also:</strong> <a href="addboundary.html"><code>addboundary</code></a> · <a href="boundary.html"><code>boundary</code></a> · <a href="boundaryshape.html"><code>boundaryshape</code></a> · <a href="holes.html"><code>holes</code></a> · <a href="isInterior.html"><code>isInterior</code></a> · <a href="ishole.html"><code>ishole</code></a> · <a href="isinterior-2.html"><code>isinterior</code></a> · <a href="issimplified.html"><code>issimplified</code></a></p>
 <p>MATLAB-parity <code>[in, on]</code> point-in-polygon test over raw vertices.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>inpolygon(xq, yq, xv, yv)</code> tests coordinate vectors against a polygon given as <code>xv</code>/<code>yv</code> (with optional <code>NaN</code> ring separators); <code>inpolygon(queryPoints, polygonVertices)</code> takes an <code>M x 2</code> query and <code>N x 2</code> polygon array instead.</li><li>Returns <code>{ in, on }</code>: <code>in[i]</code> is true when the point is inside <strong>or on</strong> the boundary, <code>on[i]</code> is true exactly on an edge or vertex.</li><li>Works with holes through the ring collection; point classification is even-odd parity plus an exact boundary distance check.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">inpolygon([0.5, 3, 9], [0.5, 1, 0], [0, 4, 4, 0], [0, 0, 3, 3]);
-// =&gt; { in: [true, true, false], on: [false, false, false] }</code></pre>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">inpolygon([0.5, 3, 9], [0.5, 1, 0], [0, 4, 4, 0], [0, 0, 3, 3]); // =&gt; { in: [true, true, false], on: [false, false, false] }</code></pre>
 <p>Two points inside the rectangle, one outside.</p>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">inpolygon(
   [
     [0.5, 0.5],
@@ -76,12 +75,11 @@ inpolygon(queryPoints: readonly number[] | readonly (readonly number[])[], polyg
     [4, 3],
     [0, 3],
   ]
-);
-// =&gt; { in: [true, true], on: [false, false] }</code></pre>
-<h3>Possible Issues</h3>
+); // =&gt; { in: [true, true], on: [false, false] }</code></pre>
+<h3 id="possible-issues">Possible Issues</h3>
 <ul><li>A point exactly on an edge has both <code>in</code> and <code>on</code> <code>true</code>, because membership includes the boundary.</li></ul>
-<h2>See Also</h2>
-<p><code>isinterior</code> is the polyshape-typed form; <code>pointInRingsStatus</code> is the per-ring primitive underneath.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="isinterior-2.html"><code>isinterior</code></a> is the polyshape-typed form; <a href="../p-t/pointInRingsStatus.html"><code>pointInRingsStatus</code></a> is the per-ring primitive underneath.</p>
 </div>
 </body>
 </html>

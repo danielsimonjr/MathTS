@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; ramanujanTau</div>
 </header>
-<h1>ramanujanTau</h1>
+<h1 id="ramanujantau">ramanujanTau</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/ramanujan.ts"><code>functions/src/numbertheory/parity-1662/ramanujan.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,18 +58,18 @@ ramanujanTau(n: bigint): bigint
 ramanujanTau(n: number | bigint): number | bigint</code></pre>
 <p><strong>See Also:</strong> <a href="ramanujanTauL.html"><code>ramanujanTauL</code></a> · <a href="ramanujanTauTheta.html"><code>ramanujanTauTheta</code></a> · <a href="ramanujanTauZ.html"><code>ramanujanTauZ</code></a></p>
 <p>Compute an exact Ramanujan tau number.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ramanujanTau(n)</code> is the coefficient <code>tau(n)</code> of <code>q^n</code> in the modular discriminant, computed with Jacobi's identity and exact bigint polynomial squaring.</li><li>The index runs from 1 to 10,000; a number input returns a number and a bigint input returns a bigint.</li><li>The sequence is multiplicative: <code>tau(mn) = tau(m)tau(n)</code> for coprime <code>m</code> and <code>n</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ramanujanTau(1); // =&gt; 1
 ramanujanTau(2); // =&gt; -24</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">ramanujanTau(3); // =&gt; 252
 ramanujanTau(4); // =&gt; -1472</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">ramanujanTau(6) === ramanujanTau(2) * ramanujanTau(3); // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="ramanujanTauL.html"><code>ramanujanTauL</code></a> for the associated L-function and <a href="ramanujanTauTheta.html"><code>ramanujanTauTheta</code></a> and <a href="ramanujanTauZ.html"><code>ramanujanTauZ</code></a> for its critical-line functions.</p>
 </div>
 </body>

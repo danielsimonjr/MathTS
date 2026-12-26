@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; condeig</div>
 </header>
-<h1>condeig</h1>
+<h1 id="condeig">condeig</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/decompositions-1703/eigh-svd.ts"><code>matrix/src/operations/decompositions-1703/eigh-svd.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,19 +56,19 @@ th { background: var(--surface); }
 <pre><code class="language-ts">condeig(A: LinalgMatrixInput, options: CondeigOptions &amp; { fullOutput: true; }): CondeigFullResult
 condeig(A: LinalgMatrixInput, options?: CondeigOptions &amp; { fullOutput?: false; }): number[]
 condeig(A: LinalgMatrixInput, options?: CondeigOptions): number[] | CondeigFullResult</code></pre>
-<p><strong>See Also:</strong> <a href="../e-f/eigh.html"><code>eigh</code></a> · <a href="../e-f/eigsK.html"><code>eigsK</code></a> · <a href="../e-f/eigvalsh.html"><code>eigvalsh</code></a> · <a href="../g-i/gsvd.html"><code>gsvd</code></a> · <a href="../s-2/svdappend.html"><code>svdappend</code></a> · <a href="../s-2/svdsketch.html"><code>svdsketch</code></a> · <a href="../s-3/svdvals.html"><code>svdvals</code></a></p>
+<p><strong>See Also:</strong> <a href="../e/eigh.html"><code>eigh</code></a> · <a href="../e/eigsK.html"><code>eigsK</code></a> · <a href="../e/eigvalsh.html"><code>eigvalsh</code></a> · <a href="../f-h/gsvd.html"><code>gsvd</code></a> · <a href="../s-3/svdappend.html"><code>svdappend</code></a> · <a href="../s-3/svdsketch.html"><code>svdsketch</code></a> · <a href="../s-3/svdvals.html"><code>svdvals</code></a></p>
 <p>Per-eigenvalue condition numbers of a general square matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>condeig(A, options?)</code> computes <code>1 / |yᴴ x|</code> for each eigenpair of a square matrix, where <code>x</code> and <code>y</code> are the right and left eigenvectors normalized to unit length, so the value measures how strongly the eigenpair responds to perturbation.</li><li>By default it returns the condition numbers in the order of the eigenvalues. With <code>{ fullOutput: true }</code> it returns <code>{ values, vectors, vectorsIm, conditionNumbers }</code> in one pass.</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>options.fullOutput</code> — return the eigenvalues, both vector sets, and the condition numbers together when <code>true</code> (default <code>false</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">condeig([
   [2, 1],
   [1, 2],
 ]); // =&gt; [1, 1]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">condeig(
   [
     [2, 1],
@@ -76,8 +76,8 @@ condeig(A: LinalgMatrixInput, options?: CondeigOptions): number[] | CondeigFullR
   ],
   { fullOutput: true }
 ).conditionNumbers[0]; // =&gt; Infinity</code></pre>
-<h2>See Also</h2>
-<p><a href="conde.html"><code>conde</code></a> gives one scalar for the whole matrix, and <a href="../e-f/eigvals.html"><code>eigvals</code></a> lists the eigenvalues these numbers pair with.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="conde.html"><code>conde</code></a> gives one scalar for the whole matrix, and <a href="../e/eigvals.html"><code>eigvals</code></a> lists the eigenvalues these numbers pair with.</p>
 </div>
 </body>
 </html>

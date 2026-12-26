@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; triangleCenter</div>
 </header>
-<h1>triangleCenter</h1>
+<h1 id="trianglecenter">triangleCenter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/p4-shapes-winding.ts"><code>geometry/src/regions/p4-shapes-winding.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">triangleCenter(triangle: readonly (readonly number[])[] | TriangleGeometry, type?: TriangleCenterName | TriangleVertexCenterSpec): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../s/solidRegionQ.html"><code>solidRegionQ</code></a> · <a href="../s/spatialObservationRegionQ.html"><code>spatialObservationRegionQ</code></a> · <a href="../s/sphere.html"><code>sphere</code></a> · <a href="../s/sphericalShell.html"><code>sphericalShell</code></a> · <a href="../s/sssTriangle.html"><code>sssTriangle</code></a> · <a href="tetrahedron.html"><code>tetrahedron</code></a> · <a href="torus.html"><code>torus</code></a> · <a href="tube.html"><code>tube</code></a></p>
 <p>Triangle center by name (Mathematica <code>TriangleCenter</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Accepts a 2-D vertex triangle or a built triangle object; the second argument names the center, defaulting to the centroid.</li><li>Centers follow the classical definitions (centroid, incenter, circumcenter, orthocenter, ...).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">triangleCenter(
   [
     [0, 0],
@@ -76,8 +76,8 @@ triangleCenter(
   ],
   'Circumcenter'
 ); // =&gt; [1, 1]</code></pre>
-<h2>See Also</h2>
-<p><code>sssTriangle</code>, <code>aasTriangle</code>, and <code>eulerCharacteristic</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../s/sssTriangle.html"><code>sssTriangle</code></a>, <a href="../a-b/aasTriangle.html"><code>aasTriangle</code></a>, and <a href="../d-f/eulerCharacteristic.html"><code>eulerCharacteristic</code></a>.</p>
 </div>
 </body>
 </html>

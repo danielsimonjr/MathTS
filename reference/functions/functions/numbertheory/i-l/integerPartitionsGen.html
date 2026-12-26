@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; integerPartitionsGen</div>
 </header>
-<h1>integerPartitionsGen</h1>
+<h1 id="integerpartitionsgen">integerPartitionsGen</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/sequences.ts"><code>functions/src/numbertheory/sequences.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">integerPartitionsGen(n: number): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/binomialMod.html"><code>binomialMod</code></a> · <a href="../c-e/compositionsGen.html"><code>compositionsGen</code></a> · <a href="../c-e/delannoy.html"><code>delannoy</code></a> · <a href="../c-e/eulerianNumber.html"><code>eulerianNumber</code></a> · <a href="../f-h/grayCode.html"><code>grayCode</code></a> · <a href="lahNumber.html"><code>lahNumber</code></a> · <a href="../m-o/motzkin.html"><code>motzkin</code></a> · <a href="../m-o/narayana.html"><code>narayana</code></a></p>
 <p>List every integer partition of a non-negative integer in descending lexicographic order.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>integerPartitionsGen(n)</code> returns all partitions of <code>n</code> as descending arrays of positive parts.</li><li>The order of parts does not matter, unlike <code>compositionsGen</code>; the partitions are ordered descending lexicographically.</li><li><code>n</code> must be a non-negative safe integer and at most 70.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">integerPartitionsGen(4); // =&gt; [[4], [3, 1], [2, 2], [2, 1, 1], [1, 1, 1, 1]]
 integerPartitionsGen(3); // =&gt; [[3], [2, 1], [1, 1, 1]]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">integerPartitionsGen(0); // =&gt; [[]]
 integerPartitionsGen(5).length; // =&gt; 7</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-e/compositionsGen.html"><code>compositionsGen</code></a> for ordered parts, <a href="../p-q/partitionsQ.html"><code>partitionsQ</code></a> for distinct parts, and <a href="../c-e/combinationsGen.html"><code>combinationsGen</code></a> for array subsequences.</p>
 </div>
 </body>

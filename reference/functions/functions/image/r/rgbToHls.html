@@ -48,23 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; rgbToHls</div>
 </header>
-<h1>rgbToHls</h1>
+<h1 id="rgbtohls">rgbToHls</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathcad/color-spaces.ts"><code>functions/src/image/img-mathcad/color-spaces.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathcad/color-spaces.ts"><code>image/src/img-mathcad/color-spaces.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">rgbToHls(image: NDImage): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="../h/hlsToRgb.html"><code>hlsToRgb</code></a> · <a href="../h/hsvToRgb.html"><code>hsvToRgb</code></a> · <a href="rgbToHsv.html"><code>rgbToHsv</code></a> · <a href="rgbToYcbcr.html"><code>rgbToYcbcr</code></a> · <a href="rgbToYiq.html"><code>rgbToYiq</code></a> · <a href="../w-y/ycbcrToRgb.html"><code>ycbcrToRgb</code></a> · <a href="../w-y/yiqToRgb.html"><code>yiqToRgb</code></a></p>
 <p>RGB to HLS with hue in <code>[0, 1)</code> and component order <code>[h, l, s]</code> (Mathcad <code>rgb_to_hls</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rgbToHls(image)</code> reads <code>[r, g, b]</code> in <code>[0, 1]</code> along the last axis of any-rank array and writes <code>[h, l, s]</code>, with <code>l = (max + min) / 2</code>.</li><li>A gray pixel returns hue 0 and saturation 0 at lightness <code>sum / 2</code>; saturation is <code>d / sum</code> below lightness 0.5 and <code>d / (2 - sum)</code> above.</li><li>Pure red is <code>[0, 0.5, 1]</code>, matching the Python <code>colorsys</code> convention.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">rgbToHls([1, 0, 0]); // =&gt; [0,0.5,1]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>The round trip back is exact.</p>
 <pre><code class="language-ts">hlsToRgb(rgbToHls([0.2, 0.55, 0.9])); // =&gt; [0.2,0.5500000000000001,0.9]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../h/hlsToRgb.html"><code>hlsToRgb</code></a> is the inverse, and <a href="rgbToHsv.html"><code>rgbToHsv</code></a> uses the value parametrization.</p>
 </div>
 </body>

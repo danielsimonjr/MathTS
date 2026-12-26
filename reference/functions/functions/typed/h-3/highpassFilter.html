@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; highpassFilter</div>
 </header>
-<h1>highpassFilter</h1>
+<h1 id="highpassfilter">highpassFilter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/signal-processing/fir.ts"><code>functions/src/typed/signal-processing/fir.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/typed/signal-processing/fir.ts"><code>signal/src/typed/signal-processing/fir.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">highpassFilter(samples: number[], cutoff: number, order?: number): number[]
-highpassFilter(samples: VectorMatrix, cutoff: number, order?: number): OutputMatrix</code></pre>
+<pre><code class="language-ts">highpassFilter(samples: number[], cutoff: number, order?: number | undefined): number[]
+highpassFilter(samples: VectorMatrix, cutoff: number, order?: number | undefined): OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bandpassFilter.html"><code>bandpassFilter</code></a> · <a href="../l-4/lowpassFilter.html"><code>lowpassFilter</code></a></p>
 <p>Highpass FIR filter by windowed sinc.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>samples</code>, <code>cutoff</code>, <a href="../o/order.html"><code>order</code></a> — As <code>lowpassFilter</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">highpassFilter([1, 2, 3], 0.2, 3).length; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../l-4/lowpassFilter.html"><code>lowpassFilter</code></a>.</p>
 </div>
 </body>

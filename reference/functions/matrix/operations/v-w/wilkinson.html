@@ -48,23 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; wilkinson</div>
 </header>
-<h1>wilkinson</h1>
+<h1 id="wilkinson">wilkinson</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/special-matrices/matlab-constructors.ts"><code>matrix/src/operations/special-matrices/matlab-constructors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">wilkinson(n: number): number[][]</code></pre>
-<p><strong>See Also:</strong> <a href="../c-2/convolutionMatrix.html"><code>convolutionMatrix</code></a> · <a href="../c-2/convolution_matrix.html"><code>convolution_matrix</code></a> · <a href="../e-f/fiedlerCompanion.html"><code>fiedlerCompanion</code></a> · <a href="../e-f/fiedler_companion.html"><code>fiedler_companion</code></a> · <a href="../g-i/invpascal.html"><code>invpascal</code></a> · <a href="../m-n/magic.html"><code>magic</code></a> · <a href="../q-r/rosser.html"><code>rosser</code></a> · <a href="../t-u/toeplitz.html"><code>toeplitz</code></a></p>
+<p><strong>See Also:</strong> <a href="../c-2/convolutionMatrix.html"><code>convolutionMatrix</code></a> · <a href="../c-2/convolution_matrix.html"><code>convolution_matrix</code></a> · <a href="../f-h/fiedlerCompanion.html"><code>fiedlerCompanion</code></a> · <a href="../f-h/fiedler_companion.html"><code>fiedler_companion</code></a> · <a href="../i-j/invpascal.html"><code>invpascal</code></a> · <a href="../m/magic.html"><code>magic</code></a> · <a href="../q-r/rosser.html"><code>rosser</code></a> · <a href="../t-u/toeplitz.html"><code>toeplitz</code></a></p>
 <p>Build the <code>n × n</code> Wilkinson W+ test matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>wilkinson(n)</code> returns the symmetric tridiagonal matrix with diagonal <code>|mid - i|</code> (<code>mid = (n-1)/2</code>) and off-diagonal <code>1</code>s — the classic paired-eigenvalue test of Wilkinson (<code>W21+</code> for <code>n = 21</code>).</li></ul>
-<h2>Options</h2>
-<ul><li>None.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">wilkinson(3); // =&gt; [[1, 1, 0], [1, 0, 1], [0, 1, 1]]</code></pre>
-<h2>See Also</h2>
-<p><a href="../q-r/rosser.html"><code>rosser</code></a> gives the 8 × 8 dense test matrix, and <a href="../e-f/eigvalsh.html"><code>eigvalsh</code></a>-style symmetric solvers read this one.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../q-r/rosser.html"><code>rosser</code></a> gives the 8 × 8 dense test matrix, and <a href="../e/eigvalsh.html"><code>eigvalsh</code></a>-style symmetric solvers read this one.</p>
 </div>
 </body>
 </html>

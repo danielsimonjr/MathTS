@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; NSolve</div>
 </header>
-<h1>NSolve</h1>
+<h1 id="nsolve">NSolve</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/equation-solving/root-forms.ts"><code>functions/src/cas/equation-solving/root-forms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">NSolve(equations: string | readonly string[], variables: string | readonly string[], options: SymbolicSolveOptions = {}): Array&lt;Record&lt;string, number | Complex&gt;&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="NRoots.html"><code>NRoots</code></a> · <a href="../r/RootReduce.html"><code>RootReduce</code></a> · <a href="../r/Roots.html"><code>Roots</code></a> · <a href="../t-z/ToRadicals.html"><code>ToRadicals</code></a></p>
 <p>Numeric solutions of an equation or a polynomial system.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>NSolve(equations, variables, options?)</code> returns one record of values per solution.</li><li>A polynomial equation of any degree gives all of its complex roots; any other equation in one unknown is scanned for real roots on <code>options.range</code> (default <code>[-100, 100]</code>).</li><li><code>options</code> carries <code>domain</code>, <code>range</code> and <code>multiplicity</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">NSolve('x^2 = 2', 'x'); // =&gt; [{ x: -1.4142135623730951 }, { x: 1.414213562373095 }]
 NSolve(['x + y = 3', 'x*y = 2'], ['x', 'y']); // =&gt; [{ x: 2, y: 1 }, { x: 1, y: 2 }]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="NSolveValues.html"><code>NSolveValues</code></a>, <a href="NRoots.html"><code>NRoots</code></a>, <a href="../s-1/Solve.html"><code>Solve</code></a>.</p>
 </div>
 </body>

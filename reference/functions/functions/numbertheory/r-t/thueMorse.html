@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; thueMorse</div>
 </header>
-<h1>thueMorse</h1>
+<h1 id="thuemorse">thueMorse</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/sequences.ts"><code>functions/src/numbertheory/parity-1662/sequences.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">thueMorse(n: number | bigint): 0 | 1</code></pre>
 <p><strong>See Also:</strong> <a href="../c-e/cellularAutomaton.html"><code>cellularAutomaton</code></a> · <a href="../m-o/mersennePrimeExponent.html"><code>mersennePrimeExponent</code></a> · <a href="../m-o/mersennePrimeExponentQ.html"><code>mersennePrimeExponentQ</code></a> · <a href="../p-q/partitionsQ.html"><code>partitionsQ</code></a> · <a href="../p-q/perfectNumber.html"><code>perfectNumber</code></a> · <a href="../p-q/polygonalNumber.html"><code>polygonalNumber</code></a> · <a href="riemannR.html"><code>riemannR</code></a> · <a href="rudinShapiro.html"><code>rudinShapiro</code></a></p>
 <p>Evaluate a term of the Thue–Morse parity sequence.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>thueMorse(n)</code> is <code>popcount(n) mod 2</code>, so it is 1 exactly when the binary expansion of <code>n</code> has an odd number of 1 bits.</li><li>The result is <code>0</code> or <code>1</code>; bigint input is supported.</li><li><code>n</code> must be a non-negative integer.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">thueMorse(0); // =&gt; 0
 thueMorse(1); // =&gt; 1</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">thueMorse(2); // =&gt; 1
 thueMorse(3); // =&gt; 0</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">thueMorse((1n &lt;&lt; 65n) - 1n); // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="rudinShapiro.html"><code>rudinShapiro</code></a> for the related overlapping-pair parity and <a href="../f-h/grayCode.html"><code>grayCode</code></a> for another bit-based sequence.</p>
 </div>
 </body>

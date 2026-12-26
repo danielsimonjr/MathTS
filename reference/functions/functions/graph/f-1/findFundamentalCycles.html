@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; findFundamentalCycles</div>
 </header>
-<h1>findFundamentalCycles</h1>
+<h1 id="findfundamentalcycles">findFundamentalCycles</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/cycles-polynomials.ts"><code>functions/src/graph/parity-1660/cycles-polynomials.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">findFundamentalCycles(input: GraphInput): EdgePair[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../e/edgeCycleMatrix.html"><code>edgeCycleMatrix</code></a> · <a href="../f-2/flowPolynomial.html"><code>flowPolynomial</code></a> · <a href="../t-u/tuttePolynomial.html"><code>tuttePolynomial</code></a></p>
 <p>Fundamental cycles of a graph, as lists of edges.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>There is one cycle per edge outside a spanning forest, so <code>m - n + c</code> cycles for <code>m</code> edges, <code>n</code> vertices and <code>c</code> components.</li><li>Each cycle is a list of <code>[from, to]</code> pairs in walking direction; a loop gives <code>[[v, v]]</code>.</li><li>The cycles form a basis of the cycle space, and a directed graph is read as undirected.</li><li><a href="../c/cycleBasis.html"><code>cycleBasis</code></a> gives the same cycles as vertex lists.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">findFundamentalCycles(cycleGraph(3)); // =&gt; [[[1,2],[2,0],[0,1]]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c/cycleBasis.html"><code>cycleBasis</code></a>, <a href="../e/edgeCycleMatrix.html"><code>edgeCycleMatrix</code></a>, <a href="../a-b/allCycles.html"><code>allCycles</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">polyshape</a> &rsaquo; polybuffer</div>
 </header>
-<h1>polybuffer</h1>
+<h1 id="polybuffer">polybuffer</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/polyshape/polyshape.ts"><code>geometry/src/polyshape/polyshape.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">polybuffer(input: Polyshape | readonly number[] | readonly (readonly number[])[], distance: number, options?: PolybufferOptions): Polyshape</code></pre>
 <p><strong>See Also:</strong> <a href="../a-o/addboundary.html"><code>addboundary</code></a> · <a href="../a-o/boundary.html"><code>boundary</code></a> · <a href="../a-o/boundaryshape.html"><code>boundaryshape</code></a> · <a href="../a-o/holes.html"><code>holes</code></a> · <a href="../a-o/inpolygon.html"><code>inpolygon</code></a> · <a href="../a-o/isInterior.html"><code>isInterior</code></a> · <a href="../a-o/ishole.html"><code>ishole</code></a> · <a href="../a-o/isinterior-2.html"><code>isinterior</code></a></p>
 <p>Offsets a polyshape, polygon or point by a distance (MATLAB <code>polybuffer</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>polybuffer(input, distance, options?)</code> accepts a <code>Polyshape</code>, a 2-D polygon vertex array, or a single <code>[x, y]</code> point; positive distance expands, negative erodes, <code>0</code> preserves.</li><li><code>options.jointType</code> is <code>'round'</code> (default), <code>'miter'</code>, or <code>'square'</code>; <code>miterLimit</code> (default <code>2</code>) caps the miter spike and <code>arcResolution</code> sets segments per corner for round joins.</li><li>A single point buffers into a disk (square with <code>'square'</code> joints) of the given radius.</li><li>The result is a new simplified polyshape; eroding can dissolve small regions away.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const sq = polyshape([
   [0, 0],
   [4, 0],
@@ -68,7 +68,7 @@ th { background: var(--surface); }
 ]);
 polybuffer(sq, 0.5).area(); // =&gt; 19.776457135307556</code></pre>
 <p>The round joints add the arc segments that grow the area past the plain <code>4 · 0.5</code> offset box.</p>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const sq = polyshape([
   [0, 0],
   [4, 0],
@@ -77,8 +77,8 @@ polybuffer(sq, 0.5).area(); // =&gt; 19.776457135307556</code></pre>
 ]);
 polybuffer(sq, 0.5, { jointType: 'miter' }).area(); // =&gt; 20</code></pre>
 <p>Mitered corners reach the sharp offset corners: exactly the <code>5 × 4</code> box.</p>
-<h2>See Also</h2>
-<p><code>minkowskiSum</code> (polygons-predicates) dilates by a convex polygon instead of a distance; <code>polyScale</code> scales about a point without offsetting.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../polygons-predicates/a-p/minkowskiSum.html"><code>minkowskiSum</code></a> (polygons-predicates) dilates by a convex polygon instead of a distance; <a href="polyScale.html"><code>polyScale</code></a> scales about a point without offsetting.</p>
 </div>
 </body>
 </html>

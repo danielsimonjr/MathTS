@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">matlab-inference</a> &rsaquo; vartest</div>
 </header>
-<h1>vartest</h1>
+<h1 id="vartest">vartest</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/matlab-inference/mean-variance-tests.ts"><code>statistics/src/matlab-inference/mean-variance-tests.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">vartest(x: Sample, v: number, options?: OneSampleTestOptions): VarTestResult</code></pre>
 <p><strong>See Also:</strong> <a href="ztest.html"><code>ztest</code></a></p>
 <p>Chi-square test of a variance.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>vartest(x, v, options)</code> tests the variance of <code>x</code> against <code>v</code>; <code>tail</code> is 'both' (default), 'left' or 'right', <code>alpha</code> (default 0.05) the level; NaN values are left out.</li><li>The result carries <code>h</code>, <code>pValue</code>, <code>statistic</code>, <code>df</code> and <code>confidenceInterval</code>; the two-sample form is the variance-ratio test.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">vartest([1, 2, 3, 4, 5], 2.5).statistic; // =&gt; 4
 vartest([1, 2, 3, 4, 5], 2.5).confidenceInterval; // =&gt; [0.8974012960218245, 20.643304955356687]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><code>vartest2</code> is the two-sample name without a page; <a href="sampsizepwr.html"><code>sampsizepwr</code></a> sizes the same test; <a href="../../tests-of-significance/a-p/bartlettTest.html"><code>bartlettTest</code></a> compares k variances.</p>
 </div>
 </body>

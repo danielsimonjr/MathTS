@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; vertexLabels</div>
 </header>
-<h1>vertexLabels</h1>
+<h1 id="vertexlabels">vertexLabels</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1661/vertex-presentation.ts"><code>functions/src/graph/parity-1661/vertex-presentation.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">vertexLabels(input: GraphInput): (string | undefined)[]</code></pre>
 <p><strong>See Also:</strong> <a href="../s/setVertexCoordinates.html"><code>setVertexCoordinates</code></a> · <a href="../s/setVertexLabels.html"><code>setVertexLabels</code></a> · <a href="../s/setVertexShape.html"><code>setVertexShape</code></a> · <a href="../s/setVertexShapeFunction.html"><code>setVertexShapeFunction</code></a> · <a href="../s/setVertexSize.html"><code>setVertexSize</code></a> · <a href="../s/setVertexStyle.html"><code>setVertexStyle</code></a> · <a href="vertexCoordinates.html"><code>vertexCoordinates</code></a> · <a href="../v-2/vertexShape.html"><code>vertexShape</code></a></p>
 <p>Labels of the vertices.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns one label per vertex, and <code>undefined</code> for a vertex without a label.</li><li>A label stored on the vertex wins over the graph-wide rule that <a href="../s/setVertexLabels.html"><code>setVertexLabels</code></a> stores.</li><li>An unnamed vertex without a label reports <code>undefined</code>; <a href="../i-1/indexGraph.html"><code>indexGraph</code></a> can name it instead.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">vertexLabels(cycleGraph(4)).every((l) =&gt; l === undefined); // =&gt; true</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">vertexLabels(setVertexLabels(pathGraph(2), 'name')); // =&gt; [&quot;0&quot;,&quot;1&quot;]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s/setVertexLabels.html"><code>setVertexLabels</code></a>, <a href="../e/edgeLabels.html"><code>edgeLabels</code></a>, <a href="vertexList.html"><code>vertexList</code></a>.</p>
 </div>
 </body>

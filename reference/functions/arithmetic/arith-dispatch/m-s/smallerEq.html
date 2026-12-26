@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">arith-dispatch</a> &rsaquo; smallerEq</div>
 </header>
-<h1>smallerEq</h1>
+<h1 id="smallereq">smallerEq</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/arith-dispatch/comparison.ts"><code>arithmetic/src/arith-dispatch/comparison.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,18 +60,18 @@ smallerEq(args_0: number, args_1: number): boolean
 smallerEq(...args: unknown[]): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="../a-l/compare.html"><code>compare</code></a> · <a href="../a-l/equal.html"><code>equal</code></a> · <a href="../a-l/larger.html"><code>larger</code></a> · <a href="../a-l/largerEq.html"><code>largerEq</code></a> · <a href="max.html"><code>max</code></a> · <a href="min.html"><code>min</code></a> · <a href="smaller.html"><code>smaller</code></a></p>
 <p>Test whether <code>a &lt;= b</code> with tolerance-aware numeric comparison.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>smallerEq(a, b)</code> returns <code>true</code> when <code>a</code> is less than or equal to <code>b</code>.</li><li>Numbers and <code>BigNumber</code>s within the active tolerance are treated as equal, so the result is <code>true</code>.</li><li>Arrays and matrices compare element-wise.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">smallerEq(2, 2); // =&gt; true
 smallerEq(2, 1); // =&gt; false</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">smallerEq([1, 2], [2, 1]); // =&gt; [true, false]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">smallerEq(1 + 1e-13, 1); // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>smaller</code>, <code>largerEq</code>, <code>compare</code>, and <code>equal</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="smaller.html"><code>smaller</code></a>, <a href="../a-l/largerEq.html"><code>largerEq</code></a>, <a href="../a-l/compare.html"><code>compare</code></a>, and <a href="../a-l/equal.html"><code>equal</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,27 +48,26 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; pow2</div>
 </header>
-<h1>pow2</h1>
+<h1 id="pow2">pow2</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/transforms-extra.ts"><code>functions/src/signal/transforms-extra.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/transforms-extra.ts"><code>signal/src/signal/transforms-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">pow2(f: number, e?: number): number
 pow2(f: readonly number[], e?: number | readonly number[]): number[]
 pow2(f: number, e: readonly number[]): number[]
-pow2(f: unknown, e?: unknown): unknown
 pow2(f: unknown, e?: unknown): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bitrevorder.html"><code>bitrevorder</code></a> · <a href="../d-2/dht.html"><code>dht</code></a> · <a href="../d-2/digitrevorder.html"><code>digitrevorder</code></a> · <a href="../f-1/fht.html"><code>fht</code></a> · <a href="../f-1/fhtoffset.html"><code>fhtoffset</code></a> · <a href="../f-3/fourierParameters.html"><code>fourierParameters</code></a> · <a href="../f-3/fwht.html"><code>fwht</code></a> · <a href="../i-1/idht.html"><code>idht</code></a></p>
 <p>Base-2 power and floating-point scaling.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>pow2(f)</code> returns <code>2^f</code>.</li><li><code>pow2(f, e)</code> returns <code>f · 2^trunc(e)</code> (the C <code>ldexp</code>); the exponent truncates toward zero.</li><li>Both arguments are numbers or arrays of equal length.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">pow2(3); // =&gt; 8</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">pow2(1.5, 3); // =&gt; 12
 pow2([1, 2], [3, 4]); // =&gt; [8, 32]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-o/nextpow2.html"><code>nextpow2</code></a> returns the exponent itself.</p>
 </div>
 </body>

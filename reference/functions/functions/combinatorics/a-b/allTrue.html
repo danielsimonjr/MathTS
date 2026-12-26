@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; allTrue</div>
 </header>
-<h1>allTrue</h1>
+<h1 id="alltrue">allTrue</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/predicates.ts"><code>functions/src/combinatorics/predicates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">allTrue&lt;T&gt;(list: readonly T[] | (ArrayLike&lt;T&gt; &amp; ArrayBufferView), predicate: (item: T, index: number) =&gt; boolean): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="allMatch.html"><code>allMatch</code></a> · <a href="anyMatch.html"><code>anyMatch</code></a> · <a href="anyTrue.html"><code>anyTrue</code></a> · <a href="../c-e/combinationTable.html"><code>combinationTable</code></a> · <a href="../c-e/containsAll.html"><code>containsAll</code></a> · <a href="../c-e/containsAny.html"><code>containsAny</code></a> · <a href="../c-e/containsExactly.html"><code>containsExactly</code></a> · <a href="../c-e/containsNone.html"><code>containsNone</code></a></p>
 <p>Test whether a predicate holds for every element of a list.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>allTrue(list, predicate)</code> returns true when <code>predicate(item, index)</code> is true for every element.</li><li>It is vacuously true for an empty list; the predicate must be a function.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">allTrue([2, 4, 6], (x) =&gt; x % 2 === 0); // =&gt; true
 allTrue([2, 3, 6], (x) =&gt; x % 2 === 0); // =&gt; false</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">allTrue([], () =&gt; false); // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="anyTrue.html"><code>anyTrue</code></a> and <a href="../n-r/noneTrue.html"><code>noneTrue</code></a> for the other quantifiers and <a href="allMatch.html"><code>allMatch</code></a> for pattern-based matching.</p>
 </div>
 </body>

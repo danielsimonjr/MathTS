@@ -48,19 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; momentConvert</div>
 </header>
-<h1>momentConvert</h1>
+<h1 id="momentconvert">momentConvert</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/family-core/moments-engine.ts"><code>statistics/src/families/family-core/moments-engine.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">momentConvert(moments: readonly f64[], from: MomentRepresentation, to: MomentRepresentation, opts?: MomentConvertOptions): f64[]</code></pre>
 <p>Convert between raw, central, cumulant and factorial moments.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>moments</code> is the sequence in the <code>from</code> representation; <code>to</code> names the target representation.</li><li>The conversion is exact (no sampling).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">momentConvert([1, 2, 6], 'raw', 'central'); // =&gt; [0, 1, 2]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-o/normalDist.html"><code>normalDist</code></a>, <a href="../g/gammaDist.html"><code>gammaDist</code></a>, <a href="../p-q/poissonDist.html"><code>poissonDist</code></a>, and <a href="../a-b/binomialDist.html"><code>binomialDist</code></a>.</p>
 </div>
 </body>

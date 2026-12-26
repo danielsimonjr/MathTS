@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; logOfGammaDist</div>
 </header>
-<h1>logOfGammaDist</h1>
+<h1 id="logofgammadist">logOfGammaDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/closed-form-families/heavy-tailed-laws.ts"><code>statistics/src/families/closed-form-families/heavy-tailed-laws.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">logOfGammaDist(c: number, loc?: number, scale?: number): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="kappa3Dist.html"><code>kappa3Dist</code></a> · <a href="leftSkewedLevyDist.html"><code>leftSkewedLevyDist</code></a> · <a href="levyDist.html"><code>levyDist</code></a> · <a href="logGammaDist.html"><code>logGammaDist</code></a> · <a href="logLaplaceDist.html"><code>logLaplaceDist</code></a> · <a href="lomaxDist.html"><code>lomaxDist</code></a> · <a href="../m/mielkeDist.html"><code>mielkeDist</code></a> · <a href="../s/skewCauchyDist.html"><code>skewCauchyDist</code></a></p>
 <p>Law of the logarithm of a gamma variable (SciPy <code>loggamma</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The shape <code>c &gt; 0</code> of the gamma variable must be positive; <code>loc</code> finite and <code>scale</code> positive.</li><li>The density is <code>exp(c x - e^x)/Gamma(c)</code> on the real line, skewed to the left.</li><li>The mean is the digamma value <code>psi(c)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">logOfGammaDist(1).sf(0); // =&gt; 0.36787944117144156
 logOfGammaDist(1).mean; // =&gt; -0.5772156649015332</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g/gammaDist.html"><code>gammaDist</code></a>, <a href="../k-l/logGammaDist.html"><code>logGammaDist</code></a>, <a href="../g/gumbelDist.html"><code>gumbelDist</code></a>, and <a href="../e-f/expGammaDist.html"><code>expGammaDist</code></a>.</p>
 </div>
 </body>

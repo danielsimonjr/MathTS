@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; graphHub</div>
 </header>
-<h1>graphHub</h1>
+<h1 id="graphhub">graphHub</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/graph-measures.ts"><code>functions/src/graph/parity-1660/graph-measures.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">graphHub(input: GraphInput, direction: NeighborDirection = 'all'): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="graphCenter.html"><code>graphCenter</code></a> · <a href="graphDensity.html"><code>graphDensity</code></a> · <a href="graphLinkEfficiency.html"><code>graphLinkEfficiency</code></a> · <a href="graphPeriphery.html"><code>graphPeriphery</code></a> · <a href="graphRadius.html"><code>graphRadius</code></a> · <a href="graphReciprocity.html"><code>graphReciprocity</code></a> · <a href="../h/hitsCentrality.html"><code>hitsCentrality</code></a> · <a href="../j-l/linkRankCentrality.html"><code>linkRankCentrality</code></a></p>
 <p>The hubs: the vertices of largest degree.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns the vertex indices in ascending order, read on the underlying simple graph.</li><li><code>direction</code> selects <code>'in'</code> or <code>'out'</code> for a directed graph and <code>'all'</code> by default.</li><li>In a star the center is the only hub; in a regular graph every vertex is a hub.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">graphHub(starGraph(4)); // =&gt; [0]
 graphHub(digraph([0, 1], [1, 0]), 'out'); // =&gt; [0,1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d/degreeCentrality.html"><code>degreeCentrality</code></a>, <a href="graphCenter.html"><code>graphCenter</code></a>, <a href="graphPeriphery.html"><code>graphPeriphery</code></a>.</p>
 </div>
 </body>

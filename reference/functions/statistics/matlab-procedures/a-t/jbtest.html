@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">matlab-procedures</a> &rsaquo; jbtest</div>
 </header>
-<h1>jbtest</h1>
+<h1 id="jbtest">jbtest</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/matlab-procedures/goodness-of-fit.ts"><code>statistics/src/matlab-procedures/goodness-of-fit.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">jbtest(x: Sample, options?: JbtestOptions): JbtestResult</code></pre>
 <p><strong>See Also:</strong> <a href="chi2gof.html"><code>chi2gof</code></a></p>
 <p>Jarque-Bera test of normality with small-sample critical values.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>jbtest(x, options)</code> reads the p-value from a table of simulated critical values (sizes 4 to 2,000, levels 0.001 to 0.99; its generator is <code>statistics/scripts/tables/jarque-bera-table.py</code>), interpolated in the size and in the log of the level; above 2,000 the chi-square limit takes over, and a p-value under 0.001 is returned as 0.001.</li><li><code>mctol</code> simulates the p-value to that tolerance instead; <code>alpha</code> (default 0.05) sets the level; at least 4 values are needed.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">jbtest([1, 2, 3, 4, 5, 6, 7, 8, 9, 30]).h; // =&gt; true
 jbtest([1, 2, 3, 4, 5, 6, 7, 8, 9, 30]).statistic; // =&gt; 13.760680136967308
 jbtest([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]).pValue; // =&gt; 0.5638442315307569</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../../matlab-inference/k-z/lillietest.html"><code>lillietest</code></a> tests the same null against a simulated table; <a href="../../matlab-two-sample/k-r/rjtest.html"><code>rjtest</code></a> correlates with the scores; <a href="../../tests-of-significance/a-p/kurtosistest.html"><code>kurtosistest</code></a> splits the statistic.</p>
 </div>
 </body>

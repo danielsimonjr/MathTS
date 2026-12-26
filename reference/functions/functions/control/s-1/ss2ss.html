@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; ss2ss</div>
 </header>
-<h1>ss2ss</h1>
+<h1 id="ss2ss">ss2ss</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/state-realizations/canonical.ts"><code>functions/src/control/state-realizations/canonical.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ss2ss(sys: LtiModelInput, T: ControlMatrixInput): StateSpaceModel</code></pre>
 <p><strong>See Also:</strong> <a href="../a-c/augstate.html"><code>augstate</code></a> · <a href="../a-c/canon.html"><code>canon</code></a> · <a href="../a-c/compreal.html"><code>compreal</code></a> · <a href="../d/drss.html"><code>drss</code></a> · <a href="../d/dsort.html"><code>dsort</code></a> · <a href="../e-h/esort.html"><code>esort</code></a> · <a href="../i-k/imp2exp.html"><code>imp2exp</code></a> · <a href="../p-r/prescale.html"><code>prescale</code></a></p>
 <p>State-coordinate transformation <code>x_new = T x</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns the model <code>(T A T^-1, T B, C T^-1, D)</code>.</li><li><code>T</code> must be a nonsingular square matrix of the state order.</li><li>A record or model is converted to state space first.</li><li>Scaling by two doubles <code>B</code>, because the new state is twice the old one.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ss2ss(ss([[-1]], [[1]], [[1]], [[0]]), [[2]]).B; // =&gt; [[2]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../t-z/xperm.html"><code>xperm</code></a>, <a href="../a-c/canon.html"><code>canon</code></a>, <a href="../p-r/prescale.html"><code>prescale</code></a>.</p>
 </div>
 </body>

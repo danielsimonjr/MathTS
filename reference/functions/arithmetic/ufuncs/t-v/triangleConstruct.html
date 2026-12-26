@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">ufuncs</a> &rsaquo; triangleConstruct</div>
 </header>
-<h1>triangleConstruct</h1>
+<h1 id="triangleconstruct">triangleConstruct</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/ufuncs/coordinates-angles.ts"><code>arithmetic/src/ufuncs/coordinates-angles.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">triangleConstruct(vertices: unknown, type: TriangleConstructType): number[] | GeometricCircle | number[][] | number[][][] | GeometricRay[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-e/angleBisector.html"><code>angleBisector</code></a> · <a href="../a-e/anglePath.html"><code>anglePath</code></a> · <a href="../a-e/anglePath3D.html"><code>anglePath3D</code></a> · <a href="../a-e/angleVector.html"><code>angleVector</code></a> · <a href="../a-e/circlePoints.html"><code>circlePoints</code></a> · <a href="../a-e/dihedralAngle.html"><code>dihedralAngle</code></a> · <a href="../a-e/eulerMatrix.html"><code>eulerMatrix</code></a> · <a href="../f-n/fromPolarCoordinates.html"><code>fromPolarCoordinates</code></a></p>
 <p>Construct centers, circles, sub-triangles, and lines of a triangle.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>triangleConstruct([A, B, C], type)</code> supports <code>Centroid</code>, <code>Circumcenter</code>, <code>Circumcircle</code>, <code>Incenter</code>, <code>Incircle</code>, <code>Orthocenter</code>, and the nine-point constructions.</li><li><code>MedialTriangle</code>, <code>OrthicTriangle</code>, <code>Altitude</code>, <code>Median</code>, <code>AngleBisector</code>, and <code>PerpendicularBisector</code> return multiple geometric objects.</li><li>Triangles can be 2-D or 3-D; <code>PerpendicularBisector</code> requires 2-D.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">triangleConstruct(
   [
     [0, 0],
@@ -76,7 +76,7 @@ triangleConstruct(
   ],
   'Circumcenter'
 ); // =&gt; [2, 1.5]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">triangleConstruct(
   [
     [0, 0],
@@ -85,7 +85,7 @@ triangleConstruct(
   ],
   'Incenter'
 ); // =&gt; [1, 1]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">triangleConstruct(
   [
     [0, 0],
@@ -94,8 +94,8 @@ triangleConstruct(
   ],
   'Incircle'
 ); // =&gt; { center: [1, 1], radius: 1 }</code></pre>
-<h2>See Also</h2>
-<p><code>angleBisector</code>, <code>polygonAngle</code>, and <code>circumcircle</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../a-e/angleBisector.html"><code>angleBisector</code></a>, <a href="../p-s/polygonAngle.html"><code>polygonAngle</code></a>, and <a href="../../../geometry/polygons-predicates/a-p/circumcircle.html"><code>circumcircle</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; smithBainDist</div>
 </header>
-<h1>smithBainDist</h1>
+<h1 id="smithbaindist">smithBainDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/extended-families/positive-laws.ts"><code>statistics/src/families/extended-families/positive-laws.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">smithBainDist(b: number, loc?: number, scale?: number): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/alphaDist.html"><code>alphaDist</code></a> · <a href="../a-b/betaPrimeDist.html"><code>betaPrimeDist</code></a> · <a href="../c-d/chiDist.html"><code>chiDist</code></a> · <a href="../c-d/dagumDist.html"><code>dagumDist</code></a> · <a href="../e-f/exponentiatedWeibullDist.html"><code>exponentiatedWeibullDist</code></a> · <a href="../e-f/foldedCauchyDist.html"><code>foldedCauchyDist</code></a> · <a href="../e-f/foldedNormalDist.html"><code>foldedNormalDist</code></a> · <a href="../e-f/frechetDist.html"><code>frechetDist</code></a></p>
 <p>Smith–Bain exponential power distribution of lifetimes.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The shape <code>b &gt; 0</code> must be positive; <code>loc</code> finite and <code>scale</code> positive.</li><li>The survival function is <code>exp(1 - exp(x^b))</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">smithBainDist(1).sf(1); // =&gt; 0.17937407873401723</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e-f/exponentialPowerDist.html"><code>exponentialPowerDist</code></a>, <a href="../w-z/weibullDist.html"><code>weibullDist</code></a>, <a href="../g/gompertzMakehamDist.html"><code>gompertzMakehamDist</code></a>, and <a href="../e-f/exponentialDist.html"><code>exponentialDist</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; dimensionalMeshComponents</div>
 </header>
-<h1>dimensionalMeshComponents</h1>
+<h1 id="dimensionalmeshcomponents">dimensionalMeshComponents</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/meshes-polyhedra.ts"><code>geometry/src/regions/meshes-polyhedra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">dimensionalMeshComponents(mesh: DiscreteMeshRegionObject | SolidPolyhedronRegionObject): DiscreteMeshRegionObject[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/adjacentMeshCells.html"><code>adjacentMeshCells</code></a> · <a href="../a-b/arrayMesh.html"><code>arrayMesh</code></a> · <a href="../a-b/augmentedPolyhedron.html"><code>augmentedPolyhedron</code></a> · <a href="../a-b/beveledPolyhedron.html"><code>beveledPolyhedron</code></a> · <a href="../a-b/boundaryDiscretizeRegion.html"><code>boundaryDiscretizeRegion</code></a> · <a href="../a-b/boundaryMesh.html"><code>boundaryMesh</code></a> · <a href="../c/canonicalizePolyhedron.html"><code>canonicalizePolyhedron</code></a> · <a href="../c/concaveHullMesh.html"><code>concaveHullMesh</code></a></p>
 <p>Split a mixed-dimension mesh into pure-dimensional sub-meshes (Mathematica <code>DimensionalMeshComponents</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Groups the mesh's cells by cell dimension (<code>0</code>, <code>1</code>, <code>2</code>, <code>3</code>) and emits one mesh per populated dimension, in ascending order.</li><li>Accepts mesh and polyhedron regions of the mesh family.</li><li>A single-dimension mesh yields a one-element array.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">dimensionalMeshComponents(
   arrayMesh([
     [1, 0],
     [0, 1],
   ])
 ).length; // =&gt; 1</code></pre>
-<h2>See Also</h2>
-<p><code>connectedMeshComponents</code>, <code>meshCells</code>, and <code>meshCellCount</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../c/connectedMeshComponents.html"><code>connectedMeshComponents</code></a>, <a href="../m-n/meshCells.html"><code>meshCells</code></a>, and <a href="../m-n/meshCellCount.html"><code>meshCellCount</code></a>.</p>
 </div>
 </body>
 </html>

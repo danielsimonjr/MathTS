@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; worksheet</div>
 </header>
-<h1>worksheet</h1>
+<h1 id="worksheet">worksheet</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/worksheet-host/worksheet.ts"><code>functions/src/cas/worksheet-host/worksheet.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">worksheet(options: WorksheetHostOptions = {}): Worksheet</code></pre>
 <p>A Mathcad worksheet host.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>worksheet(options?)</code> builds the evaluation host in the Mathcad notation: definitions with <code>:=</code>, range variables, programs, operators such as <code>∑</code>, <code>∫</code> and <code>→</code>, units and <code>ORIGIN</code>; <code>sheet.evaluate(code)</code> runs the code.</li><li>Next to the <code>evaluate</code> functions it has <code>DMS</code>, <code>FIF</code>, <code>hhmmss</code>, <code>time</code>, <code>unitTable</code> and <code>formatUnitTable</code>, and <code>READCSV</code>, <code>WRITECSV</code>, <code>READPRN</code> and <code>WRITEPRN</code> through the option files. <code>TOL</code> sets the tolerance of <code>∫</code>, <code>∂</code> and <code>f'(x)</code>, and <code>TOL</code> and <code>CTOL</code> those of the solve blocks.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">worksheet().evaluate('f(x) := x^3; f(2)'); // =&gt; 8
 worksheet().evaluate('(x + 1)^2 → expand'); // =&gt; 'x^2 + 2*x + 1'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-3/symbolicEvaluate.html"><code>symbolicEvaluate</code></a>, <code>SolveBlock</code>, <a href="vpa.html"><code>vpa</code></a></p>
 </div>
 </body>

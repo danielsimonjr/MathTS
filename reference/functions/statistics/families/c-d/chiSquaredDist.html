@@ -48,26 +48,26 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; chiSquaredDist</div>
 </header>
-<h1>chiSquaredDist</h1>
+<h1 id="chisquareddist">chiSquaredDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/chi-squared.ts"><code>statistics/src/families/chi-squared.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">chiSquaredDist(k: number): Distribution</code></pre>
 <p>Continuous chi-squared distribution with <code>k</code> degrees of freedom.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The degrees of freedom <code>k</code> must be positive.</li><li>The mean is <code>k</code> and the variance is <code>2k</code>; the skewness is <code>sqrt(8/k)</code> and the excess kurtosis is <code>12/k</code>.</li><li>The density is <code>x^(k/2-1) e^(-x/2) / (2^(k/2) Gamma(k/2))</code> on <code>[0, Infinity)</code>.</li><li><code>chiSquaredDist(k)</code> is the distribution of a sum of <code>k</code> squared standard normals, and equals <code>gammaDist(k/2, { scale: 2 })</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">chiSquaredDist(3).mean; // =&gt; 3
 chiSquaredDist(3).variance; // =&gt; 6
 chiSquaredDist(3).pdf(2); // =&gt; 0.20755374871029733
 chiSquaredDist(3).cdf(2); // =&gt; 0.4275932955291201</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">chiSquaredDist(3).skewness; // =&gt; 1.632993161855452
 chiSquaredDist(3).kurtosis; // =&gt; 4
 chiSquaredDist(3).mode; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g/gammaDist.html"><code>gammaDist</code></a>, <a href="../c-d/chiDist.html"><code>chiDist</code></a>, <a href="../n-o/noncentralChiSquaredDist.html"><code>noncentralChiSquaredDist</code></a>, and <a href="../h-j/inverseChiSquaredDist.html"><code>inverseChiSquaredDist</code></a>.</p>
 </div>
 </body>

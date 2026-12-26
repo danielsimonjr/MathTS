@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; DedekindEta</div>
 </header>
-<h1>DedekindEta</h1>
+<h1 id="dedekindeta">DedekindEta</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/integrals-and-elliptic/modular-theta-nome.ts"><code>functions/src/special/integrals-and-elliptic/modular-theta-nome.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">DedekindEta(tau: Complex): Complex</code></pre>
 <p><strong>See Also:</strong> <a href="../e/EllipticNomeQ.html"><code>EllipticNomeQ</code></a> · <a href="../e/EllipticThetaPrime.html"><code>EllipticThetaPrime</code></a></p>
 <p>Dedekind eta function <code>eta(tau)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>q^(1/24) prod (1 - q^n)</code> with <code>q = exp(2 pi i tau)</code>; complex <code>tau</code>, <code>Im tau &gt; 0</code>. A purely imaginary <code>tau</code> gives a real result.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">DedekindEta(new Complex(0, 1)).re; // =&gt; 0.7682254223260567
 DedekindEta(new Complex(0, 1)).im; // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e/EllipticNomeQ.html"><code>EllipticNomeQ</code></a>.</p>
 </div>
 </body>

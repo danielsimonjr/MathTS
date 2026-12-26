@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; maxLenSeq</div>
 </header>
-<h1>maxLenSeq</h1>
+<h1 id="maxlenseq">maxLenSeq</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/windows-waveforms/overlap-mls.ts"><code>functions/src/signal/windows-waveforms/overlap-mls.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/windows-waveforms/overlap-mls.ts"><code>signal/src/signal/windows-waveforms/overlap-mls.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">maxLenSeq(nbits: number, opts: MaxLenSeqOptions = {}): MaxLenSeqResult</code></pre>
+<pre><code class="language-ts">maxLenSeq(nbits: number, opts?: MaxLenSeqOptions): MaxLenSeqResult</code></pre>
 <p><strong>See Also:</strong> <a href="../k/KaiserBesselWindow.html"><code>KaiserBesselWindow</code></a> · <a href="../c-1/checkCOLA.html"><code>checkCOLA</code></a> · <a href="../c-1/checkNOLA.html"><code>checkNOLA</code></a></p>
 <p>Generate a maximum length sequence.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>maxLenSeq(nbits, opts?)</code> runs a feedback shift register and returns <code>{ seq, state }</code>: the sequence of 0 and 1, and the final state, which continues the sequence as the next <code>state</code>.</li><li>One period has <code>2^nbits - 1</code> samples; <code>length</code> caps the number of samples (default one period).</li><li><code>taps</code> names the feedback positions (default: a primitive polynomial for <code>nbits</code> in 2 to 32); a repeated tap counts once, as in SciPy.</li><li><code>state</code> is the initial register (default all ones, and never all zeros).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">maxLenSeq(4).seq; // =&gt; [1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 0, 0]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-1/checkCOLA.html"><code>checkCOLA</code></a> and <a href="../c-1/checkNOLA.html"><code>checkNOLA</code></a> check the other measurement windows.</p>
 </div>
 </body>

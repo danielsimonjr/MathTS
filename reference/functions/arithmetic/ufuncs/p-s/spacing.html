@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">ufuncs</a> &rsaquo; spacing</div>
 </header>
-<h1>spacing</h1>
+<h1 id="spacing">spacing</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/ufuncs/float-bits.ts"><code>arithmetic/src/ufuncs/float-bits.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -58,18 +58,18 @@ spacing(args_0: number): number
 spacing(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../a-e/copysign.html"><code>copysign</code></a> · <a href="../f-n/frexp.html"><code>frexp</code></a> · <a href="../f-n/ldexp.html"><code>ldexp</code></a> · <a href="../f-n/modf.html"><code>modf</code></a> · <a href="../f-n/nextafter.html"><code>nextafter</code></a> · <a href="signbit.html"><code>signbit</code></a></p>
 <p>Signed distance from <code>x</code> to the adjacent float away from zero.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>spacing(x)</code> returns the signed ULP spacing at <code>x</code>.</li><li>The sign is positive for <code>x &gt;= 0</code>, including <code>-0</code>, and negative for <code>x &lt; 0</code>.</li><li><code>NaN</code> and infinities return <code>NaN</code>; zero returns <code>Number.MIN_VALUE</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">spacing(1); // =&gt; 2.220446049250313e-16
 spacing(-1); // =&gt; -2.220446049250313e-16</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">spacing([1, -1]); // =&gt; [2.220446049250313e-16, -2.220446049250313e-16]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">spacing(0) === Number.MIN_VALUE; // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>nextafter</code>, <code>frexp</code>, and <code>ldexp</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../f-n/nextafter.html"><code>nextafter</code></a>, <a href="../f-n/frexp.html"><code>frexp</code></a>, and <a href="../f-n/ldexp.html"><code>ldexp</code></a>.</p>
 </div>
 </body>
 </html>

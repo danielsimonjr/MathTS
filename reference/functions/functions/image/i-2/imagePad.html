@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imagePad</div>
 </header>
-<h1>imagePad</h1>
+<h1 id="imagepad">imagePad</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/image-frames.ts"><code>functions/src/image/img-objects/image-frames.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/image-frames.ts"><code>image/src/img-objects/image-frames.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">imagePad&lt;T extends RasterImage&gt;(image: T, widths: number | readonly [readonly [number, number], readonly [number, number]], padding: ImagePadding = 0): T</code></pre>
+<pre><code class="language-ts">imagePad&lt;T extends RasterImage&gt;(image: T, widths: number | readonly [readonly [number, number], readonly [number, number]], padding?: ImagePadding): T</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/borderDimensions.html"><code>borderDimensions</code></a> · <a href="../i-1/imageAssemble.html"><code>imageAssemble</code></a> · <a href="../i-1/imageCompose.html"><code>imageCompose</code></a> · <a href="../i-1/imageCrop.html"><code>imageCrop</code></a> · <a href="imagePartition.html"><code>imagePartition</code></a> · <a href="imageReflect.html"><code>imageReflect</code></a> · <a href="imageResize.html"><code>imageResize</code></a> · <a href="../i-3/imageTake.html"><code>imageTake</code></a></p>
 <p>Adds or removes border lines (Wolfram <code>ImagePad</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imagePad(image, widths, padding?)</code> extends (or with negative widths removes) the borders by <code>[[top, bottom], [left, right]]</code> or one integer; <code>padding</code> is a constant or a boundary mode name (default <code>0</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>One row added below, one column on the left.</p>
 <pre><code class="language-ts">imagePad(
   [[1, 2]],
@@ -68,7 +68,7 @@ th { background: var(--surface); }
     [1, 0],
   ]
 ); // =&gt; [[0,1,2],[0,0,0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-q/padarray.html"><code>padarray</code></a> is the MATLAB N-D form.</p>
 </div>
 </body>

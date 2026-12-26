@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; gcdExtended</div>
 </header>
-<h1>gcdExtended</h1>
+<h1 id="gcdextended">gcdExtended</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/predicates.ts"><code>functions/src/numbertheory/parity-1662/predicates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,16 +58,16 @@ gcdExtended(a: bigint, b: bigint): GcdExtendedResult&lt;bigint&gt;
 gcdExtended(a: number | bigint, b: number | bigint): GcdExtendedResult&lt;number&gt; | GcdExtendedResult&lt;bigint&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../c-e/compositeQ.html"><code>compositeQ</code></a> · <a href="../c-e/coprimeQ.html"><code>coprimeQ</code></a> · <a href="../c-e/divisible.html"><code>divisible</code></a> · <a href="../c-e/divisorSum.html"><code>divisorSum</code></a> · <a href="../c-e/evenQ.html"><code>evenQ</code></a> · <a href="factorIntegerPower.html"><code>factorIntegerPower</code></a> · <a href="../i-l/isElementOf.html"><code>isElementOf</code></a> · <a href="../i-l/isPrimitiveRoot.html"><code>isPrimitiveRoot</code></a></p>
 <p>Compute the gcd of two integers together with Bézout coefficients.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>gcdExtended(a, b)</code> returns <code>{ gcd, u, v }</code> with <code>a·u + b·v = gcd</code> and <code>gcd &gt;= 0</code>.</li><li>The extended Euclidean algorithm works on numbers or bigints; the two arguments must have the same type.</li><li><code>gcdExtended(0, 0)</code> returns <code>{ gcd: 0, u: 0, v: 0 }</code>; non-safe number inputs throw <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">gcdExtended(12, 18); // =&gt; {&quot;gcd&quot;:6,&quot;u&quot;:-1,&quot;v&quot;:1}
 gcdExtended(240, 46); // =&gt; {&quot;gcd&quot;:2,&quot;u&quot;:-9,&quot;v&quot;:47}</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">gcdExtended(0, 0); // =&gt; {&quot;gcd&quot;:0,&quot;u&quot;:0,&quot;v&quot;:0}
 gcdExtended(12n, 18n); // =&gt; {&quot;gcd&quot;:6n,&quot;u&quot;:-1n,&quot;v&quot;:1n}</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-l/linearDiophantine.html"><code>linearDiophantine</code></a>, which builds on the Bézout coefficients, <a href="../c-e/coprimeQ.html"><code>coprimeQ</code></a> for a gcd-1 test, and <a href="../p-q/quotientRemainder.html"><code>quotientRemainder</code></a> for the division step.</p>
 </div>
 </body>

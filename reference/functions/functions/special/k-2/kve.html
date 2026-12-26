@@ -48,28 +48,30 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; kve</div>
 </header>
-<h1>kve</h1>
+<h1 id="kve">kve</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/bessel/bessel-scaled-derivatives.ts"><code>functions/src/special/bessel/bessel-scaled-derivatives.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">kve(args_0: number, args_1: number): number
-kve(args_0: number, args_1: Float64Array&lt;ArrayBufferLike&gt;): Float64Array&lt;ArrayBufferLike&gt;
-kve(args_0: Complex, args_1: Complex): Complex
-kve(args_0: bigint | Fraction | BigNumber, args_1: number): number
-kve(args_0: number, args_1: bigint | Fraction | BigNumber): number
-kve(args_0: bigint | Fraction | BigNumber, args_1: bigint | Fraction | BigNumber): number
+<pre><code class="language-ts">kve(args_0: Complex, args_1: Complex): Complex
+kve(args_0: Complex, args_1: number): Complex
+kve(args_0: bigint | BigNumber | Fraction, args_1: bigint | BigNumber | Fraction): number
+kve(args_0: bigint | BigNumber | Fraction, args_1: number): number
 kve(args_0: number, args_1: Complex): Complex
-kve(args_0: Complex, args_1: number): Complex</code></pre>
+kve(args_0: number, args_1: Float64Array&lt;ArrayBufferLike&gt;): Float64Array&lt;ArrayBufferLike&gt;
+kve(args_0: number, args_1: bigint | BigNumber | Fraction): number
+kve(args_0: number, args_1: number): number
+kve(...args: unknown[]): number | Complex | Float64Array&lt;ArrayBufferLike&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../h-1/h2vp.html"><code>h2vp</code></a> · <a href="../h-1/hankel1e.html"><code>hankel1e</code></a> · <a href="../h-1/hankel2e.html"><code>hankel2e</code></a> · <a href="../i-1/i0e.html"><code>i0e</code></a> · <a href="../i-1/i1e.html"><code>i1e</code></a> · <a href="../i-2/ive.html"><code>ive</code></a> · <a href="../i-2/ivp.html"><code>ivp</code></a> · <a href="../j/jve.html"><code>jve</code></a></p>
 <p>Exponentially scaled modified Bessel function of the second kind: <code>exp(z) K_nu(z)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>This is <code>scipy.special.kve</code>, the same function as <code>besselKe</code>. The scaling removes the <code>exp(-Re z)</code> decay of <code>K_nu</code>, so the value is finite where the raw <code>K</code> underflows to <code>0</code>.</li><li>Returns a <code>number</code> for a real argument and a <code>Complex</code> for a complex one.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">kve(1, 10); // =&gt; 0.4107665705957887</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">kve(1, new Complex(2, 2)).re; // =&gt; 0.7284662866196544</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../j/jve.html"><code>jve</code></a>, <a href="../i-2/ive.html"><code>ive</code></a>.</p>
 </div>
 </body>

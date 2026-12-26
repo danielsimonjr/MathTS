@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; spmak</div>
 </header>
-<h1>spmak</h1>
+<h1 id="spmak">spmak</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/bspline-ops.ts"><code>functions/src/numeric/splines-and-interpolation/bspline-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,13 +58,13 @@ spmak(knots: readonly [SplineVectorInput, SplineVectorInput], coefs: readonly (r
 spmak(knots: SplineVectorInput | readonly [SplineVectorInput, SplineVectorInput], coefs: SplineVectorInput | readonly (readonly number[])[]): BForm | BForm2D</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/Binterp.html"><code>Binterp</code></a> · <a href="../m/make_interp_spline.html"><code>make_interp_spline</code></a> · <a href="../s-2/spap2.html"><code>spap2</code></a> · <a href="../s-2/spapi.html"><code>spapi</code></a> · <a href="../s-2/spaps.html"><code>spaps</code></a> · <a href="../s-2/spcrv.html"><code>spcrv</code></a> · <a href="../s-2/splev.html"><code>splev</code></a> · <a href="splrep.html"><code>splrep</code></a></p>
 <p>B-form constructor from knots and coefficients (MATLAB <code>spmak</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>spmak(knots, coefs)</code> assembles the B-spline form: the knot vector (clamped endpoints allowed) and the coefficient vector or matrix in the <code>B</code> convention; <code>augknt</code>/<code>aptknt</code> upstream of the knots.</li><li>The result <code>{ form, knots, coefs, number, order, dim }</code> is the object the <code>fn*</code> suite and the descriptor readers take.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">spmak([0, 0, 0, 1, 1, 1], [1, 2, 3]); // =&gt; { form: 'B-', knots: [0, 0, 0, 1, 1, 1], coefs: [1, 2, 3], number: 3, order: 3, dim: 1 }</code></pre>
-<h2>See Also</h2>
-<p><code>unmkpp</code> and <code>fnbrk</code> read forms back, and <code>brk2knt</code> expands the knots.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../t-w/unmkpp.html"><code>unmkpp</code></a> and <a href="../f-2/fnbrk.html"><code>fnbrk</code></a> read forms back, and <a href="../b-1/brk2knt.html"><code>brk2knt</code></a> expands the knots.</p>
 </div>
 </body>
 </html>

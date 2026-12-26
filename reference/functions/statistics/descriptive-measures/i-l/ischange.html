@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; ischange</div>
 </header>
-<h1>ischange</h1>
+<h1 id="ischange">ischange</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/outliers-extrema.ts"><code>statistics/src/descriptive-measures/outliers-extrema.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,12 +57,12 @@ th { background: var(--surface); }
 ischange(x: readonly (readonly number[])[], method?: ChangeMethod, opts?: IsChangeOptions): boolean[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../d-h/filloutliers.html"><code>filloutliers</code></a> · <a href="islocalmax.html"><code>islocalmax</code></a> · <a href="islocalmax2.html"><code>islocalmax2</code></a> · <a href="islocalmin.html"><code>islocalmin</code></a> · <a href="islocalmin2.html"><code>islocalmin2</code></a> · <a href="isoutlier.html"><code>isoutlier</code></a> · <a href="../p-r/rmoutliers.html"><code>rmoutliers</code></a></p>
 <p>Locate abrupt changepoints in a series (<code>ischange</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Partitions the input into segments by dynamic programming / PELT, minimizing segment cost plus penalty; <code>true</code> marks the start of each new regime and <code>mask[0]</code> is always <code>false</code>.</li><li>The statistic is <code>'mean'</code> (default), <code>'variance'</code>, or <code>'linear'</code> (slope/intercept regression).</li><li><code>{ threshold }</code> scales the penalty (default <code>1</code>; larger gives fewer changepoints) and <code>{ maxNumChanges }</code> caps the count exactly; the two are mutually exclusive.</li><li><code>{ minDistance }</code> sets the minimum segment length (default <code>1</code> for <code>'mean'</code>, <code>2</code> otherwise) and <code>{ dim }</code> reduces a 2D input.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ischange([1, 1, 1, 5, 5, 5]); // =&gt; [false, false, false, true, false, false]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="islocalmax.html"><code>islocalmax</code></a> marks peaks instead of regime shifts.</p>
 </div>
 </body>

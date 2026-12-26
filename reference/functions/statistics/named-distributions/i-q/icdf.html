@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">named-distributions</a> &rsaquo; icdf</div>
 </header>
-<h1>icdf</h1>
+<h1 id="icdf">icdf</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/named-distributions/by-name.ts"><code>statistics/src/named-distributions/by-name.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">icdf(dist: Distribution | string, p: NumericArg, ...params: NumericArg[]): NumericResult</code></pre>
 <p><strong>See Also:</strong> <a href="../b-h/distributionByName.html"><code>distributionByName</code></a> · <a href="../b-h/distributionNames.html"><code>distributionNames</code></a> · <a href="../r-w/randomFromDist.html"><code>randomFromDist</code></a></p>
 <p>Inverse cdf in the MATLAB name form: <code>icdf(name, p, ...params)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>icdf(name, p, ...params)</code> reads the quantile through <code>distributionByName</code>; a distribution object works the same way, as <code>inverseCDF</code> reads it.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">icdf('Normal', 0.975, 0, 1); // =&gt; 1.9599639845400538
 icdf(normalDist(0, 1), 0.5); // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../../distribution-api/b-i/inverseCDF.html"><code>inverseCDF</code></a> is the Wolfram name; <a href="../b-h/distributionByName.html"><code>distributionByName</code></a> resolves the family.</p>
 </div>
 </body>

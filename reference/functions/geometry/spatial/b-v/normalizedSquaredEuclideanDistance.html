@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">spatial</a> &rsaquo; normalizedSquaredEuclideanDistance</div>
 </header>
-<h1>normalizedSquaredEuclideanDistance</h1>
+<h1 id="normalizedsquaredeuclideandistance">normalizedSquaredEuclideanDistance</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/spatial/normalized-distance.ts"><code>geometry/src/spatial/normalized-distance.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">normalizedSquaredEuclideanDistance(u: readonly number[] | Float64Array, v: readonly number[] | Float64Array): number</code></pre>
 <p>Normalized squared Euclidean distance of two vectors (Mathematica parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Computes <code>|c(u) − c(v)|² / (2·(|c(u)|² + |c(v)|²))</code> with <code>c(x) = x − mean(x)</code>; the result lies in <code>[0, 1]</code>.</li><li>Two constant vectors give <code>0</code> (the spread test returns early, so no division by zero happens); both inputs empty also gives <code>0</code>.</li><li>Inputs are validated: both must be numeric arrays of equal length, and any non-finite element yields <code>NaN</code>.</li><li>The squares are scaled by the largest element magnitude, so extreme magnitudes neither overflow nor underflow.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">normalizedSquaredEuclideanDistance([1, 2, 3], [1, 2, 3]); // =&gt; 0</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">normalizedSquaredEuclideanDistance([1, 2], [2, 1]); // =&gt; 1
 normalizedSquaredEuclideanDistance([3, 3], [3, 3]); // =&gt; 0</code></pre>
 <p>Opposite centered vectors saturate at <code>1</code>; constant vectors give <code>0</code> even when unequal to each other's mean.</p>
-<h2>See Also</h2>
-<p><code>CorrelationDistance</code> and <code>CosineDistance</code> are the normalized dissimilarities of <code>scipy.spatial.distance</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="CorrelationDistance.html"><code>CorrelationDistance</code></a> and <a href="CosineDistance.html"><code>CosineDistance</code></a> are the normalized dissimilarities of <code>scipy.spatial.distance</code>.</p>
 </div>
 </body>
 </html>

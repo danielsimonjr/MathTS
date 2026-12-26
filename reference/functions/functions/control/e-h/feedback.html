@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; feedback</div>
 </header>
-<h1>feedback</h1>
+<h1 id="feedback">feedback</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/interconnect.ts"><code>functions/src/control/interconnect.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -59,13 +59,13 @@ feedback(sys1: DelaySystemInput, sys2: DelayStateSpaceModel, sign?: 1 | -1): Del
 feedback(sys1: DelaySystemInput, sys2?: DelaySystemInput | number, sign: 1 | -1 = -1): LtiModel | DelayStateSpaceModel</code></pre>
 <p><strong>See Also:</strong> <a href="../a-c/connect.html"><code>connect</code></a> · <a href="../p-r/parallel.html"><code>parallel</code></a> · <a href="../s-1/seriesConnect.html"><code>seriesConnect</code></a> · <a href="../s-1/systemsModelFeedbackConnect.html"><code>systemsModelFeedbackConnect</code></a> · <a href="../s-2/systemsModelSeriesConnect.html"><code>systemsModelSeriesConnect</code></a></p>
 <p>Feedback interconnection of a forward path and a feedback path.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>feedback(sys1, sys2, sign)</code> closes the loop, with <code>sys2</code> defaulting to unity and <code>sign</code> to <code>-1</code> for negative feedback.</li><li>A positive <code>sign</code> gives positive feedback.</li><li>Sample delays in the loop become states; a continuous delay throws unless a <a href="../d/delayss.html"><code>delayss</code></a> model is passed.</li><li>Incompatible sample times, an improper model, a dimension mismatch or a singular algebraic loop throws <code>RangeError</code>.</li><li>Unity negative feedback on <code>1/(s+1)</code> gives <code>1/(s+2)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">feedback(tf([1], [1, 1])).den; // =&gt; [1,2]
 feedback(tf([1], [1, 1]), 2, -1).den; // =&gt; [1,3]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-1/seriesConnect.html"><code>seriesConnect</code></a>, <a href="../p-r/parallel.html"><code>parallel</code></a>, <a href="../a-c/connect.html"><code>connect</code></a>, <a href="../s-1/systemsModelFeedbackConnect.html"><code>systemsModelFeedbackConnect</code></a>.</p>
 </div>
 </body>

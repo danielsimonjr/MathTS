@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; chbpnt</div>
 </header>
-<h1>chbpnt</h1>
+<h1 id="chbpnt">chbpnt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/knots.ts"><code>functions/src/numeric/splines-and-interpolation/knots.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">chbpnt(t: SplineVectorInput, k: number, tol = 1e-10): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a/aptknt.html"><code>aptknt</code></a> · <a href="../a/augknt.html"><code>augknt</code></a> · <a href="../a/aveknt.html"><code>aveknt</code></a> · <a href="../b-1/brk2knt.html"><code>brk2knt</code></a> · <a href="../j-k/knt2brk.html"><code>knt2brk</code></a> · <a href="../j-k/knt2mlt.html"><code>knt2mlt</code></a> · <a href="../n/newknt.html"><code>newknt</code></a> · <a href="../o/optknt.html"><code>optknt</code></a></p>
 <p>Chebyshev-Demko points of a spline space (MATLAB <code>chbpnt</code>).</p>
-<h2>Details</h2>
-<ul><li><code>chbpnt(t, k)</code> computes for the spline space <code>S(k, t)</code> (order <code>k</code>, knots <code>t</code>) the <code>n = t.length - k</code> sites where the Chebyshev spline of that space equioscillates, by a Remez exchange started from the <a href="../a/aveknt.html"><code>aveknt</code></a> abscissae.</li><li>The sites are the good interpolation sites for the space; with them, [<code>spapi</code>(../s-2/spapi.md) reproduces polynomials of degree up to <code>n - 1</code> without oscillation.</li><li><code>t</code> must be a clamped non-decreasing knot sequence; <code>tol</code> (default <code>1e-10</code>) stops the alternation loop.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>chbpnt(t, k)</code> computes for the spline space <code>S(k, t)</code> (order <code>k</code>, knots <code>t</code>) the <code>n = t.length - k</code> sites where the Chebyshev spline of that space equioscillates, by a Remez exchange started from the <a href="../a/aveknt.html"><code>aveknt</code></a> abscissae.</li><li>The sites are the good interpolation sites for the space; with them, <a href="../s-2/spapi.html"><code>spapi</code></a> reproduces polynomials of degree up to <code>n - 1</code> without oscillation.</li><li><code>t</code> must be a clamped non-decreasing knot sequence; <code>tol</code> (default <code>1e-10</code>) stops the alternation loop.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>For a cubic space with a single interior knot at <code>0.5</code>, one alternation site:</p>
 <pre><code class="language-ts">chbpnt([0, 0, 0.5, 1, 1], 4); // =&gt; [0.5]</code></pre>
 <p>Three interior knots give three sites:</p>
 <pre><code class="language-ts">chbpnt([0, 0, 0.25, 0.5, 0.75, 1, 1], 4); // =&gt; [0.25, 0.7499999999911171, 0.75]</code></pre>
-<h2>See Also</h2>
-<p><a href="../o/optknt.html"><code>optknt</code></a> gives the alternative good-interpolation sites, and [<code>spapi</code>(../s-2/spapi.md) consumes either set.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../o/optknt.html"><code>optknt</code></a> gives the alternative good-interpolation sites, and <a href="../s-2/spapi.html"><code>spapi</code></a> consumes either set.</p>
 </div>
 </body>
 </html>

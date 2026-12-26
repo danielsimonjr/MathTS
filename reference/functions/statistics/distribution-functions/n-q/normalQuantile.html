@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-functions</a> &rsaquo; normalQuantile</div>
 </header>
-<h1>normalQuantile</h1>
+<h1 id="normalquantile">normalQuantile</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-functions/cdf-quantile.ts"><code>statistics/src/distribution-functions/cdf-quantile.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">normalQuantile(p: number, mu?: number, sigma?: number) =&gt; number</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/betaCDF.html"><code>betaCDF</code></a> · <a href="../a-b/betaQuantile.html"><code>betaQuantile</code></a> · <a href="../c-e/cauchyCDF.html"><code>cauchyCDF</code></a> · <a href="../c-e/cauchyPDF.html"><code>cauchyPDF</code></a> · <a href="../c-e/cauchyQuantile.html"><code>cauchyQuantile</code></a> · <a href="../c-e/chiSquaredCDF.html"><code>chiSquaredCDF</code></a> · <a href="../c-e/chiSquaredQuantile.html"><code>chiSquaredQuantile</code></a> · <a href="../c-e/chiSquaredSF.html"><code>chiSquaredSF</code></a></p>
 <p>Standard (or general) normal quantile (inverse CDF) with location <code>mu</code> (default <code>0</code>) and scale <code>sigma</code> (default <code>1</code>).</p>
-<h2>Details</h2>
-<ul><li>Delegates to the normal distribution's <code>quantile</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li>For an interior probability <code>p</code>, multiply the standard normal quantile by <code>sigma</code> and add <code>mu</code>. The median is always <code>mu</code>, regardless of the positive standard deviation.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">normalQuantile(0.975); // =&gt; 1.9599639845400538
 normalQuantile(0.5, 2, 3); // =&gt; 2</code></pre>
-<h2>See Also</h2>
-<p><a href="../r-w/studentTQuantile.html"><code>studentTQuantile</code></a> adds heavy tails, and <code>normalDist().quantile</code> the object form.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../r-w/studentTQuantile.html"><code>studentTQuantile</code></a> adds heavy tails. <a href="../../families/n-o/normalDist.html"><code>normalDist</code></a> provides a quantile method on the distribution object.</p>
 </div>
 </body>
 </html>

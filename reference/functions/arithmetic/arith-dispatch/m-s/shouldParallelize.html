@@ -48,26 +48,26 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">arith-dispatch</a> &rsaquo; shouldParallelize</div>
 </header>
-<h1>shouldParallelize</h1>
+<h1 id="shouldparallelize">shouldParallelize</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/arith-dispatch/pool-lifecycle.ts"><code>arithmetic/src/arith-dispatch/pool-lifecycle.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">shouldParallelize(elementCount: i32): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="../a-l/getComputePool.html"><code>getComputePool</code></a> · <a href="../a-l/initializePool.html"><code>initializePool</code></a> · <a href="../t-v/terminatePool.html"><code>terminatePool</code></a></p>
-<p>Check whether an element count exceeds the pool's parallel threshold.</p>
-<h2>Details</h2>
-<ul><li><code>shouldParallelize(elementCount)</code> delegates to <code>computePool.shouldParallelize</code>.</li><li>The result depends on the pool configuration and the size of the input.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">shouldParallelize(1); // =&gt; false
-shouldParallelize(100000000); // =&gt; true</code></pre>
-<h3>Scope</h3>
-<pre><code class="language-ts">typeof shouldParallelize(1000); // =&gt; 'boolean'</code></pre>
-<h3>Properties &amp; Relations</h3>
-<pre><code class="language-ts">shouldParallelize(1) === false; // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>initializePool</code>, <code>getComputePool</code>, and <code>terminatePool</code>.</p>
+<p>Check whether the shared pool can dispatch a task of the given size.</p>
+<h2 id="details">Details</h2>
+<ul><li>This one-argument check uses the global <code>thresholdElements</code> setting. A positive count at or above that threshold is eligible when the pool is enabled, active and outside deterministic mode.</li><li>This check reports eligibility. It does not submit a task or start workers.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<p>Compare the two sides of the threshold with parallel execution enabled.</p>
+<pre><code class="language-ts">await initializePool();
+const n = getComputePool().getConfig().thresholdElements;
+const decisions = [shouldParallelize(n - 1), shouldParallelize(n)];
+await terminatePool();
+decisions; // =&gt; [false, true]</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../a-l/initializePool.html"><code>initializePool</code></a>, <a href="../a-l/getComputePool.html"><code>getComputePool</code></a>, and <a href="../t-v/terminatePool.html"><code>terminatePool</code></a>.</p>
 </div>
 </body>
 </html>

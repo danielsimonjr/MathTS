@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">tests-of-significance</a> &rsaquo; multipleComparison</div>
 </header>
-<h1>multipleComparison</h1>
+<h1 id="multiplecomparison">multipleComparison</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/tests-of-significance/multiple-comparison.ts"><code>statistics/src/tests-of-significance/multiple-comparison.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">multipleComparison(pValues: f64[], method?: 'bonferroni' | 'holm' | 'bh' | 'by'): f64[]</code></pre>
 <p>Multiple-comparison p-value correction: Bonferroni, Holm, Benjamini-Hochberg or Benjamini-Yekutieli.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>multipleComparison(pValues, method?)</code> corrects the p-values with 'bonferroni', 'holm' (step-down), 'bh' (the default) or 'by'; the result is one corrected p-value per input.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">multipleComparison([0.01, 0.02, 0.3]); // =&gt; [0.03, 0.03, 0.3]
 multipleComparison([0.01, 0.02, 0.3], 'bonferroni'); // =&gt; [0.03, 0.06, 0.8999999999999999]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../../matlab-inference/k-z/multcompare.html"><code>multcompare</code></a> compares means with simultaneous intervals instead of p-values.</p>
 </div>
 </body>

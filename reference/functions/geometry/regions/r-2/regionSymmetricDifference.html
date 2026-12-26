@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; regionSymmetricDifference</div>
 </header>
-<h1>regionSymmetricDifference</h1>
+<h1 id="regionsymmetricdifference">regionSymmetricDifference</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-queries/region-convert.ts"><code>geometry/src/regions/region-queries/region-convert.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">regionSymmetricDifference(...regions: RegionInput[]): GeometricRegionSpec</code></pre>
 <p><strong>See Also:</strong> <a href="../r-1/regionConvert.html"><code>regionConvert</code></a> · <a href="regionResize.html"><code>regionResize</code></a></p>
 <p>Points lying in an odd number of the regions (Mathematica <code>RegionSymmetricDifference</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Two or more bounded full-dimensional regions; the result is closed.</li><li>Polygons, polyhedra and boxes give exact polygons, polyhedra or meshes; a disk with a polygon or another disk gives an exact region with circular arcs.</li><li>Other solids keep exact membership, with measure and distances from a grid mesh (relative error about <code>1e-3</code> in 2-D and <code>1e-2</code> in 3-D).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const sd = regionSymmetricDifference(Disk([0, 0], 1), Disk([1, 0], 1));
 sd.contains([2, 0]); // =&gt; true
 sd.contains([0.5, 0]); // =&gt; false</code></pre>
-<h2>See Also</h2>
-<p><code>RegionDifference</code>, <code>RegionUnion</code>, and <code>regionConvert</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../r-1/RegionDifference.html"><code>RegionDifference</code></a>, <a href="../r-1/RegionUnion.html"><code>RegionUnion</code></a>, and <a href="../r-1/regionConvert.html"><code>regionConvert</code></a>.</p>
 </div>
 </body>
 </html>

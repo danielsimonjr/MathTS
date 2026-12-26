@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; frd</div>
 </header>
-<h1>frd</h1>
+<h1 id="frd">frd</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/model-data/frequency-data.ts"><code>functions/src/control/model-data/frequency-data.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">frd(responseOrSys: FrequencyResponseInput | EvaluableSystem, freq: ControlVectorInput, options: FrdOptions = {}): FrequencyResponseDataModel</code></pre>
 <p><strong>See Also:</strong> <a href="evalfr.html"><code>evalfr</code></a> · <a href="frdata.html"><code>frdata</code></a></p>
 <p>Create a frequency-response data model.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>frd(response, freq, options)</code> stores measured samples, given as <code>h[k]</code> or <code>response[k][output][input]</code>.</li><li><code>frd(sys, w)</code> samples any LTI, delay or descriptor model, multi-channel and discrete-time models included, and folds the model delays into the response.</li><li>Frequencies are in rad/s unless <code>options.frequencyUnit</code> says otherwise.</li><li><code>options</code> also sets the sample time, the channel names and the delays.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">frd(tf([1], [1, 1]), [0, 1]).response[1][0][0]; // =&gt; {&quot;re&quot;:0.5,&quot;im&quot;:-0.5}</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="frdata.html"><code>frdata</code></a>, <a href="evalfr.html"><code>evalfr</code></a>, <a href="freqresp.html"><code>freqresp</code></a>.</p>
 </div>
 </body>

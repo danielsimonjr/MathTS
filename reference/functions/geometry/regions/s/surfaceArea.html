@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; surfaceArea</div>
 </header>
-<h1>surfaceArea</h1>
+<h1 id="surfacearea">surfaceArea</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-base.ts"><code>geometry/src/regions/region-base.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">surfaceArea(target: RegionObject | AlphaShape | AlphaShapeLike | Triangulation | Polyshape | MassPropertyShape): number</code></pre>
 <p><strong>See Also:</strong> <a href="../r-1/Region.html"><code>Region</code></a> · <a href="../r-1/RegionDimension.html"><code>RegionDimension</code></a> · <a href="SignedRegionDistance.html"><code>SignedRegionDistance</code></a> · <a href="../i-l/isRegionObject.html"><code>isRegionObject</code></a> · <a href="../t-y/volume.html"><code>volume</code></a></p>
 <p>Surface area (boundary measure) of a region or shape.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>For a <code>RegionObject</code> this is <code>region.boundaryMeasure()</code>; for supported shapes it dispatches through the mass-properties kernel.</li><li>Accepts region objects, <code>AlphaShape</code>, <code>Triangulation</code>, <code>Polyshape</code> and mass-property shape descriptors.</li><li>Use <code>volume</code> for the intrinsic measure of a solid.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">surfaceArea(Ball([0, 0, 0], 1)); // =&gt; 12.566370614359174
 surfaceArea(Disk()); // =&gt; 3.141592653589793</code></pre>
-<h2>See Also</h2>
-<p><code>volume</code>, <code>regionBounds</code>, and <code>boundaryMesh</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../t-y/volume.html"><code>volume</code></a>, <a href="../r-1/regionBounds.html"><code>regionBounds</code></a>, and <a href="../a-b/boundaryMesh.html"><code>boundaryMesh</code></a>.</p>
 </div>
 </body>
 </html>

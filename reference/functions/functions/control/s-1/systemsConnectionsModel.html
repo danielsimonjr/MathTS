@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; systemsConnectionsModel</div>
 </header>
-<h1>systemsConnectionsModel</h1>
+<h1 id="systemsconnectionsmodel">systemsConnectionsModel</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/system-algebra/block-operations.ts"><code>functions/src/control/system-algebra/block-operations.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">systemsConnectionsModel(systems: readonly LtiModelInput[], connections: readonly SystemConnection[], inputs: readonly SystemPort[], outputs: readonly SystemPort[]): StateSpaceModel</code></pre>
 <p><strong>See Also:</strong> <a href="../a-c/appendSystems.html"><code>appendSystems</code></a> · <a href="../d/dualSystemsModel.html"><code>dualSystemsModel</code></a> · <a href="../l-m/lft.html"><code>lft</code></a> · <a href="systemsModelDelete.html"><code>systemsModelDelete</code></a> · <a href="systemsModelExtract.html"><code>systemsModelExtract</code></a> · <a href="systemsModelMerge.html"><code>systemsModelMerge</code></a> · <a href="systemsModelParallelConnect.html"><code>systemsModelParallelConnect</code></a> · <a href="../s-2/systemsModelStateFeedbackConnect.html"><code>systemsModelStateFeedbackConnect</code></a></p>
 <p>Connect several systems by a list of signals.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>A connection is <code>{ from: [system, output], to: [system, input], gain }</code>, and several signals into one input add up.</li><li><code>inputs</code> and <code>outputs</code> list the external ports as <code>[system, channel]</code> pairs.</li><li>All systems must share a sample time, and the result is a state-space model of the network.</li><li>Connections use zero-based system and channel indices.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const C = tf([2], [1, 0]);
 const G = tf([1], [1, 1]);
 const cl = systemsConnectionsModel(
@@ -72,7 +72,7 @@ const cl = systemsConnectionsModel(
   [[1, 0]]
 );
 cl.inputs; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-c/connect.html"><code>connect</code></a>, <a href="../l-m/lft.html"><code>lft</code></a>, <a href="systemsModelParallelConnect.html"><code>systemsModelParallelConnect</code></a>.</p>
 </div>
 </body>

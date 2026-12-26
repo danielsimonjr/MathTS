@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; gaussLaguerreIntegrate</div>
 </header>
-<h1>gaussLaguerreIntegrate</h1>
+<h1 id="gausslaguerreintegrate">gaussLaguerreIntegrate</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/quadrature/weighted-gauss-nodes.ts"><code>functions/src/numeric/quadrature/weighted-gauss-nodes.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">gaussLaguerreIntegrate(f: (x: number) =&gt; number, n: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="gaussHermiteIntegrate.html"><code>gaussHermiteIntegrate</code></a> · <a href="../r-1/rootsChebyshevC.html"><code>rootsChebyshevC</code></a> · <a href="../r-1/rootsChebyshevT.html"><code>rootsChebyshevT</code></a> · <a href="../r-1/rootsChebyshevU.html"><code>rootsChebyshevU</code></a> · <a href="../r-1/rootsHermite.html"><code>rootsHermite</code></a> · <a href="../r-1/rootsJacobi.html"><code>rootsJacobi</code></a> · <a href="../r-1/rootsLaguerre.html"><code>rootsLaguerre</code></a></p>
 <p>Gauss-Laguerre quadrature with the exponential decay weight.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>gaussLaguerreIntegrate(f, n)</code> approximates the integral over <code>[0, Infinity)</code> of <code>exp(-x) f(x)</code> with <code>n</code> Laguerre-node weights, exact for polynomials up to degree <code>2n - 1</code>.</li><li>Only <code>f</code> is passed; the decay weight is part of the rule.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Integrate <code>x^2 e^{-x}</code>, which equals <code>2</code>:</p>
 <pre><code class="language-ts">gaussLaguerreIntegrate((x) =&gt; x * x, 5); // =&gt; 2.0000000000000036</code></pre>
-<h2>See Also</h2>
-<p><a href="gaussHermiteIntegrate.html"><code>gaussHermiteIntegrate</code></a> weights the whole line, and <code>definiteIntegral</code> reaches <code>[0, Infinity)</code> with general integrands.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="gaussHermiteIntegrate.html"><code>gaussHermiteIntegrate</code></a> weights the whole line, and <a href="../d/definiteIntegral.html"><code>definiteIntegral</code></a> reaches <code>[0, Infinity)</code> with general integrands.</p>
 </div>
 </body>
 </html>

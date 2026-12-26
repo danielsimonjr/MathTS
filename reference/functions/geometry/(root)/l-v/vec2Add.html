@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">(root)</a> &rsaquo; vec2Add</div>
 </header>
-<h1>vec2Add</h1>
+<h1 id="vec2add">vec2Add</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/kernels.generated.ts"><code>geometry/src/kernels.generated.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,19 +56,19 @@ th { background: var(--surface); }
 <pre><code class="language-ts">vec2Add(out: Out, a: In, b: In, outOff?: number, aOff?: number, bOff?: number): Out</code></pre>
 <p><strong>See Also:</strong> <a href="mat3Inverse.html"><code>mat3Inverse</code></a> · <a href="mat3MulVec.html"><code>mat3MulVec</code></a> · <a href="mat3Multiply.html"><code>mat3Multiply</code></a> · <a href="mat3Transpose.html"><code>mat3Transpose</code></a> · <a href="quatConjugate.html"><code>quatConjugate</code></a> · <a href="quatIntegrate.html"><code>quatIntegrate</code></a> · <a href="quatMultiply.html"><code>quatMultiply</code></a> · <a href="quatNormalize.html"><code>quatNormalize</code></a></p>
 <p>Adds two 2-vectors component-wise, writing the sum into a caller-supplied output array.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>out</code>, <code>a</code> and <code>b</code> are two-component flat arrays (<code>ArrayLike&lt;number&gt;</code>); <code>out</code> can be the same array as <code>a</code> or <code>b</code>.</li><li>Reads and writes support offsets: <code>vec2Add(out, a, b, outOff, aOff, bOff)</code> treats <code>a[aOff]</code>, <code>a[aOff+1]</code> as the first operand.</li><li>The kernel is allocation-free and branch-free; the result is written exactly where <code>outOff</code> points, leaving the rest of <code>out</code> untouched.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">vec2Add([0, 0], [1, 2], [3, 4]); // =&gt; [4, 6]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const out = [9, 9, 9, 9];
 vec2Add(out, [1, 2], [3, 4], 2); // write at offset 2
 out; // =&gt; [9, 9, 4, 6]</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <ul><li>The arrays are flat pairs; a nested <code>[[x], [y]]</code> shape is not accepted.</li></ul>
-<h2>See Also</h2>
-<p><code>vec2Sub</code>, <code>vec2Scale</code>, <code>vec2ScaleAndAdd</code> share the out-first kernel pattern.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="vec2Sub.html"><code>vec2Sub</code></a>, <a href="vec2Scale.html"><code>vec2Scale</code></a>, <a href="vec2ScaleAndAdd.html"><code>vec2ScaleAndAdd</code></a> share the out-first kernel pattern.</p>
 </div>
 </body>
 </html>

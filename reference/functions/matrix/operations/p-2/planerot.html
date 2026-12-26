@@ -48,24 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; planerot</div>
 </header>
-<h1>planerot</h1>
+<h1 id="planerot">planerot</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/decompositions-1703/lu-qr-updates.ts"><code>matrix/src/operations/decompositions-1703/lu-qr-updates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">planerot(x: readonly number[] | Float64Array): PlanerotResult</code></pre>
-<p><strong>See Also:</strong> <a href="../j-l/luFactor.html"><code>luFactor</code></a> · <a href="../j-l/lu_factor.html"><code>lu_factor</code></a> · <a href="../q-r/qrDelete.html"><code>qrDelete</code></a> · <a href="../q-r/qrInsert.html"><code>qrInsert</code></a> · <a href="../q-r/qrUpdate.html"><code>qrUpdate</code></a> · <a href="../q-r/qr_delete.html"><code>qr_delete</code></a> · <a href="../q-r/qr_insert.html"><code>qr_insert</code></a> · <a href="../q-r/qr_update.html"><code>qr_update</code></a></p>
+<p><strong>See Also:</strong> <a href="../l/luFactor.html"><code>luFactor</code></a> · <a href="../l/lu_factor.html"><code>lu_factor</code></a> · <a href="../q-r/qrDelete.html"><code>qrDelete</code></a> · <a href="../q-r/qrInsert.html"><code>qrInsert</code></a> · <a href="../q-r/qrUpdate.html"><code>qrUpdate</code></a> · <a href="../q-r/qr_delete.html"><code>qr_delete</code></a> · <a href="../q-r/qr_insert.html"><code>qr_insert</code></a> · <a href="../q-r/qr_update.html"><code>qr_update</code></a></p>
 <p>Build the Givens plane rotation zeroing the second entry of a 2-vector.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>planerot(x)</code> returns <code>{ G, y }</code> for a 2-element input: <code>G</code> is the <code>2 × 2</code> Givens rotation with <code>G·x = y = [r, 0]</code> (<code>r = hypot(x0, x1)</code>), and it is the identity when <code>x1 = 0</code>.</li></ul>
-<h2>Options</h2>
-<ul><li>None.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">planerot([3, 4]).y; // =&gt; [5, 0]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">planerot([3, 4]).G; // =&gt; [[0.6, 0.8], [-0.8, 0.6]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../q-r/qrUpdate.html"><code>qrUpdate</code></a> and <a href="../q-r/qrDelete.html"><code>qrDelete</code></a> apply the same rotations block-wise, and <a href="../c-2/cossin.html"><code>cossin</code></a> factors orthogonal matrices.</p>
 </div>
 </body>

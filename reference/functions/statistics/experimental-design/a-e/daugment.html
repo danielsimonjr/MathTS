@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">experimental-design</a> &rsaquo; daugment</div>
 </header>
-<h1>daugment</h1>
+<h1 id="daugment">daugment</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/experimental-design/optimal-designs.ts"><code>statistics/src/experimental-design/optimal-designs.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">daugment(startDesign: readonly (readonly number[])[], numRuns: number, model?: DoeModelSpec, opts?: Omit&lt;CordExchOptions, 'initDesign'&gt;): DAugmentResult</code></pre>
 <p><strong>See Also:</strong> <a href="candexch.html"><code>candexch</code></a> · <a href="candgen.html"><code>candgen</code></a> · <a href="cordexch.html"><code>cordexch</code></a> · <a href="dcovary.html"><code>dcovary</code></a> · <a href="../f-q/optimalDOE.html"><code>optimalDOE</code></a> · <a href="../r-w/rowexch.html"><code>rowexch</code></a></p>
 <p>D-optimal augmentation of an existing design with fixed original runs.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>daugment(startDesign, numRuns, model?, opts?)</code> appends <code>numRuns</code> runs by coordinate exchange while the original runs stay fixed; the result carries <code>settings</code>, <code>addedSettings</code>, <code>modelMatrix</code>, <code>logDet</code> and <code>dEfficiency</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">daugment(
   [
     [1, -1],
@@ -68,7 +68,7 @@ th { background: var(--surface); }
   2,
   'linear'
 ).addedSettings.length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="cordexch.html"><code>cordexch</code></a> starts from scratch.</p>
 </div>
 </body>

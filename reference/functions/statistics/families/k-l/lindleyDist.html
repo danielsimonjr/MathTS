@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; lindleyDist</div>
 </header>
-<h1>lindleyDist</h1>
+<h1 id="lindleydist">lindleyDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/closed-form-families/lifetime-laws.ts"><code>statistics/src/families/closed-form-families/lifetime-laws.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">lindleyDist(delta: number): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="../h-j/inverseChiSquaredDist.html"><code>inverseChiSquaredDist</code></a> · <a href="../m/maxwellDist.html"><code>maxwellDist</code></a> · <a href="../m/minStableDist.html"><code>minStableDist</code></a> · <a href="../r/reciprocalInverseGaussianDist.html"><code>reciprocalInverseGaussianDist</code></a> · <a href="../r/reflectedWeibullDist.html"><code>reflectedWeibullDist</code></a> · <a href="../s/shiftedExponentialDist.html"><code>shiftedExponentialDist</code></a> · <a href="../s/shiftedGammaDist.html"><code>shiftedGammaDist</code></a> · <a href="../s/shiftedGompertzDist.html"><code>shiftedGompertzDist</code></a></p>
 <p>Continuous Lindley distribution: a mixture of an exponential law and a gamma(2) law of the same rate.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The rate <code>delta</code> must be positive.</li><li>The density is <code>delta^2/(1+delta) (1+x) e^(-delta x)</code> on <code>[0, Infinity)</code>.</li><li>The mean is <code>(delta+2)/(delta (1+delta))</code>; <code>lindleyDist(1).mean</code> is <code>1.5</code>.</li><li>The mode is <code>(1-delta)/delta</code> for <code>delta &lt; 1</code> and <code>0</code> otherwise.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">lindleyDist(1).mean; // =&gt; 1.5
 lindleyDist(1).variance; // =&gt; 1.75
 lindleyDist(1).pdf(1); // =&gt; 0.36787944117144233
 lindleyDist(1).cdf(1); // =&gt; 0.4481808382428365</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e-f/exponentialDist.html"><code>exponentialDist</code></a>, <a href="../g/gammaDist.html"><code>gammaDist</code></a>, <a href="../s/shiftedExponentialDist.html"><code>shiftedExponentialDist</code></a>, and <a href="../g/gompertzMakehamDist.html"><code>gompertzMakehamDist</code></a>.</p>
 </div>
 </body>

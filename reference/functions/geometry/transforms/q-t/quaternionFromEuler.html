@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">transforms</a> &rsaquo; quaternionFromEuler</div>
 </header>
-<h1>quaternionFromEuler</h1>
+<h1 id="quaternionfromeuler">quaternionFromEuler</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/transforms/quaternion.ts"><code>geometry/src/transforms/quaternion.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -57,17 +57,16 @@ th { background: var(--surface); }
 quaternionFromEuler(a: VectorMatrix): OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="quaternionConjugate.html"><code>quaternionConjugate</code></a> · <a href="quaternionExp.html"><code>quaternionExp</code></a> · <a href="quaternionFromAxisAngle.html"><code>quaternionFromAxisAngle</code></a> · <a href="quaternionFromRotationMatrix.html"><code>quaternionFromRotationMatrix</code></a> · <a href="quaternionInverse.html"><code>quaternionInverse</code></a> · <a href="quaternionLog.html"><code>quaternionLog</code></a> · <a href="quaternionMultiply.html"><code>quaternionMultiply</code></a> · <a href="quaternionNormalize.html"><code>quaternionNormalize</code></a></p>
 <p>Unit quaternion for ZYX intrinsic Euler angles <code>[roll, pitch, yaw]</code> in radians.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Builds <code>q = qz(yaw)·qy(pitch)·qx(roll)</code> — the aerospace yaw-pitch-roll sequence, the inverse of <code>quaternionToEuler</code>.</li><li>All three angles must be finite; non-finite inputs throw.</li><li>The result is a unit quaternion by construction, so no normalization is needed.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">quaternionFromEuler([0, 0, Math.PI / 2]); // =&gt; [0.7071067811865476, 0, 0, 0.7071067811865475]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>The round trip holds:</p>
-<pre><code class="language-ts">quaternionToEuler(quaternionFromEuler([0.1, 0.2, 0.3]));
-// =&gt; [0.1, 0.20000000000000004, 0.30000000000000004]</code></pre>
-<h2>See Also</h2>
-<p><code>quaternionToEuler</code> inverts the conversion; <code>rollPitchYawAngles</code> reads fixed-axis angles from a matrix.</p>
+<pre><code class="language-ts">quaternionToEuler(quaternionFromEuler([0.1, 0.2, 0.3])); // =&gt; [0.1, 0.20000000000000004, 0.30000000000000004]</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="quaternionToEuler.html"><code>quaternionToEuler</code></a> inverts the conversion; <a href="rollPitchYawAngles.html"><code>rollPitchYawAngles</code></a> reads fixed-axis angles from a matrix.</p>
 </div>
 </body>
 </html>

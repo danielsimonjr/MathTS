@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; builtInMutation</div>
 </header>
-<h1>builtInMutation</h1>
+<h1 id="builtinmutation">builtInMutation</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/evolution/scalar-mutations.ts"><code>functions/src/scalar/evolution/scalar-mutations.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">builtInMutation(name: MutationWeightKey, weight: number = DEFAULT_MUTATION_WEIGHTS[name]): AbstractMutation</code></pre>
 <p>One built-in mutation as an <code>AbstractMutation</code> object, with its default weight or a weight override.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>builtInMutation(name, weight?)</code> returns an <code>OperatorMutation</code> whose <code>apply</code> delegates to the tree-edit operator of <code>name</code>; <code>weight</code> defaults to <code>DEFAULT_MUTATION_WEIGHTS[name]</code>.</li><li><code>name</code> accepts the eleven <code>MutationWeightKey</code> strings (<code>'rotateTree'</code>, <code>'addNode'</code>, <code>'deleteNode'</code>, <code>'mutateOperator'</code>, <code>'identity'</code>, <code>'swapOperands'</code>, <code>'mutateFeature'</code>, <code>'mutateConstant'</code>, <code>'insertNode'</code>, <code>'simplifyConstants'</code>, <code>'randomizeTree'</code>); an unknown name throws <code>RangeError</code>.</li><li><code>simplifyConstants</code> and <code>identity</code> mutations are marked <code>alwaysAccepted: true</code>, so an evolution that can reject a mutation keeps them.</li><li>The returned object is for <code>searchScalars</code> / <code>SymbolicRegressor</code> mutation lists — call <code>.apply(node, rng, ctx)</code> for the operator behaviour of the same name.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">builtInMutation('addNode').name; // =&gt; 'addNode'
 builtInMutation('addNode').weight; // =&gt; 2.47
 builtInMutation('addNode').alwaysAccepted; // =&gt; false
 builtInMutation('identity').alwaysAccepted; // =&gt; true</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <pre><code class="language-ts">builtInMutation('simplifyConstants').weight === DEFAULT_MUTATION_WEIGHTS.simplifyConstants; // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../t-z/weightedMutation.html"><code>weightedMutation</code></a> for the weighted draw over all operators, and <a href="../g-n/identityMutation.html"><code>identityMutation</code></a>.</p>
 </div>
 </body>

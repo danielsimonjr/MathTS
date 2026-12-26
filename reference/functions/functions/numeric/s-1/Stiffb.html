@@ -48,25 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; Stiffb</div>
 </header>
-<h1>Stiffb</h1>
+<h1 id="stiffb">Stiffb</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode/mathcad-ode.ts"><code>functions/src/numeric/ode/mathcad-ode.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">Stiffb(y0: number | ScientificVector, x1: number, x2: number, npoints: number, D: (x: number, y: number[]) =&gt; number[] | number, J?: ((x: number, y: number[]) =&gt; number[][]) | MathcadStiffOptions, options?: MathcadStiffOptions): MathcadODESolu...
-Stiffb(f: ForcingFunction | ((t: number, y: number[]) =&gt; number[] | number), tspan: [number, number], y0: number | number[], options?: MathcadStiffOptions): MathcadODESolution
-Stiffb(...args: unknown[]): MathcadODESolution</code></pre>
+<pre><code class="language-ts">Stiffb(y0: number | ScientificVector, x1: number, x2: number, npoints: number, D: (x: number, y: number[]) =&gt; number[] | number, J?: ((x: number, y: number[]) =&gt; number[][]) | MathcadStiffOptions, options?: MathcadStiffOptions): MathcadODESolution
+Stiffb(f: ForcingFunction | ((t: number, y: number[]) =&gt; number[] | number), tspan: [number, number], y0: number | number[], options?: MathcadStiffOptions): MathcadODESolution</code></pre>
 <p><strong>See Also:</strong> <a href="Stiffr.html"><code>Stiffr</code></a> · <a href="sbval.html"><code>sbval</code></a> · <a href="../s-3/statespace.html"><code>statespace</code></a></p>
 <p>Stiff Bulirsch-Stoer semi-implicit integrator (Mathcad <code>Stiffb</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>Stiffb(y0, x1, x2, npoints, D, J?, options?)</code> integrates stiff systems with the semi-implicit Bulirsch-Stoer scheme, sampling <code>npoints + 1</code> uniform points as <code>{ t, y, matrix }</code>; the MathTS form <code>Stiffb(f, tspan, y0, options?)</code> runs adaptively instead.</li><li>An analytic Jacobian rides on <code>J</code>; the method treats the stiff directions implicitly through it.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A very stiff decay holds near zero past the transient:</p>
 <pre><code class="language-ts">Stiffb([-0.5], 0, 1, 4, (t, y) =&gt; [-1000 * y[0]]).t; // =&gt; [0, 0.25, 0.5, 0.75, 1]
 Stiffb([-0.5], 0, 1, 4, (t, y) =&gt; [-1000 * y[0]]).y[1].length; // =&gt; 1</code></pre>
-<h2>See Also</h2>
-<p><code>Stiffr</code> runs the Rosenbrock variant, and <code>AdamsBDF</code> switches automatically.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="Stiffr.html"><code>Stiffr</code></a> runs the Rosenbrock variant, and <a href="../a/AdamsBDF.html"><code>AdamsBDF</code></a> switches automatically.</p>
 </div>
 </body>
 </html>

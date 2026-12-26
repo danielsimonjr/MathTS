@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; invGaussDist</div>
 </header>
-<h1>invGaussDist</h1>
+<h1 id="invgaussdist">invGaussDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/inverse-gaussian.ts"><code>statistics/src/families/inverse-gaussian.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">invGaussDist(mu: number, lambda: number): Distribution</code></pre>
 <p>Inverse-Gaussian (Wald) distribution with mean <code>mu</code> and shape <code>lambda</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The mean <code>mu</code> and shape <code>lambda</code> must both be positive.</li><li>The mean is <code>mu</code> directly (not the SciPy shifted mean); the variance is <code>mu^3/lambda</code>.</li><li>The skewness is <code>3 sqrt(mu/lambda)</code> and the excess kurtosis is <code>15 mu/lambda</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">invGaussDist(1, 1).pdf(1); // =&gt; 0.3989422804014327
 invGaussDist(1, 1).cdf(1); // =&gt; 0.6681020012231713
 invGaussDist(1, 1).mean; // =&gt; 1
 invGaussDist(1, 1).variance; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-o/normalDist.html"><code>normalDist</code></a>, <a href="../r/reciprocalInverseGaussianDist.html"><code>reciprocalInverseGaussianDist</code></a>, <a href="../n-o/normalInverseGaussianDist.html"><code>normalInverseGaussianDist</code></a>, and <a href="../g/generalizedInverseGaussianDist.html"><code>generalizedInverseGaussianDist</code></a>.</p>
 </div>
 </body>

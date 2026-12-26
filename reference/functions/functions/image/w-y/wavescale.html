@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; wavescale</div>
 </header>
-<h1>wavescale</h1>
+<h1 id="wavescale">wavescale</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-transform/wavelet-2d.ts"><code>functions/src/image/img-transform/wavelet-2d.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-transform/wavelet-2d.ts"><code>image/src/img-transform/wavelet-2d.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">wavescale(image: Image2D, n: number, min: number, max: number, options: Wave2dOptions = {}): number[][]</code></pre>
+<pre><code class="language-ts">wavescale(image: Image2D, n: number, min: number, max: number, options?: Wave2dOptions): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../i-5/iwave2d.html"><code>iwave2d</code></a> · <a href="wave2d.html"><code>wave2d</code></a></p>
 <p>Wavelet coefficients arranged for display (Mathcad <code>wavescale</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>wavescale(image, n, min, max, options?)</code> runs <a href="wave2d.html"><code>wave2d</code></a> and rescales every sub-image into <code>[min, max]</code> so the whole coefficient image displays on one range; <code>max &gt;= min</code>.</li><li><code>options.wavelet</code> selects the bank.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>One displayed level keeps the image shape.</p>
 <pre><code class="language-ts">wavescale(
   [
@@ -70,7 +70,7 @@ th { background: var(--surface); }
   0,
   1
 ).length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="wave2d.html"><code>wave2d</code></a> gives the raw coefficients.</p>
 </div>
 </body>

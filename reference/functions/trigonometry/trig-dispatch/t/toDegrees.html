@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">trig-dispatch</a> &rsaquo; toDegrees</div>
 </header>
-<h1>toDegrees</h1>
+<h1 id="todegrees">toDegrees</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-trigonometry"><code>@danielsimonjr/mathts-trigonometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/trigonometry/src/trig-dispatch/trigonometry.ts"><code>trigonometry/src/trig-dispatch/trigonometry.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,19 +60,21 @@ toDegrees(x: number[]): number[]
 toDegrees(x: number[][]): number[][]
 toDegrees(x: readonly ElementwiseLeaf[]): unknown[]
 toDegrees(x: DenseMatrix): DenseMatrix
-toDegrees(x: SparseMatrix): SparseMatrix</code></pre>
+toDegrees(x: SparseMatrix): SparseMatrix
+toDegrees(x: TrigMatrix): TrigMatrix
+toDegrees(x: unknown): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../a/acos.html"><code>acos</code></a> · <a href="../a/acosh.html"><code>acosh</code></a> · <a href="../a/acot.html"><code>acot</code></a> · <a href="../a/acsc.html"><code>acsc</code></a> · <a href="../a/asec.html"><code>asec</code></a> · <a href="../a/asin.html"><code>asin</code></a> · <a href="../a/asinh.html"><code>asinh</code></a> · <a href="../a/atan.html"><code>atan</code></a></p>
 <p>Convert radians to degrees.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Multiplies by <code>180 / Math.PI</code>; supports <code>number</code>, <code>Fraction</code>, <code>Float64Array</code>, nested <code>Array</code>, and <code>Matrix</code> inputs.</li><li>A <code>Fraction</code> argument is read as its numeric value.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">toDegrees(Math.PI); // =&gt; 180
 toDegrees(Math.PI / 2); // =&gt; 90</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">toDegrees(toRadians(45)) === 45; // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>toRadians</code> for the inverse conversion.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="toRadians.html"><code>toRadians</code></a> for the inverse conversion.</p>
 </div>
 </body>
 </html>

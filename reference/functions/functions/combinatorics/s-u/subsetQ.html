@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; subsetQ</div>
 </header>
-<h1>subsetQ</h1>
+<h1 id="subsetq">subsetQ</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/list-sets.ts"><code>functions/src/combinatorics/list-sets.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">subsetQ&lt;T&gt;(list1: readonly T[], list2: readonly T[], test?: (a: T, b: T) =&gt; boolean): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="symmetricDifference.html"><code>symmetricDifference</code></a> · <a href="uniqueElements.html"><code>uniqueElements</code></a></p>
 <p>Test whether one list contains every element of another.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>subsetQ(list1, list2)</code> is true when every element of <code>list2</code> occurs in <code>list1</code>; the superset comes first, as in Wolfram.</li><li>Repeats do not matter, so <code>[1, 2, 3]</code> contains <code>[3, 1, 1]</code>.</li><li>An optional equality predicate supports case-insensitive or otherwise custom comparisons.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">subsetQ([1, 2, 3], [3, 1, 1]); // =&gt; true
 subsetQ([3, 1], [1, 2, 3]); // =&gt; false</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">subsetQ([], []); // =&gt; true
 subsetQ(['A', 'b'], ['a'], (x, y) =&gt; x.toLowerCase() === y.toLowerCase()); // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-e/containsAll.html"><code>containsAll</code></a> for the same set test, <a href="../c-e/containsOnly.html"><code>containsOnly</code></a> for the reverse inclusion, and <a href="symmetricDifference.html"><code>symmetricDifference</code></a> for the elements that differ.</p>
 </div>
 </body>

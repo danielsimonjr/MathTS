@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; parallelRomberg</div>
 </header>
-<h1>parallelRomberg</h1>
+<h1 id="parallelromberg">parallelRomberg</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/integration.ts"><code>functions/src/typed/integration.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -62,12 +62,12 @@ th { background: var(--surface); }
 ): Promise&lt;number&gt;;</code></pre>
 <p><strong>See Also:</strong> <a href="../g/gaussQuad.html"><code>gaussQuad</code></a> · <a href="parallelGaussQuad.html"><code>parallelGaussQuad</code></a> · <a href="../r-2/romberg.html"><code>romberg</code></a> · <a href="../s-2/simpson.html"><code>simpson</code></a> · <a href="../s-2/simpsonF64.html"><code>simpsonF64</code></a> · <a href="../t-1/trapz.html"><code>trapz</code></a> · <a href="../u-v/validateClosureSource.html"><code>validateClosureSource</code></a></p>
 <p>Romberg integration with optional worker fan-out; the async entry point.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>f</code>, <code>a</code>, <code>b</code>, <code>tol</code> — As <a href="../r-2/romberg.html"><code>romberg</code></a>; <code>options.workerCount &gt; 1</code> divides <code>[a, b]</code> into sub-domains, each integrated with a 5-point rule.</li><li>Returns a <code>Promise&lt;number&gt;</code>; without a ready pool, the synchronous <a href="../r-2/romberg.html"><code>romberg</code></a> result returns.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">// `await parallelRomberg((x) =&gt; Math.sin(x), 0, Math.PI, 1e-12, { workerCount: 4 })` gives about 2.</code></pre>
-<h2>See Also</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">await parallelRomberg((x) =&gt; x * x, 0, 3); // =&gt; 9</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r-2/romberg.html"><code>romberg</code></a> is the synchronous form.</p>
 </div>
 </body>

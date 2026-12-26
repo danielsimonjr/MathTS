@@ -48,25 +48,25 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; fillmissing</div>
 </header>
-<h1>fillmissing</h1>
+<h1 id="fillmissing">fillmissing</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/missing-data.ts"><code>statistics/src/descriptive-measures/missing-data.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">fillmissing(data: NumericVec, method: FillMissingMethod, valueOrOpts?: number | readonly [number, number] | FillMissingOptions, opts?: FillMissingOptions): number[]
 fillmissing(data: readonly (readonly number[])[], method: FillMissingMethod, valueOrOpts?: number | readonly [number, number] | FillMissingOptions, opts?: FillMissingOptions): number[][]</code></pre>
-<p><strong>See Also:</strong> <a href="../a-c/allbetween.html"><code>allbetween</code></a> · <a href="../a-c/anymissing.html"><code>anymissing</code></a> · <a href="fillmissing2.html"><code>fillmissing2</code></a> · <a href="../i-l/isbetween.html"><code>isbetween</code></a> · <a href="../i-l/ismissing.html"><code>ismissing</code></a> · <a href="../p-r/rmmissing.html"><code>rmmissing</code></a> · <a href="../s/standardizeMissing.html"><code>standardizeMissing</code></a></p>
+<p><strong>See Also:</strong> <a href="../_-c/allbetween.html"><code>allbetween</code></a> · <a href="../_-c/anymissing.html"><code>anymissing</code></a> · <a href="fillmissing2.html"><code>fillmissing2</code></a> · <a href="../i-l/isbetween.html"><code>isbetween</code></a> · <a href="../i-l/ismissing.html"><code>ismissing</code></a> · <a href="../p-r/rmmissing.html"><code>rmmissing</code></a> · <a href="../s/standardizeMissing.html"><code>standardizeMissing</code></a></p>
 <p>Fill missing entries of a numeric array by interpolation or window statistics (<code>fillmissing</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Methods: <code>'previous'</code>, <code>'next'</code>, <code>'nearest'</code>, <code>'linear'</code>, <code>'spline'</code>, <code>'pchip'</code>, <code>'makima'</code>, <code>'movmean'</code>, <code>'movmedian'</code>, and <code>'constant'</code>.</li><li><code>{ constant }</code> supplies the <code>'constant'</code> value; <code>{ window }</code> sizes <code>'movmean'</code>/<code>'movmedian'</code>; <code>{ samplePoints }</code> sets the x-axis of the interpolation; <code>{ endValues }</code> controls the boundary (<code>'extrap'</code> to extrapolate, <code>'nearest'</code>, <code>'previous'</code>, <code>'next'</code>, <code>'none'</code>, or a numeric constant).</li><li><code>{ maxGap }</code> leaves gaps wider than the limit unfilled; <code>{ missingLocations }</code> overrides the missing mask; <code>{ dim }</code> fills down columns (default) or across rows.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">fillmissing([1, NaN, 3], 'linear'); // =&gt; [1, 2, 3]
 fillmissing([1, NaN, 3], 'constant', 0); // =&gt; [1, 0, 3]
 fillmissing([1, NaN, 3], 'movmean', 3); // =&gt; [1, 2, 3]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">fillmissing([1, NaN, 3, NaN, 5], 'spline'); // =&gt; [1, 2, 3, 4, 5]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="fillmissing2.html"><code>fillmissing2</code></a> treats 2-D grids, and <a href="../p-r/rmmissing.html"><code>rmmissing</code></a> drops the entries instead.</p>
 </div>
 </body>

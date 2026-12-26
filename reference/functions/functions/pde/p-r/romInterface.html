@@ -48,22 +48,32 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; romInterface</div>
 </header>
-<h1>romInterface</h1>
+<h1 id="rominterface">romInterface</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-solvers/craig-bampton.ts"><code>functions/src/pde/pde-solvers/craig-bampton.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">romInterface(model: unknown, regionType: PDERegionTypeInput, regionID: number | readonly number[]): PDEROMInterface</code></pre>
 <p>Reduced-order model interface for one structural region.</p>
-<h2>Details</h2>
-<ul><li><code>romInterface(model, regionType, regionID)</code> builds a <code>PDEROMInterface</code> over the listed region of a structural model, the handle <code>reducePDEModel</code> uses for the Craig–Bampton component-mode synthesis.</li><li>The interface fixes the region's interior degrees of freedom and exposes the reduced matrices to the caller.</li></ul>
-<h2>Examples</h2>
-<pre><code class="language-ts">try {
+<h2 id="details">Details</h2>
+<ul><li><code>romInterface(model, regionType, regionID)</code> selects mesh nodes for a Craig–Bampton reduction. Pass an <code>FEMesh</code> directly or generate the model’s mesh before calling.</li><li>Supply one region ID or a list of IDs. The returned <code>Nodes</code> array contains the sorted, unique node indices across the selected regions.</li><li>A selection with no mesh nodes raises a <code>RangeError</code>.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<p>Collect the shared corner of two edges only once.</p>
+<pre><code class="language-ts">const model = femodel({ Geometry: { shape: 'rectangle', x: [0, 1], y: [0, 1] } });
+model.generateMesh({ Hmax: 0.5 });
+const joint = romInterface(model, 'Edge', [1, 2]);
+joint.RegionID; // =&gt; [1, 2]
+joint.Nodes.length &gt; 0 &amp;&amp; new Set(joint.Nodes).size === joint.Nodes.length; // =&gt; true</code></pre>
+<h3 id="possible-issues">Possible Issues</h3>
+<pre><code class="language-ts">let rejected = false;
+try {
   romInterface(null, 'Cell', 1);
 } catch (e) {
-  e instanceof TypeError; // =&gt; true
-}</code></pre>
-<h2>See Also</h2>
+  rejected = e instanceof TypeError;
+}
+rejected; // =&gt; true</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="reducePDEModel.html"><code>reducePDEModel</code></a> writes the reduced model, and <a href="../e-f/femodel.html"><code>femodel</code></a>.</p>
 </div>
 </body>

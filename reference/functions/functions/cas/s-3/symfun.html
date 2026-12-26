@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; symfun</div>
 </header>
-<h1>symfun</h1>
+<h1 id="symfun">symfun</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-toolbox/sym-function-types.ts"><code>functions/src/cas/symbolic-toolbox/sym-function-types.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">symfun(formula: SymInput, inputs: SymInput | readonly SymInput[], name = 'f'): SymFunction</code></pre>
 <p><strong>See Also:</strong> <a href="../s-2/symFunType.html"><code>symFunType</code></a></p>
 <p>A symbolic function object.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>symfun(formula, inputs?, name?)</code> builds a <code>SymFunction</code> from the expression and the ordered argument names; <code>call(...)</code> applies it, and <code>argnames</code> and <code>formula</code> read it. The formula can hold other variables besides the inputs.</li><li>The inputs are required for an expression that holds variables.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">symfun('x^2 + y^2', ['x', 'y'], 'f').call(2, 3).expr; // =&gt; '13'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-1/argnames.html"><code>argnames</code></a>, <a href="../f-2/formula.html"><code>formula</code></a>, <a href="../s-2/symFunType.html"><code>symFunType</code></a>, <a href="../s-4/syms.html"><code>syms</code></a></p>
 </div>
 </body>

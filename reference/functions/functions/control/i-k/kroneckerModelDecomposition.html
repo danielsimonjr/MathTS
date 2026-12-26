@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; kroneckerModelDecomposition</div>
 </header>
-<h1>kroneckerModelDecomposition</h1>
+<h1 id="kroneckermodeldecomposition">kroneckerModelDecomposition</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/model-data/descriptor.ts"><code>functions/src/control/model-data/descriptor.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">kroneckerModelDecomposition(sys: LtiModelInput | DescriptorStateSpaceModel): KroneckerModelDecompositionResult</code></pre>
 <p><strong>See Also:</strong> <a href="../d/descriptorStateSpace.html"><code>descriptorStateSpace</code></a> · <a href="../d/dss.html"><code>dss</code></a> · <a href="../d/dss2ss.html"><code>dss2ss</code></a> · <a href="../d/dssdata.html"><code>dssdata</code></a></p>
 <p>Kronecker decomposition of a descriptor model into slow and fast subsystems.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Finds <code>P</code> and <code>T</code> with <code>P E T = diag(I, N)</code> and <code>P A T = diag(As, I)</code>, where <code>N</code> is nilpotent.</li><li>Returns <code>{ P, T, sys, slowStates }</code>, where <code>slowStates</code> counts the finite dynamics.</li><li>The pencil <code>s E - A</code> must be regular, or the decomposition is undefined.</li><li>A pure differentiator has no slow state, so <code>slowStates</code> is <code>0</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">kroneckerModelDecomposition(descriptorStateSpace(tf([1, 0], [1]))).slowStates; // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d/descriptorStateSpace.html"><code>descriptorStateSpace</code></a>, <a href="../d/dss.html"><code>dss</code></a>, <a href="../d/dss2ss.html"><code>dss2ss</code></a>.</p>
 </div>
 </body>

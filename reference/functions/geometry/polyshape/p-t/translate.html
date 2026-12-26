@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">polyshape</a> &rsaquo; translate</div>
 </header>
-<h1>translate</h1>
+<h1 id="translate">translate</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/polyshape/polyshape.ts"><code>geometry/src/polyshape/polyshape.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">translate(ps: Polyshape, dxOrVec: number | readonly [number, number], dy?: number): Polyshape</code></pre>
 <p><strong>See Also:</strong> <a href="../a-o/addboundary.html"><code>addboundary</code></a> · <a href="../a-o/boundary.html"><code>boundary</code></a> · <a href="../a-o/boundaryshape.html"><code>boundaryshape</code></a> · <a href="../a-o/holes.html"><code>holes</code></a> · <a href="../a-o/inpolygon.html"><code>inpolygon</code></a> · <a href="../a-o/isInterior.html"><code>isInterior</code></a> · <a href="../a-o/ishole.html"><code>ishole</code></a> · <a href="../a-o/isinterior-2.html"><code>isinterior</code></a></p>
 <p>Translates a polyshape by <code>(dx, dy)</code> or <code>[dx, dy]</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>translate(ps, dx, dy)</code> or <code>translate(ps, [dx, dy])</code> shifts every vertex by the offset; offsets must be finite.</li><li>The hole flags and simplified status carry over untouched; a translation never re-simplifies.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const sq = polyshape([
   [0, 0],
   [4, 0],
@@ -67,8 +67,8 @@ th { background: var(--surface); }
   [0, 3],
 ]);
 translate(sq, 1, -1).boundingbox(); // =&gt; { xlim: [1, 5], ylim: [-1, 2] }</code></pre>
-<h2>See Also</h2>
-<p><code>polyScale</code> and <code>polyRotate</code> are the other Euclidean edits; <code>TranslationTransform</code> (transforms) is the general affine object.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="polyScale.html"><code>polyScale</code></a> and <a href="polyRotate.html"><code>polyRotate</code></a> are the other Euclidean edits; <a href="../../transforms/q-t/TranslationTransform.html"><code>TranslationTransform</code></a> (transforms) is the general affine object.</p>
 </div>
 </body>
 </html>

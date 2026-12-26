@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; findSubscripts</div>
 </header>
-<h1>findSubscripts</h1>
+<h1 id="findsubscripts">findSubscripts</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/array-ops/reductions-selection.ts"><code>functions/src/typed/array-ops/reductions-selection.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">findSubscripts(x: ArrayOpsInput, k?: number | ArrayFindOptions, direction?: ArrayFindDirection | ArrayFindOptions, options?: ArrayFindOptions): ArrayFindSubscriptsResult</code></pre>
 <p><strong>See Also:</strong> <a href="../c-2/choose.html"><code>choose</code></a> · <a href="../n-1/nonzero.html"><code>nonzero</code></a> · <a href="../s-1/select.html"><code>select</code></a> · <a href="../w-z/where.html"><code>where</code></a></p>
 <p>Coordinates, linear indices, and values of non-zero elements (MATLAB multi-output <code>find</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>X</code> — Array to search.</li><li><code>k</code>, <code>direction</code>, <code>options</code> — Optional count, <code>'first'</code>/<code>'last'</code> direction, and <code>{ oneBased, order }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">findSubscripts([0, 5, 0, 7]); // =&gt; { coords: [[1, 3]], rows: [0, 0], cols: [1, 3], indices: [1, 3], values: [5, 7] }</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-1/nonzero.html"><code>nonzero</code></a> returns only the coordinates.</p>
 </div>
 </body>

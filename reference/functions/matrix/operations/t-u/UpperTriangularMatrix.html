@@ -48,25 +48,25 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; UpperTriangularMatrix</div>
 </header>
-<h1>UpperTriangularMatrix</h1>
+<h1 id="uppertriangularmatrix">UpperTriangularMatrix</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/special-matrices/mathematica-builders.ts"><code>matrix/src/operations/special-matrices/mathematica-builders.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">UpperTriangularMatrix(A: ComplexOrRealMatrixInput, k?: number): number[][] | Complex[][]</code></pre>
-<p><strong>See Also:</strong> <a href="../a-b/BlockLowerTriangularMatrix.html"><code>BlockLowerTriangularMatrix</code></a> · <a href="../a-b/BlockUpperTriangularMatrix.html"><code>BlockUpperTriangularMatrix</code></a> · <a href="../c-1/CauchyMatrix.html"><code>CauchyMatrix</code></a> · <a href="../g-i/HermitianMatrix.html"><code>HermitianMatrix</code></a> · <a href="../j-l/JordanMatrix.html"><code>JordanMatrix</code></a> · <a href="../j-l/LowerTriangularMatrix.html"><code>LowerTriangularMatrix</code></a> · <a href="../o/OrthogonalMatrix.html"><code>OrthogonalMatrix</code></a> · <a href="../p-1/PermutationMatrix.html"><code>PermutationMatrix</code></a></p>
+<p><strong>See Also:</strong> <a href="../a-b/BlockLowerTriangularMatrix.html"><code>BlockLowerTriangularMatrix</code></a> · <a href="../a-b/BlockUpperTriangularMatrix.html"><code>BlockUpperTriangularMatrix</code></a> · <a href="../c-1/CauchyMatrix.html"><code>CauchyMatrix</code></a> · <a href="../f-h/HermitianMatrix.html"><code>HermitianMatrix</code></a> · <a href="../i-j/JordanMatrix.html"><code>JordanMatrix</code></a> · <a href="../l/LowerTriangularMatrix.html"><code>LowerTriangularMatrix</code></a> · <a href="../n-o/OrthogonalMatrix.html"><code>OrthogonalMatrix</code></a> · <a href="../p-1/PermutationMatrix.html"><code>PermutationMatrix</code></a></p>
 <p>Build an upper-triangular matrix from one triangle of the input.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>UpperTriangularMatrix(A, k?)</code> returns <code>A</code> with entries below the <code>k</code>-th subdiagonal zeroed (<code>k = 0</code> by default keeps the diagonal); a real input gives real entries, and a complex input promotes the whole result to <code>Complex</code> entries.</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>k</code> — keep entries from <code>k</code> subdiagonals below the diagonal (default <code>0</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">UpperTriangularMatrix([
   [1, 2],
   [3, 4],
 ]); // =&gt; [[1, 2], [0, 4]]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">UpperTriangularMatrix(
   [
     [1, 2],
@@ -74,8 +74,8 @@ th { background: var(--surface); }
   ],
   -1
 ); // =&gt; [[1, 2], [3, 4]]</code></pre>
-<h2>See Also</h2>
-<p><a href="../j-l/LowerTriangularMatrix.html"><code>LowerTriangularMatrix</code></a> mirrors the other triangle and <a href="UpperTriangularMatrixQ.html"><code>UpperTriangularMatrixQ</code></a> tests the shape.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../l/LowerTriangularMatrix.html"><code>LowerTriangularMatrix</code></a> mirrors the other triangle and <a href="UpperTriangularMatrixQ.html"><code>UpperTriangularMatrixQ</code></a> tests the shape.</p>
 </div>
 </body>
 </html>

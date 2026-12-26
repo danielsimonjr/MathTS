@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; legval</div>
 </header>
-<h1>legval</h1>
+<h1 id="legval">legval</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/polynomial/orthogonal-series/legendre-series.ts"><code>functions/src/typed/polynomial/orthogonal-series/legendre-series.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">legval(x: number, c: RealSeriesOperand, options?: boolean | SeriesEvalOptions): number
 legval(x: readonly number[] | Float64Array, c: RealSeriesOperand, options?: boolean | SeriesEvalOptions): number[]
-legval(x: SeriesOperand, c: SeriesOperand, options?: boolean | SeriesEvalOptions): SeriesValue | import(&quot;@danielsimonjr/mathts-geom...</code></pre>
+legval(x: SeriesOperand, c: SeriesOperand, options?: boolean | SeriesEvalOptions): SeriesValue | OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="../l-2/leg2poly.html"><code>leg2poly</code></a> · <a href="../l-2/legadd.html"><code>legadd</code></a> · <a href="../l-2/legcompanion.html"><code>legcompanion</code></a> · <a href="../l-2/legder.html"><code>legder</code></a> · <a href="../l-2/legdiv.html"><code>legdiv</code></a> · <a href="../l-2/legfit.html"><code>legfit</code></a> · <a href="../l-2/legfromroots.html"><code>legfromroots</code></a> · <a href="../l-2/leggrid2d.html"><code>leggrid2d</code></a></p>
 <p>Value of a Legendre series at the points <code>x</code> by Clenshaw summation, as <code>numpy.polynomial.legendre.legval</code>. For coefficients of rank 2 or more, the first axis is the degree. By default every series is evaluated at every point (<code>[...c.shape.slice(1), ...x.shape]</code>); <code>tensor: false</code> (or <code>false</code>) broadcasts the points against the series. The <code>domain</code> option maps the points to the window of the family first.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>x</code> — Real or complex point, (nested) array or Matrix of points.</li><li><code>c</code> — Coefficients of <code>P_0, P_1, ...</code>, real or complex, in ascending degree.</li><li><code>options</code> — <code>tensor</code> flag, or <code>{ tensor, domain, window }</code>.</li><li>Returns the values, with the shape of <code>x</code> for one series.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">legval(0.5, [1, 2, 3]); // =&gt; 1.625</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../l-2/legadd.html"><code>legadd</code></a>, <a href="../l-2/legsub.html"><code>legsub</code></a>, <a href="../l-2/legmulx.html"><code>legmulx</code></a>, <a href="../l-2/legmul.html"><code>legmul</code></a> of the same series family.</p>
 </div>
 </body>

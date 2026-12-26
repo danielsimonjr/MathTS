@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; hyperplane</div>
 </header>
-<h1>hyperplane</h1>
+<h1 id="hyperplane">hyperplane</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-primitives.ts"><code>geometry/src/regions/region-primitives.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">hyperplane(normal: readonly number[], offsetOrPoint?: number | readonly number[]): HyperplaneRegion</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/affineHalfSpace.html"><code>affineHalfSpace</code></a> · <a href="../a-b/affineSpace.html"><code>affineSpace</code></a> · <a href="../a-b/annulus.html"><code>annulus</code></a> · <a href="../a-b/boundaryMeshRegionQ.html"><code>boundaryMeshRegionQ</code></a> · <a href="../a-b/boundedRegionQ.html"><code>boundedRegionQ</code></a> · <a href="../c/canonicalizeRegion.html"><code>canonicalizeRegion</code></a> · <a href="../c/cone.html"><code>cone</code></a> · <a href="../c/conicHullRegion.html"><code>conicHullRegion</code></a></p>
 <p>Hyperplane <code>{ x : normal · x == c }</code> (Mathematica <code>Hyperplane</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>hyperplane(normal, c)</code> puts the plane at offset <code>c</code>; <code>hyperplane(normal, p)</code> puts it through the point <code>p</code>. The offset defaults to <code>0</code>.</li><li><code>regionDimension</code> is the ambient dimension minus one; <code>measure()</code> is <code>Infinity</code> in dimension <code>&gt;= 2</code> (a hyperplane has full-dimensional length/area only in 1-D).</li><li><code>contains</code> tests the linear equation within numerical tolerance; the normal must be non-zero.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const hp = hyperplane([1, 2, 3], 5);
 hp.regionDimension; // =&gt; 2
 hyperplane([1, 2, 3], 5).contains([0, 1, 1]); // =&gt; true</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">hyperplane([1, 0, 0], 5).contains([5, 7, -2]); // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>infinitePlane</code>, <code>affineHalfSpace</code>, and <code>HalfLine</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../i-l/infinitePlane.html"><code>infinitePlane</code></a>, <a href="../a-b/affineHalfSpace.html"><code>affineHalfSpace</code></a>, and <a href="HalfLine.html"><code>HalfLine</code></a>.</p>
 </div>
 </body>
 </html>

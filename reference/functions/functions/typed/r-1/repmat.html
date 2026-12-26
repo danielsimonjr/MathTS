@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; repmat</div>
 </header>
-<h1>repmat</h1>
+<h1 id="repmat">repmat</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/array-creation/matrices.ts"><code>functions/src/typed/array-creation/matrices.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">repmat(a: ArrayCreationInput, ...reps: readonly (number | readonly number[])[]): NestedValues&lt;unknown&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../b-2/block.html"><code>block</code></a> · <a href="../d-1/diagMatrix.html"><code>diagMatrix</code></a> · <a href="../d-1/diagflat.html"><code>diagflat</code></a> · <a href="repelem.html"><code>repelem</code></a> · <a href="../t-1/tri.html"><code>tri</code></a></p>
-<p>Tile an array across dimensions (MATLAB <a href="repmat.html"><code>repmat</code></a>).</p>
-<h2>Details</h2>
+<p>Tile an array across dimensions (MATLAB <code>repmat</code>).</p>
+<h2 id="details">Details</h2>
 <ul><li><code>a</code> — Scalar, nested array, TypedArray, or matrix.</li><li><code>reps</code> — <code>repmat(a, n)</code> tiles <code>n × n</code>; <code>repmat(a, m, n, ...)</code> and <code>repmat(a, [m, n, ...])</code> tile per axis.</li><li>A zero repeat count produces an empty tiled-shape array.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">repmat([1, 2], 2); // =&gt; [[1, 2, 1, 2], [1, 2, 1, 2]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="repelem.html"><code>repelem</code></a> repeats per element, <a href="../t-1/tile.html"><code>tile</code></a> is the NumPy-style name.</p>
 </div>
 </body>

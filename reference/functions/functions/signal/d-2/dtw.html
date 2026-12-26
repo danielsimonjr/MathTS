@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; dtw</div>
 </header>
-<h1>dtw</h1>
+<h1 id="dtw">dtw</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/correlation/dtw.ts"><code>functions/src/signal/correlation/dtw.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/correlation/dtw.ts"><code>signal/src/signal/correlation/dtw.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">dtw(a: Vec | Channels, b: Vec | Channels, opts?: DtwOptions): DtwResult</code></pre>
 <p>Dynamic time warping between two sequences.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>dtw(a, b, opts?)</code> aligns the two signals with free steps in either axis or a diagonal pair step, and returns <code>{ distance, path, ix, iy }</code>: the accumulated cost of the optimal warping path, the index pairs from <code>[0, 0]</code> to <code>[n-1, m-1]</code>, and the two paths.</li><li>The local cost of a pair of samples of 1-D signals is <code>|x - y|</code>; <code>{ dist }</code> replaces it.</li><li>A multi-channel input is a matrix with one channel per row, or <code>{ metric }</code> names the cost: <code>'absolute'</code> (sum of absolute differences), <code>'euclidean'</code> (default, root of the sum of squares), <code>'squared'</code> or <code>'symmkl'</code> (symmetric Kullback-Leibler, which needs positive signals).</li><li><code>{ window }</code> is the half-width of the Sakoe-Chiba band in samples, widened to at least <code>|a.length - b.length|</code>; <code>{ maxsamp }</code> keeps the path within that number of samples of the straight line between its ends (MATLAB <code>maxsamp</code>).</li><li>Of several optimal steps the diagonal one wins.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">dtw([1, 2, 3], [1, 2, 2, 3]).distance; // =&gt; 0</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const w = dtw([1, 2, 3], [1, 2, 2, 3]);
 w.path; // =&gt; [[0, 0], [1, 1], [1, 2], [2, 3]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e/edr.html"><code>edr</code></a> counts edits instead of summing a cost, and <a href="../f-2/findsignal.html"><code>findsignal</code></a> searches a signal inside another one.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">matlab-procedures</a> &rsaquo; hmcSampler</div>
 </header>
-<h1>hmcSampler</h1>
+<h1 id="hmcsampler">hmcSampler</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/matlab-procedures/hamiltonian-sampler.ts"><code>statistics/src/matlab-procedures/hamiltonian-sampler.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">hmcSampler(logpdf: LogDensityWithGradient, startPoint: ArrayLike&lt;number&gt;, options?: HmcSamplerOptions &amp; { useNumericalGradient?: false; }): HamiltonianSampler
 hmcSampler(logpdf: LogDensity, startPoint: ArrayLike&lt;number&gt;, options: HmcSamplerOptions &amp; { useNumericalGradient: true; }): HamiltonianSampler</code></pre>
 <p>Hamiltonian Monte Carlo sampler over a log density.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>hmcSampler(logpdf, startPoint, options?)</code>: <code>logpdf</code> returns <code>[logpdf, gradient]</code>, or the density alone with <code>useNumericalGradient: true</code>; <code>stepSize</code>, <code>numSteps</code>, <code>massVector</code> and <code>jitterMethod</code> set the dynamics.</li><li>A usual run is the <code>estimateMAP</code> start point, <code>tuneSampler</code>, then one or more <code>drawSamples</code> chains checked with <code>diagnostics</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const sampler = hmcSampler((x) =&gt; [-(x[0] ** 2) / 2, [-x[0]]], [1]);
 sampler.drawSamples({ numSamples: 500, seed: 1 }).chain.length; // =&gt; 500</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="bootstrp.html"><code>bootstrp</code></a> resamples data instead of a density; <a href="../../matlab-simulation/m-s/mhsample.html"><code>mhsample</code></a> is the Metropolis-Hastings form.</p>
 </div>
 </body>

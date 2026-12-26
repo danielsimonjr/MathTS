@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; binormalDist</div>
 </header>
-<h1>binormalDist</h1>
+<h1 id="binormaldist">binormalDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/multivariate-families/binormal.ts"><code>statistics/src/families/multivariate-families/binormal.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">binormalDist(mu: ArrayLike&lt;number&gt;, sigma: ArrayLike&lt;number&gt;, rho: number): BinormalDistribution</code></pre>
 <p>Bivariate normal distribution.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>mu</code> are the two means, <code>sigma</code> the two standard deviations (positive), and <code>rho</code> in <code>(-1, 1)</code>.</li><li><code>marginal(i)</code> and <code>conditional(i, given)</code> give the univariate laws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">binormalDist([0, 0], [1, 1], 0.5).cdf([0, 0]); // =&gt; 0.3333333333333333
 binormalDist([0, 0], [1, 1], 0.5).rho; // =&gt; 0.5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m/multivariateNormal.html"><code>multivariateNormal</code></a>, <a href="../a-b/beckmannDist.html"><code>beckmannDist</code></a>, <a href="../k-l/logMultinormalDist.html"><code>logMultinormalDist</code></a>, and <a href="../m/marginalDist.html"><code>marginalDist</code></a>.</p>
 </div>
 </body>

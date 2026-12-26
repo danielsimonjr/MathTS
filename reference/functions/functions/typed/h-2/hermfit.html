@@ -48,23 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; hermfit</div>
 </header>
-<h1>hermfit</h1>
+<h1 id="hermfit">hermfit</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/polynomial/orthogonal-series/hermite-series.ts"><code>functions/src/typed/polynomial/orthogonal-series/hermite-series.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">hermfit(x: RealVectorInput, y: readonly number[] | Float64Array, deg: number | readonly number[], options: SeriesFitOptions &amp; { full: true; }): SeriesFitResul...
-hermfit(x: RealVectorInput, y: SeriesOperand, deg: number | readonly number[], options: SeriesFitOptions &amp; { full: true; }): Series...
+<pre><code class="language-ts">hermfit(x: RealVectorInput, y: readonly number[] | Float64Array, deg: number | readonly number[], options: SeriesFitOptions &amp; { full: true; }): SeriesFitResult&lt;number[]&gt;
+hermfit(x: RealVectorInput, y: SeriesOperand, deg: number | readonly number[], options: SeriesFitOptions &amp; { full: true; }): SeriesFitResult
 hermfit(x: readonly number[] | Float64Array, y: readonly number[] | Float64Array, deg: number | readonly number[], options?: SeriesFitOptions &amp; { full?: false; }): number[]
-hermfit(x: RealVectorInput, y: SeriesOperand, deg: number | readonly number[], options?: SeriesFitOptions): SeriesValue | import(&quot;@dani...</code></pre>
+hermfit(x: RealVectorInput, y: SeriesOperand, deg: number | readonly number[], options?: SeriesFitOptions): SeriesValue | OutputMatrix | SeriesFitResult</code></pre>
 <p><strong>See Also:</strong> <a href="../h-1/herm2poly.html"><code>herm2poly</code></a> · <a href="../h-1/hermadd.html"><code>hermadd</code></a> · <a href="../h-1/hermcompanion.html"><code>hermcompanion</code></a> · <a href="../h-1/hermder.html"><code>hermder</code></a> · <a href="../h-1/hermdiv.html"><code>hermdiv</code></a> · <a href="hermfromroots.html"><code>hermfromroots</code></a> · <a href="hermgrid2d.html"><code>hermgrid2d</code></a> · <a href="hermgrid3d.html"><code>hermgrid3d</code></a></p>
 <p>Least-squares fit of a Hermite series to data, as <code>numpy.polynomial.hermite.hermfit</code>. The solve uses the SVD of the Vandermonde matrix with columns of unit norm. NumPy warns about a rank-deficient system; here, read <a href="../r-1/rank.html"><code>rank</code></a> from the result with <code>full: true</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>x</code> — Real sample points.</li><li><code>y</code> — Real or complex data, a vector or one column for each data set.</li><li><code>deg</code> — Largest degree, or a list of the degrees to include.</li><li><code>options</code> — <code>{ w, rcond, full, domain, window }</code>; <code>domain</code> maps <code>x</code> to the window of the family first.</li><li>Returns the coefficients, or a <code>SeriesFitResult</code> with <code>full: true</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">hermfit([0, 1, 2], [1, 5, 9], 1); // =&gt; [1.0000000000000002, 1.9999999999999996]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../h-1/hermadd.html"><code>hermadd</code></a>, <a href="hermsub.html"><code>hermsub</code></a>, <a href="hermmulx.html"><code>hermmulx</code></a>, <a href="hermmul.html"><code>hermmul</code></a> of the same series family.</p>
 </div>
 </body>

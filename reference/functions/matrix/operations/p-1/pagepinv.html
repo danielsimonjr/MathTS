@@ -48,27 +48,27 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; pagepinv</div>
 </header>
-<h1>pagepinv</h1>
+<h1 id="pagepinv">pagepinv</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/batched-page/array-products.ts"><code>matrix/src/operations/batched-page/array-products.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">pagepinv(X: PageArrayInput, options?: PageToleranceOptions): unknown</code></pre>
-<p><strong>See Also:</strong> <a href="../m-n/matvec.html"><code>matvec</code></a> · <a href="../m-n/multiDot.html"><code>multiDot</code></a> · <a href="pagelsqminnorm.html"><code>pagelsqminnorm</code></a> · <a href="../t-u/tensorinv.html"><code>tensorinv</code></a> · <a href="../t-u/tensorsolve.html"><code>tensorsolve</code></a> · <a href="../v-w/vecdot.html"><code>vecdot</code></a> · <a href="../v-w/vecmat.html"><code>vecmat</code></a></p>
+<p><strong>See Also:</strong> <a href="../m/matvec.html"><code>matvec</code></a> · <a href="../m/multiDot.html"><code>multiDot</code></a> · <a href="pagelsqminnorm.html"><code>pagelsqminnorm</code></a> · <a href="../t-u/tensorinv.html"><code>tensorinv</code></a> · <a href="../t-u/tensorsolve.html"><code>tensorsolve</code></a> · <a href="../v-w/vecdot.html"><code>vecdot</code></a> · <a href="../v-w/vecmat.html"><code>vecmat</code></a></p>
 <p>Pseudoinverse of each 2-D page.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>pagepinv(X, options?)</code> computes the Moore-Penrose pseudoinverse of each page of the last two axes; <code>tolerance</code> cuts the singular values per page.</li></ul>
-<h2>Options</h2>
-<ul><li><code>options.tolerance</code> — per-page singular-value cutoff.</li><li><code>options.pageOrder</code> — page-axis selection.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="options">Options</h2>
+<ul><li><code>options.tolerance</code> — per-page singular-value cutoff.</li><li><code>options.pageOrder</code> — <code>'last'</code> (default) treats the final two axes as matrix rows and columns. Use <code>'first'</code> for arrays shaped <code>(rows, columns, ...batch)</code>.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">pagepinv([
   [
     [2, 0],
     [0, 4],
   ],
 ])[0]; // =&gt; [[0.5, 0], [0, 0.25]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="pagelsqminnorm.html"><code>pagelsqminnorm</code></a> solves with it, and <a href="pinvh.html"><code>pinvh</code></a> specializes to Hermitian pages.</p>
 </div>
 </body>

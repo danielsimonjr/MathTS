@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">counting</a> &rsaquo; subfactorial</div>
 </header>
-<h1>subfactorial</h1>
+<h1 id="subfactorial">subfactorial</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/counting/factorial-sequences.ts"><code>statistics/src/counting/factorial-sequences.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -59,13 +59,13 @@ subfactorial(args_0: number): number
 subfactorial(...args: unknown[]): number | bigint | Fraction</code></pre>
 <p><strong>See Also:</strong> <a href="doubleFactorial.html"><code>doubleFactorial</code></a> · <a href="fallingFactorial.html"><code>fallingFactorial</code></a> · <a href="risingFactorial.html"><code>risingFactorial</code></a></p>
 <p>Subfactorial <code>!n</code>, the number of derangements of n items.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>A number gives the correctly rounded double of the exact integer and is <code>Infinity</code> from <code>!171</code> on; a bigint or an integer Fraction gives the exact value.</li><li>The bigint recursion is <code>!n = (n - 1) (!(n - 1) + !(n - 2))</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">subfactorial(4); // =&gt; 9
 subfactorial(5); // =&gt; 44</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="permutations.html"><code>permutations</code></a> counts every order; <a href="bernoulli.html"><code>bernoulli</code></a> gives the next sequence of exact rationals.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; ApartSquareFree</div>
 </header>
-<h1>ApartSquareFree</h1>
+<h1 id="apartsquarefree">ApartSquareFree</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/polynomial-algebra/polynomial-factors.ts"><code>functions/src/cas/polynomial-algebra/polynomial-factors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ApartSquareFree(expr: string | number, variable?: string): string</code></pre>
 <p><strong>See Also:</strong> <a href="../f-1/FactorSquareFreeList.html"><code>FactorSquareFreeList</code></a> · <a href="../f-1/FactorTerms.html"><code>FactorTerms</code></a> · <a href="../f-1/FactorTermsList.html"><code>FactorTermsList</code></a> · <a href="../i-1/IrreduciblePolynomialQ.html"><code>IrreduciblePolynomialQ</code></a></p>
 <p>Partial fractions of a rational expression over the square-free factors of its denominator.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ApartSquareFree(expr, variable?)</code> splits a rational function into a sum whose denominators are powers of the square-free factors of the denominator, without factoring those factors further.</li><li><code>variable</code> is optional when the expression holds one symbol; other symbols are parameters.</li><li>The result is a rational expression that sums back to <code>expr</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ApartSquareFree('(x^3 + 1)/((x^2 - 2)^2*x)'); // =&gt; '(1 - x/4)/(x^2 - 2) + (x/2 + 2)/(x^2 - 2)^2 + 1/(4*x)'</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">ApartSquareFree('(x^2 + 1)/(x*(x - 1)^2)'); // =&gt; '2/(x - 1)^2 + 1/x'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-1/FactorSquareFreeList.html"><code>FactorSquareFreeList</code></a> lists the square-free factors of a polynomial, <a href="../f-1/Factor.html"><code>Factor</code></a> factors a polynomial fully, and <a href="../f-1/FactorTermsList.html"><code>FactorTermsList</code></a> pulls out the factors that do not depend on some variables.</p>
 </div>
 </body>

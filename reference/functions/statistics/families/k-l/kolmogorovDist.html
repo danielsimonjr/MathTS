@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; kolmogorovDist</div>
 </header>
-<h1>kolmogorovDist</h1>
+<h1 id="kolmogorovdist">kolmogorovDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/numeric-families/kolmogorov-laws.ts"><code>statistics/src/families/numeric-families/kolmogorov-laws.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">kolmogorovDist(): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="ksOneSidedDist.html"><code>ksOneSidedDist</code></a> · <a href="ksTwoSidedDist.html"><code>ksTwoSidedDist</code></a></p>
 <p>Kolmogorov distribution, the limit law of <code>sqrt(n) D_n</code>.</p>
-<h2>Details</h2>
-<ul><li>The survival function is <code>2 sum (-1)^(k-1) exp(-2 k^2 x^2)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li>This is the limiting null distribution for the two-sided, one-sample Kolmogorov–Smirnov statistic against a fully specified continuous CDF. Its survival function is <code>2 sum (-1)^(k-1) exp(-2 k^2 x^2)</code> for positive <code>x</code>.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">kolmogorovDist().isf(0.05); // =&gt; 1.3580986393225507
 kolmogorovDist().mean; // =&gt; 0.8687311606361585</code></pre>
-<h2>See Also</h2>
-<p><a href="../k-l/ksTwoSidedDist.html"><code>ksTwoSidedDist</code></a>, <a href="../k-l/ksOneSidedDist.html"><code>ksOneSidedDist</code></a>, <code>kolmogorovSmirnovTest</code>, and <code>andersonDarlingTest</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../k-l/ksTwoSidedDist.html"><code>ksTwoSidedDist</code></a>, <a href="../k-l/ksOneSidedDist.html"><code>ksOneSidedDist</code></a>, <a href="../../tests-of-significance/a-p/kolmogorovSmirnovTest.html"><code>kolmogorovSmirnovTest</code></a>, and <a href="../../tests-of-significance/a-p/andersonDarlingTest.html"><code>andersonDarlingTest</code></a>.</p>
 </div>
 </body>
 </html>

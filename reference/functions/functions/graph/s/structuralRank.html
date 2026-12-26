@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; structuralRank</div>
 </header>
-<h1>structuralRank</h1>
+<h1 id="structuralrank">structuralRank</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1661/csgraph-reordering.ts"><code>functions/src/graph/parity-1661/csgraph-reordering.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">structuralRank(matrix: NativeMatrixInput&lt;number[][]&gt;): number</code></pre>
 <p><strong>See Also:</strong> <a href="../m-o/minWeightFullBipartiteMatching.html"><code>minWeightFullBipartiteMatching</code></a> · <a href="../p-r/reverseCuthillMckee.html"><code>reverseCuthillMckee</code></a> · <a href="../w-y/yen.html"><code>yen</code></a></p>
 <p>Structural rank: the largest rank a matrix with this pattern of non-zero entries can have.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Equals the size of a maximum matching between rows and columns, and bounds the numeric rank from above.</li><li>The matrix may be rectangular, so a square matrix of ones reports its order even though its numeric rank is <code>1</code>.</li><li>An entry of <code>0</code> means no edge in the bipartite graph of rows and columns.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">structuralRank([
   [1, 1],
   [1, 1],
@@ -68,7 +68,7 @@ structuralRank([
   [1, 0],
   [0, 1],
 ]); // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m-o/maximumBipartiteMatching.html"><code>maximumBipartiteMatching</code></a>, <a href="../p-r/reverseCuthillMckee.html"><code>reverseCuthillMckee</code></a>, <a href="../m-o/minWeightFullBipartiteMatching.html"><code>minWeightFullBipartiteMatching</code></a>.</p>
 </div>
 </body>

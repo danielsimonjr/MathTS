@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; deconvlucy</div>
 </header>
-<h1>deconvlucy</h1>
+<h1 id="deconvlucy">deconvlucy</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-deconv/lucy-blind.ts"><code>functions/src/image/img-deconv/lucy-blind.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-deconv/lucy-blind.ts"><code>image/src/img-deconv/lucy-blind.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">deconvlucy(image: Image2D, psf: Image2D, options: DeconvLucyOptions = {}): Image2D</code></pre>
+<pre><code class="language-ts">deconvlucy(image: Image2D, psf: Image2D, options?: DeconvLucyOptions): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="deconvblind.html"><code>deconvblind</code></a></p>
 <p>Richardson-Lucy maximum-likelihood deconvolution with Biggs-Andrews acceleration (MATLAB <code>deconvlucy</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>deconvlucy(image, psf, options?)</code> iterates the accelerated Richardson-Lucy update: reblur the current estimate, form the observed/reblurred ratio, correlate it with the PSF, and divide out the sensitivity <code>corr(psf, weight)</code>.</li><li>From iteration 3 the Biggs-Andrews step extrapolates the next iterate along the last two gradients, with the extrapolation factor clipped to <code>[0, 1]</code>.</li><li>Options: <code>numit</code> (Iteration count, default <code>10</code>), <code>dampar</code> (noise damping threshold, default <code>0</code>; positive values soften the update where the reblurred and observed data disagree), and <code>weight</code> (per-pixel confidence mask matching <code>image</code>, default all ones).</li><li>The image is clamped non-negative on entry and every update stays non-negative; the PSF must fit inside the image.</li><li>Inputs are not mutated; the result is a fresh image.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Ten iterations pull a blurred impulse back to its source pixel.</p>
 <pre><code class="language-ts">deconvlucy(
   [
@@ -74,7 +74,7 @@ th { background: var(--surface); }
   ],
   { numit: 10 }
 ); // =&gt; [[0,0,0],[0,1,0],[0,0,0]]</code></pre>
-<h3>Options</h3>
+<h3 id="options">Options</h3>
 <p>The <code>weight</code> mask scales the update per pixel; zeroing the off-diagonal weights shrinks what they pull.</p>
 <pre><code class="language-ts">deconvlucy(
   [
@@ -93,9 +93,9 @@ th { background: var(--surface); }
     ],
   }
 ); // =&gt; [[1.5,1],[0.5,0]]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>The same loop with a PSF updated alongside the image is <a href="deconvblind.html"><code>deconvblind</code></a>; both share <code>numit</code>, <code>dampar</code> and <code>weight</code>.</p>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="deconvblind.html"><code>deconvblind</code></a> estimates the PSF too, and <a href="deconvwnr.html"><code>deconvwnr</code></a> is the single-shot linear filter.</p>
 </div>
 </body>

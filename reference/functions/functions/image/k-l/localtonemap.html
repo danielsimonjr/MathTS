@@ -48,24 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; localtonemap</div>
 </header>
-<h1>localtonemap</h1>
+<h1 id="localtonemap">localtonemap</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-enhance/tone-dehaze.ts"><code>functions/src/image/img-enhance/tone-dehaze.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-enhance/tone-dehaze.ts"><code>image/src/img-enhance/tone-dehaze.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">localtonemap(hdr: Image2D, options?: LocaltonemapOptions): Image2D
-localtonemap(hdr: Image3D, options?: LocaltonemapOptions): Image3D
-localtonemap(hdr: Image2D | Image3D, options: LocaltonemapOptions = {}): Image2D | Image3D</code></pre>
-<p><strong>See Also:</strong> <a href="../i-4/imlocalbrighten.html"><code>imlocalbrighten</code></a> · <a href="../i-4/imreducehaze.html"><code>imreducehaze</code></a> · <a href="localcontrast.html"><code>localcontrast</code></a> · <a href="locallapfilt.html"><code>locallapfilt</code></a></p>
+localtonemap(hdr: Image3D, options?: LocaltonemapOptions): Image3D</code></pre>
+<p><strong>See Also:</strong> <a href="../i-4/imlocalbrighten.html"><code>imlocalbrighten</code></a> · <a href="../i-5/imreducehaze.html"><code>imreducehaze</code></a> · <a href="localcontrast.html"><code>localcontrast</code></a> · <a href="locallapfilt.html"><code>locallapfilt</code></a></p>
 <p>Local HDR tone mapping to an LDR <code>[0, 1]</code> image, color-preserving (MATLAB <code>localtonemap</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>localtonemap(hdr, options?)</code> compresses the dynamic range via a log-space edge-aware filter, with optional local contrast enhancement that preserves color ratios.</li><li>Options: <code>rangeCompression</code> in <code>[0, 1]</code> (default <code>0.5</code>: mid compression; higher compresses less), <code>enhanceContrast</code> in <code>[-1, 1]</code> (default <code>0</code>).</li><li>A constant HDR image maps to its (normalized) value, whatever the compression.</li><li>Works on 2-D grayscale and <code>H x W x 3</code> color.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">localtonemap([[0.5, 0.5]]); // =&gt; [[0.5,0.5]]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>The output is always a positive LDR image in <code>[0, 1]</code>.</p>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="locallapfilt.html"><code>locallapfilt</code></a> is the edge-aware filter inside, and <a href="../i-1/imadjust.html"><code>imadjust</code></a> is a global alternative.</p>
 </div>
 </body>

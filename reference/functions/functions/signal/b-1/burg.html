@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; burg</div>
 </header>
-<h1>burg</h1>
+<h1 id="burg">burg</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/linear-prediction/ar-estimators.ts"><code>functions/src/signal/linear-prediction/ar-estimators.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/linear-prediction/ar-estimators.ts"><code>signal/src/signal/linear-prediction/ar-estimators.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">burg(v: SignalInput, n: number): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a/arburg.html"><code>arburg</code></a> · <a href="../a/arcov.html"><code>arcov</code></a> · <a href="../a/armcov.html"><code>armcov</code></a> · <a href="../p-1/pburg.html"><code>pburg</code></a> · <a href="../p-1/pcov.html"><code>pcov</code></a> · <a href="../p-1/pmcov.html"><code>pmcov</code></a> · <a href="../p-2/pyulear.html"><code>pyulear</code></a></p>
 <p>Coefficients of the Burg linear predictor.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>burg(v, n)</code> runs Burg's method to order <code>n</code> (<code>1 &lt;= n &lt; v.length</code>) and returns the prediction-error filter <code>[1, a1, …, an]</code>.</li><li>It is the filter of <code>arburg</code> alone, without the error power and the reflection coefficients.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">burg([1, 2, 1, 2, 1, 2, 1, 2], 2); // =&gt; [1, 0, -1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a/arburg.html"><code>arburg</code></a> returns the model with the error power and the reflection coefficients, and <a href="../r-1/rc2poly.html"><code>rc2poly</code></a> builds a filter from reflection coefficients directly.</p>
 </div>
 </body>

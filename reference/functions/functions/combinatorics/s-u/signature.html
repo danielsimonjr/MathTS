@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; signature</div>
 </header>
-<h1>signature</h1>
+<h1 id="signature">signature</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/permutations.ts"><code>functions/src/combinatorics/permutations.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,23 +56,23 @@ th { background: var(--surface); }
 <pre><code class="language-ts">signature(input: readonly unknown[] | CyclesObject): -1 | 0 | 1</code></pre>
 <p><strong>See Also:</strong> <a href="../c-e/cycles.html"><code>cycles</code></a> · <a href="../f-g/findPermutation.html"><code>findPermutation</code></a> · <a href="../h-m/hammingDistance.html"><code>hammingDistance</code></a> · <a href="../h-m/inversePermutation.html"><code>inversePermutation</code></a> · <a href="../h-m/matchingDissimilarity.html"><code>matchingDissimilarity</code></a> · <a href="../n-r/permutationCycles.html"><code>permutationCycles</code></a> · <a href="../n-r/permuteList.html"><code>permuteList</code></a></p>
 <p>Compute the parity sign of a permutation.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>signature(input)</code> returns 1 for an even permutation, -1 for an odd permutation, and 0 when a list has a repeated element.</li><li>For a <code>CyclesObject</code> the sign is <code>(-1)^(sum of (cycleLength - 1))</code>; for a list it counts the cycles of the ordering permutation.</li><li>The empty list has signature 1.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">signature([1, 2, 0]); // =&gt; 1
 signature([1, 0, 2]); // =&gt; -1</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">signature([1, 2, 1]); // =&gt; 0
 signature([]); // =&gt; 1</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">signature(
   cycles([
     [0, 1],
     [2, 3],
   ])
 ); // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-r/permutationCycles.html"><code>permutationCycles</code></a> for the cycle decomposition and <a href="../n-r/permutationOrder.html"><code>permutationOrder</code></a> for the order.</p>
 </div>
 </body>

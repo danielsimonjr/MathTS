@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; CornerFilter</div>
 </header>
-<h1>CornerFilter</h1>
+<h1 id="cornerfilter">CornerFilter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/wolfram-neighborhood-filters.ts"><code>functions/src/signal/filters/wolfram-neighborhood-filters.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/wolfram-neighborhood-filters.ts"><code>signal/src/signal/filters/wolfram-neighborhood-filters.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">CornerFilter(image: readonly (readonly number[])[], r: GaussianScaleSpec = 2, opts: CornerFilterOptions = {}): number[][]</code></pre>
+<pre><code class="language-ts">CornerFilter(image: readonly (readonly number[])[], r?: GaussianScaleSpec, opts?: CornerFilterOptions): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../e/EntropyFilter.html"><code>EntropyFilter</code></a> · <a href="../k/KuwaharaFilter.html"><code>KuwaharaFilter</code></a> · <a href="../m-1/MaxFilter.html"><code>MaxFilter</code></a> · <a href="../m-1/MinFilter.html"><code>MinFilter</code></a> · <a href="../r-1/RidgeFilter.html"><code>RidgeFilter</code></a></p>
 <p>Corner measure of an image.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>CornerFilter(image, r?, opts?)</code> takes Gaussian derivatives of radius <code>r</code> (standard deviation <code>r / 2</code>, default 2), averages their products over a Gaussian window and reduces the structure tensor with eigenvalues <code>l1 &gt;= l2</code>.</li><li>The reduction is <code>l2</code> (<code>'ShiTomasi'</code>), <code>l1 l2 - k (l1 + l2)^2</code> (<code>'HarrisStephens'</code>) or <code>2 l1 l2 / (l1 + l2)</code> (`'HarmonicMean').</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">CornerFilter([
   [0, 0, 0],
   [0, 1, 0],
   [0, 0, 0],
 ])[1][1]; // =&gt; 0.004206862539154503</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r-1/RidgeFilter.html"><code>RidgeFilter</code></a> measures a bright line instead of a corner.</p>
 </div>
 </body>

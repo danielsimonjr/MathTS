@@ -48,17 +48,17 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; rvHistogram</div>
 </header>
-<h1>rvHistogram</h1>
+<h1 id="rvhistogram">rvHistogram</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/derived/rv-histogram.ts"><code>statistics/src/families/derived/rv-histogram.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">rvHistogram(hist: HistogramInput, opts?: RvHistogramOptions): Distribution</code></pre>
 <p>Continuous piecewise-constant histogram distribution from bin counts and edges.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>hist</code> is <code>[counts, edges]</code> or <code>{ counts, edges }</code>, with <code>counts.length + 1</code> strictly increasing edges.</li><li>By default counts are bin masses; with <code>density: true</code> they are bin heights.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">rvHistogram([
   [1, 1],
   [0, 1, 2],
@@ -67,7 +67,7 @@ rvHistogram([
   [1, 1],
   [0, 1, 2],
 ]).cdf(1); // =&gt; 0.5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../h-j/histogramDist.html"><code>histogramDist</code></a>, <a href="../r/rvContinuous.html"><code>rvContinuous</code></a>, <a href="../r/rvDiscrete.html"><code>rvDiscrete</code></a>, and <a href="../e-f/empiricalDist.html"><code>empiricalDist</code></a>.</p>
 </div>
 </body>

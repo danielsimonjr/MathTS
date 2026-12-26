@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; principalValue</div>
 </header>
-<h1>principalValue</h1>
+<h1 id="principalvalue">principalValue</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/quadrature/contour-and-principal-value.ts"><code>functions/src/numeric/quadrature/contour-and-principal-value.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">principalValue(f: (x: number) =&gt; number, a: number, b: number, poles: number | readonly number[], options: SingularIntegralOptions = {}): PrincipalValueResult</code></pre>
 <p><strong>See Also:</strong> <a href="../n/NContourIntegrate.html"><code>NContourIntegrate</code></a></p>
 <p>Cauchy principal value of an integrand with poles (Wolfram <code>PrincipalValue</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>principalValue(f, a, b, poles, options?)</code> integrates the real integrand over <code>[a, b]</code>, pairing the evaluations <code>f(c + t) + f(c - t)</code> around each interior pole so the odd singularity cancels; both-infinite limits pair the tails as the symmetric limit.</li><li>The result <code>{ value, converged }</code> carries the estimate; the pole argument names the interior points, one or a list.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The even-pole-paired integral of <code>1/x</code> over <code>[-1, 2]</code> is <code>ln 2</code>:</p>
 <pre><code class="language-ts">principalValue((x) =&gt; 1 / x, -1, 2, 0).value; // =&gt; 0.6931471805599454</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n/NContourIntegrate.html"><code>NContourIntegrate</code></a> treats complex poles on contours, and <a href="../q/quadgk.html"><code>quadgk</code></a> is the pole-free adaptive form.</p>
 </div>
 </body>

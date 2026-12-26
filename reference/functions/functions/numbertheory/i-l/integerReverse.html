@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; integerReverse</div>
 </header>
-<h1>integerReverse</h1>
+<h1 id="integerreverse">integerReverse</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/digits.ts"><code>functions/src/numbertheory/parity-1662/digits.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,18 +58,18 @@ integerReverse(n: bigint, base?: number): bigint
 integerReverse(n: number | bigint, base = 10): number | bigint</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/baseDecode.html"><code>baseDecode</code></a> · <a href="../a-b/baseEncode.html"><code>baseEncode</code></a> · <a href="../a-b/byteArray.html"><code>byteArray</code></a> · <a href="../c-e/characterCounts.html"><code>characterCounts</code></a> · <a href="../c-e/digitCount.html"><code>digitCount</code></a> · <a href="../f-h/fromCharacterCode.html"><code>fromCharacterCode</code></a> · <a href="../f-h/fromDigits.html"><code>fromDigits</code></a> · <a href="../f-h/fromRomanNumeral.html"><code>fromRomanNumeral</code></a></p>
 <p>Reverse the digits of an integer in a given base.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>integerReverse(n, base)</code> reverses the base-<code>base</code> digits of <code>n</code>, preserving the sign and dropping leading zeros of the reversed result.</li><li>The base defaults to 10; the numeric type of the input is preserved.</li><li>A number result outside the safe-integer range throws <code>RangeError</code>; bigint results remain exact.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">integerReverse(1234); // =&gt; 4321
 integerReverse(1200); // =&gt; 21</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">integerReverse(-123); // =&gt; -321
 integerReverse(10, 2); // =&gt; 5</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">integerReverse(123456789012345678901n); // =&gt; 109876543210987654321n</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="integerLength.html"><code>integerLength</code></a> for the digit count and <a href="../c-e/digitCount.html"><code>digitCount</code></a> for digit frequencies.</p>
 </div>
 </body>

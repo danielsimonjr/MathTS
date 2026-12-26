@@ -48,9 +48,9 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; dst</div>
 </header>
-<h1>dst</h1>
+<h1 id="dst">dst</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/signal-processing/transforms.ts"><code>functions/src/typed/signal-processing/transforms.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/typed/signal-processing/transforms.ts"><code>signal/src/typed/signal-processing/transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">dst(x: number[], typeOrOpts?: DctType | DctOptions, nOrOpts?: number | DctOptions, axis?: number, norm?: FftNorm): number[]
@@ -60,12 +60,12 @@ dst(x: ScientificVector, typeOrOpts?: DctType | DctOptions, nOrOpts?: number | D
 dst(x: unknown, typeOrOpts?: DctType | DctOptions, nOrOpts?: number | DctOptions, axis?: number, norm?: FftNorm): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="dct.html"><code>dct</code></a> · <a href="../d-2/dwt.html"><code>dwt</code></a> · <a href="../i-1/idct.html"><code>idct</code></a> · <a href="../i-1/idst.html"><code>idst</code></a></p>
 <p>Discrete Sine Transform, Types I-IV, default orthonormal Type II.</p>
-<h2>Details</h2>
-<ul><li><code>x</code> — Input; options match SciPy <a href="dst.html"><code>dst</code></a>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>x</code> — Input; options match SciPy <code>dst</code>.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">dst([1, 2, 3]); // =&gt; [3.2659863237109055, -1.4142135623730951, 1.1547005383792517]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-1/idst.html"><code>idst</code></a> inverts.</p>
 </div>
 </body>

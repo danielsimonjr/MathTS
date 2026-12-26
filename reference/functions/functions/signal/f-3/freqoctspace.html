@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; freqoctspace</div>
 </header>
-<h1>freqoctspace</h1>
+<h1 id="freqoctspace">freqoctspace</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/spectral/octave-bands.ts"><code>functions/src/signal/spectral/octave-bands.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/spectral/octave-bands.ts"><code>signal/src/signal/spectral/octave-bands.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">freqoctspace(fmin: number, fmax: number, n = 1, opts?: FreqoctspaceOptions): OctaveBands</code></pre>
+<pre><code class="language-ts">freqoctspace(fmin: number, fmax: number, n?: number, opts?: FreqoctspaceOptions): OctaveBands</code></pre>
 <p><strong>See Also:</strong> <a href="../p-1/poctave.html"><code>poctave</code></a></p>
 <p>Fractional-octave bands in a range.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>freqoctspace(fmin, fmax, n?, opts?)</code> returns the octave bands whose centers lie between <code>fmin</code> and <code>fmax</code> (MATLAB <code>freqoctspace</code>).</li><li><code>n</code> is the number of bands per octave (default 1); <code>octaveRatioBase</code> is 10 (default) or 2, and <code>referenceFrequency</code> shifts the band grid.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">freqoctspace(500, 2000).centers; // =&gt; [501.18723362727235, 1000, 1995.2623149688795]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-1/poctave.html"><code>poctave</code></a> integrates a spectrum over these bands.</p>
 </div>
 </body>

@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; optimwarmstart</div>
 </header>
-<h1>optimwarmstart</h1>
+<h1 id="optimwarmstart">optimwarmstart</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/mathprog/warm-start.ts"><code>functions/src/numeric/mathprog/warm-start.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">optimwarmstart(x0: readonly number[], options: OptimWarmStartOptions = {}): OptimWarmStart</code></pre>
 <p>Warm start package for the quadratic solver (MATLAB <code>optimwarmstart</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>optimwarmstart(x0, options?)</code> packages the start point (and the kept solver settings) for <code>quadprog</code>'s <code>x0</code> hot-start form; each run's result carries <code>warmStart</code> to feed the next call, so the solver resumes from the previous active set.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">optimwarmstart([0, 0]); // =&gt; { x: [0, 0], options: {} }</code></pre>
-<h2>See Also</h2>
-<p><code>quadprog</code> of the same module consumes the package in its <code>x0</code> option.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../typed/q/quadprog.html"><code>quadprog</code></a> of the same module consumes the package in its <code>x0</code> option.</p>
 </div>
 </body>
 </html>

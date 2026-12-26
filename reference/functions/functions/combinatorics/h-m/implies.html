@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; implies</div>
 </header>
-<h1>implies</h1>
+<h1 id="implies">implies</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/boolean-algebra.ts"><code>functions/src/combinatorics/boolean-algebra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">implies(p: unknown, q: unknown): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/booleanConsecutiveFunction.html"><code>booleanConsecutiveFunction</code></a> · <a href="../a-b/booleanConvert.html"><code>booleanConvert</code></a> · <a href="../a-b/booleanCountingFunction.html"><code>booleanCountingFunction</code></a> · <a href="../a-b/booleanFunction.html"><code>booleanFunction</code></a> · <a href="../a-b/booleanMaxterms.html"><code>booleanMaxterms</code></a> · <a href="../a-b/booleanMinimize.html"><code>booleanMinimize</code></a> · <a href="../a-b/booleanMinterms.html"><code>booleanMinterms</code></a> · <a href="../a-b/booleanTable.html"><code>booleanTable</code></a></p>
 <p>Compute logical implication p → q.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>implies(p, q)</code> is false only when <code>p</code> is truthy and <code>q</code> is falsy; it is <code>!p || q</code> under the Boolean truthiness rules.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">implies(true, false); // =&gt; false
 implies(false, false); // =&gt; true</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">implies(true, true); // =&gt; true
 implies(false, true); // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-e/equivalent.html"><code>equivalent</code></a> for the biconditional, <a href="../c-e/disjunction.html"><code>disjunction</code></a> for OR, and <a href="../c-e/conjunction.html"><code>conjunction</code></a> for AND.</p>
 </div>
 </body>

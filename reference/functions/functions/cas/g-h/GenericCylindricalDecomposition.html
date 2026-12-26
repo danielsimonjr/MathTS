@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; GenericCylindricalDecomposition</div>
 </header>
-<h1>GenericCylindricalDecomposition</h1>
+<h1 id="genericcylindricaldecomposition">GenericCylindricalDecomposition</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/cell-decomposition/real-decomposition.ts"><code>functions/src/cas/cell-decomposition/real-decomposition.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">GenericCylindricalDecomposition(formula: SymInput | readonly SymInput[], vars: string | readonly string[]): GenericDecomposition</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/CylindricalDecompositionFunction.html"><code>CylindricalDecompositionFunction</code></a> · <a href="../s-1/SemialgebraicComponentInstances.html"><code>SemialgebraicComponentInstances</code></a></p>
 <p>The full-dimension part of the solution set, with the boundary surfaces.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>GenericCylindricalDecomposition(formula, vars)</code> returns <code>{ region, boundary }</code>: the open cells where the formula holds (full dimension, rational sample points), and equations of the surfaces that hold the rest.</li><li>The open cells have rational sample points, so this is much faster than <code>CylindricalDecomposition</code>.</li><li><code>vars</code> gives the order of the decomposition (at most 10 variables with roots and absolute values).</li><li>Throws a RangeError when the formula holds other functions or other names.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">GenericCylindricalDecomposition('x^2 + y^2 &lt;= 1', ['x', 'y']); // =&gt; { region: '-1 &lt; x &amp;&amp; x &lt; 1 &amp;&amp; -sqrt(1 - x^2) &lt; y &amp;&amp; y &lt; sqrt(1 - x^2)', boundary: 'x - 1 == 0 || x + 1 == 0 || x^2 + y^2 - 1 == 0' }</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-1/CylindricalDecomposition.html"><code>CylindricalDecomposition</code></a>, <a href="../c-1/CylindricalDecompositionFunction.html"><code>CylindricalDecompositionFunction</code></a>, <a href="../r/Resolve.html"><code>Resolve</code></a>.</p>
 </div>
 </body>

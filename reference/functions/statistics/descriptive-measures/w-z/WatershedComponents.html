@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; WatershedComponents</div>
 </header>
-<h1>WatershedComponents</h1>
+<h1 id="watershedcomponents">WatershedComponents</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/wolfram-and-mathcad-1685.ts"><code>statistics/src/descriptive-measures/wolfram-and-mathcad-1685.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">WatershedComponents(image: readonly (readonly number[])[] | NativeMatrixInput&lt;number[][]&gt;, markers?: WatershedMarkers | null, opts?: WatershedOptions): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../t-v/TakeLargestBy.html"><code>TakeLargestBy</code></a> · <a href="../t-v/TakeSmallest.html"><code>TakeSmallest</code></a> · <a href="../t-v/TakeSmallestBy.html"><code>TakeSmallestBy</code></a> · <a href="../t-v/TimeObject.html"><code>TimeObject</code></a> · <a href="../t-v/VSmooth.html"><code>VSmooth</code></a> · <a href="../t-v/VarianceEstimatorFunction.html"><code>VarianceEstimatorFunction</code></a> · <a href="../t-v/VariogramFunction.html"><code>VariogramFunction</code></a> · <a href="Weights.html"><code>Weights</code></a></p>
 <p>Morphological watershed segmentation of a 2-D intensity matrix (<code>WatershedComponents</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Floods catchment basins around regional minima by Meyer's priority-queue algorithm; pixels get basin labels <code>1..K</code>.</li><li>In <code>'Watershed'</code> (default) and <code>'Immersion'</code> modes, ridge pixels between basins are labeled <code>0</code>; <code>'Basins'</code> assigns every pixel to a basin.</li><li><code>markers</code> is a same-shape integer seed matrix (nonzero = seed label) or a <code>[row, col]</code> seed-position list.</li><li><code>{ cornerNeighbors: true }</code> (default) uses 8-neighbors; <code>false</code> uses 4-neighbors.</li><li>The image must be a rectangular non-empty finite numeric matrix.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">WatershedComponents([
   [5, 5, 5],
   [1, 0, 1],
   [5, 5, 5],
 ]); // =&gt; [[1, 1, 1], [1, 1, 1], [1, 1, 1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-h/fillmissing.html"><code>fillmissing</code></a> repairs gaps in the same matrix form.</p>
 </div>
 </body>

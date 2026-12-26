@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-api</a> &rsaquo; blockRandom</div>
 </header>
-<h1>blockRandom</h1>
+<h1 id="blockrandom">blockRandom</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-api/random-state.ts"><code>statistics/src/distribution-api/random-state.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">blockRandom&lt;T&gt;(fn: (rng: () =&gt; f64) =&gt; T, opts?: BlockRandomOptions): T</code></pre>
 <p><strong>See Also:</strong> <a href="getRandomGeneratorState.html"><code>getRandomGeneratorState</code></a> · <a href="../l-t/randomStateDraw.html"><code>randomStateDraw</code></a> · <a href="../l-t/setRandomGeneratorState.html"><code>setRandomGeneratorState</code></a></p>
 <p>Run a callback with an isolated random generator state (Wolfram <code>BlockRandom</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>blockRandom(fn, opts?)</code> saves the stream, pushes a seed frame for the shared <code>random()</code>/<code>randomInt()</code>/<code>pickRandom()</code> draws, and restores everything in a <code>finally</code>, even when <code>fn</code> throws; <code>fn</code> receives its own uniform <code>[0, 1)</code> RNG.</li><li><code>opts.seed</code> fixes the local stream; without it the frame seeds from fresh entropy.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">blockRandom((rng) =&gt; rng() &lt; 1, { seed: 7 }); // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../../random-generators/d-r/randomSeeding.html"><code>randomSeeding</code></a> is the Wolfram stream form.</p>
 </div>
 </body>

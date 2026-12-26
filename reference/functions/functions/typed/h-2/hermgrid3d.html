@@ -48,19 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; hermgrid3d</div>
 </header>
-<h1>hermgrid3d</h1>
+<h1 id="hermgrid3d">hermgrid3d</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/polynomial/orthogonal-series/hermite-series.ts"><code>functions/src/typed/polynomial/orthogonal-series/hermite-series.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">hermgrid3d(x: number, y: number, z: number, c: readonly (readonly (readonly number[])[])[]): number
-hermgrid3d(x: SeriesOperand, y: SeriesOperand, z: SeriesOperand, c: SeriesOperand): SeriesValue | import(&quot;@danie...</code></pre>
+hermgrid3d(x: SeriesOperand, y: SeriesOperand, z: SeriesOperand, c: SeriesOperand): SeriesValue | OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="../h-1/herm2poly.html"><code>herm2poly</code></a> · <a href="../h-1/hermadd.html"><code>hermadd</code></a> · <a href="../h-1/hermcompanion.html"><code>hermcompanion</code></a> · <a href="../h-1/hermder.html"><code>hermder</code></a> · <a href="../h-1/hermdiv.html"><code>hermdiv</code></a> · <a href="hermfit.html"><code>hermfit</code></a> · <a href="hermfromroots.html"><code>hermfromroots</code></a> · <a href="hermgrid2d.html"><code>hermgrid2d</code></a></p>
 <p>Values of a 3-D Hermite series on the Cartesian product of <code>x</code>, <code>y</code> and <code>z</code>, as <code>numpy.polynomial.hermite.hermgrid3d</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>x</code> — First coordinates.</li><li><code>y</code> — Second coordinates.</li><li><code>z</code> — Third coordinates.</li><li><code>c</code> — Coefficients <code>c[i][j][k]</code>.</li><li>Returns the values, with the shape <code>[...x.shape, ...y.shape, ...z.shape]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">hermgrid3d(
   [1, 2],
   [2],
@@ -76,7 +76,7 @@ hermgrid3d(x: SeriesOperand, y: SeriesOperand, z: SeriesOperand, c: SeriesOperan
     ],
   ]
 ); // =&gt; [[[643]], [[1165]]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../h-1/hermadd.html"><code>hermadd</code></a>, <a href="hermsub.html"><code>hermsub</code></a>, <a href="hermmulx.html"><code>hermmulx</code></a>, <a href="hermmul.html"><code>hermmul</code></a> of the same series family.</p>
 </div>
 </body>

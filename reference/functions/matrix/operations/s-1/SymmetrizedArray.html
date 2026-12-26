@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; SymmetrizedArray</div>
 </header>
-<h1>SymmetrizedArray</h1>
+<h1 id="symmetrizedarray">SymmetrizedArray</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/array-structures/symmetrized-array.ts"><code>matrix/src/operations/array-structures/symmetrized-array.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">SymmetrizedArray(rules: readonly SymmetrizedRule[], dims: readonly number[], symmetry?: ArraySymmetry): SymmetrizedArrayObject</code></pre>
 <p><strong>See Also:</strong> <a href="Symmetrize.html"><code>Symmetrize</code></a> · <a href="../t-u/TensorWedge.html"><code>TensorWedge</code></a></p>
 <p>Build a symmetric or structured array from symmetry rules.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>SymmetrizedArray(rules, dims, symmetry?)</code> builds the array from <code>{ index, value }</code> rules, replicating each value across the orbit of its index group (with signs for antisymmetry and conjugation for Hermitian classes), and throws when two rules or a symmetry constraint disagree.</li><li>The return is a <code>SymmetrizedArray</code> object carrying the dims, the symmetry, and the reduced rules.</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>symmetry</code> — the <code>ArraySymmetry</code> specification (default <code>'Symmetric'</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const a = SymmetrizedArray([{ index: [0, 1], value: 4 }], [2, 2]);
 a.rules; // =&gt; [{ index: [0, 1], value: 4 }]</code></pre>
-<h2>See Also</h2>
-<p><a href="Symmetrize.html"><code>Symmetrize</code></a> projects an existing array, and <a href="../g-i/Indexed.html"><code>Indexed</code></a> reads its entries.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="Symmetrize.html"><code>Symmetrize</code></a> projects an existing array, and <a href="../i-j/Indexed.html"><code>Indexed</code></a> reads its entries.</p>
 </div>
 </body>
 </html>

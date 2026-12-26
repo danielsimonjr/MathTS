@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; canny</div>
 </header>
-<h1>canny</h1>
+<h1 id="canny">canny</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathcad/template-gradients.ts"><code>functions/src/image/img-mathcad/template-gradients.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathcad/template-gradients.ts"><code>image/src/img-mathcad/template-gradients.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">canny(image: Image2D, options: CannyOptions = {}): Image2D</code></pre>
+<pre><code class="language-ts">canny(image: Image2D, options?: CannyOptions): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="colgrad.html"><code>colgrad</code></a> · <a href="compgrad.html"><code>compgrad</code></a> · <a href="../f/freichen.html"><code>freichen</code></a> · <a href="../k-l/kirsch.html"><code>kirsch</code></a> · <a href="../r/roberts.html"><code>roberts</code></a> · <a href="../r/robinson3.html"><code>robinson3</code></a> · <a href="../r/robinson5.html"><code>robinson5</code></a> · <a href="../r/rowgrad.html"><code>rowgrad</code></a></p>
 <p>Canny edge detector with explicit thresholds (Mathcad <code>canny</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>canny(image, options?)</code> smooths with a Gaussian (<code>sigma</code>, default 1), takes the Sobel gradient, keeps local maxima along the gradient direction (interpolated NMS), and hysteresis-links pixels at or above <code>low</code> to pixels at or above <code>high</code>.</li><li>Options: <code>sigma</code> (<code>&gt; 0</code>), <code>low</code>/<code>high</code> thresholds (<code>0 &lt;= low &lt;= high</code>; defaults <code>0.1</code>/<code>0.2</code>), <code>mode</code> (default <code>'nearest'</code>).</li><li>The one-pixel image frame is never an edge; <code>NaN</code> input throws; the output is binary <code>0</code>/<code>1</code> with the image size.</li><li><a href="../d-e/edgeDetect.html"><code>edgeDetect</code></a> is the variant that picks thresholds automatically.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A 2x2 bright square is traced as four pixels of the interior border.</p>
 <pre><code class="language-ts">canny(
   [
@@ -70,7 +70,7 @@ th { background: var(--surface); }
   ],
   { sigma: 0.5, low: 0.05, high: 0.1 }
 ); // =&gt; [[0,0,0,0],[0,1,1,0],[0,1,1,0],[0,0,0,0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-e/edgeDetect.html"><code>edgeDetect</code></a> picks thresholds automatically, and <a href="../s-v/sobel.html"><code>sobel</code></a> gives the raw gradient.</p>
 </div>
 </body>

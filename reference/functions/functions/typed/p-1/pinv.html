@@ -48,28 +48,28 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; pinv</div>
 </header>
-<h1>pinv</h1>
+<h1 id="pinv">pinv</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/matrix-ops/svd-derived.ts"><code>functions/src/typed/matrix-ops/svd-derived.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">pinv(args_0: number): number
 pinv(args_0: Complex): Complex
-pinv(args_0: BigNumber): BigNumber
 pinv(args_0: Fraction): Fraction
+pinv(args_0: BigNumber): BigNumber
 pinv(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../c-3/cond.html"><code>cond</code></a> · <a href="../l-4/lowRankApprox.html"><code>lowRankApprox</code></a> · <a href="../n-1/norm2.html"><code>norm2</code></a> · <a href="../n-1/normFro.html"><code>normFro</code></a> · <a href="../s-2/singularValues.html"><code>singularValues</code></a></p>
 <p>Moore-Penrose pseudoinverse by full SVD with <code>rcond * max(S)</code> thresholding.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>A</code> — Coordinate or <code>DenseMatrix</code> input.</li><li><code>options</code> — <code>{ rcond }</code> (default 1e-15); the result is the best least-squares left inverse.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">pinv([
   [1, 2],
   [3, 4],
   [5, 6],
 ]); // =&gt; [[-1.333333333333334, -0.3333333333333346, 0.666666666666667], [1.0833333333333335, 0.33333333333333426, -0.41666666666666674]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../l-2/leftDivide.html"><code>leftDivide</code></a> solves full-rank systems directly.</p>
 </div>
 </body>

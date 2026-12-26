@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; curveFit</div>
 </header>
-<h1>curveFit</h1>
+<h1 id="curvefit">curveFit</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/optimize/least-squares.ts"><code>functions/src/numeric/optimize/least-squares.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">curveFit(f: (x: number, params: number[]) =&gt; number, xdata: readonly number[], ydata: readonly number[], p0: readonly number[], opts: CurveFitOptions = {}): CurveFitResult</code></pre>
 <p><strong>See Also:</strong> <a href="../l-1/leastSquaresNonlinear.html"><code>leastSquaresNonlinear</code></a> · <a href="../l-1/lsqLinear.html"><code>lsqLinear</code></a> · <a href="../l-1/lsqcurvefit.html"><code>lsqcurvefit</code></a> · <a href="../l-1/lsqlin.html"><code>lsqlin</code></a> · <a href="../l-2/lsqnonlin.html"><code>lsqnonlin</code></a> · <a href="../m/minerr.html"><code>minerr</code></a></p>
 <p>Nonlinear least-squares curve fit (SciPy <code>curve_fit</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>curveFit(f, xdata, ydata, p0, opts?)</code> fits the model <code>f(x, params)</code> to the observations by minimizing the residuals with trust-region or Levenberg-Marquardt least squares from the guess <code>p0</code>, returning <code>{ popt, pcov, infodict, mesg, ier, success }</code>.</li><li><code>opts.sigma</code> holds per-point standard deviations (1-D) or an m-by-m covariance, whitened into the residual; <code>absSigma</code> (default <code>false</code>) treats a 1-D <code>sigma</code> as an absolute scale for the covariance instead of a relative one.</li><li>Weighting, covariance scaling, bounds, method, loss and tolerances sit in <code>opts</code>; <code>m</code> must equal the <code>ydata</code> length and every value must be finite.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Fit the line <code>y = p0 x + p1</code>, which recovers <code>(3, -1)</code> up to convergence:</p>
 <pre><code class="language-ts">curveFit((x, p) =&gt; p[0] * x + p[1], [0, 1, 2, 3], [0, 1, 4, 9], [1, 0]).popt; // =&gt; [2.9999999920285374, -0.9999999858406501]</code></pre>
 <p>The covariance of the estimate:</p>
-<pre><code class="language-ts">curveFit((x, p) =&gt; p[0] * x + p[1], [0, 1, 2, 3], [0, 1, 4, 9], [1, 0]).pcov;
-// =&gt; [[0.4000000000266442, -0.6000000000372377], [-0.6000000000372376, 1.400000000041405]]</code></pre>
-<h2>See Also</h2>
-<p><code>fitCurve</code> fits named MATLAB models over the same data, <a href="../l-1/leastSquaresNonlinear.html"><code>leastSquaresNonlinear</code></a> is the plain least-squares engine, and <a href="../g-h/genfit.html"><code>genfit</code></a> is the Mathcad form.</p>
+<pre><code class="language-ts">curveFit((x, p) =&gt; p[0] * x + p[1], [0, 1, 2, 3], [0, 1, 4, 9], [1, 0]).pcov; // =&gt; [[0.4000000000266442, -0.6000000000372377], [-0.6000000000372376, 1.400000000041405]]</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../f-1/fitCurve.html"><code>fitCurve</code></a> fits named MATLAB models over the same data, <a href="../l-1/leastSquaresNonlinear.html"><code>leastSquaresNonlinear</code></a> is the plain least-squares engine, and <a href="../g-h/genfit.html"><code>genfit</code></a> is the Mathcad form.</p>
 </div>
 </body>
 </html>

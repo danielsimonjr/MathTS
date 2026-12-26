@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; epsilonInsLoss</div>
 </header>
-<h1>epsilonInsLoss</h1>
+<h1 id="epsiloninsloss">epsilonInsLoss</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/scalar-losses.ts"><code>functions/src/scalar/scalar-losses.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">epsilonInsLoss(eps = 1): ScalarLossDescriptor</code></pre>
 <p><strong>See Also:</strong> <a href="dwdMarginLoss.html"><code>dwdMarginLoss</code></a> · <a href="expLoss.html"><code>expLoss</code></a> · <a href="../g-n/hingeLoss.html"><code>hingeLoss</code></a> · <a href="../g-n/huberLoss.html"><code>huberLoss</code></a> · <a href="../g-n/l1DistLoss.html"><code>l1DistLoss</code></a> · <a href="../g-n/l1EpsilonInsLoss.html"><code>l1EpsilonInsLoss</code></a> · <a href="../g-n/l1HingeLoss.html"><code>l1HingeLoss</code></a> · <a href="../g-n/l2DistLoss.html"><code>l2DistLoss</code></a></p>
 <p>Linear epsilon-insensitive distance loss as a <code>ScalarLossDescriptor</code> (<code>LossFunctions.EpsilonInsLoss(eps)</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>L(r) = max(0, |r| - eps)</code> for <code>r = pred - obs</code> and <code>eps &gt; 0</code>. Default <code>eps = 1</code>.</li><li>The descriptor is <code>{ name: 'epsilon-ins', kind: 'distance', differentiable: true, value, deriv }</code>. The derivative is <code>0</code> inside the insensitive tube <code>|r| &lt;= eps</code> and <code>sign(r)</code> outside.</li><li>Parameterless aliases: <a href="../g-n/l1EpsilonInsLoss.html"><code>l1EpsilonInsLoss</code></a> has the same constructor; the quadratic analogue is <a href="../g-n/l2EpsilonInsLoss.html"><code>l2EpsilonInsLoss</code></a>.</li><li><code>eps</code> must be a finite number <code>&gt; 0</code>; anything else throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">epsilonInsLoss().name; // =&gt; 'epsilon-ins'
 epsilonInsLoss().value(2.5, 0); // =&gt; 1.5
 epsilonInsLoss(0.5).value(2.5, 0); // =&gt; 2
 epsilonInsLoss().value(0.5, 0); // =&gt; 0</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">epsilonInsLoss().deriv(2.5, 0); // =&gt; 1
 epsilonInsLoss().deriv(0.5, 0); // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g-n/l1EpsilonInsLoss.html"><code>l1EpsilonInsLoss</code></a> and <a href="../g-n/l2EpsilonInsLoss.html"><code>l2EpsilonInsLoss</code></a>, and <a href="../g-n/huberLoss.html"><code>huberLoss</code></a> as a smooth alternative for the fitter.</p>
 </div>
 </body>

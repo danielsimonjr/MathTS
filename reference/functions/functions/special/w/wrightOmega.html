@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; wrightOmega</div>
 </header>
-<h1>wrightOmega</h1>
+<h1 id="wrightomega">wrightOmega</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/faddeeva.ts"><code>functions/src/special/faddeeva.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,17 +58,19 @@ wrightOmega(z: Complex): Complex
 wrightOmega(z: number | Complex): number | Complex
 wrightOmega(z: number | Complex): number | Complex</code></pre>
 <p>Wright omega function, the solution <code>w</code> of <code>w + ln(w) = z</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Real <code>z</code> gives the real root; complex <code>z</code> gives the Wright omega on the upper half-plane, with Schwarz reflection below it. The exact branch cuts <code>x +- i pi</code> for <code>x &lt;= -1</code> return the real root of <code>w + ln(-w) = x</code>.</li><li>The ACM TOMS Algorithm 917 initialisation is refined by a fourth-order Fritsch-Halley iteration, so the accuracy is close to machine precision on every branch.</li><li><code>z = -Infinity</code> gives <code>0</code>; large positive <code>z</code> approaches <code>z - ln z</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">wrightOmega(0); // =&gt; 0.5671432904097838
 wrightOmega(2); // =&gt; 1.5571455989976113
 wrightOmega(-10); // =&gt; 0.00004539786874921538</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">wrightOmega(new Complex(0, 1)).re; // =&gt; 0.49178217874593255
 wrightOmega(new Complex(0, 1)).im; // =&gt; 0.36349143849515214
 wrightOmega(new Complex(-2, 3)).re; // =&gt; -0.15594679685517196</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../typed/l-2/lambertW.html"><code>lambertW</code></a> · <a href="../../../arithmetic/arith-dispatch/a-l/exp.html"><code>exp</code></a></p>
 </div>
 </body>
 </html>

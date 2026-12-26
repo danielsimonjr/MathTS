@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; orderspectrum</div>
 </header>
-<h1>orderspectrum</h1>
+<h1 id="orderspectrum">orderspectrum</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/vibration/order-analysis.ts"><code>functions/src/signal/vibration/order-analysis.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/vibration/order-analysis.ts"><code>signal/src/signal/vibration/order-analysis.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">orderspectrum(x: SignalInput, fs: number, rpm: SignalInput | number, opts?: RpmMapOptions): { spectrum: number[]; orders: number[] }</code></pre>
+<pre><code class="language-ts">orderspectrum(x: SignalInput, fs: number, rpm: SignalInput | number, opts?: RpmMapOptions): { spectrum: number[]; orders: number[]; }</code></pre>
 <p><strong>See Also:</strong> <a href="ordertrack.html"><code>ordertrack</code></a> · <a href="../r-1/rpmfreqmap.html"><code>rpmfreqmap</code></a> · <a href="../r-1/rpmordermap.html"><code>rpmordermap</code></a></p>
 <p>Average spectrum over the orders.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>orderspectrum(x, fs, rpm, opts?)</code> resamples each revolution of the signal and averages the squared order spectra over time, returning <code>{ spectrum, orders }</code> (MATLAB <code>orderspectrum</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const s = orderspectrum([0, 1, 0, -1], 8, 8);
 s.spectrum.length; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-o/ordertrack.html"><code>ordertrack</code></a> follows one order over time.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">trig-dispatch</a> &rsaquo; acsc</div>
 </header>
-<h1>acsc</h1>
+<h1 id="acsc">acsc</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-trigonometry"><code>@danielsimonjr/mathts-trigonometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/trigonometry/src/trig-dispatch/trigonometry.ts"><code>trigonometry/src/trig-dispatch/trigonometry.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,19 +60,21 @@ acsc(a: number[]): (number | Complex)[]
 acsc(a: number[][]): (number | Complex)[][]
 acsc(a: readonly ElementwiseLeaf[]): unknown[]
 acsc(a: DenseMatrix): DenseMatrix | (number | Complex)[][]
-acsc(a: SparseMatrix): SparseMatrix | (number | Complex)[][]</code></pre>
+acsc(a: SparseMatrix): SparseMatrix | (number | Complex)[][]
+acsc(a: Fraction): number | Complex
+acsc(a: unknown): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="acos.html"><code>acos</code></a> · <a href="acosh.html"><code>acosh</code></a> · <a href="acot.html"><code>acot</code></a> · <a href="asec.html"><code>asec</code></a> · <a href="asin.html"><code>asin</code></a> · <a href="asinh.html"><code>asinh</code></a> · <a href="atan.html"><code>atan</code></a> · <a href="atan2.html"><code>atan2</code></a></p>
 <p>Inverse cosecant (arc cosecant) in radians.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>A real argument with <code>|x| &gt;= 1</code> returns <code>Math.asin(1 / x)</code>; a real argument with <code>|x| &lt; 1</code> promotes to <code>Complex</code>.</li><li>At <code>0</code> the result is <code>asin(1 / 0)</code>; elsewhere the value stays finite where <code>1 / a</code> overflows.</li><li><code>BigNumber</code> returns <code>asin(1 / a)</code> at the configured precision.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">acsc(2); // =&gt; 0.5235987755982989
 acsc(1); // =&gt; 1.5707963267948966</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">asin(1 / 2) === acsc(2); // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>csc</code>, <code>asec</code>, <code>acot</code>, and the degree-based variant <code>acscd</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../c-s/csc.html"><code>csc</code></a>, <a href="asec.html"><code>asec</code></a>, <a href="acot.html"><code>acot</code></a>, and the degree-based variant <a href="acscd.html"><code>acscd</code></a>.</p>
 </div>
 </body>
 </html>

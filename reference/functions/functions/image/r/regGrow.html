@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; regGrow</div>
 </header>
-<h1>regGrow</h1>
+<h1 id="reggrow">regGrow</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathimage/plane-regions.ts"><code>functions/src/image/img-mathimage/plane-regions.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathimage/plane-regions.ts"><code>image/src/img-mathimage/plane-regions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">regGrow(M: Image2D, xGrid: number, yGrid: number, numRegions: number): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../c/concomp.html"><code>concomp</code></a> · <a href="../d-e/distform.html"><code>distform</code></a> · <a href="../m/momentInvariant.html"><code>momentInvariant</code></a> · <a href="../s-v/shapeFeatures.html"><code>shapeFeatures</code></a></p>
 <p>Region growing from grid seeds (Mathcad <code>reggrow</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>regGrow(M, xGrid, yGrid, numRegions)</code> splits the image into an <code>xGrid x yGrid</code> grid (both must be at least 2, and each must divide its image side exactly), rates each cell's uniformity, and grows the <code>numRegions</code> most-uniform seed regions over the image.</li><li>The output numbers the expanded regions; non-finite input values throw.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>One uniform quadrant floods over the whole image.</p>
 <pre><code class="language-ts">regGrow(
   [
@@ -72,7 +72,7 @@ th { background: var(--surface); }
   2,
   1
 ); // =&gt; [[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="regionBinarize.html"><code>regionBinarize</code></a> grows from explicit markers, and <a href="../c/concomp.html"><code>concomp</code></a> labels by connectivity.</p>
 </div>
 </body>

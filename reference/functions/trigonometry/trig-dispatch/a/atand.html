@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">trig-dispatch</a> &rsaquo; atand</div>
 </header>
-<h1>atand</h1>
+<h1 id="atand">atand</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-trigonometry"><code>@danielsimonjr/mathts-trigonometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/trigonometry/src/trig-dispatch/degree-trig.ts"><code>trigonometry/src/trig-dispatch/degree-trig.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,20 +60,23 @@ atand(x: NumberTypedArray): Float64Array
 atand(x: number[]): number[]
 atand(x: number[][]): number[][]
 atand(x: readonly ElementwiseLeaf[]): unknown[]
-atand(x: DenseMatrix): DenseMatrix</code></pre>
+atand(x: DenseMatrix): DenseMatrix
+atand(x: SparseMatrix): SparseMatrix
+atand(x: TrigMatrix): TrigMatrix
+atand(x: unknown): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="acosd.html"><code>acosd</code></a> · <a href="acotd.html"><code>acotd</code></a> · <a href="acscd.html"><code>acscd</code></a> · <a href="asecd.html"><code>asecd</code></a> · <a href="asind.html"><code>asind</code></a> · <a href="atan2d.html"><code>atan2d</code></a> · <a href="../c-s/cosd.html"><code>cosd</code></a> · <a href="../c-s/cospi.html"><code>cospi</code></a></p>
 <p>Inverse tangent in degrees (MATLAB <code>atand</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Real inputs return values in <code>[-90, 90]</code> with exact results at <code>0</code>, <code>±1</code>, and <code>±Infinity</code>.</li><li>Accepts <code>number</code>, <code>Complex</code>, <code>Fraction</code>, <code>Float64Array</code>, <code>Array</code>, and <code>Matrix</code> inputs.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">atand(1); // =&gt; 45
 atand(0); // =&gt; 0</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <pre><code class="language-ts">atand(Infinity); // =&gt; 90
 atand(-Infinity); // =&gt; -90</code></pre>
-<h2>See Also</h2>
-<p><code>asind</code>, <code>atan2d</code>, and the radian-based <code>atan</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="asind.html"><code>asind</code></a>, <a href="atan2d.html"><code>atan2d</code></a>, and the radian-based <a href="atan.html"><code>atan</code></a>.</p>
 </div>
 </body>
 </html>

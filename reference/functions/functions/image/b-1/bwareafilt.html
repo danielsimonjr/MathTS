@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; bwareafilt</div>
 </header>
-<h1>bwareafilt</h1>
+<h1 id="bwareafilt">bwareafilt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-enhance/binary-props.ts"><code>functions/src/image/img-enhance/binary-props.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-enhance/binary-props.ts"><code>image/src/img-enhance/binary-props.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">bwareafilt(bw: Image2D, rangeOrN: number | readonly [number, number], options: BwareafiltOptions = {}): Image2D</code></pre>
+<pre><code class="language-ts">bwareafilt(bw: Image2D, rangeOrN: number | readonly [number, number], options?: BwareafiltOptions): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="bwpropfilt.html"><code>bwpropfilt</code></a></p>
 <p>Keeps the connected regions of a binary image by area (MATLAB <code>bwareafilt</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>bwareafilt(bw, rangeOrN, options?)</code> labels the 4- or 8-connected components (default 8), scores each by pixel count, and keeps the <code>n</code> largest or every component whose area lies in the <code>[minArea, maxArea]</code> range; <code>keep: 'largest'</code> (default) or <code>'smallest'</code> orders the count selection.</li><li>The output is a <code>0</code>/<code>1</code> image; unknown properties or connectivities throw.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The largest object is the 4-pixel block.</p>
 <pre><code class="language-ts">bwareafilt(
   [
@@ -69,7 +69,7 @@ th { background: var(--surface); }
   ],
   1
 ); // =&gt; [[1,1,0],[1,1,0],[0,1,0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="bwpropfilt.html"><code>bwpropfilt</code></a> scores by any region property, and <a href="../i-2/imageSegmentationComponents.html"><code>imageSegmentationComponents</code></a> is the Wolfram labelling.</p>
 </div>
 </body>

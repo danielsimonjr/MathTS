@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; powerLogNormalDist</div>
 </header>
-<h1>powerLogNormalDist</h1>
+<h1 id="powerlognormaldist">powerLogNormalDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/closed-form-families/bell-shaped-laws.ts"><code>statistics/src/families/closed-form-families/bell-shaped-laws.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">powerLogNormalDist(c: number, s: number, loc?: number, scale?: number): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/asymmetricLaplaceDist.html"><code>asymmetricLaplaceDist</code></a> · <a href="../h-j/hyperbolicSecantDist.html"><code>hyperbolicSecantDist</code></a> · <a href="../h-j/johnsonDist.html"><code>johnsonDist</code></a> · <a href="../h-j/jonesFaddySkewTDist.html"><code>jonesFaddySkewTDist</code></a> · <a href="../m/moyalDist.html"><code>moyalDist</code></a> · <a href="powerNormalDist.html"><code>powerNormalDist</code></a> · <a href="../t-v/tsallisQGaussianDist.html"><code>tsallisQGaussianDist</code></a></p>
 <p>Power-lognormal distribution on <code>[0, Infinity)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The power <code>c &gt; 0</code> and shape <code>s &gt; 0</code> must be positive; <code>loc</code> finite and <code>scale</code> positive.</li><li>The survival function is <code>Phi(-ln(x)/s)^c</code>.</li><li>For <code>c = 1</code> it is the log-normal law with log-standard-deviation <code>s</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">powerLogNormalDist(2, 0.5).sf(1); // =&gt; 0.25</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../k-l/logNormalDist.html"><code>logNormalDist</code></a>, <a href="../p-q/powerNormalDist.html"><code>powerNormalDist</code></a>, <a href="../k-l/logGammaDist.html"><code>logGammaDist</code></a>, and <a href="../k-l/logLogisticDist.html"><code>logLogisticDist</code></a>.</p>
 </div>
 </body>

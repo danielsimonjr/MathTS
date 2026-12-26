@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; simplifyConstants</div>
 </header>
-<h1>simplifyConstants</h1>
+<h1 id="simplifyconstants">simplifyConstants</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/scalar-mutate.ts"><code>functions/src/scalar/scalar-mutate.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">simplifyConstants(node: ScalarNode): ScalarNode</code></pre>
 <p><strong>See Also:</strong> <a href="../a-f/addNode.html"><code>addNode</code></a> · <a href="../a-f/crossoverSubtrees.html"><code>crossoverSubtrees</code></a> · <a href="../a-f/deleteNode.html"><code>deleteNode</code></a> · <a href="../g-n/identityMutation.html"><code>identityMutation</code></a> · <a href="../g-n/insertNode.html"><code>insertNode</code></a> · <a href="../g-n/mutateConstant.html"><code>mutateConstant</code></a> · <a href="../g-n/mutateFeature.html"><code>mutateFeature</code></a> · <a href="../g-n/mutateOperator.html"><code>mutateOperator</code></a></p>
 <p>Mutation operator that folds every numeric-only subtree into one number.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Walks the tree and replaces every <code>op</code> or <code>call</code> node whose leaves are all numeric constants with the value <a href="../a-f/evaluateScalar.html"><code>evaluateScalar</code></a> computes on it; the walk re-derives each subtree once, so a fully numeric tree collapses to a single <code>number</code> leaf.</li><li>Leaves keep their place: a subtree with at least one symbol or parameter leaf is untouched.</li><li>Signature is <code>(node) =&gt; ScalarNode</code> — no RNG or context, unlike the other mutation operators.</li><li>Draw weight <code>0.00209</code> in <code>DEFAULT_MUTATION_WEIGHTS</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const b = createScalarBuilder();
 scalarToEquationString(simplifyConstants(b.op('+', [b.number(1), b.number(2)]))); // =&gt; '3'
 scalarToEquationString(simplifyConstants(b.op('+', [b.symbol('x'), b.number(1)]))); // =&gt; '(x + 1)'</code></pre>
-<h2>See Also</h2>
-<p><a href="../g-n/mutateConstant.html"><code>mutateConstant</code></a> for the stochastic counterpart, and <code>evaluateScalar</code> for the folding evaluation itself.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../g-n/mutateConstant.html"><code>mutateConstant</code></a> for the stochastic counterpart, and <a href="../a-f/evaluateScalar.html"><code>evaluateScalar</code></a> for the folding evaluation itself.</p>
 </div>
 </body>
 </html>

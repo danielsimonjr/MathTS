@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; parabolicCylinderDPrime</div>
 </header>
-<h1>parabolicCylinderDPrime</h1>
+<h1 id="paraboliccylinderdprime">parabolicCylinderDPrime</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/wave-and-other/parabolic-cylinder.ts"><code>functions/src/special/wave-and-other/parabolic-cylinder.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,11 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">parabolicCylinderDPrime(nu: f64, x: f64): f64</code></pre>
 <p><strong>See Also:</strong> <a href="parabolicCylinderD.html"><code>parabolicCylinderD</code></a> · <a href="pbdv.html"><code>pbdv</code></a></p>
 <p>Derivative <code>D'_nu(x)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>nu D_{nu-1}(x) - 0.5 x D_nu(x)</code> for <code>x &gt;= 0</code>, and <code>0.5 x D_nu(x) - D_{nu+1}(x)</code> for <code>x &lt; 0</code>, the form without the cancellation.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">parabolicCylinderDPrime(0.5, 1); // =&gt; -0.09456560868523882</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="parabolicCylinderD.html"><code>parabolicCylinderD</code></a>.</p>
 </div>
 </body>

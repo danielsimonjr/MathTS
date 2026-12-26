@@ -48,25 +48,25 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imkeepborder</div>
 </header>
-<h1>imkeepborder</h1>
+<h1 id="imkeepborder">imkeepborder</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-morph/reconstruction.ts"><code>functions/src/image/img-morph/reconstruction.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-morph/reconstruction.ts"><code>image/src/img-morph/reconstruction.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">imkeepborder(image: NDImage, options: BorderOptions = {}): NDImage</code></pre>
-<p><strong>See Also:</strong> <a href="../i-3/imclearborder.html"><code>imclearborder</code></a> · <a href="../i-3/imextendedmax.html"><code>imextendedmax</code></a> · <a href="imextendedmin.html"><code>imextendedmin</code></a> · <a href="imfill.html"><code>imfill</code></a> · <a href="imhmax.html"><code>imhmax</code></a> · <a href="imhmin.html"><code>imhmin</code></a> · <a href="imimposemin.html"><code>imimposemin</code></a> · <a href="imreconstruct.html"><code>imreconstruct</code></a></p>
+<pre><code class="language-ts">imkeepborder(image: NDImage, options?: BorderOptions): NDImage</code></pre>
+<p><strong>See Also:</strong> <a href="../i-3/imclearborder.html"><code>imclearborder</code></a> · <a href="imextendedmax.html"><code>imextendedmax</code></a> · <a href="imextendedmin.html"><code>imextendedmin</code></a> · <a href="imfill.html"><code>imfill</code></a> · <a href="imhmax.html"><code>imhmax</code></a> · <a href="imhmin.html"><code>imhmin</code></a> · <a href="imimposemin.html"><code>imimposemin</code></a> · <a href="../i-5/imreconstruct.html"><code>imreconstruct</code></a></p>
 <p>Keeps only the structures that touch the image border (MATLAB <code>imkeepborder</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imkeepborder(image, options?)</code> returns the reconstruction of the image from its border elements, so interior structures drop to the surrounding level.</li><li><code>options</code> carries the border window: <code>conn</code> (<code>'maximal'</code>/<code>'minimal'</code>) and <code>origin</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A bright interior peak is erased; the border plateau is kept.</p>
 <pre><code class="language-ts">imkeepborder([
   [5, 5, 5],
   [5, 9, 5],
   [5, 5, 5],
 ]); // =&gt; [[5,5,5],[5,5,5],[5,5,5]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-3/imclearborder.html"><code>imclearborder</code></a> clears the border structures instead.</p>
 </div>
 </body>

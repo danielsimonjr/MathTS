@@ -48,27 +48,28 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imguidedfilter</div>
 </header>
-<h1>imguidedfilter</h1>
+<h1 id="imguidedfilter">imguidedfilter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-rank/edge-preserving.ts"><code>functions/src/image/img-rank/edge-preserving.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-rank/edge-preserving.ts"><code>image/src/img-rank/edge-preserving.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">imguidedfilter(image: Image2D, guidance?: Image2D, options?: ImguidedfilterOptions): Image2D
-imguidedfilter(image: Image3D, guidance?: Image2D | Image3D, options?: ImguidedfilterOptions): Image3D
-imguidedfilter(image: Image2D | Image3D, guidance?: Image2D | Image3D, options: ImguidedfilterOptions = {}): Image2D | Image3D</code></pre>
+imguidedfilter(image: Image3D, guidance?: Image2D | Image3D, options?: ImguidedfilterOptions): Image3D</code></pre>
 <p><strong>See Also:</strong> <a href="../i-3/imbilatfilt.html"><code>imbilatfilt</code></a> · <a href="imnlmfilt.html"><code>imnlmfilt</code></a></p>
 <p>Guided image filter (He, Sun &amp; Tang 2013, MATLAB <code>imguidedfilter</code>).</p>
-<h2>Details</h2>
-<ul><li><code>imguidedfilter(image, guidance?, options?)</code> runs the He-Sun-Tang guided box-mean system in O(N) time independent of window size; self-guided when <code>guidance</code> is omitted.</li><li><code>options.neighborhoodSize</code> (default <code>[5, 5]</code>) must be odd in each axis; <code>options.degreeOfSmoothing</code> is the regularization epsilon (default built into the implementation — small values track the guidance, larger flatten toward the mean).</li><li>Grayscale and color images work; a color image guides per channel.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<p>Self-guided smoothing of a 2x2.</p>
+<h2 id="details">Details</h2>
+<ul><li><code>imguidedfilter(image, guidance?, options?)</code> smooths a grayscale or color image using local linear models of the guidance image. The input itself supplies the guidance when omitted.</li><li>The guidance must have the same height and width as the input. A single grayscale guide can serve all color channels. A color guide is applied channel by channel.</li></ul>
+<h2 id="options">Options</h2>
+<ul><li><code>neighborhoodSize</code> gives the window height and width as positive integers. The default is <code>[5, 5]</code>.</li><li><code>degreeOfSmoothing</code> is a positive regularization parameter. Larger values reduce the influence of edges in the guide. The default is <code>0.01</code> times the square of the guidance range, with a range of <code>1</code> for a constant guide.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<p>Smooth a small grayscale image using its own edges.</p>
 <pre><code class="language-ts">imguidedfilter([
   [1, 2],
   [3, 4],
 ]); // =&gt; [[1.10046511627907,2.0334883720930232],[2.9665116279069768,3.8995348837209303]]</code></pre>
-<h3>Options</h3>
-<p>A constant guidance flattens the output toward the local guidance mean.</p>
+<h3 id="options-1">Options</h3>
+<p>A constant guide leaves only local averages of the input to determine the output.</p>
 <pre><code class="language-ts">imguidedfilter(
   [
     [1, 2],
@@ -80,7 +81,7 @@ imguidedfilter(image: Image2D | Image3D, guidance?: Image2D | Image3D, options: 
   ],
   { neighborhoodSize: [3, 3], degreeOfSmoothing: 0.01 }
 ); // =&gt; [[2.333333333333333,2.4444444444444438],[2.5555555555555545,2.6666666666666656]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-3/imbilatfilt.html"><code>imbilatfilt</code></a> weights explicitly by amplitude, and <a href="imnlmfilt.html"><code>imnlmfilt</code></a> is patch-based.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; FrobeniusAutomorphism</div>
 </header>
-<h1>FrobeniusAutomorphism</h1>
+<h1 id="frobeniusautomorphism">FrobeniusAutomorphism</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/finite-fields/finite-field-maps.ts"><code>functions/src/cas/finite-fields/finite-field-maps.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">FrobeniusAutomorphism(a: FiniteFieldValue, k = 1): FiniteFieldValue</code></pre>
 <p><strong>See Also:</strong> <a href="../f-1/FiniteFieldElementNorm.html"><code>FiniteFieldElementNorm</code></a> · <a href="../f-1/FiniteFieldElementPrimitiveQ.html"><code>FiniteFieldElementPrimitiveQ</code></a> · <a href="../f-1/FiniteFieldElementTrace.html"><code>FiniteFieldElementTrace</code></a> · <a href="../f-1/FiniteFieldEmbedding.html"><code>FiniteFieldEmbedding</code></a> · <a href="../f-1/FiniteFieldIndex.html"><code>FiniteFieldIndex</code></a> · <a href="FromFiniteField.html"><code>FromFiniteField</code></a> · <a href="FromFiniteFieldIndex.html"><code>FromFiniteFieldIndex</code></a> · <a href="../t-z/ToFiniteField.html"><code>ToFiniteField</code></a></p>
 <p>The Frobenius map of a finite field.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>FrobeniusAutomorphism(a, k?)</code> applies the Frobenius automorphism <code>a^(p^k)</code> to the element <code>a</code> of a field with characteristic <code>p</code>; <code>k</code> applies it <code>k</code> times (default 1), and a negative <code>k</code> applies the inverse.</li><li>The result is an element of the same field.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">FrobeniusAutomorphism(FiniteField(2, 3).element(2)).toString(); // =&gt; 'g^2'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-1/FiniteFieldElementTrace.html"><code>FiniteFieldElementTrace</code></a>, <a href="../f-1/FiniteFieldElementNorm.html"><code>FiniteFieldElementNorm</code></a>, <a href="../f-1/FiniteFieldEmbedding.html"><code>FiniteFieldEmbedding</code></a>.</p>
 </div>
 </body>

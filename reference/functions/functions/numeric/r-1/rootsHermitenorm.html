@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; rootsHermitenorm</div>
 </header>
-<h1>rootsHermitenorm</h1>
+<h1 id="rootshermitenorm">rootsHermitenorm</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/quadrature/shifted-gauss-nodes.ts"><code>functions/src/numeric/quadrature/shifted-gauss-nodes.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">rootsHermitenorm(n: number): GaussRule</code></pre>
 <p><strong>See Also:</strong> <a href="rootsChebys.html"><code>rootsChebys</code></a> · <a href="rootsGegenbauer.html"><code>rootsGegenbauer</code></a> · <a href="rootsGenlaguerre.html"><code>rootsGenlaguerre</code></a> · <a href="rootsShChebyt.html"><code>rootsShChebyt</code></a> · <a href="../r-2/rootsShChebyu.html"><code>rootsShChebyu</code></a> · <a href="../r-2/rootsShJacobi.html"><code>rootsShJacobi</code></a> · <a href="../r-2/rootsShLegendre.html"><code>rootsShLegendre</code></a></p>
 <p>Normalized Hermite quadrature nodes (SciPy <code>roots_hermitenorm</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rootsHermitenorm(n)</code> returns the nodes and weights of the probabilists' Hermite rule for <code>exp(-x^2/2) f(x)</code> over the whole line — the normalized-weight variant behind expectation integrals.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Three normalized nodes:</p>
 <pre><code class="language-ts">rootsHermitenorm(3).nodes; // =&gt; [-1.7320508075688772, 0, 1.7320508075688772]</code></pre>
-<h2>See Also</h2>
-<p><code>rootsHermite</code> uses the physicists' weight, and <code>gaussHermiteIntegrate</code> applies the nodes.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="rootsHermite.html"><code>rootsHermite</code></a> uses the physicists' weight, and <a href="../g-h/gaussHermiteIntegrate.html"><code>gaussHermiteIntegrate</code></a> applies the nodes.</p>
 </div>
 </body>
 </html>

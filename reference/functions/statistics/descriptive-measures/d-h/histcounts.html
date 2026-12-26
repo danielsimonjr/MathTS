@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; histcounts</div>
 </header>
-<h1>histcounts</h1>
+<h1 id="histcounts">histcounts</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/hist-detrend-ext.ts"><code>statistics/src/descriptive-measures/hist-detrend-ext.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">histcounts(x: Vec | VectorMatrix, binsOrEdgesOrOpts?: number | readonly number[] | HistCountsOptions, opts?: HistCountsOptions): HistCountsResult</code></pre>
 <p><strong>See Also:</strong> <a href="histcounts2.html"><code>histcounts2</code></a></p>
 <p>Bin counts and edges for a sample (<code>histcounts</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>{ counts, edges }</code>; a positive-integer <code>bins</code> gives equal-width bins, and array or bin-method forms are supported.</li><li>NaN handling and normalization follow the extended options <code>{ binMethod, normalization, binEdges, binLimits, binWidth, numBins }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const h = histcounts([1, 2, 3, 4, 5], 5);
 h.counts; // =&gt; [1, 1, 1, 1, 1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="histcounts2.html"><code>histcounts2</code></a> is the 2-D form.</p>
 </div>
 </body>

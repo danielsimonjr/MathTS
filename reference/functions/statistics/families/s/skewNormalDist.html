@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; skewNormalDist</div>
 </header>
-<h1>skewNormalDist</h1>
+<h1 id="skewnormaldist">skewNormalDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/shape-families/skew-normal.ts"><code>statistics/src/families/shape-families/skew-normal.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">skewNormalDist(alpha: f64, loc?: f64, scale?: f64): Distribution</code></pre>
 <p>Skew-normal distribution with shape <code>alpha</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The shape <code>alpha</code> and location <code>loc</code> must be finite; the scale must be positive.</li><li>The density is <code>(2/scale) phi(z) Phi(alpha z)</code> with <code>z = (x - loc)/scale</code>.</li><li><code>alpha = 0</code> is the normal law; a negative <code>alpha</code> mirrors the law.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">skewNormalDist(2).cdf(0); // =&gt; 0.14758361765043324
 skewNormalDist(2).pdf(0); // =&gt; 0.3989422804014327
 skewNormalDist(2).mean; // =&gt; 0.7136496464611085</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-o/normalDist.html"><code>normalDist</code></a>, <a href="../s/skewCauchyDist.html"><code>skewCauchyDist</code></a>, <a href="../h-j/jonesFaddySkewTDist.html"><code>jonesFaddySkewTDist</code></a>, and <a href="../n-o/normalInverseGaussianDist.html"><code>normalInverseGaussianDist</code></a>.</p>
 </div>
 </body>

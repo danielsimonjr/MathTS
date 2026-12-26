@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; Factor</div>
 </header>
-<h1>Factor</h1>
+<h1 id="factor">Factor</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-polynomial/poly-factor-ext.ts"><code>functions/src/cas/symbolic-polynomial/poly-factor-ext.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">Factor(expr: string, options?: FactorOptions): string</code></pre>
 <p><strong>See Also:</strong> <a href="FactorList.html"><code>FactorList</code></a> · <a href="FactorSquareFree.html"><code>FactorSquareFree</code></a></p>
 <p>Factor a polynomial over the integers, a finite field, the Gaussian integers or an algebraic extension.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>Factor(expr)</code> factors over <code>Z</code>/<code>Q</code> with the exact factorization; <code>Factor(expr, options)</code> switches the factorization field.</li><li><code>options.modulus: p</code> factors over <code>GF(p)</code>; <code>options.gaussianIntegers: true</code> over <code>Z[i]</code>; <code>options.extension: 'sqrt(2)'</code> over <code>Z/Q[sqrt(2)]</code>. Multivariate factorization supports only <code>Z</code>/<code>Q</code>.</li><li>Returns the factored expression as text.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">Factor('(x^2 - 1)*y'); // =&gt; 'y*(x - 1)*(x + 1)'
 Factor('x^4 + 4'); // =&gt; '(x^2 - 2*x + 2)*(x^2 + 2*x + 2)'</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">Factor('x^2 + 1', { modulus: 5 }); // =&gt; '(x + 2)*(x + 3)'
 Factor('x^2 + 1', { gaussianIntegers: true }); // =&gt; '(x + i)*(x - i)'
 Factor('x^2 - 2', { extension: 'sqrt(2)' }); // =&gt; '(x - sqrt(2))*(x + sqrt(2))'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="FactorList.html"><code>FactorList</code></a>, <a href="FactorSquareFree.html"><code>FactorSquareFree</code></a>, <a href="FactorTermsList.html"><code>FactorTermsList</code></a>, <a href="../i-1/IrreduciblePolynomialQ.html"><code>IrreduciblePolynomialQ</code></a>.</p>
 </div>
 </body>

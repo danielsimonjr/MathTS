@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; stdfilt</div>
 </header>
-<h1>stdfilt</h1>
+<h1 id="stdfilt">stdfilt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-rank/local-stats.ts"><code>functions/src/image/img-rank/local-stats.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-rank/local-stats.ts"><code>image/src/img-rank/local-stats.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">stdfilt(image: Image2D, nhood: Image2D = ones2D(3, 3)): Image2D</code></pre>
+<pre><code class="language-ts">stdfilt(image: Image2D, nhood?: Image2D): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="../d-e/entropyfilt.html"><code>entropyfilt</code></a> · <a href="../n-q/nlfilter.html"><code>nlfilter</code></a> · <a href="../r/rangefilt.html"><code>rangefilt</code></a> · <a href="../r/roifilt2.html"><code>roifilt2</code></a> · <a href="../w-y/wiener2.html"><code>wiener2</code></a></p>
 <p>Local sample standard deviation within a neighborhood (MATLAB <code>stdfilt</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>stdfilt(image, nhood?)</code> writes the <code>N - 1</code>-denominator standard deviation of each nonzero neighborhood window (default 3x3 all-ones), with symmetric boundary padding; a single-entry neighborhood normalizes by 1.</li><li>A <code>NaN</code> inside the window yields <code>NaN</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The step edge's lower-left corner samples a <code>0..7</code> window.</p>
 <pre><code class="language-ts">stdfilt([
   [0, 0],
   [0, 7],
 ]); // =&gt; [[2.3333333333333335,3.0867098629086893],[3.086709862908689,3.689323936863109]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r/rangefilt.html"><code>rangefilt</code></a> is the simpler local range, and <a href="../w-y/wiener2.html"><code>wiener2</code></a> uses the same local statistics to denoise.</p>
 </div>
 </body>

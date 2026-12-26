@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; valueIndices</div>
 </header>
-<h1>valueIndices</h1>
+<h1 id="valueindices">valueIndices</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-label/labeling.ts"><code>functions/src/image/img-label/labeling.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-label/labeling.ts"><code>image/src/img-label/labeling.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">valueIndices(input: NDImage, options: ValueIndicesOptions = {}): Map&lt;number, number[][]&gt;</code></pre>
+<pre><code class="language-ts">valueIndices(input: NDImage, options?: ValueIndicesOptions): Map&lt;number, number[][]&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../f/findObjects.html"><code>findObjects</code></a> · <a href="../k-l/labeledComprehension.html"><code>labeledComprehension</code></a> · <a href="../n-q/ndLabel.html"><code>ndLabel</code></a> · <a href="sumLabels.html"><code>sumLabels</code></a></p>
 <p>Coordinates of every pixel value in a label array (Wolfram <code>valueIndices</code> analogue).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>valueIndices(input, options?)</code> returns a <code>Map</code> from each integer value of <code>input</code> to the list of per-axis coordinate tuples where it holds; <code>options.ignoreValue</code> skips one value (no key for it).</li><li>Non-integer values throw; an empty key list means the value never occurs.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Three distinct values, one key each.</p>
 <pre><code class="language-ts">valueIndices([
   [1, 2],
   [1, 0],
 ]).size; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-q/ndLabel.html"><code>ndLabel</code></a> numbers components instead of reading raw values.</p>
 </div>
 </body>

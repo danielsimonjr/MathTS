@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; evalfr</div>
 </header>
-<h1>evalfr</h1>
+<h1 id="evalfr">evalfr</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/model-data/frequency-data.ts"><code>functions/src/control/model-data/frequency-data.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">evalfr(sys: EvaluableSystem, x: ControlComplexInput): ComplexPoint | ComplexPoint[][]</code></pre>
 <p><strong>See Also:</strong> <a href="frd.html"><code>frd</code></a> · <a href="frdata.html"><code>frdata</code></a></p>
 <p>Evaluate a transfer function at one complex point.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Transport delays are included: <code>exp(-s tau)</code> in continuous time and <code>z^-tau</code> in discrete time.</li><li>A single-input single-output model returns a complex value with <code>re</code> and <code>im</code>, and a multi-channel model returns a matrix of them.</li><li>Accepts an LTI, delay or descriptor model.</li><li>At <code>s = i</code> the transfer function <code>1 / (s + 1)</code> evaluates to <code>0.5 - 0.5 i</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">evalfr(tf([1], [1, 1]), { re: 0, im: 1 }); // =&gt; {&quot;re&quot;:0.5,&quot;im&quot;:-0.5}</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="frd.html"><code>frd</code></a>, <a href="../e-h/freqresp.html"><code>freqresp</code></a>, <a href="../a-c/bode.html"><code>bode</code></a>.</p>
 </div>
 </body>

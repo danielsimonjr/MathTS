@@ -48,17 +48,17 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">tests-of-significance</a> &rsaquo; anova2</div>
 </header>
-<h1>anova2</h1>
+<h1 id="anova2">anova2</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/tests-of-significance/two-way-anova.ts"><code>statistics/src/tests-of-significance/two-way-anova.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">anova2(data: f64[][][]): Anova2Result</code></pre>
 <p>Balanced two-way ANOVA with replication (MATLAB <code>anova2</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>anova2(data)</code> takes <code>data[i][j]</code> as the replicates of level <code>i</code> of factor A crossed with level <code>j</code> of factor B (all cells of equal size, at least 2 levels and 2 replicates).</li><li>The result carries <code>factorA</code>, <code>factorB</code> and <code>interaction</code>, each with <code>F</code>, <code>pValue</code> and the degrees of freedom.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = anova2([
   [
     [1, 2],
@@ -73,7 +73,7 @@ th { background: var(--surface); }
 ]);
 r.factorB.F; // =&gt; 20.333333333333332
 r.interaction.F; // =&gt; 2.3665827156630354e-30</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="anova.html"><code>anova</code></a> is the one-way and model form; <a href="friedmanTest.html"><code>friedmanTest</code></a> is the rank alternative.</p>
 </div>
 </body>

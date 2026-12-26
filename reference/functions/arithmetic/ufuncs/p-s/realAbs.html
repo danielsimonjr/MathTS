@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">ufuncs</a> &rsaquo; realAbs</div>
 </header>
-<h1>realAbs</h1>
+<h1 id="realabs">realAbs</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/ufuncs/exp-power-real.ts"><code>arithmetic/src/ufuncs/exp-power-real.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -62,18 +62,18 @@ realAbs(args_0: number): number
 realAbs(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../a-e/absArg.html"><code>absArg</code></a> · <a href="../a-e/angle.html"><code>angle</code></a> · <a href="../a-e/exp2.html"><code>exp2</code></a> · <a href="../f-n/fabs.html"><code>fabs</code></a> · <a href="../f-n/floatPower.html"><code>floatPower</code></a> · <a href="../f-n/hypotElementwise.html"><code>hypotElementwise</code></a> · <a href="../f-n/i0.html"><code>i0</code></a> · <a href="../f-n/ln0.html"><code>ln0</code></a></p>
 <p>Absolute value that accepts only real values, including real-valued <code>Complex</code> inputs.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>realAbs(x)</code> returns the magnitude of a real number, <code>bigint</code>, <code>Fraction</code>, or <code>BigNumber</code>.</li><li>A <code>Complex</code> with zero imaginary part returns <code>abs(re)</code> as a number.</li><li>A <code>Complex</code> with a non-zero imaginary part throws <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">realAbs(-3.5); // =&gt; 3.5
 realAbs(new Complex(-3, 0)); // =&gt; 3</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">realAbs([-1, 2]); // =&gt; [1, 2]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">realAbs(-7n); // =&gt; 7n</code></pre>
-<h2>See Also</h2>
-<p><code>abs</code>, <code>fabs</code>, and <code>realSign</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../arith-dispatch/a-l/abs.html"><code>abs</code></a>, <a href="../f-n/fabs.html"><code>fabs</code></a>, and <a href="realSign.html"><code>realSign</code></a>.</p>
 </div>
 </body>
 </html>

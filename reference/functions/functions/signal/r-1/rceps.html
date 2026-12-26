@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; rceps</div>
 </header>
-<h1>rceps</h1>
+<h1 id="rceps">rceps</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/cepstrum.ts"><code>functions/src/signal/cepstrum.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/cepstrum.ts"><code>signal/src/signal/cepstrum.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">rceps(x: unknown): RcepsResult</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/cceps.html"><code>cceps</code></a> · <a href="../c-1/ccepstrum.html"><code>ccepstrum</code></a> · <a href="../c-1/cepstrogramArray.html"><code>cepstrogramArray</code></a> · <a href="../c-1/cepstrum.html"><code>cepstrum</code></a> · <a href="../c-1/cepstrumArray.html"><code>cepstrumArray</code></a> · <a href="../i-1/icceps.html"><code>icceps</code></a></p>
 <p>Real cepstrum and minimum-phase reconstruction.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rceps(x)</code> returns <code>{ y, ym }</code> for the real signal <code>x</code>.</li><li><code>y = Re(IFFT(log(|FFT(x)|)))</code> is the real cepstrum; <code>ym = Re(IFFT(exp(FFT(y · w))))</code> with the causal minimum-phase lifter window <code>w</code> is the reconstruction, matching MATLAB <code>rceps</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">rceps([1, 2, 3, 4]).y; // =&gt; [1.2687934538084569, 0.4023594781085251, 0.22907268296853878, 0.4023594781085251]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-1/cepstrum.html"><code>cepstrum</code></a> is the plain form, and <a href="../c-1/cceps.html"><code>cceps</code></a> the complex one.</p>
 </div>
 </body>

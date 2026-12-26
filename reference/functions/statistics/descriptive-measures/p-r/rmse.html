@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; rmse</div>
 </header>
-<h1>rmse</h1>
+<h1 id="rmse">rmse</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/descriptive-extra.ts"><code>statistics/src/descriptive-measures/descriptive-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">rmse(forecast: NumericSequence, actual: NumericSequence, opts?: ErrorMetricOptions): number</code></pre>
-<p><strong>See Also:</strong> <a href="../a-c/AugmentedSymmetricPolynomial.html"><code>AugmentedSymmetricPolynomial</code></a> · <a href="../a-c/BiweightLocation.html"><code>BiweightLocation</code></a> · <a href="../a-c/BiweightMidvariance.html"><code>BiweightMidvariance</code></a> · <a href="../a-c/Counts.html"><code>Counts</code></a> · <a href="../a-c/Cumulant.html"><code>Cumulant</code></a> · <a href="../m-o/MinMax.html"><code>MinMax</code></a> · <a href="RootMeanSquare.html"><code>RootMeanSquare</code></a> · <a href="../a-c/bayes_mvs.html"><code>bayes_mvs</code></a></p>
+<p><strong>See Also:</strong> <a href="../_-c/AugmentedSymmetricPolynomial.html"><code>AugmentedSymmetricPolynomial</code></a> · <a href="../_-c/BiweightLocation.html"><code>BiweightLocation</code></a> · <a href="../_-c/BiweightMidvariance.html"><code>BiweightMidvariance</code></a> · <a href="../_-c/Counts.html"><code>Counts</code></a> · <a href="../_-c/Cumulant.html"><code>Cumulant</code></a> · <a href="../m-o/MinMax.html"><code>MinMax</code></a> · <a href="RootMeanSquare.html"><code>RootMeanSquare</code></a> · <a href="../_-c/bayes_mvs.html"><code>bayes_mvs</code></a></p>
 <p>Root-mean-square error of a forecast against actuals (<code>rmse(F, A)</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Computes <code>sqrt(mean((F − A)²))</code> with the same overflow-safe scaling as <a href="rms.html"><code>rms</code></a>.</li><li><code>weights</code> must be non-negative, of the input length, and sum to a positive number; the weighted form divides by the weight sum.</li><li><code>nanFlag</code> defaults to <code>'includenan'</code>; <code>'omitnan'</code> skips pairs whose difference or weight is NaN.</li><li>The inputs must be non-empty and of equal length.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">rmse([1, 2, 3], [2, 2, 2]); // =&gt; 0.816496580927726
 rmse([1, 2, 3], [2, 2, 2], { weights: [1, 1, 2] }); // =&gt; 0.8660254037844386</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m-o/mape.html"><code>mape</code></a> is the relative error form, and <a href="rms.html"><code>rms</code></a> the single-series level.</p>
 </div>
 </body>

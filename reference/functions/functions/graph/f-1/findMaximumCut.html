@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; findMaximumCut</div>
 </header>
-<h1>findMaximumCut</h1>
+<h1 id="findmaximumcut">findMaximumCut</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/graph-partition.ts"><code>functions/src/graph/parity-1660/graph-partition.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">findMaximumCut(input: GraphInput, options: MaximumCutOptions = {}): MaximumCutResult</code></pre>
 <p><strong>See Also:</strong> <a href="findGraphPartition.html"><code>findGraphPartition</code></a></p>
 <p>Split the vertices into two sets with the largest total weight of crossing edges.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>{ value, partition }</code>, where <code>value</code> is the total weight across the split and <code>partition</code> holds the two vertex sets.</li><li>The search is exact; because the problem is NP-hard a dense graph above about 30 vertices can exceed <code>maxSteps</code> and throw <code>RangeError</code>.</li><li>A bipartite graph with positive weights reaches its bound immediately at any size.</li><li>Direction and loops are ignored.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">findMaximumCut(cycleGraph(5)).value; // =&gt; 4</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="findGraphPartition.html"><code>findGraphPartition</code></a>, <a href="../m-o/minCut.html"><code>minCut</code></a>, <a href="../i-1/isBipartiteGraph.html"><code>isBipartiteGraph</code></a>.</p>
 </div>
 </body>

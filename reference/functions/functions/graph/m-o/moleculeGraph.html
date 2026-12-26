@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; moleculeGraph</div>
 </header>
-<h1>moleculeGraph</h1>
+<h1 id="moleculegraph">moleculeGraph</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1661/molecule-graph.ts"><code>functions/src/graph/parity-1661/molecule-graph.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">moleculeGraph(molecule: string | MoleculeSpec, options: MoleculeGraphOptions = {}): Graph</code></pre>
 <p>Graph of a molecule: the atoms are the vertices and the bonds the edges.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The molecule is a SMILES string or a list of atoms and bonds; atoms, charges, isotopes, hydrogen counts, bond orders, branches, ring closures and separate parts are read.</li><li>A vertex carries <code>element</code> (also as <code>label</code>), <code>charge</code>, <code>aromatic</code>, <code>hydrogens</code> and, when given, <code>isotope</code>; an edge carries <code>order</code>, which is <code>1.5</code> for an aromatic bond.</li><li>Stereochemistry marks are accepted and do not appear in the graph, and compound names are not supported.</li><li>An invalid SMILES string throws <code>SyntaxError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">numEdges(moleculeGraph('CCO')); // =&gt; 2
 moleculeGraph('CCO').nodes.map((n) =&gt; n.attributes.label); // =&gt; [&quot;C&quot;,&quot;C&quot;,&quot;O&quot;]
 numNodes(moleculeGraph('c1ccccc1')); // =&gt; 6</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <p>Hydrogen atoms get a vertex only when the option asks for them:</p>
 <pre><code class="language-ts">numNodes(moleculeGraph('CCO', { includeHydrogens: true })); // =&gt; 9</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g-1/graphAutomorphismGroup.html"><code>graphAutomorphismGroup</code></a>, <a href="../i-1/incidenceGraph.html"><code>incidenceGraph</code></a>, <a href="morphologicalGraph.html"><code>morphologicalGraph</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-api</a> &rsaquo; conditioned</div>
 </header>
-<h1>conditioned</h1>
+<h1 id="conditioned">conditioned</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-api/expectation-probability.ts"><code>statistics/src/distribution-api/expectation-probability.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">conditioned&lt;T extends Distribution | ProbabilityEvent&gt;(target: T, condition: ProbabilityEvent): ConditionedSpec&lt;T&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="distributed.html"><code>distributed</code></a> · <a href="expectation.html"><code>expectation</code></a> · <a href="../l-t/nExpectation.html"><code>nExpectation</code></a> · <a href="../l-t/nProbability.html"><code>nProbability</code></a> · <a href="../l-t/probability.html"><code>probability</code></a></p>
 <p>A conditioned event or distribution (Wolfram <code>Conditioned</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>conditioned(dist, [low, high])</code> truncates the law for <code>expectation</code> and <code>probability</code>; a predicate condition divides; <code>conditioned(event, condition)</code> conditions an event itself.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">conditioned(normalDist(0, 1), [0, 1]).kind; // =&gt; 'conditioned'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="expectation.html"><code>expectation</code></a> evaluates under the condition.</p>
 </div>
 </body>

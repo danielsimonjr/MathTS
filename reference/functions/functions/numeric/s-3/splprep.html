@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; splprep</div>
 </header>
-<h1>splprep</h1>
+<h1 id="splprep">splprep</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/dierckx-splines/smoothing-curves.ts"><code>functions/src/numeric/dierckx-splines/smoothing-curves.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">splprep(x: readonly SplineVectorInput[], options: SplprepOptions = {}): SplprepResult</code></pre>
 <p><strong>See Also:</strong> <a href="../g-h/generate_knots.html"><code>generate_knots</code></a> · <a href="../m/make_lsq_spline.html"><code>make_lsq_spline</code></a> · <a href="../m/make_smoothing_spline.html"><code>make_smoothing_spline</code></a> · <a href="../m/make_splprep.html"><code>make_splprep</code></a> · <a href="../m/make_splrep.html"><code>make_splrep</code></a></p>
 <p>FITPACK parametric-curve fit (SciPy <code>splprep</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>splprep(x, opts?)</code> fits one spline per coordinate of the point sequence on common knots under <code>sum (w |p - g(u)|^2) &lt;= s</code>, returning <code>{ tck, u }</code> — the B-form tuple and the fitted parameter values.</li><li>The options carry the weights, parameters, degree <code>k</code>, smoothing <code>s</code>, explicit knots and the periodic flag; more than <code>k</code> points are needed.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Through four points, periodic:</p>
 <pre><code class="language-ts">splprep(
   [
@@ -70,8 +70,8 @@ th { background: var(--surface); }
   ],
   { s: 0, k: 1 }
 ).u.length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
-<p><a href="../m/make_splprep.html"><code>make_splprep</code></a> is the 1.18-named sibling, and <code>splev</code> evaluates the tuple.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../m/make_splprep.html"><code>make_splprep</code></a> is the 1.18-named sibling, and <a href="../s-2/splev.html"><code>splev</code></a> evaluates the tuple.</p>
 </div>
 </body>
 </html>

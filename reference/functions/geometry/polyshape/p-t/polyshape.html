@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">polyshape</a> &rsaquo; polyshape</div>
 </header>
-<h1>polyshape</h1>
+<h1 id="polyshape">polyshape</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/polyshape/polyshape.ts"><code>geometry/src/polyshape/polyshape.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">polyshape(xOrVerts?: readonly number[] | readonly (readonly number[])[] | readonly (readonly (readonly number[])[])[], yOrOptions?: readonly number[] | PolyshapeOptions, options?: PolyshapeOptions): Polyshape</code></pre>
 <p><strong>See Also:</strong> <a href="../a-o/addboundary.html"><code>addboundary</code></a> · <a href="../a-o/boundary.html"><code>boundary</code></a> · <a href="../a-o/boundaryshape.html"><code>boundaryshape</code></a> · <a href="../a-o/holes.html"><code>holes</code></a> · <a href="../a-o/inpolygon.html"><code>inpolygon</code></a> · <a href="../a-o/isInterior.html"><code>isInterior</code></a> · <a href="../a-o/ishole.html"><code>ishole</code></a> · <a href="../a-o/isinterior-2.html"><code>isinterior</code></a></p>
 <p>Constructs a MATLAB-parity 2-D <code>Polyshape</code> (a polygon with optional holes).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Input forms: <code>polyshape()</code> (empty), <code>polyshape(x, y, options?)</code> with optional <code>NaN</code> boundary separators, <code>polyshape(vertices, options?)</code> (<code>N x 2</code> with optional <code>[NaN, NaN]</code> separators), or <code>polyshape(rings, options?)</code> (one array of rings per boundary).</li><li>Default <code>{ simplify: true }</code> removes self-intersections and normalizes winding: solid outer boundaries become CCW, holes CW. <code>{ simplify: false }</code> keeps the raw rings.</li><li>Every coordinate must be finite, except the boundary separators; a ring needs at least three vertices.</li><li>Key members: <code>area()</code>, <code>perimeter()</code>, <code>centroid()</code>, <code>boundingbox()</code>, the getters <code>numRegions</code>/<code>numHoles</code>, and the boolean methods <code>union</code>, <code>intersect</code>, <code>subtract</code>, <code>xor</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const sq = polyshape([
   [0, 0],
   [4, 0],
@@ -69,7 +69,7 @@ th { background: var(--surface); }
 sq.area(); // =&gt; 12
 sq.perimeter(); // =&gt; 14
 sq.centroid(); // =&gt; [2, 1.5]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const withHole = polyshape([
   [0, 0],
   [4, 0],
@@ -83,8 +83,8 @@ sq.centroid(); // =&gt; [2, 1.5]</code></pre>
 ]);
 withHole.area(); // =&gt; 10</code></pre>
 <p>The <code>NaN</code> separator starts a second ring; the inner CW hole subtracts from the area.</p>
-<h2>See Also</h2>
-<p><code>nsidedpoly</code> builds regular polygons; <code>addboundary</code> appends rings; <code>inpolygon</code> and <code>isinterior</code> test points against the surface.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../a-o/nsidedpoly.html"><code>nsidedpoly</code></a> builds regular polygons; <a href="../a-o/addboundary.html"><code>addboundary</code></a> appends rings; <a href="../a-o/inpolygon.html"><code>inpolygon</code></a> and <a href="../a-o/isinterior-2.html"><code>isinterior</code></a> test points against the surface.</p>
 </div>
 </body>
 </html>

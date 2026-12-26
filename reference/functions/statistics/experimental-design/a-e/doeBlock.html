@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">experimental-design</a> &rsaquo; doeBlock</div>
 </header>
-<h1>doeBlock</h1>
+<h1 id="doeblock">doeBlock</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/experimental-design/factorial-designs.ts"><code>statistics/src/experimental-design/factorial-designs.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">doeBlock(design: readonly (readonly number[])[], numBlocksOrGenerators: number | string | readonly string[], opts?: DoeBlockOptions): DoeBlockResult</code></pre>
 <p><strong>See Also:</strong> <a href="../f-q/ff2n.html"><code>ff2n</code></a> · <a href="../f-q/foldover.html"><code>foldover</code></a> · <a href="../f-q/fracfact.html"><code>fracfact</code></a> · <a href="../f-q/fracfactgen.html"><code>fracfactgen</code></a> · <a href="../f-q/fractalias.html"><code>fractalias</code></a> · <a href="../f-q/fractfact.html"><code>fractfact</code></a> · <a href="../f-q/fractionalFactorialDOE.html"><code>fractionalFactorialDOE</code></a> · <a href="../f-q/fractionalFactorialTypes.html"><code>fractionalFactorialTypes</code></a></p>
 <p>Partition a 2-level design into power-of-2 blocks by confounding interactions.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>doeBlock(design, numBlocksOrGenerators, opts?)</code> takes the number of blocks or explicit generators ('ab', ['ab', 'cd']); the result carries the blocked <code>design</code>, the <code>blocks</code> labels, the <code>generators</code>, the <code>confoundedEffects</code> and <code>numBlocks</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">doeBlock(ff2n(3, { coded: true }), 2).blocks; // =&gt; [1, 2, 2, 1, 2, 1, 1, 2]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r-w/randomizeRunOrder.html"><code>randomizeRunOrder</code></a> shuffles within the blocks.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; solvepde</div>
 </header>
-<h1>solvepde</h1>
+<h1 id="solvepde">solvepde</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-solvers/solve-pde.ts"><code>functions/src/pde/pde-solvers/solve-pde.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">solvepde(model: PDEModelView, tlist?: number[]): StationaryResults | TimeDependentResults</code></pre>
 <p><strong>See Also:</strong> <a href="solveFEModel.html"><code>solveFEModel</code></a></p>
 <p>Solves a <code>PDEModel</code> (stationary or transient, MATLAB <code>solvepde</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>solvepde(model, tlist?)</code> without <code>tlist</code> solves the stationary elliptic system (direct/Krylov solve with nonlinearity iterations when coefficients or radiation BCs depend on state) and returns <code>StationaryResults</code>; with <code>tlist</code> it time-integrates the parabolic (<code>d != 0</code>) or hyperbolic (<code>m != 0</code>) system — TR-BDF2 or Newmark-β — and returns <code>TimeDependentResults</code>.</li><li>Stationary results expose <code>evaluateSolution</code>/<code>evaluateGradient</code>/<code>interpolateSolution</code>, a <code>NumEquations</code> for the coupled count, and the mesh behind the solve.</li><li>The solver needs a mesh (<a href="../g-l/generateMesh.html"><code>generateMesh</code></a>) and coefficient assignments; without a Dirichlet condition a pure-Neumann Laplace operator is singular and the solution diverges.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const m = createpde(1);
 m.Geometry = fegeometry({ shape: 'rectangle', x: [0, 1], y: [0, 1] });
 generateMesh(m);
@@ -68,7 +68,7 @@ applyBoundaryCondition(m, 'dirichlet', 'Edge', [1, 2, 3, 4], { u: 0 });
 const r = solvepde(m);
 r.kind; // =&gt; 'StationaryResults'
 Number(evaluateSolution(r, 0.5, 0.5).toFixed(6)); // =&gt; 0.073453</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="solveFEModel.html"><code>solveFEModel</code></a>, <a href="solvepdeeig.html"><code>solvepdeeig</code></a>, and <a href="../e-f/evaluateSolution.html"><code>evaluateSolution</code></a>.</p>
 </div>
 </body>

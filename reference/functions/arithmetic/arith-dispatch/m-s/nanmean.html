@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">arith-dispatch</a> &rsaquo; nanmean</div>
 </header>
-<h1>nanmean</h1>
+<h1 id="nanmean">nanmean</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/arith-dispatch/statistical.ts"><code>arithmetic/src/arith-dispatch/statistical.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -58,12 +58,12 @@ nanmean(x: AxisReductionInput, dim: number, options: NanReduceOptions): unknown
 nanmean(x: NanData, dim?: number): number | number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-l/dot.html"><code>dot</code></a> · <a href="../a-l/fsum.html"><code>fsum</code></a> · <a href="mean.html"><code>mean</code></a> · <a href="nanstd.html"><code>nanstd</code></a> · <a href="nanvariance.html"><code>nanvariance</code></a> · <a href="std.html"><code>std</code></a> · <a href="sum.html"><code>sum</code></a> · <a href="../t-v/variance.html"><code>variance</code></a></p>
 <p>Mean of values with <code>NaN</code> omitted.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>nanmean(x)</code> computes the mean after removing <code>NaN</code> values.</li><li>A <code>dim</code> argument reduces along that axis; the options object supports the axis options of <code>mean</code>.</li><li>An all-<code>NaN</code> slice returns <code>NaN</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">nanmean([1, NaN, 3]); // =&gt; 2</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">nanmean(
   [
     [1, NaN],
@@ -71,10 +71,10 @@ nanmean(x: NanData, dim?: number): number | number[]</code></pre>
   ],
   0
 ); // =&gt; [2, 4]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">nanmean([NaN, NaN]); // =&gt; NaN</code></pre>
-<h2>See Also</h2>
-<p><code>mean</code>, <code>nanvariance</code>, <code>nanstd</code>, and <code>nansum</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="mean.html"><code>mean</code></a>, <a href="nanvariance.html"><code>nanvariance</code></a>, <a href="nanstd.html"><code>nanstd</code></a>, and <a href="../../../functions/typed/n-1/nansum.html"><code>nansum</code></a>.</p>
 </div>
 </body>
 </html>

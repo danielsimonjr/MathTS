@@ -48,24 +48,27 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; parallelIFFT</div>
 </header>
-<h1>parallelIFFT</h1>
+<h1 id="parallelifft">parallelIFFT</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/signal-processing/fft.ts"><code>functions/src/typed/signal-processing/fft.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/typed/signal-processing/fft.ts"><code>signal/src/typed/signal-processing/fft.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
+<p><strong>Optional dispatch:</strong> WebGPU (f32) · worker pool (<code>fftBatch</code>). Availability depends on the input and runtime policy.</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">function parallelIFFT(
   args_0: Float64Array&lt;ArrayBufferLike&gt;,
   args_1: Float64Array&lt;ArrayBufferLike&gt;
 ): Promise&lt;GpuFftResult&gt;;
 function parallelIFFT(...args: unknown[]): Promise&lt;GpuFftResult&gt;;</code></pre>
+<p><strong>Aliases:</strong> <code>ifft</code></p>
 <p><strong>See Also:</strong> <a href="parallelFFT.html"><code>parallelFFT</code></a> · <a href="parallelFFTMagnitude.html"><code>parallelFFTMagnitude</code></a> · <a href="parallelFFTPower.html"><code>parallelFFTPower</code></a></p>
 <p>Parallel inverse FFT; async with worker and GPU tiers.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><a href="../r-1/re.html"><code>re</code></a>, <a href="../i-1/im.html"><code>im</code></a> — <code>Float64Array</code> spectrum parts.</li><li>Returns a <code>Promise</code> of the result.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">// `await parallelIFFT(real, imag)` inverts a spectrum computed by parallelFFT.</code></pre>
-<h2>See Also</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">const signal = await parallelIFFT(Float64Array.of(2, 0), Float64Array.of(0, 0));
+Array.from(signal.real); // =&gt; [1, 1]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="parallelFFT.html"><code>parallelFFT</code></a>.</p>
 </div>
 </body>

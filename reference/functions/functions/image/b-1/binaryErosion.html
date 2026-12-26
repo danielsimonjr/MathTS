@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; binaryErosion</div>
 </header>
-<h1>binaryErosion</h1>
+<h1 id="binaryerosion">binaryErosion</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-morph/nd-binary.ts"><code>functions/src/image/img-morph/nd-binary.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-morph/nd-binary.ts"><code>image/src/img-morph/nd-binary.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">binaryErosion(input: NDImage, options: NDBinaryMorphOptions = {}): NDImage</code></pre>
+<pre><code class="language-ts">binaryErosion(input: NDImage, options?: NDBinaryMorphOptions): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="binaryClosing.html"><code>binaryClosing</code></a> · <a href="binaryDilation.html"><code>binaryDilation</code></a> · <a href="binaryFillHoles.html"><code>binaryFillHoles</code></a> · <a href="binaryHitOrMiss.html"><code>binaryHitOrMiss</code></a> · <a href="binaryOpening.html"><code>binaryOpening</code></a> · <a href="binaryPropagation.html"><code>binaryPropagation</code></a></p>
 <p>Erodes a binary array (<code>scipy.ndimage.binary_erosion</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>binaryErosion(input, options?)</code> sets a pixel true when every active cell of the structure is true; <code>iterations &lt; 1</code> runs to the stable state, and a <code>mask</code> limits where pixels may change.</li><li>Options: <code>structure</code> (default: the connectivity cross over the selected axes), <code>iterations</code>, <code>mask</code>, <code>borderValue</code> (<code>0</code>/<code>1</code>, default <code>0</code>), <code>origin</code>, and <code>axes</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A plus erodes to its centre under a plus structure.</p>
 <pre><code class="language-ts">binaryErosion(
   [
@@ -75,8 +75,8 @@ th { background: var(--surface); }
     ],
   }
 ); // =&gt; [[0,0,0],[0,1,0],[0,0,0]]</code></pre>
-<h2>See Also</h2>
-<p><a href="binaryDilation.html"><code>binaryDilation</code></a> is the paired dilation, and <a href="../i-3/imerode.html"><code>imerode</code></a> is the grey MATLAB surface.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="binaryDilation.html"><code>binaryDilation</code></a> is the paired dilation, and <a href="../i-4/imerode.html"><code>imerode</code></a> is the grey MATLAB surface.</p>
 </div>
 </body>
 </html>

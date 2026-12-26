@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; circumscribedBall</div>
 </header>
-<h1>circumscribedBall</h1>
+<h1 id="circumscribedball">circumscribedBall</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/triangles-spheres-predicates.ts"><code>geometry/src/regions/triangles-spheres-predicates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,21 +56,21 @@ th { background: var(--surface); }
 <pre><code class="language-ts">circumscribedBall(input: readonly (readonly number[])[] | GeometricRegionSpec): BallRegion</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/aasTriangle.html"><code>aasTriangle</code></a> · <a href="../a-b/asaTriangle.html"><code>asaTriangle</code></a> · <a href="canonicalizePolygon.html"><code>canonicalizePolygon</code></a> · <a href="circleThrough.html"><code>circleThrough</code></a> · <a href="circumsphere.html"><code>circumsphere</code></a> · <a href="collinearPoints.html"><code>collinearPoints</code></a> · <a href="coplanarPoints.html"><code>coplanarPoints</code></a> · <a href="crossingCount.html"><code>crossingCount</code></a></p>
 <p>Smallest ball through given points (Mathematica <code>CircumscribedBall</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>For affinely independent point lists (<code>k &lt;= d + 1</code> points) the ball is exact: the simplex circumsphere (midpoint for two points).</li><li>A bounded region input gives the smallest ball bounding the region's boundary samples.</li><li>Returns a ball specification with <code>center</code> and <code>radius</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">circumscribedBall([
   [0, 0],
   [2, 0],
 ]).radius; // =&gt; 1</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">circumscribedBall([
   [0, 0],
   [2, 0],
 ]).center; // =&gt; [1, 0]</code></pre>
-<h2>See Also</h2>
-<p><code>circleThrough</code>, <code>circumsphere</code>, and <code>Ball</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="circleThrough.html"><code>circleThrough</code></a>, <a href="circumsphere.html"><code>circumsphere</code></a>, and <a href="../a-b/Ball.html"><code>Ball</code></a>.</p>
 </div>
 </body>
 </html>

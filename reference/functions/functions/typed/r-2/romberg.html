@@ -48,27 +48,26 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; romberg</div>
 </header>
-<h1>romberg</h1>
+<h1 id="romberg">romberg</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/integration.ts"><code>functions/src/typed/integration.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">romberg(f: (x: number) =&gt; number, a: number, b: number, tol?: number, options?: RombergOptions): number
-romberg(y: readonly number[] | Float64Array, dxOrOpts?: number | RombOptions, opts?: { axis?: number }): number
-romberg(y: NDNumericInput, dxOrOpts?: number | RombOptions, opts?: { axis?: number }): NDNumericArray
+romberg(y: readonly number[] | Float64Array, dxOrOpts?: number | RombOptions, opts?: { axis?: number; }): number
+romberg(y: NDNumericInput, dxOrOpts?: number | RombOptions, opts?: { axis?: number; }): NDNumericArray
 romberg(f: (x: UnitInstance) =&gt; UnitInstance, a: UnitInstance, b: UnitInstance, tol?: NumericOrUnit, options?: RombergOptions): NumericOrUnit
 romberg(f: (x: UnitInstance) =&gt; number, a: UnitInstance, b: UnitInstance, tol?: NumericOrUnit, options?: RombergOptions): NumericOrUnit
 romberg(f: (x: number) =&gt; UnitInstance, a: number, b: number, tol?: NumericOrUnit, options?: RombergOptions): NumericOrUnit
-romberg(f: (x: NumericOrUnit) =&gt; NumericOrUnit, a: NumericOrUnit, b: NumericOrUnit, tol?: NumericOrUnit, options?: RombergOptions): NumericOrUnit
-romberg(f: ((x: never) =&gt; unknown) | NDNumericInput, a?: NumericOrUnit | RombOptions, b?: NumericOrUnit | { axis?: number }, tol: NumericOrUnit = 1e-12, options: RombergOptions = {}): NumericOrUnit | NDNumericArray</code></pre>
+romberg(f: (x: NumericOrUnit) =&gt; NumericOrUnit, a: NumericOrUnit, b: NumericOrUnit, tol?: NumericOrUnit, options?: RombergOptions): NumericOrUnit</code></pre>
 <p><strong>See Also:</strong> <a href="../g/gaussQuad.html"><code>gaussQuad</code></a> · <a href="../p-1/parallelGaussQuad.html"><code>parallelGaussQuad</code></a> · <a href="../p-1/parallelRomberg.html"><code>parallelRomberg</code></a> · <a href="../s-2/simpson.html"><code>simpson</code></a> · <a href="../s-2/simpsonF64.html"><code>simpsonF64</code></a> · <a href="../t-1/trapz.html"><code>trapz</code></a> · <a href="../u-v/validateClosureSource.html"><code>validateClosureSource</code></a></p>
 <p>Romberg integration by Richardson extrapolation on the trapezoidal rule.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>f</code> — Integrand callable.</li><li><code>a</code>, <code>b</code> — Integration bounds.</li><li><code>tol</code> — Error tolerance (default 1e-10).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">romberg(Math.sin, 0, Math.PI); // =&gt; 1.9999999999999996</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g/gaussQuad.html"><code>gaussQuad</code></a> uses fixed nodes instead.</p>
 </div>
 </body>

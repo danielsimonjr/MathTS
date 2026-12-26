@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; sigmoid</div>
 </header>
-<h1>sigmoid</h1>
+<h1 id="sigmoid">sigmoid</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/cumulative-and-log-domain.ts"><code>statistics/src/descriptive-measures/cumulative-and-log-domain.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">sigmoid(x: number): number
 sigmoid&lt;T extends readonly NumericTree[]&gt;(x: T): MappedNumbers&lt;T&gt;
 sigmoid(x: VectorMatrix): NumericMatrix</code></pre>
-<p><strong>See Also:</strong> <a href="../a-c/clamp.html"><code>clamp</code></a></p>
+<p><strong>See Also:</strong> <a href="../_-c/clamp.html"><code>clamp</code></a></p>
 <p>Logistic sigmoid of a number or collection: <code>1 / (1 + exp(−x))</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Applies element-wise over nested arrays and matrices.</li><li>Every entry must be a finite number.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">sigmoid(0); // =&gt; 0.5
 sigmoid(2); // =&gt; 0.8807970779778823</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m-o/normalize.html"><code>normalize</code></a> rescales by other statistics.</p>
 </div>
 </body>

@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; chebval</div>
 </header>
-<h1>chebval</h1>
+<h1 id="chebval">chebval</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/polynomial/orthogonal-series/chebyshev-series.ts"><code>functions/src/typed/polynomial/orthogonal-series/chebyshev-series.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">chebval(x: number, c: RealSeriesOperand, options?: boolean | SeriesEvalOptions): number
 chebval(x: readonly number[] | Float64Array, c: RealSeriesOperand, options?: boolean | SeriesEvalOptions): number[]
-chebval(x: SeriesOperand, c: SeriesOperand, options?: boolean | SeriesEvalOptions): SeriesValue | import(&quot;@danielsimonjr/mathts-geom...</code></pre>
+chebval(x: SeriesOperand, c: SeriesOperand, options?: boolean | SeriesEvalOptions): SeriesValue | OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/cheb2poly.html"><code>cheb2poly</code></a> · <a href="../c-1/chebadd.html"><code>chebadd</code></a> · <a href="../c-1/chebcompanion.html"><code>chebcompanion</code></a> · <a href="../c-1/chebder.html"><code>chebder</code></a> · <a href="../c-1/chebdiv.html"><code>chebdiv</code></a> · <a href="../c-1/chebfit.html"><code>chebfit</code></a> · <a href="../c-1/chebfromroots.html"><code>chebfromroots</code></a> · <a href="../c-1/chebgrid2d.html"><code>chebgrid2d</code></a></p>
 <p>Value of a Chebyshev series at the points <code>x</code> by Clenshaw summation, as <code>numpy.polynomial.chebyshev.chebval</code>. For coefficients of rank 2 or more, the first axis is the degree. By default every series is evaluated at every point (<code>[...c.shape.slice(1), ...x.shape]</code>); <code>tensor: false</code> (or <code>false</code>) broadcasts the points against the series. The <code>domain</code> option maps the points to the window of the family first.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>x</code> — Real or complex point, (nested) array or Matrix of points.</li><li><code>c</code> — Coefficients of <code>T_0, T_1, ...</code>, real or complex, in ascending degree.</li><li><code>options</code> — <code>tensor</code> flag, or <code>{ tensor, domain, window }</code>.</li><li>Returns the values, with the shape of <code>x</code> for one series.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">chebval(0.5, [1, 2, 3]); // =&gt; 0.5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-1/chebadd.html"><code>chebadd</code></a>, <a href="chebsub.html"><code>chebsub</code></a>, <a href="chebmulx.html"><code>chebmulx</code></a>, <a href="chebmul.html"><code>chebmul</code></a> of the same series family.</p>
 </div>
 </body>

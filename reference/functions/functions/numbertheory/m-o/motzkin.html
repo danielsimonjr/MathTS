@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; motzkin</div>
 </header>
-<h1>motzkin</h1>
+<h1 id="motzkin">motzkin</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/sequences.ts"><code>functions/src/numbertheory/sequences.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">motzkin(n: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/binomialMod.html"><code>binomialMod</code></a> · <a href="../c-e/compositionsGen.html"><code>compositionsGen</code></a> · <a href="../c-e/delannoy.html"><code>delannoy</code></a> · <a href="../c-e/eulerianNumber.html"><code>eulerianNumber</code></a> · <a href="../f-h/grayCode.html"><code>grayCode</code></a> · <a href="../i-l/integerPartitionsGen.html"><code>integerPartitionsGen</code></a> · <a href="../i-l/lahNumber.html"><code>lahNumber</code></a> · <a href="narayana.html"><code>narayana</code></a></p>
 <p>Compute a Motzkin number counting lattice paths with level steps.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>motzkin(n)</code> counts Motzkin paths of length <code>n</code>, using up, down, and horizontal steps that never go below the axis.</li><li>It uses the exact recurrence <code>M(k) = ((2k+1)M(k-1) + (3k-3)M(k-2)) / (k+2)</code> with bigint intermediates.</li><li><code>motzkin(0)</code> and <code>motzkin(1)</code> are 1; <code>n &gt; 654</code> returns <code>Infinity</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">motzkin(5); // =&gt; 21
 motzkin(6); // =&gt; 51</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">motzkin(0); // =&gt; 1
 motzkin(4); // =&gt; 9</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-e/delannoy.html"><code>delannoy</code></a> for paths without the level-step restriction and <a href="../r-t/schroder.html"><code>schroder</code></a> for another path family.</p>
 </div>
 </body>

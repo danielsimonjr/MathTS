@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; pbwa</div>
 </header>
-<h1>pbwa</h1>
+<h1 id="pbwa">pbwa</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/ode-functions/parabolic-cylinder-sequences.ts"><code>functions/src/special/ode-functions/parabolic-cylinder-sequences.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">pbwa(a: number, x: number): ValueAndSlope</code></pre>
 <p><strong>See Also:</strong> <a href="pbdnSeq.html"><code>pbdnSeq</code></a> · <a href="pbdvSeq.html"><code>pbdvSeq</code></a> · <a href="pbvv.html"><code>pbvv</code></a> · <a href="pbvvSeq.html"><code>pbvvSeq</code></a></p>
 <p>Weber parabolic cylinder function <code>W(a, x)</code> with its derivative.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>scipy.special.pbwa(a, x)</code>: returns <code>[W(a, x), W'(a, x)]</code>, the solution of <code>y'' = (a - x^2/4) y</code>, through the asymptotic DLMF 12.14.17 series with the phase-corrected complex value.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">pbwa(0.5, 1)[0]; // =&gt; 0.47413985718436147</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="pbdv.html"><code>pbdv</code></a> evaluates the parabolic cylinder function <code>Dᵥ</code> with its derivative.</p>
 </div>
 </body>
 </html>

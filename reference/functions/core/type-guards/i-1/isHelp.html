@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">type-guards</a> &rsaquo; isHelp</div>
 </header>
-<h1>isHelp</h1>
+<h1 id="ishelp">isHelp</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-core"><code>@danielsimonjr/mathts-core</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/core/src/type-guards/factory-type-guards.ts"><code>core/src/type-guards/factory-type-guards.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">isHelp(x: unknown): x is Help</code></pre>
 <p><strong>See Also:</strong> <a href="isAccessorNode.html"><code>isAccessorNode</code></a> · <a href="isArrayNode.html"><code>isArrayNode</code></a> · <a href="isAssignmentNode.html"><code>isAssignmentNode</code></a> · <a href="isBlockNode.html"><code>isBlockNode</code></a> · <a href="isChain.html"><code>isChain</code></a> · <a href="isConditionalNode.html"><code>isConditionalNode</code></a> · <a href="isConstantNode.html"><code>isConstantNode</code></a> · <a href="isFunctionAssignmentNode.html"><code>isFunctionAssignmentNode</code></a></p>
 <p>Test whether a value is a Help object.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Requires <code>isHelp === true</code> on the constructor prototype of the value. An instance flag on a plain object is not enough, because fake instances bypass the real class and are rejected on purpose.</li><li>Returns <code>false</code> for non-objects and for <code>null</code> without throwing.</li><li>Help objects are produced by the help factory of the factory substrate.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">isHelp({}); // =&gt; false</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">isHelp({ isHelp: true }); // =&gt; false</code></pre>
-<h2>See Also</h2>
-<p><code>isChain</code>, <code>isResultSet</code>, and <code>isFunction</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="isChain.html"><code>isChain</code></a>, <a href="../i-2/isResultSet.html"><code>isResultSet</code></a>, and <a href="isFunction.html"><code>isFunction</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; meshCellMeasure</div>
 </header>
-<h1>meshCellMeasure</h1>
+<h1 id="meshcellmeasure">meshCellMeasure</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-queries/mesh-cells.ts"><code>geometry/src/regions/region-queries/mesh-cells.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,13 +57,13 @@ th { background: var(--surface); }
 meshCellMeasure(mesh: MeshInput, sel?: MeshCellSelector): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="maxCellMeasure.html"><code>maxCellMeasure</code></a> · <a href="meshCellCentroid.html"><code>meshCellCentroid</code></a> · <a href="meshCellCount.html"><code>meshCellCount</code></a> · <a href="meshCellIndex.html"><code>meshCellIndex</code></a> · <a href="meshCellQuality.html"><code>meshCellQuality</code></a> · <a href="meshCells.html"><code>meshCells</code></a> · <a href="meshCoordinates.html"><code>meshCoordinates</code></a> · <a href="meshPrimitives.html"><code>meshPrimitives</code></a></p>
 <p>Measure (count, length, area or volume) of mesh cells (Mathematica <code>MeshCellMeasure</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Default selector: every top-dimensional cell; returns a number for one cell, a list for a broader selector.</li><li>Lower-dimensional measures come from the derived or stored cells.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">meshCellMeasure(boundaryDiscretizeRegion(ellipsoid([0, 0, 0], [1, 1, 1])), [2, 0]); // =&gt; 0.015625</code></pre>
-<h2>See Also</h2>
-<p><code>maxCellMeasure</code>, <code>meshCellQuality</code>, and <code>meshCellCount</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="maxCellMeasure.html"><code>maxCellMeasure</code></a>, <a href="meshCellQuality.html"><code>meshCellQuality</code></a>, and <a href="meshCellCount.html"><code>meshCellCount</code></a>.</p>
 </div>
 </body>
 </html>

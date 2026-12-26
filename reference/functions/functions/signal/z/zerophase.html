@@ -48,19 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; zerophase</div>
 </header>
-<h1>zerophase</h1>
+<h1 id="zerophase">zerophase</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/systems/zerophase.ts"><code>functions/src/signal/systems/zerophase.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/systems/zerophase.ts"><code>signal/src/signal/systems/zerophase.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">zerophase(first: RealVec | VectorMatrix | DigitalFilter | CtfInput | readonly (readonly number[])[], a?: RealVec | VectorMatrix, worN?: number | RealVec, opts?: DigitalResponseOptions): ZerophaseResult</code></pre>
 <p>Zero-phase response of a digital filter.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>zerophase(b, a, n?)</code> writes the response as <code>H(e^jw) = h(w) exp(j phi(w))</code> with a real <code>h</code> that may turn negative at odd-order zeros on the unit circle, and returns <code>{ h, w, phi }</code> (MATLAB <code>zerophase</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">zerophase([1, 0.5], [1]).h.length; // =&gt; 512</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-1/phasez.html"><code>phasez</code></a> keeps the phase component only.</p>
 </div>
 </body>

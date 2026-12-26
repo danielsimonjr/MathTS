@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imageForestingComponents</div>
 </header>
-<h1>imageForestingComponents</h1>
+<h1 id="imageforestingcomponents">imageForestingComponents</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-regions/segmentation-components.ts"><code>functions/src/image/img-regions/segmentation-components.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-regions/segmentation-components.ts"><code>image/src/img-regions/segmentation-components.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">imageForestingComponents(image: RasterImage, markers?: Image2D): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="imageMesh.html"><code>imageMesh</code></a> · <a href="imageSegmentationComponents.html"><code>imageSegmentationComponents</code></a> · <a href="imageSegmentationFilter.html"><code>imageSegmentationFilter</code></a></p>
 <p>Image-foresting label propagation from markers (Wolfram <code>ImageForestingComponents</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imageForestingComponents(image, markers?)</code> runs a cheapest-path forest over the pixel-similarity graph from the nonzero marker cells (all pixels mark themselves without <code>markers</code>) and numbers each reached region; the marker array must match the image size.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>One marker per half keeps the two halves apart.</p>
 <pre><code class="language-ts">imageForestingComponents([
   [0.1, 0.2],
   [0.85, 0.9],
 ]).length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../w-y/watershedIft.html"><code>watershedIft</code></a> follows terrain heights instead of similarity.</p>
 </div>
 </body>

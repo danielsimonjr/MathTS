@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; ltiNorm</div>
 </header>
-<h1>ltiNorm</h1>
+<h1 id="ltinorm">ltiNorm</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/analysis.ts"><code>functions/src/control/analysis.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ltiNorm(sys: LtiModelInput, p: LtiNormType = 2, tol = 1e-9): number</code></pre>
 <p><strong>See Also:</strong> <a href="../a-c/controllabilityMatrix.html"><code>controllabilityMatrix</code></a> · <a href="../a-c/ctrb.html"><code>ctrb</code></a> · <a href="../d/damp.html"><code>damp</code></a> · <a href="../d/dcgain.html"><code>dcgain</code></a> · <a href="../e-h/h2Norm.html"><code>h2Norm</code></a> · <a href="../e-h/hinfNorm.html"><code>hinfNorm</code></a> · <a href="../n-o/observabilityMatrix.html"><code>observabilityMatrix</code></a> · <a href="../n-o/obsv.html"><code>obsv</code></a></p>
 <p>LTI system norm, selecting H2 or H-infinity.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>p</code> is <code>2</code> or <code>'H2'</code> (default) for the H2 norm, and <code>Infinity</code>, <code>'inf'</code> or <code>'Hinf'</code> for the H-infinity norm.</li><li><code>tol</code> is the relative accuracy of the H-infinity computation and defaults to <code>1e-9</code>.</li><li>The name avoids a collision with the vector and matrix <code>norm</code> of the functions package, and every model also exposes <code>.norm(p)</code>.</li><li>The H2 norm of <code>1 / (s + 1)</code> is <code>0.7071067811865476</code> and its H-infinity norm is <code>1</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ltiNorm(tf([1], [1, 1]), 2); // =&gt; 0.7071067811865476
 ltiNorm(tf([1], [1, 1]), Infinity); // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e-h/h2Norm.html"><code>h2Norm</code></a>, <a href="../e-h/hinfNorm.html"><code>hinfNorm</code></a>, <a href="../i-k/isStableSystem.html"><code>isStableSystem</code></a>.</p>
 </div>
 </body>

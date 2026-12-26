@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; isRegionObject</div>
 </header>
-<h1>isRegionObject</h1>
+<h1 id="isregionobject">isRegionObject</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-base.ts"><code>geometry/src/regions/region-base.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">isRegionObject(value: unknown): value is RegionObject</code></pre>
 <p><strong>See Also:</strong> <a href="../r-1/Region.html"><code>Region</code></a> · <a href="../r-1/RegionDimension.html"><code>RegionDimension</code></a> · <a href="../s/SignedRegionDistance.html"><code>SignedRegionDistance</code></a> · <a href="../s/surfaceArea.html"><code>surfaceArea</code></a> · <a href="../t-y/volume.html"><code>volume</code></a></p>
 <p>Type guard checking whether a value implements the <code>RegionObject</code> contract.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>true</code> when <code>value</code> is an object exposing <code>kind</code>, <code>dimension</code>, <code>embeddingDimension</code> and function-typed <code>contains</code>, <code>signedDistance</code>, <code>bounds</code>, <code>measure</code>, <code>boundaryMeasure</code> and <code>sample</code>.</li><li>Structurally checks any object; region classes and the <code>PolyshapeRegion</code> wrapper both pass.</li><li>Non-object values return <code>false</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">isRegionObject(Disk()); // =&gt; true
 isRegionObject(42); // =&gt; false</code></pre>
-<h2>See Also</h2>
-<p><code>Region</code>, <code>regionQ</code>, and <code>solidRegionQ</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../r-1/Region.html"><code>Region</code></a>, <a href="../r-2/regionQ.html"><code>regionQ</code></a>, and <a href="../s/solidRegionQ.html"><code>solidRegionQ</code></a>.</p>
 </div>
 </body>
 </html>

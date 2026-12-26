@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; potential</div>
 </header>
-<h1>potential</h1>
+<h1 id="potential">potential</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/vector-fields/symbolic-operators.ts"><code>functions/src/cas/vector-fields/symbolic-operators.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">potential(field: readonly SymInput[], vars: readonly string[], base?: readonly SymInput[]): string | null</code></pre>
 <p><strong>See Also:</strong> <a href="../a-1/ArcCurvature.html"><code>ArcCurvature</code></a> · <a href="../n-o/Normalize.html"><code>Normalize</code></a> · <a href="../g-h/hessian.html"><code>hessian</code></a> · <a href="../t-z/vectorPotential.html"><code>vectorPotential</code></a></p>
 <p>The scalar potential of a gradient field.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>potential(field, vars, base?)</code> returns the potential <code>f</code> with <code>grad f = field</code>, or <code>null</code> when the field is no gradient or has no closed form here; <code>base</code> is a point where the potential is 0, and without it the constant is left out.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">potential(['y', 'x'], ['x', 'y']); // =&gt; 'x * y'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../t-z/vectorPotential.html"><code>vectorPotential</code></a>, <a href="../g-h/gradientSymbolic.html"><code>gradientSymbolic</code></a>, <a href="../j-l/LineIntegrate.html"><code>LineIntegrate</code></a></p>
 </div>
 </body>

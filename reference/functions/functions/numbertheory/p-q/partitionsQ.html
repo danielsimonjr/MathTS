@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; partitionsQ</div>
 </header>
-<h1>partitionsQ</h1>
+<h1 id="partitionsq">partitionsQ</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/sequences.ts"><code>functions/src/numbertheory/parity-1662/sequences.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,17 +58,17 @@ partitionsQ(n: bigint): bigint
 partitionsQ(n: number | bigint): number | bigint</code></pre>
 <p><strong>See Also:</strong> <a href="../c-e/cellularAutomaton.html"><code>cellularAutomaton</code></a> · <a href="../m-o/mersennePrimeExponent.html"><code>mersennePrimeExponent</code></a> · <a href="../m-o/mersennePrimeExponentQ.html"><code>mersennePrimeExponentQ</code></a> · <a href="perfectNumber.html"><code>perfectNumber</code></a> · <a href="polygonalNumber.html"><code>polygonalNumber</code></a> · <a href="../r-t/riemannR.html"><code>riemannR</code></a> · <a href="../r-t/rudinShapiro.html"><code>rudinShapiro</code></a> · <a href="../r-t/shiftRegisterSequence.html"><code>shiftRegisterSequence</code></a></p>
 <p>Count partitions of an integer into distinct or odd parts.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>partitionsQ(n)</code> counts partitions of <code>n</code> into distinct positive parts, which Euler's identity equates with partitions into odd parts.</li><li>It is computed exactly with the pentagonal-number recurrence and returns a number for number input and a bigint for bigint input.</li><li><code>n</code> must be a non-negative integer no greater than 100,000; <code>partitionsQ(0)</code> is 1.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">partitionsQ(5); // =&gt; 3
 partitionsQ(10); // =&gt; 10</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">partitionsQ(0); // =&gt; 1
 partitionsQ(100n); // =&gt; 444793n</code></pre>
-<h2>See Also</h2>
-<p><a href="../i-l/integerPartitionsGen.html"><code>integerPartitionsGen</code></a> for listing all partitions and <code>partitions</code> for the unrestricted count.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../i-l/integerPartitionsGen.html"><code>integerPartitionsGen</code></a> for listing all partitions and <a href="../../typed/p-1/partitions.html"><code>partitions</code></a> for the unrestricted count.</p>
 </div>
 </body>
 </html>

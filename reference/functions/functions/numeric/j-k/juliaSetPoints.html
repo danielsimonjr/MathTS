@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; juliaSetPoints</div>
 </header>
-<h1>juliaSetPoints</h1>
+<h1 id="juliasetpoints">juliaSetPoints</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode-1634/dynamical-systems.ts"><code>functions/src/numeric/ode-1634/dynamical-systems.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">juliaSetPoints(c: OdeComplexInput, options: JuliaPointsOptions = {}): Array&lt;[number, number]&gt; | Complex[]</code></pre>
-<p><strong>See Also:</strong> <a href="../d/dFixedPoints.html"><code>dFixedPoints</code></a> · <a href="../d/dStabilityConditions.html"><code>dStabilityConditions</code></a> · <a href="../f-1/fixedPointList.html"><code>fixedPointList</code></a> · <a href="juliaSetBoettcher.html"><code>juliaSetBoettcher</code></a> · <a href="juliaSetIterationCount.html"><code>juliaSetIterationCount</code></a> · <a href="../m/mandelbrotSetBoettcher.html"><code>mandelbrotSetBoettcher</code></a> · <a href="../m/mandelbrotSetDistance.html"><code>mandelbrotSetDistance</code></a> · <a href="../m/mandelbrotSetIterationCount.html"><code>mandelbrotSetIterationCount</code></a></p>
+<p><strong>See Also:</strong> <a href="../d/dFixedPoints.html"><code>dFixedPoints</code></a> · <a href="../d/dStabilityConditions.html"><code>dStabilityConditions</code></a> · <a href="../f-1/finiteTimeLyapunovExponent.html"><code>finiteTimeLyapunovExponent</code></a> · <a href="../f-1/fixedPointList.html"><code>fixedPointList</code></a> · <a href="juliaSetBoettcher.html"><code>juliaSetBoettcher</code></a> · <a href="juliaSetIterationCount.html"><code>juliaSetIterationCount</code></a> · <a href="../m/mandelbrotSetBoettcher.html"><code>mandelbrotSetBoettcher</code></a> · <a href="../m/mandelbrotSetDistance.html"><code>mandelbrotSetDistance</code></a></p>
 <p>Boundary sample points of a Julia set by inverse iteration.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>juliaSetPoints(c, options?)</code> generates points on the boundary of the Julia set of <code>z -&gt; z^2 + c</code> with the inverse iteration method, drawing preimages from the fixed points of the inverse map.</li><li>The run is deterministic (seeded xorshift); <code>options.numPoints</code>, <code>options.burnIn</code>, <code>options.seed</code> and <code>options.format</code> (<code>'pairs'</code> default, or <code>'complex'</code>) shape the output.</li><li>The result is an array of <code>[re, im]</code> pairs, one per requested boundary point.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Three boundary points of the set of <code>c = -0.8 + 0.156 i</code>:</p>
 <pre><code class="language-ts">juliaSetPoints(new Complex(-0.8, 0.156), { numPoints: 3 }).length; // =&gt; 3</code></pre>
-<h2>See Also</h2>
-<p><a href="juliaSetIterationCount.html"><code>juliaSetIterationCount</code></a> probes interior points, and <code>mandelbrotSetMemberQ</code> filters the parameter plane.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="juliaSetIterationCount.html"><code>juliaSetIterationCount</code></a> probes interior points, and <a href="../m/mandelbrotSetMemberQ.html"><code>mandelbrotSetMemberQ</code></a> filters the parameter plane.</p>
 </div>
 </body>
 </html>

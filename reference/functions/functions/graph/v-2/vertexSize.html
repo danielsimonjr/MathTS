@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; vertexSize</div>
 </header>
-<h1>vertexSize</h1>
+<h1 id="vertexsize">vertexSize</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1661/vertex-presentation.ts"><code>functions/src/graph/parity-1661/vertex-presentation.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">vertexSize(input: GraphInput): (VertexSizeSpec | undefined)[]</code></pre>
 <p><strong>See Also:</strong> <a href="../s/setVertexCoordinates.html"><code>setVertexCoordinates</code></a> · <a href="../s/setVertexLabels.html"><code>setVertexLabels</code></a> · <a href="../s/setVertexShape.html"><code>setVertexShape</code></a> · <a href="../s/setVertexShapeFunction.html"><code>setVertexShapeFunction</code></a> · <a href="../s/setVertexSize.html"><code>setVertexSize</code></a> · <a href="../s/setVertexStyle.html"><code>setVertexStyle</code></a> · <a href="../v-1/vertexCoordinates.html"><code>vertexCoordinates</code></a> · <a href="../v-1/vertexLabels.html"><code>vertexLabels</code></a></p>
 <p>Sizes of the vertices.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns one size per vertex, and <code>undefined</code> where the default size of the drawing applies.</li><li>A size is a fraction of the shortest distance between two vertices.</li><li><a href="../s/setVertexSize.html"><code>setVertexSize</code></a> writes the size.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">vertexSize(cycleGraph(4)).length; // =&gt; 4
 vertexSize(setVertexSize(cycleGraph(4), 0.2))[0]; // =&gt; 0.2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s/setVertexSize.html"><code>setVertexSize</code></a>, <a href="vertexShape.html"><code>vertexShape</code></a>, <a href="vertexStyle.html"><code>vertexStyle</code></a>.</p>
 </div>
 </body>

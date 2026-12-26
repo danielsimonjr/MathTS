@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; PolynomialSumOfSquaresList</div>
 </header>
-<h1>PolynomialSumOfSquaresList</h1>
+<h1 id="polynomialsumofsquareslist">PolynomialSumOfSquaresList</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/polynomial-algebra/sum-of-squares.ts"><code>functions/src/cas/polynomial-algebra/sum-of-squares.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">PolynomialSumOfSquaresList(poly: string | number, vars?: string | readonly string[]): string[] | null</code></pre>
 <p>Write a polynomial as a sum of squares of polynomials.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>PolynomialSumOfSquaresList(poly, vars?)</code> returns polynomials whose squares add up to the polynomial exactly, <code>[]</code> for the zero polynomial, and <code>null</code> when the polynomial is not a sum of squares (it can still be non-negative everywhere, as the Motzkin polynomial shows).</li><li><code>vars</code> is optional when the polynomial holds one symbol; there must be no other symbol.</li><li>Internals: a semidefinite program finds a positive semidefinite matrix over a monomial vector, rounded to rational numbers, and an exact LDL' factorization gives the squares.</li><li>Throws a RangeError when the problem is too large, or too close to the boundary to be decided.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">PolynomialSumOfSquaresList('x^2 + 2*x*y + 3*y^2'); // =&gt; ['x + y', 'sqrt(2)*y']
 PolynomialSumOfSquaresList('x^2 - 1'); // =&gt; null</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-1/Discriminant.html"><code>Discriminant</code></a>, <a href="../r/Resultant.html"><code>Resultant</code></a>, <a href="../g-h/GroebnerBasis.html"><code>GroebnerBasis</code></a>.</p>
 </div>
 </body>

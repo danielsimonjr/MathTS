@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; canonicalizePolygon</div>
 </header>
-<h1>canonicalizePolygon</h1>
+<h1 id="canonicalizepolygon">canonicalizePolygon</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/triangles-spheres-predicates.ts"><code>geometry/src/regions/triangles-spheres-predicates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">canonicalizePolygon(poly: readonly (readonly number[])[] | PlanarPolygonRegionObject, tol?: number): PlanarPolygonRegionObject</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/aasTriangle.html"><code>aasTriangle</code></a> · <a href="../a-b/asaTriangle.html"><code>asaTriangle</code></a> · <a href="circleThrough.html"><code>circleThrough</code></a> · <a href="circumscribedBall.html"><code>circumscribedBall</code></a> · <a href="circumsphere.html"><code>circumsphere</code></a> · <a href="collinearPoints.html"><code>collinearPoints</code></a> · <a href="coplanarPoints.html"><code>coplanarPoints</code></a> · <a href="crossingCount.html"><code>crossingCount</code></a></p>
 <p>Put a 2-D polygon into canonical form (Mathematica <code>CanonicalizePolygon</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Removes consecutive duplicate vertices and redundant collinear vertices within <code>tol</code> (default <code>1e-12</code>).</li><li>Orients the outer boundary counter-clockwise (positive signed area) and any holes clockwise.</li><li>Rotates each ring to begin at its lexicographically smallest vertex.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">canonicalizePolygon([
   [0, 0],
   [1, 0],
@@ -70,8 +70,8 @@ canonicalizePolygon([
   [1, 0],
   [1, 1],
 ]).vertices.length; // =&gt; 3</code></pre>
-<h2>See Also</h2>
-<p><code>canonicalizeRegion</code>, <code>canonicalizePolyhedron</code>, and <code>simplePolygonQ</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="canonicalizeRegion.html"><code>canonicalizeRegion</code></a>, <a href="canonicalizePolyhedron.html"><code>canonicalizePolyhedron</code></a>, and <a href="../s/simplePolygonQ.html"><code>simplePolygonQ</code></a>.</p>
 </div>
 </body>
 </html>

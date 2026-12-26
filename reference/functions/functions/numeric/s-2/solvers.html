@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; solvers</div>
 </header>
-<h1>solvers</h1>
+<h1 id="solvers">solvers</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/optim-problem/optim-queries.ts"><code>functions/src/numeric/optim-problem/optim-queries.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">solvers(problem: OptimizationProblem | EquationProblem): { default: OptimSolverName; valid: OptimSolverName[]; }</code></pre>
 <p><strong>See Also:</strong> <a href="../e/evaluateOptimExpr.html"><code>evaluateOptimExpr</code></a> · <a href="../f-1/findiis.html"><code>findiis</code></a> · <a href="../f-1/findindex.html"><code>findindex</code></a> · <a href="../i/infeasibility.html"><code>infeasibility</code></a> · <a href="../i/issatisfied.html"><code>issatisfied</code></a> · <a href="../o/optimvalues.html"><code>optimvalues</code></a> · <a href="../p/prob2struct.html"><code>prob2struct</code></a> · <a href="solveOptimProblem.html"><code>solveOptimProblem</code></a></p>
 <p>Solver names a problem accepts (MATLAB <code>solvers</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>solvers(problem)</code> returns <code>{ default, valid }</code> — the default solver tag (<code>'quadprog'</code> for a smooth quadratic program, <code>'linprog'</code> for a plain linear one) with the list of every solver the problem's structure accepts, default first.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">solvers(optimproblem({ objective: optimvar('x').power(2) })).default; // =&gt; 'quadprog'</code></pre>
-<h2>See Also</h2>
-<p><code>solveOptimProblem</code> dispatches to the default, and <code>prob2struct</code> compiles for a chosen solver.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="solveOptimProblem.html"><code>solveOptimProblem</code></a> dispatches to the default, and <a href="../p/prob2struct.html"><code>prob2struct</code></a> compiles for a chosen solver.</p>
 </div>
 </body>
 </html>

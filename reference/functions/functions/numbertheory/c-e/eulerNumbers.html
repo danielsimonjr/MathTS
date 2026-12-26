@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; eulerNumbers</div>
 </header>
-<h1>eulerNumbers</h1>
+<h1 id="eulernumbers">eulerNumbers</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/extra.ts"><code>functions/src/numbertheory/extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">eulerNumbers(n: number): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="combinationsGen.html"><code>combinationsGen</code></a> · <a href="continuedFraction.html"><code>continuedFraction</code></a> · <a href="discreteLog.html"><code>discreteLog</code></a> · <a href="../i-l/kroneckerSymbol.html"><code>kroneckerSymbol</code></a> · <a href="../m-o/multiplicativeOrder.html"><code>multiplicativeOrder</code></a> · <a href="../p-q/permutationsGen.html"><code>permutationsGen</code></a> · <a href="../p-q/primitiveRoot.html"><code>primitiveRoot</code></a> · <a href="../r-t/stirlingS1.html"><code>stirlingS1</code></a></p>
 <p>List the Euler numbers E0 through En, the coefficients in the secant series.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>eulerNumbers(n)</code> returns an array of length <code>n + 1</code> with <code>E0 = 1</code> and every odd-index Euler number equal to 0.</li><li>Even indices follow <code>E_m = -Σ C(m, 2k) E_(2k)</code> with exact binomial coefficients.</li><li>The argument must be a non-negative integer; an allocation guard applies, and from index 188 even entries are <code>NaN</code> because the exact values leave the number range.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">eulerNumbers(6); // =&gt; [1, 0, -1, 0, 5, 0, -61]
 eulerNumbers(0); // =&gt; [1]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">eulerNumbers(1); // =&gt; [1, 0]
 eulerNumbers(10); // =&gt; [1, 0, -1, 0, 5, 0, -61, 0, 1385, 0, -50521]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="eulerianNumber.html"><code>eulerianNumber</code></a> for a different Euler-named sequence and <a href="../r-t/stirlingS1.html"><code>stirlingS1</code></a> for another triangle of integer coefficients.</p>
 </div>
 </body>

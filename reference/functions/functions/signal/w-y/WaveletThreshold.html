@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; WaveletThreshold</div>
 </header>
-<h1>WaveletThreshold</h1>
+<h1 id="waveletthreshold">WaveletThreshold</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/wavelets/wavelet-shrinkage.ts"><code>functions/src/signal/wavelets/wavelet-shrinkage.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/wavelets/wavelet-shrinkage.ts"><code>signal/src/signal/wavelets/wavelet-shrinkage.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">WaveletThreshold(data: WaveletData, threshold: WaveletThresholdSpec = 'Universal', indices?: readonly WaveletIndex[]): WaveletData</code></pre>
+<pre><code class="language-ts">WaveletThreshold(data: WaveletData, threshold?: WaveletThresholdSpec, indices?: readonly WaveletIndex[]): WaveletData</code></pre>
 <p><strong>See Also:</strong> <a href="WaveletBestBasis.html"><code>WaveletBestBasis</code></a> · <a href="WaveletMapIndexed.html"><code>WaveletMapIndexed</code></a></p>
 <p>Shrink the detail coefficients of a wavelet transform.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>WaveletThreshold(data, threshold?, indices?)</code> applies a threshold function to the detail arrays of a wavelet transform; the coarse coefficients (index <code>[0, …, 0]</code>) do not change.</li><li>The threshold is a named method, a number threshold, or <code>[function, value, …]</code>. Functions: <code>'Hard'</code> (keep above the threshold), <code>'Soft'</code> (shrink towards 0), <code>'PiecewiseGarrote'</code>, <code>'SmoothGarrote'</code> and <code>'Firm'</code>.</li><li>Named methods: <code>'Universal'</code> (default, hard with <code>σ √(2 ln N)</code>), <code>'VisuShrink'</code> (soft, same threshold), <code>'SURE'</code> and <code>'SURELevel'</code> (hard with Stein's unbiased risk estimate), <code>'SUREShrink'</code> (soft), <code>'GCV'</code> and <code>'GCVLevel'</code> (soft, generalized cross validation, no noise level needed).</li><li><code>Firm</code> takes the rule or value plus <code>r</code> (positive) and <code>p</code> between 0 and 1; <code>SmoothGarrote</code> takes an <code>n</code> above 0.</li><li>The noise level <code>σ</code> is the median absolute value of the finest details divided by 0.6745; the <code>…Level</code> rules take it from each array. <code>N</code> is the number of samples.</li><li><code>indices</code> limits the changed detail indices; the result is new wavelet data for <code>InverseWaveletTransform</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const d = DiscreteWaveletTransform([1, 2, 4, 8], 'haar', 1);
 WaveletThreshold(d, ['Hard', 1]).coefficients; // =&gt; [[[0], [3 / Math.sqrt(2), 6 * Math.sqrt(2)]], [[1], [0, -2 * Math.sqrt(2)]]]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const d = DiscreteWaveletTransform([1, 2, 4, 8], 'haar', 1);
 WaveletThreshold(d, 'Universal').coefficients; // =&gt; [[[0], [3 / Math.sqrt(2), 6 * Math.sqrt(2)]], [[1], [0, 0]]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="WaveletBestBasis.html"><code>WaveletBestBasis</code></a> picks a sparse basis for the packet transform, and <a href="../i-1/InverseWaveletTransform.html"><code>InverseWaveletTransform</code></a> reconstructs the shrunken data.</p>
 </div>
 </body>

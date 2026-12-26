@@ -48,28 +48,28 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; LaGuerre</div>
 </header>
-<h1>LaGuerre</h1>
+<h1 id="laguerre">LaGuerre</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/optimize/scalar-roots.ts"><code>functions/src/numeric/optimize/scalar-roots.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">LaGuerre(coeffs: readonly (number | Complex)[], opts?: LaguerreRootsOptions): Complex[]</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bisect.html"><code>bisect</code></a> · <a href="../b-1/bracketMinimum.html"><code>bracketMinimum</code></a> · <a href="../b-1/bracketRoot.html"><code>bracketRoot</code></a> · <a href="../b-1/brenth.html"><code>brenth</code></a> · <a href="../f-1/findMinimum.html"><code>findMinimum</code></a> · <a href="../f-1/findRootElementwise.html"><code>findRootElementwise</code></a> · <a href="../f-1/fminbnd.html"><code>fminbnd</code></a> · <a href="../f-2/fzero.html"><code>fzero</code></a></p>
-<p>a polynomial by Laguerre's method (Mathcad <code>polyroots</code> engine).</p>
-<h2>Details</h2>
+<p>Find the complex roots of a polynomial with Laguerre’s method.</p>
+<h2 id="details">Details</h2>
 <ul><li><code>LaGuerre(coeffs)</code> finds every root of the polynomial with coefficients <code>coeffs</code> as <code>Complex</code> values, sorted by real then imaginary part, using Laguerre iteration with synthetic deflation and a polishing pass on the original polynomial.</li><li>Coefficients are ascending by power by default (<code>c_0 + c_1 x + ... + c_n x^n</code>, the Mathcad and <code>polyval</code> order); <code>{ order: 'descending' }</code> switches to the NumPy <code>np.roots</code> order.</li><li>Coefficients may be real numbers or <code>Complex</code> instances; <code>opts.tol</code> (default <code>1e-13</code>), <code>opts.maxIter</code> (default <code>100</code>) and <code>opts.polish</code> (default <code>true</code>) tune the run. A polynomial of degree at most <code>0</code> returns <code>[]</code>.</li><li>Near-real roots are snapped to the real axis; a Mathcad alias <code>LaGuerre = laguerreRoots</code> shares the object, and <code>laguerreRoots</code> is the same function.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<p>The roots of <code>x^2 - 2</code>:</p>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<p>Find the roots of <code>1 − 2x²</code>.</p>
 <pre><code class="language-ts">LaGuerre([1, 0, -2]).map((r) =&gt; r.re); // =&gt; [-0.7071067811865476, 0.7071067811865476]
 LaGuerre([1, 0, -2]).map((r) =&gt; r.im); // =&gt; [0, 0]</code></pre>
-<h3>Possible Issues</h3>
-<p>Coefficients are read in ascending-power order; a NumPy-style list needs <code>order: 'descending'</code>:</p>
+<h3 id="possible-issues">Possible Issues</h3>
+<p>The same list in descending order represents <code>x² − 2</code> and gives different roots.</p>
 <pre><code class="language-ts">const asc = LaGuerre([1, 0, -2]).map((r) =&gt; r.re);
 const desc = LaGuerre([1, 0, -2], { order: 'descending' }).map((r) =&gt; r.re);
 asc; // =&gt; [-0.7071067811865476, 0.7071067811865476]
 desc; // =&gt; [-1.414213562373095, 1.414213562373095]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r-1/rootsLegendre.html"><code>rootsLegendre</code></a> and its family return the nodes of orthogonal polynomials, and <a href="../c-1/complexCos.html"><code>complexCos</code></a> shows the <code>Complex</code> type these roots use.</p>
 </div>
 </body>

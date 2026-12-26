@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; ArraySimplify</div>
 </header>
-<h1>ArraySimplify</h1>
+<h1 id="arraysimplify">ArraySimplify</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/batched-page/array-symbolic.ts"><code>matrix/src/operations/batched-page/array-symbolic.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ArraySimplify(expr: SymbolicArrayExpr): SymbolicArrayExpr</code></pre>
 <p><strong>See Also:</strong> <a href="ArrayDot.html"><code>ArrayDot</code></a> · <a href="ArrayExpand.html"><code>ArrayExpand</code></a> · <a href="ArrayFilter.html"><code>ArrayFilter</code></a> · <a href="ArrayResample.html"><code>ArrayResample</code></a> · <a href="ArrayRules.html"><code>ArrayRules</code></a> · <a href="ArraySymbol.html"><code>ArraySymbol</code></a> · <a href="Arrays.html"><code>Arrays</code></a> · <a href="../c-1/ComponentExpand.html"><code>ComponentExpand</code></a></p>
 <p>Expand a symbolic array expression and apply the symmetry rules.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ArraySimplify(expr)</code> runs the expansion of <a href="ArrayExpand.html"><code>ArrayExpand</code></a> first, then applies the symmetry rules: the transpose of an <code>'Antisymmetric'</code> symbol becomes its negative, the transpose of a <code>'Symmetric'</code> one returns it unchanged, and a transpose of a delta swaps its two axes.</li><li>Dot products drop an identity literal operand and cancel nested scale factors; sums collect like terms through a structural key and drop those whose scalar cancels to <code>0</code>.</li><li>Zero nodes absorb, single-term sums unwrap, and a lone scalar factor 1 drops.</li></ul>
-<h2>Options</h2>
-<ul><li>None.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const A = ArraySymbol('A', [2, 2]);
 const t = ArraySimplify({
   kind: 'ArrayScale',
@@ -70,10 +68,10 @@ const t = ArraySimplify({
 });
 t.kind; // =&gt; 'ArraySymbol'
 t.name; // =&gt; 'A'</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const S = ArraySymbol('S', [2, 2], 'Reals', 'Symmetric');
 ArraySimplify({ kind: 'ArrayTranspose', expr: S }).kind; // =&gt; 'ArraySymbol'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="ArrayExpand.html"><code>ArrayExpand</code></a> is the symmetry-free expansion, and <a href="../c-1/ComponentExpand.html"><code>ComponentExpand</code></a> evaluates the tree into arrays.</p>
 </div>
 </body>

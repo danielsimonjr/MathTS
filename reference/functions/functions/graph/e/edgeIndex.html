@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; edgeIndex</div>
 </header>
-<h1>edgeIndex</h1>
+<h1 id="edgeindex">edgeIndex</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/edge-accessors.ts"><code>functions/src/graph/parity-1660/edge-accessors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">edgeIndex(input: GraphInput, edge: Exclude&lt;GraphEdgeRef, number&gt;): number</code></pre>
 <p><strong>See Also:</strong> <a href="edgeContract.html"><code>edgeContract</code></a> · <a href="edgeDelete.html"><code>edgeDelete</code></a> · <a href="edgeList.html"><code>edgeList</code></a> · <a href="edgeRules.html"><code>edgeRules</code></a> · <a href="edgeTaggedGraph.html"><code>edgeTaggedGraph</code></a> · <a href="edgeTags.html"><code>edgeTags</code></a> · <a href="edgeWeight.html"><code>edgeWeight</code></a> · <a href="../h/hasEdge.html"><code>hasEdge</code></a></p>
 <p>Position of an edge in the edge list.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns the 0-based index of the first edge between the two endpoints, or <code>-1</code> when the graph holds no such edge.</li><li>The orientation matters only for a directed graph, so the two argument orders agree in an undirected graph.</li><li>Of several parallel edges the first counts.</li><li><a href="edgeList.html"><code>edgeList</code></a> returns the edges in the same order.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const g = cycleGraph(4);
 edgeIndex(g, [1, 2]); // =&gt; 1
 edgeIndex(g, [2, 1]); // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="edgeList.html"><code>edgeList</code></a>, <a href="../f-1/findEdge.html"><code>findEdge</code></a>, <a href="../h/hasEdge.html"><code>hasEdge</code></a>.</p>
 </div>
 </body>

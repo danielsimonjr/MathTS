@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; DiscreteWaveletTransform</div>
 </header>
-<h1>DiscreteWaveletTransform</h1>
+<h1 id="discretewavelettransform">DiscreteWaveletTransform</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/wavelets/wavelet-data.ts"><code>functions/src/signal/wavelets/wavelet-data.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/wavelets/wavelet-data.ts"><code>signal/src/signal/wavelets/wavelet-data.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">DiscreteWaveletTransform(data: unknown, wave: WaveletSpec = 'haar', refinement?: number): WaveletData</code></pre>
+<pre><code class="language-ts">DiscreteWaveletTransform(data: unknown, wave?: WaveletSpec, refinement?: number): WaveletData</code></pre>
 <p><strong>See Also:</strong> <a href="DiscreteWaveletPacketTransform.html"><code>DiscreteWaveletPacketTransform</code></a> · <a href="../i-1/InverseWaveletTransform.html"><code>InverseWaveletTransform</code></a> · <a href="../l/LiftingWaveletTransform.html"><code>LiftingWaveletTransform</code></a> · <a href="../s-1/StationaryWaveletPacketTransform.html"><code>StationaryWaveletPacketTransform</code></a> · <a href="../s-1/StationaryWaveletTransform.html"><code>StationaryWaveletTransform</code></a></p>
 <p>Wavelet transform with a tree of coefficients.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>DiscreteWaveletTransform(data, wave?, refinement?)</code> splits the approximation band of every level again and leaves the details alone.</li><li>The result holds the coefficients as <code>[index, values]</code> pairs: <code>[0]</code> (lowpass) and <code>[1]</code> (highpass) of level 1, <code>[0, 0]</code>, <code>[0, 1]</code>, … of level 2, and so on. A matrix is split along both dimensions, which gives the indices 0 to 3; index <code>2 r + c</code> is highpass along the first dimension for <code>r = 1</code> and along the second one for <code>c = 1</code>.</li><li>The refinement runs from 1 to 30 levels and defaults to <code>floor(log2(n) + 1/2)</code>; data whose size is not a multiple of <code>2^refinement</code> is continued periodically.</li><li>The <code>basis</code> of the result is the last level.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const d = DiscreteWaveletTransform([1, 2, 3, 4], 'haar', 1);
 d.coefficients; // =&gt; [[[0], [3 / Math.sqrt(2), 7 / Math.sqrt(2)]], [[1], [-1 / Math.sqrt(2), -1 / Math.sqrt(2)]]]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const d = DiscreteWaveletTransform([1, 2, 3, 4], 'haar', 1);
 InverseWaveletTransform(d); // =&gt; [1, 2, 3, 4]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="DiscreteWaveletPacketTransform.html"><code>DiscreteWaveletPacketTransform</code></a> splits the highpass bands too, <a href="../i-1/InverseWaveletTransform.html"><code>InverseWaveletTransform</code></a> inverts the transform, and <a href="../w-y/wavedec.html"><code>wavedec</code></a> gives the same decomposition as a plain list of bands.</p>
 </div>
 </body>

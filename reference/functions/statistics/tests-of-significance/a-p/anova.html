@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">tests-of-significance</a> &rsaquo; anova</div>
 </header>
-<h1>anova</h1>
+<h1 id="anova">anova</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/tests-of-significance/anova.ts"><code>statistics/src/tests-of-significance/anova.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">anova(groupsInput: NativeMatrixInput&lt;f64[][]&gt;): AnovaResult
 anova(y: readonly number[] | Float64Array, factors: readonly FactorLabel[] | readonly (readonly FactorLabel[])[], opts?: AnovanOptions): ModelAnovaResult</code></pre>
 <p>Analysis of variance: the groups form, or a multi-factor model form.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>anova(groups)</code> is the classic one-way form and returns <code>{ fStatistic, pValue, dfBetween, dfWithin }</code>; <code>anova(y, factors, opts?)</code> fits the MATLAB multi-factor model with Type I, II or III sums of squares (<code>ssType</code>, default 3) and a <code>table</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = anova([
   [1, 2, 3],
   [4, 5, 6],
@@ -67,7 +67,7 @@ anova(y: readonly number[] | Float64Array, factors: readonly FactorLabel[] | rea
 ]);
 r.fStatistic; // =&gt; 27
 r.pValue; // =&gt; 0.001000000000000001</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../../matlab-inference/k-z/multcompare.html"><code>multcompare</code></a> compares the means afterwards; <a href="anova2.html"><code>anova2</code></a> is the balanced two-way form.</p>
 </div>
 </body>

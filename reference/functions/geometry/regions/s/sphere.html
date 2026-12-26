@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; sphere</div>
 </header>
-<h1>sphere</h1>
+<h1 id="sphere">sphere</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/p4-shapes-winding.ts"><code>geometry/src/regions/p4-shapes-winding.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">sphere(center?: readonly number[], radius?: number): SphereSurfaceRegion</code></pre>
 <p><strong>See Also:</strong> <a href="solidRegionQ.html"><code>solidRegionQ</code></a> · <a href="spatialObservationRegionQ.html"><code>spatialObservationRegionQ</code></a> · <a href="sphericalShell.html"><code>sphericalShell</code></a> · <a href="sssTriangle.html"><code>sssTriangle</code></a> · <a href="../t-y/tetrahedron.html"><code>tetrahedron</code></a> · <a href="../t-y/torus.html"><code>torus</code></a> · <a href="../t-y/triangleCenter.html"><code>triangleCenter</code></a> · <a href="../t-y/tube.html"><code>tube</code></a></p>
 <p><code>(d - 1)</code>-dimensional sphere boundary (Mathematica <code>Sphere</code> parity, spec family).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>sphere(center, radius)</code> is the surface of the ball; <code>regionDimension</code> is <code>d - 1</code>.</li><li><code>contains</code> tests the radius equation within tolerance; the measure of a 2-sphere is its area.</li><li>The p4 family counterpart of the <code>RegionObject</code> <code>Ball</code> constructor: pass spec-family values to the spec-family queries.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">sphere([0, 0, 0], 1).kind; // =&gt; &quot;sphere&quot;</code></pre>
-<h2>See Also</h2>
-<p><code>Ball</code>, <code>ellipsoid</code>, and <code>sphericalShell</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../a-b/Ball.html"><code>Ball</code></a>, <a href="../d-f/ellipsoid.html"><code>ellipsoid</code></a>, and <a href="sphericalShell.html"><code>sphericalShell</code></a>.</p>
 </div>
 </body>
 </html>

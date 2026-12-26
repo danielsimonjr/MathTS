@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">transforms</a> &rsaquo; TranslationTransform</div>
 </header>
-<h1>TranslationTransform</h1>
+<h1 id="translationtransform">TranslationTransform</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/transforms/affine-transforms.ts"><code>geometry/src/transforms/affine-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,20 +56,20 @@ th { background: var(--surface); }
 <pre><code class="language-ts">TranslationTransform(vector: readonly number[]): GeometricTransform</code></pre>
 <p><strong>See Also:</strong> <a href="../a-p/AffineTransform.html"><code>AffineTransform</code></a> · <a href="ScalingTransform.html"><code>ScalingTransform</code></a></p>
 <p>Constructs the translation <code>x -&gt; x + v</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>TranslationTransform(vector)</code> is the identity matrix with the displacement <code>vector</code> as translation; the returned object carries <code>kind: 'translation'</code> and the shared <code>GeometricTransform</code> methods.</li><li>The determinant is always <code>1</code> and <code>inverse()</code> negates the displacement.</li><li>The vector must be non-empty, finite and match the dimension of anything it is composed with.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const t = TranslationTransform([1, 2, 3]);
 t.apply([0, 0, 0]); // =&gt; [1, 2, 3]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const t = TranslationTransform([1, 2, 3]);
 t.compose(t).apply([0, 0, 0]); // =&gt; [2, 4, 6]
 t.inverse().apply([1, 2, 3]); // =&gt; [0, 0, 0]
 t.determinant(); // =&gt; 1</code></pre>
 <p>Composing a translation with itself doubles the displacement; the inverse undoes it.</p>
-<h2>See Also</h2>
-<p><code>AffineTransform</code> holds the general form this specializes; <code>ScalingTransform</code> composes with it.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../a-p/AffineTransform.html"><code>AffineTransform</code></a> holds the general form this specializes; <a href="ScalingTransform.html"><code>ScalingTransform</code></a> composes with it.</p>
 </div>
 </body>
 </html>

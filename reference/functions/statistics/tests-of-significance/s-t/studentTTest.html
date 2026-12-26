@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">tests-of-significance</a> &rsaquo; studentTTest</div>
 </header>
-<h1>studentTTest</h1>
+<h1 id="studentttest">studentTTest</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/tests-of-significance/student.ts"><code>statistics/src/tests-of-significance/student.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">studentTTest(first: ScientificVector | Float64Array, sample2?: ScientificVector | Float64Array | number | null, opts?: StudentTTestOptions): TTestResult</code></pre>
 <p><strong>See Also:</strong> <a href="ttestIndFromStats.html"><code>ttestIndFromStats</code></a></p>
 <p>Student's t test: one-sample, Welch two-sample, pooled two-sample or Yuen trimmed.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>One-sample: <code>studentTTest(x, popmean?)</code> tests the mean against <code>popmean</code> (0 when the second argument is omitted or <code>null</code>).</li><li>Two-sample: <code>studentTTest(x, y, opts?)</code> is the Welch test by default (<code>equalVar: false</code>), the pooled Student test with <code>equalVar: true</code>, and <code>trim</code> in [0, 0.5) gives the Yuen trimmed form; <code>alternative</code> is 'two-sided', 'less' or 'greater'.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">studentTTest([1, 2, 3, 4, 5]); // =&gt; { statistic: 4.242640687119285, pValue: 0.01323559956368272, degreesOfFreedom: 4 }
 studentTTest([1, 2, 3], [4, 5, 6], { equalVar: true }); // =&gt; { statistic: -3.6742346141747673, pValue: 0.021311641128756775, degreesOfFreedom: 4 }</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../../matlab-procedures/a-t/ttest.html"><code>ttest</code></a> is the MATLAB form; <a href="studentTTestPaired.html"><code>studentTTestPaired</code></a> pairs the samples; <a href="../a-p/meanCI.html"><code>meanCI</code></a> gives the interval.</p>
 </div>
 </body>

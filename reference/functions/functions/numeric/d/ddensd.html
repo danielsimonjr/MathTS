@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; ddensd</div>
 </header>
-<h1>ddensd</h1>
+<h1 id="ddensd">ddensd</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode-1634/dde-advanced.ts"><code>functions/src/numeric/ode-1634/dde-advanced.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">ddensd(ddefun: (t: number, y: number[], ydel: number[][], ypdel: number[][]) =&gt; number[] | number, dely: ((t: number, y: number[]) =&gt; number[] | number) | readonly number[] | number | null, delyp: ((t: number, y: number[]) =&gt; number[] | number...</code></pre>
+<pre><code class="language-ts">ddensd(ddefun: (t: number, y: number[], ydel: number[][], ypdel: number[][]) =&gt; number[] | number, dely: ((t: number, y: number[]) =&gt; number[] | number) | readonly number[] | number | null, delyp: ((t: number, y: number[]) =&gt; number[] | number) | readonly number[] | number | null, history: DdeHistoryInput, tspan: readonly number[], options?: DdeAdvancedOptions): DdeAdvancedSolution</code></pre>
 <p><strong>See Also:</strong> <a href="ddesd.html"><code>ddesd</code></a></p>
 <p>Neutral delay differential equation solver (MATLAB <code>ddensd</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ddensd(ddefun, dely, delyp, history, tspan)</code> integrates <code>y'(t) = ddefun(t, y(t), ydel, ypdel)</code> where <code>ydel[k] = y(dely_k(t, y))</code> and <code>ypdel[m] = y'(delyp_m(t, y))</code> — neutral means the derivative itself appears delayed.</li><li>Delayed derivative values come analytically from the C^1 cubic-Hermite extension on <code>(t0, t]</code> and from <code>options.historyDeriv</code> (or finite differences of <code>history</code>) before <code>t0</code>.</li><li><code>dely</code> or <code>delyp</code> may be <code>null</code> or <code>[]</code> to drop either kind of delay; <code>options.jumps</code>, <code>options.events</code> and <code>options.tEval</code> are supported.</li><li>The result <code>{ t, y, yp, sol, stats }</code> pairs each output time with states and derivatives, a continuous interpolant that <code>deval</code> reads, and the call statistics.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A neutral system with one state delay and one derivative delay:</p>
 <pre><code class="language-ts">const r = ddensd(
   (t, y, ydel, ypdel) =&gt; [ydel[0][0] + ypdel[0][0]],
@@ -70,7 +70,7 @@ th { background: var(--surface); }
 );
 r.y.at(-1); // =&gt; [4.500003171286195]
 r.yp.at(-1); // =&gt; [3.4371051234408476]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="ddesd.html"><code>ddesd</code></a> covers the standard (retarded) case, and <a href="deval.html"><code>deval</code></a> reads the solution's interpolant.</p>
 </div>
 </body>

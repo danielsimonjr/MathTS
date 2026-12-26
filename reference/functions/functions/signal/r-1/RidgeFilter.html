@@ -48,22 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; RidgeFilter</div>
 </header>
-<h1>RidgeFilter</h1>
+<h1 id="ridgefilter">RidgeFilter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/wolfram-neighborhood-filters.ts"><code>functions/src/signal/filters/wolfram-neighborhood-filters.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/wolfram-neighborhood-filters.ts"><code>signal/src/signal/filters/wolfram-neighborhood-filters.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">RidgeFilter(data: readonly number[] | Float64Array, sigma?: number): number[]
-RidgeFilter(data: readonly (readonly number[])[], sigma?: number): number[][]
-RidgeFilter(data: SpatialData, sigma: number = 1): number[] | number[][]</code></pre>
+RidgeFilter(data: readonly (readonly number[])[], sigma?: number): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/CornerFilter.html"><code>CornerFilter</code></a> · <a href="../e/EntropyFilter.html"><code>EntropyFilter</code></a> · <a href="../k/KuwaharaFilter.html"><code>KuwaharaFilter</code></a> · <a href="../m-1/MaxFilter.html"><code>MaxFilter</code></a> · <a href="../m-1/MinFilter.html"><code>MinFilter</code></a></p>
 <p>Ridge measure of a bright line.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>RidgeFilter(data, sigma?)</code> measures <code>max(0, -l)</code>, where <code>l</code> is the smallest eigenvalue of the Hessian of the data smoothed with a Gaussian of standard deviation <code>sigma</code>; 1-D data uses the second derivative.</li><li>A bright line gives a positive value; dark lines and flat areas give 0.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">RidgeFilter([0, 0, 1, 0, 0]); // =&gt; [0, 0, 0.3991961779038055, 0, 0]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g-h/GradientFilter.html"><code>GradientFilter</code></a> and <a href="../l/LaplacianFilter.html"><code>LaplacianFilter</code></a> are the other derivative filters.</p>
 </div>
 </body>

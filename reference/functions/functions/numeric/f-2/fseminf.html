@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; fseminf</div>
 </header>
-<h1>fseminf</h1>
+<h1 id="fseminf">fseminf</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/optimize/constrained-solvers.ts"><code>functions/src/numeric/optimize/constrained-solvers.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">fseminf(fun: (x: number[]) =&gt; number, x0: readonly number[], semiInfCons: readonly SemiInfiniteConstraint[], opts: FseminfOptions = {}): OptimizeResult</code></pre>
-<p><strong>See Also:</strong> <a href="../f-1/fminCobyla.html"><code>fminCobyla</code></a> · <a href="../f-1/fminSlsqp.html"><code>fminSlsqp</code></a> · <a href="../f-1/fmincon.html"><code>fmincon</code></a></p>
+<p><strong>See Also:</strong> <a href="../f-1/fminCobyla.html"><code>fminCobyla</code></a> · <a href="../f-1/fminSlsqp.html"><code>fminSlsqp</code></a> · <a href="fmincon.html"><code>fmincon</code></a></p>
 <p>Semi-infinite constrained minimization (MATLAB <code>fseminf</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fseminf(fun, x0, semiInfCons, opts?)</code> minimizes the scalar objective subject to <code>K_j(x, theta) &lt;= 0</code> for every <code>theta</code> in <code>domain_j</code> — one <code>{ fun, domain }</code> record per constraint — plus the linear, nonlinear and box constraints of <code>opts</code>.</li><li>The Blankenship-Falk / exchange algorithm discretizes each domain, solves the finite program by SQP, locates each <code>K_j</code>'s maximizer by a dense search with Brent refinement, and appends violating points until the worst violation is under <code>tol</code> (default <code>1e-6</code>); <code>initialGridSize</code> (default <code>25</code>) and <code>maxOuter</code> (default <code>25</code>) set the discretization and exchange budgets.</li><li>The result's <code>maxcv</code> reports the worst semi-infinite and standard constraint violation.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Chebyshev minimax: the best linear approximation <code>a + b t</code> to <code>t^2</code> over <code>[0, 1]</code>, whose error is <code>1/8</code>:</p>
 <pre><code class="language-ts">const r = fseminf(
   (x) =&gt; x[2],
@@ -72,8 +72,8 @@ th { background: var(--surface); }
 );
 r.success; // =&gt; true
 r.x; // =&gt; [-0.12499999999977728, 0.9999999999994271, 0.12500000000009526]</code></pre>
-<h2>See Also</h2>
-<p><a href="fminimax.html"><code>fminimax</code></a> finitizes the objectives, and <a href="../f-1/fmincon.html"><code>fmincon</code></a> carries the inner SQP solve.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="fminimax.html"><code>fminimax</code></a> finitizes the objectives, and <a href="fmincon.html"><code>fmincon</code></a> carries the inner SQP solve.</p>
 </div>
 </body>
 </html>

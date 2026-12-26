@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; kirsch</div>
 </header>
-<h1>kirsch</h1>
+<h1 id="kirsch">kirsch</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathcad/template-gradients.ts"><code>functions/src/image/img-mathcad/template-gradients.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathcad/template-gradients.ts"><code>image/src/img-mathcad/template-gradients.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">kirsch(image: Image2D, options: TemplateGradientOptions = {}): Image2D</code></pre>
+<pre><code class="language-ts">kirsch(image: Image2D, options?: TemplateGradientOptions): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="../c/canny.html"><code>canny</code></a> · <a href="../c/colgrad.html"><code>colgrad</code></a> · <a href="../c/compgrad.html"><code>compgrad</code></a> · <a href="../f/freichen.html"><code>freichen</code></a> · <a href="../r/roberts.html"><code>roberts</code></a> · <a href="../r/robinson3.html"><code>robinson3</code></a> · <a href="../r/robinson5.html"><code>robinson5</code></a> · <a href="../r/rowgrad.html"><code>rowgrad</code></a></p>
 <p>Kirsch compass gradient (Mathcad <code>kirsch</code>): the largest response of the mask <code>[[5, -3, -3], [5, 0, -3], [5, -3, -3]]</code> over its eight compass rotations.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>kirsch(image, options?)</code> correlates the mask over its eight 45-degree rotations and keeps the largest response per pixel; <code>normalize: true</code> divides by the positive mask sum <code>15</code>.</li><li>The boundary follows <code>options.mode</code> (default <code>'nearest'</code>; <code>'constant'</code> uses <code>options.cval</code>).</li><li>The output can be negative on unlit borders (the rotation maximization keeps the max over signed responses).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">kirsch(
   [
     [0, 0, 1],
@@ -68,7 +68,7 @@ th { background: var(--surface); }
   ],
   { cval: 0, mode: 'constant' }
 ); // =&gt; [[0,10,5],[0,15,2],[0,10,5]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c/compgrad.html"><code>compgrad</code></a> is the Prewitt compass, and <a href="../r/robinson5.html"><code>robinson5</code></a> is the five-level version.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; Weights</div>
 </header>
-<h1>Weights</h1>
+<h1 id="weights">Weights</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/wolfram-and-mathcad-1685.ts"><code>statistics/src/descriptive-measures/wolfram-and-mathcad-1685.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">Weights(values: DescriptiveVector): WeightsSpec</code></pre>
 <p><strong>See Also:</strong> <a href="../t-v/TakeLargestBy.html"><code>TakeLargestBy</code></a> · <a href="../t-v/TakeSmallest.html"><code>TakeSmallest</code></a> · <a href="../t-v/TakeSmallestBy.html"><code>TakeSmallestBy</code></a> · <a href="../t-v/TimeObject.html"><code>TimeObject</code></a> · <a href="../t-v/VSmooth.html"><code>VSmooth</code></a> · <a href="../t-v/VarianceEstimatorFunction.html"><code>VarianceEstimatorFunction</code></a> · <a href="../t-v/VariogramFunction.html"><code>VariogramFunction</code></a> · <a href="WatershedComponents.html"><code>WatershedComponents</code></a></p>
 <p>A validated observation-weights descriptor (<code>Weights</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>{ kind, weights, normalized, total, effectiveSampleSize }</code>; <code>normalized</code> sums to 1 and <code>effectiveSampleSize</code> is Kish's <code>(Σw)²/Σw²</code>.</li><li>The weights must be finite, non-negative, non-empty, and sum positive; violations throw.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const w = Weights([1, 2, 3]);
 w.normalized; // =&gt; [0.16666666666666666, 0.3333333333333333, 0.5]
 w.effectiveSampleSize; // =&gt; 2.5714285714285716</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-h/grpstats.html"><code>grpstats</code></a> and <a href="../p-r/rmse.html"><code>rmse</code></a> take plain weight vectors.</p>
 </div>
 </body>

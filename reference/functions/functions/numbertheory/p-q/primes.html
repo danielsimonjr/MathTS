@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; primes</div>
 </header>
-<h1>primes</h1>
+<h1 id="primes">primes</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/predicates.ts"><code>functions/src/numbertheory/parity-1662/predicates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">primes(n: number): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../c-e/compositeQ.html"><code>compositeQ</code></a> · <a href="../c-e/coprimeQ.html"><code>coprimeQ</code></a> · <a href="../c-e/divisible.html"><code>divisible</code></a> · <a href="../c-e/divisorSum.html"><code>divisorSum</code></a> · <a href="../c-e/evenQ.html"><code>evenQ</code></a> · <a href="../f-h/factorIntegerPower.html"><code>factorIntegerPower</code></a> · <a href="../f-h/gcdExtended.html"><code>gcdExtended</code></a> · <a href="../i-l/isElementOf.html"><code>isElementOf</code></a></p>
 <p>List every prime up to a given upper bound.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>primes(n)</code> returns all primes <code>&lt;= floor(n)</code> in ascending order using an odd-only sieve of Eratosthenes.</li><li><code>primes(n)</code> is <code>[]</code> for <code>n &lt; 2</code>; <code>n</code> must be finite and at most 50,000,000.</li><li>The result includes 2 and excludes the bound itself unless it is prime.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">primes(10); // =&gt; [2, 3, 5, 7]
 primes(2); // =&gt; [2]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">primes(1); // =&gt; []
 primes(30); // =&gt; [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]</code></pre>
-<h2>See Also</h2>
-<p><a href="prevPrime.html"><code>prevPrime</code></a> and <code>nextPrime</code> for primes around a value, <code>isPrime</code> for a single test, and <a href="primorial.html"><code>primorial</code></a> for the product of primes.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="prevPrime.html"><code>prevPrime</code></a> and <a href="../../typed/n-1/nextPrime.html"><code>nextPrime</code></a> for primes around a value, <a href="../../typed/i-1/isPrime.html"><code>isPrime</code></a> for a single test, and <a href="primorial.html"><code>primorial</code></a> for the product of primes.</p>
 </div>
 </body>
 </html>

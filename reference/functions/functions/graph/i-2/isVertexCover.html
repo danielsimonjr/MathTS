@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; isVertexCover</div>
 </header>
-<h1>isVertexCover</h1>
+<h1 id="isvertexcover">isVertexCover</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1661/vertex-accessors.ts"><code>functions/src/graph/parity-1661/vertex-accessors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">isVertexCover(input: GraphInput, vertices: readonly GraphNodeRef[]): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="../h/hasVertex.html"><code>hasVertex</code></a> · <a href="isVertexWeightedGraph.html"><code>isVertexWeightedGraph</code></a> · <a href="isWeightedGraph.html"><code>isWeightedGraph</code></a> · <a href="../s/setVertexCapacity.html"><code>setVertexCapacity</code></a> · <a href="../s/setVertexWeight.html"><code>setVertexWeight</code></a> · <a href="../v-1/vertexAdd.html"><code>vertexAdd</code></a> · <a href="../v-1/vertexCapacity.html"><code>vertexCapacity</code></a> · <a href="../v-1/vertexContract.html"><code>vertexContract</code></a></p>
 <p>Test whether a set of vertices touches every edge.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Every reference must be a vertex of the graph, and every edge must have an end in the set.</li><li>A vertex that does not exist makes the answer <code>false</code>.</li><li>A value that is not an array throws <code>TypeError</code>.</li><li><a href="../f-1/findVertexCover.html"><code>findVertexCover</code></a> computes a minimum cover.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">isVertexCover(cycleGraph(4), [0, 2]); // =&gt; true
 isVertexCover(cycleGraph(4), [0, 1]); // =&gt; false</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-1/findVertexCover.html"><code>findVertexCover</code></a>, <a href="../i-1/isEdgeCover.html"><code>isEdgeCover</code></a>, <a href="../i-1/isIndependentVertexSet.html"><code>isIndependentVertexSet</code></a>.</p>
 </div>
 </body>

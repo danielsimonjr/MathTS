@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; fspecial3</div>
 </header>
-<h1>fspecial3</h1>
+<h1 id="fspecial3">fspecial3</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-kernels/fspecial.ts"><code>functions/src/image/img-kernels/fspecial.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-kernels/fspecial.ts"><code>image/src/img-kernels/fspecial.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">fspecial3(type: Fspecial3Type, hsize?: number | readonly [number, number, number], param?: number | readonly [number, number, number]): Image3D</code></pre>
 <p><strong>See Also:</strong> <a href="fspecial.html"><code>fspecial</code></a></p>
 <p>Builds a named 3-D filter kernel (MATLAB <code>fspecial3</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fspecial3(type, hsize?, param?)</code> supports <code>'average'</code> (default <code>hsize</code> <code>[5, 5, 5]</code>), <code>'ellipsoid'</code>, <code>'gaussian'</code>, <code>'laplacian'</code>, <code>'log'</code>, <code>'prewitt'</code>, and <code>'sobel'</code> (an oriented 3-D mask via <code>param</code>).</li><li>Kernels are normalized the same way as the 2-D <a href="fspecial.html"><code>fspecial</code></a> shapes.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A 1x1x2 average box.</p>
 <pre><code class="language-ts">fspecial3('average', [1, 1, 2]); // =&gt; [[[0.5,0.5]]]</code></pre>
 <p>The oriented Sobel kernel sums to 0.</p>
@@ -68,7 +68,7 @@ th { background: var(--surface); }
   .reduce(function (a, b) {
     return a + b;
   }, 0); // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="fspecial.html"><code>fspecial</code></a> is the 2-D surface.</p>
 </div>
 </body>

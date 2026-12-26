@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; cossin</div>
 </header>
-<h1>cossin</h1>
+<h1 id="cossin">cossin</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/structured-solve/orthogonal-factors.ts"><code>matrix/src/operations/structured-solve/orthogonal-factors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">cossin(X: LinalgMatrixInput | readonly [number[][], number[][], number[][], number[][]], options: CossinOptions &amp; { separate: true; }): CossinSeparateResult
 cossin(X: LinalgMatrixInput | readonly [number[][], number[][], number[][], number[][]], options?: CossinOptions &amp; { separate?: false; }): CossinResult</code></pre>
-<p><strong>See Also:</strong> <a href="../d/diagsvd.html"><code>diagsvd</code></a> · <a href="../m-n/matrixBalance.html"><code>matrixBalance</code></a> · <a href="../o/orthogonalProcrustes.html"><code>orthogonalProcrustes</code></a> · <a href="../q-r/qrMultiply.html"><code>qrMultiply</code></a></p>
+<p><strong>See Also:</strong> <a href="../d/diagsvd.html"><code>diagsvd</code></a> · <a href="../m/matrixBalance.html"><code>matrixBalance</code></a> · <a href="../n-o/orthogonalProcrustes.html"><code>orthogonalProcrustes</code></a> · <a href="../q-r/qrMultiply.html"><code>qrMultiply</code></a></p>
 <p>Compute the cosine-sine (CS) decomposition of a partitioned orthogonal matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>cossin(X, options?)</code> factors a square orthogonal matrix into <code>U · [[I, 0; 0, C], ...] · Vhᵀ</code>: with the block partition at <code>(p, q)</code>, the CS decomposition returns <code>{ U, CS, Vh }</code> where <code>U</code> and <code>Vh</code> are block diagonal orthogonal and <code>CS</code> is the cosine-sine matrix built from the angles <code>theta</code>.</li><li>Give <code>X</code> as one orthogonal square matrix plus <code>{ p, q }</code>, or as the four pre-partitioned blocks <code>[X11, X12, X21, X22]</code>.</li><li><code>options.separate</code> returns the unfactored form <code>{ U1, U2, theta, V1h, V2h }</code>; <code>options.swapSign</code> flips the sign convention of the off-diagonal blocks.</li><li>The input must be orthogonal within <code>1e-10</code>, or the call throws.</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>options.p</code>, <code>options.q</code> — block sizes of the partition (<code>0 &lt; p &lt; m</code>, <code>0 &lt; q &lt; m</code>); required unless the four blocks are given.</li><li><code>options.separate</code> — return the unfactored <code>{ U1, U2, theta, V1h, V2h }</code> form.</li><li><code>options.swapSign</code> — flip the off-diagonal sign convention.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = cossin(
   [
     [1, 0],
@@ -71,8 +71,8 @@ cossin(X: LinalgMatrixInput | readonly [number[][], number[][], number[][], numb
   { p: 1, q: 1 }
 );
 typeof r.CS; // =&gt; 'object'</code></pre>
-<h2>See Also</h2>
-<p><a href="../s-2/svd.html"><code>svd</code></a> gives the other two-sided orthogonal factorization, and <code>qr</code> the one-sided one.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../s-2/svd.html"><code>svd</code></a> gives the other two-sided orthogonal factorization, and <a href="../../../functions/factories/m-r/qr.html"><code>qr</code></a> the one-sided one.</p>
 </div>
 </body>
 </html>

@@ -48,20 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; relax</div>
 </header>
-<h1>relax</h1>
+<h1 id="relax">relax</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/optimize/poisson-pde.ts"><code>functions/src/numeric/optimize/poisson-pde.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">relax(f: readonly (readonly number[])[], u: readonly (readonly number[])[], opts?: RelaxOptions): number[][]
-relax(a: readonly (readonly number[])[], b: readonly (readonly number[])[], c: readonly (readonly number[])[], d: readonly (readonly number[])[], e: readonly (readonly number[])[], f: readonly (readonly number[])[], u: readonly (readonly numb...
-relax(a: readonly (readonly number[])[], b: readonly (readonly number[])[], c?: readonly (readonly number[])[] | RelaxOptions, d?: readonly (readonly number[])[], e?: readonly (readonly number[])[], f?: readonly (readonly number[])[], u?: rea...</code></pre>
+relax(a: readonly (readonly number[])[], b: readonly (readonly number[])[], c: readonly (readonly number[])[], d: readonly (readonly number[])[], e: readonly (readonly number[])[], f: readonly (readonly number[])[], u: readonly (readonly number[])[], rjac: number, opts?: RelaxOptions): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../m/multigrid.html"><code>multigrid</code></a></p>
 <p>SOR relaxation of a 2-D elliptic grid equation (Mathcad <code>relax</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>relax(a, b, c, d, e, f, u, rjac)</code> solves the nine-point stenciled equation by successive over-relaxation with red-black ordering and Chebyshev-accelerated spectral radius <code>rjac</code>; the outer ring of <code>u</code> holds the Dirichlet boundary.</li><li>The two-argument shorthand <code>relax(f, u, opts?)</code> runs the Poisson case with unit stencil coefficients and the Chebyshev radius implied by the grid size; <code>opts.tol</code> and <code>opts.maxIter</code> bound it.</li><li>The grid must be square with <code>N &gt;= 3</code> per side.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A single interior source sinks the center:</p>
 <pre><code class="language-ts">relax(
   [
@@ -74,10 +73,9 @@ relax(a: readonly (readonly number[])[], b: readonly (readonly number[])[], c?: 
     [0, 0, 0],
     [0, 0, 0],
   ]
-);
-// =&gt; [[0, 0, 0], [0, 0.25, 0], [0, 0, 0]]</code></pre>
-<h2>See Also</h2>
-<p><code>multigrid</code> accelerates the same problems by V-cycles, and <code>solveParabolicPDE</code> advances in time.</p>
+); // =&gt; [[0, 0, 0], [0, 0.25, 0], [0, 0, 0]]</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../m/multigrid.html"><code>multigrid</code></a> accelerates the same problems by V-cycles, and <a href="../s-2/solveParabolicPDE.html"><code>solveParabolicPDE</code></a> advances in time.</p>
 </div>
 </body>
 </html>

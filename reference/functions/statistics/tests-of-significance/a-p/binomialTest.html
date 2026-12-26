@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">tests-of-significance</a> &rsaquo; binomialTest</div>
 </header>
-<h1>binomialTest</h1>
+<h1 id="binomialtest">binomialTest</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/tests-of-significance/paired-and-proportions.ts"><code>statistics/src/tests-of-significance/paired-and-proportions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">binomialTest(successes: number, n: number, p?: f64, optsOrAlt?: BinomialTestOptions | TestAlternative): { statistic: f64; pValue: f64; }</code></pre>
 <p><strong>See Also:</strong> <a href="pairedZTest.html"><code>pairedZTest</code></a> · <a href="proportionZTest.html"><code>proportionZTest</code></a> · <a href="../s-t/studentTTestPaired.html"><code>studentTTestPaired</code></a></p>
 <p>Exact binomial test of a success count against a probability.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>binomialTest(successes, n, p?, alternative?)</code>: 'two-sided' (default) uses the method-of-small-p value, 'less' is <code>P(X &lt;= successes)</code> and 'greater' is <code>P(X &gt;= successes)</code>.</li><li><code>p</code> outside (0, 1) gives a NaN p-value; the <code>statistic</code> is the observed share <code>successes / n</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">binomialTest(8, 20, 0.5); // =&gt; { statistic: 0.4, pValue: 0.5034446716308604 }
 binomialTest(4, 6, 0.5, { alternative: 'greater' }); // =&gt; { statistic: 0.6666666666666666, pValue: 0.34374999999999983 }</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="proportionZTest.html"><code>proportionZTest</code></a> is the large-sample form; <a href="../../matlab-fitting/b-w/binofit.html"><code>binofit</code></a> gives exact limits.</p>
 </div>
 </body>

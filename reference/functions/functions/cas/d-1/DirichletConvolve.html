@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; DirichletConvolve</div>
 </header>
-<h1>DirichletConvolve</h1>
+<h1 id="dirichletconvolve">DirichletConvolve</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/discrete-calculus/dirichlet-series.ts"><code>functions/src/cas/discrete-calculus/dirichlet-series.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,15 +58,15 @@ DirichletConvolve(f: string, g: string, n: string, m: number): number
 DirichletConvolve(f: string, g: string, n: string, m: string | number): string | number</code></pre>
 <p><strong>See Also:</strong> <a href="DirichletTransform.html"><code>DirichletTransform</code></a> · <a href="../n-o/NorlundB.html"><code>NorlundB</code></a></p>
 <p>The Dirichlet convolution over the divisors of a number.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>DirichletConvolve(f, g, n, m)</code> computes the sum of <code>f(d)*g(m/d)</code> over the divisors <code>d</code> of <code>m</code>.</li><li><code>m</code> is a variable name for a symbolic result, or a positive integer for a number.</li><li>Throws a RangeError when the result has no form with the known arithmetic functions.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">DirichletConvolve('eulerPhi(n)', '1', 'n', 'm'); // =&gt; 'm'
 DirichletConvolve('moebiusMu(n)', 'n', 'n', 12); // =&gt; 4</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">DirichletConvolve('1', '1', 'n', 12); // =&gt; 6</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="DirichletTransform.html"><code>DirichletTransform</code></a>, <a href="DiscreteConvolve.html"><code>DiscreteConvolve</code></a>, `divisorSigma.</p>
 </div>
 </body>

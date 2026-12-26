@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; frechetDist</div>
 </header>
-<h1>frechetDist</h1>
+<h1 id="frechetdist">frechetDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/extended-families/positive-laws.ts"><code>statistics/src/families/extended-families/positive-laws.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">frechetDist(alpha: number, beta?: number, mu?: number): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/alphaDist.html"><code>alphaDist</code></a> · <a href="../a-b/betaPrimeDist.html"><code>betaPrimeDist</code></a> · <a href="../c-d/chiDist.html"><code>chiDist</code></a> · <a href="../c-d/dagumDist.html"><code>dagumDist</code></a> · <a href="exponentiatedWeibullDist.html"><code>exponentiatedWeibullDist</code></a> · <a href="foldedCauchyDist.html"><code>foldedCauchyDist</code></a> · <a href="foldedNormalDist.html"><code>foldedNormalDist</code></a> · <a href="../g/generalizedGammaDist.html"><code>generalizedGammaDist</code></a></p>
 <p>Frechet distribution (extreme value type II).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The shape <code>alpha &gt; 0</code> (the tail exponent) must be positive; <code>beta</code> the scale and <code>mu</code> the lower end.</li><li>The CDF is <code>exp(-((x - mu)/beta)^(-alpha))</code>.</li><li>The mean is <code>beta Gamma(1 - 1/alpha) + mu</code> for <code>alpha &gt; 1</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">frechetDist(2, 1).cdf(1); // =&gt; 0.36787944117144233
 frechetDist(2, 1).mean; // =&gt; 1.772453850905515</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g/gumbelDist.html"><code>gumbelDist</code></a>, <a href="../w-z/weibullDist.html"><code>weibullDist</code></a>, <a href="../g/gevDist.html"><code>gevDist</code></a>, and <a href="../e-f/extremeValueDist.html"><code>extremeValueDist</code></a>.</p>
 </div>
 </body>

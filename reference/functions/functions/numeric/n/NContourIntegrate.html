@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; NContourIntegrate</div>
 </header>
-<h1>NContourIntegrate</h1>
+<h1 id="ncontourintegrate">NContourIntegrate</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/quadrature/contour-and-principal-value.ts"><code>functions/src/numeric/quadrature/contour-and-principal-value.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">NContourIntegrate(f: ComplexIntegrand, contour: Contour, options: SingularIntegralOptions = {}): ContourIntegralResult</code></pre>
 <p><strong>See Also:</strong> <a href="../p/principalValue.html"><code>principalValue</code></a></p>
 <p>Contour integral of a complex function (Wolfram <code>NContourIntegrate</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>NContourIntegrate(f, contour, options?)</code> integrates the complex integrand along the contour by adaptive Gauss-Kronrod quadrature per smooth piece; the contour is a circle <code>{ center, radius }</code> (counterclockwise), a polyline (points or <code>{ points, closed }</code>), or a parametric curve <code>{ z, dz, from, to }</code>.</li><li>The result carries <code>value</code> (a <code>Complex</code>) and the error estimate; the residue theorem gives the classic check <code>NContourIntegrate(1/z, unit circle) = 2 pi i</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The residue of <code>1/z</code> at 0, integrated over the unit circle:</p>
 <pre><code class="language-ts">NContourIntegrate((z) =&gt; new Complex(1, 0).divide(z), { center: 0, radius: 1 }).value.im; // =&gt; 6.283185307179588</code></pre>
-<h2>See Also</h2>
-<p><code>principalValue</code> handles pole-dented real integrals, and <code>quadgk</code> runs the same rule on the real line.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../p/principalValue.html"><code>principalValue</code></a> handles pole-dented real integrals, and <a href="../q/quadgk.html"><code>quadgk</code></a> runs the same rule on the real line.</p>
 </div>
 </body>
 </html>

@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imapplymatrix</div>
 </header>
-<h1>imapplymatrix</h1>
+<h1 id="imapplymatrix">imapplymatrix</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-enhance/arithmetic.ts"><code>functions/src/image/img-enhance/arithmetic.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-enhance/arithmetic.ts"><code>image/src/img-enhance/arithmetic.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">imapplymatrix(M: Image2D, image: Image3D | Image2D, C: number | readonly number[] = 0, options: ImageArithmeticOptions = {}): Image3D | Image2D | number[]</code></pre>
-<p><strong>See Also:</strong> <a href="../i-1/imabsdiff.html"><code>imabsdiff</code></a> · <a href="../i-1/imadd.html"><code>imadd</code></a> · <a href="imcomplement.html"><code>imcomplement</code></a> · <a href="imdivide.html"><code>imdivide</code></a> · <a href="../i-4/imlincomb.html"><code>imlincomb</code></a> · <a href="../i-4/immultiply.html"><code>immultiply</code></a> · <a href="../i-5/imsubtract.html"><code>imsubtract</code></a> · <a href="../i-5/intlut.html"><code>intlut</code></a></p>
+<pre><code class="language-ts">imapplymatrix(M: Image2D, image: Image3D | Image2D, C?: number | readonly number[], options?: ImageArithmeticOptions): Image3D | Image2D | number[]</code></pre>
+<p><strong>See Also:</strong> <a href="../i-1/imabsdiff.html"><code>imabsdiff</code></a> · <a href="../i-1/imadd.html"><code>imadd</code></a> · <a href="imcomplement.html"><code>imcomplement</code></a> · <a href="../i-4/imdivide.html"><code>imdivide</code></a> · <a href="../i-4/imlincomb.html"><code>imlincomb</code></a> · <a href="../i-4/immultiply.html"><code>immultiply</code></a> · <a href="../i-5/imsubtract.html"><code>imsubtract</code></a> · <a href="../i-5/intlut.html"><code>intlut</code></a></p>
 <p>Applies a linear channel transformation <code>M * X + C</code> to a multi-channel image (MATLAB <code>imapplymatrix</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imapplymatrix(M, image, C?, options?)</code> treats the last axis of <code>image</code> as channels, requires <code>M</code> to be <code>Q x P</code> with <code>P</code> the channel count, and computes per pixel <code>sum_c M[q][c] * X[c] + C[q]</code>.</li><li><code>C</code> is a scalar applied to every output channel, or a length-<code>Q</code> per-channel vector (default <code>0</code>).</li><li>With <code>Q = 1</code> the result collapses to a 2-D image (<code>H x W</code>); otherwise it is an <code>H x W x Q</code> multi-channel image. A 2-D <code>N x P</code> pixel-matrix input returns a vector or an <code>N x Q</code> matrix.</li><li><code>options.dtype</code> rounds and saturates the output (default <code>'float64'</code>, no clipping); a channel-count mismatch throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Luma weights collapse RGB to one plane.</p>
 <pre><code class="language-ts">imapplymatrix(
   [[0.299, 0.587, 0.114]],
@@ -72,7 +72,7 @@ th { background: var(--surface); }
     ],
   ]
 ); // =&gt; [[76.24499999999999,149.685,29.07,225.93]]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <p>A <code>3 x 3</code> matrix keeps three channels and adds a per-channel bias.</p>
 <pre><code class="language-ts">imapplymatrix(
   [
@@ -83,7 +83,7 @@ th { background: var(--surface); }
   [[[10, 20, 30]]],
   [1, 2, 3]
 ); // =&gt; [[[11,22,33]]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r/rgbToGray.html"><code>rgbToGray</code></a> is the fixed luma special case, and color-space conversions like <a href="../r/rgbToHsv.html"><code>rgbToHsv</code></a> apply nonlinear channel maps.</p>
 </div>
 </body>

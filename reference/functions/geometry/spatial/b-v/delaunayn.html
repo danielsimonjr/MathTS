@@ -48,17 +48,17 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">spatial</a> &rsaquo; delaunayn</div>
 </header>
-<h1>delaunayn</h1>
+<h1 id="delaunayn">delaunayn</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/spatial/delaunay-nd.ts"><code>geometry/src/spatial/delaunay-nd.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">delaunayn(pointsInput: NativeMatrixInput&lt;number[][]&gt;): number[][]</code></pre>
 <p>MATLAB-parity <code>delaunayn</code>: N-D Delaunay triangulation as a plain simplex array.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns a matrix of simplices, each a row of <code>d + 1</code> 0-based vertex indices — the MATLAB convention <code>T = delaunayn(X)</code>, not a result object.</li><li>Dimension <code>d &gt;= 2</code> is supported by parabolic lifting over the N-D quickhull; each simplex is oriented positive (<code>det([v₀−v_d, …, v_{d−1}−v_d]) &gt; 0</code>).</li><li>Requires a non-empty point array, dimension at least 2, equal-length finite coordinates, and at least <code>d + 1</code> points.</li><li>The structured SciPy-parity class with <code>neighbors</code>, <code>equations</code>, <code>find_simplex</code> and more is <code>Delaunay</code> (no page of its own).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">delaunayn([
   [0, 0],
   [2, 0],
@@ -66,8 +66,8 @@ th { background: var(--surface); }
   [0, 2],
 ]); // =&gt; [[2, 0, 1], [3, 0, 2]]</code></pre>
 <p>The square triangulates into two positively oriented triangles.</p>
-<h2>See Also</h2>
-<p><code>convhulln</code> and <code>voronoin</code> are the other MATLAB-parity wrappers; <code>triangulation</code> (triangulation category) reads a Delaunay result as a queryable triangulation.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="convhulln.html"><code>convhulln</code></a> and <a href="voronoin.html"><code>voronoin</code></a> are the other MATLAB-parity wrappers; <a href="../../triangulation/a-v/triangulation.html"><code>triangulation</code></a> (triangulation category) reads a Delaunay result as a queryable triangulation.</p>
 </div>
 </body>
 </html>

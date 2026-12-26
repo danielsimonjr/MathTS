@@ -48,26 +48,25 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; spline</div>
 </header>
-<h1>spline</h1>
+<h1 id="spline">spline</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/cubic-splines.ts"><code>functions/src/numeric/splines-and-interpolation/cubic-splines.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/numeric/splines-and-interpolation/cubic-splines.ts"><code>signal/src/numeric/splines-and-interpolation/cubic-splines.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">spline(x: SplineVectorInput, y: SplineVectorInput): PPForm
 spline(x: SplineVectorInput, y: SplineVectorInput, xq: number): number
-spline(x: SplineVectorInput, y: SplineVectorInput, xq: SplineVectorInput): number[]
-spline(x: SplineVectorInput, y: SplineVectorInput, xq?: number | SplineVectorInput): PPForm | number | number[]</code></pre>
+spline(x: SplineVectorInput, y: SplineVectorInput, xq: SplineVectorInput): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/csape.html"><code>csape</code></a> · <a href="../c-1/csapi.html"><code>csapi</code></a> · <a href="../l-1/lspline.html"><code>lspline</code></a> · <a href="../p/pspline.html"><code>pspline</code></a></p>
 <p>The not-a-knot cubic spline construction (MATLAB <code>spline</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>spline(x, y, xq?)</code> builds the not-a-knot interpolating spline of the data as a <code>pp</code> form; a third argument evaluates at once, with the MATLAB end-value convention <code>y(1) = [a, b]</code> naming clamped end slopes.</li><li><code>csapi</code> packages the same construction under the Curve Fitting Toolbox name.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Build and evaluate through the form:</p>
 <pre><code class="language-ts">spline([0, 1, 2, 3], [0, 1, 4, 9]).form; // =&gt; 'pp'
 ppval(spline([0, 1, 2, 3], [0, 1, 4, 9]), 0.5); // =&gt; 0.25</code></pre>
-<h2>See Also</h2>
-<p><code>csapi</code> and <code>csape</code> vary the end conditions, <a href="../p/ppval.html"><code>ppval</code></a> evaluates, and <code>makima</code> keeps shape instead.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../c-1/csapi.html"><code>csapi</code></a> and <a href="../c-1/csape.html"><code>csape</code></a> vary the end conditions, <a href="../p/ppval.html"><code>ppval</code></a> evaluates, and <a href="../m/makima.html"><code>makima</code></a> keeps shape instead.</p>
 </div>
 </body>
 </html>

@@ -48,19 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; DSolveChangeVariables</div>
 </header>
-<h1>DSolveChangeVariables</h1>
+<h1 id="dsolvechangevariables">DSolveChangeVariables</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/differential-equations/change-ode-variables.ts"><code>functions/src/cas/differential-equations/change-ode-variables.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">DSolveChangeVariables(equations: string | readonly string[], unknown: string, next: string, transformation: string | readonly string[]): string</code></pre>
 <p>Rewrite a differential equation in new variables.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>DSolveChangeVariables(equations, unknown, next, transformation)</code> substitutes new variables, such as <code>'x = exp(t)'</code>, <code>'t = log(x)'</code>, or a list of plane-polar relations; a relation for the unknown, such as <code>'y = x*u'</code>, changes it too.</li><li>Returns the equation and its conditions with <code>== 0</code> or the value on the right, joined by ', '.</li><li>Conditions at points are supported for one variable.</li><li>Throws a RangeError when the relations do not give the old variables as functions of the new ones, when the numbers of old and new variables differ, or when the new names collide with the old ones.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">DSolveChangeVariables(&quot;x^2*y''(x) + x*y'(x) + y(x) = 0&quot;, 'y(x)', 'u(t)', 'x = exp(t)'); // =&gt; 'diff(u(t), t, 2) + u(t) == 0'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="DSolve.html"><code>DSolve</code></a>, <a href="../i-1/IntegrateChangeVariables.html"><code>IntegrateChangeVariables</code></a>, <a href="DSolveValue.html"><code>DSolveValue</code></a>.</p>
 </div>
 </body>

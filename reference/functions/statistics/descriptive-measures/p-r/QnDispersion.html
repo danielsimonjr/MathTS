@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; QnDispersion</div>
 </header>
-<h1>QnDispersion</h1>
+<h1 id="qndispersion">QnDispersion</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/descriptive-p2-moments.ts"><code>statistics/src/descriptive-measures/descriptive-p2-moments.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">QnDispersion(x: NumericSeq, opts?: RobustDispersionOptions): number</code></pre>
-<p><strong>See Also:</strong> <a href="../a-c/ContraharmonicMean.html"><code>ContraharmonicMean</code></a> · <a href="../d-h/FactorialMoment.html"><code>FactorialMoment</code></a> · <a href="../m-o/MomentEvaluate.html"><code>MomentEvaluate</code></a> · <a href="PowerSymmetricPolynomial.html"><code>PowerSymmetricPolynomial</code></a> · <a href="QuartileDeviation.html"><code>QuartileDeviation</code></a> · <a href="QuartileSkewness.html"><code>QuartileSkewness</code></a> · <a href="../s/SnDispersion.html"><code>SnDispersion</code></a> · <a href="../a-c/cumfreq.html"><code>cumfreq</code></a></p>
+<p><strong>See Also:</strong> <a href="../_-c/ContraharmonicMean.html"><code>ContraharmonicMean</code></a> · <a href="../d-h/FactorialMoment.html"><code>FactorialMoment</code></a> · <a href="../m-o/MomentEvaluate.html"><code>MomentEvaluate</code></a> · <a href="PowerSymmetricPolynomial.html"><code>PowerSymmetricPolynomial</code></a> · <a href="QuartileDeviation.html"><code>QuartileDeviation</code></a> · <a href="QuartileSkewness.html"><code>QuartileSkewness</code></a> · <a href="../s/SnDispersion.html"><code>SnDispersion</code></a> · <a href="../_-c/cumfreq.html"><code>cumfreq</code></a></p>
 <p>Rousseeuw-Croux <code>Qₙ</code> robust scale estimator (Wolfram <code>QnDispersion</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Computes <code>c·{|xᵢ − xⱼ| : i &lt; j}₍ₖ₎</code> with <code>k = C(⌊n/2⌋ + 1, 2)</code>, so it needs at least 2 observations.</li><li>The consistency factor <code>c</code> is the asymptotic Gaussian constant <code>≈ 2.219144465985076</code>, or <code>{ scale }</code>.</li><li><code>{ finiteSampleCorrection: true }</code> multiplies the small-sample factor <code>cₙ</code>; it defaults to false to match the Wolfram asymptotic scaling.</li><li>A NaN in the input returns NaN.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">QnDispersion([1, 2, 3, 4, 5]); // =&gt; 2.219144465985076
 QnDispersion([1, 2, 3, 4, 5], { finiteSampleCorrection: true }); // =&gt; 1.872980120736064</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s/SnDispersion.html"><code>SnDispersion</code></a> is the other Rousseeuw-Croux estimator, and <a href="../i-l/InterquartileRange.html"><code>InterquartileRange</code></a> the classical robust scale.</p>
 </div>
 </body>

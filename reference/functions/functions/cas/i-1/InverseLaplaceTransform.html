@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; InverseLaplaceTransform</div>
 </header>
-<h1>InverseLaplaceTransform</h1>
+<h1 id="inverselaplacetransform">InverseLaplaceTransform</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/integral-transforms/laplace-transforms.ts"><code>functions/src/cas/integral-transforms/laplace-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">InverseLaplaceTransform(expr: string, s: string, t: string): string</code></pre>
 <p><strong>See Also:</strong> <a href="../b/BilateralLaplaceTransform.html"><code>BilateralLaplaceTransform</code></a> · <a href="InverseBilateralLaplaceTransform.html"><code>InverseBilateralLaplaceTransform</code></a> · <a href="../j-l/LaplaceTransform.html"><code>LaplaceTransform</code></a> · <a href="ilaplace.html"><code>ilaplace</code></a></p>
 <p>The inverse one-sided Laplace transform.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>InverseLaplaceTransform(expr, s, t)</code> computes the inverse Laplace transform as an expression in <code>t</code>; the same function as <code>ilaplace</code>, with required variables.</li><li>Throws NoClosedFormError when no rule applies.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">InverseLaplaceTransform('1/(s + 1)', 's', 't'); // =&gt; 'exp(-t)'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../j-l/LaplaceTransform.html"><code>LaplaceTransform</code></a>, <a href="ilaplace.html"><code>ilaplace</code></a>, <a href="InverseBilateralLaplaceTransform.html"><code>InverseBilateralLaplaceTransform</code></a>.</p>
 </div>
 </body>

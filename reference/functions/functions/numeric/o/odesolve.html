@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; odesolve</div>
 </header>
-<h1>odesolve</h1>
+<h1 id="odesolve">odesolve</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode-1634/solve-ivp.ts"><code>functions/src/numeric/ode-1634/solve-ivp.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -61,14 +61,14 @@ odesolve(fun: OdesolveFun, tSpan: readonly unknown[], y0: unknown, options?: Sol
 odesolve(fun: OdesolveFun, tSpan: readonly unknown[], y0: unknown, options: SolveIvpOptions = {}): OdesolveCallable</code></pre>
 <p><strong>See Also:</strong> <a href="odextend.html"><code>odextend</code></a> · <a href="../s-2/solveIvp.html"><code>solveIvp</code></a></p>
 <p>Mathcad-style ODE solver returning a callable solution.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>odesolve(fun, tSpan, y0, options?)</code> integrates the ODE over the interval and returns a callable <code>y(t)</code> interpolating the whole solution, backed by LSODA's automatic stiffness switching by default; <code>options.method</code> selects any of the family's solvers.</li><li>Plain numbers and unit-bearing states both run; the callable carries <code>.sol</code>, <code>.t</code>, <code>.y</code> and a first-derivative evaluator <code>.evalDerivative(t)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Evaluate the solution anywhere on the interval:</p>
 <pre><code class="language-ts">odesolve((t, y) =&gt; y, [0, 1], [1])(0.5); // =&gt; [1.648720459653774]</code></pre>
-<h2>See Also</h2>
-<p><a href="../d/deval.html"><code>deval</code></a> evaluates the result objects in the same way, and <code>solveIvp</code> returns the discrete form.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../d/deval.html"><code>deval</code></a> evaluates the result objects in the same way, and <a href="../s-2/solveIvp.html"><code>solveIvp</code></a> returns the discrete form.</p>
 </div>
 </body>
 </html>

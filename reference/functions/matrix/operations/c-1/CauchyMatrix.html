@@ -48,24 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; CauchyMatrix</div>
 </header>
-<h1>CauchyMatrix</h1>
+<h1 id="cauchymatrix">CauchyMatrix</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/special-matrices/mathematica-builders.ts"><code>matrix/src/operations/special-matrices/mathematica-builders.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">CauchyMatrix(x: ComplexVectorInput, y?: ComplexVectorInput): number[][] | Complex[][]</code></pre>
-<p><strong>See Also:</strong> <a href="../a-b/BlockLowerTriangularMatrix.html"><code>BlockLowerTriangularMatrix</code></a> · <a href="../a-b/BlockUpperTriangularMatrix.html"><code>BlockUpperTriangularMatrix</code></a> · <a href="../g-i/HermitianMatrix.html"><code>HermitianMatrix</code></a> · <a href="../j-l/JordanMatrix.html"><code>JordanMatrix</code></a> · <a href="../j-l/LowerTriangularMatrix.html"><code>LowerTriangularMatrix</code></a> · <a href="../o/OrthogonalMatrix.html"><code>OrthogonalMatrix</code></a> · <a href="../p-1/PermutationMatrix.html"><code>PermutationMatrix</code></a> · <a href="../q-r/ReflectionMatrix.html"><code>ReflectionMatrix</code></a></p>
+<p><strong>See Also:</strong> <a href="../a-b/BlockLowerTriangularMatrix.html"><code>BlockLowerTriangularMatrix</code></a> · <a href="../a-b/BlockUpperTriangularMatrix.html"><code>BlockUpperTriangularMatrix</code></a> · <a href="../f-h/HermitianMatrix.html"><code>HermitianMatrix</code></a> · <a href="../i-j/JordanMatrix.html"><code>JordanMatrix</code></a> · <a href="../l/LowerTriangularMatrix.html"><code>LowerTriangularMatrix</code></a> · <a href="../n-o/OrthogonalMatrix.html"><code>OrthogonalMatrix</code></a> · <a href="../p-1/PermutationMatrix.html"><code>PermutationMatrix</code></a> · <a href="../q-r/ReflectionMatrix.html"><code>ReflectionMatrix</code></a></p>
 <p>Build a Cauchy matrix <code>1 / (x[i] + y[j])</code> from two vectors.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>CauchyMatrix(x, y?)</code> returns the <code>m × n</code> matrix with entry <code>1 / (x[i] + y[j])</code>; omitting <code>y</code> reuses <code>x</code> for both vectors.</li><li>A zero denominator <code>x[i] + y[j] = 0</code> throws; any complex entry promotes the whole result to <code>Complex</code> entries.</li><li>Both vectors must hold finite numbers.</li></ul>
-<h2>Options</h2>
-<ul><li>None.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">CauchyMatrix([1, 2], [3, 4]); // =&gt; [[0.25, 0.2], [0.2, 0.16666666666666666]]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">CauchyMatrix([1, 2]); // =&gt; [[0.5, 0.3333333333333333], [0.3333333333333333, 0.25]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../t-u/toeplitz.html"><code>toeplitz</code></a> builds the other classic structured matrix, and <a href="../s-1/sparseBmat.html"><code>sparseBmat</code></a> builds a sparse Cauchy-like basis matrix.</p>
 </div>
 </body>

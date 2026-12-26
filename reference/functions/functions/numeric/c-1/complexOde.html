@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; complexOde</div>
 </header>
-<h1>complexOde</h1>
+<h1 id="complexode">complexOde</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode-1634/ode-objects.ts"><code>functions/src/numeric/ode-1634/ode-objects.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,21 +56,20 @@ th { background: var(--surface); }
 <pre><code class="language-ts">complexOde(fun: (t: number, z: Complex[], ...args: unknown[]) =&gt; OdeComplexInput[] | OdeComplexInput): ComplexOdeIntegrator</code></pre>
 <p><strong>See Also:</strong> <a href="../o/ode.html"><code>ode</code></a></p>
 <p>Complex-valued ODE integrator (SciPy <code>complex_ode</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>complexOde(fun)</code> wraps a complex RHS <code>(t, z) =&gt; Complex[]</code> in a stateful integrator that splits real and imaginary parts into a <code>2n</code>-dimensional real system, so any real solver — <code>RK45</code>, <code>DOP853</code>, <code>BDF</code>, <code>Radau</code>, <code>LSODA</code>, <code>Adams</code> — integrates complex ODEs.</li><li>The SciPy-style methods chain: <code>setIntegrator(name, params)</code>, <code>setInitialValue(z0, t0)</code>, <code>setFParams(...args)</code>, <code>integrate(t1)</code> and <code>successful()</code>; <code>solve(tSpan, z0, options?)</code> runs a full trajectory and returns <code>{ t, y, success, nfev }</code>.</li><li>State values are <code>Complex</code> instances, numbers are accepted as real-valued states, and every state entry must be finite.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Integrate <code>dz/dt = i</code> from <code>z(0) = 1</code> to <code>t = 1</code>, which lands on <code>1 + i</code>:</p>
 <pre><code class="language-ts">const iv = complexOde((t, z) =&gt; [new Complex(0, 1)]).setInitialValue([new Complex(1, 0)]);
-iv.integrate(1).map((c) =&gt; [c.re, c.im]);
-// =&gt; [[1, 1]]</code></pre>
-<h3>Properties &amp; Relations</h3>
+iv.integrate(1).map((c) =&gt; [c.re, c.im]); // =&gt; [[1, 1]]</code></pre>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>The stateful handle reports its current state:</p>
 <pre><code class="language-ts">const iv = complexOde((t, z) =&gt; [new Complex(0, 1)]).setInitialValue([new Complex(1, 0)]);
 iv.t; // =&gt; 0
 iv.integrate(0.5).map((c) =&gt; +c.im.toFixed(9)); // =&gt; [0.5]</code></pre>
-<h2>See Also</h2>
-<p>[<code>solveIvp</code>(../s-2/solveIvp.md) integrates real systems, and <code>odeint</code> exposes the SciPy LSODA form of the same engine.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../s-2/solveIvp.html"><code>solveIvp</code></a> integrates real systems, and <a href="../o/odeint.html"><code>odeint</code></a> exposes the SciPy LSODA form of the same engine.</p>
 </div>
 </body>
 </html>

@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; chanVeseBinarize</div>
 </header>
-<h1>chanVeseBinarize</h1>
+<h1 id="chanvesebinarize">chanVeseBinarize</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-regions/binarize-methods.ts"><code>functions/src/image/img-regions/binarize-methods.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-regions/binarize-methods.ts"><code>image/src/img-regions/binarize-methods.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">chanVeseBinarize(image: RasterImage, options: ChanVeseOptions = {}): Image2D</code></pre>
+<pre><code class="language-ts">chanVeseBinarize(image: RasterImage, options?: ChanVeseOptions): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="../f/findThreshold.html"><code>findThreshold</code></a> · <a href="../k-l/localAdaptiveBinarize.html"><code>localAdaptiveBinarize</code></a> · <a href="../m/morphologicalBinarize.html"><code>morphologicalBinarize</code></a> · <a href="../r/regionBinarize.html"><code>regionBinarize</code></a></p>
 <p>Chan-Vese active-contour binarization (Wolfram <code>chanVeseBinarize</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>chanVeseBinarize(image, options?)</code> evolves a level set toward the piecewise-constant split by region mean, with the perimeter weight <code>mu</code> (default <code>0.25</code>), the area weight <code>nu</code> (default <code>0</code>), and region weights <code>lambda1</code>/<code>lambda2</code> (default <code>1</code> each).</li><li><code>options.maxIterations</code> (default <code>500</code>) and <code>options.tolerance</code> (default <code>0.001</code>) end the loop.</li><li>The output is a <code>0</code>/<code>1</code> mask; the input may be an <code>H x W</code> gray or color raster.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A bright right half splits off from the dark left half.</p>
 <pre><code class="language-ts">chanVeseBinarize([[0.1, 0.1, 0.9, 0.9]], { maxIterations: 20 }); // =&gt; [[1,1,0,0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../b-1/binarize.html"><code>binarize</code></a> thresholds globally instead of by regions.</p>
 </div>
 </body>

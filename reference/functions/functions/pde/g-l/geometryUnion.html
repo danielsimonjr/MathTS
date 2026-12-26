@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; geometryUnion</div>
 </header>
-<h1>geometryUnion</h1>
+<h1 id="geometryunion">geometryUnion</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-geometry/geometry-boolean.ts"><code>functions/src/pde/pde-geometry/geometry-boolean.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">geometryUnion(gm1: PDEGeometry, gm2: PDEGeometry, options: PDEBooleanOptions = {}): PDEGeometry</code></pre>
 <p><strong>See Also:</strong> <a href="geometryIntersect.html"><code>geometryIntersect</code></a> · <a href="geometrySubtract.html"><code>geometrySubtract</code></a> · <a href="../m-n/mergeCells.html"><code>mergeCells</code></a></p>
 <p>Boolean union of two geometries (MATLAB <code>union</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>geometryUnion(gm1, gm2, options?)</code> combines the two operands into one geometry; 2-D operations are exact (curved edges included), while 3-D operations work on triangulated surfaces where circles and spheres are replaced by inscribed polygons with <code>options.Segments</code> segments per turn (default <code>64</code>, range <code>8..256</code>).</li><li><code>options.KeepBoundaries: true</code> keeps the borders of the operands inside the union as faces (2-D) or cells (3-D) of their own; by default shared borders inside the union merge away.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const a = fegeometry({ shape: 'rectangle', x: [0, 2], y: [0, 1] });
 const b = fegeometry({ shape: 'rectangle', x: [1, 3], y: [0, 1] });
 geometryArea(geometryUnion(a, b)); // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="geometrySubtract.html"><code>geometrySubtract</code></a>, <a href="geometryIntersect.html"><code>geometryIntersect</code></a>, and <a href="../m-n/mergeCells.html"><code>mergeCells</code></a>.</p>
 </div>
 </body>

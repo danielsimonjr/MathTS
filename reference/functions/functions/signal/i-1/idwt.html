@@ -48,9 +48,9 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; idwt</div>
 </header>
-<h1>idwt</h1>
+<h1 id="idwt">idwt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/wavelets/wavelet-transforms.ts"><code>functions/src/signal/wavelets/wavelet-transforms.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/wavelets/wavelet-transforms.ts"><code>signal/src/signal/wavelets/wavelet-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">idwt(a: number[], b: number[], wavelet?: string): number[]
@@ -58,14 +58,14 @@ idwt(a: VectorMatrix, b: ScientificVector, wavelet?: string): OutputMatrix
 idwt(a: number[], b: VectorMatrix, wavelet?: string): OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="../c-3/cwt.html"><code>cwt</code></a> · <a href="../w-y/wavedec.html"><code>wavedec</code></a> · <a href="../w-y/waverec.html"><code>waverec</code></a></p>
 <p>Inverse single-level discrete wavelet transform.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>idwt(approx, detail, wavelet?)</code> rebuilds the signal of one level from the approximation (lowpass) and the detail (highpass) coefficients; the result has the length <code>2 * approx.length</code>.</li><li>The boundary is periodization, and every wavelet of <code>SUPPORTED_WAVELETS</code> is supported: <code>haar</code>, <code>db1</code> to <code>db4</code>, <code>sym2</code> to <code>sym4</code> and <code>coif1</code> to <code>coif2</code>.</li><li>It exactly inverts <code>dwt</code>, and errors from the filter bank are reported as <code>idwt: …</code>.</li><li>Vectors and column/row matrices of equal length work; the result keeps the orientation of a matrix argument.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = dwt([1, 2, 3, 4], 'haar');
 idwt(r.approx, r.detail, 'haar'); // =&gt; [1, 2, 3, 4]</code></pre>
-<h2>See Also</h2>
-<p><code>dwt</code> is the forward transform, <a href="../w-y/wavedec.html"><code>wavedec</code></a> runs several levels, and <a href="../w-y/waverec.html"><code>waverec</code></a> reconstructs its bands.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../typed/d-2/dwt.html"><code>dwt</code></a> is the forward transform, <a href="../w-y/wavedec.html"><code>wavedec</code></a> runs several levels, and <a href="../w-y/waverec.html"><code>waverec</code></a> reconstructs its bands.</p>
 </div>
 </body>
 </html>

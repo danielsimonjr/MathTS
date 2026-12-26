@@ -48,19 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; jacobiDS</div>
 </header>
-<h1>jacobiDS</h1>
+<h1 id="jacobids">jacobiDS</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/integrals-and-elliptic/jacobi-elliptic.ts"><code>functions/src/special/integrals-and-elliptic/jacobi-elliptic.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/special/integrals-and-elliptic/jacobi-elliptic.ts"><code>signal/src/special/integrals-and-elliptic/jacobi-elliptic.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">jacobiDS(u: number, m: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="JacobiAmplitude.html"><code>JacobiAmplitude</code></a> · <a href="jacobiAM.html"><code>jacobiAM</code></a> · <a href="jacobiCD.html"><code>jacobiCD</code></a> · <a href="jacobiCN.html"><code>jacobiCN</code></a> · <a href="jacobiCS.html"><code>jacobiCS</code></a> · <a href="jacobiDC.html"><code>jacobiDC</code></a> · <a href="jacobiDN.html"><code>jacobiDN</code></a> · <a href="jacobiNC.html"><code>jacobiNC</code></a></p>
 <p>Jacobi elliptic function <code>ds(u, m) = dn(u, m) / sn(u, m)</code>.</p>
-<h2>Details</h2>
-<ul><li>MATLAB <code>jacobiDS</code>. <code>+-Infinity</code> at the poles where <code>sn = 0</code>.</li></ul>
-<h2>Examples</h2>
+<h2 id="details">Details</h2>
+<ul><li>The parameter is <code>m = k²</code> for modulus <code>k</code>. Zeros of <code>sn</code> produce poles. At <code>m = 0</code>, the numerator is one and the ratio reduces to <code>1 / sin(u)</code>.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">jacobiDS(0.5, 0.3); // =&gt; 2.0363710483085273</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="jacobiDN.html"><code>jacobiDN</code></a>, <a href="jacobiSN.html"><code>jacobiSN</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; rootsLaguerre</div>
 </header>
-<h1>rootsLaguerre</h1>
+<h1 id="rootslaguerre">rootsLaguerre</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/quadrature/weighted-gauss-nodes.ts"><code>functions/src/numeric/quadrature/weighted-gauss-nodes.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">rootsLaguerre(n: number, alpha = 0): GaussRule</code></pre>
 <p><strong>See Also:</strong> <a href="../g-h/gaussHermiteIntegrate.html"><code>gaussHermiteIntegrate</code></a> · <a href="../g-h/gaussLaguerreIntegrate.html"><code>gaussLaguerreIntegrate</code></a> · <a href="rootsChebyshevC.html"><code>rootsChebyshevC</code></a> · <a href="rootsChebyshevT.html"><code>rootsChebyshevT</code></a> · <a href="rootsChebyshevU.html"><code>rootsChebyshevU</code></a> · <a href="rootsHermite.html"><code>rootsHermite</code></a> · <a href="rootsJacobi.html"><code>rootsJacobi</code></a></p>
 <p>Gauss-Laguerre quadrature nodes.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rootsLaguerre(n)</code> returns <code>{ nodes, weights }</code> of the plain Laguerre rule for <code>f(x) e^(-x)</code> over <code>[0, Infinity)</code>, exact for polynomials up to degree <code>2n - 1</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Three analytic nodes:</p>
 <pre><code class="language-ts">rootsLaguerre(3).nodes; // =&gt; [0.4157745567834791, 2.294280360279042, 6.2899450829374794]</code></pre>
-<h2>See Also</h2>
-<p><a href="../g-h/gaussLaguerreIntegrate.html"><code>gaussLaguerreIntegrate</code></a> applies them, and <code>rootsGenlaguerre</code> adds the <code>x^alpha</code> weight.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../g-h/gaussLaguerreIntegrate.html"><code>gaussLaguerreIntegrate</code></a> applies them, and <a href="rootsGenlaguerre.html"><code>rootsGenlaguerre</code></a> adds the <code>x^alpha</code> weight.</p>
 </div>
 </body>
 </html>

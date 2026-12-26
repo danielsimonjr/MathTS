@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; edgeShapeFunction</div>
 </header>
-<h1>edgeShapeFunction</h1>
+<h1 id="edgeshapefunction">edgeShapeFunction</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/graph-presentation.ts"><code>functions/src/graph/parity-1660/graph-presentation.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">edgeShapeFunction(input: GraphInput): (EdgeShapeFunction | undefined)[]</code></pre>
 <p><strong>See Also:</strong> <a href="edgeLabels.html"><code>edgeLabels</code></a> · <a href="edgeStyle.html"><code>edgeStyle</code></a> · <a href="../g-1/graphHighlight.html"><code>graphHighlight</code></a> · <a href="../g-1/graphHighlightStyle.html"><code>graphHighlightStyle</code></a> · <a href="../s/setEdgeLabels.html"><code>setEdgeLabels</code></a> · <a href="../s/setEdgeShapeFunction.html"><code>setEdgeShapeFunction</code></a> · <a href="../s/setEdgeStyle.html"><code>setEdgeStyle</code></a> · <a href="../s/setGraphHighlight.html"><code>setGraphHighlight</code></a></p>
 <p>Shape functions of the edges.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns one function per edge, and <code>undefined</code> where the default line is drawn.</li><li>A shape function maps the points of an edge to drawing elements.</li><li><a href="../s/setEdgeShapeFunction.html"><code>setEdgeShapeFunction</code></a> stores the function, and an edge function wins over a graph-wide one.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">typeof edgeShapeFunction(cycleGraph(4))[0]; // =&gt; &quot;undefined&quot;</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s/setEdgeShapeFunction.html"><code>setEdgeShapeFunction</code></a>, <a href="edgeStyle.html"><code>edgeStyle</code></a>, <a href="../v-2/vertexShapeFunction.html"><code>vertexShapeFunction</code></a>.</p>
 </div>
 </body>

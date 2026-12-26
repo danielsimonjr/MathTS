@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; perfectNumber</div>
 </header>
-<h1>perfectNumber</h1>
+<h1 id="perfectnumber">perfectNumber</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/sequences.ts"><code>functions/src/numbertheory/parity-1662/sequences.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">perfectNumber(n: number | bigint): bigint</code></pre>
 <p><strong>See Also:</strong> <a href="../c-e/cellularAutomaton.html"><code>cellularAutomaton</code></a> · <a href="../m-o/mersennePrimeExponent.html"><code>mersennePrimeExponent</code></a> · <a href="../m-o/mersennePrimeExponentQ.html"><code>mersennePrimeExponentQ</code></a> · <a href="partitionsQ.html"><code>partitionsQ</code></a> · <a href="polygonalNumber.html"><code>polygonalNumber</code></a> · <a href="../r-t/riemannR.html"><code>riemannR</code></a> · <a href="../r-t/rudinShapiro.html"><code>rudinShapiro</code></a> · <a href="../r-t/shiftRegisterSequence.html"><code>shiftRegisterSequence</code></a></p>
 <p>Return an exact even perfect number by index.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>perfectNumber(n)</code> returns the <code>n</code>-th even perfect number <code>2^(p-1) · (2^p - 1)</code> for the <code>n</code>-th Mersenne prime exponent <code>p</code>.</li><li>It always returns a bigint because index 8 exceeds <code>Number.MAX_SAFE_INTEGER</code>; the index range is 1 through 25.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">perfectNumber(1); // =&gt; 6n
 perfectNumber(4); // =&gt; 8128n</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">perfectNumber(5); // =&gt; 33550336n
 perfectNumber(8); // =&gt; 2305843008139952128n</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-l/isPerfect.html"><code>isPerfect</code></a> for testing a candidate, <a href="../m-o/mersennePrimeExponent.html"><code>mersennePrimeExponent</code></a> for the exponent table, and <a href="../m-o/mersennePrimeExponentQ.html"><code>mersennePrimeExponentQ</code></a> for testing an exponent.</p>
 </div>
 </body>

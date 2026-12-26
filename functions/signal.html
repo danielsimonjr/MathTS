@@ -56,22 +56,13 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
 <header>
   <div class="breadcrumb"><a href="../index.html">MathTS Reference</a> &rsaquo; @danielsimonjr/mathts-signal</div>
   <h1><span>@danielsimonjr/mathts-signal</span> (622)</h1>
-  <p class="cat-desc">Focused re-export of signal-processing functions</p>
+  <p class="cat-desc">Signal processing, filters, transforms and wavelets</p>
 </header>
 
-<input type="text" class="search-box" id="search" placeholder="Filter @danielsimonjr/mathts-signal..." oninput="filterFuncs()">
-<h2 class="cat-heading" id="cat-factories">factories <span class="cat-count">4</span></h2>
-<div class="func-card" id="fft" data-name="fft">
-  <div class="func-name">fft</div>
-  <div class="func-desc">Discrete Fourier transform / inverse</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">fft(x)
-fft</div>
-  </div>
-</div>
+<input type="text" class="search-box" aria-label="Filter @danielsimonjr/mathts-signal" placeholder="Filter @danielsimonjr/mathts-signal..." oninput="filterFuncs(this.value)">
+<h2 class="cat-heading" id="cat--root-">(root) <span class="cat-count">2</span></h2>
 <div class="func-card" id="freqz" data-name="freqz">
-  <div class="func-name">freqz</div>
+  <div class="func-name"><a href="../reference/functions/functions/factories/d-h/freqz.html">freqz</a></div>
   <div class="func-desc">Digital filter frequency response</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -79,17 +70,8 @@ fft</div>
 freqz</div>
   </div>
 </div>
-<div class="func-card" id="ifft" data-name="ifft">
-  <div class="func-name">ifft</div>
-  <div class="func-desc">Discrete Fourier transform / inverse</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">ifft(X)
-ifft</div>
-  </div>
-</div>
 <div class="func-card" id="zpk2tf" data-name="zpk2tf">
-  <div class="func-name">zpk2tf</div>
+  <div class="func-name"><a href="../reference/functions/functions/factories/u-z/zpk2tf.html">zpk2tf</a></div>
   <div class="func-desc">Zero-pole-gain → transfer function</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -4817,14 +4799,14 @@ zpk2sos</div>
 </div>
 <h2 class="cat-heading" id="cat-spatial-clustering">spatial-clustering <span class="cat-count">1</span></h2>
 <div class="func-card" id="whiten" data-name="whiten">
-  <div class="func-name">whiten</div>
+  <div class="func-name"><a href="../reference/functions/statistics/spatial-clustering/r-y/whiten.html">whiten</a></div>
   <div class="func-desc">statistics</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">whiten</div>
   </div>
 </div>
-<h2 class="cat-heading" id="cat-typed">typed <span class="cat-count">38</span></h2>
+<h2 class="cat-heading" id="cat-typed">typed <span class="cat-count">40</span></h2>
 <div class="func-card" id="autoCorrelation" data-name="autocorrelation">
   <div class="func-name"><a href="../reference/functions/functions/typed/a-2/autoCorrelation.html">autoCorrelation</a></div>
   <div class="func-desc">Sync sliding dot products (not the async <code>parallel*</code> conv path)</div>
@@ -4935,6 +4917,15 @@ dst</div>
 dwt</div>
   </div>
 </div>
+<div class="func-card" id="fft" data-name="fft">
+  <div class="func-name"><a href="../reference/functions/functions/factories/d-h/fft.html">fft</a></div>
+  <div class="func-desc">Discrete Fourier transform / inverse</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fft(x)
+fft</div>
+  </div>
+</div>
 <div class="func-card" id="fft2d" data-name="fft2d">
   <div class="func-name"><a href="../reference/functions/functions/typed/f-1/fft2d.html">fft2d</a></div>
   <div class="func-desc">2D FFT → <code>{ real, imag }</code> (each axis transformed at its own length; synchronous; for worker threads use <code>computePool.fftBatch</code>)</div>
@@ -5015,6 +5006,15 @@ idct</div>
     <div class="func-section-title">Syntax</div>
     <div class="example">idst(X)
 idst</div>
+  </div>
+</div>
+<div class="func-card" id="ifft" data-name="ifft">
+  <div class="func-name"><a href="../reference/functions/functions/factories/i-l/ifft.html">ifft</a></div>
+  <div class="func-desc">Discrete Fourier transform / inverse</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ifft(X)
+ifft</div>
   </div>
 </div>
 <div class="func-card" id="invFourier" data-name="invfourier">
@@ -5180,12 +5180,12 @@ windowFunction</div>
 </div>
 
 <footer>
-  <p>Generated 2026-12-25 from <a href="../API.html">the MathTS API index</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
+  <p>Generated 2026-12-26 from <a href="../API.html">the MathTS API index</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
 </footer>
 </div>
 <script>
-function filterFuncs() {
-  const q = document.getElementById('search').value.toLowerCase();
+function filterFuncs(value) {
+  const q = value.toLowerCase();
   document.querySelectorAll('.func-card').forEach(card => {
     card.style.display = (!q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
   });

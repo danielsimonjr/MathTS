@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; pseudoHuber</div>
 </header>
-<h1>pseudoHuber</h1>
+<h1 id="pseudohuber">pseudoHuber</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/stable-scalars.ts"><code>functions/src/special/gamma-zeta/stable-scalars.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -60,10 +60,13 @@ pseudoHuber(x: readonly number[], y: number | readonly number[]): number[]
 pseudoHuber(x: number, y: readonly number[]): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../l/logExpit.html"><code>logExpit</code></a> · <a href="../m-2/multigammaln.html"><code>multigammaln</code></a> · <a href="../n-o/ndtriExp.html"><code>ndtriExp</code></a> · <a href="powm1.html"><code>powm1</code></a> · <a href="../q-r/radian.html"><code>radian</code></a> · <a href="../q-r/relEntr.html"><code>relEntr</code></a> · <a href="../q-r/rgamma.html"><code>rgamma</code></a></p>
 <p>Pseudo-Huber loss <code>delta^2 (sqrt(1 + (r/delta)^2) - 1)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Smooth approximation of the Huber loss: quadratic for small <code>r</code>, linear for large (<code>scipy.special.pseudo_huber</code>). A negative <code>delta</code> gives <code>Infinity</code>.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">pseudoHuber(1, 2); // =&gt; 1.2360679774997896</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../scalar/g-n/huberLoss.html"><code>huberLoss</code></a> uses a piecewise quadratic and linear penalty.</p>
 </div>
 </body>
 </html>

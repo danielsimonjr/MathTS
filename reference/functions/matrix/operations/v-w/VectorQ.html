@@ -48,23 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; VectorQ</div>
 </header>
-<h1>VectorQ</h1>
+<h1 id="vectorq">VectorQ</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/special-matrices/matrix-predicates.ts"><code>matrix/src/operations/special-matrices/matrix-predicates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">VectorQ(expr: unknown, test?: (entry: unknown) =&gt; boolean): boolean</code></pre>
-<p><strong>See Also:</strong> <a href="../a-b/AntihermitianMatrixQ.html"><code>AntihermitianMatrixQ</code></a> · <a href="../a-b/AntisymmetricMatrixQ.html"><code>AntisymmetricMatrixQ</code></a> · <a href="../d/DiagonalMatrixQ.html"><code>DiagonalMatrixQ</code></a> · <a href="../d/DiagonalizableMatrixQ.html"><code>DiagonalizableMatrixQ</code></a> · <a href="../g-i/HermitianMatrixQ.html"><code>HermitianMatrixQ</code></a> · <a href="../g-i/IndefiniteMatrixQ.html"><code>IndefiniteMatrixQ</code></a> · <a href="../j-l/LowerTriangularMatrixQ.html"><code>LowerTriangularMatrixQ</code></a> · <a href="../m-n/NegativeDefiniteMatrixQ.html"><code>NegativeDefiniteMatrixQ</code></a></p>
+<p><strong>See Also:</strong> <a href="../a-b/AntihermitianMatrixQ.html"><code>AntihermitianMatrixQ</code></a> · <a href="../a-b/AntisymmetricMatrixQ.html"><code>AntisymmetricMatrixQ</code></a> · <a href="../d/DiagonalMatrixQ.html"><code>DiagonalMatrixQ</code></a> · <a href="../d/DiagonalizableMatrixQ.html"><code>DiagonalizableMatrixQ</code></a> · <a href="../f-h/HermitianMatrixQ.html"><code>HermitianMatrixQ</code></a> · <a href="../i-j/IndefiniteMatrixQ.html"><code>IndefiniteMatrixQ</code></a> · <a href="../l/LowerTriangularMatrixQ.html"><code>LowerTriangularMatrixQ</code></a> · <a href="../n-o/NegativeDefiniteMatrixQ.html"><code>NegativeDefiniteMatrixQ</code></a></p>
 <p>Test whether a value is a 1-D vector (optionally of entries passing a predicate).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>VectorQ(expr, test?)</code> returns <code>true</code> for a 1-D array, numeric typed array of the accepted kinds, or single-axis boxed matrix; a nested container inside rejects the input. A <code>test</code> function must hold for every entry when given.</li></ul>
-<h2>Options</h2>
-<ul><li>None.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">VectorQ([1, 2, 3]); // =&gt; true
 VectorQ([[1, 2]]); // =&gt; false</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-1/SquareMatrixQ.html"><code>SquareMatrixQ</code></a> tests the 2-D shape, and <a href="vec.html"><code>vec</code></a> flattens matrices.</p>
 </div>
 </body>

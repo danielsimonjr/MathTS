@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">finance</a> &rsaquo; Cashflow</div>
 </header>
-<h1>Cashflow</h1>
+<h1 id="cashflow">Cashflow</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/finance/wolfram-tvm.ts"><code>functions/src/finance/wolfram-tvm.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">Cashflow(input: | readonly number[] | Float64Array | readonly (readonly [number | FinanceDateInput, number])[] | AnnuitySpec | AnnuityDueSpec): CashflowSpec</code></pre>
 <p><strong>See Also:</strong> <a href="Annuity.html"><code>Annuity</code></a> · <a href="AnnuityDue.html"><code>AnnuityDue</code></a> · <a href="../p-t/TimeValue.html"><code>TimeValue</code></a></p>
 <p>Wolfram-style cash-flow schedule descriptor for use with <code>TimeValue</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Accepts a numeric array (<code>[c0, c1, ...]</code>), <code>[time, amount]</code> pairs, or an <code>Annuity</code>/<code>AnnuityDue</code> descriptor.</li><li>Numeric-array entries get times <code>0, 1, 2, ...</code>; a finite discrete annuity is expanded into explicit timed flows.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">Cashflow([-1000, 500, 600]).kind; // =&gt; 'Cashflow'
 Cashflow([-1000, 500, 600]).flows.length; // =&gt; 3</code></pre>
-<h2>See Also</h2>
-<p><code>Annuity</code>, <code>AnnuityDue</code>, and <code>TimeValue</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="Annuity.html"><code>Annuity</code></a>, <a href="AnnuityDue.html"><code>AnnuityDue</code></a>, and <a href="../p-t/TimeValue.html"><code>TimeValue</code></a>.</p>
 </div>
 </body>
 </html>

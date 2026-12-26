@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; complexSin</div>
 </header>
-<h1>complexSin</h1>
+<h1 id="complexsin">complexSin</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/matrix-numerics/complex-matrix-functions.ts"><code>functions/src/numeric/matrix-numerics/complex-matrix-functions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">complexSin(z: ComplexValue): ComplexValue</code></pre>
 <p><strong>See Also:</strong> <a href="complexCos.html"><code>complexCos</code></a> · <a href="cosm.html"><code>cosm</code></a> · <a href="../f-2/funm.html"><code>funm</code></a> · <a href="../s-2/sinm.html"><code>sinm</code></a></p>
 <p>Complex sine of a <code>{ re, im }</code> value.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>complexSin(z)</code> returns <code>sin(z) = sin(re) cosh(im) + i cos(re) sinh(im)</code> as a plain <code>{ re, im }</code> pair; it is the scalar kernel <code>funm</code> uses for the matrix sine.</li><li>The input accepts any object with numeric <code>re</code>/<code>im</code> fields.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">complexSin({ re: 0, im: 1 }).im; // =&gt; 1.1752011936438014</code></pre>
-<h2>See Also</h2>
-<p><a href="complexCos.html"><code>complexCos</code></a> is the cosine kernel, <code>sinm</code> builds the matrix sine on it, and <code>funm</code> evaluates general analytic functions of matrices.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="complexCos.html"><code>complexCos</code></a> is the cosine kernel, <a href="../s-2/sinm.html"><code>sinm</code></a> builds the matrix sine on it, and <a href="../f-2/funm.html"><code>funm</code></a> evaluates general analytic functions of matrices.</p>
 </div>
 </body>
 </html>

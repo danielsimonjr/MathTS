@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; mnrnd</div>
 </header>
-<h1>mnrnd</h1>
+<h1 id="mnrnd">mnrnd</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/multivariate-families/matlab-multivariate.ts"><code>statistics/src/families/multivariate-families/matlab-multivariate.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">mnrnd(n: NumericArg, prob: NumericArg, m?: number, options?: StreamOptions): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="mnpdf.html"><code>mnpdf</code></a> · <a href="mvncdf.html"><code>mvncdf</code></a> · <a href="mvtcdf.html"><code>mvtcdf</code></a> · <a href="mvtpdf.html"><code>mvtpdf</code></a> · <a href="mvtrnd.html"><code>mvtrnd</code></a></p>
 <p>Multinomial random counts (MATLAB <code>mnrnd</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>n</code> is the number of trials (a scalar, or one per row), <code>prob</code> the outcome probabilities, and <code>m</code> the number of rows.</li><li>The output is <code>m</code> rows of counts, each summing to <code>n</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">mnrnd(10, [0.2, 0.3, 0.5], 4, { seed: 1 }).length; // =&gt; 4</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m/multinomialDist.html"><code>multinomialDist</code></a>, <a href="../m/mnpdf.html"><code>mnpdf</code></a>, <a href="../m/mvtrnd.html"><code>mvtrnd</code></a>, and <a href="../c-d/categoricalDist.html"><code>categoricalDist</code></a>.</p>
 </div>
 </body>

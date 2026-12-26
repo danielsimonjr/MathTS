@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">triangulation</a> &rsaquo; barycentricToCartesian</div>
 </header>
-<h1>barycentricToCartesian</h1>
+<h1 id="barycentrictocartesian">barycentricToCartesian</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/triangulation/triangulation.ts"><code>geometry/src/triangulation/triangulation.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">barycentricToCartesian(tr: Triangulation, simplexIds: number | readonly number[], baryCoords: readonly number[] | readonly (readonly number[])[]): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="circumcenter.html"><code>circumcenter</code></a> · <a href="edgeAttachments.html"><code>edgeAttachments</code></a> · <a href="edges.html"><code>edges</code></a> · <a href="faceNormal.html"><code>faceNormal</code></a> · <a href="featureEdges.html"><code>featureEdges</code></a> · <a href="freeBoundary.html"><code>freeBoundary</code></a> · <a href="incenter.html"><code>incenter</code></a> · <a href="nearestvertex.html"><code>nearestvertex</code></a></p>
 <p>Converts barycentric coordinates to Cartesian coordinates in a triangulation.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>barycentricToCartesian(tr, simplexIds, baryCoords)</code> applies the simplex's vertex-coordinate map; <code>simplexIds</code> takes one ID or a batch, <code>baryCoords</code> one coordinate row or a batch.</li><li>The barycentric components are not renormalized: they are the affine weights as given, so they do not need to sum to 1.</li><li>The inverse direction is <code>pointLocation</code> (which reads barycentric coordinates off a query point).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const tr = triangulation(
   [
     [0, 1, 2],
@@ -74,7 +74,7 @@ th { background: var(--surface); }
 );
 barycentricToCartesian(tr, 0, [0.5, 0.5, 0]); // =&gt; [[0.5, 0]]</code></pre>
 <p>Weights <code>[0.5, 0.5, 0]</code> put the point at the midpoint of the simplex's first edge.</p>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const tr = triangulation(
   [
     [0, 1, 2],
@@ -94,12 +94,11 @@ barycentricToCartesian(
     [1 / 3, 1 / 3, 1 / 3],
     [1 / 3, 1 / 3, 1 / 3],
   ]
-);
-// =&gt; [[0.6666666666666666, 0.3333333333333333], [0.3333333333333333, 0.6666666666666666]]</code></pre>
-<h3>Possible Issues</h3>
+); // =&gt; [[0.6666666666666666, 0.3333333333333333], [0.3333333333333333, 0.6666666666666666]]</code></pre>
+<h3 id="possible-issues">Possible Issues</h3>
 <ul><li>Weights that do not sum to <code>1</code> extrapolate outside the simplex instead of an error.</li></ul>
-<h2>See Also</h2>
-<p><code>pointLocation</code> converts a Cartesian point the other way.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="pointLocation.html"><code>pointLocation</code></a> converts a Cartesian point the other way.</p>
 </div>
 </body>
 </html>

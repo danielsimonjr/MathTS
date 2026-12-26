@@ -48,23 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; adaptmesh</div>
 </header>
-<h1>adaptmesh</h1>
+<h1 id="adaptmesh">adaptmesh</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-solvers/adapt-mesh.ts"><code>functions/src/pde/pde-solvers/adapt-mesh.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">adaptmesh(modelOrGeom: PDEModel | PDEGeometry | number[][], coeffsOrOpts?: PDECoefficientsOptions | PDEAdaptOptions, optionsArg?: PDEAdaptOptions): AdaptMeshResult</code></pre>
 <p>Adaptive solve-estimate-mark-refine loop for a stationary PDE (MATLAB <code>adaptmesh</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>adaptmesh(modelOrGeom, coeffsOrOpts?, optionsArg?)</code> runs the adaptive FEM loop: solve on the current P1 mesh, estimate the a posteriori error indicator <code>η_K</code> per triangle from interior gradient-jump flux residuals, mark with Dörfler bulk marking, and refine the marked elements.</li><li>Returns an <code>AdaptMeshResult</code> with the nodal solution <code>u</code> and the final classic matrices <code>p</code> (2 × Np), <code>e</code> (7 × Ne), <code>t</code> (4 × Nt).</li><li>The model must carry its coefficients (specifyCoefficients ran) before the loop starts; the option object carries the refinement knobs, and the result adds <code>mesh</code>, <code>results</code>, <code>errorIndicators</code> and <code>iterations</code> to the classic matrices.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const m = createpde(1);
 m.Geometry = fegeometry({ shape: 'rectangle', x: [0, 1], y: [0, 1] });
 specifyCoefficients(m, { m: 0, d: 1, c: 1, a: 0, f: 1 });
 const r = adaptmesh(m);
 typeof r.u; // =&gt; 'object'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-w/solvepde.html"><code>solvepde</code></a> solves on a fixed mesh, and <a href="../p-r/refinemesh.html"><code>refinemesh</code></a> refines uniformly instead.</p>
 </div>
 </body>

@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imageApply</div>
 </header>
-<h1>imageApply</h1>
+<h1 id="imageapply">imageApply</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/image-values.ts"><code>functions/src/image/img-objects/image-values.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/image-values.ts"><code>image/src/img-objects/image-values.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">imageApply(fn: (...pixels: PixelData[]) =&gt; PixelData, ...images: readonly RasterImage[]): RasterImage</code></pre>
 <p><strong>See Also:</strong> <a href="../a/arrayComponents.html"><code>arrayComponents</code></a> · <a href="../c/colorRules.html"><code>colorRules</code></a> · <a href="../d-e/darker.html"><code>darker</code></a> · <a href="image.html"><code>image</code></a> · <a href="imageAdd.html"><code>imageAdd</code></a> · <a href="imageApplyIndexed.html"><code>imageApplyIndexed</code></a> · <a href="imageClip.html"><code>imageClip</code></a> · <a href="../i-2/imageMultiply.html"><code>imageMultiply</code></a></p>
 <p>Applies a function to every pixel (Wolfram <code>ImageApply</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imageApply(fn, ...images)</code> calls <code>fn</code> with one pixel per image (a number for gray, a channel vector for colour) and rebuilds the image from the returned pixels; all images must share height and width, and returns must hold one length.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Invert each gray pixel.</p>
 <pre><code class="language-ts">imageApply(
   function (v) {
@@ -67,7 +67,7 @@ th { background: var(--surface); }
   },
   [[0, 0.25]]
 ); // =&gt; [[1,0.75]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="imageApplyIndexed.html"><code>imageApplyIndexed</code></a> passes the position too, and <a href="../i-2/imageScan.html"><code>imageScan</code></a> walks pixels without rebuilding.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; hararyGraph</div>
 </header>
-<h1>hararyGraph</h1>
+<h1 id="hararygraph">hararyGraph</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/graph-families.ts"><code>functions/src/graph/parity-1660/graph-families.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">hararyGraph(k: number, n: number): Graph</code></pre>
 <p><strong>See Also:</strong> <a href="../e/expressionGraph.html"><code>expressionGraph</code></a> · <a href="../g-2/gridGraph.html"><code>gridGraph</code></a> · <a href="hypercubeGraph.html"><code>hypercubeGraph</code></a> · <a href="../i-1/incidenceGraph.html"><code>incidenceGraph</code></a> · <a href="../j-l/kirchhoffGraph.html"><code>kirchhoffGraph</code></a> · <a href="../j-l/knightTourGraph.html"><code>knightTourGraph</code></a> · <a href="../p-r/pathGraph.html"><code>pathGraph</code></a> · <a href="../p-r/petersenGraph.html"><code>petersenGraph</code></a></p>
 <p>Harary graph: the fewest edges for a graph that stays connected after removing any <code>k - 1</code> vertices.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Holds <code>n</code> vertices and <code>ceil(k n / 2)</code> edges, the minimum for a <code>k</code>-vertex-connected graph.</li><li><code>k</code> and <code>n</code> must be positive integers with <code>k &lt; n</code>; otherwise the call throws.</li><li><code>k = 1</code> gives the path on <code>n</code> vertices.</li><li>The construction adds circulant jumps and, for an odd <code>k</code> over an even <code>n</code>, the diameter jump.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">numNodes(hararyGraph(2, 6)); // =&gt; 6
 numEdges(hararyGraph(2, 6)); // =&gt; 6</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c/circulantGraph.html"><code>circulantGraph</code></a>, <a href="../c/completeGraph.html"><code>completeGraph</code></a>, <a href="../v-1/vertexConnectivity.html"><code>vertexConnectivity</code></a>.</p>
 </div>
 </body>

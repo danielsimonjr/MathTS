@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; NorlundB</div>
 </header>
-<h1>NorlundB</h1>
+<h1 id="norlundb">NorlundB</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/discrete-calculus/dirichlet-series.ts"><code>functions/src/cas/discrete-calculus/dirichlet-series.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,15 +58,15 @@ NorlundB(n: number, a: number | string, x?: number | string): string
 NorlundB(n: number, a: number | string, x: number | string = 0): number | string</code></pre>
 <p><strong>See Also:</strong> <a href="../d-1/DirichletConvolve.html"><code>DirichletConvolve</code></a> · <a href="../d-1/DirichletTransform.html"><code>DirichletTransform</code></a></p>
 <p>The generalized Bernoulli polynomial of Norlund.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>NorlundB(n, a, x?)</code> returns <code>n!</code> times the coefficient of <code>t^n</code> in <code>(t/(exp(t) - 1))^a*exp(x*t)</code>.</li><li><code>n</code> is a non-negative integer; <code>a</code> is a number, or text for a polynomial in a symbol; <code>x</code> defaults to 0.</li><li>A number comes back for numbers in <code>a</code> and <code>x</code>, text for a polynomial otherwise.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">NorlundB(2, 1); // =&gt; 0.16666666666666666
 NorlundB(2, 'a'); // =&gt; 'a^2/4 - a/12'</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p><code>NorlundB(2n, 1)</code> are the classical Bernoulli numbers, and <code>NorlundB(n+1, n+1)</code> are the Bernoulli polynomials of degree n at 1.</p>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-1/DirichletTransform.html"><code>DirichletTransform</code></a>, <a href="../e/ExponentialGeneratingFunction.html"><code>ExponentialGeneratingFunction</code></a>, <a href="../g-h/GeneratingFunction.html"><code>GeneratingFunction</code></a>.</p>
 </div>
 </body>

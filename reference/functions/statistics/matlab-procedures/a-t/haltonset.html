@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">matlab-procedures</a> &rsaquo; haltonset</div>
 </header>
-<h1>haltonset</h1>
+<h1 id="haltonset">haltonset</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/matlab-procedures/halton-set.ts"><code>statistics/src/matlab-procedures/halton-set.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">haltonset(d: number, options?: HaltonSetOptions): HaltonSet</code></pre>
 <p>Halton quasi-random point set: coordinate j of point i is the radical inverse of i in the j-th prime base.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>haltonset(d, options?)</code> returns a point set whose <code>net(n)</code> reads the first <code>n</code> points and <code>point(i)</code> any point directly (the set is a function of the index); the first point is the origin.</li><li><code>skip</code> drops the first points of the sequence and <code>leap</code> advances by more than one between points, so parallel streams can split the sequence.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">haltonset(2).net(3); // =&gt; [[0, 0], [0.5, 0.3333333333333333], [0.25, 0.6666666666666666]]
 haltonset(2, { skip: 1 }).net(2); // =&gt; [[0.5, 0.3333333333333333], [0.25, 0.6666666666666666]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../../matlab-simulation/m-s/sobolset.html"><code>sobolset</code></a> is the other low-discrepancy set; <a href="../../matlab-simulation/m-s/qrandstream.html"><code>qrandstream</code></a> streams it; <a href="../../random-generators/d-r/rand.html"><code>rand</code></a> draws pseudo-randomly instead.</p>
 </div>
 </body>

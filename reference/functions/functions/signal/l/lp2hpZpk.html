@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; lp2hpZpk</div>
 </header>
-<h1>lp2hpZpk</h1>
+<h1 id="lp2hpzpk">lp2hpZpk</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/filter-transforms.ts"><code>functions/src/signal/filters/filter-transforms.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/filter-transforms.ts"><code>signal/src/signal/filters/filter-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">lp2hpZpk(zIn: readonly ComplexRootInput[], pIn: readonly ComplexRootInput[], kIn: number, wo = 1): AnalogProto</code></pre>
+<pre><code class="language-ts">lp2hpZpk(zIn: readonly ComplexRootInput[], pIn: readonly ComplexRootInput[], kIn: number, wo?: number): AnalogProto</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bilinearZpk.html"><code>bilinearZpk</code></a> · <a href="../c-2/cplxpair.html"><code>cplxpair</code></a> · <a href="lp2bp.html"><code>lp2bp</code></a> · <a href="lp2bpZpk.html"><code>lp2bpZpk</code></a> · <a href="lp2bs.html"><code>lp2bs</code></a> · <a href="lp2bsZpk.html"><code>lp2bsZpk</code></a> · <a href="lp2hp.html"><code>lp2hp</code></a> · <a href="lp2lp.html"><code>lp2lp</code></a></p>
 <p>Analog lowpass to highpass in zero-pole-gain form.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>lp2hpZpk(zIn, pIn, kIn, wo?)</code> replaces each pole of the prototype by its reciprocal and moves the zeros at the origin, matching <code>scipy.signal.lp2hp_zpk</code>.</li><li><code>wo</code> is the cutoff in rad/s (default 1); the result is <code>{ z, p, k }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const f = lp2hpZpk([], [-1], 1);
 f.p[0].re; // =&gt; -1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="lp2lpZpk.html"><code>lp2lpZpk</code></a> keeps the lowpass form, and <a href="lp2bpZpk.html"><code>lp2bpZpk</code></a> and <a href="lp2bsZpk.html"><code>lp2bsZpk</code></a> build band filters.</p>
 </div>
 </body>

@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imageMeasurements</div>
 </header>
-<h1>imageMeasurements</h1>
+<h1 id="imagemeasurements">imageMeasurements</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/image-measures.ts"><code>functions/src/image/img-objects/image-measures.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/image-measures.ts"><code>image/src/img-objects/image-measures.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">imageMeasurements(image: RasterImage): ImageMeasurements</code></pre>
-<p><strong>See Also:</strong> <a href="../i-1/imageDistance.html"><code>imageDistance</code></a></p>
+<p><strong>See Also:</strong> <a href="imageDistance.html"><code>imageDistance</code></a></p>
 <p>Summary measurements of an image (Wolfram <code>ImageMeasurements</code> analogue).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imageMeasurements(img)</code> returns one object with <code>width</code>, <code>height</code>, <code>channels</code>, <code>aspectRatio</code>, <code>total</code>, <code>mean</code>, <code>median</code>, <code>min</code>, <code>max</code>, <code>standardDeviation</code>, <code>skewness</code>, <code>kurtosis</code>, <code>entropy</code>, <code>energy</code>, and <code>intensityCentroid</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The measurement keys of a 2-pixel image.</p>
 <pre><code class="language-ts">Object.keys(imageMeasurements([[1, 0]])); // =&gt; [&quot;width&quot;,&quot;height&quot;,&quot;channels&quot;,&quot;aspectRatio&quot;,&quot;total&quot;,&quot;mean&quot;,&quot;median&quot;,&quot;min&quot;,&quot;max&quot;,&quot;standardDeviation&quot;,&quot;skewness&quot;,&quot;kurtosis&quot;,&quot;entropy&quot;,&quot;energy&quot;,&quot;intensityCentroid&quot;]</code></pre>
-<h2>See Also</h2>
-<p><a href="../i-1/imageDistance.html"><code>imageDistance</code></a> compares two images instead.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="imageDistance.html"><code>imageDistance</code></a> compares two images instead.</p>
 </div>
 </body>
 </html>

@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; concomp</div>
 </header>
-<h1>concomp</h1>
+<h1 id="concomp">concomp</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathimage/plane-regions.ts"><code>functions/src/image/img-mathimage/plane-regions.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathimage/plane-regions.ts"><code>image/src/img-mathimage/plane-regions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">concomp(M: Image2D, connectivity: 4 | 8 = 8, foreground: number = 1): number[][]</code></pre>
+<pre><code class="language-ts">concomp(M: Image2D, connectivity?: 4 | 8, foreground?: number): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../d-e/distform.html"><code>distform</code></a> · <a href="../m/momentInvariant.html"><code>momentInvariant</code></a> · <a href="../r/regGrow.html"><code>regGrow</code></a> · <a href="../s-v/shapeFeatures.html"><code>shapeFeatures</code></a></p>
 <p>Labels the connected components equal to a value (Mathcad <code>concomp</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>concomp(M, connectivity?, foreground?)</code> numbers the components of pixels equal to <code>foreground</code> (default <code>1</code>) with <code>'minimal'</code> (4) or <code>'maximal'</code> (8, default) connectivity.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Three separate <code>1</code> pixels label in discovery order.</p>
 <pre><code class="language-ts">concomp(
   [
@@ -68,7 +68,7 @@ th { background: var(--surface); }
   ],
   4
 ); // =&gt; [[1,0,2],[0,3,0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m/morphologicalComponents.html"><code>morphologicalComponents</code></a> thresholds before labelling, and <a href="../n-q/ndLabel.html"><code>ndLabel</code></a> is the SciPy form.</p>
 </div>
 </body>

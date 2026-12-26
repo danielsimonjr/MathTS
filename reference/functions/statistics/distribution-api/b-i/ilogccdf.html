@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-api</a> &rsaquo; ilogccdf</div>
 </header>
-<h1>ilogccdf</h1>
+<h1 id="ilogccdf">ilogccdf</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-api/dispatch.ts"><code>statistics/src/distribution-api/dispatch.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -57,12 +57,12 @@ th { background: var(--surface); }
 ilogccdf(dist: Distribution, logq: readonly f64[] | Float64Array): f64[]</code></pre>
 <p><strong>See Also:</strong> <a href="ccdf.html"><code>ccdf</code></a> · <a href="cdf.html"><code>cdf</code></a> · <a href="centralMomentGeneratingFunction.html"><code>centralMomentGeneratingFunction</code></a> · <a href="characteristicFunction.html"><code>characteristicFunction</code></a> · <a href="cumulant.html"><code>cumulant</code></a> · <a href="cumulantGeneratingFunction.html"><code>cumulantGeneratingFunction</code></a> · <a href="factorialMomentGeneratingFunction.html"><code>factorialMomentGeneratingFunction</code></a> · <a href="hazardFunction.html"><code>hazardFunction</code></a></p>
 <p>Inverse of the log survival function: <code>x</code> with <code>log P(X &gt; x) = lp</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ilogccdf(dist, lp)</code> reads the tail quantile from the log survival probability.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ilogccdf(normalDist(0, 1), Math.log(0.025)); // =&gt; 1.959963984540054</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="ilogcdf.html"><code>ilogcdf</code></a> is the cdf mirror.</p>
 </div>
 </body>

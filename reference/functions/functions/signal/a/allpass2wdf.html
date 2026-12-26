@@ -48,22 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; allpass2wdf</div>
 </header>
-<h1>allpass2wdf</h1>
+<h1 id="allpass2wdf">allpass2wdf</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/frequency-transforms/coupled-allpass.ts"><code>functions/src/signal/frequency-transforms/coupled-allpass.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/frequency-transforms/coupled-allpass.ts"><code>signal/src/signal/frequency-transforms/coupled-allpass.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">allpass2wdf(a: readonly number[]): number[]
-allpass2wdf(a: Sections): number[][]
-allpass2wdf(a: readonly number[] | Sections): number[] | number[][]</code></pre>
+allpass2wdf(a: Sections): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/ca2tf.html"><code>ca2tf</code></a> · <a href="../c-2/cl2tf.html"><code>cl2tf</code></a> · <a href="../i-2/iirpowcomp.html"><code>iirpowcomp</code></a> · <a href="../t/tf2ca.html"><code>tf2ca</code></a> · <a href="../t/tf2cl.html"><code>tf2cl</code></a> · <a href="../w-y/wdf2allpass.html"><code>wdf2allpass</code></a></p>
 <p>Allpass coefficients to wave digital filter coefficients.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>allpass2wdf(a)</code> turns each allpass section's denominator coefficients (without the leading 1) into reflection coefficients, highest order first (MATLAB <code>allpass2wdf</code>).</li><li><code>[a1]</code> gives <code>[a1]</code>, and <code>[a1, a2]</code> gives <code>[a2, a1 / (1 + a2)]</code>; a stable section keeps all of them below 1 in magnitude.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">allpass2wdf([0.5, 0.25]); // =&gt; [0.25, 0.4]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../w-y/wdf2allpass.html"><code>wdf2allpass</code></a> is the inverse map.</p>
 </div>
 </body>

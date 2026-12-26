@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; LameC</div>
 </header>
-<h1>LameC</h1>
+<h1 id="lamec">LameC</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/heun-lame/lame.ts"><code>functions/src/special/heun-lame/lame.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">LameC(nu: number, j: number, z: number, m: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="LameCPrime.html"><code>LameCPrime</code></a> · <a href="LameEigenvalueA.html"><code>LameEigenvalueA</code></a> · <a href="LameEigenvalueB.html"><code>LameEigenvalueB</code></a> · <a href="LameS.html"><code>LameS</code></a> · <a href="LameSPrime.html"><code>LameSPrime</code></a></p>
 <p>Lame function <code>Ec_nu^j(z, m)</code> of order <code>j</code>, even about <code>z = K(m)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Wolfram <code>LameC[nu, j, z, m]</code>, DLMF section 29.3. Normalisation as in DLMF 29.3.18: <code>integral_0^K dn Ec^2 dz = pi/4</code> and <code>Ec(K) &gt; 0</code>. The period is <code>2K</code> for an even <code>j</code> and the function flips sign over <code>2K</code> for an odd <code>j</code>.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">LameC(2, 0, 0.5, 0.5); // =&gt; 0.8454651764124202</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">LameCPrime(2, 0, 0.5, 0.5); // =&gt; -0.48846948903353143</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="LameS.html"><code>LameS</code></a>, <a href="LameEigenvalueA.html"><code>LameEigenvalueA</code></a>.</p>
 </div>
 </body>

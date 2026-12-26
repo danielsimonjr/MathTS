@@ -48,23 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; reducePDEModel</div>
 </header>
-<h1>reducePDEModel</h1>
+<h1 id="reducepdemodel">reducePDEModel</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-solvers/reduce-model.ts"><code>functions/src/pde/pde-solvers/reduce-model.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">reducePDEModel(model: FEModelView | PDEModelView, options?: PDEReduceOptions): ReducedStructuralModel | ReducedThermalModel</code></pre>
 <p>Reduces a structural or thermal model to a compact ROM.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>reducePDEModel(model, options?)</code> builds the reduced-order model via Craig–Bampton component-mode synthesis and returns a <code>ReducedStructuralModel</code> (<code>kind</code>, <code>K</code>, <code>M</code>, <code>C</code>) or <code>ReducedThermalModel</code>.</li><li>The reduced matrices stand for the selected structural region, and <code>romInterface</code> is the per-region handle the reduction consumes.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const m = createpde(1);
 m.Geometry = fegeometry({ shape: 'rectangle', x: [0, 1], y: [0, 1] });
 generateMesh(m);
 const r = reducePDEModel(m);
 r.kind; // =&gt; 'ReducedStructuralModel'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="romInterface.html"><code>romInterface</code></a> scopes the reduction, and <a href="../e-f/femodel.html"><code>femodel</code></a>.</p>
 </div>
 </body>

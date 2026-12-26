@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; pearsonCoefficientDist</div>
 </header>
-<h1>pearsonCoefficientDist</h1>
+<h1 id="pearsoncoefficientdist">pearsonCoefficientDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/numeric-families/pearson-coefficients.ts"><code>statistics/src/families/numeric-families/pearson-coefficients.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">pearsonCoefficientDist(a1: number, a0: number, b2: number, b1: number, b0: number): Distribution</code></pre>
 <p>Pearson distribution from the coefficients of its differential equation.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The density satisfies <code>f'(x)/f(x) = -(a1 x + a0)/(b2 x^2 + b1 x + b0)</code>.</li><li>This form reaches the laws without a finite fourth moment, as the Cauchy law.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">pearsonCoefficientDist(1, -2, 0, 0, 9).std; // =&gt; 3
 pearsonCoefficientDist(1, -2, 0, 0, 9).mean; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-o/normalDist.html"><code>normalDist</code></a>, <a href="../p-q/pearsonDist.html"><code>pearsonDist</code></a>, <a href="../p-q/pearson3Dist.html"><code>pearson3Dist</code></a>, and <a href="../g/gammaDist.html"><code>gammaDist</code></a>.</p>
 </div>
 </body>

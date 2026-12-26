@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imageAdd</div>
 </header>
-<h1>imageAdd</h1>
+<h1 id="imageadd">imageAdd</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/image-values.ts"><code>functions/src/image/img-objects/image-values.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/image-values.ts"><code>image/src/img-objects/image-values.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">imageAdd(img: RasterImage, ...others: readonly (number | readonly number[] | RasterImage)[]): RasterImage</code></pre>
 <p><strong>See Also:</strong> <a href="../a/arrayComponents.html"><code>arrayComponents</code></a> · <a href="../c/colorRules.html"><code>colorRules</code></a> · <a href="../d-e/darker.html"><code>darker</code></a> · <a href="image.html"><code>image</code></a> · <a href="imageApply.html"><code>imageApply</code></a> · <a href="imageApplyIndexed.html"><code>imageApplyIndexed</code></a> · <a href="imageClip.html"><code>imageClip</code></a> · <a href="../i-2/imageMultiply.html"><code>imageMultiply</code></a></p>
 <p>Adds images, numbers, or pixel vectors (Wolfram <code>ImageAdd</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imageAdd(img, ...others)</code> sums channel-wise; a number adds to every channel, a vector adds per channel, and an image must match height and width; the result is not clipped.</li><li>A gray operand broadcasts over a colour image's channels.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">imageAdd([[0.1, 0.2]], [[0.3, 0.4]]); // =&gt; [[0.4,0.6000000000000001]]</code></pre>
-<h2>See Also</h2>
-<p><a href="../i-2/imageSubtract.html"><code>imageSubtract</code></a> and <a href="../i-2/imageMultiply.html"><code>imageMultiply</code></a> run the other arithmetic, and <a href="../i-1/imadd.html"><code>imadd</code></a> saturates by dtype.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../i-3/imageSubtract.html"><code>imageSubtract</code></a> and <a href="../i-2/imageMultiply.html"><code>imageMultiply</code></a> run the other arithmetic, and <a href="../i-1/imadd.html"><code>imadd</code></a> saturates by dtype.</p>
 </div>
 </body>
 </html>

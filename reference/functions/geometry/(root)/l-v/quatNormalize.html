@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">(root)</a> &rsaquo; quatNormalize</div>
 </header>
-<h1>quatNormalize</h1>
+<h1 id="quatnormalize">quatNormalize</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/kernels.generated.ts"><code>geometry/src/kernels.generated.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,20 +56,21 @@ th { background: var(--surface); }
 <pre><code class="language-ts">quatNormalize(out: Out, q: In, outOff?: number, qOff?: number): Out</code></pre>
 <p><strong>See Also:</strong> <a href="mat3Inverse.html"><code>mat3Inverse</code></a> · <a href="mat3MulVec.html"><code>mat3MulVec</code></a> · <a href="mat3Multiply.html"><code>mat3Multiply</code></a> · <a href="mat3Transpose.html"><code>mat3Transpose</code></a> · <a href="quatConjugate.html"><code>quatConjugate</code></a> · <a href="quatIntegrate.html"><code>quatIntegrate</code></a> · <a href="quatMultiply.html"><code>quatMultiply</code></a> · <a href="quatRotate.html"><code>quatRotate</code></a></p>
 <p>Normalizes a quaternion to unit length, in place.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Quaternions are <code>[w, x, y, z]</code> in Hamilton order; write lands at <code>outOff</code> (default <code>0</code>); <code>out</code> can be the same array as <code>q</code>.</li><li>One square root and four divisions per call; off-range magnitudes fall back to <code>Math.hypot</code>.</li><li>Only a unit quaternion represents a pure rotation; scale factors in the input are stripped by normalization.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">quatNormalize([0, 0, 0, 0], [1, 1, 1, 1]); // =&gt; [0.5, 0.5, 0.5, 0.5]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">const unit = quatNormalize([0, 0, 0, 0], [1, 2, 3, 4]);
-vec2Length([unit[0], unit[1]]); // any pair: components of a unit quaternion are ≤ 1 in magnitude
-// =&gt; 0.4082482904638631</code></pre>
+Math.hypot(...unit); // =&gt; 1</code></pre>
 <p>The four components of a unit quaternion satisfy <code>w² + x² + y² + z² = 1</code>.</p>
-<h3>Possible Issues</h3>
-<ul><li>The zero quaternion yields NaN components rather than an error.</li></ul>
-<h2>See Also</h2>
-<p><code>quatMultiply</code> composes rotations; <code>quatRotate</code> applies them; <code>quaternionNormalize</code> in <code>transforms</code> is the plain-function counterpart.</p>
+<h3 id="possible-issues">Possible Issues</h3>
+<p>The zero quaternion has no direction. Dividing its components by zero gives <code>NaN</code> in all four slots.</p>
+<pre><code class="language-ts">const q = [0, 0, 0, 0];
+quatNormalize(q, q).every(Number.isNaN); // =&gt; true</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="quatMultiply.html"><code>quatMultiply</code></a> composes rotations; <a href="quatRotate.html"><code>quatRotate</code></a> applies them; <a href="../../transforms/q-t/quaternionNormalize.html"><code>quaternionNormalize</code></a> in <code>transforms</code> is the plain-function counterpart.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; smooth</div>
 </header>
-<h1>smooth</h1>
+<h1 id="smooth">smooth</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/surfaces-and-smoothing.ts"><code>functions/src/numeric/splines-and-interpolation/surfaces-and-smoothing.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">smooth(first: SplineVectorInput, second?: SplineVectorInput | number | SmoothMethod, third?: number | SmoothMethod, fourth?: SmoothMethod | number, fifth?: number): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../e/EstimatedBackground.html"><code>EstimatedBackground</code></a> · <a href="../d/datastats.html"><code>datastats</code></a> · <a href="../f-2/franke.html"><code>franke</code></a></p>
 <p>Smooth a data series against a penalty (Mathcad <code>smooth</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>smooth(vx, vy, opts?)</code> runs the smoothing spline of the module over the samples, returning the smoothed values at the same sites; the smoothing weight picks the residual-to-roughness trade.</li><li>The penalty penalizes the second difference, so straight runs stay and sharp spikes shrink.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>One spike in a flat series shrinks:</p>
 <pre><code class="language-ts">smooth([1, 2, 3, 4], [1, 1, 5, 1]); // =&gt; [1, 2.3333333333333335, 2.3333333333333335, 1]</code></pre>
-<h2>See Also</h2>
-<p><code>pspline</code> builds the continuous spline, and <code>EstimatedBackground</code> strips peaks by design.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../p/pspline.html"><code>pspline</code></a> builds the continuous spline, and <a href="../e/EstimatedBackground.html"><code>EstimatedBackground</code></a> strips peaks by design.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; listPartition</div>
 </header>
-<h1>listPartition</h1>
+<h1 id="listpartition">listPartition</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/wolfram-lists/slicing.ts"><code>functions/src/typed/wolfram-lists/slicing.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">listPartition&lt;T, P = T&gt;(list: readonly T[], n: number | UpToSpec, d?: number, options?: WolframPartitionOptions&lt;P&gt;): (T | P)[][]</code></pre>
 <p><strong>See Also:</strong> <a href="lengthWhile.html"><code>lengthWhile</code></a> · <a href="listSplit.html"><code>listSplit</code></a> · <a href="../s-2/splitBy.html"><code>splitBy</code></a> · <a href="../s-3/subsequences.html"><code>subsequences</code></a> · <a href="../t-1/takeDrop.html"><code>takeDrop</code></a> · <a href="../t-1/takeList.html"><code>takeList</code></a> · <a href="../t-1/takeWhile.html"><code>takeWhile</code></a></p>
 <p>Split a list into consecutive blocks of given lengths (Wolfram <code>TakeList</code> shape).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><a href="list.html"><code>list</code></a> — Input array.</li><li><code>lengths</code> — Block length list.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">listPartition([1, 2, 3, 4], 2); // =&gt; [[1, 2], [3, 4]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../t-1/takeList.html"><code>takeList</code></a> takes from the front.</p>
 </div>
 </body>

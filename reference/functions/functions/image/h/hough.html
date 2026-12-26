@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; hough</div>
 </header>
-<h1>hough</h1>
+<h1 id="hough">hough</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-transform/hough-lines.ts"><code>functions/src/image/img-transform/hough-lines.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-transform/hough-lines.ts"><code>image/src/img-transform/hough-lines.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">hough(bw: Image2D, options: HoughOptions = {}): HoughResult</code></pre>
+<pre><code class="language-ts">hough(bw: Image2D, options?: HoughOptions): HoughResult</code></pre>
 <p><strong>See Also:</strong> <a href="houghlines.html"><code>houghlines</code></a> · <a href="houghpeaks.html"><code>houghpeaks</code></a></p>
 <p>Hough transform of a binary image (MATLAB <code>hough</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>hough(bw, options?)</code> accumulates, for every true pixel, the line-normal parameters <code>rho = x cos(theta) + y sin(theta)</code> over <code>theta</code> (default every degree in <code>[-90, 90)</code>); the result is <code>{ H, theta, rho }</code> with <code>H</code> one column per angle.</li><li><code>options.rhoResolution</code> (default <code>1</code>) sets the detector bin size; angles outside <code>[-90, 90)</code> throw.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Four pixels of one column all vote in the <code>theta = 0</code>, <code>rho = 0</code> bin.</p>
 <pre><code class="language-ts">hough(
   [
@@ -70,7 +70,7 @@ th { background: var(--surface); }
   ],
   { theta: [0] }
 ).H[4][0]; // =&gt; 4</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="houghpeaks.html"><code>houghpeaks</code></a> reads the accumulator, and <a href="houghlines.html"><code>houghlines</code></a> turns peaks into segments.</p>
 </div>
 </body>

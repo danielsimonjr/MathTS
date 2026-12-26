@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; indices</div>
 </header>
-<h1>indices</h1>
+<h1 id="indices">indices</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/array-creation/grids.ts"><code>functions/src/typed/array-creation/grids.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">indices(dimensions: readonly number[] | Float64Array | Int32Array, options?: IndicesOptions): NestedValues&lt;number&gt;[]</code></pre>
 <p><strong>See Also:</strong> <a href="../f-2/fromfunction.html"><code>fromfunction</code></a> · <a href="../m-1/meshgrid.html"><code>meshgrid</code></a> · <a href="../n-1/ndgrid.html"><code>ndgrid</code></a></p>
 <p>Index arrays of a grid (<code>numpy.indices</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>dimensions</code> — Shape of the grid.</li><li><code>options</code> — <code>{ sparse }</code>: <code>sparse: true</code> returns one spread array per axis instead of one full grid per axis.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">indices([2, 3]); // =&gt; [[[0, 0, 0], [1, 1, 1]], [[0, 1, 2], [0, 1, 2]]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m-1/meshgrid.html"><code>meshgrid</code></a> builds grids from coordinate values.</p>
 </div>
 </body>

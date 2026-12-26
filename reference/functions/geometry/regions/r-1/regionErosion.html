@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; regionErosion</div>
 </header>
-<h1>regionErosion</h1>
+<h1 id="regionerosion">regionErosion</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-offsets/region-offsets.ts"><code>geometry/src/regions/region-offsets/region-offsets.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">regionErosion(region: RegionInput, by: number | RegionInput): GeometricRegionSpec</code></pre>
 <p><strong>See Also:</strong> <a href="regionBoundary.html"><code>regionBoundary</code></a> · <a href="regionDilation.html"><code>regionDilation</code></a> · <a href="../s/shellRegion.html"><code>shellRegion</code></a></p>
 <p>Minkowski erosion of a region (Mathematica <code>RegionErosion</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Erosion of a region <code>m</code> by <code>r</code> is <code>{ p in m : dist(p, boundary) &gt;= r }</code>; erosion that leaves no interior returns the empty region (null interior).</li><li>Exact for round regions (balls, spheres, shells), polygons, planar meshes and convex polyhedra.</li><li>Membership and distances stay exact; measures come from a grid mesh for curved non-round combinations.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">regionErosion(Disk([0, 0], 1), 0.5).measure(); // =&gt; 0.7853981633974483</code></pre>
-<h2>See Also</h2>
-<p><code>regionDilation</code>, <code>regionBoundary</code>, and <code>geodesicErosion</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="regionDilation.html"><code>regionDilation</code></a>, <a href="regionBoundary.html"><code>regionBoundary</code></a>, and <a href="../g-h/geodesicErosion.html"><code>geodesicErosion</code></a>.</p>
 </div>
 </body>
 </html>

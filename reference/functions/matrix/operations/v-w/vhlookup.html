@@ -48,27 +48,27 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; vhlookup</div>
 </header>
-<h1>vhlookup</h1>
+<h1 id="vhlookup">vhlookup</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/array-structures/part-specs.ts"><code>matrix/src/operations/array-structures/part-specs.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">vhlookup(z1: unknown, z2: unknown, A: readonly (readonly unknown[])[], options?: VhlookupOptions): unknown</code></pre>
-<p><strong>See Also:</strong> <a href="../m-n/NonThreadable.html"><code>NonThreadable</code></a> · <a href="../s-1/Span.html"><code>Span</code></a> · <a href="../g-i/isNonThreadable.html"><code>isNonThreadable</code></a> · <a href="vec.html"><code>vec</code></a></p>
+<p><strong>See Also:</strong> <a href="../n-o/NonThreadable.html"><code>NonThreadable</code></a> · <a href="../s-1/Span.html"><code>Span</code></a> · <a href="../i-j/isNonThreadable.html"><code>isNonThreadable</code></a> · <a href="vec.html"><code>vec</code></a></p>
 <p>Look up a 2-D table value by row and column key.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>vhlookup(z1, z2, A, options?)</code> matches <code>z1</code> against the first data column (rows) and <code>z2</code> against the first data row (columns) of the table <code>A</code>, and returns the intersecting entry (or a grid of entries for multi-matches); no match throws.</li><li><code>options.modifier</code> picks the comparison (<code>'eq'</code> default) and <code>options.tolerance</code> the numeric slack (default <code>1e-15</code>).</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>options.modifier</code> — match comparison (default <code>'eq'</code>).</li><li><code>options.tolerance</code> — numeric tolerance (default <code>1e-15</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">vhlookup(2, 'b', [
   [0, 'a', 'b'],
   [2, 10, 20],
   [3, 11, 21],
 ]); // =&gt; 20</code></pre>
-<h2>See Also</h2>
-<p><a href="../g-i/Indexed.html"><code>Indexed</code></a> reads by position instead of key, and <a href="../s-1/Span.html"><code>Span</code></a> slices the table.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../i-j/Indexed.html"><code>Indexed</code></a> reads by position instead of key, and <a href="../s-1/Span.html"><code>Span</code></a> slices the table.</p>
 </div>
 </body>
 </html>

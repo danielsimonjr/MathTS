@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; isPerfect</div>
 </header>
-<h1>isPerfect</h1>
+<h1 id="isperfect">isPerfect</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/arithmetic-functions.ts"><code>functions/src/numbertheory/arithmetic-functions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">isPerfect(n: number | bigint): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/bigOmega.html"><code>bigOmega</code></a> · <a href="../c-e/collatzSteps.html"><code>collatzSteps</code></a> · <a href="../c-e/digitSum.html"><code>digitSum</code></a> · <a href="../c-e/digitalRoot.html"><code>digitalRoot</code></a> · <a href="integerNthRoot.html"><code>integerNthRoot</code></a> · <a href="isPerfectPower.html"><code>isPerfectPower</code></a> · <a href="isPrimePower.html"><code>isPrimePower</code></a> · <a href="isSquarefree.html"><code>isSquarefree</code></a></p>
 <p>Test whether an integer equals the sum of its proper positive divisors.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>isPerfect(n)</code> is true for a perfect number: <code>n &gt;= 2</code> and the sum of its divisors other than itself equals <code>n</code>.</li><li>It uses <code>sigma(n) = 2n</code>; a <code>bigint</code> argument is tested exactly with the bigint divisor sum.</li><li><code>1</code>, <code>0</code>, and negative values are not perfect; <code>28</code> is the second perfect number.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">isPerfect(28); // =&gt; true
 isPerfect(12); // =&gt; false</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">isPerfect(33550336n); // =&gt; true
 isPerfect(1); // =&gt; false</code></pre>
-<h2>See Also</h2>
-<p><a href="../c-e/divisorSum.html"><code>divisorSum</code></a> and <a href="../c-e/DivisorSigma.html"><code>DivisorSigma</code></a> for divisor sums, <code>isPrime</code> for primes, and <a href="isPerfectPower.html"><code>isPerfectPower</code></a> for powers.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../c-e/divisorSum.html"><code>divisorSum</code></a> and <a href="../c-e/DivisorSigma.html"><code>DivisorSigma</code></a> for divisor sums, <a href="../../typed/i-1/isPrime.html"><code>isPrime</code></a> for primes, and <a href="isPerfectPower.html"><code>isPerfectPower</code></a> for powers.</p>
 </div>
 </body>
 </html>

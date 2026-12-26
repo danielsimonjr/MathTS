@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">experimental-design</a> &rsaquo; fullFactorialDOE</div>
 </header>
-<h1>fullFactorialDOE</h1>
+<h1 id="fullfactorialdoe">fullFactorialDOE</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/experimental-design/factorial-designs.ts"><code>statistics/src/experimental-design/factorial-designs.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">fullFactorialDOE(levels: readonly number[], opts?: FullFactorialDOEOptions): FullFactorialDOEResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a-e/doeBlock.html"><code>doeBlock</code></a> · <a href="ff2n.html"><code>ff2n</code></a> · <a href="foldover.html"><code>foldover</code></a> · <a href="fracfact.html"><code>fracfact</code></a> · <a href="fracfactgen.html"><code>fracfactgen</code></a> · <a href="fractalias.html"><code>fractalias</code></a> · <a href="fractfact.html"><code>fractfact</code></a> · <a href="fractionalFactorialDOE.html"><code>fractionalFactorialDOE</code></a></p>
 <p>Labeled full factorial DOE object with level values, replicates and center points.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fullFactorialDOE(levels, opts?)</code> returns <code>design</code>, <code>codedDesign</code>, <code>factorNames</code> (defaults 'X1', 'X2', ...), <code>levels</code>, <code>numRuns</code> and <code>numFactors</code>, with <code>levelValues</code>, replicates, center points and randomization as options.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const f = fullFactorialDOE([3, 2]);
 f.numRuns; // =&gt; 6</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="fullfact.html"><code>fullfact</code></a> is the matrix-only form; <a href="fractionalFactorialDOE.html"><code>fractionalFactorialDOE</code></a> is the fractional object.</p>
 </div>
 </body>

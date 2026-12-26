@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imageClose</div>
 </header>
-<h1>imageClose</h1>
+<h1 id="imageclose">imageClose</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathimage/plane-morphology.ts"><code>functions/src/image/img-mathimage/plane-morphology.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathimage/plane-morphology.ts"><code>image/src/img-mathimage/plane-morphology.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">imageClose(M: Image2D, element: Image2D, options: ImageMorphOptions = {}): number[][]</code></pre>
-<p><strong>See Also:</strong> <a href="../g/grayClose.html"><code>grayClose</code></a> · <a href="../g/grayDilate.html"><code>grayDilate</code></a> · <a href="../g/grayErode.html"><code>grayErode</code></a> · <a href="../g/grayOpen.html"><code>grayOpen</code></a> · <a href="imageDilate.html"><code>imageDilate</code></a> · <a href="../i-2/imageErode.html"><code>imageErode</code></a> · <a href="../i-2/imageOpen.html"><code>imageOpen</code></a> · <a href="../i-2/imageSkeleton.html"><code>imageSkeleton</code></a></p>
+<pre><code class="language-ts">imageClose(M: Image2D, element: Image2D, options?: ImageMorphOptions): number[][]</code></pre>
+<p><strong>See Also:</strong> <a href="../g/grayClose.html"><code>grayClose</code></a> · <a href="../g/grayDilate.html"><code>grayDilate</code></a> · <a href="../g/grayErode.html"><code>grayErode</code></a> · <a href="../g/grayOpen.html"><code>grayOpen</code></a> · <a href="imageDilate.html"><code>imageDilate</code></a> · <a href="../i-2/imageErode.html"><code>imageErode</code></a> · <a href="../i-2/imageOpen.html"><code>imageOpen</code></a> · <a href="../i-3/imageSkeleton.html"><code>imageSkeleton</code></a></p>
 <p>Closes a binary image (Mathcad <code>close</code>): dilation, then erosion.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imageClose(M, element, options?)</code> fills background features thinner than the element; <code>options</code> carries the element <code>origin</code> and border <code>value</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>With the 1x1 element the closing is the identity.</p>
 <pre><code class="language-ts">imageClose(
   [
@@ -69,7 +69,7 @@ th { background: var(--surface); }
   ],
   [[1]]
 ); // =&gt; [[1,1,1],[1,0,1],[1,1,1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-2/imageOpen.html"><code>imageOpen</code></a> is the dual, and <a href="../i-3/imclose.html"><code>imclose</code></a> is the N-D MATLAB surface.</p>
 </div>
 </body>

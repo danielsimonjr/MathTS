@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">ufuncs</a> &rsaquo; unpackbits</div>
 </header>
-<h1>unpackbits</h1>
+<h1 id="unpackbits">unpackbits</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/ufuncs/bits-and-predicates.ts"><code>arithmetic/src/ufuncs/bits-and-predicates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">unpackbits(a: unknown, options?: UnpackbitsOptions): Uint8Array | number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-e/bitget.html"><code>bitget</code></a> · <a href="../a-e/bitset.html"><code>bitset</code></a> · <a href="../a-e/bitwiseCount.html"><code>bitwiseCount</code></a> · <a href="../a-e/boole.html"><code>boole</code></a> · <a href="../a-e/cantorStaircase.html"><code>cantorStaircase</code></a> · <a href="../f-n/functionInjective.html"><code>functionInjective</code></a> · <a href="../f-n/functionSign.html"><code>functionSign</code></a> · <a href="../f-n/heaviside.html"><code>heaviside</code></a></p>
 <p>Unpack a byte array into a binary-valued <code>Uint8Array</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>unpackbits(a)</code> expands each byte into eight bits, MSB-first by default.</li><li>The <code>bitorder</code> option selects <code>'big'</code> or <code>'little'</code>; the <code>count</code> option truncates or zero-pads the result.</li><li>A negative <code>count</code> trims bits from the end; byte values must be integers in <code>[0, 255]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">Array.from(unpackbits([160])); // =&gt; [1, 0, 1, 0, 0, 0, 0, 0]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">Array.from(unpackbits([160], { count: 3 })); // =&gt; [1, 0, 1]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">Array.from(unpackbits(packbits([1, 0, 1]))); // =&gt; [1, 0, 1, 0, 0, 0, 0, 0]</code></pre>
-<h2>See Also</h2>
-<p><code>packbits</code>, <code>bitwiseCount</code>, and <code>bitget</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../p-s/packbits.html"><code>packbits</code></a>, <a href="../a-e/bitwiseCount.html"><code>bitwiseCount</code></a>, and <a href="../a-e/bitget.html"><code>bitget</code></a>.</p>
 </div>
 </body>
 </html>

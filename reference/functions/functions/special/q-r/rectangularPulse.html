@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; rectangularPulse</div>
 </header>
-<h1>rectangularPulse</h1>
+<h1 id="rectangularpulse">rectangularPulse</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/generalized-functions/steps-and-impulses.ts"><code>functions/src/special/generalized-functions/steps-and-impulses.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,12 +60,13 @@ rectangularPulse(args_0: number, args_1: number, args_2: Float64Array&lt;ArrayBu
 rectangularPulse(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../d/dirac.html"><code>dirac</code></a> · <a href="../d/diracComb.html"><code>diracComb</code></a> · <a href="../d/diracDelta.html"><code>diracDelta</code></a> · <a href="../d/discreteIndicator.html"><code>discreteIndicator</code></a> · <a href="../h-1/heavisideLambda.html"><code>heavisideLambda</code></a> · <a href="../h-1/heavisidePi.html"><code>heavisidePi</code></a> · <a href="../h-1/heavisideTheta.html"><code>heavisideTheta</code></a> · <a href="ramp.html"><code>ramp</code></a></p>
 <p>Rectangular pulse of heights 1 on <code>[a, b]</code>, edges included at <code>1/2</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Wolfram <code>RectangularPulse</code>. <code>a &gt; b</code> negates: the value is the negated pulse on <code>[b, a]</code>. <code>a = b</code> gives <code>0</code>.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">rectangularPulse(0, 1, 0.5); // =&gt; 1
 rectangularPulse(0, 1, 0); // =&gt; 0.5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../t-v/unitBox.html"><code>unitBox</code></a>, <a href="../t-v/triangularPulse.html"><code>triangularPulse</code></a>.</p>
 </div>
 </body>

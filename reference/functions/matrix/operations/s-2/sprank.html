@@ -48,26 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; sprank</div>
 </header>
-<h1>sprank</h1>
+<h1 id="sprank">sprank</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/sparse-linalg/sparse-ordering.ts"><code>matrix/src/operations/sparse-linalg/sparse-ordering.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">sprank(A: SparseMatrixInput): number</code></pre>
-<p><strong>See Also:</strong> <a href="../c-1/colamd.html"><code>colamd</code></a> · <a href="../c-1/colperm.html"><code>colperm</code></a> · <a href="../d/dissect.html"><code>dissect</code></a> · <a href="../d/dmperm.html"><code>dmperm</code></a> · <a href="../e-f/equilibrate.html"><code>equilibrate</code></a> · <a href="../e-f/etree.html"><code>etree</code></a> · <a href="../g-i/isSptriangular.html"><code>isSptriangular</code></a> · <a href="../s-1/sparseConnectedComponents.html"><code>sparseConnectedComponents</code></a></p>
+<p><strong>See Also:</strong> <a href="../c-1/colamd.html"><code>colamd</code></a> · <a href="../c-1/colperm.html"><code>colperm</code></a> · <a href="../d/dissect.html"><code>dissect</code></a> · <a href="../d/dmperm.html"><code>dmperm</code></a> · <a href="../e/equilibrate.html"><code>equilibrate</code></a> · <a href="../e/etree.html"><code>etree</code></a> · <a href="../i-j/isSptriangular.html"><code>isSptriangular</code></a> · <a href="../s-1/sparseConnectedComponents.html"><code>sparseConnectedComponents</code></a></p>
 <p>Structural rank of a sparse pattern.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>sprank(A)</code> returns the size of the maximum bipartite matching of the nonzero pattern (the Hopcroft-Karp count) — how many rows can pair distinct columns structurally, independent of the values.</li></ul>
-<h2>Options</h2>
-<ul><li>None.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">sprank([
   [1, 2],
   [3, 4],
 ]); // =&gt; 2</code></pre>
-<h2>See Also</h2>
-<p><a href="../d/dmperm.html"><code>dmperm</code></a> exposes the matching itself, and <code>rank</code>-style numeric ranks come from SVD.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../d/dmperm.html"><code>dmperm</code></a> exposes the matching itself, and <a href="../../../functions/typed/r-1/rank.html"><code>rank</code></a>-style numeric ranks come from SVD.</p>
 </div>
 </body>
 </html>

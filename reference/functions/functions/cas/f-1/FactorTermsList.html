@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; FactorTermsList</div>
 </header>
-<h1>FactorTermsList</h1>
+<h1 id="factortermslist">FactorTermsList</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/polynomial-algebra/polynomial-factors.ts"><code>functions/src/cas/polynomial-algebra/polynomial-factors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">FactorTermsList(poly: string | number, vars?: string | readonly string[]): string[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-1/ApartSquareFree.html"><code>ApartSquareFree</code></a> · <a href="FactorSquareFreeList.html"><code>FactorSquareFreeList</code></a> · <a href="FactorTerms.html"><code>FactorTerms</code></a> · <a href="../i-1/IrreduciblePolynomialQ.html"><code>IrreduciblePolynomialQ</code></a></p>
 <p>The factors of a polynomial that do not depend on some variables.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>FactorTermsList(poly, vars?)</code> returns, without variables, the overall rational factor and the rest; with variables, the rational factor, then a factor that holds none of them, then factors that hold <code>xn</code> at most, <code>x(n-1), xn</code> at most, and so on. The product of the parts is the polynomial.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">FactorTermsList('4*x + 6*y'); // =&gt; ['2', '2*x + 3*y']
 FactorTermsList('2*a*x*y + 2*a*y + 4*x + 4', 'x'); // =&gt; ['2', 'a*y + 2', 'x + 1']</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="FactorTerms.html"><code>FactorTerms</code></a>, <a href="Factor.html"><code>Factor</code></a>, <a href="../c-1/Collect.html"><code>Collect</code></a>.</p>
 </div>
 </body>

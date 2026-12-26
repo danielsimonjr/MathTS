@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">tests-of-significance</a> &rsaquo; permutationTest</div>
 </header>
-<h1>permutationTest</h1>
+<h1 id="permutationtest">permutationTest</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/tests-of-significance/confidence-and-resampling.ts"><code>statistics/src/tests-of-significance/confidence-and-resampling.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -57,10 +57,10 @@ th { background: var(--surface); }
 permutationTest(sampleA: ScientificVector, sampleB: ScientificVector, statistic: (x: f64[], y: f64[]) =&gt; f64, opts?: PermutationOptions | PermutationMethod): { statistic: f64; pValue: f64; }</code></pre>
 <p><strong>See Also:</strong> <a href="bootstrapCI.html"><code>bootstrapCI</code></a> · <a href="meanCI.html"><code>meanCI</code></a> · <a href="proportionCI.html"><code>proportionCI</code></a></p>
 <p>Permutation test of an arbitrary statistic, by an exact or resampled permutation scheme.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The two-sample signature <code>permutationTest(x, y, statistic, opts?)</code> and the multi-sample form <code>permutationTest([...], statistic, opts?)</code> both run; <code>permutationType</code> is 'independent', 'samples' or 'pairings', and the two-sample call needs two samples.</li><li><code>alternative</code> is 'two-sided', 'less' or 'greater', and <code>resamples</code> limits the permutations (a <code>PermutationMethod</code> instance works too); the statistic is recomputed on every permutation.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">permutationTest(
   [
     [1, 2, 3, 4],
@@ -69,7 +69,7 @@ permutationTest(sampleA: ScientificVector, sampleB: ScientificVector, statistic:
   (x, y) =&gt; x[0] + y[0] - (x[1] + y[1]),
   { alternative: 'greater', seed: 1, resamples: 100 }
 ); // =&gt; { statistic: -2, pValue: 0.6732673267326733 }</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../../distribution-api/l-t/monteCarloTest.html"><code>monteCarloTest</code></a> simulates from a law instead; <a href="bootstrapCI.html"><code>bootstrapCI</code></a> resamples.</p>
 </div>
 </body>

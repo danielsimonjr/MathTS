@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; fixedPointList</div>
 </header>
-<h1>fixedPointList</h1>
+<h1 id="fixedpointlist">fixedPointList</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode-1634/dynamical-systems.ts"><code>functions/src/numeric/ode-1634/dynamical-systems.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">fixedPointList&lt;T&gt;(f: (x: T) =&gt; T, x0: T, maxIter = 1000, options: FixedPointListOptions&lt;T&gt; = {}): T[]</code></pre>
-<p><strong>See Also:</strong> <a href="../d/dFixedPoints.html"><code>dFixedPoints</code></a> · <a href="../d/dStabilityConditions.html"><code>dStabilityConditions</code></a> · <a href="../j-k/juliaSetBoettcher.html"><code>juliaSetBoettcher</code></a> · <a href="../j-k/juliaSetIterationCount.html"><code>juliaSetIterationCount</code></a> · <a href="../j-k/juliaSetPoints.html"><code>juliaSetPoints</code></a> · <a href="../m/mandelbrotSetBoettcher.html"><code>mandelbrotSetBoettcher</code></a> · <a href="../m/mandelbrotSetDistance.html"><code>mandelbrotSetDistance</code></a> · <a href="../m/mandelbrotSetIterationCount.html"><code>mandelbrotSetIterationCount</code></a></p>
+<p><strong>See Also:</strong> <a href="../d/dFixedPoints.html"><code>dFixedPoints</code></a> · <a href="../d/dStabilityConditions.html"><code>dStabilityConditions</code></a> · <a href="finiteTimeLyapunovExponent.html"><code>finiteTimeLyapunovExponent</code></a> · <a href="../j-k/juliaSetBoettcher.html"><code>juliaSetBoettcher</code></a> · <a href="../j-k/juliaSetIterationCount.html"><code>juliaSetIterationCount</code></a> · <a href="../j-k/juliaSetPoints.html"><code>juliaSetPoints</code></a> · <a href="../m/mandelbrotSetBoettcher.html"><code>mandelbrotSetBoettcher</code></a> · <a href="../m/mandelbrotSetDistance.html"><code>mandelbrotSetDistance</code></a></p>
 <p>Full iterate trace of fixed-point iteration (Mathematica <code>FixedPointList</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fixedPointList(f, x0, maxIter?, options?)</code> applies <code>f</code> repeatedly from <code>x0</code> and returns <code>[x0, f(x0), f(f(x0)), ...]</code> up to and including the first value that agrees with its predecessor — under <code>options.sameTest</code> or the numeric tolerance <code>tol</code>.</li><li><code>maxIter</code> (default <code>1000</code>) bounds the trace; a cycling map fills the list with the cycle, which makes the orbit visible.</li><li>A converging run ends with the limit repeated twice.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The orbit of <code>f(x) = 1 - x^2</code> from <code>1.1</code> cycles between <code>0</code> and <code>1</code>:</p>
 <pre><code class="language-ts">fixedPointList((x) =&gt; 1 - x * x, 1.1, 20).slice(-4); // =&gt; [0, 1, 0, 1]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>A contraction ends at the fixed point this trace reveals:</p>
 <pre><code class="language-ts">fixedPointList((x) =&gt; 0.5 * x, 1, 10).at(-1); // =&gt; 0.0009765625</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="fixedPoint.html"><code>fixedPoint</code></a> returns only the limit, and <a href="../d/dFixedPoints.html"><code>dFixedPoints</code></a> finds the fixed points analytically.</p>
 </div>
 </body>

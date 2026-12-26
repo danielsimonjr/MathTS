@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; rosenHessProd</div>
 </header>
-<h1>rosenHessProd</h1>
+<h1 id="rosenhessprod">rosenHessProd</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/optimize/rosen.ts"><code>functions/src/numeric/optimize/rosen.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">rosenHessProd(x: readonly number[] | Float64Array, p: readonly number[] | Float64Array): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="rosen.html"><code>rosen</code></a> · <a href="rosenDer.html"><code>rosenDer</code></a> · <a href="rosenHess.html"><code>rosenHess</code></a></p>
 <p>Hessian-vector product of the Rosenbrock function.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rosenHessProd([x, y], v)</code> multiplies the analytic Hessian by the vector <code>v</code> without forming the matrix, which keeps the large-scale trust-region variants cheap.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">rosenHessProd([1, 2], [3, 4]); // =&gt; [-394, -400]</code></pre>
-<h2>See Also</h2>
-<p><code>rosenHess</code> forms the matrix, and <code>fminNcg</code>-style methods consume <code>hessp</code> callbacks.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="rosenHess.html"><code>rosenHess</code></a> forms the matrix, and <a href="../f-1/fminNcg.html"><code>fminNcg</code></a>-style methods consume <code>hessp</code> callbacks.</p>
 </div>
 </body>
 </html>

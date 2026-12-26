@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; wave2d</div>
 </header>
-<h1>wave2d</h1>
+<h1 id="wave2d">wave2d</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-transform/wavelet-2d.ts"><code>functions/src/image/img-transform/wavelet-2d.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-transform/wavelet-2d.ts"><code>image/src/img-transform/wavelet-2d.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">wave2d(image: Image2D, n: number, options: Wave2dOptions = {}): number[][]</code></pre>
+<pre><code class="language-ts">wave2d(image: Image2D, n: number, options?: Wave2dOptions): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../i-5/iwave2d.html"><code>iwave2d</code></a> · <a href="wavescale.html"><code>wavescale</code></a></p>
 <p>Forward 2-D discrete wavelet transform (Mathcad <code>wave2d</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>wave2d(image, n, options?)</code> applies <code>n</code> levels of the separable filter bank, splitting the image into one approximation block (top-left) and the detail blocks of each level.</li><li><code>options.wavelet</code> selects the bank (the Mathcad default wavelet); the transform requires image sides divisible by <code>2^n</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>One level keeps the image shape.</p>
 <pre><code class="language-ts">wave2d(
   [
@@ -68,7 +68,7 @@ th { background: var(--surface); }
   ],
   1
 ).length; // =&gt; 2</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p><a href="../i-5/iwave2d.html"><code>iwave2d</code></a> inverts the transform to float rounding.</p>
 <pre><code class="language-ts">iwave2d(
   wave2d(
@@ -80,7 +80,7 @@ th { background: var(--surface); }
   ),
   1
 ); // =&gt; [[1,2],[3,4]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="wavescale.html"><code>wavescale</code></a> is the display form, and <a href="../d-e/dct2.html"><code>dct2</code></a> is the cosine alternative.</p>
 </div>
 </body>

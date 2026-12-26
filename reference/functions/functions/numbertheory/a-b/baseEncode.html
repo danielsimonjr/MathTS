@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; baseEncode</div>
 </header>
-<h1>baseEncode</h1>
+<h1 id="baseencode">baseEncode</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/digits.ts"><code>functions/src/numbertheory/parity-1662/digits.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">baseEncode(data: Uint8Array | readonly number[] | string, encoding: BaseEncoding = 'Base64'): string</code></pre>
 <p><strong>See Also:</strong> <a href="baseDecode.html"><code>baseDecode</code></a> · <a href="byteArray.html"><code>byteArray</code></a> · <a href="../c-e/characterCounts.html"><code>characterCounts</code></a> · <a href="../c-e/digitCount.html"><code>digitCount</code></a> · <a href="../f-h/fromCharacterCode.html"><code>fromCharacterCode</code></a> · <a href="../f-h/fromDigits.html"><code>fromDigits</code></a> · <a href="../f-h/fromRomanNumeral.html"><code>fromRomanNumeral</code></a> · <a href="../i-l/integerExponent.html"><code>integerExponent</code></a></p>
 <p>Encode bytes or a UTF-8 string as Base64, Base32, hex, or Base85 text.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>baseEncode(data, encoding)</code> accepts a <code>Uint8Array</code>, an array of byte integers, or a string, which is encoded as UTF-8.</li><li>The encodings are <code>Base64</code> (default), <code>Base64URL</code>, <code>Base32</code>, <code>Base16</code> (alias <code>Hex</code>), and <code>Base85</code>; the result is ASCII text.</li><li>Array elements must be integers in <code>0..255</code>; an invalid type throws <code>TypeError</code> and an out-of-range byte throws <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">baseEncode('Hello'); // =&gt; &quot;SGVsbG8=&quot;
 baseEncode([255, 0, 170], 'Base16'); // =&gt; &quot;FF00AA&quot;</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">baseEncode('foobar', 'Base32'); // =&gt; &quot;MZXW6YTBOI======&quot;
 baseEncode([0xfb, 0xff, 0xfe], 'Base64URL'); // =&gt; &quot;-__-&quot;</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="baseDecode.html"><code>baseDecode</code></a> for the inverse and <a href="byteArray.html"><code>byteArray</code></a> for constructing the binary input.</p>
 </div>
 </body>

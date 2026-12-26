@@ -48,21 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; solveBatched</div>
 </header>
-<h1>solveBatched</h1>
+<h1 id="solvebatched">solveBatched</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/batched-page/batched-linalg.ts"><code>matrix/src/operations/batched-page/batched-linalg.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">solveBatched&lt;T extends TensorBoxLike&gt;(A: T, b: PageArrayInput): T
 solveBatched(A: PageArrayInput, b: PageArrayInput): unknown</code></pre>
-<p><strong>See Also:</strong> <a href="../c-1/choleskyBatched.html"><code>choleskyBatched</code></a> · <a href="../c-2/crossBatched.html"><code>crossBatched</code></a> · <a href="../d/detBatched.html"><code>detBatched</code></a> · <a href="../e-f/eigBatched.html"><code>eigBatched</code></a> · <a href="../g-i/invBatched.html"><code>invBatched</code></a> · <a href="../m-n/matmulBatched.html"><code>matmulBatched</code></a> · <a href="../s-2/svdBatched.html"><code>svdBatched</code></a></p>
+<p><strong>See Also:</strong> <a href="../c-1/choleskyBatched.html"><code>choleskyBatched</code></a> · <a href="../c-2/crossBatched.html"><code>crossBatched</code></a> · <a href="../d/detBatched.html"><code>detBatched</code></a> · <a href="../e/eigBatched.html"><code>eigBatched</code></a> · <a href="../i-j/invBatched.html"><code>invBatched</code></a> · <a href="../m/matmulBatched.html"><code>matmulBatched</code></a> · <a href="../s-2/svdBatched.html"><code>svdBatched</code></a></p>
 <p>Solve <code>A·x = b</code> for stacks of square matrices.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>solveBatched(A, b)</code> solves page by page with the batch broadcast like NumPy's <code>linalg.solve</code>: <code>b</code> may be a vector per page (<code>(..., n)</code>), a matrix per page (<code>(..., n, k)</code>), or share the rank of <code>A</code>.</li></ul>
-<h2>Options</h2>
-<ul><li>None.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">solveBatched(
   [
     [
@@ -72,8 +70,8 @@ solveBatched(A: PageArrayInput, b: PageArrayInput): unknown</code></pre>
   ],
   [[[2], [8]]]
 ); // =&gt; [[[1], [2]]]</code></pre>
-<h2>See Also</h2>
-<p><a href="../g-i/invBatched.html"><code>invBatched</code></a> inverts explicitly, and <a href="../p-1/pagemldivide.html"><code>pagemldivide</code></a> carries the page-axis options.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../i-j/invBatched.html"><code>invBatched</code></a> inverts explicitly, and <a href="../p-1/pagemldivide.html"><code>pagemldivide</code></a> carries the page-axis options.</p>
 </div>
 </body>
 </html>

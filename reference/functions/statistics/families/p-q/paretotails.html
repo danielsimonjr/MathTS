@@ -48,16 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; paretotails</div>
 </header>
-<h1>paretotails</h1>
+<h1 id="paretotails">paretotails</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/shape-families/pareto-tails.ts"><code>statistics/src/families/shape-families/pareto-tails.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">paretotails(x: ArrayLike&lt;number&gt;, lower: number, upper: number, options?: ParetoTailsOptions): ParetoTailsDistribution</code></pre>
 <p>Distribution with generalized Pareto tails and an empirical center.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>x</code> are the observations; <code>lower</code> in <code>[0, 1)</code> and <code>upper</code> in <code>(lower, 1]</code> are the tail probabilities.</li><li>The boundaries are the quantiles of the center estimate; the excesses beyond each are fitted by maximum likelihood.</li><li><code>nsegments</code> is 2 with one Pareto tail and 3 with two; <code>boundary()</code> gives the boundary probabilities and quantiles.</li></ul>
-<h2>See Also</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<p>Fit both tails of a sample drawn at evenly spaced quantiles of the standard Cauchy distribution.</p>
+<pre><code class="language-ts">const data = Array.from({ length: 200 }, (_, i) =&gt; Math.tan(((i - 99.5) * Math.PI) / 200));
+const fit = paretotails(data, 0.1, 0.9);
+fit.nsegments; // =&gt; 3
+fit.boundary().p; // =&gt; [0.1,0.9]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g/generalizedParetoDist.html"><code>generalizedParetoDist</code></a>, <a href="../p-q/piecewiseLinearDist.html"><code>piecewiseLinearDist</code></a>, <a href="../e-f/empiricalDist.html"><code>empiricalDist</code></a>, and <a href="../k-l/kernelDist.html"><code>kernelDist</code></a>.</p>
 </div>
 </body>

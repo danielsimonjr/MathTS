@@ -48,22 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; digitrevorder</div>
 </header>
-<h1>digitrevorder</h1>
+<h1 id="digitrevorder">digitrevorder</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/transforms-extra.ts"><code>functions/src/signal/transforms-extra.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/transforms-extra.ts"><code>signal/src/signal/transforms-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">digitrevorder&lt;T&gt;(x: readonly T[], radix: number): T[]
-digitrevorder(x: unknown, radix: number): unknown[]
 digitrevorder(x: unknown, radix: number): unknown[]</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bitrevorder.html"><code>bitrevorder</code></a> · <a href="dht.html"><code>dht</code></a> · <a href="../f-1/fht.html"><code>fht</code></a> · <a href="../f-1/fhtoffset.html"><code>fhtoffset</code></a> · <a href="../f-3/fourierParameters.html"><code>fourierParameters</code></a> · <a href="../f-3/fwht.html"><code>fwht</code></a> · <a href="../i-1/idht.html"><code>idht</code></a> · <a href="../i-1/ifht.html"><code>ifht</code></a></p>
 <p>Reorder an array into digit-reversed index order.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>digitrevorder(x, radix)</code> reverses the base-<code>radix</code> digits of each index, matching MATLAB <code>digitrevorder(x, radix)</code>.</li><li>The length must be an exact power of <code>radix</code>, and <code>radix</code> is an integer from 2 to 36.</li><li>An empty array returns an empty array.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">digitrevorder([0, 1, 2, 3, 4, 5, 6, 7, 8], 3); // =&gt; [0, 3, 6, 1, 4, 7, 2, 5, 8]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../b-1/bitrevorder.html"><code>bitrevorder</code></a> is the base-2 case, and <a href="../f-3/fwht.html"><code>fwht</code></a> orders its Walsh basis in one of the three ways.</p>
 </div>
 </body>

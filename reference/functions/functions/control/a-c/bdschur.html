@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; bdschur</div>
 </header>
-<h1>bdschur</h1>
+<h1 id="bdschur">bdschur</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/state-realizations/block-schur.ts"><code>functions/src/control/state-realizations/block-schur.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">bdschur(A: ControlMatrixInput, condmax = 1e4): BlockSchurResult</code></pre>
 <p><strong>See Also:</strong> <a href="../l-m/modalreal.html"><code>modalreal</code></a></p>
 <p>Block-diagonal Schur decomposition <code>A = T B T^-1</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>B</code> is block diagonal with quasi-upper-triangular Schur blocks.</li><li>A block is split off only while the decoupling transformation stays bounded, so nearly repeated eigenvalues share a block.</li><li><code>condmax</code> limits the squared norm of each Sylvester solution and defaults to <code>1e4</code>.</li><li>Returns <code>{ T, Ti, B, blks }</code>, and <code>T</code> is well conditioned relative to an eigenvector matrix.</li><li>A matrix with two distinct real eigenvalues gives two blocks of size one.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">bdschur([
   [1, 1],
   [0, 2],
 ]).blks; // =&gt; [1,1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../l-m/modalreal.html"><code>modalreal</code></a>, <a href="canon.html"><code>canon</code></a>, <a href="../d/dsort.html"><code>dsort</code></a>.</p>
 </div>
 </body>

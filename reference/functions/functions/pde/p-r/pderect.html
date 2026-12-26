@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; pderect</div>
 </header>
-<h1>pderect</h1>
+<h1 id="pderect">pderect</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-geometry/csg-shapes.ts"><code>functions/src/pde/pde-geometry/csg-shapes.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,20 +56,22 @@ th { background: var(--surface); }
 <pre><code class="language-ts">pderect(xy: readonly number[], label = 'R1'): PDEShape</code></pre>
 <p><strong>See Also:</strong> <a href="pdearcl.html"><code>pdearcl</code></a> · <a href="pdecirc.html"><code>pdecirc</code></a> · <a href="pdeellip.html"><code>pdeellip</code></a> · <a href="pdepoly.html"><code>pdepoly</code></a></p>
 <p>Wolfram-style rectangle shape for <code>decsg</code> (MATLAB <code>pderect([xmin xmax ymin ymax])</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns a <code>PDEShape</code> record with <code>gd</code> column type <code>3</code> laid out as <code>[3, 4, x1, x2, x2, x1, y1, y1, y2, y2]</code> (the four corners) and the <code>label</code> (default <code>'R1'</code>).</li><li>The argument is <code>[xmin, xmax, ymin, ymax]</code>; a degenerate rectangle (equal <code>xmin</code>/<code>xmax</code> or equal <code>ymin</code>/<code>ymax</code>) throws <code>RangeError: the rectangle has no area</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const s = pderect([0, 1, 0, 1]);
 s.label; // =&gt; 'R1'
 s.gd[0]; // =&gt; 3</code></pre>
-<h3>Possible Issues</h3>
-<pre><code class="language-ts">try {
+<h3 id="possible-issues">Possible Issues</h3>
+<pre><code class="language-ts">let rejected = false;
+try {
   pderect([0, 0, 1, 1]);
 } catch (e) {
-  e instanceof RangeError; // =&gt; true
-}</code></pre>
-<h2>See Also</h2>
+  rejected = e instanceof RangeError;
+}
+rejected; // =&gt; true</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="pdecirc.html"><code>pdecirc</code></a>, <a href="pdepoly.html"><code>pdepoly</code></a>, and <a href="../a-d/decsg.html"><code>decsg</code></a>.</p>
 </div>
 </body>

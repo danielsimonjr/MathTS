@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; hsvd</div>
 </header>
-<h1>hsvd</h1>
+<h1 id="hsvd">hsvd</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/state-realizations/gramians.ts"><code>functions/src/control/state-realizations/gramians.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">hsvd(sys: LtiModelInput): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-c/controllabilityGramian.html"><code>controllabilityGramian</code></a> · <a href="../a-c/covar.html"><code>covar</code></a> · <a href="../d/dlyapchol.html"><code>dlyapchol</code></a> · <a href="gram.html"><code>gram</code></a> · <a href="../l-m/lyapchol.html"><code>lyapchol</code></a> · <a href="../n-o/observabilityGramian.html"><code>observabilityGramian</code></a></p>
 <p>Hankel singular values of a model, largest first.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Each unstable mode counts as <code>Infinity</code>, and the finite values belong to the stable part.</li><li>The values are the singular values of <code>Ro Rc^T</code> from square-root Gramian factors, so small values keep their accuracy.</li><li>Returns one value per state.</li><li>A first-order system with input gain <code>2</code> and unit output has the single value <code>1</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">Math.round(hsvd(ss([[-1]], [[2]], [[1]], [[0]]))[0] * 1e6) / 1e6; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="gram.html"><code>gram</code></a>, <a href="../a-c/balreal.html"><code>balreal</code></a>, <a href="../a-c/balred.html"><code>balred</code></a>.</p>
 </div>
 </body>

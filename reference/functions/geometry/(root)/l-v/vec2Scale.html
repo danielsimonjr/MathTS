@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">(root)</a> &rsaquo; vec2Scale</div>
 </header>
-<h1>vec2Scale</h1>
+<h1 id="vec2scale">vec2Scale</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/kernels.generated.ts"><code>geometry/src/kernels.generated.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,19 +56,19 @@ th { background: var(--surface); }
 <pre><code class="language-ts">vec2Scale(out: Out, a: In, s: number, outOff?: number, aOff?: number): Out</code></pre>
 <p><strong>See Also:</strong> <a href="mat3Inverse.html"><code>mat3Inverse</code></a> · <a href="mat3MulVec.html"><code>mat3MulVec</code></a> · <a href="mat3Multiply.html"><code>mat3Multiply</code></a> · <a href="mat3Transpose.html"><code>mat3Transpose</code></a> · <a href="quatConjugate.html"><code>quatConjugate</code></a> · <a href="quatIntegrate.html"><code>quatIntegrate</code></a> · <a href="quatMultiply.html"><code>quatMultiply</code></a> · <a href="quatNormalize.html"><code>quatNormalize</code></a></p>
 <p>Scales a 2-vector component-wise by a scalar, with an out-first kernel signature.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Computes <code>(s·a0, s·a1)</code>; <code>out</code> can be the same array as <code>a</code>.</li><li>The write lands at <code>outOff</code>, the read starts at <code>aOff</code>; both default to <code>0</code>.</li><li>Allocation-free: nothing outside the two target components is touched.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">vec2Scale([0, 0], [3, -2], 2); // =&gt; [6, -4]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">const scaled = vec2Scale([0, 0], [3, 4], 2);
 scaled; // =&gt; [6, 8]
 vec2Length(scaled); // =&gt; 10
 vec2Dot([...scaled], [3, 4]); // same direction: dot product stays positive</code></pre>
 <p><code>vec2Dot(scaled, [3, 4])</code> returns <code>6·3 + 8·4 = 50 &gt; 0</code>, so scaling never reverses direction.</p>
-<h2>See Also</h2>
-<p><code>vec2Normalize</code> divides by the length instead of multiplying; <code>vec2ScaleAndAdd</code> accumulates.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="vec2Normalize.html"><code>vec2Normalize</code></a> divides by the length instead of multiplying; <a href="vec2ScaleAndAdd.html"><code>vec2ScaleAndAdd</code></a> accumulates.</p>
 </div>
 </body>
 </html>

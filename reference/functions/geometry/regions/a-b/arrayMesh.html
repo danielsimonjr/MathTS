@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; arrayMesh</div>
 </header>
-<h1>arrayMesh</h1>
+<h1 id="arraymesh">arrayMesh</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/meshes-polyhedra.ts"><code>geometry/src/regions/meshes-polyhedra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">arrayMesh(arr: readonly (number | boolean)[] | readonly (readonly (number | boolean)[])[] | readonly (readonly (readonly (number | boolean)[])[])[]): DiscreteMeshRegionObject</code></pre>
 <p><strong>See Also:</strong> <a href="adjacentMeshCells.html"><code>adjacentMeshCells</code></a> · <a href="augmentedPolyhedron.html"><code>augmentedPolyhedron</code></a> · <a href="beveledPolyhedron.html"><code>beveledPolyhedron</code></a> · <a href="boundaryDiscretizeRegion.html"><code>boundaryDiscretizeRegion</code></a> · <a href="boundaryMesh.html"><code>boundaryMesh</code></a> · <a href="../c/canonicalizePolyhedron.html"><code>canonicalizePolyhedron</code></a> · <a href="../c/concaveHullMesh.html"><code>concaveHullMesh</code></a> · <a href="../c/connectedMeshComponents.html"><code>connectedMeshComponents</code></a></p>
 <p>Convert a numeric or boolean array into a unit-cell <code>MeshRegion</code> (Mathematica <code>ArrayMesh</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Truthy entries become unit intervals (1-D), unit squares (2-D), or unit cubes (3-D), with shared, deduplicated vertices.</li><li>The mesh carries cells for every non-trivial dimension: vertices, edges, and faces derived from the occupied cells.</li><li>Accepts 1-D, 2-D, or 3-D arrays of numbers or booleans.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">arrayMesh([
   [1, 0],
   [0, 1],
@@ -70,8 +70,8 @@ meshCellCount(
     [0, 1],
   ])
 ); // =&gt; [7, 8, 2]</code></pre>
-<h2>See Also</h2>
-<p><code>MeshRegion</code>, <code>discretizeRegion</code>, and <code>mengerMesh</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../m-n/MeshRegion.html"><code>MeshRegion</code></a>, <a href="../d-f/discretizeRegion.html"><code>discretizeRegion</code></a>, and <a href="../m-n/mengerMesh.html"><code>mengerMesh</code></a>.</p>
 </div>
 </body>
 </html>

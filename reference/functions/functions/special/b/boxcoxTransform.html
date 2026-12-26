@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; boxcoxTransform</div>
 </header>
-<h1>boxcoxTransform</h1>
+<h1 id="boxcoxtransform">boxcoxTransform</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/elementary-helpers.ts"><code>functions/src/special/gamma-zeta/elementary-helpers.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,15 +58,15 @@ boxcoxTransform(x: number | Float64Array&lt;ArrayBufferLike&gt;, lmbda: number |
 boxcoxTransform(x: RealUfuncArg, lmbda: RealUfuncArg): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="boxcox1p.html"><code>boxcox1p</code></a> · <a href="../c/cosdg.html"><code>cosdg</code></a> · <a href="../c/cosm1.html"><code>cosm1</code></a> · <a href="../c/cotdg.html"><code>cotdg</code></a> · <a href="../e/ellipkm1.html"><code>ellipkm1</code></a> · <a href="../e/exp10.html"><code>exp10</code></a> · <a href="../e/exprel.html"><code>exprel</code></a> · <a href="../f-g/factorialk.html"><code>factorialk</code></a></p>
 <p>Elementwise Box-Cox transform <code>(x^lmbda - 1) / lmbda</code>, or <code>ln(x)</code> at <code>lmbda = 0</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Computed through the logarithm as <code>(exp(lmbda <em> ln(x)) - 1) / lmbda</code>, so it is stable in both tails: a large <code>lmbda </em> log(x)</code> is folded into an exponential-minus-correction form that stays finite.</li><li><code>lmbda = 0</code> returns <code>ln(x)</code>, the limit of the transform; the transition has a width of <code>1e-19</code>.</li><li><code>x &lt; 0</code> gives <code>NaN</code>. Accepts numbers, number arrays and <code>Float64Array</code> for both arguments.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">boxcoxTransform(2, 0.5); // =&gt; 0.8284271247461901
 boxcoxTransform(Math.E, 0); // =&gt; 1</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <pre><code class="language-ts">boxcoxTransform(-1, 0.5); // =&gt; NaN</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="boxcox1p.html"><code>boxcox1p</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; findSubgraphIsomorphism</div>
 </header>
-<h1>findSubgraphIsomorphism</h1>
+<h1 id="findsubgraphisomorphism">findSubgraphIsomorphism</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/path-subgraph-search.ts"><code>functions/src/graph/parity-1660/path-subgraph-search.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">findSubgraphIsomorphism(pattern: GraphInput, host: GraphInput, options: SubgraphIsomorphismOptions = {}): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="findHamiltonianPath.html"><code>findHamiltonianPath</code></a> · <a href="findIsomorphicSubgraph.html"><code>findIsomorphicSubgraph</code></a> · <a href="findPath.html"><code>findPath</code></a> · <a href="../i-1/isIsomorphicSubgraph.html"><code>isIsomorphicSubgraph</code></a></p>
 <p>Find the embeddings of one graph into another.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The argument order is Wolfram's: the first graph is the smaller pattern and the second the host that contains a copy, which is the reverse of <a href="findIsomorphicSubgraph.html"><code>findIsomorphicSubgraph</code></a>.</li><li>Returns mappings <code>m</code> where vertex <code>i</code> of the pattern corresponds to vertex <code>m[i]</code> of the host.</li><li>Weights, names and multiplicities are ignored, and a directed and an undirected graph never match.</li><li><code>options</code> selects an induced match, the number of results and the search budget.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">findSubgraphIsomorphism(cycleGraph(3), completeGraph(4), { maxSolutions: Infinity }).length; // =&gt; 24</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="findIsomorphicSubgraph.html"><code>findIsomorphicSubgraph</code></a>, <a href="../i-1/isIsomorphicSubgraph.html"><code>isIsomorphicSubgraph</code></a>, <a href="../i-2/isomorphism.html"><code>isomorphism</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; lqi</div>
 </header>
-<h1>lqi</h1>
+<h1 id="lqi">lqi</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/estimation-regulation/regulators.ts"><code>functions/src/control/estimation-regulation/regulators.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">lqi(sys: LtiModelInput, Q: WeightMatrixInput, R: WeightMatrixInput, N?: ControlMatrixInput): LqrResult</code></pre>
 <p><strong>See Also:</strong> <a href="../e-h/estim.html"><code>estim</code></a> · <a href="../i-k/kalman.html"><code>kalman</code></a> · <a href="../i-k/kalmd.html"><code>kalmd</code></a> · <a href="lqg.html"><code>lqg</code></a> · <a href="lqgreg.html"><code>lqgreg</code></a> · <a href="lqgtrack.html"><code>lqgtrack</code></a> · <a href="lqrd.html"><code>lqrd</code></a> · <a href="lqry.html"><code>lqry</code></a></p>
 <p>Linear-quadratic regulator with integral action.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The state is augmented with the integral <code>xi</code> of the tracking error <code>r - y</code>, which in discrete time is <code>xi[n+1] = xi[n] + Ts (r - y)</code>.</li><li>The control law is <code>u = -K [x; xi]</code>, and <code>Q</code> has one row and column per state and per output.</li><li><code>R</code> weights the inputs and <code>N</code> is an optional cross weight.</li><li>Returns <code>{ K, S, E }</code> of the augmented problem.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = lqi(
   ss([[-1]], [[1]], [[1]], [[0]]),
   [
@@ -69,7 +69,7 @@ th { background: var(--surface); }
   1
 );
 r.K[0].length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="lqgtrack.html"><code>lqgtrack</code></a>, <a href="lqr.html"><code>lqr</code></a>, <a href="lqry.html"><code>lqry</code></a>.</p>
 </div>
 </body>

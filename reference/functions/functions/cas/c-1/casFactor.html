@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; casFactor</div>
 </header>
-<h1>casFactor</h1>
+<h1 id="casfactor">casFactor</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-core/batch.ts"><code>functions/src/cas/symbolic-core/batch.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,12 +58,13 @@ function casFactor(exprs: Array&lt;string | MathNode&gt;, options?: FactorOption
 casFactor(input: string | MathNode | Array&lt;string | MathNode&gt;, options?: FactorOptions): string | Promise&lt;string[]&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="casDerivative.html"><code>casDerivative</code></a> · <a href="casExpand.html"><code>casExpand</code></a> · <a href="casSimplify.html"><code>casSimplify</code></a></p>
 <p>Factor an expression (CAS batch entry).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>casFactor(expr)</code> returns the factored expression as a string; the list form takes the options of <code>Factor</code> (<code>modulus</code>, <code>gaussianIntegers</code>, <code>extension</code>) and returns a Promise.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">casFactor('x^2 - y^2'); // =&gt; '(x - y)*(x + y)'</code></pre>
-<h2>See Also</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">casFactor('x^2 - y^2'); // =&gt; '(x - y)*(x + y)'
+await casFactor(['x^2 - y^2']); // =&gt; ['(x - y)*(x + y)']</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-1/Factor.html"><code>Factor</code></a>, <a href="casExpand.html"><code>casExpand</code></a>, <a href="casSimplify.html"><code>casSimplify</code></a>.</p>
 </div>
 </body>

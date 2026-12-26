@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; ksOneSidedDist</div>
 </header>
-<h1>ksOneSidedDist</h1>
+<h1 id="ksonesideddist">ksOneSidedDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/numeric-families/kolmogorov-laws.ts"><code>statistics/src/families/numeric-families/kolmogorov-laws.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ksOneSidedDist(n: number): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="kolmogorovDist.html"><code>kolmogorovDist</code></a> · <a href="ksTwoSidedDist.html"><code>ksTwoSidedDist</code></a></p>
 <p>Distribution of the one-sided Kolmogorov–Smirnov statistic <code>D_n+</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>n</code> is the sample size; the law is on <code>[0, 1]</code>.</li><li>The survival function is the exact sum of Birnbaum and Tingey.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ksOneSidedDist(1).cdf(0.25); // =&gt; 0.25</code></pre>
-<h2>See Also</h2>
-<p><a href="../k-l/ksTwoSidedDist.html"><code>ksTwoSidedDist</code></a>, <a href="../k-l/kolmogorovDist.html"><code>kolmogorovDist</code></a>, <code>kolmogorovSmirnovTest</code>, and <code>andersonDarlingTest</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../k-l/ksTwoSidedDist.html"><code>ksTwoSidedDist</code></a>, <a href="../k-l/kolmogorovDist.html"><code>kolmogorovDist</code></a>, <a href="../../tests-of-significance/a-p/kolmogorovSmirnovTest.html"><code>kolmogorovSmirnovTest</code></a>, and <a href="../../tests-of-significance/a-p/andersonDarlingTest.html"><code>andersonDarlingTest</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-functions</a> &rsaquo; gevCDF</div>
 </header>
-<h1>gevCDF</h1>
+<h1 id="gevcdf">gevCDF</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-functions/specialized-families.ts"><code>statistics/src/distribution-functions/specialized-families.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">gevCDF(x: number, xi: number, mu?: number, sigma?: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="gevPDF.html"><code>gevPDF</code></a> · <a href="inverseGammaCDF.html"><code>inverseGammaCDF</code></a> · <a href="inverseGammaPDF.html"><code>inverseGammaPDF</code></a> · <a href="../n-q/nakagamiPDF.html"><code>nakagamiPDF</code></a> · <a href="../n-q/owensT.html"><code>owensT</code></a> · <a href="../r-w/ricePDF.html"><code>ricePDF</code></a> · <a href="../r-w/skellamPMF.html"><code>skellamPMF</code></a> · <a href="../r-w/skewNormalCDF.html"><code>skewNormalCDF</code></a></p>
 <p>Generalized extreme value CDF with shape <code>xi</code>, location <code>mu</code> (default <code>0</code>), and scale <code>sigma</code> (default <code>1</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>exp(−t)</code> with <code>t = (1 + ξz)^(−1/ξ)</code>; at <code>ξ = 0</code> the Gumbel limit <code>e^(−e^(−z))</code> applies.</li><li>Outside the support the value is 0 (bounded above, <code>ξ &gt; 0</code>) or 1 (bounded below, <code>ξ &lt; 0</code>).</li><li>A non-positive scale returns NaN.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">gevCDF(1, 0.5); // =&gt; 0.6411803884299546</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="gevPDF.html"><code>gevPDF</code></a>.</p>
 </div>
 </body>

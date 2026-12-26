@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; linearFractionalOptimization</div>
 </header>
-<h1>linearFractionalOptimization</h1>
+<h1 id="linearfractionaloptimization">linearFractionalOptimization</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/mathprog/transformed-programs.ts"><code>functions/src/numeric/mathprog/transformed-programs.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,17 +57,16 @@ th { background: var(--surface); }
 <p><strong>Aliases:</strong> <code>LinearFractionalOptimization</code></p>
 <p><strong>See Also:</strong> <a href="../g-h/geometricOptimization.html"><code>geometricOptimization</code></a></p>
 <p>Minimize a ratio of affine functions over a polyhedron (Wolfram <code>LinearFractionalOptimization</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>linearFractionalOptimization({ alpha, beta, gamma, delta }, inequality?, equality?)</code> minimizes <code>(alpha . x + beta) / (gamma . x + delta)</code> under <code>a . x + b &gt;= 0</code> and <code>aeq . x + beq = 0</code>, by the Charnes-Cooper substitution into one linear program.</li><li>A denominator that changes sign over the feasible set throws a <code>RangeError</code>; the result <code>{ x, fun, success, status }</code> carries the minimizer and the ratio value.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Minimize <code>(x + 1) / (x + 2)</code> for <code>0 &lt;= x &lt;= 3</code>, which bottoms at <code>x = 0</code>:</p>
 <pre><code class="language-ts">linearFractionalOptimization(
   { alpha: [1], beta: 1, gamma: [1], delta: 2 },
   { a: [[1], [-1]], b: [0, 3] }
-);
-// =&gt; { x: [0], fun: 0.5, success: true, status: 'optimal' }</code></pre>
-<h2>See Also</h2>
+); // =&gt; { x: [0], fun: 0.5, success: true, status: 'optimal' }</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g-h/geometricOptimization.html"><code>geometricOptimization</code></a> posynomializes instead, and <a href="../c-1/conicOptimization.html"><code>conicOptimization</code></a> carries the cone stack behind both.</p>
 </div>
 </body>

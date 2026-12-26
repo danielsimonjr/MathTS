@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; hasVertex</div>
 </header>
-<h1>hasVertex</h1>
+<h1 id="hasvertex">hasVertex</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1661/vertex-accessors.ts"><code>functions/src/graph/parity-1661/vertex-accessors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,25 @@ th { background: var(--surface); }
 <pre><code class="language-ts">hasVertex(input: GraphInput, vertex: GraphNodeRef): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="../i-2/isVertexCover.html"><code>isVertexCover</code></a> · <a href="../i-2/isVertexWeightedGraph.html"><code>isVertexWeightedGraph</code></a> · <a href="../i-2/isWeightedGraph.html"><code>isWeightedGraph</code></a> · <a href="../s/setVertexCapacity.html"><code>setVertexCapacity</code></a> · <a href="../s/setVertexWeight.html"><code>setVertexWeight</code></a> · <a href="../v-1/vertexAdd.html"><code>vertexAdd</code></a> · <a href="../v-1/vertexCapacity.html"><code>vertexCapacity</code></a> · <a href="../v-1/vertexContract.html"><code>vertexContract</code></a></p>
 <p>Test whether a graph holds a vertex.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The reference may be an index or a name.</li><li>A value that is neither a number nor a string reports <code>false</code> without touching the graph.</li><li>An index outside the vertex set reports <code>false</code> rather than throwing.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">hasVertex(cycleGraph(4), 2); // =&gt; true
 hasVertex(cycleGraph(4), 9); // =&gt; false</code></pre>
-<h2>See Also</h2>
+<h3 id="scope">Scope</h3>
+<p>Look up a vertex by its label or by its zero-based index.</p>
+<pre><code class="language-ts">const g = graph(
+  [
+    [0, 1],
+    [1, 0],
+  ],
+  ['east', 'west']
+);
+hasVertex(g, 'west'); // =&gt; true
+hasVertex(g, 1); // =&gt; true
+hasVertex(g, 'north'); // =&gt; false</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-1/findNode.html"><code>findNode</code></a>, <a href="../v-1/vertexList.html"><code>vertexList</code></a>, <a href="hasEdge.html"><code>hasEdge</code></a>.</p>
 </div>
 </body>

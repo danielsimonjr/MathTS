@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; breadthFirstOrder</div>
 </header>
-<h1>breadthFirstOrder</h1>
+<h1 id="breadthfirstorder">breadthFirstOrder</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1659/csgraph.ts"><code>functions/src/graph/parity-1659/csgraph.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,14 +58,14 @@ breadthFirstOrder(input: GraphInput, iStart: number, options: TraversalOrderOpti
 breadthFirstOrder(input: GraphInput, iStart: number, options: TraversalOrderOptions = {}): TraversalOrderResult | number[]</code></pre>
 <p><strong>See Also:</strong> <a href="breadthFirstTree.html"><code>breadthFirstTree</code></a> · <a href="../c/constructDistMatrix.html"><code>constructDistMatrix</code></a> · <a href="../c/csgraphBellmanFord.html"><code>csgraphBellmanFord</code></a> · <a href="../c/csgraphConnectedComponents.html"><code>csgraphConnectedComponents</code></a> · <a href="../c/csgraphShortestPath.html"><code>csgraphShortestPath</code></a> · <a href="../d/depthFirstOrder.html"><code>depthFirstOrder</code></a> · <a href="../d/depthFirstTree.html"><code>depthFirstTree</code></a> · <a href="../d/dijkstra.html"><code>dijkstra</code></a></p>
 <p>Breadth-first traversal order and predecessor array from one start vertex.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>{ order, predecessors }</code>: the visit order and the predecessor of every vertex.</li><li>A vertex the traversal does not reach keeps the sentinel <code>-9999</code> as its predecessor.</li><li><code>options.returnPredecessors: false</code> returns the order array alone.</li><li><code>options.directed</code> selects whether the edge direction is followed; the traversal reads the edges as directed by default, matching SciPy.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = breadthFirstOrder(pathGraph(4), 0);
 r.order; // =&gt; [0,1,2,3]
 r.predecessors; // =&gt; [-9999,0,1,2]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d/depthFirstOrder.html"><code>depthFirstOrder</code></a>, <a href="breadthFirstTree.html"><code>breadthFirstTree</code></a>, <a href="../c/csgraphShortestPath.html"><code>csgraphShortestPath</code></a>.</p>
 </div>
 </body>

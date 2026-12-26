@@ -48,24 +48,27 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; ellipticPi</div>
 </header>
-<h1>ellipticPi</h1>
+<h1 id="ellipticpi">ellipticPi</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/special/carlson.ts"><code>functions/src/typed/special/carlson.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">ellipticPi(args_0: number, args_1: number): number
+<pre><code class="language-ts">ellipticPi(args_0: Float64Array&lt;ArrayBufferLike&gt;, args_1: Float64Array&lt;ArrayBufferLike&gt;): Float64Array&lt;ArrayBufferLike&gt;
+ellipticPi(args_0: Float64Array&lt;ArrayBufferLike&gt;, args_1: Float64Array&lt;ArrayBufferLike&gt;, args_2: Float64Array&lt;ArrayBufferLike&gt;): Float64Array&lt;ArrayBufferLike&gt;
+ellipticPi(args_0: number, args_1: number): number
 ellipticPi(args_0: number, args_1: number, args_2: number): number
-ellipticPi(args_0: Float64Array&lt;ArrayBufferLike&gt;, args_1: Float64Array&lt;ArrayBufferLike&gt;): Float64Array&lt;ArrayBufferLike&gt;
-ellipticPi(args_0: Float64Array&lt;ArrayBufferLike&gt;, args_1: Float64Array&lt;ArrayBufferLike&gt;, args_2: Float64Array&lt;ArrayBufferLike&gt;): Float64Array&lt;...&gt;
 ellipticPi(...args: unknown[]): number | Float64Array&lt;ArrayBufferLike&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/carlsonRC.html"><code>carlsonRC</code></a> · <a href="../c-1/carlsonRD.html"><code>carlsonRD</code></a> · <a href="../c-1/carlsonRF.html"><code>carlsonRF</code></a> · <a href="../c-1/carlsonRJ.html"><code>carlsonRJ</code></a> · <a href="ellipticEIncomplete.html"><code>ellipticEIncomplete</code></a> · <a href="ellipticF.html"><code>ellipticF</code></a></p>
-<p>Incomplete elliptic integral of the third kind <code>Pi(n, phi, m)</code>.</p>
-<h2>Details</h2>
-<ul><li><code>n</code> — Characteristic.</li><li><code>phi</code> — Amplitude.</li><li><code>m</code> — Parameter.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<p>Evaluate a complete or incomplete elliptic integral of the third kind.</p>
+<h2 id="details">Details</h2>
+<ul><li>The two-argument form <code>ellipticPi(n, m)</code> uses characteristic <code>n</code> and parameter <code>m</code>. The three-argument form <code>ellipticPi(n, phi, m)</code> inserts the amplitude in radians.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ellipticPi(0.5, 0.5, 0.5); // =&gt; 0.5326042322277694</code></pre>
-<h2>See Also</h2>
+<h3 id="properties-and-relations">Properties and Relations</h3>
+<p>With zero characteristic the complete integral reduces to the first kind.</p>
+<pre><code class="language-ts">ellipticPi(0, 0.5) - ellipticK(0.5); // =&gt; 0</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="ellipticCPi.html"><code>ellipticCPi</code></a> completes complementary form.</p>
 </div>
 </body>

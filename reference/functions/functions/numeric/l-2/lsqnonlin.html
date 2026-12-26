@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; lsqnonlin</div>
 </header>
-<h1>lsqnonlin</h1>
+<h1 id="lsqnonlin">lsqnonlin</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/optimize/least-squares.ts"><code>functions/src/numeric/optimize/least-squares.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">lsqnonlin(fun: (x: number[]) =&gt; number[], x0: readonly number[], lb?: readonly (number | null | undefined)[], ub?: readonly (number | null | undefined)[], opts: LsqnonlinOptions = {}): MatlabLsqResult</code></pre>
 <p><strong>See Also:</strong> <a href="../c-2/curveFit.html"><code>curveFit</code></a> · <a href="../l-1/leastSquaresNonlinear.html"><code>leastSquaresNonlinear</code></a> · <a href="../l-1/lsqLinear.html"><code>lsqLinear</code></a> · <a href="../l-1/lsqcurvefit.html"><code>lsqcurvefit</code></a> · <a href="../l-1/lsqlin.html"><code>lsqlin</code></a> · <a href="../m/minerr.html"><code>minerr</code></a></p>
-<p>ast squares over residual vectors (MATLAB <code>lsqnonlin</code>).</p>
-<h2>Details</h2>
+<p>Minimize the sum of squared residuals for a nonlinear model.</p>
+<h2 id="details">Details</h2>
 <ul><li><code>lsqnonlin(fun, x0, lb?, ub?, opts?)</code> minimizes <code>||fun(x)||_2^2</code> for the vector residual map over the optional box, by the trust-region (default), dogbox or Levenberg-Marquardt method of the module; <code>opts.method</code>, a robust <code>opts.loss</code>, an analytic <code>opts.jac</code> and the tolerances tune it.</li><li>The result <code>{ x, resnorm, residual, exitflag, jacobian, iterations, nfev, success }</code> is the MATLAB shape.</li><li><code>curveFit</code> and <a href="../l-1/lsqcurvefit.html"><code>lsqcurvefit</code></a> wrap the same engine behind model signatures.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">lsqnonlin((x) =&gt; [x[0] - 1, x[0] + x[1] - 3], [0, 0]).x; // =&gt; [1.000000000294809, 1.9999999995576856]</code></pre>
-<h2>See Also</h2>
-<p>[<code>lsqcurvefit</code>(../l-1/lsqcurvefit.md) adds the data model, and [<code>lsqLinear</code>(../l-1/lsqLinear.md) is the linear special case.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../l-1/lsqcurvefit.html"><code>lsqcurvefit</code></a> adds the data model, and <a href="../l-1/lsqLinear.html"><code>lsqLinear</code></a> is the linear special case.</p>
 </div>
 </body>
 </html>

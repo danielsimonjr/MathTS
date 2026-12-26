@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; SystemModelSimulate</div>
 </header>
-<h1>SystemModelSimulate</h1>
+<h1 id="systemmodelsimulate">SystemModelSimulate</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode/system-model-simulate.ts"><code>functions/src/numeric/ode/system-model-simulate.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">SystemModelSimulate(model: SystemModelInput, tspanInput: number | ScientificVector, options: SystemModelSimulateOptions = {}): SystemModelSimulationResult</code></pre>
 <p>Simulate a system model (Wolfram <code>SystemModelSimulate</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>SystemModelSimulate(model, tspan?, options?)</code> integrates the model descriptor — the general nonlinear ODE <code>{ rhs, x0, output?, jac?, parameters?, method? }</code> — over <code>[0, tmax]</code> or the explicit span with <code>RK45</code>, <code>Rosenbrock</code>, <code>RODAS</code>, <code>BDF</code>, <code>Radau</code>, <code>Stiffb</code> or <code>Stiffr</code>.</li><li>The result carries the time grid, the trajectory <code>y</code> and the outputs; <code>options.method</code> and the solver tolerances tune the run.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A first-order decay over unit time, ending near <code>1/e</code>:</p>
 <pre><code class="language-ts">const r = SystemModelSimulate({ rhs: (t, x) =&gt; [-x[0]], x0: [1] }, [0, 1]);
 r.y.at(-1)[0]; // =&gt; 0.36787944196067457</code></pre>
-<h2>See Also</h2>
-<p><code>solveIvp</code> runs the bare system, and <code>WorkingPrecision</code>-style options carry the tolerances.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../s-2/solveIvp.html"><code>solveIvp</code></a> runs the bare system, and <a href="../t-w/WorkingPrecision.html"><code>WorkingPrecision</code></a>-style options carry the tolerances.</p>
 </div>
 </body>
 </html>

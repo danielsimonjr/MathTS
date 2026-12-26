@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">arith-dispatch</a> &rsaquo; add</div>
 </header>
-<h1>add</h1>
+<h1 id="add">add</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/arith-dispatch/add-subtract.ts"><code>arithmetic/src/arith-dispatch/add-subtract.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,21 +60,47 @@ add(a: number, b: bigint): number
 add(a: Complex, b: Complex): Complex
 add(a: Fraction, b: Fraction): Fraction
 add(a: BigNumber, b: BigNumber): BigNumber
-add(a: UnitInstance, b: UnitInstance): UnitInstance</code></pre>
+add(a: UnitInstance, b: UnitInstance): UnitInstance
+add(a: Dual, b: Dual): Dual
+add(a: Dual, b: number): Dual
+add(a: number, b: Dual): Dual
+add(a: number, b: Complex): Complex
+add(a: Complex, b: number): Complex
+add(a: number, b: Fraction): Fraction
+add(a: Fraction, b: number): Fraction
+add(a: number, b: BigNumber): BigNumber
+add(a: BigNumber, b: number): BigNumber
+add(a: NumberTypedArray, b: NumberTypedArray): Float64Array
+add(a: number[], b: number[]): number[]
+add(a: number[], b: number): number[]
+add(a: number, b: number[]): number[]
+add(a: DenseMatrix, b: DenseMatrix): DenseMatrix
+add(a: SparseMatrix, b: SparseMatrix): SparseMatrix
+add(a: DenseMatrix, b: number): DenseMatrix
+add(a: number, b: DenseMatrix): DenseMatrix
+add(a: SparseMatrix, b: number): SparseMatrix
+add(a: number, b: SparseMatrix): SparseMatrix
+add(a: DenseMatrix, b: number[]): DenseMatrix
+add(a: number[], b: DenseMatrix): DenseMatrix
+add(a: SparseMatrix, b: number[]): DenseMatrix
+add(a: number[], b: SparseMatrix): DenseMatrix
+add(a: DenseMatrix, b: SparseMatrix): DenseMatrix
+add(a: SparseMatrix, b: DenseMatrix): DenseMatrix
+add(a: unknown, b: unknown, ...rest: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../m-s/subtract.html"><code>subtract</code></a></p>
 <p>Polymorphic addition for numbers, exact types, matrices, and collections.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>add(a, b)</code> returns <code>a + b</code> for numbers, <code>bigint</code>, <code>Complex</code>, <code>Fraction</code>, <code>BigNumber</code>, <code>Unit</code>, and <code>Dual</code> operands.</li><li>Mixed numeric types coerce through the active number configuration; two arrays or matrices add element-wise.</li><li>More than two arguments fold pairwise through the binary <code>add</code>.</li><li>Invalid scalar operands throw <code>TypeError: add: unexpected type …</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">add(1, 2); // =&gt; 3
 add(0.1, 0.2); // =&gt; 0.30000000000000004</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">add([1, 2], [3, 4]); // =&gt; [4, 6]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">add(1, 2, 3, 4); // =&gt; 10</code></pre>
-<h2>See Also</h2>
-<p><code>subtract</code>, <code>sum</code>, <code>multiply</code>, and <code>unaryPlus</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../m-s/subtract.html"><code>subtract</code></a>, <a href="../m-s/sum.html"><code>sum</code></a>, <a href="../m-s/multiply.html"><code>multiply</code></a>, and <a href="../t-v/unaryPlus.html"><code>unaryPlus</code></a>.</p>
 </div>
 </body>
 </html>

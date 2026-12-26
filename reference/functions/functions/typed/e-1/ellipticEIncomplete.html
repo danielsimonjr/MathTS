@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; ellipticEIncomplete</div>
 </header>
-<h1>ellipticEIncomplete</h1>
+<h1 id="ellipticeincomplete">ellipticEIncomplete</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/special/carlson.ts"><code>functions/src/typed/special/carlson.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -58,12 +58,15 @@ ellipticEIncomplete(args_0: Float64Array&lt;ArrayBufferLike&gt;, args_1: Float64
 ellipticEIncomplete(...args: unknown[]): number | Float64Array&lt;ArrayBufferLike&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/carlsonRC.html"><code>carlsonRC</code></a> · <a href="../c-1/carlsonRD.html"><code>carlsonRD</code></a> · <a href="../c-1/carlsonRF.html"><code>carlsonRF</code></a> · <a href="../c-1/carlsonRJ.html"><code>carlsonRJ</code></a> · <a href="ellipticF.html"><code>ellipticF</code></a> · <a href="ellipticPi.html"><code>ellipticPi</code></a></p>
 <p>Incomplete elliptic integral of the second kind <code>E(phi, m)</code>.</p>
-<h2>Details</h2>
-<ul><li><code>phi</code>, <code>m</code> — Amplitude and parameter.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li>Pass the amplitude in radians followed by the parameter <code>m = k²</code>. The complete integral uses amplitude <code>π/2</code>. When <code>m = 0</code> the integral equals the amplitude.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ellipticEIncomplete(0.5, 0.5); // =&gt; 0.48991095979251725</code></pre>
-<h2>See Also</h2>
+<h3 id="properties-and-relations">Properties and Relations</h3>
+<p>Recover the complete integral at amplitude <code>π/2</code>.</p>
+<pre><code class="language-ts">ellipticEIncomplete(Math.PI / 2, 0.5) - ellipticE(0.5); // =&gt; 0</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="ellipticF.html"><code>ellipticF</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; FiniteFieldIndex</div>
 </header>
-<h1>FiniteFieldIndex</h1>
+<h1 id="finitefieldindex">FiniteFieldIndex</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/finite-fields/finite-field-maps.ts"><code>functions/src/cas/finite-fields/finite-field-maps.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">FiniteFieldIndex(a: FiniteFieldValue): number | bigint</code></pre>
 <p><strong>See Also:</strong> <a href="FiniteFieldElementNorm.html"><code>FiniteFieldElementNorm</code></a> · <a href="FiniteFieldElementPrimitiveQ.html"><code>FiniteFieldElementPrimitiveQ</code></a> · <a href="FiniteFieldElementTrace.html"><code>FiniteFieldElementTrace</code></a> · <a href="FiniteFieldEmbedding.html"><code>FiniteFieldEmbedding</code></a> · <a href="../f-2/FrobeniusAutomorphism.html"><code>FrobeniusAutomorphism</code></a> · <a href="../f-2/FromFiniteField.html"><code>FromFiniteField</code></a> · <a href="../f-2/FromFiniteFieldIndex.html"><code>FromFiniteFieldIndex</code></a> · <a href="../t-z/ToFiniteField.html"><code>ToFiniteField</code></a></p>
 <p>The index of an element in its field.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>FiniteFieldIndex(a)</code> maps an element to its index: in the polynomial representation <code>c0 + c1*g + c2*g^2 + ...</code> maps to <code>c0 + c1*p + c2*p^2 + ...</code>; in the exponential representation 0 has index 0 and <code>g^k</code> has index <code>k + 1</code> for <code>k</code> from 0 to <code>p^d - 2</code>.</li><li>Returns a number, or a bigint above 2^53 - 1.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">FiniteFieldIndex(FiniteField(5, 'x^2 + 2').element([3, 4])); // =&gt; 23</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-2/FromFiniteFieldIndex.html"><code>FromFiniteFieldIndex</code></a>, <a href="../t-z/ToFiniteField.html"><code>ToFiniteField</code></a>, <a href="../f-2/FromFiniteField.html"><code>FromFiniteField</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; dstack</div>
 </header>
-<h1>dstack</h1>
+<h1 id="dstack">dstack</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/array-manipulation/stacking.ts"><code>functions/src/typed/array-manipulation/stacking.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">dstack(arrays: readonly ArrayManipulationInput[]): ArrayManipulationOutput</code></pre>
 <p><strong>See Also:</strong> <a href="../c-3/columnStack.html"><code>columnStack</code></a> · <a href="../c-3/concatenate.html"><code>concatenate</code></a> · <a href="../h-3/hstack.html"><code>hstack</code></a> · <a href="../s-2/stack.html"><code>stack</code></a> · <a href="../u-v/vertcat.html"><code>vertcat</code></a> · <a href="../u-v/vstack.html"><code>vstack</code></a></p>
 <p>Stack arrays depth-wise along axis 2 (<code>numpy.dstack</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>arrays</code> — Sequence of arrays; 0-D promotes to <code>[1, 1, 1]</code>, 1-D to <code>[1, n, 1]</code>, 2-D to <code>[m, n, 1]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">dstack([
   [
     [1, 2],
@@ -70,7 +70,7 @@ th { background: var(--surface); }
     [7, 8],
   ],
 ]); // =&gt; [[[1, 5], [2, 6]], [[3, 7], [4, 8]]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../h-3/hstack.html"><code>hstack</code></a> and <a href="../u-v/vstack.html"><code>vstack</code></a> join the first two axes.</p>
 </div>
 </body>

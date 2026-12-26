@@ -48,20 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; nlmefit</div>
 </header>
-<h1>nlmefit</h1>
+<h1 id="nlmefit">nlmefit</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/regression-fits/mixed-effects.ts"><code>functions/src/numeric/regression-fits/mixed-effects.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">nlmefit(X: SplineVectorInput, y: SplineVectorInput, group: readonly (string | number)[], V: readonly (readonly number[])[] | null, model: MixedEffectsModel&lt;number&gt;, beta0: SplineVectorInput, options?: NlmefitOptions): MixedEffectsResult
-nlmefit(X: readonly (readonly number[])[], y: SplineVectorInput, group: readonly (string | number)[], V: readonly (readonly number[])[] | null, model: MixedEffectsModel&lt;number[]&gt;, beta0: SplineVectorInput, options?: NlmefitOptions): MixedEffect...
-nlmefit(X: PredictorInput, y: SplineVectorInput, group: readonly (string | number)[], V: readonly (readonly number[])[] | null, model: MixedEffectsModel&lt;number&gt; | MixedEffectsModel&lt;number[]&gt;, beta0: SplineVectorInput, options: NlmefitOptions = ...</code></pre>
+nlmefit(X: readonly (readonly number[])[], y: SplineVectorInput, group: readonly (string | number)[], V: readonly (readonly number[])[] | null, model: MixedEffectsModel&lt;number[]&gt;, beta0: SplineVectorInput, options?: NlmefitOptions): MixedEffectsResult</code></pre>
 <p><strong>See Also:</strong> <a href="nlmefitsa.html"><code>nlmefitsa</code></a></p>
 <p>Nonlinear mixed-effects model fit by Lindstrom-Bates (MATLAB <code>nlmefit</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>nlmefit(X, y, group, V, model, beta0, options?)</code> fits the nonlinear model <code>(phi, x, v) =&gt; y</code> whose parameters split into the fixed effects <code>beta0</code> and per-group random effects selected by <code>options.reParamsSelect</code>, maximizing the likelihood by the Lindstrom &amp; Bates 1990 alternating procedure.</li><li><code>V</code> carries group predictors (or <code>null</code>); the result holds <code>beta</code>, the random-effects covariance, per-group effects and the statistics — <code>fit.stats.logl</code> among them — with <code>covPattern</code>, <code>paramTransform</code>, <code>approximationType</code>, <code>maxIter</code> and <code>tol</code> tuning the fit.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Two subjects with one random slope:</p>
 <pre><code class="language-ts">const fit = nlmefit(
   [0, 1, 2, 3, 0, 1, 2, 3],
@@ -74,8 +73,8 @@ nlmefit(X: PredictorInput, y: SplineVectorInput, group: readonly (string | numbe
 );
 fit.beta; // =&gt; [1.2750000000000177, 0.8499999999999627]
 fit.stats.logl; // =&gt; 5.364834897071383</code></pre>
-<h2>See Also</h2>
-<p><code>nlmefitsa</code> runs the SAEM sampler instead, and <code>nlinfit</code> fits without groups.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="nlmefitsa.html"><code>nlmefitsa</code></a> runs the SAEM sampler instead, and <a href="nlinfit.html"><code>nlinfit</code></a> fits without groups.</p>
 </div>
 </body>
 </html>

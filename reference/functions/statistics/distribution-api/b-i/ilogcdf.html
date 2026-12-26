@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-api</a> &rsaquo; ilogcdf</div>
 </header>
-<h1>ilogcdf</h1>
+<h1 id="ilogcdf">ilogcdf</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-api/dispatch.ts"><code>statistics/src/distribution-api/dispatch.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -57,12 +57,12 @@ th { background: var(--surface); }
 ilogcdf(dist: Distribution, logp: readonly f64[] | Float64Array): f64[]</code></pre>
 <p><strong>See Also:</strong> <a href="ccdf.html"><code>ccdf</code></a> · <a href="cdf.html"><code>cdf</code></a> · <a href="centralMomentGeneratingFunction.html"><code>centralMomentGeneratingFunction</code></a> · <a href="characteristicFunction.html"><code>characteristicFunction</code></a> · <a href="cumulant.html"><code>cumulant</code></a> · <a href="cumulantGeneratingFunction.html"><code>cumulantGeneratingFunction</code></a> · <a href="factorialMomentGeneratingFunction.html"><code>factorialMomentGeneratingFunction</code></a> · <a href="hazardFunction.html"><code>hazardFunction</code></a></p>
 <p>Inverse of the log cdf: <code>x</code> with <code>log P(X &lt;= x) = lp</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ilogcdf(dist, lp)</code> reads the quantile from the log probability directly, so a far-tail <code>lp</code> like -745 never underflows on the way.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ilogcdf(normalDist(0, 1), Math.log(0.975)); // =&gt; 1.959963984540054</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="inverseCDF.html"><code>inverseCDF</code></a> takes the plain probability.</p>
 </div>
 </body>

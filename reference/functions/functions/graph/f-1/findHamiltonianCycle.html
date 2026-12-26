@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; findHamiltonianCycle</div>
 </header>
-<h1>findHamiltonianCycle</h1>
+<h1 id="findhamiltoniancycle">findHamiltonianCycle</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1659/paths-cycles-covers.ts"><code>functions/src/graph/parity-1659/paths-cycles-covers.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">findHamiltonianCycle(input: GraphInput, options: HamiltonianOptions = {}): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/allCycles.html"><code>allCycles</code></a> · <a href="../a-b/allPaths.html"><code>allPaths</code></a> · <a href="../c/canonicalGraph.html"><code>canonicalGraph</code></a> · <a href="../c/chromaticPolynomial.html"><code>chromaticPolynomial</code></a> · <a href="findEulerianCycle.html"><code>findEulerianCycle</code></a> · <a href="findIndependentVertexSet.html"><code>findIndependentVertexSet</code></a> · <a href="findVertexCover.html"><code>findVertexCover</code></a> · <a href="../i-1/isHamiltonianGraph.html"><code>isHamiltonianGraph</code></a></p>
 <p>Find a cycle that visits every vertex exactly once.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Uses an exact bitmask dynamic program for up to 20 vertices and an ordered backtracking search with a step budget above that.</li><li>Returns the vertex sequence with the first vertex repeated at the end, or an empty array when no such cycle exists.</li><li><code>options.maxSteps</code> bounds the backtracking search, and <code>options.directed</code> selects the reading of a matrix.</li><li>The problem is NP-complete, so a non-empty answer is a witness while an empty answer at the step budget only means the search gave up.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">findHamiltonianCycle(cycleGraph(4)); // =&gt; [0,3,2,1,0]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-1/isHamiltonianGraph.html"><code>isHamiltonianGraph</code></a>, <a href="findEulerianCycle.html"><code>findEulerianCycle</code></a>, <a href="findHamiltonianPath.html"><code>findHamiltonianPath</code></a>.</p>
 </div>
 </body>

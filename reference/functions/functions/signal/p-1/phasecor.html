@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; phasecor</div>
 </header>
-<h1>phasecor</h1>
+<h1 id="phasecor">phasecor</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/smoothing-extra.ts"><code>functions/src/signal/filters/smoothing-extra.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/smoothing-extra.ts"><code>signal/src/signal/filters/smoothing-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">phasecor(phasevec: RealSeq, opts?: UnwrapPhaseOptions): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../g-h/hampel.html"><code>hampel</code></a> · <a href="../m-1/medfilt1.html"><code>medfilt1</code></a> · <a href="../m-1/medfilt2d.html"><code>medfilt2d</code></a> · <a href="../m-1/multirate.html"><code>multirate</code></a> · <a href="phase.html"><code>phase</code></a> · <a href="../r-1/resamplePoly.html"><code>resamplePoly</code></a> · <a href="../s-1/savgolCoeffs.html"><code>savgolCoeffs</code></a> · <a href="../s-1/savgolFilter.html"><code>savgolFilter</code></a></p>
 <p>Unwrap elementwise phases.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>phasecor(phasevec)</code> removes the <code>2π</code> jumps of consecutive phases so the sequence becomes continuous, matching PTC Mathcad <code>phasecor</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">phasecor([0, 3, -3, 6]); // =&gt; [0, 3, 3.2831853071795862, 6]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-1/phase.html"><code>phase</code></a> is the plain phase, and <a href="../u-v/unwrap.html"><code>unwrap</code></a> is the general unwrap with a period.</p>
 </div>
 </body>

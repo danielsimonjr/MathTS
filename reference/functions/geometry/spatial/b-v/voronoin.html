@@ -48,17 +48,17 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">spatial</a> &rsaquo; voronoin</div>
 </header>
-<h1>voronoin</h1>
+<h1 id="voronoin">voronoin</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/spatial/voronoi-nd.ts"><code>geometry/src/spatial/voronoi-nd.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">voronoin(pointsInput: NativeMatrixInput&lt;number[][]&gt;): VoronoinResult</code></pre>
 <p>MATLAB-parity <code>voronoin</code>: N-D Voronoi vertices and regions.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>{ vertices, regions }</code> in MATLAB convention: vertex index <code>0</code> is the point at infinity (<code>[Infinity, …, Infinity]</code>), finite circumcenters occupy indices <code>1..m</code>.</li><li><code>regions[i]</code> lists the vertex indices of the cell of input point <code>i</code>; a region containing <code>0</code> is unbounded.</li><li>Vertices are the circumcenters of the Delaunay simplices of the generator set (the exact dual).</li><li>The structured SciPy-parity class with <code>ridge_points</code> and <code>ridge_vertices</code> is <code>Voronoi</code> (no page of its own).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const v = voronoin([
   [0, 0],
   [2, 0],
@@ -68,8 +68,8 @@ th { background: var(--surface); }
 v.regions; // =&gt; [[0, 1, 2], [0, 1], [0, 1, 2], [0, 2]]
 v.regions[1]; // =&gt; [0, 1]</code></pre>
 <p>Every region starts at <code>0</code>, the vertex at infinity: all four cells of a square set are open.</p>
-<h2>See Also</h2>
-<p><code>delaunayn</code> and <code>convhulln</code> are the other MATLAB-parity wrappers; <code>voronoi</code> (hulls-tessellation) and <code>voronoiDiagram</code> (shapes) are the 2-D forms.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="delaunayn.html"><code>delaunayn</code></a> and <a href="convhulln.html"><code>convhulln</code></a> are the other MATLAB-parity wrappers; <a href="../../hulls-tessellation/a-v/voronoi.html"><code>voronoi</code></a> (hulls-tessellation) and <a href="../../shapes/p-x/voronoiDiagram.html"><code>voronoiDiagram</code></a> (shapes) are the 2-D forms.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; ComposeSeries</div>
 </header>
-<h1>ComposeSeries</h1>
+<h1 id="composeseries">ComposeSeries</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/series/series-data.ts"><code>functions/src/cas/series/series-data.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ComposeSeries(...series: SeriesData[]): SeriesData</code></pre>
 <p><strong>See Also:</strong> <a href="../b/BigO.html"><code>BigO</code></a> · <a href="../i-1/InverseSeries.html"><code>InverseSeries</code></a> · <a href="../s-1/Series.html"><code>Series</code></a> · <a href="../s-1/SeriesCoefficient.html"><code>SeriesCoefficient</code></a> · <a href="../s-1/SeriesNormal.html"><code>SeriesNormal</code></a></p>
 <p>The composition of power series.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ComposeSeries(s1, s2, ...)</code> gives the series of the composition; the constant term of each series must be the center of the series before it.</li><li>The result holds the variable of the last series.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ComposeSeries(Series('exp(x)', ['x', 0, 3]), Series('sin(x)', ['x', 0, 3])).toString(); // =&gt; '1 + x + x^2/2 + O(x^4)'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-1/InverseSeries.html"><code>InverseSeries</code></a>, <a href="../s-1/Series.html"><code>Series</code></a>, <a href="../b/BigO.html"><code>BigO</code></a>.</p>
 </div>
 </body>

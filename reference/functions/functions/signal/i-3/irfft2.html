@@ -48,25 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; irfft2</div>
 </header>
-<h1>irfft2</h1>
+<h1 id="irfft2">irfft2</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/fft-helpers.ts"><code>functions/src/signal/fft-helpers.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/fft-helpers.ts"><code>signal/src/signal/fft-helpers.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">irfft2(spec: ComplexSplit&lt;number[][]&gt;, sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): number[][]
-irfft2(spec: unknown, sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): unknown
 irfft2(spec: unknown, sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../f-1/fft2.html"><code>fft2</code></a> · <a href="../f-1/fftfreq.html"><code>fftfreq</code></a> · <a href="../f-1/fftn.html"><code>fftn</code></a> · <a href="../f-1/fftshift.html"><code>fftshift</code></a> · <a href="../g-h/hfft.html"><code>hfft</code></a> · <a href="../g-h/hfft2.html"><code>hfft2</code></a> · <a href="../g-h/hfftn.html"><code>hfftn</code></a> · <a href="../i-1/ifft2.html"><code>ifft2</code></a></p>
 <p>2-D inverse real FFT.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>irfft2(spec, s?, axes?, norm?)</code> rebuilds the real matrix from the <code>rfft2</code> half-spectrum, matching <code>numpy.fft.irfft2</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">irfft2([
   [1, 2],
   [3, 4],
 ]); // =&gt; [[2.5, -0.5], [-1, 0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r-1/rfft2.html"><code>rfft2</code></a> is the forward transform.</p>
 </div>
 </body>

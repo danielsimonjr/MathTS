@@ -48,26 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; SquareMatrixQ</div>
 </header>
-<h1>SquareMatrixQ</h1>
+<h1 id="squarematrixq">SquareMatrixQ</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/special-matrices/matrix-predicates.ts"><code>matrix/src/operations/special-matrices/matrix-predicates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">SquareMatrixQ(expr: unknown): boolean</code></pre>
-<p><strong>See Also:</strong> <a href="../a-b/AntihermitianMatrixQ.html"><code>AntihermitianMatrixQ</code></a> · <a href="../a-b/AntisymmetricMatrixQ.html"><code>AntisymmetricMatrixQ</code></a> · <a href="../d/DiagonalMatrixQ.html"><code>DiagonalMatrixQ</code></a> · <a href="../d/DiagonalizableMatrixQ.html"><code>DiagonalizableMatrixQ</code></a> · <a href="../g-i/HermitianMatrixQ.html"><code>HermitianMatrixQ</code></a> · <a href="../g-i/IndefiniteMatrixQ.html"><code>IndefiniteMatrixQ</code></a> · <a href="../j-l/LowerTriangularMatrixQ.html"><code>LowerTriangularMatrixQ</code></a> · <a href="../m-n/NegativeDefiniteMatrixQ.html"><code>NegativeDefiniteMatrixQ</code></a></p>
+<p><strong>See Also:</strong> <a href="../a-b/AntihermitianMatrixQ.html"><code>AntihermitianMatrixQ</code></a> · <a href="../a-b/AntisymmetricMatrixQ.html"><code>AntisymmetricMatrixQ</code></a> · <a href="../d/DiagonalMatrixQ.html"><code>DiagonalMatrixQ</code></a> · <a href="../d/DiagonalizableMatrixQ.html"><code>DiagonalizableMatrixQ</code></a> · <a href="../f-h/HermitianMatrixQ.html"><code>HermitianMatrixQ</code></a> · <a href="../i-j/IndefiniteMatrixQ.html"><code>IndefiniteMatrixQ</code></a> · <a href="../l/LowerTriangularMatrixQ.html"><code>LowerTriangularMatrixQ</code></a> · <a href="../n-o/NegativeDefiniteMatrixQ.html"><code>NegativeDefiniteMatrixQ</code></a></p>
 <p>Test whether a value is a nonempty square 2-D array or matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>SquareMatrixQ(expr)</code> returns <code>true</code> for a nonempty 2-D array whose rows all have the row count as their length — matrices of the package (<code>DenseMatrix</code>, <code>SparseMatrix</code>, boxed descriptors) included — and <code>false</code> otherwise.</li><li>Nested containers inside the rows disqualify the input.</li></ul>
-<h2>Options</h2>
-<ul><li>None.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">SquareMatrixQ([
   [1, 2],
   [3, 4],
 ]); // =&gt; true
 SquareMatrixQ([[1, 2]]); // =&gt; false</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d/DiagonalMatrixQ.html"><code>DiagonalMatrixQ</code></a> tests the structure after the shape, and <code>MatrixQ</code> in <code>functions</code> tests the numeric type.</p>
 </div>
 </body>

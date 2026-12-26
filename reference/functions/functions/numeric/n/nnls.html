@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; nnls</div>
 </header>
-<h1>nnls</h1>
+<h1 id="nnls">nnls</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/optimizers/nnls.ts"><code>functions/src/numeric/optimizers/nnls.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">nnls(AInput: NativeMatrixInput&lt;number[][]&gt;, bInput: ScientificVector, opts?: NnlsOptions): NnlsResult</code></pre>
 <p><strong>See Also:</strong> <a href="../l-1/lsqBounded.html"><code>lsqBounded</code></a></p>
 <p>Lawson-Hanson non-negative least squares.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>nnls(A, b, opts?)</code> minimizes <code>||A x - b||_2</code> with the constraint <code>x &gt;= 0</code> exactly, by the active-set algorithm of Lawson and Hanson; negative coordinates pin to zero.</li><li>The result <code>{ x, residual }</code> carries the solution and the residual norm; <code>opts.tol</code> (default <code>1e-10</code>) and <code>opts.maxIter</code> bound the loop.</li><li><a href="../l-1/lsqBounded.html"><code>lsqBounded</code></a> is the generalization to both-side boxes.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A right-hand side forcing one coordinate negative pins it to zero:</p>
 <pre><code class="language-ts">nnls(
   [
@@ -68,8 +68,8 @@ th { background: var(--surface); }
   ],
   [-1, 2]
 ); // =&gt; { x: [0, 2], residual: 1 }</code></pre>
-<h2>See Also</h2>
-<p><code>lsqBounded</code> adds upper bounds, and <code>lsqLinear</code>/<code>lsqlin</code> the full constraint sets.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../l-1/lsqBounded.html"><code>lsqBounded</code></a> adds upper bounds, and <a href="../l-1/lsqLinear.html"><code>lsqLinear</code></a>/<a href="../l-1/lsqlin.html"><code>lsqlin</code></a> the full constraint sets.</p>
 </div>
 </body>
 </html>

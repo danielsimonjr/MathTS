@@ -48,21 +48,30 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imageAlign</div>
 </header>
-<h1>imageAlign</h1>
+<h1 id="imagealign">imageAlign</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-features/feature-match.ts"><code>functions/src/image/img-features/feature-match.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-features/feature-match.ts"><code>image/src/img-features/feature-match.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">imageAlign&lt;T extends RasterImage&gt;(reference: RasterImage, image: T, options: ImageAlignOptions = {}): T</code></pre>
-<p><strong>See Also:</strong> <a href="imageCorrespondingPoints.html"><code>imageCorrespondingPoints</code></a> · <a href="../i-2/imageStitch.html"><code>imageStitch</code></a></p>
+<pre><code class="language-ts">imageAlign&lt;T extends RasterImage&gt;(reference: RasterImage, image: T, options?: ImageAlignOptions): T</code></pre>
+<p><strong>See Also:</strong> <a href="imageCorrespondingPoints.html"><code>imageCorrespondingPoints</code></a> · <a href="../i-3/imageStitch.html"><code>imageStitch</code></a></p>
 <p>Registers one image onto a reference (Wolfram <code>ImageAlign</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imageAlign(reference, image, options?)</code> matches corresponding points (default model <code>'similarity'</code>), fits the transform, and warps <code>image</code> onto the reference size with <code>options.resampling</code> (default <code>'bilinear'</code>) and background <code>options.background</code> (default <code>0</code>).</li><li>Images without enough common detail throw a <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Possible Issues</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<p>Use two copies of a textured frame so the fitted translation is zero.</p>
+<pre><code class="language-ts">const frame = Array.from({ length: 48 }, (_, i) =&gt;
+  Array.from({ length: 48 }, (_, j) =&gt; Math.sin(i * i + j * j * j))
+);
+
+const result = imageAlign(frame, frame, { transformation: 'translation', seed: 1 });
+result.length; // =&gt; 48
+Math.abs(result[5][5] - frame[5][5]) &lt; 1e-10; // =&gt; true</code></pre>
+<h3 id="possible-issues">Possible Issues</h3>
 <p>The registration needs at least the minimum pairs of the chosen transformation model, so tiny identical copies can error out before fitting.</p>
-<h2>See Also</h2>
-<p><a href="imageCorrespondingPoints.html"><code>imageCorrespondingPoints</code></a> reports the match quality, and <a href="../i-2/imageStitch.html"><code>imageStitch</code></a> aligns a whole list.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="imageCorrespondingPoints.html"><code>imageCorrespondingPoints</code></a> reports the match quality, and <a href="../i-3/imageStitch.html"><code>imageStitch</code></a> aligns a whole list.</p>
 </div>
 </body>
 </html>

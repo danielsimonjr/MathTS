@@ -48,23 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">process-distributions</a> &rsaquo; reliabilityDist</div>
 </header>
-<h1>reliabilityDist</h1>
+<h1 id="reliabilitydist">reliabilityDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/process-distributions/reliability-distribution.ts"><code>statistics/src/process-distributions/reliability-distribution.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">reliabilityDist(system: CoherentSystemSpec, components: readonly Distribution[]): Distribution</code></pre>
 <p>Distribution of the time to failure of a system of independent components.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The system is <code>'series'</code>, <code>'parallel'</code>, <code>{ kind: 'kOfN', k }</code>, <code>{ kind: 'minCutSets', n, cutSets }</code> or <code>{ kind: 'structure', n, evaluate }</code>.</li><li><code>evaluate</code> receives the component states (1 works) and returns 1 or 0; it takes the place of the Boolean expression of Wolfram. A general structure has at most 16 components.</li><li>The components must be continuous distributions on non-negative numbers. The moments come from quadrature of the survival function.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const parts = [exponentialDist(1), exponentialDist(2)];
 reliabilityDist('series', parts).mean; // =&gt; 0.3333333333333333
 reliabilityDist('parallel', parts).mean; // =&gt; 1.1666666666666665
 const parts3 = [exponentialDist(1), exponentialDist(2), exponentialDist(3)];
 reliabilityDist({ kind: 'kOfN', k: 2 }, parts3).mean; // =&gt; 0.45</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="stationaryDist.html"><code>stationaryDist</code></a> gives the long run of a process; <a href="../../distribution-api/b-i/hazardFunction.html"><code>hazardFunction</code></a> rates the fitted lifetime.</p>
 </div>
 </body>

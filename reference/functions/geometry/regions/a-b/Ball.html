@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; Ball</div>
 </header>
-<h1>Ball</h1>
+<h1 id="ball">Ball</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/primitives.ts"><code>geometry/src/regions/primitives.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,21 +56,21 @@ th { background: var(--surface); }
 <pre><code class="language-ts">Ball(center?: readonly number[], radius?: number): RegionObject</code></pre>
 <p><strong>See Also:</strong> <a href="../c/Circle.html"><code>Circle</code></a> · <a href="../d-f/Disk.html"><code>Disk</code></a> · <a href="../g-h/HalfLine.html"><code>HalfLine</code></a> · <a href="../i-l/ImplicitRegion.html"><code>ImplicitRegion</code></a> · <a href="../i-l/InfiniteLine.html"><code>InfiniteLine</code></a> · <a href="../m-n/MeshRegion.html"><code>MeshRegion</code></a> · <a href="../o-p/Polygon.html"><code>Polygon</code></a> · <a href="../r-1/RegularPolygon.html"><code>RegularPolygon</code></a></p>
 <p>Filled <code>d</code>-dimensional ball (Mathematica <code>Ball</code> parity; defaults to the 3-D unit ball).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>measure()</code> is the exact <code>d</code>-ball volume <code>pi^(d/2) / Gamma(d/2 + 1) <em> r^d</code>; <code>boundaryMeasure()</code> is <code>d </em> measure() / r</code> (the surface area).</li><li><code>signedDistance(p) = ||p - center|| - r</code>: negative inside, <code>0</code> on the boundary, positive outside.</li><li>Center defaults to <code>[0, 0, 0]</code> and radius to <code>1</code>; both must be finite and the radius positive.</li><li>Implements the full <code>RegionObject</code> contract: <code>contains</code>, <code>bounds</code>, <code>sample</code> (uniform by volume).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">Ball().measure(); // =&gt; 4.188790204786391
 Ball([0, 0, 0], 2).measure(); // =&gt; 33.51032163829113
 Ball([0, 0, 0], 2).dimension; // =&gt; 3</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">Ball([1, 1, 1], 1).contains([1, 1, 2]); // =&gt; true
 Ball([1, 1, 1], 1).signedDistance([1, 1, 1]); // =&gt; -1</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">surfaceArea(Ball([0, 0, 0], 1)); // =&gt; 12.566370614359174
 volume(Ball([0, 0, 0], 1)); // =&gt; 4.188790204786391</code></pre>
-<h2>See Also</h2>
-<p><code>Disk</code>, <code>Circle</code>, and <code>sphere</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../d-f/Disk.html"><code>Disk</code></a>, <a href="../c/Circle.html"><code>Circle</code></a>, and <a href="../s/sphere.html"><code>sphere</code></a>.</p>
 </div>
 </body>
 </html>

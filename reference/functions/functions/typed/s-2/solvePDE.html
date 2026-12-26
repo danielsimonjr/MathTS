@@ -48,27 +48,26 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; solvePDE</div>
 </header>
-<h1>solvePDE</h1>
+<h1 id="solvepde">solvePDE</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/numeric/other.ts"><code>functions/src/typed/numeric/other.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">solvePDE(pde: { alpha: f64 }, domain: { L: f64; nx: i32; nt: i32; T: f64 }, bc: { left: f64; right: f64; initial: (x: f64) =&gt; f64 }, options?: { allowUnstable?: boolean }): { x: number[]; u: number[] }
-solvePDE(pde: { alpha: NumericOrUnit }, domain: { L: NumericOrUnit; nx: i32; nt: i32; T: NumericOrUnit }, bc: { left: NumericOrUnit; right: NumericOrUnit; initial: | ((x: f64) =&gt; NumericOrUnit) | ((x: UnitInstance) =&gt; NumericOrUnit) | ((x: Numer...
-solvePDE(pde: { alpha: NumericOrUnit }, domain: { L: NumericOrUnit; nx: i32; nt: i32; T: NumericOrUnit }, bc: { left: NumericOrUnit; right: NumericOrUnit; initial: (x: never) =&gt; unknown; }, options?: { allowUnstable?: boolean }): { x: number[]; ...</code></pre>
+<pre><code class="language-ts">solvePDE(pde: { alpha: f64; }, domain: { L: f64; nx: i32; nt: i32; T: f64; }, bc: { left: f64; right: f64; initial: (x: f64) =&gt; f64; }, options?: { allowUnstable?: boolean; }): { x: number[]; u: number[]; }
+solvePDE(pde: { alpha: NumericOrUnit; }, domain: { L: NumericOrUnit; nx: i32; nt: i32; T: NumericOrUnit; }, bc: { left: NumericOrUnit; right: NumericOrUnit; initial: ((x: f64) =&gt; NumericOrUnit) | ((x: UnitInstance) =&gt; NumericOrUnit) | ((x: NumericOrUnit) =&gt; NumericOrUnit); }, options?: { allowUnstable?: boolean; }): { x: number[]; u: number[]; } | UnitPDESolution</code></pre>
 <p><strong>See Also:</strong> <a href="../c-2/chebyshevApprox.html"><code>chebyshevApprox</code></a> · <a href="../l-3/linprog.html"><code>linprog</code></a> · <a href="../n-2/nullspace.html"><code>nullspace</code></a> · <a href="../p-1/padeApproximant.html"><code>padeApproximant</code></a> · <a href="../q/quadprog.html"><code>quadprog</code></a> · <a href="../r-1/rank.html"><code>rank</code></a> · <a href="../r-1/residue.html"><code>residue</code></a></p>
 <p>Solve the 1-D heat equation with an explicit scheme on a fixed grid.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>pde</code> — <code>{ alpha }</code> diffusivity.</li><li><code>domain</code> — <code>{ L, nx, nt, T }</code> geometry and time steps.</li><li><code>bc</code> — <code>{ left, right, initial }</code> boundary data.</li><li><code>options</code> — <code>{ allowUnstable }</code> guards the CFL condition.</li><li>Returns <code>{ x, u }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const s = solvePDE(
   { alpha: 1 },
   { L: 1, nx: 3, nt: 2, T: 0.1 },
   { left: 0, right: 0, initial: (x) =&gt; 1 }
 );
 s.x.length; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../o/odeAdaptiveStep.html"><code>odeAdaptiveStep</code></a> for ODEs.</p>
 </div>
 </body>

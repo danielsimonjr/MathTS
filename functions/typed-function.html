@@ -59,18 +59,18 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   <p class="cat-desc">typed-function helpers for runtime dispatch</p>
 </header>
 
-<input type="text" class="search-box" id="search" placeholder="Filter @danielsimonjr/mathts-typed-function..." oninput="filterFuncs()">
-<h2 class="cat-heading" id="cat--root-">(root) <span class="cat-count">24</span></h2>
+<input type="text" class="search-box" aria-label="Filter @danielsimonjr/mathts-typed-function" placeholder="Filter @danielsimonjr/mathts-typed-function..." oninput="filterFuncs(this.value)">
+<h2 class="cat-heading" id="cat--root-">(root) <span class="cat-count">35</span></h2>
 <div class="func-card" id="buildSignature" data-name="buildsignature">
-  <div class="func-name">buildSignature</div>
+  <div class="func-name"><a href="../reference/functions/packages/typed-function/(root)/b-p/buildSignature.html">buildSignature</a></div>
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">buildSignature(…)</div>
+    <div class="example">(...types: string[]): string</div>
   </div>
 </div>
 <div class="func-card" id="create" data-name="create">
-  <div class="func-name">create</div>
+  <div class="func-name"><a href="../reference/functions/core/typed-function/c-t/create.html">create</a></div>
   <div class="func-desc">compat</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
@@ -78,216 +78,75 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
   </div>
 </div>
 <div class="func-card" id="createRobustSubtypeTest" data-name="createrobustsubtypetest">
-  <div class="func-name">createRobustSubtypeTest</div>
+  <div class="func-name"><a href="../reference/functions/packages/typed-function/(root)/b-p/createRobustSubtypeTest.html">createRobustSubtypeTest</a></div>
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">createRobustSubtypeTest(…)</div>
+    <div class="example">(typeName: string, instanceProp: string, parentProp: string): (x: unknown) =&gt; boolean</div>
   </div>
 </div>
 <div class="func-card" id="createRobustTypeDef" data-name="createrobusttypedef">
-  <div class="func-name">createRobustTypeDef</div>
+  <div class="func-name"><a href="../reference/functions/packages/typed-function/(root)/b-p/createRobustTypeDef.html">createRobustTypeDef</a></div>
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">createRobustTypeDef(…)</div>
+    <div class="example">(name: string, instanceProp: string, protoProp?: string): TypeDef</div>
   </div>
 </div>
 <div class="func-card" id="createRobustTypeTest" data-name="createrobusttypetest">
-  <div class="func-name">createRobustTypeTest</div>
+  <div class="func-name"><a href="../reference/functions/packages/typed-function/(root)/b-p/createRobustTypeTest.html">createRobustTypeTest</a></div>
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">createRobustTypeTest(…)</div>
+    <div class="example">(typeName: string, instanceProp: string, protoProp?: string): (x: unknown) =&gt; boolean</div>
   </div>
 </div>
 <div class="func-card" id="createSafeConversion" data-name="createsafeconversion">
-  <div class="func-name">createSafeConversion</div>
+  <div class="func-name"><a href="../reference/functions/packages/typed-function/(root)/b-p/createSafeConversion.html">createSafeConversion</a></div>
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">createSafeConversion(…)</div>
+    <div class="example">&lt;T&gt;(TargetClass: new (...args: never[]) =&gt; T, transform?: (value: unknown) =&gt; unknown[]): (value: unknown) =&gt; T</div>
   </div>
 </div>
 <div class="func-card" id="createSafeConversionDef" data-name="createsafeconversiondef">
-  <div class="func-name">createSafeConversionDef</div>
+  <div class="func-name"><a href="../reference/functions/packages/typed-function/(root)/b-p/createSafeConversionDef.html">createSafeConversionDef</a></div>
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">createSafeConversionDef(…)</div>
+    <div class="example">&lt;T&gt;(from: string, to: string, TargetClass: new (...args: never[]) =&gt; T, transform?: (value: unknown) =&gt; unknown[]): ConversionDef</div>
   </div>
 </div>
 <div class="func-card" id="createSymbolTypeDef" data-name="createsymboltypedef">
-  <div class="func-name">createSymbolTypeDef</div>
+  <div class="func-name"><a href="../reference/functions/packages/typed-function/(root)/b-p/createSymbolTypeDef.html">createSymbolTypeDef</a></div>
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">createSymbolTypeDef(…)</div>
+    <div class="example">(name: string): TypeDef</div>
   </div>
 </div>
 <div class="func-card" id="createSymbolTypeTest" data-name="createsymboltypetest">
-  <div class="func-name">createSymbolTypeTest</div>
+  <div class="func-name"><a href="../reference/functions/packages/typed-function/(root)/b-p/createSymbolTypeTest.html">createSymbolTypeTest</a></div>
   <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">createSymbolTypeTest(…)</div>
+    <div class="example">(typeName: string): (x: unknown) =&gt; boolean</div>
   </div>
 </div>
-<div class="func-card" id="isArrayBuffer" data-name="isarraybuffer">
-  <div class="func-name">isArrayBuffer</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">isArrayBuffer(…)</div>
-  </div>
-</div>
-<div class="func-card" id="isFiniteNumber" data-name="isfinitenumber">
-  <div class="func-name">isFiniteNumber</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">isFiniteNumber(…)</div>
-  </div>
-</div>
-<div class="func-card" id="isFloat32Array" data-name="isfloat32array">
-  <div class="func-name">isFloat32Array</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">isFloat32Array(…)</div>
-  </div>
-</div>
-<div class="func-card" id="isFloat64Array" data-name="isfloat64array">
-  <div class="func-name">isFloat64Array</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">isFloat64Array(…)</div>
-  </div>
-</div>
-<div class="func-card" id="isInt32Array" data-name="isint32array">
-  <div class="func-name">isInt32Array</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">isInt32Array(…)</div>
-  </div>
-</div>
-<div class="func-card" id="isNonNegativeInteger" data-name="isnonnegativeinteger">
-  <div class="func-name">isNonNegativeInteger</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">isNonNegativeInteger(…)</div>
-  </div>
-</div>
-<div class="func-card" id="isNullOrUndefined" data-name="isnullorundefined">
-  <div class="func-name">isNullOrUndefined</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">isNullOrUndefined(…)</div>
-  </div>
-</div>
-<div class="func-card" id="isPositiveInteger" data-name="ispositiveinteger">
-  <div class="func-name">isPositiveInteger</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">isPositiveInteger(…)</div>
-  </div>
-</div>
-<div class="func-card" id="isTypedArray" data-name="istypedarray">
-  <div class="func-name">isTypedArray</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">isTypedArray(…)</div>
-  </div>
-</div>
-<div class="func-card" id="isUint32Array" data-name="isuint32array">
-  <div class="func-name">isUint32Array</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">isUint32Array(…)</div>
-  </div>
-</div>
-<div class="func-card" id="NoMatchingSignatureError" data-name="nomatchingsignatureerror">
-  <div class="func-name">NoMatchingSignatureError</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">NoMatchingSignatureError(…)</div>
-  </div>
-</div>
-<div class="func-card" id="parseSignature" data-name="parsesignature">
-  <div class="func-name">parseSignature</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">parseSignature(…)</div>
-  </div>
-</div>
-<div class="func-card" id="TypeConversionError" data-name="typeconversionerror">
-  <div class="func-name">TypeConversionError</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">TypeConversionError(…)</div>
-  </div>
-</div>
-<div class="func-card" id="typed" data-name="typed">
-  <div class="func-name">typed</div>
-  <div class="func-desc">compat</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">typed</div>
-  </div>
-</div>
-<div class="func-card" id="TYPED_FUNCTION_TYPE" data-name="typed_function_type">
-  <div class="func-name">TYPED_FUNCTION_TYPE</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">TYPED_FUNCTION_TYPE(…)</div>
-  </div>
-</div>
-<h2 class="cat-heading" id="cat-factories">factories <span class="cat-count">2</span></h2>
-<div class="func-card" id="isInteger" data-name="isinteger">
-  <div class="func-name">isInteger</div>
-  <div class="func-desc">Integer test</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">isInteger(x)
-isInteger</div>
-  </div>
-</div>
-<div class="func-card" id="isNaN" data-name="isnan">
-  <div class="func-name">isNaN</div>
-  <div class="func-desc">Value tests</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">isNaN(x)
-isNaN</div>
-  </div>
-</div>
-<h2 class="cat-heading" id="cat-shared">shared <span class="cat-count">1</span></h2>
-<div class="func-card" id="isNumber" data-name="isnumber">
-  <div class="func-name">isNumber</div>
-  <div class="func-desc">support</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">isNumber</div>
-  </div>
-</div>
-<h2 class="cat-heading" id="cat-type-guards">type-guards <span class="cat-count">8</span></h2>
 <div class="func-card" id="isArray" data-name="isarray">
   <div class="func-name"><a href="../reference/functions/core/type-guards/i-1/isArray.html">isArray</a></div>
   <div class="func-desc">support</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">isArray</div>
+  </div>
+</div>
+<div class="func-card" id="isArrayBuffer" data-name="isarraybuffer">
+  <div class="func-name"><a href="../reference/functions/packages/typed-function/(root)/b-p/isArrayBuffer.html">isArrayBuffer</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(x: unknown) =&gt; x is ArrayBuffer</div>
   </div>
 </div>
 <div class="func-card" id="isBigInt" data-name="isbigint">
@@ -306,12 +165,70 @@ isNaN</div>
     <div class="example">isBoolean</div>
   </div>
 </div>
+<div class="func-card" id="isFiniteNumber" data-name="isfinitenumber">
+  <div class="func-name"><a href="../reference/functions/packages/typed-function/(root)/b-p/isFiniteNumber.html">isFiniteNumber</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(x: unknown) =&gt; x is number</div>
+  </div>
+</div>
+<div class="func-card" id="isFloat32Array" data-name="isfloat32array">
+  <div class="func-name"><a href="../reference/functions/packages/typed-function/(root)/b-p/isFloat32Array.html">isFloat32Array</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(x: unknown) =&gt; x is Float32Array</div>
+  </div>
+</div>
+<div class="func-card" id="isFloat64Array" data-name="isfloat64array">
+  <div class="func-name"><a href="../reference/functions/packages/typed-function/(root)/b-p/isFloat64Array.html">isFloat64Array</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(x: unknown) =&gt; x is Float64Array</div>
+  </div>
+</div>
 <div class="func-card" id="isFunction" data-name="isfunction">
   <div class="func-name"><a href="../reference/functions/core/type-guards/i-1/isFunction.html">isFunction</a></div>
   <div class="func-desc">support</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">isFunction</div>
+  </div>
+</div>
+<div class="func-card" id="isInt32Array" data-name="isint32array">
+  <div class="func-name"><a href="../reference/functions/packages/typed-function/(root)/b-p/isInt32Array.html">isInt32Array</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(x: unknown) =&gt; x is Int32Array</div>
+  </div>
+</div>
+<div class="func-card" id="isInteger" data-name="isinteger">
+  <div class="func-name"><a href="../reference/functions/functions/factories/i-l/isInteger.html">isInteger</a></div>
+  <div class="func-desc">Integer test</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isInteger(x)
+isInteger</div>
+  </div>
+</div>
+<div class="func-card" id="isNaN" data-name="isnan">
+  <div class="func-name"><a href="../reference/functions/functions/factories/i-l/isNaN.html">isNaN</a></div>
+  <div class="func-desc">Value tests</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isNaN(x)
+isNaN</div>
+  </div>
+</div>
+<div class="func-card" id="isNonNegativeInteger" data-name="isnonnegativeinteger">
+  <div class="func-name"><a href="../reference/functions/packages/typed-function/(root)/b-p/isNonNegativeInteger.html">isNonNegativeInteger</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(x: unknown) =&gt; x is number</div>
   </div>
 </div>
 <div class="func-card" id="isNull" data-name="isnull">
@@ -322,12 +239,36 @@ isNaN</div>
     <div class="example">isNull</div>
   </div>
 </div>
+<div class="func-card" id="isNullOrUndefined" data-name="isnullorundefined">
+  <div class="func-name"><a href="../reference/functions/packages/typed-function/(root)/b-p/isNullOrUndefined.html">isNullOrUndefined</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(x: unknown) =&gt; x is null | undefined</div>
+  </div>
+</div>
+<div class="func-card" id="isNumber" data-name="isnumber">
+  <div class="func-name"><a href="../reference/functions/functions/shared/i/isNumber.html">isNumber</a></div>
+  <div class="func-desc">support</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isNumber</div>
+  </div>
+</div>
 <div class="func-card" id="isObject" data-name="isobject">
   <div class="func-name"><a href="../reference/functions/core/type-guards/i-1/isObject.html">isObject</a></div>
   <div class="func-desc">support</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">isObject</div>
+  </div>
+</div>
+<div class="func-card" id="isPositiveInteger" data-name="ispositiveinteger">
+  <div class="func-name"><a href="../reference/functions/packages/typed-function/(root)/b-p/isPositiveInteger.html">isPositiveInteger</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(x: unknown) =&gt; x is number</div>
   </div>
 </div>
 <div class="func-card" id="isString" data-name="isstring">
@@ -338,6 +279,22 @@ isNaN</div>
     <div class="example">isString</div>
   </div>
 </div>
+<div class="func-card" id="isTypedArray" data-name="istypedarray">
+  <div class="func-name"><a href="../reference/functions/packages/typed-function/(root)/b-p/isTypedArray.html">isTypedArray</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(x: unknown) =&gt; x is ArrayBufferView</div>
+  </div>
+</div>
+<div class="func-card" id="isUint32Array" data-name="isuint32array">
+  <div class="func-name"><a href="../reference/functions/packages/typed-function/(root)/b-p/isUint32Array.html">isUint32Array</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(x: unknown) =&gt; x is Uint32Array</div>
+  </div>
+</div>
 <div class="func-card" id="isUndefined" data-name="isundefined">
   <div class="func-name"><a href="../reference/functions/core/type-guards/i-2/isUndefined.html">isUndefined</a></div>
   <div class="func-desc">support</div>
@@ -346,14 +303,54 @@ isNaN</div>
     <div class="example">isUndefined</div>
   </div>
 </div>
+<div class="func-card" id="NoMatchingSignatureError" data-name="nomatchingsignatureerror">
+  <div class="func-name">NoMatchingSignatureError</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">new (functionName: string, actualTypes: string[], availableSignatures: string[])</div>
+  </div>
+</div>
+<div class="func-card" id="parseSignature" data-name="parsesignature">
+  <div class="func-name"><a href="../reference/functions/packages/typed-function/(root)/b-p/parseSignature.html">parseSignature</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(signature: string): string[]</div>
+  </div>
+</div>
+<div class="func-card" id="TypeConversionError" data-name="typeconversionerror">
+  <div class="func-name">TypeConversionError</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">new (fromType: string, toType: string, originalError?: Error | undefined)</div>
+  </div>
+</div>
+<div class="func-card" id="typed" data-name="typed">
+  <div class="func-name"><a href="../reference/functions/core/typed-function/c-t/typed.html">typed</a></div>
+  <div class="func-desc">compat</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">typed</div>
+  </div>
+</div>
+<div class="func-card" id="TYPED_FUNCTION_TYPE" data-name="typed_function_type">
+  <div class="func-name">TYPED_FUNCTION_TYPE</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">TYPED_FUNCTION_TYPE(…)</div>
+  </div>
+</div>
 
 <footer>
-  <p>Generated 2026-12-25 from <a href="../API.html">the MathTS API index</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
+  <p>Generated 2026-12-26 from <a href="../API.html">the MathTS API index</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
 </footer>
 </div>
 <script>
-function filterFuncs() {
-  const q = document.getElementById('search').value.toLowerCase();
+function filterFuncs(value) {
+  const q = value.toLowerCase();
   document.querySelectorAll('.func-card').forEach(card => {
     card.style.display = (!q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
   });

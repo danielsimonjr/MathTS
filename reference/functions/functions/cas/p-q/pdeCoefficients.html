@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; pdeCoefficients</div>
 </header>
-<h1>pdeCoefficients</h1>
+<h1 id="pdecoefficients">pdeCoefficients</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/differential-equations/pde-coefficients.ts"><code>functions/src/cas/differential-equations/pde-coefficients.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">pdeCoefficients(equations: string | readonly string[], functions: string | readonly string[], options: PdeCoefficientsOptions = {}): PdeCoefficients</code></pre>
 <p><strong>See Also:</strong> <a href="pdeCoefficientsToDouble.html"><code>pdeCoefficientsToDouble</code></a></p>
 <p>The coefficients of a PDE for the finite-element solvers.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>pdeCoefficients(expr, unknown, coords)</code> extracts the <code>{ m, d, c, a, f }</code> coefficients of the PDE in the unknown <code>u(x, t)</code>, for the coordinate names; <code>time</code> names the evolution variable.</li><li>A missing term has the coefficient <code>'0'</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">pdeCoefficients('-diff(u(x,t), x, 2) + sin(x)', 'u(x,t)', ['x', 't']).f; // =&gt; '-sin(x)'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="pdeCoefficientsToDouble.html"><code>pdeCoefficientsToDouble</code></a>, <a href="../n-o/NDSolveValue.html"><code>NDSolveValue</code></a>, <a href="../d-1/DSolveChangeVariables.html"><code>DSolveChangeVariables</code></a>.</p>
 </div>
 </body>

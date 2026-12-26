@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; pwrfit</div>
 </header>
-<h1>pwrfit</h1>
+<h1 id="pwrfit">pwrfit</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/regression-fits/named-curve-fits.ts"><code>functions/src/numeric/regression-fits/named-curve-fits.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">pwrfit(vx: SplineVectorInput, vy: SplineVectorInput, vg?: SplineVectorInput): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../f-1/Fit.html"><code>Fit</code></a> · <a href="../l-1/LeastSquaresFit.html"><code>LeastSquaresFit</code></a> · <a href="../c-1/confidence.html"><code>confidence</code></a> · <a href="../g-h/genfit.html"><code>genfit</code></a> · <a href="../l-1/lgsfit.html"><code>lgsfit</code></a> · <a href="../l-1/linfit.html"><code>linfit</code></a> · <a href="../l-1/lnfit.html"><code>lnfit</code></a> · <a href="../m/medfit.html"><code>medfit</code></a></p>
 <p>Power curve with offset fit (Mathcad <code>pwrfit</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>pwrfit(vx, vy, vg, E?)</code> fits <code>a * x^b + c</code> to the data from the three-entry guess <code>[a, b, c]</code> (or leaves the guess to a scan over the exponent); the optional <code>E</code> adds the common caller weighting.</li><li>The result is the parameter vector <code>[a, b, c]</code>; abscissae must not be negative.</li><li><code>powerfit</code> drops the offset, fitting <code>a x^b</code> through the logarithms.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">pwrfit([1, 2, 3, 4], [1, 2.6, 5.2, 8.6], [1, 1, 1]); // =&gt; [0.613339827522482, 1.8729969289964286, 0.3774154820216454]</code></pre>
-<h2>See Also</h2>
-<p><code>lnfit</code> and <code>lgsfit</code> are the log and logistic curve fits, and <a href="../l-1/LeastSquaresFit.html"><code>LeastSquaresFit</code></a> bounds the parameters.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../l-1/lnfit.html"><code>lnfit</code></a> and <a href="../l-1/lgsfit.html"><code>lgsfit</code></a> are the log and logistic curve fits, and <a href="../l-1/LeastSquaresFit.html"><code>LeastSquaresFit</code></a> bounds the parameters.</p>
 </div>
 </body>
 </html>

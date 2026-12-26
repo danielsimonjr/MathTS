@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; markNaN</div>
 </header>
-<h1>markNaN</h1>
+<h1 id="marknan">markNaN</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/regression-fits/data-screening.ts"><code>functions/src/numeric/regression-fits/data-screening.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,13 +58,13 @@ markNaN(data: SplineVectorInput, vindex: number | readonly number[]): number[]
 markNaN(data: ScreeningData, vindex: DataIndex | readonly DataIndex[]): number[] | number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../g-h/Grubbs.html"><code>Grubbs</code></a> · <a href="../g-h/GrubbsClassic.html"><code>GrubbsClassic</code></a> · <a href="../t-w/ThreeSigma.html"><code>ThreeSigma</code></a> · <a href="../e/excludedata.html"><code>excludedata</code></a> · <a href="../f-1/filterNaN.html"><code>filterNaN</code></a> · <a href="../l-1/localmax.html"><code>localmax</code></a> · <a href="../l-1/localmin.html"><code>localmin</code></a> · <a href="matchNaN.html"><code>matchNaN</code></a></p>
 <p>Replace chosen entries by NaN (Mathcad <code>markNaN</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>markNaN(data, vindex)</code> copies the vector or matrix and writes <code>NaN</code> at the zero-based indices <code>vindex</code>; for a matrix each index is a <code>[row, column]</code> pair, or a bare number that marks the whole row.</li><li>The input is never modified; <code>filterNaN</code> drops what this marks.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">markNaN([1, 99, 3], [1])[1]; // =&gt; NaN</code></pre>
-<h2>See Also</h2>
-<p><code>filterNaN</code> removes the marks, <code>matchNaN</code> lists the positions, and <a href="../e/excludedata.html"><code>excludedata</code></a> masks by rule.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../f-1/filterNaN.html"><code>filterNaN</code></a> removes the marks, <a href="matchNaN.html"><code>matchNaN</code></a> lists the positions, and <a href="../e/excludedata.html"><code>excludedata</code></a> masks by rule.</p>
 </div>
 </body>
 </html>

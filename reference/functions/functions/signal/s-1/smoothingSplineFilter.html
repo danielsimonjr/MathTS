@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; smoothingSplineFilter</div>
 </header>
-<h1>smoothingSplineFilter</h1>
+<h1 id="smoothingsplinefilter">smoothingSplineFilter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/spline-filters/bspline-coefficients.ts"><code>functions/src/signal/spline-filters/bspline-coefficients.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/spline-filters/bspline-coefficients.ts"><code>signal/src/signal/spline-filters/bspline-coefficients.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">smoothingSplineFilter(signal: SplineImage, lamb = 5): number[][]</code></pre>
+<pre><code class="language-ts">smoothingSplineFilter(signal: SplineImage, lamb?: number): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../c-2/cspline1d.html"><code>cspline1d</code></a> · <a href="../c-2/cspline1dEval.html"><code>cspline1dEval</code></a> · <a href="../c-2/cspline2d.html"><code>cspline2d</code></a> · <a href="../g-h/gaussSpline.html"><code>gaussSpline</code></a> · <a href="../q/qspline1d.html"><code>qspline1d</code></a> · <a href="../q/qspline1dEval.html"><code>qspline1dEval</code></a> · <a href="../q/qspline2d.html"><code>qspline2d</code></a></p>
 <p>Image smoothing-spline filter.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>smoothingSplineFilter(signal, lamb?)</code> whitens the image with a tensor-product smoothing spline of weight <code>lamb</code> (default 5), matching SciPy's smoothingSplineFilter family.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">smoothingSplineFilter([
   [0, 1, 0],
   [0, 1, 0],
   [0, 1, 0],
 ]).length; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-2/cspline2d.html"><code>cspline2d</code></a> builds the cubic coefficients of the same tensor product.</p>
 </div>
 </body>

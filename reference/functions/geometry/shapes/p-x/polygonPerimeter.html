@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">shapes</a> &rsaquo; polygonPerimeter</div>
 </header>
-<h1>polygonPerimeter</h1>
+<h1 id="polygonperimeter">polygonPerimeter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/shapes/extended.ts"><code>geometry/src/shapes/extended.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">polygonPerimeter(verticesInput: NativeMatrixInput&lt;number[][]&gt;): f64</code></pre>
 <p><strong>See Also:</strong> <a href="../a-n/area.html"><code>area</code></a> · <a href="../a-n/centroid.html"><code>centroid</code></a> · <a href="../a-n/chebyshevDistance.html"><code>chebyshevDistance</code></a> · <a href="../a-n/coordinateTransform.html"><code>coordinateTransform</code></a> · <a href="../a-n/delaunayTriangulation.html"><code>delaunayTriangulation</code></a> · <a href="../a-n/kdTree.html"><code>kdTree</code></a> · <a href="../a-n/kdTreeNearest.html"><code>kdTreeNearest</code></a> · <a href="../a-n/manhattanDistance.html"><code>manhattanDistance</code></a></p>
 <p>Perimeter of an ordered 2-D polygon: the sum of its edge lengths.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Sums <code>distance2D</code> over consecutive vertex pairs, closing the loop from the last vertex back to the first.</li><li>Fewer than 2 vertices return <code>0</code>.</li><li>The result is orientation-independent; open outlines (first vertex not repeated) still close through <code>% n</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">polygonPerimeter([
   [0, 0],
   [4, 0],
@@ -67,14 +67,14 @@ th { background: var(--surface); }
   [0, 3],
 ]); // =&gt; 14</code></pre>
 <p>The 4×3 rectangle perimeter is <code>2·(4 + 3) = 14</code>.</p>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">polygonPerimeter([
   [0, 0],
   [3, 4],
 ]); // =&gt; 10</code></pre>
 <p>Two points close back and forth: <code>2 · 5 = 10</code>.</p>
-<h2>See Also</h2>
-<p><code>polygonArea</code> is the enclosed surface; <code>distance2D</code> measures each edge.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="polygonArea.html"><code>polygonArea</code></a> is the enclosed surface; <a href="../a-n/distance2D.html"><code>distance2D</code></a> measures each edge.</p>
 </div>
 </body>
 </html>

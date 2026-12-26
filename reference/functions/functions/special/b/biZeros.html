@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; biZeros</div>
 </header>
-<h1>biZeros</h1>
+<h1 id="bizeros">biZeros</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/bessel/airy-zeros.ts"><code>functions/src/special/bessel/airy-zeros.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">biZeros(nt: number): BiZeros</code></pre>
 <p><strong>See Also:</strong> <a href="../a/AiryAiZero.html"><code>AiryAiZero</code></a> · <a href="../a/AiryBiZero.html"><code>AiryBiZero</code></a> · <a href="../a/aiZeros.html"><code>aiZeros</code></a></p>
 <p>First <code>nt</code> real zeros of the Airy function <code>Bi</code> and of its derivative, with crossed values.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>{ b, bp, bi, bip }</code>: <code>b</code> the first <code>nt</code> real zeros of <code>Bi</code>, <code>bp</code> the zeros of <code>Bi'</code>, <code>bi[i]</code> the value of <code>Bi</code> at <code>bp[i]</code>, and <code>bip[i]</code> the value of <code>Bi'</code> at <code>b[i]</code>.</li><li>This is the SciPy <code>bi_zeros(nt)</code> tuple <code>(b, bp, bi, bip)</code> expressed as an object. <code>Bi</code> has complex zeros too; the result holds only the real ones.</li><li><code>nt</code> must be an integer from 1 to one million.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">biZeros(2).b[0]; // =&gt; -1.173713222709128
 biZeros(2).bp[1]; // =&gt; -4.073155089071828
 biZeros(2).bi[1]; // =&gt; 0.39652283609446465
 biZeros(2).bip[1]; // =&gt; -0.7603101414928011</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a/AiryBiZero.html"><code>AiryBiZero</code></a>, <a href="../a/aiZeros.html"><code>aiZeros</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; isuniform</div>
 </header>
-<h1>isuniform</h1>
+<h1 id="isuniform">isuniform</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/array-manipulation/editing.ts"><code>functions/src/typed/array-manipulation/editing.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -59,13 +59,13 @@ isuniform(v: ArrayManipulationInput, options?: IsUniformOptions &amp; { readonly
 isuniform(v: ArrayManipulationInput, options?: IsUniformOptions): boolean | IsUniformResult
 isuniform(v: ArrayManipulationInput, options?: IsUniformOptions): boolean | IsUniformResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a-1/appendArray.html"><code>appendArray</code></a> · <a href="../d-1/deleteArrayElements.html"><code>deleteArrayElements</code></a> · <a href="../h-1/head.html"><code>head</code></a> · <a href="../i-1/insertArray.html"><code>insertArray</code></a> · <a href="../t-1/tail.html"><code>tail</code></a></p>
-<p>Whether a numeric vector is uniformly spaced (MATLAB <a href="isuniform.html"><code>isuniform</code></a>).</p>
-<h2>Details</h2>
+<p>Whether a numeric vector is uniformly spaced (MATLAB <code>isuniform</code>).</p>
+<h2 id="details">Details</h2>
 <ul><li><code>v</code> — 1-D vector, or a row or column matrix; fewer than 2 elements, <code>NaN</code>, or infinite values give <code>false</code>.</li><li><code>options</code> — <code>{ returnStep: true }</code> returns <code>{ isUniform, step }</code>, with <a href="../../control/s-1/step.html"><code>step</code></a> <code>NaN</code> when non-uniform.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">isuniform([1, 2, 3]); // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-1/differences.html"><code>differences</code></a> computes the gaps directly.</p>
 </div>
 </body>

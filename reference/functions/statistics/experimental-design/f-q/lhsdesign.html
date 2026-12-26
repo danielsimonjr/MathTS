@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">experimental-design</a> &rsaquo; lhsdesign</div>
 </header>
-<h1>lhsdesign</h1>
+<h1 id="lhsdesign">lhsdesign</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/experimental-design/sampling-designs.ts"><code>statistics/src/experimental-design/sampling-designs.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">lhsdesign(n: number, p: number, opts?: LhsDesignOptions): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="LogNormal.html"><code>LogNormal</code></a> · <a href="Normal.html"><code>Normal</code></a> · <a href="../r-w/Uniform.html"><code>Uniform</code></a> · <a href="../r-w/Weibull.html"><code>Weibull</code></a> · <a href="lhsnorm.html"><code>lhsnorm</code></a> · <a href="montecarlo.html"><code>montecarlo</code></a></p>
 <p>Latin hypercube sample on the unit cube (MATLAB <code>lhsdesign</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>lhsdesign(n, p, opts?)</code> places exactly one point of every column in each of the <code>n</code> equal strata of (0, 1); <code>smooth</code> ('on' default), <code>criterion</code> ('maximin' default, 'correlation' or 'none'), <code>iterations</code> and <code>seed</code> shape the design.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const L = lhsdesign(4, 2, { seed: 3 });
 L.length; // =&gt; 4
 L.every((c) =&gt; c.every((v) =&gt; v &gt; 0 &amp;&amp; v &lt; 1)); // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="lhsnorm.html"><code>lhsnorm</code></a> decorrelates against a normal law; <a href="../../matlab-procedures/a-t/haltonset.html"><code>haltonset</code></a> is the deterministic quasi-random set.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; rootsJacobi</div>
 </header>
-<h1>rootsJacobi</h1>
+<h1 id="rootsjacobi">rootsJacobi</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/quadrature/weighted-gauss-nodes.ts"><code>functions/src/numeric/quadrature/weighted-gauss-nodes.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">rootsJacobi(n: number, alpha: number, beta: number): GaussRule</code></pre>
 <p><strong>See Also:</strong> <a href="../g-h/gaussHermiteIntegrate.html"><code>gaussHermiteIntegrate</code></a> · <a href="../g-h/gaussLaguerreIntegrate.html"><code>gaussLaguerreIntegrate</code></a> · <a href="rootsChebyshevC.html"><code>rootsChebyshevC</code></a> · <a href="rootsChebyshevT.html"><code>rootsChebyshevT</code></a> · <a href="rootsChebyshevU.html"><code>rootsChebyshevU</code></a> · <a href="rootsHermite.html"><code>rootsHermite</code></a> · <a href="rootsLaguerre.html"><code>rootsLaguerre</code></a></p>
 <p>Gauss-Jacobi nodes on the beta-weighted interval.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rootsJacobi(n, alpha, beta)</code> returns <code>{ nodes, weights }</code> of the Jacobi polynomial <code>P_(alpha, beta)_n</code> rule for <code>f(x) (1 - x)^alpha (1 + x)^beta</code> over <code>[-1, 1]</code>; the Legendre, Chebyshev and Gegenbauer weights are its special cases.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Symmetric weights with equal parameters:</p>
 <pre><code class="language-ts">rootsJacobi(3, 0.5, 0.5).nodes; // =&gt; [-0.7071067811865477, -1.348317467665882e-64, 0.7071067811865475]</code></pre>
-<h2>See Also</h2>
-<p><code>rootsLegendre</code> is the plain case, and <code>rootsGegenbauer</code> fixes <code>alpha = beta</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="rootsLegendre.html"><code>rootsLegendre</code></a> is the plain case, and <a href="rootsGegenbauer.html"><code>rootsGegenbauer</code></a> fixes <code>alpha = beta</code>.</p>
 </div>
 </body>
 </html>

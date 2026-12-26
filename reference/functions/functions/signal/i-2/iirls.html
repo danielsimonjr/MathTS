@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; iirls</div>
 </header>
-<h1>iirls</h1>
+<h1 id="iirls">iirls</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/iir-optimization/lp-norm-designs.ts"><code>functions/src/signal/iir-optimization/lp-norm-designs.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/iir-optimization/lp-norm-designs.ts"><code>signal/src/signal/iir-optimization/lp-norm-designs.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">iirls(nb: number, na: number, f: SignalInput, h: unknown, w?: SignalInput): BaFilter</code></pre>
 <p><strong>See Also:</strong> <a href="../f-2/firlpnorm.html"><code>firlpnorm</code></a> · <a href="iirgrpdelay.html"><code>iirgrpdelay</code></a> · <a href="iirlpnorm.html"><code>iirlpnorm</code></a> · <a href="iirlpnormc.html"><code>iirlpnormc</code></a></p>
 <p>IIR design by iteratively reweighted least squares.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>iirls(n, d, f, a, w?, opts?)</code> runs Gauss-Newton iterations on the weighted output error <code>Σ w |B/A - h|²</code> from the start of <code>invfreqz</code>, keeping the filter stable (MATLAB design method <code>'iirls'</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">iirls(2, 2, [0, 0.4, 0.5, 1], [1, 1, 0, 0]).b.length; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-2/iirlpnorm.html"><code>iirlpnorm</code></a> minimizes a norm instead of a squared error.</p>
 </div>
 </body>

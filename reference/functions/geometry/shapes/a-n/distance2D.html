@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">shapes</a> &rsaquo; distance2D</div>
 </header>
-<h1>distance2D</h1>
+<h1 id="distance2d">distance2D</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/shapes/distances.ts"><code>geometry/src/shapes/distances.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">distance2D(aInput: ScientificVector, bInput: ScientificVector): f64</code></pre>
 <p><strong>See Also:</strong> <a href="distance3D.html"><code>distance3D</code></a> · <a href="distanceND.html"><code>distanceND</code></a> · <a href="distancePointToLine2D.html"><code>distancePointToLine2D</code></a></p>
 <p>Euclidean distance between two 2-D points.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>sqrt(dx² + dy²)</code>.</li><li>A sum of squares in <code>&gt;= SQUARES_SAFE_MIN</code> and <code>&lt; Infinity</code> takes the fast <code>sqrt</code> path; subnormal or overflowing sums fall back to <code>Math.hypot</code>, which neither overflows nor underflows (#1280) and applies the IEEE NaN rule (#1259).</li><li>Coincident points return exactly <code>0</code> without touching <code>hypot</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">distance2D([0, 0], [3, 4]); // =&gt; 5</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">distance2D([0, 0], [3e-200, 4e-200]); // =&gt; 5e-200</code></pre>
 <p>A plain <code>sqrt(x² + y²)</code> would underflow to <code>0</code> here; the <code>hypot</code> fallback keeps the exact distance.</p>
-<h2>See Also</h2>
-<p><code>distance3D</code> and <code>distanceND</code> extend to higher dimensions; <code>distanceMatrix</code> computes all pairs at once.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="distance3D.html"><code>distance3D</code></a> and <a href="distanceND.html"><code>distanceND</code></a> extend to higher dimensions; <a href="distanceMatrix.html"><code>distanceMatrix</code></a> computes all pairs at once.</p>
 </div>
 </body>
 </html>

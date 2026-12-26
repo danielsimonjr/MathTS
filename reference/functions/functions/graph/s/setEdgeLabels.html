@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; setEdgeLabels</div>
 </header>
-<h1>setEdgeLabels</h1>
+<h1 id="setedgelabels">setEdgeLabels</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/graph-presentation.ts"><code>functions/src/graph/parity-1660/graph-presentation.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,12 +58,12 @@ setEdgeLabels(input: GraphInput, edges: GraphEdgeRef | readonly GraphEdgeRef[], 
 setEdgeLabels(input: GraphInput, rule: EdgeLabelRule | GraphEdgeRef | readonly GraphEdgeRef[], label?: string): Graph</code></pre>
 <p><strong>See Also:</strong> <a href="../e/edgeLabels.html"><code>edgeLabels</code></a> · <a href="../e/edgeShapeFunction.html"><code>edgeShapeFunction</code></a> · <a href="../e/edgeStyle.html"><code>edgeStyle</code></a> · <a href="../g-1/graphHighlight.html"><code>graphHighlight</code></a> · <a href="../g-1/graphHighlightStyle.html"><code>graphHighlightStyle</code></a> · <a href="setEdgeShapeFunction.html"><code>setEdgeShapeFunction</code></a> · <a href="setEdgeStyle.html"><code>setEdgeStyle</code></a> · <a href="setGraphHighlight.html"><code>setGraphHighlight</code></a></p>
 <p>Return a new graph with edge labels.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>setEdgeLabels(g, rule)</code> labels every edge without a label of its own, where the rule is <code>'weight'</code>, <code>'index'</code>, <code>'tag'</code> or a function.</li><li><code>setEdgeLabels(g, edges, text)</code> labels the given edges with that text.</li><li>The input graph is not modified; <a href="../e/edgeLabels.html"><code>edgeLabels</code></a> reads the result.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">edgeLabels(setEdgeLabels(pathGraph(2), 'weight')); // =&gt; [&quot;1&quot;]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e/edgeLabels.html"><code>edgeLabels</code></a>, <a href="setVertexLabels.html"><code>setVertexLabels</code></a>, <a href="setEdgeStyle.html"><code>setEdgeStyle</code></a>.</p>
 </div>
 </body>

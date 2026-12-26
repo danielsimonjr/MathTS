@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; trim1</div>
 </header>
-<h1>trim1</h1>
+<h1 id="trim1">trim1</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/trimmed-and-winsorized.ts"><code>statistics/src/descriptive-measures/trimmed-and-winsorized.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">trim1(a: DescriptiveVector, proportiontocut: number, tail?: TrimTail): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="TrimmedVariance.html"><code>TrimmedVariance</code></a> · <a href="../w-z/WinsorizedMean.html"><code>WinsorizedMean</code></a> · <a href="../w-z/WinsorizedVariance.html"><code>WinsorizedVariance</code></a> · <a href="tiecorrect.html"><code>tiecorrect</code></a> · <a href="tmax.html"><code>tmax</code></a> · <a href="tmean.html"><code>tmean</code></a> · <a href="tmin.html"><code>tmin</code></a> · <a href="trimboth.html"><code>trimboth</code></a></p>
 <p>Slice a proportion of items from one end of a sample (<code>scipy.stats.trim1</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Drops <code>floor(proportiontocut · n)</code> values from <code>tail</code> (<code>'right'</code> by default, <code>'left'</code>) and returns the rest in ascending sorted order.</li><li><code>proportiontocut</code> is a non-negative number; <code>1</code> or more, or an empty input, returns <code>[]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">trim1([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 0.2); // =&gt; [1, 2, 3, 4, 5, 6, 7, 8]
 trim1([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 0.2, 'left'); // =&gt; [3, 4, 5, 6, 7, 8, 9, 10]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="trimboth.html"><code>trimboth</code></a> trims both tails, and <a href="trimmedMean.html"><code>trimmedMean</code></a> averages the trimmed slice.</p>
 </div>
 </body>

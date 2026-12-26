@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; CoifletWavelet</div>
 </header>
-<h1>CoifletWavelet</h1>
+<h1 id="coifletwavelet">CoifletWavelet</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/wavelets/wavelet-families.ts"><code>functions/src/signal/wavelets/wavelet-families.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/wavelets/wavelet-families.ts"><code>signal/src/signal/wavelets/wavelet-families.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">CoifletWavelet(n = 2): Wavelet</code></pre>
+<pre><code class="language-ts">CoifletWavelet(n?: number): Wavelet</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/BattleLemarieWavelet.html"><code>BattleLemarieWavelet</code></a> · <a href="../b-1/BiorthogonalSplineWavelet.html"><code>BiorthogonalSplineWavelet</code></a> · <a href="CDFWavelet.html"><code>CDFWavelet</code></a> · <a href="../d-1/DGaussianWavelet.html"><code>DGaussianWavelet</code></a> · <a href="../g-h/GaborWavelet.html"><code>GaborWavelet</code></a> · <a href="../m-1/MexicanHatWavelet.html"><code>MexicanHatWavelet</code></a> · <a href="../m-1/MeyerWavelet.html"><code>MeyerWavelet</code></a> · <a href="../m-1/MorletWavelet.html"><code>MorletWavelet</code></a></p>
 <p>Coiflet orthogonal wavelet.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>CoifletWavelet(n)</code> builds the Coiflet of order <code>n</code>: an orthogonal wavelet whose scaling function, like the wavelet, has vanishing moments.</li><li>The order runs from 1 to 5 (default 2) and the filters have <code>6 n</code> taps.</li><li>Returns a wavelet object with <code>family</code> <code>'Coiflet'</code> and <code>parameters</code> <code>[n]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const w = CoifletWavelet(3);
 w.family; // =&gt; 'Coiflet'
 w.parameters; // =&gt; [3]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-1/SymletWavelet.html"><code>SymletWavelet</code></a> is the other nearly symmetric orthogonal family, and <a href="../m-1/MeyerWavelet.html"><code>MeyerWavelet</code></a> is orthogonal with a compact spectrum.</p>
 </div>
 </body>

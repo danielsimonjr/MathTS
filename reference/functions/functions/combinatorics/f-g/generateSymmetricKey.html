@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; generateSymmetricKey</div>
 </header>
-<h1>generateSymmetricKey</h1>
+<h1 id="generatesymmetrickey">generateSymmetricKey</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/discrete-algorithms.ts"><code>functions/src/combinatorics/discrete-algorithms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">generateSymmetricKey(options?: SymmetricKeyOptions): SymmetricKeyResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/axiomaticTheory.html"><code>axiomaticTheory</code></a> · <a href="../c-e/clusteringTree.html"><code>clusteringTree</code></a> · <a href="findEquationalProof.html"><code>findEquationalProof</code></a> · <a href="findShortestTour.html"><code>findShortestTour</code></a> · <a href="../s-u/substitutionSystem.html"><code>substitutionSystem</code></a></p>
 <p>Generate a cryptographically secure symmetric key and IV.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>generateSymmetricKey(options)</code> returns <code>{ key, initializationVector, hex }</code> using <code>globalThis.crypto.getRandomValues</code>, never <code>Math.random()</code>.</li><li>The cipher can be <code>AES-GCM</code>, <code>AES-CBC</code>, <code>AES-CTR</code>, or <code>ChaCha20-Poly1305</code>; key sizes are 128, 192, or 256 bits, with 256 the default.</li><li>The default IV is 12 bytes for GCM and ChaCha20-Poly1305 and 16 bytes for CBC and CTR; ChaCha20-Poly1305 requires a 256-bit key.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">generateSymmetricKey().key.length; // =&gt; 32
 generateSymmetricKey().initializationVector.length; // =&gt; 12</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">generateSymmetricKey({ cipher: 'AES-CBC' }).initializationVector.length; // =&gt; 16
 generateSymmetricKey({ keySize: 128 }).key.length; // =&gt; 16</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../../numbertheory/c-e/encrypt.html"><code>encrypt</code></a> and <a href="../../numbertheory/c-e/decrypt.html"><code>decrypt</code></a> for using a symmetric key with Web Crypto.</p>
 </div>
 </body>

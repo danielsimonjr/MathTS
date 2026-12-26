@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; fnder</div>
 </header>
-<h1>fnder</h1>
+<h1 id="fnder">fnder</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/fn-ops.ts"><code>functions/src/numeric/splines-and-interpolation/fn-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">fnder(f: SplineForm, dorder: number | readonly [number, number] = 1): SplineForm</code></pre>
 <p><strong>See Also:</strong> <a href="fn2fm.html"><code>fn2fm</code></a> · <a href="fnbrk.html"><code>fnbrk</code></a> · <a href="fnchg.html"><code>fnchg</code></a> · <a href="fncmb.html"><code>fncmb</code></a> · <a href="fndir.html"><code>fndir</code></a> · <a href="fnint.html"><code>fnint</code></a> · <a href="fnjmp.html"><code>fnjmp</code></a> · <a href="fnmin.html"><code>fnmin</code></a></p>
 <p>Differentiate a spline form (MATLAB <code>fnder</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fnder(f, dorder?)</code> returns a new spline form for the <code>dorder</code>-th derivative (default <code>1</code>); the result drops one polynomial order per derivative over the same breaks.</li><li>A <code>[dx, dy]</code> pair differentiates the two variables of a 2-D form, and the order-<code>0</code> call returns the form itself.</li><li>Evaluate the derivative with <a href="fnval.html"><code>fnval</code></a> as any other form.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>First derivative of a quadratic interpolant, evaluated mid-interval:</p>
 <pre><code class="language-ts">const d = fnder(spline([0, 1, 2, 3], [0, 1, 4, 9]), 1);
 fnval(d, 1); // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="fndir.html"><code>fndir</code></a> differentiates in one direction, <a href="fnint.html"><code>fnint</code></a> is the inverse operation, and <a href="fntlr.html"><code>fntlr</code></a> gives a full Taylor block.</p>
 </div>
 </body>

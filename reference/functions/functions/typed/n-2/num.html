@@ -48,23 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; num</div>
 </header>
-<h1>num</h1>
+<h1 id="num">num</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/exact/fraction-parts.ts"><code>functions/src/typed/exact/fraction-parts.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">num(args_0: boolean): bigint
-num(args_0: BigNumber): bigint
 num(args_0: Fraction): bigint
+num(args_0: BigNumber): bigint
 num(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../d-1/den.html"><code>den</code></a></p>
 <p>Numerator of a <code>Fraction</code> as a bigint.</p>
-<h2>Details</h2>
-<ul><li><code>f</code> — <code>Fraction</code> input (a <a href="num.html"><code>num</code></a>/<a href="../d-1/den.html"><code>den</code></a> pair also builds exact rationals in the CAS layer).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>f</code> — <code>Fraction</code> input (a <code>num</code>/<a href="../d-1/den.html"><code>den</code></a> pair also builds exact rationals in the CAS layer).</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">num(new Fraction(22, 7)).valueOf(); // =&gt; 22n</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-1/den.html"><code>den</code></a> gives the denominator.</p>
 </div>
 </body>

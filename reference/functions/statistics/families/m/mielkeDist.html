@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; mielkeDist</div>
 </header>
-<h1>mielkeDist</h1>
+<h1 id="mielkedist">mielkeDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/closed-form-families/heavy-tailed-laws.ts"><code>statistics/src/families/closed-form-families/heavy-tailed-laws.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">mielkeDist(k: number, s: number, scale?: number): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="../k-l/kappa3Dist.html"><code>kappa3Dist</code></a> · <a href="../k-l/leftSkewedLevyDist.html"><code>leftSkewedLevyDist</code></a> · <a href="../k-l/levyDist.html"><code>levyDist</code></a> · <a href="../k-l/logGammaDist.html"><code>logGammaDist</code></a> · <a href="../k-l/logLaplaceDist.html"><code>logLaplaceDist</code></a> · <a href="../k-l/logOfGammaDist.html"><code>logOfGammaDist</code></a> · <a href="../k-l/lomaxDist.html"><code>lomaxDist</code></a> · <a href="../s/skewCauchyDist.html"><code>skewCauchyDist</code></a></p>
 <p>Mielke beta-kappa distribution.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The lower-end shape <code>k &gt; 0</code>, upper-tail shape <code>s &gt; 0</code> and scale must be positive.</li><li>The CDF is <code>x^k/(1 + x^s)^(k/s)</code> on <code>[0, Infinity)</code>.</li><li>It is the Dagum (Burr type III) law with shapes <code>p = k/s</code> and <code>a = s</code>.</li><li>Moments of order <code>n &lt; s</code> exist.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">mielkeDist(2, 2).cdf(1); // =&gt; 0.5
 mielkeDist(2, 2).mean; // =&gt; 1.5707963267948961</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-d/dagumDist.html"><code>dagumDist</code></a>, <a href="../a-b/burrDist.html"><code>burrDist</code></a>, <a href="../k-l/kappa3Dist.html"><code>kappa3Dist</code></a>, and <a href="../k-l/lomaxDist.html"><code>lomaxDist</code></a>.</p>
 </div>
 </body>

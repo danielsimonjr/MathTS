@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">matlab-fitting</a> &rsaquo; normfit</div>
 </header>
-<h1>normfit</h1>
+<h1 id="normfit">normfit</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/matlab-fitting/fit-estimates.ts"><code>statistics/src/matlab-fitting/fit-estimates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">normfit(data: ArrayLike&lt;number&gt;, options?: number | FitEstimateOptions): FitEstimate</code></pre>
 <p><strong>See Also:</strong> <a href="betafit.html"><code>betafit</code></a> · <a href="binofit.html"><code>binofit</code></a> · <a href="evfit.html"><code>evfit</code></a> · <a href="exponentialFit.html"><code>exponentialFit</code></a> · <a href="gamfit.html"><code>gamfit</code></a> · <a href="gevfit.html"><code>gevfit</code></a> · <a href="gpfit.html"><code>gpfit</code></a> · <a href="lognfit.html"><code>lognfit</code></a></p>
 <p>Mean and standard deviation of normal data, as <code>[parmhat, parmci]</code>.</p>
-<h2>Details</h2>
-<ul><li>The <code>sigma</code> of complete data is the square root of the unbiased variance; with censoring it is the maximum likelihood estimate. The limits of complete data are exact (Student t and chi-square); equal observations give <code>sigma = 0</code> and one observation infinite limits.</li><li>The second argument is the level <code>alpha</code> (default 0.05) or <code>{ alpha, censoring, frequency }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li>The <code>sigma</code> of complete data is the square root of the unbiased variance; with censoring it is the maximum likelihood estimate. The limits of complete data are exact (Student t and chi-square); equal observations give <code>sigma = 0</code> and one observation infinite limits.</li><li>The second argument is the significance level <code>alpha</code> (default 0.05) or <code>{ alpha, censoring, frequency }</code>. The two rows of <code>parmci</code> hold the lower and upper limits, with columns ordered as <code>[mu, sigma]</code>.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">normfit([2, 4, 4, 4, 5, 5, 7, 9])[0]; // =&gt; [5, 2.138089935299395]</code></pre>
-<h2>See Also</h2>
+<h3 id="options">Options</h3>
+<p>Read a 90% confidence interval for the mean from the first column of the two limit rows.</p>
+<pre><code class="language-ts">const [, [lower, upper]] = normfit([2, 4, 4, 4, 5, 5, 7, 9], 0.1);
+[lower[0], upper[0]]; // =&gt; [3.5678331919051978, 6.432166808094802]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="normlike.html"><code>normlike</code></a> scores the fit; <a href="paramci.html"><code>paramci</code></a> re-reads the limits; <a href="../../likelihood-estimation/m-p/mle.html"><code>mle</code></a> is the custom-model form.</p>
 </div>
 </body>

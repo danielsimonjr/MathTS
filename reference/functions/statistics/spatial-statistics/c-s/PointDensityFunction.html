@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">spatial-statistics</a> &rsaquo; PointDensityFunction</div>
 </header>
-<h1>PointDensityFunction</h1>
+<h1 id="pointdensityfunction">PointDensityFunction</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/spatial-statistics/point-functions.ts"><code>statistics/src/spatial-statistics/point-functions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">PointDensityFunction(points: readonly number[] | readonly (readonly number[])[], opts?: PointDensityFunctionOptions): PointDensityEstimate</code></pre>
 <p><strong>See Also:</strong> <a href="PointStatisticFunction.html"><code>PointStatisticFunction</code></a></p>
 <p>Estimated intensity of a point pattern as a callable function of the position.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>method</code> is 'smooth' (default, Gaussian kernel with <code>bandwidth</code>), 'histogram' (counts per bin volume with <code>bins</code>) or 'mean' (the constant intensity, <code>bounds</code> sets the window; 0 outside).</li><li>The callable carries <code>method</code>, <code>pointCount</code> and <code>dimension</code>; a flat array is a 1-D pattern; it accepts one point or an array of points.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const f = PointDensityFunction([0, 1, 2, 3], { method: 'mean' });
 f(0); // =&gt; 1.3333333333333333
 f(5); // =&gt; 0
@@ -67,7 +67,7 @@ f.method; // =&gt; 'mean'
 const s = PointDensityFunction([0, 1, 2, 3], { method: 'smooth' });
 s(1.5); // =&gt; 0.9674586724292215
 PointDensityFunction([0, 1, 2, 3], { method: 'histogram', bins: 2 })(0.5); // =&gt; 1.3333333333333333</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="pointDensity.html"><code>pointDensity</code></a> is the scalar form; <a href="PointStatisticFunction.html"><code>PointStatisticFunction</code></a> is the distance view of the same pattern.</p>
 </div>
 </body>

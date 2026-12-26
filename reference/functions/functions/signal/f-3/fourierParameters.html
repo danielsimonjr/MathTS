@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; fourierParameters</div>
 </header>
-<h1>fourierParameters</h1>
+<h1 id="fourierparameters">fourierParameters</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/transforms-extra.ts"><code>functions/src/signal/transforms-extra.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/transforms-extra.ts"><code>signal/src/signal/transforms-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">fourierParameters(x: unknown, params: readonly [number, number] = [0, 1], inverse: boolean = false): ComplexSplit&lt;number[]&gt;</code></pre>
+<pre><code class="language-ts">fourierParameters(x: unknown, params?: readonly [number, number], inverse?: boolean): ComplexSplit&lt;number[]&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bitrevorder.html"><code>bitrevorder</code></a> · <a href="../d-2/dht.html"><code>dht</code></a> · <a href="../d-2/digitrevorder.html"><code>digitrevorder</code></a> · <a href="../f-1/fht.html"><code>fht</code></a> · <a href="../f-1/fhtoffset.html"><code>fhtoffset</code></a> · <a href="fwht.html"><code>fwht</code></a> · <a href="../i-1/idht.html"><code>idht</code></a> · <a href="../i-1/ifht.html"><code>ifht</code></a></p>
 <p>Discrete Fourier transform with <code>FourierParameters -&gt; [a, b]</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fourierParameters(x, params?, inverse?)</code> computes <code>X[k] = n^((a - 1) / 2) Σ x[j] exp(i b 2πjk / n)</code>, matching the <code>FourierParameters</code> convention of the Wolfram Language.</li><li>The parameters are <code>[0, 1]</code> (default: the unitary transform), <code>[1, -1]</code> (signal processing, <code>numpy.fft.fft</code>) or <code>[-1, 1]</code> (data analysis, <code>numpy.fft.ifft</code>).</li><li><code>inverse: true</code> computes the matching inverse transform (it uses <code>[-a, -b]</code>).</li><li>The input is a real or complex 1-D array; the result is <code>{ re, im }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const q = fourierParameters([1, 2, 3, 4]);
 q.re; // =&gt; [5, -1, -1, -1]
 q.im; // =&gt; [0, -1, 0, 1]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">fourierParameters([1, 2, 3, 4], [1, -1]).re; // =&gt; [10, -2, -2, -2]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-o/nufft.html"><code>nufft</code></a> evaluates the transform at arbitrary frequencies.</p>
 </div>
 </body>

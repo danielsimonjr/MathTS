@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; rmNode</div>
 </header>
-<h1>rmNode</h1>
+<h1 id="rmnode">rmNode</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1659/graph-ops.ts"><code>functions/src/graph/parity-1659/graph-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">rmNode(input: GraphInput, nodes: GraphNodeRef | readonly GraphNodeRef[]): Graph</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/addEdge.html"><code>addEdge</code></a> · <a href="../a-b/addGraphNode.html"><code>addGraphNode</code></a> · <a href="../a-b/addGraphVertex.html"><code>addGraphVertex</code></a> · <a href="../a-b/adjacencyGraph.html"><code>adjacencyGraph</code></a> · <a href="../a-b/adjacencyList.html"><code>adjacencyList</code></a> · <a href="../a-b/annotationValue.html"><code>annotationValue</code></a> · <a href="../a-b/booleanGraph.html"><code>booleanGraph</code></a> · <a href="../d/directedGraph.html"><code>directedGraph</code></a></p>
 <p>Return a new graph with vertices and their incident edges removed (MATLAB <code>rmnode</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>nodes</code> is one index or name, or an array of them.</li><li>Every edge incident to a removed vertex is removed with it, and the remaining vertices are renumbered from <code>0</code>.</li><li><a href="../v-1/vertexDelete.html"><code>vertexDelete</code></a> is the same operation under the Mathematica name.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const g = graph([0, 1, 1, 2, 3], [1, 2, 2, 3, 3]);
 numNodes(rmNode(g, 1)); // =&gt; 3
 numEdges(rmNode(g, 1)); // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../v-1/vertexDelete.html"><code>vertexDelete</code></a>, <a href="rmEdge.html"><code>rmEdge</code></a>, <a href="../s/subgraph.html"><code>subgraph</code></a>.</p>
 </div>
 </body>

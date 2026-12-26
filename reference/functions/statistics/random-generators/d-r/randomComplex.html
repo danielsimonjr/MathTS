@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">random-generators</a> &rsaquo; randomComplex</div>
 </header>
-<h1>randomComplex</h1>
+<h1 id="randomcomplex">randomComplex</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/random-generators/wolfram-random.ts"><code>statistics/src/random-generators/wolfram-random.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">randomComplex(range?: ComplexBound | readonly [ComplexBound, ComplexBound], size?: RandomSize, options?: RandomComplexOptions): Complex | NestedArray&lt;Complex&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="randomGeneratorState.html"><code>randomGeneratorState</code></a> · <a href="randomInstance.html"><code>randomInstance</code></a> · <a href="randomPermutation.html"><code>randomPermutation</code></a> · <a href="randomSeeding.html"><code>randomSeeding</code></a> · <a href="randomVariate.html"><code>randomVariate</code></a> · <a href="randomWord.html"><code>randomWord</code></a></p>
 <p>Uniform pseudo-random complex numbers in a rectangle of the plane.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>randomComplex()</code> draws in the unit square, <code>randomComplex(zMax)</code> in the rectangle to <code>zMax</code>, and <code>randomComplex([zMin, zMax])</code> in that rectangle; a <code>size</code> gives nested arrays and <code>options.rng</code> or <code>options.seed</code> the stream.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">randomSeeding(3);
 randomComplex().type; // =&gt; 'Complex'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="randomVariate.html"><code>randomVariate</code></a> draws real variates; <a href="randomInstance.html"><code>randomInstance</code></a> constrains the draws.</p>
 </div>
 </body>

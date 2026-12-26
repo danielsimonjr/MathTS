@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">trig-dispatch</a> &rsaquo; secd</div>
 </header>
-<h1>secd</h1>
+<h1 id="secd">secd</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-trigonometry"><code>@danielsimonjr/mathts-trigonometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/trigonometry/src/trig-dispatch/degree-trig.ts"><code>trigonometry/src/trig-dispatch/degree-trig.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,19 +60,22 @@ secd(x: NumberTypedArray): Float64Array
 secd(x: number[]): number[]
 secd(x: number[][]): number[][]
 secd(x: readonly ElementwiseLeaf[]): unknown[]
-secd(x: DenseMatrix): DenseMatrix</code></pre>
+secd(x: DenseMatrix): DenseMatrix
+secd(x: SparseMatrix): SparseMatrix
+secd(x: TrigMatrix): TrigMatrix
+secd(x: unknown): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../a/acosd.html"><code>acosd</code></a> · <a href="../a/acotd.html"><code>acotd</code></a> · <a href="../a/acscd.html"><code>acscd</code></a> · <a href="../a/asecd.html"><code>asecd</code></a> · <a href="../a/asind.html"><code>asind</code></a> · <a href="../a/atan2d.html"><code>atan2d</code></a> · <a href="../a/atand.html"><code>atand</code></a> · <a href="cosd.html"><code>cosd</code></a></p>
 <p>Secant of an angle in degrees (MATLAB <code>secd</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Computed as <code>1 / cosd(x)</code>, returning exact <code>2</code> at 60 degrees, <code>Infinity</code> at 90 and 270 degrees, and <code>-1</code> at 180 degrees.</li><li>Accepts <code>number</code>, <code>Complex</code>, <code>Fraction</code>, <code>Float64Array</code>, <code>Array</code>, and <code>Matrix</code> inputs.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">secd(0); // =&gt; 1
 secd(60); // =&gt; 2</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <pre><code class="language-ts">secd(90); // =&gt; Infinity</code></pre>
-<h2>See Also</h2>
-<p><code>cosd</code>, <code>cscd</code>, and the radian-based <code>sec</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="cosd.html"><code>cosd</code></a>, <a href="cscd.html"><code>cscd</code></a>, and the radian-based <a href="sec.html"><code>sec</code></a>.</p>
 </div>
 </body>
 </html>

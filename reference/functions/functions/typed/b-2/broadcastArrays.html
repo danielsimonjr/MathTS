@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; broadcastArrays</div>
 </header>
-<h1>broadcastArrays</h1>
+<h1 id="broadcastarrays">broadcastArrays</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/array-manipulation/broadcasting.ts"><code>functions/src/typed/array-manipulation/broadcasting.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">broadcastArrays(...arrays: readonly ArrayManipulationInput[]): ArrayManipulationOutput[]</code></pre>
 <p><strong>See Also:</strong> <a href="broadcastShapes.html"><code>broadcastShapes</code></a> · <a href="broadcastTo.html"><code>broadcastTo</code></a> · <a href="bsxfun.html"><code>bsxfun</code></a> · <a href="../c-3/copyto.html"><code>copyto</code></a></p>
 <p>Broadcast several arrays against each other to one common shape (<code>numpy.broadcast_arrays</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>...arrays</code> — Arrays to broadcast; the result list has the same length as the call.</li><li>Zero arguments return <code>[]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">broadcastArrays([[1, 2]], [[3], [4]]); // =&gt; [[[1, 2], [1, 2]], [[3, 3], [4, 4]]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="broadcastShapes.html"><code>broadcastShapes</code></a> gives only the shape.</p>
 </div>
 </body>

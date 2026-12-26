@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">finance</a> &rsaquo; EffectiveInterest</div>
 </header>
-<h1>EffectiveInterest</h1>
+<h1 id="effectiveinterest">EffectiveInterest</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/finance/cashflows.ts"><code>functions/src/finance/cashflows.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -59,14 +59,14 @@ EffectiveInterest(rateSpec: readonly number[] | Float64Array, compoundingInterva
 EffectiveInterest(rateSpec: number | readonly number[] | Float64Array, compoundingInterval?: number): number | number[]</code></pre>
 <p><strong>See Also:</strong> <a href="eff.html"><code>eff</code></a> · <a href="fvadj.html"><code>fvadj</code></a> · <a href="fvc.html"><code>fvc</code></a> · <a href="irr.html"><code>irr</code></a> · <a href="mirr.html"><code>mirr</code></a> · <a href="nom.html"><code>nom</code></a> · <a href="npv.html"><code>npv</code></a></p>
 <p>Wolfram-compatible effective interest rate conversion (<code>EffectiveInterest</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>EffectiveInterest(r, q)</code> with <code>q &gt; 0</code> converts a nominal rate to <code>(1 + r·q)^(1/q) − 1</code>; <code>q = 0</code> is continuous (<code>expm1(r)</code>).</li><li>With a scalar and no <code>q</code>, returns <code>r</code>; with a schedule and no <code>q</code>, returns the compounded average growth rate (CAGR).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">EffectiveInterest(0.06, 1 / 12); // =&gt; 0.06167781186449956
 EffectiveInterest([0.05, 0.1]); // =&gt; 0.07470926301023385</code></pre>
-<h2>See Also</h2>
-<p><code>eff</code>, <code>nom</code>, and <code>crate</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="eff.html"><code>eff</code></a>, <a href="nom.html"><code>nom</code></a>, and <a href="crate.html"><code>crate</code></a>.</p>
 </div>
 </body>
 </html>

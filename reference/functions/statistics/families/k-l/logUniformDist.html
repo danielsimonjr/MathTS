@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; logUniformDist</div>
 </header>
-<h1>logUniformDist</h1>
+<h1 id="loguniformdist">logUniformDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/shape-families/log-uniform.ts"><code>statistics/src/families/shape-families/log-uniform.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">logUniformDist(lower: f64, upper: f64): Distribution</code></pre>
 <p>Log-uniform (reciprocal) distribution on <code>[lower, upper]</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>0 &lt; lower &lt; upper &lt; Infinity</code> must hold.</li><li>The density is <code>1/(x ln(upper/lower))</code>; the logarithm is uniform on <code>[ln(lower), ln(upper)]</code>.</li><li>The median is <code>sqrt(lower*upper)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">logUniformDist(1, 100).median(); // =&gt; 10
 logUniformDist(1, 100).mean; // =&gt; 21.497576854210973</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../t-v/uniformDist.html"><code>uniformDist</code></a>, <a href="../k-l/logNormalDist.html"><code>logNormalDist</code></a>, <a href="../p-q/paretoDist.html"><code>paretoDist</code></a>, and <a href="../k-l/logLaplaceDist.html"><code>logLaplaceDist</code></a>.</p>
 </div>
 </body>

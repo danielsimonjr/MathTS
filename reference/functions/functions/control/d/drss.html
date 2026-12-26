@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; drss</div>
 </header>
-<h1>drss</h1>
+<h1 id="drss">drss</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/state-realizations/canonical.ts"><code>functions/src/control/state-realizations/canonical.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">drss(n = 1, p = 1, m = 1, options: RandomModelOptions = {}): StateSpaceModel</code></pre>
 <p><strong>See Also:</strong> <a href="../a-c/augstate.html"><code>augstate</code></a> · <a href="../a-c/canon.html"><code>canon</code></a> · <a href="../a-c/compreal.html"><code>compreal</code></a> · <a href="dsort.html"><code>dsort</code></a> · <a href="../e-h/esort.html"><code>esort</code></a> · <a href="../i-k/imp2exp.html"><code>imp2exp</code></a> · <a href="../p-r/prescale.html"><code>prescale</code></a> · <a href="../p-r/rss.html"><code>rss</code></a></p>
 <p>Random stable discrete-time state-space model.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Every pole lies inside the disk of radius <code>0.99</code>, and the sample time is <code>1</code>.</li><li><code>n</code>, <code>p</code> and <code>m</code> are the state, output and input counts, each defaulting to <code>1</code>.</li><li><code>options.seed</code> makes the draw repeatable, and <code>options.strictlyProper</code> zeroes the feedthrough.</li><li>The random stream is our own, so the matrices do not reproduce MATLAB draws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">drss(3, 2, 1, { seed: 7 }).dt; // =&gt; 1
 drss(3, 2, 1, { seed: 7 }).states; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-r/rss.html"><code>rss</code></a>, <a href="dsort.html"><code>dsort</code></a>, <a href="../s-1/ss.html"><code>ss</code></a>.</p>
 </div>
 </body>

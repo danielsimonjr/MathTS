@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; maxflat</div>
 </header>
-<h1>maxflat</h1>
+<h1 id="maxflat">maxflat</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/fir-design-extra.ts"><code>functions/src/signal/filters/fir-design-extra.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/fir-design-extra.ts"><code>signal/src/signal/filters/fir-design-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">maxflat(nb: number, na: number, wn: number): BaFilter</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/cfirpm.html"><code>cfirpm</code></a> · <a href="../f-2/fir1.html"><code>fir1</code></a> · <a href="../f-2/fir2.html"><code>fir2</code></a> · <a href="../f-2/fircls.html"><code>fircls</code></a> · <a href="../f-2/fircls1.html"><code>fircls1</code></a> · <a href="../f-2/firpm.html"><code>firpm</code></a> · <a href="../f-2/firpmord.html"><code>firpmord</code></a> · <a href="../f-2/firtype.html"><code>firtype</code></a></p>
 <p>Generalized Butterworth (maximally flat) filter design.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>maxflat(nb, na, wn)</code> designs the digital maximally flat lowpass of <code>nb</code> zeros and <code>na</code> poles at the cutoff <code>wn</code> (MATLAB <code>maxflat</code>).</li><li><code>na = 0</code> designs the linear-phase FIR (<code>{ b, a: [1] }</code>), <code>na = nb</code> the standard <code>butter</code> filter, and other combinations the generalized IIR with unity DC gain and zero Nyquist gain.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">maxflat(4, 0, 0.4).b.length; // =&gt; 5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../b-2/butter.html"><code>butter</code></a> is the <code>na = nb</code> case.</p>
 </div>
 </body>

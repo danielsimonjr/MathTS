@@ -48,25 +48,25 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; alphaChannel</div>
 </header>
-<h1>alphaChannel</h1>
+<h1 id="alphachannel">alphaChannel</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-wolfram/wolfram-image.ts"><code>functions/src/image/img-wolfram/wolfram-image.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-wolfram/wolfram-image.ts"><code>image/src/img-wolfram/wolfram-image.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">alphaChannel(image: Image2D | Image3D): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/binarize.html"><code>binarize</code></a> · <a href="../d-e/edgeDetect.html"><code>edgeDetect</code></a> · <a href="../i-1/imageAdjust.html"><code>imageAdjust</code></a> · <a href="../i-2/imagePeriodogram.html"><code>imagePeriodogram</code></a> · <a href="../i-2/imageRotate.html"><code>imageRotate</code></a> · <a href="../s-v/threshold.html"><code>threshold</code></a></p>
 <p>Extracts the alpha plane of an image (Wolfram <code>AlphaChannel</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>alphaChannel(image)</code> returns the last channel when the image holds 4 channels (or the second of 2); a 3-channel or 1-channel image returns an all-ones plane, and a plain grayscale image returns all ones.</li><li>The output is a 2-D plane of the image's height and width.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A 4-channel pixel keeps only its alpha.</p>
 <pre><code class="language-ts">alphaChannel([[[1, 2, 3, 0.5]]]); // =&gt; [[0.5]]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <p>Without alpha the plane is ones.</p>
 <pre><code class="language-ts">alphaChannel([[[1, 2, 3]]]); // =&gt; [[1]]
 alphaChannel([[1, 2]]); // =&gt; [[1,1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-v/setAlphaChannel.html"><code>setAlphaChannel</code></a> writes the plane, and <a href="../r/removeAlphaChannel.html"><code>removeAlphaChannel</code></a> drops it.</p>
 </div>
 </body>

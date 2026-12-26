@@ -48,24 +48,26 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; bandpass</div>
 </header>
-<h1>bandpass</h1>
+<h1 id="bandpass">bandpass</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/filter-objects.ts"><code>functions/src/signal/filters/filter-objects.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/filter-objects.ts"><code>signal/src/signal/filters/filter-objects.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">bandpass(x: Vec, fpass: readonly [number, number], fs?: number, opts?: Omit&lt;BandFilterOptions, 'returnFilter'&gt; &amp; { returnFilter?: false }): number[]
-bandpass(x: Vec, fpass: readonly [number, number], opts: Omit&lt;BandFilterOptions, 'returnFilter'&gt; &amp; { returnFilter?: false }): number[]
-bandpass(x: Vec, fpass: readonly [number, number], fs: number, opts: BandFilterOptions &amp; { returnFilter: true }): BandFilterWithDesignResult
-bandpass(x: Vec, fpass: readonly [number, number], opts: BandFilterOptions &amp; { returnFilter: true }): BandFilterWithDesignResult
-bandpass(x: Vec, fpass: readonly [number, number], fsOrOpts?: number | BandFilterOptions, opts?: BandFilterOptions): number[] | BandFilterWithDesignResult</code></pre>
+<pre><code class="language-ts">bandpass(x: Vec, fpass: readonly [number, number], fs?: number, opts?: Omit&lt;BandFilterOptions, 'returnFilter'&gt; &amp; { returnFilter?: false; }): number[]
+bandpass(x: Vec, fpass: readonly [number, number], opts: Omit&lt;BandFilterOptions, 'returnFilter'&gt; &amp; { returnFilter?: false; }): number[]
+bandpass(x: Vec, fpass: readonly [number, number], fs: number, opts: BandFilterOptions &amp; { returnFilter: true; }): BandFilterWithDesignResult
+bandpass(x: Vec, fpass: readonly [number, number], opts: BandFilterOptions &amp; { returnFilter: true; }): BandFilterWithDesignResult</code></pre>
 <p><strong>See Also:</strong> <a href="bandstop.html"><code>bandstop</code></a> · <a href="../d-2/designfilt.html"><code>designfilt</code></a> · <a href="../d-2/digitalFilter.html"><code>digitalFilter</code></a> · <a href="../f-1/filtord.html"><code>filtord</code></a> · <a href="../g-h/highpass.html"><code>highpass</code></a> · <a href="../l/lowpass.html"><code>lowpass</code></a></p>
 <p>Zero-phase bandpass filter from one call.</p>
-<h2>Details</h2>
-<ul><li><code>bandpass(x, fpass, fs?, opts?)</code> filters the signal with a steepness-controlled bandpass of the two edges <code>fpass = [f1, f2]</code> in Hz, matching MATLAB <code>bandpass</code>.</li><li>Options: <code>impulseResponse</code>, <code>steepness</code>, <code>stopbandAttenuation</code> and <code>returnFilter</code> as for <code>lowpass</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">bandpass([0, 1, 0, -1], [0.2, 0.6], 2).length; // =&gt; 4</code></pre>
-<h2>See Also</h2>
+<h2 id="details">Details</h2>
+<ul><li><code>bandpass(x, fpass, fs?, opts?)</code> filters the signal with a steepness-controlled bandpass of the two edges <code>fpass = [f1, f2]</code> in Hz when <code>fs</code> is specified. Without <code>fs</code>, the edges are fractions of Nyquist and must satisfy <code>0 &lt; f1 &lt; f2 &lt; 1</code>.</li><li>Options: <code>impulseResponse</code>, <code>steepness</code>, <code>stopbandAttenuation</code> and <code>returnFilter</code> as for <code>lowpass</code>.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<p>The chosen band includes a cosine at half the Nyquist frequency. Check how the filter passes that tone at its central peak.</p>
+<pre><code class="language-ts">const tone = Array.from({ length: 256 }, (_, i) =&gt; Math.cos((Math.PI * i) / 2));
+const filtered = bandpass(tone, [0.25, 0.6]);
+Math.abs(filtered[128]) &gt; 0.95; // =&gt; true</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="bandstop.html"><code>bandstop</code></a> removes the band instead, and <a href="../l/lowpass.html"><code>lowpass</code></a> and <a href="../g-h/highpass.html"><code>highpass</code></a> are the one-edge filters.</p>
 </div>
 </body>

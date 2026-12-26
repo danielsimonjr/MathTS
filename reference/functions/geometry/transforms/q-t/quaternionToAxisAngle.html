@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">transforms</a> &rsaquo; quaternionToAxisAngle</div>
 </header>
-<h1>quaternionToAxisAngle</h1>
+<h1 id="quaterniontoaxisangle">quaternionToAxisAngle</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/transforms/quaternion.ts"><code>geometry/src/transforms/quaternion.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">quaternionToAxisAngle(q: Quat | VectorMatrix) =&gt; ReturnType&lt;typeof axisAngleValue&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="quaternionConjugate.html"><code>quaternionConjugate</code></a> · <a href="quaternionExp.html"><code>quaternionExp</code></a> · <a href="quaternionFromAxisAngle.html"><code>quaternionFromAxisAngle</code></a> · <a href="quaternionFromEuler.html"><code>quaternionFromEuler</code></a> · <a href="quaternionFromRotationMatrix.html"><code>quaternionFromRotationMatrix</code></a> · <a href="quaternionInverse.html"><code>quaternionInverse</code></a> · <a href="quaternionLog.html"><code>quaternionLog</code></a> · <a href="quaternionMultiply.html"><code>quaternionMultiply</code></a></p>
 <p>Axis and rotation angle of a quaternion.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>{ axis, angle }</code> with a <strong>unit</strong> axis and <code>angle ∈ [0, π]</code>; the function is the inverse of <code>quaternionFromAxisAngle</code>.</li><li><code>q</code> and <code>−q</code> give the same result: the sign that makes <code>w</code> positive is chosen (at <code>w = 0</code>, the sign making the first non-zero axis component positive).</li><li>A rotation by angle <code>0</code> has no axis: the result is the axis <code>[1, 0, 0]</code>.</li><li>The zero quaternion throws; a matrix input gets a matrix-shaped result back.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const qz = quaternionFromAxisAngle([0, 0, 1], Math.PI / 2);
 quaternionToAxisAngle(qz); // =&gt; { axis: [0, 0, 1], angle: 1.5707963267948966 }</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">quaternionToAxisAngle([1, 0, 0, 0]); // =&gt; { axis: [1, 0, 0], angle: 0 }</code></pre>
-<h2>See Also</h2>
-<p><code>quaternionFromAxisAngle</code> inverts the conversion; <code>rollPitchYawAngles</code> and <code>quaternionToEuler</code> give angle triples instead.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="quaternionFromAxisAngle.html"><code>quaternionFromAxisAngle</code></a> inverts the conversion; <a href="rollPitchYawAngles.html"><code>rollPitchYawAngles</code></a> and <a href="quaternionToEuler.html"><code>quaternionToEuler</code></a> give angle triples instead.</p>
 </div>
 </body>
 </html>

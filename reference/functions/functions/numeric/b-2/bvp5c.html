@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; bvp5c</div>
 </header>
-<h1>bvp5c</h1>
+<h1 id="bvp5c">bvp5c</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode-1634/bvp-collocation.ts"><code>functions/src/numeric/ode-1634/bvp-collocation.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">bvp5c(odefun: (x: number, y: number[], p: number[]) =&gt; number[] | number, bcfun: (ya: number[], yb: number[], p: number[]) =&gt; number[] | number, solinit: BvpInitGuess, options: BvpOptions = {}): BvpSolution</code></pre>
 <p><strong>See Also:</strong> <a href="bvalfit.html"><code>bvalfit</code></a> · <a href="bvp4c.html"><code>bvp4c</code></a> · <a href="bvpinit.html"><code>bvpinit</code></a> · <a href="bvpxtend.html"><code>bvpxtend</code></a></p>
 <p>Fifth-order collocation solver for two-point boundary value problems (MATLAB <code>bvp5c</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>bvp5c(odefun, bcfun, solinit)</code> solves the same two-point BVP as <a href="bvp4c.html"><code>bvp4c</code></a> with the 4-stage Lobatto IIIa method of Kierzenka &amp; Shampine 2008, whose collocation solution is superconvergent of order 6 at the mesh nodes with a fifth-order continuous extension.</li><li>The interface matches <code>bvp4c</code>: unknown parameters ride in the guess from <a href="bvpinit.html"><code>bvpinit</code></a>, <code>bcfun</code> returns <code>n + k</code> residuals, and <code>options.relTol</code> (default <code>1e-3</code>), <code>absTol</code>, <code>maxNodes</code>, <code>maxMeshIter</code>, <code>fJac</code> and <code>bcJac</code> tune the adaptive refinement.</li><li>The result carries <code>x</code>, <code>y</code>, <code>yp</code>, <code>parameters</code>, the residuals, <code>sol</code> (an exact degree-4 C^1 interpolant) and the solver tag.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The same Dirichlet-Neumann problem <code>y'' = -y</code>, <code>y(0) = 0</code>, <code>y'(2) = 1</code>:</p>
 <pre><code class="language-ts">const sol = bvp5c(
   (x, y) =&gt; [y[1], -y[0]],
@@ -69,7 +69,7 @@ th { background: var(--surface); }
 sol.success; // =&gt; true
 sol.solver; // =&gt; 'bvp5c'
 sol.sol.eval(1); // =&gt; [-2.02205421851474, -1.2983465211019092]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="bvp4c.html"><code>bvp4c</code></a> is the fourth-order sibling, <a href="bvpinit.html"><code>bvpinit</code></a> builds the guess, and <a href="bvalfit.html"><code>bvalfit</code></a> is the Mathcad shooting form.</p>
 </div>
 </body>

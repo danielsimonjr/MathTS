@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; parametricRegion</div>
 </header>
-<h1>parametricRegion</h1>
+<h1 id="parametricregion">parametricRegion</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-queries/region-constructors.ts"><code>geometry/src/regions/region-queries/region-constructors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">parametricRegion(map: ((u: readonly number[]) =&gt; readonly number[]) | readonly ((u: readonly number[]) =&gt; number)[], domain: readonly (readonly [number, number])[]): ParametricRegionObject</code></pre>
 <p><strong>See Also:</strong> <a href="octahedron.html"><code>octahedron</code></a> · <a href="parallelepiped.html"><code>parallelepiped</code></a> · <a href="parallelogram.html"><code>parallelogram</code></a> · <a href="prism.html"><code>prism</code></a> · <a href="pyramid.html"><code>pyramid</code></a> · <a href="../r-1/rectangle.html"><code>rectangle</code></a> · <a href="../r-2/regionProduct.html"><code>regionProduct</code></a></p>
 <p>Image of a parameter box (Mathematica <code>ParametricRegion</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>parametricRegion(map, [[u, a, b], ...])</code> covers <code>map(U)</code>; lengths, areas and volumes integrate <code>sqrt(det(J^T J))</code> with Gauss–Legendre rules, refined until the value settles to <code>1e-11</code>.</li><li>Membership means the pull-back point lies in the domain box (a doubly-reached point counts once).</li><li>The result is a derived region specification with <code>map</code> and <code>domain</code> readable back.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const pm = parametricRegion(
   (u) =&gt; [u[0], u[1], 0],
   [
@@ -69,8 +69,8 @@ th { background: var(--surface); }
 );
 pm.kind; // =&gt; &quot;derived&quot;
 pm.measure(); // =&gt; 1</code></pre>
-<h2>See Also</h2>
-<p><code>regionProduct</code>, <code>tube</code>, and <code>regionConvert</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../r-2/regionProduct.html"><code>regionProduct</code></a>, <a href="../t-y/tube.html"><code>tube</code></a>, and <a href="../r-1/regionConvert.html"><code>regionConvert</code></a>.</p>
 </div>
 </body>
 </html>

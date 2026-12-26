@@ -48,25 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; nextpow2</div>
 </header>
-<h1>nextpow2</h1>
+<h1 id="nextpow2">nextpow2</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/transforms-extra.ts"><code>functions/src/signal/transforms-extra.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/transforms-extra.ts"><code>signal/src/signal/transforms-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">nextpow2(n: number): number
 nextpow2(n: readonly number[]): number[]
-nextpow2(n: unknown): unknown
 nextpow2(n: unknown): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bitrevorder.html"><code>bitrevorder</code></a> · <a href="../d-2/dht.html"><code>dht</code></a> · <a href="../d-2/digitrevorder.html"><code>digitrevorder</code></a> · <a href="../f-1/fht.html"><code>fht</code></a> · <a href="../f-1/fhtoffset.html"><code>fhtoffset</code></a> · <a href="../f-3/fourierParameters.html"><code>fourierParameters</code></a> · <a href="../f-3/fwht.html"><code>fwht</code></a> · <a href="../i-1/idht.html"><code>idht</code></a></p>
 <p>Exponent of the next power of two.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>nextpow2(n)</code> returns the exponent <code>p</code> of the smallest power of two at or above <code>|n|</code> (<code>2^p &gt;= |n|</code>), the MATLAB convention; a number or an array.</li><li>An input of exactly a power of two gives its own exponent.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">nextpow2(5); // =&gt; 3</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">nextpow2([1, 2, 3, 4, 5]); // =&gt; [0, 1, 2, 2, 3]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-2/pow2.html"><code>pow2</code></a> evaluates the power, and <a href="nextFastLen.html"><code>nextFastLen</code></a> finds a fast FFT length.</p>
 </div>
 </body>

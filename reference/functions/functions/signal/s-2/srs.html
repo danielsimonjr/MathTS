@@ -48,19 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; srs</div>
 </header>
-<h1>srs</h1>
+<h1 id="srs">srs</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/vibration/shock-response.ts"><code>functions/src/signal/vibration/shock-response.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/vibration/shock-response.ts"><code>signal/src/signal/vibration/shock-response.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">srs(x: SignalInput, fs: number, f: SignalInput, opts?: SrsOptions): number[]</code></pre>
 <p>Shock response spectrum.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>srs(x, fs, f, opts?)</code> computes the peak response of the single-DOF oscillators at the natural frequencies <code>f</code> to the base acceleration <code>x</code>, with a viscous <code>damping</code> (default 0.05), by the ramp-invariant method of Smallwood and ISO 18431-4.</li><li><code>response</code> selects the measured quantity (<code>'absolute-acceleration'</code> by default), and <code>peak</code> or <code>time</code> shifts the window of the maximum.</li><li>Sample at least 10 times faster than the highest frequency, or a peak between two samples is missed.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">srs([0, 0, 1, 0, 0], 4, [10]).length; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r-1/rainflow.html"><code>rainflow</code></a> counts the cycles of the same load history.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; nlpredci</div>
 </header>
-<h1>nlpredci</h1>
+<h1 id="nlpredci">nlpredci</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/regression-fits/nonlinear-regression.ts"><code>functions/src/numeric/regression-fits/nonlinear-regression.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">nlpredci(model: AnyRegressionModel, x: PredictorInput, beta: SplineVectorInput, resid: SplineVectorInput, options: NlpredciOptions): NlpredciResult</code></pre>
 <p><strong>See Also:</strong> <a href="../f-1/fitnlm.html"><code>fitnlm</code></a> · <a href="nlinfit.html"><code>nlinfit</code></a> · <a href="nlparci.html"><code>nlparci</code></a> · <a href="../p/profileLikelihood.html"><code>profileLikelihood</code></a></p>
 <p>Prediction intervals of a nonlinear regression (MATLAB <code>nlpredci</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>nlpredci(model, x, beta, resid, options)</code> predicts at each new predictor and returns <code>{ ypred, delta }</code>, where the interval of point <code>i</code> is <code>ypred[i] ± delta[i]</code>.</li><li><code>options.predOpt</code> picks <code>'observation'</code> (default) or <code>'functional'</code>, <code>options.simOpt</code> the simultaneous flag, and the covariance or Jacobian plus <code>alpha</code> and <code>mse</code> complete the inference inputs; <code>NaN</code> residuals drop from the degrees of freedom.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Predict at <code>x = 1.5</code> from the line fit:</p>
 <pre><code class="language-ts">const r = nlinfit([0, 1, 2, 3], [0, 1, 4, 9], (b, x) =&gt; b[0] * x + b[1], [1, 0]);
-nlpredci((b, x) =&gt; b[0] * x + b[1], [1.5], r.beta, r.R, { covar: r.CovB, predOpt: 'observation' });
-// =&gt; { ypred: [3.5000000000008207], delta: [6.803091303375511] }</code></pre>
-<h2>See Also</h2>
-<p><a href="nlparci.html"><code>nlparci</code></a> bounds the coefficients, and <code>nlinfit</code> produces the inputs.</p>
+nlpredci((b, x) =&gt; b[0] * x + b[1], [1.5], r.beta, r.R, { covar: r.CovB, predOpt: 'observation' }); // =&gt; { ypred: [3.5000000000008207], delta: [6.803091303375511] }</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="nlparci.html"><code>nlparci</code></a> bounds the coefficients, and <a href="nlinfit.html"><code>nlinfit</code></a> produces the inputs.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; conicOptimization</div>
 </header>
-<h1>conicOptimization</h1>
+<h1 id="conicoptimization">conicOptimization</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/mathprog/cone-programming.ts"><code>functions/src/numeric/mathprog/cone-programming.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,17 +57,17 @@ th { background: var(--surface); }
 <p><strong>Aliases:</strong> <code>ConicOptimization</code></p>
 <p><strong>See Also:</strong> <a href="coneprog.html"><code>coneprog</code></a> · <a href="../s-1/secondOrderConeOptimization.html"><code>secondOrderConeOptimization</code></a> · <a href="../s-1/secondordercone.html"><code>secondordercone</code></a> · <a href="../s-1/semidefiniteOptimization.html"><code>semidefiniteOptimization</code></a></p>
 <p>Linear objective over an intersection of named cones (Wolfram <code>ConicOptimization</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>conicOptimization(c, constraints)</code> minimizes <code>c . x</code> subject to every <code>a_j . x + b_j</code> lying in its cone; <code>constraints[i] = { a, b, cone }</code> names one of <code>'NonNegativeCone'</code>, <code>'ZeroCone'</code> (an equality), <code>'NormInfinityCone'</code>, <code>'NormOneCone'</code>, <code>'DualNonNegativeCone'</code>, <code>'SemidefiniteCone'</code>, <code>'ExponentialCone'</code> or the rotated quadratic <code>AffineCone(p)</code> in the Wolfram sense.</li><li>The result <code>{ x, fun, dualMaximum, success, status, slack, dual, nit }</code> reports the minimizer, the primal and dual objectives, the per-constraint slack and dual, and the iteration count; an infeasible or unbounded run reports <code>success: false</code> in <code>status</code>.</li><li>The cone list accepts several variables per entry, so one call mixes equality, quadratic and exponential regions.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Minimize <code>x</code> subject to <code>x &gt;= e</code>, encoded by the exponential cone <code>(x, 1, 1)</code>:</p>
 <pre><code class="language-ts">conicOptimization([1], [{ a: [[1], [0], [0]], b: [0, 1, 1], cone: 'ExponentialCone' }]).fun; // =&gt; 2.7182818284590446</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <p>A linear objective with no constraint that can bound it is unbounded:</p>
 <pre><code class="language-ts">conicOptimization([-1, -1], []).status; // =&gt; 'unbounded'</code></pre>
-<h2>See Also</h2>
-<p><a href="coneprog.html"><code>coneprog</code></a> is the MATLAB-style quadratic-cone solver, <a href="convexOptimization.html"><code>secondordercone</code>(../s-1/secondordercone.md) its constraint builder, and [<code>convexOptimization</code></a> handles quadratic objectives.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="coneprog.html"><code>coneprog</code></a> is the MATLAB-style quadratic-cone solver, <a href="../s-1/secondordercone.html"><code>secondordercone</code></a> its constraint builder, and <a href="convexOptimization.html"><code>convexOptimization</code></a> handles quadratic objectives.</p>
 </div>
 </body>
 </html>

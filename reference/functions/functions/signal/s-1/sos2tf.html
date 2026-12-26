@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; sos2tf</div>
 </header>
-<h1>sos2tf</h1>
+<h1 id="sos2tf">sos2tf</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/systems/system-response.ts"><code>functions/src/signal/systems/system-response.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/systems/system-response.ts"><code>signal/src/signal/systems/system-response.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">sos2tf(sos: NativeMatrixInput&lt;ReadonlyArray&lt;readonly number[]&gt;&gt;): { b: number[]; a: number[]; }</code></pre>
 <p><strong>See Also:</strong> <a href="../c-2/cont2discrete.html"><code>cont2discrete</code></a> · <a href="../i-1/iirNotch.html"><code>iirNotch</code></a> · <a href="../i-1/iirPeak.html"><code>iirPeak</code></a> · <a href="../i-3/impulseResponse.html"><code>impulseResponse</code></a> · <a href="../s-2/ss2tf.html"><code>ss2tf</code></a> · <a href="../s-2/stepResponse.html"><code>stepResponse</code></a> · <a href="../t/tf2ss.html"><code>tf2ss</code></a> · <a href="../t/tf2zpk.html"><code>tf2zpk</code></a></p>
 <p>Second-order sections to a transfer function.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>sos2tf(sos)</code> multiplies the sections <code>[b0, b1, b2, a0, a1, a2]</code> into <code>{ b, a }</code>; the result keeps the first coefficients as they are.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">sos2tf([[1, 1, 0, 1, -0.5, 0]]); // =&gt; { b: [1, 1, 0], a: [1, -0.5, 0] }</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../t/tf2sos.html"><code>tf2sos</code></a> is the forward factorization.</p>
 </div>
 </body>

@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; assembleFEMatrices</div>
 </header>
-<h1>assembleFEMatrices</h1>
+<h1 id="assemblefematrices">assembleFEMatrices</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-assembly/assemble.ts"><code>functions/src/pde/pde-assembly/assemble.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">assembleFEMatrices(model: PDEModelView | FEModelView, nullspaceOrOpts: 'none' | 'nullspace' | 'stiff-spring' | PDEAssembleInternalOptions = 'nullspace'): PDEFEMatrices</code></pre>
 <p>Assembles the finite-element matrices of a model.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>assembleFEMatrices(model, nullspaceOrOpts?)</code> returns the matrices <code>{ K, A, M, D, F }</code> (stiffness from <code>c</code>, reaction from <code>a</code>, mass from <code>m</code>, damping from <code>d</code>, load from <code>f</code>) over the assembled mesh; the second argument selects the nullspace (<code>'none'</code>, <code>'nullspace'</code>, <code>'stiff-spring'</code>) treatment or internal assemble options.</li><li>Dirichlet lifting is applied before the matrices are returned, matching the solver's interior form (<a href="../s-w/solvepde.html"><code>solvepde</code></a> consumes the same assembly).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const m = createpde(1);
 m.Geometry = fegeometry({ shape: 'rectangle', x: [0, 1], y: [0, 1] });
 generateMesh(m);
 specifyCoefficients(m, { m: 0, d: 1, c: 1, a: 0, f: 1 });
 const r = assembleFEMatrices(m);
 Object.keys(r).slice(0, 5).join(','); // =&gt; 'K,A,M,D,F'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-w/solvepde.html"><code>solvepde</code></a> runs the full solve on these matrices, and <a href="../p-r/romInterface.html"><code>romInterface</code></a> reduces them.</p>
 </div>
 </body>

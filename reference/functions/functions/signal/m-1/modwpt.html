@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; modwpt</div>
 </header>
-<h1>modwpt</h1>
+<h1 id="modwpt">modwpt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/time-scale/maximal-overlap.ts"><code>functions/src/signal/time-scale/maximal-overlap.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/time-scale/maximal-overlap.ts"><code>signal/src/signal/time-scale/maximal-overlap.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">modwpt(x: SignalInput, wavelet: OrthogonalWavelet = 'fk18', opts?: ModwptOptions): ModwptResult</code></pre>
+<pre><code class="language-ts">modwpt(x: SignalInput, wavelet?: OrthogonalWavelet, opts?: ModwptOptions): ModwptResult</code></pre>
 <p><strong>See Also:</strong> <a href="modwt.html"><code>modwt</code></a></p>
 <p>Maximal overlap discrete wavelet packet transform.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>modwpt(x, wavelet?, opts?)</code> divides the frequencies up to <code>1/2</code> cycle per sample into <code>2^level</code> bands of equal width per level, without subsampling (MATLAB <code>modwpt</code>).</li><li>The wavelet is an orthogonal one (<code>'fk18'</code> by default); <code>fullTree</code> keeps every intermediate level.</li><li>The result is <code>{ packets, levels, frequencies, energy, relativeEnergy }</code>, and the packet energies add up to that of the signal.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">modwpt([0, 1, 0, -1], 'haar', { level: 1 }).packets.length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="modwt.html"><code>modwt</code></a> keeps the approximation undivided.</p>
 </div>
 </body>

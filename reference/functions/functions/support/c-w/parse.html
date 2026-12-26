@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">support</a> &rsaquo; parse</div>
 </header>
-<h1>parse</h1>
+<h1 id="parse">parse</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/support/evaluate.ts"><code>functions/src/support/evaluate.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -59,13 +59,13 @@ parse(expr: string | string[], options?: ParseOptions): activatedFactories.MathN
 parse(expr: string): activatedFactories.MathNode</code></pre>
 <p><strong>See Also:</strong> <a href="compileExpr.html"><code>compileExpr</code></a> · <code>createInstanceEvaluator</code> · <a href="evaluate.html"><code>evaluate</code></a> · <a href="parser.html"><code>parser</code></a> · <a href="physicsScope.html"><code>physicsScope</code></a> · <a href="reviver.html"><code>reviver</code></a></p>
 <p>Parse a math expression string into an AST node.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Useful for inspection or pre-compilation; the node's <code>evaluate(scope?)</code> runs it.</li><li>A revived node tree compiles against the sandboxed expression namespace.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">parse('2 + x').type; // =&gt; 'OperatorNode'</code></pre>
-<h2>See Also</h2>
-<p><code>evaluate</code>, <code>compileExpr</code>, and <code>reviver</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="evaluate.html"><code>evaluate</code></a>, <a href="compileExpr.html"><code>compileExpr</code></a>, and <a href="reviver.html"><code>reviver</code></a>.</p>
 </div>
 </body>
 </html>

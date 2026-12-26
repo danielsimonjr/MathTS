@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; compileScalar</div>
 </header>
-<h1>compileScalar</h1>
+<h1 id="compilescalar">compileScalar</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/scalar-compile.ts"><code>functions/src/scalar/scalar-compile.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,22 +56,22 @@ th { background: var(--surface); }
 <pre><code class="language-ts">compileScalar(node: ScalarNode, options: CompileScalarOptions): CompiledScalar</code></pre>
 <p><strong>See Also:</strong> <a href="compileScalarGradient.html"><code>compileScalarGradient</code></a> · <a href="compileScalarVariableGradient.html"><code>compileScalarVariableGradient</code></a> · <a href="evalDiffTreeArray.html"><code>evalDiffTreeArray</code></a></p>
 <p>Compiles a <code>ScalarNode</code> into a column-oriented batch evaluator.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Builds a register tape once; <code>CompiledScalar.evaluate(columns, params?, out?)</code> runs every row through it with a per-row <code>valid</code> mask aligned with <code>evaluateScalar</code>. <code>values[i]</code> equals <code>evaluateScalar</code> for that row when <code>valid[i]</code> is <code>1</code>, and is <code>NaN</code> when the row would throw.</li><li>Bindings: <code>variables</code> gives the column order, <code>parameters</code> are free constants supplied per call, <code>constants</code> are fixed numbers such as <code>{ pi: Math.PI }</code>. A name may occur in only one of the three.</li><li><code>precision</code> (64 default, 32, 16) rounds every operation to that IEEE 754 format; the gradient compilers accept only 64. <code>shareSubexpressions: true</code> evaluates equal subexpressions once — values are unchanged, it pays for templates with repeated parts.</li><li><code>evaluateRow(row, params?)</code> evaluates one row and throws <code>ScalarEvalError</code> when it is non-finite.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const c = compileScalar(scalar.op('*', [scalar.symbol('x'), scalar.symbol('x')]), {
   variables: ['x'],
 });
 [...c.evaluate([new Float64Array([2, 3])]).values]; // =&gt; [4, 9]
 c.evaluateRow([2]); // =&gt; 4</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const c = compileScalar(scalar.call('ln', scalar.symbol('x')), { variables: ['x'] });
 const r = c.evaluate([new Float64Array([1, -1])]);
 [...r.valid]; // =&gt; [1, 0]
 r.values[1]; // =&gt; Number.NaN
 r.allValid; // =&gt; false</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="compileScalarGradient.html"><code>compileScalarGradient</code></a> adds parameter derivatives, <a href="evaluateScalar.html"><code>evaluateScalar</code></a> evaluates a single row, and <a href="../p-s/scalarDerivative.html"><code>scalarDerivative</code></a> differentiates symbolically.</p>
 </div>
 </body>

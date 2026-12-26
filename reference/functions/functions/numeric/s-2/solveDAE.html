@@ -48,17 +48,17 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; solveDAE</div>
 </header>
-<h1>solveDAE</h1>
+<h1 id="solvedae">solveDAE</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode/solveDAE.ts"><code>functions/src/numeric/ode/solveDAE.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">solveDAE(f: DAEDifferential, g: DAEConstraint, tspan: [number, number] | number[], y0: number | number[], z0?: number | number[], options: SolveDAEOptions = {}): DAESolution</code></pre>
 <p>Semi-explicit index-1 DAE solver.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>solveDAE(f, g, tspan, y0, z0, options?)</code> integrates the split system <code>y' = f(t, y, z)</code>, <code>0 = g(t, y, z)</code> — algebraic variables <code>z</code> with a nonsingular Jacobian in <code>g_z</code> — by projecting onto the ODE manifold each step; a consistent <code>(y0, z0)</code> is required or the initializer throws.</li><li>Trapezoidal and BDF-style projections back the integrator; unit-bearing states ride through.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The RC circuit, <code>V' = i</code>, <code>i - (1 - V) = 0</code>:</p>
 <pre><code class="language-ts">const sol = solveDAE(
   (t, y, z) =&gt; [z[0]],
@@ -68,8 +68,8 @@ th { background: var(--surface); }
   1
 );
 sol.y.at(-1); // =&gt; 0.9502172793471466</code></pre>
-<h2>See Also</h2>
-<p><code>ode15i</code> solves the fully implicit form, and <code>decic</code> makes implicit starts consistent.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../o/ode15i.html"><code>ode15i</code></a> solves the fully implicit form, and <a href="../d/decic.html"><code>decic</code></a> makes implicit starts consistent.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">ufuncs</a> &rsaquo; mixedFractionParts</div>
 </header>
-<h1>mixedFractionParts</h1>
+<h1 id="mixedfractionparts">mixedFractionParts</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/ufuncs/division-rounding.ts"><code>arithmetic/src/ufuncs/division-rounding.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -61,17 +61,17 @@ mixedFractionParts(args_0: number): [number, number]
 mixedFractionParts(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../a-e/around.html"><code>around</code></a> · <a href="../a-e/ceilTo.html"><code>ceilTo</code></a> · <a href="../a-e/divmod.html"><code>divmod</code></a> · <a href="floorTo.html"><code>floorTo</code></a> · <a href="fmod.html"><code>fmod</code></a> · <a href="fractionalPart.html"><code>fractionalPart</code></a> · <a href="idivide.html"><code>idivide</code></a> · <a href="integerPart.html"><code>integerPart</code></a></p>
 <p>Split a value into <code>[integerPart, fractionalPart]</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>mixedFractionParts(x)</code> returns <code>[integerPart(x), fractionalPart(x)]</code> in Mathematica order.</li><li>The order is the opposite of <code>modf</code>, which returns <code>[fractional, integral]</code>.</li><li><code>Complex</code>, <code>BigNumber</code>, <code>Fraction</code>, and collection inputs follow the same decomposition.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">mixedFractionParts(-2.75); // =&gt; [-2, -0.75]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">mixedFractionParts([2.75, -2.75]); // =&gt; [[2, 0.75], [-2, -0.75]]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">mixedFractionParts(5n); // =&gt; [5n, 0n]</code></pre>
-<h2>See Also</h2>
-<p><code>integerPart</code>, <code>fractionalPart</code>, <code>modf</code>, and <code>quotient</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="integerPart.html"><code>integerPart</code></a>, <a href="fractionalPart.html"><code>fractionalPart</code></a>, <a href="modf.html"><code>modf</code></a>, and <a href="../p-s/quotient.html"><code>quotient</code></a>.</p>
 </div>
 </body>
 </html>

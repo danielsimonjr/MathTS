@@ -48,23 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; spatialPointSelect</div>
 </header>
-<h1>spatialPointSelect</h1>
+<h1 id="spatialpointselect">spatialPointSelect</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/p4-spatial-distances-transforms.ts"><code>geometry/src/regions/p4-spatial-distances-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">spatialPointSelect&lt;A extends Record&lt;string, unknown&gt;&gt;(data: SpatialPointCollection&lt;A&gt;, criterion: SpatialRegionObject | ((point: readonly number[], annotation: A | undefined, index: number) =&gt; boolean) | Readonly&lt;Record&lt;string, unknown&gt;&gt;): SpatialPointCol...
+<pre><code class="language-ts">spatialPointSelect&lt;A extends Record&lt;string, unknown&gt;&gt;(data: SpatialPointCollection&lt;A&gt;, criterion: SpatialRegionObject | ((point: readonly number[], annotation: A | undefined, index: number) =&gt; boolean) | Readonly&lt;Record&lt;string, unknown&gt;&gt;): SpatialPointCollection&lt;A&gt;
 spatialPointSelect(data: readonly (readonly number[])[], criterion: SpatialRegionObject | ((point: readonly number[], annotation: undefined, index: number) =&gt; boolean)): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="sokalSneathDissimilarity.html"><code>sokalSneathDissimilarity</code></a> · <a href="spatialBoundaryCorrection.html"><code>spatialBoundaryCorrection</code></a> · <a href="squaredEuclideanDistance.html"><code>squaredEuclideanDistance</code></a> · <a href="../t-y/transformationFunction.html"><code>transformationFunction</code></a> · <a href="../t-y/transformationMatrix.html"><code>transformationMatrix</code></a> · <a href="../t-y/travelDistance.html"><code>travelDistance</code></a> · <a href="../t-y/travelTime.html"><code>travelTime</code></a> · <a href="../t-y/unconstrainedParameters.html"><code>unconstrainedParameters</code></a></p>
 <p>Filter point-pattern data by a criterion (Mathematica <code>Select</code> over spatial data parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>spatialPointSelect(data, criterion)</code> keeps the points (and their annotations) satisfying the criterion; <code>data</code> holds point arrays with optional per-point annotations.</li><li>The result is a fresh point collection with compacted indices.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const sel = spatialPointSelect([[0], [5]], (p) =&gt; p[0] &lt; 2);
 sel.length; // =&gt; 1</code></pre>
-<h2>See Also</h2>
-<p><code>spatialObservationRegionQ</code>, <code>RandomPointConfiguration</code>, and <code>ripleyRassonRegion</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="spatialObservationRegionQ.html"><code>spatialObservationRegionQ</code></a>, <a href="../r-1/RandomPointConfiguration.html"><code>RandomPointConfiguration</code></a>, and <a href="../r-2/ripleyRassonRegion.html"><code>ripleyRassonRegion</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">quality-control</a> &rsaquo; gagerr</div>
 </header>
-<h1>gagerr</h1>
+<h1 id="gagerr">gagerr</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/quality-control/process-capability.ts"><code>statistics/src/quality-control/process-capability.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,12 +57,12 @@ th { background: var(--surface); }
 gagerr(yCube: readonly (readonly (readonly number[])[])[], opts?: GageRROptions): GageRRResult</code></pre>
 <p><strong>See Also:</strong> <a href="capability.html"><code>capability</code></a> · <a href="controlrules.html"><code>controlrules</code></a></p>
 <p>Gage repeatability and reproducibility study by ANOVA or the Xbar-R range method.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>gagerr(y, [part, operator], opts?)</code> takes the measurements with their part and operator labels, and <code>gagerr(y3d, opts?)</code> the balanced <code>[part][operator][replicate]</code> cube; <code>model</code> ('random' default), <code>method</code> ('anova' or 'xbar'), <code>studyVarMultiplier</code> and <code>tolerance</code> shape the study.</li><li>The result carries the variance components, study variation, the percent study variation, <code>ndc</code> and the ANOVA table.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">typeof gagerr; // =&gt; 'function'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="capability.html"><code>capability</code></a> rates the process instead of the measurement system.</p>
 </div>
 </body>

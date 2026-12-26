@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">experimental-design</a> &rsaquo; randomize</div>
 </header>
-<h1>randomize</h1>
+<h1 id="randomize">randomize</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/experimental-design/doe-utilities.ts"><code>statistics/src/experimental-design/doe-utilities.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">randomize(design: readonly (readonly number[])[], opts?: RandomizeDesignOptions): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="Residual.html"><code>Residual</code></a> · <a href="../a-e/addReplicates.html"><code>addReplicates</code></a> · <a href="../a-e/addruns.html"><code>addruns</code></a> · <a href="../a-e/coefci.html"><code>coefci</code></a> · <a href="../a-e/doelabel.html"><code>doelabel</code></a> · <a href="../a-e/effects.html"><code>effects</code></a> · <a href="../a-e/effectsgraph.html"><code>effectsgraph</code></a> · <a href="randomizeRunOrder.html"><code>randomizeRunOrder</code></a></p>
 <p>Row-permute a design, optionally within blocks (the Mathcad form).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>randomize(design, opts?)</code> is <code>randomizeRunOrder(...).design</code>; <code>seed</code> fixes the shuffle and <code>blocks</code> shuffles inside each block group only.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">randomize(
   [
     [1, 0],
@@ -67,7 +67,7 @@ th { background: var(--surface); }
   ],
   { seed: 1 }
 ); // =&gt; [[1, 0], [0, 1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="randomizeRunOrder.html"><code>randomizeRunOrder</code></a> returns the index maps too.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; floydWarshall</div>
 </header>
-<h1>floydWarshall</h1>
+<h1 id="floydwarshall">floydWarshall</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/traversal-centrality.ts"><code>functions/src/graph/traversal-centrality.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -57,16 +57,16 @@ th { background: var(--surface); }
 floydWarshall(input: VectorMatrix): OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/bellmanFord.html"><code>bellmanFord</code></a> · <a href="../a-b/bfs.html"><code>bfs</code></a> · <a href="../c/closenessCentrality.html"><code>closenessCentrality</code></a> · <a href="../d/dfs.html"><code>dfs</code></a> · <a href="../h/harmonicCentrality.html"><code>harmonicCentrality</code></a></p>
 <p>All-pairs shortest-path distances by the Floyd–Warshall algorithm.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>An entry is <code>0</code> on the diagonal, the edge weight where a finite non-zero edge exists, and <code>Infinity</code> otherwise.</li><li>Negative edge weights are allowed; a negative diagonal value after the triple loop shows a negative cycle through that vertex, which the call does not flag.</li><li>The run time is <code>O(V^3)</code>, and the matrix is read as directed.</li><li><a href="../a-b/bellmanFord.html"><code>bellmanFord</code></a> detects a negative cycle explicitly.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">floydWarshall([
   [0, 1, Infinity],
   [1, 0, 1],
   [Infinity, 1, 0],
 ])[0][2]; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-b/bellmanFord.html"><code>bellmanFord</code></a>, <a href="../d/dijkstra.html"><code>dijkstra</code></a>, <a href="../c/csgraphShortestPath.html"><code>csgraphShortestPath</code></a>.</p>
 </div>
 </body>

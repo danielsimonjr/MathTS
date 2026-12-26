@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">tests-of-significance</a> &rsaquo; meanCI</div>
 </header>
-<h1>meanCI</h1>
+<h1 id="meanci">meanCI</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/tests-of-significance/confidence-and-resampling.ts"><code>statistics/src/tests-of-significance/confidence-and-resampling.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">meanCI(sample: ScientificVector, confidence?: number): ConfidenceInterval</code></pre>
 <p><strong>See Also:</strong> <a href="bootstrapCI.html"><code>bootstrapCI</code></a> · <a href="permutationTest.html"><code>permutationTest</code></a> · <a href="proportionCI.html"><code>proportionCI</code></a></p>
 <p>Student-t confidence interval of a population mean.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>meanCI(sample, confidence?)</code> returns <code>{ estimate, lower, upper, confidence }</code>; <code>confidence</code> defaults to 0.95 and at least 2 observations are needed.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">meanCI([1, 2, 3, 4, 5]); // =&gt; { estimate: 3, lower: 1.0367568385224415, upper: 4.963243161477559, confidence: 0.95 }</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="proportionCI.html"><code>proportionCI</code></a> is the share form; <a href="../s-t/studentTTest.html"><code>studentTTest</code></a> tests a value instead.</p>
 </div>
 </body>

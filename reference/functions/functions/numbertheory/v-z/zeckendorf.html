@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; zeckendorf</div>
 </header>
-<h1>zeckendorf</h1>
+<h1 id="zeckendorf">zeckendorf</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/diophantine.ts"><code>functions/src/numbertheory/diophantine.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">zeckendorf(n: number): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../c-e/egyptianFraction.html"><code>egyptianFraction</code></a> · <a href="../f-h/fareySequence.html"><code>fareySequence</code></a> · <a href="../f-h/frobeniusNumber.html"><code>frobeniusNumber</code></a> · <a href="../i-l/linearDiophantine.html"><code>linearDiophantine</code></a> · <a href="../p-q/pellSolve.html"><code>pellSolve</code></a> · <a href="../r-t/sumOfTwoSquares.html"><code>sumOfTwoSquares</code></a></p>
 <p>Write a non-negative integer as a sum of distinct, non-consecutive Fibonacci numbers.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>zeckendorf(n)</code> returns the Zeckendorf representation as descending Fibonacci parts, using the greedy algorithm.</li><li>No two returned parts are consecutive Fibonacci numbers, and the parts are distinct by construction.</li><li><code>zeckendorf(0)</code> is the empty list; negative or fractional arguments throw <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">zeckendorf(100); // =&gt; [89, 8, 3]
 zeckendorf(0); // =&gt; []</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">zeckendorf(12); // =&gt; [8, 3, 1]
 zeckendorf(1); // =&gt; [1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-h/Fibonorial.html"><code>Fibonorial</code></a> for a product over Fibonacci numbers and <a href="../c-e/continuedFraction.html"><code>continuedFraction</code></a> for another number representation.</p>
 </div>
 </body>

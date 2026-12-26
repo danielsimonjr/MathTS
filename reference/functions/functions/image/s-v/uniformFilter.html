@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; uniformFilter</div>
 </header>
-<h1>uniformFilter</h1>
+<h1 id="uniformfilter">uniformFilter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-spatial/box-uniform.ts"><code>functions/src/image/img-spatial/box-uniform.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-spatial/box-uniform.ts"><code>image/src/img-spatial/box-uniform.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">uniformFilter(input: NDImage, size: number | readonly number[] = 3, options: UniformFilterOptions = {}): NDImage</code></pre>
+<pre><code class="language-ts">uniformFilter(input: NDImage, size?: number | readonly number[], options?: UniformFilterOptions): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="../i-3/imboxfilt.html"><code>imboxfilt</code></a> · <a href="../i-3/imboxfilt3.html"><code>imboxfilt3</code></a></p>
 <p>Multidimensional moving-average filter with per-axis sizes (<code>scipy.ndimage.uniform_filter</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>uniformFilter(input, size?, options?)</code> averages windows along the given axes with O(1) runs per element; <code>size</code> is a positive integer or per-axis array (default <code>3</code>).</li><li>Options follow <code>scipy.ndimage</code>: <code>mode</code> (default <code>'reflect'</code>), <code>cval</code>, <code>origin</code> (shifts the window centre, within the window), and <code>axes</code> (filter a subset of axes).</li><li>A single-axis size of 1 leaves that axis unchanged.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The SciPy <code>'reflect'</code> default weights the corner delta over 9 windows.</p>
 <pre><code class="language-ts">uniformFilter(
   [
@@ -68,7 +68,7 @@ th { background: var(--surface); }
   ],
   3
 ); // =&gt; [[0.4444444444444444,0.8888888888888888],[0.8888888888888888,1.7777777777777777]]</code></pre>
-<h3>Options</h3>
+<h3 id="options">Options</h3>
 <p><code>'constant'</code> padding changes the edge values.</p>
 <pre><code class="language-ts">uniformFilter(
   [
@@ -78,7 +78,7 @@ th { background: var(--surface); }
   3,
   { mode: 'constant', cval: 0 }
 ); // =&gt; [[0.4444444444444444,0.4444444444444444],[0.4444444444444444,0.4444444444444444]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-3/imboxfilt.html"><code>imboxfilt</code></a> is the MATLAB surface, and <a href="../i-4/imfilter.html"><code>imfilter</code></a> takes arbitrary kernels.</p>
 </div>
 </body>

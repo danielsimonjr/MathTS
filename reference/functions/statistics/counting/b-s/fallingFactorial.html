@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">counting</a> &rsaquo; fallingFactorial</div>
 </header>
-<h1>fallingFactorial</h1>
+<h1 id="fallingfactorial">fallingFactorial</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/counting/factorial-sequences.ts"><code>statistics/src/counting/factorial-sequences.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,13 +60,13 @@ fallingFactorial(args_0: number, args_1: number): number
 fallingFactorial(...args: unknown[]): number | bigint | Fraction</code></pre>
 <p><strong>See Also:</strong> <a href="doubleFactorial.html"><code>doubleFactorial</code></a> · <a href="risingFactorial.html"><code>risingFactorial</code></a> · <a href="subfactorial.html"><code>subfactorial</code></a></p>
 <p>Falling factorial <code>x <em> (x-1) </em> ... * (x-n+1)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Zero terms give 1; a numeric <code>x</code> doubles the product, a bigint or an integer Fraction gives the exact value, and a NaN or infinite factor follows the sign rules of the product.</li><li><code>risingFactorial</code> is the counterpart with the factors <code>x, x+1, ...</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">fallingFactorial(5, 3); // =&gt; 60
 fallingFactorial(5, 5); // =&gt; 120</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="risingFactorial.html"><code>risingFactorial</code></a> is the Pochhammer symbol; <a href="permutations.html"><code>permutations</code></a> is the integer case; <a href="factorial.html"><code>factorial</code></a> is <code>n</code> terms.</p>
 </div>
 </body>

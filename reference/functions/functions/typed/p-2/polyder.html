@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; polyder</div>
 </header>
-<h1>polyder</h1>
+<h1 id="polyder">polyder</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/algebra/polynomial-cas.ts"><code>functions/src/typed/algebra/polynomial-cas.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,18 +60,19 @@ polyder(coeffs: VectorMatrix, options: PolyDerOptions): OutputMatrix
 polyder(coeffs: readonly (readonly number[])[], mOrOptions?: number | PolyDerOptions, scl?: number, axis?: 0 | 1): number[][]
 polyder(a: readonly number[] | Float64Array, b: readonly number[] | Float64Array, options?: { quotient?: false; order?: PolynomialOrder; }): number[]
 polyder(a: readonly number[] | Float64Array | VectorMatrix, b: readonly number[] | Float64Array | VectorMatrix, options: { quotient: true; order?: PolynomialOrder; }): PolyDerQuotientResult
-polyder(a: VectorMatrix, b: readonly number[] | Float64Array | VectorMatrix, options?: { quotient?: false; order?: PolynomialOrder; }): OutputMatrix</code></pre>
+polyder(a: VectorMatrix, b: readonly number[] | Float64Array | VectorMatrix, options?: { quotient?: false; order?: PolynomialOrder; }): OutputMatrix
+polyder(a: readonly number[] | Float64Array, b: VectorMatrix, options?: { quotient?: false; order?: PolynomialOrder; }): OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="../a-1/apart.html"><code>apart</code></a> · <a href="../c-1/cancel.html"><code>cancel</code></a> · <a href="../c-3/coefficientList.html"><code>coefficientList</code></a> · <a href="../d-1/degree.html"><code>degree</code></a> · <a href="../d-1/discriminant.html"><code>discriminant</code></a> · <a href="../f-1/factor.html"><code>factor</code></a> · <a href="polyadd.html"><code>polyadd</code></a> · <a href="polymul.html"><code>polymul</code></a></p>
 <p>Derivative of a polynomial in ascending power order, with optional order, scale, and product/quotient derivative forms.</p>
-<h2>Details</h2>
-<ul><li><code>c</code> — Coefficient array in ascending order, as <code>numpy.polynomial.polynomial.polyder</code>.</li><li><code>m</code>, <code>scl</code> — Differentiate <code>m</code> times (default 1) and scale each step by <code>scl</code>: <code>polyder(c, m, scl)</code>.</li><li><code>options</code> — <code>{ m, scl, axis, order }</code>; <code>order: 'descending'</code> reads the legacy <code>numpy.polyder</code> / MATLAB <a href="polyder.html"><code>polyder</code></a> convention.</li><li>Two polynomial arguments give the derivative of the product; <code>{ quotient: true }</code> returns <code>{ numerator, denominator }</code> for the quotient rule.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>c</code> — Coefficient array in ascending order, as <code>numpy.polynomial.polynomial.polyder</code>.</li><li><code>m</code>, <code>scl</code> — Differentiate <code>m</code> times (default 1) and scale each step by <code>scl</code>: <code>polyder(c, m, scl)</code>.</li><li><code>options</code> — <code>{ m, scl, axis, order }</code>; <code>order: 'descending'</code> reads the legacy <code>numpy.polyder</code> / MATLAB <code>polyder</code> convention.</li><li>Two polynomial arguments give the derivative of the product; <code>{ quotient: true }</code> returns <code>{ numerator, denominator }</code> for the quotient rule.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">polyder([1, 2, 3]); // =&gt; [2, 6]
 polyder([1, 2, 3, 4], 2, 3); // =&gt; [54, 216]
 polyder([1, 1], [2, 3]); // =&gt; [5, 6]</code></pre>
-<h2>See Also</h2>
-<p><a href="../p-3/polyval.html"><code>polyval</code></a> evaluates, <a href="polymul.html"><code>polymul</code></a> multiplies, <a href="polyder.html"><code>polyder</code></a> with two arguments differentiates a product.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../p-3/polyval.html"><code>polyval</code></a> evaluates, <a href="polymul.html"><code>polymul</code></a> multiplies.</p>
 </div>
 </body>
 </html>

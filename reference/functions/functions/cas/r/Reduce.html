@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; Reduce</div>
 </header>
-<h1>Reduce</h1>
+<h1 id="reduce">Reduce</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/function-properties/reduce-conditions.ts"><code>functions/src/cas/function-properties/reduce-conditions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">Reduce(statements: string | readonly string[], variable: string, options: SymbolicReduceOptions = {}): string</code></pre>
 <p>The real solution set of equations and inequalities in one variable.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>Reduce(statements, variable, options?)</code> returns the solution set as text: the borders (roots of the two sides, poles, steps and domain borders) are exact, the sign of each statement is tested at every border and between them, and a value where a side is not real does not solve the statement.</li><li><code>statements</code> is one condition or a list that must hold together; conditions use <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>=</code>, <code>!=</code>, chains such as <code>1 &lt; x &lt; 3</code>, <code>&amp;&amp;</code>, <code>||</code> and parentheses.</li><li><code>options.domain</code> is <code>[low, high]</code>; a bounded interval is needed when the solutions repeat.</li><li><code>'true'</code> for every real number of the domain and <code>'false'</code> for none.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">Reduce('x^2 &gt; 4', 'x'); // =&gt; 'x &lt; -2 || x &gt; 2'
 Reduce('(x - 1)/(x + 2) &lt;= 0', 'x'); // =&gt; '-2 &lt; x &lt;= 1'
 Reduce('sin(x) &gt;= 1/2', 'x', { domain: [0, '2*pi'] }); // =&gt; 'pi/6 &lt;= x &lt;= 5*pi/6'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-2/FunctionDomain.html"><code>FunctionDomain</code></a>, <a href="Resolve.html"><code>Resolve</code></a>, <a href="../c-1/CylindricalDecomposition.html"><code>CylindricalDecomposition</code></a>, <a href="../f-1/ForAll.html"><code>ForAll</code></a>.</p>
 </div>
 </body>

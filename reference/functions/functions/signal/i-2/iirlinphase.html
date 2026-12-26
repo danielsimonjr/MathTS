@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; iirlinphase</div>
 </header>
-<h1>iirlinphase</h1>
+<h1 id="iirlinphase">iirlinphase</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filter-responses/halfband-iir.ts"><code>functions/src/signal/filter-responses/halfband-iir.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filter-responses/halfband-iir.ts"><code>signal/src/signal/filter-responses/halfband-iir.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">iirlinphase(opts: Omit&lt;HalfbandIirOptions, 'designMethod'&gt;): HalfbandIir</code></pre>
 <p><strong>See Also:</strong> <a href="../d-1/designHalfbandIIR.html"><code>designHalfbandIIR</code></a></p>
 <p>Half-band IIR filter with a nearly linear phase.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>iirlinphase(opts)</code> is the <code>'quasilinphase'</code> method of <code>designHalfbandIIR</code> under the MATLAB design-method name <code>'iirlinphase'</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">iirlinphase({ transitionWidth: 0.1, stopbandAttenuation: 80 }).filter.filterOrder; // =&gt; 75</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-1/designHalfbandIIR.html"><code>designHalfbandIIR</code></a> names the method itself.</p>
 </div>
 </body>

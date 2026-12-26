@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; addEdge</div>
 </header>
-<h1>addEdge</h1>
+<h1 id="addedge">addEdge</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1659/graph-ops.ts"><code>functions/src/graph/parity-1659/graph-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">addEdge(input: GraphInput, sOrEdges: GraphNodeRef | readonly GraphNodeRef[] | readonly GraphEdgeInput[], t?: GraphNodeRef | readonly GraphNodeRef[], weight?: number | readonly number[], attributes?: Readonly&lt;Record&lt;string, unknown&gt;&gt;): Graph</code></pre>
 <p><strong>See Also:</strong> <a href="addGraphNode.html"><code>addGraphNode</code></a> · <a href="addGraphVertex.html"><code>addGraphVertex</code></a> · <a href="adjacencyGraph.html"><code>adjacencyGraph</code></a> · <a href="adjacencyList.html"><code>adjacencyList</code></a> · <a href="annotationValue.html"><code>annotationValue</code></a> · <a href="booleanGraph.html"><code>booleanGraph</code></a> · <a href="../d/directedGraph.html"><code>directedGraph</code></a> · <a href="../e/edgeAdd.html"><code>edgeAdd</code></a></p>
 <p>Return a new undirected graph with edges added (MATLAB <code>addedge</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>addEdge(g, s, t, weight?, attributes?)</code> adds the edges <code>s[i]</code>–<code>t[i]</code>; a scalar <code>s</code> and <code>t</code> add one edge.</li><li><code>addEdge(g, edges)</code> accepts an array of <code>{ from, to, weight?, capacity?, attributes? }</code> objects or <code>[u, v, w?]</code> tuples.</li><li>The input graph is not modified: the call returns a new graph, and the new endpoints extend the vertex count when an index or a name is new.</li><li>A repeated endpoint pair becomes a parallel edge, so the result may be a multigraph.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const g = graph([0], [1]);
 numEdges(g); // =&gt; 1
 numEdges(addEdge(g, [1], [2])); // =&gt; 2</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const g = graph([0, 1, 1, 2, 3], [1, 2, 2, 3, 3]);
 numEdges(g); // =&gt; 5
 numEdges(addEdge(g, [0], [3])); // =&gt; 6</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e/edgeAdd.html"><code>edgeAdd</code></a>, <a href="addGraphNode.html"><code>addGraphNode</code></a>, <a href="../p-r/rmEdge.html"><code>rmEdge</code></a>.</p>
 </div>
 </body>

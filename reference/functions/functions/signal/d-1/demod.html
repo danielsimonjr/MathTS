@@ -48,23 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; demod</div>
 </header>
-<h1>demod</h1>
+<h1 id="demod">demod</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/windows-waveforms/modulation-pulses.ts"><code>functions/src/signal/windows-waveforms/modulation-pulses.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/windows-waveforms/modulation-pulses.ts"><code>signal/src/signal/windows-waveforms/modulation-pulses.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">demod(y: RealSeq, fc: number, fs: number, method?: Exclude&lt;ModulationMethod, 'qam'&gt;, opt?: number): number[]
-demod(y: RealSeq, fc: number, fs: number, method: 'qam'): QamDemodResult
-demod(y: RealSeq, fc: number, fs: number, method: ModulationMethod = 'am', opt?: number): number[] | QamDemodResult</code></pre>
+demod(y: RealSeq, fc: number, fs: number, method: 'qam'): QamDemodResult</code></pre>
 <p><strong>See Also:</strong> <a href="../d-2/diric.html"><code>diric</code></a> · <a href="../g-h/gauspuls.html"><code>gauspuls</code></a> · <a href="../g-h/gmonopuls.html"><code>gmonopuls</code></a> · <a href="../m-1/marcumq.html"><code>marcumq</code></a> · <a href="../m-1/modulate.html"><code>modulate</code></a> · <a href="../p-2/pulstran.html"><code>pulstran</code></a> · <a href="../r-1/rectpuls.html"><code>rectpuls</code></a> · <a href="../s-1/sawtoothWave.html"><code>sawtoothWave</code></a></p>
 <p>Analog demodulation of a modulated signal.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>demod(y, fc, fs, method?, opt?)</code> inverts <code>modulate</code> for <code>'am'</code> and <code>'amdsb-sc'</code>, <code>'amdsb-tc'</code>, <code>'amssb'</code>, <code>'fm'</code>, <code>'pm'</code>, <code>'pwm'</code> and <code>'ppm'</code>; <code>'qam'</code> returns <code>{ i, q }</code> with the two baseband components.</li><li><code>'amdsb-sc'</code> recovers the message behind a lowpass of a 5th-order Butterworth at <code>2 fc</code>, so a short signal keeps a filter transient.</li><li>The methods and their <code>opt</code> parameters are those of <code>modulate</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const y = modulate([1, 0, -1], 2, 8, 'am');
 demod(y, 2, 8, 'am')[0]; // =&gt; 0.5816114610024392</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m-1/modulate.html"><code>modulate</code></a> is the forward transform.</p>
 </div>
 </body>

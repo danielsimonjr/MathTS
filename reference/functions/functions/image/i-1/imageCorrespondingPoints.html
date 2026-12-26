@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imageCorrespondingPoints</div>
 </header>
-<h1>imageCorrespondingPoints</h1>
+<h1 id="imagecorrespondingpoints">imageCorrespondingPoints</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-features/feature-match.ts"><code>functions/src/image/img-features/feature-match.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-features/feature-match.ts"><code>image/src/img-features/feature-match.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">imageCorrespondingPoints(first: RasterImage, second: RasterImage, options: CorrespondingPointsOptions = {}): [[number, number][], [number, number][]]</code></pre>
-<p><strong>See Also:</strong> <a href="imageAlign.html"><code>imageAlign</code></a> · <a href="../i-2/imageStitch.html"><code>imageStitch</code></a></p>
+<pre><code class="language-ts">imageCorrespondingPoints(first: RasterImage, second: RasterImage, options?: CorrespondingPointsOptions): [[number, number][], [number, number][]]</code></pre>
+<p><strong>See Also:</strong> <a href="imageAlign.html"><code>imageAlign</code></a> · <a href="../i-3/imageStitch.html"><code>imageStitch</code></a></p>
 <p>Matches corresponding points of two images (Wolfram <code>ImageCorrespondingPoints</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imageCorrespondingPoints(first, second, options?)</code> detects keypoints in both images, matches them by descriptor with the <code>options.ratio</code> (default <code>0.8</code>) test, fits <code>options.transformation</code> (default <code>'perspective'</code>) with RANSAC at <code>options.tolerance</code> (default <code>3</code>), and returns <code>[pointsInFirst, pointsInSecond]</code>.</li><li>Identical images match fully; too few matches degrade the fit.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Two lists, one per image.</p>
 <pre><code class="language-ts">imageCorrespondingPoints(
   [
@@ -71,7 +71,7 @@ th { background: var(--surface); }
     [1, 1],
   ]
 ).length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-1/imageAlign.html"><code>imageAlign</code></a> fits the transform from these pairs, and <a href="../i-2/imageFeatureTrack.html"><code>imageFeatureTrack</code></a> follows points over time.</p>
 </div>
 </body>

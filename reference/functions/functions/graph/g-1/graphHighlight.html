@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; graphHighlight</div>
 </header>
-<h1>graphHighlight</h1>
+<h1 id="graphhighlight">graphHighlight</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/graph-presentation.ts"><code>functions/src/graph/parity-1660/graph-presentation.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">graphHighlight(input: GraphInput): GraphHighlightSpec</code></pre>
 <p><strong>See Also:</strong> <a href="../e/edgeLabels.html"><code>edgeLabels</code></a> · <a href="../e/edgeShapeFunction.html"><code>edgeShapeFunction</code></a> · <a href="../e/edgeStyle.html"><code>edgeStyle</code></a> · <a href="graphHighlightStyle.html"><code>graphHighlightStyle</code></a> · <a href="../s/setEdgeLabels.html"><code>setEdgeLabels</code></a> · <a href="../s/setEdgeShapeFunction.html"><code>setEdgeShapeFunction</code></a> · <a href="../s/setEdgeStyle.html"><code>setEdgeStyle</code></a> · <a href="../s/setGraphHighlight.html"><code>setGraphHighlight</code></a></p>
 <p>The highlighted vertices and edges of a graph.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>{ vertices, edges }</code>, each an ascending array of indices of the elements that carry the highlight attribute.</li><li>The highlight is a property of the element, so it moves with the element when an operation renumbers vertices or edges.</li><li><a href="../s/setGraphHighlight.html"><code>setGraphHighlight</code></a> writes the highlight.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">graphHighlight(cycleGraph(4)); // =&gt; {&quot;vertices&quot;:[],&quot;edges&quot;:[]}</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">graphHighlight(setGraphHighlight(cycleGraph(4), { vertices: [0, 1] })); // =&gt; {&quot;vertices&quot;:[0,1],&quot;edges&quot;:[]}</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s/setGraphHighlight.html"><code>setGraphHighlight</code></a>, <a href="graphHighlightStyle.html"><code>graphHighlightStyle</code></a>, <a href="../e/edgeStyle.html"><code>edgeStyle</code></a>.</p>
 </div>
 </body>

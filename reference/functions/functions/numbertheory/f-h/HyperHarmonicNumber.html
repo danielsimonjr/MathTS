@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; HyperHarmonicNumber</div>
 </header>
-<h1>HyperHarmonicNumber</h1>
+<h1 id="hyperharmonicnumber">HyperHarmonicNumber</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/harmonic-numbers.ts"><code>functions/src/numbertheory/harmonic-numbers.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">HyperHarmonicNumber(n: number, r = 1): number</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/AlternatingFactorial.html"><code>AlternatingFactorial</code></a> · <a href="../a-b/AlternatingHarmonicNumber.html"><code>AlternatingHarmonicNumber</code></a> · <a href="Fibonorial.html"><code>Fibonorial</code></a> · <a href="../m-o/MultipleHarmonicNumber.html"><code>MultipleHarmonicNumber</code></a></p>
 <p>Evaluate the hyperharmonic number of a given order.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>HyperHarmonicNumber(n, r)</code> generalizes the harmonic number: order 1 is <code>H_n</code>, and order <code>r</code> is the sum of the first <code>n</code> hyperharmonic numbers of order <code>r - 1</code>.</li><li>It is evaluated through a binomial factor times an accurate sum; order 0 is defined as <code>1/n</code>.</li><li><code>n</code> and <code>r</code> must be non-negative integers, <code>n = 0</code> gives 0, and an allocation guard limits very large <code>n</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">HyperHarmonicNumber(4, 2); // =&gt; 6.416666666666666
 HyperHarmonicNumber(4); // =&gt; 2.0833333333333335</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">HyperHarmonicNumber(0, 3); // =&gt; 0
 HyperHarmonicNumber(4, 0); // =&gt; 0.25</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-b/AlternatingHarmonicNumber.html"><code>AlternatingHarmonicNumber</code></a> for alternating signs and <a href="../m-o/MultipleHarmonicNumber.html"><code>MultipleHarmonicNumber</code></a> for several exponents.</p>
 </div>
 </body>

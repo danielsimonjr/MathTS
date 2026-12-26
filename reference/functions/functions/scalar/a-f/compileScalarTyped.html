@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; compileScalarTyped</div>
 </header>
-<h1>compileScalarTyped</h1>
+<h1 id="compilescalartyped">compileScalarTyped</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/typed-values/scalar-type-spec.ts"><code>functions/src/scalar/typed-values/scalar-type-spec.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">compileScalarTyped&lt;T&gt;(node: ScalarNode, options: CompileScalarTypedOptions&lt;T&gt;): CompiledTypedScalar&lt;T&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="complexScalarType.html"><code>complexScalarType</code></a></p>
 <p>Compiles a <code>ScalarNode</code> over an element type other than plain numbers.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>options.type</code> is a <code>ScalarTypeSpec</code> (the built-in <a href="complexScalarType.html"><code>complexScalarType</code></a>, or a custom <code>new ScalarTypeSpec({...})</code>); <code>options.variables</code> names the columns; <code>constants</code> are fixed typed values.</li><li>The tape dispatches each operator through the spec's operator table, so a tree over complex numbers, integers modulo a base or any other closed set evaluates exactly against that algebra rather than IEEE floats.</li><li><code>evaluate(columns)</code> returns a batch result whose <code>values</code> hold elements of the spec's type — a <code>Complex</code> square of the imaginary unit evaluates to <code>-4 + 0i</code>.</li><li>A non-<code>ScalarTypeSpec</code> <code>type</code> throws <code>TypeError: compileScalarTyped: type must be a ScalarTypeSpec</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const x = scalar.symbol('x');
 const sq = compileScalarTyped(scalar.op('*', [x, x]), {
   type: complexScalarType(),
@@ -67,7 +67,7 @@ const sq = compileScalarTyped(scalar.op('*', [x, x]), {
 });
 const v = sq.evaluate([[new Complex(0, 2)]]).values[0];
 [v.re, v.im]; // =&gt; [-4, 0]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="complexScalarType.html"><code>complexScalarType</code></a> for the built-in element type, and <a href="compileScalar.html"><code>compileScalar</code></a> for plain floats.</p>
 </div>
 </body>

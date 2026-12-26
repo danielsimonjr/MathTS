@@ -48,17 +48,17 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; inpaint</div>
 </header>
-<h1>inpaint</h1>
+<h1 id="inpaint">inpaint</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/inpainting.ts"><code>functions/src/image/img-objects/inpainting.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/inpainting.ts"><code>image/src/img-objects/inpainting.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">inpaint&lt;T extends RasterImage&gt;(image: T, region: Image2D, options: InpaintOptions = {}): T</code></pre>
+<pre><code class="language-ts">inpaint&lt;T extends RasterImage&gt;(image: T, region: Image2D, options?: InpaintOptions): T</code></pre>
 <p>Fills a masked region from its surroundings (inpainting).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>inpaint(image, mask)</code> rebuilds the true-masked pixels from the surrounding values; the mask must match the image size, and the output keeps the input's shape.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A one-pixel hole gets filled.</p>
 <pre><code class="language-ts">inpaint(
   [
@@ -70,7 +70,7 @@ th { background: var(--surface); }
     [0, 1],
   ]
 ).length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-4/imfill.html"><code>imfill</code></a> fills binary holes, and <a href="../n-q/putregion.html"><code>putregion</code></a> overwrites regions directly.</p>
 </div>
 </body>

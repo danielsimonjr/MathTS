@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; edgeDetect</div>
 </header>
-<h1>edgeDetect</h1>
+<h1 id="edgedetect">edgeDetect</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-wolfram/wolfram-image.ts"><code>functions/src/image/img-wolfram/wolfram-image.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-wolfram/wolfram-image.ts"><code>image/src/img-wolfram/wolfram-image.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">edgeDetect(image: Image2D, radius: number = 1, edgeThreshold?: number, options: EdgeDetectOptions = {}): Image2D</code></pre>
+<pre><code class="language-ts">edgeDetect(image: Image2D, radius?: number, edgeThreshold?: number, options?: EdgeDetectOptions): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="../a/alphaChannel.html"><code>alphaChannel</code></a> · <a href="../b-1/binarize.html"><code>binarize</code></a> · <a href="../i-1/imageAdjust.html"><code>imageAdjust</code></a> · <a href="../i-2/imagePeriodogram.html"><code>imagePeriodogram</code></a> · <a href="../i-2/imageRotate.html"><code>imageRotate</code></a> · <a href="../s-v/threshold.html"><code>threshold</code></a></p>
 <p>Edge detection with named algorithms (Wolfram <code>EdgeDetect</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>edgeDetect(image, radius?, edgeThreshold?, options?)</code> smooths at <code>radius</code> (default 1), runs the detector named in <code>options.method</code> — <code>'canny'</code> (default), <code>'sobel'</code>, <code>'prewitt'</code>, <code>'roberts'</code>, <code>'marrHildreth'</code> — and applies the optional magnitude <code>edgeThreshold</code>.</li><li>The output is a 2-D magnitude image; a <code>NaN</code> input propagates.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A step edge lights the two boundary rows (sobel at a small radius and low threshold).</p>
 <pre><code class="language-ts">edgeDetect(
   [
@@ -72,7 +72,7 @@ th { background: var(--surface); }
   0.05,
   { method: 'sobel' }
 ); // =&gt; [[0,0,0],[1,1,1],[1,1,1],[0,0,0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c/canny.html"><code>canny</code></a> exposes the thresholds of the Canny chain, and <a href="../s-v/sobel.html"><code>sobel</code></a> gives the raw gradient.</p>
 </div>
 </body>

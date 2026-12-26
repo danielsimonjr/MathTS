@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; pageeig</div>
 </header>
-<h1>pageeig</h1>
+<h1 id="pageeig">pageeig</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/batched-page/page-ops.ts"><code>matrix/src/operations/batched-page/page-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,20 +56,20 @@ th { background: var(--surface); }
 <pre><code class="language-ts">pageeig(X: PageArrayInput, opts?: PageEigOptions): PageEigResult</code></pre>
 <p><strong>See Also:</strong> <a href="pagectranspose.html"><code>pagectranspose</code></a> · <a href="pageinv.html"><code>pageinv</code></a> · <a href="pagemldivide.html"><code>pagemldivide</code></a> · <a href="pagemrdivide.html"><code>pagemrdivide</code></a> · <a href="pagenorm.html"><code>pagenorm</code></a> · <a href="pagesvd.html"><code>pagesvd</code></a> · <a href="pagetranspose.html"><code>pagetranspose</code></a></p>
 <p>Eigenvalues and eigenvectors of stacked square pages.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>pageeig(X, opts?)</code> runs <code>eig</code> on every square page of the last two axes, returning <code>{ values, vectors, vectorsIm }</code> (the vector sets only with the default <code>computeVectors</code>).</li><li><code>opts.computeVectors: false</code> returns just the values and <code>opts.vectorLayout</code> chooses rows or columns; <code>opts.pageOrder</code> handles the page axis.</li></ul>
-<h2>Options</h2>
-<ul><li><code>opts.computeVectors</code> — skip vectors when <code>false</code>.</li><li><code>opts.vectorLayout</code> — <code>'columns'</code> (default) or <code>'rows'</code>.</li><li><code>opts.pageOrder</code> — page-axis selection.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="options">Options</h2>
+<ul><li><code>opts.computeVectors</code> — skip vectors when <code>false</code>.</li><li><code>opts.vectorLayout</code> — <code>'columns'</code> (default) or <code>'rows'</code>.</li><li><code>opts.pageOrder</code> — <code>'last'</code> (default) treats the final two axes as matrix rows and columns. Use <code>'first'</code> for arrays shaped <code>(rows, columns, ...batch)</code>.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">pageeig([
   [
     [2, 1],
     [1, 2],
   ],
 ]).values; // =&gt; [[{ re: 3, im: 0 }, { re: 1, im: 0 }]]</code></pre>
-<h2>See Also</h2>
-<p><a href="pagesvd.html"><code>pagesvd</code></a> is the singular-value family member, and <a href="../e-f/eigBatched.html"><code>eigBatched</code></a> carries the same page loop under its own name.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="pagesvd.html"><code>pagesvd</code></a> is the singular-value family member, and <a href="../e/eigBatched.html"><code>eigBatched</code></a> carries the same page loop under its own name.</p>
 </div>
 </body>
 </html>

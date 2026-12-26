@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; lnfit</div>
 </header>
-<h1>lnfit</h1>
+<h1 id="lnfit">lnfit</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/regression-fits/named-curve-fits.ts"><code>functions/src/numeric/regression-fits/named-curve-fits.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">lnfit(vx: SplineVectorInput, vy: SplineVectorInput): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../f-1/Fit.html"><code>Fit</code></a> · <a href="LeastSquaresFit.html"><code>LeastSquaresFit</code></a> · <a href="../c-1/confidence.html"><code>confidence</code></a> · <a href="../g-h/genfit.html"><code>genfit</code></a> · <a href="lgsfit.html"><code>lgsfit</code></a> · <a href="linfit.html"><code>linfit</code></a> · <a href="../m/medfit.html"><code>medfit</code></a> · <a href="../m/multidfit.html"><code>multidfit</code></a></p>
 <p>Logarithmic-model fit (Mathcad <code>lnfit</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>lnfit(vx, vy, vg?, E?)</code> fits <code>a * ln(x) + b</code> to the data — so every abscissa must be positive; the optional <code>E</code> applies a caller weighting as in the other Mathcad curve fits.</li><li>The result is the parameter vector <code>[a, b]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">lnfit([1, 2, 3, 4], [1.2, 2.7, 5.1, 8.9]); // =&gt; [5.156438244203968, 0.3781404217637361]</code></pre>
-<h2>See Also</h2>
-<p><code>lgsfit</code> and <code>lspline</code> cover growth curves and splines, and <code>linfit</code> fits arbitrary linear bases.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="lgsfit.html"><code>lgsfit</code></a> and <a href="lspline.html"><code>lspline</code></a> cover growth curves and splines, and <a href="linfit.html"><code>linfit</code></a> fits arbitrary linear bases.</p>
 </div>
 </body>
 </html>

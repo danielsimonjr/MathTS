@@ -48,22 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; GradientFilter</div>
 </header>
-<h1>GradientFilter</h1>
+<h1 id="gradientfilter">GradientFilter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/image-spatial-filters.ts"><code>functions/src/signal/filters/image-spatial-filters.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/image-spatial-filters.ts"><code>signal/src/signal/filters/image-spatial-filters.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">GradientFilter(data: readonly number[] | Float64Array, r: GaussianScaleSpec, opts?: GradientFilterOptions): number[]
-GradientFilter(data: readonly (readonly number[])[], r: GaussianScaleSpec, opts?: GradientFilterOptions): number[][]
-GradientFilter(data: SpatialData, r: GaussianScaleSpec, opts?: GradientFilterOptions): number[] | number[][]</code></pre>
+GradientFilter(data: readonly (readonly number[])[], r: GaussianScaleSpec, opts?: GradientFilterOptions): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/BilateralFilter.html"><code>BilateralFilter</code></a> · <a href="../l/LaplacianFilter.html"><code>LaplacianFilter</code></a> · <a href="../m-1/MeanShiftFilter.html"><code>MeanShiftFilter</code></a> · <a href="../t/TotalVariationFilter.html"><code>TotalVariationFilter</code></a></p>
 <p>Gaussian-derivative gradient magnitude.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>GradientFilter(data, r, opts?)</code> filters the data with normalized first-order Gaussian derivative kernels of scale <code>sigma = r / 2</code> and radius <code>ceil(r)</code> (or an explicit <code>[radius, sigma]</code>), matching Wolfram <code>GradientFilter</code>.</li><li>A vector gives the magnitude of the derivative (signed with <code>{ signed: true }</code>), and a 2-D array the magnitude <code>sqrt((du/dx)² + (du/dy)²)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">GradientFilter([0, 1, 4, 1, 0], 2); // =&gt; [0.7358020888780686, 1.1746926889267595, 0, 1.1746926889267595, 0.7358020888780686]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../l/LaplacianFilter.html"><code>LaplacianFilter</code></a> takes the second derivative.</p>
 </div>
 </body>

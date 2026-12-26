@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; trigExpand</div>
 </header>
-<h1>trigExpand</h1>
+<h1 id="trigexpand">trigExpand</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/algebra/trig-identities.ts"><code>functions/src/typed/algebra/trig-identities.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">trigExpand(expr: string): string</code></pre>
 <p><strong>See Also:</strong> <a href="../e-1/expToTrig.html"><code>expToTrig</code></a> · <a href="trigFactor.html"><code>trigFactor</code></a> · <a href="trigReduce.html"><code>trigReduce</code></a> · <a href="trigToExp.html"><code>trigToExp</code></a></p>
 <p>Expand trigonometric and hyperbolic expressions with angle-addition and integer multiple-angle formulas over the parsed AST.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>expr</code> — Expression string.</li><li>The expansion applies to the <a href="../../../trigonometry/trig-dispatch/c-s/sin.html"><code>sin</code></a>, <a href="../../../trigonometry/trig-dispatch/c-s/cos.html"><code>cos</code></a>, <a href="../../../trigonometry/trig-dispatch/t/tan.html"><code>tan</code></a>, and hyperbolic families, at any nesting depth.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">trigExpand('sin(x + y)'); // =&gt; 'sin(x)*cos(y) + cos(x)*sin(y)'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="trigReduce.html"><code>trigReduce</code></a> is the product-to-sum direction, <a href="trigFactor.html"><code>trigFactor</code></a> factors trig atoms.</p>
 </div>
 </body>

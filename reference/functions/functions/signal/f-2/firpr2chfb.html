@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; firpr2chfb</div>
 </header>
-<h1>firpr2chfb</h1>
+<h1 id="firpr2chfb">firpr2chfb</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/equiripple/nyquist-fir.ts"><code>functions/src/signal/equiripple/nyquist-fir.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/equiripple/nyquist-fir.ts"><code>signal/src/signal/equiripple/nyquist-fir.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">firpr2chfb(n: number | 'minorder', fp: number, ripple?: number): TwoChannelBank</code></pre>
 <p><strong>See Also:</strong> <a href="fireqint.html"><code>fireqint</code></a> · <a href="firhalfband.html"><code>firhalfband</code></a> · <a href="firnyquist.html"><code>firnyquist</code></a></p>
 <p>Perfect-reconstruction two-channel FIR filter bank.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>firpr2chfb(n, fp)</code> designs <code>{ h0, h1, g0, g1 }</code>: the analysis lowpass <code>h0</code> is the minimum-phase factor of a half-band filter with an equiripple stopband (Smith and Barnwell), <code>h1</code> its alternated-sign flip, and <code>g0</code>, <code>g1</code> the synthesis filters (MATLAB <code>firpr2chfb</code>).</li><li>The order <code>n</code> must be odd; <code>'minorder'</code> takes the ripple instead.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const b = firpr2chfb(7, 0.4);
 b.h0.length; // =&gt; 8</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-2/firhalfband.html"><code>firhalfband</code></a> designs the half-band parent.</p>
 </div>
 </body>

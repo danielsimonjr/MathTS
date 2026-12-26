@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; bitLength</div>
 </header>
-<h1>bitLength</h1>
+<h1 id="bitlength">bitLength</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/bits.ts"><code>functions/src/numbertheory/parity-1662/bits.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">bitLength(n: number | bigint): number</code></pre>
 <p><strong>See Also:</strong> <a href="bitClear.html"><code>bitClear</code></a> · <a href="bitFlip.html"><code>bitFlip</code></a> · <a href="bitGet.html"><code>bitGet</code></a> · <a href="bitSet.html"><code>bitSet</code></a></p>
 <p>Count the binary digits needed to represent an integer.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>For <code>n &gt;= 0</code>, <code>bitLength(n)</code> is <code>floor(log2(n)) + 1</code>, with <code>bitLength(0)</code> defined as 0.</li><li>For negative <code>n</code> it follows Wolfram <code>BitLength</code>: <code>bitLength(n) = bitLength(~n)</code>, so -1 gives 0 and -5 gives 3.</li><li>It accepts number or bigint input and returns a number.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">bitLength(8); // =&gt; 4
 bitLength(0); // =&gt; 0</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">bitLength(-5); // =&gt; 3
 bitLength(-1); // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="bitGet.html"><code>bitGet</code></a> for individual bits and <a href="../i-l/integerLength.html"><code>integerLength</code></a> for the digit count in any base.</p>
 </div>
 </body>

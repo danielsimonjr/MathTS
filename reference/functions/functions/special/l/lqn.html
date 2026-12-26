@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; lqn</div>
 </header>
-<h1>lqn</h1>
+<h1 id="lqn">lqn</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/legendre-sequences.ts"><code>functions/src/special/gamma-zeta/legendre-sequences.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,12 +58,13 @@ lqn(n: number, z: Complex): Sequence&lt;Complex&gt;
 lqn(n: number, z: number | Complex): Sequence&lt;number&gt; | Sequence&lt;Complex&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="legendrePAll.html"><code>legendrePAll</code></a> · <a href="legendrePolynomial.html"><code>legendrePolynomial</code></a> · <a href="lqmn.html"><code>lqmn</code></a></p>
 <p>Legendre functions of the second kind <code>Q_0..Q_n</code> and their derivatives.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>lqn(n, z)</code> returns <code>[values, derivatives]</code>, first kind only, at <code>z</code> away from <code>+-1</code>.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">lqn(1, 0.5)[0][0]; // =&gt; 0.5493061443340549
 lqn(1, 0.5)[0][1]; // =&gt; -0.7253469278329725</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="lqmn.html"><code>lqmn</code></a>, <a href="legendrePAll.html"><code>legendrePAll</code></a>.</p>
 </div>
 </body>

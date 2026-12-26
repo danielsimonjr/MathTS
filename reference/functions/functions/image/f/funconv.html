@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; funconv</div>
 </header>
-<h1>funconv</h1>
+<h1 id="funconv">funconv</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathcad/matrix-image-ops.ts"><code>functions/src/image/img-mathcad/matrix-image-ops.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathcad/matrix-image-ops.ts"><code>image/src/img-mathcad/matrix-image-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">funconv(image: Image2D, kernel: ImageKernelFunction, radius: number, options: MatconvOptions = {}): Image2D</code></pre>
+<pre><code class="language-ts">funconv(image: Image2D, kernel: ImageKernelFunction, radius: number, options?: MatconvOptions): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/blend.html"><code>blend</code></a> · <a href="../c/centsmooth.html"><code>centsmooth</code></a> · <a href="../c/cnvxhull.html"><code>cnvxhull</code></a> · <a href="../d-e/equalize.html"><code>equalize</code></a> · <a href="funcdeconv.html"><code>funcdeconv</code></a> · <a href="funmap.html"><code>funmap</code></a> · <a href="../g/getnoise.html"><code>getnoise</code></a> · <a href="../h/hist2d.html"><code>hist2d</code></a></p>
 <p>Convolves a 2-D image with a kernel given as a function of the pixel offset (Mathcad <code>funconv</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>funconv(image, kernel, radius, options?)</code> samples <code>kernel(dr, dc)</code> on the offsets <code>-radius..radius</code>, normalizes the sampled grid to sum 1, and convolves like <a href="../m/matconv.html"><code>matconv</code></a>.</li><li>A kernel whose sampled values sum to 0 throws, as does a negative or non-integer <code>radius</code>.</li><li>Options <code>{ mode, cval }</code> match <a href="../m/matconv.html"><code>matconv</code></a> exactly.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A 3x3 uniform kernel over a delta gives the kernel pattern.</p>
 <pre><code class="language-ts">funconv(
   [
@@ -72,7 +72,7 @@ th { background: var(--surface); }
   },
   1
 ); // =&gt; [[1,1,1],[1,1,1],[1,1,1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m/matconv.html"><code>matconv</code></a> takes the kernel as a matrix, and <a href="funcdeconv.html"><code>funcdeconv</code></a> inverts a function kernel.</p>
 </div>
 </body>

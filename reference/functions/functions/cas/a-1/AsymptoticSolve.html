@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; AsymptoticSolve</div>
 </header>
-<h1>AsymptoticSolve</h1>
+<h1 id="asymptoticsolve">AsymptoticSolve</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/polynomial-algebra/asymptotic-solve.ts"><code>functions/src/cas/polynomial-algebra/asymptotic-solve.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">AsymptoticSolve(equation: string, y: string | readonly [string, number | string], range: readonly [string, number | string, number], options: AsymptoticSolveOptions = {}): Array&lt;Record&lt;string, string&gt;&gt;</code></pre>
 <p>Series of the solutions of an equation next to a point.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>AsymptoticSolve(equation, y, [x, a, n], options?)</code> returns one record <code>{ y: series }</code> per solution of the equation in <code>x</code> and <code>y</code>, as a power series in <code>x - a</code> (in <code>1/x</code> at <code>Infinity</code>), up to the power <code>n</code> (0 to 100).</li><li>For a polynomial equation with algebraic coefficients every solution is found, also at a branch point, where the exponents are fractions, and at a pole; a coefficient of degree 3 or more over the rationals is written as <code>Root([c0, c1, ...], k)</code>.</li><li><code>y</code> is the unknown name, or <code>[name, b]</code> for the solutions with <code>y -&gt; b</code>; another equation, or one with parameters, needs a value for <code>y</code> and a derivative with respect to <code>y</code> that is not 0 there.</li><li><code>options.domain</code> is <code>'Complexes'</code> (default) or <code>'Reals'</code> to keep the solutions with real coefficients.</li><li>A multiple solution, or solutions that agree up to this order, are listed once.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">AsymptoticSolve('y^2 = 1 + x', 'y', ['x', 0, 2]); // =&gt; [{ y: '-x^2/8 + x/2 + 1' }, { y: 'x^2/8 - x/2 - 1' }]
 AsymptoticSolve('y^2 = x^3', 'y', ['x', 0, 2]); // =&gt; [{ y: 'x^(3/2)' }, { y: '-x^(3/2)' }]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-1/AsymptoticDSolveValue.html"><code>AsymptoticDSolveValue</code></a> expands ODE solutions, <a href="../s-1/Solve.html"><code>Solve</code></a> solves algebraically, and <a href="../s-1/Series.html"><code>Series</code></a> expands expressions.</p>
 </div>
 </body>

@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; minimumFilter</div>
 </header>
-<h1>minimumFilter</h1>
+<h1 id="minimumfilter">minimumFilter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-rank/minmax.ts"><code>functions/src/image/img-rank/minmax.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/image/img-rank/minmax.ts"><code>signal/src/image/img-rank/minmax.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">minimumFilter(input: NDImage, sizeOrOptions?: number | readonly number[] | RankExtremumOptions, options?: RankExtremumOptions): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="maximumFilter.html"><code>maximumFilter</code></a></p>
 <p>Multidimensional minimum filter (<code>scipy.ndimage.minimum_filter</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>minimumFilter(input, size?, options?)</code> writes the window minimum, using an O(1)-amortized separable monotone deque for a rectangular <code>size</code> (default <code>3</code>) or a direct footprint walk for a <code>footprint</code> mask.</li><li>Options: <code>mode</code> (default <code>'reflect'</code>), <code>cval</code>, per-axis <code>origin</code>, and <code>axes</code> (rectangular case only); <code>size</code> and <code>footprint</code> are mutually exclusive; a window with <code>NaN</code> yields <code>NaN</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">minimumFilter([2, 7, 1, 8], 3); // =&gt; [2,1,1,1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="maximumFilter.html"><code>maximumFilter</code></a> is the paired maximum, and <a href="minimumFilter1d.html"><code>minimumFilter1d</code></a> is the 1-D surface.</p>
 </div>
 </body>

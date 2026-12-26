@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; multinomialDist</div>
 </header>
-<h1>multinomialDist</h1>
+<h1 id="multinomialdist">multinomialDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/multivariate-families/multinomial.ts"><code>statistics/src/families/multivariate-families/multinomial.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">multinomialDist(n: number, p: ArrayLike&lt;number&gt;): MultinomialDistribution</code></pre>
 <p>Multinomial distribution: the counts of <code>n</code> trials with outcome probabilities <code>p</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>n</code> is a non-negative integer and <code>p</code> sums to 1.</li><li>The mean of count <code>i</code> is <code>n p_i</code>; <code>marginal(i)</code> is a binomial law.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">multinomialDist(8, [0.3, 0.2, 0.5]).pmf([1, 3, 4]); // =&gt; 0.042
 multinomialDist(8, [0.3, 0.2, 0.5]).mean; // =&gt; [2.4, 1.6, 4]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-b/binomialDist.html"><code>binomialDist</code></a>, <a href="../c-d/dirichletMultinomialDist.html"><code>dirichletMultinomialDist</code></a>, <a href="../m/multivariateHypergeometricDist.html"><code>multivariateHypergeometricDist</code></a>, and <a href="../c-d/categoricalDist.html"><code>categoricalDist</code></a>.</p>
 </div>
 </body>

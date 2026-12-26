@@ -48,29 +48,29 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; uniformDist</div>
 </header>
-<h1>uniformDist</h1>
+<h1 id="uniformdist">uniformDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/uniform.ts"><code>statistics/src/families/uniform.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">uniformDist(a?: f64, b?: f64): Distribution</code></pre>
 <p>Continuous uniform distribution on the interval <code>[a, b]</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The density is the constant <code>1/(b-a)</code> on <code>[a, b]</code> and <code>0</code> outside; <code>b</code> must be strictly greater than <code>a</code>, otherwise the constructor throws.</li><li>The CDF is <code>(x-a)/(b-a)</code> on <code>[a, b]</code>; the survival function is <code>(b-x)/(b-a)</code>.</li><li>Mean, median and mode equal the midpoint <code>(a+b)/2</code>; the variance is <code>(b-a)^2/12</code>, skewness <code>0</code>, excess kurtosis <code>-1.2</code>.</li><li>The quantile is the linear map <code>a + p(b-a)</code>; the entropy is <code>ln(b-a)</code>.</li><li>The characteristic function and moment generating function are closed forms (a shifted sinc / sinh).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">uniformDist(0, 10).mean; // =&gt; 5
 uniformDist(0, 10).variance; // =&gt; 8.333333333333334
 uniformDist(0, 10).pdf(5); // =&gt; 0.1
 uniformDist(0, 10).cdf(5); // =&gt; 0.5</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">uniformDist(0, 10).quantile(0.25); // =&gt; 2.5
 uniformDist(0, 10).median(); // =&gt; 5
 uniformDist(0, 10).entropy(); // =&gt; 2.302585092994046</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <pre><code class="language-ts">uniformDist(0, 10).pdf(11); // =&gt; 0
 uniformDist(0, 10).cdf(11); // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../t-v/triangularDist.html"><code>triangularDist</code></a>, <a href="../c-d/discreteUniformDist.html"><code>discreteUniformDist</code></a>, and <a href="../w-z/withLocScale.html"><code>withLocScale</code></a>.</p>
 </div>
 </body>

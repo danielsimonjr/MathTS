@@ -48,20 +48,25 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; setPowerset</div>
 </header>
-<h1>setPowerset</h1>
+<h1 id="setpowerset">setPowerset</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/set.ts"><code>functions/src/typed/set.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">setPowerset(...args: unknown[]): unknown[][]</code></pre>
 <p><strong>See Also:</strong> <a href="setCartesian.html"><code>setCartesian</code></a> · <a href="setDifference.html"><code>setDifference</code></a> · <a href="setDisjoint.html"><code>setDisjoint</code></a> · <a href="setDistinct.html"><code>setDistinct</code></a> · <a href="setEqual.html"><code>setEqual</code></a> · <a href="setIntersect.html"><code>setIntersect</code></a> · <a href="setIsSubset.html"><code>setIsSubset</code></a> · <a href="setIsSuperset.html"><code>setIsSuperset</code></a></p>
-<p>Powerset of the multiset: all sub-multisets.</p>
-<h2>Details</h2>
-<ul><li><code>a</code> — Array input.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<p>Enumerate subsets of the input positions, ordered by size.</p>
+<h2 id="details">Details</h2>
+<ul><li>The function flattens and sorts the input before choosing subsets. Equal entries occupy separate positions, so identical subsets can occur more than once.</li><li>For small nonempty inputs of length <code>n</code>, the output contains <code>2ⁿ</code> arrays. Use small inputs because storage grows exponentially and the implementation uses a 32-bit bit mask.</li><li>Empty input returns an empty array.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">setPowerset([1, 2]); // =&gt; [[], [1], [2], [1, 2]]</code></pre>
-<h2>See Also</h2>
+<h3 id="possible-issues">Possible Issues</h3>
+<p>Remove repeated entries before enumeration to get distinct subsets.</p>
+<pre><code class="language-ts">setPowerset([1, 1]); // =&gt; [[], [1], [1], [1, 1]]
+setPowerset(setDistinct([1, 1])); // =&gt; [[], [1]]
+setPowerset([]); // =&gt; []</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="setDistinct.html"><code>setDistinct</code></a>.</p>
 </div>
 </body>

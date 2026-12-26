@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; isPassive</div>
 </header>
-<h1>isPassive</h1>
+<h1 id="ispassive">isPassive</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/frequency-analysis/extremal-gains.ts"><code>functions/src/control/frequency-analysis/extremal-gains.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">isPassive(sys: LtiModelInput, nu = 0, rho = 0): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="../e-h/getPassiveIndex.html"><code>getPassiveIndex</code></a> · <a href="../e-h/getPeakGain.html"><code>getPeakGain</code></a> · <a href="../s-1/spectralfact.html"><code>spectralfact</code></a> · <a href="../t-z/tzero.html"><code>tzero</code></a></p>
 <p>Test whether a square LTI model is passive.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Without the levels the test asks for <code>G(jw) + G(jw)^H &gt;= 0</code> at every frequency, for a stable model.</li><li><code>nu</code> and <code>rho</code> narrow the test to the sector <code>(G + G^H)/2 &gt;= nu I + rho G^H G</code>.</li><li>A first-order lag is passive and a first-order lead with a pole at <code>+1</code> is not.</li><li><code>nu</code> and <code>rho</code> must be finite numbers.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">isPassive(tf([1], [1, 1])); // =&gt; true
 isPassive(tf([1], [1, -1])); // =&gt; false</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e-h/getPassiveIndex.html"><code>getPassiveIndex</code></a>, <a href="isStableSystem.html"><code>isStableSystem</code></a>, <a href="../e-h/h2Norm.html"><code>h2Norm</code></a>.</p>
 </div>
 </body>

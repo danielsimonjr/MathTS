@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; AiryAiZero</div>
 </header>
-<h1>AiryAiZero</h1>
+<h1 id="airyaizero">AiryAiZero</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/bessel/airy-zeros.ts"><code>functions/src/special/bessel/airy-zeros.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">AiryAiZero(k: number, x0?: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="AiryBiZero.html"><code>AiryBiZero</code></a> · <a href="aiZeros.html"><code>aiZeros</code></a> · <a href="../b/biZeros.html"><code>biZeros</code></a></p>
 <p>The <code>k</code>-th zero of the Airy function <code>Ai</code>, or the <code>k</code>-th zero below <code>x0</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Index from 1: <code>AiryAiZero(1)</code> is the zero nearest to 0, about <code>-2.3381</code>; the zeros are all negative.</li><li>With the second argument <code>x0</code> the count restarts below that bound - <code>AiryAiZero(k, x0)</code> is the <code>k</code>-th zero of <code>Ai</code> strictly lower than <code>x0</code>, the two-argument form of Mathematica <code>AiryAiZero[k, x0]</code>.</li><li>The value starts from the DLMF 9.9.6 asymptotic expansion and is refined by Newton steps on <code>Ai</code> for <code>k &lt; 40</code>; from <code>k = 40</code> on the expansion itself is accurate to about one ulp.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">AiryAiZero(1); // =&gt; -2.338107410459767
 AiryAiZero(2); // =&gt; -4.08794944413097
 AiryAiZero(1, -3); // =&gt; -4.08794944413097</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="AiryBiZero.html"><code>AiryBiZero</code></a>, <a href="aiZeros.html"><code>aiZeros</code></a>.</p>
 </div>
 </body>

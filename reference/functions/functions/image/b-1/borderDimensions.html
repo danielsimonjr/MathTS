@@ -48,25 +48,25 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; borderDimensions</div>
 </header>
-<h1>borderDimensions</h1>
+<h1 id="borderdimensions">borderDimensions</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/image-frames.ts"><code>functions/src/image/img-objects/image-frames.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/image-frames.ts"><code>image/src/img-objects/image-frames.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">borderDimensions(image: RasterImage, tolerance: number = 0): BorderWidths</code></pre>
+<pre><code class="language-ts">borderDimensions(image: RasterImage, tolerance?: number): BorderWidths</code></pre>
 <p><strong>See Also:</strong> <a href="../i-1/imageAssemble.html"><code>imageAssemble</code></a> · <a href="../i-1/imageCompose.html"><code>imageCompose</code></a> · <a href="../i-1/imageCrop.html"><code>imageCrop</code></a> · <a href="../i-2/imagePad.html"><code>imagePad</code></a> · <a href="../i-2/imagePartition.html"><code>imagePartition</code></a> · <a href="../i-2/imageReflect.html"><code>imageReflect</code></a> · <a href="../i-2/imageResize.html"><code>imageResize</code></a> · <a href="../i-3/imageTake.html"><code>imageTake</code></a></p>
 <p>Widths of the uniform border of an image (Wolfram <code>BorderDimensions</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>borderDimensions(image, tolerance?)</code> grows each side inward while every channel value stays within <code>tolerance</code> (default <code>0</code>) of the corner pixel; the result is <code>[[top, bottom], [left, right]]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>One uniform border line on each side of the single non-uniform centre.</p>
 <pre><code class="language-ts">borderDimensions([
   [0, 0, 0],
   [0, 1, 0],
   [0, 0, 0],
 ]); // =&gt; [[1,1],[1,1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-1/imageCrop.html"><code>imageCrop</code></a> removes the border this measures.</p>
 </div>
 </body>

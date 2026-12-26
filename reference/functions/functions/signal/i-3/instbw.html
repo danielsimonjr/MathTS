@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; instbw</div>
 </header>
-<h1>instbw</h1>
+<h1 id="instbw">instbw</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/measurements/spectral-shape.ts"><code>functions/src/signal/measurements/spectral-shape.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/measurements/spectral-shape.ts"><code>signal/src/signal/measurements/spectral-shape.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">instbw(x: SignalInput | TimeFrequencyDistribution, opts?: InstbwOptions): InstbwResult</code></pre>
 <p><strong>See Also:</strong> <a href="instfreq.html"><code>instfreq</code></a> · <a href="../s-2/spectralCrest.html"><code>spectralCrest</code></a> · <a href="../s-2/spectralEntropy.html"><code>spectralEntropy</code></a> · <a href="../s-2/spectralFlatness.html"><code>spectralFlatness</code></a> · <a href="../s-2/spectralKurtosis.html"><code>spectralKurtosis</code></a> · <a href="../s-2/spectralSkewness.html"><code>spectralSkewness</code></a></p>
 <p>Instantaneous bandwidth.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>instbw(x, opts?)</code> returns <code>{ bandwidth, times }</code>: the standard deviation of the frequency in each frame of the spectrogram, times <code>scaleFactor</code> (default 1), matching MATLAB <code>instbw</code>.</li><li>Options: <code>fs</code> and <code>frequencyLimits</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">instbw([0, 1, 0, -1], { fs: 8 }).bandwidth; // =&gt; [0]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="instfreq.html"><code>instfreq</code></a> is the mean of the same distribution.</p>
 </div>
 </body>

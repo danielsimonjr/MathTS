@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">survival-analysis</a> &rsaquo; survivalModelFit</div>
 </header>
-<h1>survivalModelFit</h1>
+<h1 id="survivalmodelfit">survivalModelFit</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/survival-analysis/kaplan-meier.ts"><code>statistics/src/survival-analysis/kaplan-meier.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">survivalModelFit(input: ArrayLike&lt;f64&gt; | CensoredData, eventsOrOpts?: ArrayLike&lt;boolean | number&gt; | SurvivalModelFitOptions, maybeOpts?: SurvivalModelFitOptions): SurvivalModel</code></pre>
 <p><strong>See Also:</strong> <a href="survival.html"><code>survival</code></a></p>
 <p>Kaplan-Meier nonparametric survival model as an object with its functions.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>survivalModelFit(times, events?, opts?)</code> computes the Kaplan-Meier estimator, the Nelson-Aalen cumulative hazard, the Greenwood standard errors and confidence bands; <code>confidence</code> (default 0.95) and <code>ciMethod</code> ('log' or 'linear') shape the bands.</li><li>The model carries <code>times</code>, <code>survival</code>, <code>stdError</code>, <code>ciLower</code>, <code>ciUpper</code>, <code>median</code>, and the callables <code>survivalFunction(t)</code>, <code>cumulativeHazardFunction(t)</code>; it also accepts a <code>CensoredData</code> value.</li><li>CensoredData values with left or interval observations throw, because Kaplan-Meier supports uncensored and right-censored observations only.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const km = survivalModelFit([1, 2, 3, 4, 5, 6], [1, 1, 0, 1, 0, 1], { confidence: 0.95 });
 km.times; // =&gt; [1, 2, 4, 6]
 km.survival; // =&gt; [0.8333333333333334, 0.6666666666666667, 0.44444444444444453, 0]
 km.survivalFunction(2.5); // =&gt; 0.6666666666666667
 km.median; // =&gt; 4</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p>The MATLAB list form is <a href="survival.html"><code>survival</code></a>; <a href="coxModelFit.html"><code>coxModelFit</code></a> fits a model with covariates.</p>
 </div>
 </body>

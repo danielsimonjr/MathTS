@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; peig</div>
 </header>
-<h1>peig</h1>
+<h1 id="peig">peig</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/linear-prediction/subspace-spectra.ts"><code>functions/src/signal/linear-prediction/subspace-spectra.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/linear-prediction/subspace-spectra.ts"><code>signal/src/signal/linear-prediction/subspace-spectra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">peig(x: unknown, p: number, opts?: PseudospectrumOptions): PseudospectrumResult</code></pre>
 <p><strong>See Also:</strong> <a href="../m-2/music.html"><code>music</code></a> · <a href="pmusic.html"><code>pmusic</code></a> · <a href="../r-1/rooteig.html"><code>rooteig</code></a> · <a href="../r-1/rootmusic.html"><code>rootmusic</code></a></p>
 <p>Eigenvector-method pseudospectrum of a signal.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>peig(x, p, opts?)</code> is MUSIC with each noise eigenvector weighted by the reciprocal of its eigenvalue.</li><li>The options, input forms and result shape are those of <code>pmusic</code>: <code>{ pseudospectrum, frequencies, eigenvalues }</code>.</li><li>The height of a peak marks a frequency; it is not a power.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = peig([0, 1, 0, -1, 0, 1, 0, -1], 2, { nfft: 8 });
 r.pseudospectrum[2] &gt; r.pseudospectrum[0] * 1e30; // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="pmusic.html"><code>pmusic</code></a> is the unweighted form, and <a href="../r-1/rooteig.html"><code>rooteig</code></a> returns the frequencies and powers themselves.</p>
 </div>
 </body>

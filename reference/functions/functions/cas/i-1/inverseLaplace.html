@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; inverseLaplace</div>
 </header>
-<h1>inverseLaplace</h1>
+<h1 id="inverselaplace">inverseLaplace</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-core/transforms.ts"><code>functions/src/cas/symbolic-core/transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">inverseLaplace(expr: string, s: string, t: string): string</code></pre>
 <p><strong>See Also:</strong> <a href="../f-2/fourierSeries.html"><code>fourierSeries</code></a> · <a href="inverseLaplaceTransform-2.html"><code>inverseLaplaceTransform</code></a> · <a href="../j-l/laplace.html"><code>laplace</code></a> · <a href="../t-z/zTransform-2.html"><code>zTransform</code></a></p>
 <p>The inverse Laplace transform (lowercase name).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>inverseLaplace(expr, s, t)</code> inverts through the lookup table, the exact engine, and a fallback; the result is the time function as text.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">inverseLaplace('1/(s + 1)', 's', 't'); // =&gt; 'exp(-1*t)'</code></pre>
-<h2>See Also</h2>
-<p><code>inverseLaplaceTransform</code>, <a href="ilaplace.html"><code>ilaplace</code></a>, <a href="InverseLaplaceTransform.html"><code>InverseLaplaceTransform</code></a></p>
+<h2 id="see-also">See Also</h2>
+<p><a href="inverseLaplaceTransform-2.html"><code>inverseLaplaceTransform</code></a>, <a href="ilaplace.html"><code>ilaplace</code></a>, <a href="InverseLaplaceTransform.html"><code>InverseLaplaceTransform</code></a></p>
 </div>
 </body>
 </html>

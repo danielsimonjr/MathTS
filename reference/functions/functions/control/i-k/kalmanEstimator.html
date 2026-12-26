@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; kalmanEstimator</div>
 </header>
-<h1>kalmanEstimator</h1>
+<h1 id="kalmanestimator">kalmanEstimator</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/design.ts"><code>functions/src/control/design.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">kalmanEstimator(sysOrA: LtiModelInput | ControlMatrixInput, qOrC: WeightMatrixInput | ControlMatrixInput, rOrQ: WeightMatrixInput, nOrR?: WeightMatrixInput, gOrDt?: ControlMatrixInput | number): KalmanEstimatorResult</code></pre>
 <p><strong>See Also:</strong> <a href="../d/dlqr.html"><code>dlqr</code></a> · <a href="../l-m/lqr.html"><code>lqr</code></a> · <a href="../p-r/place.html"><code>place</code></a> · <a href="../p-r/placePoles.html"><code>placePoles</code></a> · <a href="../p-r/place_poles.html"><code>place_poles</code></a> · <a href="../s-1/stateFeedbackGains.html"><code>stateFeedbackGains</code></a></p>
 <p>Steady-state Kalman state estimator.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>kalmanEstimator(sys, Q, R, N?, G?)</code> takes the noise covariances of a model, with <code>G</code> as the process-noise input matrix and <code>N</code> as the cross covariance.</li><li><code>kalmanEstimator(A, C, Q, R, dt?)</code> uses the autonomous form, where <code>B</code> and <code>D</code> are zero and <code>G</code> is the identity.</li><li>Returns <code>{ estimator, L, P, M?, poles }</code>: the estimator model, the gain, the steady-state covariance, and the poles of <code>A - L C</code>.</li><li>The estimator model takes <code>[u; y]</code> and outputs <code>[yhat; xhat]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const sys = ss(
   [
     [0, 1],
@@ -78,7 +78,7 @@ const r = kalmanEstimator(
   [[0.5]]
 );
 r.poles.length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../l-m/lqr.html"><code>lqr</code></a>, <a href="icare.html"><code>icare</code></a>, <a href="../n-o/observabilityMatrix.html"><code>observabilityMatrix</code></a>, <a href="../i-k/kalman.html"><code>kalman</code></a>.</p>
 </div>
 </body>

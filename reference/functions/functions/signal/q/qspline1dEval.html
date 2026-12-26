@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; qspline1dEval</div>
 </header>
-<h1>qspline1dEval</h1>
+<h1 id="qspline1deval">qspline1dEval</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/spline-filters/bspline-coefficients.ts"><code>functions/src/signal/spline-filters/bspline-coefficients.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/spline-filters/bspline-coefficients.ts"><code>signal/src/signal/spline-filters/bspline-coefficients.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">qspline1dEval(cj: SignalInput, newx: SignalInput, dx = 1, x0 = 0): number[]</code></pre>
+<pre><code class="language-ts">qspline1dEval(cj: SignalInput, newx: SignalInput, dx?: number, x0?: number): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../c-2/cspline1d.html"><code>cspline1d</code></a> · <a href="../c-2/cspline1dEval.html"><code>cspline1dEval</code></a> · <a href="../c-2/cspline2d.html"><code>cspline2d</code></a> · <a href="../g-h/gaussSpline.html"><code>gaussSpline</code></a> · <a href="qspline1d.html"><code>qspline1d</code></a> · <a href="qspline2d.html"><code>qspline2d</code></a> · <a href="../s-1/smoothingSplineFilter.html"><code>smoothingSplineFilter</code></a></p>
 <p>Values of a quadratic spline from its coefficients.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>qspline1dEval(cj, newx, dx?, x0?)</code> evaluates the quadratic spline with the coefficients that <code>qspline1d</code> gave, at the points <code>x0 + i · dx</code>, matching <code>scipy.signal.qspline1d_eval</code>.</li><li>Outside the samples the spline continues by mirror symmetry.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">qspline1dEval(qspline1d([1, 2, 3, 2, 1]), [0.5]); // =&gt; [1.4137821082233704]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="qspline1d.html"><code>qspline1d</code></a> computes the coefficients.</p>
 </div>
 </body>

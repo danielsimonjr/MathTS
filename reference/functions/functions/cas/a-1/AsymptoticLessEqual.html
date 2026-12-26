@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; AsymptoticLessEqual</div>
 </header>
-<h1>AsymptoticLessEqual</h1>
+<h1 id="asymptoticlessequal">AsymptoticLessEqual</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/asymptotic-analysis/limit-bounds.ts"><code>functions/src/cas/asymptotic-analysis/limit-bounds.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">AsymptoticLessEqual(f: SymInput, g: SymInput, variable: string, to: SymInput = 'Infinity', options?: LimitBoundOptions): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="AsymptoticEqual.html"><code>AsymptoticEqual</code></a> · <a href="AsymptoticEquivalent.html"><code>AsymptoticEquivalent</code></a> · <a href="AsymptoticGreater.html"><code>AsymptoticGreater</code></a> · <a href="AsymptoticGreaterEqual.html"><code>AsymptoticGreaterEqual</code></a> · <a href="AsymptoticLess.html"><code>AsymptoticLess</code></a> · <a href="../m/MaxLimit.html"><code>MaxLimit</code></a> · <a href="../m/MinLimit.html"><code>MinLimit</code></a></p>
 <p>True when f grows at most as fast as g, f = O(g).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>AsymptoticLessEqual(f, g, variable, to?)</code> is true when <code>|f/g|</code> stays bounded near the point; all sides of a finite point must qualify unless <code>options.direction</code> restricts them.</li><li>Throws a RangeError when no rule decides the relation, or the second function is 0.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">AsymptoticLessEqual('x*sin(x)', 'x', 'x'); // =&gt; true</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">AsymptoticLessEqual('x^2*exp(x)', 'exp(x)', 'x'); // =&gt; false
 AsymptoticGreaterEqual('x^2*exp(x)', 'exp(x)', 'x'); // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-1/AsymptoticLess.html"><code>AsymptoticLess</code></a> is the strict version, and <a href="../a-1/AsymptoticGreaterEqual.html"><code>AsymptoticGreaterEqual</code></a> makes the symmetric claim about <code>g</code> and <code>f</code>.</p>
 </div>
 </body>

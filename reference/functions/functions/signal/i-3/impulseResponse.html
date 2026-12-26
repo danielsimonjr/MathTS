@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; impulseResponse</div>
 </header>
-<h1>impulseResponse</h1>
+<h1 id="impulseresponse">impulseResponse</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/systems/system-response.ts"><code>functions/src/signal/systems/system-response.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/systems/system-response.ts"><code>signal/src/signal/systems/system-response.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">impulseResponse(a: number[], b: number[], n: number): number[]
-impulseResponse(a: VectorMatrix, b: VectorMatrix | Vec, n: number): OutputMatrix
+impulseResponse(a: VectorMatrix, b: Vec | VectorMatrix, n: number): OutputMatrix
 impulseResponse(a: Vec, b: VectorMatrix, n: number): OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="../c-2/cont2discrete.html"><code>cont2discrete</code></a> · <a href="../i-1/iirNotch.html"><code>iirNotch</code></a> · <a href="../i-1/iirPeak.html"><code>iirPeak</code></a> · <a href="../s-1/sos2tf.html"><code>sos2tf</code></a> · <a href="../s-2/ss2tf.html"><code>ss2tf</code></a> · <a href="../s-2/stepResponse.html"><code>stepResponse</code></a> · <a href="../t/tf2ss.html"><code>tf2ss</code></a> · <a href="../t/tf2zpk.html"><code>tf2zpk</code></a></p>
 <p>Impulse response of a fixed length.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>impulseResponse(b, a, n)</code> returns the first <code>n</code> samples of the impulse response of the transfer function, with the length fixed by the caller.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">impulseResponse([1], [1, -0.5], 3); // =&gt; [1, 0.5, 0.25]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="impz.html"><code>impz</code></a> chooses the length itself.</p>
 </div>
 </body>

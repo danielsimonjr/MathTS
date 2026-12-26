@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; to</div>
 </header>
-<h1>to</h1>
+<h1 id="to">to</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/unit.ts"><code>functions/src/typed/unit.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,13 +57,13 @@ th { background: var(--surface); }
 to(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="toBest.html"><code>toBest</code></a></p>
 <p>Convert a value to a target unit, constructing a <code>Unit</code> from a <code>(value, notation)</code> pair when given.</p>
-<h2>Details</h2>
-<ul><li><a href="../../../core/types/t-v/value.html"><code>value</code></a> — A <code>Unit</code> instance, or a plain value paired with a notation string.</li><li><code>target</code> — Target unit notation; a dimension mismatch throws.</li><li>Arrays and matrices convert element-wise.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><a href="../../../core/types/s-v/value.html"><code>value</code></a> — A <code>Unit</code> instance, or a plain value paired with a notation string.</li><li><code>target</code> — Target unit notation; a dimension mismatch throws.</li><li>Arrays and matrices convert element-wise.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">to(2, 'm').to('cm').toString(); // =&gt; '200 cm'
 to(2, 'cm').toString(); // =&gt; '2 cm'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="toBest.html"><code>toBest</code></a> picks the magnitude-closest unit.</p>
 </div>
 </body>

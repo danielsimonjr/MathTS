@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">ufuncs</a> &rsaquo; polyhedronAngle</div>
 </header>
-<h1>polyhedronAngle</h1>
+<h1 id="polyhedronangle">polyhedronAngle</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/ufuncs/coordinates-angles.ts"><code>arithmetic/src/ufuncs/coordinates-angles.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">polyhedronAngle(vertices: unknown, faces: unknown, mode?: 'dihedral' | 'solid'): PolyhedronEdgeAngle[] | number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-e/angleBisector.html"><code>angleBisector</code></a> · <a href="../a-e/anglePath.html"><code>anglePath</code></a> · <a href="../a-e/anglePath3D.html"><code>anglePath3D</code></a> · <a href="../a-e/angleVector.html"><code>angleVector</code></a> · <a href="../a-e/circlePoints.html"><code>circlePoints</code></a> · <a href="../a-e/dihedralAngle.html"><code>dihedralAngle</code></a> · <a href="../a-e/eulerMatrix.html"><code>eulerMatrix</code></a> · <a href="../f-n/fromPolarCoordinates.html"><code>fromPolarCoordinates</code></a></p>
 <p>Edge dihedral angles or vertex solid angles of a closed polyhedron mesh.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>polyhedronAngle(vertices, faces)</code> returns <code>{ edge, angle }</code> records for every edge shared by two faces.</li><li>The <code>'solid'</code> mode returns one solid angle per vertex.</li><li>Faces are vertex-index lists; the polyhedron needs at least four vertices and four faces.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const v = [
   [0, 0, 0],
   [1, 0, 0],
@@ -73,7 +73,7 @@ const f = [
   [2, 0, 3],
 ];
 polyhedronAngle(v, f).length; // =&gt; 6</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const v = [
   [0, 0, 0],
   [1, 0, 0],
@@ -87,7 +87,7 @@ const f = [
   [2, 0, 3],
 ];
 polyhedronAngle(v, f)[0].angle; // =&gt; 1.5707963267948966</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">const v = [
   [0, 0, 0],
   [1, 0, 0],
@@ -101,8 +101,8 @@ const f = [
   [2, 0, 3],
 ];
 polyhedronAngle(v, f, 'solid').length; // =&gt; 4</code></pre>
-<h2>See Also</h2>
-<p><code>dihedralAngle</code>, <code>solidAngle</code>, and <code>polyhedron</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../a-e/dihedralAngle.html"><code>dihedralAngle</code></a>, <a href="solidAngle.html"><code>solidAngle</code></a>, and <code>polyhedron</code>.</p>
 </div>
 </body>
 </html>

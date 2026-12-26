@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; digitSum</div>
 </header>
-<h1>digitSum</h1>
+<h1 id="digitsum">digitSum</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/arithmetic-functions.ts"><code>functions/src/numbertheory/arithmetic-functions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,16 +58,19 @@ digitSum(n: bigint, base?: number): bigint
 digitSum(n: number | bigint, base = 10): number | bigint</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/bigOmega.html"><code>bigOmega</code></a> · <a href="collatzSteps.html"><code>collatzSteps</code></a> · <a href="digitalRoot.html"><code>digitalRoot</code></a> · <a href="../i-l/integerNthRoot.html"><code>integerNthRoot</code></a> · <a href="../i-l/isPerfect.html"><code>isPerfect</code></a> · <a href="../i-l/isPerfectPower.html"><code>isPerfectPower</code></a> · <a href="../i-l/isPrimePower.html"><code>isPrimePower</code></a> · <a href="../i-l/isSquarefree.html"><code>isSquarefree</code></a></p>
 <p>Sum the digits of a non-negative integer in a chosen base, exactly for bigint input.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>digitSum(n, base)</code> adds the base-<code>base</code> digits of <code>n</code>; the base defaults to 10 and must be an integer at least 2.</li><li>A <code>number</code> argument returns a <code>number</code>, while a <code>bigint</code> argument returns an exact <code>bigint</code>.</li><li>Negative integers throw <code>RangeError</code>; <code>digitSum(0)</code> is 0 for either numeric type.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">digitSum(12345); // =&gt; 15
 digitSum(255, 16); // =&gt; 30</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">digitSum(123456789012345678901n); // =&gt; 91n
 digitSum(255n, 16); // =&gt; 30n</code></pre>
-<h2>See Also</h2>
+<h3 id="applications">Applications</h3>
+<p>Test decimal divisibility by nine. The digit sum has the same remainder modulo nine as the original number.</p>
+<pre><code class="language-ts">digitSum(729) % 9; // =&gt; 0</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="digitalRoot.html"><code>digitalRoot</code></a> for repeated summation, <a href="digitCount.html"><code>digitCount</code></a> for the digit count, and <a href="../i-l/integerLength.html"><code>integerLength</code></a> for the same count in another name.</p>
 </div>
 </body>

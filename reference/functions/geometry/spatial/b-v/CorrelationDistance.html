@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">spatial</a> &rsaquo; CorrelationDistance</div>
 </header>
-<h1>CorrelationDistance</h1>
+<h1 id="correlationdistance">CorrelationDistance</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/spatial/distances.ts"><code>geometry/src/spatial/distances.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">CorrelationDistance(u: ScientificVector, v: ScientificVector): number</code></pre>
 <p><strong>See Also:</strong> <a href="BrayCurtisDistance.html"><code>BrayCurtisDistance</code></a> · <a href="CanberraDistance.html"><code>CanberraDistance</code></a> · <a href="CosineDistance.html"><code>CosineDistance</code></a></p>
 <p>Correlation distance: <code>1 − </code>Pearson correlation of the two vectors.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The correlation is computed over mean-centered vectors and clamped to <code>[-1, 1]</code> before the <code>1 −</code> step; the result lies in <code>[0, 2]</code>.</li><li>Matches <code>scipy.spatial.distance.correlation</code> and Mathematica <code>CorrelationDistance</code>.</li><li>A constant vector (zero centered spread) has no correlation: the result is <code>NaN</code>. A NaN component short-circuits to <code>NaN</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">CorrelationDistance([1, 2, 3], [1, 2, 3]); // =&gt; 0
 CorrelationDistance([1, 2, 3], [3, 2, 1]); // =&gt; 2</code></pre>
 <p>Perfectly correlated vectors give <code>0</code>; perfectly anti-correlated give <code>2</code>.</p>
-<h2>See Also</h2>
-<p><code>CosineDistance</code> is the same shape without mean-centering; <code>normalizedSquaredEuclideanDistance</code> is the Mathematica counterpart metric.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="CosineDistance.html"><code>CosineDistance</code></a> is the same shape without mean-centering; <a href="normalizedSquaredEuclideanDistance.html"><code>normalizedSquaredEuclideanDistance</code></a> is the Mathematica counterpart metric.</p>
 </div>
 </body>
 </html>

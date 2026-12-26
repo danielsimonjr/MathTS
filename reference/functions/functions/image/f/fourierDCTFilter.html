@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; fourierDCTFilter</div>
 </header>
-<h1>fourierDCTFilter</h1>
+<h1 id="fourierdctfilter">fourierDCTFilter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/wolfram-filters.ts"><code>functions/src/image/img-objects/wolfram-filters.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/wolfram-filters.ts"><code>image/src/img-objects/wolfram-filters.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">fourierDCTFilter&lt;T extends RasterImage&gt;(image: T, noise?: number, blockSize: number = 8): T</code></pre>
+<pre><code class="language-ts">fourierDCTFilter&lt;T extends RasterImage&gt;(image: T, noise?: number, blockSize?: number): T</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/blur.html"><code>blur</code></a> · <a href="../b-1/brightnessEqualize.html"><code>brightnessEqualize</code></a> · <a href="../c/curvatureFlowFilter.html"><code>curvatureFlowFilter</code></a> · <a href="../g/gaborFilter.html"><code>gaborFilter</code></a> · <a href="../g/gradientOrientationFilter.html"><code>gradientOrientationFilter</code></a> · <a href="../h/histogramTransform.html"><code>histogramTransform</code></a> · <a href="../i-1/imageDeconvolve.html"><code>imageDeconvolve</code></a> · <a href="../k-l/laplacianGaussianFilter.html"><code>laplacianGaussianFilter</code></a></p>
 <p>Block-DCT denoising (Wolfram <code>FourierDCTFilter</code>-style).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fourierDCTFilter(image, noise?, blockSize?)</code> splits each plane into <code>blockSize</code> tiles (default <code>8</code>), thresholds the DCT of each tile by the noise scale, and reassembles.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The output keeps the input size.</p>
 <pre><code class="language-ts">fourierDCTFilter([[0.2, 0.8]], 0.1, 8).length; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-e/dct2.html"><code>dct2</code></a> is the block transform inside.</p>
 </div>
 </body>

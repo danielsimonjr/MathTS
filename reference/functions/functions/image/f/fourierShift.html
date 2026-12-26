@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; fourierShift</div>
 </header>
-<h1>fourierShift</h1>
+<h1 id="fouriershift">fourierShift</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-transform/fourier-filters.ts"><code>functions/src/image/img-transform/fourier-filters.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-transform/fourier-filters.ts"><code>image/src/img-transform/fourier-filters.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">fourierShift(input: NDImage | ComplexNDImage, shift: number | readonly number[], options: FourierFilterOptions = {}): ComplexNDImage</code></pre>
+<pre><code class="language-ts">fourierShift(input: NDImage | ComplexNDImage, shift: number | readonly number[], options?: FourierFilterOptions): ComplexNDImage</code></pre>
 <p><strong>See Also:</strong> <a href="fourierEllipsoid.html"><code>fourierEllipsoid</code></a> · <a href="fourierGaussian.html"><code>fourierGaussian</code></a> · <a href="fourierUniform.html"><code>fourierUniform</code></a></p>
 <p>Fourier-domain sub-pixel shift (<code>scipy.ndimage.fourier_shift</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fourierShift(input, shift, options?)</code> multiplies by the phase ramp <code>exp(-2 pi i k shift / N)</code> per axis, shifting the inverse transform by a fractional number of samples; the result is always a <code>{ real, imag }</code> spectrum.</li><li><code>shift</code> is a scalar or one value per axis; <code>options.size</code>/<code>options.axes</code> read a real transform.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The DC component carries no phase and stays.</p>
 <pre><code class="language-ts">fourierShift([4], 1); // =&gt; {&quot;real&quot;:[4],&quot;imag&quot;:[0]}</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-q/ndShift.html"><code>ndShift</code></a> shifts in the spatial domain instead.</p>
 </div>
 </body>

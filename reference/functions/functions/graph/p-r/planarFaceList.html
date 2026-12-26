@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; planarFaceList</div>
 </header>
-<h1>planarFaceList</h1>
+<h1 id="planarfacelist">planarFaceList</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1661/planar-drawing.ts"><code>functions/src/graph/parity-1661/planar-drawing.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">planarFaceList(input: GraphInput): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="planarGraph.html"><code>planarGraph</code></a></p>
 <p>The faces of a planar graph in one planar embedding.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Each face is the vertex list of a walk around it, and a walk crosses a bridge twice, so a vertex can repeat.</li><li>A connected graph with <code>n</code> vertices and <code>m</code> edges has <code>m - n + 2</code> faces, the outer one included.</li><li>Loops and parallel edges are ignored, and a graph that is not 3-connected may have several embeddings with different faces.</li><li>A graph without edges reports <code>[[]]</code> and a graph without vertices reports <code>[]</code>; a non-planar graph throws <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">planarFaceList(cycleGraph(3)).length; // =&gt; 2
 planarFaceList(cycleGraph(3)); // =&gt; [[0,1,2],[0,2,1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="planarGraph.html"><code>planarGraph</code></a>, <a href="../d/dualPlanarGraph.html"><code>dualPlanarGraph</code></a>, <a href="../i-2/isPlanarGraph.html"><code>isPlanarGraph</code></a>.</p>
 </div>
 </body>

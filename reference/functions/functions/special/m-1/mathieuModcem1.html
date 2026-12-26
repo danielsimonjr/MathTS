@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; mathieuModcem1</div>
 </header>
-<h1>mathieuModcem1</h1>
+<h1 id="mathieumodcem1">mathieuModcem1</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/ode-functions/mathieu-modified-and-general.ts"><code>functions/src/special/ode-functions/mathieu-modified-and-general.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,11 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">mathieuModcem1(m: number, q: number, x: number): ValueAndSlope</code></pre>
 <p><strong>See Also:</strong> <a href="mathieuCPrime.html"><code>mathieuCPrime</code></a> · <a href="mathieuCharacteristicExponent.html"><code>mathieuCharacteristicExponent</code></a> · <a href="mathieuEvenCoef.html"><code>mathieuEvenCoef</code></a> · <a href="mathieuModcem2.html"><code>mathieuModcem2</code></a> · <a href="mathieuModsem1.html"><code>mathieuModsem1</code></a> · <a href="mathieuModsem2.html"><code>mathieuModsem2</code></a> · <a href="mathieuOddCoef.html"><code>mathieuOddCoef</code></a> · <a href="mathieuSPrime.html"><code>mathieuSPrime</code></a></p>
 <p>Modified Mathieu function of the first kind <code>Mc_m^(1)(x, q)</code> with its derivative.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>scipy.special.mathieu_modcem1(m, q, x)</code> returns <code>[Mc, Mc']</code>, the solution of <code>y'' = (a - 2q cosh 2x) y</code> of the first kind in <code>x &gt;= 0</code>. The phase <code>2 sqrt(q) cosh x</code> above one billion keeps fewer than six digits.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">mathieuModcem1(0, 1, 1)[0]; // =&gt; -0.10932055554864918</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="mathieuModcem2.html"><code>mathieuModcem2</code></a>, <a href="mathieuModsem1.html"><code>mathieuModsem1</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; parallelGlobalMinimize</div>
 </header>
-<h1>parallelGlobalMinimize</h1>
+<h1 id="parallelglobalminimize">parallelGlobalMinimize</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/numeric/optimization.ts"><code>functions/src/typed/numeric/optimization.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -75,12 +75,16 @@ function parallelGlobalMinimize(
 ): Promise&lt;number[] | OutputMatrix&gt;;</code></pre>
 <p><strong>See Also:</strong> <a href="../g/globalMinimize.html"><code>globalMinimize</code></a> · <a href="../l-2/leastSquares.html"><code>leastSquares</code></a> · <a href="../m-1/maximize.html"><code>maximize</code></a> · <a href="../m-1/minimize.html"><code>minimize</code></a></p>
 <p>Global minimization with multi-start Nelder-Mead restarts fanned across workers.</p>
-<h2>Details</h2>
-<ul><li><code>f</code>, <a href="../../../statistics/descriptive-measures/a-c/bounds.html"><code>bounds</code></a> — Objective (self-contained closure) and box bounds.</li><li><code>opts</code> — <code>{ nHops, workerCount, seed }</code> plus minimize options.</li><li>Returns a <code>Promise&lt;number[]&gt;</code> for the best point.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">// `await parallelGlobalMinimize((x) =&gt; (x[0] - 1) ** 2 + (x[1] + 2) ** 2, [[-5, 5], [-5, 5]], { nHops: 16, workerCount: 4, seed: 42 })` resolves near [1, -2].</code></pre>
-<h2>See Also</h2>
+<h2 id="details">Details</h2>
+<ul><li><code>f</code>, <a href="../../../statistics/descriptive-measures/_-c/bounds.html"><code>bounds</code></a> — Objective (self-contained closure) and box bounds.</li><li><code>opts</code> — <code>{ nHops, workerCount, seed }</code> plus minimize options.</li><li>Returns a <code>Promise&lt;number[]&gt;</code> for the best point.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">const best = await parallelGlobalMinimize((x) =&gt; (x[0] - 1) ** 2, [[-5, 5]], {
+  nHops: 16,
+  seed: 42,
+});
+Math.abs(best[0] - 1) &lt; 0.001; // =&gt; true</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g/globalMinimize.html"><code>globalMinimize</code></a> runs serially.</p>
 </div>
 </body>

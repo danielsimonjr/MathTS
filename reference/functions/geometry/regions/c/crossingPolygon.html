@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; crossingPolygon</div>
 </header>
-<h1>crossingPolygon</h1>
+<h1 id="crossingpolygon">crossingPolygon</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/triangles-spheres-predicates.ts"><code>geometry/src/regions/triangles-spheres-predicates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">crossingPolygon(poly: readonly (readonly number[])[] | PlanarPolygonRegionObject): PlanarPolygonRegionObject</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/aasTriangle.html"><code>aasTriangle</code></a> · <a href="../a-b/asaTriangle.html"><code>asaTriangle</code></a> · <a href="canonicalizePolygon.html"><code>canonicalizePolygon</code></a> · <a href="circleThrough.html"><code>circleThrough</code></a> · <a href="circumscribedBall.html"><code>circumscribedBall</code></a> · <a href="circumsphere.html"><code>circumsphere</code></a> · <a href="collinearPoints.html"><code>collinearPoints</code></a> · <a href="coplanarPoints.html"><code>coplanarPoints</code></a></p>
 <p>Polygon with the even-odd (crossing) fill rule (Mathematica <code>CrossingPolygon</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Produces a polygon region whose membership and area use the even-odd rule, correct for self-intersecting polygons such as a pentagram or figure-eight.</li><li>The measure of a figure-eight (two triangles sharing one vertex) is the even-odd area <code>2</code>, while the signed-area convention would report <code>4</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">crossingPolygon([
   [0, 0],
   [2, 0],
   [0, 2],
   [2, 2],
 ]).measure(); // =&gt; 2</code></pre>
-<h2>See Also</h2>
-<p><code>Polygon</code>, <code>windingPolygon</code>, and <code>crossingCount</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../o-p/Polygon.html"><code>Polygon</code></a>, <a href="../t-y/windingPolygon.html"><code>windingPolygon</code></a>, and <a href="crossingCount.html"><code>crossingCount</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; cepstrumArray</div>
 </header>
-<h1>cepstrumArray</h1>
+<h1 id="cepstrumarray">cepstrumArray</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/cepstrum.ts"><code>functions/src/signal/cepstrum.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/cepstrum.ts"><code>signal/src/signal/cepstrum.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">cepstrumArray(x: unknown, kind: CepstrumKind = 'power'): number[]</code></pre>
+<pre><code class="language-ts">cepstrumArray(x: unknown, kind?: CepstrumKind): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="cceps.html"><code>cceps</code></a> · <a href="ccepstrum.html"><code>ccepstrum</code></a> · <a href="cepstrogramArray.html"><code>cepstrogramArray</code></a> · <a href="cepstrum.html"><code>cepstrum</code></a> · <a href="../i-1/icceps.html"><code>icceps</code></a> · <a href="../r-1/rceps.html"><code>rceps</code></a></p>
 <p>Cepstrum array of the Wolfram Language.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>cepstrumArray(x, kind?)</code> computes one cepstrum sample for the data.</li><li><code>kind</code> is <code>'power'</code> (default, <code>|IFFT(log(|FFT(x)|²))|²</code>), <code>'real'</code> (the real cepstrum of <code>rceps</code>) or <code>'complex'</code> (the <code>xhat</code> of <code>cceps</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">cepstrumArray([1, 2, 3, 4]).length; // =&gt; 4</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="cepstrogramArray.html"><code>cepstrogramArray</code></a> frames the same computation.</p>
 </div>
 </body>

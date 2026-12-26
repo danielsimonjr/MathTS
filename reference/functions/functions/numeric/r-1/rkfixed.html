@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; rkfixed</div>
 </header>
-<h1>rkfixed</h1>
+<h1 id="rkfixed">rkfixed</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode-1634/high-order-rk.ts"><code>functions/src/numeric/ode-1634/high-order-rk.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">rkfixed(y0: number | readonly number[], t0: number, t1: number, npoints: number, D: OdeRhs): MathcadOdeResult</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/Bulstoer.html"><code>Bulstoer</code></a> · <a href="../o/ode78.html"><code>ode78</code></a> · <a href="../o/ode89.html"><code>ode89</code></a></p>
 <p>Fixed-step classical RK4 (Mathcad <code>rkfixed</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rkfixed(y0, t0, t1, npoints, D)</code> integrates <code>dy/dt = D(t, y)</code> with fixed-step classical fourth-order Runge-Kutta over <code>npoints</code> equal intervals — no adaptivity, no error control.</li><li>The result <code>{ t, y, table, sol }</code> matches the Mathcad solver family; <code>npoints</code> counts intervals.</li><li>A scalar <code>y0</code> gives a flat <code>y</code>; a vector gives one row per sample.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = rkfixed(1, 0, 1, 4, (t, y) =&gt; y);
 r.table[2]; // =&gt; [0.5, 1.648699469036526]</code></pre>
-<h2>See Also</h2>
-<p><code>Bulstoer</code> and <code>Adams</code> adapt while keeping the same result shape, and <code>gaussLegendre4</code> is the implicit alternative.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../b-1/Bulstoer.html"><code>Bulstoer</code></a> and <a href="../a/Adams.html"><code>Adams</code></a> adapt while keeping the same result shape, and <a href="../g-h/gaussLegendre4.html"><code>gaussLegendre4</code></a> is the implicit alternative.</p>
 </div>
 </body>
 </html>

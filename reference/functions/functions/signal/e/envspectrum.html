@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; envspectrum</div>
 </header>
-<h1>envspectrum</h1>
+<h1 id="envspectrum">envspectrum</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/vibration/averages-and-envelopes.ts"><code>functions/src/signal/vibration/averages-and-envelopes.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/vibration/averages-and-envelopes.ts"><code>signal/src/signal/vibration/averages-and-envelopes.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">envspectrum(x: SignalInput, fs: number, opts?: EnvspectrumOptions): EnvspectrumResult</code></pre>
 <p><strong>See Also:</strong> <a href="../t/tsa.html"><code>tsa</code></a></p>
 <p>Envelope spectrum of a vibration signal.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>envspectrum(x, fs, opts?)</code> demodulates the amplitude envelope (<code>method: 'hilbert'</code> or <code>'demod'</code>) inside the <code>band</code> (default <code>[fs / 4, 3 fs / 8]</code> with the order-<code>filterOrder</code> bandpass) and returns <code>{ spectrum, frequencies, envelope }</code>: the repetition rate of the impacts of a damaged bearing or gear (MATLAB <code>envspectrum</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const e = envspectrum([0, 1, 0, -1, 0, 1, 0, -1], 8);
 e.frequencies.length; // =&gt; 5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e/envelope.html"><code>envelope</code></a> is the envelope of the whole band, and <a href="../t/tsa.html"><code>tsa</code></a> averages the rotations first.</p>
 </div>
 </body>

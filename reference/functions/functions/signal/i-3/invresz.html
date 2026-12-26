@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; invresz</div>
 </header>
-<h1>invresz</h1>
+<h1 id="invresz">invresz</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/systems/partial-fractions.ts"><code>functions/src/signal/systems/partial-fractions.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/systems/partial-fractions.ts"><code>signal/src/signal/systems/partial-fractions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">invresz(r: readonly ComplexRootInput[] | Float64Array, p: readonly ComplexRootInput[] | Float64Array, k: readonly ComplexRootInput[] | Float64Array = [], tolOrOpts?: number | RootGroupOptions, rtype?: RootReduction): InvresResult</code></pre>
+<pre><code class="language-ts">invresz(r: readonly ComplexRootInput[] | Float64Array, p: readonly ComplexRootInput[] | Float64Array, k?: readonly ComplexRootInput[] | Float64Array, tolOrOpts?: number | RootGroupOptions, rtype?: RootReduction): InvresResult</code></pre>
 <p><strong>See Also:</strong> <a href="invres.html"><code>invres</code></a> · <a href="../n-o/normalizeTransferFunction.html"><code>normalizeTransferFunction</code></a> · <a href="../u-v/uniqueRoots.html"><code>uniqueRoots</code></a></p>
 <p>Partial fractions to a digital transfer function.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>invresz(r, p, k, tol?, rtype?)</code> assembles <code>b(z) / a(z)</code> from the residues at the poles plus the direct term, in powers of <code>z^-1</code> (the inverse of <code>residuez</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">invresz([-3], [-0.5], [4]).a; // =&gt; [1, 0.5]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r-1/residuez.html"><code>residuez</code></a> is the opposite direction.</p>
 </div>
 </body>

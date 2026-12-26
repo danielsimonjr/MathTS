@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; unitToRationalDimension</div>
 </header>
-<h1>unitToRationalDimension</h1>
+<h1 id="unittorationaldimension">unitToRationalDimension</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/scalar-dimension.ts"><code>functions/src/scalar/scalar-dimension.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">unitToRationalDimension(unitName: string, options?: UnitDimensionOptions): RationalDimension</code></pre>
 <p><strong>See Also:</strong> <a href="../g-n/inferScalarDimension.html"><code>inferScalarDimension</code></a> · <a href="../p-s/solveParameterDimensions.html"><code>solveParameterDimensions</code></a></p>
 <p>The SI dimension of a unit name as a rational exponent vector.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Builds <code>new Unit(1, unitName)</code> and maps its exponent vector through the SI-dimension map; the result is a length-7 <code>RationalDimension</code> of exact <code>Fraction</code> exponents.</li><li>Supplementary angle and solid-angle exponents (<code>rad</code>, <code>deg</code>, <code>sr</code>, ...) map to a dimensionless vector; information units (<code>bit</code>, <code>byte</code>, ...) are not representable in the seven SI base dimensions and throw <code>UnitParseError</code>.</li><li>An unknown unit name throws the same <code>UnitParseError</code> <code>Unit</code> already throws; <code>unitName</code> must be a string.</li><li><code>options.mapUnit</code> lets the caller supply the dimension, so a unit such as <code>bit</code> can map to a caller-chosen vector.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">unitToRationalDimension('m')[0].toString(); // =&gt; '1'
 unitToRationalDimension('m')[2].toString(); // =&gt; '0'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g-n/inferScalarDimension.html"><code>inferScalarDimension</code></a> and <a href="../p-s/solveParameterDimensions.html"><code>solveParameterDimensions</code></a> consume these vectors.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; bracketMinimum</div>
 </header>
-<h1>bracketMinimum</h1>
+<h1 id="bracketminimum">bracketMinimum</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/optimize/scalar-roots.ts"><code>functions/src/numeric/optimize/scalar-roots.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">bracketMinimum(f: (x: number, index: number) =&gt; number, xm0Input: number | readonly number[], opts: BracketMinimumOptions = {}): BracketMinimumResult</code></pre>
 <p><strong>See Also:</strong> <a href="../l-1/LaGuerre.html"><code>LaGuerre</code></a> · <a href="bisect.html"><code>bisect</code></a> · <a href="bracketRoot.html"><code>bracketRoot</code></a> · <a href="brenth.html"><code>brenth</code></a> · <a href="../f-1/findMinimum.html"><code>findMinimum</code></a> · <a href="../f-1/findRootElementwise.html"><code>findRootElementwise</code></a> · <a href="../f-1/fminbnd.html"><code>fminbnd</code></a> · <a href="../f-2/fzero.html"><code>fzero</code></a></p>
 <p>Elementwise bracketing of a minimum (SciPy <code>bracket_minimum</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>bracketMinimum(f, xm0)</code> expands symmetric steps around each start point until <code>bracket = [xl, xm, xr]</code> holds <code>f(xl) &gt;= f(xm) &lt;= f(xr)</code>, the three-point pattern a golden-section or parabolic method needs.</li><li>The second argument of <code>f(x, index)</code> is the element index of the batch, so one call brackets several starting points at once; the result arrays <code>success</code>, <code>status</code>, <code>nfev</code> and <code>nit</code> and the pairs <code>bracket = [xl, xm, xr]</code> and <code>fBracket = [f(xl), f(xm), f(xr)]</code> hold one entry per start point.</li><li><code>options.xr0</code> sets a first step (default <code>xm0 + 1</code>), <code>options.xmin</code>/<code>options.xmax</code> clip the search to a domain, <code>options.factor</code> (default <code>2</code>) scales each expansion, and <code>options.maxiter</code> (default <code>100</code>) bounds the expansion. <code>status: -2</code> reports a run that stayed unbracketed at the iteration cap or clipped boundary.</li><li>For a root instead of a minimum, <a href="bracketRoot.html"><code>bracketRoot</code></a> brackets a sign change the same way.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = bracketMinimum((x, i) =&gt; (x - 1) * (x - 1), 0);
 r.bracket; // =&gt; [[0], [1], [3]]
 r.success; // =&gt; [true]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>The returned bracket feeds a 1-D minimizer:</p>
 <pre><code class="language-ts">const r = bracketMinimum((x, i) =&gt; (x - 1) * (x - 1), 0);
 r.bracket[0][0] &lt;= 1 &amp;&amp; 1 &lt;= r.bracket[2][0]; // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="bracketRoot.html"><code>bracketRoot</code></a> is the root counterpart, <a href="bracket.html"><code>bracket</code></a> is the un-vectorized single-call form, and <a href="../f-1/fminbnd.html"><code>fminbnd</code></a> minimizes inside a known interval.</p>
 </div>
 </body>

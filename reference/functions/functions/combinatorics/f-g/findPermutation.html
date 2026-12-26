@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; findPermutation</div>
 </header>
-<h1>findPermutation</h1>
+<h1 id="findpermutation">findPermutation</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/permutations.ts"><code>functions/src/combinatorics/permutations.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">findPermutation&lt;T&gt;(expr1: readonly T[], expr2?: readonly T[]): CyclesObject</code></pre>
 <p><strong>See Also:</strong> <a href="../c-e/cycles.html"><code>cycles</code></a> · <a href="../h-m/hammingDistance.html"><code>hammingDistance</code></a> · <a href="../h-m/inversePermutation.html"><code>inversePermutation</code></a> · <a href="../h-m/matchingDissimilarity.html"><code>matchingDissimilarity</code></a> · <a href="../n-r/permutationCycles.html"><code>permutationCycles</code></a> · <a href="../n-r/permuteList.html"><code>permuteList</code></a> · <a href="../s-u/signature.html"><code>signature</code></a></p>
 <p>Find the permutation that sorts one list or rearranges it into another.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>findPermutation(expr1)</code> returns the cycles that sort <code>expr1</code> into canonical ascending order.</li><li><code>findPermutation(expr1, expr2)</code> returns the permutation that rearranges <code>expr1</code> into <code>expr2</code>; the inputs must have the same multiset of elements.</li><li>The result is a canonical <code>CyclesObject</code>, and <code>permuteList(expr1, result)</code> gives the sorted or target list.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">permuteList([3, 1, 2], findPermutation([3, 1, 2])); // =&gt; [1, 2, 3]
 permutationList(findPermutation([3, 1, 2])); // =&gt; [2, 0, 1]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">permutationList(findPermutation(['b', 'a'], ['a', 'b'])); // =&gt; [1, 0]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-r/permuteList.html"><code>permuteList</code></a> for applying the permutation, <a href="../n-r/permutationCycles.html"><code>permutationCycles</code></a> for converting a list to cycles, and <a href="../n-r/ordering.html"><code>ordering</code></a> for the sort indices.</p>
 </div>
 </body>

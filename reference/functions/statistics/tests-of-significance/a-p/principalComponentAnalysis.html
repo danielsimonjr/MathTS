@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">tests-of-significance</a> &rsaquo; principalComponentAnalysis</div>
 </header>
-<h1>principalComponentAnalysis</h1>
+<h1 id="principalcomponentanalysis">principalComponentAnalysis</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/tests-of-significance/pca.ts"><code>statistics/src/tests-of-significance/pca.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">principalComponentAnalysis(dataInput: NativeMatrixInput&lt;f64[][]&gt;, kOrOptions?: number | PcaOptions): PCAResult</code></pre>
 <p><strong>See Also:</strong> <a href="pca.html"><code>pca</code></a></p>
 <p>Principal component analysis, with explained variance as fractions in [0, 1].</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>principalComponentAnalysis(data, kOrOptions?)</code> keeps the <code>(data, k)</code> call and returns <code>components</code>, <code>coeff</code>, <code>explained</code>, <code>scores</code>, <code>latent</code>, <code>tsquared</code> and <code>mu</code>; centering and the observation and variable weights are options.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">principalComponentAnalysis(
   [
     [1, 2],
@@ -68,7 +68,7 @@ th { background: var(--surface); }
   ],
   1
 ).components; // =&gt; [[0.7071067811865475, 0.7071067811865475]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="pca.html"><code>pca</code></a> is the MATLAB form with percentages.</p>
 </div>
 </body>

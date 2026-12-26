@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; greyErosion</div>
 </header>
-<h1>greyErosion</h1>
+<h1 id="greyerosion">greyErosion</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-morph/nd-grey.ts"><code>functions/src/image/img-morph/nd-grey.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-morph/nd-grey.ts"><code>image/src/img-morph/nd-grey.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">greyErosion(input: NDImage, options: GreyMorphOptions): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="greyClosing.html"><code>greyClosing</code></a> · <a href="greyDilation.html"><code>greyDilation</code></a> · <a href="greyOpening.html"><code>greyOpening</code></a> · <a href="../m/morphologicalGradient.html"><code>morphologicalGradient</code></a> · <a href="../m/morphologicalLaplace.html"><code>morphologicalLaplace</code></a></p>
 <p>Greyscale erosion: the minimum of the window over the neighborhood (<code>scipy.ndimage.grey_erosion</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>greyErosion(input, options)</code> takes the minimum over the neighborhood, minus <code>structure</code> heights when a heighted element is given.</li><li>Options: <code>size</code> or <code>footprint</code>, <code>structure</code>, <code>mode</code> (default <code>'reflect'</code>), <code>cval</code>, <code>origin</code>, and <code>axes</code>; <code>NaN</code> propagates.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>With a high <code>'constant'</code> fill the border does not pull the minimum down.</p>
 <pre><code class="language-ts">greyErosion([3, 1, 4, 1, 5], { size: 3, mode: 'constant', cval: 9 }); // =&gt; [1,1,1,1,1]</code></pre>
-<h2>See Also</h2>
-<p><a href="greyDilation.html"><code>greyDilation</code></a> is the paired maximum, and <a href="../i-3/imerode.html"><code>imerode</code></a> is the MATLAB surface.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="greyDilation.html"><code>greyDilation</code></a> is the paired maximum, and <a href="../i-4/imerode.html"><code>imerode</code></a> is the MATLAB surface.</p>
 </div>
 </body>
 </html>

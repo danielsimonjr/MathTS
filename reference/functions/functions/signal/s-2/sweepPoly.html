@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; sweepPoly</div>
 </header>
-<h1>sweepPoly</h1>
+<h1 id="sweeppoly">sweepPoly</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/windows-waveforms/waveforms.ts"><code>functions/src/signal/windows-waveforms/waveforms.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/windows-waveforms/waveforms.ts"><code>signal/src/signal/windows-waveforms/waveforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">sweepPoly(samples: Vec, polyCoeffs: VectorMatrix | Vec, phi?: number): number[]
-sweepPoly(samples: VectorMatrix, polyCoeffs: VectorMatrix | Vec, phi?: number): OutputMatrix</code></pre>
+<pre><code class="language-ts">sweepPoly(samples: Vec, polyCoeffs: Vec | VectorMatrix, phi?: number | undefined): number[]
+sweepPoly(samples: VectorMatrix, polyCoeffs: Vec | VectorMatrix, phi?: number | undefined): OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/chirp.html"><code>chirp</code></a> · <a href="../g-h/gaussPulse.html"><code>gaussPulse</code></a> · <a href="../s-1/sawtooth.html"><code>sawtooth</code></a> · <a href="squareWave.html"><code>squareWave</code></a> · <a href="../u-v/unitImpulse.html"><code>unitImpulse</code></a></p>
 <p>Cosine with a polynomial instantaneous frequency.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>sweepPoly(t, polyCoeffs, phi?)</code> builds <code>cos(2π φ(t) + φ0)</code>, where φ(t) integrates the polynomial with the coefficients <code>polyCoeffs</code>, highest order first (numpy poly1d order); <code>phi</code> is the initial phase in radians (SciPy's phase takes degrees — this one does not).</li><li>A coefficient list of two or more entries makes a chirp.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">sweepPoly([0, 1], [1, 0]); // =&gt; [1, -1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-1/chirp.html"><code>chirp</code></a> sweeps with a named law instead of a polynomial.</p>
 </div>
 </body>

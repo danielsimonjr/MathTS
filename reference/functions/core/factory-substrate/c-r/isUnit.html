@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">factory-substrate</a> &rsaquo; isUnit</div>
 </header>
-<h1>isUnit</h1>
+<h1 id="isunit">isUnit</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-core"><code>@danielsimonjr/mathts-core</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/core/src/factory-substrate/predicates/factory-guards.ts"><code>core/src/factory-substrate/predicates/factory-guards.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">isUnit(x: unknown): x is Unit</code></pre>
 <p><strong>See Also:</strong> <a href="isBigNumber.html"><code>isBigNumber</code></a> · <a href="isIndex.html"><code>isIndex</code></a> · <a href="isRange.html"><code>isRange</code></a></p>
 <p>Test whether a value is a <code>Unit</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>True when <code>isUnit === true</code> on the constructor prototype of the value. A plain object with the flag returns <code>false</code>, so fake instances cannot pass the factory guards.</li><li>Because the check is duck-typing by prototype flag rather than <code>instanceof</code>, a <code>Unit</code> that another instance built also passes.</li><li>Returns <code>false</code> for non-objects and for <code>null</code> without throwing.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">isUnit(new Unit(5, 'm')); // =&gt; true
 isUnit(5); // =&gt; false</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">isUnit(Quantity(2, 'km')); // =&gt; true
 isUnit('5 m'); // =&gt; false</code></pre>
-<h2>See Also</h2>
-<p><code>Quantity</code>, <code>unitInfo</code>, and <code>isBigNumber</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../types/n-r/Quantity.html"><code>Quantity</code></a>, <a href="../../types/s-v/unitInfo.html"><code>unitInfo</code></a>, and <a href="isBigNumber.html"><code>isBigNumber</code></a>.</p>
 </div>
 </body>
 </html>

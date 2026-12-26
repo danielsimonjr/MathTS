@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; rationalApproximation</div>
 </header>
-<h1>rationalApproximation</h1>
+<h1 id="rationalapproximation">rationalApproximation</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/rationals.ts"><code>functions/src/numbertheory/parity-1662/rationals.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">rationalApproximation(x: number | bigint | Fraction, dx = 1e-4): Fraction</code></pre>
 <p><strong>See Also:</strong> <a href="../f-h/fromContinuedFraction.html"><code>fromContinuedFraction</code></a> · <a href="rat.html"><code>rat</code></a> · <a href="rats.html"><code>rats</code></a></p>
 <p>Find the simplest rational within a tolerance of a real value.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rationalApproximation(x, dx)</code> returns the <code>Fraction</code> with smallest positive denominator within <code>dx</code> of <code>x</code>, computed by Stern–Brocot interval narrowing.</li><li>The default <code>dx</code> is <code>1e-4</code>; <code>dx = 0</code> returns the exact rational value of <code>x</code>, including the exact dyadic rational of a binary64 number.</li><li>It accepts a number, bigint, or <code>Fraction</code>; non-finite <code>x</code> or a negative tolerance throws <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">rationalApproximation(Math.PI, 0.01).toString(); // =&gt; &quot;3.(142857)&quot;
 rationalApproximation(Math.PI, 1e-6).toString(); // =&gt; &quot;3.(1415929203539823008849557522123893805309734513274336283185840707964601769911504424778761061946902654867256637168)&quot;</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">rationalApproximation(0.5, 0).toString(); // =&gt; &quot;0.5&quot;
 rationalApproximation(0.333333333, 1e-6).toString(); // =&gt; &quot;0.(3)&quot;</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="rat.html"><code>rat</code></a> for the MATLAB-style result with partial quotients and <a href="../c-e/continuedFraction.html"><code>continuedFraction</code></a> for the underlying expansion.</p>
 </div>
 </body>

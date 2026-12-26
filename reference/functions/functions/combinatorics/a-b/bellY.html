@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; bellY</div>
 </header>
-<h1>bellY</h1>
+<h1 id="belly">bellY</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/counting-structures.ts"><code>functions/src/combinatorics/counting-structures.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,20 +60,20 @@ bellY(n: number, x: readonly number[]): number
 bellY(n: number, kOrX: number | readonly number[] | readonly bigint[], x?: readonly number[] | readonly bigint[]): number | bigint</code></pre>
 <p><strong>See Also:</strong> <a href="../c-e/cycleIndexPolynomial.html"><code>cycleIndexPolynomial</code></a> · <a href="../c-e/deBruijnSequence.html"><code>deBruijnSequence</code></a> · <a href="../f-g/finiteAbelianGroupCount.html"><code>finiteAbelianGroupCount</code></a> · <a href="../f-g/finiteGroupCount.html"><code>finiteGroupCount</code></a> · <a href="../f-g/groupings.html"><code>groupings</code></a> · <a href="../h-m/karyTree.html"><code>karyTree</code></a></p>
 <p>Evaluate complete or partial exponential Bell polynomials.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>bellY(n, k, x)</code> is the partial Bell polynomial <code>B_{n,k}(x1, ...)</code>; <code>bellY(n, x)</code> is the complete polynomial <code>B_n(x1, ..., xn)</code>.</li><li>With an all-ones vector it gives <code>stirlingS2(n, k)</code> or <code>bellNumbers(n)</code>; with factorial arguments it gives <code>lahNumber(n, k)</code>.</li><li>A number array gives a number and a bigint array gives an exact bigint; the arrays must not mix the two types. The partial form reads coefficients up to <code>x_n</code> for its intermediate orders, so pass the full vector when it is available.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">bellY(4, 2, [1, 1, 1]); // =&gt; 7
 bellY(4, [1, 1, 1, 1]); // =&gt; 15</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">bellY(3, 2, [1, 1, 1]); // =&gt; 3
 bellY(4, 2, [1n, 1n, 1n, 1n]); // =&gt; 7n
 bellY(4, [1n, 1n, 1n, 1n]); // =&gt; 15n</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">bellY(4, 2, [1, 1, 1]) === stirlingS2(4, 2); // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>stirlingS2</code>, <code>bellNumbers</code>, and <a href="../../numbertheory/i-l/lahNumber.html"><code>lahNumber</code></a> for the specialization identities.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../typed/s-2/stirlingS2.html"><code>stirlingS2</code></a>, <a href="../../typed/b-1/bellNumbers.html"><code>bellNumbers</code></a>, and <a href="../../numbertheory/i-l/lahNumber.html"><code>lahNumber</code></a> for the specialization identities.</p>
 </div>
 </body>
 </html>

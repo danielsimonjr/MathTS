@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; disjointQ</div>
 </header>
-<h1>disjointQ</h1>
+<h1 id="disjointq">disjointQ</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/predicates.ts"><code>functions/src/combinatorics/predicates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">disjointQ&lt;T&gt;(...lists: readonly (readonly T[] | (ArrayLike&lt;T&gt; &amp; ArrayBufferView))[]): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/allMatch.html"><code>allMatch</code></a> · <a href="../a-b/allTrue.html"><code>allTrue</code></a> · <a href="../a-b/anyMatch.html"><code>anyMatch</code></a> · <a href="../a-b/anyTrue.html"><code>anyTrue</code></a> · <a href="combinationTable.html"><code>combinationTable</code></a> · <a href="containsAll.html"><code>containsAll</code></a> · <a href="containsAny.html"><code>containsAny</code></a> · <a href="containsExactly.html"><code>containsExactly</code></a></p>
 <p>Test whether a collection of lists is pairwise disjoint.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>disjointQ(...lists)</code> is true when no element occurs in more than one list.</li><li>Repeats inside one list do not matter; a single list is always disjoint, while zero arguments throws <code>TypeError</code>.</li><li>Structural equality handles nested values and <code>NaN</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">disjointQ([1, 2], [3, 4], [5, 6]); // =&gt; true
 disjointQ([1, 2], [3, 4], [4, 5]); // =&gt; false</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">disjointQ([1, 1], [2, 2]); // =&gt; true
 disjointQ([1, 2]); // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../h-m/intersectingQ.html"><code>intersectingQ</code></a> for the negation, <a href="containsAny.html"><code>containsAny</code></a> for two-list overlap, and <a href="../s-u/symmetricDifference.html"><code>symmetricDifference</code></a> for the differing elements.</p>
 </div>
 </body>

@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">named-distributions</a> &rsaquo; fitdist</div>
 </header>
-<h1>fitdist</h1>
+<h1 id="fitdist">fitdist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/named-distributions/fitdist.ts"><code>statistics/src/named-distributions/fitdist.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">fitdist(data: ArrayLike&lt;number&gt;, name: string, options?: FitdistOptions): FittedDistribution</code></pre>
 <p>Maximum-likelihood fit of a named family, returning the distribution object with the estimates.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fitdist(data, name, options?)</code> returns the distribution object itself, carrying <code>parameterValues</code>, <code>parameterNames</code>, the covariance, <code>paramci</code>, <code>negloglik</code>, <code>truncate</code>, <code>iqr</code> and <code>random</code>; the <code>sigma</code> of a complete normal or lognormal sample is the square root of the unbiased variance.</li><li>Families: Beta, Binomial, BirnbaumSaunders, Burr, Exponential, ExtremeValue, F, Gamma, GeneralizedExtremeValue, GeneralizedPareto, Geometric, HalfNormal, InverseGaussian, Kernel, Logistic, Loglogistic, Lognormal, Nakagami, NegativeBinomial, Normal, Poisson, Rayleigh, Rician, Stable, tLocationScale and Weibull. Options carry censoring, frequencies and known parameters.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const d = fitdist([1, 2, 3, 4, 5], 'Normal');
 d.parameterValues; // =&gt; [3, 1.5811388300841898]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../../matlab-fitting/b-w/paramci.html"><code>paramci</code></a> widens the limits; <a href="../../likelihood-estimation/m-p/mle.html"><code>mle</code></a> fits a custom model.</p>
 </div>
 </body>

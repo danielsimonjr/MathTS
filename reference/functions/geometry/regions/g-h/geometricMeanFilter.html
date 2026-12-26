@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; geometricMeanFilter</div>
 </header>
-<h1>geometricMeanFilter</h1>
+<h1 id="geometricmeanfilter">geometricMeanFilter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/distances-morphology.ts"><code>geometry/src/regions/distances-morphology.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,13 +57,13 @@ th { background: var(--surface); }
 geometricMeanFilter(data: readonly (readonly number[])[], radius?: number): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/binaryDistance.html"><code>binaryDistance</code></a> · <a href="../c/canonicalWarpingDistance.html"><code>canonicalWarpingDistance</code></a> · <a href="../d-f/damerauLevenshteinDistance.html"><code>damerauLevenshteinDistance</code></a> · <a href="../d-f/diceDissimilarity.html"><code>diceDissimilarity</code></a> · <a href="../d-f/distanceTransform.html"><code>distanceTransform</code></a> · <a href="../d-f/featureDistance.html"><code>featureDistance</code></a> · <a href="geodesicClosing.html"><code>geodesicClosing</code></a> · <a href="geodesicDilation.html"><code>geodesicDilation</code></a></p>
 <p>Neighborhood geometric-mean filter (Mathematica <code>GeometricMeanFilter</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Replaces each entry with the geometric mean of its truncated radius-<code>r</code> neighborhood (<code>max(0, i - r) .. min(n - 1, i + r)</code>); radius <code>0</code> is the identity.</li><li>Requires non-negative data; edges are truncated window, not zero-padded.</li><li>2-D matrices are supported alongside the 1-D core.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">geometricMeanFilter([1, 4, 9]); // =&gt; [2, 3.3019272488946263, 6]</code></pre>
-<h2>See Also</h2>
-<p><code>geodesicOpening</code>, <code>geodesicClosing</code>, and <code>distanceTransform</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="geodesicOpening.html"><code>geodesicOpening</code></a>, <a href="geodesicClosing.html"><code>geodesicClosing</code></a>, and <a href="../d-f/distanceTransform.html"><code>distanceTransform</code></a>.</p>
 </div>
 </body>
 </html>

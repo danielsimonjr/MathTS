@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; Circle</div>
 </header>
-<h1>Circle</h1>
+<h1 id="circle">Circle</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/primitives.ts"><code>geometry/src/regions/primitives.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,21 +56,21 @@ th { background: var(--surface); }
 <pre><code class="language-ts">Circle(center?: readonly number[], radius?: number): RegionObject</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/Ball.html"><code>Ball</code></a> · <a href="../d-f/Disk.html"><code>Disk</code></a> · <a href="../g-h/HalfLine.html"><code>HalfLine</code></a> · <a href="../i-l/ImplicitRegion.html"><code>ImplicitRegion</code></a> · <a href="../i-l/InfiniteLine.html"><code>InfiniteLine</code></a> · <a href="../m-n/MeshRegion.html"><code>MeshRegion</code></a> · <a href="../o-p/Polygon.html"><code>Polygon</code></a> · <a href="../r-1/RegularPolygon.html"><code>RegularPolygon</code></a></p>
 <p>1-D circle (circumference) in 2-D space (Mathematica <code>Circle</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>dimension = 1</code>, <code>embeddingDimension = 2</code>, <code>measure() = 2 <em> pi </em> r</code> (the circumference).</li><li><code>contains(p)</code> tests whether <code>||p - center||</code> equals <code>r</code> to within <code>1e-11</code>.</li><li><code>signedDistance(p) = ||p - center|| - r</code> is non-negative: a <code>Circle</code> is a curve, so points strictly inside the disk still sit at a positive distance from the circumference.</li><li>Center defaults to <code>[0, 0]</code> and radius to <code>1</code>; the radius must be positive.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">Circle().measure(); // =&gt; 6.283185307179586
 Circle([0, 0], 2).measure(); // =&gt; 12.566370614359172
 Circle().dimension; // =&gt; 1</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">Circle().contains([1, 0]); // =&gt; true
 Circle().contains([0, 0]); // =&gt; false
 Circle([0, 0], 2).signedDistance([1, 1]); // =&gt; 0.5857864376269049</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <ul><li><code>Circle</code> tests the circumference only, not the disk it bounds. Use <code>Disk</code> for the filled region.</li></ul>
-<h2>See Also</h2>
-<p><code>Disk</code>, <code>Ball</code>, and <code>circleThrough</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../d-f/Disk.html"><code>Disk</code></a>, <a href="../a-b/Ball.html"><code>Ball</code></a>, and <a href="circleThrough.html"><code>circleThrough</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,23 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; EntropyFilter</div>
 </header>
-<h1>EntropyFilter</h1>
+<h1 id="entropyfilter">EntropyFilter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/wolfram-neighborhood-filters.ts"><code>functions/src/signal/filters/wolfram-neighborhood-filters.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/wolfram-neighborhood-filters.ts"><code>signal/src/signal/filters/wolfram-neighborhood-filters.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">EntropyFilter(data: readonly number[] | Float64Array, r: NeighborhoodRadius): number[]
 EntropyFilter(data: readonly (readonly number[])[], r: NeighborhoodRadius): number[][]
-EntropyFilter(data: unknown, r: NeighborhoodRadius): unknown
 EntropyFilter(data: unknown, r: NeighborhoodRadius): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/CornerFilter.html"><code>CornerFilter</code></a> · <a href="../k/KuwaharaFilter.html"><code>KuwaharaFilter</code></a> · <a href="../m-1/MaxFilter.html"><code>MaxFilter</code></a> · <a href="../m-1/MinFilter.html"><code>MinFilter</code></a> · <a href="../r-1/RidgeFilter.html"><code>RidgeFilter</code></a></p>
 <p>Shannon entropy filter of a neighborhood.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>EntropyFilter(data, r)</code> replaces each element by the entropy <code>-Σ p ln p</code> (natural logarithm) of the relative frequencies of the distinct values in its range-<code>r</code> neighborhood, smaller at the edges (Wolfram <code>EntropyFilter</code>).</li><li><code>entropyfilt</code> is the MATLAB image form, with 256 gray levels and a logarithm to base 2.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">EntropyFilter([1, 1, 2, 2], 1); // =&gt; [0, 0.6365141682948128, 0.6365141682948128, 0]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m-1/MinFilter.html"><code>MinFilter</code></a> documents the neighborhood shape.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; SolveValues</div>
 </header>
-<h1>SolveValues</h1>
+<h1 id="solvevalues">SolveValues</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-solve/parametric-system-solve.ts"><code>functions/src/cas/symbolic-solve/parametric-system-solve.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,12 +58,12 @@ SolveValues(eqOrSystem: string | readonly string[], vars: readonly string[], opt
 SolveValues(eqOrSystem: string | readonly string[], vars: string | readonly string[], options?: SymbolicSolveOptions): SolveValue[] | SolveValue[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../f-1/FindInstance.html"><code>FindInstance</code></a> · <a href="../n-o/NSolveValues.html"><code>NSolveValues</code></a> · <a href="Solve.html"><code>Solve</code></a></p>
 <p>The solution values of equations.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>SolveValues(equations, variables)</code> returns the solutions as lists of values in the order of the unknowns, one list per solution; the rules follow <code>Solve</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">SolveValues('x^2 = 4', 'x'); // =&gt; [-2, 2]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="Solve.html"><code>Solve</code></a>, <a href="../n-o/NSolveValues.html"><code>NSolveValues</code></a>, <a href="../f-1/FindInstance.html"><code>FindInstance</code></a>.</p>
 </div>
 </body>

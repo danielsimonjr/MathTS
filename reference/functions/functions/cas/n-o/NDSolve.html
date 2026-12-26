@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; NDSolve</div>
 </header>
-<h1>NDSolve</h1>
+<h1 id="ndsolve">NDSolve</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/differential-equations/ndsolve.ts"><code>functions/src/cas/differential-equations/ndsolve.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">NDSolve(equations: string | readonly string[], functions: string | readonly string[], range: readonly [string, number | string, number | string], options: NDSolveOptions = {}): NDSolveResult</code></pre>
 <p><strong>See Also:</strong> <a href="../p-q/ParametricNDSolve.html"><code>ParametricNDSolve</code></a></p>
 <p>Numerical solutions of ordinary equations, as callable functions.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>NDSolve(equations, functions, [variable, low, high], options?)</code> returns one callable solution function per unknown, each with <code>derivative(x, order?)</code>, and the known <code>domain</code>.</li><li>Equations and conditions are text: <code>y' = -2*y</code>, <code>y(0) = 1</code>; systems of any order are allowed, and the equations must give one value for the highest derivatives.</li><li>Conditions at more than one point make a boundary value problem, solved by shooting.</li><li><code>options</code> carries the tolerances (<code>rtol: 1e-10</code>, <code>atol: 1e-12</code>) and the method.</li><li>Throws a RangeError when the conditions do not fit the order, a symbol has no value, or the integration cannot reach the end of the range.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">NDSolve([&quot;y'' = -y&quot;, 'y(0) = 0', &quot;y'(0) = 1&quot;], 'y', ['x', 0, 10]).y(2); // =&gt; 0.9092974267401672
 NDSolve([&quot;y'' = -y&quot;, 'y(0) = 0', &quot;y'(0) = 1&quot;], 'y', ['x', 0, 10]).y.derivative(2); // =&gt; -0.41614683651189066</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="NDSolveValue.html"><code>NDSolveValue</code></a>, <a href="../d-1/DSolve.html"><code>DSolve</code></a>, <a href="../p-q/ParametricNDSolve.html"><code>ParametricNDSolve</code></a>.</p>
 </div>
 </body>

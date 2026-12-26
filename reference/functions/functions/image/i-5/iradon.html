@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; iradon</div>
 </header>
-<h1>iradon</h1>
+<h1 id="iradon">iradon</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-transform/radon-projection.ts"><code>functions/src/image/img-transform/radon-projection.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-transform/radon-projection.ts"><code>image/src/img-transform/radon-projection.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">iradon(R: Image2D, theta?: number | readonly number[], options: IradonOptions = {}): number[][]</code></pre>
+<pre><code class="language-ts">iradon(R: Image2D, theta?: number | readonly number[], options?: IradonOptions): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../r/radon.html"><code>radon</code></a></p>
 <p>Inverse Radon (filtered back-projection) reconstruction (MATLAB <code>iradon</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>iradon(R, theta?, options?)</code> reconstructs the image from the projection matrix <code>R</code>, one column per angle; <code>theta</code> may be a single degree step (default <code>180 / cols</code>) or the explicit angle list, and <code>options</code> carries interpolation and output scaling.</li><li>The output shape follows the projection geometry.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Back-project the single-angle projections.</p>
 <pre><code class="language-ts">iradon(
   radon(
@@ -73,7 +73,7 @@ th { background: var(--surface); }
 ).map(function (r) {
   return r.length;
 }); // =&gt; [4,4,4,4]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r/radon.html"><code>radon</code></a> is the forward projection, and <a href="../i-1/ifanbeam.html"><code>ifanbeam</code></a> reconstructs fan-beam scans.</p>
 </div>
 </body>

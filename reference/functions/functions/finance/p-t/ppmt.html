@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">finance</a> &rsaquo; ppmt</div>
 </header>
-<h1>ppmt</h1>
+<h1 id="ppmt">ppmt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/finance/tvm.ts"><code>functions/src/finance/tvm.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ppmt(rate: number, per: number, nper: number, pvValue: number, fvValue = 0, type: PaymentTiming = 0): number</code></pre>
 <p><strong>See Also:</strong> <a href="../a-n/cnper.html"><code>cnper</code></a> · <a href="../a-n/crate.html"><code>crate</code></a> · <a href="../a-n/cumint.html"><code>cumint</code></a> · <a href="../a-n/cumprn.html"><code>cumprn</code></a> · <a href="../a-n/fv.html"><code>fv</code></a> · <a href="../a-n/ipmt.html"><code>ipmt</code></a> · <a href="../a-n/nper.html"><code>nper</code></a> · <a href="pmt.html"><code>pmt</code></a></p>
 <p>Principal portion of a periodic loan payment for a given period.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>per</code> is 1-indexed and must satisfy <code>1 &lt;= per &lt;= nper</code>.</li><li>Satisfies <code>ipmt(...) + ppmt(...) === pmt(...)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ppmt(0.06 / 12, 1, 60, 10000); // =&gt; -143.3280152942792</code></pre>
-<h2>See Also</h2>
-<p><code>ipmt</code>, <code>pmt</code>, and <code>cumprn</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../a-n/ipmt.html"><code>ipmt</code></a>, <a href="pmt.html"><code>pmt</code></a>, and <a href="../a-n/cumprn.html"><code>cumprn</code></a>.</p>
 </div>
 </body>
 </html>

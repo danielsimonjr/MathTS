@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; ind2sub</div>
 </header>
-<h1>ind2sub</h1>
+<h1 id="ind2sub">ind2sub</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/indexing-binning/index-arithmetic.ts"><code>functions/src/typed/indexing-binning/index-arithmetic.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">ind2sub(dims: readonly number[], indices: ArrayOpsInput, outputs?: number): NestedValues&lt;number&gt;[]</code></pre>
 <p><strong>See Also:</strong> <a href="../d-1/diagIndices.html"><code>diagIndices</code></a> · <a href="../d-1/diagIndicesFrom.html"><code>diagIndicesFrom</code></a> · <a href="../i-2/ix.html"><code>ix</code></a> · <a href="../m-1/maskIndices.html"><code>maskIndices</code></a> · <a href="../r-1/ravelMultiIndex.html"><code>ravelMultiIndex</code></a> · <a href="../s-3/sub2ind.html"><code>sub2ind</code></a> · <a href="../t-1/trilIndices.html"><code>trilIndices</code></a> · <a href="../t-1/trilIndicesFrom.html"><code>trilIndicesFrom</code></a></p>
-<p>Linear index to subscripts, 1-based on every axis (MATLAB <a href="ind2sub.html"><code>ind2sub</code></a>).</p>
-<h2>Details</h2>
+<p>Linear index to subscripts, 1-based on every axis (MATLAB <code>ind2sub</code>).</p>
+<h2 id="details">Details</h2>
 <ul><li><code>shape</code> — Array dimensions.</li><li><code>ind</code> — 1-based linear index.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ind2sub([2, 2], 2); // =&gt; [2, 1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-3/sub2ind.html"><code>sub2ind</code></a> inverts it.</p>
 </div>
 </body>

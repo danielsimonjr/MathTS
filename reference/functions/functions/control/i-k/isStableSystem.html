@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; isStableSystem</div>
 </header>
-<h1>isStableSystem</h1>
+<h1 id="isstablesystem">isStableSystem</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/model-data/accessors.ts"><code>functions/src/control/model-data/accessors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">isStableSystem(sys: LtiModelInput | DescriptorStateSpaceModel): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="../d/db2mag.html"><code>db2mag</code></a> · <a href="../e-h/filt.html"><code>filt</code></a> · <a href="../e-h/gensig.html"><code>gensig</code></a> · <a href="isproper.html"><code>isproper</code></a> · <a href="../l-m/mag2db.html"><code>mag2db</code></a> · <a href="../s-1/ssdata.html"><code>ssdata</code></a> · <a href="../t-z/tfdata.html"><code>tfdata</code></a> · <a href="../t-z/zpkdata.html"><code>zpkdata</code></a></p>
 <p>Test whether every pole of a model is strictly stable.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>A continuous-time pole must satisfy <code>Re(s) &lt; 0</code> and a discrete-time pole must satisfy <code>|z| &lt; 1</code>.</li><li>A pole on the imaginary axis or on the unit circle is not strictly stable, so the model reports <code>false</code>.</li><li>The name differs from MATLAB because <code>isstable(b, a)</code> already tests a digital filter.</li><li>A descriptor model is read through its finite poles.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">isStableSystem(tf([1], [1, 1])); // =&gt; true
 isStableSystem(tf([1], [1, -1])); // =&gt; false</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="isproper.html"><code>isproper</code></a>, <a href="../p-r/pole.html"><code>pole</code></a>, <a href="../s-1/stabilityMargins.html"><code>stabilityMargins</code></a>.</p>
 </div>
 </body>

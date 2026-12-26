@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; bvpinit</div>
 </header>
-<h1>bvpinit</h1>
+<h1 id="bvpinit">bvpinit</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode-1634/bvp-collocation.ts"><code>functions/src/numeric/ode-1634/bvp-collocation.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">bvpinit(x: readonly number[], yinit: number | readonly number[] | ((xi: number) =&gt; number[] | number), parameters?: readonly number[]): BvpInitGuess</code></pre>
 <p><strong>See Also:</strong> <a href="bvalfit.html"><code>bvalfit</code></a> · <a href="bvp4c.html"><code>bvp4c</code></a> · <a href="bvp5c.html"><code>bvp5c</code></a> · <a href="bvpxtend.html"><code>bvpxtend</code></a></p>
 <p>Initial mesh and guess builder for the BVP solvers (MATLAB <code>bvpinit</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>bvpinit(x, yinit)</code> builds the <code>BvpInitGuess</code> <code>{ x, y }</code> that <a href="bvp4c.html"><code>bvp4c</code></a> and <a href="bvp5c.html"><code>bvp5c</code></a> take as a starting point: <code>x</code> is a strictly monotonic mesh, and <code>y</code> holds one state vector per node.</li><li><code>yinit</code> is a constant state vector shared by every node, a scalar for a 1-D state, or a function <code>(x) =&gt; state vector</code>; a vector <code>yinit</code> is one state, not one value per node.</li><li><code>bvpinit(x, yinit, parameters)</code> carries an initial guess vector for the unknown parameters the BC residual receives; <code>parameters</code> must be an array of finite numbers.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A constant guess on five mesh nodes:</p>
 <pre><code class="language-ts">const init = bvpinit([0, 0.5, 1, 1.5, 2], [0, 1]);
 init.y[0]; // =&gt; [0, 1]
@@ -68,7 +68,7 @@ init.y[4]; // =&gt; [0, 1]</code></pre>
 <pre><code class="language-ts">bvpinit([0, 0.5, 1, 1.5, 2], (x) =&gt; [x, 1]).y[2]; // =&gt; [1, 1]</code></pre>
 <p>Unknown parameters ride on the guess:</p>
 <pre><code class="language-ts">bvpinit([0, 0.5, 1, 1.5, 2], [0, 1], [0.5]).parameters; // =&gt; [0.5]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="bvp4c.html"><code>bvp4c</code></a> and <a href="bvp5c.html"><code>bvp5c</code></a> consume the guess, and <a href="bvpxtend.html"><code>bvpxtend</code></a> extends or truncates an existing one for a continuation run.</p>
 </div>
 </body>

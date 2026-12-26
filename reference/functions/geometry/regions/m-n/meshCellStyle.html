@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; meshCellStyle</div>
 </header>
-<h1>meshCellStyle</h1>
+<h1 id="meshcellstyle">meshCellStyle</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-queries/mesh-annotations.ts"><code>geometry/src/regions/region-queries/mesh-annotations.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,18 +58,18 @@ meshCellStyle(mesh: DiscreteMeshRegionObject, arg: MeshCellSpec): MeshCellStyleS
 meshCellStyle(mesh: DiscreteMeshRegionObject): MeshCellAnnotation&lt;MeshCellStyleSpec&gt;[]</code></pre>
 <p><strong>See Also:</strong> <a href="meshCellHighlight.html"><code>meshCellHighlight</code></a> · <a href="meshCellLabel.html"><code>meshCellLabel</code></a> · <a href="meshCellMarker.html"><code>meshCellMarker</code></a> · <a href="meshCellShapeFunction.html"><code>meshCellShapeFunction</code></a></p>
 <p>Style properties per mesh cell (Mathematica <code>MeshCellStyle</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Rules <code>{ cells, value }</code> attach style properties (SVG/CSS-style names); a named-cell rule merges over a dimension rule.</li><li>Read forms: one cell returns its style (<code>undefined</code> without one); no second argument lists every styled cell.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const m = arrayMesh([
   [1, 0],
   [0, 1],
 ]);
 const styled = meshCellStyle(m, [{ cells: [2, 0], value: { fill: 'red' } }]);
 meshCellStyle(styled, [2, 0]); // =&gt; { fill: &quot;red&quot; }</code></pre>
-<h2>See Also</h2>
-<p><code>meshCellHighlight</code>, <code>meshCellLabel</code>, and <code>meshPrimitives</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="meshCellHighlight.html"><code>meshCellHighlight</code></a>, <a href="meshCellLabel.html"><code>meshCellLabel</code></a>, and <a href="meshPrimitives.html"><code>meshPrimitives</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; spaps</div>
 </header>
-<h1>spaps</h1>
+<h1 id="spaps">spaps</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/bspline-ops.ts"><code>functions/src/numeric/splines-and-interpolation/bspline-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">spaps(x: SplineVectorInput, y: SplineVectorInput, tol: number, w?: SplineVectorInput, m: 1 | 2 | 3 = 2): SpapsResult</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/Binterp.html"><code>Binterp</code></a> · <a href="../m/make_interp_spline.html"><code>make_interp_spline</code></a> · <a href="spap2.html"><code>spap2</code></a> · <a href="spapi.html"><code>spapi</code></a> · <a href="spcrv.html"><code>spcrv</code></a> · <a href="splev.html"><code>splev</code></a> · <a href="../s-3/splrep.html"><code>splrep</code></a> · <a href="../s-3/spmak.html"><code>spmak</code></a></p>
 <p>Smoothing spline under a tolerance (MATLAB <code>spaps</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>spaps(x, y, tol, w?, m)</code> smooths with the roughness penalty whose residual sum squares stays within <code>tol</code> — <code>tol = 0</code> interpolates, a negative value sets the penalty <code>rho = -tol</code> directly; the roughness derivative order <code>m</code> (default <code>2</code>) picks the penalty's smoothness.</li><li>The result <code>{ sp, values, rho }</code> carries the spline, the smoothed values and the chosen penalty.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A noisy parabola smoothed under <code>tol = 0.05</code>:</p>
 <pre><code class="language-ts">const r = spaps([0, 1, 2, 3, 4], [0.1, 0.9, 4.2, 8.9, 16.1], 0.05);
 r.rho; // =&gt; 39.118805463962794</code></pre>
-<h2>See Also</h2>
-<p><code>csaps</code> trades by a parameter instead, <code>smooth</code> smooths series, and <code>spap2</code> fits fixed knots.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../c-1/csaps.html"><code>csaps</code></a> trades by a parameter instead, <a href="smooth.html"><code>smooth</code></a> smooths series, and <a href="spap2.html"><code>spap2</code></a> fits fixed knots.</p>
 </div>
 </body>
 </html>

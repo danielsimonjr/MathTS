@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; generalizedParetoDist</div>
 </header>
-<h1>generalizedParetoDist</h1>
+<h1 id="generalizedparetodist">generalizedParetoDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/parametric-families/extreme-value-families.ts"><code>statistics/src/families/parametric-families/extreme-value-families.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">generalizedParetoDist(xi: number, mu?: number, sigma?: number): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="../e-f/extremeValueDist.html"><code>extremeValueDist</code></a> · <a href="gevDist.html"><code>gevDist</code></a> · <a href="gevQuantile.html"><code>gevQuantile</code></a></p>
 <p>Generalized Pareto distribution of exceedances over a threshold.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The shape <code>xi</code> and threshold <code>mu</code> must be finite; the scale <code>sigma</code> positive.</li><li>With <code>z = (x - mu)/sigma &gt;= 0</code>, <code>F(x) = 1 - (1 + xi z)^(-1/xi)</code>.</li><li><code>xi = 0</code> is the exponential law; <code>xi &lt; 0</code> has the upper end point <code>mu - sigma/xi</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">generalizedParetoDist(0.5).cdf(2); // =&gt; 0.75
 generalizedParetoDist(0.5).mean; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e-f/exponentialDist.html"><code>exponentialDist</code></a>, <a href="../k-l/lomaxDist.html"><code>lomaxDist</code></a>, <a href="../g/gevDist.html"><code>gevDist</code></a>, and <a href="../p-q/paretoDist.html"><code>paretoDist</code></a>.</p>
 </div>
 </body>

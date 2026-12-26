@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; genlaguerre</div>
 </header>
-<h1>genlaguerre</h1>
+<h1 id="genlaguerre">genlaguerre</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/orthopoly-objects.ts"><code>functions/src/special/gamma-zeta/orthopoly-objects.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,11 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">genlaguerre(n: number, alpha: number, monic = false): Poly1d</code></pre>
 <p><strong>See Also:</strong> <a href="../c/chebyc.html"><code>chebyc</code></a> · <a href="../c/chebys.html"><code>chebys</code></a> · <a href="../c/chebyt.html"><code>chebyt</code></a> · <a href="../c/chebyu.html"><code>chebyu</code></a> · <a href="gegenbauer.html"><code>gegenbauer</code></a></p>
 <p>Generalized Laguerre polynomial <code>L_n^(alpha)</code> as a <code>Poly1d</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>scipy.special.genlaguerre(n, alpha)</code>, <code>alpha &gt; -1</code>. The coefficient of <code>x^k</code> is <code>(-1)^k binom(n + alpha, n - k)/k!</code>. The value function is <a href="../e/evalGenlaguerre.html">\<code>evalGenlaguerre\</code></a>; the Gauss rule is <code>rootsLaguerre(n, alpha)</code>.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">genlaguerre(2, 1).coeffs; // =&gt; [0.5, -3, 3]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e/evalGenlaguerre.html"><code>evalGenlaguerre</code></a>.</p>
 </div>
 </body>

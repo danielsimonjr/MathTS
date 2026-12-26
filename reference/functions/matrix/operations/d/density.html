@@ -48,26 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; density</div>
 </header>
-<h1>density</h1>
+<h1 id="density">density</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/sparse-linalg/sparse-construct.ts"><code>matrix/src/operations/sparse-linalg/sparse-construct.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">density(A: SparseMatrixInput): number</code></pre>
-<p><strong>See Also:</strong> <a href="diags.html"><code>diags</code></a> · <a href="../m-n/nnz.html"><code>nnz</code></a> · <a href="../m-n/nonzeros.html"><code>nonzeros</code></a> · <a href="../s-1/spalloc.html"><code>spalloc</code></a> · <a href="../s-1/sparseBlockDiag.html"><code>sparseBlockDiag</code></a> · <a href="../s-1/sparseBmat.html"><code>sparseBmat</code></a> · <a href="../s-1/sparseEye.html"><code>sparseEye</code></a> · <a href="../s-2/sparseFind.html"><code>sparseFind</code></a></p>
+<p><strong>See Also:</strong> <a href="diags.html"><code>diags</code></a> · <a href="../n-o/nnz.html"><code>nnz</code></a> · <a href="../n-o/nonzeros.html"><code>nonzeros</code></a> · <a href="../s-1/spalloc.html"><code>spalloc</code></a> · <a href="../s-1/sparseBlockDiag.html"><code>sparseBlockDiag</code></a> · <a href="../s-1/sparseBmat.html"><code>sparseBmat</code></a> · <a href="../s-1/sparseEye.html"><code>sparseEye</code></a> · <a href="../s-2/sparseFind.html"><code>sparseFind</code></a></p>
 <p>Fraction of stored nonzero entries in a sparse matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>density(A)</code> returns <code>nnz(A) / (rows · cols)</code>; a <code>DenseMatrix</code> input counts its nonzero entries directly, a sparse input its stored structure.</li><li>An empty matrix returns <code>0</code>.</li></ul>
-<h2>Options</h2>
-<ul><li>None.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">density([
   [1, 0],
   [0, 0],
 ]); // =&gt; 0.25</code></pre>
-<h2>See Also</h2>
-<p><a href="../m-n/nnz.html"><code>nnz</code></a> counts and <a href="../s-1/spalloc.html"><code>spalloc</code></a> reserves the storage.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../n-o/nnz.html"><code>nnz</code></a> counts and <a href="../s-1/spalloc.html"><code>spalloc</code></a> reserves the storage.</p>
 </div>
 </body>
 </html>

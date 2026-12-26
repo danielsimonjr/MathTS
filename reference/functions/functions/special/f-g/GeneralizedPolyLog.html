@@ -48,18 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; GeneralizedPolyLog</div>
 </header>
-<h1>GeneralizedPolyLog</h1>
+<h1 id="generalizedpolylog">GeneralizedPolyLog</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/generalized-polylog.ts"><code>functions/src/special/gamma-zeta/generalized-polylog.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">GeneralizedPolyLog(letters: readonly (number | Complex)[], z: number | Complex): number | Complex</code></pre>
 <p>Goncharov's generalized polylogarithm <code>G(a1,...,an; z)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The chain of functions <code>F_j' = F_{j+1} / (t - a_j)</code> with <code>F_{n+1} = 1</code> is continued by polynomial-in-log expansions at each letter <code>a_j</code>, started from the power series at <code>t = 0</code>.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">GeneralizedPolyLog([1], 0.5); // =&gt; -0.6931471805599453</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m-1/MultiplePolyLog.html"><code>MultiplePolyLog</code></a>.</p>
 </div>
 </body>

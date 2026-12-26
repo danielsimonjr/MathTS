@@ -48,17 +48,17 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">spatial</a> &rsaquo; convhulln</div>
 </header>
-<h1>convhulln</h1>
+<h1 id="convhulln">convhulln</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/spatial/convex-hull.ts"><code>geometry/src/spatial/convex-hull.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">convhulln(pointsInput: NativeMatrixInput&lt;number[][]&gt;): ConvhullnResult</code></pre>
 <p>MATLAB-parity <code>convhulln</code>: N-D convex hull with facet simplices, measures and equations.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>{ simplices, volume, area, vertices, equations }</code>: each facet indexes <code>d</code> input vertices; <code>volume</code> is the <code>d</code>-measure (area in 2-D, volume in 3-D) and <code>area</code> the <code>(d−1)</code>-measure (perimeter in 2-D).</li><li>Accepts dimension <code>d &gt;= 2</code>; the hull is computed by QuickHull-ND.</li><li><code>equations</code> carries unit-normal hyperplane rows <code>[n₀…n_{d−1}, offset]</code> with <code>n·x + offset ≤ 0</code> inside.</li><li>Under the hood this wraps the <code>ConvexHull</code> class of <code>scipy.spatial</code>-parity; the class form is exported as <code>ConvexHull</code> but has no page of its own (alias/helper excluded).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const h = convhulln([
   [0, 0],
   [2, 0],
@@ -68,8 +68,8 @@ th { background: var(--surface); }
 h.simplices; // =&gt; [[1, 2], [0, 1], [2, 3], [3, 0]]
 h.volume; // =&gt; 4
 h.area; // =&gt; 8</code></pre>
-<h2>See Also</h2>
-<p><code>delaunayn</code> and <code>voronoin</code> are the other MATLAB-parity wrappers; <code>ConvexHull</code> (class, no page) and <code>convexHull</code> (hulls-tessellation) are the structured engines.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="delaunayn.html"><code>delaunayn</code></a> and <a href="voronoin.html"><code>voronoin</code></a> are the other MATLAB-parity wrappers; <code>ConvexHull</code> (class, no page) and <a href="../../hulls-tessellation/a-v/convexHull.html"><code>convexHull</code></a> (hulls-tessellation) are the structured engines.</p>
 </div>
 </body>
 </html>

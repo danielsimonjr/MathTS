@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; casSimplify</div>
 </header>
-<h1>casSimplify</h1>
+<h1 id="cassimplify">casSimplify</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-core/batch.ts"><code>functions/src/cas/symbolic-core/batch.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,12 +58,13 @@ function casSimplify(exprs: Array&lt;string | MathNode&gt;, options?: CasSimplif
 casSimplify(input: string | MathNode | Array&lt;string | MathNode&gt;, options?: CasSimplifyOptions): string | Promise&lt;string[]&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="casDerivative.html"><code>casDerivative</code></a> · <a href="casExpand.html"><code>casExpand</code></a> · <a href="casFactor.html"><code>casFactor</code></a></p>
 <p>Simplify an expression (CAS batch entry).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>casSimplify(expr, options?)</code> returns the simplified expression as a string; the list form returns a Promise.</li><li><code>options</code> carries <code>assumptions</code>, <code>complexityFunction</code>, <code>excludedForms</code>, <code>transformationFunctions</code> and <code>timeConstraint</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">casSimplify('x*x + x*x'); // =&gt; '2*x^2'</code></pre>
-<h2>See Also</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">casSimplify('x*x + x*x'); // =&gt; '2*x^2'
+await casSimplify(['x*x + x*x']); // =&gt; ['2*x^2']</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r/refine.html"><code>refine</code></a>, <a href="casDerivative.html"><code>casDerivative</code></a>, <a href="casFactor.html"><code>casFactor</code></a>.</p>
 </div>
 </body>

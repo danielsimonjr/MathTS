@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; milp</div>
 </header>
-<h1>milp</h1>
+<h1 id="milp">milp</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/mathprog/milp.ts"><code>functions/src/numeric/mathprog/milp.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">milp(c: ProgramVector, opts: MilpOptions = {}): MilpResult</code></pre>
 <p><strong>See Also:</strong> <a href="../i/intlinprog.html"><code>intlinprog</code></a></p>
 <p>SciPy-style mixed-integer linear programming (<code>scipy.optimize.milp</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>milp(c, opts)</code> minimizes <code>c^T x</code> under the constraint objects of <code>opts.constraints</code> (each a <code>LinearConstraint</code> on one <code>lb &lt;= A x &lt;= ub</code> row), the variable <code>bounds</code> (default <code>x &gt;= 0</code>), and <code>integrality</code> — per variable — selecting continuous, integer, semi-continuous or semi-integer variables.</li><li>The result carries the best point, the objective and the proven dual bound; <code>opts.mip</code> limits (node count, gap, and so on) tune the branch-and-bound.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Maximize <code>x + y</code> under <code>2x + 2y &lt;= 3</code> with both variables integer, which lands on <code>1</code>:</p>
 <pre><code class="language-ts">milp([-1, -1], { integrality: 1, constraints: new LinearConstraint([[2, 2]], -Infinity, 3) }).fun; // =&gt; -1</code></pre>
-<h2>See Also</h2>
-<p><a href="../i/intlinprog.html"><code>intlinprog</code></a> is the MATLAB-named entry to the same engine, and <code>integerConstraint</code> carries the semicontinuous variables.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../i/intlinprog.html"><code>intlinprog</code></a> is the MATLAB-named entry to the same engine, and <a href="../i/integerConstraint.html"><code>integerConstraint</code></a> carries the semicontinuous variables.</p>
 </div>
 </body>
 </html>

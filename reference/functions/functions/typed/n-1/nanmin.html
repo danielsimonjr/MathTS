@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; nanmin</div>
 </header>
-<h1>nanmin</h1>
+<h1 id="nanmin">nanmin</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/axis-reductions/nan-aware.ts"><code>functions/src/typed/axis-reductions/nan-aware.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">nanmin(x: AxisReductionInput, axis?: AxisArgument | NanExtremumOptions, options?: NanExtremumOptions): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../c-4/cumulativeProd.html"><code>cumulativeProd</code></a> · <a href="../c-4/cumulativeSum.html"><code>cumulativeSum</code></a> · <a href="nancumprod.html"><code>nancumprod</code></a> · <a href="nancumsum.html"><code>nancumsum</code></a> · <a href="nanmax.html"><code>nanmax</code></a> · <a href="nanprod.html"><code>nanprod</code></a> · <a href="nansum.html"><code>nansum</code></a></p>
 <p>Smallest value with <code>NaN</code> left out (<code>numpy.nanmin</code>).</p>
-<h2>Details</h2>
-<ul><li><code>a</code> — Array input; the options are those of <a href="nanmax.html"><code>nanmax</code></a>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li>The minimum is taken over the remaining entries in each slice. An all-missing slice gives <code>NaN</code>, while a negative infinity remains a valid minimum.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">nanmin([1, NaN, 3]); // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h3 id="scope">Scope</h3>
+<pre><code class="language-ts">nanmin([NaN, NaN]); // =&gt; NaN
+nanmin([NaN, -Infinity]); // =&gt; -Infinity</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="nanmax.html"><code>nanmax</code></a> is the large side.</p>
 </div>
 </body>

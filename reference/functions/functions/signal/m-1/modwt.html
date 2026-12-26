@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; modwt</div>
 </header>
-<h1>modwt</h1>
+<h1 id="modwt">modwt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/time-scale/maximal-overlap.ts"><code>functions/src/signal/time-scale/maximal-overlap.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/time-scale/maximal-overlap.ts"><code>signal/src/signal/time-scale/maximal-overlap.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">modwt(x: SignalInput, wavelet: OrthogonalWavelet = 'sym4', opts?: ModwtOptions): number[][]</code></pre>
+<pre><code class="language-ts">modwt(x: SignalInput, wavelet?: OrthogonalWavelet, opts?: ModwtOptions): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="modwpt.html"><code>modwpt</code></a></p>
 <p>Maximal overlap discrete wavelet transform.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>modwt(x, wavelet?, opts?)</code> runs an undecimated wavelet transform (MATLAB <code>modwt</code>): every level keeps one coefficient per sample for a signal of any length, and a shift of the signal shifts its coefficients.</li><li>The wavelet is an orthogonal one (<code>'sym4'</code> by default), and the result is one row per level with the coefficients of the last level last (Percival and Walden, chapter 5); the row energies add up to that of the signal.</li><li>Options include <code>level</code> and <code>fullTree</code> (Wolfram's default is different).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">modwt([0, 1, 0, -1, 0, 1, 0, -1], 'haar', { level: 1 })[0].length; // =&gt; 8
 modwt([0, 1, 0, -1, 0, 1, 0, -1], 'haar', { level: 1 })[0][0]; // =&gt; 0.5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="modwpt.html"><code>modwpt</code></a> splits the details too, and <a href="../d-1/DiscreteWaveletTransform.html"><code>DiscreteWaveletTransform</code></a> is the decimated form.</p>
 </div>
 </body>

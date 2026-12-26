@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">survival-analysis</a> &rsaquo; coxphfit</div>
 </header>
-<h1>coxphfit</h1>
+<h1 id="coxphfit">coxphfit</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/survival-analysis/cox-model.ts"><code>statistics/src/survival-analysis/cox-model.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">coxphfit(X: readonly (readonly number[])[] | readonly number[] | Float64Array, times: readonly number[] | Float64Array, opts?: CoxFitOptions): CoxPhFitResult</code></pre>
 <p><strong>See Also:</strong> <a href="coxModelFit.html"><code>coxModelFit</code></a> · <a href="fitcox.html"><code>fitcox</code></a> · <a href="hazardratio.html"><code>hazardratio</code></a></p>
 <p>Cox proportional hazards fit in the MATLAB list form.</p>
-<h2>Details</h2>
-<ul><li><code>coxphfit(X, times, opts)</code> returns <code>{ beta, logL, H, stats, model }</code>: the coefficients, the log-likelihood, <code>[time, cumulativeHazard]</code> pairs and the statistics <code>beta/se/z/p/covb</code>.</li><li><code>opts</code> takes <code>censoring</code> or <code>event</code>, <code>ties</code> ('efron' or 'breslow'), <code>predictorNames</code>, <code>maxIter</code> and <code>tol</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>coxphfit(X, times, opts)</code> returns <code>{ beta, logL, H, stats, model }</code>: the coefficients, the log-likelihood, <code>[time, cumulativeHazard]</code> pairs and the statistics <code>beta/se/z/p/covb</code>.</li><li>Use at most one indicator vector. A 1 in <code>event</code> marks an observed event, while a 1 in <code>censoring</code> marks a right-censored time.</li><li>Other options include <code>ties</code> ('efron' or 'breslow'), <code>predictorNames</code>, <code>maxIter</code> and <code>tol</code>.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const X = [
   [1, 0.2],
   [1, -0.5],
@@ -77,7 +77,7 @@ const events = [1, 1, 1, 0, 1, 1, 0, 1, 1, 0];
 const r = coxphfit(X, times, { event: events });
 r.beta; // =&gt; [1.3818068264504617, 1.2745881200008826]
 r.logL; // =&gt; -8.735448417085513</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="fitcox.html"><code>fitcox</code></a> returns the object form of the same fit; <a href="coxModelFit.html"><code>coxModelFit</code></a> is the Wolfram form; <a href="hazardratio.html"><code>hazardratio</code></a> reads the coefficients.</p>
 </div>
 </body>

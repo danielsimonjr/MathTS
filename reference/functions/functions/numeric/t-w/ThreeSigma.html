@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; ThreeSigma</div>
 </header>
-<h1>ThreeSigma</h1>
+<h1 id="threesigma">ThreeSigma</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/regression-fits/data-screening.ts"><code>functions/src/numeric/regression-fits/data-screening.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ThreeSigma(v: SplineVectorInput): [number, number][]</code></pre>
 <p><strong>See Also:</strong> <a href="../g-h/Grubbs.html"><code>Grubbs</code></a> · <a href="../g-h/GrubbsClassic.html"><code>GrubbsClassic</code></a> · <a href="../e/excludedata.html"><code>excludedata</code></a> · <a href="../f-1/filterNaN.html"><code>filterNaN</code></a> · <a href="../l-1/localmax.html"><code>localmax</code></a> · <a href="../l-1/localmin.html"><code>localmin</code></a> · <a href="../m/markNaN.html"><code>markNaN</code></a> · <a href="../m/matchNaN.html"><code>matchNaN</code></a></p>
 <p>Three-sigma outlier screening (Mathcad <code>ThreeSigma</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ThreeSigma(v, a?)</code> flags the points beyond the mean ± 3 standard deviations computed with all points included, returning <code>[index, distance in sigmas]</code> rows at the level <code>a</code> (default <code>0.05</code>) the module defines; empty without outliers.</li><li><a href="../g-h/Grubbs.html"><code>Grubbs</code></a> applies the sharper t-based test to the same data.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The 100 in a run near 2:</p>
 <pre><code class="language-ts">ThreeSigma([1, 2, 3, 4, 100]); // =&gt; [[4, 1.7882666197424677]]</code></pre>
-<h2>See Also</h2>
-<p><a href="../g-h/Grubbs.html"><code>Grubbs</code></a> and <code>GrubbsClassic</code> are the sharper tests, and <code>excludedata</code> masks points by rule.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../g-h/Grubbs.html"><code>Grubbs</code></a> and <a href="../g-h/GrubbsClassic.html"><code>GrubbsClassic</code></a> are the sharper tests, and <a href="../e/excludedata.html"><code>excludedata</code></a> masks points by rule.</p>
 </div>
 </body>
 </html>

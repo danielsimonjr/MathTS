@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">shapes</a> &rsaquo; kdTreeNearest</div>
 </header>
-<h1>kdTreeNearest</h1>
+<h1 id="kdtreenearest">kdTreeNearest</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/shapes/extended.ts"><code>geometry/src/shapes/extended.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">kdTreeNearest(root: KDTreeNode | null, target: number[]): { point: number[]; index: i32; distance: f64; } | null</code></pre>
 <p><strong>See Also:</strong> <a href="area.html"><code>area</code></a> · <a href="centroid.html"><code>centroid</code></a> · <a href="chebyshevDistance.html"><code>chebyshevDistance</code></a> · <a href="coordinateTransform.html"><code>coordinateTransform</code></a> · <a href="delaunayTriangulation.html"><code>delaunayTriangulation</code></a> · <a href="kdTree.html"><code>kdTree</code></a> · <a href="manhattanDistance.html"><code>manhattanDistance</code></a> · <a href="minkowskiDistance.html"><code>minkowskiDistance</code></a></p>
 <p>Nearest-neighbor query on a k-d tree.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Traverses with the axis-distance pruning rule: the far side is searched only when <code>diff² &lt; best</code> distance².</li><li>Returns <code>{ point, index, distance }</code> where <code>distance</code> is the Euclidean distance and <code>index</code> the input index of the found point; <code>null</code> for an empty tree.</li><li>Ties keep the first candidate found along the traversal, not a deterministic left-to-right order.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const root = kdTree([
   [1, 2],
   [3, 4],
@@ -67,10 +67,10 @@ th { background: var(--surface); }
   [7, 8],
 ]);
 kdTreeNearest(root, [6.5, 7.5]); // =&gt; { point: [7, 8], index: 3, distance: 0.7071067811865476 }</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">kdTreeNearest(null, [0, 0]); // =&gt; null</code></pre>
-<h2>See Also</h2>
-<p><code>kdTree</code> builds the tree; <code>nearestNeighbor</code> wraps both steps; <code>kdTreeRadius</code> (hulls-tessellation) finds all points within a radius.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="kdTree.html"><code>kdTree</code></a> builds the tree; <a href="nearestNeighbor.html"><code>nearestNeighbor</code></a> wraps both steps; <a href="../../hulls-tessellation/a-v/kdTreeRadius.html"><code>kdTreeRadius</code></a> (hulls-tessellation) finds all points within a radius.</p>
 </div>
 </body>
 </html>

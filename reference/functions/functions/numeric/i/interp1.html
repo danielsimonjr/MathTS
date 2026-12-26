@@ -48,29 +48,28 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; interp1</div>
 </header>
-<h1>interp1</h1>
+<h1 id="interp1">interp1</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/interp1d.ts"><code>functions/src/numeric/splines-and-interpolation/interp1d.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/numeric/splines-and-interpolation/interp1d.ts"><code>signal/src/numeric/splines-and-interpolation/interp1d.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">interp1(x: SplineVectorInput, v: SplineVectorInput, xq: number, method?: Interp1Method, extrap?: 'extrap' | number): number
 interp1(x: SplineVectorInput, v: SplineVectorInput, xq: SplineVectorInput, method?: Interp1Method, extrap?: 'extrap' | number): number[]
 interp1(x: NumericOrUnitVector, v: NumericOrUnitVector, xq: NumericOrUnit, method?: Interp1Method, extrap?: 'extrap' | NumericOrUnit): NumericOrUnit
-interp1(x: NumericOrUnitVector, v: NumericOrUnitVector, xq: NumericOrUnitVector, method?: Interp1Method, extrap?: 'extrap' | NumericOrUnit): NumericOrUnit[]
-interp1(x: SplineVectorInput | NumericOrUnitVector, v: SplineVectorInput | NumericOrUnitVector, xq: number | SplineVectorInput | NumericOrUnit | NumericOrUnitVector, method: Interp1Method = 'linear', extrap?: 'extrap' | NumericOrUnit): number |...</code></pre>
+interp1(x: NumericOrUnitVector, v: NumericOrUnitVector, xq: NumericOrUnitVector, method?: Interp1Method, extrap?: 'extrap' | NumericOrUnit): NumericOrUnit[]</code></pre>
 <p><strong>See Also:</strong> <a href="interp.html"><code>interp</code></a> · <a href="interp1d.html"><code>interp1d</code></a> · <a href="interpft.html"><code>interpft</code></a> · <a href="../l-1/linterp.html"><code>linterp</code></a></p>
 <p>MATLAB-style 1-D data interpolation with methods (MATLAB <code>interp1</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>interp1(x, v, xq, method?, extrap?)</code> interpolates the samples <code>(x, v)</code> at the query or query vector <code>xq</code> with one method: <code>'linear'</code> (default), <code>'nearest'</code>, <code>'next'</code>, <code>'previous'</code>, <code>'pchip'</code>, <code>'cubic'</code>/<code>'v5cubic'</code>, <code>'spline'</code> or <code>'makima'</code>.</li><li><code>'spline'</code>, <code>'pchip'</code> and <code>'makima'</code> extrapolate by default; the other methods return <code>NaN</code> out of bounds unless <code>extrap</code> is <code>'extrap'</code> or a numeric fill value.</li><li>The samples may carry units; the queries then share <code>x</code>'s dimension and the fill value <code>v</code>'s unit.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Different methods on the parabola samples:</p>
 <pre><code class="language-ts">interp1([0, 1, 2, 3], [0, 1, 4, 9], [0.5, 1.5, 2.5], 'spline'); // =&gt; [0.25, 2.25, 6.25]
 interp1([0, 1, 2, 3], [0, 1, 4, 9], 2.5, 'cubic'); // =&gt; 6.25</code></pre>
 <p>Extrapolation beyond the last sample, linear:</p>
 <pre><code class="language-ts">interp1([0, 1, 2, 3], [0, 1, 4, 9], 3.5, 'linear', 'extrap'); // =&gt; 11.5</code></pre>
-<h2>See Also</h2>
-<p><a href="interp.html"><code>interp</code></a> is the NumPy form, and <code>csapi</code> packages the spline method in object form.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="interp.html"><code>interp</code></a> is the NumPy form, and <a href="../c-1/csapi.html"><code>csapi</code></a> packages the spline method in object form.</p>
 </div>
 </body>
 </html>

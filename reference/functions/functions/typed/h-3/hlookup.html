@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; hlookup</div>
 </header>
-<h1>hlookup</h1>
+<h1 id="hlookup">hlookup</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/indexing-binning/table-lookup.ts"><code>functions/src/typed/indexing-binning/table-lookup.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">hlookup(z: LookupKey, a: ArrayOpsInput, row: number, options?: LookupOptions): unknown[]</code></pre>
 <p><strong>See Also:</strong> <a href="../l-4/lookup.html"><code>lookup</code></a> · <a href="../m-1/match.html"><code>match</code></a> · <a href="../u-v/vlookup.html"><code>vlookup</code></a></p>
-<p>Search the first row of a matrix and return another row in the same columns (Mathcad <a href="hlookup.html"><code>hlookup</code></a>).</p>
-<h2>Details</h2>
-<ul><li><a href="../../../core/types/t-v/value.html"><code>value</code></a> — Value to find; comparison is exact unless <code>tol</code> is given.</li><li><code>table</code> — 2-D matrix.</li><li><code>row</code> — 0-based row whose entries return.</li><li>Returns the array of all matches; a missing value reports an error.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<p>Search the first row of a matrix and return another row in the same columns (Mathcad <code>hlookup</code>).</p>
+<h2 id="details">Details</h2>
+<ul><li><a href="../../../core/types/s-v/value.html"><code>value</code></a> — Value to find; comparison is exact unless <code>tol</code> is given.</li><li><code>table</code> — 2-D matrix.</li><li><code>row</code> — 0-based row whose entries return.</li><li>Returns the array of all matches; a missing value reports an error.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">hlookup(
   1,
   [
@@ -69,7 +69,7 @@ th { background: var(--surface); }
   ],
   2
 ); // =&gt; [3]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../u-v/vlookup.html"><code>vlookup</code></a> searches the first column.</p>
 </div>
 </body>

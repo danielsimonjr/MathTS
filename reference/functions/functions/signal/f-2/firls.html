@@ -48,9 +48,9 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; firls</div>
 </header>
-<h1>firls</h1>
+<h1 id="firls">firls</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/fir-smoothing.ts"><code>functions/src/signal/filters/fir-smoothing.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/fir-smoothing.ts"><code>signal/src/signal/filters/fir-smoothing.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">firls(numtaps: number, bands: readonly number[], desired: readonly number[], weight?: readonly number[], fs?: number): number[]
@@ -59,12 +59,12 @@ firls(n: number, bands: readonly number[], desired: VectorMatrix, weight?: reado
 firls(n: number, bands: readonly number[] | VectorMatrix, desired: readonly number[] | VectorMatrix, weight?: readonly number[] | VectorMatrix, fs?: number): number[] | OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="../d-1/deconvolve.html"><code>deconvolve</code></a> · <a href="firwinBandpass.html"><code>firwinBandpass</code></a> · <a href="../r-1/remez.html"><code>remez</code></a> · <a href="../s-1/savgol.html"><code>savgol</code></a> · <a href="../w-y/wiener.html"><code>wiener</code></a></p>
 <p>Least-squares linear-phase FIR design.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>firls(numtaps, bands, desired, weight?, fs?)</code> minimizes the weighted squared integral of the error over the bands (SciPy <code>firls</code>), with the bands as <code>lo, hi</code> edge pairs and one desired value per edge.</li><li><code>{ type: 'differentiator' | 'hilbert' }</code> designs the antisymmetric types.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">firls(9, [0, 0.4, 0.5, 1], [1, 1, 0, 0]).length; // =&gt; 9</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r-1/remez.html"><code>remez</code></a> trades the least-squares fit for equiripple.</p>
 </div>
 </body>

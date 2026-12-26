@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; sinm</div>
 </header>
-<h1>sinm</h1>
+<h1 id="sinm">sinm</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/matrix-numerics/complex-matrix-functions.ts"><code>functions/src/numeric/matrix-numerics/complex-matrix-functions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">sinm(AInput: NativeMatrixInput&lt;number[][]&gt;): ComplexMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/complexCos.html"><code>complexCos</code></a> · <a href="../c-1/complexSin.html"><code>complexSin</code></a> · <a href="../c-1/cosm.html"><code>cosm</code></a> · <a href="../f-2/funm.html"><code>funm</code></a></p>
 <p>Matrix sine of a real square matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>sinm(A)</code> evaluates <code>sin(A)</code> through <code>funm</code> with the analytic trig derivatives, returning a complex matrix when the spectrum demands.</li><li>Confluent Hermite interpolation covers repeated eigenvalues machine-precisely; the function throws rather than fabricating values where <code>sin</code> is singular.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The skew generator matrix gives a scalar multiple of the identity:</p>
 <pre><code class="language-ts">sinm([
   [0, Math.PI / 2],
   [-Math.PI / 2, 0],
 ]).re; // =&gt; [[0, 2.3012989023072947], [-2.3012989023072947, 0]]</code></pre>
-<h2>See Also</h2>
-<p><a href="../c-1/cosm.html"><code>cosm</code></a> is the cosine counterpart, and <code>funm</code> carries arbitrary analytic functions.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../c-1/cosm.html"><code>cosm</code></a> is the cosine counterpart, and <a href="../f-2/funm.html"><code>funm</code></a> carries arbitrary analytic functions.</p>
 </div>
 </body>
 </html>

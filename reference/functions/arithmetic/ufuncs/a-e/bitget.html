@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">ufuncs</a> &rsaquo; bitget</div>
 </header>
-<h1>bitget</h1>
+<h1 id="bitget">bitget</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/ufuncs/bits-and-predicates.ts"><code>arithmetic/src/ufuncs/bits-and-predicates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -62,18 +62,18 @@ bitget(args_0: number, args_1: number): number
 bitget(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="bitset.html"><code>bitset</code></a> · <a href="bitwiseCount.html"><code>bitwiseCount</code></a> · <a href="boole.html"><code>boole</code></a> · <a href="cantorStaircase.html"><code>cantorStaircase</code></a> · <a href="../f-n/functionInjective.html"><code>functionInjective</code></a> · <a href="../f-n/functionSign.html"><code>functionSign</code></a> · <a href="../f-n/heaviside.html"><code>heaviside</code></a> · <a href="../f-n/numericalOrder.html"><code>numericalOrder</code></a></p>
 <p>Get the bit at a 1-based position.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>bitget(a, bit)</code> returns the <code>bit</code>-th bit of <code>a</code> with the least significant bit at position 1.</li><li>Number operands must be finite integers and the bit position must be in <code>[1, 53]</code>.</li><li><code>bigint</code> operands support bit positions of at least 1; collections broadcast element-wise.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">bitget(13, 3); // =&gt; 1
 bitget(13, 2); // =&gt; 0</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">bitget(13, [1, 2, 3, 4]); // =&gt; [1, 0, 1, 1]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">bitget(13n, 3n); // =&gt; 1n</code></pre>
-<h2>See Also</h2>
-<p><code>bitset</code>, <code>bitwiseCount</code>, and <code>bitAnd</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="bitset.html"><code>bitset</code></a>, <a href="bitwiseCount.html"><code>bitwiseCount</code></a>, and <a href="../../../functions/typed/b-1/bitAnd.html"><code>bitAnd</code></a>.</p>
 </div>
 </body>
 </html>

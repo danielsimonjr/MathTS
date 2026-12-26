@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">hulls-tessellation</a> &rsaquo; kdTreeRadius</div>
 </header>
-<h1>kdTreeRadius</h1>
+<h1 id="kdtreeradius">kdTreeRadius</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/hulls-tessellation/point-sets.ts"><code>geometry/src/hulls-tessellation/point-sets.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -59,10 +59,10 @@ kdTreeRadius(points: VectorMatrix, query: number[], extent: number): OutputMatri
 kdTreeRadius(points: NativeMatrixInput&lt;number[][]&gt;, query: number[] | VectorMatrix, extent: number): number[] | OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="boundingBox.html"><code>boundingBox</code></a> · <a href="kdTreeKNN.html"><code>kdTreeKNN</code></a> · <a href="procrustes.html"><code>procrustes</code></a></p>
 <p>Indices of all points within a Euclidean radius of a query.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>kdTreeRadius(points, query, r)</code> returns input indices in ascending point order (brute-force scan, not a tree walk) for every point with distance <code>≤ r</code>.</li><li>Includes boundary hits exactly at the radius.</li><li>The result is empty when no point falls inside.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">kdTreeRadius(
   [
     [0, 0],
@@ -72,8 +72,18 @@ kdTreeRadius(points: NativeMatrixInput&lt;number[][]&gt;, query: number[] | Vect
   [0, 0],
   1.5
 ); // =&gt; [0, 1]</code></pre>
-<h2>See Also</h2>
-<p><code>kdTreeKNN</code> selects by count; <code>nearestNeighbor</code> (shapes) is the single-nearest wrapper.</p>
+<h3 id="scope">Scope</h3>
+<p>Every point on the circle counts. Repeated coordinates retain their distinct input indices, even at radius zero.</p>
+<pre><code class="language-ts">const points = [
+  [3, 4],
+  [0, 0],
+  [6, 0],
+  [0, 0],
+];
+kdTreeRadius(points, [0, 0], 5); // =&gt; [0, 1, 3]
+kdTreeRadius(points, [0, 0], 0); // =&gt; [1, 3]</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="kdTreeKNN.html"><code>kdTreeKNN</code></a> selects by count; <a href="../../shapes/a-n/nearestNeighbor.html"><code>nearestNeighbor</code></a> (shapes) is the single-nearest wrapper.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; searchScalars</div>
 </header>
-<h1>searchScalars</h1>
+<h1 id="searchscalars">searchScalars</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/scalar-search.ts"><code>functions/src/scalar/scalar-search.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,25 @@ th { background: var(--surface); }
 <pre><code class="language-ts">searchScalars(problem: ScalarSearchProblem, options: ScalarSearchOptions): AsyncGenerator&lt;SearchProgress, ScalarSearchResult&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="runScalarSearch.html"><code>runScalarSearch</code></a></p>
 <p>Evolutionary symbolic regression over scalar expression trees.</p>
-<h2>Details</h2>
-<ul><li>An async generator: it yields one <code>SearchProgress</code> after the initial population and one after every generation, and the returned value is the final <code>ScalarSearchResult</code> (with <code>front</code>, <code>stopReason</code>, <code>evaluations</code>).</li><li>The evolution draws mutations by weight (<code>DEFAULT_MUTATION_WEIGHTS</code>), refits constants with <a href="../a-f/fitScalarParameters.html"><code>fitScalarParameters</code></a> and ranks with the Pareto hall (<a href="paretoFront.html"><code>paretoFront</code></a>); evaluations never exceed <code>options.maxEvaluations</code>.</li><li><code>options.seed</code> or <code>options.rng</code> (never both) makes a run reproducible: two runs with the same inputs and seed agree bit for bit.</li><li>Options include <code>loss</code> (default <code>'l2'</code>), <code>rowWeights</code>, <code>invalidRows</code> (<code>'reject'</code> or <code>'penalize'</code>), <code>simplify</code> (<code>'off'</code>, <code>'constants'</code>, <code>'algebraic'</code>), <code>dimensions</code>, <code>signal</code>, <code>earlyStop</code>, <code>parsimony</code>, <code>warmupMaxSize</code> and <code>expressionSpec</code> for templates and graphs.</li><li><code>grammar.admit</code> binds seeds and offspring when set; a rejected child is a failed attempt, a rejected seed is skipped.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<p>In a caller that awaits the generator (the doc-test does not await yet, so this page carries no <code>ts</code> example):</p>
-<pre><code class="language-ts">// for await (const progress of searchScalars(problem, options)) { ... }
-// const result = await searchScalars(problem, options).return?.();</code></pre>
-<h2>See Also</h2>
+<h2 id="details">Details</h2>
+<ul><li>An async generator: it yields one <code>SearchProgress</code> after the initial population and one after every generation, and the returned value is the final <code>ScalarSearchResult</code> (with <code>front</code>, <code>stopReason</code>, <code>evaluations</code>).</li><li>The evolution draws mutations by weight (<code>DEFAULT_MUTATION_WEIGHTS</code>), refits constants with <a href="../a-f/fitScalarParameters.html"><code>fitScalarParameters</code></a> and ranks with the Pareto hall (<a href="paretoFront.html"><code>paretoFront</code></a>); evaluations never exceed <code>options.maxEvaluations</code>.</li><li>The required <code>options.rng</code> makes a run reproducible. Two runs with the same inputs and seed agree bit for bit.</li><li>Options include <code>loss</code> (default <code>'l2'</code>), <code>rowWeights</code>, <code>invalidRows</code> (<code>'reject'</code> or <code>'penalize'</code>), <code>simplify</code> (<code>'off'</code>, <code>'constants'</code>, <code>'algebraic'</code>), <code>dimensions</code>, <code>signal</code>, <code>earlyStop</code>, <code>parsimony</code>, <code>warmupMaxSize</code> and <code>expressionSpec</code> for templates and graphs.</li><li><code>grammar.admit</code> binds seeds and offspring when set; a rejected child is a failed attempt, a rejected seed is skipped.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">const x = Float64Array.of(1, 2, 3);
+const search = searchScalars(
+  { variables: ['x'], columns: [x], observed: x.map((v) =&gt; v * v) },
+  {
+    grammar: { variables: ['x'], binary: ['*'], unary: [], literals: [1], maxSize: 5 },
+    rng: createSeededRng(1),
+    maxEvaluations: 200,
+  }
+);
+const first = await search.next();
+first.done; // =&gt; false
+while (!(await search.next()).done) {
+  // Advance through the remaining generations.
+}</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="runScalarSearch.html"><code>runScalarSearch</code></a> runs the same search to the end in one call, and <a href="searchTypedScalars.html"><code>searchTypedScalars</code></a> evolves with a custom element type.</p>
 </div>
 </body>

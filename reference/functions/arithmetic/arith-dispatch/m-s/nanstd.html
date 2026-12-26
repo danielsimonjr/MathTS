@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">arith-dispatch</a> &rsaquo; nanstd</div>
 </header>
-<h1>nanstd</h1>
+<h1 id="nanstd">nanstd</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/arith-dispatch/statistical.ts"><code>arithmetic/src/arith-dispatch/statistical.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -57,12 +57,12 @@ th { background: var(--surface); }
 nanstd(x: NanData, ddof?: number, dim?: number): number | number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-l/dot.html"><code>dot</code></a> · <a href="../a-l/fsum.html"><code>fsum</code></a> · <a href="mean.html"><code>mean</code></a> · <a href="nanmean.html"><code>nanmean</code></a> · <a href="nanvariance.html"><code>nanvariance</code></a> · <a href="std.html"><code>std</code></a> · <a href="sum.html"><code>sum</code></a> · <a href="../t-v/variance.html"><code>variance</code></a></p>
 <p>Standard deviation of values with <code>NaN</code> omitted.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>nanstd(x)</code> computes the sample standard deviation after removing <code>NaN</code> values, with default <code>ddof = 1</code>.</li><li>The options object accepts <code>ddof</code> and the axis options of <code>std</code>.</li><li>An all-<code>NaN</code> slice returns <code>NaN</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">nanstd([1, NaN, 3]); // =&gt; 1.4142135623730951</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">nanstd(
   [
     [1, NaN],
@@ -70,10 +70,10 @@ nanstd(x: NanData, ddof?: number, dim?: number): number | number[]</code></pre>
   ],
   { ddof: 0, axis: 0 }
 ); // =&gt; [1, 0]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">nanstd([1, NaN, 3], 0); // =&gt; 1</code></pre>
-<h2>See Also</h2>
-<p><code>std</code>, <code>nanvariance</code>, <code>nanmean</code>, and <code>variance</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="std.html"><code>std</code></a>, <a href="nanvariance.html"><code>nanvariance</code></a>, <a href="nanmean.html"><code>nanmean</code></a>, and <a href="../t-v/variance.html"><code>variance</code></a>.</p>
 </div>
 </body>
 </html>

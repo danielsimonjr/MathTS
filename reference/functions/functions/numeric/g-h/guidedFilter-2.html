@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; guidedFilter-2</div>
 </header>
-<h1>guidedFilter</h1>
+<h1 id="guidedfilter">guidedFilter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/optimize/bayesian-and-extra.ts"><code>functions/src/numeric/optimize/bayesian-and-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,14 +58,14 @@ guidedFilter(input: readonly (readonly number[])[], opts?: GuidedFilterOptions):
 guidedFilter(input: readonly number[] | readonly (readonly number[])[], opts: GuidedFilterOptions = {}): number[] | number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/BayesianMaximization.html"><code>BayesianMaximization</code></a> · <a href="../b-1/BayesianMinimization.html"><code>BayesianMinimization</code></a> · <a href="GuidedFilter.html"><code>GuidedFilter</code></a> · <a href="../s-1/SpherePoints.html"><code>SpherePoints</code></a> · <a href="../b-1/bayesianMaximization-2.html"><code>bayesianMaximization</code></a> · <a href="../b-1/bayesianMinimization-2.html"><code>bayesianMinimization</code></a> · <a href="../s-2/spherePoints-2.html"><code>spherePoints</code></a></p>
 <p>Edge-preserving guided filter (Mathematica <code>guidedFilter</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>guidedFilter(input, opts?)</code> runs the O(N) guided filter of He, Sun and Tang 2013 on a 1-D signal or a 2-D grayscale image, preserving the edges the guide image carries.</li><li>Self-guided by default; <code>opts.guide</code> of identical shape steers the filter, <code>opts.radius</code> (default <code>2</code>) sets the window and <code>opts.eps</code> (default <code>0.01</code>) the ridge regularization.</li><li>The output matches the input's shape, flat or matrix.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A linear ramp stays a ramp:</p>
 <pre><code class="language-ts">guidedFilter([1, 2, 3, 4, 5], { radius: 1 }).map((v) =&gt; Math.round(v * 1000) / 1000); // =&gt; [1.017, 1.999, 3, 4.001, 4.983]</code></pre>
-<h2>See Also</h2>
-<p><code>guidedFilter</code> is the same function at the SciPy-named spelling, and the spline smoothers <a href="../c-1/csaps.html"><code>csaps</code></a> and [<code>spaps</code>(../s-2/spaps.md) trade edges for smoothness.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="GuidedFilter.html"><code>GuidedFilter</code></a> is the other spelling of the guided filter. <a href="../c-1/csaps.html"><code>csaps</code></a> and <a href="../s-2/spaps.html"><code>spaps</code></a> fit smoothing splines.</p>
 </div>
 </body>
 </html>

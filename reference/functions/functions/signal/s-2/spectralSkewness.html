@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; spectralSkewness</div>
 </header>
-<h1>spectralSkewness</h1>
+<h1 id="spectralskewness">spectralSkewness</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/measurements/spectral-shape.ts"><code>functions/src/signal/measurements/spectral-shape.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/measurements/spectral-shape.ts"><code>signal/src/signal/measurements/spectral-shape.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">spectralSkewness(x: unknown, f: number | SignalInput, opts?: SpectralShapeOptions): SpectralSkewnessResult</code></pre>
 <p><strong>See Also:</strong> <a href="../i-3/instbw.html"><code>instbw</code></a> · <a href="../i-3/instfreq.html"><code>instfreq</code></a> · <a href="spectralCrest.html"><code>spectralCrest</code></a> · <a href="spectralEntropy.html"><code>spectralEntropy</code></a> · <a href="spectralFlatness.html"><code>spectralFlatness</code></a> · <a href="spectralKurtosis.html"><code>spectralKurtosis</code></a></p>
 <p>Spectral skewness.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>spectralSkewness(x, f, opts?)</code> returns <code>{ skewness, spread, centroid }</code>: the third standardized moment of the spectrum about its centroid, per frame (MATLAB <code>spectralSkewness</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">spectralSkewness([1, 2, 3], [0, 1, 2]).skewness; // =&gt; [-0.6260990336999411]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="spectralKurtosis.html"><code>spectralKurtosis</code></a> is the fourth moment of the same spectrum.</p>
 </div>
 </body>

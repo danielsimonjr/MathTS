@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; uniformPolyhedron</div>
 </header>
-<h1>uniformPolyhedron</h1>
+<h1 id="uniformpolyhedron">uniformPolyhedron</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/p4-meshes-polyhedra.ts"><code>geometry/src/regions/p4-meshes-polyhedra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">uniformPolyhedron(spec: UniformPolyhedronName | readonly [number, number], opts?: UniformPolyhedronOptions): SpatialPolyhedronObject</code></pre>
 <p><strong>See Also:</strong> <a href="../s/smoothMesh.html"><code>smoothMesh</code></a> · <a href="../s/subdivisionRegion.html"><code>subdivisionRegion</code></a> · <a href="triangulateMesh.html"><code>triangulateMesh</code></a> · <a href="truncatedPolyhedron.html"><code>truncatedPolyhedron</code></a></p>
 <p>Uniform polyhedron by name or vertex-figure (Mathematica <code>UniformPolyhedron</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Names the Platonic solids by their capitalized names (<code>'Octahedron'</code>, <code>'Icosahedron'</code>, ...) or a vertex figure <code>{m, n}</code> for the regular solid; other names throw <code>RangeError</code> (<code>unsupported polyhedron</code>).</li><li>The default edge length matches Mathematica's <code>UniformPolyhedron[l]</code> convention.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">uniformPolyhedron([3, 4]).measure(); // =&gt; 0.47140452079103184</code></pre>
-<h2>See Also</h2>
-<p><code>octahedron</code>, <code>Icosahedron</code>, and <code>Dodecahedron</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../o-p/octahedron.html"><code>octahedron</code></a>, <a href="../i-l/Icosahedron.html"><code>Icosahedron</code></a>, and <a href="../d-f/Dodecahedron.html"><code>Dodecahedron</code></a>.</p>
 </div>
 </body>
 </html>

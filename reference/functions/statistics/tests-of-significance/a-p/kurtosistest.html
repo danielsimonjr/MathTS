@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">tests-of-significance</a> &rsaquo; kurtosistest</div>
 </header>
-<h1>kurtosistest</h1>
+<h1 id="kurtosistest">kurtosistest</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/tests-of-significance/normality.ts"><code>statistics/src/tests-of-significance/normality.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">kurtosistest(sample: ScientificVector | Float64Array, opts?: ShapeTestOptions): NormalityTestResult</code></pre>
 <p><strong>See Also:</strong> <a href="andersonDarlingTest.html"><code>andersonDarlingTest</code></a> · <a href="dagostinoTest.html"><code>dagostinoTest</code></a> · <a href="../s-t/skewtest.html"><code>skewtest</code></a></p>
 <p>Anscombe-Glynn kurtosis test of normality (the SciPy form).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>kurtosistest(x, opts?)</code> returns the z-score of the sample kurtosis against that of the normal law, with the same <code>alternative</code> values as the skew test; at least 5 observations (20 recommended).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">kurtosistest([1, 2, 3, 4, 5, 6, 7, 8]); // =&gt; { statistic: -0.8238198962461388, pValue: 0.41004190075894487 }</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-t/skewtest.html"><code>skewtest</code></a> is the skewness part; <a href="dagostinoTest.html"><code>dagostinoTest</code></a> combines both.</p>
 </div>
 </body>

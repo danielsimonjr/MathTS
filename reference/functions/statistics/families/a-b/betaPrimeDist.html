@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; betaPrimeDist</div>
 </header>
-<h1>betaPrimeDist</h1>
+<h1 id="betaprimedist">betaPrimeDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/extended-families/positive-laws.ts"><code>statistics/src/families/extended-families/positive-laws.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">betaPrimeDist(a: number, b: number, scale?: number, power?: number): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="alphaDist.html"><code>alphaDist</code></a> · <a href="../c-d/chiDist.html"><code>chiDist</code></a> · <a href="../c-d/dagumDist.html"><code>dagumDist</code></a> · <a href="../e-f/exponentiatedWeibullDist.html"><code>exponentiatedWeibullDist</code></a> · <a href="../e-f/foldedCauchyDist.html"><code>foldedCauchyDist</code></a> · <a href="../e-f/foldedNormalDist.html"><code>foldedNormalDist</code></a> · <a href="../e-f/frechetDist.html"><code>frechetDist</code></a> · <a href="../g/generalizedGammaDist.html"><code>generalizedGammaDist</code></a></p>
 <p>Beta prime distribution (beta distribution of the second kind).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The shapes <code>a &gt; 0</code> and <code>b &gt; 0</code> must be positive; <code>scale</code> and <code>power</code> positive.</li><li>The density is proportional to <code>(x/scale)^(power a - 1) (1 + (x/scale)^power)^(-a-b)</code>.</li><li>The mean is <code>scale B(a + 1/power, b - 1/power)/B(a, b)</code> for <code>b &gt; 1/power</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">betaPrimeDist(2, 4).mean; // =&gt; 0.666666666666668</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-b/betaDist.html"><code>betaDist</code></a>, <a href="../e-f/fDist.html"><code>fDist</code></a>, <a href="../c-d/dagumDist.html"><code>dagumDist</code></a>, and <a href="../g/gammaDist.html"><code>gammaDist</code></a>.</p>
 </div>
 </body>

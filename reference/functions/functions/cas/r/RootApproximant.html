@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; RootApproximant</div>
 </header>
-<h1>RootApproximant</h1>
+<h1 id="rootapproximant">RootApproximant</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/number-fields/number-field-forms.ts"><code>functions/src/cas/number-fields/number-field-forms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">RootApproximant(x: number | string | Complex, maxDegree = 8): AlgebraicRoot</code></pre>
 <p><strong>See Also:</strong> <a href="../i-1/IsolatingInterval.html"><code>IsolatingInterval</code></a> · <a href="../p-q/QuadraticIrrationalQ.html"><code>QuadraticIrrationalQ</code></a> · <a href="../t-z/ToNumberField.html"><code>ToNumberField</code></a></p>
 <p>The algebraic form of a decimal.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>RootApproximant(value)</code> finds the algebraic number of lowest degree that a decimal matches, and returns it as a <code>Root</code> object with <code>.poly</code> (the integer minimal polynomial, lowest degree first), <code>.index</code>, <code>.degree</code> and <code>.isReal</code>.</li><li>The number may also be given exactly, in which case it is reduced in place.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">RootApproximant('3.14626437').poly; // =&gt; [1, 0, -10, 0, 1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="RootReduce.html"><code>RootReduce</code></a>, <a href="../i-1/IsolatingInterval.html"><code>IsolatingInterval</code></a>, <a href="../t-z/ToNumberField.html"><code>ToNumberField</code></a>.</p>
 </div>
 </body>

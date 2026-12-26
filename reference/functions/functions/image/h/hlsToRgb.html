@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; hlsToRgb</div>
 </header>
-<h1>hlsToRgb</h1>
+<h1 id="hlstorgb">hlsToRgb</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathcad/color-spaces.ts"><code>functions/src/image/img-mathcad/color-spaces.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathcad/color-spaces.ts"><code>image/src/img-mathcad/color-spaces.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">hlsToRgb(image: NDImage): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="hsvToRgb.html"><code>hsvToRgb</code></a> · <a href="../r/rgbToHls.html"><code>rgbToHls</code></a> · <a href="../r/rgbToHsv.html"><code>rgbToHsv</code></a> · <a href="../r/rgbToYcbcr.html"><code>rgbToYcbcr</code></a> · <a href="../r/rgbToYiq.html"><code>rgbToYiq</code></a> · <a href="../w-y/ycbcrToRgb.html"><code>ycbcrToRgb</code></a> · <a href="../w-y/yiqToRgb.html"><code>yiqToRgb</code></a></p>
 <p>HLS to RGB, the inverse of <a href="../r/rgbToHls.html"><code>rgbToHls</code></a> (Mathcad <code>hls_to_rgb</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>hlsToRgb(image)</code> reads <code>[h, l, s]</code> along the last axis of any-rank array, hue periodic in <code>[0, 1]</code>; <code>l</code> is the lightness midpoint.</li><li><code>s = 0</code> returns <code>l</code> on all three channels; a <code>NaN</code> input returns <code>NaN</code> on all three; the output is not clipped.</li><li>The piecewise channel formula is the Python <code>colorsys</code>/Mathcad one.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Pure red.</p>
 <pre><code class="language-ts">hlsToRgb([0, 0.5, 1]); // =&gt; [1,0,0]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>Zero saturation is a gray of lightness <code>l</code>.</p>
 <pre><code class="language-ts">hlsToRgb([0.3, 0.25, 0]); // =&gt; [0.25,0.25,0.25]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r/rgbToHls.html"><code>rgbToHls</code></a> is the inverse, and <a href="hsvToRgb.html"><code>hsvToRgb</code></a> is the HSV variant.</p>
 </div>
 </body>

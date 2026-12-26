@@ -48,23 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; normalize</div>
 </header>
-<h1>normalize</h1>
+<h1 id="normalize">normalize</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/group-ops.ts"><code>statistics/src/descriptive-measures/group-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">normalize(x: NumericVec, method?: NormalizeMethod, methodArg?: NormalizeMethodArg | NormalizeOptions, opts?: NormalizeOptions): number[]
 normalize(x: readonly (readonly number[])[], method?: NormalizeMethod, methodArg?: NormalizeMethodArg | NormalizeOptions, opts?: NormalizeOptions): number[][]</code></pre>
-<p><strong>See Also:</strong> <a href="../a-c/accumarray.html"><code>accumarray</code></a> · <a href="../d-h/discretize.html"><code>discretize</code></a> · <a href="../d-h/findgroups.html"><code>findgroups</code></a> · <a href="../d-h/groupcounts.html"><code>groupcounts</code></a> · <a href="../d-h/groupfilter.html"><code>groupfilter</code></a> · <a href="../d-h/groupsummary.html"><code>groupsummary</code></a> · <a href="../d-h/grouptransform.html"><code>grouptransform</code></a> · <a href="../s/splitapply.html"><code>splitapply</code></a></p>
+<p><strong>See Also:</strong> <a href="../_-c/accumarray.html"><code>accumarray</code></a> · <a href="../d-h/discretize.html"><code>discretize</code></a> · <a href="../d-h/findgroups.html"><code>findgroups</code></a> · <a href="../d-h/groupcounts.html"><code>groupcounts</code></a> · <a href="../d-h/groupfilter.html"><code>groupfilter</code></a> · <a href="../d-h/groupsummary.html"><code>groupsummary</code></a> · <a href="../d-h/grouptransform.html"><code>grouptransform</code></a> · <a href="../s/splitapply.html"><code>splitapply</code></a></p>
 <p>Normalize an array by a selected method (<code>normalize</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Methods: <code>'zscore'</code> (default, sample std; <code>'robust'</code> uses median/scaled MAD), <code>'norm'</code> (p-norm, default <code>p = 2</code>), <code>'center'</code> (subtract <code>'mean'</code>, <code>'median'</code>, or a scalar), <code>'scale'</code> (divide by <code>'std'</code>, <code>'mad'</code>, <code>'iqr'</code>, <code>'first'</code>, or a scalar), <code>'range'</code> (rescale to <code>[a, b]</code>, default <code>[0, 1]</code>), and <code>'medianiqr'</code>.</li><li>The optional third argument is the method sub-option or options; <code>{ ddof }</code> (default <code>1</code>) and <code>{ dim }</code> (<code>0</code> column-wise, <code>1</code> row-wise for 2-D input) tune the rest.</li><li>NaN entries stay NaN.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">normalize([1, 2, 3, 4]); // =&gt; [-1.161895003862225, -0.3872983346207417, 0.3872983346207417, 1.161895003862225]
 normalize([1, 2, 3, 4], 'range', [0, 10]); // =&gt; [0, 3.333333333333333, 6.666666666666666, 10]</code></pre>
-<h2>See Also</h2>
-<p><a href="../w-z/zscore.html"><code>zscore</code></a> is the plain z-score, and <code>rescale</code> the MATLAB rescaler.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../w-z/zscore.html"><code>zscore</code></a> is the plain z-score, and <a href="../../../arithmetic/ufuncs/p-s/rescale.html"><code>rescale</code></a> the MATLAB rescaler.</p>
 </div>
 </body>
 </html>

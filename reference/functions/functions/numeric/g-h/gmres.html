@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; gmres</div>
 </header>
-<h1>gmres</h1>
+<h1 id="gmres">gmres</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/matrix-numerics/krylov.ts"><code>functions/src/numeric/matrix-numerics/krylov.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">gmres(input: LinearOperatorInput, rhs: ScientificVector, opts?: GmresOptions): KrylovResult</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bicgstab.html"><code>bicgstab</code></a> · <a href="../c-1/cg.html"><code>cg</code></a> · <a href="../i/incompleteCholesky.html"><code>incompleteCholesky</code></a> · <a href="../i/incompleteLU.html"><code>incompleteLU</code></a> · <a href="../m/minres.html"><code>minres</code></a></p>
 <p>Restarted GMRES solver for a general linear system.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>gmres(A, b)</code> solves <code>A x = b</code> with the restarted generalized minimal-residual method; <code>A</code> is a dense matrix or a matvec callback, nonsymmetric operators included.</li><li>The result <code>{ x, iterations, converged, residual }</code> stops when the relative residual falls under <code>opts.tol</code> (default <code>1e-10</code>) or after <code>opts.maxIter</code> iterations; <code>opts.restart</code> (default <code>30</code>) sets the cycle length, <code>opts.x0</code> the guess and <code>opts.preconditioner</code> the preconditioner.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">gmres(
   [
     [2, 1],
@@ -67,7 +67,7 @@ th { background: var(--surface); }
   ],
   [2, 3]
 ); // =&gt; { x: [0.5, 1], iterations: 2, converged: true, residual: 2.754124363884191e-16 }</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../b-1/bicgstab.html"><code>bicgstab</code></a> is the other nonsymmetric solver, <a href="../c-1/cg.html"><code>cg</code></a> needs symmetry, and <a href="../i/incompleteLU.html"><code>incompleteLU</code></a> builds the <code>'ilu'</code> preconditioner.</p>
 </div>
 </body>

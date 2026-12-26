@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-functions</a> &rsaquo; chiSquaredCDF</div>
 </header>
-<h1>chiSquaredCDF</h1>
+<h1 id="chisquaredcdf">chiSquaredCDF</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-functions/cdf-quantile.ts"><code>statistics/src/distribution-functions/cdf-quantile.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">chiSquaredCDF(x: number, df: number) =&gt; number</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/betaCDF.html"><code>betaCDF</code></a> · <a href="../a-b/betaQuantile.html"><code>betaQuantile</code></a> · <a href="cauchyCDF.html"><code>cauchyCDF</code></a> · <a href="cauchyPDF.html"><code>cauchyPDF</code></a> · <a href="cauchyQuantile.html"><code>cauchyQuantile</code></a> · <a href="chiSquaredQuantile.html"><code>chiSquaredQuantile</code></a> · <a href="chiSquaredSF.html"><code>chiSquaredSF</code></a> · <a href="../f-k/fCDF.html"><code>fCDF</code></a></p>
 <p>Chi-squared CDF with <code>df</code> degrees of freedom.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Delegates to the chi-squared distribution's <code>cdf</code>.</li><li>A non-finite evaluation point gives NaN; an invalid <code>df</code> throws under the constructor contract.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">chiSquaredCDF(3, 1); // =&gt; 0.9167354833364509</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="chiSquaredQuantile.html"><code>chiSquaredQuantile</code></a> and <a href="chiSquaredSF.html"><code>chiSquaredSF</code></a>.</p>
 </div>
 </body>

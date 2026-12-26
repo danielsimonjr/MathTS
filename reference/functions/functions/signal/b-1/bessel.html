@@ -48,27 +48,26 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; bessel</div>
 </header>
-<h1>bessel</h1>
+<h1 id="bessel">bessel</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/iir-advanced.ts"><code>functions/src/signal/filters/iir-advanced.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/iir-advanced.ts"><code>signal/src/signal/filters/iir-advanced.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">bessel(N: number, Wn: number | readonly number[], btype?: FilterBtype | string, opts?: (Omit&lt;BesselDesignOptions, 'output'&gt; &amp; { output?: 'ba' }) | 's' | 'z'): BaFilter
-bessel(N: number, Wn: number | readonly number[], opts: Omit&lt;BesselDesignOptions, 'output'&gt; &amp; { output?: 'ba' }): BaFilter
-bessel(N: number, Wn: number | readonly number[], opts: Omit&lt;BesselDesignOptions, 'output'&gt; &amp; { output: 'zpk' }): ZpkFilter
-bessel(N: number, Wn: number | readonly number[], btype: FilterBtype | string, opts: Omit&lt;BesselDesignOptions, 'output'&gt; &amp; { output: 'zpk' }): ZpkFilter
-bessel(N: number, Wn: number | readonly number[], opts: Omit&lt;BesselDesignOptions, 'output'&gt; &amp; { output: 'sos' }): number[][]
-bessel(N: number, Wn: number | readonly number[], btype: FilterBtype | string, opts: Omit&lt;BesselDesignOptions, 'output'&gt; &amp; { output: 'sos' }): number[][]
-bessel(N: number, Wn: number | readonly number[], btypeOrOpts?: FilterBtype | string | BesselDesignOptions, optsOrDomain?: BesselDesignOptions | 's' | 'z'): IirDesignResult
+<pre><code class="language-ts">bessel(N: number, Wn: number | readonly number[], btype?: FilterBtype | string, opts?: (Omit&lt;BesselDesignOptions, 'output'&gt; &amp; { output?: 'ba'; }) | 's' | 'z'): BaFilter
+bessel(N: number, Wn: number | readonly number[], opts: Omit&lt;BesselDesignOptions, 'output'&gt; &amp; { output?: 'ba'; }): BaFilter
+bessel(N: number, Wn: number | readonly number[], opts: Omit&lt;BesselDesignOptions, 'output'&gt; &amp; { output: 'zpk'; }): ZpkFilter
+bessel(N: number, Wn: number | readonly number[], btype: FilterBtype | string, opts: Omit&lt;BesselDesignOptions, 'output'&gt; &amp; { output: 'zpk'; }): ZpkFilter
+bessel(N: number, Wn: number | readonly number[], opts: Omit&lt;BesselDesignOptions, 'output'&gt; &amp; { output: 'sos'; }): number[][]
+bessel(N: number, Wn: number | readonly number[], btype: FilterBtype | string, opts: Omit&lt;BesselDesignOptions, 'output'&gt; &amp; { output: 'sos'; }): number[][]
 bessel(N: number, Wn: number | readonly number[], btypeOrOpts?: FilterBtype | string | BesselDesignOptions, optsOrDomain?: BesselDesignOptions | 's' | 'z'): IirDesignResult</code></pre>
 <p><strong>See Also:</strong> <a href="BesselFilterModel.html"><code>BesselFilterModel</code></a> · <a href="besselap.html"><code>besselap</code></a> · <a href="besself.html"><code>besself</code></a> · <a href="../i-1/iirdesign.html"><code>iirdesign</code></a> · <a href="../i-1/iirfilter.html"><code>iirfilter</code></a> · <a href="../i-3/impinvar.html"><code>impinvar</code></a></p>
 <p>Bessel/Thomson IIR filter design.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>bessel(N, Wn, btype?, opts?)</code> designs the Bessel filter of order <code>N</code>, which is maximally flat in group delay, matching <code>scipy.signal.bessel</code>.</li><li><code>Wn</code> is one cutoff or band edges, normalized to the Nyquist frequency unless <code>fs</code> says otherwise; <code>btype</code> and <code>output</code> work as for <code>butter</code>.</li><li><code>norm</code> selects the normalization: <code>'phase'</code> (default), <code>'delay'</code> (unit group delay) or <code>'mag'</code> (-3 dB at the cutoff).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">bessel(2, 0.5).b; // =&gt; [0.2679491924311226, 0.5358983848622452, 0.2679491924311226]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="besselap.html"><code>besselap</code></a> is the analog prototype, and <a href="besself.html"><code>besself</code></a> designs the analog filter.</p>
 </div>
 </body>

@@ -48,28 +48,28 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; and</div>
 </header>
-<h1>and</h1>
+<h1 id="and">and</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/logical.ts"><code>functions/src/typed/logical.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">and(args_0: number, args_1: number): boolean
-and(args_0: bigint, args_1: bigint): boolean
-and(args_0: BigNumber, args_1: BigNumber): boolean
+<pre><code class="language-ts">and(args_0: BigNumber, args_1: BigNumber): boolean
 and(args_0: Complex, args_1: Complex): boolean
 and(args_0: Fraction, args_1: Fraction): boolean
 and(args_0: Fraction, args_1: number): boolean
+and(args_0: bigint, args_1: bigint): boolean
 and(args_0: number, args_1: Fraction): boolean
+and(args_0: number, args_1: number): boolean
 and(...args: unknown[]): boolean | SymValue</code></pre>
 <p><strong>See Also:</strong> <a href="../n-1/not.html"><code>not</code></a> · <a href="../n-1/nullish.html"><code>nullish</code></a> · <a href="../o/or.html"><code>or</code></a> · <a href="../w-z/xnor.html"><code>xnor</code></a> · <a href="../w-z/xor.html"><code>xor</code></a></p>
 <p>Logical AND, variadic; symbolic operands build a symbolic conjunction.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>...args</code> — Numbers, bigints, <code>Complex</code> (<code>Fraction</code>), symbolic values, arrays, or matrices.</li><li>Falsy values are <code>0</code>, <code>NaN</code>, <code>0n</code>, zero <code>Complex</code>, zero-numerator <code>Fraction</code>, and falsy unit values.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">and(1, 2); // =&gt; true
 and(0, 2); // =&gt; false</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../o/or.html"><code>or</code></a> and <a href="../w-z/xor.html"><code>xor</code></a> are the other gates, <a href="../n-1/not.html"><code>not</code></a> negates.</p>
 </div>
 </body>

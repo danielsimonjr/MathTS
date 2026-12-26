@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">intersections</a> &rsaquo; segmentSegmentClosest</div>
 </header>
-<h1>segmentSegmentClosest</h1>
+<h1 id="segmentsegmentclosest">segmentSegmentClosest</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/intersections/intersect3d.ts"><code>geometry/src/intersections/intersect3d.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,18 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">segmentSegmentClosest(p1Input: PointInput, p2Input: PointInput, q1Input: PointInput, q2Input: PointInput): SegmentClosestResult</code></pre>
 <p><strong>See Also:</strong> <a href="rayPlaneIntersect.html"><code>rayPlaneIntersect</code></a> · <a href="rayTriangleIntersect.html"><code>rayTriangleIntersect</code></a></p>
 <p>Closest points between two 3-D line segments.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>segmentSegmentClosest(p1, p2, q1, q2)</code> returns <code>{ point1, point2, distance }</code> after Ericson's <code>ClosestPtSegmentSegment</code>; <code>distance</code> is <code>0</code> when the segments intersect.</li><li>Degenerate segments (a single point) are handled: the kernel clamps the appropriate parameter to that point.</li><li>Point-to-point distance for two degenerate segments is also supported.</li><li>Parameters are clamped to <code>[0, 1]</code>, so the closest point never falls outside either segment.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">segmentSegmentClosest([0, 0, 0], [1, 1, 0], [0, 1, 0], [1, 0, 0]);
-// =&gt; { point1: [0.5, 0.5, 0], point2: [0.5, 0.5, 0], distance: 0 }</code></pre>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">segmentSegmentClosest([0, 0, 0], [1, 1, 0], [0, 1, 0], [1, 0, 0]); // =&gt; { point1: [0.5, 0.5, 0], point2: [0.5, 0.5, 0], distance: 0 }</code></pre>
 <p>The segments cross at <code>[0.5, 0.5, 0]</code>.</p>
-<h3>Scope</h3>
-<pre><code class="language-ts">segmentSegmentClosest([0, 0, 0], [2, 0, 0], [1, 1, 1], [1, 1, 5]);
-// =&gt; { point1: [1, 0, 0], point2: [1, 1, 1], distance: 1.4142135623730951 }</code></pre>
-<h2>See Also</h2>
-<p><code>rayTriangleIntersect</code> and <code>rayPlaneIntersect</code> test exact crossings; <code>intersectSegments2D</code> (shapes) is the 2-D counterpart.</p>
+<h3 id="scope">Scope</h3>
+<pre><code class="language-ts">segmentSegmentClosest([0, 0, 0], [2, 0, 0], [1, 1, 1], [1, 1, 5]); // =&gt; { point1: [1, 0, 0], point2: [1, 1, 1], distance: 1.4142135623730951 }</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="rayTriangleIntersect.html"><code>rayTriangleIntersect</code></a> and <a href="rayPlaneIntersect.html"><code>rayPlaneIntersect</code></a> test exact crossings; <a href="../../shapes/a-n/intersectSegments2D.html"><code>intersectSegments2D</code></a> (shapes) is the 2-D counterpart.</p>
 </div>
 </body>
 </html>

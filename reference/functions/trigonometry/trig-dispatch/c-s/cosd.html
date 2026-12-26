@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">trig-dispatch</a> &rsaquo; cosd</div>
 </header>
-<h1>cosd</h1>
+<h1 id="cosd">cosd</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-trigonometry"><code>@danielsimonjr/mathts-trigonometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/trigonometry/src/trig-dispatch/degree-trig.ts"><code>trigonometry/src/trig-dispatch/degree-trig.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,20 +60,23 @@ cosd(x: NumberTypedArray): Float64Array
 cosd(x: number[]): number[]
 cosd(x: number[][]): number[][]
 cosd(x: readonly ElementwiseLeaf[]): unknown[]
-cosd(x: DenseMatrix): DenseMatrix</code></pre>
+cosd(x: DenseMatrix): DenseMatrix
+cosd(x: SparseMatrix): SparseMatrix
+cosd(x: TrigMatrix): TrigMatrix
+cosd(x: unknown): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../a/acosd.html"><code>acosd</code></a> · <a href="../a/acotd.html"><code>acotd</code></a> · <a href="../a/acscd.html"><code>acscd</code></a> · <a href="../a/asecd.html"><code>asecd</code></a> · <a href="../a/asind.html"><code>asind</code></a> · <a href="../a/atan2d.html"><code>atan2d</code></a> · <a href="../a/atand.html"><code>atand</code></a> · <a href="cospi.html"><code>cospi</code></a></p>
 <p>Cosine of an angle in degrees (MATLAB <code>cosd</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Reduces the argument modulo 360 degrees in exact floating-point arithmetic.</li><li>Returns exact <code>0</code> at odd multiples of 90 degrees and exact <code>±1</code> at multiples of 180 degrees.</li><li>Accepts <code>number</code>, <code>Complex</code>, <code>Fraction</code>, <code>Float64Array</code>, <code>Array</code>, and <code>Matrix</code> inputs.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">cosd(0); // =&gt; 1
 cosd(60); // =&gt; 0.5</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">cosd(90); // =&gt; 0
 cosd(-60) === cosd(60); // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>sind</code>, <code>tand</code>, and the radian-based <code>cos</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="sind.html"><code>sind</code></a>, <a href="../t/tand.html"><code>tand</code></a>, and the radian-based <a href="cos.html"><code>cos</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; convexOptimization</div>
 </header>
-<h1>convexOptimization</h1>
+<h1 id="convexoptimization">convexOptimization</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/mathprog/convex-optimization.ts"><code>functions/src/numeric/mathprog/convex-optimization.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,15 +57,15 @@ th { background: var(--surface); }
 <p><strong>Aliases:</strong> <code>ConvexOptimization</code></p>
 <p><strong>See Also:</strong> <a href="../p/parametricConvexOptimization.html"><code>parametricConvexOptimization</code></a> · <a href="../r-1/robustConvexOptimization.html"><code>robustConvexOptimization</code></a></p>
 <p>Primal-dual interior-point solver for a convex program (Wolfram <code>ConvexOptimization</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>convexOptimization(f, opts)</code> minimizes a smooth convex objective — a function or <code>{ fun, grad, hess }</code> — subject to smooth convex constraints <code>g(x) &lt;= 0</code> plus linear constraints and bounds, with Newton-based primal-dual interior-point steps.</li><li>The converged iterates satisfy the KKT conditions to <code>tol</code>, which proves the reported minimum global when the functions are convex; a Hessian found non-convex at an iterate throws a <code>RangeError</code>.</li><li><code>opts.x0</code> is required unless a bound or linear constraint fixes the variable count; <code>opts.tol</code> and the linear constraint fields <code>A</code>, <code>b</code>, <code>Aeq</code>, <code>beq</code>, <code>lb</code>, <code>ub</code> tune and bound the run.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Minimize <code>exp(x) + exp(-2x)</code>, whose minimizer sits at <code>x = ln(2)/3</code>:</p>
 <pre><code class="language-ts">convexOptimization((x) =&gt; Math.exp(x[0]) + Math.exp(-2 * x[0]), { x0: [0] }).x; // =&gt; [0.2310490601954782]
 Math.log(2) / 3; // =&gt; 0.23104906018664842</code></pre>
-<h2>See Also</h2>
-<p><a href="conicOptimization.html"><code>conicOptimization</code></a> handles cone regions, <a href="../f-1/fmincon.html"><code>fmincon</code></a> general smoothly constrained programs, and <code>fminunc</code> solves unconstrained problems.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="conicOptimization.html"><code>conicOptimization</code></a> handles cone regions, <a href="../f-2/fmincon.html"><code>fmincon</code></a> general smoothly constrained programs, and <a href="../f-2/fminunc.html"><code>fminunc</code></a> solves unconstrained problems.</p>
 </div>
 </body>
 </html>

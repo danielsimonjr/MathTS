@@ -48,19 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; lombScargle</div>
 </header>
-<h1>lombScargle</h1>
+<h1 id="lombscargle">lombScargle</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/spectral/lomb-scargle.ts"><code>functions/src/signal/spectral/lomb-scargle.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/spectral/lomb-scargle.ts"><code>signal/src/signal/spectral/lomb-scargle.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">lombScargle(t: Vec, y: Vec, freqs: Vec, opts?: LombScargleOptions): number[]</code></pre>
 <p>Lomb-Scargle power at given frequencies.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>lombScargle(t, y, freqs, opts?)</code> evaluates the weighted, normalized Lomb normalized periodogram at each angular frequency in <code>freqs</code> (rad per time unit).</li><li>The sample times <code>t</code> and values <code>y</code> must have the same length; uneven spacing is exactly the case the method handles.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">lombScargle([0, 1, 2, 3], [1, 2, 1, 2], [0.25, 0.5]); // =&gt; [4.592850111155731, 4.503754791785802]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-1/plomb.html"><code>plomb</code></a> is the MATLAB wrapper with its own frequency grid.</p>
 </div>
 </body>

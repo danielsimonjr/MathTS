@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">arith-dispatch</a> &rsaquo; sign</div>
 </header>
-<h1>sign</h1>
+<h1 id="sign">sign</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/arith-dispatch/multiply-divide-unary.ts"><code>arithmetic/src/arith-dispatch/multiply-divide-unary.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -62,20 +62,20 @@ sign(args_0: number): number
 sign(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../a-l/abs.html"><code>abs</code></a> · <a href="../a-l/divide.html"><code>divide</code></a> · <a href="multiply.html"><code>multiply</code></a> · <a href="../t-v/unaryMinus.html"><code>unaryMinus</code></a> · <a href="../t-v/unaryPlus.html"><code>unaryPlus</code></a></p>
 <p>Sign of a real value, or the unit-modulus direction of a complex value.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>sign(x)</code> returns <code>1</code>, <code>-1</code>, or <code>0</code> for real numeric types.</li><li>For <code>Complex</code>, <code>sign(z) = z / |z|</code>; <code>sign(0) = 0</code>.</li><li><code>Unit</code> inputs return the sign of the value; arrays and matrices map element-wise.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">sign(-4.2); // =&gt; -1
 sign(0); // =&gt; 0
 sign(3); // =&gt; 1</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">sign([-1, 0, 2]); // =&gt; [-1, 0, 1]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">const z = sign(new Complex(3, 4));
 [z.re, z.im]; // =&gt; [0.6, 0.8]</code></pre>
-<h2>See Also</h2>
-<p><code>abs</code>, <code>realSign</code>, and <code>unitize</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../a-l/abs.html"><code>abs</code></a>, <a href="../../ufuncs/p-s/realSign.html"><code>realSign</code></a>, and <a href="../../ufuncs/t-v/unitize.html"><code>unitize</code></a>.</p>
 </div>
 </body>
 </html>

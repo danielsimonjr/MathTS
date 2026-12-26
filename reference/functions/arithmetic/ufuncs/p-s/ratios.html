@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">ufuncs</a> &rsaquo; ratios</div>
 </header>
-<h1>ratios</h1>
+<h1 id="ratios">ratios</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/ufuncs/bits-and-predicates.ts"><code>arithmetic/src/ufuncs/bits-and-predicates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ratios(list: unknown, k?: number): unknown[] | Float64Array</code></pre>
 <p><strong>See Also:</strong> <a href="../a-e/bitget.html"><code>bitget</code></a> · <a href="../a-e/bitset.html"><code>bitset</code></a> · <a href="../a-e/bitwiseCount.html"><code>bitwiseCount</code></a> · <a href="../a-e/boole.html"><code>boole</code></a> · <a href="../a-e/cantorStaircase.html"><code>cantorStaircase</code></a> · <a href="../f-n/functionInjective.html"><code>functionInjective</code></a> · <a href="../f-n/functionSign.html"><code>functionSign</code></a> · <a href="../f-n/heaviside.html"><code>heaviside</code></a></p>
 <p>Compute successive ratios of a sequence.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ratios(list)</code> returns <code>[list[1]/list[0], list[2]/list[1], ...]</code>.</li><li><code>ratios(list, k)</code> applies the ratio operation <code>k</code> times; <code>k = 0</code> returns a shallow copy.</li><li>Inputs can be numbers, <code>BigNumber</code>s, <code>Fraction</code>s, or <code>Complex</code> values of one type.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ratios([1, 2, 4, 8]); // =&gt; [2, 2, 2]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">ratios([1, 2, 6, 24], 2); // =&gt; [1.5, 1.3333333333333333]
 ratios([1, 2, 3], 0); // =&gt; [1, 2, 3]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">ratios([5]); // =&gt; []</code></pre>
-<h2>See Also</h2>
-<p><code>differences</code>, <code>quotient</code>, and <code>divide</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../../functions/typed/d-1/differences.html"><code>differences</code></a>, <a href="quotient.html"><code>quotient</code></a>, and <a href="../../arith-dispatch/a-l/divide.html"><code>divide</code></a>.</p>
 </div>
 </body>
 </html>

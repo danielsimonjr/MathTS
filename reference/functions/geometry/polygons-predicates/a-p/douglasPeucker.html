@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">polygons-predicates</a> &rsaquo; douglasPeucker</div>
 </header>
-<h1>douglasPeucker</h1>
+<h1 id="douglaspeucker">douglasPeucker</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/polygons-predicates/curves.ts"><code>geometry/src/polygons-predicates/curves.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">douglasPeucker(points: readonly Pt[], epsilon: number): Pt[]</code></pre>
 <p><strong>See Also:</strong> <a href="arcLength.html"><code>arcLength</code></a> · <a href="catmullRom.html"><code>catmullRom</code></a> · <a href="closestPair.html"><code>closestPair</code></a> · <a href="curvature.html"><code>curvature</code></a> · <a href="frechetDistance.html"><code>frechetDistance</code></a> · <a href="hausdorffDistance.html"><code>hausdorffDistance</code></a> · <a href="minimumEnclosingCircle.html"><code>minimumEnclosingCircle</code></a></p>
 <p>Ramer–Douglas–Peucker simplification of a polyline.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>douglasPeucker(points, epsilon)</code> keeps the first and last points and recurses, splitting at the vertex farthest from the segment; vertices farther than <code>epsilon</code> survive.</li><li>Fewer than three points return a copy unchanged.</li><li>The epsilon is the perpendicular-distance cutoff: smaller values keep more vertices.</li><li>The result is a coordinate array preserving the input's vertex order.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">douglasPeucker(
   [
     [0, 0],
@@ -70,7 +70,7 @@ th { background: var(--surface); }
   0.1
 ); // =&gt; [[0, 0], [2, 0], [3, 4]]</code></pre>
 <p>The collinear interior point <code>[1, 0]</code> drops; <code>[2, 0]</code> stays until the recursion splits there.</p>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">douglasPeucker(
   [
     [0, 0],
@@ -81,8 +81,8 @@ th { background: var(--surface); }
   0.9
 ); // =&gt; [[0, 0], [1, 1], [3, 0]]</code></pre>
 <p>A looser epsilon drops <code>[2, 0]</code> and keeps the bend at <code>[1, 1]</code>.</p>
-<h2>See Also</h2>
-<p><code>arcLength</code> and <code>curvature</code> measure the curve the simplification approximates; <code>frechetDistance</code> compares two polylines.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="arcLength.html"><code>arcLength</code></a> and <a href="curvature.html"><code>curvature</code></a> measure the curve the simplification approximates; <a href="frechetDistance.html"><code>frechetDistance</code></a> compares two polylines.</p>
 </div>
 </body>
 </html>

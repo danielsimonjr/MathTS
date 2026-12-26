@@ -48,19 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; firminphase</div>
 </header>
-<h1>firminphase</h1>
+<h1 id="firminphase">firminphase</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/equiripple/minimum-phase-factor.ts"><code>functions/src/signal/equiripple/minimum-phase-factor.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/equiripple/minimum-phase-factor.ts"><code>signal/src/signal/equiripple/minimum-phase-factor.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">firminphase(b: SignalInput, nz?: number): number[]</code></pre>
 <p>Minimum-phase factor of a linear-phase FIR filter.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>firminphase(b, nz?)</code> returns the factor <code>h</code> of about half the order with <code>conv(h, flip(h)) = b</code> and all zeros inside or on the unit circle (MATLAB <code>firminphase</code>).</li><li>The amplitude of <code>b</code> must not be negative, and <code>nz</code> says which root count at the origin the factor takes.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">firminphase([1, 2, 1]).length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m-1/minimumPhase.html"><code>minimumPhase</code></a> is the SciPy homomorphic form.</p>
 </div>
 </body>

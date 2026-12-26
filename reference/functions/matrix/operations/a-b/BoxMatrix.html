@@ -48,25 +48,25 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; BoxMatrix</div>
 </header>
-<h1>BoxMatrix</h1>
+<h1 id="boxmatrix">BoxMatrix</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/special-matrices/image-kernels.ts"><code>matrix/src/operations/special-matrices/image-kernels.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">BoxMatrix(r: KernelRadiusSpec, w?: KernelWidthSpec): number[][]</code></pre>
-<p><strong>See Also:</strong> <a href="../c-1/CrossMatrix.html"><code>CrossMatrix</code></a> · <a href="../d/DiamondMatrix.html"><code>DiamondMatrix</code></a> · <a href="../d/DiskMatrix.html"><code>DiskMatrix</code></a> · <a href="../g-i/GaborMatrix.html"><code>GaborMatrix</code></a> · <a href="../g-i/GaussianMatrix.html"><code>GaussianMatrix</code></a> · <a href="../s-1/ShenCastanMatrix.html"><code>ShenCastanMatrix</code></a></p>
+<p><strong>See Also:</strong> <a href="../c-1/CrossMatrix.html"><code>CrossMatrix</code></a> · <a href="../d/DiamondMatrix.html"><code>DiamondMatrix</code></a> · <a href="../d/DiskMatrix.html"><code>DiskMatrix</code></a> · <a href="../f-h/GaborMatrix.html"><code>GaborMatrix</code></a> · <a href="../f-h/GaussianMatrix.html"><code>GaussianMatrix</code></a> · <a href="../s-1/ShenCastanMatrix.html"><code>ShenCastanMatrix</code></a></p>
 <p>Build the rectangular box (moving-average) kernel of radius <code>r</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>BoxMatrix(r, w?)</code> returns a <code>w1 × w2</code> matrix of 0/1 entries with 1 inside the axis-aligned box of radius <code>r</code> around the center, and 0 elsewhere.</li><li><code>r</code> is a radius or <code>[r1, r2]</code> pair; the width defaults to <code>2r+1</code> per axis, and a <code>w</code> number or <code>[w1, w2]</code> pair sets the canvas size directly (at least <code>2r+1</code> entries wide).</li><li>The center sits at <code>((w1-1)/2, (w2-1)/2)</code>, so an even <code>w</code> widens the box by the rounding of the comparison against the radius.</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>w</code> — canvas size: a positive integer or <code>[w1, w2]</code>. Default <code>2r+1</code> per axis.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">BoxMatrix(1); // =&gt; [[1, 1, 1], [1, 1, 1], [1, 1, 1]]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">BoxMatrix(1, 5); // =&gt; [[0, 0, 0, 0, 0], [0, 1, 1, 1, 0], [0, 1, 1, 1, 0], [0, 1, 1, 1, 0], [0, 0, 0, 0, 0]]</code></pre>
-<h2>See Also</h2>
-<p><a href="../d/DiskMatrix.html"><code>DiskMatrix</code></a>, <a href="../d/DiamondMatrix.html"><code>DiamondMatrix</code></a>, and <a href="../g-i/GaussianMatrix.html"><code>GaussianMatrix</code></a> build related neighborhood kernels.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../d/DiskMatrix.html"><code>DiskMatrix</code></a>, <a href="../d/DiamondMatrix.html"><code>DiamondMatrix</code></a>, and <a href="../f-h/GaussianMatrix.html"><code>GaussianMatrix</code></a> build related neighborhood kernels.</p>
 </div>
 </body>
 </html>

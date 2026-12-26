@@ -48,9 +48,9 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; remez</div>
 </header>
-<h1>remez</h1>
+<h1 id="remez">remez</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/fir-smoothing.ts"><code>functions/src/signal/filters/fir-smoothing.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/fir-smoothing.ts"><code>signal/src/signal/filters/fir-smoothing.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">remez(numtaps: number, bands: readonly number[], desired: readonly number[], weight?: readonly number[], type?: RemezType, fs?: number): number[]
@@ -59,12 +59,12 @@ remez(numtaps: number, bands: FilterVector, desired: VectorMatrix, weight?: Filt
 remez(numtaps: number, bands: FilterVector, desired: FilterVector, weight: VectorMatrix, type?: RemezType, fs?: number): OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="../d-1/deconvolve.html"><code>deconvolve</code></a> · <a href="../f-2/firls.html"><code>firls</code></a> · <a href="../f-2/firwinBandpass.html"><code>firwinBandpass</code></a> · <a href="../s-1/savgol.html"><code>savgol</code></a> · <a href="../w-y/wiener.html"><code>wiener</code></a></p>
 <p>Parks-McClellan equiripple FIR design (SciPy form).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>remez(numtaps, bands, desired, weight?, type?, fs?)</code> runs the exact Remez exchange on the bands, whose edges lie in <code>[0, fs/2]</code> (default <code>fs = 1</code>, 0.5 = Nyquist), with one desired value and one non-negative weight per band (SciPy <code>remez</code>).</li><li><code>type</code> is <code>'bandpass'</code> (default, symmetric), <code>'differentiator'</code> or <code>'hilbert'</code> (antisymmetric).</li><li><code>firpm</code> is the MATLAB form of the same algorithm.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">remez(9, [0, 0.2, 0.25, 0.5], [1, 0]).length; // =&gt; 9</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-2/firls.html"><code>firls</code></a> is the least-squares design under the same band spec.</p>
 </div>
 </body>

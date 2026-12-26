@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; extractExtraMappings</div>
 </header>
-<h1>extractExtraMappings</h1>
+<h1 id="extractextramappings">extractExtraMappings</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/scalar-extensions.ts"><code>functions/src/scalar/scalar-extensions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">extractExtraMappings(source: OperatorExtensionResult | readonly OperatorDescriptor[]): OperatorExtraMappings</code></pre>
 <p><strong>See Also:</strong> <code>createBreakConnectionMutation</code> · <code>createFormConnectionMutation</code> · <a href="extendOperators.html"><code>extendOperators</code></a></p>
 <p>Reads the per-backend mapping records out of descriptors or an extension result.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Accepts an <code>OperatorExtensionResult</code> or a plain <code>OperatorDescriptor[]</code> and returns a frozen <code>OperatorExtraMappings</code> with the four frozen records <code>extraSympyMappings</code>, <code>extraJaxMappings</code>, <code>extraTorchMappings</code>, <code>extraJsMappings</code>.</li><li>A descriptor field left <code>undefined</code> contributes nothing, so the records hold only the mappings the caller wrote.</li><li>A unary descriptor whose name is a built-in lowered function is keyed by its lowered name (<code>ln</code> → <code>log</code>); other descriptors are keyed by their own name.</li><li>The records feed the <code>extra_*_mappings</code> options of the regressor and the <code>to*Source</code> emitters.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const m = extractExtraMappings([{ name: 'inv2', arity: 1, complexity: 1, torchMapping: '1/x**2' }]);
 m.extraTorchMappings.inv2; // =&gt; '1/x**2'</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const r = extendOperators(undefined, [
   { name: 'inv2', arity: 1, complexity: 1, sympyMapping: '1/x**2' },
 ]);
 extractExtraMappings(r).extraSympyMappings.inv2; // =&gt; '1/x**2'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="extendOperators.html"><code>extendOperators</code></a> collects the descriptors, and <a href="../t-z/toSympySource.html"><code>toSympySource</code></a> prints them.</p>
 </div>
 </body>

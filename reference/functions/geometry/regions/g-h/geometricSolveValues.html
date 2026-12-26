@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; geometricSolveValues</div>
 </header>
-<h1>geometricSolveValues</h1>
+<h1 id="geometricsolvevalues">geometricSolveValues</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/scene-transforms.ts"><code>geometry/src/regions/scene-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">geometricSolveValues&lt;T&gt;(target: (points: Record&lt;string, number[]&gt;) =&gt; T, scene: GeometricSolveScene, opts?: GeometricSolveOptions): T</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/annotation.html"><code>annotation</code></a> · <a href="geometricAssertion.html"><code>geometricAssertion</code></a> · <a href="geometricStep.html"><code>geometricStep</code></a> · <a href="geometricTest.html"><code>geometricTest</code></a> · <a href="geometricTransformation.html"><code>geometricTransformation</code></a> · <a href="../i-l/inverseFunction.html"><code>inverseFunction</code></a> · <a href="../i-l/linearFractionalTransform.html"><code>linearFractionalTransform</code></a></p>
 <p>Solve geometric constraints and evaluate a target (Mathematica <code>GeometricSolveValues</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Constraints are residual functions <code>(points) =&gt; number</code> over the resolved coordinates; they must return finite numbers.</li><li>An unknown with no initial guess starts at <code>0</code>.</li><li>The returned value is <code>target</code> evaluated on the solved point coordinates.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const scene = {
   known: { a: [0, 0], b: [2, 0] },
   unknowns: { c: [1, 1] },
@@ -70,8 +70,8 @@ th { background: var(--surface); }
 };
 const solved = geometricSolveValues((pts) =&gt; pts.c, scene);
 solved[1]; // =&gt; 1.7320508075689651</code></pre>
-<h2>See Also</h2>
-<p><code>GeometricScene</code>, <code>geometricStep</code>, and <code>geometricTest</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="GeometricScene.html"><code>GeometricScene</code></a>, <a href="geometricStep.html"><code>geometricStep</code></a>, and <a href="geometricTest.html"><code>geometricTest</code></a>.</p>
 </div>
 </body>
 </html>

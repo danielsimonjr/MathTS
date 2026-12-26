@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; isIsomorphicSubgraph</div>
 </header>
-<h1>isIsomorphicSubgraph</h1>
+<h1 id="isisomorphicsubgraph">isIsomorphicSubgraph</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/path-subgraph-search.ts"><code>functions/src/graph/parity-1660/path-subgraph-search.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">isIsomorphicSubgraph(pattern: GraphInput, host: GraphInput, options: Omit&lt;SubgraphIsomorphismOptions, 'maxSolutions'&gt; = {}): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="../f-1/findHamiltonianPath.html"><code>findHamiltonianPath</code></a> · <a href="../f-1/findIsomorphicSubgraph.html"><code>findIsomorphicSubgraph</code></a> · <a href="../f-1/findPath.html"><code>findPath</code></a> · <a href="../f-1/findSubgraphIsomorphism.html"><code>findSubgraphIsomorphism</code></a></p>
 <p>Test whether the first graph is isomorphic to a subgraph of the second.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The first argument is the pattern and the second the host, as in <a href="../f-1/findSubgraphIsomorphism.html"><code>findSubgraphIsomorphism</code></a>.</li><li><code>options</code> selects an induced match and the search budget.</li><li>Reports <code>true</code> when an embedding exists, so a <code>false</code> at the step budget only means the search gave up.</li><li>Exceeding <code>maxSteps</code> throws <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">isIsomorphicSubgraph(cycleGraph(3), completeGraph(4)); // =&gt; true
 isIsomorphicSubgraph(cycleGraph(5), completeGraph(4)); // =&gt; false</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-1/findSubgraphIsomorphism.html"><code>findSubgraphIsomorphism</code></a>, <a href="../f-1/findIsomorphicSubgraph.html"><code>findIsomorphicSubgraph</code></a>, <a href="../i-2/isomorphism.html"><code>isomorphism</code></a>.</p>
 </div>
 </body>

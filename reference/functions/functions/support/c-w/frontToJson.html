@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">support</a> &rsaquo; frontToJson</div>
 </header>
-<h1>frontToJson</h1>
+<h1 id="fronttojson">frontToJson</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/support/front-export.ts"><code>functions/src/support/front-export.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">frontToJson(scored: readonly ScoredCandidate&lt;ScalarNode&gt;[], options?: FrontJsonOptions): FrontJson</code></pre>
 <p><strong>See Also:</strong> <a href="frontToLatexTable.html"><code>frontToLatexTable</code></a></p>
 <p>Stable JSON report for a scored Pareto front.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Each row holds <code>{ complexity, loss, score, key, tex }</code>; <code>key</code> is <code>scalarCanonicalKey(item)</code> and <code>tex</code> is <code>scalarToTex(item)</code>.</li><li>A non-finite <code>loss</code> or <code>score</code> is written as a string so the report survives a <code>JSON</code> round-trip.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">frontToJson([{ complexity: 1, loss: 0.5, score: 0, item: scalar.symbol('x') }]).rows[0].key; // =&gt; '{&quot;k&quot;:&quot;s&quot;,&quot;v&quot;:&quot;x&quot;}'</code></pre>
-<h2>See Also</h2>
-<p><code>frontToLatexTable</code>, <code>scalar</code>, and <code>reviver</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="frontToLatexTable.html"><code>frontToLatexTable</code></a>, <code>scalar</code>, and <a href="reviver.html"><code>reviver</code></a>.</p>
 </div>
 </body>
 </html>

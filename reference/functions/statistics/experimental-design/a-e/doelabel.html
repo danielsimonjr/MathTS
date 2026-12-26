@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">experimental-design</a> &rsaquo; doelabel</div>
 </header>
-<h1>doelabel</h1>
+<h1 id="doelabel">doelabel</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/experimental-design/doe-utilities.ts"><code>statistics/src/experimental-design/doe-utilities.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">doelabel(design: readonly (readonly number[])[], factorNames?: readonly string[], opts?: DoeLabelOptions): DoeLabelResult</code></pre>
 <p><strong>See Also:</strong> <a href="../r-w/Residual.html"><code>Residual</code></a> · <a href="addReplicates.html"><code>addReplicates</code></a> · <a href="addruns.html"><code>addruns</code></a> · <a href="coefci.html"><code>coefci</code></a> · <a href="effects.html"><code>effects</code></a> · <a href="effectsgraph.html"><code>effectsgraph</code></a> · <a href="../r-w/randomize.html"><code>randomize</code></a> · <a href="../r-w/randomizeRunOrder.html"><code>randomizeRunOrder</code></a></p>
 <p>Attach factor names, run labels and natural units to a design (the Mathcad form).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>doelabel(design, factorNames?, opts?)</code> names the columns (defaults 'A', 'B', ...) and labels the runs (prefix + index); <code>{ bounds }</code> decodes the coded columns to natural units.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const l = doelabel(
   [
     [1, -1],
@@ -74,7 +74,7 @@ th { background: var(--surface); }
   }
 );
 Object.keys(l).join(' '); // =&gt; 'factorNames runLabels codedDesign naturalDesign rows'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-q/fullFactorialDOE.html"><code>fullFactorialDOE</code></a> labels a fresh design instead of a given one.</p>
 </div>
 </body>

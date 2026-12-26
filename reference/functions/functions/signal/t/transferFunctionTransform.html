@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; transferFunctionTransform</div>
 </header>
-<h1>transferFunctionTransform</h1>
+<h1 id="transferfunctiontransform">transferFunctionTransform</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/windows-waveforms/mathematica-signal-helpers.ts"><code>functions/src/signal/windows-waveforms/mathematica-signal-helpers.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/windows-waveforms/mathematica-signal-helpers.ts"><code>signal/src/signal/windows-waveforms/mathematica-signal-helpers.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">transferFunctionTransform(tf: RationalTransferFunction, transform: TransferTransformType, params?: TransferTransformParams): RationalTransferFunction</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/binaryReadList.html"><code>binaryReadList</code></a> · <a href="../c-2/contourDetect.html"><code>contourDetect</code></a> · <a href="../c-2/crossingDetect.html"><code>crossingDetect</code></a> · <a href="../d-1/deleteAnomalies.html"><code>deleteAnomalies</code></a> · <a href="../d-1/deleteMissing.html"><code>deleteMissing</code></a> · <a href="../f-1/findAnomalies.html"><code>findAnomalies</code></a> · <a href="../f-1/findFaces.html"><code>findFaces</code></a> · <a href="../m-1/maxDetect.html"><code>maxDetect</code></a></p>
 <p>Transform a rational transfer function.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>transferFunctionTransform(tf, transform, ...parameters)</code> changes the analog filter <code>H(s) = B(s) / A(s)</code> with the named transform: <code>'lowpass'</code> (<code>s → s / wo</code>), <code>'highpass'</code> (<code>s → wo / s</code>), <code>'bandpass'</code> and <code>'bandstop'</code> (<code>wo</code>, <code>bw</code>), or <code>'bilinear'</code> (<code>fs</code>, <code>fp?</code>), matching the SciPy <code>lp2*</code> and Wolfram <code>TransferFunctionTransform</code> forms.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">transferFunctionTransform({ b: [1], a: [1, 1] }, 'lowpass', 2).b; // =&gt; [1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../l/lp2lp.html"><code>lp2lp</code></a> and its siblings are the per-band forms of the same algebra.</p>
 </div>
 </body>

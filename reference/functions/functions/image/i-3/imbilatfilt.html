@@ -48,20 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imbilatfilt</div>
 </header>
-<h1>imbilatfilt</h1>
+<h1 id="imbilatfilt">imbilatfilt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-rank/edge-preserving.ts"><code>functions/src/image/img-rank/edge-preserving.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-rank/edge-preserving.ts"><code>image/src/img-rank/edge-preserving.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">imbilatfilt(image: Image2D, degreeOfSmoothing?: number, spatialSigma?: number, options?: ImbilatfiltOptions): Image2D
-imbilatfilt(image: Image3D, degreeOfSmoothing?: number, spatialSigma?: number, options?: ImbilatfiltOptions): Image3D
-imbilatfilt(image: Image2D | Image3D, degreeOfSmoothing?: number, spatialSigma: number = 1, options: ImbilatfiltOptions = {}): Image2D | Image3D</code></pre>
+imbilatfilt(image: Image3D, degreeOfSmoothing?: number, spatialSigma?: number, options?: ImbilatfiltOptions): Image3D</code></pre>
 <p><strong>See Also:</strong> <a href="../i-4/imguidedfilter.html"><code>imguidedfilter</code></a> · <a href="../i-4/imnlmfilt.html"><code>imnlmfilt</code></a></p>
 <p>Edge-preserving bilateral filter (MATLAB <code>imbilatfilt</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imbilatfilt(image, degreeOfSmoothing?, spatialSigma?, options?)</code> weights each neighbour by <code>exp(-dist^2 / (2 <em> spatialSigma^2)) </em> exp(-diff^2 / (2 <em> degreeOfSmoothing))</code>; <code>degreeOfSmoothing</code> is the range-kernel variance (MATLAB's convention), defaulting to <code>0.01 </em> dynamicRange^2</code>.</li><li><code>spatialSigma</code> (default <code>1</code>) sets the spatial Gaussian; <code>options.neighborhoodSize</code> is a positive odd integer (default <code>2 <em> ceil(2 </em> spatialSigma) + 1</code>) and <code>options.padding</code> a fill or mode name (default <code>'replicate'</code>).</li><li>Works on 2-D grayscale and <code>H x W x C</code> color images.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A flat image returns unchanged (to float rounding).</p>
 <pre><code class="language-ts">imbilatfilt([
   [5, 5],
@@ -76,7 +75,7 @@ imbilatfilt(image: Image2D | Image3D, degreeOfSmoothing?: number, spatialSigma: 
   0.01,
   1
 ); // =&gt; [[0,0],[0,9]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-4/imguidedfilter.html"><code>imguidedfilter</code></a> is the O(N) guided alternative, and <a href="../i-4/imnlmfilt.html"><code>imnlmfilt</code></a> denoises by patch similarity.</p>
 </div>
 </body>

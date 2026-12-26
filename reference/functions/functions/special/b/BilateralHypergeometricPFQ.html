@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; BilateralHypergeometricPFQ</div>
 </header>
-<h1>BilateralHypergeometricPFQ</h1>
+<h1 id="bilateralhypergeometricpfq">BilateralHypergeometricPFQ</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/integrals-and-elliptic/bilateral-hypergeometric.ts"><code>functions/src/special/integrals-and-elliptic/bilateral-hypergeometric.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,12 +57,12 @@ th { background: var(--surface); }
 BilateralHypergeometricPFQ(a: readonly Scalar[], b: readonly Scalar[], z: Scalar): Scalar
 BilateralHypergeometricPFQ(a: readonly Scalar[], b: readonly Scalar[], z: Scalar): Scalar</code></pre>
 <p>Bilateral hypergeometric series <code>pHq</code> summed over all integers.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Mathematica <code>BilateralHypergeometricPFQ</code> (DLMF 16.4.16). The two-sided sum splits into two one-sided series; on <code>|z| = 1</code> the tail is summed from the asymptotic expansion of the terms, with Hurwitz zeta values at <code>z = 1</code>.</li><li>Convergence needs <code>p = q</code> and <code>|z| = 1</code> (<code>Re(sum b - sum a) &gt; 1</code> at <code>z = 1</code>), or one half must terminate because a parameter is a nonpositive integer.</li><li>A divergent series throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">BilateralHypergeometricPFQ([0.2, 0.3], [1.5, 1.7], 1); // =&gt; 1.706549240805943</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../q-r/QHypergeometricPFQ.html"><code>QHypergeometricPFQ</code></a>.</p>
 </div>
 </body>

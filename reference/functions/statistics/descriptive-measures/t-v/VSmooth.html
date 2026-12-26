@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; VSmooth</div>
 </header>
-<h1>VSmooth</h1>
+<h1 id="vsmooth">VSmooth</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/wolfram-and-mathcad-1685.ts"><code>statistics/src/descriptive-measures/wolfram-and-mathcad-1685.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">VSmooth(v: DescriptiveVector, w: number | DescriptiveVector, opts?: VSmoothOptions): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="TakeLargestBy.html"><code>TakeLargestBy</code></a> · <a href="TakeSmallest.html"><code>TakeSmallest</code></a> · <a href="TakeSmallestBy.html"><code>TakeSmallestBy</code></a> · <a href="TimeObject.html"><code>TimeObject</code></a> · <a href="VarianceEstimatorFunction.html"><code>VarianceEstimatorFunction</code></a> · <a href="VariogramFunction.html"><code>VariogramFunction</code></a> · <a href="../w-z/WatershedComponents.html"><code>WatershedComponents</code></a> · <a href="../w-z/Weights.html"><code>Weights</code></a></p>
 <p>Repeated variable-window median smoothing of a vector (<code>VSmooth(v, w)</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>For each odd window width in <code>w</code>, applies the contracted-endpoint median filter repeatedly until the maximum per-element change is at most <code>tol</code> (default <code>1e-12</code>) or <code>{ maxIter }</code> (default <code>1000</code>) passes elapse.</li><li>Each width must be a positive odd integer strictly less than the vector length; widths of a sequence apply in order.</li><li>The input must be non-empty and finite.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">VSmooth([1, 3, 1, 3, 1], 3); // =&gt; [1, 1, 1, 1, 1]
 VSmooth([2, 1, 2, 1, 2, 9, 2], 3); // =&gt; [2, 2, 2, 2, 2, 2, 2]</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <ul><li>A width equal to or greater than the vector length throws.</li></ul>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s/smoothdata.html"><code>smoothdata</code></a> smooths with configurable windows and methods.</p>
 </div>
 </body>

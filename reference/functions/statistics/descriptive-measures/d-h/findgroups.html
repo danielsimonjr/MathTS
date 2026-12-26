@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; findgroups</div>
 </header>
-<h1>findgroups</h1>
+<h1 id="findgroups">findgroups</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/group-ops.ts"><code>statistics/src/descriptive-measures/group-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">findgroups(...groupVars: readonly (readonly unknown[] | Float64Array)[]): number[]</code></pre>
-<p><strong>See Also:</strong> <a href="../a-c/accumarray.html"><code>accumarray</code></a> · <a href="discretize.html"><code>discretize</code></a> · <a href="groupcounts.html"><code>groupcounts</code></a> · <a href="groupfilter.html"><code>groupfilter</code></a> · <a href="groupsummary.html"><code>groupsummary</code></a> · <a href="grouptransform.html"><code>grouptransform</code></a> · <a href="../m-o/normalize.html"><code>normalize</code></a> · <a href="../s/splitapply.html"><code>splitapply</code></a></p>
+<p><strong>See Also:</strong> <a href="../_-c/accumarray.html"><code>accumarray</code></a> · <a href="discretize.html"><code>discretize</code></a> · <a href="groupcounts.html"><code>groupcounts</code></a> · <a href="groupfilter.html"><code>groupfilter</code></a> · <a href="groupsummary.html"><code>groupsummary</code></a> · <a href="grouptransform.html"><code>grouptransform</code></a> · <a href="../m-o/normalize.html"><code>normalize</code></a> · <a href="../s/splitapply.html"><code>splitapply</code></a></p>
 <p>Assign 1-based sorted group numbers to observations from one or more grouping variables (<code>findgroups</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Unique non-missing keys sort ascending and number <code>1..K</code>; observations with any missing value (<code>NaN</code>, <code>&quot;&quot;</code>, <code>null</code>, <code>undefined</code>) get <code>NaN</code>.</li><li>Pass one or more equal-length grouping arrays; keys of a multi-variable grouping are tuples.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">findgroups(['a', 'b', 'a', 'b']); // =&gt; [1, 2, 1, 2]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s/splitapply.html"><code>splitapply</code></a> applies a function per group number.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; SASTriangle</div>
 </header>
-<h1>SASTriangle</h1>
+<h1 id="sastriangle">SASTriangle</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/primitives.ts"><code>geometry/src/regions/primitives.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">SASTriangle(a: number, gamma: number, b: number): PolygonRegion</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/Ball.html"><code>Ball</code></a> · <a href="../c/Circle.html"><code>Circle</code></a> · <a href="../d-f/Disk.html"><code>Disk</code></a> · <a href="../g-h/HalfLine.html"><code>HalfLine</code></a> · <a href="../i-l/ImplicitRegion.html"><code>ImplicitRegion</code></a> · <a href="../i-l/InfiniteLine.html"><code>InfiniteLine</code></a> · <a href="../m-n/MeshRegion.html"><code>MeshRegion</code></a> · <a href="../o-p/Polygon.html"><code>Polygon</code></a></p>
 <p>Side-Angle-Side triangle (Mathematica <code>SASTriangle[a, gamma, b]</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Vertices are <code>[0, 0]</code>, <code>[b, 0]</code>, and <code>[a <em> cos(gamma), a </em> sin(gamma)]</code>; <code>gamma</code> is the included angle in radians with <code>0 &lt; gamma &lt; pi</code>.</li><li>The area is <code>0.5 <em> a </em> b * sin(gamma)</code>.</li><li><code>a</code> is the length of the side adjacent to <code>gamma</code>, <code>b</code> the base side adjacent to <code>gamma</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">SASTriangle(3, Math.PI / 2, 4).measure(); // =&gt; 6
 SASTriangle(3, Math.PI / 2, 4).contains([1, 1]); // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>Triangle</code>, <code>sssTriangle</code>, and <code>triangleCenter</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../t-y/Triangle.html"><code>Triangle</code></a>, <a href="sssTriangle.html"><code>sssTriangle</code></a>, and <a href="../t-y/triangleCenter.html"><code>triangleCenter</code></a>.</p>
 </div>
 </body>
 </html>

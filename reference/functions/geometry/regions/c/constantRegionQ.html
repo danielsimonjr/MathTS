@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; constantRegionQ</div>
 </header>
-<h1>constantRegionQ</h1>
+<h1 id="constantregionq">constantRegionQ</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-primitives.ts"><code>geometry/src/regions/region-primitives.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">constantRegionQ(val: unknown): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/affineHalfSpace.html"><code>affineHalfSpace</code></a> · <a href="../a-b/affineSpace.html"><code>affineSpace</code></a> · <a href="../a-b/annulus.html"><code>annulus</code></a> · <a href="../a-b/boundaryMeshRegionQ.html"><code>boundaryMeshRegionQ</code></a> · <a href="../a-b/boundedRegionQ.html"><code>boundedRegionQ</code></a> · <a href="canonicalizeRegion.html"><code>canonicalizeRegion</code></a> · <a href="cone.html"><code>cone</code></a> · <a href="conicHullRegion.html"><code>conicHullRegion</code></a></p>
 <p>Type guard for a constant (fully concrete numeric) region (Mathematica <code>ConstantRegionQ</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>true</code> when a region specification carries no unresolved degrees of freedom (every coordinate concrete).</li><li>Guards of this family recognize region specifications (<code>cuboid</code>, <code>annulus</code>, <code>csgRegion</code> results, ...); a <code>RegionObject</code> value such as <code>Disk()</code> is not recognized and yields <code>false</code>.</li><li>Unbounded but concrete regions (<code>fullRegion</code>) still pass: constant refers to the parameters, not the extent.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">constantRegionQ(cuboid([0, 0], [1, 1])); // =&gt; true</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">constantRegionQ(csgRegion('Union', [cuboid([0, 0, 0], [1, 1, 1]), cuboid([2, 0, 0], [3, 1, 1])])); // =&gt; true
 constantRegionQ(Disk()); // =&gt; false</code></pre>
-<h2>See Also</h2>
-<p><code>boundedRegionQ</code>, <code>convexRegionQ</code>, and <code>regionQ</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../a-b/boundedRegionQ.html"><code>boundedRegionQ</code></a>, <a href="convexRegionQ.html"><code>convexRegionQ</code></a>, and <a href="../r-2/regionQ.html"><code>regionQ</code></a>.</p>
 </div>
 </body>
 </html>

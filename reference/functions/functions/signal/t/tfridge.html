@@ -48,17 +48,17 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; tfridge</div>
 </header>
-<h1>tfridge</h1>
+<h1 id="tfridge">tfridge</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/time-scale/ridge-tracking.ts"><code>functions/src/signal/time-scale/ridge-tracking.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/time-scale/ridge-tracking.ts"><code>signal/src/signal/time-scale/ridge-tracking.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">tfridge(tfm: TimeFrequencyMatrix, f: SignalInput, penalty = 0, opts?: TfridgeOptions): TfridgeResult</code></pre>
+<pre><code class="language-ts">tfridge(tfm: TimeFrequencyMatrix, f: SignalInput, penalty?: number, opts?: TfridgeOptions): TfridgeResult</code></pre>
 <p>Ridges of a time-frequency matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>tfridge(tfm, f, penalty?, opts?)</code> returns the ridge: the path through the bins with the largest sum of <code>ln |tfm|</code> less <code>penalty</code> times the squared jumps, computed exactly by dynamic programming (MATLAB <code>tfridge</code>).</li><li><code>f</code> is the frequency vector; the option <code>numFrequencyBins</code> states the bin count of the matrix when the input is a flat array.</li><li>The result is <code>{ frequencies, indices }</code>; further ridges come from the matrix with the previous bins removed.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">tfridge(
   [
     [1, 2],
@@ -68,7 +68,7 @@ th { background: var(--surface); }
   0,
   { numFrequencyBins: 2 }
 ).indices; // =&gt; [[1, 1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../w-y/wsst.html"><code>wsst</code></a> squeezes the coefficients onto the ridge instead of tracing it.</p>
 </div>
 </body>

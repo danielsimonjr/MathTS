@@ -48,26 +48,25 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; fftn</div>
 </header>
-<h1>fftn</h1>
+<h1 id="fftn">fftn</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/fft-helpers.ts"><code>functions/src/signal/fft-helpers.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/fft-helpers.ts"><code>signal/src/signal/fft-helpers.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">fftn(x: number[], sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: number[]; im: number[] }
-fftn(x: number[][], sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: number[][]; im: number[][] }
-fftn(x: unknown, sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: unknown; im: unknown }
-fftn(x: unknown, sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: unknown; im: unknown }</code></pre>
+<pre><code class="language-ts">fftn(x: number[], sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: number[]; im: number[]; }
+fftn(x: number[][], sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: number[][]; im: number[][]; }
+fftn(x: unknown, sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: unknown; im: unknown; }</code></pre>
 <p><strong>See Also:</strong> <a href="fft2.html"><code>fft2</code></a> · <a href="fftfreq.html"><code>fftfreq</code></a> · <a href="fftshift.html"><code>fftshift</code></a> · <a href="../g-h/hfft.html"><code>hfft</code></a> · <a href="../g-h/hfft2.html"><code>hfft2</code></a> · <a href="../g-h/hfftn.html"><code>hfftn</code></a> · <a href="../i-1/ifft2.html"><code>ifft2</code></a> · <a href="../i-1/ifftn.html"><code>ifftn</code></a></p>
 <p>N-dimensional FFT.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fftn(x, s?, axes?, norm?)</code> transforms over all the given axes (default: all), with optional target shape <code>s</code> and <code>norm</code>, matching <code>numpy.fft.fftn</code>.</li><li>Real or complex inputs (<code>{ re, im }</code>, Complex entries, Matrix, typed arrays) work; the result is <code>{ re, im }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">fftn([
   [1, 2],
   [3, 4],
 ]).re; // =&gt; [[10, -2], [-4, 0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="fft2.html"><code>fft2</code></a> is the 2-D form, and <a href="../i-1/ifftn.html"><code>ifftn</code></a> the inverse.</p>
 </div>
 </body>

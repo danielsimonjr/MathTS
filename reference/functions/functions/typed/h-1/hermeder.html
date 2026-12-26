@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; hermeder</div>
 </header>
-<h1>hermeder</h1>
+<h1 id="hermeder">hermeder</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/polynomial/orthogonal-series/hermite-e-series.ts"><code>functions/src/typed/polynomial/orthogonal-series/hermite-e-series.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">hermeder(c: RealSeriesOperand, m?: number | SeriesDerivativeOptions, scl?: number, axis?: number): number[]
-hermeder(c: SeriesOperand, m?: number | SeriesDerivativeOptions, scl?: number, axis?: number): SeriesValue | O...</code></pre>
+hermeder(c: SeriesOperand, m?: number | SeriesDerivativeOptions, scl?: number, axis?: number): SeriesValue | OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="herme2poly.html"><code>herme2poly</code></a> · <a href="hermeadd.html"><code>hermeadd</code></a> · <a href="hermecompanion.html"><code>hermecompanion</code></a> · <a href="hermediv.html"><code>hermediv</code></a> · <a href="hermefit.html"><code>hermefit</code></a> · <a href="hermefromroots.html"><code>hermefromroots</code></a> · <a href="hermegauss.html"><code>hermegauss</code></a> · <a href="hermegrid2d.html"><code>hermegrid2d</code></a></p>
 <p>Derivative of a HermiteE series as a HermiteE series, as <code>numpy.polynomial.hermite_e.hermeder</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>c</code> — Coefficients of <code>He_0, He_1, ...</code>, real or complex, in ascending degree.</li><li><code>m</code> — Order of the derivative (default 1), or an options object <code>{ m, scl, axis }</code>.</li><li><code>scl</code> — Factor applied at each differentiation, for a linear change of variable (default 1).</li><li><code>axis</code> — Axis of <code>c</code> that holds the degrees (default 0).</li><li>Returns the coefficients of the derivative.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">hermeder([1, 2, 3, 4]); // =&gt; [2, 6, 12]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="hermeadd.html"><code>hermeadd</code></a>, <a href="hermesub.html"><code>hermesub</code></a>, <a href="hermemulx.html"><code>hermemulx</code></a>, <a href="hermemul.html"><code>hermemul</code></a> of the same series family.</p>
 </div>
 </body>

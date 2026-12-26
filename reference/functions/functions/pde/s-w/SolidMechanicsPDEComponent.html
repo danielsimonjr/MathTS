@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; SolidMechanicsPDEComponent</div>
 </header>
-<h1>SolidMechanicsPDEComponent</h1>
+<h1 id="solidmechanicspdecomponent">SolidMechanicsPDEComponent</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-symbolic/pde-field-components.ts"><code>functions/src/pde/pde-symbolic/pde-field-components.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">SolidMechanicsPDEComponent(vars: PDEVariablesInput, pars: PDESolidMechanicsParams): PDEComponentDescriptor</code></pre>
 <p><strong>See Also:</strong> <a href="../m-n/MagneticPDEComponent.html"><code>MagneticPDEComponent</code></a> · <a href="../m-n/MagnetostaticPDEComponent.html"><code>MagnetostaticPDEComponent</code></a></p>
 <p>Wolfram-style linear-elasticity (solid mechanics) component.</p>
-<h2>Details</h2>
-<ul><li><code>SolidMechanicsPDEComponent(vars, pars)</code> builds a frozen <code>PDEComponentDescriptor</code> with <code>kind: 'SolidMechanicsPDEComponent'</code> for the displacement field of a linear elastic solid.</li><li>Elastic parameters may be given in any one consistent set: <code>YoungModulus</code> (with <code>PoissonRatio</code>), <code>LameParameter</code> (with <code>ShearModulus</code>) or <code>BulkModulus</code> (with <code>ShearModulus</code>); <code>MassDensity</code> (default <code>1</code>) applies with a time variable, and <code>SolidMechanicsModelForm</code> chooses <code>'PlaneStress'</code> (default) or <code>'PlaneStrain'</code> in 2-D.</li><li>The <code>vars</code> dependent field carries the displacement components, and the descriptor's terms come from the converted Lamé coefficients.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>SolidMechanicsPDEComponent(vars, pars)</code> builds a <code>PDEComponentDescriptor</code> with <code>kind: 'SolidMechanicsPDEComponent'</code> for the displacement field of a linear elastic solid.</li><li>Elastic parameters may be given in any one consistent set: <code>YoungModulus</code> (with <code>PoissonRatio</code>), <code>LameParameter</code> (with <code>ShearModulus</code>) or <code>BulkModulus</code> (with <code>ShearModulus</code>); <code>MassDensity</code> (default <code>1</code>) applies with a time variable, and <code>SolidMechanicsModelForm</code> chooses <code>'PlaneStress'</code> (default) or <code>'PlaneStrain'</code> in 2-D.</li><li>The <code>vars</code> dependent field carries the displacement components, and the descriptor's terms come from the converted Lamé coefficients.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const d = SolidMechanicsPDEComponent(
   [
     ['u', 'v'],
@@ -68,7 +68,7 @@ th { background: var(--surface); }
   { YoungModulus: 1, PoissonRatio: 0.3 }
 );
 d.kind; // =&gt; 'SolidMechanicsPDEComponent'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="SolidBoundaryLoadValue.html"><code>SolidBoundaryLoadValue</code></a> applies a boundary load, and <a href="../e-f/femodel.html"><code>femodel</code></a> drives the structural analyses.</p>
 </div>
 </body>

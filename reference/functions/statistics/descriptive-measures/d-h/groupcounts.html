@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; groupcounts</div>
 </header>
-<h1>groupcounts</h1>
+<h1 id="groupcounts">groupcounts</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/group-ops.ts"><code>statistics/src/descriptive-measures/group-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">groupcounts(groups: readonly unknown[] | Float64Array | readonly (readonly unknown[] | Float64Array)[], opts?: GroupCountsOptions): GroupCountsResult</code></pre>
-<p><strong>See Also:</strong> <a href="../a-c/accumarray.html"><code>accumarray</code></a> · <a href="discretize.html"><code>discretize</code></a> · <a href="findgroups.html"><code>findgroups</code></a> · <a href="groupfilter.html"><code>groupfilter</code></a> · <a href="groupsummary.html"><code>groupsummary</code></a> · <a href="grouptransform.html"><code>grouptransform</code></a> · <a href="../m-o/normalize.html"><code>normalize</code></a> · <a href="../s/splitapply.html"><code>splitapply</code></a></p>
+<p><strong>See Also:</strong> <a href="../_-c/accumarray.html"><code>accumarray</code></a> · <a href="discretize.html"><code>discretize</code></a> · <a href="findgroups.html"><code>findgroups</code></a> · <a href="groupfilter.html"><code>groupfilter</code></a> · <a href="groupsummary.html"><code>groupsummary</code></a> · <a href="grouptransform.html"><code>grouptransform</code></a> · <a href="../m-o/normalize.html"><code>normalize</code></a> · <a href="../s/splitapply.html"><code>splitapply</code></a></p>
 <p>Occurrences and percentages of each unique group (<code>groupcounts</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>{ groups, counts, percent }</code>; missing values form their own group by default (<code>{ includeMissing: false }</code> drops them).</li><li>A grouping array of arrays groups by tuple keys.</li><li><code>{ bins }</code> or <code>{ binMethod }</code> bins a single numeric grouping vector before counting.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const c = groupcounts(['a', 'b', 'a', 'a']);
 c.counts; // =&gt; [3, 1]
 c.percent; // =&gt; [75, 25]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="groupsummary.html"><code>groupsummary</code></a> reduces data per group.</p>
 </div>
 </body>

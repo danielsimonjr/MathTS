@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">ufuncs</a> &rsaquo; champernowneNumber</div>
 </header>
-<h1>champernowneNumber</h1>
+<h1 id="champernownenumber">champernowneNumber</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/ufuncs/constants-and-symbols.ts"><code>arithmetic/src/ufuncs/constants-and-symbols.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">champernowneNumber(base?: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="directedInfinity.html"><code>directedInfinity</code></a></p>
 <p>Compute the Champernowne constant in a given integer base.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>champernowneNumber(base)</code> concatenates the base-<code>base</code> representations of <code>1, 2, 3, ...</code> after the radix point.</li><li>The default base is 10; the base must be an integer of at least 2.</li><li>The implementation accumulates digits until the contribution is below float64 precision.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">champernowneNumber(); // =&gt; 0.12345678910111214</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">champernowneNumber(2); // =&gt; 0.8622401258680545</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">champernowneNumber(10) === 0.12345678910111214; // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><code>eulerGamma</code>, <code>glaisher</code>, and <code>khinchin</code>.</p>
 </div>
 </body>

@@ -48,9 +48,9 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; idct</div>
 </header>
-<h1>idct</h1>
+<h1 id="idct">idct</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/signal-processing/transforms.ts"><code>functions/src/typed/signal-processing/transforms.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/typed/signal-processing/transforms.ts"><code>signal/src/typed/signal-processing/transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">idct(x: number[], typeOrOpts?: DctType | DctOptions, nOrOpts?: number | DctOptions, axis?: number, norm?: FftNorm): number[]
@@ -60,12 +60,12 @@ idct(x: ScientificVector, typeOrOpts?: DctType | DctOptions, nOrOpts?: number | 
 idct(x: unknown, typeOrOpts?: DctType | DctOptions, nOrOpts?: number | DctOptions, axis?: number, norm?: FftNorm): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../d-1/dct.html"><code>dct</code></a> · <a href="../d-1/dst.html"><code>dst</code></a> · <a href="../d-2/dwt.html"><code>dwt</code></a> · <a href="idst.html"><code>idst</code></a></p>
 <p>Inverse DCT (Types I-IV), default orthonormal Type III.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>x</code> — Spectrum input; pass the same <code>type</code> and <a href="../../../arithmetic/arith-dispatch/m-s/norm.html"><code>norm</code></a> as the forward transform.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">idct([1, 2, 3]); // =&gt; [3.2163087029543114, -1.8721394735935526, 0.3878815782081188]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-1/dct.html"><code>dct</code></a>.</p>
 </div>
 </body>

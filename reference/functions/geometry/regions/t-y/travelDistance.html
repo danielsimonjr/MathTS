@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; travelDistance</div>
 </header>
-<h1>travelDistance</h1>
+<h1 id="traveldistance">travelDistance</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/p4-spatial-distances-transforms.ts"><code>geometry/src/regions/p4-spatial-distances-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">travelDistance(waypoints: readonly TravelWaypoint[], opts?: TravelDistanceOptions): number</code></pre>
 <p><strong>See Also:</strong> <a href="../s/sokalSneathDissimilarity.html"><code>sokalSneathDissimilarity</code></a> · <a href="../s/spatialBoundaryCorrection.html"><code>spatialBoundaryCorrection</code></a> · <a href="../s/spatialPointSelect.html"><code>spatialPointSelect</code></a> · <a href="../s/squaredEuclideanDistance.html"><code>squaredEuclideanDistance</code></a> · <a href="transformationFunction.html"><code>transformationFunction</code></a> · <a href="transformationMatrix.html"><code>transformationMatrix</code></a> · <a href="travelTime.html"><code>travelTime</code></a> · <a href="unconstrainedParameters.html"><code>unconstrainedParameters</code></a></p>
 <p>Travel distance over waypoints (Mathematica <code>TravelDistance</code> analog).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Waypoints are geographic positions; the legs sum geodesic distances under the geodesy options (WGS-84 default, sphere available).</li><li>The result is a number (kilometres by default).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">travelDistance(
   [
     [0, 0],
@@ -67,8 +67,8 @@ th { background: var(--surface); }
   ],
   { geodesy: { model: 'sphere' } }
 ); // =&gt; 110.57438855796008</code></pre>
-<h2>See Also</h2>
-<p><code>travelTime</code>, <code>geoDirection</code>, and <code>geoDisplacement</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="travelTime.html"><code>travelTime</code></a>, <a href="../g-h/geoDirection.html"><code>geoDirection</code></a>, and <a href="../g-h/geoDisplacement.html"><code>geoDisplacement</code></a>.</p>
 </div>
 </body>
 </html>

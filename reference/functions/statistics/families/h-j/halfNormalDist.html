@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; halfNormalDist</div>
 </header>
-<h1>halfNormalDist</h1>
+<h1 id="halfnormaldist">halfNormalDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/parametric-families/symmetric-families.ts"><code>statistics/src/families/parametric-families/symmetric-families.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">halfNormalDist(sigma?: number, mu?: number): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="../c-d/cauchyDist.html"><code>cauchyDist</code></a></p>
 <p>Half-normal distribution: the law of <code>mu + sigma |Z|</code> for a standard normal <code>Z</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The scale <code>sigma</code> must be positive and the location <code>mu</code> finite; <code>mu</code> is the lower end of the support.</li><li>The mean is <code>mu + sigma sqrt(2/pi)</code> and the variance is <code>sigma^2 (1 - 2/pi)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">halfNormalDist(1).mean; // =&gt; 0.7978845608028654
 halfNormalDist(1).variance; // =&gt; 0.3633802276324186</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-o/normalDist.html"><code>normalDist</code></a>, <a href="../e-f/foldedNormalDist.html"><code>foldedNormalDist</code></a>, <a href="../t-v/truncatedNormalDist.html"><code>truncatedNormalDist</code></a>, and <a href="../h-j/halfCauchyDist.html"><code>halfCauchyDist</code></a>.</p>
 </div>
 </body>

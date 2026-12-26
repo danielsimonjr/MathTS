@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; polygonCoordinates</div>
 </header>
-<h1>polygonCoordinates</h1>
+<h1 id="polygoncoordinates">polygonCoordinates</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-queries/polygon-polyhedron.ts"><code>geometry/src/regions/region-queries/polygon-polyhedron.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,19 +56,19 @@ th { background: var(--surface); }
 <pre><code class="language-ts">polygonCoordinates(polygon: PolygonInput): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="outerPolygon.html"><code>outerPolygon</code></a> · <a href="outerPolyhedron.html"><code>outerPolyhedron</code></a> · <a href="polyhedronCoordinates.html"><code>polyhedronCoordinates</code></a> · <a href="polyhedronDecomposition.html"><code>polyhedronDecomposition</code></a> · <a href="polyhedronGenus.html"><code>polyhedronGenus</code></a> · <a href="../r-2/ripleyRassonRegion.html"><code>ripleyRassonRegion</code></a> · <a href="../s/simplePolygonQ.html"><code>simplePolygonQ</code></a> · <a href="../s/simplePolyhedronQ.html"><code>simplePolyhedronQ</code></a></p>
 <p>Vertex coordinates of a polygon's canonical rings (Mathematica <code>PolygonCoordinates</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Input may be a raw vertex ring (canonicalized first) or a polygon or rectangle region.</li><li>The result is the ordered outer ring vertex list.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">polygonCoordinates([
   [1, 2],
   [3, 6],
   [5, 2],
 ]); // =&gt; [[1, 2], [3, 6], [5, 2]]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">polygonCoordinates(rectangle([1, 2], [3, 4])); // =&gt; [[1, 2], [3, 2], [3, 4], [1, 4]]</code></pre>
-<h2>See Also</h2>
-<p><code>polyhedronCoordinates</code>, <code>canonicalizePolygon</code>, and <code>outerPolygon</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="polyhedronCoordinates.html"><code>polyhedronCoordinates</code></a>, <a href="../c/canonicalizePolygon.html"><code>canonicalizePolygon</code></a>, and <a href="outerPolygon.html"><code>outerPolygon</code></a>.</p>
 </div>
 </body>
 </html>

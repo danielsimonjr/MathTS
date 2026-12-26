@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-functions</a> &rsaquo; logrank</div>
 </header>
-<h1>logrank</h1>
+<h1 id="logrank">logrank</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-functions/descriptive-p2-distributions.ts"><code>statistics/src/distribution-functions/descriptive-p2-distributions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">logrank(x: DistNumericSeq | CensoredSample, y: DistNumericSeq | CensoredSample, opts?: SurvivalLogRankOptions): SurvivalLogRankResult</code></pre>
 <p><strong>See Also:</strong> <a href="../c-e/CriticalityFailureImportance.html"><code>CriticalityFailureImportance</code></a> · <a href="../c-e/CriticalitySuccessImportance.html"><code>CriticalitySuccessImportance</code></a> · <a href="../f-k/FussellVeselyImportance.html"><code>FussellVeselyImportance</code></a> · <a href="../f-k/ImprovementImportance.html"><code>ImprovementImportance</code></a> · <a href="../r-w/RiskAchievementImportance.html"><code>RiskAchievementImportance</code></a> · <a href="../r-w/RiskReductionImportance.html"><code>RiskReductionImportance</code></a> · <a href="../r-w/StructuralImportance.html"><code>StructuralImportance</code></a> · <a href="../c-e/differential_entropy.html"><code>differential_entropy</code></a></p>
 <p>Two-sample Mantel-Haenszel log-rank survival test (<code>scipy.stats.logrank</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Accepts uncensored arrays or right-censored <code>{ uncensored, right }</code> sample objects.</li><li>Returns <code>{ statistic, pValue }</code>; <code>{ alternative }</code> is <code>'two-sided'</code> (default), <code>'less'</code>, or <code>'greater'</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const l = logrank([1, 2, 3, 4], [5, 6, 7, 8]);
 l.statistic; // =&gt; 2.7100566072898244
 l.pValue; // =&gt; 0.006727172585530287</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-e/estimated_cdf.html"><code>estimated_cdf</code></a> builds the empirical survival curve.</p>
 </div>
 </body>

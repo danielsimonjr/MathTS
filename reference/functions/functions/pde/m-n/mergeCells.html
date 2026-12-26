@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; mergeCells</div>
 </header>
-<h1>mergeCells</h1>
+<h1 id="mergecells">mergeCells</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-geometry/geometry-boolean.ts"><code>functions/src/pde/pde-geometry/geometry-boolean.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">mergeCells(gm: PDEGeometry, cellIDs?: readonly number[]): PDEGeometry</code></pre>
 <p><strong>See Also:</strong> <a href="../g-l/geometryIntersect.html"><code>geometryIntersect</code></a> · <a href="../g-l/geometrySubtract.html"><code>geometrySubtract</code></a> · <a href="../g-l/geometryUnion.html"><code>geometryUnion</code></a></p>
 <p>Merges neighbouring cells (or 2-D faces) of a geometry into one.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>mergeCells(gm, cellIDs?)</code> merges the listed IDs — every cell by default — into one; the merged cell is renumbered and comes last in 3-D, and IDs keep 1-based addressing.</li><li><code>cellIDs</code> needs two or more IDs that share faces (an unknown ID or a disconnected set throws <code>RangeError</code>); a void cell cannot be merged.</li><li>Stacked prisms over one base stay prisms; other merged shapes become a polyhedron.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const a = fegeometry({ shape: 'rectangle', x: [0, 2], y: [0, 1] });
 const b = fegeometry({ shape: 'rectangle', x: [1, 3], y: [0, 1] });
 const u = geometryUnion(a, b, { KeepBoundaries: true });
 geometryArea(mergeCells(u)); // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g-l/geometryUnion.html"><code>geometryUnion</code></a> with <code>KeepBoundaries</code> sets the cells up, and <a href="../a-d/deleteCell.html"><code>deleteCell</code></a> removes one instead.</p>
 </div>
 </body>

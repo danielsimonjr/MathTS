@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; binomialMod</div>
 </header>
-<h1>binomialMod</h1>
+<h1 id="binomialmod">binomialMod</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/sequences.ts"><code>functions/src/numbertheory/sequences.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">binomialMod(n: bigint, k: bigint, p: bigint): bigint</code></pre>
 <p><strong>See Also:</strong> <a href="../c-e/compositionsGen.html"><code>compositionsGen</code></a> · <a href="../c-e/delannoy.html"><code>delannoy</code></a> · <a href="../c-e/eulerianNumber.html"><code>eulerianNumber</code></a> · <a href="../f-h/grayCode.html"><code>grayCode</code></a> · <a href="../i-l/integerPartitionsGen.html"><code>integerPartitionsGen</code></a> · <a href="../i-l/lahNumber.html"><code>lahNumber</code></a> · <a href="../m-o/motzkin.html"><code>motzkin</code></a> · <a href="../m-o/narayana.html"><code>narayana</code></a></p>
 <p>Compute a binomial coefficient modulo a prime by Lucas' theorem.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>binomialMod(n, k, p)</code> returns <code>C(n, k) mod p</code> for bigint arguments and a prime modulus <code>p</code>.</li><li>It reduces <code>n</code> and <code>k</code> in base <code>p</code> and multiplies the small binomial coefficients digit by digit.</li><li><code>p</code> must be prime and at most <code>Number.MAX_SAFE_INTEGER</code>; <code>k &lt; 0</code> or <code>k &gt; n</code> gives 0.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">binomialMod(10n, 3n, 7n); // =&gt; 1n
 binomialMod(10n, 11n, 7n); // =&gt; 0n</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">binomialMod(1000n, 500n, 13n); // =&gt; 0n</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><code>binomial</code> for the ordinary coefficient and <a href="../m-o/modPow.html"><code>modPow</code></a> for related modular arithmetic.</p>
 </div>
 </body>

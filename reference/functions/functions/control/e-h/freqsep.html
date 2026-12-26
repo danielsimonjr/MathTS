@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; freqsep</div>
 </header>
-<h1>freqsep</h1>
+<h1 id="freqsep">freqsep</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/state-realizations/separation.ts"><code>functions/src/control/state-realizations/separation.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">freqsep(sys: LtiModelInput, fcut: number): FreqsepResult</code></pre>
 <p><strong>See Also:</strong> <a href="../l-m/modalsep.html"><code>modalsep</code></a> · <a href="../l-m/modsep.html"><code>modsep</code></a> · <a href="../s-1/stabsep.html"><code>stabsep</code></a></p>
 <p>Slow and fast additive decomposition of a model.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Modes with a natural frequency below <code>fcut</code> rad/s go to the slow part, which also carries the static gain.</li><li>Returns <code>{ slow, fast }</code>.</li><li><code>fcut</code> must be positive, or the call throws.</li><li>A fast state at <code>-100</code> separates from a slow state at <code>-1</code> at a cutoff of <code>10</code> rad/s.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">freqsep(
   ss(
     [
@@ -72,7 +72,7 @@ th { background: var(--surface); }
   ),
   10
 ).slow.A; // =&gt; [[-1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-1/stabsep.html"><code>stabsep</code></a>, <a href="../l-m/modalsep.html"><code>modalsep</code></a>, <a href="../a-c/balred.html"><code>balred</code></a>.</p>
 </div>
 </body>

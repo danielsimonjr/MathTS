@@ -48,20 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; grayToRgb</div>
 </header>
-<h1>grayToRgb</h1>
+<h1 id="graytorgb">grayToRgb</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathimage/plane-edit.ts"><code>functions/src/image/img-mathimage/plane-edit.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathimage/plane-edit.ts"><code>image/src/img-mathimage/plane-edit.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">grayToRgb(M: Image2D, colormap: Image2D, options?: GrayToRgbOptions &amp; { packed?: false }): Image3D
-grayToRgb(M: Image2D, colormap: Image2D, options: GrayToRgbOptions &amp; { packed: true }): Image2D
-grayToRgb(M: Image2D, colormap: Image2D, options: GrayToRgbOptions = {}): ColorPlanes</code></pre>
+<pre><code class="language-ts">grayToRgb(M: Image2D, colormap: Image2D, options?: GrayToRgbOptions &amp; { packed?: false; }): Image3D
+grayToRgb(M: Image2D, colormap: Image2D, options: GrayToRgbOptions &amp; { packed: true; }): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="../d-e/extractColorPlane.html"><code>extractColorPlane</code></a> · <a href="../h/horzflip.html"><code>horzflip</code></a> · <a href="../i-1/imageBinarize.html"><code>imageBinarize</code></a> · <a href="../i-2/imageScale.html"><code>imageScale</code></a> · <a href="../i-3/imageThreshold.html"><code>imageThreshold</code></a> · <a href="../i-3/imageTranslate.html"><code>imageTranslate</code></a> · <a href="../n-q/putregion.html"><code>putregion</code></a> · <a href="../r/rgbToGray.html"><code>rgbToGray</code></a></p>
 <p>Maps gray levels through a colour map (Mathcad <code>gray_to_rgb</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>grayToRgb(M, colormap, options?)</code> reads each map row as <code>[level, r, g, b]</code> (levels must strictly increase) and linearly interpolates the RGB triple in the level interval that a pixel falls into; the example below shows the <code>t = 1/5</code> blend between the two rows.</li><li><code>options.packed: true</code> returns Mathcad's <code>rows x 3 cols</code> matrix instead of an <code>H x W x 3</code> image.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A value one fifth between the two levels.</p>
 <pre><code class="language-ts">grayToRgb(
   [[1]],
@@ -70,7 +69,7 @@ grayToRgb(M: Image2D, colormap: Image2D, options: GrayToRgbOptions = {}): ColorP
     [5, 0, 0, 255],
   ]
 ); // =&gt; [[[204,0,51]]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r/rgbToGray.html"><code>rgbToGray</code></a> converts the other way, and <a href="../i-3/imapplymatrix.html"><code>imapplymatrix</code></a> is a fixed linear channel map.</p>
 </div>
 </body>

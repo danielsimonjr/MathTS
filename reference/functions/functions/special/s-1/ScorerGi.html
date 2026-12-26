@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; ScorerGi</div>
 </header>
-<h1>ScorerGi</h1>
+<h1 id="scorergi">ScorerGi</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/bessel/scorer-weber.ts"><code>functions/src/special/bessel/scorer-weber.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,15 +58,15 @@ ScorerGi(z: Complex): Complex
 ScorerGi(z: number | Complex): number | Complex</code></pre>
 <p><strong>See Also:</strong> <a href="ScorerGiPrime.html"><code>ScorerGiPrime</code></a> · <a href="ScorerHi.html"><code>ScorerHi</code></a> · <a href="ScorerHiPrime.html"><code>ScorerHiPrime</code></a> · <a href="../w/WeberE.html"><code>WeberE</code></a></p>
 <p>Scorer function <code>Gi(z)</code>, the decaying solution of <code>w'' - z w = -1/pi</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>Gi(z) + Hi(z) = Bi(z)</code> for every <code>z</code>; Wolfram <code>ScorerGi</code>, DLMF section 9.12. It decays like <code>1 / (pi z)</code> for large positive <code>z</code>.</li><li>The plane splits into sectors: <code>Hi</code> comes from double-exponential quadrature of its integral only where the exponent decays without cancellation, and the connection formulas with the Airy functions carry the rest, each in the sector where its terms do not cancel.</li><li>A real argument gives a <code>number</code>, a <code>Complex</code> argument a <code>Complex</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ScorerGi(0); // =&gt; 0.2049755424820003
 ScorerGi(1); // =&gt; 0.235218439810438</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">ScorerGi(0) + ScorerHi(0); // =&gt; 0.6149266274460009</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="ScorerHi.html"><code>ScorerHi</code></a>, <a href="ScorerGiPrime.html"><code>ScorerGiPrime</code></a>.</p>
 </div>
 </body>

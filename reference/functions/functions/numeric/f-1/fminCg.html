@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; fminCg</div>
 </header>
-<h1>fminCg</h1>
+<h1 id="fmincg">fminCg</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/optimize/unconstrained.ts"><code>functions/src/numeric/optimize/unconstrained.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">fminCg(f: (x: number[]) =&gt; number, x0: readonly number[], opts: FminCgOptions = {}): OptimizeResult</code></pre>
 <p><strong>See Also:</strong> <a href="fminLbfgsB.html"><code>fminLbfgsB</code></a> · <a href="fminNcg.html"><code>fminNcg</code></a> · <a href="fminPowell.html"><code>fminPowell</code></a> · <a href="fminTnc.html"><code>fminTnc</code></a> · <a href="../f-2/fminunc.html"><code>fminunc</code></a></p>
 <p>Nonlinear conjugate-gradient minimization (SciPy <code>fmin_cg</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fminCg(f, x0, opts?)</code> minimizes the smooth objective with Polak-Ribiere+ conjugate-gradient steps and a strong-Wolfe line search (<code>opts.c1</code> default <code>1e-4</code>, <code>opts.c2</code> default <code>0.4</code>), returning an <code>OptimizeResult</code>.</li><li><code>opts.grad</code> (alias <code>jac</code>) supplies the analytic gradient; the default is a finite-difference gradient. <code>gtol</code>/<code>tol</code> (gradient tolerance) and <code>maxiter</code> bound the run.</li><li>One gradient evaluation per iteration keeps memory at two vectors, which suits large unconstrained problems.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = fminCg((x) =&gt; (x[0] - 2) ** 2 + (x[1] + 1) ** 2, [0, 0]);
 r.x; // =&gt; [2.0000000000073337, -0.9999999999853326]
 r.success; // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><a href="fminNcg.html"><code>fminNcg</code></a> adds Newton corrections, <a href="../b-1/bfgs.html"><code>bfgs</code></a> stores the Hessian approximation, and <code>fminLbfgsB</code> caps memory on box constraints.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="fminNcg.html"><code>fminNcg</code></a> adds Newton corrections, <a href="../b-1/bfgs.html"><code>bfgs</code></a> stores the Hessian approximation, and <a href="fminLbfgsB.html"><code>fminLbfgsB</code></a> caps memory on box constraints.</p>
 </div>
 </body>
 </html>

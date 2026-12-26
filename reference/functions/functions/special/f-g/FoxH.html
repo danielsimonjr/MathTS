@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; FoxH</div>
 </header>
-<h1>FoxH</h1>
+<h1 id="foxh">FoxH</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/integrals-and-elliptic/meijer-fox.ts"><code>functions/src/special/integrals-and-elliptic/meijer-fox.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,11 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">FoxH(aPairs: FoxHParamPair, bPairs: FoxHParamPair, z: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="../m-1/MeijerG.html"><code>MeijerG</code></a> · <a href="../m-1/meijerG-2.html"><code>meijerG</code></a></p>
 <p>Fox H-function <code>H_{p,q}^{m,n}(z)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Wolfram <code>FoxH</code> with the nested-pair convention: <code>FoxH([[[a1, A1], ...], [ ...]], [[[b1, B1], ...], [ ...]], z)</code>, the four lists holding <code>(a_n, A_n)</code> pairs, the rest of the upper parameters, the <code>(b_m, B_m)</code> pairs and the rest of the lower ones. Scaling parameters must be positive and <code>z</code> a finite positive real.</li><li>All scaling parameters 1 reduce it to <code>MeijerG</code>.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">FoxH([[[1, 1]], []], [[[1, 1]], []], 2); // =&gt; 0.666666666666667</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m-1/meijerG-2.html"><code>meijerG</code></a>.</p>
 </div>
 </body>

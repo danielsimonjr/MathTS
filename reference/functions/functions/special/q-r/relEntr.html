@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; relEntr</div>
 </header>
-<h1>relEntr</h1>
+<h1 id="relentr">relEntr</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/stable-scalars.ts"><code>functions/src/special/gamma-zeta/stable-scalars.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -60,11 +60,14 @@ relEntr(x: readonly number[], y: number | readonly number[]): number[]
 relEntr(x: number, y: readonly number[]): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../l/logExpit.html"><code>logExpit</code></a> · <a href="../m-2/multigammaln.html"><code>multigammaln</code></a> · <a href="../n-o/ndtriExp.html"><code>ndtriExp</code></a> · <a href="../p/powm1.html"><code>powm1</code></a> · <a href="../p/pseudoHuber.html"><code>pseudoHuber</code></a> · <a href="radian.html"><code>radian</code></a> · <a href="rgamma.html"><code>rgamma</code></a></p>
 <p>Relative entropy <code>x ln(x / y)</code>, element by element.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>0</code> at <code>x = 0</code> with <code>y &gt;= 0</code>; <code>Infinity</code> when <code>x &lt; 0</code>, <code>y &lt; 0</code>, or <code>y = 0</code> with <code>x &gt; 0</code> (<code>scipy.special.rel_entr</code>).</li><li>The sum over probability vectors is the Kullback-Leibler divergence; the statistics <code>klDiv</code> adds the term <code>-x + y</code> to this kernel.</li><li>Accepts numbers or flat vectors of equal shape.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">relEntr(0.5, 0.9); // =&gt; -0.29389333245105953
 relEntr(0, 0.9); // =&gt; 0</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../../statistics/distribution-functions/f-k/klDiv.html"><code>klDiv</code></a> adds the correction <code>y − x</code> to the relative entropy term.</p>
 </div>
 </body>
 </html>

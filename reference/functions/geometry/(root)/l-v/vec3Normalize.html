@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">(root)</a> &rsaquo; vec3Normalize</div>
 </header>
-<h1>vec3Normalize</h1>
+<h1 id="vec3normalize">vec3Normalize</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/kernels.generated.ts"><code>geometry/src/kernels.generated.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">vec3Normalize(out: Out, a: In, outOff?: number, aOff?: number): Out</code></pre>
 <p><strong>See Also:</strong> <a href="mat3Inverse.html"><code>mat3Inverse</code></a> · <a href="mat3MulVec.html"><code>mat3MulVec</code></a> · <a href="mat3Multiply.html"><code>mat3Multiply</code></a> · <a href="mat3Transpose.html"><code>mat3Transpose</code></a> · <a href="quatConjugate.html"><code>quatConjugate</code></a> · <a href="quatIntegrate.html"><code>quatIntegrate</code></a> · <a href="quatMultiply.html"><code>quatMultiply</code></a> · <a href="quatNormalize.html"><code>quatNormalize</code></a></p>
 <p>Normalizes a 3-vector to unit length, in place.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Writes <code>a / vec3Length(a)</code> to <code>out</code> at <code>outOff</code>; <code>out</code> can be the same array as <code>a</code>.</li><li>One square root and three divisions; off-range magnitudes fall back to <code>Math.hypot</code>.</li><li>The zero vector divides <code>0</code> by <code>0</code>: every component becomes NaN.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">vec3Normalize([0, 0, 0], [2, 3, 6]); // =&gt; [0.2857142857142857, 0.42857142857142855, 0.8571428571428571]</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <ul><li>The zero vector yields NaN components, not an error:</li></ul>
 <pre><code class="language-ts">Number.isNaN(vec3Normalize([0, 0, 0], [0, 0, 0])[0]); // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>vec3Length</code> supplies the divisor; <code>vec2Normalize</code> and <code>quatNormalize</code> follow the same pattern.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="vec3Length.html"><code>vec3Length</code></a> supplies the divisor; <a href="vec2Normalize.html"><code>vec2Normalize</code></a> and <a href="quatNormalize.html"><code>quatNormalize</code></a> follow the same pattern.</p>
 </div>
 </body>
 </html>

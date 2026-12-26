@@ -48,10 +48,11 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; chebyshevT</div>
 </header>
-<h1>chebyshevT</h1>
+<h1 id="chebyshevt">chebyshevT</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/special/orthogonal-polynomials.ts"><code>functions/src/typed/special/orthogonal-polynomials.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
+<p><strong>Optional dispatch:</strong> WASM (<code>chebyshev_t_ptr</code>). Availability depends on the input and runtime policy.</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">chebyshevT(args_0: number, args_1: number): number
 chebyshevT(args_0: number, args_1: Float64Array&lt;ArrayBufferLike&gt;): Float64Array&lt;ArrayBufferLike&gt;
@@ -59,13 +60,13 @@ chebyshevT(args_0: number, args_1: string): string
 chebyshevT(...args: unknown[]): string | number | number[] | Float64Array&lt;ArrayBufferLike&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="../a-2/assocLegendreP.html"><code>assocLegendreP</code></a> · <a href="../b-1/bernstein.html"><code>bernstein</code></a> · <a href="../b-1/bernsteinMatrix.html"><code>bernsteinMatrix</code></a> · <a href="chebyshevU-2.html"><code>chebyshevU</code></a> · <a href="../h-2/hermiteH.html"><code>hermiteH</code></a> · <a href="../l-1/laguerreL.html"><code>laguerreL</code></a> · <a href="../l-2/legendre.html"><code>legendre</code></a> · <a href="../l-2/legendreP.html"><code>legendreP</code></a></p>
 <p>Chebyshev polynomial of the first kind <code>T_n(x)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>n</code> — Degree (arrays of degrees and points supported).</li><li><code>x</code> — Evaluation point.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">chebyshevT(2, 0.5); // =&gt; -0.5</code></pre>
-<h2>See Also</h2>
-<p><a href="../c-1/ChebyshevU.html"><code>chebyshevU</code></a> is the second kind, <a href="../c-1/ChebyshevU.html"><code>ChebyshevU</code></a> the alias family.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="chebyshevU-2.html"><code>chebyshevU</code></a> is the second kind, <a href="../c-1/ChebyshevU.html"><code>ChebyshevU</code></a> the alias family.</p>
 </div>
 </body>
 </html>

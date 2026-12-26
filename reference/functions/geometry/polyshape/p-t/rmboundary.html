@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">polyshape</a> &rsaquo; rmboundary</div>
 </header>
-<h1>rmboundary</h1>
+<h1 id="rmboundary">rmboundary</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/polyshape/polyshape.ts"><code>geometry/src/polyshape/polyshape.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">rmboundary(ps: Polyshape, ids: number | readonly number[]): Polyshape</code></pre>
 <p><strong>See Also:</strong> <a href="../a-o/addboundary.html"><code>addboundary</code></a> · <a href="../a-o/boundary.html"><code>boundary</code></a> · <a href="../a-o/boundaryshape.html"><code>boundaryshape</code></a> · <a href="../a-o/holes.html"><code>holes</code></a> · <a href="../a-o/inpolygon.html"><code>inpolygon</code></a> · <a href="../a-o/isInterior.html"><code>isInterior</code></a> · <a href="../a-o/ishole.html"><code>ishole</code></a> · <a href="../a-o/isinterior-2.html"><code>isinterior</code></a></p>
 <p>Removes one or more boundary rings from a polyshape.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rmboundary(ps, ids)</code> takes one index or an index array and rebuilds the polyshape without those boundaries; out-of-range or non-integer ids throw.</li><li>Removing a ring can merge or disconnect the surface: the result re-simplifies, so a shared hole's parent can disappear.</li><li>The surviving boundaries keep their relative order.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const withHole = polyshape([
   [0, 0],
   [4, 0],
@@ -73,8 +73,8 @@ th { background: var(--surface); }
 ]);
 rmboundary(withHole, 1).area(); // =&gt; 12</code></pre>
 <p>Dropping the hole boundary restores the full rectangle area.</p>
-<h2>See Also</h2>
-<p><code>rmholes</code> removes every hole at once; <code>addboundary</code> is the add direction.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="rmholes.html"><code>rmholes</code></a> removes every hole at once; <a href="../a-o/addboundary.html"><code>addboundary</code></a> is the add direction.</p>
 </div>
 </body>
 </html>

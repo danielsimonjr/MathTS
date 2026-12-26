@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">finance</a> &rsaquo; FinancialDerivative</div>
 </header>
-<h1>FinancialDerivative</h1>
+<h1 id="financialderivative">FinancialDerivative</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/finance/instruments.ts"><code>functions/src/finance/instruments.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -59,24 +59,24 @@ FinancialDerivative(instrument: DerivativeInstrument, params: DerivativeParams, 
 FinancialDerivative(instrument: DerivativeInstrument, params: DerivativeParams, market: DerivativeMarket, property: DerivativeProperty | 'All' | 'Greeks' | readonly DerivativeProperty[] = 'Value'): number | number[] | DerivativeGreeks</code></pre>
 <p><strong>See Also:</strong> <a href="FinancialBond.html"><code>FinancialBond</code></a></p>
 <p>Price a European or American option and compute its Greeks (Wolfram <code>FinancialDerivative</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>European vanilla options use closed-form Black-Scholes-Merton; <code>'CashOrNothing'</code> digital options have exact formulas.</li><li>American vanilla options use a Cox-Ross-Rubinstein binomial tree.</li><li><code>'All'</code>/<code>'Greeks'</code> return the full <code>DerivativeGreeks</code> bundle; a single property name returns a scalar.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">FinancialDerivative(
   ['European', 'Call'],
   { strikePrice: 100, expiration: 1 },
   { currentPrice: 100, interestRate: 0.05, volatility: 0.2 }
 ); // =&gt; 10.450583572185565</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">FinancialDerivative(
   ['European', 'Call'],
   { strikePrice: 100, expiration: 1 },
   { currentPrice: 100, interestRate: 0.05, volatility: 0.2 },
   'Delta'
 ); // =&gt; 0.6368306511756191</code></pre>
-<h2>See Also</h2>
-<p><code>FinancialBond</code>, <code>TimeValue</code>, and <code>MortalityData</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="FinancialBond.html"><code>FinancialBond</code></a>, <a href="../p-t/TimeValue.html"><code>TimeValue</code></a>, and <a href="MortalityData.html"><code>MortalityData</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; concaveHullMesh</div>
 </header>
-<h1>concaveHullMesh</h1>
+<h1 id="concavehullmesh">concaveHullMesh</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/meshes-polyhedra.ts"><code>geometry/src/regions/meshes-polyhedra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">concaveHullMesh(points: readonly (readonly number[])[], alpha?: number): DiscreteMeshRegionObject</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/adjacentMeshCells.html"><code>adjacentMeshCells</code></a> · <a href="../a-b/arrayMesh.html"><code>arrayMesh</code></a> · <a href="../a-b/augmentedPolyhedron.html"><code>augmentedPolyhedron</code></a> · <a href="../a-b/beveledPolyhedron.html"><code>beveledPolyhedron</code></a> · <a href="../a-b/boundaryDiscretizeRegion.html"><code>boundaryDiscretizeRegion</code></a> · <a href="../a-b/boundaryMesh.html"><code>boundaryMesh</code></a> · <a href="canonicalizePolyhedron.html"><code>canonicalizePolyhedron</code></a> · <a href="connectedMeshComponents.html"><code>connectedMeshComponents</code></a></p>
 <p>2-D concave hull (alpha-shape) mesh of a point set (Mathematica <code>ConcaveHullMesh</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Builds on the Delaunay triangulation filtered by a circumradius cutoff <code>alpha</code>. When <code>alpha</code> is omitted, the smallest value keeping the triangulation connected is chosen (or the full Delaunay hull for three points).</li><li>Returns a <code>MeshRegion</code> of the kept triangles; interior points never appear on the hull.</li><li>Requires at least 3 distinct 2-D points.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const hull = concaveHullMesh(
   [
     [0, 0],
@@ -73,8 +73,8 @@ th { background: var(--surface); }
 );
 hull.kind; // =&gt; &quot;mesh&quot;
 meshCellCount(hull); // =&gt; [6, 3, 1]</code></pre>
-<h2>See Also</h2>
-<p><code>alphaShape</code> (the triangulation filter), <code>convexPolyhedronQ</code>, and <code>reconstructionMesh</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../hulls-tessellation/a-v/alphaShape.html"><code>alphaShape</code></a> (the triangulation filter), <a href="convexPolyhedronQ.html"><code>convexPolyhedronQ</code></a>, and <a href="../r-1/reconstructionMesh.html"><code>reconstructionMesh</code></a>.</p>
 </div>
 </body>
 </html>

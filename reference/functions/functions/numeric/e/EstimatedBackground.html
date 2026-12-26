@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; EstimatedBackground</div>
 </header>
-<h1>EstimatedBackground</h1>
+<h1 id="estimatedbackground">EstimatedBackground</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/surfaces-and-smoothing.ts"><code>functions/src/numeric/splines-and-interpolation/surfaces-and-smoothing.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">EstimatedBackground(data: SplineVectorInput, scale?: number, options: EstimatedBackgroundOptions = {}): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../d/datastats.html"><code>datastats</code></a> · <a href="../f-2/franke.html"><code>franke</code></a> · <a href="../s-2/smooth.html"><code>smooth</code></a></p>
 <p>Smooth underlying background of a 1-D signal (Mathematica <code>EstimatedBackground</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>EstimatedBackground(data, scale?, options?)</code> strips positive peaks of half-width up to <code>scale</code> samples (default <code>max(2, floor(data.length / 10))</code>) and returns the background as a vector the length of <code>data</code>.</li><li>The default method is decreasing-window SNIP clipping (Morhac 1997), which preserves smooth polynomial baselines; <code>{ method: 'als' }</code> switches to asymmetric least squares (Eilers &amp; Boelens 2005) with its <code>lambda</code> and <code>asymmetry</code> weights, and <code>lls</code> selects the log-log-squares variant.</li><li>The data must be a finite 1-D vector and <code>scale</code> a positive integer-like sample count.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A single spike collapses onto the flat baseline:</p>
 <pre><code class="language-ts">EstimatedBackground([1, 1, 1, 10, 1, 1, 1], 2); // =&gt; [1, 1, 1, 1, 1, 1, 1]</code></pre>
 <p>The ALS estimate rides slightly above the baseline near the spike:</p>
-<pre><code class="language-ts">EstimatedBackground([1, 1, 1, 10, 1, 1, 1], 2, { method: 'als' }).map((v) =&gt; +v.toFixed(9));
-// =&gt; [1.01512505, 1.015126098, 1.015126996, 1.015127446, 1.015126996, 1.015126098, 1.01512505]</code></pre>
-<h2>See Also</h2>
-<p>[<code>csaps</code>(../c-1/csaps.md) smooths without peak asymmetry, and <code>pspline</code> fits the smoother that ALS approximates.</p>
+<pre><code class="language-ts">EstimatedBackground([1, 1, 1, 10, 1, 1, 1], 2, { method: 'als' }).map((v) =&gt; +v.toFixed(9)); // =&gt; [1.01512505, 1.015126098, 1.015126996, 1.015127446, 1.015126996, 1.015126098, 1.01512505]</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../c-1/csaps.html"><code>csaps</code></a> smooths without peak asymmetry, and <a href="../p/pspline.html"><code>pspline</code></a> fits the smoother that ALS approximates.</p>
 </div>
 </body>
 </html>

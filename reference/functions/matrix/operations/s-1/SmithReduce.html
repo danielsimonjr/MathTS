@@ -48,26 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; SmithReduce</div>
 </header>
-<h1>SmithReduce</h1>
+<h1 id="smithreduce">SmithReduce</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/exact-forms/integer-forms.ts"><code>matrix/src/operations/exact-forms/integer-forms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">SmithReduce(A: IntegerMatrixInput): bigint[][]</code></pre>
-<p><strong>See Also:</strong> <a href="../g-i/HermiteDecomposition.html"><code>HermiteDecomposition</code></a> · <a href="../g-i/HermiteReduce.html"><code>HermiteReduce</code></a> · <a href="SmithDecomposition.html"><code>SmithDecomposition</code></a></p>
+<p><strong>See Also:</strong> <a href="../f-h/HermiteDecomposition.html"><code>HermiteDecomposition</code></a> · <a href="../f-h/HermiteReduce.html"><code>HermiteReduce</code></a> · <a href="SmithDecomposition.html"><code>SmithDecomposition</code></a></p>
 <p>Return the Smith normal form of an integer matrix.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>SmithReduce(A)</code> returns the diagonal invariant-factor matrix <code>S</code> with <code>U·A·V = S</code> for unimodular <code>U</code>, <code>V</code>; see <a href="SmithDecomposition.html"><code>SmithDecomposition</code></a> for the transformations.</li></ul>
-<h2>Options</h2>
-<ul><li>None.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">SmithReduce([
   [6, 0],
   [0, 4],
 ]); // =&gt; [[2n, 0n], [0n, 12n]]</code></pre>
-<h2>See Also</h2>
-<p><a href="SmithDecomposition.html"><code>SmithDecomposition</code></a> adds the transformations, and <a href="../g-i/HermiteReduce.html"><code>HermiteReduce</code></a> gives the one-sided form.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="SmithDecomposition.html"><code>SmithDecomposition</code></a> adds the transformations, and <a href="../f-h/HermiteReduce.html"><code>HermiteReduce</code></a> gives the one-sided form.</p>
 </div>
 </body>
 </html>

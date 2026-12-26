@@ -48,10 +48,11 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">trig-dispatch</a> &rsaquo; atanh</div>
 </header>
-<h1>atanh</h1>
+<h1 id="atanh">atanh</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-trigonometry"><code>@danielsimonjr/mathts-trigonometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/trigonometry/src/trig-dispatch/trigonometry.ts"><code>trigonometry/src/trig-dispatch/trigonometry.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
+<p><strong>Optional dispatch:</strong> WASM (<code>array_atanh_ptr</code>). Availability depends on the input and runtime policy.</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">atanh(a: number): number | Complex
 atanh(a: Complex): Complex
@@ -60,19 +61,22 @@ atanh(a: NumberTypedArray): Float64Array
 atanh(a: number[]): (number | Complex)[]
 atanh(a: number[][]): (number | Complex)[][]
 atanh(a: readonly ElementwiseLeaf[]): unknown[]
-atanh(a: DenseMatrix): DenseMatrix | (number | Complex)[][]</code></pre>
+atanh(a: DenseMatrix): DenseMatrix | (number | Complex)[][]
+atanh(a: SparseMatrix): SparseMatrix | (number | Complex)[][]
+atanh(a: Fraction): number | Complex
+atanh(a: unknown): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="acos.html"><code>acos</code></a> · <a href="acosh.html"><code>acosh</code></a> · <a href="acot.html"><code>acot</code></a> · <a href="acsc.html"><code>acsc</code></a> · <a href="asec.html"><code>asec</code></a> · <a href="asin.html"><code>asin</code></a> · <a href="asinh.html"><code>asinh</code></a> · <a href="atan.html"><code>atan</code></a></p>
 <p>Inverse hyperbolic tangent in radians.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>A real argument in <code>(-1, 1)</code> returns <code>Math.atanh(x)</code>; a real argument with <code>|x| &gt;= 1</code> promotes to <code>Complex</code>.</li><li>A <code>Complex</code> argument returns the complex inverse hyperbolic tangent.</li><li><code>BigNumber</code> arguments return the value at the configured precision.</li><li><code>Float64Array</code> inputs return <code>NaN</code> outside <code>(-1, 1)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">atanh(0); // =&gt; 0
 atanh(0.5); // =&gt; 0.5493061443340548</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">Math.atanh(0.5) === atanh(0.5); // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>asinh</code>, <code>acosh</code>, and <code>tan</code> for the forward tangent.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="asinh.html"><code>asinh</code></a>, <a href="acosh.html"><code>acosh</code></a>, and <a href="../t/tan.html"><code>tan</code></a> for the forward tangent.</p>
 </div>
 </body>
 </html>

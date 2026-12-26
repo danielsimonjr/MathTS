@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; logitMarginLoss</div>
 </header>
-<h1>logitMarginLoss</h1>
+<h1 id="logitmarginloss">logitMarginLoss</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/scalar-losses.ts"><code>functions/src/scalar/scalar-losses.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">logitMarginLoss(): ScalarLossDescriptor</code></pre>
 <p><strong>See Also:</strong> <a href="../a-f/dwdMarginLoss.html"><code>dwdMarginLoss</code></a> · <a href="../a-f/epsilonInsLoss.html"><code>epsilonInsLoss</code></a> · <a href="../a-f/expLoss.html"><code>expLoss</code></a> · <a href="hingeLoss.html"><code>hingeLoss</code></a> · <a href="huberLoss.html"><code>huberLoss</code></a> · <a href="l1DistLoss.html"><code>l1DistLoss</code></a> · <a href="l1EpsilonInsLoss.html"><code>l1EpsilonInsLoss</code></a> · <a href="l1HingeLoss.html"><code>l1HingeLoss</code></a></p>
 <p>Logistic margin loss as a <code>ScalarLossDescriptor</code> (<code>LossFunctions.LogitMarginLoss()</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>L(a) = ln(1 + exp(-a))</code> where <code>a = obs * pred</code> and <code>obs ∈ {-1, +1}</code>; the classic logistic-regression loss on the margin.</li><li>The descriptor is <code>{ name: 'logit-margin', kind: 'margin', differentiable: true, value, deriv }</code>; the derivative is <code>-obs / (1 + exp(a))</code>, evaluated with a stable form so a large margin does not overflow <code>exp</code>.</li><li><code>value(pred, obs, weight?)</code> and <code>deriv(pred, obs, weight?)</code> multiply by an optional <code>weight</code> (default <code>1</code>).</li><li>Pass the descriptor as <code>options.loss</code> to <code>fitScalarParameters</code> or <code>searchScalars</code>; the plain string <code>'logit-margin'</code> is equivalent.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">logitMarginLoss().name; // =&gt; 'logit-margin'
 logitMarginLoss().value(0.5, 1); // =&gt; 0.4740769841801067
 logitMarginLoss().value(2, 1); // =&gt; 0.1269280110429725
 logitMarginLoss().value(0, 1); // =&gt; Math.LN2</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">logitMarginLoss().deriv(0.5, 1); // =&gt; -0.37754066879814546
 logitMarginLoss().kind; // =&gt; 'margin'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="logitDistLoss.html"><code>logitDistLoss</code></a> for the distance counterpart and <a href="../p-s/sigmoidLoss.html"><code>sigmoidLoss</code></a>.</p>
 </div>
 </body>

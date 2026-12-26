@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; freqresp</div>
 </header>
-<h1>freqresp</h1>
+<h1 id="freqresp">freqresp</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/frequency.ts"><code>functions/src/control/frequency.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">freqresp(system: LtiModelInput, w?: ControlVectorInput, n = 10000): FreqRespResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a-c/allmargin.html"><code>allmargin</code></a> · <a href="../a-c/bode.html"><code>bode</code></a> · <a href="../a-c/controlFreqs.html"><code>controlFreqs</code></a> · <a href="../d/dbode.html"><code>dbode</code></a> · <a href="../d/dfreqresp.html"><code>dfreqresp</code></a> · <a href="../l-m/margin.html"><code>margin</code></a></p>
 <p>Complex frequency response of a continuous-time model at the frequencies <code>jw</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>w</code> is in rad/s, and <code>n</code> sets the number of log-spaced frequencies when <code>w</code> is omitted and defaults to <code>10000</code>.</li><li>Returns <code>{ w, H }</code>, the frequencies and the complex responses.</li><li>A discrete-time model, or one that is not single-input single-output, throws <code>RangeError</code>.</li><li><a href="../a-c/controlFreqs.html"><code>controlFreqs</code></a> takes polynomial coefficients instead of a model.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = freqresp(lti([1], [1, 1]), [0.1, 1, 10]);
 r.w; // =&gt; [0.1,1,10]
 r.H.length; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-c/controlFreqs.html"><code>controlFreqs</code></a>, <a href="../d/dfreqresp.html"><code>dfreqresp</code></a>, <a href="evalfr.html"><code>evalfr</code></a>, <a href="frd.html"><code>frd</code></a>.</p>
 </div>
 </body>

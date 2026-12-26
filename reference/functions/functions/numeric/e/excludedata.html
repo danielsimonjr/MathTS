@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; excludedata</div>
 </header>
-<h1>excludedata</h1>
+<h1 id="excludedata">excludedata</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/regression-fits/data-screening.ts"><code>functions/src/numeric/regression-fits/data-screening.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">excludedata(x: SplineVectorInput, y: SplineVectorInput, rule: ExcludeRule): boolean[]</code></pre>
 <p><strong>See Also:</strong> <a href="../g-h/Grubbs.html"><code>Grubbs</code></a> · <a href="../g-h/GrubbsClassic.html"><code>GrubbsClassic</code></a> · <a href="../t-w/ThreeSigma.html"><code>ThreeSigma</code></a> · <a href="../f-1/filterNaN.html"><code>filterNaN</code></a> · <a href="../l-1/localmax.html"><code>localmax</code></a> · <a href="../l-1/localmin.html"><code>localmin</code></a> · <a href="../m/markNaN.html"><code>markNaN</code></a> · <a href="../m/matchNaN.html"><code>matchNaN</code></a></p>
 <p>Mark points to leave out of a fit (MATLAB <code>excludedata</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>excludedata(x, y, rule)</code> returns a mask with <code>true</code> for each excluded point, shaped for the <code>exclude</code> option of <code>fitCurve</code>; one rule per call: <code>{ box: [xmin, xmax, ymin, ymax] }</code>, <code>{ domain: [xmin, xmax] }</code>, <code>{ range: [ymin, ymax] }</code> or <code>{ indices: [...] }</code> (zero-based).</li><li>The box, domain and range rules keep what is inside their rectangle or interval; <code>indices</code> excludes exactly the listed points.</li><li>Surface data passes the same rules on the flattened column-major point lists.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Exclude values outside the band <code>[0, 10]</code>:</p>
 <pre><code class="language-ts">excludedata([1, 2, 3], [5, 50, 6], { range: [0, 10] }); // =&gt; [false, true, false]</code></pre>
 <p>Exclude by zero-based index:</p>
 <pre><code class="language-ts">excludedata([1, 2, 3, 4], [1, 4, 9, 16], { indices: [3] }); // =&gt; [false, false, false, true]</code></pre>
-<h2>See Also</h2>
-<p><code>fitCurve</code> consumes the mask, and <a href="../l-1/LeastSquaresFit.html"><code>LeastSquaresFit</code></a> weights points to the same end.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../f-1/fitCurve.html"><code>fitCurve</code></a> consumes the mask, and <a href="../l-1/LeastSquaresFit.html"><code>LeastSquaresFit</code></a> weights points to the same end.</p>
 </div>
 </body>
 </html>

@@ -48,26 +48,26 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">arith-dispatch</a> &rsaquo; initializePool</div>
 </header>
-<h1>initializePool</h1>
+<h1 id="initializepool">initializePool</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/arith-dispatch/pool-lifecycle.ts"><code>arithmetic/src/arith-dispatch/pool-lifecycle.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">function initializePool(): Promise&lt;void&gt;;</code></pre>
 <p><strong>See Also:</strong> <a href="getComputePool.html"><code>getComputePool</code></a> · <a href="../m-s/shouldParallelize.html"><code>shouldParallelize</code></a> · <a href="../t-v/terminatePool.html"><code>terminatePool</code></a></p>
-<p>Initialize the shared compute pool.</p>
-<h2>Details</h2>
-<ul><li><code>initializePool()</code> asynchronously calls <code>computePool.initialize()</code> and resolves when the pool is ready.</li><li>Call it before using parallel operations that require workers.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">typeof initializePool; // =&gt; 'function'</code></pre>
-<h3>Scope</h3>
-<pre><code class="language-ts">const pool = getComputePool();
-pool !== undefined; // =&gt; true</code></pre>
-<h3>Properties &amp; Relations</h3>
-<pre><code class="language-ts">initializePool.constructor.name; // =&gt; 'AsyncFunction'</code></pre>
-<h2>See Also</h2>
-<p><code>terminatePool</code>, <code>getComputePool</code>, and <code>shouldParallelize</code>.</p>
+<p>Prepare the shared compute pool for parallel work.</p>
+<h2 id="details">Details</h2>
+<ul><li>Await <code>initializePool()</code> before submitting work. After a shutdown, call it again to re-enable the pool.</li><li>Initialization starts the configured minimum number of workers. Further workers can start on demand.</li><li>Finish pending tasks before calling <code>terminatePool()</code> at the end of the batch.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<p>Check dispatch at the configured threshold with parallel execution enabled.</p>
+<pre><code class="language-ts">await initializePool();
+const threshold = getComputePool().getConfig().thresholdElements;
+const eligible = shouldParallelize(threshold);
+await terminatePool();
+eligible; // =&gt; true</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../t-v/terminatePool.html"><code>terminatePool</code></a>, <a href="getComputePool.html"><code>getComputePool</code></a>, and <a href="../m-s/shouldParallelize.html"><code>shouldParallelize</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; obsvf</div>
 </header>
-<h1>obsvf</h1>
+<h1 id="obsvf">obsvf</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/state-realizations/reduction.ts"><code>functions/src/control/state-realizations/reduction.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">obsvf(A: ControlMatrixInput, B: ControlMatrixInput, C: ControlMatrixInput, tol?: number): StaircaseFormResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a-c/balreal.html"><code>balreal</code></a> · <a href="../a-c/balred.html"><code>balred</code></a> · <a href="../a-c/ctrbf.html"><code>ctrbf</code></a> · <a href="../l-m/minreal.html"><code>minreal</code></a> · <a href="../l-m/modred.html"><code>modred</code></a> · <a href="../s-1/sminreal.html"><code>sminreal</code></a></p>
 <p>Observability staircase form.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>{ Abar, Bbar, Cbar, T, k }</code> with <code>Abar = T A T^T</code> and <code>Cbar = C T^T</code>.</li><li>The transformed pair <code>(Co, Ao)</code> is observable, and <code>T</code> is orthogonal.</li><li><code>k</code> reports the observability index per step, and <code>tol</code> is the relative rank tolerance, which defaults to <code>10 n eps</code>.</li><li>The index list reports one entry per observable step; for a two-state model whose states are all observable it is <code>[2]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">obsvf(
   [
     [1, 1],
@@ -74,7 +74,7 @@ th { background: var(--surface); }
     [0, 1],
   ]
 ).k; // =&gt; [2]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-c/ctrbf.html"><code>ctrbf</code></a>, <a href="../l-m/minreal.html"><code>minreal</code></a>, <a href="../s-1/sminreal.html"><code>sminreal</code></a>.</p>
 </div>
 </body>

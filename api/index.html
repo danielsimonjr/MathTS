@@ -43,14 +43,19 @@ ul { list-style: none; }
 <div class="container">
 <header>
   <h1>MathTS API Index</h1>
-  <p class="nav"><a href="../API.html">MathTS API index</a> · <a href="https://github.com/danielsimonjr/mathts#readme">Getting started</a></p>
+  <p class="nav"><a href="../API.html">MathTS API index</a> · <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/getting-started.md">Getting started</a></p>
   <p class="intro">Per-package API reference for the public MathTS packages. Each entry opens the page in the repository, where the export lists and usage notes are kept.</p>
 </header>
 <ul>
   <li class="entry">
     <a class="title" href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/API.md">MathTS public API index</a>
-    <p class="summary">Totals: **12,435** entries across 26 indexed surfaces. Excluded: 546 create* DI factories, 24 namespace aggregates, 1 default re-exports.</p>
+    <p class="summary">Totals: **12,940** entries across 31 indexed surfaces. Excluded: 546 create* DI factories, 24 namespace aggregates, 1 default re-exports.</p>
     <span class="file">docs/api/API.md</span>
+  </li>
+  <li class="entry">
+    <a class="title" href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/algebra.md">Algebra</a>
+    <p class="summary">Import from @danielsimonjr/mathts-algebra. Coefficients are exact. For rationals, use Fraction from @danielsimonjr/mathts-core.</p>
+    <span class="file">docs/api/algebra.md</span>
   </li>
   <li class="entry">
     <a class="title" href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/arithmetic.md">@danielsimonjr/mathts-arithmetic API Reference</a>
@@ -93,6 +98,11 @@ ul { list-style: none; }
     <span class="file">docs/api/functions.md</span>
   </li>
   <li class="entry">
+    <a class="title" href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/fusion.md">Fusion rings and modular categories</a>
+    <p class="summary">Import from @danielsimonjr/mathts-fusion. Simple objects are indexed from zero. Object zero is the tensor unit.</p>
+    <span class="file">docs/api/fusion.md</span>
+  </li>
+  <li class="entry">
     <a class="title" href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/geometry.md">@danielsimonjr/mathts-geometry API Reference</a>
     <p class="summary">Geometry, spatial queries and transforms for MathTS.</p>
     <span class="file">docs/api/geometry.md</span>
@@ -101,6 +111,26 @@ ul { list-style: none; }
     <a class="title" href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/gpu.md">@danielsimonjr/mathts-gpu API Reference</a>
     <p class="summary">Shared WebGPU foundation for MathTS: device/adapter lifecycle, buffer pooling, generic shader compile/cache, and capability detection.</p>
     <span class="file">docs/api/gpu.md</span>
+  </li>
+  <li class="entry">
+    <a class="title" href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/image.md">@danielsimonjr/mathts-image API reference</a>
+    <p class="summary">Install @danielsimonjr/mathts-image to use image processing on its own. Importing the same operations from @danielsimonjr/mathts-functions preserves their signatures and behavior.</p>
+    <span class="file">docs/api/image.md</span>
+  </li>
+  <li class="entry">
+    <a class="title" href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/knots.md">Oriented diagrams and link polynomials</a>
+    <p class="summary">See the [package guide](../../knots/README.md) for examples, conventions and limits.</p>
+    <span class="file">docs/api/knots.md</span>
+  </li>
+  <li class="entry">
+    <a class="title" href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/lean.md">Lean integration</a>
+    <p class="summary">**Live extraction compiles and runs outside code.** Only grant consent for reviewed sources in an isolated environment. The private [0.1.x function reference](../reference/lean.md) identifies which calls remain compatible across patch…</p>
+    <span class="file">docs/api/lean.md</span>
+  </li>
+  <li class="entry">
+    <a class="title" href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/lie.md">Root systems and exact Lie characters</a>
+    <p class="summary">See the [package guide](../../lie/README.md) for examples, conventions and limits.</p>
+    <span class="file">docs/api/lie.md</span>
   </li>
   <li class="entry">
     <a class="title" href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/linalg.md">@danielsimonjr/mathts-linalg API Reference</a>
@@ -143,13 +173,8 @@ ul { list-style: none; }
     <span class="file">docs/api/signal.md</span>
   </li>
   <li class="entry">
-    <a class="title" href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/statistics-kernels.md">@danielsimonjr/mathts-statistics/kernels API Reference</a>
-    <p class="summary">Native statistics kernels of @danielsimonjr/mathts-statistics, used by the functions and statistics packages. These kernels were the separate @danielsimonjr/mathts-statistics-kernels package (packages/statistics-kernels/) before it was…</p>
-    <span class="file">docs/api/statistics-kernels.md</span>
-  </li>
-  <li class="entry">
     <a class="title" href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/statistics.md">@danielsimonjr/mathts-statistics API Reference</a>
-    <p class="summary">Statistics and probability for MathTS: descriptive statistics, distributions, hypothesis tests and combinatorics.</p>
+    <p class="summary">Import descriptive statistics, probability distributions, inference, sampling, selection and native reduction kernels from the package root. Migrate imports from the former ./kernels subpath by removing that suffix. The exported names…</p>
     <span class="file">docs/api/statistics.md</span>
   </li>
   <li class="entry">
@@ -158,13 +183,18 @@ ul { list-style: none; }
     <span class="file">docs/api/tensor.md</span>
   </li>
   <li class="entry">
+    <a class="title" href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/topology.md">Finite complexes, homology and persistence</a>
+    <p class="summary">See the [package guide](../../topology/README.md) for examples, conventions and limits.</p>
+    <span class="file">docs/api/topology.md</span>
+  </li>
+  <li class="entry">
     <a class="title" href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/trigonometry.md">@danielsimonjr/mathts-trigonometry API Reference</a>
     <p class="summary">Typed trigonometric functions for MathTS.</p>
     <span class="file">docs/api/trigonometry.md</span>
   </li>
   <li class="entry">
     <a class="title" href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/typed-function.md">@danielsimonjr/mathts-typed-function API Reference</a>
-    <p class="summary">Utility helpers for typed-function integration in MathTS.</p>
+    <p class="summary">Runtime dispatch, signatures and conversions for MathTS.</p>
     <span class="file">docs/api/typed-function.md</span>
   </li>
   <li class="entry">
@@ -184,7 +214,7 @@ ul { list-style: none; }
   </li>
 </ul>
 <footer>
-  <p>Generated from <a href="https://github.com/danielsimonjr/mathts/tree/main/docs/api">docs/api</a> · 27 packages</p>
+  <p>Generated from <a href="https://github.com/danielsimonjr/mathts/tree/main/docs/api">docs/api</a> · 33 packages</p>
 </footer>
 </div>
 </body>

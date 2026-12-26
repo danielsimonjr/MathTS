@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; squareWave</div>
 </header>
-<h1>squareWave</h1>
+<h1 id="squarewave">squareWave</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/windows-waveforms/waveforms.ts"><code>functions/src/signal/windows-waveforms/waveforms.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/windows-waveforms/waveforms.ts"><code>signal/src/signal/windows-waveforms/waveforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">squareWave(samples: Vec, duty?: number): number[]
-squareWave(samples: VectorMatrix, duty?: number): OutputMatrix</code></pre>
+<pre><code class="language-ts">squareWave(samples: Vec, duty?: number | undefined): number[]
+squareWave(samples: VectorMatrix, duty?: number | undefined): OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/chirp.html"><code>chirp</code></a> · <a href="../g-h/gaussPulse.html"><code>gaussPulse</code></a> · <a href="../s-1/sawtooth.html"><code>sawtooth</code></a> · <a href="sweepPoly.html"><code>sweepPoly</code></a> · <a href="../u-v/unitImpulse.html"><code>unitImpulse</code></a></p>
 <p>Square wave.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>squareWave(t, duty?)</code> returns <code>+1</code> while the fraction of <code>t / 2π</code> is below <code>duty</code>, and <code>-1</code> after it; the phase wraps at <code>2π</code>.</li><li><code>duty</code> is the duty cycle in <code>[0, 1]</code> (default 0.5).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">squareWave([0, Math.PI, 2 * Math.PI, 3 * Math.PI]); // =&gt; [1, -1, 1, -1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-1/sawtooth.html"><code>sawtooth</code></a> is the ramp of the same phase convention, and <a href="../s-1/sawtoothWave.html"><code>sawtoothWave</code></a> uses the Wolfram unit-period convention.</p>
 </div>
 </body>

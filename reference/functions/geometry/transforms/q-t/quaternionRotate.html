@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">transforms</a> &rsaquo; quaternionRotate</div>
 </header>
-<h1>quaternionRotate</h1>
+<h1 id="quaternionrotate">quaternionRotate</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/transforms/quaternion.ts"><code>geometry/src/transforms/quaternion.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -58,19 +58,19 @@ quaternionRotate(a: VectorMatrix, b: Vec3 | VectorMatrix): OutputMatrix
 quaternionRotate(a: Quat, b: VectorMatrix): OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="quaternionConjugate.html"><code>quaternionConjugate</code></a> · <a href="quaternionExp.html"><code>quaternionExp</code></a> · <a href="quaternionFromAxisAngle.html"><code>quaternionFromAxisAngle</code></a> · <a href="quaternionFromEuler.html"><code>quaternionFromEuler</code></a> · <a href="quaternionFromRotationMatrix.html"><code>quaternionFromRotationMatrix</code></a> · <a href="quaternionInverse.html"><code>quaternionInverse</code></a> · <a href="quaternionLog.html"><code>quaternionLog</code></a> · <a href="quaternionMultiply.html"><code>quaternionMultiply</code></a></p>
 <p>Rotates a 3-vector by a quaternion: <code>q · [0, v] · q⁻¹</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The rotation is active; a positive angle turns counter-clockwise seen from the axis tip (right-hand rule).</li><li>The quaternion is read as the rotation of its unit form, so any finite non-zero magnitude works; zero or non-finite inputs throw.</li><li><code>q</code> and <code>−q</code> give the same rotation.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">quaternionRotate([Math.SQRT1_2, 0, 0, Math.SQRT1_2], [1, 0, 0]); // =&gt; [0, 1.0000000000000002, 0]</code></pre>
 <p>The 90°-about-<code>z</code> quaternion rotates <code>+x</code> onto <code>+y</code>.</p>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">const qz = quaternionFromAxisAngle([0, 0, 1], Math.PI / 2);
 quaternionRotate(qz, [1, 0, 0]); // =&gt; [0, 1.0000000000000002, 0]
 vec3Length(quaternionRotate(qz, [3, 0, 0])); // =&gt; 3</code></pre>
 <p>Rotation preserves length.</p>
-<h2>See Also</h2>
-<p><code>quatRotate</code> (root category) is the in-place kernel form; <code>rotateVector3D</code> (shapes) is the axis-angle form.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../(root)/l-v/quatRotate.html"><code>quatRotate</code></a> (root category) is the in-place kernel form; <a href="../../shapes/p-x/rotateVector3D.html"><code>rotateVector3D</code></a> (shapes) is the axis-angle form.</p>
 </div>
 </body>
 </html>

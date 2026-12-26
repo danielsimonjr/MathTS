@@ -48,10 +48,11 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">arith-dispatch</a> &rsaquo; pow</div>
 </header>
-<h1>pow</h1>
+<h1 id="pow">pow</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/arith-dispatch/power-root.ts"><code>arithmetic/src/arith-dispatch/power-root.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
+<p><strong>Optional dispatch:</strong> WASM (matrix multiplication). Availability depends on the input and runtime policy.</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">pow(args_0: BigNumber, args_1: BigNumber): BigNumber | Complex
 pow(args_0: BigNumber, args_1: number): BigNumber | Complex
@@ -60,16 +61,19 @@ pow(args_0: Complex, args_1: number): Complex
 pow(args_0: Fraction, args_1: Fraction): number | Fraction
 pow(args_0: Fraction, args_1: number): number | Fraction
 pow(args_0: bigint, args_1: bigint): bigint
-pow(args_0: bigint, args_1: number): number | Complex</code></pre>
+pow(args_0: bigint, args_1: number): number | Complex
+pow(args_0: number, args_1: bigint): number | Complex
+pow(args_0: number, args_1: number): number | Complex
+pow(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../a-l/cbrt.html"><code>cbrt</code></a> · <a href="../a-l/cube.html"><code>cube</code></a> · <a href="nthRoot.html"><code>nthRoot</code></a> · <a href="sqrt.html"><code>sqrt</code></a> · <a href="square.html"><code>square</code></a></p>
 <p>Raise a value to a power.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>pow(x, y)</code> returns <code>x^y</code> for scalars; a negative base with a non-integer exponent promotes to <code>Complex</code> unless <code>predictable</code> is enabled.</li><li><code>bigint</code> with a <code>bigint</code> returns a <code>bigint</code>; a negative <code>bigint</code> exponent throws <code>RangeError</code>.</li><li>A square matrix with an integer exponent uses binary exponentiation; a negative exponent uses the inverse.</li><li>Fractional matrix powers require <code>matrixPower</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">pow(2, 3); // =&gt; 8
 pow(2, -1); // =&gt; 0.5</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">pow(
   [
     [1, 2],
@@ -77,10 +81,10 @@ pow(2, -1); // =&gt; 0.5</code></pre>
   ],
   2
 ); // =&gt; [[9, 8], [16, 17]]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">pow(4, 0.5); // =&gt; 2</code></pre>
-<h2>See Also</h2>
-<p><code>sqrt</code>, <code>nthRoot</code>, <code>multiply</code>, and <code>matrixPower</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="sqrt.html"><code>sqrt</code></a>, <a href="nthRoot.html"><code>nthRoot</code></a>, <a href="multiply.html"><code>multiply</code></a>, and <a href="../../../functions/typed/m-1/matrixPower.html"><code>matrixPower</code></a>.</p>
 </div>
 </body>
 </html>

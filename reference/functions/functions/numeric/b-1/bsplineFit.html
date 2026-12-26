@@ -48,29 +48,29 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; bsplineFit</div>
 </header>
-<h1>bsplineFit</h1>
+<h1 id="bsplinefit">bsplineFit</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/elementwise-and-fitting/bspline.ts"><code>functions/src/numeric/elementwise-and-fitting/bspline.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/numeric/elementwise-and-fitting/bspline.ts"><code>signal/src/numeric/elementwise-and-fitting/bspline.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">bsplineFit(coordinates: SplineVector, samples: SplineVector, opts?: BSplineFitOptions): BSplineTuple</code></pre>
 <p><strong>See Also:</strong> <a href="bsplineEval.html"><code>bsplineEval</code></a></p>
 <p>B-spline fit of tabulated data in SciPy <code>tck</code> form.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>bsplineFit(x, y, options?)</code> fits a B-spline to the data <code>(x, y)</code> and returns the <code>{ t, c, k }</code> tuple (knot vector, coefficients, degree) of the SciPy <code>splrep</code> convention; <a href="bsplineEval.html"><code>bsplineEval</code></a> round-trips it.</li><li>With the default <code>s = 0</code> the fit interpolates: the de Boor collocation construction of Piegl &amp; Tiller places one basis function per point, and the spline passes through every <code>(x_i, y_i)</code> exactly.</li><li><code>s &gt; 0</code> or an explicit <code>nknots</code> switches to a least-squares smoothing spline with fewer knots than points, spaced <code>'uniform'</code> or selected adaptively with <code>knotSelection: 'durbin-watson'</code> and target statistic <code>dwTarget</code> (default <code>1.5</code>); <code>k</code> is the degree (default <code>3</code>).</li><li>The smoothing branch solves linear least squares on a fixed knot count, so it approximates the FITPACK <code>s</code> target rather than iterating knots to hit it.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>An interpolating fit of <code>y = x^2</code> on four points and its evaluation through <a href="bsplineEval.html"><code>bsplineEval</code></a>:</p>
 <pre><code class="language-ts">bsplineEval(bsplineFit([0, 1, 2, 3], [0, 1, 4, 9]), 0.5); // =&gt; 0.25
 bsplineFit([0, 1, 2, 3], [0, 1, 4, 9]).k; // =&gt; 3</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>A smoothing request returns fewer knots than the interpolating fit:</p>
 <pre><code class="language-ts">const xs = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 const ys = [0, 1, 4, 9, 16, 25, 36, 49, 64, 81];
 bsplineFit(xs, ys, { s: 10000 }).t.length; // =&gt; 8
 bsplineFit(xs, ys).t.length; // =&gt; 14</code></pre>
-<h2>See Also</h2>
-<p><a href="bsplineEval.html"><code>bsplineEval</code></a> evaluates the tuple, <a href="../s-2/spline.html"><code>spline</code></a> is the MATLAB-shaped wrapper, and [<code>spaps</code>(../s-2/spaps.md) smooths with a target residual as well.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="bsplineEval.html"><code>bsplineEval</code></a> evaluates the tuple, <a href="../s-2/spline.html"><code>spline</code></a> is the MATLAB-shaped wrapper, and <a href="../s-2/spaps.html"><code>spaps</code></a> smooths with a target residual as well.</p>
 </div>
 </body>
 </html>

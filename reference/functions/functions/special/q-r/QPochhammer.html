@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; QPochhammer</div>
 </header>
-<h1>QPochhammer</h1>
+<h1 id="qpochhammer">QPochhammer</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/q-analogues.ts"><code>functions/src/special/gamma-zeta/q-analogues.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,13 +58,13 @@ QPochhammer(a: QArgument, q?: QArgument, n?: QArgument): number | Complex
 QPochhammer(a: QArgument, q?: QArgument, n?: QArgument): number | Complex</code></pre>
 <p><strong>See Also:</strong> <a href="QBinomial.html"><code>QBinomial</code></a> · <a href="QFactorial.html"><code>QFactorial</code></a> · <a href="QGamma.html"><code>QGamma</code></a> · <a href="QHypergeometricPFQ.html"><code>QHypergeometricPFQ</code></a> · <a href="QPolyGamma.html"><code>QPolyGamma</code></a></p>
 <p>q-Pochhammer symbol <code>(a; q)_n</code> and its infinite form.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Wolfram <code>QPochhammer</code>. The product over <code>k</code> runs until <code>q^k</code> is small, so the cost is about <code>1/(1 - |q|)</code>; a <code>q</code> so close to the unit circle that this exceeds 50 million throws.</li><li>Differences <code>1 - q^x</code> use <code>expm1</code>, keeping the small-<code>a</code> behaviour accurate: <code>(1; q)_Infinity = 0</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">QPochhammer(0, 0.5); // =&gt; 1
 QPochhammer(1, 0.5); // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="QFactorial.html"><code>QFactorial</code></a>, <a href="QBinomial.html"><code>QBinomial</code></a>.</p>
 </div>
 </body>

@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; funcdeconv</div>
 </header>
-<h1>funcdeconv</h1>
+<h1 id="funcdeconv">funcdeconv</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathcad/matrix-image-ops.ts"><code>functions/src/image/img-mathcad/matrix-image-ops.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathcad/matrix-image-ops.ts"><code>image/src/img-mathcad/matrix-image-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">funcdeconv(image: Image2D, kernel: ImageKernelFunction, radius: number, noise: number = 0): Image2D</code></pre>
+<pre><code class="language-ts">funcdeconv(image: Image2D, kernel: ImageKernelFunction, radius: number, noise?: number): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/blend.html"><code>blend</code></a> · <a href="../c/centsmooth.html"><code>centsmooth</code></a> · <a href="../c/cnvxhull.html"><code>cnvxhull</code></a> · <a href="../d-e/equalize.html"><code>equalize</code></a> · <a href="funconv.html"><code>funconv</code></a> · <a href="funmap.html"><code>funmap</code></a> · <a href="../g/getnoise.html"><code>getnoise</code></a> · <a href="../h/hist2d.html"><code>hist2d</code></a></p>
 <p>Deconvolves by a kernel function with a Wiener filter (Mathcad <code>funcdeconv</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>funcdeconv(image, kernel, radius, noise?)</code> samples <code>kernel(dr, dc)</code> on <code>-radius..radius</code>, and deconvolves with the circular-convolution Wiener filter of <a href="../m/matdeconv.html"><code>matdeconv</code></a>; <code>noise</code> defaults to <code>0</code> (plain inverse filter). The kernel function is normalized to sum 1 first, so a constant kernel deconvolves as the identity.</li><li>A zero kernel sum throws; the output size matches the image.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">funcdeconv(
   [
     [2, 4],
@@ -70,7 +70,7 @@ th { background: var(--surface); }
   },
   0
 ); // =&gt; [[2,4],[6,8]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="funconv.html"><code>funconv</code></a> is the forward convolution, and <a href="../m/matdeconv.html"><code>matdeconv</code></a> takes a matrix kernel.</p>
 </div>
 </body>

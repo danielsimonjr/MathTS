@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; sqrtMod</div>
 </header>
-<h1>sqrtMod</h1>
+<h1 id="sqrtmod">sqrtMod</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/modular.ts"><code>functions/src/numbertheory/modular.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">sqrtMod(a: number, p: number): number | null</code></pre>
 <p><strong>See Also:</strong> <a href="../i-l/isCarmichael.html"><code>isCarmichael</code></a> · <a href="../i-l/legendreSymbol.html"><code>legendreSymbol</code></a> · <a href="../m-o/modPow.html"><code>modPow</code></a> · <a href="../p-q/prevPrime.html"><code>prevPrime</code></a></p>
 <p>Find the smallest square root of a number modulo a prime.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>sqrtMod(a, p)</code> returns the smallest <code>r</code> in <code>[0, p)</code> with <code>r^2 ≡ a (mod p)</code>, or <code>null</code> when <code>a</code> is a quadratic non-residue.</li><li>It uses Tonelli–Shanks for odd primes and checks Euler's criterion first; <code>p = 2</code> returns <code>a mod 2</code>.</li><li><code>a = 0</code> gives 0; an odd composite or even modulus other than 2 throws <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">sqrtMod(2, 7); // =&gt; 3
 sqrtMod(3, 7); // =&gt; null</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">sqrtMod(10, 13); // =&gt; 6
 sqrtMod(0, 13); // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-l/legendreSymbol.html"><code>legendreSymbol</code></a> for the residue test, <a href="../i-l/kroneckerSymbol.html"><code>kroneckerSymbol</code></a> for general moduli, and <a href="../m-o/modPow.html"><code>modPow</code></a> for modular exponentiation.</p>
 </div>
 </body>

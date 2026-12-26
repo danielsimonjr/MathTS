@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; PolynomialReduction</div>
 </header>
-<h1>PolynomialReduction</h1>
+<h1 id="polynomialreduction">PolynomialReduction</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/polynomial-algebra/polynomial-division.ts"><code>functions/src/cas/polynomial-algebra/polynomial-division.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">PolynomialReduction(p: string | number, polys: readonly (string | number)[], vars?: string | readonly string[], options: MonomialOrderOptions = {}): string</code></pre>
 <p><strong>See Also:</strong> <a href="PolynomialExtendedGCD.html"><code>PolynomialExtendedGCD</code></a> · <a href="PolynomialMod.html"><code>PolynomialMod</code></a> · <a href="PolynomialQuotientRemainder.html"><code>PolynomialQuotientRemainder</code></a> · <a href="PolynomialReduce.html"><code>PolynomialReduce</code></a> · <a href="polynomialReduce-2.html"><code>polynomialReduce</code></a></p>
 <p>The remainder of a polynomial division by a list of divisors.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>PolynomialReduction(p, polys, vars?, options?)</code> returns the reduced form of <code>p</code> modulo the divisors, with the <code>'lex'</code> order; it is the remainder part of <code>PolynomialReduce</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">PolynomialReduction('x^3*y', ['x^2 - y', 'y^2 - 1'], ['x', 'y']); // =&gt; 'x'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="PolynomialReduce.html"><code>PolynomialReduce</code></a>, <a href="../g-h/GroebnerBasis.html"><code>GroebnerBasis</code></a>, <a href="PolynomialMod.html"><code>PolynomialMod</code></a>.</p>
 </div>
 </body>

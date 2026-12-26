@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; flipEdge</div>
 </header>
-<h1>flipEdge</h1>
+<h1 id="flipedge">flipEdge</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1659/graph-ops.ts"><code>functions/src/graph/parity-1659/graph-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">flipEdge(input: GraphInput, sOrIndices?: number | readonly number[] | GraphNodeRef | readonly GraphNodeRef[], t?: GraphNodeRef | readonly GraphNodeRef[]): Graph</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/addEdge.html"><code>addEdge</code></a> · <a href="../a-b/addGraphNode.html"><code>addGraphNode</code></a> · <a href="../a-b/addGraphVertex.html"><code>addGraphVertex</code></a> · <a href="../a-b/adjacencyGraph.html"><code>adjacencyGraph</code></a> · <a href="../a-b/adjacencyList.html"><code>adjacencyList</code></a> · <a href="../a-b/annotationValue.html"><code>annotationValue</code></a> · <a href="../a-b/booleanGraph.html"><code>booleanGraph</code></a> · <a href="../d/directedGraph.html"><code>directedGraph</code></a></p>
 <p>Reverse edge directions in a directed graph (MATLAB <code>flipedge</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>With no selection, every edge is reversed.</li><li>A selection is an edge index, an array of edge indices, or an endpoint pair <code>(s, t)</code> / pair arrays.</li><li>The input graph is not modified; the result keeps the vertex set and the edge order.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const d = digraph([0, 1, 1], [1, 2, 0]);
 flipEdge(d).edges.map((e) =&gt; [e.from, e.to]); // =&gt; [[1,0],[2,1],[0,1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-r/reverseGraph.html"><code>reverseGraph</code></a>, <a href="../d/digraph.html"><code>digraph</code></a>, <a href="../e/edgeAdd.html"><code>edgeAdd</code></a>.</p>
 </div>
 </body>

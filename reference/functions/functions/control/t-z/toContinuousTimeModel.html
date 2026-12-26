@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; toContinuousTimeModel</div>
 </header>
-<h1>toContinuousTimeModel</h1>
+<h1 id="tocontinuoustimemodel">toContinuousTimeModel</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/model-data/discretization.ts"><code>functions/src/control/model-data/discretization.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">toContinuousTimeModel(sys: LtiModelInput, method: D2cMethod | D2cOptions = 'tustin'): LtiModel</code></pre>
 <p><strong>See Also:</strong> <a href="../a-c/c2d.html"><code>c2d</code></a> · <a href="../d/d2c.html"><code>d2c</code></a> · <a href="../d/d2d.html"><code>d2d</code></a></p>
 <p>Convert a discrete-time model to continuous time, with the bilinear transform by default.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Uses the same conversions as <a href="../d/d2c.html"><code>d2c</code></a>, but the default method is <code>'tustin'</code> rather than <code>'zoh'</code>.</li><li><code>method</code> is a name, or <code>{ method, prewarpFrequency }</code>.</li><li>The model type is kept.</li><li>The bilinear transform of <code>[1, 1]</code> over <code>[21, -19]</code> at a sample time of <code>0.1</code> is <code>1 / (s + 1)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">toContinuousTimeModel(tf([1, 1], [21, -19], 0.1)).num; // =&gt; [1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d/d2c.html"><code>d2c</code></a>, <a href="../a-c/c2d.html"><code>c2d</code></a>, <a href="../d/d2d.html"><code>d2d</code></a>.</p>
 </div>
 </body>

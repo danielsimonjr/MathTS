@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; dct2</div>
 </header>
-<h1>dct2</h1>
+<h1 id="dct2">dct2</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-transform/dct2d.ts"><code>functions/src/image/img-transform/dct2d.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-transform/dct2d.ts"><code>image/src/img-transform/dct2d.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">dct2(image: Image2D, size?: readonly [number, number]): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="dctmtx.html"><code>dctmtx</code></a> · <a href="../i-1/idct2.html"><code>idct2</code></a></p>
 <p>2-D orthonormal DCT (type 2) of an image (MATLAB <code>dct2</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>dct2(image, size?)</code> computes the orthonormal type-2 cosine transform over both axes; <code>size</code> cuts or zero-pads the input to <code>[rows, cols]</code> first.</li><li>A constant image puts all energy in the DC corner.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Constant energy at DC.</p>
 <pre><code class="language-ts">dct2([
   [5, 5],
   [5, 5],
 ]); // =&gt; [[10,0],[0,0]]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p><a href="../i-1/idct2.html"><code>idct2</code></a> inverts the transform to float rounding.</p>
 <pre><code class="language-ts">idct2(
   dct2([
@@ -73,7 +73,7 @@ th { background: var(--surface); }
     [3, 4],
   ])
 ); // =&gt; [[1,2],[3,4]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="dctmtx.html"><code>dctmtx</code></a> builds the 1-D transform matrix, and <a href="../i-1/idct2.html"><code>idct2</code></a> is the inverse.</p>
 </div>
 </body>

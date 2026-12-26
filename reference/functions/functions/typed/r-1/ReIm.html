@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; ReIm</div>
 </header>
-<h1>ReIm</h1>
+<h1 id="reim">ReIm</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/complex.ts"><code>functions/src/typed/complex.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ReIm(args_0: number): [number, number]
 ReIm(args_0: bigint): [bigint, number]
 ReIm(args_0: Complex): [number, number]
-ReIm(args_0: BigNumber): [BigNumber, BigNumber]
 ReIm(args_0: Fraction): [Fraction, Fraction]
+ReIm(args_0: BigNumber): [BigNumber, BigNumber]
 ReIm(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../a-1/arg.html"><code>arg</code></a> · <a href="../c-3/conj.html"><code>conj</code></a> · <a href="../i-1/im.html"><code>im</code></a> · <a href="re.html"><code>re</code></a> · <a href="../s-1/signIm.html"><code>signIm</code></a></p>
 <p>Pair <code>[re(z), im(z)]</code> of real and imaginary parts (Mathematica <code>ReIm</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>z</code> — Number, <code>Complex</code>, array, or matrix; arrays map to pairs per leaf.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ReIm(new Complex(3, 4)); // =&gt; [3, 4]
 ReIm(5); // =&gt; [5, 0]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="re.html"><code>re</code></a> and <a href="../i-1/im.html"><code>im</code></a> read one part each.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; mersennePrimeExponentQ</div>
 </header>
-<h1>mersennePrimeExponentQ</h1>
+<h1 id="mersenneprimeexponentq">mersennePrimeExponentQ</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/sequences.ts"><code>functions/src/numbertheory/parity-1662/sequences.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,20 +56,20 @@ th { background: var(--surface); }
 <pre><code class="language-ts">mersennePrimeExponentQ(p: unknown): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="../c-e/cellularAutomaton.html"><code>cellularAutomaton</code></a> · <a href="mersennePrimeExponent.html"><code>mersennePrimeExponent</code></a> · <a href="../p-q/partitionsQ.html"><code>partitionsQ</code></a> · <a href="../p-q/perfectNumber.html"><code>perfectNumber</code></a> · <a href="../p-q/polygonalNumber.html"><code>polygonalNumber</code></a> · <a href="../r-t/riemannR.html"><code>riemannR</code></a> · <a href="../r-t/rudinShapiro.html"><code>rudinShapiro</code></a> · <a href="../r-t/shiftRegisterSequence.html"><code>shiftRegisterSequence</code></a></p>
 <p>Test whether 2^p - 1 is prime.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>mersennePrimeExponentQ(p)</code> returns false for non-integers, non-primes, and <code>p &lt; 2</code>.</li><li>For <code>p &lt;= 20,000</code> it verifies the exponent directly with the exact Lucas–Lehmer test.</li><li>For larger <code>p</code> it uses the verified GIMPS table; an unverified prime above the largest known exponent throws <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">mersennePrimeExponentQ(2); // =&gt; true
 mersennePrimeExponentQ(11); // =&gt; false</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">mersennePrimeExponentQ(31); // =&gt; true
 mersennePrimeExponentQ(127); // =&gt; true</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">mersennePrimeExponentQ(1); // =&gt; false
 mersennePrimeExponentQ(4); // =&gt; false</code></pre>
-<h2>See Also</h2>
-<p><a href="mersennePrimeExponent.html"><code>mersennePrimeExponent</code></a> for the known exponents and <code>isPrime</code> for ordinary primality.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="mersennePrimeExponent.html"><code>mersennePrimeExponent</code></a> for the known exponents and <a href="../../typed/i-1/isPrime.html"><code>isPrime</code></a> for ordinary primality.</p>
 </div>
 </body>
 </html>

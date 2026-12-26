@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; cylinder</div>
 </header>
-<h1>cylinder</h1>
+<h1 id="cylinder">cylinder</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-primitives.ts"><code>geometry/src/regions/region-primitives.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">cylinder(endpoints?: readonly [readonly number[], readonly number[]], radius?: number): CylinderRegion</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/affineHalfSpace.html"><code>affineHalfSpace</code></a> · <a href="../a-b/affineSpace.html"><code>affineSpace</code></a> · <a href="../a-b/annulus.html"><code>annulus</code></a> · <a href="../a-b/boundaryMeshRegionQ.html"><code>boundaryMeshRegionQ</code></a> · <a href="../a-b/boundedRegionQ.html"><code>boundedRegionQ</code></a> · <a href="canonicalizeRegion.html"><code>canonicalizeRegion</code></a> · <a href="cone.html"><code>cone</code></a> · <a href="conicHullRegion.html"><code>conicHullRegion</code></a></p>
 <p>3-D solid circular cylinder (Mathematica <code>Cylinder</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Defaults match Wolfram: axis endpoints <code>[0, 0, -1]</code> to <code>[0, 0, 1]</code>, radius <code>1</code>.</li><li>The measure is <code>pi <em> r^2 </em> h</code> with <code>h</code> the axis length, exact for any orientation.</li><li><code>contains</code> tests the projection onto the axis and the distance to it; <code>signedDistance</code> is exact.</li><li>The radius must be non-negative.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">cylinder(
   [
     [0, 0, -1],
@@ -74,8 +74,8 @@ cylinder(
   ],
   1
 ).contains([0.5, 0, 0]); // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>cone</code>, <code>tube</code>, and <code>sphere</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="cone.html"><code>cone</code></a>, <a href="../t-y/tube.html"><code>tube</code></a>, and <a href="../s/sphere.html"><code>sphere</code></a>.</p>
 </div>
 </body>
 </html>

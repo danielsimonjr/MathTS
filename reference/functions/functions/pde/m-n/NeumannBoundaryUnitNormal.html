@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; NeumannBoundaryUnitNormal</div>
 </header>
-<h1>NeumannBoundaryUnitNormal</h1>
+<h1 id="neumannboundaryunitnormal">NeumannBoundaryUnitNormal</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-symbolic/pde-boundary-fluxes.ts"><code>functions/src/pde/pde-symbolic/pde-boundary-fluxes.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">NeumannBoundaryUnitNormal(coordinates: readonly string[]): PDEBoundaryNormalDescriptor</code></pre>
 <p><strong>See Also:</strong> <a href="MassImpermeableBoundaryValue.html"><code>MassImpermeableBoundaryValue</code></a> · <a href="../s-w/SolidBoundaryLoadValue.html"><code>SolidBoundaryLoadValue</code></a></p>
 <p>Descriptor of the outward boundary unit normal <code>(nx, ny, ...)</code>.</p>
-<h2>Details</h2>
-<ul><li><code>NeumannBoundaryUnitNormal(coordinates)</code> builds a frozen <code>PDEBoundaryNormalDescriptor</code> for boundary fluxes that depend on the direction, as in <code>NeumannValue[g n·∇u]</code> forms written with the normal components.</li><li><code>coordinates</code> is two or three coordinate names; another length or a non-string entry throws.</li><li><a href="../s-w/SolidBoundaryLoadValue.html"><code>SolidBoundaryLoadValue</code></a> uses this descriptor internally to assemble the traction per axis.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>NeumannBoundaryUnitNormal(coordinates)</code> builds a <code>PDEBoundaryNormalDescriptor</code> for boundary fluxes that depend on the direction, as in <code>NeumannValue[g n·∇u]</code> forms written with the normal components.</li><li><code>coordinates</code> is two or three coordinate names; another length or a non-string entry throws.</li><li><a href="../s-w/SolidBoundaryLoadValue.html"><code>SolidBoundaryLoadValue</code></a> uses this descriptor internally to assemble the traction per axis.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const d = NeumannBoundaryUnitNormal(['x', 'y']);
 d.kind; // =&gt; 'NeumannBoundaryUnitNormal'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="NeumannValue.html"><code>NeumannValue</code></a> and <a href="../s-w/SolidBoundaryLoadValue.html"><code>SolidBoundaryLoadValue</code></a>.</p>
 </div>
 </body>

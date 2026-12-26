@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">arith-dispatch</a> &rsaquo; expm1</div>
 </header>
-<h1>expm1</h1>
+<h1 id="expm1">expm1</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/arith-dispatch/exp-log.ts"><code>arithmetic/src/arith-dispatch/exp-log.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,18 +60,18 @@ expm1(args_0: number): number
 expm1(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="exp.html"><code>exp</code></a> · <a href="log10.html"><code>log10</code></a> · <a href="log1p.html"><code>log1p</code></a> · <a href="log2.html"><code>log2</code></a></p>
 <p>Compute <code>exp(x) - 1</code> with higher precision near zero.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>expm1(x)</code> uses the dedicated <code>expm1</code> algorithm, which preserves small results that <code>exp(x) - 1</code> rounds away.</li><li><code>Complex</code> inputs use <code>exp(z) - 1</code>; <code>BigNumber</code> uses its <code>expm1</code> method.</li><li>Collections map element-wise.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">expm1(2); // =&gt; 6.38905609893065
 expm1(1e-8); // =&gt; 1.0000000050000001e-8</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">expm1([0, 1]); // =&gt; [0, 1.718281828459045]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">expm1(0); // =&gt; 0</code></pre>
-<h2>See Also</h2>
-<p><code>exp</code>, <code>log1p</code>, and <code>pow</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="exp.html"><code>exp</code></a>, <a href="log1p.html"><code>log1p</code></a>, and <a href="../m-s/pow.html"><code>pow</code></a>.</p>
 </div>
 </body>
 </html>

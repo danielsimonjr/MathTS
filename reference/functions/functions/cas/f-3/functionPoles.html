@@ -48,19 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; functionPoles</div>
 </header>
-<h1>functionPoles</h1>
+<h1 id="functionpoles">functionPoles</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-toolbox/function-poles.ts"><code>functions/src/cas/symbolic-toolbox/function-poles.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">functionPoles(expr: string, varName = 'x', options: FunctionPolesOptions = {}): FunctionPole[]</code></pre>
 <p>The poles of a function of a complex variable.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>functionPoles(expr, x, options?)</code> reports the poles as records <code>{ location, order, residue }</code> with exact locations; a finite <code>options.region</code> bounds the search.</li><li>The rules cover rational functions, and the elementary functions of them.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">functionPoles('1/(z^2 + 1)', 'z').length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="functionMeromorphic.html"><code>functionMeromorphic</code></a>, <a href="../r/ResidueSum.html"><code>ResidueSum</code></a>, <a href="../c-2/contourIntegrate.html"><code>contourIntegrate</code></a>.</p>
 </div>
 </body>

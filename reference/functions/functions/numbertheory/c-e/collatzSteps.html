@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; collatzSteps</div>
 </header>
-<h1>collatzSteps</h1>
+<h1 id="collatzsteps">collatzSteps</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/arithmetic-functions.ts"><code>functions/src/numbertheory/arithmetic-functions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">collatzSteps(n: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/bigOmega.html"><code>bigOmega</code></a> · <a href="digitSum.html"><code>digitSum</code></a> · <a href="digitalRoot.html"><code>digitalRoot</code></a> · <a href="../i-l/integerNthRoot.html"><code>integerNthRoot</code></a> · <a href="../i-l/isPerfect.html"><code>isPerfect</code></a> · <a href="../i-l/isPerfectPower.html"><code>isPerfectPower</code></a> · <a href="../i-l/isPrimePower.html"><code>isPrimePower</code></a> · <a href="../i-l/isSquarefree.html"><code>isSquarefree</code></a></p>
 <p>Count the iterations of the Collatz (3n + 1) map needed to reach 1.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>collatzSteps(n)</code> repeatedly replaces an even value by <code>n / 2</code> and an odd value by <code>3n + 1</code>, counting each replacement until 1 is reached.</li><li><code>n</code> must be a positive safe integer; <code>collatzSteps(1)</code> is 0 because the sequence is already at 1.</li><li>The count is the total stopping time, not the number of odd or even steps separately.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">collatzSteps(27); // =&gt; 111
 collatzSteps(1); // =&gt; 0</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">collatzSteps(2 ** 20); // =&gt; 20
 collatzSteps(6); // =&gt; 8</code></pre>
-<h2>See Also</h2>
-<p><a href="digitSum.html"><code>digitSum</code></a> and <a href="digitalRoot.html"><code>digitalRoot</code></a> for other digit-based integer functions, and <code>isPrime</code> for a basic primality test.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="digitSum.html"><code>digitSum</code></a> and <a href="digitalRoot.html"><code>digitalRoot</code></a> for other digit-based integer functions, and <a href="../../typed/i-1/isPrime.html"><code>isPrime</code></a> for a basic primality test.</p>
 </div>
 </body>
 </html>

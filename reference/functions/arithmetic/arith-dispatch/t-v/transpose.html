@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">arith-dispatch</a> &rsaquo; transpose</div>
 </header>
-<h1>transpose</h1>
+<h1 id="transpose">transpose</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/arith-dispatch/matrix-operations.ts"><code>arithmetic/src/arith-dispatch/matrix-operations.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -59,23 +59,23 @@ transpose&lt;T&gt;(data: readonly T[]): T[]
 transpose(data: unknown): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../m-s/matmul.html"><code>matmul</code></a> · <a href="../m-s/outer.html"><code>outer</code></a></p>
 <p>Transpose a matrix, nested array, or flat typed array.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>transpose(data)</code> returns the transpose with the same storage class as the input.</li><li><code>transpose(data, rows, cols)</code> transposes a flat row-major <code>Float64Array</code> and returns a <code>Float64Array</code>.</li><li>A typed array without <code>rows</code> and <code>cols</code> throws <code>TypeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">transpose([
   [1, 2, 3],
   [4, 5, 6],
 ]); // =&gt; [[1, 4], [2, 5], [3, 6]]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">Array.from(transpose(new Float64Array([1, 2, 3, 4]), 2, 2)); // =&gt; [1, 3, 2, 4]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">transpose([
   [1, 2],
   [3, 4],
 ]); // =&gt; [[1, 3], [2, 4]]</code></pre>
-<h2>See Also</h2>
-<p><code>matmul</code>, <code>multiply</code>, <code>reshape</code>, and <code>ctranspose</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../m-s/matmul.html"><code>matmul</code></a>, <a href="../m-s/multiply.html"><code>multiply</code></a>, <a href="../../../functions/factories/m-r/reshape.html"><code>reshape</code></a>, and <a href="../../../functions/factories/a-c/ctranspose.html"><code>ctranspose</code></a>.</p>
 </div>
 </body>
 </html>

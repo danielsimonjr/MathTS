@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">transforms</a> &rsaquo; quaternionNormalize</div>
 </header>
-<h1>quaternionNormalize</h1>
+<h1 id="quaternionnormalize">quaternionNormalize</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/transforms/quaternion.ts"><code>geometry/src/transforms/quaternion.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -57,15 +57,24 @@ th { background: var(--surface); }
 quaternionNormalize(a: VectorMatrix): OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="quaternionConjugate.html"><code>quaternionConjugate</code></a> · <a href="quaternionExp.html"><code>quaternionExp</code></a> · <a href="quaternionFromAxisAngle.html"><code>quaternionFromAxisAngle</code></a> · <a href="quaternionFromEuler.html"><code>quaternionFromEuler</code></a> · <a href="quaternionFromRotationMatrix.html"><code>quaternionFromRotationMatrix</code></a> · <a href="quaternionInverse.html"><code>quaternionInverse</code></a> · <a href="quaternionLog.html"><code>quaternionLog</code></a> · <a href="quaternionMultiply.html"><code>quaternionMultiply</code></a></p>
 <p>Unit-normalizes a quaternion <code>[w, x, y, z]</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Divides each component by the quaternion magnitude; the result represents the same rotation when the input was a positive scale of a rotation quaternion.</li><li>The magnitude must be finite and non-zero: the zero quaternion or a non-finite component throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">quaternionNormalize([1, 1, 1, 1]); // =&gt; [0.5, 0.5, 0.5, 0.5]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">quaternionNormalize([1, 2, 3, 4]); // =&gt; [0.18257418583505536, 0.3651483716701107, 0.5477225575051661, 0.7302967433402214]</code></pre>
-<h2>See Also</h2>
-<p><code>quatNormalize</code> (root category) is the out-first kernel form; <code>quaternionInverse</code> and <code>quaternionSlerp</code> build on the unit form.</p>
+<h3 id="possible-issues">Possible Issues</h3>
+<p>The zero quaternion has no unit direction. Check for a zero magnitude before normalizing a measured orientation.</p>
+<pre><code class="language-ts">let rejected = false;
+try {
+  quaternionNormalize([0, 0, 0, 0]);
+} catch (error) {
+  rejected = error instanceof Error;
+}
+rejected; // =&gt; true</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../(root)/l-v/quatNormalize.html"><code>quatNormalize</code></a> (root category) is the out-first kernel form; <a href="quaternionInverse.html"><code>quaternionInverse</code></a> and <a href="quaternionSlerp.html"><code>quaternionSlerp</code></a> build on the unit form.</p>
 </div>
 </body>
 </html>

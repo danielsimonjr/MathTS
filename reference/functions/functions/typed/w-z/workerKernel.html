@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; workerKernel</div>
 </header>
-<h1>workerKernel</h1>
+<h1 id="workerkernel">workerKernel</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/fast-paths/worker-kernels.ts"><code>functions/src/typed/fast-paths/worker-kernels.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">workerKernel(name: string, ...params: number[]): string</code></pre>
 <p>Source code of the worker kernel of an element-wise special function or distribution.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>name</code> — Kernel name.</li><li><code>...params</code> — Scalar parameters (all must be numbers).</li><li>Give the source to <code>computePool.applyKernel</code>; the worker result equals the synchronous result bit for bit.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">workerKernel('besselK', 1).length &gt; 0; // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>registerWorkerKernels</code> registers custom kernels.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../b-1/besselK.html"><code>besselK</code></a> evaluates the function used in the kernel example.</p>
 </div>
 </body>
 </html>

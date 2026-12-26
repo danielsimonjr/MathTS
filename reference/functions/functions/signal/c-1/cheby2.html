@@ -48,27 +48,26 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; cheby2</div>
 </header>
-<h1>cheby2</h1>
+<h1 id="cheby2">cheby2</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/iir-design.ts"><code>functions/src/signal/filters/iir-design.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/iir-design.ts"><code>signal/src/signal/filters/iir-design.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">cheby2(N: number, rs: number, Wn: number | readonly number[], btype?: FilterBtype | string, opts?: (Omit&lt;IirDesignOptions, 'output'&gt; &amp; { output?: 'ba' }) | 's' | 'z'): BaFilter
-cheby2(N: number, rs: number, Wn: number | readonly number[], opts: Omit&lt;IirDesignOptions, 'output'&gt; &amp; { output?: 'ba' }): BaFilter
-cheby2(N: number, rs: number, Wn: number | readonly number[], opts: Omit&lt;IirDesignOptions, 'output'&gt; &amp; { output: 'zpk' }): ZpkFilter
-cheby2(N: number, rs: number, Wn: number | readonly number[], btype: FilterBtype | string, opts: Omit&lt;IirDesignOptions, 'output'&gt; &amp; { output: 'zpk' }): ZpkFilter
-cheby2(N: number, rs: number, Wn: number | readonly number[], opts: Omit&lt;IirDesignOptions, 'output'&gt; &amp; { output: 'sos' }): number[][]
-cheby2(N: number, rs: number, Wn: number | readonly number[], btype: FilterBtype | string, opts: Omit&lt;IirDesignOptions, 'output'&gt; &amp; { output: 'sos' }): number[][]
-cheby2(N: number, rs: number, Wn: number | readonly number[], btypeOrOpts?: FilterBtype | string | IirDesignOptions, optsOrDomain?: IirDesignOptions | 's' | 'z'): IirDesignResult
+<pre><code class="language-ts">cheby2(N: number, rs: number, Wn: number | readonly number[], btype?: FilterBtype | string, opts?: (Omit&lt;IirDesignOptions, 'output'&gt; &amp; { output?: 'ba'; }) | 's' | 'z'): BaFilter
+cheby2(N: number, rs: number, Wn: number | readonly number[], opts: Omit&lt;IirDesignOptions, 'output'&gt; &amp; { output?: 'ba'; }): BaFilter
+cheby2(N: number, rs: number, Wn: number | readonly number[], opts: Omit&lt;IirDesignOptions, 'output'&gt; &amp; { output: 'zpk'; }): ZpkFilter
+cheby2(N: number, rs: number, Wn: number | readonly number[], btype: FilterBtype | string, opts: Omit&lt;IirDesignOptions, 'output'&gt; &amp; { output: 'zpk'; }): ZpkFilter
+cheby2(N: number, rs: number, Wn: number | readonly number[], opts: Omit&lt;IirDesignOptions, 'output'&gt; &amp; { output: 'sos'; }): number[][]
+cheby2(N: number, rs: number, Wn: number | readonly number[], btype: FilterBtype | string, opts: Omit&lt;IirDesignOptions, 'output'&gt; &amp; { output: 'sos'; }): number[][]
 cheby2(N: number, rs: number, Wn: number | readonly number[], btypeOrOpts?: FilterBtype | string | IirDesignOptions, optsOrDomain?: IirDesignOptions | 's' | 'z'): IirDesignResult</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bilinear.html"><code>bilinear</code></a> · <a href="../b-2/buttord.html"><code>buttord</code></a> · <a href="cheb1ap.html"><code>cheb1ap</code></a> · <a href="cheb1ord.html"><code>cheb1ord</code></a> · <a href="cheb2ap.html"><code>cheb2ap</code></a> · <a href="cheb2ord.html"><code>cheb2ord</code></a> · <a href="cheby1.html"><code>cheby1</code></a> · <a href="../e/ellip.html"><code>ellip</code></a></p>
 <p>Chebyshev Type II IIR filter design.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>cheby2(N, rs, Wn, btypeOrOpts?, optsOrDomain?)</code> designs the order-<code>N</code> filter with <code>rs</code> dB of equiripple in the stopband and a monotone passband, matching <code>scipy.signal.cheby2</code>.</li><li><code>Wn</code> is the stopband edge (one scalar or band edges), normalized to the Nyquist frequency unless <code>fs</code> says otherwise.</li><li><code>btype</code> and <code>output</code> work as for <code>cheby1</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">cheby2(2, 20, 0.5).a; // =&gt; [1, -0.8888888888888892, 0.3333333333333335]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="cheb2ap.html"><code>cheb2ap</code></a> is the analog prototype, and <a href="cheb2ord.html"><code>cheb2ord</code></a> gives the minimum order.</p>
 </div>
 </body>

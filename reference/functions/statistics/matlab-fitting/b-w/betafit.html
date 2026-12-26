@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">matlab-fitting</a> &rsaquo; betafit</div>
 </header>
-<h1>betafit</h1>
+<h1 id="betafit">betafit</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/matlab-fitting/fit-estimates.ts"><code>statistics/src/matlab-fitting/fit-estimates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">betafit(data: ArrayLike&lt;number&gt;, options?: number | CompleteFitOptions): FitEstimate</code></pre>
 <p><strong>See Also:</strong> <a href="binofit.html"><code>binofit</code></a> · <a href="evfit.html"><code>evfit</code></a> · <a href="exponentialFit.html"><code>exponentialFit</code></a> · <a href="gamfit.html"><code>gamfit</code></a> · <a href="gevfit.html"><code>gevfit</code></a> · <a href="gpfit.html"><code>gpfit</code></a> · <a href="lognfit.html"><code>lognfit</code></a> · <a href="nbinfit.html"><code>nbinfit</code></a></p>
 <p>Shapes <code>a</code> and <code>b</code> of a beta sample, with normal limits of the logarithms.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The observations 0 and 1 are possible: as in MATLAB they count as observations below <code>sqrt(realmin)</code> and above <code>1 - eps / 2</code>. The data must be in [0, 1] and not all equal.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">betafit([0.2, 0.4, 0.5, 0.7])[0]; // =&gt; [3.1707516451882234, 3.889249270600822]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="betalike.html"><code>betalike</code></a> scores the fit; <a href="../../api-bindings/b-s/betaPDF.html"><code>betaPDF</code></a> is the density.</p>
 </div>
 </body>

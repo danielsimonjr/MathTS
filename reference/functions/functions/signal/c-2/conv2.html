@@ -48,17 +48,17 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; conv2</div>
 </header>
-<h1>conv2</h1>
+<h1 id="conv2">conv2</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/correlation/conv.ts"><code>functions/src/signal/correlation/conv.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/correlation/conv.ts"><code>signal/src/signal/correlation/conv.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">conv2(imageInput: NativeMatrixInput&lt;number[][]&gt;, kernelInput: NativeMatrixInput&lt;number[][]&gt;, mode: ConvMode = 'full'): number[][]</code></pre>
+<pre><code class="language-ts">conv2(imageInput: NativeMatrixInput&lt;number[][]&gt;, kernelInput: NativeMatrixInput&lt;number[][]&gt;, mode?: ConvMode): number[][]</code></pre>
 <p>2-D convolution of an image with a kernel.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>conv2(image, kernel, mode?)</code> convolves two 2-D arrays: direct for small inputs, and with the FFT for large ones.</li><li>The mode is <code>'full'</code> (default), <code>'same'</code> (size of the image) or <code>'valid'</code> (only full overlaps).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">conv2(
   [
     [1, 2],
@@ -69,7 +69,7 @@ th { background: var(--surface); }
     [0, 1],
   ]
 ); // =&gt; [[1, 2, 0], [3, 5, 2], [0, 3, 4]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="correlate2d.html"><code>correlate2d</code></a> correlates the kernel without flipping it.</p>
 </div>
 </body>

@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; fan2para</div>
 </header>
-<h1>fan2para</h1>
+<h1 id="fan2para">fan2para</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-transform/fan-beam.ts"><code>functions/src/image/img-transform/fan-beam.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-transform/fan-beam.ts"><code>image/src/img-transform/fan-beam.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">fan2para(F: Image2D, D: number, options: Fan2paraOptions = {}): ParallelProjections</code></pre>
+<pre><code class="language-ts">fan2para(F: Image2D, D: number, options?: Fan2paraOptions): ParallelProjections</code></pre>
 <p><strong>See Also:</strong> <a href="fanbeam.html"><code>fanbeam</code></a> · <a href="../i-1/ifanbeam.html"><code>ifanbeam</code></a> · <a href="../n-q/para2fan.html"><code>para2fan</code></a></p>
 <p>Regrids fan-beam projections to parallel geometry (MATLAB <code>fan2para</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fan2para(F, D, options?)</code> maps a fan-beam sinogram at source distance <code>D</code> onto the parallel detector grid; the result is <code>{ P, sensorPositions, rotationAngles }</code>.</li><li><code>options.fanCoverage</code> (<code>'cycle'</code> (default) or <code>'minimal'</code>), <code>options.parallelSensorSpacing</code>, and the fan geometry options set the mapping.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The parallel sinogram regrids to its own detector row count.</p>
 <pre><code class="language-ts">fan2para(
   fanbeam(
@@ -71,7 +71,7 @@ th { background: var(--surface); }
   ).F,
   20
 ).P.length; // =&gt; 15</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-q/para2fan.html"><code>para2fan</code></a> converts the other way, and <a href="../i-1/ifanbeam.html"><code>ifanbeam</code></a> uses this conversion before back-projection.</p>
 </div>
 </body>

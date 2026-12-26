@@ -48,23 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; WaveletMapIndexed</div>
 </header>
-<h1>WaveletMapIndexed</h1>
+<h1 id="waveletmapindexed">WaveletMapIndexed</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/wavelets/wavelet-shrinkage.ts"><code>functions/src/signal/wavelets/wavelet-shrinkage.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/wavelets/wavelet-shrinkage.ts"><code>signal/src/signal/wavelets/wavelet-shrinkage.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">WaveletMapIndexed(f: (coefficients: WaveletCoefficients, index: WaveletIndex) =&gt; WaveletCoefficients, data: WaveletData, indices?: readonly WaveletIndex[]): WaveletData</code></pre>
 <p><strong>See Also:</strong> <a href="WaveletBestBasis.html"><code>WaveletBestBasis</code></a> · <a href="WaveletThreshold.html"><code>WaveletThreshold</code></a></p>
 <p>Apply a function to the coefficient arrays of a wavelet transform.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>WaveletMapIndexed(f, data, indices?)</code> calls <code>f</code> with the coefficients of each chosen index and their index; <code>f</code> must return an array of the same shape, or the call throws.</li><li><code>indices</code> is a list of wavelet indices such as <code>[[1]]</code> (default: the whole basis); every given index must be in the basis.</li><li>The result holds the arrays of the basis only, because the arrays of the intermediate levels would not agree with the changed ones.</li><li>The result is new wavelet data for <code>InverseWaveletTransform</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const d = DiscreteWaveletTransform([1, 2, 4, 8], 'haar', 1);
 InverseWaveletTransform(WaveletMapIndexed((c) =&gt; c.map(() =&gt; 0), d, [[1]])); // =&gt; [1.5, 1.5, 6, 6]</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <p>Dropping the finest details this way replaces each reconstructed pair by its average, because the inverse builds the signal from the basis alone.</p>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-1/InverseWaveletTransform.html"><code>InverseWaveletTransform</code></a> reconstructs, and <a href="WaveletThreshold.html"><code>WaveletThreshold</code></a> shrinks the details with a named rule.</p>
 </div>
 </body>

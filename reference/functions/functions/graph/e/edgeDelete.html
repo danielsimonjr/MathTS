@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; edgeDelete</div>
 </header>
-<h1>edgeDelete</h1>
+<h1 id="edgedelete">edgeDelete</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/edge-accessors.ts"><code>functions/src/graph/parity-1660/edge-accessors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">edgeDelete(input: GraphInput, edges: GraphEdgeRef | readonly GraphEdgeRef[]): Graph</code></pre>
 <p><strong>See Also:</strong> <a href="edgeContract.html"><code>edgeContract</code></a> · <a href="edgeIndex.html"><code>edgeIndex</code></a> · <a href="edgeList.html"><code>edgeList</code></a> · <a href="edgeRules.html"><code>edgeRules</code></a> · <a href="edgeTaggedGraph.html"><code>edgeTaggedGraph</code></a> · <a href="edgeTags.html"><code>edgeTags</code></a> · <a href="edgeWeight.html"><code>edgeWeight</code></a> · <a href="../h/hasEdge.html"><code>hasEdge</code></a></p>
 <p>Delete edges and keep every vertex.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>An endpoint pair deletes every parallel edge between the two vertices; an edge index deletes one stored edge.</li><li>The vertices stay, so <a href="../m-o/numNodes.html"><code>numNodes</code></a> is unchanged and a vertex may be left isolated.</li><li>An edge that does not exist throws <code>RangeError</code>.</li><li><a href="../p-r/rmEdge.html"><code>rmEdge</code></a> is the MATLAB-named counterpart.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">numEdges(edgeDelete(cycleGraph(4), [0, 1])); // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-r/rmEdge.html"><code>rmEdge</code></a>, <a href="edgeContract.html"><code>edgeContract</code></a>, <a href="edgeAdd.html"><code>edgeAdd</code></a>.</p>
 </div>
 </body>

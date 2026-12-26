@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; nonlinearStateSpaceModel</div>
 </header>
-<h1>nonlinearStateSpaceModel</h1>
+<h1 id="nonlinearstatespacemodel">nonlinearStateSpaceModel</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/control-symbolic/nonlinear-models.ts"><code>functions/src/cas/control-symbolic/nonlinear-models.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">nonlinearStateSpaceModel(equations: NonlinearEquations | ControlModelInput, states?: readonly string[], inputs: readonly string[] = [], options: NonlinearModelOptions = {}): NonlinearStateSpaceModel</code></pre>
 <p><strong>See Also:</strong> <a href="../a-1/affineStateSpaceModel.html"><code>affineStateSpaceModel</code></a> · <a href="../s-1/stateSpaceTransform.html"><code>stateSpaceTransform</code></a> · <a href="../s-4/systemsModelLinearity.html"><code>systemsModelLinearity</code></a> · <a href="../s-4/systemsModelVectorRelativeOrders.html"><code>systemsModelVectorRelativeOrders</code></a></p>
 <p>A state-space model around a nonlinear system.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>nonlinearStateSpaceModel({ f, g }, states, inputs?, options?)</code> builds the model of the system <code>x' = f(x, u)</code>, <code>y = g(x)</code>: <code>f</code> holds one expression per state and <code>g</code> one per output, and the model carries <code>linearize()</code> for the linear part at the operating point.</li><li><code>options</code> carries <code>dt</code>, <code>parameters</code>, <code>x0</code> and <code>u0</code>; the input names default to <code>u</code>.</li><li>It also converts a linear model given alone.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">nonlinearStateSpaceModel(
   { f: ['w', '-9.81 * sin(q) + u'], g: ['q'] },
   ['q', 'w'],
   ['u']
 ).linearize().A; // =&gt; [[0, 1], [-9.81, 0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-1/affineStateSpaceModel.html"><code>affineStateSpaceModel</code></a>, <a href="../s-1/stateSpaceTransform.html"><code>stateSpaceTransform</code></a>, <a href="../c-1/carlemanLinearize.html"><code>carlemanLinearize</code></a>.</p>
 </div>
 </body>

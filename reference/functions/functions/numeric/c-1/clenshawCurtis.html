@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; clenshawCurtis</div>
 </header>
-<h1>clenshawCurtis</h1>
+<h1 id="clenshawcurtis">clenshawCurtis</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/quadrature/rules-and-multiple-integrals.ts"><code>functions/src/numeric/quadrature/rules-and-multiple-integrals.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">clenshawCurtis(f: (x: number) =&gt; number, a: number, b: number, n: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="../d/dblquad.html"><code>dblquad</code></a> · <a href="../i/integral2.html"><code>integral2</code></a> · <a href="../i/integral3.html"><code>integral3</code></a> · <a href="../n/nquad.html"><code>nquad</code></a> · <a href="../q/quad2d.html"><code>quad2d</code></a> · <a href="../t-w/tanhSinh.html"><code>tanhSinh</code></a> · <a href="../t-w/tplquad.html"><code>tplquad</code></a></p>
 <p>Clenshaw-Curtis quadrature of a scalar integrand.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>clenshawCurtis(f, a, b, n)</code> integrates <code>f</code> from <code>a</code> to <code>b</code> with the Clenshaw-Curtis rule on <code>n</code> Chebyshev points; <code>n</code> is rounded up to the next even value when odd.</li><li>Both limits must be finite, <code>n</code> an integer of at least 2, and <code>f</code> a function, or the call throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">clenshawCurtis((x) =&gt; x ** 4, -1, 1, 8); // =&gt; 0.4000000000000001</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../t-w/tanhSinh.html"><code>tanhSinh</code></a> and <a href="../r-1/romb.html"><code>romb</code></a> are the other high-order scalar rules, <a href="../s-1/simpsonSamples.html"><code>simpsonSamples</code></a> works on samples, and <a href="../q/quadgk.html"><code>quadgk</code></a> adapts instead.</p>
 </div>
 </body>

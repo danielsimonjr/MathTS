@@ -48,23 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; fourierUniform</div>
 </header>
-<h1>fourierUniform</h1>
+<h1 id="fourieruniform">fourierUniform</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-transform/fourier-filters.ts"><code>functions/src/image/img-transform/fourier-filters.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-transform/fourier-filters.ts"><code>image/src/img-transform/fourier-filters.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">fourierUniform(input: NDImage, size: number | readonly number[], options?: FourierFilterOptions): NDImage
-fourierUniform(input: ComplexNDImage, size: number | readonly number[], options?: FourierFilterOptions): ComplexNDImage
-fourierUniform(input: NDImage | ComplexNDImage, size: number | readonly number[], options: FourierFilterOptions = {}): NDImage | ComplexNDImage</code></pre>
+fourierUniform(input: ComplexNDImage, size: number | readonly number[], options?: FourierFilterOptions): ComplexNDImage</code></pre>
 <p><strong>See Also:</strong> <a href="fourierEllipsoid.html"><code>fourierEllipsoid</code></a> · <a href="fourierGaussian.html"><code>fourierGaussian</code></a> · <a href="fourierShift.html"><code>fourierShift</code></a></p>
 <p>Box (uniform) filter in the Fourier domain (<code>scipy.ndimage.fourier_uniform</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fourierUniform(input, size, options?)</code> multiplies the spectrum by the sinc transfer <code>sinc(pi size k / N)</code> along every axis, the Fourier transform of a box average of the given <code>size</code>.</li><li>Real input is treated as a real spectrum; complex <code>{ real, imag }</code> input returns the same shape; <code>options.size</code>/<code>options.axes</code> read a real transform.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The DC component of a constant spectrum is untouched.</p>
 <pre><code class="language-ts">fourierUniform([4], 1); // =&gt; [4]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="fourierGaussian.html"><code>fourierGaussian</code></a> uses a Gaussian transfer, and <a href="../s-v/uniformFilter.html"><code>uniformFilter</code></a> runs in the spatial domain.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">ufuncs</a> &rsaquo; angle</div>
 </header>
-<h1>angle</h1>
+<h1 id="angle">angle</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/ufuncs/exp-power-real.ts"><code>arithmetic/src/ufuncs/exp-power-real.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,21 +60,23 @@ angle(args_0: Complex, args_1: boolean): number
 angle(args_0: Float64Array&lt;ArrayBufferLike&gt;): Float64Array&lt;ArrayBufferLike&gt;
 angle(args_0: Float64Array&lt;ArrayBufferLike&gt;, args_1: boolean): Float64Array&lt;ArrayBufferLike&gt;
 angle(args_0: number): number
-angle(args_0: number, args_1: boolean): number</code></pre>
+angle(args_0: number, args_1: boolean): number
+angle(args_0: number, args_1: number): number
+angle(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="absArg.html"><code>absArg</code></a> · <a href="exp2.html"><code>exp2</code></a> · <a href="../f-n/fabs.html"><code>fabs</code></a> · <a href="../f-n/floatPower.html"><code>floatPower</code></a> · <a href="../f-n/hypotElementwise.html"><code>hypotElementwise</code></a> · <a href="../f-n/i0.html"><code>i0</code></a> · <a href="../f-n/ln0.html"><code>ln0</code></a> · <a href="../f-n/logaddexp.html"><code>logaddexp</code></a></p>
 <p>Phase angle of a real or complex value, or the angle of a 2-D point.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>angle(z)</code> returns the phase of a real or complex value in <code>(-pi, pi]</code>.</li><li><code>angle(z, true)</code> returns the phase in <code>(-180, 180]</code> degrees.</li><li><code>angle(x, y)</code> returns the counter-clockwise angle from the positive x-axis to <code>(x, y)</code> in <code>[0, 2*pi)</code>.</li><li>An options object <code>{ deg: true }</code> selects degrees, and collections map element-wise.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">angle(-1); // =&gt; 3.141592653589793
 angle(-1, true); // =&gt; 180</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">angle(1, 1); // =&gt; 0.7853981633974483</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">angle([1, -1]); // =&gt; [0, 3.141592653589793]</code></pre>
-<h2>See Also</h2>
-<p><code>absArg</code>, <code>arg</code>, and <code>atan2</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="absArg.html"><code>absArg</code></a>, <a href="../../../functions/typed/a-1/arg.html"><code>arg</code></a>, and <a href="../../../trigonometry/trig-dispatch/a/atan2.html"><code>atan2</code></a>.</p>
 </div>
 </body>
 </html>

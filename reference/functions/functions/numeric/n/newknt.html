@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; newknt</div>
 </header>
-<h1>newknt</h1>
+<h1 id="newknt">newknt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/knots.ts"><code>functions/src/numeric/splines-and-interpolation/knots.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">newknt(f: PPForm | PPoly, newl?: number): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a/aptknt.html"><code>aptknt</code></a> · <a href="../a/augknt.html"><code>augknt</code></a> · <a href="../a/aveknt.html"><code>aveknt</code></a> · <a href="../b-1/brk2knt.html"><code>brk2knt</code></a> · <a href="../c-1/chbpnt.html"><code>chbpnt</code></a> · <a href="../j-k/knt2brk.html"><code>knt2brk</code></a> · <a href="../j-k/knt2mlt.html"><code>knt2mlt</code></a> · <a href="../o/optknt.html"><code>optknt</code></a></p>
 <p>Adaptive knot redistribution of a spline (MATLAB <code>newknt</code>).</p>
-<h2>Details</h2>
-<ul><li><code>newknt(f, maxorder?)</code> equidistributes the estimated <code>maxorder</code>-th-derivative curvature of the spline <code>f</code> across a new knot list, returning the new knots for a refit of the same order.</li><li>The output has one more knot than the input per refinement choice of the module; use it with [<code>spap2</code>(../s-2/spap2.md) or another least-squares builder to refit.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>newknt(f, maxorder?)</code> equidistributes the estimated <code>maxorder</code>-th-derivative curvature of the spline <code>f</code> across a new knot list, returning the new knots for a refit of the same order.</li><li>The output has one more knot than the input per refinement choice of the module; use it with <a href="../s-2/spap2.html"><code>spap2</code></a> or another least-squares builder to refit.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Redistribute a cubic's knots, one interior knot at a third of the range:</p>
 <pre><code class="language-ts">newknt(csapi([0, 1, 2, 3, 4], [0, 1, 4, 9, 16]), 3); // =&gt; [0, 0, 0, 0, 1.3333333333333333, 2.6666666666666665, 4, 4, 4, 4]</code></pre>
-<h2>See Also</h2>
-<p><code>ppval</code>-style refits consume the result, and <a href="../g-h/generate_knots.html"><code>generate_knots</code></a> searches knots bottom-up.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../p/ppval.html"><code>ppval</code></a>-style refits consume the result, and <a href="../g-h/generate_knots.html"><code>generate_knots</code></a> searches knots bottom-up.</p>
 </div>
 </body>
 </html>

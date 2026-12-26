@@ -48,23 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; defineScalarOperatorFromFormula</div>
 </header>
-<h1>defineScalarOperatorFromFormula</h1>
+<h1 id="definescalaroperatorfromformula">defineScalarOperatorFromFormula</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/user-operators/formula-operator.ts"><code>functions/src/scalar/user-operators/formula-operator.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">defineScalarOperatorFromFormula(source: string, options?: FormulaOperatorOptions): ScalarOperatorHandle</code></pre>
 <p>Registers a custom scalar operator from a formula string and returns its handle.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The source is an equation such as <code>'f(a, b) = a * b + 1'</code>: a name, an argument list and a defining expression, all written with the scalar grammar.</li><li>The returned handle descriptor carries the resolved <code>name</code>, the <code>arity</code> read from the argument list, <code>differentiable</code> (whether the defining expression has symbolic derivatives) and <code>complexity</code> of the definition.</li><li>The operator joins the scalar operator registry, so it is usable by name in <a href="../p-s/../p-s/scalarOperatorSet.html"><code>scalarOperatorSet</code></a> grammars and in <code>ScalarRegressor</code> operator lists; <code>isCustomScalarOperator</code> and <code>listCustomScalarOperators</code> of the expression package read it back.</li><li>Duplicate <code>(name, arity)</code> registrations replace the earlier definition.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const handle = defineScalarOperatorFromFormula('f(a, b) = a * b + 1');
 handle.name; // =&gt; 'f'
 handle.arity; // =&gt; 2
 handle.differentiable; // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><a href="../p-s/../p-s/scalarOperatorSet.html"><code>scalarOperatorSet</code></a> turns formula keys into grammar fields, and <code>listCustomScalarOperators</code> reads the registry back.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../p-s/../p-s/scalarOperatorSet.html"><code>scalarOperatorSet</code></a> turns formula keys into grammar fields, and <a href="../../../expression/scalar-tree/d-s/listCustomScalarOperators.html"><code>listCustomScalarOperators</code></a> reads the registry back.</p>
 </div>
 </body>
 </html>

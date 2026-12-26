@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; augstate</div>
 </header>
-<h1>augstate</h1>
+<h1 id="augstate">augstate</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/state-realizations/canonical.ts"><code>functions/src/control/state-realizations/canonical.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">augstate(sys: LtiModelInput): StateSpaceModel</code></pre>
 <p><strong>See Also:</strong> <a href="canon.html"><code>canon</code></a> · <a href="compreal.html"><code>compreal</code></a> · <a href="../d/drss.html"><code>drss</code></a> · <a href="../d/dsort.html"><code>dsort</code></a> · <a href="../e-h/esort.html"><code>esort</code></a> · <a href="../i-k/imp2exp.html"><code>imp2exp</code></a> · <a href="../p-r/prescale.html"><code>prescale</code></a> · <a href="../p-r/rss.html"><code>rss</code></a></p>
 <p>Append the state vector to the outputs of a model.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The result has the outputs <code>[y; x]</code>, so <code>C</code> becomes <code>[C; I]</code> and <code>D</code> becomes <code>[D; 0]</code>.</li><li>The added outputs take the state names.</li><li>A record or model is converted to state space first.</li><li>A first-order system with two outputs gains a third output equal to its state.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = augstate(ss([[-1]], [[1]], [[2]], [[3]]));
 r.C; // =&gt; [[2],[1]]
 r.D; // =&gt; [[3],[0]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-1/ss2ss.html"><code>ss2ss</code></a>, <a href="../t-z/xperm.html"><code>xperm</code></a>, <a href="../s-1/ss.html"><code>ss</code></a>.</p>
 </div>
 </body>

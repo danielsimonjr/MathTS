@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">transforms</a> &rsaquo; quaternionMultiply</div>
 </header>
-<h1>quaternionMultiply</h1>
+<h1 id="quaternionmultiply">quaternionMultiply</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/transforms/quaternion.ts"><code>geometry/src/transforms/quaternion.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -58,19 +58,19 @@ quaternionMultiply(a: VectorMatrix, b: Quat | VectorMatrix): OutputMatrix
 quaternionMultiply(a: Quat, b: VectorMatrix): OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="quaternionConjugate.html"><code>quaternionConjugate</code></a> · <a href="quaternionExp.html"><code>quaternionExp</code></a> · <a href="quaternionFromAxisAngle.html"><code>quaternionFromAxisAngle</code></a> · <a href="quaternionFromEuler.html"><code>quaternionFromEuler</code></a> · <a href="quaternionFromRotationMatrix.html"><code>quaternionFromRotationMatrix</code></a> · <a href="quaternionInverse.html"><code>quaternionInverse</code></a> · <a href="quaternionLog.html"><code>quaternionLog</code></a> · <a href="quaternionNormalize.html"><code>quaternionNormalize</code></a></p>
 <p>Hamilton product of two quaternions <code>[w, x, y, z]</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>quaternionMultiply(q1, q2)</code> applies <code>q2</code> first, then <code>q1</code>; the product is non-commutative, so the order matters.</li><li>The basis units multiply like the complex units: <code>i·j = k</code>, <code>j·k = i</code>, <code>k·i = j</code>.</li><li>Zero-magnitude inputs throw; the kernel returns a fresh 4-element array.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">quaternionMultiply([0, 1, 0, 0], [0, 0, 1, 0]); // =&gt; [0, 0, 0, 1]</code></pre>
 <p><code>i·j = k</code> in Hamilton order.</p>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>For unit quaternions the product composes rotations (<code>q2</code> first, then <code>q1</code>):</p>
 <pre><code class="language-ts">const qz = quaternionFromAxisAngle([0, 0, 1], Math.PI / 2);
 quaternionRotate(quaternionMultiply(qz, qz), [1, 0, 0]); // =&gt; [-1, 4.440892098500626e-16, 0]</code></pre>
 <p>Two quarter turns about <code>z</code> send <code>+x</code> to <code>−x</code>.</p>
-<h2>See Also</h2>
-<p><code>quatMultiply</code> (root category) is the out-first kernel form; <code>quaternionRotate</code> applies a product to a vector.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../(root)/l-v/quatMultiply.html"><code>quatMultiply</code></a> (root category) is the out-first kernel form; <a href="quaternionRotate.html"><code>quaternionRotate</code></a> applies a product to a vector.</p>
 </div>
 </body>
 </html>

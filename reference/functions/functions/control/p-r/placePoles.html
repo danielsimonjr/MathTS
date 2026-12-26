@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; placePoles</div>
 </header>
-<h1>placePoles</h1>
+<h1 id="placepoles">placePoles</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/design.ts"><code>functions/src/control/design.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">placePoles(AInput: ControlMatrixInput, BInput: ControlMatrixInput, polesInput: readonly ControlComplexInput[], opts: PlacePolesOptions = {}): PlacePolesResult</code></pre>
 <p><strong>See Also:</strong> <a href="../d/dlqr.html"><code>dlqr</code></a> · <a href="../i-k/kalmanEstimator.html"><code>kalmanEstimator</code></a> · <a href="../l-m/lqr.html"><code>lqr</code></a> · <a href="place.html"><code>place</code></a> · <a href="place_poles.html"><code>place_poles</code></a> · <a href="../s-1/stateFeedbackGains.html"><code>stateFeedbackGains</code></a></p>
 <p>Pole placement with the Yang–Tits or KNV0 algorithm, as <code>scipy.signal.place_poles</code> does.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>{ gainMatrix, computedPoles, requestedPoles, X, rtol, nbIter }</code>.</li><li><code>opts.method</code> selects <code>'YT'</code> (default) or <code>'KNV0'</code>, <code>opts.rtol</code> the accuracy and <code>opts.maxiter</code> the iteration limit.</li><li>A repeated-pole single-input system uses Ackermann's formula.</li><li>Complex poles must appear in conjugate pairs.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = placePoles(
   [
     [0, 1],
@@ -69,7 +69,7 @@ th { background: var(--surface); }
   [-4, -5]
 );
 r.gainMatrix; // =&gt; [[18,6]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="place.html"><code>place</code></a>, <a href="place_poles.html"><code>place_poles</code></a>, <a href="../s-1/stateFeedbackGains.html"><code>stateFeedbackGains</code></a>.</p>
 </div>
 </body>

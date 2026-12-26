@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">ufuncs</a> &rsaquo; unitize</div>
 </header>
-<h1>unitize</h1>
+<h1 id="unitize">unitize</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/ufuncs/bits-and-predicates.ts"><code>arithmetic/src/ufuncs/bits-and-predicates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -62,18 +62,18 @@ unitize(args_0: number): number
 unitize(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../a-e/bitget.html"><code>bitget</code></a> · <a href="../a-e/bitset.html"><code>bitset</code></a> · <a href="../a-e/bitwiseCount.html"><code>bitwiseCount</code></a> · <a href="../a-e/boole.html"><code>boole</code></a> · <a href="../a-e/cantorStaircase.html"><code>cantorStaircase</code></a> · <a href="../f-n/functionInjective.html"><code>functionInjective</code></a> · <a href="../f-n/functionSign.html"><code>functionSign</code></a> · <a href="../f-n/heaviside.html"><code>heaviside</code></a></p>
 <p>Return <code>0</code> for zero and <code>1</code> for any nonzero value.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>unitize(x)</code> returns <code>0</code> when <code>x === 0</code> and <code>1</code> otherwise.</li><li><code>NaN</code> propagates as <code>NaN</code>.</li><li><code>Complex</code> returns <code>0</code> only when both parts are zero; collections map element-wise.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">unitize(0); // =&gt; 0
 unitize(3.5); // =&gt; 1</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">unitize([0, -2, 3]); // =&gt; [0, 1, 1]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">unitize(new Complex(0, 1)); // =&gt; 1</code></pre>
-<h2>See Also</h2>
-<p><code>boole</code>, <code>heaviside</code>, and <code>realSign</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../a-e/boole.html"><code>boole</code></a>, <a href="../f-n/heaviside.html"><code>heaviside</code></a>, and <a href="../p-s/realSign.html"><code>realSign</code></a>.</p>
 </div>
 </body>
 </html>

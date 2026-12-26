@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; tsem</div>
 </header>
-<h1>tsem</h1>
+<h1 id="tsem">tsem</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/trimmed-and-winsorized.ts"><code>statistics/src/descriptive-measures/trimmed-and-winsorized.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">tsem(a: DescriptiveVector, limits?: TrimLimits | null, inclusive?: TrimInclusive, ddof?: number, opts?: TrimmedLimitOptions): number</code></pre>
 <p><strong>See Also:</strong> <a href="TrimmedVariance.html"><code>TrimmedVariance</code></a> · <a href="../w-z/WinsorizedMean.html"><code>WinsorizedMean</code></a> · <a href="../w-z/WinsorizedVariance.html"><code>WinsorizedVariance</code></a> · <a href="tiecorrect.html"><code>tiecorrect</code></a> · <a href="tmax.html"><code>tmax</code></a> · <a href="tmean.html"><code>tmean</code></a> · <a href="tmin.html"><code>tmin</code></a> · <a href="trim1.html"><code>trim1</code></a></p>
 <p>Trimmed standard error of the mean over values inside limits (<code>scipy.stats.tsem</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>sqrt(tvar / n)</code> over the kept values.</li><li>Shares the <code>limits</code>, <code>inclusive</code>, <code>ddof</code> (default <code>1</code>), and <code>nanPolicy</code> options of <a href="tvar.html"><code>tvar</code></a>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">tsem([1, 2, 3, 4, 5], [2, 4]); // =&gt; 0.5773502691896257</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="tstd.html"><code>tstd</code></a> and <a href="../s/sem.html"><code>sem</code></a>.</p>
 </div>
 </body>

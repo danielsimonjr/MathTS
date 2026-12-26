@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">transforms</a> &rsaquo; parallelAxis</div>
 </header>
-<h1>parallelAxis</h1>
+<h1 id="parallelaxis">parallelAxis</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/transforms/sym3.ts"><code>geometry/src/transforms/sym3.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">parallelAxis(out: KernelOutput, I: KernelInput, mass: number, offset: KernelInput, outOff?: number, IOff?: number, offsetOff?: number): KernelOutput</code></pre>
 <p><strong>See Also:</strong> <a href="eigSym3.html"><code>eigSym3</code></a> · <a href="../q-t/rotateTensor.html"><code>rotateTensor</code></a></p>
 <p>Shifts an inertia tensor from the centre of mass to a point at offset <code>d</code> (Steiner's theorem).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Computes <code>I + m·(|d|²·E − d·dᵀ)</code> in place; the result is symmetric when <code>I</code> is.</li><li>The sign of <code>offset</code> does not change the result; alias-safe: <code>out</code> may be the same array as <code>I</code>.</li><li>No allocation, no throw.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const i = [1, 0, 0, 0, 2, 0, 0, 0, 3];
-parallelAxis([0, 0, 0, 0, 0, 0, 0, 0, 0], i, 2, [1, 0, 0]); // 2 units along x
-// =&gt; [1, 0, 0, 0, 4, 0, 0, 0, 5]</code></pre>
+// 2 units along x
+parallelAxis([0, 0, 0, 0, 0, 0, 0, 0, 0], i, 2, [1, 0, 0]); // =&gt; [1, 0, 0, 0, 4, 0, 0, 0, 5]</code></pre>
 <p>Offsetting along <code>x</code> adds <code>m·d² = 8</code> to the <code>y</code> and <code>z</code> axes and leaves the <code>x</code> axis.</p>
-<h2>See Also</h2>
-<p><code>rotateTensor</code> turns the tensor into another frame; <code>eigSym3</code> gives the principal axes and moments.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../q-t/rotateTensor.html"><code>rotateTensor</code></a> turns the tensor into another frame; <a href="eigSym3.html"><code>eigSym3</code></a> gives the principal axes and moments.</p>
 </div>
 </body>
 </html>

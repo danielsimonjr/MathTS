@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; pdeval</div>
 </header>
-<h1>pdeval</h1>
+<h1 id="pdeval">pdeval</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-solvers/pdepe.ts"><code>functions/src/pde/pde-solvers/pdepe.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">pdeval(m: 0 | 1 | 2, x: readonly number[], ui: readonly number[], xout: number | readonly number[]): PDEValResult</code></pre>
 <p><strong>See Also:</strong> <a href="pdepe.html"><code>pdepe</code></a></p>
 <p>Interpolates a <code>pdepe</code> solution at arbitrary points (MATLAB <code>pdeval</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>pdeval(m, x, ui, xout)</code> reads one solution row <code>ui</code> (the number of grid points, optionally one row per coupled equation) at the positions in <code>xout</code> and returns <code>{ uout, duoutdx }</code> — linear interpolation of the grid value and its spatial derivative.</li><li>The <code>m</code> parameter must match the <code>pdepe</code> run so cylindrical and spherical metrics stay consistent.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const xmesh = Array.from({ length: 21 }, (_, i) =&gt; i / 20);
 const r = pdepe(
   0,
@@ -71,7 +71,7 @@ const r = pdepe(
 );
 const v = pdeval(0, xmesh, r.sol[2], 0.55);
 v.uout[0].toFixed(4); // =&gt; '0.2214'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="pdepe.html"><code>pdepe</code></a> produces the solution row, and <a href="../g-l/interpolateSolution.html"><code>interpolateSolution</code></a> is the finite-element counterpart.</p>
 </div>
 </body>

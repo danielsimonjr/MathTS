@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; IsolatingInterval</div>
 </header>
-<h1>IsolatingInterval</h1>
+<h1 id="isolatinginterval">IsolatingInterval</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/number-fields/number-field-forms.ts"><code>functions/src/cas/number-fields/number-field-forms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">IsolatingInterval(value: AlgebraicInputValue, width?: number | Fraction): readonly [Fraction, Fraction] | IsolatingRectangle</code></pre>
 <p><strong>See Also:</strong> <a href="../p-q/QuadraticIrrationalQ.html"><code>QuadraticIrrationalQ</code></a> · <a href="../r/RootApproximant.html"><code>RootApproximant</code></a> · <a href="../t-z/ToNumberField.html"><code>ToNumberField</code></a></p>
 <p>An interval with rational ends that holds an algebraic number and no other conjugate.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>IsolatingInterval(value, width?)</code> returns <code>[lo, hi]</code> of exact rational ends with <code>hi - lo &lt;= 1</code> for a real algebraic number (equal ends for a rational one), and the corners <code>[[re, im], [re, im]]</code> of a rectangle for a number that is not real.</li><li><code>value</code> is an algebraic constant as for <code>ToNumberField</code>; <code>width</code> caps the interval length (or the rectangle side length).</li><li><code>RootPoly([c0, c1, ...], k)</code>-style roots of a minimal polynomial each isolate into their own interval.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const p = IsolatingInterval('sqrt(2)', 0.01);
 [p[0].numerator, p[0].denominator, p[1].numerator, p[1].denominator]; // =&gt; [181n, 128n, 91n, 64n]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r/RootApproximant.html"><code>RootApproximant</code></a>, <a href="../t-z/ToNumberField.html"><code>ToNumberField</code></a>, <a href="../p-q/QuadraticIrrationalQ.html"><code>QuadraticIrrationalQ</code></a>.</p>
 </div>
 </body>

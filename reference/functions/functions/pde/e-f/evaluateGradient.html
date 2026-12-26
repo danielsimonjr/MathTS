@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; evaluateGradient</div>
 </header>
-<h1>evaluateGradient</h1>
+<h1 id="evaluategradient">evaluateGradient</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-results/gradients.ts"><code>functions/src/pde/pde-results/gradients.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">evaluateGradient(results: GradientPDEResult, xq?: number | number[], yq?: number | number[], zqOrEq?: number | number[], eqOrStep?: number, stepIdx?: number): PDEGradientResult</code></pre>
 <p><strong>See Also:</strong> <a href="evaluateCGradient.html"><code>evaluateCGradient</code></a></p>
 <p>Evaluates the spatial gradient of a solution at points.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>evaluateGradient(results, xq, yq, ...)</code> returns <code>{ ux, uy, uz? }</code> — one array per axis, holding <code>∂u/∂x</code> and <code>∂u/∂y</code> (and <code>z</code>) at each query point; the trailing arguments pick the coupled equation and time step.</li><li>The arrays align with the query points in order, so a list of points gives one gradient entry each.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const m = createpde(1);
 m.Geometry = fegeometry({ shape: 'rectangle', x: [0, 1], y: [0, 1] });
 generateMesh(m);
@@ -69,7 +69,7 @@ const r = solvepde(m);
 const g = evaluateGradient(r, 0.25, 0.5);
 Number(g.ux[0].toFixed(4)); // =&gt; 0.1333
 Number(g.uy[0].toFixed(4)); // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="evaluateCGradient.html"><code>evaluateCGradient</code></a> adds the coefficients at the query point, and <a href="evaluateSolution.html"><code>evaluateSolution</code></a>.</p>
 </div>
 </body>

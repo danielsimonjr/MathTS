@@ -48,25 +48,25 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; convolution_matrix</div>
 </header>
-<h1>convolution_matrix</h1>
+<h1 id="convolution_matrix">convolution_matrix</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/special-matrices/matlab-constructors.ts"><code>matrix/src/operations/special-matrices/matlab-constructors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">convolution_matrix(a: ComplexVectorInput, n: number, mode?: ConvolutionMode): number[][] | Complex[][]</code></pre>
-<p><strong>See Also:</strong> <a href="convolutionMatrix.html"><code>convolutionMatrix</code></a> · <a href="../e-f/fiedlerCompanion.html"><code>fiedlerCompanion</code></a> · <a href="../e-f/fiedler_companion.html"><code>fiedler_companion</code></a> · <a href="../g-i/invpascal.html"><code>invpascal</code></a> · <a href="../m-n/magic.html"><code>magic</code></a> · <a href="../q-r/rosser.html"><code>rosser</code></a> · <a href="../t-u/toeplitz.html"><code>toeplitz</code></a> · <a href="../v-w/wilkinson.html"><code>wilkinson</code></a></p>
+<p><strong>See Also:</strong> <a href="convolutionMatrix.html"><code>convolutionMatrix</code></a> · <a href="../f-h/fiedlerCompanion.html"><code>fiedlerCompanion</code></a> · <a href="../f-h/fiedler_companion.html"><code>fiedler_companion</code></a> · <a href="../i-j/invpascal.html"><code>invpascal</code></a> · <a href="../m/magic.html"><code>magic</code></a> · <a href="../q-r/rosser.html"><code>rosser</code></a> · <a href="../t-u/toeplitz.html"><code>toeplitz</code></a> · <a href="../v-w/wilkinson.html"><code>wilkinson</code></a></p>
 <p>Build the convolution operator matrix of a kernel vector.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>convolution_matrix(a, n, mode?)</code> returns the <code>rows × n</code> matrix whose product with a length-<code>n</code> vector applies the 1-D convolution of <code>a</code> to it; <code>mode</code> selects the row range: <code>'full'</code> (default) gives <code>len(a)+n-1</code> rows, <code>'same'</code> gives <code>max(len(a), n)</code> centered rows, and <code>'valid'</code> gives <code>abs(len(a)-n)+1</code> rows with full overlap only.</li><li>Entry <code>(i, j)</code> holds <code>a[i + offset - j]</code> where <code>mode</code> fixes <code>offset</code> (0, <code>floor((min(m,n)-1)/2)</code>, or <code>min(m,n)-1</code>).</li><li>Complex kernel entries promote the result to <code>Complex</code> entries; <code>n</code> must be a positive integer and <code>a</code> non-empty and finite.</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>mode</code> — <code>'full'</code> (default), <code>'same'</code>, or <code>'valid'</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">convolution_matrix([3, 4], 2); // =&gt; [[3, 0], [4, 3], [0, 4]]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">convolution_matrix([3, 4], 2, 'same'); // =&gt; [[3, 0], [4, 3]]</code></pre>
-<h2>See Also</h2>
-<p><a href="convolutionMatrix.html"><code>convolutionMatrix</code></a> is the camel-case spelling, and <code>conv</code> computes the convolution sequence itself.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="convolutionMatrix.html"><code>convolutionMatrix</code></a> is the camel-case spelling, and <a href="../../../functions/typed/c-3/conv.html"><code>conv</code></a> computes the convolution sequence itself.</p>
 </div>
 </body>
 </html>

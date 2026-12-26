@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; louvainCommunities</div>
 </header>
-<h1>louvainCommunities</h1>
+<h1 id="louvaincommunities">louvainCommunities</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/community-coloring.ts"><code>functions/src/graph/community-coloring.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">louvainCommunities(adjInput: NativeMatrixInput&lt;number[][]&gt;): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../g-1/graphColoring.html"><code>graphColoring</code></a> · <a href="../i-1/isIsomorphic.html"><code>isIsomorphic</code></a> · <a href="katzCentrality.html"><code>katzCentrality</code></a> · <a href="../m-o/maxClique.html"><code>maxClique</code></a></p>
 <p>Louvain modularity-maximization community detection.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Alternates a local-moving phase with an aggregation phase until no vertex moves.</li><li>The method is deterministic, so the same matrix always gives the same partition, though the partition need not be the global optimum.</li><li>The matrix is read as a weighted undirected adjacency matrix, where <code>0</code> means no edge.</li><li>Every vertex appears in exactly one group.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">louvainCommunities([
   [0, 1, 1, 0],
   [1, 0, 1, 0],
   [1, 1, 0, 1],
   [0, 0, 1, 0],
 ]); // =&gt; [[0,1],[2,3]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-1/findGraphPartition.html"><code>findGraphPartition</code></a>, <a href="../c/connectedGraphComponents.html"><code>connectedGraphComponents</code></a>, <a href="../g-1/globalClusteringCoefficient.html"><code>globalClusteringCoefficient</code></a>.</p>
 </div>
 </body>

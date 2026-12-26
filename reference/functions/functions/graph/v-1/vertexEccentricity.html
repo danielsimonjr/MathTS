@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; vertexEccentricity</div>
 </header>
-<h1>vertexEccentricity</h1>
+<h1 id="vertexeccentricity">vertexEccentricity</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/graph-measures.ts"><code>functions/src/graph/parity-1660/graph-measures.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,13 +58,13 @@ vertexEccentricity(input: GraphInput, vertex: GraphNodeRef, options?: GraphDista
 vertexEccentricity(input: GraphInput, vertex?: GraphNodeRef | GraphDistanceOptions, options?: GraphDistanceOptions): number[] | number</code></pre>
 <p><strong>See Also:</strong> <a href="../g-1/graphCenter.html"><code>graphCenter</code></a> · <a href="../g-1/graphDensity.html"><code>graphDensity</code></a> · <a href="../g-1/graphHub.html"><code>graphHub</code></a> · <a href="../g-1/graphLinkEfficiency.html"><code>graphLinkEfficiency</code></a> · <a href="../g-1/graphPeriphery.html"><code>graphPeriphery</code></a> · <a href="../g-1/graphRadius.html"><code>graphRadius</code></a> · <a href="../g-1/graphReciprocity.html"><code>graphReciprocity</code></a> · <a href="../h/hitsCentrality.html"><code>hitsCentrality</code></a></p>
 <p>Eccentricity: the distance from a vertex to the vertex farthest from it.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns one value per vertex, or the value of one vertex when <code>vertex</code> is given.</li><li>In a directed graph the distances leave the vertex; <code>options.directed</code> overrides the reading of a matrix.</li><li>A vertex that cannot reach another reports <code>Infinity</code>.</li><li>The middle vertex of a path of three reports <code>1</code> and its two ends report <code>2</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">vertexEccentricity(pathGraph(3)); // =&gt; [2,1,2]
 vertexEccentricity(pathGraph(3), 1); // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g-1/graphRadius.html"><code>graphRadius</code></a>, <a href="../g-1/graphCenter.html"><code>graphCenter</code></a>, <a href="../e/eccentricityCentrality.html"><code>eccentricityCentrality</code></a>.</p>
 </div>
 </body>

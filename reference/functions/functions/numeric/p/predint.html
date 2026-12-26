@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; predint</div>
 </header>
-<h1>predint</h1>
+<h1 id="predint">predint</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/regression-fits/fit-objects.ts"><code>functions/src/numeric/regression-fits/fit-objects.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">predint(fitobject: CurveFitObject | SurfaceFitObject, x: SplineVectorInput | readonly (readonly [number, number])[], options: PredintOptions = {}): [number, number][]</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/cfit.html"><code>cfit</code></a> · <a href="../c-1/confint.html"><code>confint</code></a> · <a href="../f-1/fitCurve.html"><code>fitCurve</code></a> · <a href="../f-1/fitSurface.html"><code>fitSurface</code></a> · <a href="../f-1/fittype.html"><code>fittype</code></a> · <a href="../s-1/sfit.html"><code>sfit</code></a></p>
 <p>Prediction intervals of a fit (MATLAB <code>predint</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>predint(fitobject, x, options?)</code> returns <code>[lower, upper]</code> per point of a curve (one coordinate) or surface (<code>[x, y]</code> pairs) fit; <code>options.level</code> (default <code>0.95</code>), <code>options.intopt</code> (<code>'observation'</code> default, or <code>'functional'</code>) and <code>options.simopt</code> (<code>'off'</code> or <code>'on'</code>) shape the band.</li><li>The t quantile over the residual degrees of freedom scales the pointwise band; simultaneous bands widen further via the Working-Hotelling factor.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Prediction band at <code>x = 3.5</code> from the <code>x^2</code> fit:</p>
-<pre><code class="language-ts">predint(fitCurve([0, 1, 2, 3], [0, 1, 4, 9], 'poly2'), [3.5]);
-// =&gt; [[12.24999999999995, 12.250000000000057]]</code></pre>
-<h2>See Also</h2>
-<p><a href="../c-1/confint.html"><code>confint</code></a> bounds the coefficients, and <code>confidence</code> the raw parameters.</p>
+<pre><code class="language-ts">predint(fitCurve([0, 1, 2, 3], [0, 1, 4, 9], 'poly2'), [3.5]); // =&gt; [[12.24999999999995, 12.250000000000057]]</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../c-1/confint.html"><code>confint</code></a> bounds the coefficients, and <a href="../c-1/confidence.html"><code>confidence</code></a> the raw parameters.</p>
 </div>
 </body>
 </html>

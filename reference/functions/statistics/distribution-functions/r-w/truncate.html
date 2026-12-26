@@ -48,19 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-functions</a> &rsaquo; truncate</div>
 </header>
-<h1>truncate</h1>
+<h1 id="truncate">truncate</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-functions/truncate-dist.ts"><code>statistics/src/distribution-functions/truncate-dist.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">truncate(dist: Distribution, lb?: number, ub?: number): TruncatedDistribution</code></pre>
 <p>Truncate a distribution object onto an interval (<code>scipy.stats.truncate</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns a full distribution whose density is <code>f(x)/(F(ub) − F(lb))</code> on <code>[lb, ub]</code>, with exact CDF/quantile transforms, inverse-CDF sampling, and quantile-guided adaptive Gauss-Legendre moments.</li><li>The descriptor exposes <code>lb</code>, <code>ub</code>, <code>normalization</code> (the base mass on the interval), and <code>base</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">truncate(normalDist(0, 1), -1, 1).cdf(0); // =&gt; 0.5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="truncatedNormalCDF.html"><code>truncatedNormalCDF</code></a> is the free-function form for the normal law.</p>
 </div>
 </body>

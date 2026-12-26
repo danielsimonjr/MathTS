@@ -48,19 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; pmtm</div>
 </header>
-<h1>pmtm</h1>
+<h1 id="pmtm">pmtm</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/spectral/multitaper.ts"><code>functions/src/signal/spectral/multitaper.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/spectral/multitaper.ts"><code>signal/src/signal/spectral/multitaper.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">pmtm(x: SignalInput, opts?: PmtmOptions): PowerSpectrumResult</code></pre>
 <p>Power spectral density by the multitaper method.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>pmtm(x, opts?)</code> averages the periodograms of the signal under orthogonal Slepian tapers, with adaptive <code>dpss</code> weights that solve a fixed-point equation per frequency, matching MATLAB <code>pmtm</code>.</li><li><code>nw</code> sets the half-bandwidth (below half the signal length), <code>k</code> the number of tapers, and <code>method</code> the eigenvalue weighting; <code>fs</code>, <code>nfft</code> and <code>onesided</code> shape the grid.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">pmtm([0, 1, 0, -1, 0, 1, 0, -1], { nw: 1.5, nfft: 8 }).psd.length; // =&gt; 5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-2/dpss.html"><code>dpss</code></a> builds the tapers, and <a href="../p-2/pwelch.html"><code>pwelch</code></a> is the segment-averaging alternative.</p>
 </div>
 </body>

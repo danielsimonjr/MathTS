@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; farFieldBC</div>
 </header>
-<h1>farFieldBC</h1>
+<h1 id="farfieldbc">farFieldBC</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-model/fe-descriptors.ts"><code>functions/src/pde/pde-model/fe-descriptors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">farFieldBC(options?: PDEFarFieldBCInput): PDEBCDescriptor</code></pre>
 <p><strong>See Also:</strong> <a href="../a-d/cellIC.html"><code>cellIC</code></a> · <a href="../a-d/cellLoad.html"><code>cellLoad</code></a> · <a href="edgeBC.html"><code>edgeBC</code></a> · <a href="edgeIC.html"><code>edgeIC</code></a> · <a href="edgeLoad.html"><code>edgeLoad</code></a> · <a href="faceBC.html"><code>faceBC</code></a> · <a href="faceIC.html"><code>faceIC</code></a> · <a href="faceLoad.html"><code>faceLoad</code></a></p>
 <p>Far-field (absorbing) boundary condition descriptor for exterior problems.</p>
-<h2>Details</h2>
-<ul><li><code>farFieldBC(options?)</code> builds a frozen descriptor with <code>kind: 'farFieldBC'</code> for the asymptotic condition <code>∂u/∂n + (α / r) u = 0</code> on the outer boundary of an exterior acoustic, electromagnetic or electrostatic domain.</li><li><code>options.WaveNumber</code> is the exterior wave number <code>k</code>; <code>options.DecayRate</code> is <code>α</code> (default <code>1</code> in 3-D, <code>0.5</code> in 2-D); <code>options.Origin</code> is the reference point <code>[x0, y0, z0?]</code> for the radial distance <code>r</code> (default <code>[0, 0, 0]</code>).</li><li>Omitted options keep only the defaults: <code>{ kind: 'farFieldBC', DecayRate: 1 }</code> with no wave number.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>farFieldBC(options?)</code> builds a descriptor with <code>kind: 'farFieldBC'</code> for the asymptotic condition <code>∂u/∂n + (α / r) u = 0</code> on the outer boundary of an exterior acoustic, electromagnetic or electrostatic domain.</li><li><code>options.WaveNumber</code> is the exterior wave number <code>k</code>; <code>options.DecayRate</code> is <code>α</code> (default <code>1</code> in 3-D, <code>0.5</code> in 2-D); <code>options.Origin</code> is the reference point <code>[x0, y0, z0?]</code> for the radial distance <code>r</code> (default <code>[0, 0, 0]</code>).</li><li>Omitted options keep only the defaults: <code>{ kind: 'farFieldBC', DecayRate: 1 }</code> with no wave number.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const d = farFieldBC({ WaveNumber: 2 });
 d.kind; // =&gt; 'farFieldBC'
 d.DecayRate; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="edgeBC.html"><code>edgeBC</code></a>, <a href="faceBC.html"><code>faceBC</code></a>, and the acoustic <a href="../a-d/AcousticPDEComponent.html"><code>AcousticPDEComponent</code></a>.</p>
 </div>
 </body>

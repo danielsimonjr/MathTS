@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; medfilt3</div>
 </header>
-<h1>medfilt3</h1>
+<h1 id="medfilt3">medfilt3</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-rank/median-order.ts"><code>functions/src/image/img-rank/median-order.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-rank/median-order.ts"><code>image/src/img-rank/median-order.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">medfilt3(volume: Image3D, windowSize: number | readonly [number, number, number] = [3, 3, 3], padding: MatlabPadOption = 'replicate'): Image3D</code></pre>
+<pre><code class="language-ts">medfilt3(volume: Image3D, windowSize?: number | readonly [number, number, number], padding?: MatlabPadOption): Image3D</code></pre>
 <p><strong>See Also:</strong> <a href="medfilt2.html"><code>medfilt2</code></a> · <a href="medianFilter.html"><code>medianFilter</code></a> · <a href="modefilt.html"><code>modefilt</code></a> · <a href="../n-q/ordfilt2.html"><code>ordfilt2</code></a></p>
 <p>3-D median filter with MATLAB padding keywords (MATLAB <code>medfilt3</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>medfilt3(volume, windowSize?, padding?)</code> applies an <code>fd x fh x fw</code> median window (default <code>[3, 3, 3]</code>) with the MATLAB centre <code>floor((size - 1) / 2)</code> per axis; <code>'replicate'</code> padding is the default (unlike <code>medfilt2</code>'s <code>'zeros'</code>).</li><li><code>padding</code> accepts <code>'zeros'</code>, <code>'replicate'</code>, <code>'symmetric'</code>, and the canonical mode names.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A <code>[3, 1, 1]</code> window median-filters along depth over a 3-slice volume.</p>
 <pre><code class="language-ts">medfilt3(
   [
@@ -79,7 +79,7 @@ th { background: var(--surface); }
   [3, 1, 1],
   'replicate'
 ); // =&gt; [[[1,2],[3,4]],[[5,2],[3,4]],[[9,1],[2,3]]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="medfilt2.html"><code>medfilt2</code></a> is the 2-D form, and <a href="medianFilter.html"><code>medianFilter</code></a> is the SciPy surface.</p>
 </div>
 </body>

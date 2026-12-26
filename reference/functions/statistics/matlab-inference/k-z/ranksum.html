@@ -48,19 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">matlab-inference</a> &rsaquo; ranksum</div>
 </header>
-<h1>ranksum</h1>
+<h1 id="ranksum">ranksum</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/matlab-inference/rank-sum-test.ts"><code>statistics/src/matlab-inference/rank-sum-test.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">ranksum(x: Sample, y: Sample, options?: RanksumOptions): RanksumResult</code></pre>
 <p>Wilcoxon rank sum test, equivalent to the Mann-Whitney U test.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ranksum(x, y, options)</code> sums the ranks of <code>x</code> in the pooled sample; <code>tail</code> is 'both' (default), 'left' or 'right' and <code>alpha</code> (default 0.05) the level; NaN values are left out.</li><li><code>method</code> is 'exact' or 'approximate'; the exact method also counts the subsets of the tied ranks, and the default picks exact when <code>min(nx, ny) &lt; 10</code> and <code>nx + ny &lt; 20</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ranksum([1, 2, 3], [4, 5, 6]).pValue; // =&gt; 0.1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../../tests-of-significance/a-p/mannWhitneyTest.html"><code>mannWhitneyTest</code></a> is the SciPy form; <code>signrank</code> is the paired name without a page; <a href="../../correlation-measures/p-x/somersd.html"><code>somersd</code></a> measures association instead of a shift.</p>
 </div>
 </body>

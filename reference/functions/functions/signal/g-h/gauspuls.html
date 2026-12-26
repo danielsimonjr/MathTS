@@ -48,25 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; gauspuls</div>
 </header>
-<h1>gauspuls</h1>
+<h1 id="gauspuls">gauspuls</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/windows-waveforms/modulation-pulses.ts"><code>functions/src/signal/windows-waveforms/modulation-pulses.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/windows-waveforms/modulation-pulses.ts"><code>signal/src/signal/windows-waveforms/modulation-pulses.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">gauspuls(t: 'cutoff', fc?: number, bw?: number, bwr?: number, tprOrOpts?: number | GauspulsOptions): number
-gauspuls(t: number | RealSeq, fc?: number, bw?: number, bwr?: number, tprOrOpts?: GauspulsOptions): number[] | GauspulsResult
-gauspuls(t: 'cutoff' | number | RealSeq, fc: number = 1000, bw: number = 0.5, bwr: number = -6, tprOrOpts?: number | GauspulsOptions): number | number[] | GauspulsResult</code></pre>
+gauspuls(t: number | RealSeq, fc?: number, bw?: number, bwr?: number, tprOrOpts?: GauspulsOptions): number[] | GauspulsResult</code></pre>
 <p><strong>See Also:</strong> <a href="../d-1/demod.html"><code>demod</code></a> · <a href="../d-2/diric.html"><code>diric</code></a> · <a href="gmonopuls.html"><code>gmonopuls</code></a> · <a href="../m-1/marcumq.html"><code>marcumq</code></a> · <a href="../m-1/modulate.html"><code>modulate</code></a> · <a href="../p-2/pulstran.html"><code>pulstran</code></a> · <a href="../r-1/rectpuls.html"><code>rectpuls</code></a> · <a href="../s-1/sawtoothWave.html"><code>sawtoothWave</code></a></p>
 <p>Gaussian-modulated RF pulse.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>gauspuls(t, fc?, bw?, bwr?, opts?)</code> multiplies the cosine and, with <code>retquad: true</code>, the sine of <code>2π fc t</code> with the Gaussian envelope <code>exp(-a t²)</code>, which falls to <code>10^(bwr / 20)</code> at the fractional bandwidth <code>bw</code>.</li><li><code>fc</code> is the center frequency in Hz (default 1000), <code>bw</code> the fractional bandwidth (default 0.5) and <code>bwr</code> the reference level in dB (default -6).</li><li><code>gauspuls('cutoff', fc?, bw?, bwr?, tprOrOpts?)</code> returns the cutoff time <code>tc</code> at which the envelope falls to <code>tpr</code> dB below the peak (default -60).</li><li>With <code>retenv: true</code> the result includes the envelope as <code>yenv</code>, as <code>{ yi, yq?, yenv? }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">gauspuls('cutoff', 1000, 0.5, -6, -60); // =&gt; 0.0027812950448142565</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const g = gauspuls([0], 0, 0.5, -6, { retenv: true });
 g.yenv; // =&gt; [1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="gaussPulse.html"><code>gaussPulse</code></a> is the plain vector form of the pulse.</p>
 </div>
 </body>

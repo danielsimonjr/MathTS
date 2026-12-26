@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; designMultirateFIR</div>
 </header>
-<h1>designMultirateFIR</h1>
+<h1 id="designmultiratefir">designMultirateFIR</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filter-responses/multirate-fir.ts"><code>functions/src/signal/filter-responses/multirate-fir.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filter-responses/multirate-fir.ts"><code>signal/src/signal/filter-responses/multirate-fir.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">designMultirateFIR(l: number, m = 1, opts?: MultirateFirOptions): number[]</code></pre>
+<pre><code class="language-ts">designMultirateFIR(l: number, m?: number, opts?: MultirateFirOptions): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../d-1/designFracDelayFIR.html"><code>designFracDelayFIR</code></a> · <a href="../d-1/designHalfbandFIR.html"><code>designHalfbandFIR</code></a></p>
 <p>Nyquist FIR filter for a rate change.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>designMultirateFIR(l, m?, opts?)</code> designs the lowpass sinc under a Kaiser window with the cutoff <code>min(1/l, 1/m)</code> and the gain <code>l</code>, for a rate change by <code>l / m</code> (MATLAB <code>designMultirateFIR</code>).</li><li>With <code>m = 1</code> the filter keeps the input samples of an interpolator; <code>upfirdn</code> applies it.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">designMultirateFIR(3, 1).length; // =&gt; 73</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../u-v/upfirdn.html"><code>upfirdn</code></a> filters at the new rate.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; mantissaExponent</div>
 </header>
-<h1>mantissaExponent</h1>
+<h1 id="mantissaexponent">mantissaExponent</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/digits.ts"><code>functions/src/numbertheory/parity-1662/digits.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">mantissaExponent(x: number, base = 10): MantissaExponentResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/baseDecode.html"><code>baseDecode</code></a> · <a href="../a-b/baseEncode.html"><code>baseEncode</code></a> · <a href="../a-b/byteArray.html"><code>byteArray</code></a> · <a href="../c-e/characterCounts.html"><code>characterCounts</code></a> · <a href="../c-e/digitCount.html"><code>digitCount</code></a> · <a href="../f-h/fromCharacterCode.html"><code>fromCharacterCode</code></a> · <a href="../f-h/fromDigits.html"><code>fromDigits</code></a> · <a href="../f-h/fromRomanNumeral.html"><code>fromRomanNumeral</code></a></p>
 <p>Split a real number into a normalized mantissa and a power-of-base exponent.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>mantissaExponent(x, base)</code> returns <code>{ mantissa, exponent }</code> with <code>x = mantissa · base^exponent</code> and <code>1/base &lt;= |mantissa| &lt; 1</code> for nonzero <code>x</code>.</li><li>The base defaults to 10 and must be a finite number greater than 1; boundary rounding is corrected so exact powers of the base get the expected exponent.</li><li>Zero gives <code>{ mantissa: 0, exponent: 0 }</code>; <code>NaN</code> and infinities give <code>NaN</code> for both fields.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">mantissaExponent(123.45); // =&gt; {&quot;mantissa&quot;:0.12345,&quot;exponent&quot;:3}
 mantissaExponent(100); // =&gt; {&quot;mantissa&quot;:0.1,&quot;exponent&quot;:3}</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">mantissaExponent(8, 2); // =&gt; {&quot;mantissa&quot;:0.5,&quot;exponent&quot;:4}
 mantissaExponent(0); // =&gt; {&quot;mantissa&quot;:0,&quot;exponent&quot;:0}</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r-t/realDigits.html"><code>realDigits</code></a> for the digits and exponent of a real value, and <a href="numberDigit.html"><code>numberDigit</code></a> for one digit at a time.</p>
 </div>
 </body>

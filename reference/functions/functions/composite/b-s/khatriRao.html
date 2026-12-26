@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">composite</a> &rsaquo; khatriRao</div>
 </header>
-<h1>khatriRao</h1>
+<h1 id="khatrirao">khatriRao</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/composite/linalg-special-matrices.ts"><code>functions/src/composite/linalg-special-matrices.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">khatriRao(AInput: NativeMatrixInput&lt;number[][]&gt;, BInput: NativeMatrixInput&lt;number[][]&gt;): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="HadamardMatrix.html"><code>HadamardMatrix</code></a> · <a href="blockDiag.html"><code>blockDiag</code></a> · <a href="dftMatrix.html"><code>dftMatrix</code></a> · <a href="fiedlerMatrix.html"><code>fiedlerMatrix</code></a> · <a href="hadamardMatrix-2.html"><code>hadamardMatrix</code></a> · <a href="hankelMatrix.html"><code>hankelMatrix</code></a> · <a href="helmertMatrix.html"><code>helmertMatrix</code></a> · <a href="hilbertMatrix.html"><code>hilbertMatrix</code></a></p>
 <p>Khatri-Rao (column-wise Kronecker) product of two matrices.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>For <code>A</code> (<code>p × k</code>) and <code>B</code> (<code>q × k</code>), returns a <code>(p·q) × k</code> matrix whose row <code>i·q + j</code> is <code>A[i]</code> elementwise-times <code>B[j]</code>.</li><li>Throws a <code>RangeError</code> when the column counts differ.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">khatriRao([[1, 2]], [[3, 4]]); // =&gt; [[3, 8]]</code></pre>
-<h2>See Also</h2>
-<p><code>blockDiag</code>, <code>multiply</code>, and <code>kron</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="blockDiag.html"><code>blockDiag</code></a>, <a href="../../../arithmetic/arith-dispatch/m-s/multiply.html"><code>multiply</code></a>, and <a href="../../factories/i-l/kron.html"><code>kron</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; rootResult</div>
 </header>
-<h1>rootResult</h1>
+<h1 id="rootresult">rootResult</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/optimize/nonlinear-systems.ts"><code>functions/src/numeric/optimize/nonlinear-systems.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">rootResult(F: ((x: number[]) =&gt; number | number[]) | ((x: number) =&gt; number), x0: number | readonly number[], opts: RootSystemOptions = {}): OptimizeResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a/anderson.html"><code>anderson</code></a> · <a href="../b-1/broyden1.html"><code>broyden1</code></a> · <a href="../b-1/broyden2.html"><code>broyden2</code></a> · <a href="../d/diagbroyden.html"><code>diagbroyden</code></a> · <a href="../e/excitingmixing.html"><code>excitingmixing</code></a> · <a href="../l-1/linearmixing.html"><code>linearmixing</code></a> · <a href="../n/newtonKrylov.html"><code>newtonKrylov</code></a></p>
 <p>Method-selecting nonlinear system root finder (SciPy <code>root</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rootResult(F, x0, opts)</code> solves the vector residual system with one of the SciPy methods — <code>'hybr'</code>, <code>'lm'</code>, <code>'dogleg'</code>, the quasi-Newton set, or <code>'df-sane'</code> — and always returns a standardized <code>OptimizeResult</code>; a 1-D system may take a scalar start.</li><li><code>opts.method</code> picks the solver (a Jacobian <code>opts.jac</code> where supported), the tolerances and budget complete the options.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The default method on a bilinear system:</p>
 <pre><code class="language-ts">rootResult((x) =&gt; [x[0] + x[1] - 3, x[0] + 2 * x[1] - 5], [1, 1]).x; // =&gt; [0.9999999999633293, 2.0000000000263123]</code></pre>
-<h2>See Also</h2>
-<p><code>fsolve</code> is the Mathcad dispatcher, <code>rootScalar</code> the scalar form, and the quasi-Newton solvers <code>broyden1</code>/<code>anderson</code> run bare.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../f-2/fsolve.html"><code>fsolve</code></a> is the Mathcad dispatcher, <a href="rootScalar.html"><code>rootScalar</code></a> the scalar form, and the quasi-Newton solvers <a href="../b-1/broyden1.html"><code>broyden1</code></a>/<a href="../a/anderson.html"><code>anderson</code></a> run bare.</p>
 </div>
 </body>
 </html>

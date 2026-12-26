@@ -48,19 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; wiener2</div>
 </header>
-<h1>wiener2</h1>
+<h1 id="wiener2">wiener2</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-rank/local-stats.ts"><code>functions/src/image/img-rank/local-stats.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-rank/local-stats.ts"><code>image/src/img-rank/local-stats.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">wiener2(image: Image2D, nhood: number | readonly [number, number] = [3, 3], noise?: number): Image2D</code></pre>
+<pre><code class="language-ts">wiener2(image: Image2D, nhood?: number | readonly [number, number], noise?: number): Image2D</code></pre>
 <p><strong>Aliases:</strong> <code>wiener2d</code></p>
 <p><strong>See Also:</strong> <a href="../d-e/entropyfilt.html"><code>entropyfilt</code></a> · <a href="../n-q/nlfilter.html"><code>nlfilter</code></a> · <a href="../r/rangefilt.html"><code>rangefilt</code></a> · <a href="../r/roifilt2.html"><code>roifilt2</code></a> · <a href="../s-v/stdfilt.html"><code>stdfilt</code></a></p>
 <p>Adaptive Wiener denoising over a rectangular neighborhood (MATLAB <code>wiener2</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>wiener2(image, nhood?, noise?)</code> estimates the local mean and population variance over each <code>nhood</code> (default <code>[3, 3]</code>) window with clipped (skipped) mask overhang, then writes <code>mean + (var - noise)/var * (x - mean)</code> when the local variance exceeds <code>noise</code>, else the mean.</li><li><code>noise</code> is the noise variance (default: the mean of the local variances over the image).</li><li>The output keeps the image size; a negative <code>noise</code> throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A constant image is returned unchanged.</p>
 <pre><code class="language-ts">wiener2(
   [
@@ -79,7 +79,7 @@ th { background: var(--surface); }
   [3, 3],
   0
 ); // =&gt; [[0,0],[0,9]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-v/stdfilt.html"><code>stdfilt</code></a> exposes the local variance alone, and <a href="../d-e/deconvwnr.html"><code>deconvwnr</code></a> is the frequency-domain Wiener filter.</p>
 </div>
 </body>

@@ -48,27 +48,27 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; ellipticE</div>
 </header>
-<h1>ellipticE</h1>
+<h1 id="elliptice">ellipticE</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/special/elliptic.ts"><code>functions/src/typed/special/elliptic.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">ellipticE(args_0: number): number
-ellipticE(args_0: bigint): number
-ellipticE(args_0: number, args_1: number): number
+<pre><code class="language-ts">ellipticE(args_0: BigNumber): number
 ellipticE(args_0: Complex): Complex
-ellipticE(args_0: BigNumber): number
-ellipticE(args_0: Fraction): number
 ellipticE(args_0: Float64Array&lt;ArrayBufferLike&gt;): Float64Array&lt;ArrayBufferLike&gt;
-ellipticE(...args: unknown[]): number | Float64Array&lt;ArrayBufferLike&gt; | Complex</code></pre>
+ellipticE(args_0: Fraction): number
+ellipticE(args_0: bigint): number
+ellipticE(args_0: number): number
+ellipticE(args_0: number, args_1: number): number
+ellipticE(...args: unknown[]): number | Complex | Float64Array&lt;ArrayBufferLike&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="ellipticK.html"><code>ellipticK</code></a></p>
 <p>Complete elliptic integral of the second kind <code>E(m)</code>.</p>
-<h2>Details</h2>
-<ul><li><code>m</code> — Parameter; <code>ellipticE(m) = E(pi/2, m)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li>For modulus <code>k</code> the parameter is <code>m = k²</code>. The complete integral uses the upper amplitude <code>π/2</code> in the incomplete integral of the second kind.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ellipticE(0.5); // =&gt; 1.3506438810476753</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="ellipticCE.html"><code>ellipticCE</code></a> complements it.</p>
 </div>
 </body>

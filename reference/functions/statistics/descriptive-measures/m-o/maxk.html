@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; maxk</div>
 </header>
-<h1>maxk</h1>
+<h1 id="maxk">maxk</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/descriptive-extra.ts"><code>statistics/src/descriptive-measures/descriptive-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">maxk(x: NumericSequence, k: number, opts?: TopKOptions): TopKResult</code></pre>
-<p><strong>See Also:</strong> <a href="../a-c/AugmentedSymmetricPolynomial.html"><code>AugmentedSymmetricPolynomial</code></a> · <a href="../a-c/BiweightLocation.html"><code>BiweightLocation</code></a> · <a href="../a-c/BiweightMidvariance.html"><code>BiweightMidvariance</code></a> · <a href="../a-c/Counts.html"><code>Counts</code></a> · <a href="../a-c/Cumulant.html"><code>Cumulant</code></a> · <a href="MinMax.html"><code>MinMax</code></a> · <a href="../p-r/RootMeanSquare.html"><code>RootMeanSquare</code></a> · <a href="../a-c/bayes_mvs.html"><code>bayes_mvs</code></a></p>
+<p><strong>See Also:</strong> <a href="../_-c/AugmentedSymmetricPolynomial.html"><code>AugmentedSymmetricPolynomial</code></a> · <a href="../_-c/BiweightLocation.html"><code>BiweightLocation</code></a> · <a href="../_-c/BiweightMidvariance.html"><code>BiweightMidvariance</code></a> · <a href="../_-c/Counts.html"><code>Counts</code></a> · <a href="../_-c/Cumulant.html"><code>Cumulant</code></a> · <a href="MinMax.html"><code>MinMax</code></a> · <a href="../p-r/RootMeanSquare.html"><code>RootMeanSquare</code></a> · <a href="../_-c/bayes_mvs.html"><code>bayes_mvs</code></a></p>
 <p>The k largest elements of a sample and their 0-based indices (<code>maxk(A, k)</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns <code>{ values, indices }</code> in descending order; NaN entries rank below the finite ones.</li><li><code>comparisonMethod: 'abs'</code> ranks by magnitude (ties prefer the larger signed value).</li><li><code>k</code> must be a non-negative integer; an empty result is <code>{ values: [], indices: [] }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const m = maxk([5, 1, 9, 7], 2);
 m.values; // =&gt; [9, 7]
 m.indices; // =&gt; [2, 3]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">maxk([-5, 1, -9, 7], 2, { comparisonMethod: 'abs' }).values; // =&gt; [-9, 7]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="mink.html"><code>mink</code></a> finds the smallest, and <a href="maxWithIndex.html"><code>maxWithIndex</code></a> the single largest.</p>
 </div>
 </body>

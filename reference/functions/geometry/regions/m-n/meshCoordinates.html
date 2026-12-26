@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; meshCoordinates</div>
 </header>
-<h1>meshCoordinates</h1>
+<h1 id="meshcoordinates">meshCoordinates</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-queries/mesh-cells.ts"><code>geometry/src/regions/region-queries/mesh-cells.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,21 @@ th { background: var(--surface); }
 <pre><code class="language-ts">meshCoordinates(mesh: MeshInput): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="maxCellMeasure.html"><code>maxCellMeasure</code></a> · <a href="meshCellCentroid.html"><code>meshCellCentroid</code></a> · <a href="meshCellCount.html"><code>meshCellCount</code></a> · <a href="meshCellIndex.html"><code>meshCellIndex</code></a> · <a href="meshCellMeasure.html"><code>meshCellMeasure</code></a> · <a href="meshCellQuality.html"><code>meshCellQuality</code></a> · <a href="meshCells.html"><code>meshCells</code></a> · <a href="meshPrimitives.html"><code>meshPrimitives</code></a></p>
 <p>Vertex coordinates of a mesh (Mathematica <code>MeshCoordinates</code> parity).</p>
-<h2>Details</h2>
-<ul><li>Returns the mesh's point table; the row count equals the first <code>meshCellCount</code> entry.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li>Pass a mesh region or polyhedron. Each row represents one vertex, and each column is a coordinate in the embedding space.</li><li>The returned rows are copies. Editing a coordinate in the result leaves the original mesh unchanged.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">meshCoordinates(boundaryDiscretizeRegion(ellipsoid([0, 0, 0], [1, 1, 1]))).length; // =&gt; 1250</code></pre>
-<h2>See Also</h2>
-<p><code>meshCells</code>, <code>meshPrimitives</code>, and <code>triangulateMesh</code>.</p>
+<h3 id="properties-and-relations">Properties and Relations</h3>
+<p>Two adjacent squares share two vertices. Check the vertex count before editing the returned coordinates.</p>
+<pre><code class="language-ts">const mesh = arrayMesh([[1, 1]]);
+const points = meshCoordinates(mesh);
+points.length; // =&gt; 6
+meshCellCount(mesh, 0); // =&gt; 6
+points[0][0] = 42;
+meshCoordinates(mesh)[0]; // =&gt; [0, 0]</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="meshCells.html"><code>meshCells</code></a>, <a href="meshPrimitives.html"><code>meshPrimitives</code></a>, and <a href="../t-y/triangulateMesh.html"><code>triangulateMesh</code></a>.</p>
 </div>
 </body>
 </html>

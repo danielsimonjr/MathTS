@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; cgs</div>
 </header>
-<h1>cgs</h1>
+<h1 id="cgs">cgs</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/sparse-linalg/krylov-solvers.ts"><code>matrix/src/operations/sparse-linalg/krylov-solvers.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">cgs(A: SparseOperatorInput, b: readonly number[], opts?: SparseKrylovOptions): SparseKrylovResult</code></pre>
-<p><strong>See Also:</strong> <a href="../a-b/bicg.html"><code>bicg</code></a> · <a href="../a-b/bicgstabl.html"><code>bicgstabl</code></a> · <a href="../g-i/gcrotmk.html"><code>gcrotmk</code></a> · <a href="../j-l/lgmres.html"><code>lgmres</code></a> · <a href="../j-l/lsmr.html"><code>lsmr</code></a> · <a href="../j-l/lsqr.html"><code>lsqr</code></a> · <a href="../p-1/pcg.html"><code>pcg</code></a> · <a href="../q-r/qmr.html"><code>qmr</code></a></p>
+<p><strong>See Also:</strong> <a href="../a-b/bicg.html"><code>bicg</code></a> · <a href="../a-b/bicgstabl.html"><code>bicgstabl</code></a> · <a href="../f-h/gcrotmk.html"><code>gcrotmk</code></a> · <a href="../l/lgmres.html"><code>lgmres</code></a> · <a href="../l/lsmr.html"><code>lsmr</code></a> · <a href="../l/lsqr.html"><code>lsqr</code></a> · <a href="../p-1/pcg.html"><code>pcg</code></a> · <a href="../q-r/qmr.html"><code>qmr</code></a></p>
 <p>Solve a linear system with the conjugate-gradient-squared method.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>cgs(A, b, opts?)</code> solves <code>A·x = b</code> for a square operator using only <code>matvec</code> (both directions of BiCG fused in one sequence); returns <code>{ x, iterations, converged, residual }</code> with the true relative residual.</li><li>The default relative tolerance is <code>1e-10</code>; see <a href="../p-1/pcg.html"><code>pcg</code></a> for the shared option set.</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>opts.tol</code>, <code>opts.maxIter</code>, <code>opts.x0</code>, <code>opts.preconditioner</code> — shared Krylov options; see <a href="../p-1/pcg.html"><code>pcg</code></a>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">cgs(
   [
     [4, 1],
@@ -70,7 +70,7 @@ th { background: var(--surface); }
   [1, 2],
   { tol: 1e-12 }
 ).x; // =&gt; [0.09090909090909091, 0.6363636363636364]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-b/bicg.html"><code>bicg</code></a> pairs the adjoint solve, and <a href="../a-b/bicgstabl.html"><code>bicgstabl</code></a> and <a href="../t-u/tfqmr.html"><code>tfqmr</code></a> stabilize the sequence.</p>
 </div>
 </body>

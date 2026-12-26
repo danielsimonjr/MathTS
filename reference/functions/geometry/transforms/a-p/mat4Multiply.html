@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">transforms</a> &rsaquo; mat4Multiply</div>
 </header>
-<h1>mat4Multiply</h1>
+<h1 id="mat4multiply">mat4Multiply</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/transforms/mat4.ts"><code>geometry/src/transforms/mat4.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">mat4Multiply&lt;T extends KernelOutput&gt;(out: T, a: KernelInput, b: KernelInput, outOff?: number, aOff?: number, bOff?: number): T</code></pre>
 <p><strong>See Also:</strong> <a href="mat3ToQuat.html"><code>mat3ToQuat</code></a> · <a href="mat4Compose.html"><code>mat4Compose</code></a> · <a href="mat4Decompose.html"><code>mat4Decompose</code></a> · <a href="mat4Determinant.html"><code>mat4Determinant</code></a> · <a href="mat4Invert.html"><code>mat4Invert</code></a> · <a href="mat4LookAt.html"><code>mat4LookAt</code></a> · <a href="mat4Orthographic.html"><code>mat4Orthographic</code></a> · <a href="mat4Perspective.html"><code>mat4Perspective</code></a></p>
 <p>Multiplies two 4x4 column-major matrices in place.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Inputs and output are 16-cell flat arrays, column-major (<code>m[column·4 + row]</code>).</li><li>The kernel reads all inputs before it writes, so <code>out</code> may be the same array as <code>a</code> or <code>b</code>.</li><li>Row <code>r</code> of column <code>c</code> is the sum over <code>k</code> of <code>a[r + k·4]·b[c·4 + k]</code>; allocation-free.</li><li>For the row-major 2-D arrays elsewhere in the package write the transpose, or go through <code>AffineTransform</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const i4 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
 const p = mat4Multiply([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], i4, i4);
 p; // =&gt; [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]</code></pre>
-<h2>See Also</h2>
-<p><code>mat4Compose</code> builds one transform from position, quaternion and scale; <code>mat3Multiply</code> is the 3x3 counterpart.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="mat4Compose.html"><code>mat4Compose</code></a> builds one transform from position, quaternion and scale; <a href="../../(root)/l-v/mat3Multiply.html"><code>mat3Multiply</code></a> is the 3x3 counterpart.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; smoothedL1HingeLoss</div>
 </header>
-<h1>smoothedL1HingeLoss</h1>
+<h1 id="smoothedl1hingeloss">smoothedL1HingeLoss</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/scalar-losses.ts"><code>functions/src/scalar/scalar-losses.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">smoothedL1HingeLoss(gamma = 1): ScalarLossDescriptor</code></pre>
 <p><strong>See Also:</strong> <a href="../a-f/dwdMarginLoss.html"><code>dwdMarginLoss</code></a> · <a href="../a-f/epsilonInsLoss.html"><code>epsilonInsLoss</code></a> · <a href="../a-f/expLoss.html"><code>expLoss</code></a> · <a href="../g-n/hingeLoss.html"><code>hingeLoss</code></a> · <a href="../g-n/huberLoss.html"><code>huberLoss</code></a> · <a href="../g-n/l1DistLoss.html"><code>l1DistLoss</code></a> · <a href="../g-n/l1EpsilonInsLoss.html"><code>l1EpsilonInsLoss</code></a> · <a href="../g-n/l1HingeLoss.html"><code>l1HingeLoss</code></a></p>
 <p>Smoothed L1 hinge margin loss as a <code>ScalarLossDescriptor</code> (<code>LossFunctions.SmoothedL1HingeLoss(gamma)</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>L(a) = (0.5 / gamma) <em> (1 - a)²</code> for <code>a &gt;= 1 - gamma</code>, <code>1 - 0.5 </em> gamma - a</code> otherwise, where <code>a = obs * pred</code> and <code>obs ∈ {-1, +1}</code>. Default <code>gamma = 1</code>.</li><li><code>gamma</code> controls the smoothing window: a larger <code>gamma</code> widens the quadratic plateau around the hinge corner.</li><li>The descriptor is <code>{ name: 'smoothed-l1-hinge', kind: 'margin', differentiable: true, value, deriv }</code>; <code>value(pred, obs, weight?)</code> and <code>deriv(pred, obs, weight?)</code> multiply by an optional <code>weight</code> (default <code>1</code>).</li><li><code>gamma</code> must be a finite number <code>&gt; 0</code>; anything else throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">smoothedL1HingeLoss().name; // =&gt; 'smoothed-l1-hinge'
 smoothedL1HingeLoss().value(0.5, 1); // =&gt; 0.125
 smoothedL1HingeLoss().value(-0.5, 1); // =&gt; 1
 smoothedL1HingeLoss().value(1, 1); // =&gt; 0</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">smoothedL1HingeLoss().deriv(0.5, 1); // =&gt; -0.5
 smoothedL1HingeLoss(0.5).value(0.5, 1); // =&gt; 0.25</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g-n/hingeLoss.html"><code>hingeLoss</code></a> and <a href="../g-n/huberLoss.html"><code>huberLoss</code></a>, both unsmoothed cousins.</p>
 </div>
 </body>

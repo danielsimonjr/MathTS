@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">copulas</a> &rsaquo; copulaDist</div>
 </header>
-<h1>copulaDist</h1>
+<h1 id="copuladist">copulaDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/copulas/copula-distribution.ts"><code>statistics/src/copulas/copula-distribution.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">copulaDist(kernel: CopulaKernelSpec, marginals: readonly Distribution[]): CopulaDistribution</code></pre>
 <p>Joint distribution of marginal laws tied by a copula kernel.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>copulaDist(kernel, marginals)</code> builds <code>P(X &lt;= x) = C(F_1(x_1), ..., F_d(x_d))</code>; the kernel follows the <code>CopulaKernelSpec</code> form (for example <code>['Clayton', 1]</code>), and the marginals must be all continuous or all on the integers (at most 12 of them).</li><li>The 'Maximal' and 'Minimal' kernels have no density with continuous marginals: <code>pdf</code> and <code>logpdf</code> throw.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const d = copulaDist(['Clayton', 1], [uniformDist(0, 1), uniformDist(0, 1)]);
 d.cdf([0.5, 0.5]); // =&gt; 0.33333333333333337</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="copulacdf.html"><code>copulacdf</code></a> evaluates the kernel alone.</p>
 </div>
 </body>

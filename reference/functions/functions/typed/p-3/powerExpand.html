@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; powerExpand</div>
 </header>
-<h1>powerExpand</h1>
+<h1 id="powerexpand">powerExpand</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/algebra/utilities.ts"><code>functions/src/typed/algebra/utilities.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">powerExpand(expr: string, options?: { assumptions?: AssumptionInput }): string</code></pre>
 <p><strong>See Also:</strong> <a href="../c-3/combine.html"><code>combine</code></a> · <a href="../c-3/complexExpand.html"><code>complexExpand</code></a> · <a href="../e-1/element.html"><code>element</code></a> · <a href="../e-1/eliminate.html"><code>eliminate</code></a> · <a href="../f-2/fullSimplify.html"><code>fullSimplify</code></a> · <a href="../f-2/functionExpand.html"><code>functionExpand</code></a> · <a href="../n-1/normalForm.html"><code>normalForm</code></a> · <a href="../r-1/reduce.html"><code>reduce</code></a></p>
 <p>Expand powers, roots, and logarithms over the parsed AST (Mathematica <code>PowerExpand</code>), respecting active or passed assumptions.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>expr</code> — Expression string.</li><li><code>local</code> — Optional local assumptions. Under the default (no) assumptions <code>sqrt(x^2)</code> becomes <code>x</code>; with <code>x &lt; 0</code> it becomes <code>-x</code>; with <code>x in Reals</code> it becomes <code>abs(x)</code>.</li><li>Rewrites include <code>(a*b)^c -&gt; a^c * b^c</code>, <code>sqrt(a*b) -&gt; sqrt(a)*sqrt(b)</code>, <code>log(a*b) -&gt; log(a) + log(b)</code>, and <code>log(exp(x)) -&gt; x</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">powerExpand('(x*y)^2'); // =&gt; 'x^2 * y^2'
 powerExpand('sqrt(x*y)', { x: 'positive' }); // =&gt; 'sqrt(x)*sqrt(y)'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-2/functionExpand.html"><code>functionExpand</code></a> expands function applications, <a href="../f-2/fullSimplify.html"><code>fullSimplify</code></a> simplifies.</p>
 </div>
 </body>

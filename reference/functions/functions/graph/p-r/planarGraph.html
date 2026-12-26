@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; planarGraph</div>
 </header>
-<h1>planarGraph</h1>
+<h1 id="planargraph">planarGraph</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1661/planar-drawing.ts"><code>functions/src/graph/parity-1661/planar-drawing.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">planarGraph(input: GraphInput): Graph</code></pre>
 <p><strong>See Also:</strong> <a href="planarFaceList.html"><code>planarFaceList</code></a></p>
 <p>Planar embedding: the same graph with coordinates whose straight edges do not cross.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The integer coordinates come from the shift method of de Fraysseix, Pach and Pollack, and are stored in the vertex attribute <code>coordinates</code>.</li><li>Loops and parallel edges stay in the graph and do not affect the drawing.</li><li><code>vertexCoordinates</code> reads the stored points.</li><li>A graph that is not planar throws <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">numNodes(planarGraph(cycleGraph(4))); // =&gt; 4
 vertexCoordinates(planarGraph(completeGraph(4))).length; // =&gt; 4</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="planarFaceList.html"><code>planarFaceList</code></a>, <a href="../i-2/isPlanarGraph.html"><code>isPlanarGraph</code></a>, <a href="../g-1/graphLayout.html"><code>graphLayout</code></a>.</p>
 </div>
 </body>

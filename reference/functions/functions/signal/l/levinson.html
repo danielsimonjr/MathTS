@@ -48,23 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; levinson</div>
 </header>
-<h1>levinson</h1>
+<h1 id="levinson">levinson</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/linear-prediction/levinson-durbin.ts"><code>functions/src/signal/linear-prediction/levinson-durbin.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/linear-prediction/levinson-durbin.ts"><code>signal/src/signal/linear-prediction/levinson-durbin.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">levinson(r: SignalInput, p?: number): ArModel</code></pre>
 <p><strong>See Also:</strong> <a href="../a/aryule.html"><code>aryule</code></a> · <a href="lpc.html"><code>lpc</code></a> · <a href="../r-1/rlevinson.html"><code>rlevinson</code></a> · <a href="../s-1/schurrc.html"><code>schurrc</code></a> · <a href="../w-y/yulew.html"><code>yulew</code></a></p>
 <p>Levinson–Durbin recursion on an autocorrelation sequence.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>levinson(r, p?)</code> solves the Yule–Walker equations of the autocorrelation <code>r</code> at the lags <code>0, 1, …</code> to the order <code>p</code> (default <code>r.length - 1</code>).</li><li><code>r[0]</code> is the power; the order runs from 0 to <code>r.length - 1</code>.</li><li>The result is <code>{ a, e, k }</code> with the prediction-error filter <code>[1, a1, …, ap]</code>, the error power, and the reflection coefficients <code>[k1, …, kp]</code>.</li><li>An error power of exactly 0 means the order so far predicts the sequence exactly; the remaining coefficients are then 0.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const m = levinson([1, 0.5, 0.25]);
 m.a; // =&gt; [1, -0.5, 0]
 m.e; // =&gt; 0.75
 m.k; // =&gt; [-0.5, 0]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-1/schurrc.html"><code>schurrc</code></a> gives the reflection coefficients alone, <a href="../r-1/rlevinson.html"><code>rlevinson</code></a> is the reverse recursion, and <a href="../a/aryule.html"><code>aryule</code></a> estimates the autocorrelation from a signal.</p>
 </div>
 </body>

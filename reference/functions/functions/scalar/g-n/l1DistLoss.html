@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; l1DistLoss</div>
 </header>
-<h1>l1DistLoss</h1>
+<h1 id="l1distloss">l1DistLoss</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/scalar-losses.ts"><code>functions/src/scalar/scalar-losses.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">l1DistLoss(): ScalarLossDescriptor</code></pre>
 <p><strong>See Also:</strong> <a href="../a-f/dwdMarginLoss.html"><code>dwdMarginLoss</code></a> · <a href="../a-f/epsilonInsLoss.html"><code>epsilonInsLoss</code></a> · <a href="../a-f/expLoss.html"><code>expLoss</code></a> · <a href="hingeLoss.html"><code>hingeLoss</code></a> · <a href="huberLoss.html"><code>huberLoss</code></a> · <a href="l1EpsilonInsLoss.html"><code>l1EpsilonInsLoss</code></a> · <a href="l1HingeLoss.html"><code>l1HingeLoss</code></a> · <a href="l2DistLoss.html"><code>l2DistLoss</code></a></p>
 <p>Absolute distance loss as a <code>ScalarLossDescriptor</code> (<code>LossFunctions.L1DistLoss()</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>L(r) = |r|</code> for <code>r = pred - obs</code>.</li><li>The descriptor is <code>{ name: 'l1', kind: 'distance', differentiable: true, value, deriv }</code>. The derivative is <code>-1</code> for <code>r &lt; 0</code> and <code>1</code> for <code>r &gt;= 0</code>; <code>deriv</code> never returns <code>NaN</code> at <code>r = 0</code>.</li><li><code>value(pred, obs, weight?)</code> and <code>deriv(pred, obs, weight?)</code> multiply by an optional <code>weight</code> (default <code>1</code>).</li><li>Pass the descriptor as <code>options.loss</code> to <code>fitScalarParameters</code> or <code>searchScalars</code>; the plain string <code>'l1'</code> is equivalent.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">l1DistLoss().name; // =&gt; 'l1'
 l1DistLoss().value(3, 1); // =&gt; 2
 l1DistLoss().value(1, 3); // =&gt; 2
 l1DistLoss().value(1, 1); // =&gt; 0</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">l1DistLoss().deriv(2, 0); // =&gt; 1
 l1DistLoss().deriv(-2, 0); // =&gt; -1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="l2DistLoss.html"><code>l2DistLoss</code></a>, <a href="../a-f/epsilonInsLoss.html"><code>epsilonInsLoss</code></a>, and <a href="huberLoss.html"><code>huberLoss</code></a>.</p>
 </div>
 </body>

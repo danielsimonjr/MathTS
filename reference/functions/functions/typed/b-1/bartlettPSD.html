@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; bartlettPSD</div>
 </header>
-<h1>bartlettPSD</h1>
+<h1 id="bartlettpsd">bartlettPSD</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/signal-processing/power-spectrum.ts"><code>functions/src/typed/signal-processing/power-spectrum.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/typed/signal-processing/power-spectrum.ts"><code>signal/src/typed/signal-processing/power-spectrum.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">bartlettPSD(samples: number[] | Float64Array&lt;ArrayBufferLike&gt;, opts?: { frameLength?: i32; }): { psd: number[]; frequencies: number[]; frameLength: number; }
-bartlettPSD(samples: VectorMatrix, opts?: { frameLength?: i32; }): { psd: number[]; frequencies: number[]; frameLength: number; }</code></pre>
+<pre><code class="language-ts">bartlettPSD(samples: number[] | Float64Array&lt;ArrayBufferLike&gt;, opts?: { frameLength?: i32; } | undefined): { psd: number[]; frequencies: number[]; frameLength: number; }
+bartlettPSD(samples: VectorMatrix, opts?: { frameLength?: i32; } | undefined): { psd: number[]; frequencies: number[]; frameLength: number; }</code></pre>
 <p><strong>See Also:</strong> <a href="../c-2/chirpZTransform.html"><code>chirpZTransform</code></a> · <a href="../g/goertzel.html"><code>goertzel</code></a> · <a href="../m-2/multiTaperPSD.html"><code>multiTaperPSD</code></a> · <a href="../w-z/welchPSD.html"><code>welchPSD</code></a></p>
 <p>Bartlett (non-overlapping) power spectral density by averaged periodograms.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>samples</code> — Signal.</li><li><code>opts</code> — <code>{ frameLength }</code>.</li><li>Returns <code>{ psd, frequencies, frameLength }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">bartlettPSD([1, 2, 3]).psd.length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../w-z/welchPSD.html"><code>welchPSD</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; broyden1</div>
 </header>
-<h1>broyden1</h1>
+<h1 id="broyden1">broyden1</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/optimize/nonlinear-systems.ts"><code>functions/src/numeric/optimize/nonlinear-systems.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,16 +58,16 @@ broyden1(F: (x: number[]) =&gt; number[], xin: readonly number[], opts: NonlinSo
 broyden1(F: (x: number[]) =&gt; number[], xin: readonly number[], opts: NonlinSolverOptions = {}): number[] | OptimizeResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a/anderson.html"><code>anderson</code></a> · <a href="broyden2.html"><code>broyden2</code></a> · <a href="../d/diagbroyden.html"><code>diagbroyden</code></a> · <a href="../e/excitingmixing.html"><code>excitingmixing</code></a> · <a href="../l-1/linearmixing.html"><code>linearmixing</code></a> · <a href="../n/newtonKrylov.html"><code>newtonKrylov</code></a> · <a href="../r-1/rootResult.html"><code>rootResult</code></a></p>
 <p>Root of a nonlinear system by Good Broyden's first (rank-1 Jacobian) approximation.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>broyden1(F, xin)</code> solves <code>F(x) = 0</code> with a quasi-Newton iteration whose forward Jacobian approximation <code>B</code> is updated by the Good Broyden rank-1 correction <code>B += (df - B dx) dx^T / (dx^T dx)</code>, with its exact inverse maintained by Sherman-Morrison updates.</li><li>The shared options match <code>scipy.optimize.broyden1</code>: <code>fTol</code>/<code>tol</code> (default <code>6e-6</code>) on <code>max |F(x)|</code>, <code>maxIter</code> (default <code>max(200, 100 n)</code>), <code>alpha</code> (initial Jacobian scale), <code>lineSearch</code> (<code>'armijo'</code> default or <code>'none'</code>), and <code>fullOutput: true</code> for the result object instead of the solution vector.</li><li>One residual evaluation per iteration keeps this among the cheapest quasi-Newton solvers for moderate systems.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">broyden1((x) =&gt; [2 * x[0] - 4, 3 * x[1] - 6], [0, 0], { fTol: 1e-12 }); // =&gt; [2, 2]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p><code>broyden2</code> updates the inverse Jacobian instead of the Jacobian:</p>
 <pre><code class="language-ts">broyden2((x) =&gt; [2 * x[0] - 4, 3 * x[1] - 6], [0, 0], { fTol: 1e-12 }); // =&gt; [2, 2]</code></pre>
-<h2>See Also</h2>
-<p><a href="broyden2.html"><code>broyden2</code></a>, <a href="../d/diagbroyden.html"><code>anderson</code>(../a/anderson.md) and [<code>diagbroyden</code></a> are the sibling quasi-Newton mixings, and <a href="../f-2/fsolve.html"><code>fsolve</code></a> dispatches the family from one entry point.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="broyden2.html"><code>broyden2</code></a>, <a href="../a/anderson.html"><code>anderson</code></a> and <a href="../d/diagbroyden.html"><code>diagbroyden</code></a> are the sibling quasi-Newton mixings, and <a href="../f-2/fsolve.html"><code>fsolve</code></a> dispatches the family from one entry point.</p>
 </div>
 </body>
 </html>

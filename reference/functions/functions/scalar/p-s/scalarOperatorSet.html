@@ -48,24 +48,25 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; scalarOperatorSet</div>
 </header>
-<h1>scalarOperatorSet</h1>
+<h1 id="scalaroperatorset">scalarOperatorSet</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/user-operators/operator-set.ts"><code>functions/src/scalar/user-operators/operator-set.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">scalarOperatorSet(operators: ScalarOperatorsByArity): Required&lt;Pick&lt;ScalarGrammar, 'unary' | 'binary' | 'nary'&gt;&gt;</code></pre>
 <p>Turns operators keyed by arity into the grammar fields of a <code>ScalarGrammar</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Input is <code>{ 1: [...], 2: [...], 3: [...] }</code>; an omitted arity has no operators. <code>1</code> fills <code>unary</code>, <code>2</code> fills <code>binary</code>, and arity <code>3</code> and above fills <code>nary</code>.</li><li>Each entry may be a built-in name (<code>'sin'</code>, <code>'+'</code>), the handle of <a href="../a-f/defineScalarOperatorFromFormula.html"><code>defineScalarOperatorFromFormula</code></a>, a <code>ScalarOperator</code> function name, or a formula string such as <code>'inv2(x) = 1/x^2'</code>, which is defined on the way.</li><li><code>ln</code> resolves to natural log and <code>log</code> to base 10, as in the scalar builder; a duplicate name is added once, keeping the given order.</li><li>A key that is not an integer <code>&gt;= 1</code>, an unknown operator, or an operator with another arity throws <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">scalarOperatorSet({ 1: ['sin'], 2: ['+', 'max'], 3: ['clamp'] });</code></pre>
-<h3>Properties &amp; Relations</h3>
-<pre><code class="language-ts">const s = scalarOperatorSet({ 1: ['cos'], 2: ['+'] });
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">const ops = scalarOperatorSet({ 1: ['sin'], 2: ['+', 'max'], 3: ['clamp'] });
+ops.nary; // =&gt; ['clamp']</code></pre>
+<h3 id="properties-and-relations">Properties and Relations</h3>
+<pre><code class="language-ts">const s = scalarOperatorSet({ 1: ['cos', 'cos'], 2: ['+'] });
 s.unary; // =&gt; ['cos']
 s.binary; // =&gt; ['+']
 s.nary; // =&gt; []</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-f/defineScalarOperatorFromFormula.html"><code>defineScalarOperatorFromFormula</code></a> defines each formula entry, and <a href="../a-f/extendOperators.html"><code>extendOperators</code></a> builds the same fields from descriptor lists.</p>
 </div>
 </body>

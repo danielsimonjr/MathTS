@@ -48,25 +48,25 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; pruning</div>
 </header>
-<h1>pruning</h1>
+<h1 id="pruning">pruning</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-regions/skeleton-components.ts"><code>functions/src/image/img-regions/skeleton-components.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-regions/skeleton-components.ts"><code>image/src/img-regions/skeleton-components.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">pruning(image: Image2D, n: number = Infinity): Image2D</code></pre>
+<pre><code class="language-ts">pruning(image: Image2D, n?: number): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="../i-5/inverseDistanceTransform.html"><code>inverseDistanceTransform</code></a> · <a href="../m/morphologicalBranchPoints.html"><code>morphologicalBranchPoints</code></a> · <a href="../m/morphologicalComponents.html"><code>morphologicalComponents</code></a> · <a href="../m/morphologicalEulerNumber.html"><code>morphologicalEulerNumber</code></a> · <a href="../m/morphologicalPerimeter.html"><code>morphologicalPerimeter</code></a> · <a href="../s-v/selectComponents.html"><code>selectComponents</code></a> · <a href="../s-v/skeletonTransform.html"><code>skeletonTransform</code></a> · <a href="../s-v/thinning.html"><code>thinning</code></a></p>
 <p>Removes the spurs of a skeleton (Wolfram <code>Pruning</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>pruning(image, n?)</code> repeatedly deletes pixels at spur endpoints (line-end pixels with <code>crossingNumber</code> 1 and at most 4 active window cells), walking each branch to its junction before deleting (default <code>n = Infinity</code>: full pruning).</li><li><code>n</code> bounds the number of passes.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A short diagonal spur on a line stays, because the endpoint rule caps how far a branch walk may go.</p>
 <pre><code class="language-ts">pruning([
   [0, 0, 0],
   [1, 1, 1],
   [0, 0, 1],
 ]); // =&gt; [[0,0,0],[1,1,1],[0,0,1]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s-v/thinning.html"><code>thinning</code></a> makes the skeleton, and <a href="../m/morphologicalBranchPoints.html"><code>morphologicalBranchPoints</code></a> marks the junctions.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">(root)</a> &rsaquo; mat3Inverse</div>
 </header>
-<h1>mat3Inverse</h1>
+<h1 id="mat3inverse">mat3Inverse</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/kernels.generated.ts"><code>geometry/src/kernels.generated.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">mat3Inverse(out: Out, m: In, outOff?: number, mOff?: number): Out</code></pre>
 <p><strong>See Also:</strong> <a href="mat3MulVec.html"><code>mat3MulVec</code></a> · <a href="mat3Multiply.html"><code>mat3Multiply</code></a> · <a href="mat3Transpose.html"><code>mat3Transpose</code></a> · <a href="quatConjugate.html"><code>quatConjugate</code></a> · <a href="quatIntegrate.html"><code>quatIntegrate</code></a> · <a href="quatMultiply.html"><code>quatMultiply</code></a> · <a href="quatNormalize.html"><code>quatNormalize</code></a> · <a href="quatRotate.html"><code>quatRotate</code></a></p>
 <p>Inverts a 3x3 column-major matrix in place, with the adjugate over the determinant.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Inputs and output are nine-number flat arrays in <strong>column-major</strong> order: elements <code>0–2</code> are the first column.</li><li>Elements of <code>out</code> are written at <code>outOff</code>; <code>out</code> can be the same array as the input <code>m</code>.</li><li>The implementation computes nine cofactors plus one determinant and then divides — allocation-free and branch-free.</li><li>An exactly singular matrix yields infinite or NaN elements and a nearly singular matrix yields large finite elements; no exception is thrown and no singularity flag exists.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const inv = mat3Inverse([0, 0, 0, 0, 0, 0, 0, 0, 0], [1, 2, 3, 4, 5, 6, 7, 8, 10]);
 inv; // =&gt; [-0.6666666666666666, -1.3333333333333333, 1, -0.6666666666666666, 3.6666666666666665, -2, 1, -2, 1]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const m = [1, 2, 3, 4, 5, 6, 7, 8, 10];
 mat3Inverse(m, m); // in place: out is the input array
 m; // =&gt; [-0.6666666666666666, -1.3333333333333333, 1, -0.6666666666666666, 3.6666666666666665, -2, 1, -2, 1]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">const a = [1, 2, 3, 4, 5, 6, 7, 8, 10];
 const prod = mat3Multiply(
   [0, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -74,11 +74,11 @@ const prod = mat3Multiply(
   mat3Inverse([0, 0, 0, 0, 0, 0, 0, 0, 0], a)
 );
 prod.map(Math.round); // =&gt; [1, 0, 0, 0, 1, 0, 0, 0, 1]</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <ul><li>A singular input returns NaN elements instead of an error:</li></ul>
 <pre><code class="language-ts">mat3Inverse([0, 0, 0, 0, 0, 0, 0, 0, 0], [1, 2, 3, 2, 4, 6, 7, 8, 10])[0]; // =&gt; -Infinity</code></pre>
-<h2>See Also</h2>
-<p><code>mat3Multiply</code> and <code>mat3Transpose</code> use the same flat column-major layout; <code>mat4Invert</code> inverts 4x4 matrices.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="mat3Multiply.html"><code>mat3Multiply</code></a> and <a href="mat3Transpose.html"><code>mat3Transpose</code></a> use the same flat column-major layout; <a href="../../transforms/a-p/mat4Invert.html"><code>mat4Invert</code></a> inverts 4x4 matrices.</p>
 </div>
 </body>
 </html>

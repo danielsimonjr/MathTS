@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; SolidDisplacementCondition</div>
 </header>
-<h1>SolidDisplacementCondition</h1>
+<h1 id="soliddisplacementcondition">SolidDisplacementCondition</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/mechanics/solid-mechanics.ts"><code>functions/src/numeric/mechanics/solid-mechanics.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">SolidDisplacementCondition(predicate: SolidBoundaryPredicate, displacement: PrescribedDisplacement, options: SolidDisplacementConditionOptions = {}): SolidDisplacementConditionSpec</code></pre>
 <p><strong>See Also:</strong> <a href="SolidFixedCondition.html"><code>SolidFixedCondition</code></a> · <a href="SolidMechanicsStrain.html"><code>SolidMechanicsStrain</code></a> · <a href="SolidMechanicsStress.html"><code>SolidMechanicsStress</code></a> · <a href="../t-w/VonMisesStress.html"><code>VonMisesStress</code></a></p>
 <p>Dirichlet displacement boundary-condition descriptor (Wolfram <code>SolidDisplacementCondition</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>SolidDisplacementCondition(predicate, displacement, options?)</code> freezes the named components — <code>null</code> leaves one free — of the displacement on the boundary the predicate selects; the descriptor carries <code>isActive(x)</code>, <code>evaluate(x)</code> and the residual <code>residual(x, u)</code> for boundary assembly.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Clamp <code>x</code>-displacement along the plane <code>x = 0</code>:</p>
 <pre><code class="language-ts">const c = SolidDisplacementCondition((x) =&gt; x[0] === 0, [0, null]);
 c.isActive([0, 5]); // =&gt; true
 c.isActive([1, 0]); // =&gt; false
 c.evaluate([0, 3]); // =&gt; [0, null]</code></pre>
-<h2>See Also</h2>
-<p><code>SolidFixedCondition</code> clamps every component, and the FE assembly reads the same descriptors.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="SolidFixedCondition.html"><code>SolidFixedCondition</code></a> clamps every component, and the FE assembly reads the same descriptors.</p>
 </div>
 </body>
 </html>

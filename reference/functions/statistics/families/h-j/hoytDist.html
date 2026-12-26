@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; hoytDist</div>
 </header>
-<h1>hoytDist</h1>
+<h1 id="hoytdist">hoytDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/extended-families/radial-laws.ts"><code>statistics/src/families/extended-families/radial-laws.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">hoytDist(q: number, omega?: number): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/beckmannDist.html"><code>beckmannDist</code></a></p>
 <p>Hoyt distribution (Nakagami-q): the length of a zero-mean binormal vector.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The shape <code>q</code> lies in <code>(0, 1]</code> and <code>omega &gt; 0</code> is the mean square.</li><li>The coordinates are independent with standard deviations in the ratio <code>q</code>.</li><li><code>q = 1</code> is a Rayleigh law.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">hoytDist(1, 2).cdf(1); // =&gt; 0.3934693402873666
 hoytDist(1, 2).mean; // =&gt; 1.2533141373155003</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r/rayleighDist.html"><code>rayleighDist</code></a>, <a href="../r/riceDist.html"><code>riceDist</code></a>, <a href="../a-b/beckmannDist.html"><code>beckmannDist</code></a>, and <a href="../n-o/nakagamiDist.html"><code>nakagamiDist</code></a>.</p>
 </div>
 </body>

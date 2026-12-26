@@ -48,17 +48,17 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">hulls-tessellation</a> &rsaquo; sphericalVoronoi</div>
 </header>
-<h1>sphericalVoronoi</h1>
+<h1 id="sphericalvoronoi">sphericalVoronoi</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/hulls-tessellation/spherical-voronoi.ts"><code>geometry/src/hulls-tessellation/spherical-voronoi.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">sphericalVoronoi(pointsInput: NativeMatrixInput&lt;number[][]&gt;, radius?: number, center?: number[]): SphericalVoronoiResult</code></pre>
 <p>Spherical Voronoi diagram over points on a sphere.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>sphericalVoronoi(points)</code> takes 3-D points on a sphere and returns <code>{ vertices, regions, areas }</code>.</li><li>The convex hull <strong>is</strong> the spherical Delaunay triangulation; each Voronoi vertex is a hull facet's circumcenter projected onto the sphere, each region an ordered ring of vertex indices per generator, and <code>areas</code> the geodesic (surface) area per cell.</li><li>Region areas sum to the full sphere surface <code>4πr²</code>; this and the vertex count <code>2N − 4</code> are pinned against <code>scipy.spatial.SphericalVoronoi</code> in the package's oracle test.</li><li>All input points must lie on a common sphere; degenerate configurations follow the <code>convexHull3D</code> diagnostics.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const sv = sphericalVoronoi([
   [1, 0, 0],
   [0, 1, 0],
@@ -67,7 +67,7 @@ th { background: var(--surface); }
 ]);
 sv.vertices.length; // =&gt; 4</code></pre>
 <p>For <code>N = 4</code> generators the vertex count is <code>2N − 4 = 4</code>.</p>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const sv = sphericalVoronoi([
   [1, 0, 0],
   [0, 1, 0],
@@ -76,8 +76,8 @@ sv.vertices.length; // =&gt; 4</code></pre>
 ]);
 sv.areas.reduce((s, x) =&gt; s + x, 0); // =&gt; 12.566370614359172</code></pre>
 <p>The four cells cover the unit sphere: <code>4π ≈ 12.566</code>.</p>
-<h2>See Also</h2>
-<p><code>convexHull</code> supplies the hull the diagram consumes; <code>voronoi</code> (hulls-tessellation) is the planar 2-D form.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="convexHull.html"><code>convexHull</code></a> supplies the hull the diagram consumes; <a href="voronoi.html"><code>voronoi</code></a> (hulls-tessellation) is the planar 2-D form.</p>
 </div>
 </body>
 </html>

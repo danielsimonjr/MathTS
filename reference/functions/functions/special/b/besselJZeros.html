@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; besselJZeros</div>
 </header>
-<h1>besselJZeros</h1>
+<h1 id="besseljzeros">besselJZeros</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/bessel/spherical-bessel.ts"><code>functions/src/special/bessel/spherical-bessel.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">besselJZeros(nu: number, k: number): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../h-1/hankelH1.html"><code>hankelH1</code></a> · <a href="../h-1/hankelH2.html"><code>hankelH2</code></a> · <a href="../s-2/sphericalBesselI.html"><code>sphericalBesselI</code></a> · <a href="../s-2/sphericalBesselJ.html"><code>sphericalBesselJ</code></a> · <a href="../s-2/sphericalBesselK.html"><code>sphericalBesselK</code></a> · <a href="../s-2/sphericalBesselY.html"><code>sphericalBesselY</code></a></p>
 <p>The first <code>k</code> positive zeros of <code>J_nu(x)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The order <code>nu</code> can be real. The zeros come from an asymptotic guess, Newton refinement on <code>J</code> and its derivative <code>(J_{nu-1} - J_{nu+1})/2</code>, and a bracket guard.</li><li>The count is capped at seven million and the work budget <code>k * max(1, |nu|)</code> at one hundred million; more throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">besselJZeros(0, 3)[0]; // =&gt; 2.404825557695773
 besselJZeros(0, 3)[2]; // =&gt; 8.65372791291101</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">besselJZeros(0.5, 2)[0]; // =&gt; 3.141592653589793</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../j/jnpZeros.html"><code>jnpZeros</code></a>.</p>
 </div>
 </body>

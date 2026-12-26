@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; edgeBetweennessCentrality</div>
 </header>
-<h1>edgeBetweennessCentrality</h1>
+<h1 id="edgebetweennesscentrality">edgeBetweennessCentrality</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1659/structural-measures.ts"><code>functions/src/graph/parity-1659/structural-measures.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">edgeBetweennessCentrality(input: GraphInput, options: EdgeBetweennessOptions = {}): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../c/condensation.html"><code>condensation</code></a> · <a href="../c/connectedGraphComponents.html"><code>connectedGraphComponents</code></a> · <a href="../d/degreeCentrality.html"><code>degreeCentrality</code></a> · <a href="eccentricityCentrality.html"><code>eccentricityCentrality</code></a> · <a href="edgeConnectivity.html"><code>edgeConnectivity</code></a> · <a href="../g-1/globalClusteringCoefficient.html"><code>globalClusteringCoefficient</code></a> · <a href="../g-1/graphAssortativity.html"><code>graphAssortativity</code></a> · <a href="../g-1/graphDiameter.html"><code>graphDiameter</code></a></p>
 <p>Edge betweenness centrality of every edge, by Brandes' algorithm.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns one value per edge, aligned with the edge order of the graph.</li><li>In an undirected graph each unordered vertex pair is counted once, so the raw sum is halved.</li><li><code>options.weighted</code> uses the edge weights as lengths; <code>options.normalized</code> scales the values.</li><li>A graph with no edge returns an empty array.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">edgeBetweennessCentrality(pathGraph(4)); // =&gt; [3,4,3]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="edgeConnectivity.html"><code>edgeConnectivity</code></a>, <a href="../d/degreeCentrality.html"><code>degreeCentrality</code></a>, <a href="../e/edgeList.html"><code>edgeList</code></a>.</p>
 </div>
 </body>

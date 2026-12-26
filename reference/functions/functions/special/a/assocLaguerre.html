@@ -48,21 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; assocLaguerre</div>
 </header>
-<h1>assocLaguerre</h1>
+<h1 id="assoclaguerre">assocLaguerre</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/orthopoly-values.ts"><code>functions/src/special/gamma-zeta/orthopoly-values.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">assocLaguerre(x: number, n: number, k?: number): number
-assocLaguerre(x: number | Float64Array&lt;ArrayBufferLike&gt;, n: number | Float64Array&lt;ArrayBufferLike&gt;, k?: number | Float64Array&lt;...&gt;): Float64Array
-assocLaguerre(x: RealUfuncArg, n: RealUfuncArg, k?: RealUfuncArg): ...</code></pre>
+<pre><code class="language-ts">assocLaguerre(...args: number[]): number
+assocLaguerre(...args: (number | Float64Array&lt;ArrayBufferLike&gt;)[]): Float64Array
+assocLaguerre(...args: RealUfuncArg[]): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="assocLegendrePAll.html"><code>assocLegendrePAll</code></a> · <a href="../e/evalChebyc.html"><code>evalChebyc</code></a> · <a href="../e/evalChebys.html"><code>evalChebys</code></a> · <a href="../e/evalGenlaguerre.html"><code>evalGenlaguerre</code></a> · <a href="../e/evalHermitenorm.html"><code>evalHermitenorm</code></a> · <a href="../e/evalShChebyt.html"><code>evalShChebyt</code></a> · <a href="../e/evalShChebyu.html"><code>evalShChebyu</code></a> · <a href="../e/evalShJacobi.html"><code>evalShJacobi</code></a></p>
 <p>Generalized Laguerre polynomial with the SciPy argument order <code>assoc_laguerre(x, n, k)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The same polynomial as <code>evalGenlaguerre(n, k, x)</code>; only the argument order differs (<code>x</code> first, then degree, then power). Default <code>k = 0</code>.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">assocLaguerre(0.5, 2, 1); // =&gt; 1.625</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../e/evalGenlaguerre.html"><code>evalGenlaguerre</code></a>.</p>
 </div>
 </body>

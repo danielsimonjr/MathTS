@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; prctile</div>
 </header>
-<h1>prctile</h1>
+<h1 id="prctile">prctile</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/quantile-extra.ts"><code>statistics/src/descriptive-measures/quantile-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,13 +58,13 @@ prctile(x: NumericSequence, p: readonly number[] | Float64Array, opts?: PrctileO
 prctile(x: NumericMatrix2D, p: number | readonly number[] | Float64Array, opts?: PrctileOptions): number | number[] | number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../i-l/InterquartileRange.html"><code>InterquartileRange</code></a> · <a href="Quartiles.html"><code>Quartiles</code></a> · <a href="../m-o/median_abs_deviation.html"><code>median_abs_deviation</code></a> · <a href="percentileofscore.html"><code>percentileofscore</code></a> · <a href="quantile.html"><code>quantile</code></a> · <a href="../t-v/trimmean.html"><code>trimmean</code></a> · <a href="../w-z/wolframQuantile.html"><code>wolframQuantile</code></a></p>
 <p>Percentile of a sample on the <code>[0, 100]</code> scale (<code>prctile</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>p</code> is a percentile or an array of them in <code>[0, 100]</code>; a scalar gives a scalar.</li><li>The default method is <code>'hazen'</code> (MATLAB's midpoint rule); <code>{ method }</code> also takes the other NumPy method names or a Hyndman-Fan type number 1 to 9.</li><li><code>{ dim }</code>/<code>{ axis }</code> reduces a 2D input; the NaN flag defaults to <code>'omitnan'</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">prctile([1, 2, 3, 4, 5], 50); // =&gt; 3
 prctile([1, 2, 3, 4, 5], [10, 90]); // =&gt; [1, 5]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="quantile.html"><code>quantile</code></a> works on the <code>[0, 1]</code> probability scale.</p>
 </div>
 </body>

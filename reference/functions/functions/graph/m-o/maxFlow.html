@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; maxFlow</div>
 </header>
-<h1>maxFlow</h1>
+<h1 id="maxflow">maxFlow</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/optimization.ts"><code>functions/src/graph/optimization.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">maxFlow(capacityInput: NativeMatrixInput&lt;number[][]&gt;, source: number, sink: number): MaxFlowResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/astar.html"><code>astar</code></a> · <a href="../h/hungarian.html"><code>hungarian</code></a> · <a href="minCut.html"><code>minCut</code></a></p>
 <p>Maximum flow from a source to a sink by the Edmonds–Karp algorithm.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Runs Ford–Fulkerson with breadth-first shortest augmenting paths, so the run time is <code>O(V E^2)</code>.</li><li>The capacity matrix is read as directed: an entry is the capacity of <code>i</code> → <code>j</code>, and <code>0</code> or a negative value means no edge.</li><li>Returns <code>{ maxFlow, flow }</code>.</li><li><a href="minCut.html"><code>minCut</code></a> derives the minimum cut from the same computation.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const cap = [
   [0, 3, 2, 0],
   [0, 0, 1, 2],
@@ -67,7 +67,7 @@ th { background: var(--surface); }
   [0, 0, 0, 0],
 ];
 maxFlow(cap, 0, 3).maxFlow; // =&gt; 5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="minCut.html"><code>minCut</code></a>, <a href="../f-1/findMinimumCostFlow.html"><code>findMinimumCostFlow</code></a>, <a href="../e/edgeCapacity.html"><code>edgeCapacity</code></a>.</p>
 </div>
 </body>

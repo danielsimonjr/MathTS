@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; trapezoid</div>
 </header>
-<h1>trapezoid</h1>
+<h1 id="trapezoid">trapezoid</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/quadrature/sample-integrals.ts"><code>functions/src/numeric/quadrature/sample-integrals.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">trapezoid(y: readonly number[] | Float64Array, xOrDxOrOpts?: NDNumericInput | number | SampleIntegralOptions, opts?: { axis?: number }): number
 trapezoid(y: NDNumericInput, xOrDxOrOpts?: NDNumericInput | number | SampleIntegralOptions, opts?: { axis?: number }): NDNumericArray
 trapezoid(y: NDNumericInput, xOrDxOrOpts?: NDNumericInput | number | SampleIntegralOptions, opts?: { axis?: number }): NDNumericArray</code></pre>
-<p><strong>See Also:</strong> <a href="../c-1/cumulativeSimpson.html"><code>cumulativeSimpson</code></a> · <a href="../r-1/romb.html"><code>romb</code></a> · <a href="../s-1/simpsonSamples.html"><code>simpsonSamples</code></a></p>
+<p><strong>See Also:</strong> <a href="../c-2/cumulativeSimpson.html"><code>cumulativeSimpson</code></a> · <a href="../r-1/romb.html"><code>romb</code></a> · <a href="../s-1/simpsonSamples.html"><code>simpsonSamples</code></a></p>
 <p>Trapezoidal rule on samples (SciPy <code>trapezoid</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>trapezoid(y, x?, dx?, axis?)</code> integrates the sampled values by the trapezoid rule over the explicit sites or the uniform spacing <code>dx</code> (default <code>1</code>); an N-D array selects the axis.</li><li>One number comes back for the full rule; <code>cumulativeSimpson</code> carries the running estimate.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The parabola samples on <code>0, 1, 2, 3</code>:</p>
 <pre><code class="language-ts">trapezoid([0, 1, 4, 9]); // =&gt; 9.5</code></pre>
-<h2>See Also</h2>
-<p><code>romb</code> extrapolates and <code>simpsonSamples</code> raises the order; <code>integral</code> adapts on functions.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../r-1/romb.html"><code>romb</code></a> extrapolates and <a href="../s-1/simpsonSamples.html"><code>simpsonSamples</code></a> raises the order; <a href="../i/integral.html"><code>integral</code></a> adapts on functions.</p>
 </div>
 </body>
 </html>

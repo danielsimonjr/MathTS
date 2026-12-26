@@ -48,19 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; euclidfactors</div>
 </header>
-<h1>euclidfactors</h1>
+<h1 id="euclidfactors">euclidfactors</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/multirate/euclidfactors.ts"><code>functions/src/signal/multirate/euclidfactors.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/multirate/euclidfactors.ts"><code>signal/src/signal/multirate/euclidfactors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">euclidfactors(l: number, m: number): EuclidFactors</code></pre>
 <p>Euclidean factors of a rate converter.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>euclidfactors(l, m)</code> returns <code>{ l0, m0 }</code>: the smallest integers with <code>l0 · l - m0 · m = -1</code>, from the extended Euclidean algorithm (MATLAB <code>euclidfactors</code>).</li><li>Delays of <code>l0</code> and <code>m0</code> samples let a polyphase rate converter run its branches at the lowest rate.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">euclidfactors(3, 5); // =&gt; { l0: 3, m0: 2 }</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../u-v/upfirdn.html"><code>upfirdn</code></a> is the converter whose phases these delays align.</p>
 </div>
 </body>

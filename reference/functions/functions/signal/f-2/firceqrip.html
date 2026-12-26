@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; firceqrip</div>
 </header>
-<h1>firceqrip</h1>
+<h1 id="firceqrip">firceqrip</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/equiripple/ceqrip-ifir.ts"><code>functions/src/signal/equiripple/ceqrip-ifir.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/equiripple/ceqrip-ifir.ts"><code>signal/src/signal/equiripple/ceqrip-ifir.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">firceqrip(n: number, fo: number, del: SignalInput, opts?: FirceqripOptions): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="firlp2hp.html"><code>firlp2hp</code></a> · <a href="firlp2lp.html"><code>firlp2lp</code></a> · <a href="../i-1/ifir.html"><code>ifir</code></a></p>
 <p>Constrained equiripple lowpass FIR.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>firceqrip(n, fo, del, opts?)</code> designs the order-<code>n</code> lowpass at the edge <code>fo</code> with the passband and stopband ripples <code>del = [dp, ds]</code>, so the transition width follows from the order (MATLAB <code>firceqrip</code>).</li><li>Options: <code>edge</code> (<code>'passband'</code> default or <code>'stopband'</code>), <code>slope</code>, <code>invsinc</code>, <code>high</code> and <code>minphase</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">firceqrip(10, 0.4, [0.05, 0.05]).length; // =&gt; 11</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-2/firwinBandpass.html"><code>firwinBandpass</code></a> is the windowed-sinc form.</p>
 </div>
 </body>

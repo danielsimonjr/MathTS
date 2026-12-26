@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; DifferenceQuotient</div>
 </header>
-<h1>DifferenceQuotient</h1>
+<h1 id="differencequotient">DifferenceQuotient</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/recurrences/difference-operators.ts"><code>functions/src/cas/recurrences/difference-operators.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">DifferenceQuotient(expr: string, x: string, h: number | string = 'h', order = 1): string</code></pre>
 <p><strong>See Also:</strong> <a href="DifferenceDelta.html"><code>DifferenceDelta</code></a></p>
 <p>The difference quotient of an expression.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>DifferenceQuotient(expr, x, h?, order?)</code> returns <code>(f(x + h) - f(x))/h</code>; the factor <code>h</code> is cancelled for a rational function.</li><li><code>h</code> is a name, an expression or a number other than 0 (default <code>'h'</code>); <code>order</code> repeats the difference (default 1).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">DifferenceQuotient('(x^2 - 1)/2', 'x'); // =&gt; 'h/2 + x'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="DifferenceDelta.html"><code>DifferenceDelta</code></a>, <a href="D.html"><code>D</code></a>, `limit.</p>
 </div>
 </body>

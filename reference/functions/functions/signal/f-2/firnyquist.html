@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; firnyquist</div>
 </header>
-<h1>firnyquist</h1>
+<h1 id="firnyquist">firnyquist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/equiripple/nyquist-fir.ts"><code>functions/src/signal/equiripple/nyquist-fir.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/equiripple/nyquist-fir.ts"><code>signal/src/signal/equiripple/nyquist-fir.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">firnyquist(n: number | 'minorder', l: number, r: number, opts?: FirnyquistOptions): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="fireqint.html"><code>fireqint</code></a> · <a href="firhalfband.html"><code>firhalfband</code></a> · <a href="firpr2chfb.html"><code>firpr2chfb</code></a></p>
 <p>Nyquist (l-band) FIR with an equiripple stopband.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>firnyquist(n, l, r, opts?)</code> designs the order-<code>n</code> filter whose every <code>l</code>-th tap about the center is 0 and whose center tap is <code>1 / l</code>, so an interpolator keeps the input samples (MATLAB <code>firnyquist</code>).</li><li><code>r</code> is the roll-off in <code>(0, 1)</code>; <code>'minorder'</code> in place of <code>n</code> searches for the smallest order that meets <code>ripple</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">firnyquist(10, 2, 0.5).length; // =&gt; 11</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-2/fireqint.html"><code>fireqint</code></a> leaves the transition bands free.</p>
 </div>
 </body>

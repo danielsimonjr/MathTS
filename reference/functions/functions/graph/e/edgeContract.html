@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; edgeContract</div>
 </header>
-<h1>edgeContract</h1>
+<h1 id="edgecontract">edgeContract</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/edge-accessors.ts"><code>functions/src/graph/parity-1660/edge-accessors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">edgeContract(input: GraphInput, edges: GraphEdgeRef | readonly GraphEdgeRef[], options: GraphContractOptions = {}): Graph</code></pre>
 <p><strong>See Also:</strong> <a href="edgeDelete.html"><code>edgeDelete</code></a> · <a href="edgeIndex.html"><code>edgeIndex</code></a> · <a href="edgeList.html"><code>edgeList</code></a> · <a href="edgeRules.html"><code>edgeRules</code></a> · <a href="edgeTaggedGraph.html"><code>edgeTaggedGraph</code></a> · <a href="edgeTags.html"><code>edgeTags</code></a> · <a href="edgeWeight.html"><code>edgeWeight</code></a> · <a href="../h/hasEdge.html"><code>hasEdge</code></a></p>
 <p>Contract edges: merge the endpoints of each edge and drop the edge.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The merged vertex takes the index, name and attributes of its member with the smallest index, and the later vertices move down by one.</li><li>An edge that the contraction creates in place of the contracted edge is kept, so a four-cycle contracted on one edge becomes a triangle with a parallel pair.</li><li><code>options</code> selects how the parallel edges that the contraction creates are treated.</li><li>An edge that does not exist throws <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const c = edgeContract(cycleGraph(4), [0, 1]);
 numNodes(c); // =&gt; 3
 numEdges(c); // =&gt; 3
 c.edges.map((e) =&gt; [e.from, e.to]); // =&gt; [[0,1],[1,2],[0,2]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="edgeDelete.html"><code>edgeDelete</code></a>, <a href="../v-1/vertexContract.html"><code>vertexContract</code></a>, <a href="../s/simplifyGraph.html"><code>simplifyGraph</code></a>.</p>
 </div>
 </body>

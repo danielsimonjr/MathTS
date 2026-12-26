@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; harmonicMeanFilter</div>
 </header>
-<h1>harmonicMeanFilter</h1>
+<h1 id="harmonicmeanfilter">harmonicMeanFilter</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/neighborhood-stats.ts"><code>functions/src/image/img-objects/neighborhood-stats.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/neighborhood-stats.ts"><code>image/src/img-objects/neighborhood-stats.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">harmonicMeanFilter&lt;T extends FilterableData&gt;(data: T, radius: number = 1): T</code></pre>
+<pre><code class="language-ts">harmonicMeanFilter&lt;T extends FilterableData&gt;(data: T, radius?: number): T</code></pre>
 <p><strong>See Also:</strong> <a href="../c/commonestFilter.html"><code>commonestFilter</code></a> · <a href="../i-2/imageFilter.html"><code>imageFilter</code></a> · <a href="../r/rangeFilter.html"><code>rangeFilter</code></a> · <a href="../s-v/standardDeviationFilter.html"><code>standardDeviationFilter</code></a></p>
 <p>Local harmonic mean over a box window (Wolfram harmonic-mean filter).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>harmonicMeanFilter(data, radius?)</code> writes <code>n / sum(1 / x)</code> over each window (default radius <code>1</code>); values must be non-negative, zero windows propagate <code>NaN</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Mostly ones and one 3.</p>
 <pre><code class="language-ts">harmonicMeanFilter(
   [
@@ -68,7 +68,7 @@ th { background: var(--surface); }
   ],
   1
 ); // =&gt; [[1.2,1.2],[1.2,1.2]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c/commonestFilter.html"><code>commonestFilter</code></a> is the mode alternative.</p>
 </div>
 </body>

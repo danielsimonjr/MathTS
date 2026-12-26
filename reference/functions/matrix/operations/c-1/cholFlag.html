@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; cholFlag</div>
 </header>
-<h1>cholFlag</h1>
+<h1 id="cholflag">cholFlag</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/decompositions-1703/cholesky-ext.ts"><code>matrix/src/operations/decompositions-1703/cholesky-ext.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">cholFlag(A: LinalgMatrixInput, triangle?: CholeskyTriangle): CholFlagResult</code></pre>
-<p><strong>See Also:</strong> <a href="choFactor.html"><code>choFactor</code></a> · <a href="choSolve.html"><code>choSolve</code></a> · <a href="choSolveBanded.html"><code>choSolveBanded</code></a> · <a href="cho_factor.html"><code>cho_factor</code></a> · <a href="cho_solve.html"><code>cho_solve</code></a> · <a href="cho_solve_banded.html"><code>cho_solve_banded</code></a> · <a href="choleskyBanded.html"><code>choleskyBanded</code></a> · <a href="cholesky_banded.html"><code>cholesky_banded</code></a></p>
+<p><strong>See Also:</strong> <a href="choFactor.html"><code>choFactor</code></a> · <a href="choSolve.html"><code>choSolve</code></a> · <a href="choSolveBanded.html"><code>choSolveBanded</code></a> · <a href="cho_factor.html"><code>cho_factor</code></a> · <a href="cho_solve.html"><code>cho_solve</code></a> · <a href="cho_solve_banded.html"><code>cho_solve_banded</code></a> · <a href="chol.html"><code>chol</code></a> · <a href="choleskyBanded.html"><code>choleskyBanded</code></a></p>
 <p>Compute a Cholesky factor and report the first non-positive pivot.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>cholFlag(A, triangle?)</code> runs the Cholesky factorization and returns <code>{ factor, flag, R, L }</code>: <code>flag</code> is <code>0</code> when every leading principal minor is positive, or the 1-based index of the first failing pivot.</li><li>On failure the factor is truncated to the size before the failing pivot, so <code>flag = k</code> returns the <code>(k-1) × (k-1)</code> factor of the positive-definite leading block.</li><li>The factor reads from <code>factor</code> and also from <code>R</code> (default) or <code>L</code> (with <code>triangle: 'lower'</code>); the unused alias slot holds <code>undefined</code>.</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>triangle</code> — <code>'upper'</code> (default) or <code>'lower'</code> triangle.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">cholFlag([
   [4, 2],
   [2, 3],
@@ -70,13 +70,13 @@ cholFlag([
   [4, 2],
   [2, 3],
 ]).R; // =&gt; [[2, 1], [0, 1.4142135623730951]]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">cholFlag([
   [1, 2],
   [2, 1],
 ]).flag; // =&gt; 2</code></pre>
-<h2>See Also</h2>
-<p><code>chol</code> in the matrix/bridge category throws instead of reporting, and <a href="choleskyBatched.html"><code>choleskyBatched</code></a> factors stacks of matrices.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="chol.html"><code>chol</code></a> in the matrix/bridge category throws instead of reporting, and <a href="choleskyBatched.html"><code>choleskyBatched</code></a> factors stacks of matrices.</p>
 </div>
 </body>
 </html>

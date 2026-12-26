@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; taylor</div>
 </header>
-<h1>taylor</h1>
+<h1 id="taylor">taylor</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-core/series.ts"><code>functions/src/cas/symbolic-core/series.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">taylor(expr: string, varName: string, x0: f64 | SeriesCenter = 0, n: number = 5, options: SeriesTextOptions = {}): string</code></pre>
 <p><strong>See Also:</strong> <a href="../m/multivariateTaylor.html"><code>multivariateTaylor</code></a> · <a href="../s-1/series-2.html"><code>series</code></a> · <a href="../s-1/seriesCoefficient-2.html"><code>seriesCoefficient</code></a></p>
 <p>The Taylor polynomial in one variable.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>taylor(expr, x, point?, order?, options?)</code> expands at the point (default 0, Maclaurin) to the order (default 5); <code>options.exact: true</code> gives exact coefficients in place of 10-digit decimals. A BigNumber or Fraction is accepted for the point.</li><li>Throws a RangeError for <code>exact</code> when the expression has no Taylor series at the point.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">taylor('exp(x)', 'x', 0, 4); // =&gt; '1 + x + 0.5*x^2 + 0.1666666667*x^3 + 0.04166666667*x^4'</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">taylor('exp(x)', 'x', 0, 4, { exact: true }); // =&gt; '1 + x + x^2/2 + x^3/6 + x^4/24'</code></pre>
-<h2>See Also</h2>
-<p><code>series</code>, <a href="../m/multivariateTaylor.html"><code>multivariateTaylor</code></a>, <a href="../s-1/Series.html"><code>Series</code></a></p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../s-1/series-2.html"><code>series</code></a>, <a href="../m/multivariateTaylor.html"><code>multivariateTaylor</code></a>, <a href="../s-1/Series.html"><code>Series</code></a></p>
 </div>
 </body>
 </html>

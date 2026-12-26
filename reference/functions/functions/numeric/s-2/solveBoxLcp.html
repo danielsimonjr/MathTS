@@ -48,23 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; solveBoxLcp</div>
 </header>
-<h1>solveBoxLcp</h1>
+<h1 id="solveboxlcp">solveBoxLcp</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/optimizers/box-lcp.ts"><code>functions/src/numeric/optimizers/box-lcp.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">solveBoxLcp(A: ArrayLike&lt;number&gt;, b: ArrayLike&lt;number&gt;, lo: ArrayLike&lt;number&gt;, hi: ArrayLike&lt;number&gt;, x: { readonly length: number; [i: number]: number }, options?: BoxLcpOptions): BoxLcpResult</code></pre>
 <p>Box-constrained linear complementarity problem solver.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>solveBoxLcp(A, b, lo, hi, x, options?)</code> solves the LCP <code>w = A x - b, 0 &lt;= w in (lo &lt;= x &lt;= hi) complementarity</code> by the boxed Lemke-style path — the contact solver behind the physics module; <code>x</code> updates in place and returns <code>undefined</code>, so read the solution from the array (or from <code>options.result</code>, which the run fills).</li><li><code>lo</code>/<code>hi</code> hold <code>-Infinity</code>/<code>Infinity</code> freely with <code>lo[i] &lt;= hi[i]</code>; the result <code>{ iterations, residual, converged }</code> reports the path.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Unbounded least-squares style case:</p>
 <pre><code class="language-ts">const x = [0, 0];
 solveBoxLcp([2, -1, -1, 2], [1, 1], [0, 0], [Infinity, Infinity], x);
 x; // =&gt; [0.9999999999708962, 0.9999999999854481]</code></pre>
-<h2>See Also</h2>
-<p><code>nnls</code> carries the plain non-negative least-squares case, and <code>solveBlock</code> wraps the Mathcad user surface.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../n/nnls.html"><code>nnls</code></a> carries the plain non-negative least-squares case, and <a href="../../cas/s-1/solveBlock.html"><code>solveBlock</code></a> wraps the Mathcad user surface.</p>
 </div>
 </body>
 </html>

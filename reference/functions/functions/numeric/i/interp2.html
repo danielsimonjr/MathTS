@@ -48,21 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; interp2</div>
 </header>
-<h1>interp2</h1>
+<h1 id="interp2">interp2</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/grid-nd.ts"><code>functions/src/numeric/splines-and-interpolation/grid-nd.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">interp2(x: SplineVectorInput | readonly (readonly number[])[], y: SplineVectorInput | readonly (readonly number[])[], v: readonly (readonly number[])[], xq: number, yq: number, method?: Interp23Method, extrapval?: number): number
-interp2(x: SplineVectorInput | readonly (readonly number[])[], y: SplineVectorInput | readonly (readonly number[])[], v: readonly (readonly number[])[], xq: SplineVectorInput, yq: SplineVectorInput, method?: Interp23Method, extrapval?: number):...
-interp2(x: SplineVectorInput | readonly (readonly number[])[], y: SplineVectorInput | readonly (readonly number[])[], v: readonly (readonly number[])[], xq: readonly (readonly number[])[], yq: readonly (readonly number[])[], method?: Interp23Me...
-interp2(x: SplineVectorInput | readonly (readonly number[])[], y: SplineVectorInput | readonly (readonly number[])[], v: readonly (readonly number[])[], xq: number | SplineVectorInput | readonly (readonly number[])[], yq: number | SplineVectorI...</code></pre>
+interp2(x: SplineVectorInput | readonly (readonly number[])[], y: SplineVectorInput | readonly (readonly number[])[], v: readonly (readonly number[])[], xq: SplineVectorInput, yq: SplineVectorInput, method?: Interp23Method, extrapval?: number): number[]
+interp2(x: SplineVectorInput | readonly (readonly number[])[], y: SplineVectorInput | readonly (readonly number[])[], v: readonly (readonly number[])[], xq: readonly (readonly number[])[], yq: readonly (readonly number[])[], method?: Interp23Method, extrapval?: number): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="interp3.html"><code>interp3</code></a></p>
 <p>2-D gridded interpolation, MATLAB meshgrid convention (MATLAB <code>interp2</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>interp2(x, y, v, xq, yq, method?, extrapval?)</code> interpolates the value matrix <code>v</code> of shape <code>[ny, nx]</code> with <code>v[j][i] = f(x[i], y[j])</code> at the queries <code>(xq, yq)</code>; scalars give a number, paired vectors a pointwise list, matrices a matrix.</li><li>Methods: <code>'linear'</code> (default), <code>'nearest'</code>, <code>'cubic'</code>, <code>'spline'</code> and <code>'makima'</code>; out-of-bounds queries fill with <code>extrapval</code> (default <code>NaN</code>) except <code>'spline'</code>/<code>'makima'</code>, which extrapolate when it is omitted.</li><li>Both 1-D grid vectors and 2-D meshgrid matrices name the grid.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The plane interpolation:</p>
 <pre><code class="language-ts">interp2(
   [0, 1, 2],
@@ -75,7 +74,7 @@ interp2(x: SplineVectorInput | readonly (readonly number[])[], y: SplineVectorIn
   0.5,
   1.5
 ); // =&gt; 2</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>Matrix queries keep the matrix shape:</p>
 <pre><code class="language-ts">interp2(
   [0, 1, 2],
@@ -88,8 +87,8 @@ interp2(x: SplineVectorInput | readonly (readonly number[])[], y: SplineVectorIn
   [[0.5], [0.5]],
   [[0.5], [0.5]]
 ); // =&gt; [[1], [1]]</code></pre>
-<h2>See Also</h2>
-<p><a href="interp3.html"><code>interp3</code></a> extends to a third axis, <a href="interpn.html"><code>interpn</code></a> to N, and <code>griddatan</code> to scattered points.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="interp3.html"><code>interp3</code></a> extends to a third axis, <a href="interpn.html"><code>interpn</code></a> to N, and <a href="../g-h/griddatan.html"><code>griddatan</code></a> to scattered points.</p>
 </div>
 </body>
 </html>

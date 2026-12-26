@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; hull</div>
 </header>
-<h1>hull</h1>
+<h1 id="hull">hull</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-geometry/geometry-ops.ts"><code>functions/src/pde/pde-geometry/geometry-ops.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">hull(gmOrPoints: PDEGeometry | ReadonlyArray&lt;readonly number[]&gt;): DiscreteGeometry</code></pre>
 <p><strong>See Also:</strong> <a href="../a-d/addFace.html"><code>addFace</code></a> · <a href="../a-d/addGeometryCell.html"><code>addGeometryCell</code></a> · <a href="../a-d/addGeometryVertex.html"><code>addGeometryVertex</code></a> · <a href="../a-d/addVoid.html"><code>addVoid</code></a> · <a href="../a-d/cellEdges.html"><code>cellEdges</code></a> · <a href="../a-d/cellFaces.html"><code>cellFaces</code></a> · <a href="../a-d/deleteCell.html"><code>deleteCell</code></a> · <a href="../e-f/extrude.html"><code>extrude</code></a></p>
 <p>Convex hull of a geometry or point list, as a new <code>DiscreteGeometry</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>hull(gmOrPoints)</code> accepts a <code>PDEGeometry</code> or a bare list of 2-D points (<code>[[x, y], ...]</code>) and returns the convex hull wrapped in a <code>DiscreteGeometry</code>.</li><li>The result loses concave detail by construction; <a href="geometryArea.html"><code>geometryArea</code></a> on it gives the hull's area.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const g = fegeometry({ shape: 'rectangle', x: [0, 2], y: [0, 1] });
 hull(g).kind; // =&gt; 'DiscreteGeometry'</code></pre>
-<h2>See Also</h2>
-<p><a href="geometryArea.html"><code>geometryArea</code></a> measures the result, and <code>concaveHullMesh</code> (geometry) is the concave counterpart.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="geometryArea.html"><code>geometryArea</code></a> measures the result, and <a href="../../../geometry/regions/c/concaveHullMesh.html"><code>concaveHullMesh</code></a> (geometry) is the concave counterpart.</p>
 </div>
 </body>
 </html>

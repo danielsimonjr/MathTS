@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; rootsChebys</div>
 </header>
-<h1>rootsChebys</h1>
+<h1 id="rootschebys">rootsChebys</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/quadrature/shifted-gauss-nodes.ts"><code>functions/src/numeric/quadrature/shifted-gauss-nodes.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">rootsChebys(n: number): GaussRule</code></pre>
 <p><strong>See Also:</strong> <a href="rootsGegenbauer.html"><code>rootsGegenbauer</code></a> · <a href="rootsGenlaguerre.html"><code>rootsGenlaguerre</code></a> · <a href="rootsHermitenorm.html"><code>rootsHermitenorm</code></a> · <a href="rootsShChebyt.html"><code>rootsShChebyt</code></a> · <a href="../r-2/rootsShChebyu.html"><code>rootsShChebyu</code></a> · <a href="../r-2/rootsShJacobi.html"><code>rootsShJacobi</code></a> · <a href="../r-2/rootsShLegendre.html"><code>rootsShLegendre</code></a></p>
 <p>Scaled Chebyshev rule on [-2, 2].</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rootsChebys(n)</code> returns the nodes and weights of the Chebyshev rule of <code>S_n(x) = U_n(x / 2)</code>: weight <code>sqrt(1 - (x / 2)^2)</code> on <code>[-2, 2]</code>, per the SciPy <code>roots_chebys</code> convention.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Three scaled nodes:</p>
 <pre><code class="language-ts">rootsChebys(3).nodes; // =&gt; [-1.414213562373095, 1.2246467991473532e-16, 1.4142135623730951]</code></pre>
-<h2>See Also</h2>
-<p><code>rootsChebyshevT</code>/<code>rootsChebyshevU</code> carry the [-1, 1] rules, and <code>rootsChebyshevC</code> the rational-weight variant.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="rootsChebyshevT.html"><code>rootsChebyshevT</code></a>/<a href="rootsChebyshevU.html"><code>rootsChebyshevU</code></a> carry the [-1, 1] rules, and <a href="rootsChebyshevC.html"><code>rootsChebyshevC</code></a> the rational-weight variant.</p>
 </div>
 </body>
 </html>

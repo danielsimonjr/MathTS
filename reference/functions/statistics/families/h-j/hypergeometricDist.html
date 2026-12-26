@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; hypergeometricDist</div>
 </header>
-<h1>hypergeometricDist</h1>
+<h1 id="hypergeometricdist">hypergeometricDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/counting.ts"><code>statistics/src/families/counting.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">hypergeometricDist(population: number, successes: number, draws: number): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="../n-o/negativeBinomialDist.html"><code>negativeBinomialDist</code></a></p>
 <p>Hypergeometric distribution: successes in <code>draws</code> draws without replacement.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>population</code>, <code>successes</code> and <code>draws</code> must be non-negative integers; the latter two cannot exceed <code>population</code>.</li><li>It matches <code>scipy.stats.hypergeom(M=population, n=successes, N=draws)</code>.</li><li>The mean is <code>draws * successes / population</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">hypergeometricDist(50, 5, 10).pmf(1); // =&gt; 0.43133719722856767
 hypergeometricDist(50, 5, 10).mean; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-b/binomialDist.html"><code>binomialDist</code></a>, <a href="../m/multivariateHypergeometricDist.html"><code>multivariateHypergeometricDist</code></a>, <a href="../n-o/negativeHypergeometricDist.html"><code>negativeHypergeometricDist</code></a>, and <a href="../e-f/fisherHypergeometricDist.html"><code>fisherHypergeometricDist</code></a>.</p>
 </div>
 </body>

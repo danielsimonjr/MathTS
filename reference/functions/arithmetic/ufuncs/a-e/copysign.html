@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">ufuncs</a> &rsaquo; copysign</div>
 </header>
-<h1>copysign</h1>
+<h1 id="copysign">copysign</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/ufuncs/float-bits.ts"><code>arithmetic/src/ufuncs/float-bits.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -63,18 +63,18 @@ copysign(args_0: number, args_1: number): number
 copysign(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="../f-n/frexp.html"><code>frexp</code></a> · <a href="../f-n/ldexp.html"><code>ldexp</code></a> · <a href="../f-n/modf.html"><code>modf</code></a> · <a href="../f-n/nextafter.html"><code>nextafter</code></a> · <a href="../p-s/signbit.html"><code>signbit</code></a> · <a href="../p-s/spacing.html"><code>spacing</code></a></p>
 <p>Copy the sign of one value onto the magnitude of another.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>copysign(x1, x2)</code> returns a value with the magnitude of <code>x1</code> and the sign of <code>x2</code>.</li><li>Signed zero is preserved, and <code>NaN</code> operands use the raw IEEE-754 sign bit.</li><li><code>bigint</code>, <code>BigNumber</code>, <code>Fraction</code>, and collection inputs follow the same sign rule.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">copysign(-3, 2); // =&gt; 3
 copysign(1, -0); // =&gt; -1</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">copysign([-1, 2], -1); // =&gt; [-1, -2]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">Object.is(copysign(0, -1), -0); // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>signbit</code>, <code>abs</code>, and <code>realSign</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../p-s/signbit.html"><code>signbit</code></a>, <a href="../../arith-dispatch/a-l/abs.html"><code>abs</code></a>, and <a href="../p-s/realSign.html"><code>realSign</code></a>.</p>
 </div>
 </body>
 </html>

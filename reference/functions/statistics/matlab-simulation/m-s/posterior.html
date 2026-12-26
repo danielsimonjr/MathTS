@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">matlab-simulation</a> &rsaquo; posterior</div>
 </header>
-<h1>posterior</h1>
+<h1 id="posterior">posterior</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/matlab-simulation/markov-chain-samplers.ts"><code>statistics/src/matlab-simulation/markov-chain-samplers.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">posterior(gm: Pick&lt;GaussianMixtureModel, 'posterior'&gt;, X: readonly (readonly number[])[]): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="mhsample.html"><code>mhsample</code></a> · <a href="slicesample.html"><code>slicesample</code></a></p>
 <p>Posterior component probabilities of a Gaussian mixture (MATLAB <code>posterior</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>posterior(gm, X)</code> reads the <code>posterior</code> of a <code>fitgmdist</code> mixture (or of a <code>gmdistribution</code> object) and gives one row of component probabilities per point.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const gm = gmdistribution([[0], [4]], [[1]], [0.5, 0.5]);
 posterior(gm, [[0.1]]); // =&gt; [[0.9994997988929205, 0.0005002011070795641]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../../matlab-procedures/a-t/gmdistribution.html"><code>gmdistribution</code></a> builds the mixture; <a href="../../matlab-procedures/a-t/cluster.html"><code>cluster</code></a> labels with the same rule.</p>
 </div>
 </body>

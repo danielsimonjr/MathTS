@@ -48,22 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; findfreqs</div>
 </header>
-<h1>findfreqs</h1>
+<h1 id="findfreqs">findfreqs</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/systems/zpk-responses.ts"><code>functions/src/signal/systems/zpk-responses.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/systems/zpk-responses.ts"><code>signal/src/signal/systems/zpk-responses.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">findfreqs(num: RealVec, den: RealVec, N: number, kind?: 'ba'): number[]
-findfreqs(zeros: readonly ComplexRootInput[], poles: readonly ComplexRootInput[], N: number, kind: 'zp'): number[]
-findfreqs(num: RealVec | readonly ComplexRootInput[], den: RealVec | readonly ComplexRootInput[], N: number, kind: FindfreqsKind = 'ba'): number[]</code></pre>
+findfreqs(zeros: readonly ComplexRootInput[], poles: readonly ComplexRootInput[], N: number, kind: 'zp'): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../f-3/freqsZpk.html"><code>freqsZpk</code></a> · <a href="../f-3/freqzZpk.html"><code>freqzZpk</code></a> · <a href="../s-2/sos2zpk.html"><code>sos2zpk</code></a></p>
 <p>Frequency grid of an analog response.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>findfreqs(num, den, N, kind?)</code> lays out a logarithmic grid of <code>N</code> angular frequencies that spans a decade below the slowest pole or zero to a decade above the fastest (SciPy <code>findfreqs</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">findfreqs([1], [1, 1], 5).length; // =&gt; 5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-3/freqs.html"><code>freqs</code></a> evaluates its response on such a grid.</p>
 </div>
 </body>

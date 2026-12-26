@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imageAssemble</div>
 </header>
-<h1>imageAssemble</h1>
+<h1 id="imageassemble">imageAssemble</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/image-frames.ts"><code>functions/src/image/img-objects/image-frames.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/image-frames.ts"><code>image/src/img-objects/image-frames.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">imageAssemble(grid: readonly (readonly RasterImage[])[], options: ImageAssembleOptions = {}): RasterImage</code></pre>
+<pre><code class="language-ts">imageAssemble(grid: readonly (readonly RasterImage[])[], options?: ImageAssembleOptions): RasterImage</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/borderDimensions.html"><code>borderDimensions</code></a> · <a href="imageCompose.html"><code>imageCompose</code></a> · <a href="imageCrop.html"><code>imageCrop</code></a> · <a href="../i-2/imagePad.html"><code>imagePad</code></a> · <a href="../i-2/imagePartition.html"><code>imagePartition</code></a> · <a href="../i-2/imageReflect.html"><code>imageReflect</code></a> · <a href="../i-2/imageResize.html"><code>imageResize</code></a> · <a href="../i-3/imageTake.html"><code>imageTake</code></a></p>
 <p>Joins a grid of images to one image (Wolfram <code>ImageAssemble</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imageAssemble(grid, options?)</code> concatenates the rows of images vertically (top first); every row must hold the same number of images, all sharing the channel count.</li><li><code>options.fit</code> is <code>'exact'</code> (default: sizes must match per grid cell) or <code>'pad'</code> (each cell centres on its row/column maximum), and <code>options.background</code> fills padding (default <code>0</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Two 1x1 images join to a 1x2 raster.</p>
 <pre><code class="language-ts">imageAssemble([[[[1]], [[2]]]]); // =&gt; [[1,2]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-2/imagePartition.html"><code>imagePartition</code></a> cuts the image back apart.</p>
 </div>
 </body>

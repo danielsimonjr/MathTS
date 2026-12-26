@@ -48,23 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; rgbToYcbcr</div>
 </header>
-<h1>rgbToYcbcr</h1>
+<h1 id="rgbtoycbcr">rgbToYcbcr</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathcad/color-spaces.ts"><code>functions/src/image/img-mathcad/color-spaces.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathcad/color-spaces.ts"><code>image/src/img-mathcad/color-spaces.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">rgbToYcbcr(image: NDImage, options: YcbcrOptions = {}): NDImage</code></pre>
+<pre><code class="language-ts">rgbToYcbcr(image: NDImage, options?: YcbcrOptions): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="../h/hlsToRgb.html"><code>hlsToRgb</code></a> · <a href="../h/hsvToRgb.html"><code>hsvToRgb</code></a> · <a href="rgbToHls.html"><code>rgbToHls</code></a> · <a href="rgbToHsv.html"><code>rgbToHsv</code></a> · <a href="rgbToYiq.html"><code>rgbToYiq</code></a> · <a href="../w-y/ycbcrToRgb.html"><code>ycbcrToRgb</code></a> · <a href="../w-y/yiqToRgb.html"><code>yiqToRgb</code></a></p>
 <p>RGB to YCbCr with the BT.601 luma weights (Mathcad <code>rgb_to_ycbcr</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rgbToYcbcr(image, options?)</code> reads <code>[r, g, b]</code> in <code>[0, 1]</code> along the last axis of any-rank array and writes <code>[y, cb, cr]</code> with the weights <code>0.299/0.587/0.114</code>.</li><li><code>range: 'full'</code> (default, JPEG) puts <code>Y</code> in <code>[0, 1]</code> and chroma centred at <code>0.5</code>; <code>range: 'studio'</code> (ITU-R BT.601 digital, MATLAB <code>rgb2ycbcr</code>) uses <code>Y</code> in <code>[16, 235]/255</code> and chroma in <code>[16, 240]/255</code>.</li><li>White maps to <code>[1, 0.5, 0.5]</code> in the full range.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">rgbToYcbcr([1, 1, 1]); // =&gt; [0.9999999999999999,0.5000000000000001,0.5000000000000001]</code></pre>
-<h3>Options</h3>
+<h3 id="options">Options</h3>
 <p>The studio range moves white to the BT.601 digital levels.</p>
 <pre><code class="language-ts">rgbToYcbcr([1, 0, 0], { range: 'studio' }); // =&gt; [0.3195333333333333,0.3537378834152171,0.9411764705882353]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../w-y/ycbcrToRgb.html"><code>ycbcrToRgb</code></a> is the exact inverse, and <a href="rgbToYiq.html"><code>rgbToYiq</code></a> is the NTSC alternative.</p>
 </div>
 </body>

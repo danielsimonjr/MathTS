@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">(root)</a> &rsaquo; quatRotate</div>
 </header>
-<h1>quatRotate</h1>
+<h1 id="quatrotate">quatRotate</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/kernels.generated.ts"><code>geometry/src/kernels.generated.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,24 +56,24 @@ th { background: var(--surface); }
 <pre><code class="language-ts">quatRotate(out: Out, q: In, v: In, outOff?: number, qOff?: number, vOff?: number): Out</code></pre>
 <p><strong>See Also:</strong> <a href="mat3Inverse.html"><code>mat3Inverse</code></a> · <a href="mat3MulVec.html"><code>mat3MulVec</code></a> · <a href="mat3Multiply.html"><code>mat3Multiply</code></a> · <a href="mat3Transpose.html"><code>mat3Transpose</code></a> · <a href="quatConjugate.html"><code>quatConjugate</code></a> · <a href="quatIntegrate.html"><code>quatIntegrate</code></a> · <a href="quatMultiply.html"><code>quatMultiply</code></a> · <a href="quatNormalize.html"><code>quatNormalize</code></a></p>
 <p>Rotates a 3-vector by a quaternion, in place.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>q</code> is <code>[w, x, y, z]</code> in Hamilton order; the kernel normalizes <code>q</code> first (one square root, four divisions per call), so an unnormalized input still gives a pure rotation.</li><li>Writes the rotated vector at <code>outOff</code>; <code>out</code> can be the same array as <code>v</code>.</li><li>The kernel uses the quaternion sandwich <code>q · (0, v) · q⁻¹</code> implemented algebraically, with no trigonometry and no matrix conversion.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const qz = [Math.SQRT1_2, 0, 0, Math.SQRT1_2]; // unit quaternion: 90° about z
 quatRotate([0, 0, 0], qz, [1, 0, 0]); // =&gt; [0, 1.0000000000000002, 0]</code></pre>
-<h3>Scope</h3>
-<pre><code class="language-ts">quatRotate([0, 0, 0], [1, 0, 0, 0], [1, 2, 3]); // identity rotation
-// =&gt; [1, 2, 3]</code></pre>
+<h3 id="scope">Scope</h3>
+<pre><code class="language-ts">// identity rotation
+quatRotate([0, 0, 0], [1, 0, 0, 0], [1, 2, 3]); // =&gt; [1, 2, 3]</code></pre>
 <p>The identity quaternion is <code>[1, 0, 0, 0]</code>; an unnormalized scale of it (for example <code>[2, 0, 0, 0]</code>) rotates just the same because the kernel normalizes first.</p>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>Rotation preserves length:</p>
 <pre><code class="language-ts">const qz = [Math.SQRT1_2, 0, 0, Math.SQRT1_2];
 vec3Length(quatRotate([0, 0, 0], qz, [1, 0, 0])); // =&gt; 1.0000000000000002</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <ul><li>A zero quaternion has no rotation axis; normalization divides by zero and the result is NaN.</li></ul>
-<h2>See Also</h2>
-<p><code>quatMultiply</code> composes rotations; <code>quatIntegrate</code> steps one over time; <code>quaternionRotate</code> in <code>transforms</code> is the plain-function counterpart.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="quatMultiply.html"><code>quatMultiply</code></a> composes rotations; <a href="quatIntegrate.html"><code>quatIntegrate</code></a> steps one over time; <a href="../../transforms/q-t/quaternionRotate.html"><code>quaternionRotate</code></a> in <code>transforms</code> is the plain-function counterpart.</p>
 </div>
 </body>
 </html>

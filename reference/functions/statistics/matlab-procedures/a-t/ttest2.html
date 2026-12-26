@@ -48,21 +48,26 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">matlab-procedures</a> &rsaquo; ttest2</div>
 </header>
-<h1>ttest2</h1>
+<h1 id="ttest2">ttest2</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/matlab-procedures/location-scale-tests.ts"><code>statistics/src/matlab-procedures/location-scale-tests.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">ttest2(x: Sample, y: Sample, options?: MatlabTTest2Options): MatlabTTestResult</code></pre>
 <p><strong>See Also:</strong> <a href="ansaribradley.html"><code>ansaribradley</code></a> · <a href="barttest.html"><code>barttest</code></a> · <a href="ttest.html"><code>ttest</code></a></p>
-<p>Two-sample t test (the default pools the variances).</p>
-<h2>Details</h2>
-<ul><li><code>ttest2(x, y, options?)</code> pools the variances by default; <code>{ vartype: 'unequal' }</code> runs the Welch form, which is the default of the SciPy-form studentTTest.</li><li><code>tail</code> and <code>alpha</code> work as in <code>ttest</code>, and NaN values are left out.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<p>Tests for a difference in means between two independent samples.</p>
+<h2 id="details">Details</h2>
+<ul><li><code>ttest2(x, y, options?)</code> pools the variances by default; <code>{ vartype: 'unequal' }</code> runs the Welch form, which estimates each variance separately.</li><li><code>tail</code> and <code>alpha</code> work as in <code>ttest</code>, and NaN values are left out. The statistic uses the mean of <code>x</code> minus the mean of <code>y</code>.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ttest2([1, 2, 3, 4, 5], [2, 3, 4, 5, 6]).statistic; // =&gt; -1
 ttest2([1, 2, 3, 4, 5], [2, 3, 4, 5, 6]).pValue; // =&gt; 0.34659350708733394</code></pre>
-<h2>See Also</h2>
+<h3 id="options">Options</h3>
+<p>With different group sizes and spreads, Welch’s test can give fractional degrees of freedom.</p>
+<pre><code class="language-ts">const welch = ttest2([1, 2, 3], [2, 4, 6, 8], { vartype: 'unequal' });
+welch.statistic; // =&gt; -2.1213203435596424
+welch.degreesOfFreedom; // =&gt; 4.075471698113207</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="ttest.html"><code>ttest</code></a> is the one-sample form; <a href="../../tests-of-significance/s-t/studentTTest.html"><code>studentTTest</code></a> defaults to Welch; <a href="../../matlab-two-sample/k-r/mmdtest.html"><code>mmdtest</code></a> tests the full distribution instead.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; itairy</div>
 </header>
-<h1>itairy</h1>
+<h1 id="itairy">itairy</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/bessel/bessel-struve-integrals.ts"><code>functions/src/special/bessel/bessel-struve-integrals.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">itairy(x: number): [number, number, number, number]</code></pre>
 <p><strong>See Also:</strong> <a href="it2i0k0.html"><code>it2i0k0</code></a> · <a href="it2j0y0.html"><code>it2j0y0</code></a> · <a href="it2struve0.html"><code>it2struve0</code></a> · <a href="iti0k0.html"><code>iti0k0</code></a> · <a href="itj0y0.html"><code>itj0y0</code></a> · <a href="../i-2/itmodstruve0.html"><code>itmodstruve0</code></a> · <a href="../i-2/itstruve0.html"><code>itstruve0</code></a></p>
 <p>Integrals of the Airy functions over <code>(0, x)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns the four values <code>[\u222b_0^x Ai(t) dt, \u222b_0^x Bi(t) dt, \u222b_0^x Ai(-t) dt, \u222b_0^x Bi(-t) dt]</code>, the SciPy <code>itairy(x)</code> quadruple.</li><li>For <code>|x| &lt; 2.2</code> four Maclaurin series of the DLMF 9.4.1-9.4.4 type give every value; above, the tails turn into the decaying <code>K_{1/3}</code> tail at <code>zeta = (2/3) x^{3/2}</code>.</li><li><code>x &lt; 0</code> reuses the call at <code>|x|</code> with the pair swapped and negated; <code>x = Infinity</code> gives <code>[1/3, Infinity, 2/3, 0]</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">itairy(1)[0]; // =&gt; 0.23631734191711007
 itairy(1)[1]; // =&gt; 0.8727691167380084</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">itairy(1)[2]; // =&gt; 0.4656739834670688
 itairy(1)[3]; // =&gt; 0.37300500963429534</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a/AiryAiZero.html"><code>AiryAiZero</code></a>, <a href="itj0y0.html"><code>itj0y0</code></a>.</p>
 </div>
 </body>

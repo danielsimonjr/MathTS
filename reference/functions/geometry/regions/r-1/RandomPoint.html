@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; RandomPoint</div>
 </header>
-<h1>RandomPoint</h1>
+<h1 id="randompoint">RandomPoint</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/random-point.ts"><code>geometry/src/regions/random-point.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,17 +57,17 @@ th { background: var(--surface); }
 RandomPoint(regionInput: RegionObject | Polyshape, count: number, options?: RandomPointOptions): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="RandomPointConfiguration.html"><code>RandomPointConfiguration</code></a></p>
 <p>Uniformly sampled points in a region, from a strictly deterministic seed.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>RandomPoint(region)</code> draws one point; with <code>count</code> it draws <code>count</code> independent uniform points. All randomness flows from <code>createSeededRng</code> (seed default <code>0</code>), never <code>Math.random()</code>, so the sequence is reproducible.</li><li>Accepts a <code>RegionObject</code> or <code>Polyshape</code>; sampling uses each region's exact <code>sample</code> kernel (for example measure-weighted for a <code>MeshRegion</code>, Dirichlet for a <code>Simplex</code>, rejection over the bounding box for an <code>ImplicitRegion</code>).</li><li><code>options.seed</code> accepts a number, string seed, or an existing seeded RNG instance.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">RandomPoint(Disk(), 3, { seed: 7 }).length; // =&gt; 3
 RandomPoint(Disk(), 1, { seed: 7 })[0].length; // =&gt; 2</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const rp = RandomPoint(Disk([0, 0], 2), 1, { seed: 3 });
 Disk([0, 0], 2).contains(rp[0]); // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>RandomPointConfiguration</code>, <code>Simplex</code>, and <code>ImplicitRegion</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="RandomPointConfiguration.html"><code>RandomPointConfiguration</code></a>, <a href="../s/Simplex.html"><code>Simplex</code></a>, and <a href="../i-l/ImplicitRegion.html"><code>ImplicitRegion</code></a>.</p>
 </div>
 </body>
 </html>

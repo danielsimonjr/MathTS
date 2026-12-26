@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; DiscreteLimit</div>
 </header>
-<h1>DiscreteLimit</h1>
+<h1 id="discretelimit">DiscreteLimit</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/limits/exact-limit.ts"><code>functions/src/cas/limits/exact-limit.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">DiscreteLimit(expr: string | number, variable: string, options: DiscreteLimitOptions = {}): string</code></pre>
 <p><strong>See Also:</strong> <a href="DiscreteMaxLimit.html"><code>DiscreteMaxLimit</code></a> · <a href="DiscreteMinLimit.html"><code>DiscreteMinLimit</code></a> · <a href="../j-l/Limit.html"><code>Limit</code></a></p>
 <p>The limit of a sequence over the integers.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>DiscreteLimit(expr, n, options?)</code> returns the exact limit of the sequence as the integer <code>n</code> tends to infinity: exact text, <code>'Infinity'</code>, <code>'-Infinity'</code>, or <code>'Indeterminate'</code> when the sequence has more than one limit point.</li><li>The variable takes integer values only, so <code>sin(pi*n)</code> has the limit 0 and <code>(-1)^(2*n)</code> has the limit 1.</li><li><code>options</code> carries assumptions about the parameters.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">DiscreteLimit('(1 + 1/n)^n', 'n'); // =&gt; 'e'
 DiscreteLimit('(-1)^n', 'n'); // =&gt; 'Indeterminate'</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">DiscreteLimit('sin(pi*n)', 'n'); // =&gt; '0'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../j-l/Limit.html"><code>Limit</code></a>, <a href="DiscreteMaxLimit.html"><code>DiscreteMaxLimit</code></a>, <a href="DiscreteMinLimit.html"><code>DiscreteMinLimit</code></a>, `NLimit.</p>
 </div>
 </body>

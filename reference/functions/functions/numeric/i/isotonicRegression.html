@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; isotonicRegression</div>
 </header>
-<h1>isotonicRegression</h1>
+<h1 id="isotonicregression">isotonicRegression</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/optimize/isotonic.ts"><code>functions/src/numeric/optimize/isotonic.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">isotonicRegression(y: readonly number[], opts: IsotonicRegressionOptions = {}): IsotonicRegressionResult</code></pre>
 <p>Weighted isotonic regression by pool-adjacent-violators (SciPy <code>isotonic_regression</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>isotonicRegression(y, opts?)</code> solves <code>min sum w_i (y_i - x_i)^2</code> over non-decreasing <code>x</code> (non-increasing with <code>opts.increasing: false</code>) in O(n) with the pool adjacent violators algorithm.</li><li>The result <code>{ x, weights, blocks }</code> lists the fitted values, the merged-block weights and the block start indices (one entry per block, <code>[0, n]</code> for a strictly fitting vector).</li><li><code>opts.weights</code> must be strictly positive and the response finite.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The violator <code>(5, 1, 3)</code> merges into one block at the mean 3:</p>
 <pre><code class="language-ts">isotonicRegression([5, 1, 3]); // =&gt; { x: [3, 3, 3], weights: [3], blocks: [0, 3] }</code></pre>
-<h2>See Also</h2>
-<p><code>LeastSquaresFit</code> fits general bases, and <a href="../p/pspline.html"><code>pspline</code></a> smooths without the monotone constraint.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../l-1/LeastSquaresFit.html"><code>LeastSquaresFit</code></a> fits general bases, and <a href="../p/pspline.html"><code>pspline</code></a> smooths without the monotone constraint.</p>
 </div>
 </body>
 </html>

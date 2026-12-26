@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; AdamsBDF</div>
 </header>
-<h1>AdamsBDF</h1>
+<h1 id="adamsbdf">AdamsBDF</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode-1634/lsoda.ts"><code>functions/src/numeric/ode-1634/lsoda.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">AdamsBDF(y0: number | readonly number[], t0: number, t1: number, npoints: number, D: OdeRhs, options: { rtol?: number; atol?: number | number[]; tol?: number; maxIter?: number; jac?: SolveIvpOptions['jac']; } = {}): MathcadOdeResult</code></pre>
 <p><strong>See Also:</strong> <a href="../l-1/lsoda.html"><code>lsoda</code></a> · <a href="../o/odeint.html"><code>odeint</code></a></p>
 <p>Variable-order BDF/LSODA ODE solver with automatic stiffness switching (Mathcad <code>AdamsBDF</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>AdamsBDF(y0, t0, t1, npoints, D)</code> integrates <code>dy/dt = D(t, y)</code> from <code>t0</code> to <code>t1</code> and returns the same <code>{ t, y, table, sol }</code> result shape as <a href="Adams.html"><code>Adams</code></a>, sampled on <code>npoints + 1</code> equally spaced points.</li><li>The engine is the LSODA stiffness switcher: an Adams multistep method while the problem stays non-stiff, a backward-differentiation-formula (BDF) method once it turns stiff. The order follows the method in force at each step.</li><li><code>options.jac</code> supplies an analytic Jacobian <code>J(t, y)</code> used by the implicit method; <code>options.rtol</code> (default <code>1e-7</code>), <code>options.atol</code> (default <code>1e-10</code>), <code>options.tol</code> and <code>options.maxIter</code> tune the run.</li><li><code>D</code> must be <code>(t, y) =&gt; dy/dt</code>, and <code>npoints</code> must be a positive integer.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = AdamsBDF(1, 0, 1, 4, (t, y) =&gt; y);
 r.t; // =&gt; [0, 0.25, 0.5, 0.75, 1]
 r.table[2]; // =&gt; [0.5, 1.6487211727109705]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>A fast-decay problem integrates on the BDF branch, where the decaying state stays small:</p>
 <pre><code class="language-ts">const r = AdamsBDF(1, 0, 1, 4, (t, y) =&gt; -1000 * y);
 r.table[2]; // =&gt; [0.5, -2.1355159072108493e-16]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="Adams.html"><code>Adams</code></a> is the non-stiff counterpart with the same argument order, <a href="../l-1/lsoda.html"><code>lsoda</code></a> is the same engine in the SciPy-style form, and <a href="../o/ode113.html"><code>ode113</code></a> runs the pure Adams method.</p>
 </div>
 </body>

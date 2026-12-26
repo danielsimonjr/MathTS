@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; PeriodicBoundaryCondition</div>
 </header>
-<h1>PeriodicBoundaryCondition</h1>
+<h1 id="periodicboundarycondition">PeriodicBoundaryCondition</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-symbolic/pde-terms.ts"><code>functions/src/pde/pde-symbolic/pde-terms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">PeriodicBoundaryCondition(relation: number | ((u: number) =&gt; number), predicate: (x: number, y: number, z?: number) =&gt; boolean, mapping: (point: number[]) =&gt; number[], offset = 0): PDEPeriodicDescriptor</code></pre>
 <p><strong>See Also:</strong> <a href="../a-d/ConservativeConvectionPDETerm.html"><code>ConservativeConvectionPDETerm</code></a> · <a href="../a-d/ConvectionPDETerm.html"><code>ConvectionPDETerm</code></a> · <a href="../a-d/DerivativePDETerm.html"><code>DerivativePDETerm</code></a> · <a href="../a-d/DiffusionPDETerm.html"><code>DiffusionPDETerm</code></a> · <a href="../a-d/DirichletCondition.html"><code>DirichletCondition</code></a> · <a href="../g-l/Inactive.html"><code>Inactive</code></a> · <a href="../m-n/NeumannValue.html"><code>NeumannValue</code></a></p>
 <p>Wolfram-style <code>PeriodicBoundaryCondition[relation, predicate, mapping]</code> descriptor.</p>
-<h2>Details</h2>
-<ul><li>Builds a frozen descriptor with <code>kind: 'PeriodicBoundaryCondition'</code> enforcing <code>u(x) = relation(u(mapping(x))) + offset</code> on the boundary where <code>predicate(x)</code> holds.</li><li><code>relation</code> is a number or a function of the source value, <code>predicate</code> selects the boundary points, <code>mapping</code> maps a boundary point to its partner, and <code>offset</code> (default <code>0</code>) shifts the relation.</li><li>Function-valued arguments are held by reference, so the serialized descriptor shows <code>kind</code> and <code>offset</code> alone.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li>Builds a descriptor with <code>kind: 'PeriodicBoundaryCondition'</code> enforcing <code>u(x) = relation(u(mapping(x))) + offset</code> on the boundary where <code>predicate(x)</code> holds.</li><li><code>relation</code> is a number or a function of the source value, <code>predicate</code> selects the boundary points, <code>mapping</code> maps a boundary point to its partner, and <code>offset</code> (default <code>0</code>) shifts the relation.</li><li>Function-valued arguments are held by reference, so the serialized descriptor shows <code>kind</code> and <code>offset</code> alone.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const d = PeriodicBoundaryCondition(
   (u) =&gt; u,
   (x) =&gt; x === 0,
@@ -67,7 +67,7 @@ th { background: var(--surface); }
 );
 d.kind; // =&gt; 'PeriodicBoundaryCondition'
 d.offset; // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-d/DirichletCondition.html"><code>DirichletCondition</code></a> and <a href="../m-n/NeumannValue.html"><code>NeumannValue</code></a>.</p>
 </div>
 </body>

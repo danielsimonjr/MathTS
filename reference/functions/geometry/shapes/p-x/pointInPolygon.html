@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">shapes</a> &rsaquo; pointInPolygon</div>
 </header>
-<h1>pointInPolygon</h1>
+<h1 id="pointinpolygon">pointInPolygon</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/shapes/spatial-queries.ts"><code>geometry/src/shapes/spatial-queries.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">pointInPolygon(pointInput: ScientificVector, polygonInput: NativeMatrixInput&lt;number[][]&gt;): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="../a-n/convexHull2D.html"><code>convexHull2D</code></a></p>
 <p>Ray-casting point-in-polygon test for one 2-D point.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>pointInPolygon(point, polygon)</code> implements the even-odd ray casting rule and works for convex and concave outlines, open or closed (a repeated final vertex is fine).</li><li>The first argument must be a single <code>[x, y]</code> pair; a nested point list throws with a hint that points to <code>inpolygon</code> for lists.</li><li>Boundary behavior is not specified by the algorithm: a point exactly on an edge flips parity per edge crossing rule and may read either true or false depending on the crossing count.</li><li>A matrix input passes through <code>NativeMatrixInput</code> conversion.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const square = [
   [0, 0],
   [4, 0],
@@ -68,7 +68,7 @@ th { background: var(--surface); }
 ];
 pointInPolygon([2, 1], square); // =&gt; true
 pointInPolygon([5, 1], square); // =&gt; false</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <p>Concave outlines behave like the even-odd rule dictates:</p>
 <pre><code class="language-ts">const notch = [
   [0, 0],
@@ -79,8 +79,8 @@ pointInPolygon([5, 1], square); // =&gt; false</code></pre>
 ];
 pointInPolygon([2, 1.5], notch); // =&gt; false
 pointInPolygon([1, 1.5], notch); // =&gt; true</code></pre>
-<h2>See Also</h2>
-<p><code>inpolygon</code> (polyshape) is the MATLAB-parity point query with boundary status; <code>polygonIsConvex</code> classifies the outline.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../../polyshape/a-o/inpolygon.html"><code>inpolygon</code></a> (polyshape) is the MATLAB-parity point query with boundary status; <a href="../../polygons-predicates/a-p/polygonIsConvex.html"><code>polygonIsConvex</code></a> classifies the outline.</p>
 </div>
 </body>
 </html>

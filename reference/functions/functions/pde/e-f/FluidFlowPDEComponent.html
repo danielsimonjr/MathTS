@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; FluidFlowPDEComponent</div>
 </header>
-<h1>FluidFlowPDEComponent</h1>
+<h1 id="fluidflowpdecomponent">FluidFlowPDEComponent</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-symbolic/pde-components.ts"><code>functions/src/pde/pde-symbolic/pde-components.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">FluidFlowPDEComponent(vars: PDEVariablesInput, pars?: PDEFluidFlowParams): PDEComponentDescriptor</code></pre>
 <p><strong>See Also:</strong> <a href="../a-d/AcousticPDEComponent.html"><code>AcousticPDEComponent</code></a> · <a href="ElectricCurrentPDEComponent.html"><code>ElectricCurrentPDEComponent</code></a> · <a href="ElectrostaticPDEComponent.html"><code>ElectrostaticPDEComponent</code></a> · <a href="../g-l/HeatTransferPDEComponent.html"><code>HeatTransferPDEComponent</code></a> · <a href="../g-l/HelmholtzPDEComponent.html"><code>HelmholtzPDEComponent</code></a></p>
 <p>Wolfram-style fluid-flow component for Stokes and Navier-Stokes flow.</p>
-<h2>Details</h2>
-<ul><li><code>FluidFlowPDEComponent(vars, pars?)</code> builds a frozen <code>PDEComponentDescriptor</code> with <code>kind: 'FluidFlowPDEComponent'</code> for incompressible flow <code>ρ (∂u/∂t + (u·∇)u) - ∇·(μ ∇u) + ∇p = f</code>, <code>∇·u = 0</code>.</li><li>Parameters: <code>DynamicViscosity</code> <code>μ &gt; 0</code> (default <code>1</code>), <code>MassDensity</code> <code>ρ &gt; 0</code> (default <code>1</code>), <code>FlowModel</code> (<code>'Stokes'</code> default, <code>'NavierStokes'</code>), the volumetric <code>BodyForce</code> <code>[fx, fy, fz?]</code> and <code>IncompressibilityPenalty</code> <code>γ</code> for the pressure elimination.</li><li>The dependent <code>vars</code> carry the velocity components; the <code>p</code> pressure appears through the incompressibility term of the descriptor.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="details">Details</h2>
+<ul><li><code>FluidFlowPDEComponent(vars, pars?)</code> builds a <code>PDEComponentDescriptor</code> with <code>kind: 'FluidFlowPDEComponent'</code> for incompressible flow <code>ρ (∂u/∂t + (u·∇)u) - ∇·(μ ∇u) + ∇p = f</code>, <code>∇·u = 0</code>.</li><li>Parameters: <code>DynamicViscosity</code> <code>μ &gt; 0</code> (default <code>1</code>), <code>MassDensity</code> <code>ρ &gt; 0</code> (default <code>1</code>), <code>FlowModel</code> (<code>'Stokes'</code> default, <code>'NavierStokes'</code>), the volumetric <code>BodyForce</code> <code>[fx, fy, fz?]</code> and <code>IncompressibilityPenalty</code> <code>γ</code> for the pressure elimination.</li><li>The dependent <code>vars</code> carry the velocity components; the <code>p</code> pressure appears through the incompressibility term of the descriptor.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const d = FluidFlowPDEComponent([
   ['u', 'v'],
   ['x', 'y'],
 ]);
 d.kind; // =&gt; 'FluidFlowPDEComponent'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g-l/HeatTransferPDEComponent.html"><code>HeatTransferPDEComponent</code></a> advects with a prescribed <code>v</code> instead of solving the flow.</p>
 </div>
 </body>

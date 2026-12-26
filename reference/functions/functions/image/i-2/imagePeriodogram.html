@@ -48,21 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imagePeriodogram</div>
 </header>
-<h1>imagePeriodogram</h1>
+<h1 id="imageperiodogram">imagePeriodogram</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-wolfram/wolfram-image.ts"><code>functions/src/image/img-wolfram/wolfram-image.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-wolfram/wolfram-image.ts"><code>image/src/img-wolfram/wolfram-image.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">imagePeriodogram(image: Image2D, options: ImagePeriodogramOptions = {}): Image2D</code></pre>
+<pre><code class="language-ts">imagePeriodogram(image: Image2D, options?: ImagePeriodogramOptions): Image2D</code></pre>
 <p><strong>See Also:</strong> <a href="../a/alphaChannel.html"><code>alphaChannel</code></a> · <a href="../b-1/binarize.html"><code>binarize</code></a> · <a href="../d-e/edgeDetect.html"><code>edgeDetect</code></a> · <a href="../i-1/imageAdjust.html"><code>imageAdjust</code></a> · <a href="imageRotate.html"><code>imageRotate</code></a> · <a href="../s-v/threshold.html"><code>threshold</code></a></p>
 <p>Power spectrum of an image, log-compressed for display (Wolfram <code>ImagePeriodogram</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imagePeriodogram(image, options?)</code> computes the squared magnitude of the 2-D FFT; <code>options.logScale</code> (default true) applies <code>log(1 + |F|^2)</code> and normalizes to <code>[0, 1]</code>, and <code>options.removeMean</code> (default false) subtracts the mean first.</li><li>The output is a 2-D image of the same size.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The spectrum image keeps the input's size.</p>
 <pre><code class="language-ts">imagePeriodogram([[0.3, 0.5, 0.3]]).length; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n-q/psf2otf.html"><code>psf2otf</code></a> computes the complex spectrum instead of the power image.</p>
 </div>
 </body>

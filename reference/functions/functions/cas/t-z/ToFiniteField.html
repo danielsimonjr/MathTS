@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; ToFiniteField</div>
 </header>
-<h1>ToFiniteField</h1>
+<h1 id="tofinitefield">ToFiniteField</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/finite-fields/finite-field-maps.ts"><code>functions/src/cas/finite-fields/finite-field-maps.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,13 +58,13 @@ ToFiniteField(value: readonly FiniteFieldSource[], field: FiniteFieldObject, var
 ToFiniteField(value: FiniteFieldSource | readonly FiniteFieldSource[], field: FiniteFieldObject, variable?: string): FiniteFieldValue | FiniteFieldValue[]</code></pre>
 <p><strong>See Also:</strong> <a href="../f-1/FiniteFieldElementNorm.html"><code>FiniteFieldElementNorm</code></a> · <a href="../f-1/FiniteFieldElementPrimitiveQ.html"><code>FiniteFieldElementPrimitiveQ</code></a> · <a href="../f-1/FiniteFieldElementTrace.html"><code>FiniteFieldElementTrace</code></a> · <a href="../f-1/FiniteFieldEmbedding.html"><code>FiniteFieldEmbedding</code></a> · <a href="../f-1/FiniteFieldIndex.html"><code>FiniteFieldIndex</code></a> · <a href="../f-2/FrobeniusAutomorphism.html"><code>FrobeniusAutomorphism</code></a> · <a href="../f-2/FromFiniteField.html"><code>FromFiniteField</code></a> · <a href="../f-2/FromFiniteFieldIndex.html"><code>FromFiniteFieldIndex</code></a></p>
 <p>Integers and polynomials as elements of a finite field.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ToFiniteField(value, field, variable?)</code> converts an integer, a fraction, or text that holds the generator under the name <code>variable</code>, to an element of <code>field</code>.</li><li>Throws a RangeError when the characteristic divides a denominator, or when the text holds another symbol.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ToFiniteField('1/2', FiniteField(7, 2)).toString(); // =&gt; '4'
 ToFiniteField('t^2 + 3*t', FiniteField(7, 2), 't').toString(); // =&gt; '2*g + 4'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-2/FromFiniteField.html"><code>FromFiniteField</code></a>, <a href="../f-1/FiniteFieldIndex.html"><code>FiniteFieldIndex</code></a>, <a href="../f-2/FrobeniusAutomorphism.html"><code>FrobeniusAutomorphism</code></a>.</p>
 </div>
 </body>

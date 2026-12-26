@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; WeierstrassZeta</div>
 </header>
-<h1>WeierstrassZeta</h1>
+<h1 id="weierstrasszeta">WeierstrassZeta</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/integrals-and-elliptic/weierstrass-lattice.ts"><code>functions/src/special/integrals-and-elliptic/weierstrass-lattice.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -59,11 +59,12 @@ WeierstrassZeta(z: WeierstrassScalar, invariants: WeierstrassPair): WeierstrassS
 WeierstrassZeta(z: WeierstrassScalar, g2: WeierstrassScalar, g3: WeierstrassScalar): WeierstrassScalar</code></pre>
 <p><strong>See Also:</strong> <a href="WeierstrassE1.html"><code>WeierstrassE1</code></a> · <a href="WeierstrassE2.html"><code>WeierstrassE2</code></a> · <a href="WeierstrassE3.html"><code>WeierstrassE3</code></a> · <a href="WeierstrassEta1.html"><code>WeierstrassEta1</code></a> · <a href="WeierstrassEta2.html"><code>WeierstrassEta2</code></a> · <a href="WeierstrassEta3.html"><code>WeierstrassEta3</code></a> · <a href="WeierstrassHalfPeriodW1.html"><code>WeierstrassHalfPeriodW1</code></a> · <a href="WeierstrassHalfPeriodW2.html"><code>WeierstrassHalfPeriodW2</code></a></p>
 <p>Weierstrass zeta function <code>zeta(z; g2, g3)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Wolfram <code>WeierstrassZeta</code>: <code>zeta' = -P</code> and <code>zeta(z) = 1/z + O(z^3)</code>. Quasi-periodic: <code>zeta(z + 2 w_i) = zeta(z) + 2 eta_i</code>. <code>z = 0</code> gives <code>Infinity</code>, the limit from the right.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">WeierstrassZeta(1.5, 1, 0); // =&gt; 0.6083308063263997</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="WeierstrassP.html"><code>WeierstrassP</code></a>, <a href="WeierstrassSigma.html"><code>WeierstrassSigma</code></a>.</p>
 </div>
 </body>

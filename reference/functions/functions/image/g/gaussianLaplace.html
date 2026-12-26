@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; gaussianLaplace</div>
 </header>
-<h1>gaussianLaplace</h1>
+<h1 id="gaussianlaplace">gaussianLaplace</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-ndimage/nd-derivatives.ts"><code>functions/src/image/img-ndimage/nd-derivatives.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-ndimage/nd-derivatives.ts"><code>image/src/img-ndimage/nd-derivatives.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">gaussianLaplace(input: NDImage, sigma: number | readonly number[], options: GaussianDerivativeOptions = {}): NDImage</code></pre>
+<pre><code class="language-ts">gaussianLaplace(input: NDImage, sigma: number | readonly number[], options?: GaussianDerivativeOptions): NDImage</code></pre>
 <p><strong>See Also:</strong> <a href="gaussianGradientMagnitude.html"><code>gaussianGradientMagnitude</code></a> · <a href="genericGradientMagnitude.html"><code>genericGradientMagnitude</code></a> · <a href="genericLaplace.html"><code>genericLaplace</code></a> · <a href="../n-q/ndLaplace.html"><code>ndLaplace</code></a> · <a href="../n-q/prewitt.html"><code>prewitt</code></a></p>
 <p>Laplacian of Gaussian: the sum of second-order Gaussian derivatives (<code>scipy.ndimage.gaussian_laplace</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>gaussianLaplace(input, sigma, options?)</code> computes the axis-2 Gaussian derivative along each axis in <code>options.axes</code> (order 0 on the others) and sums.</li><li><code>sigma</code> is a positive standard deviation (or one per filtered axis); options <code>mode</code> (default <code>'reflect'</code>), <code>cval</code>, <code>truncate</code>, and <code>radius</code> follow <a href="gaussianFilter.html"><code>gaussianFilter</code></a>.</li><li>Zero-crossings of the output mark smooth edges at scale <code>sigma</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A delta gives the negative Mexican-hat kernel at the center.</p>
 <pre><code class="language-ts">gaussianLaplace(
   [
@@ -70,7 +70,7 @@ th { background: var(--surface); }
   0.6,
   { mode: 'nearest' }
 ); // =&gt; [[0.27060130535949106,0.2373912620932771,0.27060130535949106],[0.2373912620932771,-2.4480820801524894,0.2373912620932771],[0.27060130535949106,0.2373912620932771,0.27060130535949106]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="gaussianGradientMagnitude.html"><code>gaussianGradientMagnitude</code></a> uses first derivatives instead, and <a href="../n-q/ndLaplace.html"><code>ndLaplace</code></a> is the unsmoothed form.</p>
 </div>
 </body>

@@ -48,23 +48,30 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; odeEvent</div>
 </header>
-<h1>odeEvent</h1>
+<h1 id="odeevent">odeEvent</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode-1634/specs.ts"><code>functions/src/numeric/ode-1634/specs.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">odeEvent(specOrFn: OdeEventOptions | ((t: number, y: number[]) =&gt; number), opts?: Omit&lt;OdeEventOptions, 'EventFcn' | 'event'&gt;): OdeEventSpec</code></pre>
 <p><strong>See Also:</strong> <a href="../e/evaluationMonitor.html"><code>evaluationMonitor</code></a> · <a href="odeDelay.html"><code>odeDelay</code></a> · <a href="odeJacobian.html"><code>odeJacobian</code></a> · <a href="odeMassMatrix.html"><code>odeMassMatrix</code></a></p>
-<p>Normalize an ODE event descriptor (MATLAB <code>odeEvent</code>).</p>
-<h2>Details</h2>
-<ul><li><code>odeEvent(specOrFn, opts?)</code> normalizes an event for the IVP solvers' <code>options.events</code>: a function <code>(t, y) =&gt; number</code> with the overrides <code>{ terminal, direction, response, callback }</code>, or the MATLAB options-object form <code>{ EventFcn, Direction, Response, CallbackFcn }</code>.</li><li>The normalized spec fixes <code>terminal</code> (default <code>false</code>), the crossing <code>direction</code> (<code>0</code> both, <code>+1</code> rising, <code>-1</code> falling) and the <code>response</code> (<code>'proceed'</code>, <code>'halt'</code>, ...); a multi-output <code>EventFcn</code> yields an array of specs.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<p>A non-terminating both-directions crossing count:</p>
-<pre><code class="language-ts">odeEvent((t, y) =&gt; y[0] - 2, 'both');
-// =&gt; { terminal: false, direction: 0, response: 'proceed' }</code></pre>
-<h2>See Also</h2>
-<p><code>solveIvp</code>, <code>dop853</code> and the other solvers take the spec in <code>options.events</code>, and <code>deval</code> locates where crossings land.</p>
+<p>Build a zero-crossing event for an initial value solver.</p>
+<h2 id="details">Details</h2>
+<ul><li>Pass <code>odeEvent(fn, options)</code> to the solver’s <code>events</code> option. The function <code>fn(t, y)</code> returns a scalar that changes sign at the desired event.</li><li><code>direction</code> selects rising crossings (<code>1</code>), falling crossings (<code>-1</code>), or both (<code>0</code>, the default). The object form also accepts <code>EventFcn</code>, <code>Direction</code>, <code>Response</code> and <code>CallbackFcn</code>.</li><li>The default response is <code>'proceed'</code>. A response of <code>'stop'</code> marks the event as terminal.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">const crossing = odeEvent((t, y) =&gt; y[0] - 2);
+crossing.event(0, [2]); // =&gt; 0
+crossing.direction; // =&gt; 0
+crossing.terminal; // =&gt; false
+crossing.response; // =&gt; 'proceed'</code></pre>
+<h3 id="options">Options</h3>
+<p>Stop when a falling object reaches the ground.</p>
+<pre><code class="language-ts">const ground = odeEvent((t, y) =&gt; y[0], { direction: -1, response: 'stop' });
+ground.direction; // =&gt; -1
+ground.terminal; // =&gt; true</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../s-2/solveIvp.html"><code>solveIvp</code></a>, <a href="../d/dop853.html"><code>dop853</code></a> and the other solvers take the spec in <code>options.events</code>, and <a href="../d/deval.html"><code>deval</code></a> locates where crossings land.</p>
 </div>
 </body>
 </html>

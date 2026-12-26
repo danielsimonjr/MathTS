@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">correlation-measures</a> &rsaquo; ppcc_plot</div>
 </header>
-<h1>ppcc_plot</h1>
+<h1 id="ppcc_plot">ppcc_plot</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/correlation-measures/descriptive-p2-association.ts"><code>statistics/src/correlation-measures/descriptive-p2-association.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ppcc_plot(x: AssocNumericSeq, a: number, b: number, opts?: PpccPlotOptions): PpccPlotResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a-n/GoodmanKruskalGamma.html"><code>GoodmanKruskalGamma</code></a> · <a href="../a-n/HoeffdingD.html"><code>HoeffdingD</code></a> · <a href="PillaiTrace.html"><code>PillaiTrace</code></a> · <a href="../a-n/contingtbl.html"><code>contingtbl</code></a> · <a href="../a-n/kendltau.html"><code>kendltau</code></a> · <a href="../a-n/kendltau2.html"><code>kendltau2</code></a> · <a href="../a-n/kendtau.html"><code>kendtau</code></a> · <a href="../a-n/kendtau2.html"><code>kendtau2</code></a></p>
 <p>Probability plot correlation coefficient over a shape grid (the SciPy name).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ppcc_plot(x, a, b, opts?)</code> evaluates the PPCC of the 'tukeylambda' family (or the given <code>dist</code>) at <code>N</code> (default 80) shapes between <code>a</code> and <code>b</code>; the result is <code>{ shapes, ppcc }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ppcc_plot([1, 2, 3, 4, 8], -1, 1).shapes.length; // =&gt; 80</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="ppcc_max.html"><code>ppcc_max</code></a> finds the best shape; <a href="probplot.html"><code>probplot</code></a> draws the fixed-shape plot.</p>
 </div>
 </body>

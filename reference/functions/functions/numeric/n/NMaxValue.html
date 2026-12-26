@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; NMaxValue</div>
 </header>
-<h1>NMaxValue</h1>
+<h1 id="nmaxvalue">NMaxValue</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/optimizers/global-maximum.ts"><code>functions/src/numeric/optimizers/global-maximum.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">NMaxValue(f: (x: number[]) =&gt; number, box: OptimizerBounds, options: GlobalMaximumOptions = {}): number</code></pre>
 <p><strong>See Also:</strong> <a href="NArgMax.html"><code>NArgMax</code></a></p>
 <p>Global maximum of a function on a box (Wolfram <code>NMaxValue</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>NMaxValue(f, box, options?)</code> maximizes the objective over the finite box by differential evolution followed by a local polish, returning the largest value found; <code>options</code> carries constraints, <code>seed</code>, <code>maxIter</code> and <code>tol</code>.</li><li>A random search alone can miss a narrow peak; the evolution-plus-polish pairing is the guard, and a non-finite bound or <code>lo &gt;= hi</code> throws.</li><li><a href="NArgMax.html"><code>NArgMax</code></a> returns the point instead of the value.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The sine peak inside <code>[0, 3]</code> is exactly 1:</p>
 <pre><code class="language-ts">NMaxValue(([x]) =&gt; Math.sin(x), [[0, 3]]); // =&gt; 1</code></pre>
-<h2>See Also</h2>
-<p><code>NArgMax</code> reports the point, and the SciPy-named solvers <code>fminCg</code>, <code>fminunc</code> minimize instead.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="NArgMax.html"><code>NArgMax</code></a> reports the point, and the SciPy-named solvers <a href="../f-1/fminCg.html"><code>fminCg</code></a>, <a href="../f-2/fminunc.html"><code>fminunc</code></a> minimize instead.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; trigReduce</div>
 </header>
-<h1>trigReduce</h1>
+<h1 id="trigreduce">trigReduce</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/algebra/trig-identities.ts"><code>functions/src/typed/algebra/trig-identities.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">trigReduce(expr: string): string</code></pre>
 <p><strong>See Also:</strong> <a href="../e-1/expToTrig.html"><code>expToTrig</code></a> · <a href="trigExpand.html"><code>trigExpand</code></a> · <a href="trigFactor.html"><code>trigFactor</code></a> · <a href="trigToExp.html"><code>trigToExp</code></a></p>
 <p>Reduce trigonometric and hyperbolic products and integer powers into linear combinations of multiple-angle expressions (Mathematica <code>TrigReduce</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>expr</code> — Expression string.</li><li><code>2*sin(x)*cos(x)</code> reduces to the multiple-angle form <code>sin(2*x)</code>, and <code>sin(x)^2</code> becomes the first-power form <code>(1 - cos(2*x))/2</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">trigReduce('2*sin(x)*cos(x)'); // =&gt; 'sin(2*x)'
 trigReduce('sin(x)^2'); // =&gt; '(1 - cos(2*x))/2'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="trigExpand.html"><code>trigExpand</code></a> is the reverse direction, <a href="trigFactor.html"><code>trigFactor</code></a> factors instead.</p>
 </div>
 </body>

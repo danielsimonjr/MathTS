@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; thiran</div>
 </header>
-<h1>thiran</h1>
+<h1 id="thiran">thiran</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/model-data/delays.ts"><code>functions/src/control/model-data/delays.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">thiran(tau: number, Ts: number): TransferFunctionModel</code></pre>
 <p><strong>See Also:</strong> <a href="../a-c/absorbDelay.html"><code>absorbDelay</code></a> · <a href="../d/delayss.html"><code>delayss</code></a> · <a href="../p-r/pade.html"><code>pade</code></a> · <a href="../s-1/smithDelayCompensator.html"><code>smithDelayCompensator</code></a> · <a href="../s-1/systemsModelDelay.html"><code>systemsModelDelay</code></a> · <a href="../s-1/systemsModelDelayApproximate.html"><code>systemsModelDelayApproximate</code></a> · <a href="totaldelay.html"><code>totaldelay</code></a></p>
 <p>Thiran all-pass approximation of a fractional delay.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns the discrete-time filter with a maximally flat group delay of <code>tau</code>.</li><li>A delay that is a whole multiple of <code>Ts</code> gives the exact shift <code>z^-k</code>; otherwise the order is <code>ceil(tau / Ts)</code>.</li><li><code>tau</code> must be finite and at least <code>0</code>; otherwise the call throws <code>RangeError</code>.</li><li>A delay of 2.4 samples needs a third-order filter, so the denominator holds four coefficients.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">thiran(2.4, 1).den.length; // =&gt; 4</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-r/pade.html"><code>pade</code></a>, <a href="../a-c/absorbDelay.html"><code>absorbDelay</code></a>, <a href="../d/d2d.html"><code>d2d</code></a>.</p>
 </div>
 </body>

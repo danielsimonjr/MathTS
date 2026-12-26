@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; integralInterpolant</div>
 </header>
-<h1>integralInterpolant</h1>
+<h1 id="integralinterpolant">integralInterpolant</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/quadrature/integral-interpolant.ts"><code>functions/src/numeric/quadrature/integral-interpolant.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">integralInterpolant(integrand: (x: number) =&gt; number, lower: number, upper: number, opts?: IntegralInterpolantOptions): IntegralInterpolant</code></pre>
 <p>Reusable definite-integral interpolant (MATLAB <code>integralInterpolant</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>integralInterpolant(f, lower, upper, opts?)</code> builds the antiderivative interpolant <code>F(x) = integral from lower to x</code> of the integrand <code>f</code> over the finite interval, splitting adaptively into Chebyshev panels under <code>opts.relTol</code>, <code>opts.absTol</code>, <code>opts.waypoints</code> and <code>opts.maxPanels</code>.</li><li>The instance evaluates with <code>evaluate(x)</code> (a point inside the bounds), integrates between any two interior points with <code>integrate(a, b)</code> and differentiates back with <code>derivative(x)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Build once, evaluate and integrate:</p>
 <pre><code class="language-ts">const F = integralInterpolant(Math.sin, 0, Math.PI);
 F.evaluate(Math.PI / 2); // =&gt; 0.9999999999999998
 F.integrate(0, Math.PI); // =&gt; 2
 F.derivative(Math.PI / 2); // =&gt; 1</code></pre>
-<h2>See Also</h2>
-<p><a href="../d/definiteIntegral.html"><code>definiteIntegral</code></a> and <code>integral</code> integrate once, and <a href="../q/quadgk.html"><code>quadgk</code></a> exposes the adaptive rule.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../d/definiteIntegral.html"><code>definiteIntegral</code></a> and <a href="integral.html"><code>integral</code></a> integrate once, and <a href="../q/quadgk.html"><code>quadgk</code></a> exposes the adaptive rule.</p>
 </div>
 </body>
 </html>

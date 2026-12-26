@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">families</a> &rsaquo; erlangDist</div>
 </header>
-<h1>erlangDist</h1>
+<h1 id="erlangdist">erlangDist</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/families/parametric-families/lifetime-families.ts"><code>statistics/src/families/parametric-families/lifetime-families.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">erlangDist(k: number, rate?: number): Distribution</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/birnbaumSaundersDist.html"><code>birnbaumSaundersDist</code></a> · <a href="../a-b/burrDist.html"><code>burrDist</code></a> · <a href="../g/gompertzMakehamDist.html"><code>gompertzMakehamDist</code></a> · <a href="../h-j/inverseGammaDist.html"><code>inverseGammaDist</code></a></p>
 <p>Erlang distribution: the sum of <code>k</code> independent exponential waiting times.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The number of stages <code>k</code> is a positive integer and the rate is positive.</li><li>It is <code>gammaDist(k, rate)</code> with an integer shape.</li><li>The mean is <code>k/rate</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">erlangDist(3, 2).mean; // =&gt; 1.5
 erlangDist(3, 2).pdf(1); // =&gt; 0.5413411329464501</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g/gammaDist.html"><code>gammaDist</code></a>, <a href="../e-f/exponentialDist.html"><code>exponentialDist</code></a>, <a href="../h-j/hypoexponentialDist.html"><code>hypoexponentialDist</code></a>, and <a href="../h-j/hyperexponentialDist.html"><code>hyperexponentialDist</code></a>.</p>
 </div>
 </body>

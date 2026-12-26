@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; dirac</div>
 </header>
-<h1>dirac</h1>
+<h1 id="dirac">dirac</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/generalized-functions/steps-and-impulses.ts"><code>functions/src/special/generalized-functions/steps-and-impulses.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,13 +60,13 @@ dirac(args_0: Float64Array&lt;ArrayBufferLike&gt;): Float64Array&lt;ArrayBufferL
 dirac(...args: unknown[]): unknown</code></pre>
 <p><strong>See Also:</strong> <a href="diracComb.html"><code>diracComb</code></a> · <a href="diracDelta.html"><code>diracDelta</code></a> · <a href="discreteIndicator.html"><code>discreteIndicator</code></a> · <a href="../h-1/heavisideLambda.html"><code>heavisideLambda</code></a> · <a href="../h-1/heavisidePi.html"><code>heavisidePi</code></a> · <a href="../h-1/heavisideTheta.html"><code>heavisideTheta</code></a> · <a href="../q-r/ramp.html"><code>ramp</code></a> · <a href="../q-r/rectangularPulse.html"><code>rectangularPulse</code></a></p>
 <p>Generalised functions at a point: impulses, steps, ramps and pulses, the pointwise values.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>This is the family of the generalised functions of #1622 (Mathematica <code>DiracDelta</code> and friends), held as pointwise numeric functions: an impulse is <code>Infinity</code> at its point and <code>0</code> elsewhere, so it has no use inside a numerical integral.</li><li>The symbolic transforms read the same names as distributions.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">dirac(0); // =&gt; Infinity
 dirac(1); // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="diracDelta.html"><code>diracDelta</code></a>, <a href="../h-1/heavisideTheta.html"><code>heavisideTheta</code></a>.</p>
 </div>
 </body>

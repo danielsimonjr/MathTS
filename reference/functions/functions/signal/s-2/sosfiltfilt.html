@@ -48,24 +48,27 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; sosfiltfilt</div>
 </header>
-<h1>sosfiltfilt</h1>
+<h1 id="sosfiltfilt">sosfiltfilt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/signal-filter-extra.ts"><code>functions/src/signal/signal-filter-extra.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/signal-filter-extra.ts"><code>signal/src/signal/signal-filter-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">sosfiltfilt(sosInput: NativeMatrixInput&lt;readonly (readonly number[])[]&gt;, x: Vec, opts?: SosFiltfiltOptions): number[]
 sosfiltfilt(sosInput: NativeMatrixInput&lt;readonly (readonly number[])[]&gt;, x: number[][], opts?: SosFiltfiltOptions): number[][]
 sosfiltfilt(sosInput: NativeMatrixInput&lt;readonly (readonly number[])[]&gt;, x: number[][][], opts?: SosFiltfiltOptions): number[][][]
-sosfiltfilt(sosInput: NativeMatrixInput&lt;readonly (readonly number[])[]&gt;, x: VectorMatrix, opts?: SosFiltfiltOptions): OutputMatrix
-sosfiltfilt(sosInput: NativeMatrixInput&lt;readonly (readonly number[])[]&gt;, x: unknown, opts?: SosFiltfiltOptions): unknown</code></pre>
+sosfiltfilt(sosInput: NativeMatrixInput&lt;readonly (readonly number[])[]&gt;, x: VectorMatrix, opts?: SosFiltfiltOptions): OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="../d-1/decimate.html"><code>decimate</code></a> · <a href="../f-1/filtfilt.html"><code>filtfilt</code></a> · <a href="../g-h/hilbert.html"><code>hilbert</code></a> · <a href="../l/lfilterZi.html"><code>lfilterZi</code></a></p>
 <p>Zero-phase filter with second-order sections.</p>
-<h2>Details</h2>
-<ul><li><code>sosfiltfilt(sos, x, padtype?, padlen?)</code> runs the SOS cascade forward and backward, matching <code>scipy.signal.sosfiltfilt</code>.</li><li>The pad options are those of <code>filtfilt</code>, and the signal must be longer than the padding.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">sosfiltfilt([[1, 1, 0, 1, -0.5, 0]], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]).length; // =&gt; 10</code></pre>
-<h2>See Also</h2>
+<h2 id="details">Details</h2>
+<ul><li><code>sosfiltfilt(sos, x, opts?)</code> runs the SOS cascade forward and backward, matching <code>scipy.signal.sosfiltfilt</code>.</li><li>Each section is a row <code>[b0, b1, b2, a0, a1, a2]</code>. Filtering runs along the last axis unless <code>axis</code> selects another.</li><li>Pass <code>padtype</code> and <code>padlen</code> in the options object. The signal must be longer than the padding. Use <code>padtype: null</code> to disable the default odd extension.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">const sections = [[0.5, 0.5, 0, 1, 0, 0]];
+sosfiltfilt(sections, [0, 0, 0, 1, 0, 0, 0]); // =&gt; [0, 0, 0.25, 0.5, 0.25, 0, 0]</code></pre>
+<h3 id="options">Options</h3>
+<p>On a short signal, disabling padding can produce an asymmetric endpoint response.</p>
+<pre><code class="language-ts">sosfiltfilt([[0.5, 0.5, 0, 1, 0, 0]], [0, 1, 0], { padtype: null }); // =&gt; [0.25, 0.5, 0.5]</code></pre>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-1/filtfilt.html"><code>filtfilt</code></a> is the transfer-function form.</p>
 </div>
 </body>

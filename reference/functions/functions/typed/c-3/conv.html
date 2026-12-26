@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; conv</div>
 </header>
-<h1>conv</h1>
+<h1 id="conv">conv</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/polynomial/power-series.ts"><code>functions/src/typed/polynomial/power-series.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -59,12 +59,12 @@ conv(u: readonly number[] | Float64Array, v: VectorMatrix, shape?: ConvShape): O
 conv(u: RealVectorInput, v: RealVectorInput, shape: ConvShape = 'full'): number[] | OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="../d-1/deconv.html"><code>deconv</code></a> · <a href="../p-2/polycompanion.html"><code>polycompanion</code></a> · <a href="../p-2/polydiv.html"><code>polydiv</code></a> · <a href="../p-2/polyint.html"><code>polyint</code></a> · <a href="../p-2/polyline.html"><code>polyline</code></a> · <a href="../p-2/polymulx.html"><code>polymulx</code></a> · <a href="../p-2/polypow.html"><code>polypow</code></a> · <a href="../p-3/polysub.html"><code>polysub</code></a></p>
 <p>MATLAB-style full convolution of two vectors.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>u</code>, <code>v</code> — Input vectors; <code>'full'</code> is order-symmetric, and the MATLAB <code>'same'</code> shape keeps the first of <code>max(len(u) - len(v) + 1, 0)</code> entries.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">conv([1, 1], [1, 1]); // =&gt; [1, 2, 1]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-1/deconv.html"><code>deconv</code></a> is the deconvolution inverse.</p>
 </div>
 </body>

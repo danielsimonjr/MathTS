@@ -48,9 +48,9 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; waverec</div>
 </header>
-<h1>waverec</h1>
+<h1 id="waverec">waverec</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/wavelets/wavelet-transforms.ts"><code>functions/src/signal/wavelets/wavelet-transforms.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/wavelets/wavelet-transforms.ts"><code>signal/src/signal/wavelets/wavelet-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">waverec(bands: number[][], wavelet?: string): number[]
@@ -58,12 +58,12 @@ waverec(bands: VectorMatrix[] | VectorMatrix, wavelet?: string): OutputMatrix
 waverec(bands: NativeMatrixInput&lt;number[][]&gt; | VectorMatrix[], wavelet?: string): number[] | OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="../c-3/cwt.html"><code>cwt</code></a> · <a href="../i-1/idwt.html"><code>idwt</code></a> · <a href="wavedec.html"><code>wavedec</code></a></p>
 <p>Inverse of the multilevel decomposition <code>wavedec</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>waverec(bands, wavelet?)</code> applies <code>idwt</code> from the coarsest approximation band up to the finest detail band and reconstructs the signal.</li><li><code>bands</code> must hold at least <code>[cA, cD]</code>; the wavelet defaults to <code>'haar'</code>.</li><li>A matrix wavelet argument keeps its orientation.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">waverec(wavedec([1, 2, 3, 4], 'haar', 2), 'haar'); // =&gt; [1, 2, 3, 4]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="wavedec.html"><code>wavedec</code></a> is the forward transform and <a href="../i-1/idwt.html"><code>idwt</code></a> inverts one level.</p>
 </div>
 </body>

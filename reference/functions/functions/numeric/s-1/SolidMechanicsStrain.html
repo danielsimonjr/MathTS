@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; SolidMechanicsStrain</div>
 </header>
-<h1>SolidMechanicsStrain</h1>
+<h1 id="solidmechanicsstrain">SolidMechanicsStrain</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/mechanics/solid-mechanics.ts"><code>functions/src/numeric/mechanics/solid-mechanics.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,14 +58,14 @@ SolidMechanicsStrain(field: (x: number[]) =&gt; number[], point: ScientificVecto
 SolidMechanicsStrain(input: NativeMatrixInput&lt;number[][]&gt; | ((x: number[]) =&gt; number[]), pointOrOptions?: ScientificVector | SolidMechanicsStrainOptions, maybeOptions?: SolidMechanicsStrainOptions): SolidMechanicsStrainResult</code></pre>
 <p><strong>See Also:</strong> <a href="SolidDisplacementCondition.html"><code>SolidDisplacementCondition</code></a> · <a href="SolidFixedCondition.html"><code>SolidFixedCondition</code></a> · <a href="SolidMechanicsStress.html"><code>SolidMechanicsStress</code></a> · <a href="../t-w/VonMisesStress.html"><code>VonMisesStress</code></a></p>
 <p>Strain tensor and invariants of a displacement field (Wolfram <code>SolidMechanicsStrain</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>SolidMechanicsStrain(input, pointOrOptions?)</code> reduces the displacement gradient <code>H = grad u</code> (a 2x2/3x3 matrix) or a displacement callback evaluated at a point to the strain result <code>{ tensor, voigt, principal, volumetric, deviatoric, effective }</code>, under the infinitesimal ('linear', default) or Green-Lagrange ('greenLagrange') model.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A uniaxial displacement field at a point:</p>
 <pre><code class="language-ts">SolidMechanicsStrain((x) =&gt; [0.01 * x[0], 0], [0.5, 0.5]).voigt.map((v) =&gt; +v.toFixed(6)); // =&gt; [0.01, 0, 0]</code></pre>
-<h2>See Also</h2>
-<p><code>SolidMechanicsStress</code> applies the constitutive law, and <code>VonMisesStress</code> reduces the result.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="SolidMechanicsStress.html"><code>SolidMechanicsStress</code></a> applies the constitutive law, and <a href="../t-w/VonMisesStress.html"><code>VonMisesStress</code></a> reduces the result.</p>
 </div>
 </body>
 </html>

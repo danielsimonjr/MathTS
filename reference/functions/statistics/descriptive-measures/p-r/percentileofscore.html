@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; percentileofscore</div>
 </header>
-<h1>percentileofscore</h1>
+<h1 id="percentileofscore">percentileofscore</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/quantile-extra.ts"><code>statistics/src/descriptive-measures/quantile-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,14 +57,14 @@ th { background: var(--surface); }
 percentileofscore(a: NumericSequence, score: readonly number[] | Float64Array, kindOrOpts?: PercentileOfScoreKind | PercentileOfScoreOptions, opts?: PercentileOfScoreOptions): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../i-l/InterquartileRange.html"><code>InterquartileRange</code></a> · <a href="Quartiles.html"><code>Quartiles</code></a> · <a href="../m-o/median_abs_deviation.html"><code>median_abs_deviation</code></a> · <a href="prctile.html"><code>prctile</code></a> · <a href="quantile.html"><code>quantile</code></a> · <a href="../t-v/trimmean.html"><code>trimmean</code></a> · <a href="../w-z/wolframQuantile.html"><code>wolframQuantile</code></a></p>
 <p>Percentile rank of a score within a sample (<code>scipy.stats.percentileofscore</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>kind</code> selects the definition: <code>'rank'</code> (default), <code>'weak'</code> (≤ score), <code>'strict'</code> (&lt; score), or <code>'mean'</code> (average of weak and strict).</li><li><code>score</code> accepts a scalar (scalar result) or an array (array result).</li><li><code>nanPolicy</code>/<code>nan_policy</code> is <code>'propagate'</code> (default), <code>'omit'</code>, or <code>'raise'</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">percentileofscore([1, 2, 3, 4, 5], 3); // =&gt; 60
 percentileofscore([1, 2, 3, 4, 5], 3, 'strict'); // =&gt; 40
 percentileofscore([1, 2, 3, 4, 5], 3, 'mean'); // =&gt; 50</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="prctile.html"><code>prctile</code></a> inverts the map, and <a href="../s/scoreatpercentile.html"><code>scoreatpercentile</code></a> is its SciPy twin.</p>
 </div>
 </body>

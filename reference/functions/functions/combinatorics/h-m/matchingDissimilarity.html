@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; matchingDissimilarity</div>
 </header>
-<h1>matchingDissimilarity</h1>
+<h1 id="matchingdissimilarity">matchingDissimilarity</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/permutations.ts"><code>functions/src/combinatorics/permutations.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">matchingDissimilarity(u: string | readonly unknown[], v: string | readonly unknown[]): number</code></pre>
 <p><strong>See Also:</strong> <a href="../c-e/cycles.html"><code>cycles</code></a> · <a href="../f-g/findPermutation.html"><code>findPermutation</code></a> · <a href="hammingDistance.html"><code>hammingDistance</code></a> · <a href="inversePermutation.html"><code>inversePermutation</code></a> · <a href="../n-r/permutationCycles.html"><code>permutationCycles</code></a> · <a href="../n-r/permuteList.html"><code>permuteList</code></a> · <a href="../s-u/signature.html"><code>signature</code></a></p>
 <p>Compute the fraction of differing positions between two sequences.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>matchingDissimilarity(u, v)</code> is <code>hammingDistance(u, v) / u.length</code>.</li><li>It returns <code>NaN</code> for two empty inputs and a value in <code>[0, 1]</code> otherwise.</li><li>Both inputs must be strings or both arrays of the same length.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">matchingDissimilarity('abcd', 'abef'); // =&gt; 0.5
 matchingDissimilarity('same', 'same'); // =&gt; 0</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">matchingDissimilarity([], []); // =&gt; NaN
 matchingDissimilarity('karolin', 'kathrin'); // =&gt; 0.42857142857142855</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="hammingDistance.html"><code>hammingDistance</code></a> for the unnormalized count.</p>
 </div>
 </body>

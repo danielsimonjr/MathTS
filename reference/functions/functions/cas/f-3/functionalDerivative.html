@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; functionalDerivative</div>
 </header>
-<h1>functionalDerivative</h1>
+<h1 id="functionalderivative">functionalDerivative</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/variational-calculus/total-derivative.ts"><code>functions/src/cas/variational-calculus/total-derivative.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,12 +58,12 @@ functionalDerivative(f: SymInput, y: readonly string[]): string[]
 functionalDerivative(f: SymInput, y: string | readonly string[]): string | string[]</code></pre>
 <p><strong>See Also:</strong> <a href="../d-1/Dt.html"><code>Dt</code></a></p>
 <p>The left side of the Euler–Lagrange equation.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>functionalDerivative(f, y)</code> gives <code>∂f/∂y - d/dx ∂f/∂y' + d²/dx² ∂f/∂y'' - ...</code> for the Lagrange density <code>f</code> of <code>y(x)</code>; <code>y</code> is the function such as <code>'y(x)'</code> or <code>'u(x, t)'</code>, or a list of functions for one derivative each.</li><li>The density can also hold <code>y''(x)</code>; higher orders follow the same pattern.</li><li>Throws a RangeError when <code>y</code> is not a call of a function of plain variables.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">functionalDerivative('m*diff(x(t), t)^2/2 - k*x(t)^2/2', 'x(t)'); // =&gt; '-m * diff(x(t), t, 2) - k * x(t)'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-1/Dt.html"><code>Dt</code></a>, <a href="../d-1/daeFunction.html"><code>daeFunction</code></a>, <a href="../d-1/D.html"><code>D</code></a>.</p>
 </div>
 </body>

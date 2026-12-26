@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">distribution-api</a> &rsaquo; iccdf</div>
 </header>
-<h1>iccdf</h1>
+<h1 id="iccdf">iccdf</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/distribution-api/dispatch.ts"><code>statistics/src/distribution-api/dispatch.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">iccdf(dist: Distribution, q: f64): f64
 iccdf(dist: Distribution, q: readonly f64[] | Float64Array): f64[]</code></pre>
 <p><strong>See Also:</strong> <a href="ccdf.html"><code>ccdf</code></a> · <a href="cdf.html"><code>cdf</code></a> · <a href="centralMomentGeneratingFunction.html"><code>centralMomentGeneratingFunction</code></a> · <a href="characteristicFunction.html"><code>characteristicFunction</code></a> · <a href="cumulant.html"><code>cumulant</code></a> · <a href="cumulantGeneratingFunction.html"><code>cumulantGeneratingFunction</code></a> · <a href="factorialMomentGeneratingFunction.html"><code>factorialMomentGeneratingFunction</code></a> · <a href="hazardFunction.html"><code>hazardFunction</code></a></p>
-<p>Inverse complementary cdf: <code>x</code> with <code>P(X &gt; x) = p</code> (the SciPy <code>iccdf</code> name).</p>
-<h2>Details</h2>
-<ul><li><code>iccdf(dist, p)</code> is the survival inverse, the same quantity <code>isf</code> gives.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<p>Finds a quantile from an upper-tail probability.</p>
+<h2 id="details">Details</h2>
+<ul><li>Give the upper-tail probability directly. For a continuous law this is the quantile at <code>1 - p</code>, but forming that difference first can round a small tail away.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">iccdf(normalDist(0, 1), 0.025); // =&gt; 1.959963984540054</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="isf.html"><code>isf</code></a> is the Wolfram-flavored name.</p>
 </div>
 </body>

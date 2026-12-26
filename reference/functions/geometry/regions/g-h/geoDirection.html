@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; geoDirection</div>
 </header>
-<h1>geoDirection</h1>
+<h1 id="geodirection">geoDirection</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/geodesy-astro.ts"><code>geometry/src/regions/geodesy-astro.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">geoDirection(pos1: GeoPositionInput, pos2: GeoPositionInput, opts?: GeoOptions): number</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/astroAngularSeparation.html"><code>astroAngularSeparation</code></a> · <a href="../a-b/astroPosition.html"><code>astroPosition</code></a> · <a href="geoBoundingBox.html"><code>geoBoundingBox</code></a> · <a href="geoBounds.html"><code>geoBounds</code></a> · <a href="geoDestination.html"><code>geoDestination</code></a> · <a href="geoDisplacement.html"><code>geoDisplacement</code></a> · <a href="geoPosition.html"><code>geoPosition</code></a> · <a href="../i-l/latitude.html"><code>latitude</code></a></p>
 <p>Initial geodesic bearing from one position to another (Mathematica <code>GeoDirection</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Degrees clockwise from true north in <code>[0, 360)</code>.</li><li>The WGS-84 ellipsoid (Vincenty inverse) is the default; <code>opts.model = 'sphere'</code> switches to the mean-radius sphere.</li><li><code>geoPosition</code>, tuples and position-object inputs share one code path with the other geodesy functions.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">geoDirection(geoPosition(0, 0), geoPosition(0, 90), { model: 'sphere' }); // =&gt; 90</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">geoDirection(geoPosition(0, 0), geoPosition(0, -90), { model: 'sphere' }); // =&gt; 270</code></pre>
-<h2>See Also</h2>
-<p><code>geoDisplacement</code>, <code>geoDestination</code>, and <code>travelDistance</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="geoDisplacement.html"><code>geoDisplacement</code></a>, <a href="geoDestination.html"><code>geoDestination</code></a>, and <a href="../t-y/travelDistance.html"><code>travelDistance</code></a>.</p>
 </div>
 </body>
 </html>

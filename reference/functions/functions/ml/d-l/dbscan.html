@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dbscan — MathTS Reference</title>
+<style>
+:root { --bg: #f2f4f8; --surface: #eff0f1; --surface-active: #d6d8da; --border: #c5c7c9;
+  --text: #222; --text-strong: #000; --text2: #5e5e5e; --accent: #1f70c2; --focus: #3584e4;
+  --green: #108024; --purple: #572be7; --orange: #a55c0e; --pink: #be3989; --red: #cf222e;
+  --code-bg: #eff0f1; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg: #2b2e33; --surface: #1e2024; --surface-active: #5d5d6a; --border: #9096a2;
+  --text: #f5f5f5; --text-strong: #fff; --text2: #dddddd; --accent: #00aff4; --focus: #4c97f2;
+  --green: #6cff87; --purple: #a280ff; --orange: #e07d13; --pink: #ff4db8; --red: #ff6b6b;
+  --code-bg: #1e2024; color-scheme: dark; } }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; font-size: 16px; background: var(--bg); color: var(--text); line-height: 1.6; }
+h1, h2, h3 { line-height: 1.2; color: var(--text-strong); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+*:focus-visible { outline: 2px solid var(--focus); }
+code, pre, .mono { font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+code { background: var(--code-bg); padding: 0.2em 0.4em; border-radius: 0.8em; font-size: 0.875rem; }
+.search-box { width: 100%; padding: 0.6rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 0.8em; color: var(--text); font-size: 1rem; margin: 1.5rem 0; }
+.search-box:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
+header { border-bottom: 1px solid var(--border); }
+footer { margin-top: 3rem; padding: 1rem 0; border-top: 1px solid var(--border); color: var(--text2); font-size: 0.85rem; text-align: center; }
+.container { max-width: 960px; margin: 0 auto; padding: 2rem 16px; }
+header { padding-bottom: 1rem; margin-bottom: 2rem; }
+.breadcrumb { font-size: 0.85rem; color: var(--text2); margin-bottom: 0.5rem; }
+.breadcrumb a { color: var(--accent); }
+h1 { font-size: 1.75rem; font-weight: 600; margin-bottom: 1rem; }
+h2 { font-size: 1.25rem; margin: 1.5rem 0 0.5rem; }
+h3 { font-size: 1.05rem; margin: 1.25rem 0 0.5rem; }
+p { margin: 0.5rem 0; }
+ul, ol { margin: 0.5rem 0 0.5rem 1.5rem; }
+li { margin: 0.25rem 0; }
+pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 0.75rem 1rem; overflow-x: auto; margin: 0.75rem 0; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; margin: 0.75rem 0; width: 100%; }
+th, td { border: 1px solid var(--border); padding: 0.4rem 0.6rem; text-align: left; }
+th { background: var(--surface); }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">ml</a> &rsaquo; dbscan</div>
+</header>
+<h1 id="dbscan">dbscan</h1>
+<p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/ml/dbscan-knn.ts"><code>functions/src/ml/dbscan-knn.ts</code></a></p>
+<p><strong>Surfaces:</strong> functions export · expression scope</p>
+<p><strong>Usage</strong></p>
+<pre><code class="language-ts">dbscan(input: number[][], eps: number, minPts: number): number[]
+dbscan(input: VectorMatrix, eps: number, minPts: number): OutputMatrix</code></pre>
+<p><strong>See Also:</strong> <a href="knnClassify.html"><code>knnClassify</code></a> · <a href="knnRegress.html"><code>knnRegress</code></a></p>
+<p>Density-based clustering (DBSCAN) of row-vector points.</p>
+<h2 id="details">Details</h2>
+<ul><li>A point is a <strong>core point</strong> when its ε-neighborhood, Euclidean distance at most <code>eps</code> and including the point itself, holds at least <code>minPts</code> members. Clusters grow from core points through density-reachability; a point reached only from a core point's neighborhood but not itself core becomes a <strong>border point</strong> of that cluster.</li><li>The result is one cluster label per point: <code>0</code>, <code>1</code>, ... for the clusters, in the order their first core point is reached, and <code>-1</code> for <strong>noise</strong> (a point never reached).</li><li>The neighbor search is brute force <code>O(n²)</code> over Euclidean distances; the library's <code>kdTree</code> has no radius query. When the data is large enough for the measured policy, the squared-distance matrix is computed by a WASM kernel instead.</li><li>The input is an <code>n × d</code> array of rows. A vector or matrix container (a <code>matrix()</code> result of the right shape) is read through its rows and returns the labels in the same container shape.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">dbscan(
+  [
+    [0, 0],
+    [0.1, 0.1],
+    [10, 10],
+    [50, 50],
+  ],
+  1.0,
+  2
+); // =&gt; [0,0,-1,-1]
+dbscan(
+  [
+    [0, 0],
+    [0, 1],
+    [5, 5],
+    [5, 6],
+    [100, 0],
+  ],
+  1.5,
+  2
+); // =&gt; [0,0,1,1,-1]</code></pre>
+<h3 id="possible-issues">Possible Issues</h3>
+<p>The middle point sees both neighbors exactly at the radius and counts itself. The two endpoints join its cluster as border points, while the isolated point remains noise.</p>
+<pre><code class="language-ts">dbscan([[0], [1], [2], [6]], 1, 3); // =&gt; [0, 0, 0, -1]</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="knnClassify.html"><code>knnClassify</code></a> and <a href="knnRegress.html"><code>knnRegress</code></a> share the same brute-force neighbor search for supervised prediction.</p>
+</div>
+</body>
+</html>

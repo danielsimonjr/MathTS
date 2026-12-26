@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">named-distributions</a> &rsaquo; rgeom</div>
 </header>
-<h1>rgeom</h1>
+<h1 id="rgeom">rgeom</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/named-distributions/pearson-and-mathcad.ts"><code>statistics/src/named-distributions/pearson-and-mathcad.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">rgeom(m: number, p: number, options?: StreamOptions): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../i-q/pearsinv.html"><code>pearsinv</code></a> · <a href="../i-q/pgeom.html"><code>pgeom</code></a> · <a href="../i-q/qgeom.html"><code>qgeom</code></a> · <a href="rcauchy.html"><code>rcauchy</code></a> · <a href="rlogis.html"><code>rlogis</code></a></p>
 <p>Vector of geometric random numbers, the failures before a success (Mathcad).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rgeom(m, p, options?)</code> draws <code>m</code> values with the success probability <code>p</code> in (0, 1]; <code>seed</code> or <code>stream</code> fixes the run, and without them the global MATLAB stream is used.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">rgeom(3, 0.5, { seed: 1 }).length; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../b-h/geornd.html"><code>geornd</code></a> is the MATLAB size form.</p>
 </div>
 </body>

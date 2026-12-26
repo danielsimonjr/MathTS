@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; odeSensitivity</div>
 </header>
-<h1>odeSensitivity</h1>
+<h1 id="odesensitivity">odeSensitivity</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode-1634/sensitivity.ts"><code>functions/src/numeric/ode-1634/sensitivity.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">odeSensitivity(fun: (t: number, y: number[], p: number[]) =&gt; number[] | number, tSpan: readonly number[], y0: number | readonly number[] | ((p: number[]) =&gt; number[] | number), parameters: readonly number[], options: OdeSensitivityOptions = {}): OdeSe...</code></pre>
+<pre><code class="language-ts">odeSensitivity(fun: (t: number, y: number[], p: number[]) =&gt; number[] | number, tSpan: readonly number[], y0: number | readonly number[] | ((p: number[]) =&gt; number[] | number), parameters: readonly number[], options?: OdeSensitivityOptions): OdeSensitivityResult</code></pre>
 <p>Forward parameter sensitivities of an ODE (MATLAB <code>odeSensitivity</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>odeSensitivity(fun, tSpan, y0, parameters, options?)</code> augments the ODE <code>dy/dt = fun(t, y, p)</code> with the variational system <code>dS/dt = dfdy * S + dfdp</code> from the initial condition <code>dy0/dp</code>, integrating both together; a function <code>y0(p)</code> propagates start sensitivity too.</li><li>The result pairs the trajectory <code>y</code> with the sensitivity array <code>sensitivity</code> (one state-by-parameter matrix per output time), evaluated at <code>options.tEval</code>; analytic <code>dfdy</code>/<code>dfdp</code> and the finite-difference step <code>fdStep</code> are optional.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>For <code>y' = p y</code> from <code>y(0) = 1</code>, the sensitivity to <code>p</code> grows like <code>t e^(pt)</code>:</p>
 <pre><code class="language-ts">const r = odeSensitivity((t, y, p) =&gt; [p[0] * y[0]], [0, 1], [1], [2]);
 r.sensitivity.at(-1)[0][0]; // =&gt; 7.389058131900385</code></pre>
-<h2>See Also</h2>
-<p><code>solveIvp</code> runs the bare system, and <code>WorkingPrecision</code> of the option set carries the runtime knobs.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../s-2/solveIvp.html"><code>solveIvp</code></a> runs the bare system, and <a href="../t-w/WorkingPrecision.html"><code>WorkingPrecision</code></a> of the option set carries the runtime knobs.</p>
 </div>
 </body>
 </html>

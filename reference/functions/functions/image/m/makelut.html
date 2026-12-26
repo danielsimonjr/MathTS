@@ -48,23 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; makelut</div>
 </header>
-<h1>makelut</h1>
+<h1 id="makelut">makelut</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-morph/lut.ts"><code>functions/src/image/img-morph/lut.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-morph/lut.ts"><code>image/src/img-morph/lut.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">makelut(fun: (neighborhood: number[][]) =&gt; number | boolean, n: 2 | 3): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../a/applylut.html"><code>applylut</code></a> · <a href="../b-1/bwlookup.html"><code>bwlookup</code></a></p>
 <p>Creates a lookup table for a binary neighborhood function (MATLAB <code>makelut</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>makelut(fun, n)</code> evaluates <code>fun</code> on each of the <code>2^(n * n)</code> binary <code>n x n</code> neighborhoods (<code>n</code> is 2 or 3) and returns the <code>16</code> or <code>512</code> entry table.</li><li><code>fun</code> may return a number or a boolean (converted to 0/1); table index <code>code</code> lays the neighborhood as <code>1 + (i + n * j) bit</code>, the same order <a href="../b-1/bwlookup.html"><code>bwlookup</code></a> reads.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The diagonal sum over each 2x2 neighborhood.</p>
 <pre><code class="language-ts">makelut(function (x) {
   return x[0][0] + x[1][1];
 }, 2); // =&gt; [0,1,0,1,0,1,0,1,1,2,1,2,1,2,1,2]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../b-1/bwlookup.html"><code>bwlookup</code></a> applies the table, and <a href="../a/applylut.html"><code>applylut</code></a> is its older name.</p>
 </div>
 </body>

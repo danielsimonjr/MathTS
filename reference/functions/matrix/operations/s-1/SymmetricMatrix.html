@@ -48,27 +48,27 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; SymmetricMatrix</div>
 </header>
-<h1>SymmetricMatrix</h1>
+<h1 id="symmetricmatrix">SymmetricMatrix</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/special-matrices/mathematica-builders.ts"><code>matrix/src/operations/special-matrices/mathematica-builders.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">SymmetricMatrix(A: ComplexOrRealMatrixInput, mode?: SymmetryMode): number[][] | Complex[][]</code></pre>
-<p><strong>See Also:</strong> <a href="../a-b/BlockLowerTriangularMatrix.html"><code>BlockLowerTriangularMatrix</code></a> · <a href="../a-b/BlockUpperTriangularMatrix.html"><code>BlockUpperTriangularMatrix</code></a> · <a href="../c-1/CauchyMatrix.html"><code>CauchyMatrix</code></a> · <a href="../g-i/HermitianMatrix.html"><code>HermitianMatrix</code></a> · <a href="../j-l/JordanMatrix.html"><code>JordanMatrix</code></a> · <a href="../j-l/LowerTriangularMatrix.html"><code>LowerTriangularMatrix</code></a> · <a href="../o/OrthogonalMatrix.html"><code>OrthogonalMatrix</code></a> · <a href="../p-1/PermutationMatrix.html"><code>PermutationMatrix</code></a></p>
+<p><strong>See Also:</strong> <a href="../a-b/BlockLowerTriangularMatrix.html"><code>BlockLowerTriangularMatrix</code></a> · <a href="../a-b/BlockUpperTriangularMatrix.html"><code>BlockUpperTriangularMatrix</code></a> · <a href="../c-1/CauchyMatrix.html"><code>CauchyMatrix</code></a> · <a href="../f-h/HermitianMatrix.html"><code>HermitianMatrix</code></a> · <a href="../i-j/JordanMatrix.html"><code>JordanMatrix</code></a> · <a href="../l/LowerTriangularMatrix.html"><code>LowerTriangularMatrix</code></a> · <a href="../n-o/OrthogonalMatrix.html"><code>OrthogonalMatrix</code></a> · <a href="../p-1/PermutationMatrix.html"><code>PermutationMatrix</code></a></p>
 <p>Build the symmetric matrix matching one triangle of the input.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>SymmetricMatrix(A, mode?)</code> fills the opposite triangle from the one <code>mode</code> names: <code>'upper'</code> (default), <code>'lower'</code>, or <code>'symmetrized'</code> (the average of both, giving the symmetric part); the diagonal keeps its entries and complex inputs promote the result to <code>Complex</code> entries.</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>mode</code> — <code>'upper'</code> (default), <code>'lower'</code>, or <code>'symmetrized'</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">SymmetricMatrix([
   [1, 2, 0],
   [3, 5, 6],
   [0, 8, 9],
 ]); // =&gt; [[1, 2, 0], [2, 5, 6], [0, 6, 9]]</code></pre>
-<h2>See Also</h2>
-<p><a href="SymmetricMatrixQ.html"><code>SymmetricMatrixQ</code></a> tests the property, and <a href="../g-i/HermitianMatrix.html"><code>HermitianMatrix</code></a> conjugates.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="SymmetricMatrixQ.html"><code>SymmetricMatrixQ</code></a> tests the property, and <a href="../f-h/HermitianMatrix.html"><code>HermitianMatrix</code></a> conjugates.</p>
 </div>
 </body>
 </html>

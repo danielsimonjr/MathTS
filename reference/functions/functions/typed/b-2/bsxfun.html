@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">typed</a> &rsaquo; bsxfun</div>
 </header>
-<h1>bsxfun</h1>
+<h1 id="bsxfun">bsxfun</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/array-manipulation/broadcasting.ts"><code>functions/src/typed/array-manipulation/broadcasting.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">bsxfun&lt;TResult = unknown&gt;(func: (a: unknown, b: unknown) =&gt; TResult, a: ArrayManipulationInput, b: ArrayManipulationInput): NestedValues&lt;TResult&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="broadcastArrays.html"><code>broadcastArrays</code></a> · <a href="broadcastShapes.html"><code>broadcastShapes</code></a> · <a href="broadcastTo.html"><code>broadcastTo</code></a> · <a href="../c-3/copyto.html"><code>copyto</code></a></p>
-<p>Apply a binary elementwise function to two arrays with implicit singleton expansion (MATLAB <a href="bsxfun.html"><code>bsxfun</code></a>).</p>
-<h2>Details</h2>
+<p>Apply a binary elementwise function to two arrays with implicit singleton expansion (MATLAB <code>bsxfun</code>).</p>
+<h2 id="details">Details</h2>
 <ul><li><code>func</code> — Binary function applied elementwise.</li><li><code>A</code>, <code>B</code> — Two arrays; right-aligned NumPy broadcasting rules apply across arbitrary dimensions.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">bsxfun((a, b) =&gt; a + b, [1, 2], [[10], [20]]); // =&gt; [[11, 12], [21, 22]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="broadcastArrays.html"><code>broadcastArrays</code></a> broadcasts without applying a function.</p>
 </div>
 </body>

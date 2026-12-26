@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; octahedron</div>
 </header>
-<h1>octahedron</h1>
+<h1 id="octahedron">octahedron</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-queries/region-constructors.ts"><code>geometry/src/regions/region-queries/region-constructors.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">octahedron(edgeLength?: number, opts?: OctahedronOptions): SolidPolyhedronRegionObject</code></pre>
 <p><strong>See Also:</strong> <a href="parallelepiped.html"><code>parallelepiped</code></a> · <a href="parallelogram.html"><code>parallelogram</code></a> · <a href="parametricRegion.html"><code>parametricRegion</code></a> · <a href="prism.html"><code>prism</code></a> · <a href="pyramid.html"><code>pyramid</code></a> · <a href="../r-1/rectangle.html"><code>rectangle</code></a> · <a href="../r-2/regionProduct.html"><code>regionProduct</code></a></p>
 <p>Regular octahedron (Mathematica <code>Octahedron[l]</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Default: unit edge length, centred at the origin, vertices on the coordinate axes; the volume is <code>sqrt(2) / 3 * l^3</code>.</li><li><code>opts</code> carries <code>center</code> and <code>angles</code> (<code>[theta, phi]</code>: rotation by <code>phi</code> about y, then <code>theta</code> about z).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">octahedron().measure(); // =&gt; 0.4714045207910315
 octahedron(2).measure(); // =&gt; 3.771236166328252</code></pre>
-<h2>See Also</h2>
-<p><code>uniformPolyhedron</code>, <code>tetrahedron</code>, and <code>Icosahedron</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../t-y/uniformPolyhedron.html"><code>uniformPolyhedron</code></a>, <a href="../t-y/tetrahedron.html"><code>tetrahedron</code></a>, and <a href="../i-l/Icosahedron.html"><code>Icosahedron</code></a>.</p>
 </div>
 </body>
 </html>

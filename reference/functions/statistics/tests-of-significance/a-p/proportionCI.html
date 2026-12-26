@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">tests-of-significance</a> &rsaquo; proportionCI</div>
 </header>
-<h1>proportionCI</h1>
+<h1 id="proportionci">proportionCI</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/tests-of-significance/confidence-and-resampling.ts"><code>statistics/src/tests-of-significance/confidence-and-resampling.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">proportionCI(successes: number, n: number, confidence?: number, method?: ProportionCIMethod): ConfidenceInterval</code></pre>
 <p><strong>See Also:</strong> <a href="bootstrapCI.html"><code>bootstrapCI</code></a> · <a href="meanCI.html"><code>meanCI</code></a> · <a href="permutationTest.html"><code>permutationTest</code></a></p>
 <p>Confidence interval of a binomial proportion: Wald, Clopper-Pearson exact or Wilson.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>proportionCI(successes, n, confidence?, method?)</code> defaults to the Wald interval; 'exact' gives the Clopper-Pearson beta interval and 'wilson' the Wilson score interval, with <code>confidence</code> defaulting to 0.95.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">proportionCI(40, 100); // =&gt; { estimate: 0.4, lower: 0.3039817664728939, upper: 0.49601823352710617, confidence: 0.95 }
 proportionCI(40, 100, 0.95, 'wilson'); // =&gt; { estimate: 0.4, lower: 0.3094012864324589, upper: 0.4979974132089382, confidence: 0.95 }</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="binomialTest.html"><code>binomialTest</code></a> tests a value; <a href="meanCI.html"><code>meanCI</code></a> is the mean form.</p>
 </div>
 </body>

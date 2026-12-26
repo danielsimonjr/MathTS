@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; PolynomialGCD</div>
 </header>
-<h1>PolynomialGCD</h1>
+<h1 id="polynomialgcd">PolynomialGCD</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-polynomial/poly-extract.ts"><code>functions/src/cas/symbolic-polynomial/poly-extract.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,12 +58,12 @@ PolynomialGCD(p: string, q: string, options?: PolynomialGCDOptions): string
 PolynomialGCD(p: string | readonly number[] | Float64Array, q: string | readonly number[] | Float64Array, options?: PolynomialGCDOptions): number[] | string</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/Coefficient.html"><code>Coefficient</code></a> · <a href="../c-1/CoefficientArrays.html"><code>CoefficientArrays</code></a> · <a href="../c-1/CoefficientList.html"><code>CoefficientList</code></a> · <a href="../c-1/Collect.html"><code>Collect</code></a> · <a href="../d-1/Decompose.html"><code>Decompose</code></a> · <a href="../d-1/Discriminant.html"><code>Discriminant</code></a> · <a href="../e/Exponent.html"><code>Exponent</code></a> · <a href="../r/Resultant.html"><code>Resultant</code></a></p>
 <p>The greatest common divisor of polynomials.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>PolynomialGCD(p, q, ...)</code> returns the monic GCD of the polynomial arguments, exact over the rationals; <code>variable</code> is optional when they hold one symbol.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">PolynomialGCD('x^2 - 1', 'x - 1'); // =&gt; 'x - 1'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="PolynomialExtendedGCD.html"><code>PolynomialExtendedGCD</code></a>, <a href="../f-1/Factor.html"><code>Factor</code></a>, <a href="../f-1/FactorList.html"><code>FactorList</code></a>, <a href="../f-1/FactorSquareFreeList.html"><code>FactorSquareFreeList</code></a>.</p>
 </div>
 </body>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; vander</div>
 </header>
-<h1>vander</h1>
+<h1 id="vander">vander</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/linalg-extra.ts"><code>functions/src/numeric/linalg-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,22 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">vander(x: Vec, n?: number | VanderOptions, increasing?: boolean): number[][]
 vander(x: VectorMatrix, n?: number | VanderOptions, increasing?: boolean): OutputMatrix</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/circulant.html"><code>circulant</code></a> · <a href="../c-1/companion.html"><code>companion</code></a> · <a href="../g-h/generalizedEig.html"><code>generalizedEig</code></a> · <a href="../l-1/logdet.html"><code>logdet</code></a> · <a href="../q/qz.html"><code>qz</code></a></p>
-<p>Vandermonde matrix of a sample vector.</p>
-<h2>Details</h2>
-<ul><li><code>vander(v, N?)</code> returns the <code>length(v) x N</code> matrix whose rows are the powers of each sample highest-first by default (NumPy <code>np.vander</code> convention; <code>opts.increasing</code> flips it).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<p>Build a Vandermonde matrix from a vector of sample points.</p>
+<h2 id="details">Details</h2>
+<ul><li>Each row contains powers of one sample point. With <code>N</code> columns the exponents run from <code>N − 1</code> down to zero by default. Set <code>increasing: true</code> to place the constant term first.</li></ul>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">vander([1, 2, 3]); // =&gt; [[1, 1, 1], [4, 2, 1], [9, 3, 1]]</code></pre>
-<h2>See Also</h2>
-<p><code>companion</code> and <code>circulant</code> are the other structured matrices of the module.</p>
-<p>Vandermonde matrix of a sample vector.</p>
-<h2>Details</h2>
-<ul><li><code>vander(v, N?)</code> returns the <code>length(v) x N</code> matrix whose rows are the powers of each sample, highest power first (NumPy <code>np.vander</code> convention, <code>opts.increasing</code> flips it).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">vander([1, 2, 3]); // =&gt; [[1, 1, 1], [4, 2, 1], [9, 3, 1]]</code></pre>
-<h2>See Also</h2>
-<p><code>companion</code> and <code>circulant</code> are the other structured matrices of the module.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../c-1/companion.html"><code>companion</code></a> and <a href="../c-1/circulant.html"><code>circulant</code></a> are the other structured matrices of the module.</p>
 </div>
 </body>
 </html>

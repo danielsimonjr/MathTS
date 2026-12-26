@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; ynZeros</div>
 </header>
-<h1>ynZeros</h1>
+<h1 id="ynzeros">ynZeros</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/bessel/bessel-y-derivatives-zeros.ts"><code>functions/src/special/bessel/bessel-y-derivatives-zeros.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ynZeros(n: number, nt: number): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../s-1/SphericalHankelH1.html"><code>SphericalHankelH1</code></a> · <a href="../s-1/SphericalHankelH2.html"><code>SphericalHankelH2</code></a> · <a href="../w/wrightBessel.html"><code>wrightBessel</code></a> · <a href="y0Zeros.html"><code>y0Zeros</code></a> · <a href="y1Zeros.html"><code>y1Zeros</code></a> · <a href="y1pZeros.html"><code>y1pZeros</code></a> · <a href="ynpZeros.html"><code>ynpZeros</code></a> · <a href="yvp.html"><code>yvp</code></a></p>
 <p>The first <code>nt</code> positive zeros of <code>Y_n(x)</code>, in ascending order.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>This is <code>scipy.special.yn_zeros(n, nt)</code> as an array. The order <code>n</code> must be a non-negative integer; <code>BesselYZero</code> gives a single zero, also for a real order.</li><li>The zeros come from Newton refinement of an asymptotic start, one per call of the underlying zero routine.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">ynZeros(3, 2)[0]; // =&gt; 4.527024661149644
 ynZeros(3, 2)[1]; // =&gt; 8.09755376286049</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../b/BesselYZero.html"><code>BesselYZero</code></a>, <a href="ynpZeros.html"><code>ynpZeros</code></a>.</p>
 </div>
 </body>

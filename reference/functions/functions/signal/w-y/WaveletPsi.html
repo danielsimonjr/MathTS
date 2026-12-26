@@ -48,24 +48,23 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; WaveletPsi</div>
 </header>
-<h1>WaveletPsi</h1>
+<h1 id="waveletpsi">WaveletPsi</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/wavelets/scaling-and-wavelet-functions.ts"><code>functions/src/signal/wavelets/scaling-and-wavelet-functions.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/wavelets/scaling-and-wavelet-functions.ts"><code>signal/src/signal/wavelets/scaling-and-wavelet-functions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">WaveletPsi(wave: WaveletSpec, x: number, opts?: WaveletFunctionOptions): number | Complex
-WaveletPsi(wave: WaveletSpec, x: SignalInput, opts?: WaveletFunctionOptions): (number | Complex)[]
-WaveletPsi(wave: WaveletSpec, x: number | SignalInput, opts?: WaveletFunctionOptions): number | Complex | (number | Complex)[]</code></pre>
+WaveletPsi(wave: WaveletSpec, x: SignalInput, opts?: WaveletFunctionOptions): (number | Complex)[]</code></pre>
 <p><strong>See Also:</strong> <a href="WaveletPhi.html"><code>WaveletPhi</code></a></p>
 <p>Wavelet function of a wavelet.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>WaveletPsi(wave, x, opts?)</code> evaluates the wavelet function: for a wavelet with a scaling function it is <code>ψ(x) = 2 Σ b_n φ(2x - n)</code> with the highpass filter of <code>WaveletFilterCoefficients</code>; the closed-form families (Gabor, Mexican hat, Morlet, Paul, derivative of Gaussian) evaluate directly.</li><li>The wavelet is a name, <code>[family, order]</code>, or a wavelet object; <code>x</code> is a point or a vector of points.</li><li><code>{ form: 'Dual' }</code> evaluates the dual wavelet function of a biorthogonal wavelet (default <code>'Primal'</code>).</li><li>The value is a <code>Complex</code> for the Gabor and Paul wavelets, and a number for every other family.</li><li>Throws for an unknown wavelet or a non-finite <code>x</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">WaveletPsi('haar', [0.25, 0.75]); // =&gt; [1, -1]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">WaveletPsi(MexicanHatWavelet(), 0); // =&gt; 0.8673250705840777</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="WaveletPhi.html"><code>WaveletPhi</code></a> is the scaling function, <a href="../d-1/DGaussianWavelet.html"><code>DGaussianWavelet</code></a> is the order-2 Mexican-hat family, and <a href="../g-h/GaborWavelet.html"><code>GaborWavelet</code></a> and <a href="../p-1/PaulWavelet.html"><code>PaulWavelet</code></a> give complex values.</p>
 </div>
 </body>

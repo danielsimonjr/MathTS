@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; vpaintegral</div>
 </header>
-<h1>vpaintegral</h1>
+<h1 id="vpaintegral">vpaintegral</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/vpa-calculus/vpa-integral-sum.ts"><code>functions/src/cas/vpa-calculus/vpa-integral-sum.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">vpaintegral(f: SymInput, variable: string, from: SymInput, to: SymInput, options: VpaIntegralOptions = {}): string</code></pre>
 <p><strong>See Also:</strong> <a href="vpasum.html"><code>vpasum</code></a></p>
 <p>A high-precision integral.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>vpaintegral(f, x, a, b)</code> integrates to 32 significant digits over the bounds; a value that cannot be reached throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">vpaintegral('exp(-x^2)', 'x', 0, Infinity); // =&gt; '0.88622692545275801364908374167057'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="vpasum.html"><code>vpasum</code></a>, <a href="../i-1/integrate.html"><code>integrate</code></a>, <a href="vpa.html"><code>vpa</code></a></p>
 </div>
 </body>

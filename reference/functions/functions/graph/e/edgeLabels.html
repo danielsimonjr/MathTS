@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; edgeLabels</div>
 </header>
-<h1>edgeLabels</h1>
+<h1 id="edgelabels">edgeLabels</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/graph-presentation.ts"><code>functions/src/graph/parity-1660/graph-presentation.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">edgeLabels(input: GraphInput): (string | undefined)[]</code></pre>
 <p><strong>See Also:</strong> <a href="edgeShapeFunction.html"><code>edgeShapeFunction</code></a> · <a href="edgeStyle.html"><code>edgeStyle</code></a> · <a href="../g-1/graphHighlight.html"><code>graphHighlight</code></a> · <a href="../g-1/graphHighlightStyle.html"><code>graphHighlightStyle</code></a> · <a href="../s/setEdgeLabels.html"><code>setEdgeLabels</code></a> · <a href="../s/setEdgeShapeFunction.html"><code>setEdgeShapeFunction</code></a> · <a href="../s/setEdgeStyle.html"><code>setEdgeStyle</code></a> · <a href="../s/setGraphHighlight.html"><code>setGraphHighlight</code></a></p>
 <p>Labels of the edges.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns one label per edge in stored order, and <code>undefined</code> for an edge without a label.</li><li>An edge label set on the edge wins over the graph-wide rule that <a href="../s/setEdgeLabels.html"><code>setEdgeLabels</code></a> stores.</li><li>A label is text, so a drawing shows it next to the edge.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">edgeLabels(cycleGraph(4)).every((l) =&gt; l === undefined); // =&gt; true</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">edgeLabels(setEdgeLabels(pathGraph(2), [0, 1], 'road')); // =&gt; [&quot;road&quot;]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../s/setEdgeLabels.html"><code>setEdgeLabels</code></a>, <a href="../v-1/vertexLabels.html"><code>vertexLabels</code></a>, <a href="edgeTags.html"><code>edgeTags</code></a>.</p>
 </div>
 </body>

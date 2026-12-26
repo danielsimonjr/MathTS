@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">arith-dispatch</a> &rsaquo; sqrt</div>
 </header>
-<h1>sqrt</h1>
+<h1 id="sqrt">sqrt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic"><code>@danielsimonjr/mathts-arithmetic</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/arith-dispatch/power-root.ts"><code>arithmetic/src/arith-dispatch/power-root.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -60,20 +60,25 @@ sqrt(a: Complex): Complex
 sqrt(a: BigNumber): BigNumber | Complex
 sqrt(a: Fraction): number | Complex
 sqrt(a: Dual): Dual
-sqrt(a: NumberTypedArray): Float64Array</code></pre>
+sqrt(a: NumberTypedArray): Float64Array
+sqrt(a: number[]): (number | Complex)[]
+sqrt(a: number[][]): (number | Complex)[][]
+sqrt(a: readonly ElementwiseLeaf[]): unknown[]
+sqrt(a: DenseMatrix): DenseMatrix | (number | Complex)[][]
+sqrt(a: SparseMatrix): SparseMatrix | (number | Complex)[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-l/cbrt.html"><code>cbrt</code></a> · <a href="../a-l/cube.html"><code>cube</code></a> · <a href="nthRoot.html"><code>nthRoot</code></a> · <a href="pow.html"><code>pow</code></a> · <a href="square.html"><code>square</code></a></p>
 <p>Square root with complex promotion for negative real inputs.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>sqrt(x)</code> returns <code>Math.sqrt(x)</code> for non-negative numbers and <code>NaN</code> for <code>NaN</code>.</li><li>A negative real returns the principal <code>Complex</code> square root unless <code>predictable</code> is enabled.</li><li><code>Fraction</code> inputs use the number path; <code>BigNumber</code>, <code>Complex</code>, <code>Dual</code>, and <code>Unit</code> have dedicated rows.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">sqrt(25); // =&gt; 5</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">sqrt([4, 9]); // =&gt; [2, 3]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">sqrt(-4).im; // =&gt; 2</code></pre>
-<h2>See Also</h2>
-<p><code>square</code>, <code>cbrt</code>, <code>nthRoot</code>, and <code>pow</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="square.html"><code>square</code></a>, <a href="../a-l/cbrt.html"><code>cbrt</code></a>, <a href="nthRoot.html"><code>nthRoot</code></a>, and <a href="pow.html"><code>pow</code></a>.</p>
 </div>
 </body>
 </html>

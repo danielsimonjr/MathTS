@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; Bicubic2D</div>
 </header>
-<h1>Bicubic2D</h1>
+<h1 id="bicubic2d">Bicubic2D</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/bivariate-splines.ts"><code>functions/src/numeric/splines-and-interpolation/bivariate-splines.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -59,10 +59,10 @@ Bicubic2D(vx: SplineVectorInput, vy: SplineVectorInput, M: readonly (readonly nu
 Bicubic2D(vx: SplineVectorInput, vy: SplineVectorInput, M: readonly (readonly number[])[], x?: number | SplineVectorInput, y?: number | SplineVectorInput): RectBivariateSpline | number | number[]</code></pre>
 <p><strong>See Also:</strong> <a href="bisplev.html"><code>bisplev</code></a> · <a href="bisplrep.html"><code>bisplrep</code></a></p>
 <p>Mathcad-style 2-D bicubic spline interpolation on a rectangular grid.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>Bicubic2D(vx, vy, M)</code> fits a <code>C^2</code> tensor-product bicubic spline to the grid values <code>M[i][j] = f(vx[i], vy[j])</code> and returns a reusable evaluator object for it.</li><li><code>Bicubic2D(vx, vy, M, x, y)</code> also evaluates at once: a scalar <code>(x, y)</code> gives one number, paired <code>(x, y)</code> vectors give one value per pair, and a <code>RectBivariateSpline</code> object comes back without the extra arguments.</li><li>The not-a-knot cubic runs along each axis, clamped to the available degree when a grid axis holds only 2 or 3 points.</li><li><code>vx</code> and <code>vy</code> must be strictly increasing and hold at least 2 values, and <code>M</code> must be a <code>[vx.length, vy.length]</code> matrix.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A linear surface <code>f(x, y) = x + y</code> interpolates exactly:</p>
 <pre><code class="language-ts">Bicubic2D(
   [0, 1, 2],
@@ -86,8 +86,8 @@ Bicubic2D(vx: SplineVectorInput, vy: SplineVectorInput, M: readonly (readonly nu
   ]
 );
 spl.evaluate(1.5, 1); // =&gt; 2.5</code></pre>
-<h2>See Also</h2>
-<p><a href="bisplev.html"><code>bisplev</code></a> evaluates a FITPACK-style scattered fit, <a href="../i/interpn.html"><code>spapi</code>(../s-2/spapi.md) interpolates a 1-D spline, and [<code>interpn</code></a> interpolates on N-D grids.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="bisplev.html"><code>bisplev</code></a> evaluates a FITPACK-style scattered fit, <a href="../s-2/spapi.html"><code>spapi</code></a> interpolates a 1-D spline, and <a href="../i/interpn.html"><code>interpn</code></a> interpolates on N-D grids.</p>
 </div>
 </body>
 </html>

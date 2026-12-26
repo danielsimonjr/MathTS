@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; hermiteNormalForm</div>
 </header>
-<h1>hermiteNormalForm</h1>
+<h1 id="hermitenormalform">hermiteNormalForm</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/integer-matrices.ts"><code>functions/src/numbertheory/integer-matrices.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">hermiteNormalForm(A: ReadonlyArray&lt;readonly (number | bigint)[]&gt;): bigint[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../i-l/lll.html"><code>lll</code></a> · <a href="../r-t/smithNormalForm.html"><code>smithNormalForm</code></a></p>
 <p>Reduce an integer matrix to row-style Hermite normal form by unimodular row operations.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>hermiteNormalForm(A)</code> returns the upper-triangular row echelon form of the integer matrix <code>A</code> over the integers.</li><li>The nonzero pivots are positive, and entries above each pivot are reduced into <code>[0, pivot)</code>; the result is a bigint matrix.</li><li>Number and bigint entries can be mixed in the input.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">hermiteNormalForm([
   [2, 0],
   [0, 3],
@@ -68,9 +68,9 @@ hermiteNormalForm([
   [1, 2],
   [3, 4],
 ]); // =&gt; [[1n, 0n], [0n, 2n]]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">hermiteNormalForm([[2]]); // =&gt; [[2n]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r-t/smithNormalForm.html"><code>smithNormalForm</code></a> for the diagonal form under row and column operations and <a href="../i-l/lll.html"><code>lll</code></a> for lattice basis reduction.</p>
 </div>
 </body>

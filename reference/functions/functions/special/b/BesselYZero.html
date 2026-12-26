@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; BesselYZero</div>
 </header>
-<h1>BesselYZero</h1>
+<h1 id="besselyzero">BesselYZero</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/bessel/bessel-y-zero.ts"><code>functions/src/special/bessel/bessel-y-zero.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">BesselYZero(nu: number, k: number): number</code></pre>
 <p>The <code>k</code>-th positive zero of the Bessel function of the second kind <code>Y_nu(x)</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>k</code> counts from 1; the order <code>nu</code> can be real. <code>BesselYZero(0.5, 1)</code> is <code>pi/2</code> for the half order.</li><li>The start value switches between McMahon's asymptotic expansion (DLMF 10.21.19) and Olver's uniform Airy one (DLMF 10.21.40) for a large order and small <code>k</code>; a third-order Halley step using the derivative identity and Bessel's equation refines the root.</li><li>The index is capped at seven million and the work budget at <code>k * max(1, |nu|)</code> of one hundred million; more throws.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">BesselYZero(0, 1); // =&gt; 0.8935769662791675
 BesselYZero(0.5, 1); // =&gt; 1.5707963267948963</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">BesselYZero(0, 1) === y0Zeros(1).zeros[0]; // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../y-z/ynZeros.html"><code>ynZeros</code></a>, <a href="../y-z/y0Zeros.html"><code>y0Zeros</code></a>.</p>
 </div>
 </body>

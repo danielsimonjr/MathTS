@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; cosm1</div>
 </header>
-<h1>cosm1</h1>
+<h1 id="cosm1">cosm1</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/elementary-helpers.ts"><code>functions/src/special/gamma-zeta/elementary-helpers.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,14 +58,14 @@ cosm1(x: number | Float64Array&lt;ArrayBufferLike&gt;): Float64Array
 cosm1(x: RealUfuncArg): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../b/boxcox1p.html"><code>boxcox1p</code></a> · <a href="../b/boxcoxTransform.html"><code>boxcoxTransform</code></a> · <a href="cosdg.html"><code>cosdg</code></a> · <a href="cotdg.html"><code>cotdg</code></a> · <a href="../e/ellipkm1.html"><code>ellipkm1</code></a> · <a href="../e/exp10.html"><code>exp10</code></a> · <a href="../e/exprel.html"><code>exprel</code></a> · <a href="../f-g/factorialk.html"><code>factorialk</code></a></p>
 <p>Computes <code>cos(x) - 1</code> without cancellation near zero.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The result is computed as <code>-2 sin^2(x/2)</code>, the <code>scipy.special.cosm1</code> form, so the value near <code>x = 0</code> is exact where <code>Math.cos(x) - 1</code> rounds to <code>0</code>.</li><li>The argument can be a number, a number array or a <code>Float64Array</code>; a number is broadcast over a vector.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">cosm1(1e-9); // =&gt; -5e-19
 Math.cos(1e-9) - 1; // =&gt; 0
 cosm1(Math.PI); // =&gt; -2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="cotdg.html"><code>cotdg</code></a>, <a href="../e/exprel.html"><code>exprel</code></a>.</p>
 </div>
 </body>

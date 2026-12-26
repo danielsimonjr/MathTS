@@ -48,19 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; AsymptoticRSolveValue</div>
 </header>
-<h1>AsymptoticRSolveValue</h1>
+<h1 id="asymptoticrsolvevalue">AsymptoticRSolveValue</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/recurrence-equations/asymptotic-recurrence.ts"><code>functions/src/cas/recurrence-equations/asymptotic-recurrence.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">AsymptoticRSolveValue(equation: string, func: string, range: readonly [string, number, number]): string</code></pre>
 <p>Asymptotic expansions of the solutions of a linear recurrence.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>AsymptoticRSolveValue(equation, func, [index, Infinity, order])</code> expands the solutions of a linear homogeneous recurrence with polynomial coefficients for large <code>n</code>; the expansion point must be <code>Infinity</code> and <code>order</code> an integer from 0 to 12.</li><li>Each solution has the form <code>gamma(n)^m*L^n*exp(...)*n^t*(1 + c1/n + ...)</code>; the constants <code>C1, C2, ...</code> belong to one solution each.</li><li>Start values cannot fix the constants of an expansion, because the values of a sequence for small <code>n</code> do not give the constants of its expansion in closed form.</li><li>Throws a RangeError for a nonlinear or inhomogeneous equation, for start values, and when two solutions differ only by a factor <code>log(n)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">AsymptoticRSolveValue('(n+1)*a(n+1) = (4*n+2)*a(n)', 'a', ['n', Infinity, 2]); // =&gt; 'C1*(-1/(8*n) + 1/(128*n^2) + 1)*2^(2*n)/sqrt(n)'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../a-1/AsymptoticSolve.html"><code>AsymptoticSolve</code></a> expands algebraic solutions, and <a href="../r/RSolveValue.html"><code>RSolveValue</code></a> solves recurrences exactly.</p>
 </div>
 </body>

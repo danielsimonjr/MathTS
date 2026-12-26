@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; sympref</div>
 </header>
-<h1>sympref</h1>
+<h1 id="sympref">sympref</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-toolbox/sym-preference-access.ts"><code>functions/src/cas/symbolic-toolbox/sym-preference-access.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -60,15 +60,15 @@ sympref&lt;K extends SymPreferenceName&gt;(name: K, value: SymPreferences[K] | '
 sympref(values: Partial&lt;SymPreferences&gt;): SymPreferences
 sympref(name?: SymPreferenceName | 'default' | Partial&lt;SymPreferences&gt;, value?: unknown): SymPreferences | SymPreferences[SymPreferenceName]</code></pre>
 <p>The preferences of the symbolic functions.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>sympref(name, value?)</code> reads a preference with the name alone, and changes one with a value; it returns the previous value of a change and the current value of a read. <code>'default'</code> resets.</li><li><code>FourierParameters</code> <code>[c, s]</code> sets the convention of <code>symbolicFourier</code> and <code>ifourier</code> and must hold no zero; <code>HeavisideAtOrigin</code> is the value of <code>heaviside(0)</code> in the symbolic transforms, sums and recurrences; <code>FloatingPointOutput</code> and <code>PolynomialDisplayStyle</code> change the text of <code>SymExpr.toString()</code>, not its <code>expr</code>.</li><li>Unknown names give a RangeError; a change holds for the process, so reset it when a test or an example is done.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">sympref('PolynomialDisplayStyle', 'ascend'); // =&gt; 'default'
 sympref('PolynomialDisplayStyle'); // =&gt; 'ascend'
 sympref('PolynomialDisplayStyle', 'default'); // =&gt; 'ascend'
 sympref('PolynomialDisplayStyle'); // =&gt; 'default'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-1/ifourier.html"><code>ifourier</code></a>, <a href="../s-3/symbolicFourier.html"><code>symbolicFourier</code></a>, <a href="../i-1/ilaplace.html"><code>ilaplace</code></a></p>
 </div>
 </body>

@@ -48,19 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; symbolicPrincipalValue</div>
 </header>
-<h1>symbolicPrincipalValue</h1>
+<h1 id="symbolicprincipalvalue">symbolicPrincipalValue</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/expression-forms/symbolic-principal-value.ts"><code>functions/src/cas/expression-forms/symbolic-principal-value.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">symbolicPrincipalValue(expr: SymInput, variable: string, a: SymInput, b: SymInput): string</code></pre>
 <p>The Cauchy principal value.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>symbolicPrincipalValue(expr, variable, a, b)</code> computes the principal value over <code>[a, b]</code>, symmetric about each interior pole, when it exists.</li><li>Throws a RangeError when the principal value does not exist, and NoClosedFormError when no exact form is found.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">symbolicPrincipalValue('1/x', 'x', -1, 1); // =&gt; '0'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../c-2/contourIntegrate.html"><code>contourIntegrate</code></a>, <a href="../r/ResidueSum.html"><code>ResidueSum</code></a>, <a href="symbolicIntegral.html"><code>symbolicIntegral</code></a></p>
 </div>
 </body>

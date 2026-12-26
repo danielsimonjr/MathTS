@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">scalar</a> &rsaquo; extendOperators</div>
 </header>
-<h1>extendOperators</h1>
+<h1 id="extendoperators">extendOperators</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/scalar/scalar-extensions.ts"><code>functions/src/scalar/scalar-extensions.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,18 +56,18 @@ th { background: var(--surface); }
 <pre><code class="language-ts">extendOperators(base?: OperatorExtensionBase, additions: readonly OperatorDescriptor[] = []): OperatorExtensionResult</code></pre>
 <p><strong>See Also:</strong> <code>createBreakConnectionMutation</code> · <code>createFormConnectionMutation</code> · <a href="extractExtraMappings.html"><code>extractExtraMappings</code></a></p>
 <p>Extends the default operator surfaces with custom operator descriptors.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Copies a base (default <code>DEFAULT_BINARY_OPERATORS = ['+', '-', '*', '/']</code> and <code>DEFAULT_UNARY_OPERATORS = ['sin', 'cos', 'exp', 'ln']</code>) and appends <code>additions</code>, an array of <code>OperatorDescriptor</code> objects <code>{ name, arity, complexity, ... }</code>.</li><li>Per-name mapping fields are accepted on each descriptor: <code>sympyMapping</code>, <code>jaxMapping</code>, <code>torchMapping</code>, <code>jsMapping</code> — the strings the code emitters print for the operator.</li><li>Validations: a bad descriptor, a duplicate <code>(name, arity)</code> inside <code>additions</code>, or invalid arity/complexity throws.</li><li>Returns an <code>OperatorExtensionResult</code> with <code>binary</code>, <code>unary</code>, <code>nary</code> and the collected <code>descriptors</code>; <a href="extractExtraMappings.html"><code>extractExtraMappings</code></a> reads the mappings out of it.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const r = extendOperators(undefined, [{ name: 'inv2', arity: 1, complexity: 1 }]);
 r.unary.join(','); // =&gt; 'sin,cos,exp,ln'
 r.descriptors.length; // =&gt; 1</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">const r = extendOperators({ binary: ['+'], unary: ['sin'] }, []);
 r.binary.join(','); // =&gt; '+'
 r.descriptors.length; // =&gt; 0</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="extractExtraMappings.html"><code>extractExtraMappings</code></a> extracts the per-backend mappings, and <a href="../p-s/scalarOperatorSet.html"><code>scalarOperatorSet</code></a> turns the same descriptors into grammar fields.</p>
 </div>
 </body>

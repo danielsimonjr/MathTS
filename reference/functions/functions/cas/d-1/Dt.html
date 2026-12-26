@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; Dt</div>
 </header>
-<h1>Dt</h1>
+<h1 id="dt">Dt</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/variational-calculus/total-derivative.ts"><code>functions/src/cas/variational-calculus/total-derivative.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">Dt(f: SymInput, variable?: string | readonly [name: string, order: number], options: TotalDerivativeOptions = {}): string</code></pre>
 <p><strong>See Also:</strong> <a href="../f-3/functionalDerivative.html"><code>functionalDerivative</code></a></p>
 <p>The total derivative, where every symbol can depend on the variable.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>Dt(f, variable?)</code> differentiates every symbol with respect to <code>variable</code>; <code>Dt(y, x)</code> in the result stands for <code>dy/dx</code> and <code>Dt(y, x, 2)</code> for the second derivative.</li><li><code>variable</code> is the name or <code>[name, order]</code>; without it the result is the total differential, with <code>Dt(x)</code> for <code>dx</code>. The order must be an integer from 0 to 50.</li><li><code>options.constants</code> names the symbols that count as constants (<code>Dt('a*x^2', 'x', { constants: ['a'] })</code> treats <code>a</code> as one).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">Dt('x^2 + y^2', 'x'); // =&gt; '2 * y * Dt(y, x) + 2 * x'
 Dt('a*x^2', 'x', { constants: ['a'] }); // =&gt; '2 * a * x'
 Dt('x*y'); // =&gt; 'y * Dt(x) + x * Dt(y)'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="D.html"><code>D</code></a>, <a href="../f-3/functionalDerivative.html"><code>functionalDerivative</code></a>, <a href="../i-1/implicitDiff.html"><code>implicitDiff</code></a>.</p>
 </div>
 </body>

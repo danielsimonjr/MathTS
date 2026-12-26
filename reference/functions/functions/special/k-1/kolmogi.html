@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; kolmogi</div>
 </header>
-<h1>kolmogi</h1>
+<h1 id="kolmogi">kolmogi</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/gamma-zeta/kolmogorov-limit.ts"><code>functions/src/special/gamma-zeta/kolmogorov-limit.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,11 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">kolmogi&lt;T extends RealInput&gt;(p: T): RealResult&lt;T&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="kolmogorov.html"><code>kolmogorov</code></a></p>
 <p>Inverse of the Kolmogorov-Smirnov survival function.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The <code>y</code> with <code>kolmogorov(y) = p</code> (<code>scipy.special.kolmogi</code>). <code>p</code> outside <code>[0, 1]</code> gives <code>NaN</code>; <code>p = 0</code> gives <code>Infinity</code> and <code>p = 1</code> gives <code>0</code>.</li></ul>
-<h2>Examples</h2>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">kolmogi(0.5); // =&gt; 0.8275735551899077</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="kolmogorov.html"><code>kolmogorov</code></a>.</p>
 </div>
 </body>

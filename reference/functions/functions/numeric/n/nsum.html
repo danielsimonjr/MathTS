@@ -48,24 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; nsum</div>
 </header>
-<h1>nsum</h1>
+<h1 id="nsum">nsum</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/quadrature/nsum.ts"><code>functions/src/numeric/quadrature/nsum.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">nsum(f: (x: number) =&gt; number, a: number, b: number, opts: NsumOptions = {}): NsumResult</code></pre>
 <p>Finite or accelerated-infinite series summation (SciPy <code>nsum</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>nsum(f, a, b, opts?)</code> sums <code>f(a + k * step)</code> from <code>a</code> through <code>floor((b - a) / step) + 1</code> terms; with <code>b = Infinity</code> the tail is Euler-Maclaurin accelerated — a direct partial sum, an adaptive-quadrature tail integral and Bernoulli derivative corrections.</li><li><code>opts</code> carries <code>step</code> (default <code>1</code>), <code>log</code>, <code>maxterms</code>, <code>rtol</code> and <code>atol</code>; the result <code>{ sum, error, converged, status, nfev }</code> reports the estimate.</li><li>A lower limit above the upper, a non-positive step or an infinite <code>a</code> throw.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The Basel series to <code>pi^2 / 6</code>:</p>
 <pre><code class="language-ts">nsum((k) =&gt; 1 / (k * k), 1, Infinity).sum; // =&gt; 1.6449340668482264
 Math.PI ** 2 / 6; // =&gt; 1.6449340668482264</code></pre>
 <p>A finite geometric tail:</p>
 <pre><code class="language-ts">nsum((k) =&gt; 1 / (k * (k + 1)), 1, 100).sum; // =&gt; 0.9900990099009901</code></pre>
-<h2>See Also</h2>
-<p><code>definiteIntegral</code> integrates instead of summing, and <code>quadgk</code> carries the tail integral this composes.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../d/definiteIntegral.html"><code>definiteIntegral</code></a> integrates instead of summing, and <a href="../q/quadgk.html"><code>quadgk</code></a> carries the tail integral this composes.</p>
 </div>
 </body>
 </html>

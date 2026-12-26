@@ -48,25 +48,24 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; KaiserBesselWindow</div>
 </header>
-<h1>KaiserBesselWindow</h1>
+<h1 id="kaiserbesselwindow">KaiserBesselWindow</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/windows-waveforms/overlap-mls.ts"><code>functions/src/signal/windows-waveforms/overlap-mls.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/windows-waveforms/overlap-mls.ts"><code>signal/src/signal/windows-waveforms/overlap-mls.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">KaiserBesselWindow(x: number): number
-KaiserBesselWindow(x: readonly number[] | Float64Array): number[]
-KaiserBesselWindow(x: number | readonly number[] | Float64Array): number | number[]</code></pre>
+KaiserBesselWindow(x: readonly number[] | Float64Array): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/checkCOLA.html"><code>checkCOLA</code></a> · <a href="../c-1/checkNOLA.html"><code>checkNOLA</code></a> · <a href="../m-1/maxLenSeq.html"><code>maxLenSeq</code></a></p>
 <p>Kaiser-Bessel window function of the Wolfram Language.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>KaiserBesselWindow(x)</code> evaluates <code>(402 + 498 cos(2πx) + 99 cos(4πx) + cos(6πx)) / 1000</code> for <code>|x| &lt;= 1/2</code> and 0 outside.</li><li>It is a fixed cosine sum that approximates the Kaiser window with <code>alpha = 3</code>, a continuous function of position. The sampled Kaiser window with a free parameter is <code>kaiserWindow</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">KaiserBesselWindow(0); // =&gt; 1</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">KaiserBesselWindow(0.5); // =&gt; 0.002</code></pre>
-<h2>See Also</h2>
-<p><a href="kaiserWindow.html"><code>kaiserWindow</code></a> builds the sampled window with a free <code>beta</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="kaiserWindow.html"><code>kaiserWindow</code></a> builds the sampled window with a free <a href="../../../statistics/probability-laws/b-w/beta.html"><code>beta</code></a>.</p>
 </div>
 </body>
 </html>

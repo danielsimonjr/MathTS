@@ -48,23 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; lp2bs</div>
 </header>
-<h1>lp2bs</h1>
+<h1 id="lp2bs">lp2bs</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/filter-transforms.ts"><code>functions/src/signal/filters/filter-transforms.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/filter-transforms.ts"><code>signal/src/signal/filters/filter-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">lp2bs(b: RealVec, a: RealVec, wo?: number, bw?: number): BaFilter
-lp2bs(proto: { z: readonly ComplexRootInput[]; p: readonly ComplexRootInput[]; k: number }, wo?: number, bw?: number): ZpkFilter
-lp2bs(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo?: number, bw?: number): ZpkFilter
-lp2bs(arg1: | RealVec | readonly ComplexRootInput[] | { z: readonly ComplexRootInput[]; p: readonly ComplexRootInput[]; k: number }, arg2?: RealVec | readonly ComplexRootInput[] | number, arg3?: number, arg4?: number, arg5?: number): BaFilter...</code></pre>
+lp2bs(proto: { z: readonly ComplexRootInput[]; p: readonly ComplexRootInput[]; k: number; }, wo?: number, bw?: number): ZpkFilter
+lp2bs(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo?: number, bw?: number): ZpkFilter</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bilinearZpk.html"><code>bilinearZpk</code></a> · <a href="../c-2/cplxpair.html"><code>cplxpair</code></a> · <a href="lp2bp.html"><code>lp2bp</code></a> · <a href="lp2bpZpk.html"><code>lp2bpZpk</code></a> · <a href="lp2bsZpk.html"><code>lp2bsZpk</code></a> · <a href="lp2hp.html"><code>lp2hp</code></a> · <a href="lp2hpZpk.html"><code>lp2hpZpk</code></a> · <a href="lp2lp.html"><code>lp2lp</code></a></p>
 <p>Analog lowpass to bandstop.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>lp2bs(b, a, wo?, bw?)</code> replaces <code>s</code> by <code>s³ + wo² s</code> over <code>bw s²</code> with <code>k</code> adjusted to hold the stopband gain, matching <code>scipy.signal.lp2bs</code>; the ZPK and object forms transform the prototype directly.</li><li><code>wo</code> is the center frequency and <code>bw</code> the bandwidth (both default 1); the order doubles.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">lp2bs([1], [1, 1], 2, 1).a.length; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="lp2bsZpk.html"><code>lp2bsZpk</code></a> is the zero-pole-gain form, and <a href="lp2bp.html"><code>lp2bp</code></a> is the bandpass conversion.</p>
 </div>
 </body>

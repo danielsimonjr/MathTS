@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">composite</a> &rsaquo; helmertMatrix</div>
 </header>
-<h1>helmertMatrix</h1>
+<h1 id="helmertmatrix">helmertMatrix</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/composite/linalg-special-matrices.ts"><code>functions/src/composite/linalg-special-matrices.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">helmertMatrix(n: number, full = false): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="HadamardMatrix.html"><code>HadamardMatrix</code></a> · <a href="blockDiag.html"><code>blockDiag</code></a> · <a href="dftMatrix.html"><code>dftMatrix</code></a> · <a href="fiedlerMatrix.html"><code>fiedlerMatrix</code></a> · <a href="hadamardMatrix-2.html"><code>hadamardMatrix</code></a> · <a href="hankelMatrix.html"><code>hankelMatrix</code></a> · <a href="hilbertMatrix.html"><code>hilbertMatrix</code></a> · <a href="invHilbertMatrix.html"><code>invHilbertMatrix</code></a></p>
 <p>Helmert matrix of orthonormal contrast rows.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Returns the <code>(n−1) × n</code> contrast matrix by default.</li><li>With <code>full</code> true, returns the <code>n × n</code> orthogonal matrix whose first row is <code>1/sqrt(n)</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">helmertMatrix(3); // =&gt; [[0.7071067811865475, -0.7071067811865475, 0], [0.4082482904638631, 0.4082482904638631, -0.8164965809277261]]</code></pre>
-<h2>See Also</h2>
-<p><code>hadamardMatrix</code>, <code>dftMatrix</code>, and <code>leslieMatrix</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="hadamardMatrix-2.html"><code>hadamardMatrix</code></a>, <a href="dftMatrix.html"><code>dftMatrix</code></a>, and <a href="leslieMatrix.html"><code>leslieMatrix</code></a>.</p>
 </div>
 </body>
 </html>

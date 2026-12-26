@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">graph</a> &rsaquo; hitsCentrality</div>
 </header>
-<h1>hitsCentrality</h1>
+<h1 id="hitscentrality">hitsCentrality</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/graph/parity-1660/graph-measures.ts"><code>functions/src/graph/parity-1660/graph-measures.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">hitsCentrality(input: GraphInput): HitsCentralityResult</code></pre>
 <p><strong>See Also:</strong> <a href="../g-1/graphCenter.html"><code>graphCenter</code></a> · <a href="../g-1/graphDensity.html"><code>graphDensity</code></a> · <a href="../g-1/graphHub.html"><code>graphHub</code></a> · <a href="../g-1/graphLinkEfficiency.html"><code>graphLinkEfficiency</code></a> · <a href="../g-1/graphPeriphery.html"><code>graphPeriphery</code></a> · <a href="../g-1/graphRadius.html"><code>graphRadius</code></a> · <a href="../g-1/graphReciprocity.html"><code>graphReciprocity</code></a> · <a href="../j-l/linkRankCentrality.html"><code>linkRankCentrality</code></a></p>
 <p>Hub and authority scores of Kleinberg's HITS algorithm.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The authority vector is the leading eigenvector of <code>A^T A</code> and the hub vector that of <code>A A^T</code>, for the weighted adjacency matrix <code>A</code>.</li><li>Both vectors are scaled to sum <code>1</code>, and a repeated leading eigenvalue gives the projection of the all-ones vector on the eigenspace.</li><li>A graph without edges reports all zeros.</li><li>A negative edge weight throws <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const h = hitsCentrality(pathGraph(3));
 h.hub; // =&gt; [0.3333333333333333,0.33333333333333337,0.3333333333333333]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <p>A two-cycle gives equal authority to both vertices:</p>
 <pre><code class="language-ts">hitsCentrality(digraph([0, 1], [1, 0])).authority; // =&gt; [0.5,0.5]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../j-l/katzCentrality.html"><code>katzCentrality</code></a>, <a href="../j-l/linkRankCentrality.html"><code>linkRankCentrality</code></a>, <a href="../s/statusCentrality.html"><code>statusCentrality</code></a>.</p>
 </div>
 </body>

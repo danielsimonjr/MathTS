@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">(root)</a> &rsaquo; vec3Cross</div>
 </header>
-<h1>vec3Cross</h1>
+<h1 id="vec3cross">vec3Cross</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/kernels.generated.ts"><code>geometry/src/kernels.generated.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,22 +56,22 @@ th { background: var(--surface); }
 <pre><code class="language-ts">vec3Cross(out: Out, a: In, b: In, outOff?: number, aOff?: number, bOff?: number): Out</code></pre>
 <p><strong>See Also:</strong> <a href="mat3Inverse.html"><code>mat3Inverse</code></a> · <a href="mat3MulVec.html"><code>mat3MulVec</code></a> · <a href="mat3Multiply.html"><code>mat3Multiply</code></a> · <a href="mat3Transpose.html"><code>mat3Transpose</code></a> · <a href="quatConjugate.html"><code>quatConjugate</code></a> · <a href="quatIntegrate.html"><code>quatIntegrate</code></a> · <a href="quatMultiply.html"><code>quatMultiply</code></a> · <a href="quatNormalize.html"><code>quatNormalize</code></a></p>
 <p>Right-hand cross product <code>a × b</code> of two 3-vectors, in place.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Writes <code>a × b</code> to <code>out</code> at <code>outOff</code> (default <code>0</code>); <code>out</code> can be the same array as <code>a</code> or <code>b</code>.</li><li>The result is perpendicular to both inputs: <code>vec3Dot(cross, a)</code> and <code>vec3Dot(cross, b)</code> both return <code>0</code>.</li><li>The length of the cross product is the area of the parallelogram the two vectors span; it vanishes exactly when the inputs are parallel.</li><li>Right-handed coordinate system: <code>x × y = z</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">vec3Cross([0, 0, 0], [1, 0, 0], [0, 1, 0]); // =&gt; [0, 0, 1]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">vec3Cross([0, 0, 0], [1, 2, 3], [4, 5, 6]); // =&gt; [-3, 6, -3]</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">const cross = vec3Cross([0, 0, 0], [1, 0, 0], [0, 1, 0]);
 vec3Dot(cross, [1, 0, 0]); // =&gt; 0
 vec3Dot(cross, [0, 1, 0]); // =&gt; 0</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <ul><li>Parallel inputs yield the zero vector, not an error — test the length before dividing:</li></ul>
 <pre><code class="language-ts">vec3Length(vec3Cross([0, 0, 0], [1, 0, 0], [2, 0, 0])); // =&gt; 0</code></pre>
-<h2>See Also</h2>
-<p><code>vec3Dot</code> measures the angle between vectors; <code>quatRotate</code> rotates a vector by a quaternion.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="vec3Dot.html"><code>vec3Dot</code></a> measures the angle between vectors; <a href="quatRotate.html"><code>quatRotate</code></a> rotates a vector by a quaternion.</p>
 </div>
 </body>
 </html>

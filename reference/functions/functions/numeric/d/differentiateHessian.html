@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; differentiateHessian</div>
 </header>
-<h1>differentiateHessian</h1>
+<h1 id="differentiatehessian">differentiateHessian</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/differentiation/differentiate.ts"><code>functions/src/numeric/differentiation/differentiate.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">differentiateHessian(f: (x: number[]) =&gt; number, x: readonly number[], opts: DifferentiateOptions = {}): DifferentiateMatrixResult</code></pre>
 <p><strong>See Also:</strong> <a href="differentiate.html"><code>differentiate</code></a> · <a href="differentiateJacobian.html"><code>differentiateJacobian</code></a> · <a href="../r-1/riddersDerivative.html"><code>riddersDerivative</code></a></p>
 <p>Numerical Hessian of a scalar field.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>differentiateHessian(f, x)</code> estimates the matrix of second partial derivatives of the scalar objective <code>f</code> at <code>x</code>, symmetric by construction of the central stencil.</li><li>The result <code>{ df, error, success, nfev }</code> carries the Hessian, per-entry error bounds, convergence and the call count; near-symmetric off-diagonal pairs may differ in the last digits.</li><li><code>opts</code> reuses the step and tolerance knobs of the <code>differentiate</code> family.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Hessian of <code>x0^2 + x1^2</code>, the identity plus round-off:</p>
 <pre><code class="language-ts">differentiateHessian((x) =&gt; x[0] * x[0] + x[1] * x[1], [1, 2]).df; // =&gt; [[2, 0], [0, 2]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="differentiateJacobian.html"><code>differentiateJacobian</code></a> differentiates once, and <code>quadraticOptimization</code>-style solvers consume the analytic Hessian directly.</p>
 </div>
 </body>

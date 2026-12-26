@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; buttap</div>
 </header>
-<h1>buttap</h1>
+<h1 id="buttap">buttap</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/filter-design.ts"><code>functions/src/signal/filters/filter-design.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/filter-design.ts"><code>signal/src/signal/filters/filter-design.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">buttap(N: number): ZpkFilter</code></pre>
 <p><strong>See Also:</strong> <a href="butter.html"><code>butter</code></a> · <a href="../f-1/filtic.html"><code>filtic</code></a> · <a href="../f-2/firwin.html"><code>firwin</code></a> · <a href="../k/kaiserAtten.html"><code>kaiserAtten</code></a> · <a href="../k/kaiserBeta.html"><code>kaiserBeta</code></a> · <a href="../l/lfilter.html"><code>lfilter</code></a> · <a href="../l/lfiltic.html"><code>lfiltic</code></a> · <a href="../s-1/sinc.html"><code>sinc</code></a></p>
 <p>Analog Butterworth prototype.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>buttap(N)</code> returns the zero-pole-gain prototype <code>{ z, p, k }</code> of the order-<code>N</code> analog Butterworth lowpass: all poles on the unit circle at the angles that the order gives, gain 1.</li><li><code>N</code> is a positive integer.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const p = buttap(2);
 p.p.length; // =&gt; 2
 p.k; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="butter.html"><code>butter</code></a> designs the digital filter, and <a href="../l/lp2lpZpk.html"><code>lp2lpZpk</code></a> moves the cutoff.</p>
 </div>
 </body>

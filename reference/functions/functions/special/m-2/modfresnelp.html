@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; modfresnelp</div>
 </header>
-<h1>modfresnelp</h1>
+<h1 id="modfresnelp">modfresnelp</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/ode-functions/lommel.ts"><code>functions/src/special/ode-functions/lommel.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">modfresnelp(x: number): [Complex, Complex]</code></pre>
 <p><strong>See Also:</strong> <a href="../l/LommelS1.html"><code>LommelS1</code></a> · <a href="../l/LommelS2.html"><code>LommelS2</code></a> · <a href="../l/LommelT1.html"><code>LommelT1</code></a> · <a href="../l/LommelT2.html"><code>LommelT2</code></a> · <a href="../m-1/modfresnelm.html"><code>modfresnelm</code></a></p>
 <p>Modified Fresnel integrals with the positive sign: <code>[F+(x), K+(x)]</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>scipy.special.modfresnelp(x)</code>: <code>F+(x)</code> from <code>wofz</code> of <code>e^(i pi/4) x</code>, and <code>K+ = F+ sqrt(pi) e^{-i(x^2 + pi/4)}</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">modfresnelp(0)[0].re; // =&gt; 0.6266570686577502
 modfresnelp(0)[0].im; // =&gt; 0.6266570686577502</code></pre>
-<h3>Properties &amp; Relations</h3>
+<h3 id="properties-and-relations">Properties and Relations</h3>
 <pre><code class="language-ts">modfresnelp(0)[0].im === -modfresnelm(0)[0].im; // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../m-1/modfresnelm.html"><code>modfresnelm</code></a>.</p>
 </div>
 </body>

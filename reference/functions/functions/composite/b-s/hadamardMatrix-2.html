@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">composite</a> &rsaquo; hadamardMatrix-2</div>
 </header>
-<h1>hadamardMatrix</h1>
+<h1 id="hadamardmatrix">hadamardMatrix</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/composite/linalg-special-matrices.ts"><code>functions/src/composite/linalg-special-matrices.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">hadamardMatrix(n: number, options: HadamardMatrixOptions = {}): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="HadamardMatrix.html"><code>HadamardMatrix</code></a> · <a href="blockDiag.html"><code>blockDiag</code></a> · <a href="dftMatrix.html"><code>dftMatrix</code></a> · <a href="fiedlerMatrix.html"><code>fiedlerMatrix</code></a> · <a href="hankelMatrix.html"><code>hankelMatrix</code></a> · <a href="helmertMatrix.html"><code>helmertMatrix</code></a> · <a href="hilbertMatrix.html"><code>hilbertMatrix</code></a> · <a href="invHilbertMatrix.html"><code>invHilbertMatrix</code></a></p>
 <p>Hadamard matrix of order <code>n</code> by the Sylvester construction.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>n</code> must be a power of 2.</li><li><code>normalized</code> (default <code>false</code>) divides every entry by <code>sqrt(n)</code>.</li><li><code>order</code> is <code>'natural'</code> (default), <code>'sequency'</code>/<code>'walsh'</code>, or <code>'dyadic'</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">hadamardMatrix(2); // =&gt; [[1, 1], [1, -1]]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">hadamardMatrix(2, { normalized: true }); // =&gt; [[0.7071067811865475, 0.7071067811865475], [0.7071067811865475, -0.7071067811865475]]</code></pre>
-<h2>See Also</h2>
-<p><code>HadamardMatrix</code>, <code>dftMatrix</code>, and <code>helmertMatrix</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="HadamardMatrix.html"><code>HadamardMatrix</code></a>, <a href="dftMatrix.html"><code>dftMatrix</code></a>, and <a href="helmertMatrix.html"><code>helmertMatrix</code></a>.</p>
 </div>
 </body>
 </html>

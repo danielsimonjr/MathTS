@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>@danielsimonjr/mathts-algebra — MathTS Reference</title>
+<style>
+:root { --bg: #f2f4f8; --surface: #eff0f1; --surface-active: #d6d8da; --border: #c5c7c9;
+  --text: #222; --text-strong: #000; --text2: #5e5e5e; --accent: #1f70c2; --focus: #3584e4;
+  --green: #108024; --purple: #572be7; --orange: #a55c0e; --pink: #be3989; --red: #cf222e;
+  --code-bg: #eff0f1; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg: #2b2e33; --surface: #1e2024; --surface-active: #5d5d6a; --border: #9096a2;
+  --text: #f5f5f5; --text-strong: #fff; --text2: #dddddd; --accent: #00aff4; --focus: #4c97f2;
+  --green: #6cff87; --purple: #a280ff; --orange: #e07d13; --pink: #ff4db8; --red: #ff6b6b;
+  --code-bg: #1e2024; color-scheme: dark; } }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; font-size: 16px; background: var(--bg); color: var(--text); line-height: 1.6; }
+h1, h2, h3 { line-height: 1.2; color: var(--text-strong); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+*:focus-visible { outline: 2px solid var(--focus); }
+code, pre, .mono { font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+code { background: var(--code-bg); padding: 0.2em 0.4em; border-radius: 0.8em; font-size: 0.875rem; }
+.search-box { width: 100%; padding: 0.6rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 0.8em; color: var(--text); font-size: 1rem; margin: 1.5rem 0; }
+.search-box:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
+header { border-bottom: 1px solid var(--border); }
+footer { margin-top: 3rem; padding: 1rem 0; border-top: 1px solid var(--border); color: var(--text2); font-size: 0.85rem; text-align: center; }
+.container { max-width: 960px; margin: 0 auto; padding: 2rem; }
+header { padding-bottom: 1rem; margin-bottom: 2rem; }
+h1 { font-size: 1.75rem; font-weight: 600; }
+h1 span { color: var(--accent); }
+.breadcrumb { font-size: 0.85rem; color: var(--text2); margin-bottom: 0.5rem; }
+.breadcrumb a { color: var(--accent); text-decoration: none; }
+.cat-desc { color: var(--text2); margin-top: 0.5rem; }
+.cat-count { color: var(--text2); font-size: 0.75rem; font-weight: 400; }
+.func-card { background: var(--bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 1.25rem; margin-bottom: 1rem; }
+.func-card:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.func-name { font-size: 1.15rem; font-weight: 700; color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+.func-name a { color: inherit; }
+.func-desc { margin: 0.5rem 0; color: var(--text); }
+.func-section { margin-top: 0.75rem; }
+.func-section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text2); letter-spacing: 0.05em; margin-bottom: 0.25rem; }
+.example { background: var(--code-bg); border: 1px solid var(--border); padding: 10px; border-radius: 0.8em; font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; font-size: 0.875rem; margin-top: 0.25rem; color: var(--text); white-space: pre-wrap; }
+.meta { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.85rem; margin-top: 0.5rem; }
+.meta .k { color: var(--text2); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; margin-right: 0.35rem; }
+.types { color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+.accel { color: var(--orange); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+.undocumented { color: var(--text2); font-style: italic; }
+.prose { color: var(--text2); }
+h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div class="breadcrumb"><a href="../index.html">MathTS Reference</a> &rsaquo; @danielsimonjr/mathts-algebra</div>
+  <h1><span>@danielsimonjr/mathts-algebra</span> (36)</h1>
+  <p class="cat-desc">Exact algebra, tableaux, groups and posets</p>
+</header>
+
+<input type="text" class="search-box" aria-label="Filter @danielsimonjr/mathts-algebra" placeholder="Filter @danielsimonjr/mathts-algebra..." oninput="filterFuncs(this.value)">
+<h2 class="cat-heading" id="cat--root-">(root) <span class="cat-count">36</span></h2>
+<div class="func-card" id="abelianization" data-name="abelianization">
+  <div class="func-name"><a href="../reference/functions/algebra/(root)/a-p/abelianization.html">abelianization</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(group: GroupPresentation): AbelianInvariants</div>
+  </div>
+</div>
+<div class="func-card" id="addLaurent" data-name="addlaurent">
+  <div class="func-name"><a href="../reference/functions/algebra/(root)/a-p/addLaurent.html">addLaurent</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(a: LaurentPolynomial, b: LaurentPolynomial): LaurentPolynomial</div>
+  </div>
+</div>
+<div class="func-card" id="characterTable" data-name="charactertable">
+  <div class="func-name"><a href="../reference/functions/algebra/(root)/a-p/characterTable.html">characterTable</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(table: Table): ExactCharacterTable</div>
+  </div>
+</div>
+<div class="func-card" id="CyclotomicNumber" data-name="cyclotomicnumber">
+  <div class="func-name">CyclotomicNumber</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">new (order: number, coefficients: readonly Scalar[])</div>
+  </div>
+</div>
+<div class="func-card" id="divideLaurentExact" data-name="dividelaurentexact">
+  <div class="func-name"><a href="../reference/functions/algebra/(root)/a-p/divideLaurentExact.html">divideLaurentExact</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(a: LaurentPolynomial, b: LaurentPolynomial, ring?: 'Z' | 'Q'): LaurentPolynomial</div>
+  </div>
+</div>
+<div class="func-card" id="evaluateLaurent" data-name="evaluatelaurent">
+  <div class="func-name"><a href="../reference/functions/algebra/(root)/a-p/evaluateLaurent.html">evaluateLaurent</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(a: LaurentPolynomial, values: readonly (bigint | Fraction)[]): Fraction</div>
+  </div>
+</div>
+<div class="func-card" id="finitePoset" data-name="finiteposet">
+  <div class="func-name"><a href="../reference/functions/algebra/(root)/a-p/finitePoset.html">finitePoset</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(size: number, relations: readonly (readonly [number, number])[]): FinitePoset</div>
+  </div>
+</div>
+<div class="func-card" id="formatLaurent" data-name="formatlaurent">
+  <div class="func-name"><a href="../reference/functions/algebra/(root)/a-p/formatLaurent.html">formatLaurent</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(a: LaurentPolynomial): string</div>
+  </div>
+</div>
+<div class="func-card" id="freeReduce" data-name="freereduce">
+  <div class="func-name"><a href="../reference/functions/algebra/(root)/a-p/freeReduce.html">freeReduce</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(word: GroupWord): number[]</div>
+  </div>
+</div>
+<div class="func-card" id="hecke" data-name="hecke">
+  <div class="func-name"><a href="../reference/functions/algebra/(root)/a-p/hecke.html">hecke</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(strands: number, word?: readonly number[]): HeckeElement</div>
+  </div>
+</div>
+<div class="func-card" id="heckeBasis" data-name="heckebasis">
+  <div class="func-name"><a href="../reference/functions/algebra/(root)/a-p/heckeBasis.html">heckeBasis</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(strands: number): number[][]</div>
+  </div>
+</div>
+<div class="func-card" id="hookLengths" data-name="hooklengths">
+  <div class="func-name"><a href="../reference/functions/algebra/(root)/a-p/hookLengths.html">hookLengths</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(shape: readonly number[]): number[][]</div>
+  </div>
+</div>
+<div class="func-card" id="integerModuleMap" data-name="integermodulemap">
+  <div class="func-name"><a href="../reference/functions/algebra/(root)/a-p/integerModuleMap.html">integerModuleMap</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(matrix: readonly (readonly (bigint | number)[])[], sourceRank?: number): IntegerModuleMap</div>
+  </div>
+</div>
+<div class="func-card" id="inverseRsk" data-name="inversersk">
+  <div class="func-name"><a href="../reference/functions/algebra/(root)/a-p/inverseRsk.html">inverseRsk</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(insertion: YoungTableau, recording: YoungTableau): { top: number[]; bottom: number[]; }</div>
+  </div>
+</div>
+<div class="func-card" id="jonesWenzl" data-name="joneswenzl">
+  <div class="func-name"><a href="../reference/functions/algebra/(root)/a-p/jonesWenzl.html">jonesWenzl</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(strands: number): TemperleyLiebElement</div>
+  </div>
+</div>
+<div class="func-card" id="kostkaNumber" data-name="kostkanumber">
+  <div class="func-name"><a href="../reference/functions/algebra/(root)/a-p/kostkaNumber.html">kostkaNumber</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(shape: readonly number[], weight: readonly number[]): bigint</div>
+  </div>
+</div>
+<div class="func-card" id="laurent" data-name="laurent">
+  <div class="func-name"><a href="../reference/functions/algebra/(root)/a-p/laurent.html">laurent</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(variables: readonly string[], terms: Iterable&lt;LaurentTerm&gt;): LaurentPolynomial</div>
+  </div>
+</div>
+<div class="func-card" id="littlewoodRichardson" data-name="littlewoodrichardson">
+  <div class="func-name"><a href="../reference/functions/algebra/(root)/a-p/littlewoodRichardson.html">littlewoodRichardson</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(left: readonly number[], right: readonly number[], outer: readonly number[]): bigint</div>
+  </div>
+</div>
+<div class="func-card" id="lowIndexSubgroups" data-name="lowindexsubgroups">
+  <div class="func-name"><a href="../reference/functions/algebra/(root)/a-p/lowIndexSubgroups.html">lowIndexSubgroups</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(group: GroupPresentation, maxIndex: number): LowIndexSubgroup[]</div>
+  </div>
+</div>
+<div class="func-card" id="multiplyHecke" data-name="multiplyhecke">
+  <div class="func-name"><a href="../reference/functions/algebra/(root)/a-p/multiplyHecke.html">multiplyHecke</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(a: HeckeElement, b: HeckeElement): HeckeElement</div>
+  </div>
+</div>
+<div class="func-card" id="multiplyLaurent" data-name="multiplylaurent">
+  <div class="func-name"><a href="../reference/functions/algebra/(root)/a-p/multiplyLaurent.html">multiplyLaurent</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(a: LaurentPolynomial, b: LaurentPolynomial): LaurentPolynomial</div>
+  </div>
+</div>
+<div class="func-card" id="multiplyTemperleyLieb" data-name="multiplytemperleylieb">
+  <div class="func-name"><a href="../reference/functions/algebra/(root)/a-p/multiplyTemperleyLieb.html">multiplyTemperleyLieb</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(a: TemperleyLiebElement, b: TemperleyLiebElement): TemperleyLiebElement</div>
+  </div>
+</div>
+<div class="func-card" id="ocneanuTrace" data-name="ocneanutrace">
+  <div class="func-name"><a href="../reference/functions/algebra/(root)/a-p/ocneanuTrace.html">ocneanuTrace</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(element: HeckeElement): Poly</div>
+  </div>
+</div>
+<div class="func-card" id="presentedWordIdentity" data-name="presentedwordidentity">
+  <div class="func-name"><a href="../reference/functions/algebra/(root)/a-p/presentedWordIdentity.html">presentedWordIdentity</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(group: GroupPresentation, word: GroupWord, limit?: number): boolean | 'unknown'</div>
+  </div>
+</div>
+<div class="func-card" id="quantumBinomial" data-name="quantumbinomial">
+  <div class="func-name"><a href="../reference/functions/algebra/(root)/q-t/quantumBinomial.html">quantumBinomial</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(n: number, k: number): LaurentPolynomial</div>
+  </div>
+</div>
+<div class="func-card" id="quantumFactorial" data-name="quantumfactorial">
+  <div class="func-name"><a href="../reference/functions/algebra/(root)/q-t/quantumFactorial.html">quantumFactorial</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(n: number): LaurentPolynomial</div>
+  </div>
+</div>
+<div class="func-card" id="quantumInteger" data-name="quantuminteger">
+  <div class="func-name"><a href="../reference/functions/algebra/(root)/q-t/quantumInteger.html">quantumInteger</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(n: number): LaurentPolynomial</div>
+  </div>
+</div>
+<div class="func-card" id="rsk" data-name="rsk">
+  <div class="func-name"><a href="../reference/functions/algebra/(root)/q-t/rsk.html">rsk</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(first: readonly number[], second?: readonly number[]): { insertion: number[][]; recording: number[][]; }</div>
+  </div>
+</div>
+<div class="func-card" id="schurPolynomial" data-name="schurpolynomial">
+  <div class="func-name"><a href="../reference/functions/algebra/(root)/q-t/schurPolynomial.html">schurPolynomial</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(shape: readonly number[], variables: readonly string[]): LaurentPolynomial</div>
+  </div>
+</div>
+<div class="func-card" id="semistandardTableaux" data-name="semistandardtableaux">
+  <div class="func-name"><a href="../reference/functions/algebra/(root)/q-t/semistandardTableaux.html">semistandardTableaux</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(shape: readonly number[], alphabet: number): number[][][]</div>
+  </div>
+</div>
+<div class="func-card" id="standardTableauCount" data-name="standardtableaucount">
+  <div class="func-name"><a href="../reference/functions/algebra/(root)/q-t/standardTableauCount.html">standardTableauCount</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(shape: readonly number[]): bigint</div>
+  </div>
+</div>
+<div class="func-card" id="standardTableaux" data-name="standardtableaux">
+  <div class="func-name"><a href="../reference/functions/algebra/(root)/q-t/standardTableaux.html">standardTableaux</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(shape: readonly number[]): number[][][]</div>
+  </div>
+</div>
+<div class="func-card" id="subtractLaurent" data-name="subtractlaurent">
+  <div class="func-name"><a href="../reference/functions/algebra/(root)/q-t/subtractLaurent.html">subtractLaurent</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(a: LaurentPolynomial, b: LaurentPolynomial): LaurentPolynomial</div>
+  </div>
+</div>
+<div class="func-card" id="temperleyLieb" data-name="temperleylieb">
+  <div class="func-name"><a href="../reference/functions/algebra/(root)/q-t/temperleyLieb.html">temperleyLieb</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(strands: number, word?: readonly number[]): TemperleyLiebElement</div>
+  </div>
+</div>
+<div class="func-card" id="temperleyLiebBasis" data-name="temperleyliebbasis">
+  <div class="func-name"><a href="../reference/functions/algebra/(root)/q-t/temperleyLiebBasis.html">temperleyLiebBasis</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(strands: number): number[][]</div>
+  </div>
+</div>
+<div class="func-card" id="toddCoxeter" data-name="toddcoxeter">
+  <div class="func-name"><a href="../reference/functions/algebra/(root)/q-t/toddCoxeter.html">toddCoxeter</a></div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">(group: GroupPresentation, subgroup?: readonly GroupWord[], limit?: number): CosetAction</div>
+  </div>
+</div>
+
+<footer>
+  <p>Generated 2026-12-26 from <a href="../API.html">the MathTS API index</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
+</footer>
+</div>
+<script>
+function filterFuncs(value) {
+  const q = value.toLowerCase();
+  document.querySelectorAll('.func-card').forEach(card => {
+    card.style.display = (!q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

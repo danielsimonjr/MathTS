@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">control</a> &rsaquo; dimpulse</div>
 </header>
-<h1>dimpulse</h1>
+<h1 id="dimpulse">dimpulse</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/control/simulation.ts"><code>functions/src/control/simulation.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">dimpulse(system: LtiModelInput, opts: TimeResponseOptions = {}): ControlTimeResponseResult</code></pre>
 <p><strong>See Also:</strong> <a href="dlsim.html"><code>dlsim</code></a> · <a href="dstep.html"><code>dstep</code></a> · <a href="../i-k/impulse.html"><code>impulse</code></a> · <a href="../i-k/initial.html"><code>initial</code></a> · <a href="../l-m/lsim.html"><code>lsim</code></a> · <a href="../l-m/lsiminfo.html"><code>lsiminfo</code></a> · <a href="../s-1/stateResponse.html"><code>stateResponse</code></a> · <a href="../s-1/step.html"><code>step</code></a></p>
 <p>Discrete-time unit pulse response.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The input is <code>1</code> at the first sample and <code>0</code> afterwards, which is the discrete counterpart of an impulse.</li><li><code>opts</code> sets the time vector, the number of samples (<code>n</code>, default <code>100</code>), the initial state and the input channel.</li><li>Returns <code>{ t, y, x }</code>.</li><li>A continuous-time model throws <code>RangeError</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">dimpulse(dlti([0.5], [1, -0.5], { dt: 0.1 }), { n: 3 }).y.length; // =&gt; 3</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="dstep.html"><code>dstep</code></a>, <a href="dlsim.html"><code>dlsim</code></a>, <a href="../i-k/impulse.html"><code>impulse</code></a>.</p>
 </div>
 </body>

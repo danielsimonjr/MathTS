@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; PCAvariance</div>
 </header>
-<h1>PCAvariance</h1>
+<h1 id="pcavariance">PCAvariance</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/regression-fits/nipals.ts"><code>functions/src/numeric/regression-fits/nipals.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">PCAvariance(nipals: NipalsResult): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../n/Nipals.html"><code>Nipals</code></a> · <a href="../n/Nipals2.html"><code>Nipals2</code></a> · <a href="PCAeigenvals.html"><code>PCAeigenvals</code></a> · <a href="../l-1/loadings.html"><code>loadings</code></a> · <a href="../s-1/scores.html"><code>scores</code></a></p>
 <p>Explained variance shares of a PCA (Mathcad <code>PCAvariance</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>PCAvariance(nipals)</code> returns, per component, the fraction of the total variance it explains; the shares sum to at most 1 over all directions.</li><li>The argument is the <code>Nipals</code> result object.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>An aligned 2-D data set splits its variance evenly over one component:</p>
 <pre><code class="language-ts">PCAvariance(
   Nipals(
@@ -72,7 +72,7 @@ th { background: var(--surface); }
     1
   )
 ); // =&gt; [0.5]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../n/Nipals.html"><code>Nipals</code></a> builds the analysis, and <a href="PCAeigenvals.html"><code>PCAeigenvals</code></a> carries the raw eigenvalues.</p>
 </div>
 </body>

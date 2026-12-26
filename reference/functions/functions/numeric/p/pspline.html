@@ -48,9 +48,9 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; pspline</div>
 </header>
-<h1>pspline</h1>
+<h1 id="pspline">pspline</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/cubic-splines.ts"><code>functions/src/numeric/splines-and-interpolation/cubic-splines.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/numeric/splines-and-interpolation/cubic-splines.ts"><code>signal/src/numeric/splines-and-interpolation/cubic-splines.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">pspline(x: SplineVectorInput, y: SplineVectorInput): MathcadSplineEvaluator
@@ -58,17 +58,16 @@ pspline(x: SplineVectorInput, y: SplineVectorInput, xq: number): number
 pspline(x: SplineVectorInput, y: SplineVectorInput, xq: SplineVectorInput): number[]
 pspline(x: NumericOrUnitVector, y: NumericOrUnitVector): UnitSplineEvaluator
 pspline(x: NumericOrUnitVector, y: NumericOrUnitVector, xq: NumericOrUnit): NumericOrUnit
-pspline(x: NumericOrUnitVector, y: NumericOrUnitVector, xq: NumericOrUnitVector): NumericOrUnit[]
-pspline(x: SplineVectorInput | NumericOrUnitVector, y: SplineVectorInput | NumericOrUnitVector, xq?: number | SplineVectorInput | NumericOrUnit | NumericOrUnitVector): | MathcadSplineEvaluator | number | number[] | UnitSplineEvaluator | Numeric...</code></pre>
+pspline(x: NumericOrUnitVector, y: NumericOrUnitVector, xq: NumericOrUnitVector): NumericOrUnit[]</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/csape.html"><code>csape</code></a> · <a href="../c-1/csapi.html"><code>csapi</code></a> · <a href="../l-1/lspline.html"><code>lspline</code></a> · <a href="../s-2/spline.html"><code>spline</code></a></p>
 <p>Mathcad parabolic-spline evaluator.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>pspline(vx, vy)</code> builds the smooth spline through the samples as a callable — the Mathcad <code>pspline</code> surface, sharing its machinery with <code>lspline</code>; <code>pspline(vx, vy, x)</code> evaluates at once, and unit samples carry into the values.</li><li>The callable is the object <code>interp</code> accepts in its Mathcad form.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">pspline([0, 1, 2, 3], [0, 1, 4, 9])(1.5); // =&gt; 2.25</code></pre>
-<h2>See Also</h2>
-<p><a href="../l-1/lspline.html"><code>lspline</code></a> is the natural-cubic sibling, and <code>interp</code>'s Mathcad form reads both.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../l-1/lspline.html"><code>lspline</code></a> is the natural-cubic sibling, and <a href="../i/interp.html"><code>interp</code></a>'s Mathcad form reads both.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; geometricTransformation</div>
 </header>
-<h1>geometricTransformation</h1>
+<h1 id="geometrictransformation">geometricTransformation</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/scene-transforms.ts"><code>geometry/src/regions/scene-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -61,10 +61,10 @@ geometricTransformation(target: readonly number[], transform: GeometricTransform
 geometricTransformation(target: readonly (readonly number[])[], transform: GeometricTransformInput): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/annotation.html"><code>annotation</code></a> · <a href="geometricAssertion.html"><code>geometricAssertion</code></a> · <a href="geometricSolveValues.html"><code>geometricSolveValues</code></a> · <a href="geometricStep.html"><code>geometricStep</code></a> · <a href="geometricTest.html"><code>geometricTest</code></a> · <a href="../i-l/inverseFunction.html"><code>inverseFunction</code></a> · <a href="../i-l/linearFractionalTransform.html"><code>linearFractionalTransform</code></a></p>
 <p>Apply a geometric transformation to points or regions (Mathematica <code>GeometricTransformation</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Targets: a point, a list of points (returned as a list of transformed points), or a region specification (returned with <code>kind = 'transformed'</code> carrying the source region and the matrix).</li><li>Transform inputs: a <code>LinearFractionalTransformObject</code>, a linear matrix, <code>{ matrix, translation }</code>, <code>{ forward, inverse }</code>, or a plain function.</li><li>The region path reuses the exact transformed-region machinery, so measures scale by <code>|det A|</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const g = geometricTransformation(
   [
     [0, 0],
@@ -78,15 +78,15 @@ geometricTransformation(target: readonly (readonly number[])[], transform: Geome
 );
 g[0]; // =&gt; [0, 0]
 g[2]; // =&gt; [0, 2]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const r = geometricTransformation(rectangle([0, 0], [1, 1]), [
   [2, 0],
   [0, 2],
 ]);
 r.kind; // =&gt; &quot;transformed&quot;
 r.measure(); // =&gt; 4</code></pre>
-<h2>See Also</h2>
-<p><code>TransformedRegion</code>, <code>linearFractionalTransform</code>, and <code>transformationFunction</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../t-y/TransformedRegion.html"><code>TransformedRegion</code></a>, <a href="../i-l/linearFractionalTransform.html"><code>linearFractionalTransform</code></a>, and <a href="../t-y/transformationFunction.html"><code>transformationFunction</code></a>.</p>
 </div>
 </body>
 </html>

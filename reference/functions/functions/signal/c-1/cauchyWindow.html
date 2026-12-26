@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; cauchyWindow</div>
 </header>
-<h1>cauchyWindow</h1>
+<h1 id="cauchywindow">cauchyWindow</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/windows-waveforms/windows-extra-families.ts"><code>functions/src/signal/windows-waveforms/windows-extra-families.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/windows-waveforms/windows-extra-families.ts"><code>signal/src/signal/windows-waveforms/windows-extra-families.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">cauchyWindow(n: number, alpha: number = 3, opts?: WindowOptions): number[]</code></pre>
+<pre><code class="language-ts">cauchyWindow(n: number, alpha?: number, opts?: WindowOptions): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/barthann.html"><code>barthann</code></a> · <a href="../b-1/barthannwin.html"><code>barthannwin</code></a> · <a href="../b-1/bartlettHannWindow.html"><code>bartlettHannWindow</code></a> · <a href="../b-1/blackmanNuttallWindow.html"><code>blackmanNuttallWindow</code></a> · <a href="chebwin.html"><code>chebwin</code></a> · <a href="../c-2/connesWindow.html"><code>connesWindow</code></a> · <a href="../c-2/costaper.html"><code>costaper</code></a> · <a href="../d-2/dirichletWindow.html"><code>dirichletWindow</code></a></p>
 <p>Cauchy (Abel) window on the Wolfram domain.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>cauchyWindow(n, alpha?, opts?)</code> samples the window <code>1 / (1 + (2 alpha x)^2)</code> on <code>[-1/2, 1/2]</code> as the Wolfram Language does, with <code>alpha</code> (default 3).</li><li><code>opts</code> carries <code>sym</code> (default <code>true</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">cauchyWindow(5).length; // =&gt; 5</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../p-1/poissonWindow.html"><code>poissonWindow</code></a> decays exponentially instead.</p>
 </div>
 </body>

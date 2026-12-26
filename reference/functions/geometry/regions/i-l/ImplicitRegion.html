@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; ImplicitRegion</div>
 </header>
-<h1>ImplicitRegion</h1>
+<h1 id="implicitregion">ImplicitRegion</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/primitives.ts"><code>geometry/src/regions/primitives.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">ImplicitRegion(predicate: (point: readonly number[]) =&gt; boolean, boundsInput: RegionBounds | readonly (readonly [number, number])[], options?: ImplicitRegionOptions): RegionObject</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/Ball.html"><code>Ball</code></a> · <a href="../c/Circle.html"><code>Circle</code></a> · <a href="../d-f/Disk.html"><code>Disk</code></a> · <a href="../g-h/HalfLine.html"><code>HalfLine</code></a> · <a href="InfiniteLine.html"><code>InfiniteLine</code></a> · <a href="../m-n/MeshRegion.html"><code>MeshRegion</code></a> · <a href="../o-p/Polygon.html"><code>Polygon</code></a> · <a href="../r-1/RegularPolygon.html"><code>RegularPolygon</code></a></p>
 <p>Region defined implicitly by a membership predicate plus a bounding box (Mathematica <code>ImplicitRegion</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>contains(p)</code> is true for points inside the bounding box (with a <code>1e-12</code> tolerance) that satisfy the predicate.</li><li><code>measure()</code> estimates the measure by seeded Monte Carlo over the bounding box: <code>measureSamples</code> points (default <code>20000</code>), deterministic seed <code>seed</code> (default <code>1655</code>). The result is cached, so repeated calls return the same estimate.</li><li><code>signedDistance</code> uses the supplied <code>options.signedDistance</code> when given; otherwise it returns the distance to the bounding box outside it and <code>±1</code> inside according to the predicate.</li><li><code>boundaryMeasure()</code> is <code>NaN</code> — an implicit region does not expose a boundary measure.</li><li><code>bounds</code> are exactly the given bounding box.</li><li>Options: <code>{ signedDistance?, measureSamples?, seed? }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const unitDisk = ImplicitRegion(
   (p) =&gt; p[0] * p[0] + p[1] * p[1] &lt;= 1,
   [
@@ -69,7 +69,7 @@ th { background: var(--surface); }
 );
 unitDisk.dimension; // =&gt; 2
 unitDisk.contains([0, 0]); // =&gt; true</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">const unitDisk = ImplicitRegion(
   (p) =&gt; p[0] * p[0] + p[1] * p[1] &lt;= 1,
   [
@@ -79,10 +79,10 @@ unitDisk.contains([0, 0]); // =&gt; true</code></pre>
 );
 unitDisk.contains([2, 0]); // =&gt; false
 unitDisk.signedDistance([2, 0]); // =&gt; 1</code></pre>
-<h3>Possible Issues</h3>
+<h3 id="possible-issues">Possible Issues</h3>
 <ul><li>The Monte Carlo measure is an estimate, not an exact value; pass an exact <code>signedDistance</code> or use a mesh for exact measures.</li></ul>
-<h2>See Also</h2>
-<p><code>Disk</code>, <code>Ball</code>, and <code>regionConvert</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../d-f/Disk.html"><code>Disk</code></a>, <a href="../a-b/Ball.html"><code>Ball</code></a>, and <a href="../r-1/regionConvert.html"><code>regionConvert</code></a>.</p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; rootsShJacobi</div>
 </header>
-<h1>rootsShJacobi</h1>
+<h1 id="rootsshjacobi">rootsShJacobi</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/quadrature/shifted-gauss-nodes.ts"><code>functions/src/numeric/quadrature/shifted-gauss-nodes.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">rootsShJacobi(n: number, p: number, q: number): GaussRule</code></pre>
 <p><strong>See Also:</strong> <a href="../r-1/rootsChebys.html"><code>rootsChebys</code></a> · <a href="../r-1/rootsGegenbauer.html"><code>rootsGegenbauer</code></a> · <a href="../r-1/rootsGenlaguerre.html"><code>rootsGenlaguerre</code></a> · <a href="../r-1/rootsHermitenorm.html"><code>rootsHermitenorm</code></a> · <a href="../r-1/rootsShChebyt.html"><code>rootsShChebyt</code></a> · <a href="rootsShChebyu.html"><code>rootsShChebyu</code></a> · <a href="rootsShLegendre.html"><code>rootsShLegendre</code></a></p>
 <p>Shifted Jacobi rule on [0, 1].</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>rootsShJacobi(n, p, q)</code> returns the nodes and weights of the shifted Jacobi rule <code>G_n^(p, q)</code> with weight <code>(1 - x)^(p - q) x^(q - 1)</code> on <code>[0, 1]</code>, the SciPy <code>roots_sh_jacobi</code> convention.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Three nodes under the <code>p = 2, q = 3</code> weight:</p>
 <pre><code class="language-ts">rootsShJacobi(3, 3, 2).nodes; // =&gt; [0.17267316464601146, 0.5, 0.8273268353539885]</code></pre>
-<h2>See Also</h2>
-<p><code>rootsJacobi</code> is the [-1, 1] form, and <code>rootsShLegendre</code> is the plain shifted weight.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../r-1/rootsJacobi.html"><code>rootsJacobi</code></a> is the [-1, 1] form, and <a href="rootsShLegendre.html"><code>rootsShLegendre</code></a> is the plain shifted weight.</p>
 </div>
 </body>
 </html>

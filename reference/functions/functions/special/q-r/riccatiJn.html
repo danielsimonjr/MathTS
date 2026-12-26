@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">special</a> &rsaquo; riccatiJn</div>
 </header>
-<h1>riccatiJn</h1>
+<h1 id="riccatijn">riccatiJn</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/special/bessel/lambda-riccati-wright.ts"><code>functions/src/special/bessel/lambda-riccati-wright.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">riccatiJn(n: number, x: number): ValueDerivativeSequence</code></pre>
 <p><strong>See Also:</strong> <a href="../l/lmbda.html"><code>lmbda</code></a> · <a href="../l/logWrightBessel.html"><code>logWrightBessel</code></a> · <a href="riccatiYn.html"><code>riccatiYn</code></a></p>
 <p>Riccati-Bessel functions of the first kind <code>x j_k(x)</code> and their derivatives for <code>k = 0..n</code>.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>This is <code>scipy.special.riccati_jn(n, x)</code>: returns <code>[values, derivatives]</code>, each of length <code>n + 1</code>.</li><li><code>x = 0</code> gives all values <code>0</code> and a derivative <code>1</code> at order 0; a non-finite <code>x</code> gives all <code>NaN</code>. <code>x &lt; 0</code> carries the parity: <code>x j_k(x)</code> is odd for even <code>k</code> and vice versa.</li><li>Upward recurrence runs while <code>k &lt; x</code>; above the turning point the next ratio comes from its continued fraction (Miller's algorithm), so the values stay stable at large <code>n</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">riccatiJn(1, 1)[0][0]; // =&gt; 0.8414709848078965
 riccatiJn(1, 1)[1][0]; // =&gt; 0.5403023058681398</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">riccatiJn(1, 1)[0].length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="riccatiYn.html"><code>riccatiYn</code></a>.</p>
 </div>
 </body>

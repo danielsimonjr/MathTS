@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">tests-of-significance</a> &rsaquo; mahalanobis</div>
 </header>
-<h1>mahalanobis</h1>
+<h1 id="mahalanobis">mahalanobis</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/tests-of-significance/multivariate.ts"><code>statistics/src/tests-of-significance/multivariate.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">mahalanobis(uInput: ScientificVector, vInput: ScientificVector, covInput: NativeMatrixInput&lt;number[][]&gt;): f64</code></pre>
 <p><strong>See Also:</strong> <a href="hotellingT2.html"><code>hotellingT2</code></a></p>
 <p>Mahalanobis distance <code>sqrt((u - v)^T Sigma^-1 (u - v))</code> under a given covariance.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>mahalanobis(u, v, cov)</code> takes the covariance directly and inverts it internally; the dimensions of <code>u</code>, <code>v</code> and <code>cov</code> must match.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">mahalanobis(
   [1, 2],
   [2.5, 1],
@@ -68,7 +68,7 @@ th { background: var(--surface); }
     [0.5, 1],
   ]
 ); // =&gt; 1.8126539343499315</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="hotellingT2.html"><code>hotellingT2</code></a> aggregates the same quadratic form.</p>
 </div>
 </body>

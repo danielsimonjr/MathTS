@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; solveExact</div>
 </header>
-<h1>solveExact</h1>
+<h1 id="solveexact">solveExact</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/symbolic-core/solver.ts"><code>functions/src/cas/symbolic-core/solver.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,13 +56,13 @@ th { background: var(--surface); }
 <pre><code class="language-ts">solveExact(equation: unknown, varName: string, options: SolveExactOptions = {}): ExactSolution</code></pre>
 <p><strong>See Also:</strong> <a href="../i-1/implicitDiff.html"><code>implicitDiff</code></a> · <a href="solve-2.html"><code>solve</code></a> · <a href="../s-2/summation.html"><code>summation</code></a> · <a href="../s-3/symbolicProduct.html"><code>symbolicProduct</code></a> · <a href="../t-z/toRadicals-2.html"><code>toRadicals</code></a></p>
 <p>The principal exact roots of a periodic equation.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>solveExact(equation, variable, options?)</code> returns <code>{ roots, period }</code>: the principal roots as exact texts and the period of the solution family as text or <code>null</code>; <code>options.radicals: true</code> also runs the general exact solver (polynomials with a radical form, functions of the variable, sums of sines and cosines, <code>lambertW</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">solveExact('sin(x) = 1/2', 'x').period; // =&gt; '2*pi'</code></pre>
-<h2>See Also</h2>
-<p><code>solve</code>, <a href="Solve.html"><code>Solve</code></a>, <a href="../t-z/ToRadicals.html"><code>ToRadicals</code></a></p>
+<h2 id="see-also">See Also</h2>
+<p><a href="solve-2.html"><code>solve</code></a>, <a href="Solve.html"><code>Solve</code></a>, <a href="../t-z/ToRadicals.html"><code>ToRadicals</code></a></p>
 </div>
 </body>
 </html>

@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">matlab-procedures</a> &rsaquo; iwishrnd</div>
 </header>
-<h1>iwishrnd</h1>
+<h1 id="iwishrnd">iwishrnd</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/matlab-procedures/matrix-and-johnson-draws.ts"><code>statistics/src/matlab-procedures/matrix-and-johnson-draws.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">iwishrnd(tau: readonly (readonly number[])[], df: number, options?: StreamOptions): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="johnsrnd.html"><code>johnsrnd</code></a></p>
 <p>Random matrix from the inverse Wishart distribution.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>iwishrnd(tau, df, options?)</code> draws with the Bartlett factorization; <code>tau</code> must be a symmetric positive definite <code>p x p</code> scale matrix and <code>df</code> finite and above <code>p - 1</code>.</li><li>Its inverse has the Wishart distribution with scale <code>inv(tau)</code>, and the mean of a draw is <code>tau / (df - p - 1)</code>; <code>seed</code> or <code>stream</code> selects the randomness.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const w = iwishrnd(
   [
     [2, 0.5],
@@ -70,7 +70,7 @@ th { background: var(--surface); }
 );
 w.length; // =&gt; 2
 w[0][1] === w[1][0]; // =&gt; true</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../../spatial-statistics/c-s/covarianceFunction.html"><code>covarianceFunction</code></a> builds a covariance kernel instead of one draw.</p>
 </div>
 </body>

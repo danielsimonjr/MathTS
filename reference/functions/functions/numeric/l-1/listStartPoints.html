@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; listStartPoints</div>
 </header>
-<h1>listStartPoints</h1>
+<h1 id="liststartpoints">listStartPoints</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/global-search/multi-start.ts"><code>functions/src/numeric/global-search/multi-start.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,14 +56,14 @@ th { background: var(--surface); }
 <pre><code class="language-ts">listStartPoints(set: StartPointSet, problem?: OptimProblemStructure): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../r-2/run.html"><code>run</code></a></p>
 <p>Start-point sets for multi-start searches (Wolfram <code>listStartPoints</code> convention).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>listStartPoints(set, problem?)</code> expands the start-point set — <code>RandomStartPointSet</code> (uniform draws inside the problem bounds, count <code>numStartPoints</code>, optional <code>seed</code>) or <code>CustomStartPointSet</code> (fixed points) — into one row per start point; a <code>CustomStartPointSet</code> needs no problem.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A fixed two-point set:</p>
 <pre><code class="language-ts">listStartPoints(new CustomStartPointSet([[0], [1]])).length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
-<p><code>brute</code> and <code>direct</code> grid the box instead of sampling starts.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../b-1/brute.html"><code>brute</code></a> and <a href="../d/direct.html"><code>direct</code></a> grid the box instead of sampling starts.</p>
 </div>
 </body>
 </html>

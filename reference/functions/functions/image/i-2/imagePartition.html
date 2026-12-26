@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imagePartition</div>
 </header>
-<h1>imagePartition</h1>
+<h1 id="imagepartition">imagePartition</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/image-frames.ts"><code>functions/src/image/img-objects/image-frames.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/image-frames.ts"><code>image/src/img-objects/image-frames.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">imagePartition&lt;T extends RasterImage&gt;(image: T, size: number | readonly [number, number], offset: number | readonly [number, number] = size): T[][]</code></pre>
+<pre><code class="language-ts">imagePartition&lt;T extends RasterImage&gt;(image: T, size: number | readonly [number, number], offset?: number | readonly [number, number]): T[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/borderDimensions.html"><code>borderDimensions</code></a> · <a href="../i-1/imageAssemble.html"><code>imageAssemble</code></a> · <a href="../i-1/imageCompose.html"><code>imageCompose</code></a> · <a href="../i-1/imageCrop.html"><code>imageCrop</code></a> · <a href="imagePad.html"><code>imagePad</code></a> · <a href="imageReflect.html"><code>imageReflect</code></a> · <a href="imageResize.html"><code>imageResize</code></a> · <a href="../i-3/imageTake.html"><code>imageTake</code></a></p>
 <p>Cuts an image into tiles (Wolfram <code>ImagePartition</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imagePartition(image, size, offset?)</code> walks tiles of <code>[width, height]</code> (or a square size) with step <code>offset</code> (default the size) from the top-left; tiles that do not fit are dropped.</li><li>The grid rows come from the top, and <a href="../i-1/imageAssemble.html"><code>imageAssemble</code></a> can join them again.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>A 2x2 image splits into four 1x1 tiles (two rows).</p>
 <pre><code class="language-ts">imagePartition(
   [
@@ -68,7 +68,7 @@ th { background: var(--surface); }
   ],
   [1, 1]
 ).length; // =&gt; 2</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-1/imageAssemble.html"><code>imageAssemble</code></a> inverts the cut.</p>
 </div>
 </body>

@@ -48,18 +48,18 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; imlincomb</div>
 </header>
-<h1>imlincomb</h1>
+<h1 id="imlincomb">imlincomb</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-enhance/arithmetic.ts"><code>functions/src/image/img-enhance/arithmetic.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-enhance/arithmetic.ts"><code>image/src/img-enhance/arithmetic.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">imlincomb(terms: readonly LinearCombTerm[], offset: number = 0, options: ImageArithmeticOptions = {}): NDImage</code></pre>
-<p><strong>See Also:</strong> <a href="../i-1/imabsdiff.html"><code>imabsdiff</code></a> · <a href="../i-1/imadd.html"><code>imadd</code></a> · <a href="../i-3/imapplymatrix.html"><code>imapplymatrix</code></a> · <a href="../i-3/imcomplement.html"><code>imcomplement</code></a> · <a href="../i-3/imdivide.html"><code>imdivide</code></a> · <a href="immultiply.html"><code>immultiply</code></a> · <a href="../i-5/imsubtract.html"><code>imsubtract</code></a> · <a href="../i-5/intlut.html"><code>intlut</code></a></p>
+<pre><code class="language-ts">imlincomb(terms: readonly LinearCombTerm[], offset?: number, options?: ImageArithmeticOptions): NDImage</code></pre>
+<p><strong>See Also:</strong> <a href="../i-1/imabsdiff.html"><code>imabsdiff</code></a> · <a href="../i-1/imadd.html"><code>imadd</code></a> · <a href="../i-3/imapplymatrix.html"><code>imapplymatrix</code></a> · <a href="../i-3/imcomplement.html"><code>imcomplement</code></a> · <a href="imdivide.html"><code>imdivide</code></a> · <a href="immultiply.html"><code>immultiply</code></a> · <a href="../i-5/imsubtract.html"><code>imsubtract</code></a> · <a href="../i-5/intlut.html"><code>intlut</code></a></p>
 <p>Linear combination of images with one final rounding and saturation (MATLAB <code>imlincomb</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>imlincomb(terms, offset?, options?)</code> accumulates <code>sum(weight * image) + offset</code> in double precision across all terms and applies <code>options.dtype</code> rounding and saturation once at the end.</li><li><code>terms</code> is a non-empty array of <code>{ weight, image }</code> objects with identical shapes; a mismatch throws and so does an empty array.</li><li>A single intermediate saturation, as opposed to chaining <a href="../i-1/imadd.html"><code>imadd</code></a> calls, avoids rounding error stacking.</li><li>A scalar weight and image shape of any rank are allowed; the offset must be finite.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">imlincomb([
   {
     weight: 0.5,
@@ -76,7 +76,7 @@ th { background: var(--surface); }
     ],
   },
 ]); // =&gt; [[2,3],[4,5]]</code></pre>
-<h3>Options</h3>
+<h3 id="options">Options</h3>
 <p>The offset is added before the single saturation step.</p>
 <pre><code class="language-ts">imlincomb(
   [
@@ -104,7 +104,7 @@ th { background: var(--surface); }
   0,
   { dtype: 'uint8' }
 ); // =&gt; [[100,200],[255,255]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p>The two-operand pair <a href="../i-1/imadd.html"><code>imadd</code></a> and <a href="../i-4/immultiply.html"><code>immultiply</code></a> saturate at each step; <a href="../i-3/imapplymatrix.html"><code>imapplymatrix</code></a> is the channel-mixing variant.</p>
 </div>
 </body>

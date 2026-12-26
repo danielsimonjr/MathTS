@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; coplanarPoints</div>
 </header>
-<h1>coplanarPoints</h1>
+<h1 id="coplanarpoints">coplanarPoints</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/triangles-spheres-predicates.ts"><code>geometry/src/regions/triangles-spheres-predicates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">coplanarPoints(points: readonly (readonly number[])[], tol?: number): boolean</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/aasTriangle.html"><code>aasTriangle</code></a> · <a href="../a-b/asaTriangle.html"><code>asaTriangle</code></a> · <a href="canonicalizePolygon.html"><code>canonicalizePolygon</code></a> · <a href="circleThrough.html"><code>circleThrough</code></a> · <a href="circumscribedBall.html"><code>circumscribedBall</code></a> · <a href="circumsphere.html"><code>circumsphere</code></a> · <a href="collinearPoints.html"><code>collinearPoints</code></a> · <a href="crossingCount.html"><code>crossingCount</code></a></p>
 <p>Whether a point list lies in one plane (Mathematica <code>CoplanarPoints</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>In 3-D with <code>tol === 0</code> the exact robust <code>orient3D</code> predicate decides; general dimensions test affine rank <code>&lt;= 2</code> through modified Gram–Schmidt orthonormalization.</li><li>The tolerance is relative (default <code>1e-12</code>); up to four points are trivially coplanar.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">coplanarPoints([
   [0, 0, 0],
   [1, 0, 0],
@@ -72,8 +72,8 @@ coplanarPoints([
   [0, 1, 0],
   [0, 0, 1],
 ]); // =&gt; false</code></pre>
-<h2>See Also</h2>
-<p><code>collinearPoints</code>, <code>infinitePlane</code>, and <code>infinitePlane</code> input checks.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="collinearPoints.html"><code>collinearPoints</code></a>, <a href="../i-l/infinitePlane.html"><code>infinitePlane</code></a>, and <a href="../i-l/infinitePlane.html"><code>infinitePlane</code></a> input checks.</p>
 </div>
 </body>
 </html>

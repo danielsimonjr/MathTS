@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; zpklp2mbc</div>
 </header>
-<h1>zpklp2mbc</h1>
+<h1 id="zpklp2mbc">zpklp2mbc</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/frequency-transforms/zpk-transforms.ts"><code>functions/src/signal/frequency-transforms/zpk-transforms.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/frequency-transforms/zpk-transforms.ts"><code>signal/src/signal/frequency-transforms/zpk-transforms.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">zpklp2mbc(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: readonly number[]): MappedZpk&lt;Complex&gt;</code></pre>
 <p><strong>See Also:</strong> <a href="zpkbpc2bpc.html"><code>zpkbpc2bpc</code></a> · <a href="zpkftransf.html"><code>zpkftransf</code></a> · <a href="zpklp2bp.html"><code>zpklp2bp</code></a> · <a href="zpklp2bpc.html"><code>zpklp2bpc</code></a> · <a href="zpklp2bs.html"><code>zpklp2bs</code></a> · <a href="zpklp2bsc.html"><code>zpklp2bsc</code></a> · <a href="zpklp2hp.html"><code>zpklp2hp</code></a> · <a href="zpklp2lp.html"><code>zpklp2lp</code></a></p>
 <p>ZPK lowpass to complex multiband.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>zpklp2mbc(z, p, k, wo, wt)</code> maps the prototype to the complex multiband of the pair edges (MATLAB <code>zpklp2mbc</code>).</li><li>The result is <code>{ z, p, k, allpassNum, allpassDen }</code>.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">zpklp2mbc([], [-1], 1, 0.25, [0.2, 0.4]).p.length; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="zpklp2mb.html"><code>zpklp2mb</code></a> is the real form.</p>
 </div>
 </body>

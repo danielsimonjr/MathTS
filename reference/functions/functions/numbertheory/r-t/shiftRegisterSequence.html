@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; shiftRegisterSequence</div>
 </header>
-<h1>shiftRegisterSequence</h1>
+<h1 id="shiftregistersequence">shiftRegisterSequence</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/sequences.ts"><code>functions/src/numbertheory/parity-1662/sequences.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,15 +58,15 @@ shiftRegisterSequence(spec: ShiftRegisterSpec, init?: readonly number[], length?
 shiftRegisterSequence(spec: number | ShiftRegisterSpec, lengthOrInit?: number | readonly number[], length?: number): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../c-e/cellularAutomaton.html"><code>cellularAutomaton</code></a> · <a href="../m-o/mersennePrimeExponent.html"><code>mersennePrimeExponent</code></a> · <a href="../m-o/mersennePrimeExponentQ.html"><code>mersennePrimeExponentQ</code></a> · <a href="../p-q/partitionsQ.html"><code>partitionsQ</code></a> · <a href="../p-q/perfectNumber.html"><code>perfectNumber</code></a> · <a href="../p-q/polygonalNumber.html"><code>polygonalNumber</code></a> · <a href="riemannR.html"><code>riemannR</code></a> · <a href="rudinShapiro.html"><code>rudinShapiro</code></a></p>
 <p>Generate a linear-feedback shift register sequence.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>shiftRegisterSequence(n)</code> produces a maximal-length binary sequence for register size <code>n</code>, seeded with <code>[0, ..., 0, 1]</code> and using a verified primitive polynomial.</li><li>The default length is <code>2^n - 1</code> for <code>n</code> from 1 to 32; an explicit length truncates or repeats the output.</li><li>A <code>{ n, taps, mod }</code> specification with optional initial state supports custom feedback polynomials and moduli.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">shiftRegisterSequence(3); // =&gt; [0, 0, 1, 1, 1, 0, 1]
 shiftRegisterSequence(4, 15); // =&gt; [0, 0, 0, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 1]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">shiftRegisterSequence({ n: 3, taps: [1, 3] }, [1, 0, 0], 7); // =&gt; [1, 0, 0, 1, 1, 1, 0]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../f-h/grayCode.html"><code>grayCode</code></a> for another binary sequence and <a href="../c-e/cellularAutomaton.html"><code>cellularAutomaton</code></a> for rule-based binary evolution.</p>
 </div>
 </body>

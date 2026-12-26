@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; pdepe</div>
 </header>
-<h1>pdepe</h1>
+<h1 id="pdepe">pdepe</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-solvers/pdepe.ts"><code>functions/src/pde/pde-solvers/pdepe.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">pdepe(m: 0 | 1 | 2, pdefun: PDEPeFun, icfun: PDEPeICFun, bcfun: PDEPeBCFun, xmesh: number[], tspan: number[], options?: PDEPeOptions): PDEPeResult</code></pre>
 <p><strong>See Also:</strong> <a href="pdeval.html"><code>pdeval</code></a></p>
 <p>Solves a 1-D parabolic-elliptic system with slab/cylindrical/spherical symmetry (MATLAB <code>pdepe</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>pdepe(m, pdefun, icfun, bcfun, xmesh, tspan, options?)</code> solves <code>c(x, t, u, ∂u/∂x) ∂u/∂t = x^-m ∂/∂x (x^m f) + s</code> — <code>m = 0</code> slab, <code>m = 1</code> cylindrical, <code>m = 2</code> spherical — on a strictly increasing grid <code>x</code> (<code>nx &gt;= 3</code>) with <code>nt &gt;= 2</code> output times.</li><li>Callbacks: <code>pdefun(x, t, u, dudx) =&gt; [c, f, s]</code>, <code>icfun(x) =&gt; u0</code>, <code>bcfun(xl, ul, xr, ur, t) =&gt; [pl, ql, pr, qr]</code> with <code>pl + ql · fL = 0</code> on the left and <code>pr + qr · fR = 0</code> on the right; nonlinear Dirichlet/Neumann/Robin forms are accepted.</li><li>Spatial discretization is the Skeel–Berzins conservative finite-volume scheme, exact at <code>x = 0</code> for <code>m = 1, 2</code>; the result <code>{ sol, u, x, t, m, numEquations }</code> stores <code>sol[time][position]</code> (one more axis per coupled equation).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const xmesh = Array.from({ length: 21 }, (_, i) =&gt; i / 20);
 const r = pdepe(
   0,
@@ -71,7 +71,7 @@ const r = pdepe(
 );
 r.x.length; // =&gt; 21
 r.sol[2].slice(0, 3).map((v) =&gt; Number(v.toFixed(3))); // =&gt; [0, 0.033, 0.066]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="pdeval.html"><code>pdeval</code></a> evaluates the solution off the input grid, and <a href="../m-n/numol.html"><code>numol</code></a> is the line-method solver for wider systems.</p>
 </div>
 </body>

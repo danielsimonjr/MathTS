@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">correlation-measures</a> &rsaquo; pearsonCorrelationTest</div>
 </header>
-<h1>pearsonCorrelationTest</h1>
+<h1 id="pearsoncorrelationtest">pearsonCorrelationTest</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/correlation-measures/association-tests.ts"><code>statistics/src/correlation-measures/association-tests.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,12 +56,12 @@ th { background: var(--surface); }
 <pre><code class="language-ts">pearsonCorrelationTest(x: Vec | VectorMatrix, y: Vec | VectorMatrix, opts?: PearsonCorrelationTestOptions): PearsonCorrelationTestResult</code></pre>
 <p><strong>See Also:</strong> <a href="../a-n/blomqvistBetaTest.html"><code>blomqvistBetaTest</code></a> · <a href="../a-n/chatterjeexi.html"><code>chatterjeexi</code></a> · <a href="../a-n/goodmanKruskalGammaTest.html"><code>goodmanKruskalGammaTest</code></a> · <a href="../a-n/hoeffdingDTest.html"><code>hoeffdingDTest</code></a> · <a href="../a-n/multiscaleGraphcorr.html"><code>multiscaleGraphcorr</code></a> · <a href="pointbiserialr.html"><code>pointbiserialr</code></a> · <a href="somersd.html"><code>somersd</code></a> · <a href="spearmanRankTest.html"><code>spearmanRankTest</code></a></p>
 <p>Pearson correlation test with an exact t form, or Fisher z for a hypothesized rho.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>pearsonCorrelationTest(x, y, opts?)</code> tests the coefficient against <code>rho0</code> (default 0, with the exact Beta/Student-t of df = n - 2); a nonzero <code>rho0</code> uses Fisher's z transformation, and the Fisher-z confidence interval comes back too.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">pearsonCorrelationTest([1, 2, 3, 4, 5], [2, 4, 6, 8, 10]).statistic; // =&gt; 1</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="pearsonr.html"><code>pearsonr</code></a> is the SciPy two-tailed form; <a href="../a-n/corrcoef.html"><code>corrcoef</code></a> is the matrix.</p>
 </div>
 </body>

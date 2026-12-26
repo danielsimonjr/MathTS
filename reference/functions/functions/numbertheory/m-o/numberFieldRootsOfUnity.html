@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numbertheory</a> &rsaquo; numberFieldRootsOfUnity</div>
 </header>
-<h1>numberFieldRootsOfUnity</h1>
+<h1 id="numberfieldrootsofunity">numberFieldRootsOfUnity</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numbertheory/parity-1662/number-field.ts"><code>functions/src/numbertheory/parity-1662/number-field.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,16 +56,16 @@ th { background: var(--surface); }
 <pre><code class="language-ts">numberFieldRootsOfUnity(field: NumberFieldSpec): AlgebraicNumber[]</code></pre>
 <p><strong>See Also:</strong> <a href="numberFieldClassNumber.html"><code>numberFieldClassNumber</code></a> · <a href="numberFieldDiscriminant.html"><code>numberFieldDiscriminant</code></a> · <a href="numberFieldFundamentalUnits.html"><code>numberFieldFundamentalUnits</code></a> · <a href="numberFieldIntegralBasis.html"><code>numberFieldIntegralBasis</code></a> · <a href="numberFieldNormRepresentatives.html"><code>numberFieldNormRepresentatives</code></a> · <a href="numberFieldRegulator.html"><code>numberFieldRegulator</code></a> · <a href="numberFieldSignature.html"><code>numberFieldSignature</code></a></p>
 <p>Return every root of unity contained in a number field.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>numberFieldRootsOfUnity(field)</code> returns the roots of unity as <code>AlgebraicNumber</code> values.</li><li>A field with a real embedding contains only <code>1</code> and <code>-1</code>; <code>Q(i)</code> has four and <code>Q(sqrt(-3))</code> has six.</li><li>Cyclotomic fields <code>Q(zeta_m)</code> contain all <code>lcm(2, m)</code> roots of unity.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">numberFieldRootsOfUnity([1, 0, 1]).length; // =&gt; 4
 numberFieldRootsOfUnity([3, 0, 1]).length; // =&gt; 6</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">numberFieldRootsOfUnity([-2, 0, 1]).length; // =&gt; 2
 numberFieldRootsOfUnity([1, 1, 1, 1, 1]).length; // =&gt; 10</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../r-t/rootOfUnityQ.html"><code>rootOfUnityQ</code></a> for testing one algebraic number and <a href="numberFieldSignature.html"><code>numberFieldSignature</code></a> for the real embeddings that restrict the roots.</p>
 </div>
 </body>

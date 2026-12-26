@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; DiagonalizableMatrixQ</div>
 </header>
-<h1>DiagonalizableMatrixQ</h1>
+<h1 id="diagonalizablematrixq">DiagonalizableMatrixQ</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/special-matrices/matrix-predicates.ts"><code>matrix/src/operations/special-matrices/matrix-predicates.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">DiagonalizableMatrixQ(A: ComplexOrRealMatrixInput, tol?: number): boolean</code></pre>
-<p><strong>See Also:</strong> <a href="../a-b/AntihermitianMatrixQ.html"><code>AntihermitianMatrixQ</code></a> · <a href="../a-b/AntisymmetricMatrixQ.html"><code>AntisymmetricMatrixQ</code></a> · <a href="DiagonalMatrixQ.html"><code>DiagonalMatrixQ</code></a> · <a href="../g-i/HermitianMatrixQ.html"><code>HermitianMatrixQ</code></a> · <a href="../g-i/IndefiniteMatrixQ.html"><code>IndefiniteMatrixQ</code></a> · <a href="../j-l/LowerTriangularMatrixQ.html"><code>LowerTriangularMatrixQ</code></a> · <a href="../m-n/NegativeDefiniteMatrixQ.html"><code>NegativeDefiniteMatrixQ</code></a> · <a href="../m-n/NegativeSemidefiniteMatrixQ.html"><code>NegativeSemidefiniteMatrixQ</code></a></p>
+<p><strong>See Also:</strong> <a href="../a-b/AntihermitianMatrixQ.html"><code>AntihermitianMatrixQ</code></a> · <a href="../a-b/AntisymmetricMatrixQ.html"><code>AntisymmetricMatrixQ</code></a> · <a href="DiagonalMatrixQ.html"><code>DiagonalMatrixQ</code></a> · <a href="../f-h/HermitianMatrixQ.html"><code>HermitianMatrixQ</code></a> · <a href="../i-j/IndefiniteMatrixQ.html"><code>IndefiniteMatrixQ</code></a> · <a href="../l/LowerTriangularMatrixQ.html"><code>LowerTriangularMatrixQ</code></a> · <a href="../n-o/NegativeDefiniteMatrixQ.html"><code>NegativeDefiniteMatrixQ</code></a> · <a href="../n-o/NegativeSemidefiniteMatrixQ.html"><code>NegativeSemidefiniteMatrixQ</code></a></p>
 <p>Test whether a matrix is diagonalizable over the complex numbers.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>DiagonalizableMatrixQ(A, tol?)</code> returns <code>true</code> when <code>A</code> has a full eigenbasis: for each eigenvalue, the geometric multiplicity (kernel dimension of <code>A - λI</code>) equals its algebraic multiplicity.</li><li>The test reads the complex eigenstructure; the input must be square and finite.</li></ul>
-<h2>Options</h2>
+<h2 id="options">Options</h2>
 <ul><li><code>tol</code> — comparison tolerance for the kernel-rank test.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">DiagonalizableMatrixQ([
   [2, 1],
   [1, 2],
@@ -70,8 +70,8 @@ DiagonalizableMatrixQ([
   [2, 1],
   [0, 2],
 ]); // =&gt; false</code></pre>
-<h2>See Also</h2>
-<p><a href="../j-l/JordanDecomposition.html"><code>JordanDecomposition</code></a> produces the Jordan form that makes the defect visible, and <a href="../e-f/eigvals.html"><code>eigvals</code></a> lists the eigenvalues.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../i-j/JordanDecomposition.html"><code>JordanDecomposition</code></a> produces the Jordan form that makes the defect visible, and <a href="../e/eigvals.html"><code>eigvals</code></a> lists the eigenvalues.</p>
 </div>
 </body>
 </html>

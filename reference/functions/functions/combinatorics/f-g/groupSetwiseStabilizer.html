@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">combinatorics</a> &rsaquo; groupSetwiseStabilizer</div>
 </header>
-<h1>groupSetwiseStabilizer</h1>
+<h1 id="groupsetwisestabilizer">groupSetwiseStabilizer</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/combinatorics/permutation-groups.ts"><code>functions/src/combinatorics/permutation-groups.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export · expression scope</p>
@@ -56,15 +56,15 @@ th { background: var(--surface); }
 <pre><code class="language-ts">groupSetwiseStabilizer(group: GroupInput, subset: readonly number[]): PermutationGroup</code></pre>
 <p><strong>See Also:</strong> <a href="../a-b/abelianGroup.html"><code>abelianGroup</code></a> · <a href="../a-b/alternatingGroup.html"><code>alternatingGroup</code></a> · <a href="../c-e/cyclicGroup.html"><code>cyclicGroup</code></a> · <a href="../c-e/dihedralGroup.html"><code>dihedralGroup</code></a> · <a href="groupActionBase.html"><code>groupActionBase</code></a> · <a href="groupCentralizer.html"><code>groupCentralizer</code></a> · <a href="groupElementFromWord.html"><code>groupElementFromWord</code></a> · <a href="groupElementPosition.html"><code>groupElementPosition</code></a></p>
 <p>Compute the subgroup that preserves a set of points as a set.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>groupSetwiseStabilizer(group, subset)</code> returns the elements that map <code>subset</code> to itself, allowing its points to permute.</li><li>It uses a base-prefixed BSGS backtrack search over the subset points, then adds the pointwise stabilizer.</li><li>An empty or full subset returns the whole group; a one-point subset returns the ordinary stabilizer.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">groupOrder(groupSetwiseStabilizer(symmetricGroup(4), [0, 1, 2])); // =&gt; 6n
 groupOrder(groupStabilizer(symmetricGroup(4), [0, 1, 2])); // =&gt; 1n</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">groupOrder(groupSetwiseStabilizer(symmetricGroup(4), [0, 1])); // =&gt; 4n</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="groupStabilizer.html"><code>groupStabilizer</code></a> for pointwise fixing and <a href="groupOrder.html"><code>groupOrder</code></a> for comparing the two subgroup sizes.</p>
 </div>
 </body>

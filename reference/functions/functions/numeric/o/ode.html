@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; ode</div>
 </header>
-<h1>ode</h1>
+<h1 id="ode">ode</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/ode-1634/ode-objects.ts"><code>functions/src/numeric/ode-1634/ode-objects.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,17 +58,16 @@ ode(fun: OdeRhs, jac?: OdeJacobianFn): ScipyOdeIntegrator
 ode(specOrFun: OdeObjectOptions | OdeRhs, jac?: OdeJacobianFn): MatlabOdeProblem | ScipyOdeIntegrator</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/complexOde.html"><code>complexOde</code></a></p>
 <p>Stateful ODE integrator in the SciPy style, or a MATLAB ODE problem builder.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>ode(fun, jac?)</code> builds a stateful integrator with the SciPy object API: <code>setIntegrator(name, params)</code> picks the method and tolerances, <code>setInitialValue(y0, t0)</code> seeds the state, and <code>integrate(t1)</code> advances, returning the state; <code>setFParams</code> and <code>setSolOut</code> carry extras.</li><li><code>ode({ ...spec })</code> with an options object instead builds a MATLAB <code>ode</code> problem structure for the object-form solvers.</li><li>The integrator reports its <code>t</code> and <code>y</code> as properties; a second argument <code>jac</code> supplies an analytic Jacobian for the implicit methods.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<p>Advance the exponential from 1 to unit time:</p>
-<pre><code class="language-ts">ode((t, y) =&gt; y)
-  .setInitialValue([1], 0)
-  .integrate(1)
-  .map((v) =&gt; +v.toFixed(6)); // =&gt; [2.718282]</code></pre>
-<h2>See Also</h2>
-<p><code>complexOde</code> wraps the same object API for complex states, and <code>solveIvp</code> runs a whole interval in one call.</p>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<p>Integrate <code>y′ = y</code> from <code>y(0) = 1</code> to time <code>1</code>.</p>
+<pre><code class="language-ts">const solver = ode((t, y) =&gt; y).setInitialValue([1], 0);
+const final = solver.integrate(1);
+final.map((v) =&gt; +v.toFixed(6)); // =&gt; [2.718282]</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../c-1/complexOde.html"><code>complexOde</code></a> wraps the same object API for complex states, and <a href="../s-2/solveIvp.html"><code>solveIvp</code></a> runs a whole interval in one call.</p>
 </div>
 </body>
 </html>

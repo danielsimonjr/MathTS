@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; Thiele</div>
 </header>
-<h1>Thiele</h1>
+<h1 id="thiele">Thiele</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/pointwise-interpolants/node-interpolants.ts"><code>functions/src/numeric/pointwise-interpolants/node-interpolants.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,17 +58,17 @@ Thiele(vx: SplineVectorInput, coeff: SplineVectorInput, x: SplineVectorInput): n
 Thiele(vx: SplineVectorInput, coeff: SplineVectorInput, x: number | SplineVectorInput): number | number[]</code></pre>
 <p><strong>See Also:</strong> <a href="Thielecoeff.html"><code>Thielecoeff</code></a> · <a href="../j-k/krogh_interpolate.html"><code>krogh_interpolate</code></a> · <a href="../r-1/rationalint.html"><code>rationalint</code></a></p>
 <p>Thiele continued-fraction interpolation (Mathcad <code>Thiele</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>Thiele(vx, coeff, x)</code> evaluates the continued fraction built from the inverse differences of the data — one value per query point.</li><li>The coefficients come from <a href="Thielecoeff.html"><code>Thielecoeff</code></a>, which reproduces the points exactly; rational data of low degree collapses the fraction early.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>The reciprocal function <code>1/x</code> interpolated, read at 4:</p>
 <pre><code class="language-ts">const vx = [0, 1, 2];
 Thiele(vx, Thielecoeff(vx, [1, 0.5, 1 / 3]), 4); // =&gt; 0.2
 1 / 4; // =&gt; 0.25</code></pre>
 <p>The samples are <code>1/(x + 1)</code>, whose continuation reads <code>1/5 = 0.2</code> at <code>x = 4</code>:</p>
-<h2>See Also</h2>
-<p><a href="Thielecoeff.html"><code>Thielecoeff</code></a> builds the coefficients, and <code>barycentric_interpolate</code> is the polynomial route.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="Thielecoeff.html"><code>Thielecoeff</code></a> builds the coefficients, and <a href="../b-1/barycentric_interpolate.html"><code>barycentric_interpolate</code></a> is the polynomial route.</p>
 </div>
 </body>
 </html>

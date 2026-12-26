@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">random-generators</a> &rsaquo; randomPermutation</div>
 </header>
-<h1>randomPermutation</h1>
+<h1 id="randompermutation">randomPermutation</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/random-generators/wolfram-random.ts"><code>statistics/src/random-generators/wolfram-random.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,15 +57,15 @@ th { background: var(--surface); }
 randomPermutation(n: number, count: number, options?: RandomPermutationOptions): RandomPermutationResult[]</code></pre>
 <p><strong>See Also:</strong> <a href="randomComplex.html"><code>randomComplex</code></a> · <a href="randomGeneratorState.html"><code>randomGeneratorState</code></a> · <a href="randomInstance.html"><code>randomInstance</code></a> · <a href="randomSeeding.html"><code>randomSeeding</code></a> · <a href="randomVariate.html"><code>randomVariate</code></a> · <a href="randomWord.html"><code>randomWord</code></a></p>
 <p>A uniform random permutation of <code>1..n</code> in list and cycle form.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>randomPermutation(n)</code> returns <code>{ list, cycles }</code>: the 1-based image list and the canonical disjoint cycles; <code>randomPermutation(n, count)</code> returns <code>count</code> of them, and <code>options.rng</code> or <code>options.seed</code> selects the stream.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">randomSeeding(7);
 const p = randomPermutation(4);
 p.list; // =&gt; [1, 3, 2, 4]
 p.cycles; // =&gt; [[2, 3]]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="randperm.html"><code>randperm</code></a> is the MATLAB form; <a href="randomSeeding.html"><code>randomSeeding</code></a> fixes the stream.</p>
 </div>
 </body>

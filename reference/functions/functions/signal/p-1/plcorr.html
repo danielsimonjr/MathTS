@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; plcorr</div>
 </header>
-<h1>plcorr</h1>
+<h1 id="plcorr">plcorr</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/windows-waveforms/framing-quantize.ts"><code>functions/src/signal/windows-waveforms/framing-quantize.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/windows-waveforms/framing-quantize.ts"><code>signal/src/signal/windows-waveforms/framing-quantize.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">plcorr(vx: RealSeq, vy?: RealSeq): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/buffer.html"><code>buffer</code></a> · <a href="../f-3/framesig.html"><code>framesig</code></a> · <a href="../g-h/gaussn.html"><code>gaussn</code></a> · <a href="../l/lcorr.html"><code>lcorr</code></a> · <a href="../n-o/onefn.html"><code>onefn</code></a> · <a href="../q/quantize.html"><code>quantize</code></a> · <a href="../s-1/shiftdata.html"><code>shiftdata</code></a> · <a href="../s-2/standardize.html"><code>standardize</code></a></p>
 <p>Periodic (circular) cross-correlation.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>plcorr(vx, vy?)</code> computes <code>R[k] = Σ vx[j] · vy[(j + k) mod N]</code> for <code>k = 0 … N - 1</code>, via the FFT; without <code>vy</code> it is the autocorrelation (PTC Mathcad <code>plcorr</code>).</li><li>Both inputs must have the same length.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">plcorr([1, 2, 3]); // =&gt; [14, 11, 11]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../l/lcorr.html"><code>lcorr</code></a> is the non-circular form.</p>
 </div>
 </body>

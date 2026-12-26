@@ -48,19 +48,19 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">cas</a> &rsaquo; RSolve</div>
 </header>
-<h1>RSolve</h1>
+<h1 id="rsolve">RSolve</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/cas/equation-solving/rsolve.ts"><code>functions/src/cas/equation-solving/rsolve.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">RSolve(equations: string | readonly string[], func: string, variable: string = 'n', initialConditions?: Readonly&lt;Record&lt;number, number&gt;&gt;): RSolveResult</code></pre>
 <p>Symbolic solutions of a linear recurrence.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>RSolve(equations, func, variable?, initialConditions?)</code> returns <code>{ expression, characteristicRoots, evaluate(n) }</code>; <code>expression</code> gives the solution with the initial constants, and <code>evaluate</code> computes values.</li><li>The equations are the recurrence, plus initial conditions as a list (<code>a(0) = 0</code>) or as the record form; the sequence name is <code>'a'</code>, <code>'a(n)'</code> or <code>'a[n]'</code>; the index defaults to <code>'n'</code>.</li><li>It covers linear recurrences with constant coefficients, and inhomogeneous forcing terms through variation of parameters.</li><li>Throws a TypeError when the arguments have invalid types, and an Error when the recurrence is nonlinear or cannot be solved.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">RSolve(['a(n+2) = a(n+1) + a(n)', 'a(0) = 0', 'a(1) = 1'], 'a', 'n').expression; // =&gt; '(1/sqrt(5))*((1 + sqrt(5))/2)^n + (-1/sqrt(5))*((1 - sqrt(5))/2)^n'</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="RSolveValue.html"><code>RSolveValue</code></a>, <a href="RecurrenceTable.html"><code>RecurrenceTable</code></a>, <a href="../j-l/LinearRecurrence.html"><code>LinearRecurrence</code></a>, <a href="../d-1/DifferenceRootReduce.html"><code>DifferenceRootReduce</code></a>.</p>
 </div>
 </body>

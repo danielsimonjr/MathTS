@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; findAnomalies</div>
 </header>
-<h1>findAnomalies</h1>
+<h1 id="findanomalies">findAnomalies</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/windows-waveforms/mathematica-signal-helpers.ts"><code>functions/src/signal/windows-waveforms/mathematica-signal-helpers.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/windows-waveforms/mathematica-signal-helpers.ts"><code>signal/src/signal/windows-waveforms/mathematica-signal-helpers.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">findAnomalies(data: RealSeq, opts?: AnomalyOptions): AnomalyResult</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/binaryReadList.html"><code>binaryReadList</code></a> · <a href="../c-2/contourDetect.html"><code>contourDetect</code></a> · <a href="../c-2/crossingDetect.html"><code>crossingDetect</code></a> · <a href="../d-1/deleteAnomalies.html"><code>deleteAnomalies</code></a> · <a href="../d-1/deleteMissing.html"><code>deleteMissing</code></a> · <a href="findFaces.html"><code>findFaces</code></a> · <a href="../m-1/maxDetect.html"><code>maxDetect</code></a> · <a href="../m-1/minDetect.html"><code>minDetect</code></a></p>
 <p>Find anomalous samples.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>findAnomalies(data, opts?)</code> flags the outlier samples; the test is the robust modified Z-score (<code>'mad'</code>, default), the standard Z-score (<code>'zscore'</code>) or the Tukey fence (<code>'iqr'</code>), with the <code>acceptanceThreshold</code> and <code>thresholdCorrection</code> options (Wolfram <code>FindAnomalies</code>).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">findAnomalies([1, 1, 1, 50, 1]).values; // =&gt; [50]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../d-1/deleteAnomalies.html"><code>deleteAnomalies</code></a> removes what this flags.</p>
 </div>
 </body>

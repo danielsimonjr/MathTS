@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">descriptive-measures</a> &rsaquo; filloutliers</div>
 </header>
-<h1>filloutliers</h1>
+<h1 id="filloutliers">filloutliers</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/outliers-extrema.ts"><code>statistics/src/descriptive-measures/outliers-extrema.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -57,13 +57,13 @@ th { background: var(--surface); }
 filloutliers(x: readonly (readonly number[])[], fillMethod: FillOutliersMethod, findMethod?: OutlierMethod, opts?: OutlierOptions): number[][]</code></pre>
 <p><strong>See Also:</strong> <a href="../i-l/ischange.html"><code>ischange</code></a> · <a href="../i-l/islocalmax.html"><code>islocalmax</code></a> · <a href="../i-l/islocalmax2.html"><code>islocalmax2</code></a> · <a href="../i-l/islocalmin.html"><code>islocalmin</code></a> · <a href="../i-l/islocalmin2.html"><code>islocalmin2</code></a> · <a href="../i-l/isoutlier.html"><code>isoutlier</code></a> · <a href="../p-r/rmoutliers.html"><code>rmoutliers</code></a></p>
 <p>Replace detected outliers of a sample with a fill value (<code>filloutliers</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>The fill method is <code>'center'</code> (the detection center statistic), <code>'clip'</code> (the fence value), a numeric constant, or any linear-interpolation fill method of the <a href="fillmissing.html"><code>fillmissing</code></a> family.</li><li>The detection method is any <a href="../i-l/isoutlier.html"><code>isoutlier</code></a> method (default <code>'median'</code>), with the same <code>{ thresholdFactor, percentiles, window, dim }</code> options.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">filloutliers([1, 2, 3, 100], 'center'); // =&gt; [1, 2, 3, 2.5]
 filloutliers([1, 2, 3, 100], 'clip'); // =&gt; [1, 2, 3, 6.947806655516806]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-l/isoutlier.html"><code>isoutlier</code></a> flags without replacing, and <a href="../p-r/rmoutliers.html"><code>rmoutliers</code></a> drops instead.</p>
 </div>
 </body>

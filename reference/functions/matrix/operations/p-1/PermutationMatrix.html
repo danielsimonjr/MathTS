@@ -48,23 +48,21 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">operations</a> &rsaquo; PermutationMatrix</div>
 </header>
-<h1>PermutationMatrix</h1>
+<h1 id="permutationmatrix">PermutationMatrix</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-matrix"><code>@danielsimonjr/mathts-matrix</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/operations/special-matrices/mathematica-builders.ts"><code>matrix/src/operations/special-matrices/mathematica-builders.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">PermutationMatrix(perm: SpecialMatrixVectorInput): number[][]</code></pre>
-<p><strong>See Also:</strong> <a href="../a-b/BlockLowerTriangularMatrix.html"><code>BlockLowerTriangularMatrix</code></a> · <a href="../a-b/BlockUpperTriangularMatrix.html"><code>BlockUpperTriangularMatrix</code></a> · <a href="../c-1/CauchyMatrix.html"><code>CauchyMatrix</code></a> · <a href="../g-i/HermitianMatrix.html"><code>HermitianMatrix</code></a> · <a href="../j-l/JordanMatrix.html"><code>JordanMatrix</code></a> · <a href="../j-l/LowerTriangularMatrix.html"><code>LowerTriangularMatrix</code></a> · <a href="../o/OrthogonalMatrix.html"><code>OrthogonalMatrix</code></a> · <a href="../q-r/ReflectionMatrix.html"><code>ReflectionMatrix</code></a></p>
+<p><strong>See Also:</strong> <a href="../a-b/BlockLowerTriangularMatrix.html"><code>BlockLowerTriangularMatrix</code></a> · <a href="../a-b/BlockUpperTriangularMatrix.html"><code>BlockUpperTriangularMatrix</code></a> · <a href="../c-1/CauchyMatrix.html"><code>CauchyMatrix</code></a> · <a href="../f-h/HermitianMatrix.html"><code>HermitianMatrix</code></a> · <a href="../i-j/JordanMatrix.html"><code>JordanMatrix</code></a> · <a href="../l/LowerTriangularMatrix.html"><code>LowerTriangularMatrix</code></a> · <a href="../n-o/OrthogonalMatrix.html"><code>OrthogonalMatrix</code></a> · <a href="../q-r/ReflectionMatrix.html"><code>ReflectionMatrix</code></a></p>
 <p>Build a permutation matrix from a permutation list.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>PermutationMatrix(perm)</code> builds the <code>n × n</code> 0-1 orthogonal matrix with a <code>1</code> at row <code>i</code>, column according to the entry: a list of <code>{1, …, n}</code> entries (Wolfram convention) puts <code>1</code> at <code>P[i][perm[i]-1]</code>, and a list of <code>{0, …, n-1}</code> entries at <code>P[i][perm[i]]</code>, detected from the value range.</li></ul>
-<h2>Options</h2>
-<ul><li>None.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">PermutationMatrix([2, 1]); // =&gt; [[0, 1], [1, 0]]</code></pre>
-<h2>See Also</h2>
-<p><a href="../o/OrthogonalMatrix.html"><code>OrthogonalMatrix</code></a> builds other orthogonal matrices, and <a href="../c-1/colperm.html"><code>colperm</code></a> returns permutation vectors.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../n-o/OrthogonalMatrix.html"><code>OrthogonalMatrix</code></a> builds other orthogonal matrices, and <a href="../c-1/colperm.html"><code>colperm</code></a> returns permutation vectors.</p>
 </div>
 </body>
 </html>

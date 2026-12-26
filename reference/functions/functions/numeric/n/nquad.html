@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; nquad</div>
 </header>
-<h1>nquad</h1>
+<h1 id="nquad">nquad</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/quadrature/rules-and-multiple-integrals.ts"><code>functions/src/numeric/quadrature/rules-and-multiple-integrals.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,10 +56,10 @@ th { background: var(--surface); }
 <pre><code class="language-ts">nquad(f: (...coords: number[]) =&gt; number, ranges: readonly NQuadRange[], opts?: NQuadOptionsInput): QuadResult</code></pre>
 <p><strong>See Also:</strong> <a href="../c-1/clenshawCurtis.html"><code>clenshawCurtis</code></a> · <a href="../d/dblquad.html"><code>dblquad</code></a> · <a href="../i/integral2.html"><code>integral2</code></a> · <a href="../i/integral3.html"><code>integral3</code></a> · <a href="../q/quad2d.html"><code>quad2d</code></a> · <a href="../t-w/tanhSinh.html"><code>tanhSinh</code></a> · <a href="../t-w/tplquad.html"><code>tplquad</code></a></p>
 <p>Iterated adaptive quadrature over an N-D box (SciPy <code>nquad</code>).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>nquad(f, ranges)</code> integrates over the box with one <code>[lo, hi]</code> pair per dimension, nesting adaptive quadratures; the integrand takes one argument per dimension; infinite limits and variable inner limits ride through like <code>dblquad</code>'s.</li><li>The result <code>{ value, error, converged }</code> reports the estimate; tolerances and subdivision caps come through the options of the module.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <p>Integrate <code>x^2</code> over the unit square's diagonal-free box:</p>
 <pre><code class="language-ts">nquad(
   (x, y) =&gt; x * x,
@@ -68,8 +68,8 @@ th { background: var(--surface); }
     [0, 1],
   ]
 ); // =&gt; { value: 0.33333333333333137, error: 2.609024107869118e-15, converged: true }</code></pre>
-<h2>See Also</h2>
-<p><a href="../d/dblquad.html"><code>dblquad</code></a> and <a href="../i/integral2.html"><code>integral2</code></a> are the 2-D named forms, and <code>cubature</code> subdivides the box directly.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="../d/dblquad.html"><code>dblquad</code></a> and <a href="../i/integral2.html"><code>integral2</code></a> are the 2-D named forms, and <a href="../c-2/cubature.html"><code>cubature</code></a> subdivides the box directly.</p>
 </div>
 </body>
 </html>

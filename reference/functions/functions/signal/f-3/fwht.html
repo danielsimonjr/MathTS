@@ -48,22 +48,22 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; fwht</div>
 </header>
-<h1>fwht</h1>
+<h1 id="fwht">fwht</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/transforms-extra.ts"><code>functions/src/signal/transforms-extra.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/transforms-extra.ts"><code>signal/src/signal/transforms-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
 <pre><code class="language-ts">fwht(x: unknown, nOrOrdering?: number | FwhtOrdering, ordering?: FwhtOrdering): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../b-1/bitrevorder.html"><code>bitrevorder</code></a> · <a href="../d-2/dht.html"><code>dht</code></a> · <a href="../d-2/digitrevorder.html"><code>digitrevorder</code></a> · <a href="../f-1/fht.html"><code>fht</code></a> · <a href="../f-1/fhtoffset.html"><code>fhtoffset</code></a> · <a href="fourierParameters.html"><code>fourierParameters</code></a> · <a href="../i-1/idht.html"><code>idht</code></a> · <a href="../i-1/ifht.html"><code>ifht</code></a></p>
 <p>Fast Walsh-Hadamard Transform.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>fwht(x, nOrOrdering?, ordering?)</code> zero-pads <code>x</code> to the next power of two (or to the explicit power-of-two <code>n</code>) and divides by <code>N</code>, the MATLAB convention.</li><li>The ordering is <code>'sequency'</code> (default), <code>'hadamard'</code> or <code>'dyadic'</code>.</li><li>The input is a real 1-D signal.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">fwht([1, 2, 3, 4]); // =&gt; [2.5, -1, 0, -0.5]</code></pre>
-<h3>Scope</h3>
+<h3 id="scope">Scope</h3>
 <pre><code class="language-ts">fwht([1, 2, 3, 4], 'hadamard'); // =&gt; [2.5, -0.5, -1, 0]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../i-1/ifwht.html"><code>ifwht</code></a> inverts it.</p>
 </div>
 </body>

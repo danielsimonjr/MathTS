@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">transforms</a> &rsaquo; haversine</div>
 </header>
-<h1>haversine</h1>
+<h1 id="haversine">haversine</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/transforms/geodesy.ts"><code>geometry/src/transforms/geodesy.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -56,17 +56,17 @@ th { background: var(--surface); }
 <pre><code class="language-ts">haversine(lat1: number, lon1: number, lat2: number, lon2: number, radius?: number): number</code></pre>
 <p><strong>See Also:</strong> <a href="../q-t/slerp.html"><code>slerp</code></a></p>
 <p>Great-circle distance between two latitude/longitude points given in degrees.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Inputs <code>lat1, lon1, lat2, lon2</code> are in <strong>degrees</strong>; the result is in the units of <code>radius</code>, which defaults to <code>EARTH_RADIUS_KM</code> (6371.0088 km, mean Earth radius).</li><li>The haversine formula is numerically safe at small angular separations, where the spherical law of cosines loses digits.</li><li>Radius units are free: pass a unit sphere (<code>radius = 1</code>) to get the central angle in radians.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
-<pre><code class="language-ts">haversine(52.52, 13.405, 48.8566, 2.3522); // Berlin to Paris
-// =&gt; 877.4645379215092</code></pre>
-<h3>Scope</h3>
-<pre><code class="language-ts">haversine(0, 0, 0, 1, 1); // one degree of longitude on a unit sphere, the angle in radians
-// =&gt; 0.01745329252</code></pre>
-<h2>See Also</h2>
-<p><code>slerp</code> interpolates two directions; <code>geoDistance</code>-style helpers live in the <code>regions</code> category for the full geodesy surface.</p>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
+<pre><code class="language-ts">// Berlin to Paris
+haversine(52.52, 13.405, 48.8566, 2.3522); // =&gt; 877.4645379215092</code></pre>
+<h3 id="scope">Scope</h3>
+<pre><code class="language-ts">// one degree of longitude on a unit sphere, the angle in radians
+haversine(0, 0, 0, 1, 1); // =&gt; 0.01745329252</code></pre>
+<h2 id="see-also">See Also</h2>
+<p><a href="../q-t/slerp.html"><code>slerp</code></a> interpolates two directions; <code>geoDistance</code>-style helpers live in the <a href="../../polyshape/p-t/regions.html"><code>regions</code></a> category for the full geodesy surface.</p>
 </div>
 </body>
 </html>

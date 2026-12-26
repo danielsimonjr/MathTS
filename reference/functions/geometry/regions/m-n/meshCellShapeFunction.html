@@ -48,7 +48,7 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">regions</a> &rsaquo; meshCellShapeFunction</div>
 </header>
-<h1>meshCellShapeFunction</h1>
+<h1 id="meshcellshapefunction">meshCellShapeFunction</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
 <p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/regions/region-queries/mesh-annotations.ts"><code>geometry/src/regions/region-queries/mesh-annotations.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
@@ -58,18 +58,18 @@ meshCellShapeFunction(mesh: DiscreteMeshRegionObject, arg: MeshCellSpec): unknow
 meshCellShapeFunction(mesh: DiscreteMeshRegionObject, arg?: number): unknown[]</code></pre>
 <p><strong>See Also:</strong> <a href="meshCellHighlight.html"><code>meshCellHighlight</code></a> · <a href="meshCellLabel.html"><code>meshCellLabel</code></a> · <a href="meshCellMarker.html"><code>meshCellMarker</code></a> · <a href="meshCellStyle.html"><code>meshCellStyle</code></a></p>
 <p>Drawing functions per mesh cell (Mathematica <code>MeshCellShapeFunction</code> parity).</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li>Rules attach <code>(coordinates, cell) =&gt; shape</code> functions; reading a cell evaluates its function, a cell without one falls back to its <code>meshPrimitives</code> primitive.</li><li>Read forms: one cell returns its shape; no second argument lists the shapes of every annotated cell (default: the largest dimension).</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">const m = arrayMesh([
   [1, 0],
   [0, 1],
 ]);
 const sh = meshCellShapeFunction(m, [{ cells: 2, value: (ctx) =&gt; 'star' }]);
 meshCellShapeFunction(sh)[0]; // =&gt; &quot;star&quot;</code></pre>
-<h2>See Also</h2>
-<p><code>meshPrimitives</code>, <code>meshCellStyle</code>, and <code>meshCellLabel</code>.</p>
+<h2 id="see-also">See Also</h2>
+<p><a href="meshPrimitives.html"><code>meshPrimitives</code></a>, <a href="meshCellStyle.html"><code>meshCellStyle</code></a>, and <a href="meshCellLabel.html"><code>meshCellLabel</code></a>.</p>
 </div>
 </body>
 </html>

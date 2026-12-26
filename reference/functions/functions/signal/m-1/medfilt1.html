@@ -48,20 +48,20 @@ th { background: var(--surface); }
 <header>
   <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">signal</a> &rsaquo; medfilt1</div>
 </header>
-<h1>medfilt1</h1>
+<h1 id="medfilt1">medfilt1</h1>
 <p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
-<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/smoothing-extra.ts"><code>functions/src/signal/filters/smoothing-extra.ts</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/smoothing-extra.ts"><code>signal/src/signal/filters/smoothing-extra.ts</code></a></p>
 <p><strong>Surfaces:</strong> functions export</p>
 <p><strong>Usage</strong></p>
-<pre><code class="language-ts">medfilt1(x: RealSeq, n: number = 3, opts?: Medfilt1Options): number[]</code></pre>
+<pre><code class="language-ts">medfilt1(x: RealSeq, n?: number, opts?: Medfilt1Options): number[]</code></pre>
 <p><strong>See Also:</strong> <a href="../g-h/hampel.html"><code>hampel</code></a> · <a href="medfilt2d.html"><code>medfilt2d</code></a> · <a href="multirate.html"><code>multirate</code></a> · <a href="../p-1/phase.html"><code>phase</code></a> · <a href="../p-1/phasecor.html"><code>phasecor</code></a> · <a href="../r-1/resamplePoly.html"><code>resamplePoly</code></a> · <a href="../s-1/savgolCoeffs.html"><code>savgolCoeffs</code></a> · <a href="../s-1/savgolFilter.html"><code>savgolFilter</code></a></p>
 <p>1-D median filter.</p>
-<h2>Details</h2>
+<h2 id="details">Details</h2>
 <ul><li><code>medfilt1(x, n?, opts?)</code> slides a window of <code>n</code> samples and outputs the median, matching MATLAB <code>medfilt1</code>.</li><li>An even <code>n</code> averages the two middle elements of the window; edges are zero-padded or, with <code>{ endcorrection: 'truncate' }</code>, the window shrinks.</li></ul>
-<h2>Examples</h2>
-<h3>Basic Examples</h3>
+<h2 id="examples">Examples</h2>
+<h3 id="basic-examples">Basic Examples</h3>
 <pre><code class="language-ts">medfilt1([1, 50, 2, 3, 4], 3); // =&gt; [1, 2, 3, 3, 3]</code></pre>
-<h2>See Also</h2>
+<h2 id="see-also">See Also</h2>
 <p><a href="../g-h/hampel.html"><code>hampel</code></a> tests against the median instead of replacing it, and <a href="../m-1/medfilt2d.html"><code>medfilt2d</code></a> is the 2-D form.</p>
 </div>
 </body>
