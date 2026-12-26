@@ -1,4 +1,4 @@
-import MathTS.Num.IntervalSpacing
+import MathTS.Num.IntervalProduct
 
 open MathTS.Num.Interval
 open MathTS.Num.Interval.Rounding
@@ -43,13 +43,27 @@ private def tie := Float.Model.ofNat 1 + Float.Model.ofBits 0x3ca0000000000000
 
 example : (outward tie tie).bounds.contains (1 + 1/2^53) := by
   apply encloses
-  apply rounds_dyadic (r := 1) (s := unit) (2^53 + 1) 1
+  apply rounds_dyadic (r := 1) (s := unit) (2^53 + 1) 1 _ _ _ _
+    ((steps_iff tie 1 (by decide +kernel)).mpr _)
   all_goals decide +kernel
 
 example : (outward (-tie) (-tie)).bounds.contains (-(1 + 1/2^53)) := by
   apply encloses
-  apply rounds_dyadic (r := -1) (s := -unit) (2^53 + 1) 1
+  apply rounds_dyadic (r := -1) (s := -unit) (2^53 + 1) 1 _ _ _ _
+    ((steps_iff (-tie) (-1) (by decide +kernel)).mpr _)
   all_goals decide +kernel
+
+-- The half-least product ties to zero. Its successor rounds to the least
+-- positive subnormal. Multiplication stays exact above the normal threshold.
+example : (Float.Model.ofBits 0x0008000000000000 * eps).toBits = 0 := by decide +kernel
+example : (Float.Model.ofBits 0x0008000000000001 * eps).toBits = 1 := by decide +kernel
+example : toRat (largest.abs * eps) = some (magnitude limit * unit) :=
+  epsilon_exact largest limit (by decide +kernel) (by decide +kernel)
+example : toRat ((-largest).abs * eps) = some (magnitude (-limit) * unit) :=
+  epsilon_exact (-largest) (-limit) (by decide +kernel) (by decide +kernel)
+example : Steps largest limit := (steps_iff largest limit (by decide +kernel)).mpr (by decide +kernel)
+example : Steps (-largest) (-limit) :=
+  (steps_iff (-largest) (-limit) (by decide +kernel)).mpr (by decide +kernel)
 
 private theorem zeroTrace : GridTrace 0 0 least 0 (some 0) (some least) := by
   have atZero : OnGrid 0 0 0 := ⟨0,0,least,by decide +kernel⟩

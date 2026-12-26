@@ -5,8 +5,7 @@ The 51 rows in `candidates.json` map finite test targets to results from
 (2026 Anthropic PBC and contributors, see [NOTICE](NOTICE)). The selection
 retains numeric IDs, declaration names and proof paths and adds proposed
 MathTS targets and audit flags. The upstream metadata is licensed under
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This directory
-contains no upstream Lean code. Before redistributing code, preserve the
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [R0338 display](r0338.json) contains a derived declaration type and no proof body. See [attribution](#attribution-for-the-r0338-display). Before redistributing code, preserve the
 Apache-2.0 licence, attribution and applicable Mathlib notices.
 
 A target names an intended comparison in #3053 or #3054. It need not be
@@ -164,11 +163,22 @@ zero bytes. A separate uncached build attempt completed 66 dependency
 builds in 57.103 s before the one-minute trial ended. It did not reach
 the proof.
 
-Repeat the selected job only on a runner with access to the official
-cache. The local numbers do not measure the completed R0338 build or
-extraction. Keep this opt-in and outside routine CI until a successful
-run establishes total cost and an independent review justifies importing
-the result.
+#### Completed hosted run
+
+The [second hosted run](https://github.com/danielsimonjr/MathTS/actions/runs/51984681007/job/160728920042)
+completed in 463.476 seconds. Building the target took 364.936 seconds,
+extraction and validation took 4.842 seconds and the scratch tree reached
+7,809,019,904 bytes. The [metrics](r0338-metrics.json) refer to the original
+139,404-byte compact output. The checked-in copy omits the documentation
+comment and uses repository formatting. It retains 220 dependency names
+and all three permitted axioms. The manual job compares the normalized
+record with fresh compiler output. No other declaration was selected by
+this trial.
+
+Repeat manually for changes to this extraction route or an audited pin
+update. Do not put this checkout on the default pull-request path.
+Its result is suitable for a display comparison only. No proof term or
+claim of correctness of the MathTS fusion implementation is imported.
 
 ## Evidence limits
 
@@ -185,3 +195,20 @@ and the proof declaration name cannot reliably be guessed from a suffix.
 Prefer finite computations such as `jonesAt` and `bracketAt` over their
 noncomputable wrappers. Reserve purely conceptual results for links to
 the original source until a concrete reader use case emerges.
+
+## Attribution for the R0338 display
+
+The JSON metadata is derived from
+[Canon.TemperleyLieb.Fusion.Proofs](https://github.com/formal-math-library/quantum-topology/blob/4934c65b02a1a91fbdcd7ddc4a69bfd1e335ccbf/library/Canon/TemperleyLieb/Fusion/Proofs.lean)
+from _Quantum topology in Lean_, copyright 2026 Anthropic PBC and
+contributors. See [NOTICE](NOTICE). The upstream Lean code uses the
+[Apache License 2.0](LICENSE-APACHE-2.0). Non-code text uses
+[Creative Commons Attribution 4.0](LICENSE-CC-BY-4.0). Those terms
+continue to apply to the respective upstream material.
+
+MathTS extracted the elaborated type, binder IDs, declaration metadata,
+axioms and dependency names. This is a structured display of a statement.
+It contains no proof body. Implicit applications have been replaced by
+printed unsupported nodes. Whitespace has been normalized for review.
+The extractor checks permitted axioms. The record retains its unchecked
+status and cannot stand in for a proof certificate or a numeric oracle.

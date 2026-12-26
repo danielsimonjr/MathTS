@@ -19,6 +19,18 @@ for (const [i, d] of fixture.entries()) {
   assert.deepEqual({ ...d, doc: d.doc?.trimEnd() ?? null }, { ...current.declarations[i] });
 }
 
+const catalogue = JSON.parse(readFileSync(new URL('./candidates.json', import.meta.url), 'utf8'));
+const metrics = JSON.parse(readFileSync(new URL('./r0338-metrics.json', import.meta.url), 'utf8'));
+assert.equal(metrics.commit, catalogue.commit);
+assert.equal(metrics.complete, true);
+const record = catalogue.results.find((row) => row.number === 338);
+assert.deepEqual(record.flags, []);
+const [stored] = parse(new URL('./r0338.json', import.meta.url));
+assert.equal(stored.name, record.declaration + '_proved');
+assert.equal(stored.module.replaceAll('.', '/') + '.lean', record.proofFile);
+assert.equal(stored.status, 'unchecked');
+assert.equal(stored.doc, null);
+assert.deepEqual(new Set(stored.axioms), new Set(['propext', 'Classical.choice', 'Quot.sound']));
 if (process.argv[2] === 'smoke') assert.deepEqual(parse(process.argv[3]), fixture);
 else if (process.argv[2] === 'proof') {
   const rows = parse(process.argv[3]);
@@ -27,6 +39,7 @@ else if (process.argv[2] === 'proof') {
   assert.equal(proof.module, 'Canon.TemperleyLieb.Fusion.Proofs');
   assert.equal(proof.name, 'TemperleyLiebB.su2_level_k_fusion_rules_proved');
   assert.equal(proof.kind, 'theorem');
+  assert.deepEqual({ ...proof, doc: null }, { ...stored });
   assert.equal(proof.status, 'unchecked');
   assert.ok(proof.axioms.every((a) => ['propext', 'Classical.choice', 'Quot.sound'].includes(a)));
 } else assert.equal(process.argv[2], undefined);

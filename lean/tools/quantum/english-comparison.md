@@ -8,8 +8,8 @@ Each fully qualified name matched one statement entry in the upstream
 English is AI-generated. It can suggest what needs explanation but cannot
 establish the intended semantics or the validity of a theorem.
 
-**These results measure a source fallback.** No compiled upstream declarations
-were available for this comparison. The comparison script splits the leading
+**These results measure a source fallback.** The original 51-row pass used no compiled declarations. The later R0338
+check below uses the compiled proof module. The comparison script splits the leading
 binder groups in the pinned signatures. It builds temporary display inputs
 for the MathTS statement renderer, recognizing natural numbers and the
 commutative ring instances in this sample. It marks other types and each
@@ -17,6 +17,18 @@ conclusion as unsupported source text. These inputs are never exported as
 compiler fixtures. The upstream statement files intentionally admit the
 claims. The fallback retains that unproved status. A full comparison of
 compiler-produced trees still needs the isolated upstream builds.
+
+## Compiled R0338 comparison
+
+The [display record](r0338.json) from the
+[isolated trial](https://github.com/danielsimonjr/MathTS/actions/runs/51984681007)
+contains a structured proof declaration type. The three renderings report
+the same 18 hypothesis IDs, including nested binders. The fallback counts
+only two leading assumptions. Markdown expands to 27,314 characters and
+still misses the English cue “biproduct”. It gives no short explanation of
+how labels select summands or why their multiplicities are zero or one.
+The English entry remains useful for those points. Do not infer the
+meaning of an omitted implicit instance from the fallback.
 
 ## Findings
 

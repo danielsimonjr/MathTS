@@ -65,11 +65,30 @@ operation proofs above. `grid_steps` derives the widening steps from
 the same type of evidence for each intermediate operation. Each candidate
 must equal the rounded result or lie at least one output unit away.
 
-These proofs leave the connection from each full binary64 operation to
-the intermediate significands, exponents and packed results open. For
-division with a non-dyadic quotient and square root the original local
-comparisons still apply. Finite endpoint orientation, the overflow
-thresholds, the center-radius residual and engine agreement for
+## The relative widening product
+
+`MathTS.Num.IntervalProduct` proves `epsilon_product` for every finite
+binary64 input. It follows the actual `Float.Model` computation of
+`abs(z) * 2⁻⁵²` through unpacking, multiplication, nearest-even rounding
+and packing. The result is finite and meets both product comparisons
+in `Trace`, even when the product underflows to zero. No local rounding
+assumption is needed for that multiplication.
+
+For a nonzero input with magnitude m·2ⁱ·2⁻¹⁰⁷⁴, the output spacing is
+2ʲ·2⁻¹⁰⁷⁴, with j = max(i−52, 0). The original gap and zero are both
+points on this grid. `epsilon_exact` proves exact multiplication when
+the input's biased exponent is at least 53. `epsilon_bound` proves a
+nonnegative result that reaches at least the original gap whenever that
+gap exceeds the least subnormal.
+
+`steps_iff` reduces the finite widening obligation to `Widening`. It
+retains endpoint orientation and the two additions in each direction,
+including the possibility of overflow. The midpoint and largest-magnitude
+fixtures use the reduced obligation. Other operation proofs still need
+the connection between the actual arithmetic and the intermediate
+significands, exponents and packed results. For division with a non-dyadic
+quotient and square root the original local comparisons still apply.
+The overflow thresholds, the center-radius residual and engine agreement for
 `Math.sqrt` remain assumptions. Enclosure for `exp`, `log` and integer
 powers separately assumes their errors fit inside the margins.
 ECMAScript supplies no such accuracy bound.
