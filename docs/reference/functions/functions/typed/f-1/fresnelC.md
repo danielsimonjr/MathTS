@@ -13,10 +13,10 @@
 ```ts
 fresnelC(args_0: number): number
 fresnelC(args_0: bigint): number
-fresnelC(args_0: Complex): Complex
-fresnelC(args_0: BigNumber): number
-fresnelC(args_0: Fraction): number
 fresnelC(args_0: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>
+fresnelC(args_0: Complex): Complex
+fresnelC(args_0: Fraction): number
+fresnelC(args_0: BigNumber): number
 fresnelC(...args: unknown[]): number | Float64Array<ArrayBufferLike> | Complex
 ```
 

@@ -12,8 +12,8 @@
 
 ```ts
 num(args_0: boolean): bigint
-num(args_0: BigNumber): bigint
 num(args_0: Fraction): bigint
+num(args_0: BigNumber): bigint
 num(...args: unknown[]): unknown
 ```
 

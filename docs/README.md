@@ -95,7 +95,7 @@ A file name in code style with no link is a generated report. `bun run build` an
 > Per-package usage docs live next to the code as `<pkg>/README.md` and
 > `<pkg>/CHANGELOG.md` (core, matrix, functions, tensor, autograd, parallel,
 > expression, workbook, compat, the thin re-export packages, plus
-> `packages/typed-function`).
+> `typed-function`).
 
 ## 4. Core concepts ✅
 

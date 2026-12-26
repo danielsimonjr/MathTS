@@ -14,10 +14,10 @@
 ellipticE(args_0: number): number
 ellipticE(args_0: bigint): number
 ellipticE(args_0: number, args_1: number): number
-ellipticE(args_0: Complex): Complex
-ellipticE(args_0: BigNumber): number
-ellipticE(args_0: Fraction): number
 ellipticE(args_0: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>
+ellipticE(args_0: Complex): Complex
+ellipticE(args_0: Fraction): number
+ellipticE(args_0: BigNumber): number
 ellipticE(...args: unknown[]): number | Float64Array<ArrayBufferLike> | Complex
 ```
 

@@ -42,11 +42,11 @@ AssemblyScript WASM backend where SIMD wins, and an experimental WebGPU tier —
 │  Numeric / accel  │  matrix (118) · tensor (27) · autograd (14) ·          │
 │                   │  parallel (13)                                         │
 ├────────────────────────────────────────────────────────────────────────────┤
-│  Core             │  core (187)  — types · typed-function · factory        │
+│  Core             │  core (209)  — types · typed bindings · factory        │
 ├────────────────────────────────────────────────────────────────────────────┤
 │  Shared leaves    │  gpu (9, WebGPU foundation) · assembly (33, AS/WASM)   │
 ├────────────────────────────────────────────────────────────────────────────┤
-│  Forked runtime   │  typed-function (1) · workerpool (22)                  │
+│  Forked runtime   │  typed-function (7) · workerpool (22)                  │
 └────────────────────────────────────────────────────────────────────────────┘
    (parenthesised numbers are src/*.ts file counts)
 
@@ -62,7 +62,7 @@ The bottom tier: two first-party forks of mathjs's runtime dependencies, plus th
 and the AssemblyScript WASM source. These carry no math-domain logic — they are the machinery the numeric
 packages build on.
 
-### @danielsimonjr/mathts-typed-function (`packages/typed-function/`)
+### @danielsimonjr/mathts-typed-function (`typed-function/`)
 
 **Purpose**: Forked runtime type-dispatch engine — the multiple-dispatch core behind every `mathTyped(...)`
 registration.
@@ -73,8 +73,10 @@ registration.
 typed(name, { 'number': ..., 'Complex': ..., 'BigNumber, number': ... })
 ```
 
-The only consumer is `core` (which wraps it as `mathTyped` / `createMathTSTyped`). Forked so its type
-surface can be tightened for strict-mode dispatch (see `core`'s `MathTSTyped` / `SignatureImpl`).
+The internal entry point provides `createTypedIntegration`, the typed signatures, conversion rules,
+type registry and prototype registration. Core supplies its own constructors, guards and digit
+counter in `core/src/typed.ts` and exports the configured `mathTyped` and `createMathTSTyped`.
+This keeps typed-function independent of the numeric classes.
 
 ### @danielsimonjr/mathts-gpu (`gpu/`)
 

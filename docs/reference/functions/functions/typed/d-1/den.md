@@ -12,8 +12,8 @@
 
 ```ts
 den(args_0: boolean): bigint
-den(args_0: BigNumber): bigint
 den(args_0: Fraction): bigint
+den(args_0: BigNumber): bigint
 den(...args: unknown[]): unknown
 ```
 

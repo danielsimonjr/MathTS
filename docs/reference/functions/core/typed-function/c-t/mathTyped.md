@@ -4,19 +4,19 @@
 
 **Package:** [`@danielsimonjr/mathts-core`](https://www.npmjs.com/package/@danielsimonjr/mathts-core)
 
-**Source:** [`core/src/typed-function/mathts-typed.ts`](https://github.com/danielsimonjr/MathTS/blob/main/core/src/typed-function/mathts-typed.ts)
+**Source:** [`core/src/typed.ts`](https://github.com/danielsimonjr/MathTS/blob/main/core/src/typed.ts)
 
 **Surfaces:** package root
 
 **Usage**
 
 ```ts
-mathTyped<Signatures extends SignatureRecord>(name: string, signatures: Signatures): TypedResult<Signatures>
-mathTyped<Signatures extends SignatureRecord>(signatures: Signatures): TypedResult<Signatures>
-mathTyped(...args: Array<string | SignatureRecord | TypedFunction | (SignatureImpl & { signature: string; })>): TypedFunction
+mathTyped<Signatures extends SignatureRecord>(name: string, signatures: Signatures): Omit<TypedFunction, never> & (({ [Key in keyof Signatures ...
+mathTyped<Signatures extends SignatureRecord>(signatures: Signatures): Omit<TypedFunction, never> & (({ [Key in keyof Signatures & string]: (Ke...
+mathTyped(...args: Array<string | SignatureRecord | TypedFunction | (SignatureImpl & { ...
 ```
 
-**See Also:** [`create`](create.md) · [`createMathTSTyped`](createMathTSTyped.md) · [`createTypedFunction`](createTypedFunction.md) · [`initTypedWasm`](initTypedWasm.md) · [`isTypedWasmAvailable`](isTypedWasmAvailable.md) · [`typed`](typed.md)
+**See Also:** [`createMathTSTyped`](createMathTSTyped.md) · [`createTypedFunction`](createTypedFunction.md) · [`registerNativeTypes`](registerNativeTypes.md)
 <!-- END GENERATED -->
 
 The shared typed-function instance with the MathTS types.

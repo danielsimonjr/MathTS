@@ -13,12 +13,10 @@ Each package is versioned independently, in its own `package.json`.
 
 ## @danielsimonjr/mathts-typed-function
 
-Fork of `typed-function`, re-exported and extended with MathTS-specific
-type-test/conversion/signature helpers. This is the low-level runtime dispatch
-layer everything else builds on; end users normally use `core`'s pre-configured
-`mathTyped` instead of this package directly. No matrix/GPU/WASM dependency.
-
-**Re-exports from `typed-function`**: `TypedFunction`, `create`, `typed` (default export).
+The workspace bundles the dispatcher and provides signature, type-test and conversion helpers.
+Its root exposes `typed` and `create` as named exports and `TypedFunction` as a type.
+The internal entry point provides `createTypedIntegration`. Core supplies the numeric
+constructors and guards in `core/src/typed.ts` and exports the resulting `mathTyped` instance.
 
 | Symbol                                                                              | Description                                                                                                                                     |
 | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |

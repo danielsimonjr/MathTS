@@ -14,9 +14,9 @@
 frac(args_0: string): string
 frac(args_0: number): number
 frac(args_0: bigint): bigint
-frac(args_0: BigNumber): BigNumber
-frac(args_0: Fraction): Fraction
 frac(args_0: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>
+frac(args_0: Fraction): Fraction
+frac(args_0: BigNumber): BigNumber
 frac(...args: unknown[]): unknown
 ```
 

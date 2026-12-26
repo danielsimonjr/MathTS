@@ -14,8 +14,8 @@
 ReIm(args_0: number): [number, number]
 ReIm(args_0: bigint): [bigint, number]
 ReIm(args_0: Complex): [number, number]
-ReIm(args_0: BigNumber): [BigNumber, BigNumber]
 ReIm(args_0: Fraction): [Fraction, Fraction]
+ReIm(args_0: BigNumber): [BigNumber, BigNumber]
 ReIm(...args: unknown[]): unknown
 ```
 

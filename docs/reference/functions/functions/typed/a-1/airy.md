@@ -14,8 +14,8 @@
 airy(args_0: number): [number, number, number, number]
 airy(args_0: bigint): [number, number, number, number]
 airy(args_0: Complex): [Complex, Complex, Complex, Complex]
-airy(args_0: BigNumber): [number, number, number, number]
 airy(args_0: Fraction): [number, number, number, number]
+airy(args_0: BigNumber): [number, number, number, number]
 airy(...args: unknown[]): [number, number, number, number] | [Complex, Complex, Complex, Complex]
 ```
 

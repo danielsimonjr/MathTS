@@ -14,8 +14,8 @@
 not(args_0: number): boolean
 not(args_0: bigint): boolean
 not(args_0: Complex): boolean
-not(args_0: BigNumber): boolean
 not(args_0: Fraction): boolean
+not(args_0: BigNumber): boolean
 not(...args: unknown[]): unknown
 ```
 

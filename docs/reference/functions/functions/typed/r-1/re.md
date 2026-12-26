@@ -14,8 +14,8 @@
 re(args_0: number): number
 re(args_0: bigint): bigint
 re(args_0: Complex): number
-re(args_0: BigNumber): BigNumber
 re(args_0: Fraction): Fraction
+re(args_0: BigNumber): BigNumber
 re(...args: unknown[]): unknown
 ```
 

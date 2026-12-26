@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-typed-function`](https://www.npmjs.com/package/@danielsimonjr/mathts-typed-function)
 
-**Source:** [`packages/typed-function/src/index.ts`](https://github.com/danielsimonjr/MathTS/blob/main/packages/typed-function/src/index.ts)
+**Source:** [`typed-function/src/index.ts`](https://github.com/danielsimonjr/MathTS/blob/main/typed-function/src/index.ts)
 
 **Surfaces:** package root
 

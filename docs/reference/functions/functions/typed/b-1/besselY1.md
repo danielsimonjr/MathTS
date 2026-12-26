@@ -13,10 +13,10 @@
 ```ts
 besselY1(args_0: number): number
 besselY1(args_0: bigint): number
-besselY1(args_0: Complex): Complex
-besselY1(args_0: BigNumber): number
-besselY1(args_0: Fraction): number
 besselY1(args_0: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>
+besselY1(args_0: Complex): Complex
+besselY1(args_0: Fraction): number
+besselY1(args_0: BigNumber): number
 besselY1(...args: unknown[]): number | Float64Array<ArrayBufferLike> | Complex
 ```
 

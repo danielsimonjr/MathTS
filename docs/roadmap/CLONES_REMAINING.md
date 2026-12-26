@@ -26,7 +26,7 @@ in a scratch directory):
 
 ```bash
 repo-tools clones . --src \
-  packages/typed-function/src packages/workerpool/src \
+  typed-function/src \
   core/src matrix/src tensor/src autograd/src functions/src expression/src \
   parser/src units/src numbers/src ast/src evaluator/src linalg/src \
   arithmetic/src trigonometry/src statistics/src signal/src \

@@ -82,7 +82,7 @@ before `npm view` reflects it.
 `typed-function` and `workerpool` are **standalone forks** published on npm and consumed from the
 workspace via `npm:@danielsimonjr/typed-function@5.0.0-alpha.4` (root and `core/package.json`) and
 `npm:@danielsimonjr/workerpool@10.2.2` (root and `parallel/package.json`). Wrapper sources live under
-`packages/typed-function` and `parallel/src/workerpool` (the former `packages/workerpool`, merged into `parallel`). See `TODO.md` → "Forked dependency libs".
+`typed-function` and `parallel/src/workerpool` (the former `packages/workerpool`, merged into `parallel`). See `TODO.md` → "Forked dependency libs".
 
 ## Where to look
 

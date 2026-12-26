@@ -13,10 +13,10 @@
 ```ts
 ellipticK(args_0: number): number
 ellipticK(args_0: bigint): number
-ellipticK(args_0: Complex): Complex
-ellipticK(args_0: BigNumber): number
-ellipticK(args_0: Fraction): number
 ellipticK(args_0: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>
+ellipticK(args_0: Complex): Complex
+ellipticK(args_0: Fraction): number
+ellipticK(args_0: BigNumber): number
 ellipticK(...args: unknown[]): number | Float64Array<ArrayBufferLike> | Complex
 ```
 

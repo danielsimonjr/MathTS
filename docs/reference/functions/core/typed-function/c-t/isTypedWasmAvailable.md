@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-core`](https://www.npmjs.com/package/@danielsimonjr/mathts-core)
 
-**Source:** [`core/src/typed-function/mathts-typed.ts`](https://github.com/danielsimonjr/MathTS/blob/main/core/src/typed-function/mathts-typed.ts)
+**Source:** [`typed-function/src/mathts-typed.ts`](https://github.com/danielsimonjr/MathTS/blob/main/typed-function/src/mathts-typed.ts)
 
 **Surfaces:** package root
 
@@ -14,7 +14,7 @@
 isTypedWasmAvailable(): boolean
 ```
 
-**See Also:** [`create`](create.md) · [`createMathTSTyped`](createMathTSTyped.md) · [`createTypedFunction`](createTypedFunction.md) · [`initTypedWasm`](initTypedWasm.md) · [`mathTyped`](mathTyped.md) · [`typed`](typed.md)
+**See Also:** [`create`](create.md) · [`initTypedWasm`](initTypedWasm.md) · [`typed`](typed.md)
 <!-- END GENERATED -->
 
 Report whether typed-function WASM dispatch is active.

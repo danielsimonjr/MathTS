@@ -1,13 +1,13 @@
 # @danielsimonjr/mathts-typed-function API Reference
 
-Utility helpers for typed-function integration in MathTS.
+Runtime dispatch, signatures and conversions for MathTS.
 
-typed-function has no MathTS workspace dependency. It wraps the typed-function fork and adds the signature, conversion and type-test helpers that core uses for runtime dispatch.
+The package bundles the dispatcher and has no runtime dependencies. Core supplies its numeric constructors to the internal integration factory and exposes the configured `mathTyped` dispatcher.
 
-- **Package:** `@danielsimonjr/mathts-typed-function` 0.3.0
-- **Directory:** `packages/typed-function/`
-- **Dependencies:** `typed-function`
-- **Entry points:** `.`, `./package.json`
+- **Package:** `@danielsimonjr/mathts-typed-function` 0.3.1
+- **Directory:** `typed-function/`
+- **Dependencies:** None
+- **Entry points:** `.`, `./internal` (workspace integration), `./package.json`
 
 ## Installation
 
@@ -33,5 +33,5 @@ npm install @danielsimonjr/mathts-typed-function
 
 ## See also
 
-- [packages/typed-function/README.md](../../packages/typed-function/README.md) — package README
+- [typed-function/README.md](../../typed-function/README.md) — package README
 - [API index](./README.md)
