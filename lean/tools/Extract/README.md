@@ -1,0 +1,46 @@
+# Inspect a standalone Lean module
+
+From the repository root, set `LEAN_SYSROOT` to a previously installed Lean 4.37.1
+Linux release. Use Node 22.18+ and bubblewrap with unprivileged namespaces.
+
+```sh
+node lean/tools/Extract/extract.mjs --module LeanFixture \
+  --decl LeanFixture.natSub,LeanFixture.ratSub --out /tmp/subtraction.json
+node lean/tools/Extract/check.mjs
+```
+
+The first command reads `fixtures/LeanFixture.lean` next to the extractor.
+For another standalone file `M.lean`, pass `--source /path/to/directory --module M`
+and specify fully qualified declaration names. Supply `--dependencies` to include
+same-module dependencies in breadth-first order. The comma-separated
+`--stop` list includes the named boundaries and stops traversal there.
+Imported library modules remain outside the closure.
+
+The second command compares fresh compiler output to the versioned JSON in
+`lean/tests/fixtures/`. It also checks that a transitive dependency on
+`sorryAx` fails by default. For inspection alone, `--inspect` retains flagged
+declarations with status `unproved` or `unverified`. Clean declarations have
+status `unchecked`. Extraction never establishes a verified proof.
+
+## Trust boundary
+
+Both compilation and loading extensions can execute code. The wrapper uses an
+empty home, isolated network, read-only system files, toolchain and source,
+and ephemeral build storage. Never run the internal Lean entry directly on
+untrusted modules. No automatic download or unsandboxed fallback occurs.
+Treat the output as untrusted data, even after structural validation.
+The extractor accepts one regular file up to 2 MiB and at most 256 declarations.
+It limits expressions to depth 64, captures up to 2 MiB, and stops after 60 seconds.
+The ordinary TypeScript tests need only the checked-in JSON.
+
+## Scope
+
+Schema 1 stores the producer version separately. Binder IDs are unique within
+one extraction. Applications headed by constants retain every argument,
+its implicit flag, the inferred argument type texts and the result type text.
+The type and equations are expression trees. Sorts and unsupported forms such
+as higher-order applications carry explicit printed text. Positions use Lean's
+one-based lines and zero-based columns. Partial and opaque declarations have
+no executable equations. This first version uses core-only standalone modules
+with ASCII module names. Project builds, Mathlib-scale measurements and
+Lean 4.33.1 compatibility remain open.

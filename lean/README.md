@@ -46,3 +46,33 @@ shows exactly where equality fails.
 The chunk comparison (`bun lean/tools/check-chunk-model.ts`) requires lean on
 PATH. The model proves contiguous nonempty coverage after normalization.
 The comparison samples TypeScript option handling and materialization.
+
+## Read declarations
+
+Use the [standalone extractor](tools/Extract/README.md) to inspect a local
+core Lean module. Rebuild the examples on Linux with the pinned toolchain.
+The reader validates the version, binder scope and resource limits before
+rendering. Inspection mode retains unapproved axiom dependencies for
+diagnostics. Do not treat imported metadata as evidence of kernel replay.
+
+```ts
+import { parseLeanExtraction, renderLeanStatement } from '@danielsimonjr/mathts-lean';
+
+const { declarations } = parseLeanExtraction(json);
+for (const decl of declarations) {
+  const { statement, notes, status } = renderLeanStatement(decl, 'markdown');
+  console.log(statement, notes, status);
+}
+```
+
+The renderer provides statement-level Markdown, LaTeX and MathML. It
+does not reconstruct a proof outline. See the separate [quantum topology
+catalogue](tools/quantum/README.md) for proposed comparisons and source
+licences. This catalogue is independent of the fixture checks.
+
+`translateLeanDefinitions(json, { repository, commit, license })` returns
+TypeScript source and a map of exported names. Supported cases include
+single-equation Nat and Int arithmetic, Boolean conjunction and a limited
+natural-number guard. The tests compare eight translated functions with
+44 values from Lean. These functions are translated and tested. Review
+the source before using it. The library never evaluates generated code.

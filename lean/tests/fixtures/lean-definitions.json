@@ -1,0 +1,540 @@
+{
+  "schemaVersion": 1,
+  "leanVersion": "4.37.1",
+  "declarations": [
+    {
+      "type": {
+        "tag": "forall",
+        "name": "n",
+        "implicit": false,
+        "id": 0,
+        "hypothesis": false,
+        "domain": {
+          "tag": "const",
+          "name": "Nat"
+        },
+        "body": {
+          "tag": "const",
+          "name": "Nat"
+        }
+      },
+      "status": "unchecked",
+      "position": {
+        "line": 3,
+        "column": 12
+      },
+      "name": "LeanFixture.partialValue",
+      "module": "DefinitionFixture",
+      "kind": "opaque",
+      "isInstance": false,
+      "fields": [],
+      "equations": null,
+      "equationReason": "partial",
+      "doc": null,
+      "dependencies": ["Inhabited", "Nat", "Inhabited.default", "Inhabited.mk"],
+      "constructors": [],
+      "computability": "partial",
+      "axioms": []
+    },
+    {
+      "type": {
+        "tag": "const",
+        "name": "Nat"
+      },
+      "status": "unchecked",
+      "position": {
+        "line": 5,
+        "column": 18
+      },
+      "name": "LeanFixture.chosen",
+      "module": "DefinitionFixture",
+      "kind": "def",
+      "isInstance": false,
+      "fields": [],
+      "equations": [
+        {
+          "tag": "app",
+          "resultType": "Prop",
+          "name": "Eq",
+          "implicit": [true, false, false],
+          "argumentTypes": ["Type", "Nat", "Nat"],
+          "args": [
+            {
+              "tag": "const",
+              "name": "Nat"
+            },
+            {
+              "tag": "const",
+              "name": "LeanFixture.chosen"
+            },
+            {
+              "tag": "app",
+              "resultType": "Nat",
+              "name": "Classical.choice",
+              "implicit": [true, false],
+              "argumentTypes": ["Type", "Nonempty Nat"],
+              "args": [
+                {
+                  "tag": "const",
+                  "name": "Nat"
+                },
+                {
+                  "tag": "const",
+                  "name": "LeanFixture.chosen._proof_1"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "equationReason": null,
+      "doc": null,
+      "dependencies": ["Nat", "Classical.choice", "LeanFixture.chosen._proof_1"],
+      "constructors": [],
+      "computability": "noncomputable",
+      "axioms": ["Classical.choice"]
+    },
+    {
+      "type": {
+        "tag": "forall",
+        "name": "a._@._internal._hyg.0",
+        "implicit": false,
+        "id": 1,
+        "hypothesis": false,
+        "domain": {
+          "tag": "const",
+          "name": "Nat"
+        },
+        "body": {
+          "tag": "const",
+          "name": "Nat"
+        }
+      },
+      "status": "unchecked",
+      "position": {
+        "line": 7,
+        "column": 4
+      },
+      "name": "LeanFixture.select",
+      "module": "DefinitionFixture",
+      "kind": "def",
+      "isInstance": false,
+      "fields": [],
+      "equations": [
+        {
+          "tag": "app",
+          "resultType": "Prop",
+          "name": "Eq",
+          "implicit": [true, false, false],
+          "argumentTypes": ["Type", "Nat", "Nat"],
+          "args": [
+            {
+              "tag": "const",
+              "name": "Nat"
+            },
+            {
+              "tag": "app",
+              "resultType": "Nat",
+              "name": "LeanFixture.select",
+              "implicit": [false],
+              "argumentTypes": ["Nat"],
+              "args": [
+                {
+                  "tag": "app",
+                  "resultType": "Nat",
+                  "name": "OfNat.ofNat",
+                  "implicit": [true, false, true],
+                  "argumentTypes": ["Type", "Nat", "OfNat Nat 0"],
+                  "args": [
+                    {
+                      "tag": "const",
+                      "name": "Nat"
+                    },
+                    {
+                      "value": "0",
+                      "tag": "nat"
+                    },
+                    {
+                      "tag": "app",
+                      "resultType": "OfNat Nat 0",
+                      "name": "instOfNatNat",
+                      "implicit": [false],
+                      "argumentTypes": ["Nat"],
+                      "args": [
+                        {
+                          "value": "0",
+                          "tag": "nat"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "app",
+              "resultType": "Nat",
+              "name": "OfNat.ofNat",
+              "implicit": [true, false, true],
+              "argumentTypes": ["Type", "Nat", "OfNat Nat 7"],
+              "args": [
+                {
+                  "tag": "const",
+                  "name": "Nat"
+                },
+                {
+                  "value": "7",
+                  "tag": "nat"
+                },
+                {
+                  "tag": "app",
+                  "resultType": "OfNat Nat 7",
+                  "name": "instOfNatNat",
+                  "implicit": [false],
+                  "argumentTypes": ["Nat"],
+                  "args": [
+                    {
+                      "value": "7",
+                      "tag": "nat"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "forall",
+          "name": "x._@.DefinitionFixture.1651797564._hygCtx._hyg.5",
+          "implicit": false,
+          "id": 2,
+          "hypothesis": false,
+          "domain": {
+            "tag": "const",
+            "name": "Nat"
+          },
+          "body": {
+            "tag": "forall",
+            "name": "x_1",
+            "implicit": false,
+            "id": 3,
+            "hypothesis": true,
+            "domain": {
+              "tag": "forall",
+              "name": "x._@._hyg.14.15",
+              "implicit": false,
+              "id": 4,
+              "hypothesis": true,
+              "domain": {
+                "tag": "app",
+                "resultType": "Prop",
+                "name": "Eq",
+                "implicit": [true, false, false],
+                "argumentTypes": ["Type", "Nat", "Nat"],
+                "args": [
+                  {
+                    "tag": "const",
+                    "name": "Nat"
+                  },
+                  {
+                    "tag": "var",
+                    "id": 2
+                  },
+                  {
+                    "tag": "app",
+                    "resultType": "Nat",
+                    "name": "OfNat.ofNat",
+                    "implicit": [true, false, true],
+                    "argumentTypes": ["Type", "Nat", "OfNat Nat 0"],
+                    "args": [
+                      {
+                        "tag": "const",
+                        "name": "Nat"
+                      },
+                      {
+                        "value": "0",
+                        "tag": "nat"
+                      },
+                      {
+                        "tag": "app",
+                        "resultType": "OfNat Nat 0",
+                        "name": "instOfNatNat",
+                        "implicit": [false],
+                        "argumentTypes": ["Nat"],
+                        "args": [
+                          {
+                            "value": "0",
+                            "tag": "nat"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "body": {
+                "tag": "const",
+                "name": "False"
+              }
+            },
+            "body": {
+              "tag": "app",
+              "resultType": "Prop",
+              "name": "Eq",
+              "implicit": [true, false, false],
+              "argumentTypes": ["Type", "Nat", "Nat"],
+              "args": [
+                {
+                  "tag": "const",
+                  "name": "Nat"
+                },
+                {
+                  "tag": "app",
+                  "resultType": "Nat",
+                  "name": "LeanFixture.select",
+                  "implicit": [false],
+                  "argumentTypes": ["Nat"],
+                  "args": [
+                    {
+                      "tag": "var",
+                      "id": 2
+                    }
+                  ]
+                },
+                {
+                  "tag": "var",
+                  "id": 2
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "equationReason": null,
+      "doc": null,
+      "dependencies": ["Nat", "Unit", "instOfNatNat", "OfNat.ofNat", "LeanFixture.select.match_1"],
+      "constructors": [],
+      "computability": "computable",
+      "axioms": []
+    },
+    {
+      "type": {
+        "tag": "forall",
+        "name": "x",
+        "implicit": false,
+        "id": 5,
+        "hypothesis": false,
+        "domain": {
+          "tag": "const",
+          "name": "Nat"
+        },
+        "body": {
+          "tag": "forall",
+          "name": "h",
+          "implicit": false,
+          "id": 6,
+          "hypothesis": true,
+          "domain": {
+            "tag": "app",
+            "resultType": "Prop",
+            "name": "Eq",
+            "implicit": [true, false, false],
+            "argumentTypes": ["Type", "Nat", "Nat"],
+            "args": [
+              {
+                "tag": "const",
+                "name": "Nat"
+              },
+              {
+                "tag": "var",
+                "id": 5
+              },
+              {
+                "tag": "app",
+                "resultType": "Nat",
+                "name": "OfNat.ofNat",
+                "implicit": [true, false, true],
+                "argumentTypes": ["Type", "Nat", "OfNat Nat 0"],
+                "args": [
+                  {
+                    "tag": "const",
+                    "name": "Nat"
+                  },
+                  {
+                    "value": "0",
+                    "tag": "nat"
+                  },
+                  {
+                    "tag": "app",
+                    "resultType": "OfNat Nat 0",
+                    "name": "instOfNatNat",
+                    "implicit": [false],
+                    "argumentTypes": ["Nat"],
+                    "args": [
+                      {
+                        "value": "0",
+                        "tag": "nat"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "body": {
+            "tag": "forall",
+            "name": "h₂",
+            "implicit": false,
+            "id": 7,
+            "hypothesis": true,
+            "domain": {
+              "tag": "app",
+              "resultType": "Prop",
+              "name": "Eq",
+              "implicit": [true, false, false],
+              "argumentTypes": ["Prop", "x = 0", "x = 0"],
+              "args": [
+                {
+                  "tag": "app",
+                  "resultType": "Prop",
+                  "name": "Eq",
+                  "implicit": [true, false, false],
+                  "argumentTypes": ["Type", "Nat", "Nat"],
+                  "args": [
+                    {
+                      "tag": "const",
+                      "name": "Nat"
+                    },
+                    {
+                      "tag": "var",
+                      "id": 5
+                    },
+                    {
+                      "tag": "app",
+                      "resultType": "Nat",
+                      "name": "OfNat.ofNat",
+                      "implicit": [true, false, true],
+                      "argumentTypes": ["Type", "Nat", "OfNat Nat 0"],
+                      "args": [
+                        {
+                          "tag": "const",
+                          "name": "Nat"
+                        },
+                        {
+                          "value": "0",
+                          "tag": "nat"
+                        },
+                        {
+                          "tag": "app",
+                          "resultType": "OfNat Nat 0",
+                          "name": "instOfNatNat",
+                          "implicit": [false],
+                          "argumentTypes": ["Nat"],
+                          "args": [
+                            {
+                              "value": "0",
+                              "tag": "nat"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "var",
+                  "id": 6
+                },
+                {
+                  "tag": "var",
+                  "id": 6
+                }
+              ]
+            },
+            "body": {
+              "tag": "app",
+              "resultType": "Prop",
+              "name": "Eq",
+              "implicit": [true, false, false],
+              "argumentTypes": ["Prop", "x = 0", "x = 0"],
+              "args": [
+                {
+                  "tag": "app",
+                  "resultType": "Prop",
+                  "name": "Eq",
+                  "implicit": [true, false, false],
+                  "argumentTypes": ["Type", "Nat", "Nat"],
+                  "args": [
+                    {
+                      "tag": "const",
+                      "name": "Nat"
+                    },
+                    {
+                      "tag": "var",
+                      "id": 5
+                    },
+                    {
+                      "tag": "app",
+                      "resultType": "Nat",
+                      "name": "OfNat.ofNat",
+                      "implicit": [true, false, true],
+                      "argumentTypes": ["Type", "Nat", "OfNat Nat 0"],
+                      "args": [
+                        {
+                          "tag": "const",
+                          "name": "Nat"
+                        },
+                        {
+                          "value": "0",
+                          "tag": "nat"
+                        },
+                        {
+                          "tag": "app",
+                          "resultType": "OfNat Nat 0",
+                          "name": "instOfNatNat",
+                          "implicit": [false],
+                          "argumentTypes": ["Nat"],
+                          "args": [
+                            {
+                              "value": "0",
+                              "tag": "nat"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "var",
+                  "id": 6
+                },
+                {
+                  "tag": "var",
+                  "id": 6
+                }
+              ]
+            }
+          }
+        }
+      },
+      "status": "unchecked",
+      "position": {
+        "line": 11,
+        "column": 8
+      },
+      "name": "LeanFixture.dependent",
+      "module": "DefinitionFixture",
+      "kind": "theorem",
+      "isInstance": false,
+      "fields": [],
+      "equations": null,
+      "equationReason": "no usable definition",
+      "doc": null,
+      "dependencies": ["Eq", "Nat", "instOfNatNat", "OfNat.ofNat"],
+      "constructors": [],
+      "computability": "unknown",
+      "axioms": []
+    }
+  ]
+}
