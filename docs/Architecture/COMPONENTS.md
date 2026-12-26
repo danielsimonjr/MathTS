@@ -295,7 +295,7 @@ special functions. The host imports arithmetic, trigonometry and geometry from t
 
 // Representative domains (each a src subtree under functions/src/):
 //   numeric/     fsolve · minimize · quad · bspline · krylov · eigsh · interpn · monte · hermiteCubic …
-//   signal/      re-exports from signal, with host adapters
+//   index.ts     signal operations from mathts-signal/internal/domain
 // Public fft: factory matrix-functions/spectral/fft.ts; parallelFFT in signal/src/typed/signal-processing/fft.ts; shared fft-core-f64.ts; AS kernel assembly/src/ops/fft.ts
 //   statistics/  re-exports and optional WASM dispatcher registration
 //   ml/          ols · glm · logistic · kde · dbscan · regularized

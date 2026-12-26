@@ -1,25 +1,25 @@
 {
   "metadata": {
-    "generated": "2026-12-26T04:46:53.385135",
+    "generated": "2026-12-26T06:17:54.460063",
     "project": "mathts",
     "version": "0.1.0",
     "description": "A high-performance TypeScript mathematics library with WASM/WebGPU/WebWorker acceleration",
     "generator": "tools/build-mathts-inventory.py"
   },
   "summary": {
-    "total_files": 15061,
-    "source": 3535,
-    "source_ts": 3535,
+    "total_files": 15043,
+    "source": 3516,
+    "source_ts": 3516,
     "wasm_as": 0,
     "tests": 3216,
-    "docs": 7762,
+    "docs": 7763,
     "declarations": 10,
     "config": 248,
     "other": 290,
-    "total_lines": 1514613,
+    "total_lines": 1513778,
     "extensions": {
-      ".md": 7763,
-      ".ts": 6081,
+      ".md": 7764,
+      ".ts": 6062,
       ".json": 523,
       ".mjs": 273,
       ".py": 213,
@@ -215,11 +215,11 @@
           "build:prod"
         ]
       },
-      "source_files": 1269,
-      "source_lines": 450710,
+      "source_files": 1250,
+      "source_lines": 449873,
       "test_files": 1100,
-      "test_lines": 211751,
-      "total_exports": 20435
+      "test_lines": 211753,
+      "total_exports": 19638
     },
     "expression": {
       "package": {
@@ -2854,7 +2854,7 @@
     },
     "expression-eval-barrel": {
       "file": "functions/src/typed/expression-eval-barrel.ts",
-      "lines": 568,
+      "lines": 577,
       "exports": [
         "add",
         "subtract",
@@ -3040,6 +3040,8 @@
         "glassDelta",
         "rankBiserial",
         "etaSquared",
+        "typedSignal",
+        "chirpZTransform",
         "firls",
         "remez",
         "savgol",
@@ -3048,24 +3050,31 @@
         "zpk2sos",
         "sosfilt",
         "bilinear",
-        "chirpZTransform",
+        "lfilter",
+        "lfilterZi",
+        "filtfilt",
+        "decimate",
         "cwt",
+        "icwt",
         "idwt",
         "wavedec",
         "waverec",
-        "icwt",
         "findPeaks",
         "peakWidths",
         "csd",
         "coherence",
         "stft",
         "istft",
-        "typedSignal",
         "chirp",
         "squareWave",
         "sawtooth",
         "gaussPulse",
         "sweepPoly",
+        "fftshift",
+        "ifftshift",
+        "rfft",
+        "irfft",
+        "fftn",
         "typedBitwise",
         "typedLogical",
         "typedComplex",
@@ -3118,10 +3127,6 @@
         "quaternionExp",
         "quaternionPow",
         "quaternionFromEuler",
-        "fftshift",
-        "ifftshift",
-        "rfft",
-        "irfft",
         "typedAlgebra",
         "logsumexp",
         "softmax",
@@ -3201,11 +3206,6 @@
         "typedUnit",
         "cov",
         "corrcoef",
-        "lfilter",
-        "lfilterZi",
-        "filtfilt",
-        "decimate",
-        "fftn",
         "bsplineFit",
         "bsplineEval",
         "dlyap",
@@ -6442,7 +6442,7 @@
     },
     "matrix": {
       "file_count": 14,
-      "total_lines": 1485,
+      "total_lines": 1493,
       "factory_count": 4,
       "factories": [
         {
@@ -6728,10 +6728,34 @@
       ]
     },
     "signal": {
-      "file_count": 19,
-      "total_lines": 852,
-      "factory_count": 0,
-      "factories": []
+      "file_count": 126,
+      "total_lines": 53338,
+      "factory_count": 2,
+      "factories": [
+        {
+          "name": "freqz",
+          "creator": "createFreqz",
+          "deps": [
+            "typed",
+            "add",
+            "multiply",
+            "Complex",
+            "divide",
+            "matrix"
+          ]
+        },
+        {
+          "name": "zpk2tf",
+          "creator": "createZpk2tf",
+          "deps": [
+            "typed",
+            "add",
+            "multiply",
+            "Complex",
+            "number"
+          ]
+        }
+      ]
     },
     "special": {
       "file_count": 101,
@@ -8169,9 +8193,9 @@
       "@danielsimonjr/mathts-core": 2
     },
     "functions": {
+      "@danielsimonjr/mathts-signal": 48,
       "@danielsimonjr/mathts-core": 648,
       "@danielsimonjr/mathts-matrix": 194,
-      "@danielsimonjr/mathts-signal": 54,
       "@danielsimonjr/mathts-arithmetic": 24,
       "@danielsimonjr/mathts-statistics": 226,
       "@danielsimonjr/mathts-expression": 51,
@@ -8259,8 +8283,8 @@
     }
   },
   "dependency_graph": {
-    "total_factories": 134,
-    "leaf_count": 72,
+    "total_factories": 136,
+    "leaf_count": 73,
     "leaf_factories": [
       "abs",
       "acos",
@@ -8333,7 +8357,8 @@
       "unaryMinus",
       "unaryPlus",
       "xgcd",
-      "xor"
+      "xor",
+      "zpk2tf"
     ],
     "external_deps": [
       "?BigNumber",

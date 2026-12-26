@@ -274,8 +274,10 @@ amortises the upload more slowly). A shared threshold is convenient and wrong.
   `camelCase`, constants `UPPER_SNAKE_CASE`.
 - **Commits:** Conventional Commits (`feat(matrix):`, `fix(workbook):`). Atomic.
 - **Re-export packages** (`parser/`, `ast/`, `evaluator/`, `units/`, `numbers/`,
-  `linalg/`, `signal/`) contain
+  `linalg/`) contain
   **no implementation** — edit the source package they re-export, not these.
+- **Signal processing** lives in `signal/src/signal/`. The functions package re-exports the domain
+  and installs acceleration hooks in `functions/src/typed/signal.ts`.
 - **Conflict-resistant shared files.** `compat/src/index.ts` is wiring only: the
   function re-export list lives in `compat/src/factories/function-reexports.ts` (one name
   per line, sorted) and the wrappers in `compat/src/factories/named-instance-exports.ts`;
