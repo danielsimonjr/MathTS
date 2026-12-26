@@ -733,9 +733,4 @@ Classification: **function** = a callable whose surface name is its own declarat
 
 ### Functions exports missing from docs/reference/functions.md
 
-- `currentImage`
-- `finiteTimeLyapunovExponent`
-- `imageCases`
-- `imageContents`
-- `imageIdentify`
-- `imageSynthesize`
+_None._

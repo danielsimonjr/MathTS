@@ -7008,14 +7008,7 @@
         ]
       }
     ],
-    "missingFromFunctionsReference": [
-      "currentImage",
-      "finiteTimeLyapunovExponent",
-      "imageCases",
-      "imageContents",
-      "imageIdentify",
-      "imageSynthesize"
-    ]
+    "missingFromFunctionsReference": []
   },
   "records": [
     {
