@@ -53,7 +53,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22.x
-      - run: node --test lean/scripts/policy.test.mjs
+      - run: node --test lean/scripts/policy.test.mjs lean/scripts/model-sources.test.mjs
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/lean-4.37.1-linux.tar.zst
@@ -73,9 +73,35 @@ jobs:
             --proc /proc --dev /dev --tmpfs /tmp --setenv HOME /tmp \
             --ro-bind "$LEAN_SYSROOT" /lean --ro-bind "$(command -v bun)" /bun \
             --ro-bind "$PWD" /work --chdir /work --setenv PATH /lean/bin:/usr/bin \
-            -- /bin/sh -ec "/bun lean/tools/check-export.ts && /bun lean/tools/check-chunk-model.ts"
+            -- /bin/sh -ec '
+              /bun lean/tools/check-export.ts
+              /bun lean/tools/check-chunk-model.ts
+              mkdir -p /tmp/MathTS/Num
+              for module in Fraction Euclid; do
+                (cd lean/lake && lean -o "/tmp/MathTS/Num/$module.olean" "MathTS/Num/$module.lean")
+              done
+              LEAN_PATH=/tmp /bun lean/tools/check-fractions.ts
+            '
       - name: Check polynomial certificates against generated challenges
         run: |
           node --test lean/scripts/comparator.test.mjs
           bun test lean/scripts/batch.test.mjs
           bun lean/scripts/polynomials.mjs
+      - name: Compare binary64 arithmetic with the logical Lean model
+        env:
+          MODE: ${{ github.event_name == 'schedule' && 'weekly' || 'pr' }}
+        run: |
+          set -euo pipefail
+          budget=60
+          if [[ "$MODE" == weekly ]]; then budget=600; fi
+          timeout "$budget" bwrap --unshare-all --clearenv --die-with-parent --new-session \
+            --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64 \
+            --proc /proc --dev /dev --tmpfs /tmp --setenv HOME /tmp --setenv MODE "$MODE" \
+            --ro-bind "$LEAN_SYSROOT" /lean --ro-bind "$(command -v bun)" /bun \
+            --ro-bind "$(command -v node)" /node --ro-bind "$PWD" /work \
+            --chdir /work --setenv PATH /lean/bin:/usr/bin:/bin -- /bin/sh -ec '
+              lean -DwarningAsError=true -c /tmp/Oracle.c lean/tools/Oracle.lean
+              leanc -O1 -o /tmp/oracle /tmp/Oracle.c
+              /node lean/scripts/float-oracle.mjs /tmp/oracle 3035 "$MODE"
+              /bun lean/scripts/float-oracle.mjs /tmp/oracle 3035 "$MODE"
+            '

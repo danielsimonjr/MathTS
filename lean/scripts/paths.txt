@@ -1,1 +1,1 @@
-^(parallel/src/strategies/chunk\.ts$|lean/|\.github/workflows/lean\.yml$|functions/src/(algebra|typed/cas)|expression/src/|core/src/types/fraction/)
+^(core/src/types/bigint-gcd\.ts$|workbook/src/(document/graph|execution/(session|executor))\.ts$|parallel/src/strategies/chunk\.ts$|lean/|\.github/workflows/lean\.yml$|functions/src/(algebra|typed/cas)|expression/src/|core/src/types/(fraction|complex|bignumber)/|assembly/(src/|scripts/|asconfig\.json$))
