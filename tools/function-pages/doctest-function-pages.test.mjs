@@ -33,6 +33,7 @@ import * as coreSpecial from '@danielsimonjr/mathts-core/special';
 import * as statistics from '@danielsimonjr/mathts-statistics';
 import * as statisticsKernels from '@danielsimonjr/mathts-statistics/kernels';
 import * as mx from '@danielsimonjr/mathts-matrix';
+import * as typedFunction from '@danielsimonjr/mathts-typed-function';
 import * as expr from '@danielsimonjr/mathts-expression';
 import * as parallel from '@danielsimonjr/mathts-parallel';
 import {
@@ -204,6 +205,13 @@ const scope = {
   expr,
   wasm, // own key: the assembly pages call wasm.<name> for names a JS package exports too
 };
+// Wave 7: the @danielsimonjr/mathts-typed-function pages need their package's exports in the
+// scope. A name the earlier surfaces already bind keeps that binding (`typed` stays the
+// core `mathTyped` instance; its call semantics are the vendored typed-function's, so the
+// examples read the same), and a name no earlier surface binds takes the package's export.
+for (const [name, value] of Object.entries(typedFunction)) {
+  if (scope[name] === undefined) scope[name] = value;
+}
 
 /**
  * The workbook page scope: the base scope extended with the workbook package's exports.

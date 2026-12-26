@@ -9415,38 +9415,38 @@ Root exports: 35. Excluded here: 0 `create*` DI factories, 0 namespace aggregate
 
 ### (root) (35)
 
-- [`buildSignature`](typed-function.md) · function · `(...types: string[]): string`
+- [`buildSignature`](<../reference/functions/packages/typed-function/(root)/b-p/buildSignature.md>) · function · `(...types: string[]): string`
 - [`create`](../reference/functions/core/typed-function/c-t/create.md) · function · `() => VendorTypedInstance`
-- [`createRobustSubtypeTest`](typed-function.md) · function · `(typeName: string, instanceProp: string, parentProp: string): (x: unknown) => boolean`
-- [`createRobustTypeDef`](typed-function.md) · function · `(name: string, instanceProp: string, protoProp?: string): TypeDef`
-- [`createRobustTypeTest`](typed-function.md) · function · `(typeName: string, instanceProp: string, protoProp?: string): (x: unknown) => boolean`
-- [`createSafeConversion`](typed-function.md) · function · `<T>(TargetClass: new (...args: never[]) => T, transform?: (value: unknown) => unknown[]): (value: unknown) => T`
-- [`createSafeConversionDef`](typed-function.md) · function · `<T>(from: string, to: string, TargetClass: new (...args: never[]) => T, transform?: (value: unknown) => unknown[]): ConversionDef`
-- [`createSymbolTypeDef`](typed-function.md) · function · `(name: string): TypeDef`
-- [`createSymbolTypeTest`](typed-function.md) · function · `(typeName: string): (x: unknown) => boolean`
+- [`createRobustSubtypeTest`](<../reference/functions/packages/typed-function/(root)/b-p/createRobustSubtypeTest.md>) · function · `(typeName: string, instanceProp: string, parentProp: string): (x: unknown) => boolean`
+- [`createRobustTypeDef`](<../reference/functions/packages/typed-function/(root)/b-p/createRobustTypeDef.md>) · function · `(name: string, instanceProp: string, protoProp?: string): TypeDef`
+- [`createRobustTypeTest`](<../reference/functions/packages/typed-function/(root)/b-p/createRobustTypeTest.md>) · function · `(typeName: string, instanceProp: string, protoProp?: string): (x: unknown) => boolean`
+- [`createSafeConversion`](<../reference/functions/packages/typed-function/(root)/b-p/createSafeConversion.md>) · function · `<T>(TargetClass: new (...args: never[]) => T, transform?: (value: unknown) => unknown[]): (value: unknown) => T`
+- [`createSafeConversionDef`](<../reference/functions/packages/typed-function/(root)/b-p/createSafeConversionDef.md>) · function · `<T>(from: string, to: string, TargetClass: new (...args: never[]) => T, transform?: (value: unknown) => unknown[]): ConversionDef`
+- [`createSymbolTypeDef`](<../reference/functions/packages/typed-function/(root)/b-p/createSymbolTypeDef.md>) · function · `(name: string): TypeDef`
+- [`createSymbolTypeTest`](<../reference/functions/packages/typed-function/(root)/b-p/createSymbolTypeTest.md>) · function · `(typeName: string): (x: unknown) => boolean`
 - [`isArray`](../reference/functions/core/type-guards/i-1/isArray.md) · type-guard · `(x: unknown) => x is unknown[]`
-- [`isArrayBuffer`](typed-function.md) · type-guard · `(x: unknown) => x is ArrayBuffer`
+- [`isArrayBuffer`](<../reference/functions/packages/typed-function/(root)/b-p/isArrayBuffer.md>) · type-guard · `(x: unknown) => x is ArrayBuffer`
 - [`isBigInt`](../reference/functions/core/type-guards/i-1/isBigInt.md) · type-guard · `(x: unknown) => x is bigint`
 - [`isBoolean`](../reference/functions/core/type-guards/i-1/isBoolean.md) · type-guard · `(x: unknown) => x is boolean`
-- [`isFiniteNumber`](typed-function.md) · type-guard · `(x: unknown) => x is number`
-- [`isFloat32Array`](typed-function.md) · type-guard · `(x: unknown) => x is Float32Array`
-- [`isFloat64Array`](typed-function.md) · type-guard · `(x: unknown) => x is Float64Array`
+- [`isFiniteNumber`](<../reference/functions/packages/typed-function/(root)/b-p/isFiniteNumber.md>) · type-guard · `(x: unknown) => x is number`
+- [`isFloat32Array`](<../reference/functions/packages/typed-function/(root)/b-p/isFloat32Array.md>) · type-guard · `(x: unknown) => x is Float32Array`
+- [`isFloat64Array`](<../reference/functions/packages/typed-function/(root)/b-p/isFloat64Array.md>) · type-guard · `(x: unknown) => x is Float64Array`
 - [`isFunction`](../reference/functions/core/type-guards/i-1/isFunction.md) · type-guard · `(x: unknown) => x is (...args: unknown[]) => unknown`
-- [`isInt32Array`](typed-function.md) · type-guard · `(x: unknown) => x is Int32Array`
+- [`isInt32Array`](<../reference/functions/packages/typed-function/(root)/b-p/isInt32Array.md>) · type-guard · `(x: unknown) => x is Int32Array`
 - [`isInteger`](../reference/functions/functions/factories/i-l/isInteger.md) · type-guard · `(x: unknown) => x is number`
 - [`isNaN`](../reference/functions/functions/factories/i-l/isNaN.md) · type-guard · `(x: unknown) => x is number`
-- [`isNonNegativeInteger`](typed-function.md) · type-guard · `(x: unknown) => x is number`
+- [`isNonNegativeInteger`](<../reference/functions/packages/typed-function/(root)/b-p/isNonNegativeInteger.md>) · type-guard · `(x: unknown) => x is number`
 - [`isNull`](../reference/functions/core/type-guards/i-1/isNull.md) · type-guard · `(x: unknown) => x is null`
-- [`isNullOrUndefined`](typed-function.md) · type-guard · `(x: unknown) => x is null | undefined`
+- [`isNullOrUndefined`](<../reference/functions/packages/typed-function/(root)/b-p/isNullOrUndefined.md>) · type-guard · `(x: unknown) => x is null | undefined`
 - [`isNumber`](../reference/functions/functions/shared/i/isNumber.md) · type-guard · `(x: unknown) => x is number`
 - [`isObject`](../reference/functions/core/type-guards/i-1/isObject.md) · type-guard · `(x: unknown) => x is object`
-- [`isPositiveInteger`](typed-function.md) · type-guard · `(x: unknown) => x is number`
+- [`isPositiveInteger`](<../reference/functions/packages/typed-function/(root)/b-p/isPositiveInteger.md>) · type-guard · `(x: unknown) => x is number`
 - [`isString`](../reference/functions/core/type-guards/i-2/isString.md) · type-guard · `(x: unknown) => x is string`
-- [`isTypedArray`](typed-function.md) · type-guard · `(x: unknown) => x is ArrayBufferView`
-- [`isUint32Array`](typed-function.md) · type-guard · `(x: unknown) => x is Uint32Array`
+- [`isTypedArray`](<../reference/functions/packages/typed-function/(root)/b-p/isTypedArray.md>) · type-guard · `(x: unknown) => x is ArrayBufferView`
+- [`isUint32Array`](<../reference/functions/packages/typed-function/(root)/b-p/isUint32Array.md>) · type-guard · `(x: unknown) => x is Uint32Array`
 - [`isUndefined`](../reference/functions/core/type-guards/i-2/isUndefined.md) · type-guard · `(x: unknown) => x is undefined`
 - [`NoMatchingSignatureError`](typed-function.md) · class · `new (functionName: string, actualTypes: string[], availableSignatures: string[])`
-- [`parseSignature`](typed-function.md) · function · `(signature: string): string[]`
+- [`parseSignature`](<../reference/functions/packages/typed-function/(root)/b-p/parseSignature.md>) · function · `(signature: string): string[]`
 - [`TypeConversionError`](typed-function.md) · class · `new (fromType: string, toType: string, originalError?: Error | undefined)`
 - [`typed`](../reference/functions/core/typed-function/c-t/typed.md) · function · `(name: string, signatures: Record<string, ((...args: never[]) => unknown) | { referTo: { references: string[]; callback: (...fns: Array<(...args: unknown[]) => unknown>) => (...args: unknown[]) => unknown; }; } | { referToSelf: { callbac...`
 - [`TYPED_FUNCTION_TYPE`](typed-function.md) · constant

@@ -1,7 +1,7 @@
 {
   "accepted": {
     "(root)": {
-      "reason": "The generator's `(root)` pseudo-category holds a package's top-level reference pages, so it recurs under eight packages: docs/reference/functions/geometry/(root), docs/reference/functions/matrix/(root), docs/reference/functions/gpu/(root), docs/reference/functions/parallel/(root), docs/reference/functions/workbook/(root), docs/reference/functions/assembly/(root), docs/reference/functions/autograd/(root) and docs/reference/functions/statistics/(root) (#3020 waves 3, 6 and 7, the wave-7 wasm pages and the wave-7 statistics kernels lane).",
+      "reason": "The generator's `(root)` pseudo-category holds a package's top-level reference pages, so it recurs under nine packages: docs/reference/functions/geometry/(root), docs/reference/functions/matrix/(root), docs/reference/functions/gpu/(root), docs/reference/functions/parallel/(root), docs/reference/functions/workbook/(root), docs/reference/functions/assembly/(root), docs/reference/functions/autograd/(root), docs/reference/functions/statistics/(root) and docs/reference/functions/packages/typed-function/(root) (#3020 waves 3, 6 and 7, the wave-7 wasm pages, the wave-7 workbook lane and the wave-7 statistics kernels lane).",
       "paths": [
         "docs/reference/functions/geometry/(root)",
         "docs/reference/functions/matrix/(root)",
@@ -10,17 +10,13 @@
         "docs/reference/functions/workbook/(root)",
         "docs/reference/functions/assembly/(root)",
         "docs/reference/functions/autograd/(root)",
-        "docs/reference/functions/statistics/(root)"
+        "docs/reference/functions/statistics/(root)",
+        "docs/reference/functions/packages/typed-function/(root)"
       ]
     },
-    "a-t": {
-      "reason": "First-letter bucket folders for four reference categories: docs/reference/functions/statistics/matlab-procedures/a-t, docs/reference/functions/matrix/types/a-t, docs/reference/functions/workbook/document/a-t and docs/reference/functions/statistics/(root)/a-t (the wave-7 statistics kernels bucket) hold the same letter range of different categories (#3020 waves 6 and 7). First-letter bucket folder shared by function-page categories: docs/reference/functions/statistics/matlab-procedures/a-t and docs/reference/functions/matrix/types/a-t hold the same letter range of different categories (#3020 waves 6 and 7).",
-      "paths": [
-        "docs/reference/functions/statistics/matlab-procedures/a-t",
-        "docs/reference/functions/matrix/types/a-t",
-        "docs/reference/functions/workbook/document/a-t",
-        "docs/reference/functions/statistics/(root)/a-t"
-      ]
+    "packages": {
+      "reason": "The typed-function reference pages live under the nested workspace's directory name, so the function-pages tree adds a second `packages` directory beside the workspace root (#3020 wave 7).",
+      "paths": ["packages", "docs/reference/functions/packages"]
     },
     "a": {
       "reason": "First-letter bucket folders for five reference categories: docs/reference/functions/trigonometry/trig-dispatch/a, docs/reference/functions/functions/special/a, docs/reference/functions/functions/numeric/a, docs/reference/functions/functions/image/a and docs/reference/functions/functions/signal/a bucket the same letter of different categories (#3020 wave 5). Wave 7 adds docs/reference/functions/assembly/array-kernels/a (#3020).",
@@ -105,6 +101,15 @@
         "docs/reference/functions/geometry/polygons-predicates/a-p",
         "docs/reference/functions/geometry/transforms/a-p",
         "docs/reference/functions/statistics/tests-of-significance/a-p"
+      ]
+    },
+    "a-t": {
+      "reason": "First-letter bucket folders for four reference categories: docs/reference/functions/statistics/matlab-procedures/a-t, docs/reference/functions/matrix/types/a-t, docs/reference/functions/workbook/document/a-t and docs/reference/functions/statistics/(root)/a-t (the wave-7 statistics kernels bucket) hold the same letter range of different categories (#3020 waves 6 and 7). First-letter bucket folder shared by function-page categories: docs/reference/functions/statistics/matlab-procedures/a-t and docs/reference/functions/matrix/types/a-t hold the same letter range of different categories (#3020 waves 6 and 7). First-letter bucket folder shared by function-page categories: docs/reference/functions/statistics/matlab-procedures/a-t, docs/reference/functions/matrix/types/a-t and docs/reference/functions/statistics/(root)/a-t (the wave-7 statistics kernels bucket) hold the same letter range of different categories (#3020 waves 6 and 7).",
+      "paths": [
+        "docs/reference/functions/statistics/matlab-procedures/a-t",
+        "docs/reference/functions/matrix/types/a-t",
+        "docs/reference/functions/statistics/(root)/a-t",
+        "docs/reference/functions/workbook/document/a-t"
       ]
     },
     "a-v": {
@@ -1417,7 +1422,7 @@
       ]
     },
     "r": {
-      "reason": "First-letter bucket folders for six reference categories: docs/reference/functions/functions/cas/r, docs/reference/functions/functions/image/r, docs/reference/functions/statistics/families/r, docs/reference/functions/functions/statistics/r, docs/reference/functions/parallel/(root)/r (joined in wave 7 by origin/main, #3020) and docs/reference/functions/workbook/(root)/r (joined in wave 7 by this branch, #3020) bucket the same letter of different categories (#3020 waves 5, 6 and 7).",
+      "reason": "First-letter bucket folders for six reference categories: docs/reference/functions/functions/cas/r, docs/reference/functions/functions/image/r, docs/reference/functions/statistics/families/r, docs/reference/functions/functions/statistics/r, docs/reference/functions/parallel/(root)/r (joined in wave 7 by origin/main, #3020) and docs/reference/functions/workbook/(root)/r (joined in wave 7 by this branch, #3020) bucket the same letter of different categories (#3020 waves 5, 6 and 7). First-letter bucket folders for four reference categories: docs/reference/functions/functions/cas/r, docs/reference/functions/functions/image/r, docs/reference/functions/statistics/families/r and docs/reference/functions/functions/statistics/r bucket the same letter of different categories (#3020 waves 5 and 6). Wave 7 adds `docs/reference/functions/parallel/(root)/r` (#3020).",
       "paths": [
         "docs/reference/functions/functions/cas/r",
         "docs/reference/functions/functions/image/r",
@@ -1489,35 +1494,15 @@
       ]
     },
     "render": {
-      "reason": "Plot renders charts. Workbook renders documents. Each package mirrors its source directory in tests (#2757 PR #43). Wave 6 adds `plot/tests/render`, `workbook/tests/render` (#3020). Wave 7 adds the workbook render reference category (#3020 wave 7) and the plot render reference pages (`docs/reference/functions/plot/render`).",
+      "reason": "Plot renders charts. Workbook renders documents. Each package mirrors its source directory in tests (#2757 PR #43). Wave 6 adds `plot/tests/render`, `workbook/tests/render` (#3020). Wave 7 adds the workbook render reference category (#3020 wave 7) and the plot render reference pages (`docs/reference/functions/plot/render`). Plot renders charts. Workbook renders documents. Each package mirrors its source directory in tests (#2757 PR #43). Wave 6 adds `plot/tests/render`, `workbook/tests/render` (#3020); wave 7 adds the reference pages at `docs/reference/functions/plot/render` (#3020).",
       "paths": [
         "plot/src/render",
         "workbook/src/render",
         "plot/tests/render",
         "workbook/tests/render",
-        "docs/reference/functions/workbook/render",
-        "docs/reference/functions/plot/render"
+        "docs/reference/functions/plot/render",
+        "docs/reference/functions/workbook/render"
       ]
-    },
-    "document": {
-      "reason": "Workbook keeps its parser, edit and graph sources in `document` and mirrors them in tests. Wave 7 adds the workbook document reference category (#3020 wave 7).",
-      "paths": [
-        "workbook/src/document",
-        "workbook/tests/document",
-        "docs/reference/functions/workbook/document"
-      ]
-    },
-    "execution": {
-      "reason": "Workbook keeps its executor, session and RPC sources in `execution` and mirrors them in tests. Wave 7 adds the workbook execution reference category (#3020 wave 7).",
-      "paths": [
-        "workbook/src/execution",
-        "workbook/tests/execution",
-        "docs/reference/functions/workbook/execution"
-      ]
-    },
-    "workbook": {
-      "reason": "Workbook is a workspace package directory that the wave-7 reference pages mirror as the reference root `docs/reference/functions/workbook` (#3020 wave 7).",
-      "paths": ["workbook", "docs/reference/functions/workbook"]
     },
     "rounding": {
       "reason": "The functions tests mirror the arithmetic factory folder for rounding.",
@@ -1894,12 +1879,13 @@
       ]
     },
     "typed-function": {
-      "reason": "Core adapts the typed-function package and mirrors its adapter directory in tests.",
+      "reason": "Core adapts the typed-function package and mirrors its adapter directory in tests. Core adapts the typed-function package and mirrors its adapter directory in tests; the wave-7 reference pages of the core/typed-function category live under docs/reference/functions/core/typed-function and those of the package root under docs/reference/functions/packages/typed-function (#3020 wave 7).",
       "paths": [
         "core/src/typed-function",
         "core/tests/typed-function",
         "packages/typed-function",
-        "docs/reference/functions/core/typed-function"
+        "docs/reference/functions/core/typed-function",
+        "docs/reference/functions/packages/typed-function"
       ]
     },
     "types": {
@@ -2004,13 +1990,32 @@
         "docs/reference/functions/statistics/distribution-functions/z",
         "docs/reference/functions/functions/signal/z"
       ]
+    },
+    "document": {
+      "reason": "Workbook keeps its parser, edit and graph sources in `document` and mirrors them in tests. Wave 7 adds the workbook document reference category (#3020 wave 7).",
+      "paths": [
+        "workbook/src/document",
+        "workbook/tests/document",
+        "docs/reference/functions/workbook/document"
+      ]
+    },
+    "execution": {
+      "reason": "Workbook keeps its executor, session and RPC sources in `execution` and mirrors them in tests. Wave 7 adds the workbook execution reference category (#3020 wave 7).",
+      "paths": [
+        "workbook/src/execution",
+        "workbook/tests/execution",
+        "docs/reference/functions/workbook/execution"
+      ]
+    },
+    "workbook": {
+      "reason": "Workbook is a workspace package directory that the wave-7 reference pages mirror as the reference root `docs/reference/functions/workbook` (#3020 wave 7).",
+      "paths": ["workbook", "docs/reference/functions/workbook"]
     }
   },
   "forbiddenPaths": {
     "functions/src/plain": "active",
     "functions/src/native": "active"
   },
-  "baseline": {},
   "flatDirectoryExceptions": [
     {
       "path": "expression/src/transform",
@@ -2021,5 +2026,6 @@
       "recursive": true,
       "reason": "Embedded help is documentation data (one file per documented function or constant), and its paths are never renamed."
     }
-  ]
+  ],
+  "baseline": {}
 }

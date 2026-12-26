@@ -168,6 +168,7 @@ const EXPECTED_PER_CATEGORY = {
   'functions/wasm': 2,
   'gpu/(root)': 21,
   'autograd/(root)': 5,
+  'packages/typed-function/(root)': 19,
   'statistics/(root)': 22,
   'parallel/workerpool': 24,
   'assembly/(root)': 10,
@@ -212,7 +213,8 @@ test('selectedFunctions covers every category with the committed inventory count
         (r.surfaces.functionsExport === true ||
           (r.surfaces.packageRoot === true &&
             PACKAGE_ROOT_PAGED_CATEGORIES.has(`${r.package}/${r.category}`)))
-    )
+    ),
+    'every selected record pages through the functions export or a paged package root'
   );
 });
 
@@ -760,9 +762,9 @@ test('a public-API-only category pages the functions-export surface only', () =>
   // The set holds the 30 wave-6 statistics categories; the wave-7 package-root-only pairs
   // are the gpu package root, the five assembly pairs, the seven core pairs, the four
   // matrix pairs, the four parallel pairs of the parallel lane, the five expression pairs
-  // of the expression lane, the three plot pairs, the autograd package root, the two
-  // statistics kernels pairs and the four workbook pairs, which page the package-root
-  // surface only.
+  // of the expression lane, the three plot pairs, the autograd package root, the
+  // packages/typed-function package root, the two statistics kernels pairs and the four
+  // workbook pairs, which page the package-root surface only.
   equal(PUBLIC_API_ONLY_CATEGORIES.size, 30);
   for (const pair of PUBLIC_API_ONLY_CATEGORIES) ok(pair.startsWith('statistics/'), pair);
   // Wave 7 pages the package-root surface through the package-root pairs (#3020): the
@@ -795,6 +797,7 @@ test('a public-API-only category pages the functions-export surface only', () =>
     'matrix/backends',
     'matrix/operations',
     'matrix/types',
+    'packages/typed-function/(root)',
     'parallel/(root)',
     'parallel/operations',
     'parallel/strategies',
@@ -809,6 +812,94 @@ test('a public-API-only category pages the functions-export surface only', () =>
     'workbook/execution',
     'workbook/render',
   ]);
+});
+
+test('a package-root pair pages only the names another package does not already page', () => {
+  // The wave-7 shape of the committed inventory: the typed-function package root carries
+  // type-guard records whose name a functions-export surface of another package already
+  // pages (`isArray` under core/type-guards), beside names no other package pages
+  // (`isTypedArray`). `docs/api/API.md` links a name at its plain-key form only while one
+  // page in the whole pages root carries it, so a second declaration of the same public
+  // name would repoint the API row away from the page that serves it.
+  const inventory = loadInventory();
+  const rootPairs = selectedFunctions(inventory).filter(
+    (r) => `${r.package}/${r.category}` === 'packages/typed-function/(root)'
+  );
+  const names = rootPairs.map((r) => r.name);
+  for (const already of [
+    'isArray',
+    'isBigInt',
+    'isBoolean',
+    'isFunction',
+    'isInteger',
+    'isNaN',
+    'isNull',
+    'isNumber',
+    'isObject',
+    'isString',
+    'isUndefined',
+    'create',
+    'typed',
+  ]) {
+    ok(!names.includes(already), `${already} is served by another package's page`);
+  }
+  for (const expected of [
+    'parseSignature',
+    'buildSignature',
+    'isTypedArray',
+    'isUint32Array',
+    'isArrayBuffer',
+    'isFiniteNumber',
+    'isFloat32Array',
+    'isFloat64Array',
+    'isInt32Array',
+    'isNonNegativeInteger',
+    'isNullOrUndefined',
+    'isPositiveInteger',
+    'createRobustSubtypeTest',
+    'createRobustTypeDef',
+    'createRobustTypeTest',
+    'createSafeConversion',
+    'createSafeConversionDef',
+    'createSymbolTypeDef',
+    'createSymbolTypeTest',
+  ]) {
+    ok(names.includes(expected), `${expected} keeps its page`);
+  }
+  equal(names.length, 19);
+});
+
+test('a package-root pair skips a name a functions-export surface of another pair pages', () => {
+  // Synthetic: `isEven` is paged by core/type-guards through its functions-export surface;
+  // `isOdd` is not paged anywhere else. The package-root pair pages only `isOdd`, and a
+  // create* record of the pair whose name the create-factory exclusion never touches keeps
+  // its page.
+  const inventory = {
+    records: [
+      packageRootRecord({ name: 'isEven', pkg: 'packages/typed-function', cat: '(root)' }),
+      packageRootRecord({ name: 'isOdd', pkg: 'packages/typed-function', cat: '(root)' }),
+      {
+        ...packageRootRecord({ name: 'typed', pkg: 'packages/typed-function', cat: '(root)' }),
+        signatures: ['(name: string, signatures: object): FunctionObject'],
+      },
+      makeRecord({ name: 'isEven', pkg: 'core', cat: 'type-guards', file: 'c.ts' }),
+    ],
+    aliases: [],
+  };
+  const apiNames = new Map([
+    ['@danielsimonjr/mathts-typed-function', new Set(['isEven', 'isOdd', 'typed'])],
+  ]);
+  // `isOdd` and `typed` take their first pages; the core `isEven` record stays selected
+  // beside them, and the package-root `isEven` record under the pair is skipped. The
+  // two-pass selection lists pass 1 (the earlier waves' functions-export coverage, with
+  // the core `isEven`) before pass 2 (the package-root additions, `isOdd` and `typed`).
+  // The still-unlinked gate reads the committed pages (`pagePairIndex`), so this synthetic
+  // inventory pages `typed` — already committed under `core/typed-function` — only with
+  // an empty index; the committed-tree behavior is the next test's subject.
+  deepEqual(
+    selectedFunctions(inventory, apiNames, new Map()).map((r) => r.name),
+    ['isEven', 'isOdd', 'typed']
+  );
 });
 
 test('a name a documented subpath section lists pages a package-root record', () => {
@@ -1080,8 +1171,9 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
     // Only the records the built root does not export are dropped: every other function
     // record of the category keeps its page. A record whose sole surface is the package
     // root (`functionsExport` false) is a wave-7 inventory addition: the wave-7 pairs in
-    // PACKAGE_ROOT_PAGED_CATEGORIES are gpu/(root) and the seven core pairs, so such a
-    // record pages nothing outside them (the `polyFit` record of
+    // PACKAGE_ROOT_PAGED_CATEGORIES are gpu/(root), the seven core pairs and
+    // packages/typed-function/(root), so such a record pages nothing outside them (the
+    // `polyFit` record of
     // `statistics/statistical-models`).
     for (const record of inventoryCategory) {
       if ((reexportPaged[category] ?? []).includes(record.name)) continue;
@@ -1118,17 +1210,18 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
   // gpu/(root)'s 18 package-root pages and core's 73, the matrix lane adds 85 (42
   // `matrix/(root)` + 14 `matrix/backends` + 27 `matrix/operations` + 2 `matrix/types`),
   // the parallel lane adds 74 (84 pages minus the 10 names an earlier selection already
-  // pages, the name-unique pass-2 skip), the wave-7 plot pairs add 21, wave 7 adds the 5
-  // `autograd/(root)` pages outside the public-only set (the two-pass skips the autograd
-  // `derivative` and `jacobian` names, which the functions pages already page), the two
-  // re-exported create* builders sit outside it, the AS package-root wave adds the 286
-  // package-root pages of assembly outside the set, the expression lane adds the 32
-  // package-root pages of its five pairs outside the set, the statistics kernels lane
-  // adds the 4 kernels pages of `descriptive-measures` (the 22 `statistics/(root)` records
-  // sit inside the public-only set), and the workbook lane adds the 22 package-root pages
-  // of the four wave-7 workbook categories outside the set:
-  // 4486 + 767 + 286 + 143 + 32 + 18 + 73 + 85 + 74 + 21 + 5 + 2 + 286 + 4 + 22 = 6304.
-  equal(outside.length, 6304);
+  // pages, the name-unique pass-2 skip), the wave-7 plot pairs add 21, the typed-function
+  // package root adds 19 remaining pages (`create` and `typed` keep their core/typed-function
+  // pages, so 2 of its 21 stay there), wave 7 adds the 5 `autograd/(root)` pages outside the
+  // public-only set (the two-pass skips the autograd `derivative` and `jacobian` names, which
+  // the functions pages already page), the two re-exported create* builders sit outside it,
+  // the AS package-root wave adds the 286 package-root pages of assembly outside the set, the
+  // expression lane adds the 32 package-root pages of its five pairs outside the set, and the
+  // statistics kernels lane adds the 4 kernels pages of `descriptive-measures` (the 22
+  // `statistics/(root)` records sit inside the public-only set), and the workbook lane adds
+  // the 22 package-root pages of the four wave-7 workbook categories outside the set:
+  // 4486 + 767 + 286 + 143 + 32 + 18 + 73 + 85 + 74 + 21 + 19 + 5 + 2 + 286 + 4 + 22 = 6323.
+  equal(outside.length, 6323);
 });
 
 test('selectedFunctions pages the 24 listed workerpool names and the two pool-lifecycle re-exports stay out', () => {
