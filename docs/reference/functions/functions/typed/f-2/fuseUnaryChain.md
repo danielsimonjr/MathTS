@@ -8,6 +8,8 @@
 
 **Surfaces:** functions export · expression scope
 
+**Optional dispatch:** WASM (`fused_chain`). Availability depends on the input and runtime policy.
+
 **Usage**
 
 ```ts

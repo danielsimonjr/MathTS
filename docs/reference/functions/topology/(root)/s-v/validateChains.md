@@ -19,6 +19,10 @@ validateChains(chains: FiniteChains, coefficients?: Coefficients): void
 
 Check that consecutive boundary maps compose to zero in the selected coefficient ring. Invalid inputs throw.
 
+## Details
+
+Each matrix must have one row per generator in the previous degree. The first has no rows. Entries are bigints. With prime coefficients the test checks compositions modulo the prime, so a chain valid over a field can fail over the integers.
+
 ## Examples
 
 ### Basic Examples

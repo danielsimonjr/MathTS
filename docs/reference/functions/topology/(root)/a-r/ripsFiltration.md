@@ -19,6 +19,10 @@ ripsFiltration(points: readonly (readonly number[])[], dimension: number, diamet
 
 Assign Euclidean diameters to simplices on a finite point cloud. An optional cutoff excludes larger simplices.
 
+## Details
+
+The dimension argument caps simplex dimension. To observe deaths of classes in degree k, include simplices through degree k + 1. Points must share a finite coordinate dimension, and the output is limited to 2,048 simplices.
+
 ## Examples
 
 ### Basic Examples

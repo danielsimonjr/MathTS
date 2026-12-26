@@ -13,6 +13,7 @@
  * `bun run build`.
  */
 import { readdirSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
@@ -476,6 +477,21 @@ export async function runBlock(block, label, failures, pageScope = scope) {
   });
 }
 
+async function runPageBlock(block, rel, failures) {
+  const pageScope = scopeFor(rel);
+  if (!rel.startsWith('plot/') || !rel.endsWith('/update.md') || 'DOMParser' in globalThis) {
+    return runBlock(block, rel, failures, pageScope);
+  }
+  // Borrow plot's DOM test dependency only for the SVG mounting example.
+  const requirePlot = createRequire(new URL('../../plot/package.json', import.meta.url));
+  globalThis.DOMParser = requirePlot('@xmldom/xmldom').DOMParser;
+  try {
+    await runBlock(block, rel, failures, pageScope);
+  } finally {
+    delete globalThis.DOMParser;
+  }
+}
+
 test('every function-page example matches its // => value', async () => {
   const pages = discoverPages(PAGES_ROOT);
   assert.ok(pages.length > 0, 'no function pages found under docs/reference/functions');
@@ -500,7 +516,7 @@ test('every function-page example matches its // => value', async () => {
       if (/await terminate(?:Statistics|Signal|ParallelMatrix|Pool)\(/.test(block)) {
         lifecycle.push({ block, rel });
       } else {
-        await runBlock(block, rel, failures, scopeFor(rel));
+        await runPageBlock(block, rel, failures);
       }
     }
   }

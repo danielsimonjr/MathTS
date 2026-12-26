@@ -19,6 +19,9 @@ cosh(a: number[]): number[]
 cosh(a: number[][]): number[][]
 cosh(a: readonly ElementwiseLeaf[]): unknown[]
 cosh(a: DenseMatrix): DenseMatrix
+cosh(a: SparseMatrix): SparseMatrix
+cosh(a: Fraction): number
+cosh(a: unknown): unknown
 ```
 
 **See Also:** [`sinh`](../m-s/sinh.md) · [`tanh`](../t-v/tanh.md)

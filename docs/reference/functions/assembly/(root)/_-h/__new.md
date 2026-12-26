@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-wasm`](https://www.npmjs.com/package/@danielsimonjr/mathts-wasm)
 
-**Source:** [`(unresolved)`](https://github.com/danielsimonjr/MathTS/blob/main)
+**Source:** `assembly/build/mathts.d.ts` (generated runtime declarations)
 
 **Surfaces:** package root
 
 **Usage**
 
 ```ts
-
+__new(size: number, id: number): number
 ```
 
 **See Also:** [`__collect`](__collect.md) · [`__pin`](__pin.md) · [`__unpin`](__unpin.md)

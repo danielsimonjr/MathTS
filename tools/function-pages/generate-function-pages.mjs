@@ -16,16 +16,20 @@
  * sub-folders (for example `a`, `c-s`, `t`) so no directory holds more than 25 direct files.
  * Each category folder also gets a generated `index.md`.
  *
- * Facts come only from the inventory and the package manifests; the generator writes no prose.
+ * Facts come from the inventory, built declarations, manifests and source dispatch calls; the generator writes no prose.
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { dispatchReader } from './dispatch.mjs';
+import { usageReader, declarationPath } from './usage.mjs';
 
 /** Directory that holds this script. */
 const HERE = dirname(fileURLToPath(import.meta.url));
 /** Repository root (two levels above this script). */
 const REPO = resolve(HERE, '..', '..');
+const dispatch = dispatchReader(REPO);
+const pageSignatures = usageReader(REPO, () => selectedFunctions(loadInventory()));
 /** Committed inventory emitted by `bun run docs:deps`. */
 const INVENTORY = join(REPO, 'docs', 'Architecture', 'function-inventory.json');
 /** Root under which every per-function page lives. */
@@ -976,7 +980,7 @@ export function simplifyType(text) {
  *   `function runScalarSearch(problem: ScalarSearchRunProblem, options: ScalarSearchRunOptions): Promise<ScalarSearchResult>;`.
  */
 export function usageLines(record) {
-  const signatures = Array.isArray(record.signatures) ? record.signatures : [];
+  const signatures = pageSignatures(record);
   return signatures.map((sig) => {
     const line = `${record.name}${simplifyType(sig)}`;
     // A Promise-returning signature is written as a declaration, `function name(...): Promise<T>`,
@@ -1129,10 +1133,21 @@ export function renderFactsBlock(record, ctx) {
   const lines = [];
   lines.push(`**Package:** [\`${npmName}\`](${NPM_BASE}/${npmName})`);
   lines.push('');
-  lines.push(`**Source:** [\`${sourceLabel}\`](${sourceUrl})`);
+  if (!record.sourceFile && record.package === 'assembly')
+    lines.push('**Source:** `' + declarationPath(record) + '` (generated runtime declarations)');
+  else lines.push(`**Source:** [\`${sourceLabel}\`](${sourceUrl})`);
   lines.push('');
   lines.push(`**Surfaces:** ${surfacesLine(record)}`);
   lines.push('');
+  const routes = dispatch(record);
+  if (routes.length) {
+    lines.push(
+      '**Optional dispatch:** ' +
+        routes.join(' · ') +
+        '. Availability depends on the input and runtime policy.'
+    );
+    lines.push('');
+  }
   lines.push('**Usage**');
   lines.push('');
   lines.push('```ts');

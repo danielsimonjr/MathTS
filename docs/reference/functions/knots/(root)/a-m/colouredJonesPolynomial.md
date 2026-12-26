@@ -40,3 +40,7 @@ const knot = torusLink(2, 3);
 const j = formatLaurent(jonesPolynomial(knot));
 formatLaurent(colouredJonesPolynomial(knot, 2)) === j; // => true
 ```
+
+## See Also
+
+[`jonesPolynomial`](jonesPolynomial.md) · [`primeKnot`](../p-w/primeKnot.md)

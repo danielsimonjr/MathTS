@@ -12,7 +12,7 @@
 
 ```ts
 bdtrik(y: number, n: number, p: number): number
-bdtrik(y: number | Float64Array<ArrayBufferLike>, n: number | Float64Array<ArrayBufferLike>, p: number | Float64Array<...>): Float64Array
+bdtrik(y: number | Float64Array<ArrayBufferLike>, n: number | Float64Array<ArrayBufferLike>, p: number | Float64Array<ArrayBufferLike>): Float64Array
 bdtrik(y: RealUfuncArg, n: RealUfuncArg, p: RealUfuncArg): number[]
 ```
 

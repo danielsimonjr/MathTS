@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-ss2sos(A: NativeMatrixInput<number[][]>, B: NativeMatrixInput<number[][]>, C: NativeMatrixInput<number[][]>, D: NativeMatrixInput<number[][]>, iu?: number, orderOrOpts?: 'up' | 'down' | SosConvertOptions, scaleArg?: 'none' | 'inf' | 'two' | 'o...
+ss2sos(A: NativeMatrixInput<number[][]>, B: NativeMatrixInput<number[][]>, C: NativeMatrixInput<number[][]>, D: NativeMatrixInput<number[][]>, iu?: number, orderOrOpts?: "up" | "down" | SosConvertOptions, scaleArg?: "none" | "inf" | "two" | "one"): number[][]
 ```
 
 **See Also:** [`eqtflength`](../e/eqtflength.md) · [`filternorm`](../f-1/filternorm.md) · [`freqs`](../f-3/freqs.md) · [`freqz_sos`](../f-3/freqz_sos.md) · [`impz`](../i-3/impz.md) · [`impzlength`](../i-3/impzlength.md) · [`isallpass`](../i-3/isallpass.md) · [`isfir`](../i-3/isfir.md)

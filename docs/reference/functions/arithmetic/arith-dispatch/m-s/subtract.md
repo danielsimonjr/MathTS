@@ -19,6 +19,13 @@ subtract(args_0: Float64Array<ArrayBufferLike>, args_1: Float64Array<ArrayBuffer
 subtract(args_0: Fraction, args_1: Fraction): Fraction
 subtract(args_0: Fraction, args_1: number): Fraction
 subtract(args_0: bigint, args_1: bigint): bigint
+subtract(args_0: bigint, args_1: number): number
+subtract(args_0: number, args_1: BigNumber): BigNumber
+subtract(args_0: number, args_1: Complex): Complex
+subtract(args_0: number, args_1: Fraction): Fraction
+subtract(args_0: number, args_1: bigint): number
+subtract(args_0: number, args_1: number): number
+subtract(...args: unknown[]): unknown
 ```
 
 **See Also:** [`add`](../a-l/add.md)

@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-symbolicEqual(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...
+symbolicEqual(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
 symbolicEqual(...args: unknown[]): unknown
 ```
 

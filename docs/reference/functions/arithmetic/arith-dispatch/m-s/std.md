@@ -19,6 +19,27 @@ std(a: number[] | number[][], b: number | BigNumber): number | number[]
 std(a: number[] | number[][], b: number | BigNumber, c: string): number | number[]
 std(a: number[] | number[][], b: number | BigNumber, c: StatReduceOptions): number | number[]
 std(a: NumberTypedArray): number
+std(a: Float32Array): number
+std(a: NumberTypedArray, b: string): number
+std(a: Float32Array, b: string): number
+std(a: NumberTypedArray, b: StatReduceOptions): number
+std(a: Float32Array, b: StatReduceOptions): number
+std(a: NumberTypedArray, b: string, c: StatReduceOptions): number
+std(a: Float32Array, b: string, c: StatReduceOptions): number
+std(a: Matrix): number
+std(a: Matrix, b: string): number
+std(a: Matrix, b: StatReduceOptions): number | number[]
+std(a: Matrix, b: string, c: StatReduceOptions): number | number[]
+std(a: Matrix, b: number | BigNumber): number | number[]
+std(a: Matrix, b: number | BigNumber, c: string): number | number[]
+std(a: Matrix, b: number | BigNumber, c: StatReduceOptions): number | number[]
+std(...rest: (number | bigint | Fraction | BigNumber | Complex | UnitInstance)[]): number
+std(a: ExactData<BigNumber>): BigNumber
+std(a: ExactData<Fraction | Complex | bigint>): number
+std(a: number | bigint | Fraction | BigNumber | Complex | UnitInstance | readonly unknown[] | Matrix | MatrixValue, b: number | bigint | Fraction | BigNumber | Complex | UnitInstance | readonly unknown[] | Matrix | MatrixValue, ...rest: (number | bigint | Fraction | BigNumber | Complex | UnitInstance | readonly unknown[] | Matrix | MatrixValue)[]): unknown
+std(a: readonly unknown[] | Matrix | MatrixValue, b?: number | BigNumber | string | StatReduceOptions, c?: string | StatReduceOptions): unknown
+std(data: AxisReductionInput, options: AxisReduceOptions): unknown
+std(data: AxisReductionInput, axis: number, options: AxisReduceOptions): unknown
 ```
 
 **See Also:** [`dot`](../a-l/dot.md) · [`fsum`](../a-l/fsum.md) · [`mean`](mean.md) · [`nanmean`](nanmean.md) · [`nanstd`](nanstd.md) · [`nanvariance`](nanvariance.md) · [`sum`](sum.md) · [`variance`](../t-v/variance.md)

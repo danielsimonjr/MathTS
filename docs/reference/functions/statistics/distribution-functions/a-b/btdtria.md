@@ -12,7 +12,7 @@
 
 ```ts
 btdtria(p: number, b: number, x: number): number
-btdtria(p: number | Float64Array<ArrayBufferLike>, b: number | Float64Array<ArrayBufferLike>, x: number | Float64Array<...>): Float64Array
+btdtria(p: number | Float64Array<ArrayBufferLike>, b: number | Float64Array<ArrayBufferLike>, x: number | Float64Array<ArrayBufferLike>): Float64Array
 btdtria(p: RealUfuncArg, b: RealUfuncArg, x: RealUfuncArg): number[]
 ```
 

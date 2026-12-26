@@ -8,6 +8,8 @@
 
 **Surfaces:** functions export · expression scope
 
+**Optional dispatch:** WASM (matrix multiplication). Availability depends on the input and runtime policy.
+
 **Usage**
 
 ```ts
@@ -19,6 +21,9 @@ pow(args_0: Fraction, args_1: Fraction): number | Fraction
 pow(args_0: Fraction, args_1: number): number | Fraction
 pow(args_0: bigint, args_1: bigint): bigint
 pow(args_0: bigint, args_1: number): number | Complex
+pow(args_0: number, args_1: bigint): number | Complex
+pow(args_0: number, args_1: number): number | Complex
+pow(...args: unknown[]): unknown
 ```
 
 **See Also:** [`cbrt`](../a-l/cbrt.md) · [`cube`](../a-l/cube.md) · [`nthRoot`](nthRoot.md) · [`sqrt`](sqrt.md) · [`square`](square.md)

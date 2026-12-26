@@ -19,6 +19,8 @@ acot(a: number[][]): number[][]
 acot(a: readonly ElementwiseLeaf[]): unknown[]
 acot(a: DenseMatrix): DenseMatrix
 acot(a: SparseMatrix): SparseMatrix
+acot(a: Fraction): number
+acot(a: unknown): unknown
 ```
 
 **See Also:** [`acos`](acos.md) · [`acosh`](acosh.md) · [`acsc`](acsc.md) · [`asec`](asec.md) · [`asin`](asin.md) · [`asinh`](asinh.md) · [`atan`](atan.md) · [`atan2`](atan2.md)

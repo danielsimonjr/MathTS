@@ -8,6 +8,8 @@
 
 **Surfaces:** functions export · expression scope
 
+**Optional dispatch:** WASM (`array_log10_ptr`). Availability depends on the input and runtime policy.
+
 **Usage**
 
 ```ts
@@ -19,6 +21,9 @@ log10(a: NumberTypedArray): Float64Array
 log10(a: number[]): (number | Complex)[]
 log10(a: number[][]): (number | Complex)[][]
 log10(a: readonly ElementwiseLeaf[]): unknown[]
+log10(a: DenseMatrix): DenseMatrix | (number | Complex)[][]
+log10(a: SparseMatrix): SparseMatrix | (number | Complex)[][]
+log10(a: Fraction): number | Complex
 ```
 
 **See Also:** [`exp`](exp.md) · [`expm1`](expm1.md) · [`log1p`](log1p.md) · [`log2`](log2.md)

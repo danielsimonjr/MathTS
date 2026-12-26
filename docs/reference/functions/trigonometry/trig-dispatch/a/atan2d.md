@@ -19,6 +19,10 @@ atan2d(y: number, x: number[]): number[]
 atan2d(y: number[][], x: number[][] | number): number[][]
 atan2d(y: number, x: number[][]): number[][]
 atan2d(y: DenseMatrix, x: DenseMatrix | number): DenseMatrix
+atan2d(y: number, x: DenseMatrix): DenseMatrix
+atan2d(y: SparseMatrix, x: SparseMatrix | number): SparseMatrix
+atan2d(y: number, x: SparseMatrix): SparseMatrix
+atan2d(y: unknown, x: unknown): unknown
 ```
 
 **See Also:** [`acosd`](acosd.md) · [`acotd`](acotd.md) · [`acscd`](acscd.md) · [`asecd`](asecd.md) · [`asind`](asind.md) · [`atand`](atand.md) · [`cosd`](../c-s/cosd.md) · [`cospi`](../c-s/cospi.md)

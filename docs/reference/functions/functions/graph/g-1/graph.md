@@ -18,7 +18,6 @@ graph(edges: readonly GraphEdgeInput[], options?: GraphConstructOptions): Graph
 graph(adj: NativeMatrixInput<number[][]>, optionsOrNames?: GraphConstructOptions | readonly string[]): Graph
 graph(s: readonly GraphNodeRef[], t: readonly GraphNodeRef[], weights?: number | readonly number[], numNodesOrNames?: number | readonly string[] | GraphConstructOptions, options?: GraphConstructOptions): Graph
 graph(existing: GraphLike): Graph
-graph(...args: unknown[]): Graph
 ```
 
 **See Also:** [`digraph`](../d/digraph.md) · [`directedEdge`](../d/directedEdge.md)

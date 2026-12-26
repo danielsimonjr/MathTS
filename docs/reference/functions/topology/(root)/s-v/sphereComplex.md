@@ -19,6 +19,10 @@ sphereComplex(n: number): SimplicialComplex
 
 Construct the boundary of a simplex one dimension higher.
 
+## Details
+
+The input is an integer from 0 through 12. An n-sphere uses n + 2 vertices and all nonempty proper subsets of those vertices. Explicit boundary matrices can exceed the chain rank limit even when the complex itself fits.
+
 ## Examples
 
 ### Basic Examples

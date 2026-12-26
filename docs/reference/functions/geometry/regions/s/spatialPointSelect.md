@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-spatialPointSelect<A extends Record<string, unknown>>(data: SpatialPointCollection<A>, criterion: SpatialRegionObject | ((point: readonly number[], annotation: A | undefined, index: number) => boolean) | Readonly<Record<string, unknown>>): SpatialPointCol...
+spatialPointSelect<A extends Record<string, unknown>>(data: SpatialPointCollection<A>, criterion: SpatialRegionObject | ((point: readonly number[], annotation: A | undefined, index: number) => boolean) | Readonly<Record<string, unknown>>): SpatialPointCollection<A>
 spatialPointSelect(data: readonly (readonly number[])[], criterion: SpatialRegionObject | ((point: readonly number[], annotation: undefined, index: number) => boolean)): number[][]
 ```
 

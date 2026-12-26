@@ -11,13 +11,13 @@
 **Usage**
 
 ```ts
-or(args_0: number, args_1: number): boolean
-or(args_0: bigint, args_1: bigint): boolean
 or(args_0: BigNumber, args_1: BigNumber): boolean
 or(args_0: Complex, args_1: Complex): boolean
 or(args_0: Fraction, args_1: Fraction): boolean
 or(args_0: Fraction, args_1: number): boolean
+or(args_0: bigint, args_1: bigint): boolean
 or(args_0: number, args_1: Fraction): boolean
+or(args_0: number, args_1: number): boolean
 or(...args: unknown[]): boolean | SymValue
 ```
 

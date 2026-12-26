@@ -19,6 +19,10 @@ simplexLink(complex: SimplicialComplex, face: Simplex): SimplicialComplex
 
 Find the part of the closed star disjoint from a given face. The link of a vertex in a triangulated surface without boundary is a cycle.
 
+## Details
+
+A simplex lies in the link if it is disjoint from the requested face and its union with that face belongs to the complex. In a triangulated closed surface the link of each vertex is a cycle.
+
 ## Examples
 
 ### Basic Examples

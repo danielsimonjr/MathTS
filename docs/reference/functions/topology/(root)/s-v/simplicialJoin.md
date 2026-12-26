@@ -19,6 +19,10 @@ simplicialJoin(a: SimplicialComplex, b: SimplicialComplex): SimplicialComplex
 
 Take unions of faces from two complexes with disjoint vertex labels.
 
+## Details
+
+Every facet of the result combines a facet of each input. For two nonempty inputs the resulting dimension is the sum of their dimensions plus one. The empty complex acts as the identity.
+
 ## Examples
 
 ### Basic Examples

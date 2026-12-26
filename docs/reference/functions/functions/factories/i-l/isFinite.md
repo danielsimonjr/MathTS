@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-isFinite(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...
+isFinite(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
 isFinite(...args: unknown[]): unknown
 ```
 

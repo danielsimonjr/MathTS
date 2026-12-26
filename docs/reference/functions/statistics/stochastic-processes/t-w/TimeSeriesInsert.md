@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-TimeSeriesInsert<V = number>(series: SeriesInput<V>, insertion: readonly [number | Date | string, V] | readonly (readonly [number | Date | string, V])[] | TimeSeriesData<V> | EventSeriesData<V>, mergingFn?: MergingStrategyName | MergingFunctionSpec<V, V...
+TimeSeriesInsert<V = number>(series: SeriesInput<V>, insertion: readonly [number | Date | string, V] | readonly (readonly [number | Date | string, V])[] | TimeSeriesData<V> | EventSeriesData<V>, mergingFn?: MergingStrategyName | MergingFunctionSpec<V, V> | ((values: readonly V[]) => V)): TimeSeriesData<V> | EventSeriesData<V>
 ```
 
 **See Also:** [`AdjustTimeSeriesForecast`](../a-d/AdjustTimeSeriesForecast.md) · [`CastColumns`](../a-d/CastColumns.md) · [`Databin`](../a-d/Databin.md) · [`EventSeriesAccumulate`](../e-h/EventSeriesAccumulate.md) · [`EventSeriesLookup`](../e-h/EventSeriesLookup.md) · [`EventSeriesQ`](../e-h/EventSeriesQ.md) · [`FindAstroEvent`](../e-h/FindAstroEvent.md) · [`HolidayCalendar`](../e-h/HolidayCalendar.md)

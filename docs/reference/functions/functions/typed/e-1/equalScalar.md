@@ -11,13 +11,13 @@
 **Usage**
 
 ```ts
-equalScalar(args_0: number, args_1: number): boolean
-equalScalar(args_0: bigint, args_1: bigint): boolean
 equalScalar(args_0: BigNumber, args_1: BigNumber): boolean
 equalScalar(args_0: Complex, args_1: Complex): boolean
 equalScalar(args_0: Fraction, args_1: Fraction): boolean
-equalScalar(args_0: string, args_1: string): boolean
+equalScalar(args_0: bigint, args_1: bigint): boolean
 equalScalar(args_0: boolean, args_1: boolean): boolean
+equalScalar(args_0: number, args_1: number): boolean
+equalScalar(args_0: string, args_1: string): boolean
 equalScalar(...args: unknown[]): boolean
 ```
 

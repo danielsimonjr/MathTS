@@ -8,6 +8,8 @@
 
 **Surfaces:** functions export · expression scope
 
+**Optional dispatch:** WebGPU (f32) · worker pool (`fftBatch`). Availability depends on the input and runtime policy.
+
 **Usage**
 
 ```ts

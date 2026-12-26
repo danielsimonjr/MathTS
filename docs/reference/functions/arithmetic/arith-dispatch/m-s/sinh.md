@@ -19,6 +19,9 @@ sinh(a: number[]): number[]
 sinh(a: number[][]): number[][]
 sinh(a: readonly ElementwiseLeaf[]): unknown[]
 sinh(a: DenseMatrix): DenseMatrix
+sinh(a: SparseMatrix): SparseMatrix
+sinh(a: Fraction): number
+sinh(a: unknown): unknown
 ```
 
 **See Also:** [`cosh`](../a-l/cosh.md) · [`tanh`](../t-v/tanh.md)

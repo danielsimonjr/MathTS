@@ -19,6 +19,8 @@ toDegrees(x: number[][]): number[][]
 toDegrees(x: readonly ElementwiseLeaf[]): unknown[]
 toDegrees(x: DenseMatrix): DenseMatrix
 toDegrees(x: SparseMatrix): SparseMatrix
+toDegrees(x: TrigMatrix): TrigMatrix
+toDegrees(x: unknown): unknown
 ```
 
 **See Also:** [`acos`](../a/acos.md) · [`acosh`](../a/acosh.md) · [`acot`](../a/acot.md) · [`acsc`](../a/acsc.md) · [`asec`](../a/asec.md) · [`asin`](../a/asin.md) · [`asinh`](../a/asinh.md) · [`atan`](../a/atan.md)

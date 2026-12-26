@@ -12,7 +12,7 @@
 
 ```ts
 voigtProfile(x: number, sigma: number, gamma: number): number
-voigtProfile(x: number | Float64Array<ArrayBufferLike>, sigma: number | Float64Array<ArrayBufferLike>, gamma: number | Float64Array<...>): Float64Array
+voigtProfile(x: number | Float64Array<ArrayBufferLike>, sigma: number | Float64Array<ArrayBufferLike>, gamma: number | Float64Array<ArrayBufferLike>): Float64Array
 voigtProfile(x: BroadcastArg, sigma: BroadcastArg, gamma: BroadcastArg): number[]
 ```
 

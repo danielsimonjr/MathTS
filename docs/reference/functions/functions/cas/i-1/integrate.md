@@ -19,6 +19,7 @@ integrate(expr: string, varName: string, a: NumericOrUnit, b: NumericOrUnit): Nu
 integrate(expr: (x: f64) => f64, a: f64, b: f64): f64
 integrate(expr: (x: UnitInstance) => NumericOrUnit, a: UnitInstance, b: UnitInstance): NumericOrUnit
 integrate(expr: (x: f64) => UnitInstance, a: f64, b: f64): NumericOrUnit
+integrate(expr: (x: NumericOrUnit) => NumericOrUnit, a: NumericOrUnit, b: NumericOrUnit): NumericOrUnit
 ```
 
 **See Also:** [`directionalDerivative`](../d-2/directionalDerivative.md) · [`divergence`](../d-2/divergence.md) · [`gradientSymbolic`](../g-h/gradientSymbolic.md) · [`jacobian`](../j-l/jacobian.md) · [`laplacian`](../j-l/laplacian.md) · [`limit`](../j-l/limit-2.md) · [`partialDerivative`](../p-q/partialDerivative.md)

@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-polynomialRoot(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...
+polynomialRoot(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
 polynomialRoot(...args: unknown[]): unknown
 ```
 

@@ -11,10 +11,10 @@
 **Usage**
 
 ```ts
+ellipticPi(args_0: Float64Array<ArrayBufferLike>, args_1: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>
+ellipticPi(args_0: Float64Array<ArrayBufferLike>, args_1: Float64Array<ArrayBufferLike>, args_2: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>
 ellipticPi(args_0: number, args_1: number): number
 ellipticPi(args_0: number, args_1: number, args_2: number): number
-ellipticPi(args_0: Float64Array<ArrayBufferLike>, args_1: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>
-ellipticPi(args_0: Float64Array<ArrayBufferLike>, args_1: Float64Array<ArrayBufferLike>, args_2: Float64Array<ArrayBufferLike>): Float64Array<...>
 ellipticPi(...args: unknown[]): number | Float64Array<ArrayBufferLike>
 ```
 

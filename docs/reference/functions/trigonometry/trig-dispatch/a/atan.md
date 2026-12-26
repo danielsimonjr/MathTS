@@ -19,6 +19,9 @@ atan(a: number[]): number[]
 atan(a: number[][]): number[][]
 atan(a: readonly ElementwiseLeaf[]): unknown[]
 atan(a: DenseMatrix): DenseMatrix
+atan(a: SparseMatrix): SparseMatrix
+atan(a: Fraction): number
+atan(a: unknown): unknown
 ```
 
 **See Also:** [`acos`](acos.md) · [`acosh`](acosh.md) · [`acot`](acot.md) · [`acsc`](acsc.md) · [`asec`](asec.md) · [`asin`](asin.md) · [`asinh`](asinh.md) · [`atan2`](atan2.md)

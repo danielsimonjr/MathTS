@@ -29,3 +29,7 @@ The hyperfactorial `H(z)`, continued off the non-negative integers.
 Hyperfactorial(3); // => 108
 Hyperfactorial(4); // => 27648
 ```
+
+## See Also
+
+[`barnesG`](../b/barnesG.md) · [`factorial`](../../../statistics/counting/b-s/factorial.md)

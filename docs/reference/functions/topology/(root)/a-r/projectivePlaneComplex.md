@@ -19,6 +19,10 @@ projectivePlaneComplex(): SimplicialComplex
 
 Construct a six-vertex triangulation of the real projective plane.
 
+## Details
+
+The ten triangles use labels 1 through 6. Each edge meets two triangles. The resulting closed surface has Euler characteristic one, and its first integral homology is cyclic of order two.
+
 ## Examples
 
 ### Basic Examples

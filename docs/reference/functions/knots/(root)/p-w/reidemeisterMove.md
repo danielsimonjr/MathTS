@@ -38,3 +38,7 @@ Removing a kink preserves unrelated isolated circles.
 const split = { crossings: [[-1, -2, 2, 1]], circles: 1 };
 reidemeisterMove(split, [1]).circles; // => 2
 ```
+
+## See Also
+
+[`insertReidemeisterI`](../a-m/insertReidemeisterI.md) · [`insertReidemeisterII`](../a-m/insertReidemeisterII.md)

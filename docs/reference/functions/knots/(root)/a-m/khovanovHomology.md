@@ -39,3 +39,7 @@ The torsion-only summand of the right-handed trefoil vanishes over the rationals
 const knot = torusLink(2, 3);
 khovanovHomology(knot, 'Q').map((g) => g.j); // => [1,3,5,9]
 ```
+
+## See Also
+
+[`jonesPolynomial`](jonesPolynomial.md) · [`primeKnot`](../p-w/primeKnot.md)

@@ -11,9 +11,9 @@
 **Usage**
 
 ```ts
-assocLaguerre(x: number, n: number, k?: number): number
-assocLaguerre(x: number | Float64Array<ArrayBufferLike>, n: number | Float64Array<ArrayBufferLike>, k?: number | Float64Array<...>): Float64Array
-assocLaguerre(x: RealUfuncArg, n: RealUfuncArg, k?: RealUfuncArg): ...
+assocLaguerre(...args: number[]): number
+assocLaguerre(...args: (number | Float64Array<ArrayBufferLike>)[]): Float64Array
+assocLaguerre(...args: RealUfuncArg[]): number[]
 ```
 
 **See Also:** [`assocLegendrePAll`](assocLegendrePAll.md) · [`evalChebyc`](../e/evalChebyc.md) · [`evalChebys`](../e/evalChebys.md) · [`evalGenlaguerre`](../e/evalGenlaguerre.md) · [`evalHermitenorm`](../e/evalHermitenorm.md) · [`evalShChebyt`](../e/evalShChebyt.md) · [`evalShChebyu`](../e/evalShChebyu.md) · [`evalShJacobi`](../e/evalShJacobi.md)

@@ -44,3 +44,7 @@ wrightOmega(new Complex(0, 1)).re; // => 0.49178217874593255
 wrightOmega(new Complex(0, 1)).im; // => 0.36349143849515214
 wrightOmega(new Complex(-2, 3)).re; // => -0.15594679685517196
 ```
+
+## See Also
+
+[`lambertW`](../../typed/l-2/lambertW.md) · [`exp`](../../../arithmetic/arith-dispatch/a-l/exp.md)

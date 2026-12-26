@@ -19,6 +19,10 @@ boundaryFaces(face: Simplex): Simplex[]
 
 Delete each vertex in turn. The position of a deletion determines its boundary sign.
 
+## Details
+
+The function preserves the order of the remaining vertices. In the oriented boundary, deletion at zero-based index i has coefficient `(-1)^i`. Deleting the only vertex returns an empty face, which ordinary simplicial chains omit.
+
 ## Examples
 
 ### Basic Examples

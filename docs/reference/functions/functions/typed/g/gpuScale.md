@@ -8,6 +8,8 @@
 
 **Surfaces:** functions export
 
+**Optional dispatch:** WebGPU (f32). Availability depends on the input and runtime policy.
+
 **Usage**
 
 ```ts

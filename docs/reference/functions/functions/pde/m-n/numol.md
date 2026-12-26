@@ -12,8 +12,7 @@
 
 ```ts
 numol(options: NumolOptions): NumolResult
-numol(xEndpts: readonly [number, number], xPts: number, tEndpts: readonly [number, number], tPts: number, numPDE: number, numPAE: number, pdeFn: NumolOptions['pdeFn'], bcLeft: NumolBCEntry | NumolBCEntry[], bcRight: NumolBCEntry | NumolBCEntr...
-numol(arg0: NumolOptions | readonly [number, number], xPtsArg?: number, tEndptsArg?: readonly [number, number], tPtsArg?: number, numPDEArg?: number, numPAEArg?: number, pdeFnArg?: NumolOptions['pdeFn'], bcLeftArg?: NumolBCEntry | NumolBCEntr...
+numol(xEndpts: readonly [number, number], xPts: number, tEndpts: readonly [number, number], tPts: number, numPDE: number, numPAE: number, pdeFn: NumolOptions["pdeFn"], bcLeft: NumolBCEntry | NumolBCEntry[], bcRight: NumolBCEntry | NumolBCEntry[], icFn: NumolOptions["icFn"]): NumolResult
 ```
 
 **See Also:** [`pdesolve`](../p-r/pdesolve.md)

@@ -12,7 +12,7 @@
 
 ```ts
 gdtrib(a: number, p: number, x: number): number
-gdtrib(a: number | Float64Array<ArrayBufferLike>, p: number | Float64Array<ArrayBufferLike>, x: number | Float64Array<...>): Float64Array
+gdtrib(a: number | Float64Array<ArrayBufferLike>, p: number | Float64Array<ArrayBufferLike>, x: number | Float64Array<ArrayBufferLike>): Float64Array
 gdtrib(a: RealUfuncArg, p: RealUfuncArg, x: RealUfuncArg): number[]
 ```
 

@@ -8,6 +8,8 @@
 
 **Surfaces:** functions export · expression scope
 
+**Optional dispatch:** WASM (matrix multiplication). Availability depends on the input and runtime policy.
+
 **Usage**
 
 ```ts
@@ -19,6 +21,15 @@ multiply(args_0: Float64Array<ArrayBufferLike>, args_1: Float64Array<ArrayBuffer
 multiply(args_0: Float64Array<ArrayBufferLike>, args_1: number): Float64Array<ArrayBufferLike>
 multiply(args_0: Fraction, args_1: Fraction): Fraction
 multiply(args_0: Fraction, args_1: number): Fraction
+multiply(args_0: bigint, args_1: bigint): bigint
+multiply(args_0: bigint, args_1: number): number
+multiply(args_0: number, args_1: BigNumber): BigNumber
+multiply(args_0: number, args_1: Complex): Complex
+multiply(args_0: number, args_1: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>
+multiply(args_0: number, args_1: Fraction): Fraction
+multiply(args_0: number, args_1: bigint): number
+multiply(args_0: number, args_1: number): number
+multiply(...args: unknown[]): unknown
 ```
 
 **See Also:** [`abs`](../a-l/abs.md) · [`divide`](../a-l/divide.md) · [`sign`](sign.md) · [`unaryMinus`](../t-v/unaryMinus.md) · [`unaryPlus`](../t-v/unaryPlus.md)

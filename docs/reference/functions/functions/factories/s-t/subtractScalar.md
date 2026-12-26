@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-subtractScalar(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...
+subtractScalar(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
 subtractScalar(...args: unknown[]): unknown
 ```
 

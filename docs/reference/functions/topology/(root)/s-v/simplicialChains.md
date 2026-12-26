@@ -19,6 +19,10 @@ simplicialChains(complex: SimplicialComplex, relative?: SimplicialComplex): Fini
 
 Return oriented boundary maps in ascending degree. To compute relative chains, supply the subcomplex to quotient out.
 
+## Details
+
+A column in degree k is the signed boundary of a k-simplex in the row basis of degree k − 1. Relative chains omit the subcomplex in both bases. The explicit matrices retain the original basis and accept at most 128 generators per degree.
+
 ## Examples
 
 ### Basic Examples

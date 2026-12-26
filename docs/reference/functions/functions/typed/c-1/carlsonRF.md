@@ -11,8 +11,8 @@
 **Usage**
 
 ```ts
+carlsonRF(args_0: Float64Array<ArrayBufferLike>, args_1: Float64Array<ArrayBufferLike>, args_2: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>
 carlsonRF(args_0: number, args_1: number, args_2: number): number
-carlsonRF(args_0: Float64Array<ArrayBufferLike>, args_1: Float64Array<ArrayBufferLike>, args_2: Float64Array<ArrayBufferLike>): Float64Array<...>
 carlsonRF(...args: unknown[]): number | Float64Array<ArrayBufferLike>
 ```
 

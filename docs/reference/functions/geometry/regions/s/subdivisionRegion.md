@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-subdivisionRegion(mesh: SpatialMeshObject | SpatialPolyhedronObject | { readonly vertices: readonly (readonly number[])[]; readonly cells?: SpatialMeshCells; readonly faces?: readonly (readonly number[])[]; }, level?: number, scheme?: SubdivisionScheme):...
+subdivisionRegion(mesh: SpatialMeshObject | SpatialPolyhedronObject | { readonly vertices: readonly (readonly number[])[]; readonly cells?: SpatialMeshCells; readonly faces?: readonly (readonly number[])[]; }, level?: number, scheme?: SubdivisionScheme): SubdivisionRegionObject
 ```
 
 **See Also:** [`smoothMesh`](smoothMesh.md) · [`triangulateMesh`](../t-y/triangulateMesh.md) · [`truncatedPolyhedron`](../t-y/truncatedPolyhedron.md) · [`uniformPolyhedron`](../t-y/uniformPolyhedron.md)

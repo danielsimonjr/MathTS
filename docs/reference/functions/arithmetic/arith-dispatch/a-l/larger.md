@@ -19,6 +19,7 @@ larger(args_0: bigint, args_1: number): boolean
 larger(args_0: number, args_1: Fraction): boolean
 larger(args_0: number, args_1: bigint): boolean
 larger(args_0: number, args_1: number): boolean
+larger(...args: unknown[]): boolean
 ```
 
 **See Also:** [`compare`](compare.md) · [`equal`](equal.md) · [`largerEq`](largerEq.md) · [`max`](../m-s/max.md) · [`min`](../m-s/min.md) · [`smaller`](../m-s/smaller.md) · [`smallerEq`](../m-s/smallerEq.md)

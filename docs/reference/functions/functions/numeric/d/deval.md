@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-deval(sol: DevalSource, xint: number | readonly number[], idxOrOptions?: number | readonly number[] | { returnDerivative?: boolean; allowExtrapolation?: boolean }, optionsArg?: { returnDerivative?: boolean; allowExtrapolation?: boolean }): nu...
+deval(sol: DevalSource, xint: number | readonly number[], idxOrOptions?: number | readonly number[] | { returnDerivative?: boolean; allowExtrapolation?: boolean; }, optionsArg?: { returnDerivative?: boolean; allowExtrapolation?: boolean; }): number[] | number[][] | { y: number[] | number[][]; yp: number[] | number[][]; }
 ```
 
 <!-- END GENERATED -->

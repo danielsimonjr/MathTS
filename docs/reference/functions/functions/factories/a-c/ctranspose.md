@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-ctranspose(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...
+ctranspose(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
 ctranspose(...args: unknown[]): unknown
 ```
 

@@ -12,7 +12,7 @@
 
 ```ts
 ZernikeR(n: number, m: number, r: number): number
-ZernikeR(n: number | Float64Array<ArrayBufferLike>, m: number | Float64Array<ArrayBufferLike>, r: number | Float64Array<...>): Float64Array
+ZernikeR(n: number | Float64Array<ArrayBufferLike>, m: number | Float64Array<ArrayBufferLike>, r: number | Float64Array<ArrayBufferLike>): Float64Array
 ZernikeR(n: BroadcastArg, m: BroadcastArg, r: BroadcastArg): number[]
 ```
 

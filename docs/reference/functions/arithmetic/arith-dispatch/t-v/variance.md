@@ -19,6 +19,27 @@ variance(a: number[] | number[][], b: number | BigNumber): number | number[]
 variance(a: number[] | number[][], b: number | BigNumber, c: string): number | number[]
 variance(a: number[] | number[][], b: number | BigNumber, c: StatReduceOptions): number | number[]
 variance(a: NumberTypedArray): number
+variance(a: Float32Array): number
+variance(a: NumberTypedArray, b: string): number
+variance(a: Float32Array, b: string): number
+variance(a: NumberTypedArray, b: StatReduceOptions): number
+variance(a: Float32Array, b: StatReduceOptions): number
+variance(a: NumberTypedArray, b: string, c: StatReduceOptions): number
+variance(a: Float32Array, b: string, c: StatReduceOptions): number
+variance(a: Matrix): number
+variance(a: Matrix, b: string): number
+variance(a: Matrix, b: StatReduceOptions): number | number[]
+variance(a: Matrix, b: string, c: StatReduceOptions): number | number[]
+variance(a: Matrix, b: number | BigNumber): number | number[]
+variance(a: Matrix, b: number | BigNumber, c: string): number | number[]
+variance(a: Matrix, b: number | BigNumber, c: StatReduceOptions): number | number[]
+variance(...rest: (number | bigint | Fraction | BigNumber | Complex | UnitInstance)[]): number
+variance<T extends Fraction | BigNumber>(a: ExactData<T>): T
+variance(a: ExactData<Complex | bigint>): number
+variance(a: number | bigint | Fraction | BigNumber | Complex | UnitInstance | readonly unknown[] | Matrix | MatrixValue, b: number | bigint | Fraction | BigNumber | Complex | UnitInstance | readonly unknown[] | Matrix | MatrixValue, ...rest: (number | bigint | Fraction | BigNumber | Complex | UnitInstance | readonly unknown[] | Matrix | MatrixValue)[]): unknown
+variance(a: readonly unknown[] | Matrix | MatrixValue, b?: number | BigNumber | string | StatReduceOptions, c?: string | StatReduceOptions): unknown
+variance(data: AxisReductionInput, options: AxisReduceOptions): unknown
+variance(data: AxisReductionInput, axis: number, options: AxisReduceOptions): unknown
 ```
 
 **See Also:** [`dot`](../a-l/dot.md) · [`fsum`](../a-l/fsum.md) · [`mean`](../m-s/mean.md) · [`nanmean`](../m-s/nanmean.md) · [`nanstd`](../m-s/nanstd.md) · [`nanvariance`](../m-s/nanvariance.md) · [`std`](../m-s/std.md) · [`sum`](../m-s/sum.md)

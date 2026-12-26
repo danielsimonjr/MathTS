@@ -40,3 +40,7 @@ const trefoil = primeKnot('3_1');
 linkSignature(trefoil); // => -2
 linkSignature(mirrorDiagram(trefoil)); // => 2
 ```
+
+## See Also
+
+[`jonesPolynomial`](../a-m/jonesPolynomial.md) · [`linkDeterminant`](../a-m/linkDeterminant.md)

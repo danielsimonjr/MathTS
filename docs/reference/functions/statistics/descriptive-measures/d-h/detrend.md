@@ -11,9 +11,9 @@
 **Usage**
 
 ```ts
-detrend(samples: Vec, typeOrOrder?: number | "linear" | "constant" | DetrendOptions, breakpointsOrOpts?: readonly number[] | DetrendOptions, opts?: DetrendOptions): number[]
-detrend(samples: VectorMatrix, typeOrOrder?: number | "linear" | "constant" | DetrendOptions, breakpointsOrOpts?: readonly number[] | DetrendOptions, opts?: DetrendOptions): import("@danielsimonjr...
-detrend(x: readonly (readonly number[])[], typeOrOrder?: number | "linear" | "constant" | DetrendOptions, breakpointsOrOpts?: readonly number[] | DetrendOptions, opts?: DetrendOptions): number[][]
+detrend(samples: Vec, typeOrOrder?: number | "linear" | "constant" | DetrendOptions | undefined, breakpointsOrOpts?: readonly number[] | DetrendOptions | undefined, opts?: DetrendOptions | undefined): number[]
+detrend(samples: VectorMatrix, typeOrOrder?: number | "linear" | "constant" | DetrendOptions | undefined, breakpointsOrOpts?: readonly number[] | DetrendOptions | undefined, opts?: DetrendOptions | undefined): OutputMatrix
+detrend(x: readonly (readonly number[])[], typeOrOrder?: number | "linear" | "constant" | DetrendOptions | undefined, breakpointsOrOpts?: readonly number[] | DetrendOptions | undefined, opts?: DetrendOptions | undefined): number[][]
 ```
 
 **See Also:** [`acf`](../_-c/acf.md) · [`ewma`](ewma.md) · [`movingAverage`](../m-o/movingAverage.md)

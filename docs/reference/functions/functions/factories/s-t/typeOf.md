@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-typeOf(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...
+typeOf(name: string, signatures: TypedSignatureMap | TypedFunction, ...moreSignatures: Array<TypedSignatureMap | TypedFunction>): TypedFunction
 typeOf(...args: unknown[]): unknown
 ```
 

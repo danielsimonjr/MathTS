@@ -12,7 +12,7 @@
 
 ```ts
 fdtridfd(dfn: number, p: number, x: number): number
-fdtridfd(dfn: number | Float64Array<ArrayBufferLike>, p: number | Float64Array<ArrayBufferLike>, x: number | Float64Array<...>): Float64Array
+fdtridfd(dfn: number | Float64Array<ArrayBufferLike>, p: number | Float64Array<ArrayBufferLike>, x: number | Float64Array<ArrayBufferLike>): Float64Array
 fdtridfd(dfn: RealUfuncArg, p: RealUfuncArg, x: RealUfuncArg): number[]
 ```
 

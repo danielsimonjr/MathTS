@@ -19,6 +19,10 @@ classifySurface(complex: SimplicialComplex): SurfaceType
 
 Check local incidence and orientation consistency. Genus counts handles for orientable surfaces and crosscaps otherwise.
 
+## Details
+
+The input must triangulate one connected surface. Each edge meets one or two triangles and every vertex link must be connected. Summing the boundary components and the Euler characteristic gives 2 minus twice the genus for an orientable surface, or 2 minus the genus for a nonorientable one.
+
 ## Examples
 
 ### Basic Examples

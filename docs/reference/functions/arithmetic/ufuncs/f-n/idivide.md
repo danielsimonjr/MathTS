@@ -19,6 +19,13 @@ idivide(args_0: Float64Array<ArrayBufferLike>, args_1: number): Float64Array<Arr
 idivide(args_0: Float64Array<ArrayBufferLike>, args_1: number, args_2: string): Float64Array<ArrayBufferLike>
 idivide(args_0: Fraction, args_1: Fraction): Fraction
 idivide(args_0: Fraction, args_1: Fraction, args_2: string): Fraction
+idivide(args_0: bigint, args_1: bigint): bigint
+idivide(args_0: bigint, args_1: bigint, args_2: string): bigint
+idivide(args_0: number, args_1: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>
+idivide(args_0: number, args_1: Float64Array<ArrayBufferLike>, args_2: string): Float64Array<ArrayBufferLike>
+idivide(args_0: number, args_1: number): number
+idivide(args_0: number, args_1: number, args_2: string): number
+idivide(...args: unknown[]): unknown
 ```
 
 **See Also:** [`around`](../a-e/around.md) · [`ceilTo`](../a-e/ceilTo.md) · [`divmod`](../a-e/divmod.md) · [`floorTo`](floorTo.md) · [`fmod`](fmod.md) · [`fractionalPart`](fractionalPart.md) · [`integerPart`](integerPart.md) · [`mixedFractionParts`](mixedFractionParts.md)

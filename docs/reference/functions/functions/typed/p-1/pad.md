@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-pad(array: ArrayManipulationInput, padWidth: | number | readonly number[] | readonly (readonly [number, number])[] | readonly (readonly number[])[] | NumericTypedArray, modeOrOptions?: ArrayPadMode | ArrayPadFunc | ArrayPadOptions, extraOpt...
+pad(array: ArrayManipulationInput, padWidth: number | readonly number[] | readonly (readonly [number, number])[] | readonly (readonly number[])[] | NumericTypedArray, modeOrOptions?: ArrayPadMode | ArrayPadFunc | ArrayPadOptions, extraOptions?: ArrayPadOptions): ArrayManipulationOutput
 ```
 
 **See Also:** [`paddata`](paddata.md) · [`resizeArray`](../r-1/resizeArray.md) · [`trimZeros`](../t-2/trimZeros.md) · [`trimdata`](../t-2/trimdata.md)

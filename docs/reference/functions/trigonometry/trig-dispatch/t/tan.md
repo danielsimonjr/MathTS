@@ -19,6 +19,10 @@ tan(a: UnitInstance): number | Complex | BigNumber
 tan(a: NumberTypedArray): Float64Array
 tan(a: number[]): number[]
 tan(a: number[][]): number[][]
+tan(a: readonly ElementwiseLeaf[]): unknown[]
+tan(a: DenseMatrix): DenseMatrix
+tan(a: SparseMatrix): SparseMatrix
+tan(a: Fraction): number
 ```
 
 **See Also:** [`acos`](../a/acos.md) · [`acosh`](../a/acosh.md) · [`acot`](../a/acot.md) · [`acsc`](../a/acsc.md) · [`asec`](../a/asec.md) · [`asin`](../a/asin.md) · [`asinh`](../a/asinh.md) · [`atan`](../a/atan.md)

@@ -19,6 +19,8 @@ toRadians(x: number[][]): number[][]
 toRadians(x: readonly ElementwiseLeaf[]): unknown[]
 toRadians(x: DenseMatrix): DenseMatrix
 toRadians(x: SparseMatrix): SparseMatrix
+toRadians(x: TrigMatrix): TrigMatrix
+toRadians(x: unknown): unknown
 ```
 
 **See Also:** [`acos`](../a/acos.md) · [`acosh`](../a/acosh.md) · [`acot`](../a/acot.md) · [`acsc`](../a/acsc.md) · [`asec`](../a/asec.md) · [`asin`](../a/asin.md) · [`asinh`](../a/asinh.md) · [`atan`](../a/atan.md)

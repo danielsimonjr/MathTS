@@ -51,3 +51,7 @@ p.leq(0, 0); // => true
 p.meet(0, 1); // => null
 p.linearExtensions(); // => [[0, 1], [1, 0]]
 ```
+
+## See Also
+
+[`topologicalSort`](../../../functions/typed/t-1/topologicalSort.md) · [`transitiveReductionGraph`](../../../functions/graph/t-u/transitiveReductionGraph.md)

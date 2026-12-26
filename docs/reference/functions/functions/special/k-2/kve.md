@@ -11,14 +11,15 @@
 **Usage**
 
 ```ts
-kve(args_0: number, args_1: number): number
-kve(args_0: number, args_1: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>
 kve(args_0: Complex, args_1: Complex): Complex
-kve(args_0: bigint | Fraction | BigNumber, args_1: number): number
-kve(args_0: number, args_1: bigint | Fraction | BigNumber): number
-kve(args_0: bigint | Fraction | BigNumber, args_1: bigint | Fraction | BigNumber): number
-kve(args_0: number, args_1: Complex): Complex
 kve(args_0: Complex, args_1: number): Complex
+kve(args_0: bigint | BigNumber | Fraction, args_1: bigint | BigNumber | Fraction): number
+kve(args_0: bigint | BigNumber | Fraction, args_1: number): number
+kve(args_0: number, args_1: Complex): Complex
+kve(args_0: number, args_1: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>
+kve(args_0: number, args_1: bigint | BigNumber | Fraction): number
+kve(args_0: number, args_1: number): number
+kve(...args: unknown[]): number | Complex | Float64Array<ArrayBufferLike>
 ```
 
 **See Also:** [`h2vp`](../h-1/h2vp.md) · [`hankel1e`](../h-1/hankel1e.md) · [`hankel2e`](../h-1/hankel2e.md) · [`i0e`](../i-1/i0e.md) · [`i1e`](../i-1/i1e.md) · [`ive`](../i-2/ive.md) · [`ivp`](../i-2/ivp.md) · [`jve`](../j/jve.md)

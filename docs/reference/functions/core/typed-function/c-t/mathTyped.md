@@ -11,9 +11,9 @@
 **Usage**
 
 ```ts
-mathTyped<Signatures extends SignatureRecord>(name: string, signatures: Signatures): Omit<TypedFunction, never> & (({ [Key in keyof Signatures ...
-mathTyped<Signatures extends SignatureRecord>(signatures: Signatures): Omit<TypedFunction, never> & (({ [Key in keyof Signatures & string]: (Ke...
-mathTyped(...args: Array<string | SignatureRecord | TypedFunction | (SignatureImpl & { ...
+mathTyped<Signatures extends SignatureRecord>(name: string, signatures: Signatures): TypedResult<{ Complex: Complex; Fraction: Fraction; BigNumber: BigNumber; }, Signatures>
+mathTyped<Signatures extends SignatureRecord>(signatures: Signatures): TypedResult<{ Complex: Complex; Fraction: Fraction; BigNumber: BigNumber; }, Signatures>
+mathTyped(...args: Array<string | SignatureRecord | TypedFunction | (SignatureImpl & { signature: string; })>): TypedFunction
 ```
 
 **See Also:** [`createMathTSTyped`](createMathTSTyped.md) · [`createTypedFunction`](createTypedFunction.md) · [`registerNativeTypes`](registerNativeTypes.md)
