@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-mathcad/template-gradients.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathcad/template-gradients.ts)
+**Source:** [`image/src/img-mathcad/template-gradients.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathcad/template-gradients.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-canny(image: Image2D, options: CannyOptions = {}): Image2D
+canny(image: Image2D, options?: CannyOptions): Image2D
 ```
 
 **See Also:** [`colgrad`](colgrad.md) · [`compgrad`](compgrad.md) · [`freichen`](../f/freichen.md) · [`kirsch`](../k-l/kirsch.md) · [`roberts`](../r/roberts.md) · [`robinson3`](../r/robinson3.md) · [`robinson5`](../r/robinson5.md) · [`rowgrad`](../r/rowgrad.md)

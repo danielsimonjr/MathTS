@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-enhance/arithmetic.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-enhance/arithmetic.ts)
+**Source:** [`image/src/img-enhance/arithmetic.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-enhance/arithmetic.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-imapplymatrix(M: Image2D, image: Image3D | Image2D, C: number | readonly number[] = 0, options: ImageArithmeticOptions = {}): Image3D | Image2D | number[]
+imapplymatrix(M: Image2D, image: Image3D | Image2D, C?: number | readonly number[], options?: ImageArithmeticOptions): Image3D | Image2D | number[]
 ```
 
 **See Also:** [`imabsdiff`](../i-1/imabsdiff.md) · [`imadd`](../i-1/imadd.md) · [`imcomplement`](imcomplement.md) · [`imdivide`](imdivide.md) · [`imlincomb`](../i-4/imlincomb.md) · [`immultiply`](../i-4/immultiply.md) · [`imsubtract`](../i-5/imsubtract.md) · [`intlut`](../i-5/intlut.md)

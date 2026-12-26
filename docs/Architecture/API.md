@@ -1,6 +1,6 @@
 # MathTS API Reference
 
-Hand-maintained aggregate API reference for all 24 public workspace packages. Signatures
+Hand-maintained aggregate API reference for all 25 public workspace packages. Signatures
 below are verified against the built `dist/*.d.ts` declarations (or, for the
 AssemblyScript `assembly/` package, against `src/index.ts`). WASM loads go through
 the functions `WasmLoader` and matrix `WASMBackend`. Both use SHA-384 verification from `core/src/platform/wasm-loader.ts`.
@@ -596,7 +596,7 @@ count before a GPU dispatch's upload/readback cost pays off).
 ## @danielsimonjr/mathts-functions
 
 `functions/src/index.ts` re-exports three layers plus ~35 explicit
-named-export blocks — the `functions/src/` tree has 475 files (per `dependency-graph.json`; regenerate with `bun run docs:deps`), all reachable
+named-export blocks — the `functions/src/` tree has 1,166 files (per `dependency-graph.json`; regenerate with `bun run docs:deps`), all reachable
 from a package `src/index.ts` (one active graph). The build is `tsdown` for the JS bundle
 plus a separate `tsc -p tsconfig.dts.json` declaration tree (`dist/index.d.ts` is
 a thin file that re-exports from its sibling `.d.ts` files).
@@ -1114,6 +1114,10 @@ mode that `compat/src/statistics/statistics.ts` binds. Per-package detail: `docs
 `Fraction`, `BigNumber`, `bignumber`, their type guards and constants. It is not a thin
 re-export of the core types alone: `./internal` owns `decimalPower`, `nativeRationalPower` and `decimalTrig`, the
 decimal kernels that compat calls. Per-package detail: `docs/api/numbers.md`.
+
+## Image processing
+
+The [image package](../api/image.md) provides 370 runtime exports. Import image operators and types directly from `@danielsimonjr/mathts-image` or through `@danielsimonjr/mathts-functions`. The standalone package accepts nested numeric arrays and needs no browser or image codec.
 
 ## Signal and unit conversion
 

@@ -50,7 +50,6 @@ const DOMAINS = [
   'finance',
   'geometry',
   'graph',
-  'image',
   'ml',
   'numbertheory',
   'numeric',
@@ -66,6 +65,7 @@ function isDomainModule(path) {
 
 /** Declared barrels allowed in `functions/src/index.ts`. */
 export const ALLOWED_INDEX_REEXPORT_TARGETS = new Set([
+  '@danielsimonjr/mathts-image',
   '@danielsimonjr/mathts-signal/internal/domain',
   './typed/index.js',
   './typed/public-type-exports.js',

@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-morph/binary-tools.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-morph/binary-tools.ts)
+**Source:** [`image/src/img-morph/binary-tools.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-morph/binary-tools.ts)
 
 **Surfaces:** functions export
 

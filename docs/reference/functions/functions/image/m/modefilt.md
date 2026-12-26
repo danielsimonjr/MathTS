@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-rank/median-order.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-rank/median-order.ts)
+**Source:** [`image/src/img-rank/median-order.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-rank/median-order.ts)
 
 **Surfaces:** functions export
 
@@ -13,7 +13,6 @@
 ```ts
 modefilt(image: Image2D, filterSize?: number | readonly [number, number], options?: ModefiltOptions): Image2D
 modefilt(image: Image3D, filterSize?: number | readonly [number, number, number], options?: ModefiltOptions): Image3D
-modefilt(image: NDImage, filterSize: number | readonly number[] = 3, options: ModefiltOptions = {}): NDImage
 ```
 
 **See Also:** [`medfilt2`](medfilt2.md) · [`medfilt3`](medfilt3.md) · [`medianFilter`](medianFilter.md) · [`ordfilt2`](../n-q/ordfilt2.md)

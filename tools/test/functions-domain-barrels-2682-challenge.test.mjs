@@ -44,8 +44,9 @@ function toTs(from, spec) {
   return resolve(dirname(from), spec).replace(/\.js$/, '.ts');
 }
 
+const workspaceDomains = { image: 'image/src', signal: 'signal/src/signal' };
 for (const domain of domains) {
-  const dir = resolve(root, domain === 'signal' ? 'signal/src' : 'functions/src', domain);
+  const dir = resolve(root, workspaceDomains[domain] ?? `functions/src/${domain}`);
   const barrel = resolve(dir, 'index.ts');
 
   test(`${domain}/index.ts re-exports only domain modules and their workspace owners`, () => {
@@ -75,10 +76,10 @@ for (const domain of domains) {
   });
 }
 
-test('the functions root takes its signal domain directly from the signal workspace', () => {
+test('the functions root takes image and signal directly from their owning workspaces', () => {
   const imports = specifiers(resolve(root, 'functions/src/index.ts'));
-  assert.deepEqual(
-    imports.filter((spec) => !spec.startsWith('.')),
-    ['@danielsimonjr/mathts-signal/internal/domain']
-  );
+  assert.deepEqual(imports.filter((spec) => !spec.startsWith('.')).sort(), [
+    '@danielsimonjr/mathts-image',
+    '@danielsimonjr/mathts-signal/internal/domain',
+  ]);
 });

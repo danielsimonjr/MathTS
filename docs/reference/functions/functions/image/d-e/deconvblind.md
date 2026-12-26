@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-deconv/lucy-blind.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-deconv/lucy-blind.ts)
+**Source:** [`image/src/img-deconv/lucy-blind.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-deconv/lucy-blind.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-deconvblind(image: Image2D, initPsf: Image2D, options: DeconvLucyOptions = {}): DeconvblindResult
+deconvblind(image: Image2D, initPsf: Image2D, options?: DeconvLucyOptions): DeconvblindResult
 ```
 
 **See Also:** [`deconvlucy`](deconvlucy.md)

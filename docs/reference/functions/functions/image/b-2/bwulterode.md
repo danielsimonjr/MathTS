@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-morph/binary-tools.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-morph/binary-tools.ts)
+**Source:** [`image/src/img-morph/binary-tools.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-morph/binary-tools.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-bwulterode(bw: NDImage, method: BwdistMethod = 'euclidean', conn: ImageConnectivity = 'maximal'): NDImage
+bwulterode(bw: NDImage, method?: BwdistMethod, conn?: ImageConnectivity): NDImage
 ```
 
 **See Also:** [`bwpack`](../b-1/bwpack.md) · [`bwperim`](../b-1/bwperim.md) · [`bwunpack`](bwunpack.md)

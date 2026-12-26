@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-enhance/contrast.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-enhance/contrast.ts)
+**Source:** [`image/src/img-enhance/contrast.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-enhance/contrast.ts)
 
 **Surfaces:** functions export
 
@@ -13,7 +13,6 @@
 ```ts
 imadjust(image: Image2D, lowHighIn?: readonly [number, number], lowHighOut?: readonly [number, number], gamma?: number): Image2D
 imadjust(image: Image3D, lowHighIn?: readonly [number, number] | readonly [readonly number[], readonly number[]], lowHighOut?: readonly [number, number] | readonly [readonly number[], readonly number[]], gamma?: number | readonly number[]): Image3D
-imadjust(image: Image2D | Image3D, lowHighIn?: readonly [number, number] | readonly [readonly number[], readonly number[]], lowHighOut: readonly [number, number] | readonly [readonly number[], readonly number[]] = [0, 1], gamma: number | readonl...
 ```
 
 **See Also:** [`decorrstretch`](../d-e/decorrstretch.md) · [`imadjustn`](imadjustn.md) · [`imflatfield`](../i-4/imflatfield.md) · [`imsharpen`](../i-5/imsharpen.md) · [`stretchlim`](../s-v/stretchlim.md)

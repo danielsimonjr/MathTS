@@ -4,16 +4,15 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-label/distance-maps.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-label/distance-maps.ts)
+**Source:** [`image/src/img-label/distance-maps.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-label/distance-maps.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-distanceTransformCdt(input: NDImage, options?: DistanceCdtOptions & { returnIndices?: false }): NDImage
-distanceTransformCdt(input: NDImage, options: DistanceCdtOptions & { returnIndices: true }): DistanceTransformResult
-distanceTransformCdt(input: NDImage, options: DistanceCdtOptions = {}): NDImage | DistanceTransformResult
+distanceTransformCdt(input: NDImage, options?: DistanceCdtOptions & { returnIndices?: false; }): NDImage
+distanceTransformCdt(input: NDImage, options: DistanceCdtOptions & { returnIndices: true; }): DistanceTransformResult
 ```
 
 **See Also:** [`distanceTransformBf`](distanceTransformBf.md) · [`distanceTransformEdt`](distanceTransformEdt.md)

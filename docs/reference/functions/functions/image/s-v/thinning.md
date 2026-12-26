@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-regions/skeleton-components.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-regions/skeleton-components.ts)
+**Source:** [`image/src/img-regions/skeleton-components.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-regions/skeleton-components.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-thinning(image: Image2D, n: number = Infinity): Image2D
+thinning(image: Image2D, n?: number): Image2D
 ```
 
 **See Also:** [`inverseDistanceTransform`](../i-5/inverseDistanceTransform.md) · [`morphologicalBranchPoints`](../m/morphologicalBranchPoints.md) · [`morphologicalComponents`](../m/morphologicalComponents.md) · [`morphologicalEulerNumber`](../m/morphologicalEulerNumber.md) · [`morphologicalPerimeter`](../m/morphologicalPerimeter.md) · [`pruning`](../n-q/pruning.md) · [`selectComponents`](selectComponents.md) · [`skeletonTransform`](skeletonTransform.md)

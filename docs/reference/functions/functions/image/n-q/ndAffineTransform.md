@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-geom/nd-transforms.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-geom/nd-transforms.ts)
+**Source:** [`image/src/img-geom/nd-transforms.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-geom/nd-transforms.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-ndAffineTransform(input: NDImage, matrix: readonly number[] | readonly (readonly number[])[], options: NDAffineOptions = {}): NDImage
+ndAffineTransform(input: NDImage, matrix: readonly number[] | readonly (readonly number[])[], options?: NDAffineOptions): NDImage
 ```
 
 **See Also:** [`geometricTransform`](../g/geometricTransform.md) · [`mapCoordinates`](../m/mapCoordinates.md) · [`ndRotate`](ndRotate.md) · [`ndShift`](ndShift.md) · [`ndZoom`](ndZoom.md) · [`splineFilter`](../s-v/splineFilter.md) · [`splineFilter1d`](../s-v/splineFilter1d.md)

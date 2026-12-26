@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-label/labeling.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-label/labeling.ts)
+**Source:** [`image/src/img-label/labeling.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-label/labeling.ts)
 
 **Surfaces:** functions export
 
@@ -13,7 +13,6 @@
 ```ts
 sumLabels(input: NDImage, labels?: NDImage | null, index?: number | null): number
 sumLabels(input: NDImage, labels: NDImage, index: readonly number[]): number[]
-sumLabels(input: NDImage, labels: NDImage | null = null, index: number | readonly number[] | null = null): number | number[]
 ```
 
 **See Also:** [`findObjects`](../f/findObjects.md) · [`labeledComprehension`](../k-l/labeledComprehension.md) · [`ndLabel`](../n-q/ndLabel.md) · [`valueIndices`](valueIndices.md)

@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-transform/radon-projection.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-transform/radon-projection.ts)
+**Source:** [`image/src/img-transform/radon-projection.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-transform/radon-projection.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-iradon(R: Image2D, theta?: number | readonly number[], options: IradonOptions = {}): number[][]
+iradon(R: Image2D, theta?: number | readonly number[], options?: IradonOptions): number[][]
 ```
 
 **See Also:** [`radon`](../r/radon.md)

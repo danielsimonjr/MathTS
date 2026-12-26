@@ -956,21 +956,21 @@
       ]
     },
     "image": {
-      "reason": "Signal owns the local filter primitives. Functions keeps the public image operations, tests and reference pages.",
+      "reason": "The image workspace owns image operations. Functions keeps compatibility tests and public reference pages. Signal owns the shared filter primitives.",
       "paths": [
         "docs/reference/functions/functions/image",
-        "functions/src/image",
         "functions/tests/image",
+        "image",
         "signal/src/image"
       ]
     },
     "img-core": {
-      "reason": "Signal implements the img-core routines. Functions retains the public imports and integration tests for the same domain.",
-      "paths": ["functions/src/image/img-core", "signal/src/image/img-core"]
+      "reason": "Image exposes the core image operations and uses shared signal primitives.",
+      "paths": ["image/src/img-core", "signal/src/image/img-core"]
     },
     "img-rank": {
-      "reason": "Signal implements the img-rank routines. Functions retains the public imports and integration tests for the same domain.",
-      "paths": ["functions/src/image/img-rank", "signal/src/image/img-rank"]
+      "reason": "Image exposes rank filters and uses shared signal primitives.",
+      "paths": ["image/src/img-rank", "signal/src/image/img-rank"]
     },
     "integer": {
       "reason": "The functions tests mirror the arithmetic factory folder for integer operations.",
@@ -2140,7 +2140,8 @@
   "forbiddenPaths": {
     "functions/src/plain": "active",
     "functions/src/native": "active",
-    "functions/src/signal": "active"
+    "functions/src/signal": "active",
+    "functions/src/image": "active"
   },
   "flatDirectoryExceptions": [
     {

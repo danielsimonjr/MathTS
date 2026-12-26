@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-core/integral.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-core/integral.ts)
+**Source:** [`image/src/img-core/integral.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-core/integral.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-integralImage(image: Image2D, orientation: IntegralImageOrientation = 'upright'): Image2D
+integralImage(image: Image2D, orientation?: IntegralImageOrientation): Image2D
 ```
 
 **See Also:** [`integralBoxFilter`](integralBoxFilter.md) · [`integralBoxFilter3`](integralBoxFilter3.md) · [`integralImage3`](integralImage3.md)

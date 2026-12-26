@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-transform/dct2d.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-transform/dct2d.ts)
+**Source:** [`image/src/img-transform/dct2d.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-transform/dct2d.ts)
 
 **Surfaces:** functions export
 

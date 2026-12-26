@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-spatial/derivatives.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-spatial/derivatives.ts)
+**Source:** [`image/src/img-spatial/derivatives.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-spatial/derivatives.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-maxhessiannorm(image: Image2D, options: MaxHessianNormOptions = {}): number
+maxhessiannorm(image: Image2D, options?: MaxHessianNormOptions): number
 ```
 
 **See Also:** [`fibermetric`](../f/fibermetric.md) · [`sobel`](../s-v/sobel.md)

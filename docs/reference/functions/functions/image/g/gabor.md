@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-kernels/gabor.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-kernels/gabor.ts)
+**Source:** [`image/src/img-kernels/gabor.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-kernels/gabor.ts)
 
 **Surfaces:** functions export
 
@@ -13,7 +13,6 @@
 ```ts
 gabor(wavelength: number, orientation: number, options?: GaborOptions): GaborFilter
 gabor(wavelength: number | readonly number[], orientation: number | readonly number[], options?: GaborOptions): GaborFilter | GaborFilter[]
-gabor(wavelength: number | readonly number[], orientation: number | readonly number[], options: GaborOptions = {}): GaborFilter | GaborFilter[]
 ```
 
 **See Also:** [`imgaborfilt`](../i-4/imgaborfilt.md)

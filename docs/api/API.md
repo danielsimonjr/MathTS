@@ -11,7 +11,7 @@
 > under docs/reference/functions when one exists, otherwise to the package docs
 > page.
 
-Totals: **12,417** entries across 25 indexed surfaces. Excluded: 546 `create*` DI factories, 24 namespace aggregates, 1 `default` re-exports.
+Totals: **12,787** entries across 26 indexed surfaces. Excluded: 546 `create*` DI factories, 24 namespace aggregates, 1 `default` re-exports.
 
 ## @danielsimonjr/mathts-core
 
@@ -2546,258 +2546,245 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`sphericalVoronoi`](../reference/functions/geometry/hulls-tessellation/a-v/sphericalVoronoi.md) · function · `(pointsInput: NativeMatrixInput<number[][]>, radius?: number, center?: number[]): SphericalVoronoiResult`
 - [`voronoi`](../reference/functions/geometry/hulls-tessellation/a-v/voronoi.md) · function · `(pointsInput: NativeMatrixInput<number[][]>): VoronoiResult`
 
-### image (370)
+### image (3)
 
-- [`adapthisteq`](../reference/functions/functions/image/a/adapthisteq.md) · function · `(image: Image2D, options: AdapthisteqOptions = {}): Image2D`
-- [`addnoise`](../reference/functions/functions/image/a/addnoise.md) · function · `(image: NDImage, noiseType: AddnoiseType = 'uniform', level: number = 0.1, options: AddnoiseOptions = {}): NDImage`
-- [`alphaChannel`](../reference/functions/functions/image/a/alphaChannel.md) · function · `(image: Image2D | Image3D): Image2D`
-- [`applylut`](../reference/functions/functions/image/a/applylut.md) · function · `(bw: Image2D, lut: readonly number[]): number[][]`
-- [`arrayComponents`](../reference/functions/functions/image/a/arrayComponents.md) · function · `(array: readonly ArrayElement[], level: number = Infinity, rules: readonly (readonly [ArrayElement, number])[] = []): ComponentArray`
-- [`barcodeRecognize`](../reference/functions/functions/image/b-1/barcodeRecognize.md) · function · `(image: RasterImage, options: BarcodeRecognizeOptions = {}): BarcodeResult[]`
-- [`binarize`](../reference/functions/functions/image/b-1/binarize.md) · function · `(image: NDImage, spec: number | readonly [number, number] | BinarizeMethod | ((v: number) => boolean) = 'otsu'): NDImage`
-- [`binaryClosing`](../reference/functions/functions/image/b-1/binaryClosing.md) · function · `(input: NDImage, options: NDBinaryMorphOptions = {}): NDImage`
-- [`binaryDilation`](../reference/functions/functions/image/b-1/binaryDilation.md) · function · `(input: NDImage, options: NDBinaryMorphOptions = {}): NDImage`
-- [`binaryErosion`](../reference/functions/functions/image/b-1/binaryErosion.md) · function · `(input: NDImage, options: NDBinaryMorphOptions = {}): NDImage`
-- [`binaryFillHoles`](../reference/functions/functions/image/b-1/binaryFillHoles.md) · function · `(input: NDImage, options: NDBinaryOptions = {}): NDImage`
-- [`binaryHitOrMiss`](../reference/functions/functions/image/b-1/binaryHitOrMiss.md) · function · `(input: NDImage, structure1?: NDImage, structure2?: NDImage, options: NDHitOrMissOptions = {}): NDImage`
-- [`binaryOpening`](../reference/functions/functions/image/b-1/binaryOpening.md) · function · `(input: NDImage, options: NDBinaryMorphOptions = {}): NDImage`
-- [`binaryPropagation`](../reference/functions/functions/image/b-1/binaryPropagation.md) · function · `(input: NDImage, options: NDPropagationOptions = {}): NDImage`
-- [`blackTophat`](../reference/functions/functions/image/b-1/blackTophat.md) · function · `(input: NDImage, options: TophatOptions): NDImage`
-- [`blend`](../reference/functions/functions/image/b-1/blend.md) · function · `(a: NDImage, b: NDImage, options: BlendOptions = {}): NDImage`
-- [`blur`](../reference/functions/functions/image/b-1/blur.md) · function · `<T extends RasterImage>(image: T, radius: number = 2, options: BlurOptions = {}): T`
-- [`borderDimensions`](../reference/functions/functions/image/b-1/borderDimensions.md) · function · `(image: RasterImage, tolerance: number = 0): BorderWidths`
-- [`bottomHatTransform`](../reference/functions/functions/image/b-1/bottomHatTransform.md) · function · `<T extends RasterImage>(image: T, kernel: StructuringKernel = 1): T`
-- [`brightnessEqualize`](../reference/functions/functions/image/b-1/brightnessEqualize.md) · function · `<T extends RasterImage>(image: T, options: BrightnessEqualizeOptions = {}): T`
-- [`burstinterpolant`](../reference/functions/functions/image/b-1/burstinterpolant.md) · function · `(images: readonly Image2D[], transforms?: readonly BurstTransform[], scale: number = 2, options: BurstinterpolantOptions = {}): Image2D`
-- [`bwareafilt`](../reference/functions/functions/image/b-1/bwareafilt.md) · function · `(bw: Image2D, rangeOrN: number | readonly [number, number], options: BwareafiltOptions = {}): Image2D`
-- [`bwhitmiss`](../reference/functions/functions/image/b-1/bwhitmiss.md) · function · `(bw: NDImage, hit: StrelInput, miss?: StrelInput): NDImage`
-- [`bwlookup`](../reference/functions/functions/image/b-1/bwlookup.md) · function · `(bw: Image2D, lut: readonly number[]): number[][]`
-- [`bwmorph`](../reference/functions/functions/image/b-1/bwmorph.md) · function · `(bw: Image2D, operation: BwmorphOperation, n: number = 1): number[][]`
-- [`bwmorph3`](../reference/functions/functions/image/b-1/bwmorph3.md) · function · `(volume: Image3D, operation: Bwmorph3Operation): Image3D`
-- [`bwpack`](../reference/functions/functions/image/b-1/bwpack.md) · function · `(bw: Image2D): number[][]`
-- [`bwperim`](../reference/functions/functions/image/b-1/bwperim.md) · function · `(bw: NDImage, conn: ImageConnectivity = 'minimal'): NDImage`
-- [`bwpropfilt`](../reference/functions/functions/image/b-1/bwpropfilt.md) · function · `(bw: Image2D, property: RegionProperty, rangeOrN: number | readonly [number, number], options: BwpropfiltOptions = {}): Image2D`
-- [`bwpropfilt3`](../reference/functions/functions/image/b-1/bwpropfilt3.md) · function · `(bw: Image3D, property: VolumeRegionProperty, rangeOrN: number | readonly [number, number], options: Bwpropfilt3Options = {}): Image3D`
-- [`bwskel`](../reference/functions/functions/image/b-2/bwskel.md) · function · `(bw: NDImage, options: BwskelOptions = {}): NDImage`
-- [`bwulterode`](../reference/functions/functions/image/b-2/bwulterode.md) · function · `(bw: NDImage, method: BwdistMethod = 'euclidean', conn: ImageConnectivity = 'maximal'): NDImage`
-- [`bwunpack`](../reference/functions/functions/image/b-2/bwunpack.md) · function · `(packed: Image2D, m?: number): number[][]`
-- [`bwvolumefilt`](../reference/functions/functions/image/b-2/bwvolumefilt.md) · function · `(bw: Image3D, rangeOrN: number | readonly [number, number], options: VolumeFilterOptions = {}): Image3D`
-- [`canny`](../reference/functions/functions/image/c/canny.md) · function · `(image: Image2D, options: CannyOptions = {}): Image2D`
+- [`maximumFilter`](../reference/functions/functions/image/m/maximumFilter.md) · function · `(input: NDImage, sizeOrOptions?: number | readonly number[] | RankExtremumOptions, options?: RankExtremumOptions): NDImage`
+- [`minimumFilter`](../reference/functions/functions/image/m/minimumFilter.md) · function · `(input: NDImage, sizeOrOptions?: number | readonly number[] | RankExtremumOptions, options?: RankExtremumOptions): NDImage`
+- [`padarray`](../reference/functions/functions/image/n-q/padarray.md) · function · `(input: NDImage, padsize: number | readonly number[], padval?: PadValue, direction?: PadDirection): NDImage`
+
+### img-core (8)
+
 - [`centerOfMass`](../reference/functions/functions/image/c/centerOfMass.md) · function · `(input: NDImage): number[]`
-- [`centsmooth`](../reference/functions/functions/image/c/centsmooth.md) · function · `(image: Image2D, options: MatconvOptions = {}): Image2D`
-- [`chanVeseBinarize`](../reference/functions/functions/image/c/chanVeseBinarize.md) · function · `(image: RasterImage, options: ChanVeseOptions = {}): Image2D`
-- [`closing`](../reference/functions/functions/image/c/closing.md) · function · `<T extends RasterImage>(image: T, kernel: StructuringKernel = 1): T`
-- [`cnvxhull`](../reference/functions/functions/image/c/cnvxhull.md) · function · `(image: Image2D): Image2D`
-- [`colgrad`](../reference/functions/functions/image/c/colgrad.md) · function · `(image: Image2D, options: PixelGradientOptions = {}): Image2D`
-- [`colorRules`](../reference/functions/functions/image/c/colorRules.md) · function · `(data: number[][], rules: readonly ColorRule[], defaultColor?: readonly number[]): RasterImage`
-- [`commonestFilter`](../reference/functions/functions/image/c/commonestFilter.md) · function · `<T extends FilterableData>(data: T, radius: number = 1): T`
-- [`compgrad`](../reference/functions/functions/image/c/compgrad.md) · function · `(image: Image2D, options: TemplateGradientOptions = {}): Image2D`
-- [`concomp`](../reference/functions/functions/image/c/concomp.md) · function · `(M: Image2D, connectivity: 4 | 8 = 8, foreground: number = 1): number[][]`
-- [`conndef`](../reference/functions/functions/image/c/conndef.md) · function · `(numDims: number, type?: 'minimal' | 'maximal'): NDImage`
 - [`convmtx2`](../reference/functions/functions/image/c/convmtx2.md) · function · `(H: Image2D, mOrDims: number | readonly [number, number], n?: number): Image2D`
-- [`convolve1d`](../reference/functions/functions/image/c/convolve1d.md) · function · `(input: NDImage, weights: readonly number[] | Float64Array, options: LineFilterOptions = {}): NDImage`
-- [`convolveND`](../reference/functions/functions/image/c/convolveND.md) · function · `(input: NDImage, weights: NDImage, options?: NDFilterOptions): NDImage`
-- [`correlate1d`](../reference/functions/functions/image/c/correlate1d.md) · function · `(input: NDImage, weights: readonly number[] | Float64Array, options: LineFilterOptions = {}): NDImage`
-- [`correlateND`](../reference/functions/functions/image/c/correlateND.md) · function · `(input: NDImage, weights: NDImage, options?: NDFilterOptions): NDImage`
-- [`curvatureFlowFilter`](../reference/functions/functions/image/c/curvatureFlowFilter.md) · function · `<T extends RasterImage>(image: T, time: number = 5, k: number = Infinity): T`
-- [`darker`](../reference/functions/functions/image/d-e/darker.md) · function · `(color: NDImage, f: number = 1 / 3): NDImage`
-- [`dct2`](../reference/functions/functions/image/d-e/dct2.md) · function · `(image: Image2D, size?: readonly [number, number]): number[][]`
-- [`dctmtx`](../reference/functions/functions/image/d-e/dctmtx.md) · function · `(n: number): number[][]`
-- [`deconvblind`](../reference/functions/functions/image/d-e/deconvblind.md) · function · `(image: Image2D, initPsf: Image2D, options: DeconvLucyOptions = {}): DeconvblindResult`
-- [`deconvlucy`](../reference/functions/functions/image/d-e/deconvlucy.md) · function · `(image: Image2D, psf: Image2D, options: DeconvLucyOptions = {}): Image2D`
-- [`deconvreg`](../reference/functions/functions/image/d-e/deconvreg.md) · function · `(image: Image2D, psf: Image2D, options: DeconvregOptions = {}): DeconvregResult`
-- [`deconvwnr`](../reference/functions/functions/image/d-e/deconvwnr.md) · function · `(image: Image2D, psf: Image2D, nsr: number | Image2D = 0): Image2D`
-- [`decorrstretch`](../reference/functions/functions/image/d-e/decorrstretch.md) · function · `(image: Image3D, options: DecorrstretchOptions = {}): Image3D`
-- [`dilation`](../reference/functions/functions/image/d-e/dilation.md) · function · `<T extends RasterImage>(image: T, kernel: StructuringKernel = 1): T`
-- [`distanceTransformBf`](../reference/functions/functions/image/d-e/distanceTransformBf.md) · function · `(input: NDImage, options?: DistanceBfOptions & { returnIndices?: false }): NDImage`
-- [`distanceTransformCdt`](../reference/functions/functions/image/d-e/distanceTransformCdt.md) · function · `(input: NDImage, options?: DistanceCdtOptions & { returnIndices?: false }): NDImage`
-- [`distanceTransformEdt`](../reference/functions/functions/image/d-e/distanceTransformEdt.md) · function · `(input: NDImage, options?: DistanceEdtOptions & { returnIndices?: false }): NDImage`
-- [`distform`](../reference/functions/functions/image/d-e/distform.md) · function · `(M: Image2D, foreground: number = 1): number[][]`
-- [`edgeDetect`](../reference/functions/functions/image/d-e/edgeDetect.md) · function · `(image: Image2D, radius: number = 1, edgeThreshold?: number, options: EdgeDetectOptions = {}): Image2D`
+- [`integralBoxFilter`](../reference/functions/functions/image/i-5/integralBoxFilter.md) · function · `(intImage: Image2D, filterSize?: number | readonly [number, number], options?: IntegralBoxFilterOptions): Image2D`
+- [`integralBoxFilter3`](../reference/functions/functions/image/i-5/integralBoxFilter3.md) · function · `(intVolume: Image3D, filterSize?: number | readonly [number, number, number], options?: IntegralBoxFilterOptions): Image3D`
+- [`integralImage`](../reference/functions/functions/image/i-5/integralImage.md) · function · `(image: Image2D, orientation?: IntegralImageOrientation): Image2D`
+- [`integralImage3`](../reference/functions/functions/image/i-5/integralImage3.md) · function · `(volume: Image3D): Image3D`
+- [`otf2psf`](../reference/functions/functions/image/n-q/otf2psf.md) · function · `(otf: ComplexImage2D | Image2D, outSize?: readonly number[]): Image2D`
+- [`psf2otf`](../reference/functions/functions/image/n-q/psf2otf.md) · function · `(psf: Image2D, outSize?: readonly number[]): ComplexImage2D`
+
+### img-deconv (5)
+
+- [`deconvblind`](../reference/functions/functions/image/d-e/deconvblind.md) · function · `(image: Image2D, initPsf: Image2D, options?: DeconvLucyOptions): DeconvblindResult`
+- [`deconvlucy`](../reference/functions/functions/image/d-e/deconvlucy.md) · function · `(image: Image2D, psf: Image2D, options?: DeconvLucyOptions): Image2D`
+- [`deconvreg`](../reference/functions/functions/image/d-e/deconvreg.md) · function · `(image: Image2D, psf: Image2D, options?: DeconvregOptions): DeconvregResult`
+- [`deconvwnr`](../reference/functions/functions/image/d-e/deconvwnr.md) · function · `(image: Image2D, psf: Image2D, nsr?: number | Image2D): Image2D`
 - [`edgetaper`](../reference/functions/functions/image/d-e/edgetaper.md) · function · `(image: Image2D, psf: Image2D): Image2D`
-- [`entropyfilt`](../reference/functions/functions/image/d-e/entropyfilt.md) · function · `(image: Image2D, nhood: Image2D = ones2D(9, 9)): Image2D`
-- [`equalize`](../reference/functions/functions/image/d-e/equalize.md) · function · `(image: NDImage, levels: number = 256): NDImage`
-- [`erosion`](../reference/functions/functions/image/d-e/erosion.md) · function · `<T extends RasterImage>(image: T, kernel: StructuringKernel = 1): T`
-- [`extractColorPlane`](../reference/functions/functions/image/d-e/extractColorPlane.md) · function · `(M: ColorPlanes, n: 1 | 2 | 3): number[][]`
-- [`fan2para`](../reference/functions/functions/image/f/fan2para.md) · function · `(F: Image2D, D: number, options: Fan2paraOptions = {}): ParallelProjections`
-- [`fanbeam`](../reference/functions/functions/image/f/fanbeam.md) · function · `(image: Image2D, D: number, options: FanbeamOptions = {}): FanProjections`
-- [`fibermetric`](../reference/functions/functions/image/f/fibermetric.md) · function · `(image: Image2D, thickness: number | readonly number[] = [4, 6, 8, 10, 12, 14], options: FibermetricOptions = {}): Image2D`
-- [`fillingTransform`](../reference/functions/functions/image/f/fillingTransform.md) · function · `<T extends RasterImage>(image: T, depthOrMarker?: number | Image2D, options: CornerNeighborsOptions = {}): T`
-- [`findObjects`](../reference/functions/functions/image/f/findObjects.md) · function · `(labels: NDImage, maxLabel: number = 0): ([number, number][] | null)[]`
-- [`findThreshold`](../reference/functions/functions/image/f/findThreshold.md) · function · `(image: RasterImage, method: FindThresholdMethod = 'cluster'): number`
-- [`fourierDCTFilter`](../reference/functions/functions/image/f/fourierDCTFilter.md) · function · `<T extends RasterImage>(image: T, noise?: number, blockSize: number = 8): T`
-- [`fourierEllipsoid`](../reference/functions/functions/image/f/fourierEllipsoid.md) · function · `(input: NDImage, size: number | readonly number[], options?: FourierFilterOptions): NDImage`
-- [`fourierGaussian`](../reference/functions/functions/image/f/fourierGaussian.md) · function · `(input: NDImage, sigma: number | readonly number[], options?: FourierFilterOptions): NDImage`
-- [`fourierShift`](../reference/functions/functions/image/f/fourierShift.md) · function · `(input: NDImage | ComplexNDImage, shift: number | readonly number[], options: FourierFilterOptions = {}): ComplexNDImage`
-- [`fourierUniform`](../reference/functions/functions/image/f/fourierUniform.md) · function · `(input: NDImage, size: number | readonly number[], options?: FourierFilterOptions): NDImage`
-- [`freichen`](../reference/functions/functions/image/f/freichen.md) · function · `(image: Image2D, options: TemplateGradientOptions = {}): Image2D`
+
+### img-enhance (29)
+
+- [`adapthisteq`](../reference/functions/functions/image/a/adapthisteq.md) · function · `(image: Image2D, options?: AdapthisteqOptions): Image2D`
+- [`addnoise`](../reference/functions/functions/image/a/addnoise.md) · function · `(image: NDImage, noiseType?: AddnoiseType, level?: number, options?: AddnoiseOptions): NDImage`
+- [`burstinterpolant`](../reference/functions/functions/image/b-1/burstinterpolant.md) · function · `(images: readonly Image2D[], transforms?: readonly BurstTransform[], scale?: number, options?: BurstinterpolantOptions): Image2D`
+- [`bwareafilt`](../reference/functions/functions/image/b-1/bwareafilt.md) · function · `(bw: Image2D, rangeOrN: number | readonly [number, number], options?: BwareafiltOptions): Image2D`
+- [`bwpropfilt`](../reference/functions/functions/image/b-1/bwpropfilt.md) · function · `(bw: Image2D, property: RegionProperty, rangeOrN: number | readonly [number, number], options?: BwpropfiltOptions): Image2D`
+- [`decorrstretch`](../reference/functions/functions/image/d-e/decorrstretch.md) · function · `(image: Image3D, options?: DecorrstretchOptions): Image3D`
+- [`histeq`](../reference/functions/functions/image/h/histeq.md) · function · `(image: Image2D, nOrHgram?: number | readonly number[]): Image2D`
+- [`imabsdiff`](../reference/functions/functions/image/i-1/imabsdiff.md) · function · `(a: number, b: number, options?: ImageArithmeticOptions): number`
+- [`imadd`](../reference/functions/functions/image/i-1/imadd.md) · function · `(a: number, b: number, options?: ImageArithmeticOptions): number`
+- [`imadjust`](../reference/functions/functions/image/i-1/imadjust.md) · function · `(image: Image2D, lowHighIn?: readonly [number, number], lowHighOut?: readonly [number, number], gamma?: number): Image2D`
+- [`imadjustn`](../reference/functions/functions/image/i-1/imadjustn.md) · function · `(volume: NDImage, lowHighIn?: readonly [number, number], lowHighOut?: readonly [number, number], gamma?: number): NDImage`
+- [`imapplymatrix`](../reference/functions/functions/image/i-3/imapplymatrix.md) · function · `(M: Image2D, image: Image3D | Image2D, C?: number | readonly number[], options?: ImageArithmeticOptions): Image3D | Image2D | number[]`
+- [`imcomplement`](../reference/functions/functions/image/i-3/imcomplement.md) · function · `(image: number, options?: ImageArithmeticOptions): number`
+- [`imdivide`](../reference/functions/functions/image/i-3/imdivide.md) · function · `(a: number, b: number, options?: ImageArithmeticOptions): number`
+- [`imflatfield`](../reference/functions/functions/image/i-4/imflatfield.md) · function · `(image: Image2D, sigma: number | readonly [number, number], mask?: Image2D, options?: ImflatfieldOptions): Image2D`
+- [`imhistmatch`](../reference/functions/functions/image/i-4/imhistmatch.md) · function · `(image: Image2D, ref: Image2D, nBins?: number): Image2D`
+- [`imhistmatchn`](../reference/functions/functions/image/i-4/imhistmatchn.md) · function · `(volume: NDImage, ref: NDImage, nBins?: number): NDImage`
+- [`imlincomb`](../reference/functions/functions/image/i-4/imlincomb.md) · function · `(terms: readonly LinearCombTerm[], offset?: number, options?: ImageArithmeticOptions): NDImage`
+- [`imlocalbrighten`](../reference/functions/functions/image/i-4/imlocalbrighten.md) · function · `(image: Image2D, amount?: number, options?: ImlocalbrightenOptions): Image2D`
+- [`immultiply`](../reference/functions/functions/image/i-4/immultiply.md) · function · `(a: number, b: number, options?: ImageArithmeticOptions): number`
+- [`imnoise`](../reference/functions/functions/image/i-4/imnoise.md) · function · `(image: NDImage, type: ImnoiseType, options?: ImnoiseOptions): NDImage`
+- [`imreducehaze`](../reference/functions/functions/image/i-4/imreducehaze.md) · function · `(image: Image2D, amount?: number, options?: ImreducehazeOptions): Image2D`
+- [`imsharpen`](../reference/functions/functions/image/i-5/imsharpen.md) · function · `(image: Image2D, options?: ImsharpenOptions): Image2D`
+- [`imsubtract`](../reference/functions/functions/image/i-5/imsubtract.md) · function · `(a: number, b: number, options?: ImageArithmeticOptions): number`
+- [`intlut`](../reference/functions/functions/image/i-5/intlut.md) · function · `(image: NDImage, lut: readonly number[]): NDImage`
+- [`localcontrast`](../reference/functions/functions/image/k-l/localcontrast.md) · function · `(image: Image2D, edgeThreshold?: number, amount?: number): Image2D`
+- [`locallapfilt`](../reference/functions/functions/image/k-l/locallapfilt.md) · function · `(image: Image2D, sigma: number, alpha: number, beta?: number, options?: LocallapfiltOptions): Image2D`
+- [`localtonemap`](../reference/functions/functions/image/k-l/localtonemap.md) · function · `(hdr: Image2D, options?: LocaltonemapOptions): Image2D`
+- [`stretchlim`](../reference/functions/functions/image/s-v/stretchlim.md) · function · `(image: Image2D, tol?: number | readonly [number, number]): [number, number]`
+
+### img-features (9)
+
+- [`barcodeRecognize`](../reference/functions/functions/image/b-1/barcodeRecognize.md) · function · `(image: RasterImage, options?: BarcodeRecognizeOptions): BarcodeResult[]`
+- [`imageAlign`](../reference/functions/functions/image/i-1/imageAlign.md) · function · `<T extends RasterImage>(reference: RasterImage, image: T, options?: ImageAlignOptions): T`
+- [`imageCorners`](../reference/functions/functions/image/i-1/imageCorners.md) · function · `(image: RasterImage, options?: ImageCornersOptions): [number, number][]`
+- [`imageCorrespondingPoints`](../reference/functions/functions/image/i-1/imageCorrespondingPoints.md) · function · `(first: RasterImage, second: RasterImage, options?: CorrespondingPointsOptions): [[number, number][], [number, number][]]`
+- [`imageDisplacements`](../reference/functions/functions/image/i-1/imageDisplacements.md) · function · `(images: readonly RasterImage[], options?: ImageDisplacementsOptions): [number, number][][][]`
+- [`imageFeatureTrack`](../reference/functions/functions/image/i-2/imageFeatureTrack.md) · function · `(images: readonly RasterImage[], options?: ImageFeatureTrackOptions): ([number, number] | null)[][]`
+- [`imageKeypoints`](../reference/functions/functions/image/i-2/imageKeypoints.md) · function · `(image: RasterImage, options?: ImageKeypointsOptions): ImageKeypoint[]`
+- [`imageLines`](../reference/functions/functions/image/i-2/imageLines.md) · function · `(image: Image2D, options?: ImageLinesOptions): ImageLine[]`
+- [`imageStitch`](../reference/functions/functions/image/i-2/imageStitch.md) · function · `(images: readonly RasterImage[], options?: ImageAlignOptions): RasterImage`
+
+### img-geom (16)
+
+- [`geometricTransform`](../reference/functions/functions/image/g/geometricTransform.md) · function · `(input: NDImage, mapping: (outputIndex: number[]) => readonly number[], options?: NDTransformOptions): NDImage`
+- [`imcrop`](../reference/functions/functions/image/i-3/imcrop.md) · function · `(image: Image2D, rect: readonly number[]): Image2D`
+- [`imcrop3`](../reference/functions/functions/image/i-3/imcrop3.md) · function · `(volume: Image3D, cuboid: readonly number[]): Image3D`
+- [`impyramid`](../reference/functions/functions/image/i-4/impyramid.md) · function · `(image: Image2D, direction: 'reduce' | 'expand'): Image2D`
+- [`imresize`](../reference/functions/functions/image/i-5/imresize.md) · function · `(image: Image2D, size: number | readonly [number, number], options?: ResizeOptions): Image2D`
+- [`imresize3`](../reference/functions/functions/image/i-5/imresize3.md) · function · `(volume: Image3D, size: number | readonly [number, number, number], options?: ResizeOptions): Image3D`
+- [`imrotate`](../reference/functions/functions/image/i-5/imrotate.md) · function · `(image: Image2D, angle: number, method?: GridMethod, bbox?: RotateBoundingBox): Image2D`
+- [`imrotate3`](../reference/functions/functions/image/i-5/imrotate3.md) · function · `(volume: Image3D, angle: number, axis: readonly [number, number, number], options?: Imrotate3Options): Image3D`
+- [`imtranslate`](../reference/functions/functions/image/i-5/imtranslate.md) · function · `(image: Image2D, translation: readonly number[], options?: ImtranslateOptions): Image2D`
+- [`mapCoordinates`](../reference/functions/functions/image/m/mapCoordinates.md) · function · `(input: NDImage, coordinates: readonly NDImage[], options?: NDInterpolationOptions): NDImage`
+- [`ndAffineTransform`](../reference/functions/functions/image/n-q/ndAffineTransform.md) · function · `(input: NDImage, matrix: readonly number[] | readonly (readonly number[])[], options?: NDAffineOptions): NDImage`
+- [`ndRotate`](../reference/functions/functions/image/n-q/ndRotate.md) · function · `(input: NDImage, angle: number, options?: NDRotateOptions): NDImage`
+- [`ndShift`](../reference/functions/functions/image/n-q/ndShift.md) · function · `(input: NDImage, shift: number | readonly number[], options?: NDInterpolationOptions): NDImage`
+- [`ndZoom`](../reference/functions/functions/image/n-q/ndZoom.md) · function · `(input: NDImage, zoom: number | readonly number[], options?: NDZoomOptions): NDImage`
+- [`splineFilter`](../reference/functions/functions/image/s-v/splineFilter.md) · function · `(input: NDImage, order?: number, options?: SplineFilterOptions): NDImage`
+- [`splineFilter1d`](../reference/functions/functions/image/s-v/splineFilter1d.md) · function · `(input: NDImage, order?: number, axis?: number, options?: SplineFilterOptions): NDImage`
+
+### img-kernels (9)
+
 - [`freqz2`](../reference/functions/functions/image/f/freqz2.md) · function · `(h: Image2D, nOrDims?: number | readonly number[], n2OrFy?: number | readonly number[]): Freqz2Result`
 - [`fsamp2`](../reference/functions/functions/image/f/fsamp2.md) · function · `(Hd: Image2D): Image2D`
 - [`fspecial`](../reference/functions/functions/image/f/fspecial.md) · function · `(type: FspecialType, param1?: number | readonly [number, number], param2?: number): Image2D`
 - [`fspecial3`](../reference/functions/functions/image/f/fspecial3.md) · function · `(type: Fspecial3Type, hsize?: number | readonly [number, number, number], param?: number | readonly [number, number, number]): Image3D`
-- [`ftrans2`](../reference/functions/functions/image/f/ftrans2.md) · function · `(b: readonly number[], t: Image2D = [ [1 / 8, 1 / 4, 1 / 8], [1 / 4, -1 / 2, 1 / 4], [1 / 8, 1 / 4, 1 / 8], ]): Image2D`
-- [`funcdeconv`](../reference/functions/functions/image/f/funcdeconv.md) · function · `(image: Image2D, kernel: ImageKernelFunction, radius: number, noise: number = 0): Image2D`
-- [`funconv`](../reference/functions/functions/image/f/funconv.md) · function · `(image: Image2D, kernel: ImageKernelFunction, radius: number, options: MatconvOptions = {}): Image2D`
-- [`funmap`](../reference/functions/functions/image/f/funmap.md) · function · `(image: NDImage, fn: (value: number) => number): NDImage`
+- [`ftrans2`](../reference/functions/functions/image/f/ftrans2.md) · function · `(b: readonly number[], t?: Image2D): Image2D`
 - [`fwind1`](../reference/functions/functions/image/f/fwind1.md) · function · `(Hd: Image2D, win1: readonly number[], win2?: readonly number[]): Image2D`
 - [`fwind2`](../reference/functions/functions/image/f/fwind2.md) · function · `(Hd: Image2D, win: Image2D): Image2D`
 - [`gabor`](../reference/functions/functions/image/g/gabor.md) · function · `(wavelength: number, orientation: number, options?: GaborOptions): GaborFilter`
-- [`gaborFilter`](../reference/functions/functions/image/g/gaborFilter.md) · function · `<T extends RasterImage>(image: T, radius: number, waveVector: readonly [number, number], phase: number = 0, sigma: number = radius / 2): T`
-- [`gaussianFilter`](../reference/functions/functions/image/g/gaussianFilter.md) · function · `(input: NDImage, sigma: number | readonly number[], options: GaussianFilterOptions = {}): NDImage`
-- [`gaussianFilter1d`](../reference/functions/functions/image/g/gaussianFilter1d.md) · function · `(input: NDImage, sigma: number, options: GaussianFilter1dOptions = {}): NDImage`
-- [`gaussianGradientMagnitude`](../reference/functions/functions/image/g/gaussianGradientMagnitude.md) · function · `(input: NDImage, sigma: number | readonly number[], options: GaussianDerivativeOptions = {}): NDImage`
-- [`gaussianLaplace`](../reference/functions/functions/image/g/gaussianLaplace.md) · function · `(input: NDImage, sigma: number | readonly number[], options: GaussianDerivativeOptions = {}): NDImage`
+- [`imgaborfilt`](../reference/functions/functions/image/i-4/imgaborfilt.md) · function · `(image: Image2D, filterOrWavelength: GaborFilter | number, orientation?: number, options?: GaborOptions): ImgaborfiltResult`
+
+### img-label (9)
+
+- [`distanceTransformBf`](../reference/functions/functions/image/d-e/distanceTransformBf.md) · function · `(input: NDImage, options?: DistanceBfOptions & { returnIndices?: false; }): NDImage`
+- [`distanceTransformCdt`](../reference/functions/functions/image/d-e/distanceTransformCdt.md) · function · `(input: NDImage, options?: DistanceCdtOptions & { returnIndices?: false; }): NDImage`
+- [`distanceTransformEdt`](../reference/functions/functions/image/d-e/distanceTransformEdt.md) · function · `(input: NDImage, options?: DistanceEdtOptions & { returnIndices?: false; }): NDImage`
+- [`findObjects`](../reference/functions/functions/image/f/findObjects.md) · function · `(labels: NDImage, maxLabel?: number): ([number, number][] | null)[]`
+- [`labeledComprehension`](../reference/functions/functions/image/k-l/labeledComprehension.md) · function · `(input: NDImage, labels: NDImage | null, index: number | null, func: (values: number[], positions?: number[]) => number, defaultValue?: number, passPositions?: boolean): number`
+- [`ndLabel`](../reference/functions/functions/image/n-q/ndLabel.md) · function · `(input: NDImage, structure?: NDImage): LabelResult`
+- [`sumLabels`](../reference/functions/functions/image/s-v/sumLabels.md) · function · `(input: NDImage, labels?: NDImage | null, index?: number | null): number`
+- [`valueIndices`](../reference/functions/functions/image/s-v/valueIndices.md) · function · `(input: NDImage, options?: ValueIndicesOptions): Map<number, number[][]>`
+- [`watershedIft`](../reference/functions/functions/image/w-y/watershedIft.md) · function · `(input: NDImage, markers: NDImage, structure?: NDImage): NDImage`
+
+### img-mathcad (35)
+
+- [`blend`](../reference/functions/functions/image/b-1/blend.md) · function · `(a: NDImage, b: NDImage, options?: BlendOptions): NDImage`
+- [`canny`](../reference/functions/functions/image/c/canny.md) · function · `(image: Image2D, options?: CannyOptions): Image2D`
+- [`centsmooth`](../reference/functions/functions/image/c/centsmooth.md) · function · `(image: Image2D, options?: MatconvOptions): Image2D`
+- [`cnvxhull`](../reference/functions/functions/image/c/cnvxhull.md) · function · `(image: Image2D): Image2D`
+- [`colgrad`](../reference/functions/functions/image/c/colgrad.md) · function · `(image: Image2D, options?: PixelGradientOptions): Image2D`
+- [`compgrad`](../reference/functions/functions/image/c/compgrad.md) · function · `(image: Image2D, options?: TemplateGradientOptions): Image2D`
+- [`equalize`](../reference/functions/functions/image/d-e/equalize.md) · function · `(image: NDImage, levels?: number): NDImage`
+- [`freichen`](../reference/functions/functions/image/f/freichen.md) · function · `(image: Image2D, options?: TemplateGradientOptions): Image2D`
+- [`funcdeconv`](../reference/functions/functions/image/f/funcdeconv.md) · function · `(image: Image2D, kernel: ImageKernelFunction, radius: number, noise?: number): Image2D`
+- [`funconv`](../reference/functions/functions/image/f/funconv.md) · function · `(image: Image2D, kernel: ImageKernelFunction, radius: number, options?: MatconvOptions): Image2D`
+- [`funmap`](../reference/functions/functions/image/f/funmap.md) · function · `(image: NDImage, fn: (value: number) => number): NDImage`
+- [`getnoise`](../reference/functions/functions/image/g/getnoise.md) · function · `(image: NDImage, snr: number, options?: GetnoiseOptions): NDImage`
+- [`hist2d`](../reference/functions/functions/image/h/hist2d.md) · function · `(x: NDImage, y: NDImage, bins?: number | readonly [number, number], ranges?: readonly [readonly [number, number], readonly [number, number]]): Hist2dResult`
+- [`hlsToRgb`](../reference/functions/functions/image/h/hlsToRgb.md) · function · `(image: NDImage): NDImage`
+- [`hsvToRgb`](../reference/functions/functions/image/h/hsvToRgb.md) · function · `(image: NDImage): NDImage`
+- [`imhist`](../reference/functions/functions/image/i-4/imhist.md) · function · `(image: NDImage, levels?: number): number[]`
+- [`imhist2`](../reference/functions/functions/image/i-4/imhist2.md) · function · `(image: NDImage, bins: number, range?: readonly [number, number]): number[]`
+- [`invertimage`](../reference/functions/functions/image/i-5/invertimage.md) · function · `(image: NDImage, maxValue?: number): NDImage`
+- [`kirsch`](../reference/functions/functions/image/k-l/kirsch.md) · function · `(image: Image2D, options?: TemplateGradientOptions): Image2D`
+- [`levelmap`](../reference/functions/functions/image/k-l/levelmap.md) · function · `(image: NDImage, levels: readonly number[]): NDImage`
+- [`mask`](../reference/functions/functions/image/m/mask.md) · function · `(image: NDImage, maskImage: NDImage): NDImage`
+- [`matconv`](../reference/functions/functions/image/m/matconv.md) · function · `(image: Image2D, kernel: Image2D, options?: MatconvOptions): Image2D`
+- [`matdeconv`](../reference/functions/functions/image/m/matdeconv.md) · function · `(image: Image2D, kernel: Image2D, noise?: number): Image2D`
+- [`replaceGray`](../reference/functions/functions/image/r/replaceGray.md) · function · `(image: NDImage, low: number, high: number, value: number): NDImage`
+- [`rgbToHls`](../reference/functions/functions/image/r/rgbToHls.md) · function · `(image: NDImage): NDImage`
+- [`rgbToHsv`](../reference/functions/functions/image/r/rgbToHsv.md) · function · `(image: NDImage): NDImage`
+- [`rgbToYcbcr`](../reference/functions/functions/image/r/rgbToYcbcr.md) · function · `(image: NDImage, options?: YcbcrOptions): NDImage`
+- [`rgbToYiq`](../reference/functions/functions/image/r/rgbToYiq.md) · function · `(image: NDImage): NDImage`
+- [`roberts`](../reference/functions/functions/image/r/roberts.md) · function · `(image: Image2D, options?: TemplateGradientOptions): Image2D`
+- [`robinson3`](../reference/functions/functions/image/r/robinson3.md) · function · `(image: Image2D, options?: TemplateGradientOptions): Image2D`
+- [`robinson5`](../reference/functions/functions/image/r/robinson5.md) · function · `(image: Image2D, options?: TemplateGradientOptions): Image2D`
+- [`rowgrad`](../reference/functions/functions/image/r/rowgrad.md) · function · `(image: Image2D, options?: PixelGradientOptions): Image2D`
+- [`subcolor`](../reference/functions/functions/image/s-v/subcolor.md) · function · `(image: Image3D, component: Image2D | number, channel: number): Image3D`
+- [`ycbcrToRgb`](../reference/functions/functions/image/w-y/ycbcrToRgb.md) · function · `(image: NDImage, options?: YcbcrOptions): NDImage`
+- [`yiqToRgb`](../reference/functions/functions/image/w-y/yiqToRgb.md) · function · `(image: NDImage): NDImage`
+
+### img-mathimage (26)
+
+- [`concomp`](../reference/functions/functions/image/c/concomp.md) · function · `(M: Image2D, connectivity?: 4 | 8, foreground?: number): number[][]`
+- [`distform`](../reference/functions/functions/image/d-e/distform.md) · function · `(M: Image2D, foreground?: number): number[][]`
+- [`extractColorPlane`](../reference/functions/functions/image/d-e/extractColorPlane.md) · function · `(M: ColorPlanes, n: 1 | 2 | 3): number[][]`
+- [`grayClose`](../reference/functions/functions/image/g/grayClose.md) · function · `(M: Image2D, element: Image2D, options?: ElementOriginOptions): number[][]`
+- [`grayDilate`](../reference/functions/functions/image/g/grayDilate.md) · function · `(M: Image2D, element: Image2D, options?: ElementOriginOptions): number[][]`
+- [`grayErode`](../reference/functions/functions/image/g/grayErode.md) · function · `(M: Image2D, element: Image2D, options?: ElementOriginOptions): number[][]`
+- [`grayOpen`](../reference/functions/functions/image/g/grayOpen.md) · function · `(M: Image2D, element: Image2D, options?: ElementOriginOptions): number[][]`
+- [`grayToRgb`](../reference/functions/functions/image/g/grayToRgb.md) · function · `(M: Image2D, colormap: Image2D, options?: GrayToRgbOptions & { packed?: false; }): Image3D`
+- [`horzflip`](../reference/functions/functions/image/h/horzflip.md) · function · `(M: Image2D): number[][]`
+- [`imageBinarize`](../reference/functions/functions/image/i-1/imageBinarize.md) · function · `(M: Image2D, low?: number, high?: number, inValue?: number, outValue?: number): number[][]`
+- [`imageClose`](../reference/functions/functions/image/i-1/imageClose.md) · function · `(M: Image2D, element: Image2D, options?: ImageMorphOptions): number[][]`
+- [`imageDilate`](../reference/functions/functions/image/i-1/imageDilate.md) · function · `(M: Image2D, element: Image2D, options?: ImageMorphOptions): number[][]`
+- [`imageErode`](../reference/functions/functions/image/i-2/imageErode.md) · function · `(M: Image2D, element: Image2D, options?: ImageMorphOptions): number[][]`
+- [`imageOpen`](../reference/functions/functions/image/i-2/imageOpen.md) · function · `(M: Image2D, element: Image2D, options?: ImageMorphOptions): number[][]`
+- [`imageScale`](../reference/functions/functions/image/i-2/imageScale.md) · function · `(M: Image2D, min?: number, max?: number): number[][]`
+- [`imageSkeleton`](../reference/functions/functions/image/i-2/imageSkeleton.md) · function · `(M: Image2D, threshold?: number): number[][]`
+- [`imageThin`](../reference/functions/functions/image/i-3/imageThin.md) · function · `(M: Image2D, threshold?: number): number[][]`
+- [`imageThreshold`](../reference/functions/functions/image/i-3/imageThreshold.md) · function · `(M: Image2D, t: number, options?: ImageThresholdOptions): number[][]`
+- [`imageTranslate`](../reference/functions/functions/image/i-3/imageTranslate.md) · function · `(M: Image2D, rows: number, cols: number, pad?: number): number[][]`
+- [`momentInvariant`](../reference/functions/functions/image/m/momentInvariant.md) · function · `(M: Image2D): number[]`
+- [`putregion`](../reference/functions/functions/image/n-q/putregion.md) · function · `(M: Image2D, N: Image2D, row: number, col: number): number[][]`
+- [`regGrow`](../reference/functions/functions/image/r/regGrow.md) · function · `(M: Image2D, xGrid: number, yGrid: number, numRegions: number): number[][]`
+- [`rgbToGray`](../reference/functions/functions/image/r/rgbToGray.md) · function · `(M: ColorPlanes): number[][]`
+- [`SHAPE_FEATURE_COLUMNS`](functions.md) · constant
+- [`shapeFeatures`](../reference/functions/functions/image/s-v/shapeFeatures.md) · function · `(M: Image2D): number[][]`
+- [`vertflip`](../reference/functions/functions/image/s-v/vertflip.md) · function · `(M: Image2D): number[][]`
+
+### img-morph (45)
+
+- [`applylut`](../reference/functions/functions/image/a/applylut.md) · function · `(bw: Image2D, lut: readonly number[]): number[][]`
+- [`binaryClosing`](../reference/functions/functions/image/b-1/binaryClosing.md) · function · `(input: NDImage, options?: NDBinaryMorphOptions): NDImage`
+- [`binaryDilation`](../reference/functions/functions/image/b-1/binaryDilation.md) · function · `(input: NDImage, options?: NDBinaryMorphOptions): NDImage`
+- [`binaryErosion`](../reference/functions/functions/image/b-1/binaryErosion.md) · function · `(input: NDImage, options?: NDBinaryMorphOptions): NDImage`
+- [`binaryFillHoles`](../reference/functions/functions/image/b-1/binaryFillHoles.md) · function · `(input: NDImage, options?: NDBinaryOptions): NDImage`
+- [`binaryHitOrMiss`](../reference/functions/functions/image/b-1/binaryHitOrMiss.md) · function · `(input: NDImage, structure1?: NDImage, structure2?: NDImage, options?: NDHitOrMissOptions): NDImage`
+- [`binaryOpening`](../reference/functions/functions/image/b-1/binaryOpening.md) · function · `(input: NDImage, options?: NDBinaryMorphOptions): NDImage`
+- [`binaryPropagation`](../reference/functions/functions/image/b-1/binaryPropagation.md) · function · `(input: NDImage, options?: NDPropagationOptions): NDImage`
+- [`bwhitmiss`](../reference/functions/functions/image/b-1/bwhitmiss.md) · function · `(bw: NDImage, hit: StrelInput, miss?: StrelInput): NDImage`
+- [`bwlookup`](../reference/functions/functions/image/b-1/bwlookup.md) · function · `(bw: Image2D, lut: readonly number[]): number[][]`
+- [`bwmorph`](../reference/functions/functions/image/b-1/bwmorph.md) · function · `(bw: Image2D, operation: BwmorphOperation, n?: number): number[][]`
+- [`bwmorph3`](../reference/functions/functions/image/b-1/bwmorph3.md) · function · `(volume: Image3D, operation: Bwmorph3Operation): Image3D`
+- [`bwpack`](../reference/functions/functions/image/b-1/bwpack.md) · function · `(bw: Image2D): number[][]`
+- [`bwperim`](../reference/functions/functions/image/b-1/bwperim.md) · function · `(bw: NDImage, conn?: ImageConnectivity): NDImage`
+- [`bwskel`](../reference/functions/functions/image/b-2/bwskel.md) · function · `(bw: NDImage, options?: BwskelOptions): NDImage`
+- [`bwulterode`](../reference/functions/functions/image/b-2/bwulterode.md) · function · `(bw: NDImage, method?: BwdistMethod, conn?: ImageConnectivity): NDImage`
+- [`bwunpack`](../reference/functions/functions/image/b-2/bwunpack.md) · function · `(packed: Image2D, m?: number): number[][]`
+- [`conndef`](../reference/functions/functions/image/c/conndef.md) · function · `(numDims: number, type?: 'minimal' | 'maximal'): NDImage`
 - [`generateBinaryStructure`](../reference/functions/functions/image/g/generateBinaryStructure.md) · function · `(rank: number, connectivity: number): NDImage`
-- [`genericFilter`](../reference/functions/functions/image/g/genericFilter.md) · function · `(input: NDImage, fn: (samples: number[]) => number, options: NeighborhoodOptions): NDImage`
-- [`genericFilter1d`](../reference/functions/functions/image/g/genericFilter1d.md) · function · `(input: NDImage, fn: LineFilterFunction, filterSize: number, options: LineFilterOptions = {}): NDImage`
-- [`genericGradientMagnitude`](../reference/functions/functions/image/g/genericGradientMagnitude.md) · function · `(input: NDImage, derivative: AxisDerivative, options: NdDerivativeOptions = {}): NDImage`
-- [`genericLaplace`](../reference/functions/functions/image/g/genericLaplace.md) · function · `(input: NDImage, derivative2: AxisDerivative, options: NdDerivativeOptions = {}): NDImage`
-- [`geometricTransform`](../reference/functions/functions/image/g/geometricTransform.md) · function · `(input: NDImage, mapping: (outputIndex: number[]) => readonly number[], options: NDTransformOptions = {}): NDImage`
-- [`getnoise`](../reference/functions/functions/image/g/getnoise.md) · function · `(image: NDImage, snr: number, options: GetnoiseOptions = {}): NDImage`
-- [`gradientOrientationFilter`](../reference/functions/functions/image/g/gradientOrientationFilter.md) · function · `<T extends RasterImage>(image: T, radius: number = 2): T`
-- [`grayClose`](../reference/functions/functions/image/g/grayClose.md) · function · `(M: Image2D, element: Image2D, options: ElementOriginOptions = {}): number[][]`
-- [`grayDilate`](../reference/functions/functions/image/g/grayDilate.md) · function · `(M: Image2D, element: Image2D, options: ElementOriginOptions = {}): number[][]`
-- [`grayErode`](../reference/functions/functions/image/g/grayErode.md) · function · `(M: Image2D, element: Image2D, options: ElementOriginOptions = {}): number[][]`
-- [`grayOpen`](../reference/functions/functions/image/g/grayOpen.md) · function · `(M: Image2D, element: Image2D, options: ElementOriginOptions = {}): number[][]`
-- [`grayToRgb`](../reference/functions/functions/image/g/grayToRgb.md) · function · `(M: Image2D, colormap: Image2D, options?: GrayToRgbOptions & { packed?: false }): Image3D`
 - [`greyClosing`](../reference/functions/functions/image/g/greyClosing.md) · function · `(input: NDImage, options: GreyMorphOptions): NDImage`
 - [`greyDilation`](../reference/functions/functions/image/g/greyDilation.md) · function · `(input: NDImage, options: GreyMorphOptions): NDImage`
 - [`greyErosion`](../reference/functions/functions/image/g/greyErosion.md) · function · `(input: NDImage, options: GreyMorphOptions): NDImage`
 - [`greyOpening`](../reference/functions/functions/image/g/greyOpening.md) · function · `(input: NDImage, options: GreyMorphOptions): NDImage`
-- [`harmonicMeanFilter`](../reference/functions/functions/image/h/harmonicMeanFilter.md) · function · `<T extends FilterableData>(data: T, radius: number = 1): T`
-- [`hist2d`](../reference/functions/functions/image/h/hist2d.md) · function · `(x: NDImage, y: NDImage, bins: number | readonly [number, number] = 10, ranges?: readonly [readonly [number, number], readonly [number, number]]): Hist2dResult`
-- [`histeq`](../reference/functions/functions/image/h/histeq.md) · function · `(image: Image2D, nOrHgram: number | readonly number[] = 64): Image2D`
-- [`histogramTransform`](../reference/functions/functions/image/h/histogramTransform.md) · function · `<T extends RasterImage>(image: T, target?: RasterImage | ((fraction: number) => number)): T`
-- [`hitMissTransform`](../reference/functions/functions/image/h/hitMissTransform.md) · function · `(image: Image2D, kernel: Image2D): Image2D`
-- [`hlsToRgb`](../reference/functions/functions/image/h/hlsToRgb.md) · function · `(image: NDImage): NDImage`
-- [`horzflip`](../reference/functions/functions/image/h/horzflip.md) · function · `(M: Image2D): number[][]`
-- [`hough`](../reference/functions/functions/image/h/hough.md) · function · `(bw: Image2D, options: HoughOptions = {}): HoughResult`
-- [`houghlines`](../reference/functions/functions/image/h/houghlines.md) · function · `(bw: Image2D, theta: readonly number[], rho: readonly number[], peaks: readonly (readonly [number, number])[], options: HoughLinesOptions = {}): HoughLine[]`
-- [`houghpeaks`](../reference/functions/functions/image/h/houghpeaks.md) · function · `(H: Image2D, numPeaks: number = 1, options: HoughPeaksOptions = {}): [number, number][]`
-- [`hsvToRgb`](../reference/functions/functions/image/h/hsvToRgb.md) · function · `(image: NDImage): NDImage`
-- [`idct2`](../reference/functions/functions/image/i-1/idct2.md) · function · `(coefficients: Image2D, size?: readonly [number, number]): number[][]`
-- [`ifanbeam`](../reference/functions/functions/image/i-1/ifanbeam.md) · function · `(F: Image2D, D: number, options: IfanbeamOptions = {}): number[][]`
-- [`imabsdiff`](../reference/functions/functions/image/i-1/imabsdiff.md) · function · `(a: number, b: number, options?: ImageArithmeticOptions): number`
-- [`imadd`](../reference/functions/functions/image/i-1/imadd.md) · function · `(a: number, b: number, options?: ImageArithmeticOptions): number`
-- [`imadjust`](../reference/functions/functions/image/i-1/imadjust.md) · function · `(image: Image2D, lowHighIn?: readonly [number, number], lowHighOut?: readonly [number, number], gamma?: number): Image2D`
-- [`imadjustn`](../reference/functions/functions/image/i-1/imadjustn.md) · function · `(volume: NDImage, lowHighIn?: readonly [number, number], lowHighOut: readonly [number, number] = [0, 1], gamma: number = 1): NDImage`
-- [`image`](../reference/functions/functions/image/i-1/image.md) · function · `(data: RasterImage, type: ImageStorageType = 'real'): ImageObject`
-- [`imageAdd`](../reference/functions/functions/image/i-1/imageAdd.md) · function · `(img: RasterImage, ...others: readonly (number | readonly number[] | RasterImage)[]): RasterImage`
-- [`imageAdjust`](../reference/functions/functions/image/i-1/imageAdjust.md) · function · `(image: NDImage, adjustment?: number | readonly [number, number] | readonly [number, number, number], inRange?: readonly [number, number], outRange: readonly [number, number] = [0, 1]): NDImage`
-- [`imageAlign`](../reference/functions/functions/image/i-1/imageAlign.md) · function · `<T extends RasterImage>(reference: RasterImage, image: T, options: ImageAlignOptions = {}): T`
-- [`imageApply`](../reference/functions/functions/image/i-1/imageApply.md) · function · `(fn: (...pixels: PixelData[]) => PixelData, ...images: readonly RasterImage[]): RasterImage`
-- [`imageApplyIndexed`](../reference/functions/functions/image/i-1/imageApplyIndexed.md) · function · `(fn: (pixel: PixelData, position: [number, number]) => PixelData, img: RasterImage): RasterImage`
-- [`imageAssemble`](../reference/functions/functions/image/i-1/imageAssemble.md) · function · `(grid: readonly (readonly RasterImage[])[], options: ImageAssembleOptions = {}): RasterImage`
-- [`imageBinarize`](../reference/functions/functions/image/i-1/imageBinarize.md) · function · `(M: Image2D, low?: number, high?: number, inValue: number = 1, outValue: number = 0): number[][]`
-- [`imageClip`](../reference/functions/functions/image/i-1/imageClip.md) · function · `<T extends RasterImage>(img: T, range: readonly [number, number] = [0, 1], replacement: readonly [number, number] = range): T`
-- [`imageClose`](../reference/functions/functions/image/i-1/imageClose.md) · function · `(M: Image2D, element: Image2D, options: ImageMorphOptions = {}): number[][]`
-- [`imageCompose`](../reference/functions/functions/image/i-1/imageCompose.md) · function · `<T extends RasterImage>(image: T, overlay: RasterImage, options: ImageComposeOptions = {}): T`
-- [`imageCorners`](../reference/functions/functions/image/i-1/imageCorners.md) · function · `(image: RasterImage, options: ImageCornersOptions = {}): [number, number][]`
-- [`imageCorrespondingPoints`](../reference/functions/functions/image/i-1/imageCorrespondingPoints.md) · function · `(first: RasterImage, second: RasterImage, options: CorrespondingPointsOptions = {}): [[number, number][], [number, number][]]`
-- [`imageCrop`](../reference/functions/functions/image/i-1/imageCrop.md) · function · `<T extends RasterImage>(image: T, size?: number | readonly [number, number], padding: ImagePadding = 0): T`
-- [`imageDeconvolve`](../reference/functions/functions/image/i-1/imageDeconvolve.md) · function · `<T extends RasterImage>(image: T, kernel: Image2D, options: ImageDeconvolveOptions = {}): T`
-- [`imageDilate`](../reference/functions/functions/image/i-1/imageDilate.md) · function · `(M: Image2D, element: Image2D, options: ImageMorphOptions = {}): number[][]`
-- [`imageDisplacements`](../reference/functions/functions/image/i-1/imageDisplacements.md) · function · `(images: readonly RasterImage[], options: ImageDisplacementsOptions = {}): [number, number][][][]`
-- [`imageDistance`](../reference/functions/functions/image/i-1/imageDistance.md) · function · `(a: RasterImage, b: RasterImage, method: ImageDistanceFunction = 'euclidean'): number`
-- [`imageEffect`](../reference/functions/functions/image/i-1/imageEffect.md) · function · `<T extends RasterImage>(image: T, effect: ImageEffectName, options: ImageEffectOptions = {}): T`
-- [`imageErode`](../reference/functions/functions/image/i-2/imageErode.md) · function · `(M: Image2D, element: Image2D, options: ImageMorphOptions = {}): number[][]`
-- [`imageFeatureTrack`](../reference/functions/functions/image/i-2/imageFeatureTrack.md) · function · `(images: readonly RasterImage[], options: ImageFeatureTrackOptions = {}): ([number, number] | null)[][]`
-- [`imageFilter`](../reference/functions/functions/image/i-2/imageFilter.md) · function · `<T extends RasterImage>(fn: (neighborhood: Image2D) => number, image: T, radius: number, options: ImageFilterOptions = {}): T`
-- [`imageForestingComponents`](../reference/functions/functions/image/i-2/imageForestingComponents.md) · function · `(image: RasterImage, markers?: Image2D): Image2D`
-- [`imageForwardTransformation`](../reference/functions/functions/image/i-2/imageForwardTransformation.md) · function · `<T extends RasterImage>(image: T, map: PositionMap, options: ForwardTransformationOptions = {}): T`
-- [`imageKeypoints`](../reference/functions/functions/image/i-2/imageKeypoints.md) · function · `(image: RasterImage, options: ImageKeypointsOptions = {}): ImageKeypoint[]`
-- [`imageLines`](../reference/functions/functions/image/i-2/imageLines.md) · function · `(image: Image2D, options: ImageLinesOptions = {}): ImageLine[]`
-- [`imageMeasurements`](../reference/functions/functions/image/i-2/imageMeasurements.md) · function · `(image: RasterImage): ImageMeasurements`
-- [`imageMesh`](../reference/functions/functions/image/i-2/imageMesh.md) · function · `(image: Image2D, options: ImageMeshOptions = {}): ImageMeshResult`
-- [`imageMultiply`](../reference/functions/functions/image/i-2/imageMultiply.md) · function · `(img: RasterImage, ...others: readonly (number | readonly number[] | RasterImage)[]): RasterImage`
-- [`imageOpen`](../reference/functions/functions/image/i-2/imageOpen.md) · function · `(M: Image2D, element: Image2D, options: ImageMorphOptions = {}): number[][]`
-- [`imagePad`](../reference/functions/functions/image/i-2/imagePad.md) · function · `<T extends RasterImage>(image: T, widths: number | readonly [readonly [number, number], readonly [number, number]], padding: ImagePadding = 0): T`
-- [`imagePartition`](../reference/functions/functions/image/i-2/imagePartition.md) · function · `<T extends RasterImage>(image: T, size: number | readonly [number, number], offset: number | readonly [number, number] = size): T[][]`
-- [`imagePeriodogram`](../reference/functions/functions/image/i-2/imagePeriodogram.md) · function · `(image: Image2D, options: ImagePeriodogramOptions = {}): Image2D`
-- [`imagePerspectiveTransformation`](../reference/functions/functions/image/i-2/imagePerspectiveTransformation.md) · function · `<T extends RasterImage>(image: T, matrix: readonly (readonly number[])[], options: ImageTransformationOptions = {}): T`
-- [`imageReflect`](../reference/functions/functions/image/i-2/imageReflect.md) · function · `<T extends RasterImage>(image: T, reflection: 'topBottom' | 'leftRight' | 'topLeft' | 'topRight' = 'topBottom'): T`
-- [`imageResize`](../reference/functions/functions/image/i-2/imageResize.md) · function · `<T extends RasterImage>(image: T, size: number | readonly [number, number], options: ImageResizeOptions = {}): T`
-- [`imageRotate`](../reference/functions/functions/image/i-2/imageRotate.md) · function · `(image: Image2D, theta?: number, options?: ImageRotateOptions): Image2D`
-- [`imageScale`](../reference/functions/functions/image/i-2/imageScale.md) · function · `(M: Image2D, min: number = 0, max: number = 255): number[][]`
-- [`imageScan`](../reference/functions/functions/image/i-2/imageScan.md) · function · `(fn: (pixel: PixelData, position: [number, number]) => void, img: RasterImage): void`
-- [`imageSegmentationComponents`](../reference/functions/functions/image/i-2/imageSegmentationComponents.md) · function · `(image: RasterImage, options: ImageSegmentationOptions = {}): Image2D`
-- [`imageSegmentationFilter`](../reference/functions/functions/image/i-2/imageSegmentationFilter.md) · function · `<T extends RasterImage>(image: T, marker: Image2D, options: ImageSegmentationOptions & { labels?: Image2D; background?: number } = {}): T`
-- [`imageSkeleton`](../reference/functions/functions/image/i-2/imageSkeleton.md) · function · `(M: Image2D, threshold?: number): number[][]`
-- [`imageStitch`](../reference/functions/functions/image/i-2/imageStitch.md) · function · `(images: readonly RasterImage[], options: ImageAlignOptions = {}): RasterImage`
-- [`imageSubtract`](../reference/functions/functions/image/i-2/imageSubtract.md) · function · `(img: RasterImage, ...others: readonly (number | readonly number[] | RasterImage)[]): RasterImage`
-- [`imageTake`](../reference/functions/functions/image/i-3/imageTake.md) · function · `<T extends RasterImage>(image: T, rows: TakeRange, columns: TakeRange = [0, -1]): T`
-- [`imageThin`](../reference/functions/functions/image/i-3/imageThin.md) · function · `(M: Image2D, threshold?: number): number[][]`
-- [`imageThreshold`](../reference/functions/functions/image/i-3/imageThreshold.md) · function · `(M: Image2D, t: number, options: ImageThresholdOptions = {}): number[][]`
-- [`imageTransformation`](../reference/functions/functions/image/i-3/imageTransformation.md) · function · `<T extends RasterImage>(image: T, map: PositionMap, options: ImageTransformationOptions = {}): T`
-- [`imageTranslate`](../reference/functions/functions/image/i-3/imageTranslate.md) · function · `(M: Image2D, rows: number, cols: number, pad: number = 0): number[][]`
-- [`imageTrim`](../reference/functions/functions/image/i-3/imageTrim.md) · function · `<T extends RasterImage>(image: T, positions: readonly (readonly [number, number])[], margin: number = 0, padding?: ImagePadding): T`
-- [`imageType`](../reference/functions/functions/image/i-3/imageType.md) · function · `(img: ImageObject | RasterImage): ImageStorageType`
-- [`imageValue`](../reference/functions/functions/image/i-3/imageValue.md) · function · `(img: RasterImage, positions: PixelPosition, options?: ImageValueOptions): PixelData`
-- [`imageValuePositions`](../reference/functions/functions/image/i-3/imageValuePositions.md) · function · `(img: RasterImage, value: PixelData | 'min' | 'max', distance: number = 0): [number, number][]`
-- [`imapplymatrix`](../reference/functions/functions/image/i-3/imapplymatrix.md) · function · `(M: Image2D, image: Image3D | Image2D, C: number | readonly number[] = 0, options: ImageArithmeticOptions = {}): Image3D | Image2D | number[]`
-- [`imbilatfilt`](../reference/functions/functions/image/i-3/imbilatfilt.md) · function · `(image: Image2D, degreeOfSmoothing?: number, spatialSigma?: number, options?: ImbilatfiltOptions): Image2D`
 - [`imbothat`](../reference/functions/functions/image/i-3/imbothat.md) · function · `(image: NDImage, se: StrelInput): NDImage`
-- [`imboxfilt`](../reference/functions/functions/image/i-3/imboxfilt.md) · function · `(image: Image2D, filterSize?: number | readonly [number, number], options?: ImboxfiltOptions): Image2D`
-- [`imboxfilt3`](../reference/functions/functions/image/i-3/imboxfilt3.md) · function · `(volume: Image3D, filterSize: number | readonly [number, number, number] = 3, options: ImboxfiltOptions = {}): Image3D`
-- [`imclearborder`](../reference/functions/functions/image/i-3/imclearborder.md) · function · `(image: NDImage, options: BorderOptions = {}): NDImage`
+- [`imclearborder`](../reference/functions/functions/image/i-3/imclearborder.md) · function · `(image: NDImage, options?: BorderOptions): NDImage`
 - [`imclose`](../reference/functions/functions/image/i-3/imclose.md) · function · `(image: NDImage, se: StrelInput): NDImage`
-- [`imcomplement`](../reference/functions/functions/image/i-3/imcomplement.md) · function · `(image: number, options?: ImageArithmeticOptions): number`
-- [`imcrop`](../reference/functions/functions/image/i-3/imcrop.md) · function · `(image: Image2D, rect: readonly number[]): Image2D`
-- [`imcrop3`](../reference/functions/functions/image/i-3/imcrop3.md) · function · `(volume: Image3D, cuboid: readonly number[]): Image3D`
-- [`imdiffuseest`](../reference/functions/functions/image/i-3/imdiffuseest.md) · function · `(image: Image2D, options: ImdiffuseestOptions = {}): ImdiffuseestResult`
-- [`imdiffusefilt`](../reference/functions/functions/image/i-3/imdiffusefilt.md) · function · `(image: Image2D, options: ImdiffusefiltOptions = {}): Image2D`
 - [`imdilate`](../reference/functions/functions/image/i-3/imdilate.md) · function · `(image: NDImage, se: StrelInput): NDImage`
-- [`imdivide`](../reference/functions/functions/image/i-3/imdivide.md) · function · `(a: number, b: number, options?: ImageArithmeticOptions): number`
 - [`imerode`](../reference/functions/functions/image/i-3/imerode.md) · function · `(image: NDImage, se: StrelInput): NDImage`
-- [`imextendedmax`](../reference/functions/functions/image/i-3/imextendedmax.md) · function · `(image: NDImage, h: number, conn: ImageConnectivity = 'maximal'): NDImage`
-- [`imextendedmin`](../reference/functions/functions/image/i-4/imextendedmin.md) · function · `(image: NDImage, h: number, conn: ImageConnectivity = 'maximal'): NDImage`
-- [`imfill`](../reference/functions/functions/image/i-4/imfill.md) · function · `(image: NDImage, locations: 'holes' | readonly (readonly number[])[] = 'holes', conn: ImageConnectivity = 'minimal'): NDImage`
-- [`imfilter`](../reference/functions/functions/image/i-4/imfilter.md) · function · `(image: NDImage, kernel: NDImage, options: ImfilterOptions = {}): NDImage`
-- [`imflatfield`](../reference/functions/functions/image/i-4/imflatfield.md) · function · `(image: Image2D, sigma: number | readonly [number, number], mask?: Image2D, options?: ImflatfieldOptions): Image2D`
-- [`imgaborfilt`](../reference/functions/functions/image/i-4/imgaborfilt.md) · function · `(image: Image2D, filterOrWavelength: GaborFilter | number, orientation?: number, options?: GaborOptions): ImgaborfiltResult`
-- [`imgaussfilt`](../reference/functions/functions/image/i-4/imgaussfilt.md) · function · `(image: Image2D, sigma?: number | readonly [number, number], options?: ImgaussfiltOptions): Image2D`
-- [`imgaussfilt3`](../reference/functions/functions/image/i-4/imgaussfilt3.md) · function · `(volume: Image3D, sigma: number | readonly [number, number, number] = 0.5, options: ImgaussfiltOptions = {}): Image3D`
-- [`imguidedfilter`](../reference/functions/functions/image/i-4/imguidedfilter.md) · function · `(image: Image2D, guidance?: Image2D, options?: ImguidedfilterOptions): Image2D`
-- [`imhist`](../reference/functions/functions/image/i-4/imhist.md) · function · `(image: NDImage, levels: number = 256): number[]`
-- [`imhist2`](../reference/functions/functions/image/i-4/imhist2.md) · function · `(image: NDImage, bins: number, range: readonly [number, number] = [0, 256]): number[]`
-- [`imhistmatch`](../reference/functions/functions/image/i-4/imhistmatch.md) · function · `(image: Image2D, ref: Image2D, nBins?: number): Image2D`
-- [`imhistmatchn`](../reference/functions/functions/image/i-4/imhistmatchn.md) · function · `(volume: NDImage, ref: NDImage, nBins: number = 64): NDImage`
-- [`imhmax`](../reference/functions/functions/image/i-4/imhmax.md) · function · `(image: NDImage, h: number, conn: ImageConnectivity = 'maximal'): NDImage`
-- [`imhmin`](../reference/functions/functions/image/i-4/imhmin.md) · function · `(image: NDImage, h: number, conn: ImageConnectivity = 'maximal'): NDImage`
-- [`imimposemin`](../reference/functions/functions/image/i-4/imimposemin.md) · function · `(image: NDImage, markers: NDImage, conn: ImageConnectivity = 'maximal'): NDImage`
-- [`imkeepborder`](../reference/functions/functions/image/i-4/imkeepborder.md) · function · `(image: NDImage, options: BorderOptions = {}): NDImage`
-- [`imlincomb`](../reference/functions/functions/image/i-4/imlincomb.md) · function · `(terms: readonly LinearCombTerm[], offset: number = 0, options: ImageArithmeticOptions = {}): NDImage`
-- [`imlocalbrighten`](../reference/functions/functions/image/i-4/imlocalbrighten.md) · function · `(image: Image2D, amount?: number, options?: ImlocalbrightenOptions): Image2D`
-- [`immultiply`](../reference/functions/functions/image/i-4/immultiply.md) · function · `(a: number, b: number, options?: ImageArithmeticOptions): number`
-- [`imnlmfilt`](../reference/functions/functions/image/i-4/imnlmfilt.md) · function · `(image: Image2D, options?: ImnlmfiltOptions): Image2D`
-- [`imnoise`](../reference/functions/functions/image/i-4/imnoise.md) · function · `(image: NDImage, type: ImnoiseType, options: ImnoiseOptions = {}): NDImage`
+- [`imextendedmax`](../reference/functions/functions/image/i-3/imextendedmax.md) · function · `(image: NDImage, h: number, conn?: ImageConnectivity): NDImage`
+- [`imextendedmin`](../reference/functions/functions/image/i-4/imextendedmin.md) · function · `(image: NDImage, h: number, conn?: ImageConnectivity): NDImage`
+- [`imfill`](../reference/functions/functions/image/i-4/imfill.md) · function · `(image: NDImage, locations?: 'holes' | readonly (readonly number[])[], conn?: ImageConnectivity): NDImage`
+- [`imhmax`](../reference/functions/functions/image/i-4/imhmax.md) · function · `(image: NDImage, h: number, conn?: ImageConnectivity): NDImage`
+- [`imhmin`](../reference/functions/functions/image/i-4/imhmin.md) · function · `(image: NDImage, h: number, conn?: ImageConnectivity): NDImage`
+- [`imimposemin`](../reference/functions/functions/image/i-4/imimposemin.md) · function · `(image: NDImage, markers: NDImage, conn?: ImageConnectivity): NDImage`
+- [`imkeepborder`](../reference/functions/functions/image/i-4/imkeepborder.md) · function · `(image: NDImage, options?: BorderOptions): NDImage`
 - [`imopen`](../reference/functions/functions/image/i-4/imopen.md) · function · `(image: NDImage, se: StrelInput): NDImage`
-- [`impyramid`](../reference/functions/functions/image/i-4/impyramid.md) · function · `(image: Image2D, direction: 'reduce' | 'expand'): Image2D`
-- [`imreconstruct`](../reference/functions/functions/image/i-4/imreconstruct.md) · function · `(marker: NDImage, mask: NDImage, conn: ImageConnectivity = 'maximal'): NDImage`
-- [`imreducehaze`](../reference/functions/functions/image/i-4/imreducehaze.md) · function · `(image: Image2D, amount?: number, options?: ImreducehazeOptions): Image2D`
-- [`imregionalmax`](../reference/functions/functions/image/i-5/imregionalmax.md) · function · `(image: NDImage, conn: ImageConnectivity = 'maximal'): NDImage`
-- [`imregionalmin`](../reference/functions/functions/image/i-5/imregionalmin.md) · function · `(image: NDImage, conn: ImageConnectivity = 'maximal'): NDImage`
-- [`imresize`](../reference/functions/functions/image/i-5/imresize.md) · function · `(image: Image2D, size: number | readonly [number, number], options?: ResizeOptions): Image2D`
-- [`imresize3`](../reference/functions/functions/image/i-5/imresize3.md) · function · `(volume: Image3D, size: number | readonly [number, number, number], options: ResizeOptions = {}): Image3D`
-- [`imrotate`](../reference/functions/functions/image/i-5/imrotate.md) · function · `(image: Image2D, angle: number, method?: GridMethod, bbox?: RotateBoundingBox): Image2D`
-- [`imrotate3`](../reference/functions/functions/image/i-5/imrotate3.md) · function · `(volume: Image3D, angle: number, axis: readonly [number, number, number], options: Imrotate3Options = {}): Image3D`
-- [`imsharpen`](../reference/functions/functions/image/i-5/imsharpen.md) · function · `(image: Image2D, options?: ImsharpenOptions): Image2D`
-- [`imsubtract`](../reference/functions/functions/image/i-5/imsubtract.md) · function · `(a: number, b: number, options?: ImageArithmeticOptions): number`
+- [`imreconstruct`](../reference/functions/functions/image/i-4/imreconstruct.md) · function · `(marker: NDImage, mask: NDImage, conn?: ImageConnectivity): NDImage`
+- [`imregionalmax`](../reference/functions/functions/image/i-5/imregionalmax.md) · function · `(image: NDImage, conn?: ImageConnectivity): NDImage`
+- [`imregionalmin`](../reference/functions/functions/image/i-5/imregionalmin.md) · function · `(image: NDImage, conn?: ImageConnectivity): NDImage`
 - [`imtophat`](../reference/functions/functions/image/i-5/imtophat.md) · function · `(image: NDImage, se: StrelInput): NDImage`
-- [`imtranslate`](../reference/functions/functions/image/i-5/imtranslate.md) · function · `(image: Image2D, translation: readonly number[], options?: ImtranslateOptions): Image2D`
-- [`inpaint`](../reference/functions/functions/image/i-5/inpaint.md) · function · `<T extends RasterImage>(image: T, region: Image2D, options: InpaintOptions = {}): T`
-- [`integralBoxFilter`](../reference/functions/functions/image/i-5/integralBoxFilter.md) · function · `(intImage: Image2D, filterSize: number | readonly [number, number] = [3, 3], options: IntegralBoxFilterOptions = {}): Image2D`
-- [`integralBoxFilter3`](../reference/functions/functions/image/i-5/integralBoxFilter3.md) · function · `(intVolume: Image3D, filterSize: number | readonly [number, number, number] = [3, 3, 3], options: IntegralBoxFilterOptions = {}): Image3D`
-- [`integralImage`](../reference/functions/functions/image/i-5/integralImage.md) · function · `(image: Image2D, orientation: IntegralImageOrientation = 'upright'): Image2D`
-- [`integralImage3`](../reference/functions/functions/image/i-5/integralImage3.md) · function · `(volume: Image3D): Image3D`
-- [`intlut`](../reference/functions/functions/image/i-5/intlut.md) · function · `(image: NDImage, lut: readonly number[]): NDImage`
-- [`inverseDistanceTransform`](../reference/functions/functions/image/i-5/inverseDistanceTransform.md) · function · `(distances: Image2D): Image2D`
-- [`invertimage`](../reference/functions/functions/image/i-5/invertimage.md) · function · `(image: NDImage, maxValue: number = 255): NDImage`
-- [`iradon`](../reference/functions/functions/image/i-5/iradon.md) · function · `(R: Image2D, theta?: number | readonly number[], options: IradonOptions = {}): number[][]`
+- [`makelut`](../reference/functions/functions/image/m/makelut.md) · function · `(fun: (neighborhood: number[][]) => number | boolean, n: 2 | 3): number[]`
+- [`morphologicalGradient`](../reference/functions/functions/image/m/morphologicalGradient.md) · function · `(input: NDImage, options: GreyMorphOptions): NDImage`
+- [`morphologicalLaplace`](../reference/functions/functions/image/m/morphologicalLaplace.md) · function · `(input: NDImage, options: GreyMorphOptions): NDImage`
+- [`offsetstrel`](../reference/functions/functions/image/n-q/offsetstrel.md) · function · `(neighborhood: NDImage, height: NDImage): StructuringElement`
+- [`strel`](../reference/functions/functions/image/s-v/strel.md) · function · `(neighborhood: NDImage): StructuringElement`
+
+### img-ndimage (31)
+
+- [`blackTophat`](../reference/functions/functions/image/b-1/blackTophat.md) · function · `(input: NDImage, options: TophatOptions): NDImage`
+- [`convolve1d`](../reference/functions/functions/image/c/convolve1d.md) · function · `(input: NDImage, weights: readonly number[] | Float64Array, options?: LineFilterOptions): NDImage`
+- [`correlate1d`](../reference/functions/functions/image/c/correlate1d.md) · function · `(input: NDImage, weights: readonly number[] | Float64Array, options?: LineFilterOptions): NDImage`
+- [`gaussianGradientMagnitude`](../reference/functions/functions/image/g/gaussianGradientMagnitude.md) · function · `(input: NDImage, sigma: number | readonly number[], options?: GaussianDerivativeOptions): NDImage`
+- [`gaussianLaplace`](../reference/functions/functions/image/g/gaussianLaplace.md) · function · `(input: NDImage, sigma: number | readonly number[], options?: GaussianDerivativeOptions): NDImage`
+- [`genericFilter`](../reference/functions/functions/image/g/genericFilter.md) · function · `(input: NDImage, fn: (samples: number[]) => number, options: NeighborhoodOptions): NDImage`
+- [`genericFilter1d`](../reference/functions/functions/image/g/genericFilter1d.md) · function · `(input: NDImage, fn: LineFilterFunction, filterSize: number, options?: LineFilterOptions): NDImage`
+- [`genericGradientMagnitude`](../reference/functions/functions/image/g/genericGradientMagnitude.md) · function · `(input: NDImage, derivative: AxisDerivative, options?: NdDerivativeOptions): NDImage`
+- [`genericLaplace`](../reference/functions/functions/image/g/genericLaplace.md) · function · `(input: NDImage, derivative2: AxisDerivative, options?: NdDerivativeOptions): NDImage`
 - [`iterateStructure`](../reference/functions/functions/image/i-5/iterateStructure.md) · function · `(structure: NDImage, iterations: number): NDImage`
-- [`iwave2d`](../reference/functions/functions/image/i-5/iwave2d.md) · function · `(coefficients: Image2D, n: number, options: Wave2dOptions = {}): number[][]`
-- [`kirsch`](../reference/functions/functions/image/k-l/kirsch.md) · function · `(image: Image2D, options: TemplateGradientOptions = {}): Image2D`
-- [`labeledComprehension`](../reference/functions/functions/image/k-l/labeledComprehension.md) · function · `(input: NDImage, labels: NDImage | null, index: number | null, func: (values: number[], positions?: number[]) => number, defaultValue?: number, passPositions?: boolean): number`
 - [`labeledExtrema`](../reference/functions/functions/image/k-l/labeledExtrema.md) · function · `(input: NDImage, labels?: NDImage, index?: number): LabeledExtrema`
 - [`labeledHistogram`](../reference/functions/functions/image/k-l/labeledHistogram.md) · function · `(input: NDImage, min: number, max: number, bins: number, labels?: NDImage, index?: number): number[]`
 - [`labeledMaximum`](../reference/functions/functions/image/k-l/labeledMaximum.md) · function · `(input: NDImage, labels?: NDImage, index?: number): number`
@@ -2809,115 +2796,179 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`labeledStandardDeviation`](../reference/functions/functions/image/k-l/labeledStandardDeviation.md) · function · `(input: NDImage, labels?: NDImage, index?: number): number`
 - [`labeledSum`](../reference/functions/functions/image/k-l/labeledSum.md) · function · `(input: NDImage, labels?: NDImage, index?: number): number`
 - [`labeledVariance`](../reference/functions/functions/image/k-l/labeledVariance.md) · function · `(input: NDImage, labels?: NDImage, index?: number): number`
-- [`laplacianGaussianFilter`](../reference/functions/functions/image/k-l/laplacianGaussianFilter.md) · function · `<T extends RasterImage>(image: T, radius: number, sigma: number = radius / 2): T`
-- [`levelmap`](../reference/functions/functions/image/k-l/levelmap.md) · function · `(image: NDImage, levels: readonly number[]): NDImage`
-- [`lighter`](../reference/functions/functions/image/k-l/lighter.md) · function · `(color: NDImage, f: number = 1 / 3): NDImage`
-- [`localAdaptiveBinarize`](../reference/functions/functions/image/k-l/localAdaptiveBinarize.md) · function · `(image: RasterImage, radius: number, coefficients: readonly [number, number, number] = [1, 0, 0]): Image2D`
-- [`localcontrast`](../reference/functions/functions/image/k-l/localcontrast.md) · function · `(image: Image2D, edgeThreshold?: number, amount?: number): Image2D`
-- [`locallapfilt`](../reference/functions/functions/image/k-l/locallapfilt.md) · function · `(image: Image2D, sigma: number, alpha: number, beta?: number, options?: LocallapfiltOptions): Image2D`
-- [`localtonemap`](../reference/functions/functions/image/k-l/localtonemap.md) · function · `(hdr: Image2D, options?: LocaltonemapOptions): Image2D`
-- [`makelut`](../reference/functions/functions/image/m/makelut.md) · function · `(fun: (neighborhood: number[][]) => number | boolean, n: 2 | 3): number[]`
-- [`mapCoordinates`](../reference/functions/functions/image/m/mapCoordinates.md) · function · `(input: NDImage, coordinates: readonly NDImage[], options: NDInterpolationOptions = {}): NDImage`
-- [`mask`](../reference/functions/functions/image/m/mask.md) · function · `(image: NDImage, maskImage: NDImage): NDImage`
-- [`matconv`](../reference/functions/functions/image/m/matconv.md) · function · `(image: Image2D, kernel: Image2D, options: MatconvOptions = {}): Image2D`
-- [`matdeconv`](../reference/functions/functions/image/m/matdeconv.md) · function · `(image: Image2D, kernel: Image2D, noise: number = 0): Image2D`
-- [`maxhessiannorm`](../reference/functions/functions/image/m/maxhessiannorm.md) · function · `(image: Image2D, options: MaxHessianNormOptions = {}): number`
-- [`maximumFilter`](../reference/functions/functions/image/m/maximumFilter.md) · function · `(input: NDImage, sizeOrOptions?: number | readonly number[] | RankExtremumOptions, options?: RankExtremumOptions): NDImage`
-- [`maximumFilter1d`](../reference/functions/functions/image/m/maximumFilter1d.md) · function · `(input: NDImage, size: number, options: LineFilterOptions = {}): NDImage`
-- [`medfilt2`](../reference/functions/functions/image/m/medfilt2.md) · function · `(image: Image2D, windowSize: number | readonly [number, number] = [3, 3], padding: MatlabPadOption = 'zeros'): Image2D`
-- [`medfilt3`](../reference/functions/functions/image/m/medfilt3.md) · function · `(volume: Image3D, windowSize: number | readonly [number, number, number] = [3, 3, 3], padding: MatlabPadOption = 'replicate'): Image3D`
-- [`medianFilter`](../reference/functions/functions/image/m/medianFilter.md) · function · `(input: NDImage, sizeOrOptions?: number | readonly number[] | MedianFilterOptions, options?: MedianFilterOptions): NDImage`
-- [`minimumFilter`](../reference/functions/functions/image/m/minimumFilter.md) · function · `(input: NDImage, sizeOrOptions?: number | readonly number[] | RankExtremumOptions, options?: RankExtremumOptions): NDImage`
-- [`minimumFilter1d`](../reference/functions/functions/image/m/minimumFilter1d.md) · function · `(input: NDImage, size: number, options: LineFilterOptions = {}): NDImage`
-- [`modefilt`](../reference/functions/functions/image/m/modefilt.md) · function · `(image: Image2D, filterSize?: number | readonly [number, number], options?: ModefiltOptions): Image2D`
-- [`momentInvariant`](../reference/functions/functions/image/m/momentInvariant.md) · function · `(M: Image2D): number[]`
-- [`morphologicalBinarize`](../reference/functions/functions/image/m/morphologicalBinarize.md) · function · `(image: RasterImage, thresholds?: number | readonly [number, number], options: CornerNeighborsOptions = {}): Image2D`
-- [`morphologicalBranchPoints`](../reference/functions/functions/image/m/morphologicalBranchPoints.md) · function · `(image: Image2D): Image2D`
-- [`morphologicalComponents`](../reference/functions/functions/image/m/morphologicalComponents.md) · function · `(image: Image2D, threshold?: number, options: MorphologicalComponentsOptions = {}): Image2D`
-- [`morphologicalEulerNumber`](../reference/functions/functions/image/m/morphologicalEulerNumber.md) · function · `(image: Image2D, threshold?: number, options: CornerNeighborsOptions = {}): number`
-- [`morphologicalGradient`](../reference/functions/functions/image/m/morphologicalGradient.md) · function · `(input: NDImage, options: GreyMorphOptions): NDImage`
-- [`morphologicalLaplace`](../reference/functions/functions/image/m/morphologicalLaplace.md) · function · `(input: NDImage, options: GreyMorphOptions): NDImage`
-- [`morphologicalPerimeter`](../reference/functions/functions/image/m/morphologicalPerimeter.md) · function · `(image: Image2D, threshold?: number, options: CornerNeighborsOptions = {}): Image2D`
-- [`morphologicalTransform`](../reference/functions/functions/image/m/morphologicalTransform.md) · function · `(image: Image2D, rule: MorphologicalRule, n: number = 1): Image2D`
-- [`ndAffineTransform`](../reference/functions/functions/image/n-q/ndAffineTransform.md) · function · `(input: NDImage, matrix: readonly number[] | readonly (readonly number[])[], options: NDAffineOptions = {}): NDImage`
-- [`ndConvolve`](../reference/functions/functions/image/n-q/ndConvolve.md) · function · `(input: NDImage, weights: NDImage, options: NDFilterOptions = {}): NDImage`
-- [`ndCorrelate`](../reference/functions/functions/image/n-q/ndCorrelate.md) · function · `(input: NDImage, weights: NDImage, options: NDFilterOptions = {}): NDImage`
-- [`ndLabel`](../reference/functions/functions/image/n-q/ndLabel.md) · function · `(input: NDImage, structure?: NDImage): LabelResult`
-- [`ndLaplace`](../reference/functions/functions/image/n-q/ndLaplace.md) · function · `(input: NDImage, options: NdDerivativeOptions = {}): NDImage`
-- [`ndRotate`](../reference/functions/functions/image/n-q/ndRotate.md) · function · `(input: NDImage, angle: number, options: NDRotateOptions = {}): NDImage`
-- [`ndShift`](../reference/functions/functions/image/n-q/ndShift.md) · function · `(input: NDImage, shift: number | readonly number[], options: NDInterpolationOptions = {}): NDImage`
-- [`ndZoom`](../reference/functions/functions/image/n-q/ndZoom.md) · function · `(input: NDImage, zoom: number | readonly number[], options: NDZoomOptions = {}): NDImage`
-- [`nlfilter`](../reference/functions/functions/image/n-q/nlfilter.md) · function · `(image: Image2D, blockSize: number | readonly [number, number], fun: (block: Image2D) => number): Image2D`
-- [`nonlocalMeansFilter`](../reference/functions/functions/image/n-q/nonlocalMeansFilter.md) · function · `<T extends RasterImage>(image: T, radius: number = 2, noise?: number, options: NonlocalMeansOptions = {}): T`
-- [`offsetstrel`](../reference/functions/functions/image/n-q/offsetstrel.md) · function · `(neighborhood: NDImage, height: NDImage): StructuringElement`
-- [`opening`](../reference/functions/functions/image/n-q/opening.md) · function · `<T extends RasterImage>(image: T, kernel: StructuringKernel = 1): T`
-- [`ordfilt2`](../reference/functions/functions/image/n-q/ordfilt2.md) · function · `(image: Image2D, order: number, domain: Image2D, options: Ordfilt2Options = {}): Image2D`
-- [`otf2psf`](../reference/functions/functions/image/n-q/otf2psf.md) · function · `(otf: ComplexImage2D | Image2D, outSize?: readonly number[]): Image2D`
-- [`padarray`](../reference/functions/functions/image/n-q/padarray.md) · function · `(input: NDImage, padsize: number | readonly number[], padval?: PadValue, direction?: PadDirection): NDImage`
-- [`para2fan`](../reference/functions/functions/image/n-q/para2fan.md) · function · `(P: Image2D, D: number, options: Para2fanOptions = {}): FanProjections`
+- [`maximumFilter1d`](../reference/functions/functions/image/m/maximumFilter1d.md) · function · `(input: NDImage, size: number, options?: LineFilterOptions): NDImage`
+- [`minimumFilter1d`](../reference/functions/functions/image/m/minimumFilter1d.md) · function · `(input: NDImage, size: number, options?: LineFilterOptions): NDImage`
+- [`ndLaplace`](../reference/functions/functions/image/n-q/ndLaplace.md) · function · `(input: NDImage, options?: NdDerivativeOptions): NDImage`
 - [`percentileFilter`](../reference/functions/functions/image/n-q/percentileFilter.md) · function · `(input: NDImage, percentile: number, options: NeighborhoodOptions): NDImage`
-- [`peronaMalikFilter`](../reference/functions/functions/image/n-q/peronaMalikFilter.md) · function · `<T extends RasterImage>(image: T, time: number = 5, k: number = 0.05): T`
-- [`pixelValue`](../reference/functions/functions/image/n-q/pixelValue.md) · function · `(img: RasterImage, positions: PixelPosition): PixelData`
-- [`pixelValuePositions`](../reference/functions/functions/image/n-q/pixelValuePositions.md) · function · `(img: RasterImage, value: PixelData, distance: number = 0): [number, number][]`
-- [`prewitt`](../reference/functions/functions/image/n-q/prewitt.md) · function · `(input: NDImage, options: PrewittOptions = {}): NDImage`
-- [`pruning`](../reference/functions/functions/image/n-q/pruning.md) · function · `(image: Image2D, n: number = Infinity): Image2D`
-- [`psf2otf`](../reference/functions/functions/image/n-q/psf2otf.md) · function · `(psf: Image2D, outSize?: readonly number[]): ComplexImage2D`
-- [`putregion`](../reference/functions/functions/image/n-q/putregion.md) · function · `(M: Image2D, N: Image2D, row: number, col: number): number[][]`
+- [`prewitt`](../reference/functions/functions/image/n-q/prewitt.md) · function · `(input: NDImage, options?: PrewittOptions): NDImage`
 - [`quantfilt`](../reference/functions/functions/image/n-q/quantfilt.md) · function · `(image: Image2D, width: number, q: number): Image2D`
-- [`radon`](../reference/functions/functions/image/r/radon.md) · function · `(image: Image2D, theta?: readonly number[]): RadonResult`
-- [`randomImage`](../reference/functions/functions/image/r/randomImage.md) · function · `(distribution: RandomImageDistribution = 1, size: number | readonly [number, number] = [150, 150], options: RandomImageOptions = {}): RasterImage`
-- [`rangefilt`](../reference/functions/functions/image/r/rangefilt.md) · function · `(image: Image2D, nhood: Image2D = ones2D(3, 3)): Image2D`
-- [`rangeFilter`](../reference/functions/functions/image/r/rangeFilter.md) · function · `<T extends FilterableData>(data: T, radius: number = 1): T`
 - [`rankFilter`](../reference/functions/functions/image/r/rankFilter.md) · function · `(input: NDImage, rank: number, options: NeighborhoodOptions): NDImage`
-- [`regGrow`](../reference/functions/functions/image/r/regGrow.md) · function · `(M: Image2D, xGrid: number, yGrid: number, numRegions: number): number[][]`
-- [`regionBinarize`](../reference/functions/functions/image/r/regionBinarize.md) · function · `(image: RasterImage, marker: Image2D, d: number, options: CornerNeighborsOptions = {}): Image2D`
+- [`uniformFilter1d`](../reference/functions/functions/image/s-v/uniformFilter1d.md) · function · `(input: NDImage, size: number, options?: LineFilterOptions): NDImage`
+- [`vectorizedFilter`](../reference/functions/functions/image/s-v/vectorizedFilter.md) · function · `(input: NDImage, fn: (windows: number[][]) => readonly number[], options: VectorizedFilterOptions): NDImage`
+- [`whiteTophat`](../reference/functions/functions/image/w-y/whiteTophat.md) · function · `(input: NDImage, options: TophatOptions): NDImage`
+
+### img-objects (58)
+
+- [`arrayComponents`](../reference/functions/functions/image/a/arrayComponents.md) · function · `(array: readonly ArrayElement[], level?: number, rules?: readonly (readonly [ArrayElement, number])[]): ComponentArray`
+- [`blur`](../reference/functions/functions/image/b-1/blur.md) · function · `<T extends RasterImage>(image: T, radius?: number, options?: BlurOptions): T`
+- [`borderDimensions`](../reference/functions/functions/image/b-1/borderDimensions.md) · function · `(image: RasterImage, tolerance?: number): BorderWidths`
+- [`brightnessEqualize`](../reference/functions/functions/image/b-1/brightnessEqualize.md) · function · `<T extends RasterImage>(image: T, options?: BrightnessEqualizeOptions): T`
+- [`colorRules`](../reference/functions/functions/image/c/colorRules.md) · function · `(data: number[][], rules: readonly ColorRule[], defaultColor?: readonly number[]): RasterImage`
+- [`commonestFilter`](../reference/functions/functions/image/c/commonestFilter.md) · function · `<T extends FilterableData>(data: T, radius?: number): T`
+- [`curvatureFlowFilter`](../reference/functions/functions/image/c/curvatureFlowFilter.md) · function · `<T extends RasterImage>(image: T, time?: number, k?: number): T`
+- [`darker`](../reference/functions/functions/image/d-e/darker.md) · function · `(color: NDImage, f?: number): NDImage`
+- [`fourierDCTFilter`](../reference/functions/functions/image/f/fourierDCTFilter.md) · function · `<T extends RasterImage>(image: T, noise?: number, blockSize?: number): T`
+- [`gaborFilter`](../reference/functions/functions/image/g/gaborFilter.md) · function · `<T extends RasterImage>(image: T, radius: number, waveVector: readonly [number, number], phase?: number, sigma?: number): T`
+- [`gradientOrientationFilter`](../reference/functions/functions/image/g/gradientOrientationFilter.md) · function · `<T extends RasterImage>(image: T, radius?: number): T`
+- [`harmonicMeanFilter`](../reference/functions/functions/image/h/harmonicMeanFilter.md) · function · `<T extends FilterableData>(data: T, radius?: number): T`
+- [`histogramTransform`](../reference/functions/functions/image/h/histogramTransform.md) · function · `<T extends RasterImage>(image: T, target?: RasterImage | ((fraction: number) => number)): T`
+- [`image`](../reference/functions/functions/image/i-1/image.md) · function · `(data: RasterImage, type?: ImageStorageType): ImageObject`
+- [`imageAdd`](../reference/functions/functions/image/i-1/imageAdd.md) · function · `(img: RasterImage, ...others: readonly (number | readonly number[] | RasterImage)[]): RasterImage`
+- [`imageApply`](../reference/functions/functions/image/i-1/imageApply.md) · function · `(fn: (...pixels: PixelData[]) => PixelData, ...images: readonly RasterImage[]): RasterImage`
+- [`imageApplyIndexed`](../reference/functions/functions/image/i-1/imageApplyIndexed.md) · function · `(fn: (pixel: PixelData, position: [number, number]) => PixelData, img: RasterImage): RasterImage`
+- [`imageAssemble`](../reference/functions/functions/image/i-1/imageAssemble.md) · function · `(grid: readonly (readonly RasterImage[])[], options?: ImageAssembleOptions): RasterImage`
+- [`imageClip`](../reference/functions/functions/image/i-1/imageClip.md) · function · `<T extends RasterImage>(img: T, range?: readonly [number, number], replacement?: readonly [number, number]): T`
+- [`imageCompose`](../reference/functions/functions/image/i-1/imageCompose.md) · function · `<T extends RasterImage>(image: T, overlay: RasterImage, options?: ImageComposeOptions): T`
+- [`imageCrop`](../reference/functions/functions/image/i-1/imageCrop.md) · function · `<T extends RasterImage>(image: T, size?: number | readonly [number, number], padding?: ImagePadding): T`
+- [`imageDeconvolve`](../reference/functions/functions/image/i-1/imageDeconvolve.md) · function · `<T extends RasterImage>(image: T, kernel: Image2D, options?: ImageDeconvolveOptions): T`
+- [`imageDistance`](../reference/functions/functions/image/i-1/imageDistance.md) · function · `(a: RasterImage, b: RasterImage, method?: ImageDistanceFunction): number`
+- [`imageEffect`](../reference/functions/functions/image/i-1/imageEffect.md) · function · `<T extends RasterImage>(image: T, effect: ImageEffectName, options?: ImageEffectOptions): T`
+- [`imageFilter`](../reference/functions/functions/image/i-2/imageFilter.md) · function · `<T extends RasterImage>(fn: (neighborhood: Image2D) => number, image: T, radius: number, options?: ImageFilterOptions): T`
+- [`imageForwardTransformation`](../reference/functions/functions/image/i-2/imageForwardTransformation.md) · function · `<T extends RasterImage>(image: T, map: PositionMap, options?: ForwardTransformationOptions): T`
+- [`imageMeasurements`](../reference/functions/functions/image/i-2/imageMeasurements.md) · function · `(image: RasterImage): ImageMeasurements`
+- [`imageMultiply`](../reference/functions/functions/image/i-2/imageMultiply.md) · function · `(img: RasterImage, ...others: readonly (number | readonly number[] | RasterImage)[]): RasterImage`
+- [`imagePad`](../reference/functions/functions/image/i-2/imagePad.md) · function · `<T extends RasterImage>(image: T, widths: number | readonly [readonly [number, number], readonly [number, number]], padding?: ImagePadding): T`
+- [`imagePartition`](../reference/functions/functions/image/i-2/imagePartition.md) · function · `<T extends RasterImage>(image: T, size: number | readonly [number, number], offset?: number | readonly [number, number]): T[][]`
+- [`imagePerspectiveTransformation`](../reference/functions/functions/image/i-2/imagePerspectiveTransformation.md) · function · `<T extends RasterImage>(image: T, matrix: readonly (readonly number[])[], options?: ImageTransformationOptions): T`
+- [`imageReflect`](../reference/functions/functions/image/i-2/imageReflect.md) · function · `<T extends RasterImage>(image: T, reflection?: 'topBottom' | 'leftRight' | 'topLeft' | 'topRight'): T`
+- [`imageResize`](../reference/functions/functions/image/i-2/imageResize.md) · function · `<T extends RasterImage>(image: T, size: number | readonly [number, number], options?: ImageResizeOptions): T`
+- [`imageScan`](../reference/functions/functions/image/i-2/imageScan.md) · function · `(fn: (pixel: PixelData, position: [number, number]) => void, img: RasterImage): void`
+- [`imageSubtract`](../reference/functions/functions/image/i-2/imageSubtract.md) · function · `(img: RasterImage, ...others: readonly (number | readonly number[] | RasterImage)[]): RasterImage`
+- [`imageTake`](../reference/functions/functions/image/i-3/imageTake.md) · function · `<T extends RasterImage>(image: T, rows: TakeRange, columns?: TakeRange): T`
+- [`imageTransformation`](../reference/functions/functions/image/i-3/imageTransformation.md) · function · `<T extends RasterImage>(image: T, map: PositionMap, options?: ImageTransformationOptions): T`
+- [`imageTrim`](../reference/functions/functions/image/i-3/imageTrim.md) · function · `<T extends RasterImage>(image: T, positions: readonly (readonly [number, number])[], margin?: number, padding?: ImagePadding): T`
+- [`imageType`](../reference/functions/functions/image/i-3/imageType.md) · function · `(img: ImageObject | RasterImage): ImageStorageType`
+- [`imageValue`](../reference/functions/functions/image/i-3/imageValue.md) · function · `(img: RasterImage, positions: PixelPosition, options?: ImageValueOptions): PixelData`
+- [`imageValuePositions`](../reference/functions/functions/image/i-3/imageValuePositions.md) · function · `(img: RasterImage, value: PixelData | 'min' | 'max', distance?: number): [number, number][]`
+- [`inpaint`](../reference/functions/functions/image/i-5/inpaint.md) · function · `<T extends RasterImage>(image: T, region: Image2D, options?: InpaintOptions): T`
+- [`laplacianGaussianFilter`](../reference/functions/functions/image/k-l/laplacianGaussianFilter.md) · function · `<T extends RasterImage>(image: T, radius: number, sigma?: number): T`
+- [`lighter`](../reference/functions/functions/image/k-l/lighter.md) · function · `(color: NDImage, f?: number): NDImage`
+- [`nonlocalMeansFilter`](../reference/functions/functions/image/n-q/nonlocalMeansFilter.md) · function · `<T extends RasterImage>(image: T, radius?: number, noise?: number, options?: NonlocalMeansOptions): T`
+- [`peronaMalikFilter`](../reference/functions/functions/image/n-q/peronaMalikFilter.md) · function · `<T extends RasterImage>(image: T, time?: number, k?: number): T`
+- [`pixelValue`](../reference/functions/functions/image/n-q/pixelValue.md) · function · `(img: RasterImage, positions: PixelPosition): PixelData`
+- [`pixelValuePositions`](../reference/functions/functions/image/n-q/pixelValuePositions.md) · function · `(img: RasterImage, value: PixelData, distance?: number): [number, number][]`
+- [`randomImage`](../reference/functions/functions/image/r/randomImage.md) · function · `(distribution?: RandomImageDistribution, size?: number | readonly [number, number], options?: RandomImageOptions): RasterImage`
+- [`rangeFilter`](../reference/functions/functions/image/r/rangeFilter.md) · function · `<T extends FilterableData>(data: T, radius?: number): T`
 - [`removeAlphaChannel`](../reference/functions/functions/image/r/removeAlphaChannel.md) · function · `(image: RasterImage, background?: number | readonly number[]): RasterImage`
-- [`removeBackground`](../reference/functions/functions/image/r/removeBackground.md) · function · `(image: RasterImage, options: RemoveBackgroundOptions = {}): RasterImage`
-- [`replaceGray`](../reference/functions/functions/image/r/replaceGray.md) · function · `(image: NDImage, low: number, high: number, value: number): NDImage`
+- [`removeBackground`](../reference/functions/functions/image/r/removeBackground.md) · function · `(image: RasterImage, options?: RemoveBackgroundOptions): RasterImage`
 - [`replaceImageValue`](../reference/functions/functions/image/r/replaceImageValue.md) · function · `<T extends RasterImage>(img: T, positions: PixelPosition | readonly PixelPosition[], value: PixelData): T`
 - [`replacePixelValue`](../reference/functions/functions/image/r/replacePixelValue.md) · function · `<T extends RasterImage>(img: T, positions: PixelPosition | readonly PixelPosition[], value: PixelData): T`
-- [`rgbToGray`](../reference/functions/functions/image/r/rgbToGray.md) · function · `(M: ColorPlanes): number[][]`
-- [`rgbToHls`](../reference/functions/functions/image/r/rgbToHls.md) · function · `(image: NDImage): NDImage`
-- [`rgbToHsv`](../reference/functions/functions/image/r/rgbToHsv.md) · function · `(image: NDImage): NDImage`
-- [`rgbToYcbcr`](../reference/functions/functions/image/r/rgbToYcbcr.md) · function · `(image: NDImage, options: YcbcrOptions = {}): NDImage`
-- [`rgbToYiq`](../reference/functions/functions/image/r/rgbToYiq.md) · function · `(image: NDImage): NDImage`
-- [`roberts`](../reference/functions/functions/image/r/roberts.md) · function · `(image: Image2D, options: TemplateGradientOptions = {}): Image2D`
-- [`robinson3`](../reference/functions/functions/image/r/robinson3.md) · function · `(image: Image2D, options: TemplateGradientOptions = {}): Image2D`
-- [`robinson5`](../reference/functions/functions/image/r/robinson5.md) · function · `(image: Image2D, options: TemplateGradientOptions = {}): Image2D`
+- [`setAlphaChannel`](../reference/functions/functions/image/s-v/setAlphaChannel.md) · function · `(image: RasterImage, alpha?: number | Image2D): RasterImage`
+- [`sharpen`](../reference/functions/functions/image/s-v/sharpen.md) · function · `<T extends RasterImage>(image: T, radius?: number, amount?: number): T`
+- [`standardDeviationFilter`](../reference/functions/functions/image/s-v/standardDeviationFilter.md) · function · `<T extends FilterableData>(data: T, radius?: number): T`
+- [`thumbnail`](../reference/functions/functions/image/s-v/thumbnail.md) · function · `<T extends RasterImage>(image: T, size?: number, options?: ImageResizeOptions): T`
+
+### img-rank (17)
+
+- [`entropyfilt`](../reference/functions/functions/image/d-e/entropyfilt.md) · function · `(image: Image2D, nhood?: Image2D): Image2D`
+- [`imbilatfilt`](../reference/functions/functions/image/i-3/imbilatfilt.md) · function · `(image: Image2D, degreeOfSmoothing?: number, spatialSigma?: number, options?: ImbilatfiltOptions): Image2D`
+- [`imdiffuseest`](../reference/functions/functions/image/i-3/imdiffuseest.md) · function · `(image: Image2D, options?: ImdiffuseestOptions): ImdiffuseestResult`
+- [`imdiffusefilt`](../reference/functions/functions/image/i-3/imdiffusefilt.md) · function · `(image: Image2D, options?: ImdiffusefiltOptions): Image2D`
+- [`imguidedfilter`](../reference/functions/functions/image/i-4/imguidedfilter.md) · function · `(image: Image2D, guidance?: Image2D, options?: ImguidedfilterOptions): Image2D`
+- [`imnlmfilt`](../reference/functions/functions/image/i-4/imnlmfilt.md) · function · `(image: Image2D, options?: ImnlmfiltOptions): Image2D`
+- [`medfilt2`](../reference/functions/functions/image/m/medfilt2.md) · function · `(image: Image2D, windowSize?: number | readonly [number, number], padding?: MatlabPadOption): Image2D`
+- [`medfilt3`](../reference/functions/functions/image/m/medfilt3.md) · function · `(volume: Image3D, windowSize?: number | readonly [number, number, number], padding?: MatlabPadOption): Image3D`
+- [`medianFilter`](../reference/functions/functions/image/m/medianFilter.md) · function · `(input: NDImage, sizeOrOptions?: number | readonly number[] | MedianFilterOptions, options?: MedianFilterOptions): NDImage`
+- [`modefilt`](../reference/functions/functions/image/m/modefilt.md) · function · `(image: Image2D, filterSize?: number | readonly [number, number], options?: ModefiltOptions): Image2D`
+- [`nlfilter`](../reference/functions/functions/image/n-q/nlfilter.md) · function · `(image: Image2D, blockSize: number | readonly [number, number], fun: (block: Image2D) => number): Image2D`
+- [`ordfilt2`](../reference/functions/functions/image/n-q/ordfilt2.md) · function · `(image: Image2D, order: number, domain: Image2D, options?: Ordfilt2Options): Image2D`
+- [`rangefilt`](../reference/functions/functions/image/r/rangefilt.md) · function · `(image: Image2D, nhood?: Image2D): Image2D`
 - [`roifilt2`](../reference/functions/functions/image/r/roifilt2.md) · function · `(kernel: Image2D, image: Image2D, mask: Image2D): Image2D`
-- [`rowgrad`](../reference/functions/functions/image/r/rowgrad.md) · function · `(image: Image2D, options: PixelGradientOptions = {}): Image2D`
-- [`selectComponents`](../reference/functions/functions/image/s-v/selectComponents.md) · function · `(labels: Image2D, criterion: ((properties: ComponentProperties) => boolean) | ComponentRankKey, n: number = 1): Image2D`
-- [`setAlphaChannel`](../reference/functions/functions/image/s-v/setAlphaChannel.md) · function · `(image: RasterImage, alpha: number | Image2D = 1): RasterImage`
-- [`SHAPE_FEATURE_COLUMNS`](functions.md) · constant
-- [`shapeFeatures`](../reference/functions/functions/image/s-v/shapeFeatures.md) · function · `(M: Image2D): number[][]`
-- [`sharpen`](../reference/functions/functions/image/s-v/sharpen.md) · function · `<T extends RasterImage>(image: T, radius: number = 2, amount: number = 1): T`
+- [`stdfilt`](../reference/functions/functions/image/s-v/stdfilt.md) · function · `(image: Image2D, nhood?: Image2D): Image2D`
+- [`wiener2`](../reference/functions/functions/image/w-y/wiener2.md) · function · `(image: Image2D, nhood?: number | readonly [number, number], noise?: number): Image2D`
+- [`wiener2d`](functions.md) · alias · `(image: Image2D, nhood?: number | readonly [number, number], noise?: number): Image2D`
+
+### img-regions (29)
+
+- [`bottomHatTransform`](../reference/functions/functions/image/b-1/bottomHatTransform.md) · function · `<T extends RasterImage>(image: T, kernel?: StructuringKernel): T`
+- [`bwpropfilt3`](../reference/functions/functions/image/b-1/bwpropfilt3.md) · function · `(bw: Image3D, property: VolumeRegionProperty, rangeOrN: number | readonly [number, number], options?: Bwpropfilt3Options): Image3D`
+- [`bwvolumefilt`](../reference/functions/functions/image/b-2/bwvolumefilt.md) · function · `(bw: Image3D, rangeOrN: number | readonly [number, number], options?: VolumeFilterOptions): Image3D`
+- [`chanVeseBinarize`](../reference/functions/functions/image/c/chanVeseBinarize.md) · function · `(image: RasterImage, options?: ChanVeseOptions): Image2D`
+- [`closing`](../reference/functions/functions/image/c/closing.md) · function · `<T extends RasterImage>(image: T, kernel?: StructuringKernel): T`
+- [`dilation`](../reference/functions/functions/image/d-e/dilation.md) · function · `<T extends RasterImage>(image: T, kernel?: StructuringKernel): T`
+- [`erosion`](../reference/functions/functions/image/d-e/erosion.md) · function · `<T extends RasterImage>(image: T, kernel?: StructuringKernel): T`
+- [`fillingTransform`](../reference/functions/functions/image/f/fillingTransform.md) · function · `<T extends RasterImage>(image: T, depthOrMarker?: number | Image2D, options?: CornerNeighborsOptions): T`
+- [`findThreshold`](../reference/functions/functions/image/f/findThreshold.md) · function · `(image: RasterImage, method?: FindThresholdMethod): number`
+- [`hitMissTransform`](../reference/functions/functions/image/h/hitMissTransform.md) · function · `(image: Image2D, kernel: Image2D): Image2D`
+- [`imageForestingComponents`](../reference/functions/functions/image/i-2/imageForestingComponents.md) · function · `(image: RasterImage, markers?: Image2D): Image2D`
+- [`imageMesh`](../reference/functions/functions/image/i-2/imageMesh.md) · function · `(image: Image2D, options?: ImageMeshOptions): ImageMeshResult`
+- [`imageSegmentationComponents`](../reference/functions/functions/image/i-2/imageSegmentationComponents.md) · function · `(image: RasterImage, options?: ImageSegmentationOptions): Image2D`
+- [`imageSegmentationFilter`](../reference/functions/functions/image/i-2/imageSegmentationFilter.md) · function · `<T extends RasterImage>(image: T, marker: Image2D, options?: ImageSegmentationOptions & { labels?: Image2D; background?: number; }): T`
+- [`inverseDistanceTransform`](../reference/functions/functions/image/i-5/inverseDistanceTransform.md) · function · `(distances: Image2D): Image2D`
+- [`localAdaptiveBinarize`](../reference/functions/functions/image/k-l/localAdaptiveBinarize.md) · function · `(image: RasterImage, radius: number, coefficients?: readonly [number, number, number]): Image2D`
+- [`morphologicalBinarize`](../reference/functions/functions/image/m/morphologicalBinarize.md) · function · `(image: RasterImage, thresholds?: number | readonly [number, number], options?: CornerNeighborsOptions): Image2D`
+- [`morphologicalBranchPoints`](../reference/functions/functions/image/m/morphologicalBranchPoints.md) · function · `(image: Image2D): Image2D`
+- [`morphologicalComponents`](../reference/functions/functions/image/m/morphologicalComponents.md) · function · `(image: Image2D, threshold?: number, options?: MorphologicalComponentsOptions): Image2D`
+- [`morphologicalEulerNumber`](../reference/functions/functions/image/m/morphologicalEulerNumber.md) · function · `(image: Image2D, threshold?: number, options?: CornerNeighborsOptions): number`
+- [`morphologicalPerimeter`](../reference/functions/functions/image/m/morphologicalPerimeter.md) · function · `(image: Image2D, threshold?: number, options?: CornerNeighborsOptions): Image2D`
+- [`morphologicalTransform`](../reference/functions/functions/image/m/morphologicalTransform.md) · function · `(image: Image2D, rule: MorphologicalRule, n?: number): Image2D`
+- [`opening`](../reference/functions/functions/image/n-q/opening.md) · function · `<T extends RasterImage>(image: T, kernel?: StructuringKernel): T`
+- [`pruning`](../reference/functions/functions/image/n-q/pruning.md) · function · `(image: Image2D, n?: number): Image2D`
+- [`regionBinarize`](../reference/functions/functions/image/r/regionBinarize.md) · function · `(image: RasterImage, marker: Image2D, d: number, options?: CornerNeighborsOptions): Image2D`
+- [`selectComponents`](../reference/functions/functions/image/s-v/selectComponents.md) · function · `(labels: Image2D, criterion: ((properties: ComponentProperties) => boolean) | ComponentRankKey, n?: number): Image2D`
 - [`skeletonTransform`](../reference/functions/functions/image/s-v/skeletonTransform.md) · function · `(image: Image2D): Image2D`
-- [`sobel`](../reference/functions/functions/image/s-v/sobel.md) · function · `(input: NDImage, options: SobelOptions = {}): NDImage`
-- [`splineFilter`](../reference/functions/functions/image/s-v/splineFilter.md) · function · `(input: NDImage, order: number = 3, options: SplineFilterOptions = {}): NDImage`
-- [`splineFilter1d`](../reference/functions/functions/image/s-v/splineFilter1d.md) · function · `(input: NDImage, order: number = 3, axis: number = -1, options: SplineFilterOptions = {}): NDImage`
-- [`standardDeviationFilter`](../reference/functions/functions/image/s-v/standardDeviationFilter.md) · function · `<T extends FilterableData>(data: T, radius: number = 1): T`
-- [`stdfilt`](../reference/functions/functions/image/s-v/stdfilt.md) · function · `(image: Image2D, nhood: Image2D = ones2D(3, 3)): Image2D`
-- [`strel`](../reference/functions/functions/image/s-v/strel.md) · function · `(neighborhood: NDImage): StructuringElement`
-- [`stretchlim`](../reference/functions/functions/image/s-v/stretchlim.md) · function · `(image: Image2D, tol?: number | readonly [number, number]): [number, number]`
-- [`subcolor`](../reference/functions/functions/image/s-v/subcolor.md) · function · `(image: Image3D, component: Image2D | number, channel: number): Image3D`
-- [`sumLabels`](../reference/functions/functions/image/s-v/sumLabels.md) · function · `(input: NDImage, labels?: NDImage | null, index?: number | null): number`
-- [`thinning`](../reference/functions/functions/image/s-v/thinning.md) · function · `(image: Image2D, n: number = Infinity): Image2D`
-- [`threshold`](../reference/functions/functions/image/s-v/threshold.md) · function · `(data: NDImage, spec: number | ThresholdOptions = {}): NDImage`
-- [`thumbnail`](../reference/functions/functions/image/s-v/thumbnail.md) · function · `<T extends RasterImage>(image: T, size: number = 128, options: ImageResizeOptions = {}): T`
-- [`topHatTransform`](../reference/functions/functions/image/s-v/topHatTransform.md) · function · `<T extends RasterImage>(image: T, kernel: StructuringKernel = 1): T`
-- [`uniformFilter`](../reference/functions/functions/image/s-v/uniformFilter.md) · function · `(input: NDImage, size: number | readonly number[] = 3, options: UniformFilterOptions = {}): NDImage`
-- [`uniformFilter1d`](../reference/functions/functions/image/s-v/uniformFilter1d.md) · function · `(input: NDImage, size: number, options: LineFilterOptions = {}): NDImage`
-- [`valueIndices`](../reference/functions/functions/image/s-v/valueIndices.md) · function · `(input: NDImage, options: ValueIndicesOptions = {}): Map<number, number[][]>`
-- [`vectorizedFilter`](../reference/functions/functions/image/s-v/vectorizedFilter.md) · function · `(input: NDImage, fn: (windows: number[][]) => readonly number[], options: VectorizedFilterOptions): NDImage`
-- [`vertflip`](../reference/functions/functions/image/s-v/vertflip.md) · function · `(M: Image2D): number[][]`
-- [`watershedIft`](../reference/functions/functions/image/w-y/watershedIft.md) · function · `(input: NDImage, markers: NDImage, structure?: NDImage): NDImage`
-- [`wave2d`](../reference/functions/functions/image/w-y/wave2d.md) · function · `(image: Image2D, n: number, options: Wave2dOptions = {}): number[][]`
-- [`wavescale`](../reference/functions/functions/image/w-y/wavescale.md) · function · `(image: Image2D, n: number, min: number, max: number, options: Wave2dOptions = {}): number[][]`
-- [`whiteTophat`](../reference/functions/functions/image/w-y/whiteTophat.md) · function · `(input: NDImage, options: TophatOptions): NDImage`
-- [`wiener2`](../reference/functions/functions/image/w-y/wiener2.md) · function · `(image: Image2D, nhood: number | readonly [number, number] = [3, 3], noise?: number): Image2D`
-- [`wiener2d`](functions.md) · alias · `(image: Image2D, nhood: number | readonly [number, number] = [3, 3], noise?: number): Image2D`
-- [`ycbcrToRgb`](../reference/functions/functions/image/w-y/ycbcrToRgb.md) · function · `(image: NDImage, options: YcbcrOptions = {}): NDImage`
-- [`yiqToRgb`](../reference/functions/functions/image/w-y/yiqToRgb.md) · function · `(image: NDImage): NDImage`
+- [`thinning`](../reference/functions/functions/image/s-v/thinning.md) · function · `(image: Image2D, n?: number): Image2D`
+- [`topHatTransform`](../reference/functions/functions/image/s-v/topHatTransform.md) · function · `<T extends RasterImage>(image: T, kernel?: StructuringKernel): T`
+
+### img-spatial (15)
+
+- [`convolveND`](../reference/functions/functions/image/c/convolveND.md) · function · `(input: NDImage, weights: NDImage, options?: NDFilterOptions): NDImage`
+- [`correlateND`](../reference/functions/functions/image/c/correlateND.md) · function · `(input: NDImage, weights: NDImage, options?: NDFilterOptions): NDImage`
+- [`fibermetric`](../reference/functions/functions/image/f/fibermetric.md) · function · `(image: Image2D, thickness?: number | readonly number[], options?: FibermetricOptions): Image2D`
+- [`gaussianFilter`](../reference/functions/functions/image/g/gaussianFilter.md) · function · `(input: NDImage, sigma: number | readonly number[], options?: GaussianFilterOptions): NDImage`
+- [`gaussianFilter1d`](../reference/functions/functions/image/g/gaussianFilter1d.md) · function · `(input: NDImage, sigma: number, options?: GaussianFilter1dOptions): NDImage`
+- [`imboxfilt`](../reference/functions/functions/image/i-3/imboxfilt.md) · function · `(image: Image2D, filterSize?: number | readonly [number, number], options?: ImboxfiltOptions): Image2D`
+- [`imboxfilt3`](../reference/functions/functions/image/i-3/imboxfilt3.md) · function · `(volume: Image3D, filterSize?: number | readonly [number, number, number], options?: ImboxfiltOptions): Image3D`
+- [`imfilter`](../reference/functions/functions/image/i-4/imfilter.md) · function · `(image: NDImage, kernel: NDImage, options?: ImfilterOptions): NDImage`
+- [`imgaussfilt`](../reference/functions/functions/image/i-4/imgaussfilt.md) · function · `(image: Image2D, sigma?: number | readonly [number, number], options?: ImgaussfiltOptions): Image2D`
+- [`imgaussfilt3`](../reference/functions/functions/image/i-4/imgaussfilt3.md) · function · `(volume: Image3D, sigma?: number | readonly [number, number, number], options?: ImgaussfiltOptions): Image3D`
+- [`maxhessiannorm`](../reference/functions/functions/image/m/maxhessiannorm.md) · function · `(image: Image2D, options?: MaxHessianNormOptions): number`
+- [`ndConvolve`](../reference/functions/functions/image/n-q/ndConvolve.md) · function · `(input: NDImage, weights: NDImage, options?: NDFilterOptions): NDImage`
+- [`ndCorrelate`](../reference/functions/functions/image/n-q/ndCorrelate.md) · function · `(input: NDImage, weights: NDImage, options?: NDFilterOptions): NDImage`
+- [`sobel`](../reference/functions/functions/image/s-v/sobel.md) · function · `(input: NDImage, options?: SobelOptions): NDImage`
+- [`uniformFilter`](../reference/functions/functions/image/s-v/uniformFilter.md) · function · `(input: NDImage, size?: number | readonly number[], options?: UniformFilterOptions): NDImage`
+
+### img-transform (19)
+
+- [`dct2`](../reference/functions/functions/image/d-e/dct2.md) · function · `(image: Image2D, size?: readonly [number, number]): number[][]`
+- [`dctmtx`](../reference/functions/functions/image/d-e/dctmtx.md) · function · `(n: number): number[][]`
+- [`fan2para`](../reference/functions/functions/image/f/fan2para.md) · function · `(F: Image2D, D: number, options?: Fan2paraOptions): ParallelProjections`
+- [`fanbeam`](../reference/functions/functions/image/f/fanbeam.md) · function · `(image: Image2D, D: number, options?: FanbeamOptions): FanProjections`
+- [`fourierEllipsoid`](../reference/functions/functions/image/f/fourierEllipsoid.md) · function · `(input: NDImage, size: number | readonly number[], options?: FourierFilterOptions): NDImage`
+- [`fourierGaussian`](../reference/functions/functions/image/f/fourierGaussian.md) · function · `(input: NDImage, sigma: number | readonly number[], options?: FourierFilterOptions): NDImage`
+- [`fourierShift`](../reference/functions/functions/image/f/fourierShift.md) · function · `(input: NDImage | ComplexNDImage, shift: number | readonly number[], options?: FourierFilterOptions): ComplexNDImage`
+- [`fourierUniform`](../reference/functions/functions/image/f/fourierUniform.md) · function · `(input: NDImage, size: number | readonly number[], options?: FourierFilterOptions): NDImage`
+- [`hough`](../reference/functions/functions/image/h/hough.md) · function · `(bw: Image2D, options?: HoughOptions): HoughResult`
+- [`houghlines`](../reference/functions/functions/image/h/houghlines.md) · function · `(bw: Image2D, theta: readonly number[], rho: readonly number[], peaks: readonly (readonly [number, number])[], options?: HoughLinesOptions): HoughLine[]`
+- [`houghpeaks`](../reference/functions/functions/image/h/houghpeaks.md) · function · `(H: Image2D, numPeaks?: number, options?: HoughPeaksOptions): [number, number][]`
+- [`idct2`](../reference/functions/functions/image/i-1/idct2.md) · function · `(coefficients: Image2D, size?: readonly [number, number]): number[][]`
+- [`ifanbeam`](../reference/functions/functions/image/i-1/ifanbeam.md) · function · `(F: Image2D, D: number, options?: IfanbeamOptions): number[][]`
+- [`iradon`](../reference/functions/functions/image/i-5/iradon.md) · function · `(R: Image2D, theta?: number | readonly number[], options?: IradonOptions): number[][]`
+- [`iwave2d`](../reference/functions/functions/image/i-5/iwave2d.md) · function · `(coefficients: Image2D, n: number, options?: Wave2dOptions): number[][]`
+- [`para2fan`](../reference/functions/functions/image/n-q/para2fan.md) · function · `(P: Image2D, D: number, options?: Para2fanOptions): FanProjections`
+- [`radon`](../reference/functions/functions/image/r/radon.md) · function · `(image: Image2D, theta?: readonly number[]): RadonResult`
+- [`wave2d`](../reference/functions/functions/image/w-y/wave2d.md) · function · `(image: Image2D, n: number, options?: Wave2dOptions): number[][]`
+- [`wavescale`](../reference/functions/functions/image/w-y/wavescale.md) · function · `(image: Image2D, n: number, min: number, max: number, options?: Wave2dOptions): number[][]`
+
+### img-wolfram (7)
+
+- [`alphaChannel`](../reference/functions/functions/image/a/alphaChannel.md) · function · `(image: Image2D | Image3D): Image2D`
+- [`binarize`](../reference/functions/functions/image/b-1/binarize.md) · function · `(image: NDImage, spec?: number | readonly [number, number] | BinarizeMethod | ((v: number) => boolean)): NDImage`
+- [`edgeDetect`](../reference/functions/functions/image/d-e/edgeDetect.md) · function · `(image: Image2D, radius?: number, edgeThreshold?: number, options?: EdgeDetectOptions): Image2D`
+- [`imageAdjust`](../reference/functions/functions/image/i-1/imageAdjust.md) · function · `(image: NDImage, adjustment?: number | readonly [number, number] | readonly [number, number, number], inRange?: readonly [number, number], outRange?: readonly [number, number]): NDImage`
+- [`imagePeriodogram`](../reference/functions/functions/image/i-2/imagePeriodogram.md) · function · `(image: Image2D, options?: ImagePeriodogramOptions): Image2D`
+- [`imageRotate`](../reference/functions/functions/image/i-2/imageRotate.md) · function · `(image: Image2D, theta?: number, options?: ImageRotateOptions): Image2D`
+- [`threshold`](../reference/functions/functions/image/s-v/threshold.md) · function · `(data: NDImage, spec?: number | ThresholdOptions): NDImage`
 
 ### intersections (8)
 
@@ -12415,7 +12466,7 @@ Root exports: 341. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 
 ## @danielsimonjr/mathts-signal
 
-Focused re-export of signal-processing functions
+Signal processing, filters, transforms and wavelets
 
 Root exports: 622. Excluded here: 0 `create*` DI factories, 1 namespace aggregates, 0 `default` re-exports.
 
@@ -13052,6 +13103,436 @@ Root exports: 622. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 - [`unwrapPhase`](../reference/functions/functions/typed/u-v/unwrapPhase.md) · function · `(phase: number[] | Float64Array, options?: UnwrapPhaseOptions): number[]`
 - [`welchPSD`](../reference/functions/functions/typed/w-z/welchPSD.md) · function · `(samples: number[] | Float64Array<ArrayBufferLike>, options?: WelchPsdOptions | undefined): { psd: number[]; frequencies: number[]; frameLength: number; }`
 - [`windowFunction`](../reference/functions/functions/typed/w-z/windowFunction.md) · function · `(n: i32 | string, type?: string | i32, opts?: WindowFunctionOptions): number[]`
+
+## @danielsimonjr/mathts-image
+
+Image processing, morphology and transforms
+
+Root exports: 370. Excluded here: 0 `create*` DI factories, 0 namespace aggregates, 0 `default` re-exports.
+
+### image (3)
+
+- [`maximumFilter`](../reference/functions/functions/image/m/maximumFilter.md) · function · `(input: NDImage, sizeOrOptions?: number | readonly number[] | RankExtremumOptions, options?: RankExtremumOptions): NDImage`
+- [`minimumFilter`](../reference/functions/functions/image/m/minimumFilter.md) · function · `(input: NDImage, sizeOrOptions?: number | readonly number[] | RankExtremumOptions, options?: RankExtremumOptions): NDImage`
+- [`padarray`](../reference/functions/functions/image/n-q/padarray.md) · function · `(input: NDImage, padsize: number | readonly number[], padval?: PadValue, direction?: PadDirection): NDImage`
+
+### img-core (8)
+
+- [`centerOfMass`](../reference/functions/functions/image/c/centerOfMass.md) · function · `(input: NDImage): number[]`
+- [`convmtx2`](../reference/functions/functions/image/c/convmtx2.md) · function · `(H: Image2D, mOrDims: number | readonly [number, number], n?: number): Image2D`
+- [`integralBoxFilter`](../reference/functions/functions/image/i-5/integralBoxFilter.md) · function · `(intImage: Image2D, filterSize?: number | readonly [number, number], options?: IntegralBoxFilterOptions): Image2D`
+- [`integralBoxFilter3`](../reference/functions/functions/image/i-5/integralBoxFilter3.md) · function · `(intVolume: Image3D, filterSize?: number | readonly [number, number, number], options?: IntegralBoxFilterOptions): Image3D`
+- [`integralImage`](../reference/functions/functions/image/i-5/integralImage.md) · function · `(image: Image2D, orientation?: IntegralImageOrientation): Image2D`
+- [`integralImage3`](../reference/functions/functions/image/i-5/integralImage3.md) · function · `(volume: Image3D): Image3D`
+- [`otf2psf`](../reference/functions/functions/image/n-q/otf2psf.md) · function · `(otf: ComplexImage2D | Image2D, outSize?: readonly number[]): Image2D`
+- [`psf2otf`](../reference/functions/functions/image/n-q/psf2otf.md) · function · `(psf: Image2D, outSize?: readonly number[]): ComplexImage2D`
+
+### img-deconv (5)
+
+- [`deconvblind`](../reference/functions/functions/image/d-e/deconvblind.md) · function · `(image: Image2D, initPsf: Image2D, options?: DeconvLucyOptions): DeconvblindResult`
+- [`deconvlucy`](../reference/functions/functions/image/d-e/deconvlucy.md) · function · `(image: Image2D, psf: Image2D, options?: DeconvLucyOptions): Image2D`
+- [`deconvreg`](../reference/functions/functions/image/d-e/deconvreg.md) · function · `(image: Image2D, psf: Image2D, options?: DeconvregOptions): DeconvregResult`
+- [`deconvwnr`](../reference/functions/functions/image/d-e/deconvwnr.md) · function · `(image: Image2D, psf: Image2D, nsr?: number | Image2D): Image2D`
+- [`edgetaper`](../reference/functions/functions/image/d-e/edgetaper.md) · function · `(image: Image2D, psf: Image2D): Image2D`
+
+### img-enhance (29)
+
+- [`adapthisteq`](../reference/functions/functions/image/a/adapthisteq.md) · function · `(image: Image2D, options?: AdapthisteqOptions): Image2D`
+- [`addnoise`](../reference/functions/functions/image/a/addnoise.md) · function · `(image: NDImage, noiseType?: AddnoiseType, level?: number, options?: AddnoiseOptions): NDImage`
+- [`burstinterpolant`](../reference/functions/functions/image/b-1/burstinterpolant.md) · function · `(images: readonly Image2D[], transforms?: readonly BurstTransform[], scale?: number, options?: BurstinterpolantOptions): Image2D`
+- [`bwareafilt`](../reference/functions/functions/image/b-1/bwareafilt.md) · function · `(bw: Image2D, rangeOrN: number | readonly [number, number], options?: BwareafiltOptions): Image2D`
+- [`bwpropfilt`](../reference/functions/functions/image/b-1/bwpropfilt.md) · function · `(bw: Image2D, property: RegionProperty, rangeOrN: number | readonly [number, number], options?: BwpropfiltOptions): Image2D`
+- [`decorrstretch`](../reference/functions/functions/image/d-e/decorrstretch.md) · function · `(image: Image3D, options?: DecorrstretchOptions): Image3D`
+- [`histeq`](../reference/functions/functions/image/h/histeq.md) · function · `(image: Image2D, nOrHgram?: number | readonly number[]): Image2D`
+- [`imabsdiff`](../reference/functions/functions/image/i-1/imabsdiff.md) · function · `(a: number, b: number, options?: ImageArithmeticOptions): number`
+- [`imadd`](../reference/functions/functions/image/i-1/imadd.md) · function · `(a: number, b: number, options?: ImageArithmeticOptions): number`
+- [`imadjust`](../reference/functions/functions/image/i-1/imadjust.md) · function · `(image: Image2D, lowHighIn?: readonly [number, number], lowHighOut?: readonly [number, number], gamma?: number): Image2D`
+- [`imadjustn`](../reference/functions/functions/image/i-1/imadjustn.md) · function · `(volume: NDImage, lowHighIn?: readonly [number, number], lowHighOut?: readonly [number, number], gamma?: number): NDImage`
+- [`imapplymatrix`](../reference/functions/functions/image/i-3/imapplymatrix.md) · function · `(M: Image2D, image: Image3D | Image2D, C?: number | readonly number[], options?: ImageArithmeticOptions): Image3D | Image2D | number[]`
+- [`imcomplement`](../reference/functions/functions/image/i-3/imcomplement.md) · function · `(image: number, options?: ImageArithmeticOptions): number`
+- [`imdivide`](../reference/functions/functions/image/i-3/imdivide.md) · function · `(a: number, b: number, options?: ImageArithmeticOptions): number`
+- [`imflatfield`](../reference/functions/functions/image/i-4/imflatfield.md) · function · `(image: Image2D, sigma: number | readonly [number, number], mask?: Image2D, options?: ImflatfieldOptions): Image2D`
+- [`imhistmatch`](../reference/functions/functions/image/i-4/imhistmatch.md) · function · `(image: Image2D, ref: Image2D, nBins?: number): Image2D`
+- [`imhistmatchn`](../reference/functions/functions/image/i-4/imhistmatchn.md) · function · `(volume: NDImage, ref: NDImage, nBins?: number): NDImage`
+- [`imlincomb`](../reference/functions/functions/image/i-4/imlincomb.md) · function · `(terms: readonly LinearCombTerm[], offset?: number, options?: ImageArithmeticOptions): NDImage`
+- [`imlocalbrighten`](../reference/functions/functions/image/i-4/imlocalbrighten.md) · function · `(image: Image2D, amount?: number, options?: ImlocalbrightenOptions): Image2D`
+- [`immultiply`](../reference/functions/functions/image/i-4/immultiply.md) · function · `(a: number, b: number, options?: ImageArithmeticOptions): number`
+- [`imnoise`](../reference/functions/functions/image/i-4/imnoise.md) · function · `(image: NDImage, type: ImnoiseType, options?: ImnoiseOptions): NDImage`
+- [`imreducehaze`](../reference/functions/functions/image/i-4/imreducehaze.md) · function · `(image: Image2D, amount?: number, options?: ImreducehazeOptions): Image2D`
+- [`imsharpen`](../reference/functions/functions/image/i-5/imsharpen.md) · function · `(image: Image2D, options?: ImsharpenOptions): Image2D`
+- [`imsubtract`](../reference/functions/functions/image/i-5/imsubtract.md) · function · `(a: number, b: number, options?: ImageArithmeticOptions): number`
+- [`intlut`](../reference/functions/functions/image/i-5/intlut.md) · function · `(image: NDImage, lut: readonly number[]): NDImage`
+- [`localcontrast`](../reference/functions/functions/image/k-l/localcontrast.md) · function · `(image: Image2D, edgeThreshold?: number, amount?: number): Image2D`
+- [`locallapfilt`](../reference/functions/functions/image/k-l/locallapfilt.md) · function · `(image: Image2D, sigma: number, alpha: number, beta?: number, options?: LocallapfiltOptions): Image2D`
+- [`localtonemap`](../reference/functions/functions/image/k-l/localtonemap.md) · function · `(hdr: Image2D, options?: LocaltonemapOptions): Image2D`
+- [`stretchlim`](../reference/functions/functions/image/s-v/stretchlim.md) · function · `(image: Image2D, tol?: number | readonly [number, number]): [number, number]`
+
+### img-features (9)
+
+- [`barcodeRecognize`](../reference/functions/functions/image/b-1/barcodeRecognize.md) · function · `(image: RasterImage, options?: BarcodeRecognizeOptions): BarcodeResult[]`
+- [`imageAlign`](../reference/functions/functions/image/i-1/imageAlign.md) · function · `<T extends RasterImage>(reference: RasterImage, image: T, options?: ImageAlignOptions): T`
+- [`imageCorners`](../reference/functions/functions/image/i-1/imageCorners.md) · function · `(image: RasterImage, options?: ImageCornersOptions): [number, number][]`
+- [`imageCorrespondingPoints`](../reference/functions/functions/image/i-1/imageCorrespondingPoints.md) · function · `(first: RasterImage, second: RasterImage, options?: CorrespondingPointsOptions): [[number, number][], [number, number][]]`
+- [`imageDisplacements`](../reference/functions/functions/image/i-1/imageDisplacements.md) · function · `(images: readonly RasterImage[], options?: ImageDisplacementsOptions): [number, number][][][]`
+- [`imageFeatureTrack`](../reference/functions/functions/image/i-2/imageFeatureTrack.md) · function · `(images: readonly RasterImage[], options?: ImageFeatureTrackOptions): ([number, number] | null)[][]`
+- [`imageKeypoints`](../reference/functions/functions/image/i-2/imageKeypoints.md) · function · `(image: RasterImage, options?: ImageKeypointsOptions): ImageKeypoint[]`
+- [`imageLines`](../reference/functions/functions/image/i-2/imageLines.md) · function · `(image: Image2D, options?: ImageLinesOptions): ImageLine[]`
+- [`imageStitch`](../reference/functions/functions/image/i-2/imageStitch.md) · function · `(images: readonly RasterImage[], options?: ImageAlignOptions): RasterImage`
+
+### img-geom (16)
+
+- [`geometricTransform`](../reference/functions/functions/image/g/geometricTransform.md) · function · `(input: NDImage, mapping: (outputIndex: number[]) => readonly number[], options?: NDTransformOptions): NDImage`
+- [`imcrop`](../reference/functions/functions/image/i-3/imcrop.md) · function · `(image: Image2D, rect: readonly number[]): Image2D`
+- [`imcrop3`](../reference/functions/functions/image/i-3/imcrop3.md) · function · `(volume: Image3D, cuboid: readonly number[]): Image3D`
+- [`impyramid`](../reference/functions/functions/image/i-4/impyramid.md) · function · `(image: Image2D, direction: 'reduce' | 'expand'): Image2D`
+- [`imresize`](../reference/functions/functions/image/i-5/imresize.md) · function · `(image: Image2D, size: number | readonly [number, number], options?: ResizeOptions): Image2D`
+- [`imresize3`](../reference/functions/functions/image/i-5/imresize3.md) · function · `(volume: Image3D, size: number | readonly [number, number, number], options?: ResizeOptions): Image3D`
+- [`imrotate`](../reference/functions/functions/image/i-5/imrotate.md) · function · `(image: Image2D, angle: number, method?: GridMethod, bbox?: RotateBoundingBox): Image2D`
+- [`imrotate3`](../reference/functions/functions/image/i-5/imrotate3.md) · function · `(volume: Image3D, angle: number, axis: readonly [number, number, number], options?: Imrotate3Options): Image3D`
+- [`imtranslate`](../reference/functions/functions/image/i-5/imtranslate.md) · function · `(image: Image2D, translation: readonly number[], options?: ImtranslateOptions): Image2D`
+- [`mapCoordinates`](../reference/functions/functions/image/m/mapCoordinates.md) · function · `(input: NDImage, coordinates: readonly NDImage[], options?: NDInterpolationOptions): NDImage`
+- [`ndAffineTransform`](../reference/functions/functions/image/n-q/ndAffineTransform.md) · function · `(input: NDImage, matrix: readonly number[] | readonly (readonly number[])[], options?: NDAffineOptions): NDImage`
+- [`ndRotate`](../reference/functions/functions/image/n-q/ndRotate.md) · function · `(input: NDImage, angle: number, options?: NDRotateOptions): NDImage`
+- [`ndShift`](../reference/functions/functions/image/n-q/ndShift.md) · function · `(input: NDImage, shift: number | readonly number[], options?: NDInterpolationOptions): NDImage`
+- [`ndZoom`](../reference/functions/functions/image/n-q/ndZoom.md) · function · `(input: NDImage, zoom: number | readonly number[], options?: NDZoomOptions): NDImage`
+- [`splineFilter`](../reference/functions/functions/image/s-v/splineFilter.md) · function · `(input: NDImage, order?: number, options?: SplineFilterOptions): NDImage`
+- [`splineFilter1d`](../reference/functions/functions/image/s-v/splineFilter1d.md) · function · `(input: NDImage, order?: number, axis?: number, options?: SplineFilterOptions): NDImage`
+
+### img-kernels (9)
+
+- [`freqz2`](../reference/functions/functions/image/f/freqz2.md) · function · `(h: Image2D, nOrDims?: number | readonly number[], n2OrFy?: number | readonly number[]): Freqz2Result`
+- [`fsamp2`](../reference/functions/functions/image/f/fsamp2.md) · function · `(Hd: Image2D): Image2D`
+- [`fspecial`](../reference/functions/functions/image/f/fspecial.md) · function · `(type: FspecialType, param1?: number | readonly [number, number], param2?: number): Image2D`
+- [`fspecial3`](../reference/functions/functions/image/f/fspecial3.md) · function · `(type: Fspecial3Type, hsize?: number | readonly [number, number, number], param?: number | readonly [number, number, number]): Image3D`
+- [`ftrans2`](../reference/functions/functions/image/f/ftrans2.md) · function · `(b: readonly number[], t?: Image2D): Image2D`
+- [`fwind1`](../reference/functions/functions/image/f/fwind1.md) · function · `(Hd: Image2D, win1: readonly number[], win2?: readonly number[]): Image2D`
+- [`fwind2`](../reference/functions/functions/image/f/fwind2.md) · function · `(Hd: Image2D, win: Image2D): Image2D`
+- [`gabor`](../reference/functions/functions/image/g/gabor.md) · function · `(wavelength: number, orientation: number, options?: GaborOptions): GaborFilter`
+- [`imgaborfilt`](../reference/functions/functions/image/i-4/imgaborfilt.md) · function · `(image: Image2D, filterOrWavelength: GaborFilter | number, orientation?: number, options?: GaborOptions): ImgaborfiltResult`
+
+### img-label (9)
+
+- [`distanceTransformBf`](../reference/functions/functions/image/d-e/distanceTransformBf.md) · function · `(input: NDImage, options?: DistanceBfOptions & { returnIndices?: false; }): NDImage`
+- [`distanceTransformCdt`](../reference/functions/functions/image/d-e/distanceTransformCdt.md) · function · `(input: NDImage, options?: DistanceCdtOptions & { returnIndices?: false; }): NDImage`
+- [`distanceTransformEdt`](../reference/functions/functions/image/d-e/distanceTransformEdt.md) · function · `(input: NDImage, options?: DistanceEdtOptions & { returnIndices?: false; }): NDImage`
+- [`findObjects`](../reference/functions/functions/image/f/findObjects.md) · function · `(labels: NDImage, maxLabel?: number): ([number, number][] | null)[]`
+- [`labeledComprehension`](../reference/functions/functions/image/k-l/labeledComprehension.md) · function · `(input: NDImage, labels: NDImage | null, index: number | null, func: (values: number[], positions?: number[]) => number, defaultValue?: number, passPositions?: boolean): number`
+- [`ndLabel`](../reference/functions/functions/image/n-q/ndLabel.md) · function · `(input: NDImage, structure?: NDImage): LabelResult`
+- [`sumLabels`](../reference/functions/functions/image/s-v/sumLabels.md) · function · `(input: NDImage, labels?: NDImage | null, index?: number | null): number`
+- [`valueIndices`](../reference/functions/functions/image/s-v/valueIndices.md) · function · `(input: NDImage, options?: ValueIndicesOptions): Map<number, number[][]>`
+- [`watershedIft`](../reference/functions/functions/image/w-y/watershedIft.md) · function · `(input: NDImage, markers: NDImage, structure?: NDImage): NDImage`
+
+### img-mathcad (35)
+
+- [`blend`](../reference/functions/functions/image/b-1/blend.md) · function · `(a: NDImage, b: NDImage, options?: BlendOptions): NDImage`
+- [`canny`](../reference/functions/functions/image/c/canny.md) · function · `(image: Image2D, options?: CannyOptions): Image2D`
+- [`centsmooth`](../reference/functions/functions/image/c/centsmooth.md) · function · `(image: Image2D, options?: MatconvOptions): Image2D`
+- [`cnvxhull`](../reference/functions/functions/image/c/cnvxhull.md) · function · `(image: Image2D): Image2D`
+- [`colgrad`](../reference/functions/functions/image/c/colgrad.md) · function · `(image: Image2D, options?: PixelGradientOptions): Image2D`
+- [`compgrad`](../reference/functions/functions/image/c/compgrad.md) · function · `(image: Image2D, options?: TemplateGradientOptions): Image2D`
+- [`equalize`](../reference/functions/functions/image/d-e/equalize.md) · function · `(image: NDImage, levels?: number): NDImage`
+- [`freichen`](../reference/functions/functions/image/f/freichen.md) · function · `(image: Image2D, options?: TemplateGradientOptions): Image2D`
+- [`funcdeconv`](../reference/functions/functions/image/f/funcdeconv.md) · function · `(image: Image2D, kernel: ImageKernelFunction, radius: number, noise?: number): Image2D`
+- [`funconv`](../reference/functions/functions/image/f/funconv.md) · function · `(image: Image2D, kernel: ImageKernelFunction, radius: number, options?: MatconvOptions): Image2D`
+- [`funmap`](../reference/functions/functions/image/f/funmap.md) · function · `(image: NDImage, fn: (value: number) => number): NDImage`
+- [`getnoise`](../reference/functions/functions/image/g/getnoise.md) · function · `(image: NDImage, snr: number, options?: GetnoiseOptions): NDImage`
+- [`hist2d`](../reference/functions/functions/image/h/hist2d.md) · function · `(x: NDImage, y: NDImage, bins?: number | readonly [number, number], ranges?: readonly [readonly [number, number], readonly [number, number]]): Hist2dResult`
+- [`hlsToRgb`](../reference/functions/functions/image/h/hlsToRgb.md) · function · `(image: NDImage): NDImage`
+- [`hsvToRgb`](../reference/functions/functions/image/h/hsvToRgb.md) · function · `(image: NDImage): NDImage`
+- [`imhist`](../reference/functions/functions/image/i-4/imhist.md) · function · `(image: NDImage, levels?: number): number[]`
+- [`imhist2`](../reference/functions/functions/image/i-4/imhist2.md) · function · `(image: NDImage, bins: number, range?: readonly [number, number]): number[]`
+- [`invertimage`](../reference/functions/functions/image/i-5/invertimage.md) · function · `(image: NDImage, maxValue?: number): NDImage`
+- [`kirsch`](../reference/functions/functions/image/k-l/kirsch.md) · function · `(image: Image2D, options?: TemplateGradientOptions): Image2D`
+- [`levelmap`](../reference/functions/functions/image/k-l/levelmap.md) · function · `(image: NDImage, levels: readonly number[]): NDImage`
+- [`mask`](../reference/functions/functions/image/m/mask.md) · function · `(image: NDImage, maskImage: NDImage): NDImage`
+- [`matconv`](../reference/functions/functions/image/m/matconv.md) · function · `(image: Image2D, kernel: Image2D, options?: MatconvOptions): Image2D`
+- [`matdeconv`](../reference/functions/functions/image/m/matdeconv.md) · function · `(image: Image2D, kernel: Image2D, noise?: number): Image2D`
+- [`replaceGray`](../reference/functions/functions/image/r/replaceGray.md) · function · `(image: NDImage, low: number, high: number, value: number): NDImage`
+- [`rgbToHls`](../reference/functions/functions/image/r/rgbToHls.md) · function · `(image: NDImage): NDImage`
+- [`rgbToHsv`](../reference/functions/functions/image/r/rgbToHsv.md) · function · `(image: NDImage): NDImage`
+- [`rgbToYcbcr`](../reference/functions/functions/image/r/rgbToYcbcr.md) · function · `(image: NDImage, options?: YcbcrOptions): NDImage`
+- [`rgbToYiq`](../reference/functions/functions/image/r/rgbToYiq.md) · function · `(image: NDImage): NDImage`
+- [`roberts`](../reference/functions/functions/image/r/roberts.md) · function · `(image: Image2D, options?: TemplateGradientOptions): Image2D`
+- [`robinson3`](../reference/functions/functions/image/r/robinson3.md) · function · `(image: Image2D, options?: TemplateGradientOptions): Image2D`
+- [`robinson5`](../reference/functions/functions/image/r/robinson5.md) · function · `(image: Image2D, options?: TemplateGradientOptions): Image2D`
+- [`rowgrad`](../reference/functions/functions/image/r/rowgrad.md) · function · `(image: Image2D, options?: PixelGradientOptions): Image2D`
+- [`subcolor`](../reference/functions/functions/image/s-v/subcolor.md) · function · `(image: Image3D, component: Image2D | number, channel: number): Image3D`
+- [`ycbcrToRgb`](../reference/functions/functions/image/w-y/ycbcrToRgb.md) · function · `(image: NDImage, options?: YcbcrOptions): NDImage`
+- [`yiqToRgb`](../reference/functions/functions/image/w-y/yiqToRgb.md) · function · `(image: NDImage): NDImage`
+
+### img-mathimage (26)
+
+- [`concomp`](../reference/functions/functions/image/c/concomp.md) · function · `(M: Image2D, connectivity?: 4 | 8, foreground?: number): number[][]`
+- [`distform`](../reference/functions/functions/image/d-e/distform.md) · function · `(M: Image2D, foreground?: number): number[][]`
+- [`extractColorPlane`](../reference/functions/functions/image/d-e/extractColorPlane.md) · function · `(M: ColorPlanes, n: 1 | 2 | 3): number[][]`
+- [`grayClose`](../reference/functions/functions/image/g/grayClose.md) · function · `(M: Image2D, element: Image2D, options?: ElementOriginOptions): number[][]`
+- [`grayDilate`](../reference/functions/functions/image/g/grayDilate.md) · function · `(M: Image2D, element: Image2D, options?: ElementOriginOptions): number[][]`
+- [`grayErode`](../reference/functions/functions/image/g/grayErode.md) · function · `(M: Image2D, element: Image2D, options?: ElementOriginOptions): number[][]`
+- [`grayOpen`](../reference/functions/functions/image/g/grayOpen.md) · function · `(M: Image2D, element: Image2D, options?: ElementOriginOptions): number[][]`
+- [`grayToRgb`](../reference/functions/functions/image/g/grayToRgb.md) · function · `(M: Image2D, colormap: Image2D, options?: GrayToRgbOptions & { packed?: false; }): Image3D`
+- [`horzflip`](../reference/functions/functions/image/h/horzflip.md) · function · `(M: Image2D): number[][]`
+- [`imageBinarize`](../reference/functions/functions/image/i-1/imageBinarize.md) · function · `(M: Image2D, low?: number, high?: number, inValue?: number, outValue?: number): number[][]`
+- [`imageClose`](../reference/functions/functions/image/i-1/imageClose.md) · function · `(M: Image2D, element: Image2D, options?: ImageMorphOptions): number[][]`
+- [`imageDilate`](../reference/functions/functions/image/i-1/imageDilate.md) · function · `(M: Image2D, element: Image2D, options?: ImageMorphOptions): number[][]`
+- [`imageErode`](../reference/functions/functions/image/i-2/imageErode.md) · function · `(M: Image2D, element: Image2D, options?: ImageMorphOptions): number[][]`
+- [`imageOpen`](../reference/functions/functions/image/i-2/imageOpen.md) · function · `(M: Image2D, element: Image2D, options?: ImageMorphOptions): number[][]`
+- [`imageScale`](../reference/functions/functions/image/i-2/imageScale.md) · function · `(M: Image2D, min?: number, max?: number): number[][]`
+- [`imageSkeleton`](../reference/functions/functions/image/i-2/imageSkeleton.md) · function · `(M: Image2D, threshold?: number): number[][]`
+- [`imageThin`](../reference/functions/functions/image/i-3/imageThin.md) · function · `(M: Image2D, threshold?: number): number[][]`
+- [`imageThreshold`](../reference/functions/functions/image/i-3/imageThreshold.md) · function · `(M: Image2D, t: number, options?: ImageThresholdOptions): number[][]`
+- [`imageTranslate`](../reference/functions/functions/image/i-3/imageTranslate.md) · function · `(M: Image2D, rows: number, cols: number, pad?: number): number[][]`
+- [`momentInvariant`](../reference/functions/functions/image/m/momentInvariant.md) · function · `(M: Image2D): number[]`
+- [`putregion`](../reference/functions/functions/image/n-q/putregion.md) · function · `(M: Image2D, N: Image2D, row: number, col: number): number[][]`
+- [`regGrow`](../reference/functions/functions/image/r/regGrow.md) · function · `(M: Image2D, xGrid: number, yGrid: number, numRegions: number): number[][]`
+- [`rgbToGray`](../reference/functions/functions/image/r/rgbToGray.md) · function · `(M: ColorPlanes): number[][]`
+- [`SHAPE_FEATURE_COLUMNS`](image.md) · constant
+- [`shapeFeatures`](../reference/functions/functions/image/s-v/shapeFeatures.md) · function · `(M: Image2D): number[][]`
+- [`vertflip`](../reference/functions/functions/image/s-v/vertflip.md) · function · `(M: Image2D): number[][]`
+
+### img-morph (45)
+
+- [`applylut`](../reference/functions/functions/image/a/applylut.md) · function · `(bw: Image2D, lut: readonly number[]): number[][]`
+- [`binaryClosing`](../reference/functions/functions/image/b-1/binaryClosing.md) · function · `(input: NDImage, options?: NDBinaryMorphOptions): NDImage`
+- [`binaryDilation`](../reference/functions/functions/image/b-1/binaryDilation.md) · function · `(input: NDImage, options?: NDBinaryMorphOptions): NDImage`
+- [`binaryErosion`](../reference/functions/functions/image/b-1/binaryErosion.md) · function · `(input: NDImage, options?: NDBinaryMorphOptions): NDImage`
+- [`binaryFillHoles`](../reference/functions/functions/image/b-1/binaryFillHoles.md) · function · `(input: NDImage, options?: NDBinaryOptions): NDImage`
+- [`binaryHitOrMiss`](../reference/functions/functions/image/b-1/binaryHitOrMiss.md) · function · `(input: NDImage, structure1?: NDImage, structure2?: NDImage, options?: NDHitOrMissOptions): NDImage`
+- [`binaryOpening`](../reference/functions/functions/image/b-1/binaryOpening.md) · function · `(input: NDImage, options?: NDBinaryMorphOptions): NDImage`
+- [`binaryPropagation`](../reference/functions/functions/image/b-1/binaryPropagation.md) · function · `(input: NDImage, options?: NDPropagationOptions): NDImage`
+- [`bwhitmiss`](../reference/functions/functions/image/b-1/bwhitmiss.md) · function · `(bw: NDImage, hit: StrelInput, miss?: StrelInput): NDImage`
+- [`bwlookup`](../reference/functions/functions/image/b-1/bwlookup.md) · function · `(bw: Image2D, lut: readonly number[]): number[][]`
+- [`bwmorph`](../reference/functions/functions/image/b-1/bwmorph.md) · function · `(bw: Image2D, operation: BwmorphOperation, n?: number): number[][]`
+- [`bwmorph3`](../reference/functions/functions/image/b-1/bwmorph3.md) · function · `(volume: Image3D, operation: Bwmorph3Operation): Image3D`
+- [`bwpack`](../reference/functions/functions/image/b-1/bwpack.md) · function · `(bw: Image2D): number[][]`
+- [`bwperim`](../reference/functions/functions/image/b-1/bwperim.md) · function · `(bw: NDImage, conn?: ImageConnectivity): NDImage`
+- [`bwskel`](../reference/functions/functions/image/b-2/bwskel.md) · function · `(bw: NDImage, options?: BwskelOptions): NDImage`
+- [`bwulterode`](../reference/functions/functions/image/b-2/bwulterode.md) · function · `(bw: NDImage, method?: BwdistMethod, conn?: ImageConnectivity): NDImage`
+- [`bwunpack`](../reference/functions/functions/image/b-2/bwunpack.md) · function · `(packed: Image2D, m?: number): number[][]`
+- [`conndef`](../reference/functions/functions/image/c/conndef.md) · function · `(numDims: number, type?: 'minimal' | 'maximal'): NDImage`
+- [`generateBinaryStructure`](../reference/functions/functions/image/g/generateBinaryStructure.md) · function · `(rank: number, connectivity: number): NDImage`
+- [`greyClosing`](../reference/functions/functions/image/g/greyClosing.md) · function · `(input: NDImage, options: GreyMorphOptions): NDImage`
+- [`greyDilation`](../reference/functions/functions/image/g/greyDilation.md) · function · `(input: NDImage, options: GreyMorphOptions): NDImage`
+- [`greyErosion`](../reference/functions/functions/image/g/greyErosion.md) · function · `(input: NDImage, options: GreyMorphOptions): NDImage`
+- [`greyOpening`](../reference/functions/functions/image/g/greyOpening.md) · function · `(input: NDImage, options: GreyMorphOptions): NDImage`
+- [`imbothat`](../reference/functions/functions/image/i-3/imbothat.md) · function · `(image: NDImage, se: StrelInput): NDImage`
+- [`imclearborder`](../reference/functions/functions/image/i-3/imclearborder.md) · function · `(image: NDImage, options?: BorderOptions): NDImage`
+- [`imclose`](../reference/functions/functions/image/i-3/imclose.md) · function · `(image: NDImage, se: StrelInput): NDImage`
+- [`imdilate`](../reference/functions/functions/image/i-3/imdilate.md) · function · `(image: NDImage, se: StrelInput): NDImage`
+- [`imerode`](../reference/functions/functions/image/i-3/imerode.md) · function · `(image: NDImage, se: StrelInput): NDImage`
+- [`imextendedmax`](../reference/functions/functions/image/i-3/imextendedmax.md) · function · `(image: NDImage, h: number, conn?: ImageConnectivity): NDImage`
+- [`imextendedmin`](../reference/functions/functions/image/i-4/imextendedmin.md) · function · `(image: NDImage, h: number, conn?: ImageConnectivity): NDImage`
+- [`imfill`](../reference/functions/functions/image/i-4/imfill.md) · function · `(image: NDImage, locations?: 'holes' | readonly (readonly number[])[], conn?: ImageConnectivity): NDImage`
+- [`imhmax`](../reference/functions/functions/image/i-4/imhmax.md) · function · `(image: NDImage, h: number, conn?: ImageConnectivity): NDImage`
+- [`imhmin`](../reference/functions/functions/image/i-4/imhmin.md) · function · `(image: NDImage, h: number, conn?: ImageConnectivity): NDImage`
+- [`imimposemin`](../reference/functions/functions/image/i-4/imimposemin.md) · function · `(image: NDImage, markers: NDImage, conn?: ImageConnectivity): NDImage`
+- [`imkeepborder`](../reference/functions/functions/image/i-4/imkeepborder.md) · function · `(image: NDImage, options?: BorderOptions): NDImage`
+- [`imopen`](../reference/functions/functions/image/i-4/imopen.md) · function · `(image: NDImage, se: StrelInput): NDImage`
+- [`imreconstruct`](../reference/functions/functions/image/i-4/imreconstruct.md) · function · `(marker: NDImage, mask: NDImage, conn?: ImageConnectivity): NDImage`
+- [`imregionalmax`](../reference/functions/functions/image/i-5/imregionalmax.md) · function · `(image: NDImage, conn?: ImageConnectivity): NDImage`
+- [`imregionalmin`](../reference/functions/functions/image/i-5/imregionalmin.md) · function · `(image: NDImage, conn?: ImageConnectivity): NDImage`
+- [`imtophat`](../reference/functions/functions/image/i-5/imtophat.md) · function · `(image: NDImage, se: StrelInput): NDImage`
+- [`makelut`](../reference/functions/functions/image/m/makelut.md) · function · `(fun: (neighborhood: number[][]) => number | boolean, n: 2 | 3): number[]`
+- [`morphologicalGradient`](../reference/functions/functions/image/m/morphologicalGradient.md) · function · `(input: NDImage, options: GreyMorphOptions): NDImage`
+- [`morphologicalLaplace`](../reference/functions/functions/image/m/morphologicalLaplace.md) · function · `(input: NDImage, options: GreyMorphOptions): NDImage`
+- [`offsetstrel`](../reference/functions/functions/image/n-q/offsetstrel.md) · function · `(neighborhood: NDImage, height: NDImage): StructuringElement`
+- [`strel`](../reference/functions/functions/image/s-v/strel.md) · function · `(neighborhood: NDImage): StructuringElement`
+
+### img-ndimage (31)
+
+- [`blackTophat`](../reference/functions/functions/image/b-1/blackTophat.md) · function · `(input: NDImage, options: TophatOptions): NDImage`
+- [`convolve1d`](../reference/functions/functions/image/c/convolve1d.md) · function · `(input: NDImage, weights: readonly number[] | Float64Array, options?: LineFilterOptions): NDImage`
+- [`correlate1d`](../reference/functions/functions/image/c/correlate1d.md) · function · `(input: NDImage, weights: readonly number[] | Float64Array, options?: LineFilterOptions): NDImage`
+- [`gaussianGradientMagnitude`](../reference/functions/functions/image/g/gaussianGradientMagnitude.md) · function · `(input: NDImage, sigma: number | readonly number[], options?: GaussianDerivativeOptions): NDImage`
+- [`gaussianLaplace`](../reference/functions/functions/image/g/gaussianLaplace.md) · function · `(input: NDImage, sigma: number | readonly number[], options?: GaussianDerivativeOptions): NDImage`
+- [`genericFilter`](../reference/functions/functions/image/g/genericFilter.md) · function · `(input: NDImage, fn: (samples: number[]) => number, options: NeighborhoodOptions): NDImage`
+- [`genericFilter1d`](../reference/functions/functions/image/g/genericFilter1d.md) · function · `(input: NDImage, fn: LineFilterFunction, filterSize: number, options?: LineFilterOptions): NDImage`
+- [`genericGradientMagnitude`](../reference/functions/functions/image/g/genericGradientMagnitude.md) · function · `(input: NDImage, derivative: AxisDerivative, options?: NdDerivativeOptions): NDImage`
+- [`genericLaplace`](../reference/functions/functions/image/g/genericLaplace.md) · function · `(input: NDImage, derivative2: AxisDerivative, options?: NdDerivativeOptions): NDImage`
+- [`iterateStructure`](../reference/functions/functions/image/i-5/iterateStructure.md) · function · `(structure: NDImage, iterations: number): NDImage`
+- [`labeledExtrema`](../reference/functions/functions/image/k-l/labeledExtrema.md) · function · `(input: NDImage, labels?: NDImage, index?: number): LabeledExtrema`
+- [`labeledHistogram`](../reference/functions/functions/image/k-l/labeledHistogram.md) · function · `(input: NDImage, min: number, max: number, bins: number, labels?: NDImage, index?: number): number[]`
+- [`labeledMaximum`](../reference/functions/functions/image/k-l/labeledMaximum.md) · function · `(input: NDImage, labels?: NDImage, index?: number): number`
+- [`labeledMaximumPosition`](../reference/functions/functions/image/k-l/labeledMaximumPosition.md) · function · `(input: NDImage, labels?: NDImage, index?: number): number[]`
+- [`labeledMean`](../reference/functions/functions/image/k-l/labeledMean.md) · function · `(input: NDImage, labels?: NDImage, index?: number): number`
+- [`labeledMedian`](../reference/functions/functions/image/k-l/labeledMedian.md) · function · `(input: NDImage, labels?: NDImage, index?: number): number`
+- [`labeledMinimum`](../reference/functions/functions/image/k-l/labeledMinimum.md) · function · `(input: NDImage, labels?: NDImage, index?: number): number`
+- [`labeledMinimumPosition`](../reference/functions/functions/image/k-l/labeledMinimumPosition.md) · function · `(input: NDImage, labels?: NDImage, index?: number): number[]`
+- [`labeledStandardDeviation`](../reference/functions/functions/image/k-l/labeledStandardDeviation.md) · function · `(input: NDImage, labels?: NDImage, index?: number): number`
+- [`labeledSum`](../reference/functions/functions/image/k-l/labeledSum.md) · function · `(input: NDImage, labels?: NDImage, index?: number): number`
+- [`labeledVariance`](../reference/functions/functions/image/k-l/labeledVariance.md) · function · `(input: NDImage, labels?: NDImage, index?: number): number`
+- [`maximumFilter1d`](../reference/functions/functions/image/m/maximumFilter1d.md) · function · `(input: NDImage, size: number, options?: LineFilterOptions): NDImage`
+- [`minimumFilter1d`](../reference/functions/functions/image/m/minimumFilter1d.md) · function · `(input: NDImage, size: number, options?: LineFilterOptions): NDImage`
+- [`ndLaplace`](../reference/functions/functions/image/n-q/ndLaplace.md) · function · `(input: NDImage, options?: NdDerivativeOptions): NDImage`
+- [`percentileFilter`](../reference/functions/functions/image/n-q/percentileFilter.md) · function · `(input: NDImage, percentile: number, options: NeighborhoodOptions): NDImage`
+- [`prewitt`](../reference/functions/functions/image/n-q/prewitt.md) · function · `(input: NDImage, options?: PrewittOptions): NDImage`
+- [`quantfilt`](../reference/functions/functions/image/n-q/quantfilt.md) · function · `(image: Image2D, width: number, q: number): Image2D`
+- [`rankFilter`](../reference/functions/functions/image/r/rankFilter.md) · function · `(input: NDImage, rank: number, options: NeighborhoodOptions): NDImage`
+- [`uniformFilter1d`](../reference/functions/functions/image/s-v/uniformFilter1d.md) · function · `(input: NDImage, size: number, options?: LineFilterOptions): NDImage`
+- [`vectorizedFilter`](../reference/functions/functions/image/s-v/vectorizedFilter.md) · function · `(input: NDImage, fn: (windows: number[][]) => readonly number[], options: VectorizedFilterOptions): NDImage`
+- [`whiteTophat`](../reference/functions/functions/image/w-y/whiteTophat.md) · function · `(input: NDImage, options: TophatOptions): NDImage`
+
+### img-objects (58)
+
+- [`arrayComponents`](../reference/functions/functions/image/a/arrayComponents.md) · function · `(array: readonly ArrayElement[], level?: number, rules?: readonly (readonly [ArrayElement, number])[]): ComponentArray`
+- [`blur`](../reference/functions/functions/image/b-1/blur.md) · function · `<T extends RasterImage>(image: T, radius?: number, options?: BlurOptions): T`
+- [`borderDimensions`](../reference/functions/functions/image/b-1/borderDimensions.md) · function · `(image: RasterImage, tolerance?: number): BorderWidths`
+- [`brightnessEqualize`](../reference/functions/functions/image/b-1/brightnessEqualize.md) · function · `<T extends RasterImage>(image: T, options?: BrightnessEqualizeOptions): T`
+- [`colorRules`](../reference/functions/functions/image/c/colorRules.md) · function · `(data: number[][], rules: readonly ColorRule[], defaultColor?: readonly number[]): RasterImage`
+- [`commonestFilter`](../reference/functions/functions/image/c/commonestFilter.md) · function · `<T extends FilterableData>(data: T, radius?: number): T`
+- [`curvatureFlowFilter`](../reference/functions/functions/image/c/curvatureFlowFilter.md) · function · `<T extends RasterImage>(image: T, time?: number, k?: number): T`
+- [`darker`](../reference/functions/functions/image/d-e/darker.md) · function · `(color: NDImage, f?: number): NDImage`
+- [`fourierDCTFilter`](../reference/functions/functions/image/f/fourierDCTFilter.md) · function · `<T extends RasterImage>(image: T, noise?: number, blockSize?: number): T`
+- [`gaborFilter`](../reference/functions/functions/image/g/gaborFilter.md) · function · `<T extends RasterImage>(image: T, radius: number, waveVector: readonly [number, number], phase?: number, sigma?: number): T`
+- [`gradientOrientationFilter`](../reference/functions/functions/image/g/gradientOrientationFilter.md) · function · `<T extends RasterImage>(image: T, radius?: number): T`
+- [`harmonicMeanFilter`](../reference/functions/functions/image/h/harmonicMeanFilter.md) · function · `<T extends FilterableData>(data: T, radius?: number): T`
+- [`histogramTransform`](../reference/functions/functions/image/h/histogramTransform.md) · function · `<T extends RasterImage>(image: T, target?: RasterImage | ((fraction: number) => number)): T`
+- [`image`](../reference/functions/functions/image/i-1/image.md) · function · `(data: RasterImage, type?: ImageStorageType): ImageObject`
+- [`imageAdd`](../reference/functions/functions/image/i-1/imageAdd.md) · function · `(img: RasterImage, ...others: readonly (number | readonly number[] | RasterImage)[]): RasterImage`
+- [`imageApply`](../reference/functions/functions/image/i-1/imageApply.md) · function · `(fn: (...pixels: PixelData[]) => PixelData, ...images: readonly RasterImage[]): RasterImage`
+- [`imageApplyIndexed`](../reference/functions/functions/image/i-1/imageApplyIndexed.md) · function · `(fn: (pixel: PixelData, position: [number, number]) => PixelData, img: RasterImage): RasterImage`
+- [`imageAssemble`](../reference/functions/functions/image/i-1/imageAssemble.md) · function · `(grid: readonly (readonly RasterImage[])[], options?: ImageAssembleOptions): RasterImage`
+- [`imageClip`](../reference/functions/functions/image/i-1/imageClip.md) · function · `<T extends RasterImage>(img: T, range?: readonly [number, number], replacement?: readonly [number, number]): T`
+- [`imageCompose`](../reference/functions/functions/image/i-1/imageCompose.md) · function · `<T extends RasterImage>(image: T, overlay: RasterImage, options?: ImageComposeOptions): T`
+- [`imageCrop`](../reference/functions/functions/image/i-1/imageCrop.md) · function · `<T extends RasterImage>(image: T, size?: number | readonly [number, number], padding?: ImagePadding): T`
+- [`imageDeconvolve`](../reference/functions/functions/image/i-1/imageDeconvolve.md) · function · `<T extends RasterImage>(image: T, kernel: Image2D, options?: ImageDeconvolveOptions): T`
+- [`imageDistance`](../reference/functions/functions/image/i-1/imageDistance.md) · function · `(a: RasterImage, b: RasterImage, method?: ImageDistanceFunction): number`
+- [`imageEffect`](../reference/functions/functions/image/i-1/imageEffect.md) · function · `<T extends RasterImage>(image: T, effect: ImageEffectName, options?: ImageEffectOptions): T`
+- [`imageFilter`](../reference/functions/functions/image/i-2/imageFilter.md) · function · `<T extends RasterImage>(fn: (neighborhood: Image2D) => number, image: T, radius: number, options?: ImageFilterOptions): T`
+- [`imageForwardTransformation`](../reference/functions/functions/image/i-2/imageForwardTransformation.md) · function · `<T extends RasterImage>(image: T, map: PositionMap, options?: ForwardTransformationOptions): T`
+- [`imageMeasurements`](../reference/functions/functions/image/i-2/imageMeasurements.md) · function · `(image: RasterImage): ImageMeasurements`
+- [`imageMultiply`](../reference/functions/functions/image/i-2/imageMultiply.md) · function · `(img: RasterImage, ...others: readonly (number | readonly number[] | RasterImage)[]): RasterImage`
+- [`imagePad`](../reference/functions/functions/image/i-2/imagePad.md) · function · `<T extends RasterImage>(image: T, widths: number | readonly [readonly [number, number], readonly [number, number]], padding?: ImagePadding): T`
+- [`imagePartition`](../reference/functions/functions/image/i-2/imagePartition.md) · function · `<T extends RasterImage>(image: T, size: number | readonly [number, number], offset?: number | readonly [number, number]): T[][]`
+- [`imagePerspectiveTransformation`](../reference/functions/functions/image/i-2/imagePerspectiveTransformation.md) · function · `<T extends RasterImage>(image: T, matrix: readonly (readonly number[])[], options?: ImageTransformationOptions): T`
+- [`imageReflect`](../reference/functions/functions/image/i-2/imageReflect.md) · function · `<T extends RasterImage>(image: T, reflection?: 'topBottom' | 'leftRight' | 'topLeft' | 'topRight'): T`
+- [`imageResize`](../reference/functions/functions/image/i-2/imageResize.md) · function · `<T extends RasterImage>(image: T, size: number | readonly [number, number], options?: ImageResizeOptions): T`
+- [`imageScan`](../reference/functions/functions/image/i-2/imageScan.md) · function · `(fn: (pixel: PixelData, position: [number, number]) => void, img: RasterImage): void`
+- [`imageSubtract`](../reference/functions/functions/image/i-2/imageSubtract.md) · function · `(img: RasterImage, ...others: readonly (number | readonly number[] | RasterImage)[]): RasterImage`
+- [`imageTake`](../reference/functions/functions/image/i-3/imageTake.md) · function · `<T extends RasterImage>(image: T, rows: TakeRange, columns?: TakeRange): T`
+- [`imageTransformation`](../reference/functions/functions/image/i-3/imageTransformation.md) · function · `<T extends RasterImage>(image: T, map: PositionMap, options?: ImageTransformationOptions): T`
+- [`imageTrim`](../reference/functions/functions/image/i-3/imageTrim.md) · function · `<T extends RasterImage>(image: T, positions: readonly (readonly [number, number])[], margin?: number, padding?: ImagePadding): T`
+- [`imageType`](../reference/functions/functions/image/i-3/imageType.md) · function · `(img: ImageObject | RasterImage): ImageStorageType`
+- [`imageValue`](../reference/functions/functions/image/i-3/imageValue.md) · function · `(img: RasterImage, positions: PixelPosition, options?: ImageValueOptions): PixelData`
+- [`imageValuePositions`](../reference/functions/functions/image/i-3/imageValuePositions.md) · function · `(img: RasterImage, value: PixelData | 'min' | 'max', distance?: number): [number, number][]`
+- [`inpaint`](../reference/functions/functions/image/i-5/inpaint.md) · function · `<T extends RasterImage>(image: T, region: Image2D, options?: InpaintOptions): T`
+- [`laplacianGaussianFilter`](../reference/functions/functions/image/k-l/laplacianGaussianFilter.md) · function · `<T extends RasterImage>(image: T, radius: number, sigma?: number): T`
+- [`lighter`](../reference/functions/functions/image/k-l/lighter.md) · function · `(color: NDImage, f?: number): NDImage`
+- [`nonlocalMeansFilter`](../reference/functions/functions/image/n-q/nonlocalMeansFilter.md) · function · `<T extends RasterImage>(image: T, radius?: number, noise?: number, options?: NonlocalMeansOptions): T`
+- [`peronaMalikFilter`](../reference/functions/functions/image/n-q/peronaMalikFilter.md) · function · `<T extends RasterImage>(image: T, time?: number, k?: number): T`
+- [`pixelValue`](../reference/functions/functions/image/n-q/pixelValue.md) · function · `(img: RasterImage, positions: PixelPosition): PixelData`
+- [`pixelValuePositions`](../reference/functions/functions/image/n-q/pixelValuePositions.md) · function · `(img: RasterImage, value: PixelData, distance?: number): [number, number][]`
+- [`randomImage`](../reference/functions/functions/image/r/randomImage.md) · function · `(distribution?: RandomImageDistribution, size?: number | readonly [number, number], options?: RandomImageOptions): RasterImage`
+- [`rangeFilter`](../reference/functions/functions/image/r/rangeFilter.md) · function · `<T extends FilterableData>(data: T, radius?: number): T`
+- [`removeAlphaChannel`](../reference/functions/functions/image/r/removeAlphaChannel.md) · function · `(image: RasterImage, background?: number | readonly number[]): RasterImage`
+- [`removeBackground`](../reference/functions/functions/image/r/removeBackground.md) · function · `(image: RasterImage, options?: RemoveBackgroundOptions): RasterImage`
+- [`replaceImageValue`](../reference/functions/functions/image/r/replaceImageValue.md) · function · `<T extends RasterImage>(img: T, positions: PixelPosition | readonly PixelPosition[], value: PixelData): T`
+- [`replacePixelValue`](../reference/functions/functions/image/r/replacePixelValue.md) · function · `<T extends RasterImage>(img: T, positions: PixelPosition | readonly PixelPosition[], value: PixelData): T`
+- [`setAlphaChannel`](../reference/functions/functions/image/s-v/setAlphaChannel.md) · function · `(image: RasterImage, alpha?: number | Image2D): RasterImage`
+- [`sharpen`](../reference/functions/functions/image/s-v/sharpen.md) · function · `<T extends RasterImage>(image: T, radius?: number, amount?: number): T`
+- [`standardDeviationFilter`](../reference/functions/functions/image/s-v/standardDeviationFilter.md) · function · `<T extends FilterableData>(data: T, radius?: number): T`
+- [`thumbnail`](../reference/functions/functions/image/s-v/thumbnail.md) · function · `<T extends RasterImage>(image: T, size?: number, options?: ImageResizeOptions): T`
+
+### img-rank (17)
+
+- [`entropyfilt`](../reference/functions/functions/image/d-e/entropyfilt.md) · function · `(image: Image2D, nhood?: Image2D): Image2D`
+- [`imbilatfilt`](../reference/functions/functions/image/i-3/imbilatfilt.md) · function · `(image: Image2D, degreeOfSmoothing?: number, spatialSigma?: number, options?: ImbilatfiltOptions): Image2D`
+- [`imdiffuseest`](../reference/functions/functions/image/i-3/imdiffuseest.md) · function · `(image: Image2D, options?: ImdiffuseestOptions): ImdiffuseestResult`
+- [`imdiffusefilt`](../reference/functions/functions/image/i-3/imdiffusefilt.md) · function · `(image: Image2D, options?: ImdiffusefiltOptions): Image2D`
+- [`imguidedfilter`](../reference/functions/functions/image/i-4/imguidedfilter.md) · function · `(image: Image2D, guidance?: Image2D, options?: ImguidedfilterOptions): Image2D`
+- [`imnlmfilt`](../reference/functions/functions/image/i-4/imnlmfilt.md) · function · `(image: Image2D, options?: ImnlmfiltOptions): Image2D`
+- [`medfilt2`](../reference/functions/functions/image/m/medfilt2.md) · function · `(image: Image2D, windowSize?: number | readonly [number, number], padding?: MatlabPadOption): Image2D`
+- [`medfilt3`](../reference/functions/functions/image/m/medfilt3.md) · function · `(volume: Image3D, windowSize?: number | readonly [number, number, number], padding?: MatlabPadOption): Image3D`
+- [`medianFilter`](../reference/functions/functions/image/m/medianFilter.md) · function · `(input: NDImage, sizeOrOptions?: number | readonly number[] | MedianFilterOptions, options?: MedianFilterOptions): NDImage`
+- [`modefilt`](../reference/functions/functions/image/m/modefilt.md) · function · `(image: Image2D, filterSize?: number | readonly [number, number], options?: ModefiltOptions): Image2D`
+- [`nlfilter`](../reference/functions/functions/image/n-q/nlfilter.md) · function · `(image: Image2D, blockSize: number | readonly [number, number], fun: (block: Image2D) => number): Image2D`
+- [`ordfilt2`](../reference/functions/functions/image/n-q/ordfilt2.md) · function · `(image: Image2D, order: number, domain: Image2D, options?: Ordfilt2Options): Image2D`
+- [`rangefilt`](../reference/functions/functions/image/r/rangefilt.md) · function · `(image: Image2D, nhood?: Image2D): Image2D`
+- [`roifilt2`](../reference/functions/functions/image/r/roifilt2.md) · function · `(kernel: Image2D, image: Image2D, mask: Image2D): Image2D`
+- [`stdfilt`](../reference/functions/functions/image/s-v/stdfilt.md) · function · `(image: Image2D, nhood?: Image2D): Image2D`
+- [`wiener2`](../reference/functions/functions/image/w-y/wiener2.md) · function · `(image: Image2D, nhood?: number | readonly [number, number], noise?: number): Image2D`
+- [`wiener2d`](image.md) · alias · `(image: Image2D, nhood?: number | readonly [number, number], noise?: number): Image2D`
+
+### img-regions (29)
+
+- [`bottomHatTransform`](../reference/functions/functions/image/b-1/bottomHatTransform.md) · function · `<T extends RasterImage>(image: T, kernel?: StructuringKernel): T`
+- [`bwpropfilt3`](../reference/functions/functions/image/b-1/bwpropfilt3.md) · function · `(bw: Image3D, property: VolumeRegionProperty, rangeOrN: number | readonly [number, number], options?: Bwpropfilt3Options): Image3D`
+- [`bwvolumefilt`](../reference/functions/functions/image/b-2/bwvolumefilt.md) · function · `(bw: Image3D, rangeOrN: number | readonly [number, number], options?: VolumeFilterOptions): Image3D`
+- [`chanVeseBinarize`](../reference/functions/functions/image/c/chanVeseBinarize.md) · function · `(image: RasterImage, options?: ChanVeseOptions): Image2D`
+- [`closing`](../reference/functions/functions/image/c/closing.md) · function · `<T extends RasterImage>(image: T, kernel?: StructuringKernel): T`
+- [`dilation`](../reference/functions/functions/image/d-e/dilation.md) · function · `<T extends RasterImage>(image: T, kernel?: StructuringKernel): T`
+- [`erosion`](../reference/functions/functions/image/d-e/erosion.md) · function · `<T extends RasterImage>(image: T, kernel?: StructuringKernel): T`
+- [`fillingTransform`](../reference/functions/functions/image/f/fillingTransform.md) · function · `<T extends RasterImage>(image: T, depthOrMarker?: number | Image2D, options?: CornerNeighborsOptions): T`
+- [`findThreshold`](../reference/functions/functions/image/f/findThreshold.md) · function · `(image: RasterImage, method?: FindThresholdMethod): number`
+- [`hitMissTransform`](../reference/functions/functions/image/h/hitMissTransform.md) · function · `(image: Image2D, kernel: Image2D): Image2D`
+- [`imageForestingComponents`](../reference/functions/functions/image/i-2/imageForestingComponents.md) · function · `(image: RasterImage, markers?: Image2D): Image2D`
+- [`imageMesh`](../reference/functions/functions/image/i-2/imageMesh.md) · function · `(image: Image2D, options?: ImageMeshOptions): ImageMeshResult`
+- [`imageSegmentationComponents`](../reference/functions/functions/image/i-2/imageSegmentationComponents.md) · function · `(image: RasterImage, options?: ImageSegmentationOptions): Image2D`
+- [`imageSegmentationFilter`](../reference/functions/functions/image/i-2/imageSegmentationFilter.md) · function · `<T extends RasterImage>(image: T, marker: Image2D, options?: ImageSegmentationOptions & { labels?: Image2D; background?: number; }): T`
+- [`inverseDistanceTransform`](../reference/functions/functions/image/i-5/inverseDistanceTransform.md) · function · `(distances: Image2D): Image2D`
+- [`localAdaptiveBinarize`](../reference/functions/functions/image/k-l/localAdaptiveBinarize.md) · function · `(image: RasterImage, radius: number, coefficients?: readonly [number, number, number]): Image2D`
+- [`morphologicalBinarize`](../reference/functions/functions/image/m/morphologicalBinarize.md) · function · `(image: RasterImage, thresholds?: number | readonly [number, number], options?: CornerNeighborsOptions): Image2D`
+- [`morphologicalBranchPoints`](../reference/functions/functions/image/m/morphologicalBranchPoints.md) · function · `(image: Image2D): Image2D`
+- [`morphologicalComponents`](../reference/functions/functions/image/m/morphologicalComponents.md) · function · `(image: Image2D, threshold?: number, options?: MorphologicalComponentsOptions): Image2D`
+- [`morphologicalEulerNumber`](../reference/functions/functions/image/m/morphologicalEulerNumber.md) · function · `(image: Image2D, threshold?: number, options?: CornerNeighborsOptions): number`
+- [`morphologicalPerimeter`](../reference/functions/functions/image/m/morphologicalPerimeter.md) · function · `(image: Image2D, threshold?: number, options?: CornerNeighborsOptions): Image2D`
+- [`morphologicalTransform`](../reference/functions/functions/image/m/morphologicalTransform.md) · function · `(image: Image2D, rule: MorphologicalRule, n?: number): Image2D`
+- [`opening`](../reference/functions/functions/image/n-q/opening.md) · function · `<T extends RasterImage>(image: T, kernel?: StructuringKernel): T`
+- [`pruning`](../reference/functions/functions/image/n-q/pruning.md) · function · `(image: Image2D, n?: number): Image2D`
+- [`regionBinarize`](../reference/functions/functions/image/r/regionBinarize.md) · function · `(image: RasterImage, marker: Image2D, d: number, options?: CornerNeighborsOptions): Image2D`
+- [`selectComponents`](../reference/functions/functions/image/s-v/selectComponents.md) · function · `(labels: Image2D, criterion: ((properties: ComponentProperties) => boolean) | ComponentRankKey, n?: number): Image2D`
+- [`skeletonTransform`](../reference/functions/functions/image/s-v/skeletonTransform.md) · function · `(image: Image2D): Image2D`
+- [`thinning`](../reference/functions/functions/image/s-v/thinning.md) · function · `(image: Image2D, n?: number): Image2D`
+- [`topHatTransform`](../reference/functions/functions/image/s-v/topHatTransform.md) · function · `<T extends RasterImage>(image: T, kernel?: StructuringKernel): T`
+
+### img-spatial (15)
+
+- [`convolveND`](../reference/functions/functions/image/c/convolveND.md) · function · `(input: NDImage, weights: NDImage, options?: NDFilterOptions): NDImage`
+- [`correlateND`](../reference/functions/functions/image/c/correlateND.md) · function · `(input: NDImage, weights: NDImage, options?: NDFilterOptions): NDImage`
+- [`fibermetric`](../reference/functions/functions/image/f/fibermetric.md) · function · `(image: Image2D, thickness?: number | readonly number[], options?: FibermetricOptions): Image2D`
+- [`gaussianFilter`](../reference/functions/functions/image/g/gaussianFilter.md) · function · `(input: NDImage, sigma: number | readonly number[], options?: GaussianFilterOptions): NDImage`
+- [`gaussianFilter1d`](../reference/functions/functions/image/g/gaussianFilter1d.md) · function · `(input: NDImage, sigma: number, options?: GaussianFilter1dOptions): NDImage`
+- [`imboxfilt`](../reference/functions/functions/image/i-3/imboxfilt.md) · function · `(image: Image2D, filterSize?: number | readonly [number, number], options?: ImboxfiltOptions): Image2D`
+- [`imboxfilt3`](../reference/functions/functions/image/i-3/imboxfilt3.md) · function · `(volume: Image3D, filterSize?: number | readonly [number, number, number], options?: ImboxfiltOptions): Image3D`
+- [`imfilter`](../reference/functions/functions/image/i-4/imfilter.md) · function · `(image: NDImage, kernel: NDImage, options?: ImfilterOptions): NDImage`
+- [`imgaussfilt`](../reference/functions/functions/image/i-4/imgaussfilt.md) · function · `(image: Image2D, sigma?: number | readonly [number, number], options?: ImgaussfiltOptions): Image2D`
+- [`imgaussfilt3`](../reference/functions/functions/image/i-4/imgaussfilt3.md) · function · `(volume: Image3D, sigma?: number | readonly [number, number, number], options?: ImgaussfiltOptions): Image3D`
+- [`maxhessiannorm`](../reference/functions/functions/image/m/maxhessiannorm.md) · function · `(image: Image2D, options?: MaxHessianNormOptions): number`
+- [`ndConvolve`](../reference/functions/functions/image/n-q/ndConvolve.md) · function · `(input: NDImage, weights: NDImage, options?: NDFilterOptions): NDImage`
+- [`ndCorrelate`](../reference/functions/functions/image/n-q/ndCorrelate.md) · function · `(input: NDImage, weights: NDImage, options?: NDFilterOptions): NDImage`
+- [`sobel`](../reference/functions/functions/image/s-v/sobel.md) · function · `(input: NDImage, options?: SobelOptions): NDImage`
+- [`uniformFilter`](../reference/functions/functions/image/s-v/uniformFilter.md) · function · `(input: NDImage, size?: number | readonly number[], options?: UniformFilterOptions): NDImage`
+
+### img-transform (19)
+
+- [`dct2`](../reference/functions/functions/image/d-e/dct2.md) · function · `(image: Image2D, size?: readonly [number, number]): number[][]`
+- [`dctmtx`](../reference/functions/functions/image/d-e/dctmtx.md) · function · `(n: number): number[][]`
+- [`fan2para`](../reference/functions/functions/image/f/fan2para.md) · function · `(F: Image2D, D: number, options?: Fan2paraOptions): ParallelProjections`
+- [`fanbeam`](../reference/functions/functions/image/f/fanbeam.md) · function · `(image: Image2D, D: number, options?: FanbeamOptions): FanProjections`
+- [`fourierEllipsoid`](../reference/functions/functions/image/f/fourierEllipsoid.md) · function · `(input: NDImage, size: number | readonly number[], options?: FourierFilterOptions): NDImage`
+- [`fourierGaussian`](../reference/functions/functions/image/f/fourierGaussian.md) · function · `(input: NDImage, sigma: number | readonly number[], options?: FourierFilterOptions): NDImage`
+- [`fourierShift`](../reference/functions/functions/image/f/fourierShift.md) · function · `(input: NDImage | ComplexNDImage, shift: number | readonly number[], options?: FourierFilterOptions): ComplexNDImage`
+- [`fourierUniform`](../reference/functions/functions/image/f/fourierUniform.md) · function · `(input: NDImage, size: number | readonly number[], options?: FourierFilterOptions): NDImage`
+- [`hough`](../reference/functions/functions/image/h/hough.md) · function · `(bw: Image2D, options?: HoughOptions): HoughResult`
+- [`houghlines`](../reference/functions/functions/image/h/houghlines.md) · function · `(bw: Image2D, theta: readonly number[], rho: readonly number[], peaks: readonly (readonly [number, number])[], options?: HoughLinesOptions): HoughLine[]`
+- [`houghpeaks`](../reference/functions/functions/image/h/houghpeaks.md) · function · `(H: Image2D, numPeaks?: number, options?: HoughPeaksOptions): [number, number][]`
+- [`idct2`](../reference/functions/functions/image/i-1/idct2.md) · function · `(coefficients: Image2D, size?: readonly [number, number]): number[][]`
+- [`ifanbeam`](../reference/functions/functions/image/i-1/ifanbeam.md) · function · `(F: Image2D, D: number, options?: IfanbeamOptions): number[][]`
+- [`iradon`](../reference/functions/functions/image/i-5/iradon.md) · function · `(R: Image2D, theta?: number | readonly number[], options?: IradonOptions): number[][]`
+- [`iwave2d`](../reference/functions/functions/image/i-5/iwave2d.md) · function · `(coefficients: Image2D, n: number, options?: Wave2dOptions): number[][]`
+- [`para2fan`](../reference/functions/functions/image/n-q/para2fan.md) · function · `(P: Image2D, D: number, options?: Para2fanOptions): FanProjections`
+- [`radon`](../reference/functions/functions/image/r/radon.md) · function · `(image: Image2D, theta?: readonly number[]): RadonResult`
+- [`wave2d`](../reference/functions/functions/image/w-y/wave2d.md) · function · `(image: Image2D, n: number, options?: Wave2dOptions): number[][]`
+- [`wavescale`](../reference/functions/functions/image/w-y/wavescale.md) · function · `(image: Image2D, n: number, min: number, max: number, options?: Wave2dOptions): number[][]`
+
+### img-wolfram (7)
+
+- [`alphaChannel`](../reference/functions/functions/image/a/alphaChannel.md) · function · `(image: Image2D | Image3D): Image2D`
+- [`binarize`](../reference/functions/functions/image/b-1/binarize.md) · function · `(image: NDImage, spec?: number | readonly [number, number] | BinarizeMethod | ((v: number) => boolean)): NDImage`
+- [`edgeDetect`](../reference/functions/functions/image/d-e/edgeDetect.md) · function · `(image: Image2D, radius?: number, edgeThreshold?: number, options?: EdgeDetectOptions): Image2D`
+- [`imageAdjust`](../reference/functions/functions/image/i-1/imageAdjust.md) · function · `(image: NDImage, adjustment?: number | readonly [number, number] | readonly [number, number, number], inRange?: readonly [number, number], outRange?: readonly [number, number]): NDImage`
+- [`imagePeriodogram`](../reference/functions/functions/image/i-2/imagePeriodogram.md) · function · `(image: Image2D, options?: ImagePeriodogramOptions): Image2D`
+- [`imageRotate`](../reference/functions/functions/image/i-2/imageRotate.md) · function · `(image: Image2D, theta?: number, options?: ImageRotateOptions): Image2D`
+- [`threshold`](../reference/functions/functions/image/s-v/threshold.md) · function · `(data: NDImage, spec?: number | ThresholdOptions): NDImage`
 
 ## @danielsimonjr/mathts-units
 

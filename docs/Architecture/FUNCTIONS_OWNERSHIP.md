@@ -4,7 +4,7 @@
 
 ## Package changes
 
-The importing package appears first in each dependency below. The functions package depends on signal, statistics, matrix, units and GPU. None of these packages imports functions at runtime. Geometry already owns its implementations and keeps the existing public re-export through `functions/src/geometry/index.ts`.
+The importing package appears first in each dependency below. The functions package depends on image, signal, statistics, matrix, units and GPU. None of these packages imports functions at runtime. Geometry already owns its implementations and keeps the existing public re-export through `functions/src/geometry/index.ts`.
 
 ### #3101 · Signal processing
 
@@ -216,9 +216,9 @@ Under `functions/tests/special/`, check low-order closed forms, Miller recurrenc
 
 ### #3125 · Image processing
 
-**Keep image operators and their public signatures in functions.** Share computational primitives with signal through #3101. The internal signal barrel provides `fftExactFloat64` for `image/img-core/fft-nd.ts` and edge tapering, `getWaveletFilters` for `image/img-transform/wavelet-2d.ts`, and `interp1` plus the `Interp1Method` type for Radon backprojection. These are internal interfaces. Keep the image-specific shape handling and filter conventions with the operators. Camera and model dependencies remain a separate decision in #2980.
+The `image/` workspace owns image operators, their options and their tests. The functions entry re-exports `@danielsimonjr/mathts-image` directly. The standalone package uses the signal workspace for shared FFTs, wavelet filters, interpolation, shape checks and boundary handling. Geometry provides convex hulls, matrix provides allocation checks, and core provides the scalar Bessel kernel. Camera and model dependencies remain a separate decision in #2980.
 
-Under `functions/tests/image/`, `parity-1671/kernels-and-deconv.test.ts` compares Wiener deconvolution with NumPy. `parity-1674/transform-edges.test.ts` checks the DCT round trip, disc reconstruction and rejection of an invalid interpolation option. `parity-1675/mathcad-edges.test.ts` checks Haar energy. Before moving backprojection, add explicit comparisons for nearest, PCHIP, cubic and spline interpolation alongside the default linear path.
+Under `image/tests/`, `parity-1671/kernels-and-deconv.test.ts` compares Wiener deconvolution with NumPy. `parity-1674/transform-edges.test.ts` covers Radon backprojection and the DCT round trip. `parity-1675/mathcad-edges.test.ts` checks Haar energy. `functions/tests/image/image.test.ts` verifies the functions entry alongside host operations. Packed consumer tests check that the standalone package loads without functions.
 
 ### #3126 · Algebra factories
 

@@ -147,6 +147,7 @@
         "@danielsimonjr/mathts-expression": "^0.16.1",
         "@danielsimonjr/mathts-geometry": "^0.3.0",
         "@danielsimonjr/mathts-gpu": "^0.5.1",
+        "@danielsimonjr/mathts-image": "^0.1.0",
         "@danielsimonjr/mathts-matrix": "^0.16.1",
         "@danielsimonjr/mathts-parallel": "^0.14.1",
         "@danielsimonjr/mathts-signal": "^0.3.0",
@@ -185,6 +186,22 @@
       "devDependencies": {
         "@types/node": "^26.4.0",
         "@webgpu/types": "^0.1.72",
+        "tsdown": "^0.23.0",
+        "typescript": "^7.0.2",
+        "vitest": "^5.0.0",
+      },
+    },
+    "image": {
+      "name": "@danielsimonjr/mathts-image",
+      "version": "0.1.0",
+      "dependencies": {
+        "@danielsimonjr/mathts-core": "^0.33.1",
+        "@danielsimonjr/mathts-geometry": "^0.3.0",
+        "@danielsimonjr/mathts-matrix": "^0.16.1",
+        "@danielsimonjr/mathts-signal": "^0.3.0",
+      },
+      "devDependencies": {
+        "@types/node": "^26.4.0",
         "tsdown": "^0.23.0",
         "typescript": "^7.0.2",
         "vitest": "^5.0.0",
@@ -469,6 +486,8 @@
     "@danielsimonjr/mathts-geometry": ["@danielsimonjr/mathts-geometry@workspace:geometry"],
 
     "@danielsimonjr/mathts-gpu": ["@danielsimonjr/mathts-gpu@workspace:gpu"],
+
+    "@danielsimonjr/mathts-image": ["@danielsimonjr/mathts-image@workspace:image"],
 
     "@danielsimonjr/mathts-linalg": ["@danielsimonjr/mathts-linalg@workspace:linalg"],
 

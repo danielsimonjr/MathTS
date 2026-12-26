@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-objects/image-warps.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/image-warps.ts)
+**Source:** [`image/src/img-objects/image-warps.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/image-warps.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-imageTransformation<T extends RasterImage>(image: T, map: PositionMap, options: ImageTransformationOptions = {}): T
+imageTransformation<T extends RasterImage>(image: T, map: PositionMap, options?: ImageTransformationOptions): T
 ```
 
 **See Also:** [`imageForwardTransformation`](../i-2/imageForwardTransformation.md) · [`imagePerspectiveTransformation`](../i-2/imagePerspectiveTransformation.md)

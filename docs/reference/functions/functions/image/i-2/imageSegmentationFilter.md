@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-regions/segmentation-components.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-regions/segmentation-components.ts)
+**Source:** [`image/src/img-regions/segmentation-components.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-regions/segmentation-components.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-imageSegmentationFilter<T extends RasterImage>(image: T, marker: Image2D, options: ImageSegmentationOptions & { labels?: Image2D; background?: number } = {}): T
+imageSegmentationFilter<T extends RasterImage>(image: T, marker: Image2D, options?: ImageSegmentationOptions & { labels?: Image2D; background?: number; }): T
 ```
 
 **See Also:** [`imageForestingComponents`](imageForestingComponents.md) · [`imageMesh`](imageMesh.md) · [`imageSegmentationComponents`](imageSegmentationComponents.md)

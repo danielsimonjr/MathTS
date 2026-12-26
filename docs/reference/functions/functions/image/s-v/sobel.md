@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-spatial/derivatives.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-spatial/derivatives.ts)
+**Source:** [`image/src/img-spatial/derivatives.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-spatial/derivatives.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-sobel(input: NDImage, options: SobelOptions = {}): NDImage
+sobel(input: NDImage, options?: SobelOptions): NDImage
 ```
 
 **See Also:** [`fibermetric`](../f/fibermetric.md) · [`maxhessiannorm`](../m/maxhessiannorm.md)

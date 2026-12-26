@@ -26,6 +26,7 @@
     "geometry",
     "statistics",
     "signal",
+    "image",
     "parallel",
     "workbook",
     "assembly",

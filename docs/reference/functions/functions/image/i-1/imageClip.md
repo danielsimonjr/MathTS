@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-objects/image-values.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/image-values.ts)
+**Source:** [`image/src/img-objects/image-values.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/image-values.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-imageClip<T extends RasterImage>(img: T, range: readonly [number, number] = [0, 1], replacement: readonly [number, number] = range): T
+imageClip<T extends RasterImage>(img: T, range?: readonly [number, number], replacement?: readonly [number, number]): T
 ```
 
 **See Also:** [`arrayComponents`](../a/arrayComponents.md) · [`colorRules`](../c/colorRules.md) · [`darker`](../d-e/darker.md) · [`image`](image.md) · [`imageAdd`](imageAdd.md) · [`imageApply`](imageApply.md) · [`imageApplyIndexed`](imageApplyIndexed.md) · [`imageMultiply`](../i-2/imageMultiply.md)

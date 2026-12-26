@@ -34,6 +34,7 @@ const SIDE_EFFECT_FREE = new Set([
   'geometry',
   'statistics',
   'signal',
+  'image',
   'gpu',
 ]);
 
@@ -74,7 +75,9 @@ function exportsHasPackageJson(pkg) {
   const exp = pkg.exports;
   if (!exp || typeof exp !== 'object') return false;
   const entry = exp['./package.json'];
-  return entry === './package.json' || (typeof entry === 'object' && entry?.default === './package.json');
+  return (
+    entry === './package.json' || (typeof entry === 'object' && entry?.default === './package.json')
+  );
 }
 
 /**
@@ -87,7 +90,9 @@ function entriesMissingDefault(pkg) {
   const exp = pkg.exports;
   if (!exp || typeof exp !== 'object') return [];
   return Object.entries(exp)
-    .filter(([, target]) => target && typeof target === 'object' && String(target.import).endsWith('.js'))
+    .filter(
+      ([, target]) => target && typeof target === 'object' && String(target.import).endsWith('.js')
+    )
     .filter(([, target]) => target.default !== target.import)
     .map(([sub]) => sub);
 }
@@ -133,7 +138,8 @@ for (const dir of dirs) {
   const files = new Set(Array.isArray(pkg.files) ? pkg.files : []);
   files.add('LICENSE');
   pkg.files = [...files];
-  if (!pkg.exports || typeof pkg.exports !== 'object') pkg.exports = { '.': { import: pkg.main, types: pkg.types } };
+  if (!pkg.exports || typeof pkg.exports !== 'object')
+    pkg.exports = { '.': { import: pkg.main, types: pkg.types } };
   pkg.exports['./package.json'] = './package.json';
   pkg.sideEffects = expectedSideEffects(dir);
   pkg.engines = { ...pkg.engines, node: NODE_ENGINE };

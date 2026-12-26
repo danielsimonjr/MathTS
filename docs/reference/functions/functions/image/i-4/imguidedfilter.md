@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-rank/edge-preserving.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-rank/edge-preserving.ts)
+**Source:** [`image/src/img-rank/edge-preserving.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-rank/edge-preserving.ts)
 
 **Surfaces:** functions export
 
@@ -13,7 +13,6 @@
 ```ts
 imguidedfilter(image: Image2D, guidance?: Image2D, options?: ImguidedfilterOptions): Image2D
 imguidedfilter(image: Image3D, guidance?: Image2D | Image3D, options?: ImguidedfilterOptions): Image3D
-imguidedfilter(image: Image2D | Image3D, guidance?: Image2D | Image3D, options: ImguidedfilterOptions = {}): Image2D | Image3D
 ```
 
 **See Also:** [`imbilatfilt`](../i-3/imbilatfilt.md) · [`imnlmfilt`](imnlmfilt.md)

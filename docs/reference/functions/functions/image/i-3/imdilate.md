@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-morph/strel-morph.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-morph/strel-morph.ts)
+**Source:** [`image/src/img-morph/strel-morph.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-morph/strel-morph.ts)
 
 **Surfaces:** functions export
 

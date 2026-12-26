@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-rank/anisotropic.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-rank/anisotropic.ts)
+**Source:** [`image/src/img-rank/anisotropic.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-rank/anisotropic.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-imdiffusefilt(image: Image2D, options: ImdiffusefiltOptions = {}): Image2D
+imdiffusefilt(image: Image2D, options?: ImdiffusefiltOptions): Image2D
 ```
 
 **See Also:** [`imdiffuseest`](imdiffuseest.md)

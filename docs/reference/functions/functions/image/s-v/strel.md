@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-morph/structuring.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-morph/structuring.ts)
+**Source:** [`image/src/img-morph/structuring.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-morph/structuring.ts)
 
 **Surfaces:** functions export
 
@@ -17,7 +17,6 @@ strel(shape: 'line', length: number, degrees: number): StructuringElement
 strel(shape: 'disk', radius: number, n?: 0 | 4 | 6 | 8): StructuringElement
 strel(shape: 'rectangle' | 'cuboid', size: readonly number[]): StructuringElement
 strel(shape: 'diamond' | 'octagon' | 'square' | 'cube' | 'sphere', size: number): StructuringElement
-strel(shape: 'arbitrary' | StrelShape | NDImage, param?: number | readonly number[] | NDImage, extra?: number): StructuringElement
 ```
 
 **See Also:** [`conndef`](../c/conndef.md) · [`generateBinaryStructure`](../g/generateBinaryStructure.md) · [`offsetstrel`](../n-q/offsetstrel.md)

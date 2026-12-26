@@ -20,8 +20,10 @@ import {
   missingSourceExports,
 } from '../generate-functions-reference.mjs';
 
-test('signal domain exports keep their layer alongside typed and factory FFTs', () => {
+test('workspace exports keep their image and signal layers alongside typed and factory FFTs', () => {
   const layers = functionLayers();
+  assert.equal(layers.get('gaussianFilter'), 'image');
+  assert.equal(layers.get('padarray'), 'image');
   assert.equal(layers.get('ac2poly'), 'signal');
   assert.equal(layers.get('rfft'), 'signal');
   assert.equal(layers.get('parallelFFT'), 'typed');
@@ -44,6 +46,13 @@ test('a name in the wrong workspace cannot mask a missing source export', () => 
     missingSourceExports(names, { functions: ['rfft'], signal: ['fft', 'ac2poly'] }, layers),
     ['fft', 'rfft']
   );
+});
+
+test('image names must appear in the image source surface even when signal implements them', () => {
+  const layers = new Map([['padarray', 'image']]);
+  const names = ['padarray'];
+  assert.deepEqual(missingSourceExports(names, { image: names }, layers), []);
+  assert.deepEqual(missingSourceExports(names, { functions: names, signal: names }, layers), names);
 });
 
 const doc = [

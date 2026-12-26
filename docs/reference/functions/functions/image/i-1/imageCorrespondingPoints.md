@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-features/feature-match.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-features/feature-match.ts)
+**Source:** [`image/src/img-features/feature-match.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-features/feature-match.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-imageCorrespondingPoints(first: RasterImage, second: RasterImage, options: CorrespondingPointsOptions = {}): [[number, number][], [number, number][]]
+imageCorrespondingPoints(first: RasterImage, second: RasterImage, options?: CorrespondingPointsOptions): [[number, number][], [number, number][]]
 ```
 
 **See Also:** [`imageAlign`](imageAlign.md) · [`imageStitch`](../i-2/imageStitch.md)

@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-spatial/box-uniform.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-spatial/box-uniform.ts)
+**Source:** [`image/src/img-spatial/box-uniform.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-spatial/box-uniform.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-uniformFilter(input: NDImage, size: number | readonly number[] = 3, options: UniformFilterOptions = {}): NDImage
+uniformFilter(input: NDImage, size?: number | readonly number[], options?: UniformFilterOptions): NDImage
 ```
 
 **See Also:** [`imboxfilt`](../i-3/imboxfilt.md) · [`imboxfilt3`](../i-3/imboxfilt3.md)

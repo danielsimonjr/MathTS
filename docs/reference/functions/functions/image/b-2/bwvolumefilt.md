@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-regions/volume-filters.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-regions/volume-filters.ts)
+**Source:** [`image/src/img-regions/volume-filters.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-regions/volume-filters.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-bwvolumefilt(bw: Image3D, rangeOrN: number | readonly [number, number], options: VolumeFilterOptions = {}): Image3D
+bwvolumefilt(bw: Image3D, rangeOrN: number | readonly [number, number], options?: VolumeFilterOptions): Image3D
 ```
 
 **See Also:** [`bwpropfilt3`](../b-1/bwpropfilt3.md)

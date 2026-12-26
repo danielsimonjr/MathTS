@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-ndimage/grey-tophat.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-ndimage/grey-tophat.ts)
+**Source:** [`image/src/img-ndimage/grey-tophat.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-ndimage/grey-tophat.ts)
 
 **Surfaces:** functions export
 
@@ -12,8 +12,7 @@
 
 ```ts
 iterateStructure(structure: NDImage, iterations: number): NDImage
-iterateStructure(structure: NDImage, iterations: number, origin: number | readonly number[]): { structure: NDImage; origin: number[] }
-iterateStructure(structure: NDImage, iterations: number, origin?: number | readonly number[]): NDImage | { structure: NDImage; origin: number[] }
+iterateStructure(structure: NDImage, iterations: number, origin: number | readonly number[]): { structure: NDImage; origin: number[]; }
 ```
 
 **See Also:** [`blackTophat`](../b-1/blackTophat.md) · [`whiteTophat`](../w-y/whiteTophat.md)

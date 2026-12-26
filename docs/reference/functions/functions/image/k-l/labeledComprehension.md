@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-label/labeling.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-label/labeling.ts)
+**Source:** [`image/src/img-label/labeling.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-label/labeling.ts)
 
 **Surfaces:** functions export
 
@@ -13,7 +13,6 @@
 ```ts
 labeledComprehension(input: NDImage, labels: NDImage | null, index: number | null, func: (values: number[], positions?: number[]) => number, defaultValue?: number, passPositions?: boolean): number
 labeledComprehension(input: NDImage, labels: NDImage | null, index: readonly number[], func: (values: number[], positions?: number[]) => number, defaultValue?: number, passPositions?: boolean): number[]
-labeledComprehension(input: NDImage, labels: NDImage | null, index: number | readonly number[] | null, func: (values: number[], positions?: number[]) => number, defaultValue: number = 0, passPositions: boolean = false): number | number[]
 ```
 
 **See Also:** [`findObjects`](../f/findObjects.md) · [`ndLabel`](../n-q/ndLabel.md) · [`sumLabels`](../s-v/sumLabels.md) · [`valueIndices`](../s-v/valueIndices.md)

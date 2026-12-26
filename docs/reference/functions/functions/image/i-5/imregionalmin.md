@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-morph/reconstruction.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-morph/reconstruction.ts)
+**Source:** [`image/src/img-morph/reconstruction.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-morph/reconstruction.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-imregionalmin(image: NDImage, conn: ImageConnectivity = 'maximal'): NDImage
+imregionalmin(image: NDImage, conn?: ImageConnectivity): NDImage
 ```
 
 **See Also:** [`imclearborder`](../i-3/imclearborder.md) · [`imextendedmax`](../i-3/imextendedmax.md) · [`imextendedmin`](../i-4/imextendedmin.md) · [`imfill`](../i-4/imfill.md) · [`imhmax`](../i-4/imhmax.md) · [`imhmin`](../i-4/imhmin.md) · [`imimposemin`](../i-4/imimposemin.md) · [`imkeepborder`](../i-4/imkeepborder.md)

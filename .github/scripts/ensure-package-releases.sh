@@ -35,7 +35,10 @@ if [ -n "${BEFORE_SHA:-}" ] && [[ "${BEFORE_SHA}" =~ ^[0-9a-f]{40}$ ]] && [ "${B
     echo "::error::BEFORE_SHA ${BEFORE_SHA} is not a commit in this checkout"
     exit 1
   fi
-  diff_out="$(git diff -U0 "${BEFORE_SHA}" HEAD -- ':(glob)**/package.json')"
+  # A new workspace can depend on changes still waiting in the version PR.
+  # Publish when an existing manifest changes version. Adding or removing a
+  # manifest alone must not send the pending workspace versions to npm.
+  diff_out="$(git diff --diff-filter=MR -U0 "${BEFORE_SHA}" HEAD -- ':(glob)**/package.json')"
   if printf '%s\n' "${diff_out}" | grep -E '^[+-][[:space:]]*"version":' >/dev/null; then
     bumped=true
   fi

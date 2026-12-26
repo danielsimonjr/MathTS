@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-objects/image-frames.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/image-frames.ts)
+**Source:** [`image/src/img-objects/image-frames.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/image-frames.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-setAlphaChannel(image: RasterImage, alpha: number | Image2D = 1): RasterImage
+setAlphaChannel(image: RasterImage, alpha?: number | Image2D): RasterImage
 ```
 
 **See Also:** [`borderDimensions`](../b-1/borderDimensions.md) · [`imageAssemble`](../i-1/imageAssemble.md) · [`imageCompose`](../i-1/imageCompose.md) · [`imageCrop`](../i-1/imageCrop.md) · [`imagePad`](../i-2/imagePad.md) · [`imagePartition`](../i-2/imagePartition.md) · [`imageReflect`](../i-2/imageReflect.md) · [`imageResize`](../i-2/imageResize.md)

@@ -690,6 +690,9 @@ function functionsPage(record) {
   }
   const owner = record.package;
   const category = record.category;
+  if (owner === 'image') {
+    return { ...record, package: 'functions', category: 'image' };
+  }
   if (owner === 'signal' && ['signal', 'typed', 'numeric', 'special', 'image'].includes(category)) {
     return { ...record, package: 'functions' };
   }

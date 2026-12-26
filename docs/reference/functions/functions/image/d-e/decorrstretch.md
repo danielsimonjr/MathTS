@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-enhance/contrast.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-enhance/contrast.ts)
+**Source:** [`image/src/img-enhance/contrast.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-enhance/contrast.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-decorrstretch(image: Image3D, options: DecorrstretchOptions = {}): Image3D
+decorrstretch(image: Image3D, options?: DecorrstretchOptions): Image3D
 ```
 
 **See Also:** [`imadjust`](../i-1/imadjust.md) · [`imadjustn`](../i-1/imadjustn.md) · [`imflatfield`](../i-4/imflatfield.md) · [`imsharpen`](../i-5/imsharpen.md) · [`stretchlim`](../s-v/stretchlim.md)

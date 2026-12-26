@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-morph/thinning-3d.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-morph/thinning-3d.ts)
+**Source:** [`image/src/img-morph/thinning-3d.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-morph/thinning-3d.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-bwskel(bw: NDImage, options: BwskelOptions = {}): NDImage
+bwskel(bw: NDImage, options?: BwskelOptions): NDImage
 ```
 
 **See Also:** [`bwmorph3`](../b-1/bwmorph3.md)

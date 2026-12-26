@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-mathimage/plane-morphology.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathimage/plane-morphology.ts)
+**Source:** [`image/src/img-mathimage/plane-morphology.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathimage/plane-morphology.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-grayErode(M: Image2D, element: Image2D, options: ElementOriginOptions = {}): number[][]
+grayErode(M: Image2D, element: Image2D, options?: ElementOriginOptions): number[][]
 ```
 
 **See Also:** [`grayClose`](grayClose.md) · [`grayDilate`](grayDilate.md) · [`grayOpen`](grayOpen.md) · [`imageClose`](../i-1/imageClose.md) · [`imageDilate`](../i-1/imageDilate.md) · [`imageErode`](../i-2/imageErode.md) · [`imageOpen`](../i-2/imageOpen.md) · [`imageSkeleton`](../i-2/imageSkeleton.md)

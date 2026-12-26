@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-wolfram/wolfram-image.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-wolfram/wolfram-image.ts)
+**Source:** [`image/src/img-wolfram/wolfram-image.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-wolfram/wolfram-image.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-imageAdjust(image: NDImage, adjustment?: number | readonly [number, number] | readonly [number, number, number], inRange?: readonly [number, number], outRange: readonly [number, number] = [0, 1]): NDImage
+imageAdjust(image: NDImage, adjustment?: number | readonly [number, number] | readonly [number, number, number], inRange?: readonly [number, number], outRange?: readonly [number, number]): NDImage
 ```
 
 **See Also:** [`alphaChannel`](../a/alphaChannel.md) · [`binarize`](../b-1/binarize.md) · [`edgeDetect`](../d-e/edgeDetect.md) · [`imagePeriodogram`](../i-2/imagePeriodogram.md) · [`imageRotate`](../i-2/imageRotate.md) · [`threshold`](../s-v/threshold.md)

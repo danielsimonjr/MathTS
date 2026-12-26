@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-ndimage/nd-derivatives.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-ndimage/nd-derivatives.ts)
+**Source:** [`image/src/img-ndimage/nd-derivatives.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-ndimage/nd-derivatives.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-genericGradientMagnitude(input: NDImage, derivative: AxisDerivative, options: NdDerivativeOptions = {}): NDImage
+genericGradientMagnitude(input: NDImage, derivative: AxisDerivative, options?: NdDerivativeOptions): NDImage
 ```
 
 **See Also:** [`gaussianGradientMagnitude`](gaussianGradientMagnitude.md) · [`gaussianLaplace`](gaussianLaplace.md) · [`genericLaplace`](genericLaplace.md) · [`ndLaplace`](../n-q/ndLaplace.md) · [`prewitt`](../n-q/prewitt.md)

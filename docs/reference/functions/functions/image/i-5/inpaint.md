@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-objects/inpainting.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-objects/inpainting.ts)
+**Source:** [`image/src/img-objects/inpainting.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-objects/inpainting.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-inpaint<T extends RasterImage>(image: T, region: Image2D, options: InpaintOptions = {}): T
+inpaint<T extends RasterImage>(image: T, region: Image2D, options?: InpaintOptions): T
 ```
 
 <!-- END GENERATED -->

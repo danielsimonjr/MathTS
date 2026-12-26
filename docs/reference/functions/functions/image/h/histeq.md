@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-enhance/histogram.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-enhance/histogram.ts)
+**Source:** [`image/src/img-enhance/histogram.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-enhance/histogram.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-histeq(image: Image2D, nOrHgram: number | readonly number[] = 64): Image2D
+histeq(image: Image2D, nOrHgram?: number | readonly number[]): Image2D
 ```
 
 **See Also:** [`adapthisteq`](../a/adapthisteq.md) · [`imhistmatch`](../i-4/imhistmatch.md) · [`imhistmatchn`](../i-4/imhistmatchn.md)

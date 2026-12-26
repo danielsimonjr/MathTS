@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-features/feature-detect.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-features/feature-detect.ts)
+**Source:** [`image/src/img-features/feature-detect.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-features/feature-detect.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-imageLines(image: Image2D, options: ImageLinesOptions = {}): ImageLine[]
+imageLines(image: Image2D, options?: ImageLinesOptions): ImageLine[]
 ```
 
 **See Also:** [`imageCorners`](../i-1/imageCorners.md) · [`imageKeypoints`](imageKeypoints.md)

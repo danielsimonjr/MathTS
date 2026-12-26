@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-rank/median-order.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-rank/median-order.ts)
+**Source:** [`image/src/img-rank/median-order.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-rank/median-order.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-ordfilt2(image: Image2D, order: number, domain: Image2D, options: Ordfilt2Options = {}): Image2D
+ordfilt2(image: Image2D, order: number, domain: Image2D, options?: Ordfilt2Options): Image2D
 ```
 
 **See Also:** [`medfilt2`](../m/medfilt2.md) · [`medfilt3`](../m/medfilt3.md) · [`medianFilter`](../m/medianFilter.md) · [`modefilt`](../m/modefilt.md)

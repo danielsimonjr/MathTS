@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-enhance/histogram.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-enhance/histogram.ts)
+**Source:** [`image/src/img-enhance/histogram.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-enhance/histogram.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-imhistmatchn(volume: NDImage, ref: NDImage, nBins: number = 64): NDImage
+imhistmatchn(volume: NDImage, ref: NDImage, nBins?: number): NDImage
 ```
 
 **See Also:** [`adapthisteq`](../a/adapthisteq.md) · [`histeq`](../h/histeq.md) · [`imhistmatch`](imhistmatch.md)

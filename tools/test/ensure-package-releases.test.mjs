@@ -237,6 +237,29 @@ test('a push with a pending changeset creates no tag and no release', (t) => {
   assert.match(result.stdout, /^HEAD=[0-9a-f]{40}$/m);
 });
 
+test('a new workspace waits for the version PR before triggering npm publication', (t) => {
+  const fixture = makeFixture(t);
+  fixture.write('packages/image/package.json', {
+    name: '@fixture/image',
+    version: '0.1.0',
+    dependencies: { '@fixture/a': '^1.0.0' },
+  });
+  fixture.addChangeset('image.md', '@fixture/image');
+  const feature = pushWithPendingChangeset(fixture);
+  const added = fixture.runRelease(fixture.initial);
+  assert.equal(added.status, 0, failure(added));
+  assert.match(added.githubOutput, /^versions_bumped=false$/m);
+
+  fixture.changesetVersion();
+  const image = JSON.parse(readFileSync(join(fixture.work, 'packages/image/package.json'), 'utf8'));
+  assert.equal(image.dependencies['@fixture/a'], '^1.0.1');
+  fixture.commit('chore: release packages');
+  const bumped = fixture.runRelease(feature);
+  assert.equal(bumped.status, 0, failure(bumped));
+  assert.match(bumped.githubOutput, /^versions_bumped=true$/m);
+  assert.ok(fixture.remoteTags().includes('@fixture/image@0.1.1'));
+});
+
 test('the push that merges the version PR tags the version commit and opens the release once', (t) => {
   const fixture = makeFixture(t);
   const feature = pushWithPendingChangeset(fixture);

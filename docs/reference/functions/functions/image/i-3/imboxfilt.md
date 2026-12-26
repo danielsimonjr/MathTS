@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-spatial/box-uniform.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-spatial/box-uniform.ts)
+**Source:** [`image/src/img-spatial/box-uniform.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-spatial/box-uniform.ts)
 
 **Surfaces:** functions export
 
@@ -13,7 +13,6 @@
 ```ts
 imboxfilt(image: Image2D, filterSize?: number | readonly [number, number], options?: ImboxfiltOptions): Image2D
 imboxfilt(image: Image3D, filterSize?: number | readonly [number, number], options?: ImboxfiltOptions): Image3D
-imboxfilt(image: Image2D | Image3D, filterSize: number | readonly [number, number] = 3, options: ImboxfiltOptions = {}): Image2D | Image3D
 ```
 
 **See Also:** [`imboxfilt3`](imboxfilt3.md) · [`uniformFilter`](../s-v/uniformFilter.md)

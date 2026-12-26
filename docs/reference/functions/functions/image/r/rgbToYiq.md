@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-mathcad/color-spaces.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-mathcad/color-spaces.ts)
+**Source:** [`image/src/img-mathcad/color-spaces.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-mathcad/color-spaces.ts)
 
 **Surfaces:** functions export
 

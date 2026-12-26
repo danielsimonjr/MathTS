@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-spatial/gaussian.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-spatial/gaussian.ts)
+**Source:** [`image/src/img-spatial/gaussian.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-spatial/gaussian.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-imgaussfilt3(volume: Image3D, sigma: number | readonly [number, number, number] = 0.5, options: ImgaussfiltOptions = {}): Image3D
+imgaussfilt3(volume: Image3D, sigma?: number | readonly [number, number, number], options?: ImgaussfiltOptions): Image3D
 ```
 
 **See Also:** [`gaussianFilter`](../g/gaussianFilter.md) · [`gaussianFilter1d`](../g/gaussianFilter1d.md) · [`imgaussfilt`](imgaussfilt.md)

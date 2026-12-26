@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-spatial/nd-convolve.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-spatial/nd-convolve.ts)
+**Source:** [`image/src/img-spatial/nd-convolve.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-spatial/nd-convolve.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-ndConvolve(input: NDImage, weights: NDImage, options: NDFilterOptions = {}): NDImage
+ndConvolve(input: NDImage, weights: NDImage, options?: NDFilterOptions): NDImage
 ```
 
 **See Also:** [`convolveND`](../c/convolveND.md) · [`correlateND`](../c/correlateND.md) · [`imfilter`](../i-4/imfilter.md) · [`ndCorrelate`](ndCorrelate.md)

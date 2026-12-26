@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-ndimage/line-filters.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-ndimage/line-filters.ts)
+**Source:** [`image/src/img-ndimage/line-filters.ts`](https://github.com/danielsimonjr/MathTS/blob/main/image/src/img-ndimage/line-filters.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-genericFilter1d(input: NDImage, fn: LineFilterFunction, filterSize: number, options: LineFilterOptions = {}): NDImage
+genericFilter1d(input: NDImage, fn: LineFilterFunction, filterSize: number, options?: LineFilterOptions): NDImage
 ```
 
 **See Also:** [`convolve1d`](../c/convolve1d.md) · [`correlate1d`](../c/correlate1d.md) · [`maximumFilter1d`](../m/maximumFilter1d.md) · [`minimumFilter1d`](../m/minimumFilter1d.md) · [`uniformFilter1d`](../s-v/uniformFilter1d.md)
