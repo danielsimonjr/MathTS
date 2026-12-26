@@ -29,6 +29,7 @@ function check(items) {
   );
 }
 
+/** Replay a supported inequality witness or report that no certificate was supplied. */
 export function checkInequality(raw) {
   const item = toLeanInequality(raw);
   return item ? check([item]) : 'no certificate';
