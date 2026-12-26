@@ -1,7 +1,7 @@
 {
   "name": "@danielsimonjr/mathts-algebra",
   "version": "0.1.0",
-  "description": "Exact Laurent polynomials and symmetric quantum integers for MathTS",
+  "description": "Exact Laurent polynomials, quantum integers, Young tableaux and finite posets for MathTS",
   "author": "Daniel Simon Jr.",
   "license": "MIT",
   "type": "module",

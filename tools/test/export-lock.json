@@ -74601,10 +74601,16 @@
   },
   "@danielsimonjr/mathts-algebra": {
     ".": {
+      "FinitePoset": {
+        "kind": "type"
+      },
       "LaurentPolynomial": {
         "kind": "type"
       },
       "LaurentTerm": {
+        "kind": "type"
+      },
+      "YoungTableau": {
         "kind": "type"
       },
       "addLaurent": {
@@ -74616,10 +74622,25 @@
       "evaluateLaurent": {
         "kind": "function"
       },
+      "finitePoset": {
+        "kind": "function"
+      },
       "formatLaurent": {
         "kind": "function"
       },
+      "hookLengths": {
+        "kind": "function"
+      },
+      "inverseRsk": {
+        "kind": "function"
+      },
+      "kostkaNumber": {
+        "kind": "function"
+      },
       "laurent": {
+        "kind": "function"
+      },
+      "littlewoodRichardson": {
         "kind": "function"
       },
       "multiplyLaurent": {
@@ -74632,6 +74653,21 @@
         "kind": "function"
       },
       "quantumInteger": {
+        "kind": "function"
+      },
+      "rsk": {
+        "kind": "function"
+      },
+      "schurPolynomial": {
+        "kind": "function"
+      },
+      "semistandardTableaux": {
+        "kind": "function"
+      },
+      "standardTableauCount": {
+        "kind": "function"
+      },
+      "standardTableaux": {
         "kind": "function"
       },
       "subtractLaurent": {

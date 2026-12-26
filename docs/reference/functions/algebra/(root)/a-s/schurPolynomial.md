@@ -1,0 +1,43 @@
+# schurPolynomial
+
+<!-- BEGIN GENERATED (tools/function-pages/generate-function-pages.mjs) -->
+
+**Package:** [`@danielsimonjr/mathts-algebra`](https://www.npmjs.com/package/@danielsimonjr/mathts-algebra)
+
+**Source:** [`algebra/src/tableaux.ts`](https://github.com/danielsimonjr/MathTS/blob/main/algebra/src/tableaux.ts)
+
+**Surfaces:** package root
+
+**Usage**
+
+```ts
+schurPolynomial(shape: readonly number[], variables: readonly string[]): LaurentPolynomial
+```
+
+**See Also:** [`hookLengths`](hookLengths.md) · [`inverseRsk`](inverseRsk.md) · [`kostkaNumber`](kostkaNumber.md) · [`littlewoodRichardson`](littlewoodRichardson.md) · [`rsk`](rsk.md) · [`semistandardTableaux`](semistandardTableaux.md) · [`standardTableauCount`](standardTableauCount.md) · [`standardTableaux`](standardTableaux.md)
+<!-- END GENERATED -->
+
+Expand a Schur polynomial in a specified list of variables.
+
+## Details
+
+Each semistandard tableau contributes one monomial. The exponent of each variable counts the occurrences of its letter. The result is a Laurent polynomial with nonnegative exponents. Supply 1 through 32 distinct variable names and at most 32 cells. The search stops above 100,000 states.
+
+## Examples
+
+### Basic Examples
+
+```ts
+const s = schurPolynomial([2, 1], ['x', 'y']);
+formatLaurent(s); // => 'x^2*y + x*y^2'
+```
+
+### Properties and Relations
+
+Setting every variable to one counts the tableaux in that alphabet.
+
+```ts
+const s = schurPolynomial([2, 1], ['x', 'y']);
+evaluateLaurent(s, [1n, 1n]).toFraction(); // => '2'
+semistandardTableaux([2, 1], 2).length; // => 2
+```

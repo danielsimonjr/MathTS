@@ -542,6 +542,6 @@ Regenerate: `repo-tools map . --out=<dir>` · Check: `repo-tools check . --docs=
 | ------------ | ----- | ------------------------------------------------------------------------------------------------------------ |
 | totalModules | 6     | `repo-tools map . --out=<tmp>`, `statistics` of its dependency-graph.json; `repo-tools check` fails on drift |
 
-## Exact Laurent arithmetic
+## Exact algebra and combinatorics
 
-`@danielsimonjr/mathts-algebra` depends only on core for Fraction. It keeps sparse Laurent polynomials separate from the existing functions factories. See the [API](../api/algebra.md).
+`@danielsimonjr/mathts-algebra` depends only on core for Fraction. Schur functions use sparse Laurent polynomials. Young tableaux and finite orders need no external dependencies. The existing functions factories stay in their own package. See the [API](../api/algebra.md).

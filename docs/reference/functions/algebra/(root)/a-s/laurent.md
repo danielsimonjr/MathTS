@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-algebra`](https://www.npmjs.com/package/@danielsimonjr/mathts-algebra)
 
-**Source:** [`algebra/src/index.ts`](https://github.com/danielsimonjr/MathTS/blob/main/algebra/src/index.ts)
+**Source:** [`algebra/src/laurent.ts`](https://github.com/danielsimonjr/MathTS/blob/main/algebra/src/laurent.ts)
 
 **Surfaces:** package root
 

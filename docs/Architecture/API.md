@@ -1241,4 +1241,4 @@ Regenerate: `repo-tools map . --out=<dir>` · Check: `repo-tools check . --docs=
 
 ## Algebra
 
-The [algebra package](../api/algebra.md) exposes ten functions for exact Laurent arithmetic and symmetric quantum numbers. Import it directly from `@danielsimonjr/mathts-algebra`.
+The [algebra package](../api/algebra.md) exposes exact Laurent arithmetic, symmetric quantum numbers, Young tableaux, Schur polynomials and finite posets. Import it directly from `@danielsimonjr/mathts-algebra`.

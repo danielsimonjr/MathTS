@@ -11,7 +11,7 @@
 > under docs/reference/functions when one exists, otherwise to the package docs
 > page.
 
-Totals: **12,808** entries across 27 indexed surfaces. Excluded: 546 `create*` DI factories, 24 namespace aggregates, 1 `default` re-exports.
+Totals: **12,818** entries across 27 indexed surfaces. Excluded: 546 `create*` DI factories, 24 namespace aggregates, 1 `default` re-exports.
 
 ## @danielsimonjr/mathts-core
 
@@ -9912,21 +9912,31 @@ Root exports: 341. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 
 ## @danielsimonjr/mathts-algebra
 
-Exact Laurent polynomials and quantum integers
+Laurent arithmetic, tableaux and finite posets
 
-Root exports: 10. Excluded here: 0 `create*` DI factories, 0 namespace aggregates, 0 `default` re-exports.
+Root exports: 20. Excluded here: 0 `create*` DI factories, 0 namespace aggregates, 0 `default` re-exports.
 
-### (root) (10)
+### (root) (20)
 
 - [`addLaurent`](<../reference/functions/algebra/(root)/a-s/addLaurent.md>) · function · `(a: LaurentPolynomial, b: LaurentPolynomial): LaurentPolynomial`
 - [`divideLaurentExact`](<../reference/functions/algebra/(root)/a-s/divideLaurentExact.md>) · function · `(a: LaurentPolynomial, b: LaurentPolynomial, ring?: 'Z' | 'Q'): LaurentPolynomial`
 - [`evaluateLaurent`](<../reference/functions/algebra/(root)/a-s/evaluateLaurent.md>) · function · `(a: LaurentPolynomial, values: readonly (bigint | Fraction)[]): Fraction`
+- [`finitePoset`](<../reference/functions/algebra/(root)/a-s/finitePoset.md>) · function · `(size: number, relations: readonly (readonly [number, number])[]): FinitePoset`
 - [`formatLaurent`](<../reference/functions/algebra/(root)/a-s/formatLaurent.md>) · function · `(a: LaurentPolynomial): string`
+- [`hookLengths`](<../reference/functions/algebra/(root)/a-s/hookLengths.md>) · function · `(shape: readonly number[]): number[][]`
+- [`inverseRsk`](<../reference/functions/algebra/(root)/a-s/inverseRsk.md>) · function · `(insertion: YoungTableau, recording: YoungTableau): { top: number[]; bottom: number[]; }`
+- [`kostkaNumber`](<../reference/functions/algebra/(root)/a-s/kostkaNumber.md>) · function · `(shape: readonly number[], weight: readonly number[]): bigint`
 - [`laurent`](<../reference/functions/algebra/(root)/a-s/laurent.md>) · function · `(variables: readonly string[], terms: Iterable<LaurentTerm>): LaurentPolynomial`
+- [`littlewoodRichardson`](<../reference/functions/algebra/(root)/a-s/littlewoodRichardson.md>) · function · `(left: readonly number[], right: readonly number[], outer: readonly number[]): bigint`
 - [`multiplyLaurent`](<../reference/functions/algebra/(root)/a-s/multiplyLaurent.md>) · function · `(a: LaurentPolynomial, b: LaurentPolynomial): LaurentPolynomial`
 - [`quantumBinomial`](<../reference/functions/algebra/(root)/a-s/quantumBinomial.md>) · function · `(n: number, k: number): LaurentPolynomial`
 - [`quantumFactorial`](<../reference/functions/algebra/(root)/a-s/quantumFactorial.md>) · function · `(n: number): LaurentPolynomial`
 - [`quantumInteger`](<../reference/functions/algebra/(root)/a-s/quantumInteger.md>) · function · `(n: number): LaurentPolynomial`
+- [`rsk`](<../reference/functions/algebra/(root)/a-s/rsk.md>) · function · `(first: readonly number[], second?: readonly number[]): { insertion: number[][]; recording: number[][]; }`
+- [`schurPolynomial`](<../reference/functions/algebra/(root)/a-s/schurPolynomial.md>) · function · `(shape: readonly number[], variables: readonly string[]): LaurentPolynomial`
+- [`semistandardTableaux`](<../reference/functions/algebra/(root)/a-s/semistandardTableaux.md>) · function · `(shape: readonly number[], alphabet: number): number[][][]`
+- [`standardTableauCount`](<../reference/functions/algebra/(root)/a-s/standardTableauCount.md>) · function · `(shape: readonly number[]): bigint`
+- [`standardTableaux`](<../reference/functions/algebra/(root)/a-s/standardTableaux.md>) · function · `(shape: readonly number[]): number[][][]`
 - [`subtractLaurent`](<../reference/functions/algebra/(root)/a-s/subtractLaurent.md>) · function · `(a: LaurentPolynomial, b: LaurentPolynomial): LaurentPolynomial`
 
 ## @danielsimonjr/mathts-arithmetic
