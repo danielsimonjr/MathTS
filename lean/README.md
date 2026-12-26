@@ -71,8 +71,30 @@ catalogue](tools/quantum/README.md) for proposed comparisons and source
 licences. This catalogue is independent of the fixture checks.
 
 `translateLeanDefinitions(json, { repository, commit, license })` returns
-TypeScript source and a map of exported names. Supported cases include
-single-equation Nat and Int arithmetic, Boolean conjunction and a limited
-natural-number guard. The tests compare eight translated functions with
-44 values from Lean. These functions are translated and tested. Review
-the source before using it. The library never evaluates generated code.
+TypeScript source and a map of exported names. Review the source before
+using it. The library never evaluates generated code. The 14 fixture functions
+are **translated and tested** against 161 results computed by Lean.
+
+- Nat and Int use bigint, with saturating Nat subtraction, Euclidean Int
+  division and Lean's zero-divisor conventions. Boolean conjunction and
+  simple Nat comparisons between parameters are also supported.
+- Rat uses `Fraction` from `@danielsimonjr/mathts-core` for addition,
+  subtraction, multiplication and division. Generated division returns
+  zero at a zero divisor. Direct `Fraction.divide` still throws there.
+- Fin with a literal bound uses bigint, rejects inputs outside the
+  half-open interval from zero to that bound, and reduces sums, differences
+  and products exactly. The guard for Fin 0 rejects every input.
+- For unary Nat recursion, the extractor must supply a zero equation and
+  a successor equation. Calls in the successor step must use the immediate
+  predecessor. The translation uses a loop with one accumulator. Runtime
+  grows with the input and the cost of each arithmetic step.
+
+For an extraction containing only Nat equality theorems, pass `'tests'`
+as the third argument to generate property checks. Each exported check
+draws 128 samples from seed 3046, discards those violating supported
+strict inequalities between Nat variables, and returns the checked and
+discarded counts. It throws on a mismatch or an entirely discarded sample.
+The guarded commutativity fixture checks 65 inputs and discards 63 in
+both Lean and TypeScript. These samples give no general proof. No rewrite
+rules are installed. Unsupported types, equations and instances stop
+translation.

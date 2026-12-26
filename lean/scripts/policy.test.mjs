@@ -44,3 +44,13 @@ test('the repository contains the reviewed identity module', () => {
     sources(fileURLToPath(new URL('../lake/', import.meta.url))).includes('MathTS.Cert.Identity')
   );
 });
+
+test('inventory ordering is independent of the compiler declaration order', () => {
+  const rows = ['["MathTS.B","u","False"]', '["MathTS.A","t","True"]'];
+  const sorted = statements(rows.join('\n'));
+  assert.deepEqual(
+    sorted.map((row) => row[1]),
+    ['t', 'u']
+  );
+  checkInventory(statements(rows.reverse().join('\n')), sorted);
+});

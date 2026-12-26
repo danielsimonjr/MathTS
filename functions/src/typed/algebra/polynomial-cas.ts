@@ -925,9 +925,15 @@ function denseToPoly(coeffs: number[]): Poly {
 /** Positive divisors of `round(|n|)` (always includes 1). */
 function divisorsOf(n: number): number[] {
   const m = Math.abs(Math.round(n)) || 1;
-  const divs: number[] = [];
-  for (let i = 1; i <= m; i++) if (m % i === 0) divs.push(i);
-  return divs;
+  const low: number[] = [];
+  const high: number[] = [];
+  for (let i = 1; i <= Math.sqrt(m); i++) {
+    if (m % i !== 0) continue;
+    low.push(i);
+    if (i !== m / i) high.push(m / i);
+  }
+  // Preserve ascending candidate order and avoid repeating a square root.
+  return low.concat(high.reverse());
 }
 
 /** A rational number `n/d`, always stored reduced with `d > 0`. */
@@ -956,6 +962,25 @@ function ratPolyval(coeffs: number[], r: Rat): Rat {
     });
   }
   return acc;
+}
+
+/**
+ * Divide by d*x - n in Z[x]. A reduced rational root implies an integral
+ * quotient by Gauss's lemma. Reject a nonzero remainder at any scale.
+ */
+function exactLinearQuotient(poly: number[], root: Rat): number[] | null {
+  const n = BigInt(root.n);
+  const d = BigInt(root.d);
+  const out: number[] = [];
+  let next = 0n;
+  for (let i = poly.length - 1; i > 0; i--) {
+    const value = BigInt(poly[i]) + n * next;
+    if (value % d !== 0n) return null;
+    next = value / d;
+    if (!Number.isSafeInteger(Number(next))) return null;
+    out.push(Number(next));
+  }
+  return BigInt(poly[0]) + n * next === 0n ? out.reverse() : null;
 }
 
 interface RationalRootResult {
@@ -994,6 +1019,7 @@ function findRationalLinearFactors(poly: number[]): RationalRootResult {
       continue;
     }
 
+    if (!cur.every(Number.isSafeInteger)) break;
     const ps = divisorsOf(cur[0]);
     const qs = divisorsOf(cur[cur.length - 1]);
 
@@ -1003,11 +1029,9 @@ function findRationalLinearFactors(poly: number[]): RationalRootResult {
       for (const pAbs of ps) {
         for (const sign of [1, -1]) {
           const candidate = ratReduce({ n: sign * pAbs, d: q });
-          const divisor = trimPoly([-candidate.n, candidate.d]);
-          const rem = polynomialRemainder(cur, divisor);
-          if (rem.length === 1 && Math.abs(rem[0]) < 1e-6) {
+          quotient = exactLinearQuotient(cur, candidate);
+          if (quotient) {
             found = candidate;
-            quotient = polynomialQuotient(cur, divisor).map((c) => Math.round(c * 1e6) / 1e6);
             break outer;
           }
         }

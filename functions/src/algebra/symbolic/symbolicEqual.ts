@@ -35,6 +35,10 @@ export const createSymbolicEqual = /* #__PURE__ */ factory(
     /**
      * Attempts to determine if two expressions are symbolically equal, i.e.
      * one is the result of valid algebraic manipulations on the other.
+     * Interpret a match as a candidate equality on the common domain.
+     * Retain the original restrictions, such as `x != 0` for `x/x`. This
+     * heuristic cannot establish that the domain is nonempty or that a
+     * simplification respected every branch condition.
      * Identical polynomial syntax proves equality without expansion.
      * Two expressions are also equal when they are the same polynomial over their
      * variables and function calls, with exact rational coefficients (so

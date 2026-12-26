@@ -1,4 +1,4 @@
-/** Compare binary64 endpoints and ask Lean to check the exact rational corner bounds. */
+/** Check the rounding hypotheses, exact rational corner bounds and binary64 endpoints. */
 import { strict as assert } from 'node:assert';
 import { execFileSync } from 'node:child_process';
 import {
@@ -88,11 +88,13 @@ for (const a of [
 const reply = execFileSync(
   'lean',
   ['-DwarningAsError=true', '--run', 'lean/tools/IntervalFixtures.lean'],
-  { input: requests.join('\n') + '\n', encoding: 'utf8', timeout: 90000 }
+  { input: requests.join('\n') + '\n', encoding: 'utf8', timeout: 180000 }
 );
 const lines = reply.trim().split('\n');
 assert.equal(lines.length, expected.length);
 lines.forEach((line, i) => assert.equal(line, expected[i], 'interval case ' + i + ' (seed 3038)'));
 console.log(
-  'Matched ' + lines.length + ' interval pairs and checked rational enclosure (seed 3038).'
+  'Matched ' +
+    lines.length +
+    ' interval pairs and checked local rounding and rational enclosure (seed 3038).'
 );

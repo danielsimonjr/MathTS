@@ -104,7 +104,7 @@ jobs:
               /bun lean/tools/check-structured.ts
               /bun lean/tools/check-chunk-model.ts
               mkdir -p /tmp/MathTS/Num
-              for module in Fraction Euclid FractionConversion Stable Interval; do
+              for module in Fraction Euclid FractionConversion Stable Interval IntervalRounding; do
                 (cd lean/lake && LEAN_PATH=/tmp lean -o "/tmp/MathTS/Num/$module.olean" "MathTS/Num/$module.lean")
               done
               LEAN_PATH=/tmp /bun lean/tools/check-fractions.ts
@@ -122,6 +122,8 @@ jobs:
           bun lean/scripts/ideals.mjs
           node lean/scripts/workbook.mjs
           node lean/scripts/api.mjs
+          node lean/tools/Extract/statements.mjs
+          node lean/tools/Outline/check.mjs --live
       - name: Compare binary64 arithmetic with the logical Lean model
         env:
           MODE: ${{ github.event_name == 'schedule' && 'weekly' || 'pr' }}

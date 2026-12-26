@@ -1348,6 +1348,2555 @@
       "constructors": [],
       "computability": "computable",
       "axioms": []
+    },
+    {
+      "type": {
+        "tag": "forall",
+        "name": "x",
+        "implicit": false,
+        "id": 34,
+        "hypothesis": false,
+        "domain": {
+          "tag": "const",
+          "name": "Rat"
+        },
+        "body": {
+          "tag": "forall",
+          "name": "y",
+          "implicit": false,
+          "id": 35,
+          "hypothesis": false,
+          "domain": {
+            "tag": "const",
+            "name": "Rat"
+          },
+          "body": {
+            "tag": "const",
+            "name": "Rat"
+          }
+        }
+      },
+      "status": "unchecked",
+      "position": {
+        "line": 14,
+        "column": 4
+      },
+      "name": "LeanTranslation.ratDiv",
+      "module": "TranslationFixture",
+      "kind": "def",
+      "isInstance": false,
+      "fields": [],
+      "equations": [
+        {
+          "tag": "forall",
+          "name": "x",
+          "implicit": false,
+          "id": 36,
+          "hypothesis": false,
+          "domain": {
+            "tag": "const",
+            "name": "Rat"
+          },
+          "body": {
+            "tag": "forall",
+            "name": "y",
+            "implicit": false,
+            "id": 37,
+            "hypothesis": false,
+            "domain": {
+              "tag": "const",
+              "name": "Rat"
+            },
+            "body": {
+              "tag": "app",
+              "resultType": "Prop",
+              "name": "Eq",
+              "implicit": [true, false, false],
+              "argumentTypes": ["Type", "Rat", "Rat"],
+              "args": [
+                {
+                  "tag": "const",
+                  "name": "Rat"
+                },
+                {
+                  "tag": "app",
+                  "resultType": "Rat",
+                  "name": "LeanTranslation.ratDiv",
+                  "implicit": [false, false],
+                  "argumentTypes": ["Rat", "Rat"],
+                  "args": [
+                    {
+                      "tag": "var",
+                      "id": 36
+                    },
+                    {
+                      "tag": "var",
+                      "id": 37
+                    }
+                  ]
+                },
+                {
+                  "tag": "app",
+                  "resultType": "Rat",
+                  "name": "HDiv.hDiv",
+                  "implicit": [true, true, true, true, false, false],
+                  "argumentTypes": ["Type", "Type", "Type", "HDiv Rat Rat Rat", "Rat", "Rat"],
+                  "args": [
+                    {
+                      "tag": "const",
+                      "name": "Rat"
+                    },
+                    {
+                      "tag": "const",
+                      "name": "Rat"
+                    },
+                    {
+                      "tag": "const",
+                      "name": "Rat"
+                    },
+                    {
+                      "tag": "app",
+                      "resultType": "HDiv Rat Rat Rat",
+                      "name": "instHDiv",
+                      "implicit": [true, true],
+                      "argumentTypes": ["Type", "Div Rat"],
+                      "args": [
+                        {
+                          "tag": "const",
+                          "name": "Rat"
+                        },
+                        {
+                          "tag": "const",
+                          "name": "Rat.instDiv"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "var",
+                      "id": 36
+                    },
+                    {
+                      "tag": "var",
+                      "id": 37
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "equationReason": null,
+      "doc": null,
+      "dependencies": ["Rat", "instHDiv", "HDiv.hDiv", "Rat.instDiv"],
+      "constructors": [],
+      "computability": "computable",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "type": {
+        "tag": "forall",
+        "name": "x",
+        "implicit": false,
+        "id": 38,
+        "hypothesis": false,
+        "domain": {
+          "tag": "const",
+          "name": "Rat"
+        },
+        "body": {
+          "tag": "forall",
+          "name": "y",
+          "implicit": false,
+          "id": 39,
+          "hypothesis": false,
+          "domain": {
+            "tag": "const",
+            "name": "Rat"
+          },
+          "body": {
+            "tag": "const",
+            "name": "Rat"
+          }
+        }
+      },
+      "status": "unchecked",
+      "position": {
+        "line": 15,
+        "column": 4
+      },
+      "name": "LeanTranslation.ratArithmetic",
+      "module": "TranslationFixture",
+      "kind": "def",
+      "isInstance": false,
+      "fields": [],
+      "equations": [
+        {
+          "tag": "forall",
+          "name": "x",
+          "implicit": false,
+          "id": 40,
+          "hypothesis": false,
+          "domain": {
+            "tag": "const",
+            "name": "Rat"
+          },
+          "body": {
+            "tag": "forall",
+            "name": "y",
+            "implicit": false,
+            "id": 41,
+            "hypothesis": false,
+            "domain": {
+              "tag": "const",
+              "name": "Rat"
+            },
+            "body": {
+              "tag": "app",
+              "resultType": "Prop",
+              "name": "Eq",
+              "implicit": [true, false, false],
+              "argumentTypes": ["Type", "Rat", "Rat"],
+              "args": [
+                {
+                  "tag": "const",
+                  "name": "Rat"
+                },
+                {
+                  "tag": "app",
+                  "resultType": "Rat",
+                  "name": "LeanTranslation.ratArithmetic",
+                  "implicit": [false, false],
+                  "argumentTypes": ["Rat", "Rat"],
+                  "args": [
+                    {
+                      "tag": "var",
+                      "id": 40
+                    },
+                    {
+                      "tag": "var",
+                      "id": 41
+                    }
+                  ]
+                },
+                {
+                  "tag": "app",
+                  "resultType": "Rat",
+                  "name": "HSub.hSub",
+                  "implicit": [true, true, true, true, false, false],
+                  "argumentTypes": ["Type", "Type", "Type", "HSub Rat Rat Rat", "Rat", "Rat"],
+                  "args": [
+                    {
+                      "tag": "const",
+                      "name": "Rat"
+                    },
+                    {
+                      "tag": "const",
+                      "name": "Rat"
+                    },
+                    {
+                      "tag": "const",
+                      "name": "Rat"
+                    },
+                    {
+                      "tag": "app",
+                      "resultType": "HSub Rat Rat Rat",
+                      "name": "instHSub",
+                      "implicit": [true, true],
+                      "argumentTypes": ["Type", "Sub Rat"],
+                      "args": [
+                        {
+                          "tag": "const",
+                          "name": "Rat"
+                        },
+                        {
+                          "tag": "const",
+                          "name": "Rat.instSub"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "app",
+                      "resultType": "Rat",
+                      "name": "HAdd.hAdd",
+                      "implicit": [true, true, true, true, false, false],
+                      "argumentTypes": ["Type", "Type", "Type", "HAdd Rat Rat Rat", "Rat", "Rat"],
+                      "args": [
+                        {
+                          "tag": "const",
+                          "name": "Rat"
+                        },
+                        {
+                          "tag": "const",
+                          "name": "Rat"
+                        },
+                        {
+                          "tag": "const",
+                          "name": "Rat"
+                        },
+                        {
+                          "tag": "app",
+                          "resultType": "HAdd Rat Rat Rat",
+                          "name": "instHAdd",
+                          "implicit": [true, true],
+                          "argumentTypes": ["Type", "Add Rat"],
+                          "args": [
+                            {
+                              "tag": "const",
+                              "name": "Rat"
+                            },
+                            {
+                              "tag": "const",
+                              "name": "Rat.instAdd"
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "app",
+                          "resultType": "Rat",
+                          "name": "HMul.hMul",
+                          "implicit": [true, true, true, true, false, false],
+                          "argumentTypes": [
+                            "Type",
+                            "Type",
+                            "Type",
+                            "HMul Rat Rat Rat",
+                            "Rat",
+                            "Rat"
+                          ],
+                          "args": [
+                            {
+                              "tag": "const",
+                              "name": "Rat"
+                            },
+                            {
+                              "tag": "const",
+                              "name": "Rat"
+                            },
+                            {
+                              "tag": "const",
+                              "name": "Rat"
+                            },
+                            {
+                              "tag": "app",
+                              "resultType": "HMul Rat Rat Rat",
+                              "name": "instHMul",
+                              "implicit": [true, true],
+                              "argumentTypes": ["Type", "Mul Rat"],
+                              "args": [
+                                {
+                                  "tag": "const",
+                                  "name": "Rat"
+                                },
+                                {
+                                  "tag": "const",
+                                  "name": "Rat.instMul"
+                                }
+                              ]
+                            },
+                            {
+                              "tag": "var",
+                              "id": 40
+                            },
+                            {
+                              "tag": "app",
+                              "resultType": "Rat",
+                              "name": "OfNat.ofNat",
+                              "implicit": [true, false, true],
+                              "argumentTypes": ["Type", "Nat", "OfNat Rat 2"],
+                              "args": [
+                                {
+                                  "tag": "const",
+                                  "name": "Rat"
+                                },
+                                {
+                                  "value": "2",
+                                  "tag": "nat"
+                                },
+                                {
+                                  "tag": "app",
+                                  "resultType": "OfNat Rat 2",
+                                  "name": "Rat.instOfNat",
+                                  "implicit": [true],
+                                  "argumentTypes": ["Nat"],
+                                  "args": [
+                                    {
+                                      "value": "2",
+                                      "tag": "nat"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "var",
+                          "id": 41
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "app",
+                      "resultType": "Rat",
+                      "name": "OfNat.ofNat",
+                      "implicit": [true, false, true],
+                      "argumentTypes": ["Type", "Nat", "OfNat Rat 1"],
+                      "args": [
+                        {
+                          "tag": "const",
+                          "name": "Rat"
+                        },
+                        {
+                          "value": "1",
+                          "tag": "nat"
+                        },
+                        {
+                          "tag": "app",
+                          "resultType": "OfNat Rat 1",
+                          "name": "Rat.instOfNat",
+                          "implicit": [true],
+                          "argumentTypes": ["Nat"],
+                          "args": [
+                            {
+                              "value": "1",
+                              "tag": "nat"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "equationReason": null,
+      "doc": null,
+      "dependencies": [
+        "Rat",
+        "instHAdd",
+        "instHMul",
+        "instHSub",
+        "HAdd.hAdd",
+        "HMul.hMul",
+        "HSub.hSub",
+        "OfNat.ofNat",
+        "Rat.instAdd",
+        "Rat.instMul",
+        "Rat.instOfNat",
+        "Rat.instSub"
+      ],
+      "constructors": [],
+      "computability": "computable",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "type": {
+        "tag": "forall",
+        "name": "x",
+        "implicit": false,
+        "id": 42,
+        "hypothesis": false,
+        "domain": {
+          "tag": "app",
+          "resultType": "Type",
+          "name": "Fin",
+          "implicit": [false],
+          "argumentTypes": ["Nat"],
+          "args": [
+            {
+              "tag": "app",
+              "resultType": "Nat",
+              "name": "OfNat.ofNat",
+              "implicit": [true, false, true],
+              "argumentTypes": ["Type", "Nat", "OfNat Nat 7"],
+              "args": [
+                {
+                  "tag": "const",
+                  "name": "Nat"
+                },
+                {
+                  "value": "7",
+                  "tag": "nat"
+                },
+                {
+                  "tag": "app",
+                  "resultType": "OfNat Nat 7",
+                  "name": "instOfNatNat",
+                  "implicit": [false],
+                  "argumentTypes": ["Nat"],
+                  "args": [
+                    {
+                      "value": "7",
+                      "tag": "nat"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "body": {
+          "tag": "forall",
+          "name": "y",
+          "implicit": false,
+          "id": 43,
+          "hypothesis": false,
+          "domain": {
+            "tag": "app",
+            "resultType": "Type",
+            "name": "Fin",
+            "implicit": [false],
+            "argumentTypes": ["Nat"],
+            "args": [
+              {
+                "tag": "app",
+                "resultType": "Nat",
+                "name": "OfNat.ofNat",
+                "implicit": [true, false, true],
+                "argumentTypes": ["Type", "Nat", "OfNat Nat 7"],
+                "args": [
+                  {
+                    "tag": "const",
+                    "name": "Nat"
+                  },
+                  {
+                    "value": "7",
+                    "tag": "nat"
+                  },
+                  {
+                    "tag": "app",
+                    "resultType": "OfNat Nat 7",
+                    "name": "instOfNatNat",
+                    "implicit": [false],
+                    "argumentTypes": ["Nat"],
+                    "args": [
+                      {
+                        "value": "7",
+                        "tag": "nat"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "body": {
+            "tag": "app",
+            "resultType": "Type",
+            "name": "Fin",
+            "implicit": [false],
+            "argumentTypes": ["Nat"],
+            "args": [
+              {
+                "tag": "app",
+                "resultType": "Nat",
+                "name": "OfNat.ofNat",
+                "implicit": [true, false, true],
+                "argumentTypes": ["Type", "Nat", "OfNat Nat 7"],
+                "args": [
+                  {
+                    "tag": "const",
+                    "name": "Nat"
+                  },
+                  {
+                    "value": "7",
+                    "tag": "nat"
+                  },
+                  {
+                    "tag": "app",
+                    "resultType": "OfNat Nat 7",
+                    "name": "instOfNatNat",
+                    "implicit": [false],
+                    "argumentTypes": ["Nat"],
+                    "args": [
+                      {
+                        "value": "7",
+                        "tag": "nat"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "status": "unchecked",
+      "position": {
+        "line": 16,
+        "column": 4
+      },
+      "name": "LeanTranslation.finAdd",
+      "module": "TranslationFixture",
+      "kind": "def",
+      "isInstance": false,
+      "fields": [],
+      "equations": [
+        {
+          "tag": "forall",
+          "name": "x",
+          "implicit": false,
+          "id": 44,
+          "hypothesis": false,
+          "domain": {
+            "tag": "app",
+            "resultType": "Type",
+            "name": "Fin",
+            "implicit": [false],
+            "argumentTypes": ["Nat"],
+            "args": [
+              {
+                "tag": "app",
+                "resultType": "Nat",
+                "name": "OfNat.ofNat",
+                "implicit": [true, false, true],
+                "argumentTypes": ["Type", "Nat", "OfNat Nat 7"],
+                "args": [
+                  {
+                    "tag": "const",
+                    "name": "Nat"
+                  },
+                  {
+                    "value": "7",
+                    "tag": "nat"
+                  },
+                  {
+                    "tag": "app",
+                    "resultType": "OfNat Nat 7",
+                    "name": "instOfNatNat",
+                    "implicit": [false],
+                    "argumentTypes": ["Nat"],
+                    "args": [
+                      {
+                        "value": "7",
+                        "tag": "nat"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "body": {
+            "tag": "forall",
+            "name": "y",
+            "implicit": false,
+            "id": 45,
+            "hypothesis": false,
+            "domain": {
+              "tag": "app",
+              "resultType": "Type",
+              "name": "Fin",
+              "implicit": [false],
+              "argumentTypes": ["Nat"],
+              "args": [
+                {
+                  "tag": "app",
+                  "resultType": "Nat",
+                  "name": "OfNat.ofNat",
+                  "implicit": [true, false, true],
+                  "argumentTypes": ["Type", "Nat", "OfNat Nat 7"],
+                  "args": [
+                    {
+                      "tag": "const",
+                      "name": "Nat"
+                    },
+                    {
+                      "value": "7",
+                      "tag": "nat"
+                    },
+                    {
+                      "tag": "app",
+                      "resultType": "OfNat Nat 7",
+                      "name": "instOfNatNat",
+                      "implicit": [false],
+                      "argumentTypes": ["Nat"],
+                      "args": [
+                        {
+                          "value": "7",
+                          "tag": "nat"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "body": {
+              "tag": "app",
+              "resultType": "Prop",
+              "name": "Eq",
+              "implicit": [true, false, false],
+              "argumentTypes": ["Type", "Fin 7", "Fin 7"],
+              "args": [
+                {
+                  "tag": "app",
+                  "resultType": "Type",
+                  "name": "Fin",
+                  "implicit": [false],
+                  "argumentTypes": ["Nat"],
+                  "args": [
+                    {
+                      "tag": "app",
+                      "resultType": "Nat",
+                      "name": "OfNat.ofNat",
+                      "implicit": [true, false, true],
+                      "argumentTypes": ["Type", "Nat", "OfNat Nat 7"],
+                      "args": [
+                        {
+                          "tag": "const",
+                          "name": "Nat"
+                        },
+                        {
+                          "value": "7",
+                          "tag": "nat"
+                        },
+                        {
+                          "tag": "app",
+                          "resultType": "OfNat Nat 7",
+                          "name": "instOfNatNat",
+                          "implicit": [false],
+                          "argumentTypes": ["Nat"],
+                          "args": [
+                            {
+                              "value": "7",
+                              "tag": "nat"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "app",
+                  "resultType": "Fin 7",
+                  "name": "LeanTranslation.finAdd",
+                  "implicit": [false, false],
+                  "argumentTypes": ["Fin 7", "Fin 7"],
+                  "args": [
+                    {
+                      "tag": "var",
+                      "id": 44
+                    },
+                    {
+                      "tag": "var",
+                      "id": 45
+                    }
+                  ]
+                },
+                {
+                  "tag": "app",
+                  "resultType": "Fin 7",
+                  "name": "HAdd.hAdd",
+                  "implicit": [true, true, true, true, false, false],
+                  "argumentTypes": [
+                    "Type",
+                    "Type",
+                    "Type",
+                    "HAdd (Fin 7) (Fin 7) (Fin 7)",
+                    "Fin 7",
+                    "Fin 7"
+                  ],
+                  "args": [
+                    {
+                      "tag": "app",
+                      "resultType": "Type",
+                      "name": "Fin",
+                      "implicit": [false],
+                      "argumentTypes": ["Nat"],
+                      "args": [
+                        {
+                          "tag": "app",
+                          "resultType": "Nat",
+                          "name": "OfNat.ofNat",
+                          "implicit": [true, false, true],
+                          "argumentTypes": ["Type", "Nat", "OfNat Nat 7"],
+                          "args": [
+                            {
+                              "tag": "const",
+                              "name": "Nat"
+                            },
+                            {
+                              "value": "7",
+                              "tag": "nat"
+                            },
+                            {
+                              "tag": "app",
+                              "resultType": "OfNat Nat 7",
+                              "name": "instOfNatNat",
+                              "implicit": [false],
+                              "argumentTypes": ["Nat"],
+                              "args": [
+                                {
+                                  "value": "7",
+                                  "tag": "nat"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "app",
+                      "resultType": "Type",
+                      "name": "Fin",
+                      "implicit": [false],
+                      "argumentTypes": ["Nat"],
+                      "args": [
+                        {
+                          "tag": "app",
+                          "resultType": "Nat",
+                          "name": "OfNat.ofNat",
+                          "implicit": [true, false, true],
+                          "argumentTypes": ["Type", "Nat", "OfNat Nat 7"],
+                          "args": [
+                            {
+                              "tag": "const",
+                              "name": "Nat"
+                            },
+                            {
+                              "value": "7",
+                              "tag": "nat"
+                            },
+                            {
+                              "tag": "app",
+                              "resultType": "OfNat Nat 7",
+                              "name": "instOfNatNat",
+                              "implicit": [false],
+                              "argumentTypes": ["Nat"],
+                              "args": [
+                                {
+                                  "value": "7",
+                                  "tag": "nat"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "app",
+                      "resultType": "Type",
+                      "name": "Fin",
+                      "implicit": [false],
+                      "argumentTypes": ["Nat"],
+                      "args": [
+                        {
+                          "tag": "app",
+                          "resultType": "Nat",
+                          "name": "OfNat.ofNat",
+                          "implicit": [true, false, true],
+                          "argumentTypes": ["Type", "Nat", "OfNat Nat 7"],
+                          "args": [
+                            {
+                              "tag": "const",
+                              "name": "Nat"
+                            },
+                            {
+                              "value": "7",
+                              "tag": "nat"
+                            },
+                            {
+                              "tag": "app",
+                              "resultType": "OfNat Nat 7",
+                              "name": "instOfNatNat",
+                              "implicit": [false],
+                              "argumentTypes": ["Nat"],
+                              "args": [
+                                {
+                                  "value": "7",
+                                  "tag": "nat"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "app",
+                      "resultType": "HAdd (Fin 7) (Fin 7) (Fin 7)",
+                      "name": "instHAdd",
+                      "implicit": [true, true],
+                      "argumentTypes": ["Type", "Add (Fin 7)"],
+                      "args": [
+                        {
+                          "tag": "app",
+                          "resultType": "Type",
+                          "name": "Fin",
+                          "implicit": [false],
+                          "argumentTypes": ["Nat"],
+                          "args": [
+                            {
+                              "tag": "app",
+                              "resultType": "Nat",
+                              "name": "OfNat.ofNat",
+                              "implicit": [true, false, true],
+                              "argumentTypes": ["Type", "Nat", "OfNat Nat 7"],
+                              "args": [
+                                {
+                                  "tag": "const",
+                                  "name": "Nat"
+                                },
+                                {
+                                  "value": "7",
+                                  "tag": "nat"
+                                },
+                                {
+                                  "tag": "app",
+                                  "resultType": "OfNat Nat 7",
+                                  "name": "instOfNatNat",
+                                  "implicit": [false],
+                                  "argumentTypes": ["Nat"],
+                                  "args": [
+                                    {
+                                      "value": "7",
+                                      "tag": "nat"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "app",
+                          "resultType": "Add (Fin 7)",
+                          "name": "Fin.instAdd",
+                          "implicit": [true],
+                          "argumentTypes": ["Nat"],
+                          "args": [
+                            {
+                              "tag": "app",
+                              "resultType": "Nat",
+                              "name": "OfNat.ofNat",
+                              "implicit": [true, false, true],
+                              "argumentTypes": ["Type", "Nat", "OfNat Nat 7"],
+                              "args": [
+                                {
+                                  "tag": "const",
+                                  "name": "Nat"
+                                },
+                                {
+                                  "value": "7",
+                                  "tag": "nat"
+                                },
+                                {
+                                  "tag": "app",
+                                  "resultType": "OfNat Nat 7",
+                                  "name": "instOfNatNat",
+                                  "implicit": [false],
+                                  "argumentTypes": ["Nat"],
+                                  "args": [
+                                    {
+                                      "value": "7",
+                                      "tag": "nat"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "var",
+                      "id": 44
+                    },
+                    {
+                      "tag": "var",
+                      "id": 45
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "equationReason": null,
+      "doc": null,
+      "dependencies": [
+        "Fin",
+        "Nat",
+        "instHAdd",
+        "instOfNatNat",
+        "Fin.instAdd",
+        "HAdd.hAdd",
+        "OfNat.ofNat"
+      ],
+      "constructors": [],
+      "computability": "computable",
+      "axioms": []
+    },
+    {
+      "type": {
+        "tag": "forall",
+        "name": "x",
+        "implicit": false,
+        "id": 46,
+        "hypothesis": false,
+        "domain": {
+          "tag": "app",
+          "resultType": "Type",
+          "name": "Fin",
+          "implicit": [false],
+          "argumentTypes": ["Nat"],
+          "args": [
+            {
+              "tag": "app",
+              "resultType": "Nat",
+              "name": "OfNat.ofNat",
+              "implicit": [true, false, true],
+              "argumentTypes": ["Type", "Nat", "OfNat Nat 7"],
+              "args": [
+                {
+                  "tag": "const",
+                  "name": "Nat"
+                },
+                {
+                  "value": "7",
+                  "tag": "nat"
+                },
+                {
+                  "tag": "app",
+                  "resultType": "OfNat Nat 7",
+                  "name": "instOfNatNat",
+                  "implicit": [false],
+                  "argumentTypes": ["Nat"],
+                  "args": [
+                    {
+                      "value": "7",
+                      "tag": "nat"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "body": {
+          "tag": "forall",
+          "name": "y",
+          "implicit": false,
+          "id": 47,
+          "hypothesis": false,
+          "domain": {
+            "tag": "app",
+            "resultType": "Type",
+            "name": "Fin",
+            "implicit": [false],
+            "argumentTypes": ["Nat"],
+            "args": [
+              {
+                "tag": "app",
+                "resultType": "Nat",
+                "name": "OfNat.ofNat",
+                "implicit": [true, false, true],
+                "argumentTypes": ["Type", "Nat", "OfNat Nat 7"],
+                "args": [
+                  {
+                    "tag": "const",
+                    "name": "Nat"
+                  },
+                  {
+                    "value": "7",
+                    "tag": "nat"
+                  },
+                  {
+                    "tag": "app",
+                    "resultType": "OfNat Nat 7",
+                    "name": "instOfNatNat",
+                    "implicit": [false],
+                    "argumentTypes": ["Nat"],
+                    "args": [
+                      {
+                        "value": "7",
+                        "tag": "nat"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "body": {
+            "tag": "app",
+            "resultType": "Type",
+            "name": "Fin",
+            "implicit": [false],
+            "argumentTypes": ["Nat"],
+            "args": [
+              {
+                "tag": "app",
+                "resultType": "Nat",
+                "name": "OfNat.ofNat",
+                "implicit": [true, false, true],
+                "argumentTypes": ["Type", "Nat", "OfNat Nat 7"],
+                "args": [
+                  {
+                    "tag": "const",
+                    "name": "Nat"
+                  },
+                  {
+                    "value": "7",
+                    "tag": "nat"
+                  },
+                  {
+                    "tag": "app",
+                    "resultType": "OfNat Nat 7",
+                    "name": "instOfNatNat",
+                    "implicit": [false],
+                    "argumentTypes": ["Nat"],
+                    "args": [
+                      {
+                        "value": "7",
+                        "tag": "nat"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "status": "unchecked",
+      "position": {
+        "line": 17,
+        "column": 4
+      },
+      "name": "LeanTranslation.finSub",
+      "module": "TranslationFixture",
+      "kind": "def",
+      "isInstance": false,
+      "fields": [],
+      "equations": [
+        {
+          "tag": "forall",
+          "name": "x",
+          "implicit": false,
+          "id": 48,
+          "hypothesis": false,
+          "domain": {
+            "tag": "app",
+            "resultType": "Type",
+            "name": "Fin",
+            "implicit": [false],
+            "argumentTypes": ["Nat"],
+            "args": [
+              {
+                "tag": "app",
+                "resultType": "Nat",
+                "name": "OfNat.ofNat",
+                "implicit": [true, false, true],
+                "argumentTypes": ["Type", "Nat", "OfNat Nat 7"],
+                "args": [
+                  {
+                    "tag": "const",
+                    "name": "Nat"
+                  },
+                  {
+                    "value": "7",
+                    "tag": "nat"
+                  },
+                  {
+                    "tag": "app",
+                    "resultType": "OfNat Nat 7",
+                    "name": "instOfNatNat",
+                    "implicit": [false],
+                    "argumentTypes": ["Nat"],
+                    "args": [
+                      {
+                        "value": "7",
+                        "tag": "nat"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "body": {
+            "tag": "forall",
+            "name": "y",
+            "implicit": false,
+            "id": 49,
+            "hypothesis": false,
+            "domain": {
+              "tag": "app",
+              "resultType": "Type",
+              "name": "Fin",
+              "implicit": [false],
+              "argumentTypes": ["Nat"],
+              "args": [
+                {
+                  "tag": "app",
+                  "resultType": "Nat",
+                  "name": "OfNat.ofNat",
+                  "implicit": [true, false, true],
+                  "argumentTypes": ["Type", "Nat", "OfNat Nat 7"],
+                  "args": [
+                    {
+                      "tag": "const",
+                      "name": "Nat"
+                    },
+                    {
+                      "value": "7",
+                      "tag": "nat"
+                    },
+                    {
+                      "tag": "app",
+                      "resultType": "OfNat Nat 7",
+                      "name": "instOfNatNat",
+                      "implicit": [false],
+                      "argumentTypes": ["Nat"],
+                      "args": [
+                        {
+                          "value": "7",
+                          "tag": "nat"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "body": {
+              "tag": "app",
+              "resultType": "Prop",
+              "name": "Eq",
+              "implicit": [true, false, false],
+              "argumentTypes": ["Type", "Fin 7", "Fin 7"],
+              "args": [
+                {
+                  "tag": "app",
+                  "resultType": "Type",
+                  "name": "Fin",
+                  "implicit": [false],
+                  "argumentTypes": ["Nat"],
+                  "args": [
+                    {
+                      "tag": "app",
+                      "resultType": "Nat",
+                      "name": "OfNat.ofNat",
+                      "implicit": [true, false, true],
+                      "argumentTypes": ["Type", "Nat", "OfNat Nat 7"],
+                      "args": [
+                        {
+                          "tag": "const",
+                          "name": "Nat"
+                        },
+                        {
+                          "value": "7",
+                          "tag": "nat"
+                        },
+                        {
+                          "tag": "app",
+                          "resultType": "OfNat Nat 7",
+                          "name": "instOfNatNat",
+                          "implicit": [false],
+                          "argumentTypes": ["Nat"],
+                          "args": [
+                            {
+                              "value": "7",
+                              "tag": "nat"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "app",
+                  "resultType": "Fin 7",
+                  "name": "LeanTranslation.finSub",
+                  "implicit": [false, false],
+                  "argumentTypes": ["Fin 7", "Fin 7"],
+                  "args": [
+                    {
+                      "tag": "var",
+                      "id": 48
+                    },
+                    {
+                      "tag": "var",
+                      "id": 49
+                    }
+                  ]
+                },
+                {
+                  "tag": "app",
+                  "resultType": "Fin 7",
+                  "name": "HSub.hSub",
+                  "implicit": [true, true, true, true, false, false],
+                  "argumentTypes": [
+                    "Type",
+                    "Type",
+                    "Type",
+                    "HSub (Fin 7) (Fin 7) (Fin 7)",
+                    "Fin 7",
+                    "Fin 7"
+                  ],
+                  "args": [
+                    {
+                      "tag": "app",
+                      "resultType": "Type",
+                      "name": "Fin",
+                      "implicit": [false],
+                      "argumentTypes": ["Nat"],
+                      "args": [
+                        {
+                          "tag": "app",
+                          "resultType": "Nat",
+                          "name": "OfNat.ofNat",
+                          "implicit": [true, false, true],
+                          "argumentTypes": ["Type", "Nat", "OfNat Nat 7"],
+                          "args": [
+                            {
+                              "tag": "const",
+                              "name": "Nat"
+                            },
+                            {
+                              "value": "7",
+                              "tag": "nat"
+                            },
+                            {
+                              "tag": "app",
+                              "resultType": "OfNat Nat 7",
+                              "name": "instOfNatNat",
+                              "implicit": [false],
+                              "argumentTypes": ["Nat"],
+                              "args": [
+                                {
+                                  "value": "7",
+                                  "tag": "nat"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "app",
+                      "resultType": "Type",
+                      "name": "Fin",
+                      "implicit": [false],
+                      "argumentTypes": ["Nat"],
+                      "args": [
+                        {
+                          "tag": "app",
+                          "resultType": "Nat",
+                          "name": "OfNat.ofNat",
+                          "implicit": [true, false, true],
+                          "argumentTypes": ["Type", "Nat", "OfNat Nat 7"],
+                          "args": [
+                            {
+                              "tag": "const",
+                              "name": "Nat"
+                            },
+                            {
+                              "value": "7",
+                              "tag": "nat"
+                            },
+                            {
+                              "tag": "app",
+                              "resultType": "OfNat Nat 7",
+                              "name": "instOfNatNat",
+                              "implicit": [false],
+                              "argumentTypes": ["Nat"],
+                              "args": [
+                                {
+                                  "value": "7",
+                                  "tag": "nat"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "app",
+                      "resultType": "Type",
+                      "name": "Fin",
+                      "implicit": [false],
+                      "argumentTypes": ["Nat"],
+                      "args": [
+                        {
+                          "tag": "app",
+                          "resultType": "Nat",
+                          "name": "OfNat.ofNat",
+                          "implicit": [true, false, true],
+                          "argumentTypes": ["Type", "Nat", "OfNat Nat 7"],
+                          "args": [
+                            {
+                              "tag": "const",
+                              "name": "Nat"
+                            },
+                            {
+                              "value": "7",
+                              "tag": "nat"
+                            },
+                            {
+                              "tag": "app",
+                              "resultType": "OfNat Nat 7",
+                              "name": "instOfNatNat",
+                              "implicit": [false],
+                              "argumentTypes": ["Nat"],
+                              "args": [
+                                {
+                                  "value": "7",
+                                  "tag": "nat"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "app",
+                      "resultType": "HSub (Fin 7) (Fin 7) (Fin 7)",
+                      "name": "instHSub",
+                      "implicit": [true, true],
+                      "argumentTypes": ["Type", "Sub (Fin 7)"],
+                      "args": [
+                        {
+                          "tag": "app",
+                          "resultType": "Type",
+                          "name": "Fin",
+                          "implicit": [false],
+                          "argumentTypes": ["Nat"],
+                          "args": [
+                            {
+                              "tag": "app",
+                              "resultType": "Nat",
+                              "name": "OfNat.ofNat",
+                              "implicit": [true, false, true],
+                              "argumentTypes": ["Type", "Nat", "OfNat Nat 7"],
+                              "args": [
+                                {
+                                  "tag": "const",
+                                  "name": "Nat"
+                                },
+                                {
+                                  "value": "7",
+                                  "tag": "nat"
+                                },
+                                {
+                                  "tag": "app",
+                                  "resultType": "OfNat Nat 7",
+                                  "name": "instOfNatNat",
+                                  "implicit": [false],
+                                  "argumentTypes": ["Nat"],
+                                  "args": [
+                                    {
+                                      "value": "7",
+                                      "tag": "nat"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "app",
+                          "resultType": "Sub (Fin 7)",
+                          "name": "Fin.instSub",
+                          "implicit": [true],
+                          "argumentTypes": ["Nat"],
+                          "args": [
+                            {
+                              "tag": "app",
+                              "resultType": "Nat",
+                              "name": "OfNat.ofNat",
+                              "implicit": [true, false, true],
+                              "argumentTypes": ["Type", "Nat", "OfNat Nat 7"],
+                              "args": [
+                                {
+                                  "tag": "const",
+                                  "name": "Nat"
+                                },
+                                {
+                                  "value": "7",
+                                  "tag": "nat"
+                                },
+                                {
+                                  "tag": "app",
+                                  "resultType": "OfNat Nat 7",
+                                  "name": "instOfNatNat",
+                                  "implicit": [false],
+                                  "argumentTypes": ["Nat"],
+                                  "args": [
+                                    {
+                                      "value": "7",
+                                      "tag": "nat"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "var",
+                      "id": 48
+                    },
+                    {
+                      "tag": "var",
+                      "id": 49
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "equationReason": null,
+      "doc": null,
+      "dependencies": [
+        "Fin",
+        "Nat",
+        "instHSub",
+        "instOfNatNat",
+        "Fin.instSub",
+        "HSub.hSub",
+        "OfNat.ofNat"
+      ],
+      "constructors": [],
+      "computability": "computable",
+      "axioms": []
+    },
+    {
+      "type": {
+        "tag": "forall",
+        "name": "x",
+        "implicit": false,
+        "id": 50,
+        "hypothesis": false,
+        "domain": {
+          "tag": "app",
+          "resultType": "Type",
+          "name": "Fin",
+          "implicit": [false],
+          "argumentTypes": ["Nat"],
+          "args": [
+            {
+              "tag": "app",
+              "resultType": "Nat",
+              "name": "OfNat.ofNat",
+              "implicit": [true, false, true],
+              "argumentTypes": ["Type", "Nat", "OfNat Nat 9007199254740997"],
+              "args": [
+                {
+                  "tag": "const",
+                  "name": "Nat"
+                },
+                {
+                  "value": "9007199254740997",
+                  "tag": "nat"
+                },
+                {
+                  "tag": "app",
+                  "resultType": "OfNat Nat 9007199254740997",
+                  "name": "instOfNatNat",
+                  "implicit": [false],
+                  "argumentTypes": ["Nat"],
+                  "args": [
+                    {
+                      "value": "9007199254740997",
+                      "tag": "nat"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "body": {
+          "tag": "forall",
+          "name": "y",
+          "implicit": false,
+          "id": 51,
+          "hypothesis": false,
+          "domain": {
+            "tag": "app",
+            "resultType": "Type",
+            "name": "Fin",
+            "implicit": [false],
+            "argumentTypes": ["Nat"],
+            "args": [
+              {
+                "tag": "app",
+                "resultType": "Nat",
+                "name": "OfNat.ofNat",
+                "implicit": [true, false, true],
+                "argumentTypes": ["Type", "Nat", "OfNat Nat 9007199254740997"],
+                "args": [
+                  {
+                    "tag": "const",
+                    "name": "Nat"
+                  },
+                  {
+                    "value": "9007199254740997",
+                    "tag": "nat"
+                  },
+                  {
+                    "tag": "app",
+                    "resultType": "OfNat Nat 9007199254740997",
+                    "name": "instOfNatNat",
+                    "implicit": [false],
+                    "argumentTypes": ["Nat"],
+                    "args": [
+                      {
+                        "value": "9007199254740997",
+                        "tag": "nat"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "body": {
+            "tag": "app",
+            "resultType": "Type",
+            "name": "Fin",
+            "implicit": [false],
+            "argumentTypes": ["Nat"],
+            "args": [
+              {
+                "tag": "app",
+                "resultType": "Nat",
+                "name": "OfNat.ofNat",
+                "implicit": [true, false, true],
+                "argumentTypes": ["Type", "Nat", "OfNat Nat 9007199254740997"],
+                "args": [
+                  {
+                    "tag": "const",
+                    "name": "Nat"
+                  },
+                  {
+                    "value": "9007199254740997",
+                    "tag": "nat"
+                  },
+                  {
+                    "tag": "app",
+                    "resultType": "OfNat Nat 9007199254740997",
+                    "name": "instOfNatNat",
+                    "implicit": [false],
+                    "argumentTypes": ["Nat"],
+                    "args": [
+                      {
+                        "value": "9007199254740997",
+                        "tag": "nat"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "status": "unchecked",
+      "position": {
+        "line": 18,
+        "column": 4
+      },
+      "name": "LeanTranslation.finMul",
+      "module": "TranslationFixture",
+      "kind": "def",
+      "isInstance": false,
+      "fields": [],
+      "equations": [
+        {
+          "tag": "forall",
+          "name": "x",
+          "implicit": false,
+          "id": 52,
+          "hypothesis": false,
+          "domain": {
+            "tag": "app",
+            "resultType": "Type",
+            "name": "Fin",
+            "implicit": [false],
+            "argumentTypes": ["Nat"],
+            "args": [
+              {
+                "tag": "app",
+                "resultType": "Nat",
+                "name": "OfNat.ofNat",
+                "implicit": [true, false, true],
+                "argumentTypes": ["Type", "Nat", "OfNat Nat 9007199254740997"],
+                "args": [
+                  {
+                    "tag": "const",
+                    "name": "Nat"
+                  },
+                  {
+                    "value": "9007199254740997",
+                    "tag": "nat"
+                  },
+                  {
+                    "tag": "app",
+                    "resultType": "OfNat Nat 9007199254740997",
+                    "name": "instOfNatNat",
+                    "implicit": [false],
+                    "argumentTypes": ["Nat"],
+                    "args": [
+                      {
+                        "value": "9007199254740997",
+                        "tag": "nat"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "body": {
+            "tag": "forall",
+            "name": "y",
+            "implicit": false,
+            "id": 53,
+            "hypothesis": false,
+            "domain": {
+              "tag": "app",
+              "resultType": "Type",
+              "name": "Fin",
+              "implicit": [false],
+              "argumentTypes": ["Nat"],
+              "args": [
+                {
+                  "tag": "app",
+                  "resultType": "Nat",
+                  "name": "OfNat.ofNat",
+                  "implicit": [true, false, true],
+                  "argumentTypes": ["Type", "Nat", "OfNat Nat 9007199254740997"],
+                  "args": [
+                    {
+                      "tag": "const",
+                      "name": "Nat"
+                    },
+                    {
+                      "value": "9007199254740997",
+                      "tag": "nat"
+                    },
+                    {
+                      "tag": "app",
+                      "resultType": "OfNat Nat 9007199254740997",
+                      "name": "instOfNatNat",
+                      "implicit": [false],
+                      "argumentTypes": ["Nat"],
+                      "args": [
+                        {
+                          "value": "9007199254740997",
+                          "tag": "nat"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "body": {
+              "tag": "app",
+              "resultType": "Prop",
+              "name": "Eq",
+              "implicit": [true, false, false],
+              "argumentTypes": ["Type", "Fin 9007199254740997", "Fin 9007199254740997"],
+              "args": [
+                {
+                  "tag": "app",
+                  "resultType": "Type",
+                  "name": "Fin",
+                  "implicit": [false],
+                  "argumentTypes": ["Nat"],
+                  "args": [
+                    {
+                      "tag": "app",
+                      "resultType": "Nat",
+                      "name": "OfNat.ofNat",
+                      "implicit": [true, false, true],
+                      "argumentTypes": ["Type", "Nat", "OfNat Nat 9007199254740997"],
+                      "args": [
+                        {
+                          "tag": "const",
+                          "name": "Nat"
+                        },
+                        {
+                          "value": "9007199254740997",
+                          "tag": "nat"
+                        },
+                        {
+                          "tag": "app",
+                          "resultType": "OfNat Nat 9007199254740997",
+                          "name": "instOfNatNat",
+                          "implicit": [false],
+                          "argumentTypes": ["Nat"],
+                          "args": [
+                            {
+                              "value": "9007199254740997",
+                              "tag": "nat"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "app",
+                  "resultType": "Fin 9007199254740997",
+                  "name": "LeanTranslation.finMul",
+                  "implicit": [false, false],
+                  "argumentTypes": ["Fin 9007199254740997", "Fin 9007199254740997"],
+                  "args": [
+                    {
+                      "tag": "var",
+                      "id": 52
+                    },
+                    {
+                      "tag": "var",
+                      "id": 53
+                    }
+                  ]
+                },
+                {
+                  "tag": "app",
+                  "resultType": "Fin 9007199254740997",
+                  "name": "HMul.hMul",
+                  "implicit": [true, true, true, true, false, false],
+                  "argumentTypes": [
+                    "Type",
+                    "Type",
+                    "Type",
+                    "HMul (Fin 9007199254740997) (Fin 9007199254740997) (Fin 9007199254740997)",
+                    "Fin 9007199254740997",
+                    "Fin 9007199254740997"
+                  ],
+                  "args": [
+                    {
+                      "tag": "app",
+                      "resultType": "Type",
+                      "name": "Fin",
+                      "implicit": [false],
+                      "argumentTypes": ["Nat"],
+                      "args": [
+                        {
+                          "tag": "app",
+                          "resultType": "Nat",
+                          "name": "OfNat.ofNat",
+                          "implicit": [true, false, true],
+                          "argumentTypes": ["Type", "Nat", "OfNat Nat 9007199254740997"],
+                          "args": [
+                            {
+                              "tag": "const",
+                              "name": "Nat"
+                            },
+                            {
+                              "value": "9007199254740997",
+                              "tag": "nat"
+                            },
+                            {
+                              "tag": "app",
+                              "resultType": "OfNat Nat 9007199254740997",
+                              "name": "instOfNatNat",
+                              "implicit": [false],
+                              "argumentTypes": ["Nat"],
+                              "args": [
+                                {
+                                  "value": "9007199254740997",
+                                  "tag": "nat"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "app",
+                      "resultType": "Type",
+                      "name": "Fin",
+                      "implicit": [false],
+                      "argumentTypes": ["Nat"],
+                      "args": [
+                        {
+                          "tag": "app",
+                          "resultType": "Nat",
+                          "name": "OfNat.ofNat",
+                          "implicit": [true, false, true],
+                          "argumentTypes": ["Type", "Nat", "OfNat Nat 9007199254740997"],
+                          "args": [
+                            {
+                              "tag": "const",
+                              "name": "Nat"
+                            },
+                            {
+                              "value": "9007199254740997",
+                              "tag": "nat"
+                            },
+                            {
+                              "tag": "app",
+                              "resultType": "OfNat Nat 9007199254740997",
+                              "name": "instOfNatNat",
+                              "implicit": [false],
+                              "argumentTypes": ["Nat"],
+                              "args": [
+                                {
+                                  "value": "9007199254740997",
+                                  "tag": "nat"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "app",
+                      "resultType": "Type",
+                      "name": "Fin",
+                      "implicit": [false],
+                      "argumentTypes": ["Nat"],
+                      "args": [
+                        {
+                          "tag": "app",
+                          "resultType": "Nat",
+                          "name": "OfNat.ofNat",
+                          "implicit": [true, false, true],
+                          "argumentTypes": ["Type", "Nat", "OfNat Nat 9007199254740997"],
+                          "args": [
+                            {
+                              "tag": "const",
+                              "name": "Nat"
+                            },
+                            {
+                              "value": "9007199254740997",
+                              "tag": "nat"
+                            },
+                            {
+                              "tag": "app",
+                              "resultType": "OfNat Nat 9007199254740997",
+                              "name": "instOfNatNat",
+                              "implicit": [false],
+                              "argumentTypes": ["Nat"],
+                              "args": [
+                                {
+                                  "value": "9007199254740997",
+                                  "tag": "nat"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "app",
+                      "resultType": "HMul (Fin 9007199254740997) (Fin 9007199254740997) (Fin 9007199254740997)",
+                      "name": "instHMul",
+                      "implicit": [true, true],
+                      "argumentTypes": ["Type", "Mul (Fin 9007199254740997)"],
+                      "args": [
+                        {
+                          "tag": "app",
+                          "resultType": "Type",
+                          "name": "Fin",
+                          "implicit": [false],
+                          "argumentTypes": ["Nat"],
+                          "args": [
+                            {
+                              "tag": "app",
+                              "resultType": "Nat",
+                              "name": "OfNat.ofNat",
+                              "implicit": [true, false, true],
+                              "argumentTypes": ["Type", "Nat", "OfNat Nat 9007199254740997"],
+                              "args": [
+                                {
+                                  "tag": "const",
+                                  "name": "Nat"
+                                },
+                                {
+                                  "value": "9007199254740997",
+                                  "tag": "nat"
+                                },
+                                {
+                                  "tag": "app",
+                                  "resultType": "OfNat Nat 9007199254740997",
+                                  "name": "instOfNatNat",
+                                  "implicit": [false],
+                                  "argumentTypes": ["Nat"],
+                                  "args": [
+                                    {
+                                      "value": "9007199254740997",
+                                      "tag": "nat"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tag": "app",
+                          "resultType": "Mul (Fin 9007199254740997)",
+                          "name": "Fin.instMul",
+                          "implicit": [true],
+                          "argumentTypes": ["Nat"],
+                          "args": [
+                            {
+                              "tag": "app",
+                              "resultType": "Nat",
+                              "name": "OfNat.ofNat",
+                              "implicit": [true, false, true],
+                              "argumentTypes": ["Type", "Nat", "OfNat Nat 9007199254740997"],
+                              "args": [
+                                {
+                                  "tag": "const",
+                                  "name": "Nat"
+                                },
+                                {
+                                  "value": "9007199254740997",
+                                  "tag": "nat"
+                                },
+                                {
+                                  "tag": "app",
+                                  "resultType": "OfNat Nat 9007199254740997",
+                                  "name": "instOfNatNat",
+                                  "implicit": [false],
+                                  "argumentTypes": ["Nat"],
+                                  "args": [
+                                    {
+                                      "value": "9007199254740997",
+                                      "tag": "nat"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "var",
+                      "id": 52
+                    },
+                    {
+                      "tag": "var",
+                      "id": 53
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "equationReason": null,
+      "doc": null,
+      "dependencies": [
+        "Fin",
+        "Nat",
+        "instHMul",
+        "instOfNatNat",
+        "Fin.instMul",
+        "HMul.hMul",
+        "OfNat.ofNat"
+      ],
+      "constructors": [],
+      "computability": "computable",
+      "axioms": []
+    },
+    {
+      "type": {
+        "tag": "forall",
+        "name": "a._@._internal._hyg.0",
+        "implicit": false,
+        "id": 54,
+        "hypothesis": false,
+        "domain": {
+          "tag": "const",
+          "name": "Nat"
+        },
+        "body": {
+          "tag": "const",
+          "name": "Nat"
+        }
+      },
+      "status": "unchecked",
+      "position": {
+        "line": 19,
+        "column": 4
+      },
+      "name": "LeanTranslation.tri",
+      "module": "TranslationFixture",
+      "kind": "def",
+      "isInstance": false,
+      "fields": [],
+      "equations": [
+        {
+          "tag": "app",
+          "resultType": "Prop",
+          "name": "Eq",
+          "implicit": [true, false, false],
+          "argumentTypes": ["Type", "Nat", "Nat"],
+          "args": [
+            {
+              "tag": "const",
+              "name": "Nat"
+            },
+            {
+              "tag": "app",
+              "resultType": "Nat",
+              "name": "LeanTranslation.tri",
+              "implicit": [false],
+              "argumentTypes": ["Nat"],
+              "args": [
+                {
+                  "tag": "app",
+                  "resultType": "Nat",
+                  "name": "OfNat.ofNat",
+                  "implicit": [true, false, true],
+                  "argumentTypes": ["Type", "Nat", "OfNat Nat 0"],
+                  "args": [
+                    {
+                      "tag": "const",
+                      "name": "Nat"
+                    },
+                    {
+                      "value": "0",
+                      "tag": "nat"
+                    },
+                    {
+                      "tag": "app",
+                      "resultType": "OfNat Nat 0",
+                      "name": "instOfNatNat",
+                      "implicit": [false],
+                      "argumentTypes": ["Nat"],
+                      "args": [
+                        {
+                          "value": "0",
+                          "tag": "nat"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "app",
+              "resultType": "Nat",
+              "name": "OfNat.ofNat",
+              "implicit": [true, false, true],
+              "argumentTypes": ["Type", "Nat", "OfNat Nat 0"],
+              "args": [
+                {
+                  "tag": "const",
+                  "name": "Nat"
+                },
+                {
+                  "value": "0",
+                  "tag": "nat"
+                },
+                {
+                  "tag": "app",
+                  "resultType": "OfNat Nat 0",
+                  "name": "instOfNatNat",
+                  "implicit": [false],
+                  "argumentTypes": ["Nat"],
+                  "args": [
+                    {
+                      "value": "0",
+                      "tag": "nat"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "forall",
+          "name": "n",
+          "implicit": false,
+          "id": 55,
+          "hypothesis": false,
+          "domain": {
+            "tag": "const",
+            "name": "Nat"
+          },
+          "body": {
+            "tag": "app",
+            "resultType": "Prop",
+            "name": "Eq",
+            "implicit": [true, false, false],
+            "argumentTypes": ["Type", "Nat", "Nat"],
+            "args": [
+              {
+                "tag": "const",
+                "name": "Nat"
+              },
+              {
+                "tag": "app",
+                "resultType": "Nat",
+                "name": "LeanTranslation.tri",
+                "implicit": [false],
+                "argumentTypes": ["Nat"],
+                "args": [
+                  {
+                    "tag": "app",
+                    "resultType": "Nat",
+                    "name": "Nat.succ",
+                    "implicit": [false],
+                    "argumentTypes": ["Nat"],
+                    "args": [
+                      {
+                        "tag": "var",
+                        "id": 55
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "tag": "app",
+                "resultType": "Nat",
+                "name": "HAdd.hAdd",
+                "implicit": [true, true, true, true, false, false],
+                "argumentTypes": ["Type", "Type", "Type", "HAdd Nat Nat Nat", "Nat", "Nat"],
+                "args": [
+                  {
+                    "tag": "const",
+                    "name": "Nat"
+                  },
+                  {
+                    "tag": "const",
+                    "name": "Nat"
+                  },
+                  {
+                    "tag": "const",
+                    "name": "Nat"
+                  },
+                  {
+                    "tag": "app",
+                    "resultType": "HAdd Nat Nat Nat",
+                    "name": "instHAdd",
+                    "implicit": [true, true],
+                    "argumentTypes": ["Type", "Add Nat"],
+                    "args": [
+                      {
+                        "tag": "const",
+                        "name": "Nat"
+                      },
+                      {
+                        "tag": "const",
+                        "name": "instAddNat"
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "app",
+                    "resultType": "Nat",
+                    "name": "LeanTranslation.tri",
+                    "implicit": [false],
+                    "argumentTypes": ["Nat"],
+                    "args": [
+                      {
+                        "tag": "var",
+                        "id": 55
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "app",
+                    "resultType": "Nat",
+                    "name": "HAdd.hAdd",
+                    "implicit": [true, true, true, true, false, false],
+                    "argumentTypes": ["Type", "Type", "Type", "HAdd Nat Nat Nat", "Nat", "Nat"],
+                    "args": [
+                      {
+                        "tag": "const",
+                        "name": "Nat"
+                      },
+                      {
+                        "tag": "const",
+                        "name": "Nat"
+                      },
+                      {
+                        "tag": "const",
+                        "name": "Nat"
+                      },
+                      {
+                        "tag": "app",
+                        "resultType": "HAdd Nat Nat Nat",
+                        "name": "instHAdd",
+                        "implicit": [true, true],
+                        "argumentTypes": ["Type", "Add Nat"],
+                        "args": [
+                          {
+                            "tag": "const",
+                            "name": "Nat"
+                          },
+                          {
+                            "tag": "const",
+                            "name": "instAddNat"
+                          }
+                        ]
+                      },
+                      {
+                        "tag": "var",
+                        "id": 55
+                      },
+                      {
+                        "tag": "app",
+                        "resultType": "Nat",
+                        "name": "OfNat.ofNat",
+                        "implicit": [true, false, true],
+                        "argumentTypes": ["Type", "Nat", "OfNat Nat 1"],
+                        "args": [
+                          {
+                            "tag": "const",
+                            "name": "Nat"
+                          },
+                          {
+                            "value": "1",
+                            "tag": "nat"
+                          },
+                          {
+                            "tag": "app",
+                            "resultType": "OfNat Nat 1",
+                            "name": "instOfNatNat",
+                            "implicit": [false],
+                            "argumentTypes": ["Nat"],
+                            "args": [
+                              {
+                                "value": "1",
+                                "tag": "nat"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "equationReason": null,
+      "doc": null,
+      "dependencies": ["Nat", "Nat.brecOn", "LeanTranslation.tri._f"],
+      "constructors": [],
+      "computability": "computable",
+      "axioms": []
+    },
+    {
+      "type": {
+        "tag": "forall",
+        "name": "x",
+        "implicit": false,
+        "id": 56,
+        "hypothesis": false,
+        "domain": {
+          "tag": "const",
+          "name": "Nat"
+        },
+        "body": {
+          "tag": "forall",
+          "name": "y",
+          "implicit": false,
+          "id": 57,
+          "hypothesis": false,
+          "domain": {
+            "tag": "const",
+            "name": "Nat"
+          },
+          "body": {
+            "tag": "forall",
+            "name": "_h",
+            "implicit": false,
+            "id": 58,
+            "hypothesis": true,
+            "domain": {
+              "tag": "app",
+              "resultType": "Prop",
+              "name": "LT.lt",
+              "implicit": [true, true, false, false],
+              "argumentTypes": ["Type", "LT Nat", "Nat", "Nat"],
+              "args": [
+                {
+                  "tag": "const",
+                  "name": "Nat"
+                },
+                {
+                  "tag": "const",
+                  "name": "instLTNat"
+                },
+                {
+                  "tag": "var",
+                  "id": 56
+                },
+                {
+                  "tag": "var",
+                  "id": 57
+                }
+              ]
+            },
+            "body": {
+              "tag": "app",
+              "resultType": "Prop",
+              "name": "Eq",
+              "implicit": [true, false, false],
+              "argumentTypes": ["Type", "Nat", "Nat"],
+              "args": [
+                {
+                  "tag": "const",
+                  "name": "Nat"
+                },
+                {
+                  "tag": "app",
+                  "resultType": "Nat",
+                  "name": "HAdd.hAdd",
+                  "implicit": [true, true, true, true, false, false],
+                  "argumentTypes": ["Type", "Type", "Type", "HAdd Nat Nat Nat", "Nat", "Nat"],
+                  "args": [
+                    {
+                      "tag": "const",
+                      "name": "Nat"
+                    },
+                    {
+                      "tag": "const",
+                      "name": "Nat"
+                    },
+                    {
+                      "tag": "const",
+                      "name": "Nat"
+                    },
+                    {
+                      "tag": "app",
+                      "resultType": "HAdd Nat Nat Nat",
+                      "name": "instHAdd",
+                      "implicit": [true, true],
+                      "argumentTypes": ["Type", "Add Nat"],
+                      "args": [
+                        {
+                          "tag": "const",
+                          "name": "Nat"
+                        },
+                        {
+                          "tag": "const",
+                          "name": "instAddNat"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "var",
+                      "id": 56
+                    },
+                    {
+                      "tag": "var",
+                      "id": 57
+                    }
+                  ]
+                },
+                {
+                  "tag": "app",
+                  "resultType": "Nat",
+                  "name": "HAdd.hAdd",
+                  "implicit": [true, true, true, true, false, false],
+                  "argumentTypes": ["Type", "Type", "Type", "HAdd Nat Nat Nat", "Nat", "Nat"],
+                  "args": [
+                    {
+                      "tag": "const",
+                      "name": "Nat"
+                    },
+                    {
+                      "tag": "const",
+                      "name": "Nat"
+                    },
+                    {
+                      "tag": "const",
+                      "name": "Nat"
+                    },
+                    {
+                      "tag": "app",
+                      "resultType": "HAdd Nat Nat Nat",
+                      "name": "instHAdd",
+                      "implicit": [true, true],
+                      "argumentTypes": ["Type", "Add Nat"],
+                      "args": [
+                        {
+                          "tag": "const",
+                          "name": "Nat"
+                        },
+                        {
+                          "tag": "const",
+                          "name": "instAddNat"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "var",
+                      "id": 57
+                    },
+                    {
+                      "tag": "var",
+                      "id": 56
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "status": "unchecked",
+      "position": {
+        "line": 22,
+        "column": 8
+      },
+      "name": "LeanTranslation.natSwap",
+      "module": "TranslationFixture",
+      "kind": "theorem",
+      "isInstance": false,
+      "fields": [],
+      "equations": null,
+      "equationReason": "no usable definition",
+      "doc": null,
+      "dependencies": [
+        "Eq",
+        "Nat",
+        "instAddNat",
+        "instHAdd",
+        "instLTNat",
+        "HAdd.hAdd",
+        "LT.lt",
+        "Nat.add_comm"
+      ],
+      "constructors": [],
+      "computability": "unknown",
+      "axioms": []
     }
   ]
 }

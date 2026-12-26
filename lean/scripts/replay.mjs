@@ -14,16 +14,21 @@ import { accepted, challengeConfig } from './comparator.mjs';
 
 /** Replay generated terms in a clean Linux sandbox with read-only inputs. */
 export function replay(items, emitSolution = () => 'by grind', library = '') {
+  return runComparator(items, emitSolution, library, spawnSync, process.env);
+}
+
+/** Assemble an isolated project and validate a process report. The production entry fixes both the launcher and environment. */
+export function runComparator(items, emitSolution, library, launch, env) {
   const template = fileURLToPath(new URL('../lake/', import.meta.url));
   const pin = readFileSync(join(template, 'lean-toolchain'), 'utf8').trim().split(':v')[1];
   const install =
     'Install leanprover/lean4:v' +
     pin +
     ' manually and set LEAN_SYSROOT to the unpacked toolchain.';
-  if (!process.env.LEAN_SYSROOT) throw new Error(install);
-  const root = resolve(process.env.LEAN_SYSROOT);
+  if (!env.LEAN_SYSROOT) throw new Error(install);
+  const root = resolve(env.LEAN_SYSROOT);
   if (!existsSync(join(root, 'lib/lean/Init.olean'))) throw new Error(install);
-  const probe = spawnSync(join(root, 'bin/lake'), ['--version'], {
+  const probe = launch(join(root, 'bin/lake'), ['--version'], {
     encoding: 'utf8',
     env: {},
     timeout: 5000,
@@ -71,7 +76,7 @@ export function replay(items, emitSolution = () => 'by grind', library = '') {
             .join('\n')
       );
     }
-    const result = spawnSync(
+    const result = launch(
       'bwrap',
       [
         '--unshare-all',
@@ -134,7 +139,7 @@ export function replay(items, emitSolution = () => 'by grind', library = '') {
         'lake',
         'comparator',
         '--json',
-        ...(process.env.GITHUB_EVENT_NAME === 'schedule' ? ['--paranoid'] : []),
+        ...(env.GITHUB_EVENT_NAME === 'schedule' ? ['--paranoid'] : []),
       ],
       {
         env: { PATH: '/usr/bin:/bin' },

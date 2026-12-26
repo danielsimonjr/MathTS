@@ -1,0 +1,144 @@
+{
+  "leanVersion": "4.37.1",
+  "rows": [
+    {
+      "name": "OutlineFixture.byCases",
+      "statement": "∀ (p : Prop), p ∨ p → p",
+      "steps": [
+        {
+          "after": "no goals",
+          "before": "p : Prop\nh : p ∨ p\n⊢ p",
+          "children": [
+            {
+              "after": "no goals",
+              "before": "case inl\np : Prop\nhp : p\n⊢ p",
+              "children": [],
+              "kind": "Lean.Parser.Tactic.exact",
+              "line": 6,
+              "tactic": "exact hp"
+            },
+            {
+              "after": "no goals",
+              "before": "case inr\np : Prop\nhp : p\n⊢ p",
+              "children": [],
+              "kind": "Lean.Parser.Tactic.exact",
+              "line": 7,
+              "tactic": "exact hp"
+            }
+          ],
+          "kind": "Lean.Parser.Tactic.cases",
+          "line": 5,
+          "tactic": "cases h with\n  | inl hp => exact hp\n  | inr hp => exact hp"
+        }
+      ]
+    },
+    {
+      "name": "OutlineFixture.arithmetic",
+      "statement": "∀ (x y : Nat), x = y → x + 1 = y + 1",
+      "steps": [
+        {
+          "after": "no goals",
+          "before": "x y : Nat\nh : x = y\n⊢ x + 1 = y + 1",
+          "children": [],
+          "kind": "Lean.Parser.Tactic.grind",
+          "line": 10,
+          "tactic": "grind"
+        }
+      ]
+    },
+    {
+      "name": "OutlineFixture.inductionStep",
+      "statement": "∀ (n : Nat), 0 + n = n",
+      "steps": [
+        {
+          "after": "no goals",
+          "before": "n : Nat\n⊢ 0 + n = n",
+          "children": [
+            {
+              "after": "no goals",
+              "before": "case zero\n⊢ 0 + 0 = 0",
+              "children": [],
+              "kind": "Lean.Parser.Tactic.tacticRfl",
+              "line": 14,
+              "tactic": "rfl"
+            },
+            {
+              "after": "no goals",
+              "before": "case succ\nn : Nat\nih : 0 + n = n\n⊢ 0 + (n + 1) = n + 1",
+              "children": [],
+              "kind": "Lean.Parser.Tactic.exact",
+              "line": 15,
+              "tactic": "exact congrArg Nat.succ ih"
+            }
+          ],
+          "kind": "Lean.Parser.Tactic.induction",
+          "line": 13,
+          "tactic": "induction n with\n  | zero => rfl\n  | succ n ih => exact congrArg Nat.succ ih"
+        }
+      ]
+    },
+    { "name": "OutlineFixture.termOnly", "statement": "1 = 1", "steps": [] },
+    {
+      "name": "OutlineFixture.named",
+      "statement": "∀ (x y : Nat), x = y → x = y",
+      "steps": [
+        {
+          "after": "x y : Nat\nh step : x = y\n⊢ x = y",
+          "before": "x y : Nat\nh : x = y\n⊢ x = y",
+          "children": [
+            {
+              "after": "no goals",
+              "before": "x y : Nat\nh : x = y\n⊢ x = y",
+              "children": [],
+              "kind": "Lean.Parser.Tactic.exact",
+              "line": 22,
+              "tactic": "exact h"
+            }
+          ],
+          "kind": "Lean.Parser.Tactic.tacticHave__",
+          "line": 22,
+          "tactic": "have step : x = y := by exact h"
+        },
+        {
+          "after": "no goals",
+          "before": "x y : Nat\nh step : x = y\n⊢ x = y",
+          "children": [],
+          "kind": "Lean.Parser.Tactic.exact",
+          "line": 23,
+          "tactic": "exact step"
+        }
+      ]
+    },
+    {
+      "name": "OutlineFixture.chain",
+      "statement": "∀ (x y z : Nat), x = y → y = z → x = z",
+      "steps": [
+        {
+          "after": "no goals",
+          "before": "x y z : Nat\nh : x = y\nk : y = z\n⊢ x = z",
+          "children": [
+            {
+              "after": "no goals",
+              "before": "x y z : Nat\nh : x = y\nk : y = z\n⊢ x = y",
+              "children": [],
+              "kind": "Lean.Parser.Tactic.exact",
+              "line": 27,
+              "tactic": "exact h"
+            },
+            {
+              "after": "no goals",
+              "before": "x y z : Nat\nh : x = y\nk : y = z\n⊢ y = z",
+              "children": [],
+              "kind": "Lean.Parser.Tactic.exact",
+              "line": 28,
+              "tactic": "exact k"
+            }
+          ],
+          "kind": "Lean.calcTactic",
+          "line": 26,
+          "tactic": "calc\n    x = y := by exact h\n    _ = z := by exact k"
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,14 @@
-import MathTS.Num.Interval
+import MathTS.Num.IntervalRounding
 
 open MathTS.Num.Interval
+open MathTS.Num.Interval.Rounding
+
+-- A missing final increment loses the smallest step at zero. A failed
+-- relative shift at one cannot be repaired by the final tiny addition.
+example : ¬ Trace 0 0 least 0 (some 0) (some 0) := by decide +kernel
+example : ¬ Trace 1 1 unit unit (some 1) (some 1) := by decide +kernel
+example : ¬ Rounds zero least := by decide +kernel
+example : ¬ Root (Float.Model.ofNat 1) 2 := by decide +kernel
 
 private def word (token : String) : Option F := do
   let n ← token.toNat?
@@ -21,6 +29,17 @@ private def request (line : String) : Option String := do
   guard (l ≤ r ∧ s ≤ t)
   let u : Box := ⟨a,b⟩
   let v : Box := ⟨c,d⟩
+  -- Verify the executable hypotheses independently of the final enclosure tests.
+  guard (Rounds (a + c) (l+s) ∧ Rounds (b + d) (r+t))
+  guard (Rounds (a - d) (l-t) ∧ Rounds (b - c) (r-s))
+  guard (Corners (fun m n => if m == zero || n == zero then zero else m*n)
+    u v (l*s) (l*t) (r*s) (r*t))
+  if t < 0 ∨ 0 < s then
+    guard (Corners (fun m n => if n.isFinite then m/n else zero)
+      u v (l/s) (l/t) (r/s) (r/t))
+  if 0 ≤ l then
+    guard (Root a.sqrt l ∧ Root b.sqrt r)
+  guard (Center u l r)
   let sum ← check (u.add v) [l+s, r+t]
   let diff ← check (u.sub v) [l-t, r-s]
   let prod ← check (u.mul v) [l*s, l*t, r*s, r*t]

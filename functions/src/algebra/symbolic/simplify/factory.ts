@@ -149,13 +149,12 @@ const buildSimplify =
      *    allows almost all simplifications. Only properties differing from
      *    the default need to be specified; the default context is used as a
      *    fallback. Additional contexts `simplify.realContext` and
-     *    `simplify.positiveContext` are supplied to cause simplify to perform
-     *    just simplifications guaranteed to preserve all values of the expression
-     *    assuming all variables and subexpressions are real numbers or
-     *    positive real numbers, respectively. (Note that these are in some cases
-     *    more restrictive than the default context; for example, the default
-     *    context will allow `x/x` to simplify to 1, whereas
-     *    `simplify.realContext` will not, as `0/0` is not equal to 1.)
+     *    `simplify.positiveContext` restrict particular rules for real and
+     *    positive inputs. For example, the real context leaves `x/x` alone.
+     *    These settings do not guarantee that a rewrite preserves the domain
+     *    or value. The real context can still split `(x*y)^(1/2)` into
+     *    individual powers, which changes the value at `x = y = -1`.
+     *    Check domain conditions before using a rewrite in a proof.
      *  - `exactFractions` (true): whether to try to convert all constants to
      *    exact rational numbers.
      *  - `fractionsLimit` (`Infinity`): when `exactFractions` is true, constants will

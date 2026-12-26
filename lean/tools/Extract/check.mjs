@@ -13,7 +13,7 @@ const cases = [
   [
     'lean-translation',
     'TranslationFixture',
-    'natSub,natDiv,natMod,intDiv,intMod,intArithmetic,boolAnd,natGuard',
+    'natSub,natDiv,natMod,intDiv,intMod,intArithmetic,boolAnd,natGuard,ratDiv,ratArithmetic,finAdd,finSub,finMul,tri,natSwap',
     false,
   ],
   ['lean-unproved', 'UnprovedFixture', 'unproved', true],

@@ -92,7 +92,9 @@ export function renderLeanStatement(
   const wrap = (body: string) => op('(') + body + op(')');
   const join = (values: string[]) => values.join(op(',') + ' ');
   function label(b: LeanBinder): string {
-    const base = word(b.name || 'x');
+    const base = word(
+      b.name.includes('._internal._hyg.') ? (b.hypothesis ? 'h' : 'x') : b.name || 'x'
+    );
     if (xml) return '<msub>' + base + '<mn>' + b.id + '</mn></msub>';
     if (tex) return base + '_{' + b.id + '}';
     return base + String(b.id).replace(/\d/g, (d) => '₀₁₂₃₄₅₆₇₈₉'[Number(d)]);

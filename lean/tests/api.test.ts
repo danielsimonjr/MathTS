@@ -23,3 +23,17 @@ it('renders individual declarations and preserves translation attribution', () =
     )
   ).toContain('function translated0');
 });
+
+it('refuses empty requests and never invokes Lake through PATH when no toolchain is installed', async () => {
+  const { checkLeanIdentities } = await import('../src/node.js');
+  await expect(checkLeanIdentities([])).rejects.toThrow(/1 to 64/);
+  const root = process.env.LEAN_SYSROOT;
+  try {
+    delete process.env.LEAN_SYSROOT;
+    await expect(checkLean(leanCertificate('expand', '(x+1)^2'))).rejects.toThrow(
+      /Install leanprover/
+    );
+  } finally {
+    if (root !== undefined) process.env.LEAN_SYSROOT = root;
+  }
+});
