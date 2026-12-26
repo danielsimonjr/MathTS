@@ -328,7 +328,7 @@ export {
   createTan,
   createTanh,
 } from '@danielsimonjr/mathts-trigonometry/internal';
-export { createCompatToBest, createToBest } from '../unit-functions/toBest.js';
+export { createCompatToBest, createToBest, createTo } from '@danielsimonjr/mathts-units/internal';
 export { createIsPrime } from '../numbertheory/isPrime.js';
 export { createRandomInt } from '../probability/randomInt.js';
 export { createCompatMode, createMode } from '../statistics/reductions/mode.js';
@@ -373,7 +373,6 @@ export { createXor } from '../logical/xor.js';
 export { createCompareText } from '../relational/compareText.js';
 export { createDeepEqual } from '../relational/deepEqual.js';
 export { createUnequal } from '../relational/unequal.js';
-export { createTo } from '../unit-functions/to.js';
 export { createAnd } from '../logical/and.js';
 export { createComposition } from '../combinatorics/composition.js';
 export {
