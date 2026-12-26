@@ -269,6 +269,43 @@ without stale events (both still run the full graph on `run` / `runReport`).
 
 Code and test cells execute only through the MathTS sandboxed expression engine — no `eval`, `Function`, or `vm`. YAML (both the document and `data`-cell payloads) is parsed with a hardened core-schema configuration and a prototype-pollution guard.
 
+## Lean preview
+
+The optional `@danielsimonjr/mathts-lean` 0.1.x workspace must be built locally and resolvable alongside the workbook. These commands and the corresponding APIs are experimental.
+
+Save this as `identities.mtsw`.
+
+```yaml
+cells:
+  - equation: '(x+1)^2 = x^2 + 2*x + 1'
+    id: binomial
+  - test: 'x/x == 1'
+    id: cancel
+    leanWitness:
+      x: '1'
+```
+
+```bash
+mtsw export --format lean identities.mtsw -o identities.lean
+mtsw export --format lean identities.mtsw --no-run --json
+```
+
+Both commands generate unchecked Lean source without a Lean installation. They never execute cells, even when `--no-run` is absent. They ignore cached outputs, code, markdown and other non-identity cells. The JSON report includes skipped IDs, unsupported assertions, the generated theorem names, variable mappings and nonzero conditions. Export fails if it finds no supported identity.
+
+An equation uses `=` or `==`, while a test uses `==`. Each side is parsed as MathTS arithmetic. Use integer literals, simple ASCII identifiers, parentheses, addition, subtraction, explicit multiplication, division and literal integer powers. Each identifier denotes a universally quantified rational variable. The claim concerns equality over the rationals wherever both sides are defined. It makes no assertion about JavaScript floating-point evaluation or stored workbook outputs. Cells with dependencies are unsupported. Each identity allows 2,048 characters and each batch allows 64 identities.
+
+A divisor or negative power may require a domain witness. Supply `leanWitness` as a mapping from variable names to quoted integers or rational numbers. In the example, x = 1 satisfies the domain condition. The proposed theorem still requires x ≠ 0 and the witness alone establishes no equality.
+
+### Check the identities
+
+On Linux with Bubblewrap and working user namespaces, install the release in the Lean package's `lake/lean-toolchain` yourself. Set `LEAN_SYSROOT` to the unpacked toolchain, then run the explicit proof command.
+
+```bash
+LEAN_SYSROOT=/path/to/lean-4.37.1-linux mtsw prove identities.mtsw --json
+```
+
+The command regenerates the claims from the workbook and rejects unsupported assertions before proof checking. It never reads the exported file. Only a successful isolated comparator report covering every generated statement, permitted axioms and kernel replay produces the `proved` status with the hypotheses. A missing installation or unavailable sandbox fails without an unsandboxed retry. A failed proof attempt does not establish that the claim is false.
+
 ## License
 
 MIT

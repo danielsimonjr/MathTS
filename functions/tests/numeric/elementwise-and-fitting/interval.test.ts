@@ -2,6 +2,28 @@ import { describe, it, expect } from 'vitest';
 import { CenteredInterval, centeredInterval, interval, Interval } from '../../../src/index.js';
 
 describe('interval arithmetic', () => {
+  it('reserves an extra outward step for engine library operations', () => {
+    for (const [box, value] of [
+      [interval(1, 1).exp(), Math.E],
+      [interval(2, 2).log(), Math.LN2],
+      [interval(2, 2).pow(3), 8],
+      [interval(-2, -2).pow(2), 4],
+    ] as const) {
+      expect(box.lo).toBeLessThan(value - Math.abs(value) * Number.EPSILON);
+      expect(box.hi).toBeGreaterThan(value + Math.abs(value) * Number.EPSILON);
+    }
+  });
+  it('uses direct negative powers on intervals that exclude zero', () => {
+    expect(interval(-2, -1).pow(-3).contains(-1)).toBe(true);
+    expect(interval(-2, -1).pow(-3).contains(-0.125)).toBe(true);
+    expect(interval(-2, -1).pow(-2).contains(0.25)).toBe(true);
+    expect(interval(-2, -1).pow(-2).contains(1)).toBe(true);
+    expect(() => interval(-1, 1).pow(-2)).toThrow(/zero/);
+    const overflow = interval(1e-200, 1e-200).pow(-2);
+    expect(overflow.lo).toBeGreaterThan(1e308);
+    expect(overflow.hi).toBe(Infinity);
+    expect(interval(-1e-200, -1e-200).pow(-3).lo).toBe(-Infinity);
+  });
   it('add [1,2]+[3,4] = [4,6]', () => {
     const r = interval(1, 2).add(interval(3, 4));
     expect(r.lo).toBeCloseTo(4, 10);

@@ -125,3 +125,32 @@ describe('Session', () => {
     expect(readFileSync(path, 'utf-8')).toContain('99');
   });
 });
+
+it('invalidates and reruns the full transitive closure after each edit on seeded DAGs', async () => {
+  let seed = 3039;
+  const next = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0);
+  for (let trial = 0; trial < 8; trial++) {
+    const cells = Array.from({ length: 12 }, (_, i) => {
+      const deps: string[] = [];
+      for (let j = 0; j < i; j++) if (next() % 3 === 0) deps.push('c' + j);
+      return { id: 'c' + i, markdown: 'before', depends_on: deps };
+    });
+    const session = new Session();
+    session.open(fixture(JSON.stringify({ cells })));
+    expect((await session.run()).result.ok).toBe(true);
+    for (const edit of cells) {
+      session.editCell(edit.id, { content: 'after' });
+      // Edges point to earlier cells, so one forward pass gives the closure.
+      const expected = new Set([edit.id]);
+      for (const cell of cells) {
+        if (cell.depends_on.some((x) => expected.has(x))) expected.add(cell.id);
+      }
+      const ids = [...expected].sort();
+      expect(session.staleIds().sort()).toEqual(ids);
+      const { events, result } = await session.run();
+      expect(result.ok).toBe(true);
+      expect(executed(events).sort()).toEqual(ids);
+      expect(session.staleIds()).toEqual([]);
+    }
+  }
+});

@@ -62,10 +62,23 @@ export class WorkbookExecutor {
     }
   }
 
+  /** The DFS order can include missing ids and is only dependency-first on a DAG. */
+  private graphError(): string | undefined {
+    const cycles = detectCycles(this.graph);
+    if (cycles.length > 0) {
+      const description = cycles.map((cycle) => cycle.join(' -> ')).join('; ');
+      return `Dependency cycle detected: ${description}`;
+    }
+    const missing = this.graph.executionOrder.find((id) => !this.cellsById.has(id));
+    return missing === undefined ? undefined : `Cell not found: ${missing}`;
+  }
+
   /**
    * Run all cells in order
    */
   async runAll(): Promise<void> {
+    const error = this.graphError();
+    if (error) throw new Error(error);
     const pending = new Set(this.graph.executionOrder);
     const completed: string[] = [];
     for (const cellId of this.graph.executionOrder) {
@@ -249,7 +262,7 @@ export class WorkbookExecutor {
    * Unlike {@link runAll} (the event-stream API, which throws on the first cell
    * error), `runReport` is the headless/report API: it is **continue-on-error**
    * (one failing cell does not abort the rest) and never throws on a cell
-   * failure. A dependency cycle is refused up front. Test cells are classified
+   * failure. Cycles and dangling dependencies are refused up front. Test cells are classified
    * as `pass`/`fail`/`error`; all other cells as `success`/`error`.
    */
   /**
@@ -264,14 +277,13 @@ export class WorkbookExecutor {
   async runReport(options: { only?: string; runIds?: Set<string> } = {}): Promise<RunResult> {
     const cells: CellResult[] = [];
 
-    const cycles = detectCycles(this.graph);
-    if (cycles.length > 0) {
-      const description = cycles.map((cycle) => cycle.join(' -> ')).join('; ');
+    const error = this.graphError();
+    if (error) {
       cells.push({
         id: '(workbook)',
         type: 'code',
         status: 'error',
-        error: `Dependency cycle detected: ${description}`,
+        error,
       });
       return { cells, ok: false };
     }

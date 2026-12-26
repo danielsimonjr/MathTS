@@ -29,6 +29,13 @@ test('workflow paths include proof inputs and exclude unrelated changes', () => 
   const pattern = new RegExp(readFileSync(new URL('./paths.txt', import.meta.url), 'utf8').trim());
   assert.ok(pattern.test('lean/lake/' + path));
   assert.ok(pattern.test('.github/workflows/lean.yml'));
+  assert.ok(pattern.test('parallel/src/strategies/chunk.ts'));
+  assert.ok(pattern.test('core/src/types/bigint-gcd.ts'));
+  assert.ok(pattern.test('workbook/src/document/graph.ts'));
+  assert.ok(pattern.test('assembly/src/ops/array.ts'));
+  assert.ok(pattern.test('assembly/src/ops/f64-buffer.ts'));
+  assert.ok(pattern.test('core/src/types/complex/elementary/division.ts'));
+  assert.ok(pattern.test('core/src/types/bignumber/bignumber.ts'));
   assert.equal(pattern.test('docs/api/plot.md'), false);
 });
 
@@ -36,4 +43,14 @@ test('the repository contains the reviewed identity module', () => {
   assert.ok(
     sources(fileURLToPath(new URL('../lake/', import.meta.url))).includes('MathTS.Cert.Identity')
   );
+});
+
+test('inventory ordering is independent of the compiler declaration order', () => {
+  const rows = ['["MathTS.B","u","False"]', '["MathTS.A","t","True"]'];
+  const sorted = statements(rows.join('\n'));
+  assert.deepEqual(
+    sorted.map((row) => row[1]),
+    ['t', 'u']
+  );
+  checkInventory(statements(rows.reverse().join('\n')), sorted);
 });

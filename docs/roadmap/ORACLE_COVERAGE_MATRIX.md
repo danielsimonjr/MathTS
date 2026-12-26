@@ -390,6 +390,10 @@ in-scope `typed/signal.ts` `parallelFFT`, which only pins the DC bin.
 
 ## CAS / calculus
 
+**certificate-checked** — The [Lean polynomial corpus](../Architecture/lean-polynomials.md)
+checks exact identities for selected CAS outputs, formal derivatives and Sylvester determinants.
+This tag supplements the oracle categories and leaves the counts unchanged.
+
 Sources: `functions/src/typed/cas.ts`, `functions/src/calculus-extra.ts`,
 `functions/src/typed/integration.ts`. Tests: `cas`, `cov-cas`, `typed-cas-batch-workers`,
 `typed-cas-fit-wasm`, `integration`, `typed-integration-fanout`, `gap-wave-c2`, `gap-wave-d`.

@@ -2,6 +2,15 @@ name: Lean model checks
 
 on:
   workflow_dispatch:
+    inputs:
+      quantum_spike:
+        description: Build the audited upstream R0338 case with Lean 4.33.1 in isolation
+        type: boolean
+        default: false
+      mathlib_spike:
+        description: Measure Mathlib cost on a clean runner without saving its cache
+        type: boolean
+        default: false
   schedule:
     - cron: '17 5 * * 0'
   pull_request:
@@ -12,7 +21,72 @@ permissions:
   contents: read
 
 jobs:
+  quantum-trial:
+    if: github.event_name == 'workflow_dispatch' && inputs.quantum_spike && github.repository == 'danielsimonjr/MathTS'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v6.1.0
+        with:
+          node-version: 24.x
+      - name: Require unprivileged network isolation
+        run: |
+          test "$(id -u)" != 0
+          sudo apt-get update
+          sudo apt-get install --yes bubblewrap zstd
+          bwrap --unshare-all --ro-bind / / -- true
+      - name: Measure the selected dependency closure and extract R0338
+        run: |
+          node lean/tools/quantum/verify.mjs
+          python3 -B lean/tools/quantum/spike.py --output "$RUNNER_TEMP/r0338" --build-r0338
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: r0338
+          retention-days: 7
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/r0338/metrics.json
+            ${{ runner.temp }}/r0338/smoke.json
+            ${{ runner.temp }}/r0338/proof.json
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+      - name: Compare statement renderings with the pinned English records
+        run: |
+          bun install --frozen-lockfile
+          bunx turbo run build --filter=@danielsimonjr/mathts-lean
+          python3 -B lean/tools/quantum/compare_english.py --proof "$RUNNER_TEMP/r0338/proof.json"
+  mathlib-cost:
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mathlib_spike)
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: bash lean/scripts/install-ci.sh
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v6.1.0
+        with:
+          node-version: 24.x
+      - name: Install reader sandbox
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes bubblewrap
+          bwrap --unshare-all --ro-bind / / -- true
+      - name: Measure cache download and ten real certificates
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]] && (( $(df -B1 --output=avail "$RUNNER_TEMP" | tail -1) >= 24*1024*1024*1024 )); then
+            args+=(--full)
+          fi
+          python3 -B lean/tools/mathlib-spike/measure.py --reader "${args[@]}"
   paths:
+    if: github.event_name != 'workflow_dispatch' || (!inputs.mathlib_spike && !inputs.quantum_spike)
     runs-on: ubuntu-latest
     outputs:
       needed: ${{ steps.filter.outputs.needed }}
@@ -53,7 +127,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22.x
-      - run: node --test lean/scripts/policy.test.mjs
+      - run: node --test lean/scripts/policy.test.mjs lean/scripts/model-sources.test.mjs
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/lean-4.37.1-linux.tar.zst
@@ -64,13 +138,63 @@ jobs:
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version-file: package.json
+      - name: Check isolated Lean extraction against the reader fixtures
+        run: node lean/tools/Extract/check.mjs
       - name: Differential exporter tests
         run: |
           bun install --frozen-lockfile
-          bunx turbo run build --filter=@danielsimonjr/mathts-lean
+          bunx turbo run build --filter=@danielsimonjr/mathts-lean --filter=@danielsimonjr/mathts-compat --filter=@danielsimonjr/mathts-workbook
+          node --test tools/test/simplify-rules.test.mjs
+          node --test lean/scripts/check-private-consumer.mjs
+          node lean/tools/mathlib-spike/check-finite.mjs
+          node lean/tools/quantum/verify.mjs
           bwrap --unshare-all --clearenv --die-with-parent --new-session \
             --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64 \
             --proc /proc --dev /dev --tmpfs /tmp --setenv HOME /tmp \
             --ro-bind "$LEAN_SYSROOT" /lean --ro-bind "$(command -v bun)" /bun \
             --ro-bind "$PWD" /work --chdir /work --setenv PATH /lean/bin:/usr/bin \
-            -- /bun lean/tools/check-export.ts
+            -- /bin/sh -ec '
+              /bun lean/tools/check-export.ts
+              /bun lean/tools/check-structured.ts
+              /bun lean/tools/check-chunk-model.ts
+              mkdir -p /tmp/MathTS/Num
+              for module in Fraction Euclid FractionConversion Stable Interval IntervalRounding IntervalSpacing IntervalProduct; do
+                (cd lean/lake && LEAN_PATH=/tmp lean -o "/tmp/MathTS/Num/$module.olean" "MathTS/Num/$module.lean")
+              done
+              LEAN_PATH=/tmp /bun lean/tools/check-fractions.ts
+              LEAN_PATH=/tmp /bun lean/tools/check-stable.ts
+              LEAN_PATH=/tmp /bun lean/tools/check-interval.ts
+            '
+      - name: Check polynomial certificates against generated challenges
+        run: |
+          node --test lean/scripts/comparator.test.mjs
+          bun test lean/scripts/batch.test.mjs
+          bun lean/scripts/polynomials.mjs
+          bun lean/scripts/equations.mjs
+          bun lean/scripts/integers.mjs
+          bun lean/scripts/inequalities.mjs
+          bun lean/scripts/ideals.mjs
+          node lean/scripts/workbook.mjs
+          node lean/scripts/api.mjs
+          node lean/tools/Extract/statements.mjs
+          node lean/tools/Extract/check-rule.mjs
+          node lean/tools/Extract/check-types.mjs --live
+          node lean/tools/Outline/check.mjs --live
+      - name: Compare binary64 arithmetic with the logical Lean model
+        env:
+          MODE: ${{ github.event_name == 'schedule' && 'weekly' || 'pr' }}
+        run: |
+          set -euo pipefail
+          budget=60
+          if [[ "$MODE" == weekly ]]; then budget=600; fi
+          timeout "$budget" bwrap --unshare-all --clearenv --die-with-parent --new-session \
+            --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64 \
+            --proc /proc --dev /dev --tmpfs /tmp --setenv HOME /tmp --setenv MODE "$MODE" \
+            --ro-bind "$LEAN_SYSROOT" /lean --ro-bind "$(command -v bun)" /bun \
+            --ro-bind "$(command -v node)" /node --ro-bind "$PWD" /work \
+            --chdir /work --setenv PATH /lean/bin:/usr/bin:/bin -- /bin/sh -ec '
+              lean -DwarningAsError=true -c /tmp/Oracle.c lean/tools/Oracle.lean
+              leanc -O1 -o /tmp/oracle /tmp/Oracle.c
+              /node lean/scripts/float-oracle.mjs /tmp/oracle 3035 "$MODE"
+              /bun lean/scripts/float-oracle.mjs /tmp/oracle 3035 "$MODE"
+            '

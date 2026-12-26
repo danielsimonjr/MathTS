@@ -1,17 +1,20 @@
 /**
  * Interval arithmetic with outward rounding, centered intervals, and interval set operations.
  *
- * `Interval` (constructed via the `interval(lo, hi)` factory) implements
- * rigorous interval arithmetic: every operation guarantees the true
- * mathematical result over any pair of real inputs drawn from the operand
- * intervals is contained in the returned interval. JavaScript has no access
- * to IEEE-754 directed rounding modes (round-toward-negative-infinity /
- * round-toward-positive-infinity), so as a practical surrogate every result
- * is nudged outward by a tiny relative epsilon (`Number.EPSILON`) plus one
- * ULP (`Number.MIN_VALUE`) after each operation: `lo` is decreased and `hi`
- * is increased. This is the same idea underlying mpmath's `iv` module and
- * MATLAB's INTLAB — a verified-bounds numeric type, the first in this
- * library.
+ * `Interval` widens each computed lower and upper endpoint by a relative
+ * margin (`Number.EPSILON`) and an absolute margin (`Number.MIN_VALUE`).
+ * Addition, subtraction, multiplication and division assume binary64
+ * round-to-nearest arithmetic. Square root also assumes correctly rounded
+ * `Math.sqrt`. For finite inputs the Lean model proves enclosure for
+ * these five operations under explicit nearest-rounding comparisons at
+ * each step, including widening. The divisor must exclude zero. The
+ * center-radius round trip also assumes an exact subtraction residual.
+ * The comparison hypotheses are tested on selected binary64 inputs.
+ *
+ * For `exp`, `log` and nonzero integer `pow` the widening runs twice.
+ * Enclosure for these operations still requires the engine's
+ * `Math.exp`, `Math.log` and `**` errors to fit inside those margins.
+ * ECMAScript provides no such error bound.
  *
  * An infinite endpoint means that the interval has no bound on that side. When
  * an endpoint overflows, the finite side stays finite: `[1e308, 1e308]` added to
@@ -51,6 +54,12 @@ function outward(lo: number, hi: number): Interval {
   const loOut = Number.isNaN(lo) ? -Infinity : stepDown(Math.min(lo, Number.MAX_VALUE));
   const hiOut = Number.isNaN(hi) ? Infinity : stepUp(Math.max(hi, -Number.MAX_VALUE));
   return new Interval(loOut, hiOut);
+}
+
+/** Apply a second margin to library functions without an ECMAScript accuracy bound. */
+function outwardEngine(lo: number, hi: number): Interval {
+  const first = outward(lo, hi);
+  return new Interval(stepDown(first.lo), stepUp(first.hi));
 }
 
 /** Endpoint product. `0 * Infinity` is 0: every real number times 0 is 0. */
@@ -184,7 +193,7 @@ export class Interval {
 
   /** Exponential, monotonic-increasing over all reals. */
   exp(): Interval {
-    return outward(Math.exp(this.lo), Math.exp(this.hi));
+    return outwardEngine(Math.exp(this.lo), Math.exp(this.hi));
   }
 
   /**
@@ -195,7 +204,7 @@ export class Interval {
     if (this.lo <= 0) {
       throw new Error('Interval.log: interval must be strictly positive');
     }
-    return outward(Math.log(this.lo), Math.log(this.hi));
+    return outwardEngine(Math.log(this.lo), Math.log(this.hi));
   }
 
   /**
@@ -208,8 +217,8 @@ export class Interval {
    *   magnitude, toward zero), so `[hi^n, lo^n]`.
    * - `n` even, interval spans zero: the minimum is `0` (attained at `x=0`)
    *   and the maximum is `max(|lo|, |hi|)^n`.
-   * - `n` negative: computed as the reciprocal of `pow(-n)`; throws if that
-   *   positive-power interval contains zero (division by zero).
+   * - `n` negative: evaluate both endpoints directly and take their extrema.
+   *   Throws when the input interval contains zero.
    * - `n = 0`: `[1, 1]` for every interval.
    *
    * Throws if `n` is not an integer.
@@ -222,24 +231,26 @@ export class Interval {
       return outward(1, 1);
     }
     if (n < 0) {
-      const positivePow = this.pow(-n);
-      if (positivePow.contains(0)) {
+      if (this.contains(0)) {
         throw new Error('Interval.pow: cannot invert an interval containing zero');
       }
-      return outward(1 / positivePow.hi, 1 / positivePow.lo);
+      // An intermediate positive power may underflow and create a spurious zero.
+      const a = this.lo ** n;
+      const b = this.hi ** n;
+      return outwardEngine(Math.min(a, b), Math.max(a, b));
     }
     const isOdd = n % 2 !== 0;
     if (isOdd) {
-      return outward(this.lo ** n, this.hi ** n);
+      return outwardEngine(this.lo ** n, this.hi ** n);
     }
     if (this.lo >= 0) {
-      return outward(this.lo ** n, this.hi ** n);
+      return outwardEngine(this.lo ** n, this.hi ** n);
     }
     if (this.hi <= 0) {
-      return outward(this.hi ** n, this.lo ** n);
+      return outwardEngine(this.hi ** n, this.lo ** n);
     }
     const maxAbs = Math.max(Math.abs(this.lo), Math.abs(this.hi));
-    return outward(0, maxAbs ** n);
+    return outwardEngine(0, maxAbs ** n);
   }
 }
 
@@ -268,8 +279,9 @@ export function isInterval(value: unknown): value is Interval {
  * A closed real interval represented in center-radius form `[center - radius, center + radius]`.
  *
  * Mirrors Wolfram Language `CenteredInterval[center, radius]`. Arithmetic methods
- * delegate through outward-rounded {@link Interval} bounds so the resulting
- * centered interval rigorously contains the exact mathematical range. An operation whose
+ * delegate through outward-rounded {@link Interval} bounds and inherit the same
+ * rounding assumptions. Enclosure also requires a radius large enough to cover
+ * both endpoints after midpoint rounding. An operation whose
  * result has a bound on one side only, such as one that overflows, throws a `RangeError`.
  */
 export class CenteredInterval {
@@ -306,7 +318,7 @@ export class CenteredInterval {
   }
 
   /**
-   * Convert an endpoint {@link Interval} into a rigorously enclosing {@link CenteredInterval}.
+   * Convert an endpoint {@link Interval} into an enclosing {@link CenteredInterval}.
    *
    * Uses `radius = max(center - lo, hi - center)`, rounded up, so floating-point rounding
    * of the midpoint and of the radius never shrinks the enclosure below `[lo, hi]`.

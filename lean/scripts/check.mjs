@@ -94,7 +94,7 @@ checkInventory(actual, JSON.parse(readFileSync('lean/scripts/theorems.json', 'ut
 const summary =
   'Replayed ' +
   actual.length +
-  ' theorem declarations including compiler-generated helpers. Certificates: 0. Elapsed: ' +
+  ' theorem declarations including compiler-generated helpers. Elapsed: ' +
   Math.ceil((Date.now() - started) / 1000) +
   ' s.\n';
 console.log(summary);

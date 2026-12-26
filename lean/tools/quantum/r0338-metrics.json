@@ -1,0 +1,55 @@
+{
+  "commit": "4934c65b02a1a91fbdcd7ddc4a69bfd1e335ccbf",
+  "compiler": "lean-4.33.1-linux",
+  "stages": {
+    "compiler": {
+      "ok": true,
+      "seconds": 12.081,
+      "allocatedBytes": 3082715136
+    },
+    "strictSelectionAndSparseSource": {
+      "ok": true,
+      "seconds": 6.275,
+      "allocatedBytes": 3114541056
+    },
+    "pinnedDependencies": {
+      "ok": true,
+      "seconds": 9.479,
+      "allocatedBytes": 3291553792
+    },
+    "compatibility": {
+      "ok": true,
+      "seconds": 1.678,
+      "allocatedBytes": 3291553792
+    },
+    "resolveCache": {
+      "ok": true,
+      "seconds": 6.242,
+      "allocatedBytes": 3298070528
+    },
+    "downloadCache": {
+      "ok": true,
+      "seconds": 46.256,
+      "allocatedBytes": 3543932928
+    },
+    "unpackCache": {
+      "ok": true,
+      "seconds": 10.959,
+      "allocatedBytes": 7136694272
+    },
+    "buildCheck": {
+      "ok": true,
+      "seconds": 364.936,
+      "allocatedBytes": 7809019904
+    },
+    "extractProof": {
+      "ok": true,
+      "seconds": 4.842,
+      "allocatedBytes": 7809019904
+    }
+  },
+  "complete": true,
+  "directMathlibImports": 291,
+  "proofBytes": 139404,
+  "elapsedSeconds": 463.476
+}

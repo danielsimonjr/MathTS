@@ -1,0 +1,2087 @@
+[
+  {
+    "args": ["3", "5"],
+    "name": "LeanTranslation.natSub",
+    "value": "0"
+  },
+  {
+    "args": ["3", "5"],
+    "name": "LeanTranslation.natDiv",
+    "value": "0"
+  },
+  {
+    "args": ["3", "5"],
+    "name": "LeanTranslation.natMod",
+    "value": "3"
+  },
+  {
+    "args": ["3", "5"],
+    "name": "LeanTranslation.natGuard",
+    "value": "2"
+  },
+  {
+    "args": ["0", "0"],
+    "name": "LeanTranslation.natSub",
+    "value": "0"
+  },
+  {
+    "args": ["0", "0"],
+    "name": "LeanTranslation.natDiv",
+    "value": "0"
+  },
+  {
+    "args": ["0", "0"],
+    "name": "LeanTranslation.natMod",
+    "value": "0"
+  },
+  {
+    "args": ["8", "0"],
+    "name": "LeanTranslation.natSub",
+    "value": "8"
+  },
+  {
+    "args": ["8", "0"],
+    "name": "LeanTranslation.natDiv",
+    "value": "0"
+  },
+  {
+    "args": ["8", "0"],
+    "name": "LeanTranslation.natMod",
+    "value": "8"
+  },
+  {
+    "args": ["13", "3"],
+    "name": "LeanTranslation.natSub",
+    "value": "10"
+  },
+  {
+    "args": ["13", "3"],
+    "name": "LeanTranslation.natDiv",
+    "value": "4"
+  },
+  {
+    "args": ["13", "3"],
+    "name": "LeanTranslation.natMod",
+    "value": "1"
+  },
+  {
+    "args": ["9007199254740997", "9"],
+    "name": "LeanTranslation.natSub",
+    "value": "9007199254740988"
+  },
+  {
+    "args": ["9007199254740997", "9"],
+    "name": "LeanTranslation.natDiv",
+    "value": "1000799917193444"
+  },
+  {
+    "args": ["9007199254740997", "9"],
+    "name": "LeanTranslation.natMod",
+    "value": "1"
+  },
+  {
+    "args": ["7", "3"],
+    "name": "LeanTranslation.intDiv",
+    "value": "2"
+  },
+  {
+    "args": ["7", "3"],
+    "name": "LeanTranslation.intMod",
+    "value": "1"
+  },
+  {
+    "args": ["7", "3"],
+    "name": "LeanTranslation.intArithmetic",
+    "value": "16"
+  },
+  {
+    "args": ["-7", "3"],
+    "name": "LeanTranslation.intDiv",
+    "value": "-3"
+  },
+  {
+    "args": ["-7", "3"],
+    "name": "LeanTranslation.intMod",
+    "value": "2"
+  },
+  {
+    "args": ["-7", "3"],
+    "name": "LeanTranslation.intArithmetic",
+    "value": "-12"
+  },
+  {
+    "args": ["7", "-3"],
+    "name": "LeanTranslation.intDiv",
+    "value": "-2"
+  },
+  {
+    "args": ["7", "-3"],
+    "name": "LeanTranslation.intMod",
+    "value": "1"
+  },
+  {
+    "args": ["7", "-3"],
+    "name": "LeanTranslation.intArithmetic",
+    "value": "10"
+  },
+  {
+    "args": ["-7", "-3"],
+    "name": "LeanTranslation.intDiv",
+    "value": "3"
+  },
+  {
+    "args": ["-7", "-3"],
+    "name": "LeanTranslation.intMod",
+    "value": "2"
+  },
+  {
+    "args": ["-7", "-3"],
+    "name": "LeanTranslation.intArithmetic",
+    "value": "-18"
+  },
+  {
+    "args": ["-5", "0"],
+    "name": "LeanTranslation.intDiv",
+    "value": "0"
+  },
+  {
+    "args": ["-5", "0"],
+    "name": "LeanTranslation.intMod",
+    "value": "-5"
+  },
+  {
+    "args": ["-5", "0"],
+    "name": "LeanTranslation.intArithmetic",
+    "value": "-11"
+  },
+  {
+    "args": ["0", "0"],
+    "name": "LeanTranslation.intDiv",
+    "value": "0"
+  },
+  {
+    "args": ["0", "0"],
+    "name": "LeanTranslation.intMod",
+    "value": "0"
+  },
+  {
+    "args": ["0", "0"],
+    "name": "LeanTranslation.intArithmetic",
+    "value": "-1"
+  },
+  {
+    "args": ["-9007199254740999", "11"],
+    "name": "LeanTranslation.intDiv",
+    "value": "-818836295885546"
+  },
+  {
+    "args": ["-9007199254740999", "11"],
+    "name": "LeanTranslation.intMod",
+    "value": "7"
+  },
+  {
+    "args": ["-9007199254740999", "11"],
+    "name": "LeanTranslation.intArithmetic",
+    "value": "-18014398509481988"
+  },
+  {
+    "args": ["9007199254740997", "-4"],
+    "name": "LeanTranslation.intDiv",
+    "value": "-2251799813685249"
+  },
+  {
+    "args": ["9007199254740997", "-4"],
+    "name": "LeanTranslation.intMod",
+    "value": "1"
+  },
+  {
+    "args": ["9007199254740997", "-4"],
+    "name": "LeanTranslation.intArithmetic",
+    "value": "18014398509481989"
+  },
+  {
+    "args": ["false", "false"],
+    "name": "LeanTranslation.boolAnd",
+    "value": "false"
+  },
+  {
+    "args": ["false", "true"],
+    "name": "LeanTranslation.boolAnd",
+    "value": "false"
+  },
+  {
+    "args": ["true", "false"],
+    "name": "LeanTranslation.boolAnd",
+    "value": "false"
+  },
+  {
+    "args": ["true", "true"],
+    "name": "LeanTranslation.boolAnd",
+    "value": "true"
+  },
+  {
+    "args": ["1/1", "0/1"],
+    "name": "LeanTranslation.ratDiv",
+    "value": "0/1"
+  },
+  {
+    "args": ["1/1", "0/1"],
+    "name": "LeanTranslation.ratArithmetic",
+    "value": "1/1"
+  },
+  {
+    "args": ["0/1", "0/1"],
+    "name": "LeanTranslation.ratDiv",
+    "value": "0/1"
+  },
+  {
+    "args": ["0/1", "0/1"],
+    "name": "LeanTranslation.ratArithmetic",
+    "value": "-1/1"
+  },
+  {
+    "args": ["2/3", "5/7"],
+    "name": "LeanTranslation.ratDiv",
+    "value": "14/15"
+  },
+  {
+    "args": ["2/3", "5/7"],
+    "name": "LeanTranslation.ratArithmetic",
+    "value": "22/21"
+  },
+  {
+    "args": ["-7/3", "-1/2"],
+    "name": "LeanTranslation.ratDiv",
+    "value": "14/3"
+  },
+  {
+    "args": ["-7/3", "-1/2"],
+    "name": "LeanTranslation.ratArithmetic",
+    "value": "-37/6"
+  },
+  {
+    "args": ["9007199254740997/9", "-1/11"],
+    "name": "LeanTranslation.ratDiv",
+    "value": "-99079191802150967/9"
+  },
+  {
+    "args": ["9007199254740997/9", "-1/11"],
+    "name": "LeanTranslation.ratArithmetic",
+    "value": "198158383604301826/99"
+  },
+  {
+    "args": ["0", "0"],
+    "name": "LeanTranslation.finAdd",
+    "value": "0"
+  },
+  {
+    "args": ["0", "0"],
+    "name": "LeanTranslation.finSub",
+    "value": "0"
+  },
+  {
+    "args": ["0", "1"],
+    "name": "LeanTranslation.finAdd",
+    "value": "1"
+  },
+  {
+    "args": ["0", "1"],
+    "name": "LeanTranslation.finSub",
+    "value": "6"
+  },
+  {
+    "args": ["0", "2"],
+    "name": "LeanTranslation.finAdd",
+    "value": "2"
+  },
+  {
+    "args": ["0", "2"],
+    "name": "LeanTranslation.finSub",
+    "value": "5"
+  },
+  {
+    "args": ["0", "3"],
+    "name": "LeanTranslation.finAdd",
+    "value": "3"
+  },
+  {
+    "args": ["0", "3"],
+    "name": "LeanTranslation.finSub",
+    "value": "4"
+  },
+  {
+    "args": ["0", "4"],
+    "name": "LeanTranslation.finAdd",
+    "value": "4"
+  },
+  {
+    "args": ["0", "4"],
+    "name": "LeanTranslation.finSub",
+    "value": "3"
+  },
+  {
+    "args": ["0", "5"],
+    "name": "LeanTranslation.finAdd",
+    "value": "5"
+  },
+  {
+    "args": ["0", "5"],
+    "name": "LeanTranslation.finSub",
+    "value": "2"
+  },
+  {
+    "args": ["0", "6"],
+    "name": "LeanTranslation.finAdd",
+    "value": "6"
+  },
+  {
+    "args": ["0", "6"],
+    "name": "LeanTranslation.finSub",
+    "value": "1"
+  },
+  {
+    "args": ["1", "0"],
+    "name": "LeanTranslation.finAdd",
+    "value": "1"
+  },
+  {
+    "args": ["1", "0"],
+    "name": "LeanTranslation.finSub",
+    "value": "1"
+  },
+  {
+    "args": ["1", "1"],
+    "name": "LeanTranslation.finAdd",
+    "value": "2"
+  },
+  {
+    "args": ["1", "1"],
+    "name": "LeanTranslation.finSub",
+    "value": "0"
+  },
+  {
+    "args": ["1", "2"],
+    "name": "LeanTranslation.finAdd",
+    "value": "3"
+  },
+  {
+    "args": ["1", "2"],
+    "name": "LeanTranslation.finSub",
+    "value": "6"
+  },
+  {
+    "args": ["1", "3"],
+    "name": "LeanTranslation.finAdd",
+    "value": "4"
+  },
+  {
+    "args": ["1", "3"],
+    "name": "LeanTranslation.finSub",
+    "value": "5"
+  },
+  {
+    "args": ["1", "4"],
+    "name": "LeanTranslation.finAdd",
+    "value": "5"
+  },
+  {
+    "args": ["1", "4"],
+    "name": "LeanTranslation.finSub",
+    "value": "4"
+  },
+  {
+    "args": ["1", "5"],
+    "name": "LeanTranslation.finAdd",
+    "value": "6"
+  },
+  {
+    "args": ["1", "5"],
+    "name": "LeanTranslation.finSub",
+    "value": "3"
+  },
+  {
+    "args": ["1", "6"],
+    "name": "LeanTranslation.finAdd",
+    "value": "0"
+  },
+  {
+    "args": ["1", "6"],
+    "name": "LeanTranslation.finSub",
+    "value": "2"
+  },
+  {
+    "args": ["2", "0"],
+    "name": "LeanTranslation.finAdd",
+    "value": "2"
+  },
+  {
+    "args": ["2", "0"],
+    "name": "LeanTranslation.finSub",
+    "value": "2"
+  },
+  {
+    "args": ["2", "1"],
+    "name": "LeanTranslation.finAdd",
+    "value": "3"
+  },
+  {
+    "args": ["2", "1"],
+    "name": "LeanTranslation.finSub",
+    "value": "1"
+  },
+  {
+    "args": ["2", "2"],
+    "name": "LeanTranslation.finAdd",
+    "value": "4"
+  },
+  {
+    "args": ["2", "2"],
+    "name": "LeanTranslation.finSub",
+    "value": "0"
+  },
+  {
+    "args": ["2", "3"],
+    "name": "LeanTranslation.finAdd",
+    "value": "5"
+  },
+  {
+    "args": ["2", "3"],
+    "name": "LeanTranslation.finSub",
+    "value": "6"
+  },
+  {
+    "args": ["2", "4"],
+    "name": "LeanTranslation.finAdd",
+    "value": "6"
+  },
+  {
+    "args": ["2", "4"],
+    "name": "LeanTranslation.finSub",
+    "value": "5"
+  },
+  {
+    "args": ["2", "5"],
+    "name": "LeanTranslation.finAdd",
+    "value": "0"
+  },
+  {
+    "args": ["2", "5"],
+    "name": "LeanTranslation.finSub",
+    "value": "4"
+  },
+  {
+    "args": ["2", "6"],
+    "name": "LeanTranslation.finAdd",
+    "value": "1"
+  },
+  {
+    "args": ["2", "6"],
+    "name": "LeanTranslation.finSub",
+    "value": "3"
+  },
+  {
+    "args": ["3", "0"],
+    "name": "LeanTranslation.finAdd",
+    "value": "3"
+  },
+  {
+    "args": ["3", "0"],
+    "name": "LeanTranslation.finSub",
+    "value": "3"
+  },
+  {
+    "args": ["3", "1"],
+    "name": "LeanTranslation.finAdd",
+    "value": "4"
+  },
+  {
+    "args": ["3", "1"],
+    "name": "LeanTranslation.finSub",
+    "value": "2"
+  },
+  {
+    "args": ["3", "2"],
+    "name": "LeanTranslation.finAdd",
+    "value": "5"
+  },
+  {
+    "args": ["3", "2"],
+    "name": "LeanTranslation.finSub",
+    "value": "1"
+  },
+  {
+    "args": ["3", "3"],
+    "name": "LeanTranslation.finAdd",
+    "value": "6"
+  },
+  {
+    "args": ["3", "3"],
+    "name": "LeanTranslation.finSub",
+    "value": "0"
+  },
+  {
+    "args": ["3", "4"],
+    "name": "LeanTranslation.finAdd",
+    "value": "0"
+  },
+  {
+    "args": ["3", "4"],
+    "name": "LeanTranslation.finSub",
+    "value": "6"
+  },
+  {
+    "args": ["3", "5"],
+    "name": "LeanTranslation.finAdd",
+    "value": "1"
+  },
+  {
+    "args": ["3", "5"],
+    "name": "LeanTranslation.finSub",
+    "value": "5"
+  },
+  {
+    "args": ["3", "6"],
+    "name": "LeanTranslation.finAdd",
+    "value": "2"
+  },
+  {
+    "args": ["3", "6"],
+    "name": "LeanTranslation.finSub",
+    "value": "4"
+  },
+  {
+    "args": ["4", "0"],
+    "name": "LeanTranslation.finAdd",
+    "value": "4"
+  },
+  {
+    "args": ["4", "0"],
+    "name": "LeanTranslation.finSub",
+    "value": "4"
+  },
+  {
+    "args": ["4", "1"],
+    "name": "LeanTranslation.finAdd",
+    "value": "5"
+  },
+  {
+    "args": ["4", "1"],
+    "name": "LeanTranslation.finSub",
+    "value": "3"
+  },
+  {
+    "args": ["4", "2"],
+    "name": "LeanTranslation.finAdd",
+    "value": "6"
+  },
+  {
+    "args": ["4", "2"],
+    "name": "LeanTranslation.finSub",
+    "value": "2"
+  },
+  {
+    "args": ["4", "3"],
+    "name": "LeanTranslation.finAdd",
+    "value": "0"
+  },
+  {
+    "args": ["4", "3"],
+    "name": "LeanTranslation.finSub",
+    "value": "1"
+  },
+  {
+    "args": ["4", "4"],
+    "name": "LeanTranslation.finAdd",
+    "value": "1"
+  },
+  {
+    "args": ["4", "4"],
+    "name": "LeanTranslation.finSub",
+    "value": "0"
+  },
+  {
+    "args": ["4", "5"],
+    "name": "LeanTranslation.finAdd",
+    "value": "2"
+  },
+  {
+    "args": ["4", "5"],
+    "name": "LeanTranslation.finSub",
+    "value": "6"
+  },
+  {
+    "args": ["4", "6"],
+    "name": "LeanTranslation.finAdd",
+    "value": "3"
+  },
+  {
+    "args": ["4", "6"],
+    "name": "LeanTranslation.finSub",
+    "value": "5"
+  },
+  {
+    "args": ["5", "0"],
+    "name": "LeanTranslation.finAdd",
+    "value": "5"
+  },
+  {
+    "args": ["5", "0"],
+    "name": "LeanTranslation.finSub",
+    "value": "5"
+  },
+  {
+    "args": ["5", "1"],
+    "name": "LeanTranslation.finAdd",
+    "value": "6"
+  },
+  {
+    "args": ["5", "1"],
+    "name": "LeanTranslation.finSub",
+    "value": "4"
+  },
+  {
+    "args": ["5", "2"],
+    "name": "LeanTranslation.finAdd",
+    "value": "0"
+  },
+  {
+    "args": ["5", "2"],
+    "name": "LeanTranslation.finSub",
+    "value": "3"
+  },
+  {
+    "args": ["5", "3"],
+    "name": "LeanTranslation.finAdd",
+    "value": "1"
+  },
+  {
+    "args": ["5", "3"],
+    "name": "LeanTranslation.finSub",
+    "value": "2"
+  },
+  {
+    "args": ["5", "4"],
+    "name": "LeanTranslation.finAdd",
+    "value": "2"
+  },
+  {
+    "args": ["5", "4"],
+    "name": "LeanTranslation.finSub",
+    "value": "1"
+  },
+  {
+    "args": ["5", "5"],
+    "name": "LeanTranslation.finAdd",
+    "value": "3"
+  },
+  {
+    "args": ["5", "5"],
+    "name": "LeanTranslation.finSub",
+    "value": "0"
+  },
+  {
+    "args": ["5", "6"],
+    "name": "LeanTranslation.finAdd",
+    "value": "4"
+  },
+  {
+    "args": ["5", "6"],
+    "name": "LeanTranslation.finSub",
+    "value": "6"
+  },
+  {
+    "args": ["6", "0"],
+    "name": "LeanTranslation.finAdd",
+    "value": "6"
+  },
+  {
+    "args": ["6", "0"],
+    "name": "LeanTranslation.finSub",
+    "value": "6"
+  },
+  {
+    "args": ["6", "1"],
+    "name": "LeanTranslation.finAdd",
+    "value": "0"
+  },
+  {
+    "args": ["6", "1"],
+    "name": "LeanTranslation.finSub",
+    "value": "5"
+  },
+  {
+    "args": ["6", "2"],
+    "name": "LeanTranslation.finAdd",
+    "value": "1"
+  },
+  {
+    "args": ["6", "2"],
+    "name": "LeanTranslation.finSub",
+    "value": "4"
+  },
+  {
+    "args": ["6", "3"],
+    "name": "LeanTranslation.finAdd",
+    "value": "2"
+  },
+  {
+    "args": ["6", "3"],
+    "name": "LeanTranslation.finSub",
+    "value": "3"
+  },
+  {
+    "args": ["6", "4"],
+    "name": "LeanTranslation.finAdd",
+    "value": "3"
+  },
+  {
+    "args": ["6", "4"],
+    "name": "LeanTranslation.finSub",
+    "value": "2"
+  },
+  {
+    "args": ["6", "5"],
+    "name": "LeanTranslation.finAdd",
+    "value": "4"
+  },
+  {
+    "args": ["6", "5"],
+    "name": "LeanTranslation.finSub",
+    "value": "1"
+  },
+  {
+    "args": ["6", "6"],
+    "name": "LeanTranslation.finAdd",
+    "value": "5"
+  },
+  {
+    "args": ["6", "6"],
+    "name": "LeanTranslation.finSub",
+    "value": "0"
+  },
+  {
+    "args": ["0", "1"],
+    "name": "LeanTranslation.finMul",
+    "value": "0"
+  },
+  {
+    "args": ["9007199254740996", "9007199254740996"],
+    "name": "LeanTranslation.finMul",
+    "value": "1"
+  },
+  {
+    "args": ["9007199254740993", "11"],
+    "name": "LeanTranslation.finMul",
+    "value": "9007199254740953"
+  },
+  {
+    "args": ["0"],
+    "name": "LeanTranslation.tri",
+    "value": "0"
+  },
+  {
+    "args": ["1"],
+    "name": "LeanTranslation.tri",
+    "value": "1"
+  },
+  {
+    "args": ["2"],
+    "name": "LeanTranslation.tri",
+    "value": "3"
+  },
+  {
+    "args": ["10"],
+    "name": "LeanTranslation.tri",
+    "value": "55"
+  },
+  {
+    "args": ["100"],
+    "name": "LeanTranslation.tri",
+    "value": "5050"
+  },
+  {
+    "args": ["999"],
+    "name": "LeanTranslation.tri",
+    "value": "499500"
+  },
+  {
+    "args": ["3046", "128"],
+    "name": "LeanTranslation.natSwap",
+    "value": "65/63"
+  },
+  {
+    "args": ["0", "0"],
+    "name": "LeanTranslation.natDistance",
+    "value": "0"
+  },
+  {
+    "args": ["0", "0"],
+    "name": "LeanTranslation.natSafe",
+    "value": "0"
+  },
+  {
+    "args": ["0", "0"],
+    "name": "LeanTranslation.earlier",
+    "value": "false"
+  },
+  {
+    "args": ["0", "0"],
+    "name": "LeanTranslation.mismatch",
+    "value": "0"
+  },
+  {
+    "args": ["0", "0"],
+    "name": "LeanTranslation.natGuarded",
+    "value": "0"
+  },
+  {
+    "args": ["0", "0"],
+    "name": "LeanTranslation.piecewise",
+    "value": "true"
+  },
+  {
+    "args": ["0", "0", "-1"],
+    "name": "LeanTranslation.clampI",
+    "value": "0"
+  },
+  {
+    "args": ["0", "0", "0"],
+    "name": "LeanTranslation.clampI",
+    "value": "0"
+  },
+  {
+    "args": ["0", "0", "0"],
+    "name": "LeanTranslation.clampI",
+    "value": "0"
+  },
+  {
+    "args": ["0", "0", "1"],
+    "name": "LeanTranslation.clampI",
+    "value": "0"
+  },
+  {
+    "args": ["0", "0", "0"],
+    "name": "LeanTranslation.clampI",
+    "value": "0"
+  },
+  {
+    "args": ["7", "3"],
+    "name": "LeanTranslation.natDistance",
+    "value": "4"
+  },
+  {
+    "args": ["7", "3"],
+    "name": "LeanTranslation.natSafe",
+    "value": "2"
+  },
+  {
+    "args": ["7", "3"],
+    "name": "LeanTranslation.earlier",
+    "value": "false"
+  },
+  {
+    "args": ["-7", "3"],
+    "name": "LeanTranslation.mismatch",
+    "value": "1"
+  },
+  {
+    "args": ["-7", "3"],
+    "name": "LeanTranslation.piecewise",
+    "value": "true"
+  },
+  {
+    "args": ["-7", "3"],
+    "name": "LeanTranslation.guardedDiv",
+    "value": "-3"
+  },
+  {
+    "args": ["-7", "3", "-8"],
+    "name": "LeanTranslation.clampI",
+    "value": "-7"
+  },
+  {
+    "args": ["-7", "3", "-7"],
+    "name": "LeanTranslation.clampI",
+    "value": "-7"
+  },
+  {
+    "args": ["-7", "3", "3"],
+    "name": "LeanTranslation.clampI",
+    "value": "3"
+  },
+  {
+    "args": ["-7", "3", "4"],
+    "name": "LeanTranslation.clampI",
+    "value": "3"
+  },
+  {
+    "args": ["-7", "3", "0"],
+    "name": "LeanTranslation.clampI",
+    "value": "0"
+  },
+  {
+    "args": ["7", "3"],
+    "name": "LeanTranslation.natDistance",
+    "value": "4"
+  },
+  {
+    "args": ["7", "3"],
+    "name": "LeanTranslation.natSafe",
+    "value": "2"
+  },
+  {
+    "args": ["7", "3"],
+    "name": "LeanTranslation.earlier",
+    "value": "false"
+  },
+  {
+    "args": ["7", "-3"],
+    "name": "LeanTranslation.mismatch",
+    "value": "1"
+  },
+  {
+    "args": ["7", "-3"],
+    "name": "LeanTranslation.piecewise",
+    "value": "false"
+  },
+  {
+    "args": ["7", "-3"],
+    "name": "LeanTranslation.descending",
+    "value": "10"
+  },
+  {
+    "args": ["7", "-3"],
+    "name": "LeanTranslation.guardedDiv",
+    "value": "-2"
+  },
+  {
+    "args": ["7", "3"],
+    "name": "LeanTranslation.natDistance",
+    "value": "4"
+  },
+  {
+    "args": ["7", "3"],
+    "name": "LeanTranslation.natSafe",
+    "value": "2"
+  },
+  {
+    "args": ["7", "3"],
+    "name": "LeanTranslation.earlier",
+    "value": "false"
+  },
+  {
+    "args": ["-7", "-3"],
+    "name": "LeanTranslation.mismatch",
+    "value": "1"
+  },
+  {
+    "args": ["-7", "-3"],
+    "name": "LeanTranslation.piecewise",
+    "value": "true"
+  },
+  {
+    "args": ["-7", "-3"],
+    "name": "LeanTranslation.guardedDiv",
+    "value": "3"
+  },
+  {
+    "args": ["-7", "-3", "-8"],
+    "name": "LeanTranslation.clampI",
+    "value": "-7"
+  },
+  {
+    "args": ["-7", "-3", "-7"],
+    "name": "LeanTranslation.clampI",
+    "value": "-7"
+  },
+  {
+    "args": ["-7", "-3", "-3"],
+    "name": "LeanTranslation.clampI",
+    "value": "-3"
+  },
+  {
+    "args": ["-7", "-3", "-2"],
+    "name": "LeanTranslation.clampI",
+    "value": "-3"
+  },
+  {
+    "args": ["-7", "-3", "0"],
+    "name": "LeanTranslation.clampI",
+    "value": "-3"
+  },
+  {
+    "args": ["9007199254741001", "3"],
+    "name": "LeanTranslation.natDistance",
+    "value": "9007199254740998"
+  },
+  {
+    "args": ["9007199254741001", "3"],
+    "name": "LeanTranslation.natSafe",
+    "value": "3002399751580333"
+  },
+  {
+    "args": ["9007199254741001", "3"],
+    "name": "LeanTranslation.earlier",
+    "value": "false"
+  },
+  {
+    "args": ["9007199254741001", "3"],
+    "name": "LeanTranslation.mismatch",
+    "value": "1"
+  },
+  {
+    "args": ["9007199254741001", "3"],
+    "name": "LeanTranslation.piecewise",
+    "value": "false"
+  },
+  {
+    "args": ["9007199254741001", "3"],
+    "name": "LeanTranslation.descending",
+    "value": "9007199254740998"
+  },
+  {
+    "args": ["9007199254741001", "3"],
+    "name": "LeanTranslation.guardedDiv",
+    "value": "3002399751580333"
+  },
+  {
+    "args": ["9007199254741001", "0"],
+    "name": "LeanTranslation.natDistance",
+    "value": "9007199254741001"
+  },
+  {
+    "args": ["9007199254741001", "0"],
+    "name": "LeanTranslation.natSafe",
+    "value": "9007199254741001"
+  },
+  {
+    "args": ["9007199254741001", "0"],
+    "name": "LeanTranslation.earlier",
+    "value": "false"
+  },
+  {
+    "args": ["-9007199254741001", "0"],
+    "name": "LeanTranslation.mismatch",
+    "value": "1"
+  },
+  {
+    "args": ["-9007199254741001", "0"],
+    "name": "LeanTranslation.piecewise",
+    "value": "true"
+  },
+  {
+    "args": ["-9007199254741001", "0", "-9007199254741002"],
+    "name": "LeanTranslation.clampI",
+    "value": "-9007199254741001"
+  },
+  {
+    "args": ["-9007199254741001", "0", "-9007199254741001"],
+    "name": "LeanTranslation.clampI",
+    "value": "-9007199254741001"
+  },
+  {
+    "args": ["-9007199254741001", "0", "0"],
+    "name": "LeanTranslation.clampI",
+    "value": "0"
+  },
+  {
+    "args": ["-9007199254741001", "0", "1"],
+    "name": "LeanTranslation.clampI",
+    "value": "0"
+  },
+  {
+    "args": ["-9007199254741001", "0", "0"],
+    "name": "LeanTranslation.clampI",
+    "value": "0"
+  },
+  {
+    "args": ["0", "9007199254741001"],
+    "name": "LeanTranslation.natDistance",
+    "value": "9007199254741001"
+  },
+  {
+    "args": ["0", "9007199254741001"],
+    "name": "LeanTranslation.natSafe",
+    "value": "0"
+  },
+  {
+    "args": ["0", "9007199254741001"],
+    "name": "LeanTranslation.earlier",
+    "value": "true"
+  },
+  {
+    "args": ["0", "9007199254741001"],
+    "name": "LeanTranslation.mismatch",
+    "value": "1"
+  },
+  {
+    "args": ["0", "9007199254741001"],
+    "name": "LeanTranslation.natGuarded",
+    "value": "9007199254741001"
+  },
+  {
+    "args": ["0", "9007199254741001"],
+    "name": "LeanTranslation.piecewise",
+    "value": "true"
+  },
+  {
+    "args": ["0", "9007199254741001"],
+    "name": "LeanTranslation.guardedDiv",
+    "value": "0"
+  },
+  {
+    "args": ["0", "9007199254741001", "-1"],
+    "name": "LeanTranslation.clampI",
+    "value": "0"
+  },
+  {
+    "args": ["0", "9007199254741001", "0"],
+    "name": "LeanTranslation.clampI",
+    "value": "0"
+  },
+  {
+    "args": ["0", "9007199254741001", "9007199254741001"],
+    "name": "LeanTranslation.clampI",
+    "value": "9007199254741001"
+  },
+  {
+    "args": ["0", "9007199254741001", "9007199254741002"],
+    "name": "LeanTranslation.clampI",
+    "value": "9007199254741001"
+  },
+  {
+    "args": ["0", "9007199254741001", "0"],
+    "name": "LeanTranslation.clampI",
+    "value": "0"
+  },
+  {
+    "args": ["37", "1"],
+    "name": "LeanTranslation.natDistance",
+    "value": "36"
+  },
+  {
+    "args": ["37", "1"],
+    "name": "LeanTranslation.natSafe",
+    "value": "37"
+  },
+  {
+    "args": ["37", "1"],
+    "name": "LeanTranslation.earlier",
+    "value": "false"
+  },
+  {
+    "args": ["-37", "-1"],
+    "name": "LeanTranslation.mismatch",
+    "value": "1"
+  },
+  {
+    "args": ["-37", "-1"],
+    "name": "LeanTranslation.piecewise",
+    "value": "true"
+  },
+  {
+    "args": ["-37", "-1"],
+    "name": "LeanTranslation.guardedDiv",
+    "value": "37"
+  },
+  {
+    "args": ["-37", "-1", "-38"],
+    "name": "LeanTranslation.clampI",
+    "value": "-37"
+  },
+  {
+    "args": ["-37", "-1", "-37"],
+    "name": "LeanTranslation.clampI",
+    "value": "-37"
+  },
+  {
+    "args": ["-37", "-1", "-1"],
+    "name": "LeanTranslation.clampI",
+    "value": "-1"
+  },
+  {
+    "args": ["-37", "-1", "0"],
+    "name": "LeanTranslation.clampI",
+    "value": "-1"
+  },
+  {
+    "args": ["-37", "-1", "0"],
+    "name": "LeanTranslation.clampI",
+    "value": "-1"
+  },
+  {
+    "args": ["42", "33"],
+    "name": "LeanTranslation.natDistance",
+    "value": "9"
+  },
+  {
+    "args": ["42", "33"],
+    "name": "LeanTranslation.natSafe",
+    "value": "1"
+  },
+  {
+    "args": ["42", "33"],
+    "name": "LeanTranslation.earlier",
+    "value": "false"
+  },
+  {
+    "args": ["42", "-33"],
+    "name": "LeanTranslation.mismatch",
+    "value": "1"
+  },
+  {
+    "args": ["42", "-33"],
+    "name": "LeanTranslation.piecewise",
+    "value": "false"
+  },
+  {
+    "args": ["42", "-33"],
+    "name": "LeanTranslation.descending",
+    "value": "75"
+  },
+  {
+    "args": ["42", "-33"],
+    "name": "LeanTranslation.guardedDiv",
+    "value": "-1"
+  },
+  {
+    "args": ["0", "9"],
+    "name": "LeanTranslation.natDistance",
+    "value": "9"
+  },
+  {
+    "args": ["0", "9"],
+    "name": "LeanTranslation.natSafe",
+    "value": "0"
+  },
+  {
+    "args": ["0", "9"],
+    "name": "LeanTranslation.earlier",
+    "value": "true"
+  },
+  {
+    "args": ["0", "-9"],
+    "name": "LeanTranslation.mismatch",
+    "value": "1"
+  },
+  {
+    "args": ["0", "9"],
+    "name": "LeanTranslation.natGuarded",
+    "value": "9"
+  },
+  {
+    "args": ["0", "-9"],
+    "name": "LeanTranslation.piecewise",
+    "value": "false"
+  },
+  {
+    "args": ["0", "-9"],
+    "name": "LeanTranslation.descending",
+    "value": "9"
+  },
+  {
+    "args": ["0", "-9"],
+    "name": "LeanTranslation.guardedDiv",
+    "value": "0"
+  },
+  {
+    "args": ["14", "45"],
+    "name": "LeanTranslation.natDistance",
+    "value": "31"
+  },
+  {
+    "args": ["14", "45"],
+    "name": "LeanTranslation.natSafe",
+    "value": "0"
+  },
+  {
+    "args": ["14", "45"],
+    "name": "LeanTranslation.earlier",
+    "value": "true"
+  },
+  {
+    "args": ["-14", "45"],
+    "name": "LeanTranslation.mismatch",
+    "value": "1"
+  },
+  {
+    "args": ["14", "45"],
+    "name": "LeanTranslation.natGuarded",
+    "value": "31"
+  },
+  {
+    "args": ["-14", "45"],
+    "name": "LeanTranslation.piecewise",
+    "value": "true"
+  },
+  {
+    "args": ["-14", "45"],
+    "name": "LeanTranslation.guardedDiv",
+    "value": "-1"
+  },
+  {
+    "args": ["-14", "45", "-15"],
+    "name": "LeanTranslation.clampI",
+    "value": "-14"
+  },
+  {
+    "args": ["-14", "45", "-14"],
+    "name": "LeanTranslation.clampI",
+    "value": "-14"
+  },
+  {
+    "args": ["-14", "45", "45"],
+    "name": "LeanTranslation.clampI",
+    "value": "45"
+  },
+  {
+    "args": ["-14", "45", "46"],
+    "name": "LeanTranslation.clampI",
+    "value": "45"
+  },
+  {
+    "args": ["-14", "45", "0"],
+    "name": "LeanTranslation.clampI",
+    "value": "0"
+  },
+  {
+    "args": ["13", "20"],
+    "name": "LeanTranslation.natDistance",
+    "value": "7"
+  },
+  {
+    "args": ["13", "20"],
+    "name": "LeanTranslation.natSafe",
+    "value": "0"
+  },
+  {
+    "args": ["13", "20"],
+    "name": "LeanTranslation.earlier",
+    "value": "true"
+  },
+  {
+    "args": ["13", "-20"],
+    "name": "LeanTranslation.mismatch",
+    "value": "1"
+  },
+  {
+    "args": ["13", "20"],
+    "name": "LeanTranslation.natGuarded",
+    "value": "7"
+  },
+  {
+    "args": ["13", "-20"],
+    "name": "LeanTranslation.piecewise",
+    "value": "false"
+  },
+  {
+    "args": ["13", "-20"],
+    "name": "LeanTranslation.descending",
+    "value": "33"
+  },
+  {
+    "args": ["13", "-20"],
+    "name": "LeanTranslation.guardedDiv",
+    "value": "0"
+  },
+  {
+    "args": ["2", "3"],
+    "name": "LeanTranslation.natDistance",
+    "value": "1"
+  },
+  {
+    "args": ["2", "3"],
+    "name": "LeanTranslation.natSafe",
+    "value": "0"
+  },
+  {
+    "args": ["2", "3"],
+    "name": "LeanTranslation.earlier",
+    "value": "true"
+  },
+  {
+    "args": ["-2", "3"],
+    "name": "LeanTranslation.mismatch",
+    "value": "1"
+  },
+  {
+    "args": ["2", "3"],
+    "name": "LeanTranslation.natGuarded",
+    "value": "1"
+  },
+  {
+    "args": ["-2", "3"],
+    "name": "LeanTranslation.piecewise",
+    "value": "true"
+  },
+  {
+    "args": ["-2", "3"],
+    "name": "LeanTranslation.guardedDiv",
+    "value": "-1"
+  },
+  {
+    "args": ["-2", "3", "-3"],
+    "name": "LeanTranslation.clampI",
+    "value": "-2"
+  },
+  {
+    "args": ["-2", "3", "-2"],
+    "name": "LeanTranslation.clampI",
+    "value": "-2"
+  },
+  {
+    "args": ["-2", "3", "3"],
+    "name": "LeanTranslation.clampI",
+    "value": "3"
+  },
+  {
+    "args": ["-2", "3", "4"],
+    "name": "LeanTranslation.clampI",
+    "value": "3"
+  },
+  {
+    "args": ["-2", "3", "0"],
+    "name": "LeanTranslation.clampI",
+    "value": "0"
+  },
+  {
+    "args": ["15", "46"],
+    "name": "LeanTranslation.natDistance",
+    "value": "31"
+  },
+  {
+    "args": ["15", "46"],
+    "name": "LeanTranslation.natSafe",
+    "value": "0"
+  },
+  {
+    "args": ["15", "46"],
+    "name": "LeanTranslation.earlier",
+    "value": "true"
+  },
+  {
+    "args": ["15", "46"],
+    "name": "LeanTranslation.mismatch",
+    "value": "1"
+  },
+  {
+    "args": ["15", "46"],
+    "name": "LeanTranslation.natGuarded",
+    "value": "31"
+  },
+  {
+    "args": ["15", "46"],
+    "name": "LeanTranslation.piecewise",
+    "value": "true"
+  },
+  {
+    "args": ["15", "46"],
+    "name": "LeanTranslation.guardedDiv",
+    "value": "0"
+  },
+  {
+    "args": ["15", "46", "14"],
+    "name": "LeanTranslation.clampI",
+    "value": "15"
+  },
+  {
+    "args": ["15", "46", "15"],
+    "name": "LeanTranslation.clampI",
+    "value": "15"
+  },
+  {
+    "args": ["15", "46", "46"],
+    "name": "LeanTranslation.clampI",
+    "value": "46"
+  },
+  {
+    "args": ["15", "46", "47"],
+    "name": "LeanTranslation.clampI",
+    "value": "46"
+  },
+  {
+    "args": ["15", "46", "0"],
+    "name": "LeanTranslation.clampI",
+    "value": "15"
+  },
+  {
+    "args": ["34", "40"],
+    "name": "LeanTranslation.natDistance",
+    "value": "6"
+  },
+  {
+    "args": ["34", "40"],
+    "name": "LeanTranslation.natSafe",
+    "value": "0"
+  },
+  {
+    "args": ["34", "40"],
+    "name": "LeanTranslation.earlier",
+    "value": "true"
+  },
+  {
+    "args": ["-34", "40"],
+    "name": "LeanTranslation.mismatch",
+    "value": "1"
+  },
+  {
+    "args": ["34", "40"],
+    "name": "LeanTranslation.natGuarded",
+    "value": "6"
+  },
+  {
+    "args": ["-34", "40"],
+    "name": "LeanTranslation.piecewise",
+    "value": "true"
+  },
+  {
+    "args": ["-34", "40"],
+    "name": "LeanTranslation.guardedDiv",
+    "value": "-1"
+  },
+  {
+    "args": ["-34", "40", "-35"],
+    "name": "LeanTranslation.clampI",
+    "value": "-34"
+  },
+  {
+    "args": ["-34", "40", "-34"],
+    "name": "LeanTranslation.clampI",
+    "value": "-34"
+  },
+  {
+    "args": ["-34", "40", "40"],
+    "name": "LeanTranslation.clampI",
+    "value": "40"
+  },
+  {
+    "args": ["-34", "40", "41"],
+    "name": "LeanTranslation.clampI",
+    "value": "40"
+  },
+  {
+    "args": ["-34", "40", "0"],
+    "name": "LeanTranslation.clampI",
+    "value": "0"
+  },
+  {
+    "args": ["43", "1"],
+    "name": "LeanTranslation.natDistance",
+    "value": "42"
+  },
+  {
+    "args": ["43", "1"],
+    "name": "LeanTranslation.natSafe",
+    "value": "43"
+  },
+  {
+    "args": ["43", "1"],
+    "name": "LeanTranslation.earlier",
+    "value": "false"
+  },
+  {
+    "args": ["-43", "1"],
+    "name": "LeanTranslation.mismatch",
+    "value": "1"
+  },
+  {
+    "args": ["-43", "1"],
+    "name": "LeanTranslation.piecewise",
+    "value": "true"
+  },
+  {
+    "args": ["-43", "1"],
+    "name": "LeanTranslation.guardedDiv",
+    "value": "-43"
+  },
+  {
+    "args": ["-43", "1", "-44"],
+    "name": "LeanTranslation.clampI",
+    "value": "-43"
+  },
+  {
+    "args": ["-43", "1", "-43"],
+    "name": "LeanTranslation.clampI",
+    "value": "-43"
+  },
+  {
+    "args": ["-43", "1", "1"],
+    "name": "LeanTranslation.clampI",
+    "value": "1"
+  },
+  {
+    "args": ["-43", "1", "2"],
+    "name": "LeanTranslation.clampI",
+    "value": "1"
+  },
+  {
+    "args": ["-43", "1", "0"],
+    "name": "LeanTranslation.clampI",
+    "value": "0"
+  },
+  {
+    "args": ["15", "0"],
+    "name": "LeanTranslation.natDistance",
+    "value": "15"
+  },
+  {
+    "args": ["15", "0"],
+    "name": "LeanTranslation.natSafe",
+    "value": "15"
+  },
+  {
+    "args": ["15", "0"],
+    "name": "LeanTranslation.earlier",
+    "value": "false"
+  },
+  {
+    "args": ["15", "0"],
+    "name": "LeanTranslation.mismatch",
+    "value": "1"
+  },
+  {
+    "args": ["15", "0"],
+    "name": "LeanTranslation.piecewise",
+    "value": "false"
+  },
+  {
+    "args": ["15", "0"],
+    "name": "LeanTranslation.descending",
+    "value": "15"
+  },
+  {
+    "args": ["8", "38"],
+    "name": "LeanTranslation.natDistance",
+    "value": "30"
+  },
+  {
+    "args": ["8", "38"],
+    "name": "LeanTranslation.natSafe",
+    "value": "0"
+  },
+  {
+    "args": ["8", "38"],
+    "name": "LeanTranslation.earlier",
+    "value": "true"
+  },
+  {
+    "args": ["8", "-38"],
+    "name": "LeanTranslation.mismatch",
+    "value": "1"
+  },
+  {
+    "args": ["8", "38"],
+    "name": "LeanTranslation.natGuarded",
+    "value": "30"
+  },
+  {
+    "args": ["8", "-38"],
+    "name": "LeanTranslation.piecewise",
+    "value": "false"
+  },
+  {
+    "args": ["8", "-38"],
+    "name": "LeanTranslation.descending",
+    "value": "46"
+  },
+  {
+    "args": ["8", "-38"],
+    "name": "LeanTranslation.guardedDiv",
+    "value": "0"
+  },
+  {
+    "args": ["28", "8"],
+    "name": "LeanTranslation.natDistance",
+    "value": "20"
+  },
+  {
+    "args": ["28", "8"],
+    "name": "LeanTranslation.natSafe",
+    "value": "3"
+  },
+  {
+    "args": ["28", "8"],
+    "name": "LeanTranslation.earlier",
+    "value": "false"
+  },
+  {
+    "args": ["-28", "8"],
+    "name": "LeanTranslation.mismatch",
+    "value": "1"
+  },
+  {
+    "args": ["-28", "8"],
+    "name": "LeanTranslation.piecewise",
+    "value": "true"
+  },
+  {
+    "args": ["-28", "8"],
+    "name": "LeanTranslation.guardedDiv",
+    "value": "-4"
+  },
+  {
+    "args": ["-28", "8", "-29"],
+    "name": "LeanTranslation.clampI",
+    "value": "-28"
+  },
+  {
+    "args": ["-28", "8", "-28"],
+    "name": "LeanTranslation.clampI",
+    "value": "-28"
+  },
+  {
+    "args": ["-28", "8", "8"],
+    "name": "LeanTranslation.clampI",
+    "value": "8"
+  },
+  {
+    "args": ["-28", "8", "9"],
+    "name": "LeanTranslation.clampI",
+    "value": "8"
+  },
+  {
+    "args": ["-28", "8", "0"],
+    "name": "LeanTranslation.clampI",
+    "value": "0"
+  },
+  {
+    "args": ["20", "4"],
+    "name": "LeanTranslation.natDistance",
+    "value": "16"
+  },
+  {
+    "args": ["20", "4"],
+    "name": "LeanTranslation.natSafe",
+    "value": "5"
+  },
+  {
+    "args": ["20", "4"],
+    "name": "LeanTranslation.earlier",
+    "value": "false"
+  },
+  {
+    "args": ["20", "-4"],
+    "name": "LeanTranslation.mismatch",
+    "value": "1"
+  },
+  {
+    "args": ["20", "-4"],
+    "name": "LeanTranslation.piecewise",
+    "value": "false"
+  },
+  {
+    "args": ["20", "-4"],
+    "name": "LeanTranslation.descending",
+    "value": "24"
+  },
+  {
+    "args": ["20", "-4"],
+    "name": "LeanTranslation.guardedDiv",
+    "value": "-5"
+  },
+  {
+    "args": ["44", "34"],
+    "name": "LeanTranslation.natDistance",
+    "value": "10"
+  },
+  {
+    "args": ["44", "34"],
+    "name": "LeanTranslation.natSafe",
+    "value": "1"
+  },
+  {
+    "args": ["44", "34"],
+    "name": "LeanTranslation.earlier",
+    "value": "false"
+  },
+  {
+    "args": ["-44", "34"],
+    "name": "LeanTranslation.mismatch",
+    "value": "1"
+  },
+  {
+    "args": ["-44", "34"],
+    "name": "LeanTranslation.piecewise",
+    "value": "true"
+  },
+  {
+    "args": ["-44", "34"],
+    "name": "LeanTranslation.guardedDiv",
+    "value": "-2"
+  },
+  {
+    "args": ["-44", "34", "-45"],
+    "name": "LeanTranslation.clampI",
+    "value": "-44"
+  },
+  {
+    "args": ["-44", "34", "-44"],
+    "name": "LeanTranslation.clampI",
+    "value": "-44"
+  },
+  {
+    "args": ["-44", "34", "34"],
+    "name": "LeanTranslation.clampI",
+    "value": "34"
+  },
+  {
+    "args": ["-44", "34", "35"],
+    "name": "LeanTranslation.clampI",
+    "value": "34"
+  },
+  {
+    "args": ["-44", "34", "0"],
+    "name": "LeanTranslation.clampI",
+    "value": "0"
+  },
+  {
+    "args": ["2/3", "-1/7", "0"],
+    "name": "LeanTranslation.ratWhen",
+    "value": "2/3"
+  },
+  {
+    "args": ["2/3", "0"],
+    "name": "LeanTranslation.qInt",
+    "value": "0/1"
+  },
+  {
+    "args": ["2/3", "-1/7", "1"],
+    "name": "LeanTranslation.ratWhen",
+    "value": "-14/3"
+  },
+  {
+    "args": ["2/3", "1"],
+    "name": "LeanTranslation.qInt",
+    "value": "1/1"
+  },
+  {
+    "args": ["2/3", "-1/7", "2"],
+    "name": "LeanTranslation.ratWhen",
+    "value": "-14/3"
+  },
+  {
+    "args": ["2/3", "2"],
+    "name": "LeanTranslation.qInt",
+    "value": "5/3"
+  },
+  {
+    "args": ["2/3", "-1/7", "5"],
+    "name": "LeanTranslation.ratWhen",
+    "value": "-14/3"
+  },
+  {
+    "args": ["2/3", "5"],
+    "name": "LeanTranslation.qInt",
+    "value": "211/81"
+  },
+  {
+    "args": ["2/3", "-1/7", "12"],
+    "name": "LeanTranslation.ratWhen",
+    "value": "-14/3"
+  },
+  {
+    "args": ["2/3", "12"],
+    "name": "LeanTranslation.qInt",
+    "value": "527345/177147"
+  },
+  {
+    "args": ["1/1", "1/1", "0"],
+    "name": "LeanTranslation.ratWhen",
+    "value": "1/1"
+  },
+  {
+    "args": ["1/1", "0"],
+    "name": "LeanTranslation.qInt",
+    "value": "0/1"
+  },
+  {
+    "args": ["1/1", "1/1", "1"],
+    "name": "LeanTranslation.ratWhen",
+    "value": "1/1"
+  },
+  {
+    "args": ["1/1", "1"],
+    "name": "LeanTranslation.qInt",
+    "value": "1/1"
+  },
+  {
+    "args": ["1/1", "1/1", "2"],
+    "name": "LeanTranslation.ratWhen",
+    "value": "1/1"
+  },
+  {
+    "args": ["1/1", "2"],
+    "name": "LeanTranslation.qInt",
+    "value": "2/1"
+  },
+  {
+    "args": ["1/1", "1/1", "5"],
+    "name": "LeanTranslation.ratWhen",
+    "value": "1/1"
+  },
+  {
+    "args": ["1/1", "5"],
+    "name": "LeanTranslation.qInt",
+    "value": "5/1"
+  },
+  {
+    "args": ["1/1", "1/1", "12"],
+    "name": "LeanTranslation.ratWhen",
+    "value": "1/1"
+  },
+  {
+    "args": ["1/1", "12"],
+    "name": "LeanTranslation.qInt",
+    "value": "12/1"
+  },
+  {
+    "args": ["0/1", "0/1", "0"],
+    "name": "LeanTranslation.ratWhen",
+    "value": "0/1"
+  },
+  {
+    "args": ["0/1", "0"],
+    "name": "LeanTranslation.qInt",
+    "value": "0/1"
+  },
+  {
+    "args": ["0/1", "0/1", "1"],
+    "name": "LeanTranslation.ratWhen",
+    "value": "0/1"
+  },
+  {
+    "args": ["0/1", "1"],
+    "name": "LeanTranslation.qInt",
+    "value": "1/1"
+  },
+  {
+    "args": ["0/1", "0/1", "2"],
+    "name": "LeanTranslation.ratWhen",
+    "value": "0/1"
+  },
+  {
+    "args": ["0/1", "2"],
+    "name": "LeanTranslation.qInt",
+    "value": "1/1"
+  },
+  {
+    "args": ["0/1", "0/1", "5"],
+    "name": "LeanTranslation.ratWhen",
+    "value": "0/1"
+  },
+  {
+    "args": ["0/1", "5"],
+    "name": "LeanTranslation.qInt",
+    "value": "1/1"
+  },
+  {
+    "args": ["0/1", "0/1", "12"],
+    "name": "LeanTranslation.ratWhen",
+    "value": "0/1"
+  },
+  {
+    "args": ["0/1", "12"],
+    "name": "LeanTranslation.qInt",
+    "value": "1/1"
+  },
+  {
+    "args": ["-5/9", "0/1", "0"],
+    "name": "LeanTranslation.ratWhen",
+    "value": "-5/9"
+  },
+  {
+    "args": ["-5/9", "0"],
+    "name": "LeanTranslation.qInt",
+    "value": "0/1"
+  },
+  {
+    "args": ["-5/9", "0/1", "1"],
+    "name": "LeanTranslation.ratWhen",
+    "value": "0/1"
+  },
+  {
+    "args": ["-5/9", "1"],
+    "name": "LeanTranslation.qInt",
+    "value": "1/1"
+  },
+  {
+    "args": ["-5/9", "0/1", "2"],
+    "name": "LeanTranslation.ratWhen",
+    "value": "0/1"
+  },
+  {
+    "args": ["-5/9", "2"],
+    "name": "LeanTranslation.qInt",
+    "value": "4/9"
+  },
+  {
+    "args": ["-5/9", "0/1", "5"],
+    "name": "LeanTranslation.ratWhen",
+    "value": "0/1"
+  },
+  {
+    "args": ["-5/9", "5"],
+    "name": "LeanTranslation.qInt",
+    "value": "4441/6561"
+  },
+  {
+    "args": ["-5/9", "0/1", "12"],
+    "name": "LeanTranslation.ratWhen",
+    "value": "0/1"
+  },
+  {
+    "args": ["-5/9", "12"],
+    "name": "LeanTranslation.qInt",
+    "value": "20156099704/31381059609"
+  },
+  {
+    "args": ["9007199254740997/11", "1/1", "0"],
+    "name": "LeanTranslation.ratWhen",
+    "value": "9007199254740997/11"
+  },
+  {
+    "args": ["9007199254740997/11", "0"],
+    "name": "LeanTranslation.qInt",
+    "value": "0/1"
+  },
+  {
+    "args": ["9007199254740997/11", "1/1", "1"],
+    "name": "LeanTranslation.ratWhen",
+    "value": "9007199254740997/11"
+  },
+  {
+    "args": ["9007199254740997/11", "1"],
+    "name": "LeanTranslation.qInt",
+    "value": "1/1"
+  },
+  {
+    "args": ["9007199254740997/11", "1/1", "2"],
+    "name": "LeanTranslation.ratWhen",
+    "value": "9007199254740997/11"
+  },
+  {
+    "args": ["9007199254740997/11", "2"],
+    "name": "LeanTranslation.qInt",
+    "value": "9007199254741008/11"
+  },
+  {
+    "args": ["9007199254740997/11", "1/1", "5"],
+    "name": "LeanTranslation.ratWhen",
+    "value": "9007199254740997/11"
+  },
+  {
+    "args": ["9007199254740997/11", "5"],
+    "name": "LeanTranslation.qInt",
+    "value": "6582018229284846821895255359260006699394619112962320445420365521/14641"
+  },
+  {
+    "args": ["9007199254740997/11", "1/1", "12"],
+    "name": "LeanTranslation.ratWhen",
+    "value": "9007199254740997/11"
+  },
+  {
+    "args": ["9007199254740997/11", "12"],
+    "name": "LeanTranslation.qInt",
+    "value": "31658291388557612334986853824876716184631931979784771865366407060985947393608019746532892066497696778019800066042092941125554702588874490954872177128308105745058135025390663520/285311670611"
+  }
+]

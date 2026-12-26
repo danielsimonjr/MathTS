@@ -1,3 +1,4 @@
+import { leanCommand } from './lean.js';
 import { VERSION } from '../document/contract.js';
 import { type CommandResult } from './types.js';
 import { jsonEnvelope } from './helpers.js';
@@ -53,7 +54,7 @@ Usage:
   mtsw functions [--json]                    List functions/constants cells can call
   mtsw meta get <file> [--json]             Show workbook metadata
   mtsw meta set <file> [--title s] [--author s] [--description s] [--tags a,b]
-  mtsw export <file> [--format html|tex|json|pdf|ipynb] [--fragment] [-o out] [--no-run]
+  mtsw export <file> [--format html|tex|json|pdf|ipynb|lean] [--fragment] [-o out] [--no-run]
                                             Render to a self-contained HTML or LaTeX
                                             document (MathML/TikZ equations + charts,
                                             no external deps), a Jupyter notebook
@@ -62,6 +63,10 @@ Usage:
                                             run report as JSON. --fragment (tex only)
                                             omits the preamble for \\input; --no-run is
                                             incompatible with --format json.
+                                            Lean (preview) always skips execution,
+                                            including without --no-run.
+  mtsw prove <file> [--json]                 Preview: check standalone identities
+                                            with the isolated Lean comparator.
   mtsw serve [<file>]                        JSON-RPC over stdio (persistent session
                                             w/ streaming events + incremental run)
 
@@ -118,6 +123,8 @@ export async function dispatch(argv: string[]): Promise<CommandResult> {
         return importCommand(rest);
       case 'export':
         return exportCommand(rest);
+      case 'prove':
+        return await leanCommand(rest, 'prove');
       case 'serve':
         return serveCommand();
       default:

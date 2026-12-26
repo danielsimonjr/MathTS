@@ -25,6 +25,11 @@
     "dist",
     "README.md",
     "LICENSE",
+    "scripts/comparator.mjs",
+    "tools/Extract/Main.lean",
+    "tools/Extract/extract.mjs",
+    "scripts/replay.mjs",
+    "lake/lake-manifest.json",
     "lake/lean-toolchain",
     "lake/MathTS/Cert"
   ],

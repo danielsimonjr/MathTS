@@ -763,6 +763,8 @@
       "paths": [
         "core/tests/fixtures",
         "functions/tests/fixtures",
+        "lean/tests/fixtures",
+        "lean/tools/Extract/fixtures",
         "parallel/tests/workerpool/fixtures",
         "trigonometry/tests/fixtures",
         "algebra/tests/fixtures",
