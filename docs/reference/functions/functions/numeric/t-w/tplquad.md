@@ -36,4 +36,4 @@ tplquad((x, y, z) => 1, 0, 1, 0, 1, 0, 1).value; // => 0.9999999999999909
 
 ## See Also
 
-`dblquad` and `integral3` are the 2-level and MATLAB-named forms, and `cubature` handles the N-D box.
+[`dblquad`](../d/dblquad.md) and [`integral3`](../i/integral3.md) are the 2-level and MATLAB-named forms, and [`cubature`](../c-2/cubature.md) handles the N-D box.

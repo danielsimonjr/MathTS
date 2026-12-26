@@ -38,4 +38,4 @@ incompleteLU([
 
 ## See Also
 
-[`incompleteCholesky`](incompleteCholesky.md) is the symmetric variant, and `gmres`/`bicgstab` consume it.
+[`incompleteCholesky`](incompleteCholesky.md) is the symmetric variant, and [`gmres`](../g-h/gmres.md)/[`bicgstab`](../b-1/bicgstab.md) consume it.

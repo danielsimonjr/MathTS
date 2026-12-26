@@ -32,12 +32,9 @@ Negates every element of a `Float64Array`.
 
 ### Basic Examples
 
-The doc-test does not await promises, so this page carries no `ts` example. In a caller that awaits:
-
 ```ts
-// const n = await parallelNegate(Float64Array.from([1, -2, 3]));
-// Array.from(n.result)
-// expected: [-1, 2, -3]
+const n = await parallelNegate(Float64Array.from([1, -2, 3]));
+Array.from(n.result); // => [-1, 2, -3]
 ```
 
 ## See Also

@@ -49,4 +49,4 @@ inverseHaversine(-0.5); // => NaN
 
 ## See Also
 
-`haversineFn` for the forward mapping.
+[`haversineFn`](haversineFn.md) for the forward mapping.

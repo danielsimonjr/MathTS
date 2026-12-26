@@ -34,4 +34,4 @@ cnper(0.07, 1000, 2000); // => 10.244768351058719
 
 ## See Also
 
-`crate`, `nper`, and `rate`.
+[`crate`](crate.md), [`nper`](nper.md), and [`rate`](../p-t/rate.md).

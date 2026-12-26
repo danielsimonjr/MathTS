@@ -43,4 +43,4 @@ QuantityUnit(QuantityVariable('v', 'Speed')); // => "m / s"
 
 ## See Also
 
-`Quantity`, `QuantityMagnitude`, and `QuantityVariableCanonicalUnit`.
+[`Quantity`](Quantity.md), [`QuantityMagnitude`](QuantityMagnitude.md), and [`QuantityVariableCanonicalUnit`](QuantityVariableCanonicalUnit.md).

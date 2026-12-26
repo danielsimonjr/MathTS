@@ -57,4 +57,4 @@ numboundaries(withHole); // => 2
 
 ## See Also
 
-`numRegions` counts only the solid outer rings; `ishole` separates the two kinds.
+[`numRegions`](numRegions.md) counts only the solid outer rings; [`ishole`](ishole.md) separates the two kinds.

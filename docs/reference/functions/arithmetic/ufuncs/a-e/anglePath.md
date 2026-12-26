@@ -53,4 +53,4 @@ anglePath([0, Math.PI / 2, Math.PI / 2, Math.PI / 2]).length; // => 5
 
 ## See Also
 
-`anglePath3D`, `angleVector`, and `angle`.
+[`anglePath3D`](anglePath3D.md), [`angleVector`](angleVector.md), and [`angle`](angle.md).

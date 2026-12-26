@@ -29,11 +29,16 @@ Spectral radius (|largest eigenvalue|) as a Promise wrapper over power iteration
 
 ## Examples
 
-Basic Examples
+### Basic Examples
 
 ```ts
-// const radius = await spectralRadiusWasm(parallelMatrix([[3, 0], [0, 4]]));
-// Math.abs(radius - 4) < 1e-9; // true
+const radius = await spectralRadiusWasm(
+  parallelMatrix([
+    [3, 0],
+    [0, 4],
+  ])
+);
+Math.abs(radius - 4) < 1e-9; // => true
 ```
 
 ## See Also

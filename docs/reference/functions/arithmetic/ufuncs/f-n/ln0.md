@@ -53,4 +53,4 @@ ln0(Math.exp(2)); // => 2
 
 ## See Also
 
-`log`, `reallog`, and `log1p`.
+[`log`](<../../../matrix/(root)/d-l/log.md>), [`reallog`](../p-s/reallog.md), and [`log1p`](../../arith-dispatch/a-l/log1p.md).

@@ -43,4 +43,4 @@ Both square triangles have circumradius `√2`; the shape needs all of them to c
 
 ## See Also
 
-`alphaSpectrum` lists every threshold; `alphaTriangulation` returns the kept simplices.
+[`alphaSpectrum`](alphaSpectrum.md) lists every threshold; [`alphaTriangulation`](alphaTriangulation.md) returns the kept simplices.

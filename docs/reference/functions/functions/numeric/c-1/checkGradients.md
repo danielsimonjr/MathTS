@@ -52,4 +52,4 @@ c.valid; // => false
 
 ## See Also
 
-[`checkGrad`](checkGrad.md) reduces the same comparison to one norm, and `fmincon` accepts the analytic gradients it validates.
+[`checkGrad`](checkGrad.md) reduces the same comparison to one norm, and [`fmincon`](../f-2/fmincon.md) accepts the analytic gradients it validates.

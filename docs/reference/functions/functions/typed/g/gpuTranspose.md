@@ -33,7 +33,8 @@ const A = new DenseMatrix([
   [1, 2],
   [3, 4],
 ]);
-// `await gpuTranspose(A)` gives a DenseMatrix of [[1, 3], [2, 4]].
+const result = await gpuTranspose(A);
+result.toArray(); // => [[1,3],[2,4]]
 ```
 
 ## See Also

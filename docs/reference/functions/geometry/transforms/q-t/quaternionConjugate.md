@@ -44,4 +44,4 @@ Conjugating twice returns the original `q`.
 
 ## See Also
 
-`quaternionNormalize` unit-forms first; `quatConjugate` (root category) is the out-first kernel form.
+[`quaternionNormalize`](quaternionNormalize.md) unit-forms first; [`quatConjugate`](<../../(root)/l-v/quatConjugate.md>) (root category) is the out-first kernel form.

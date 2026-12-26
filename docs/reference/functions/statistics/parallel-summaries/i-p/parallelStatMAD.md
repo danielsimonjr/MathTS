@@ -28,10 +28,9 @@ Parallel median absolute deviation about the median.
 
 ### Basic Examples
 
-In a caller that awaits the promise:
-
 ```ts
-// const mad = await parallelStatMAD([1, 2, 3, 4]);
+const mad = await parallelStatMAD([1, 2, 3, 4]);
+mad; // => 1
 ```
 
 The deviations from the median 2.5 are 1.5, 0.5, 0.5, 1.5, so the MAD is 1.

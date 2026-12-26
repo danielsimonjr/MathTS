@@ -50,4 +50,4 @@ inverseGudermannian(2); // => NaN
 
 ## See Also
 
-`gudermannian` for the forward mapping.
+[`gudermannian`](gudermannian.md) for the forward mapping.

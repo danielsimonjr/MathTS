@@ -43,4 +43,4 @@ annulus([0, 0], 1).measure(); // => 2.356194490192345
 
 ## See Also
 
-`Disk`, `Circle`, and `diskSegment`.
+[`Disk`](../d-f/Disk.md), [`Circle`](../c/Circle.md), and [`diskSegment`](../d-f/diskSegment.md).

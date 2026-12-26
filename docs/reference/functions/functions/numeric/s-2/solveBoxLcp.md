@@ -37,4 +37,4 @@ x; // => [0.9999999999708962, 0.9999999999854481]
 
 ## See Also
 
-`nnls` carries the plain non-negative least-squares case, and `solveBlock` wraps the Mathcad user surface.
+[`nnls`](../n/nnls.md) carries the plain non-negative least-squares case, and [`solveBlock`](../../cas/s-1/solveBlock.md) wraps the Mathcad user surface.

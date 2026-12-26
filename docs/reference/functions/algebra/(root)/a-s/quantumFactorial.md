@@ -1,0 +1,33 @@
+# quantumFactorial
+
+<!-- BEGIN GENERATED (tools/function-pages/generate-function-pages.mjs) -->
+
+**Package:** [`@danielsimonjr/mathts-algebra`](https://www.npmjs.com/package/@danielsimonjr/mathts-algebra)
+
+**Source:** [`algebra/src/index.ts`](https://github.com/danielsimonjr/MathTS/blob/main/algebra/src/index.ts)
+
+**Surfaces:** package root
+
+**Usage**
+
+```ts
+quantumFactorial(n: number): LaurentPolynomial
+```
+
+**See Also:** [`addLaurent`](addLaurent.md) · [`divideLaurentExact`](divideLaurentExact.md) · [`evaluateLaurent`](evaluateLaurent.md) · [`formatLaurent`](formatLaurent.md) · [`laurent`](laurent.md) · [`multiplyLaurent`](multiplyLaurent.md) · [`quantumBinomial`](quantumBinomial.md) · [`quantumInteger`](quantumInteger.md)
+<!-- END GENERATED -->
+
+Multiply the symmetric quantum integers from 1 through n.
+
+## Details
+
+The empty product is one. For an index from 0 through 32, evaluating at q = 1 recovers the ordinary factorial.
+
+## Examples
+
+### Basic Examples
+
+```ts
+formatLaurent(quantumFactorial(2)); // => 'q + q^-1'
+evaluateLaurent(quantumFactorial(4), [1n]).toFraction(); // => '24'
+```

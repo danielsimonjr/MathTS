@@ -54,4 +54,4 @@ bellY(4, 2, [1, 1, 1]) === stirlingS2(4, 2); // => true
 
 ## See Also
 
-`stirlingS2`, `bellNumbers`, and [`lahNumber`](../../numbertheory/i-l/lahNumber.md) for the specialization identities.
+[`stirlingS2`](../../typed/s-2/stirlingS2.md), [`bellNumbers`](../../typed/b-1/bellNumbers.md), and [`lahNumber`](../../numbertheory/i-l/lahNumber.md) for the specialization identities.

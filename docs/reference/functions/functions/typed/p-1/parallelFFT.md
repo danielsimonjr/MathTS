@@ -33,6 +33,8 @@ FFT with typed dispatch: synchronous for plain arrays, worker-parallel for `Numb
 
 ```ts
 parallelFFT([1, 2, 3, 4]).originalLength; // => 4
+const spectrum = await parallelFFT(Float64Array.of(1, 0));
+Array.from(spectrum.real); // => [1, 1]
 ```
 
 ## See Also

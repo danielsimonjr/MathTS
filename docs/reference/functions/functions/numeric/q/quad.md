@@ -49,4 +49,4 @@ quad((x) => Math.sin(x), 0, 1).converged; // => true
 
 ## See Also
 
-`quadgk` exposes the same adaptive family, `quad2d` the box, and `quadVec` the array-valued form.
+[`quadgk`](quadgk.md) exposes the same adaptive family, [`quad2d`](quad2d.md) the box, and [`quadVec`](quadVec.md) the array-valued form.

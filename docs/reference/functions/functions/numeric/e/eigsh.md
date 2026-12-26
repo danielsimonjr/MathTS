@@ -40,4 +40,4 @@ eigsh(
 
 ## See Also
 
-`eig` of the matrix package computes the full spectrum densely, and `svds` returns singular values by the same sparse-operator route.
+[`eig`](../../../matrix/operations/e/eig.md) of the matrix package computes the full spectrum densely, and [`svds`](../s-3/svds.md) returns singular values by the same sparse-operator route.

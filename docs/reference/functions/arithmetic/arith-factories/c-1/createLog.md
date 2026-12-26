@@ -49,4 +49,4 @@ log(10000, 10); // => 4
 
 ## See Also
 
-`log`, `createLog10`, `createLog2`, and `createLog1p`.
+[`log`](<../../../matrix/(root)/d-l/log.md>), [`createLog10`](createLog10.md), [`createLog2`](createLog2.md), and [`createLog1p`](createLog1p.md).

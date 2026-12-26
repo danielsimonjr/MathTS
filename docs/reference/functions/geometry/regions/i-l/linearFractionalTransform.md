@@ -40,4 +40,4 @@ lft.apply([1, 1]); // => [3, 2]
 
 ## See Also
 
-`inverseFunction`, `geometricTransformation`, and `transformationFunction`.
+[`inverseFunction`](inverseFunction.md), [`geometricTransformation`](../g-h/geometricTransformation.md), and [`transformationFunction`](../t-y/transformationFunction.md).

@@ -49,4 +49,4 @@ acosd(1) === 0; // => true
 
 ## See Also
 
-`asind`, `atand`, and the radian-based `acos`.
+[`asind`](asind.md), [`atand`](atand.md), and the radian-based [`acos`](acos.md).

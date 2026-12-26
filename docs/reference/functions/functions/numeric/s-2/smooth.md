@@ -36,4 +36,4 @@ smooth([1, 2, 3, 4], [1, 1, 5, 1]); // => [1, 2.3333333333333335, 2.333333333333
 
 ## See Also
 
-`pspline` builds the continuous spline, and `EstimatedBackground` strips peaks by design.
+[`pspline`](../p/pspline.md) builds the continuous spline, and [`EstimatedBackground`](../e/EstimatedBackground.md) strips peaks by design.

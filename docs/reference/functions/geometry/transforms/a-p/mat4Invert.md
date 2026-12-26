@@ -48,4 +48,4 @@ mat4Multiply([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], inv, i4).map(Math
 
 ## See Also
 
-`mat4Determinant` detects singularity before the invert; `mat3Inverse` is the 3x3 counterpart.
+[`mat4Determinant`](mat4Determinant.md) detects singularity before the invert; [`mat3Inverse`](<../../(root)/l-v/mat3Inverse.md>) is the 3x3 counterpart.

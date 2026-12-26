@@ -44,4 +44,4 @@ FindGeometricConjectures(sq).conclusions.length; // => 15
 
 ## See Also
 
-`GeometricScene`, `geometricAssertion`, and `geometricTest`.
+[`GeometricScene`](../g-h/GeometricScene.md), [`geometricAssertion`](../g-h/geometricAssertion.md), and [`geometricTest`](../g-h/geometricTest.md).

@@ -37,4 +37,4 @@ Math.sqrt(Math.PI) / 2; // => 0.8862269254527579
 
 ## See Also
 
-[`gaussLaguerreIntegrate`](gaussLaguerreIntegrate.md) carries the half-line weight, and `gaussLegendre4` is the unweighted fixed rule.
+[`gaussLaguerreIntegrate`](gaussLaguerreIntegrate.md) carries the half-line weight, and [`gaussLegendre4`](gaussLegendre4.md) is the unweighted fixed rule.

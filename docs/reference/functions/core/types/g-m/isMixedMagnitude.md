@@ -41,4 +41,4 @@ isMixedMagnitude(5); // => false
 
 ## See Also
 
-`MixedMagnitude`, `isQuantityArray`, and `Quantity`.
+[`MixedMagnitude`](MixedMagnitude.md), [`isQuantityArray`](isQuantityArray.md), and [`Quantity`](../n-r/Quantity.md).

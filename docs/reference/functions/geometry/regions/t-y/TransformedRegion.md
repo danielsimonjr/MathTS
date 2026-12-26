@@ -44,4 +44,4 @@ TransformedRegion(Disk([0, 0], 1), ScalingTransform([2, 2])).measure(); // => 12
 
 ## See Also
 
-`geometricTransformation`, `inverseTransformedRegion`, and `transformedRegion` helpers (`transformationFunction`).
+[`geometricTransformation`](../g-h/geometricTransformation.md), [`inverseTransformedRegion`](../i-l/inverseTransformedRegion.md), and `transformedRegion` helpers ([`transformationFunction`](transformationFunction.md)).

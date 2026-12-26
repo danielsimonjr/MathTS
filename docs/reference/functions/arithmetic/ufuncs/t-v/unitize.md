@@ -54,4 +54,4 @@ unitize(new Complex(0, 1)); // => 1
 
 ## See Also
 
-`boole`, `heaviside`, and `realSign`.
+[`boole`](../a-e/boole.md), [`heaviside`](../f-n/heaviside.md), and [`realSign`](../p-s/realSign.md).

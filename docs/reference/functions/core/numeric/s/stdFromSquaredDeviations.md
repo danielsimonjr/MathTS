@@ -41,4 +41,4 @@ stdFromSquaredDeviations([1, 2, 3, 4], m2, 4); // => 1.118033988749895
 
 ## See Also
 
-[`sumSquaredDeviations`](sumSquaredDeviations.md) computes `m2`, and `powerOfTwoScaleOf` supplies the exact power-of-2 scale the scaled fallback divides by.
+[`sumSquaredDeviations`](sumSquaredDeviations.md) computes `m2`, and [`powerOfTwoScaleOf`](../a-r/powerOfTwoScaleOf.md) supplies the exact power-of-2 scale the scaled fallback divides by.

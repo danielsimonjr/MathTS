@@ -43,4 +43,4 @@ multiplicativeOrder(5, 1); // => 1
 
 ## See Also
 
-[`primitiveRoot`](../p-q/primitiveRoot.md) for an element whose order is `φ(n)`, `eulerPhi` for that order bound, and [`modPow`](modPow.md) for modular exponentiation.
+[`primitiveRoot`](../p-q/primitiveRoot.md) for an element whose order is `φ(n)`, [`eulerPhi`](../../typed/e-1/eulerPhi.md) for that order bound, and [`modPow`](modPow.md) for modular exponentiation.

@@ -34,4 +34,4 @@ outerPolyhedron(Icosahedron()).vertices.length; // => 12
 
 ## See Also
 
-`innerPolyhedron`, `boundaryMesh`, and `polyhedronCoordinates`.
+[`innerPolyhedron`](../i-l/innerPolyhedron.md), [`boundaryMesh`](../a-b/boundaryMesh.md), and [`polyhedronCoordinates`](polyhedronCoordinates.md).

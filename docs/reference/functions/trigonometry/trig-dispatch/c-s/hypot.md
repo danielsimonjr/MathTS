@@ -53,4 +53,4 @@ hypot(3, 4) === Math.hypot(3, 4); // => true
 
 ## See Also
 
-`cart2pol` and `cart2sph`, which use the overflow-safe norm internally.
+[`cart2pol`](cart2pol.md) and [`cart2sph`](cart2sph.md), which use the overflow-safe norm internally.

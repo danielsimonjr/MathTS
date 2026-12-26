@@ -36,4 +36,4 @@ r.table[2]; // => [0.5, 1.648699469036526]
 
 ## See Also
 
-`Bulstoer` and `Adams` adapt while keeping the same result shape, and `gaussLegendre4` is the implicit alternative.
+[`Bulstoer`](../b-1/Bulstoer.md) and [`Adams`](../a/Adams.md) adapt while keeping the same result shape, and [`gaussLegendre4`](../g-h/gaussLegendre4.md) is the implicit alternative.

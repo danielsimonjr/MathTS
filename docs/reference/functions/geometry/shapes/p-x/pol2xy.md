@@ -58,4 +58,4 @@ xy2pol([1.2246467991473532e-16, 2]); // => [2, 1.5707963267948966]
 
 ## See Also
 
-`xy2pol` inverts the conversion; `cyl2xyz` extends polar to 3-D.
+[`xy2pol`](xy2pol.md) inverts the conversion; [`cyl2xyz`](../a-n/cyl2xyz.md) extends polar to 3-D.

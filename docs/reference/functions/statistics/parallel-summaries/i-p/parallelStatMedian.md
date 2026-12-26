@@ -31,10 +31,9 @@ Parallel median by quickselect, never sorted (NaN-free input).
 
 ### Basic Examples
 
-In a caller that awaits the promise:
-
 ```ts
-// const median = await parallelStatMedian([3, 1, 4, 2]);
+const median = await parallelStatMedian([3, 1, 4, 2]);
+median; // => 2.5
 ```
 
 The median of that sample is 2.5, and a five-element odd sample gives its middle value.

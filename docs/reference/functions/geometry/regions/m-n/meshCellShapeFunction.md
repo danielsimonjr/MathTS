@@ -41,4 +41,4 @@ meshCellShapeFunction(sh)[0]; // => "star"
 
 ## See Also
 
-`meshPrimitives`, `meshCellStyle`, and `meshCellLabel`.
+[`meshPrimitives`](meshPrimitives.md), [`meshCellStyle`](meshCellStyle.md), and [`meshCellLabel`](meshCellLabel.md).

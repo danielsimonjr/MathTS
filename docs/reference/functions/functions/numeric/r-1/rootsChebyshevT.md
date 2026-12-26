@@ -35,4 +35,4 @@ rootsChebyshevT(4).nodes; // => [-0.9238795325112867, -0.3826834323650897, 0.382
 
 ## See Also
 
-`rootsChebys` is the combined alias entry, and `clenshawCurtis` uses the extrema instead of the roots.
+[`rootsChebys`](rootsChebys.md) is the combined alias entry, and [`clenshawCurtis`](../c-1/clenshawCurtis.md) uses the extrema instead of the roots.

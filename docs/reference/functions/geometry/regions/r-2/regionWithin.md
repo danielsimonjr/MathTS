@@ -35,4 +35,4 @@ regionWithin(rectangle([0, 0], [1, 1]), rectangle([0.5, 0.5], [2, 2])); // => fa
 
 ## See Also
 
-`regionDisjoint`, `regionEqual`, and `shellRegion`.
+[`regionDisjoint`](../r-1/regionDisjoint.md), [`regionEqual`](../r-1/regionEqual.md), and [`shellRegion`](../s/shellRegion.md).

@@ -40,4 +40,4 @@ tube(
 
 ## See Also
 
-`cylinder`, `filledTorus`, and `sphere`.
+[`cylinder`](../c/cylinder.md), [`filledTorus`](../d-f/filledTorus.md), and [`sphere`](../s/sphere.md).

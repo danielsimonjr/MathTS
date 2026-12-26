@@ -57,4 +57,4 @@ idivide(7n, 2n, 'ceil'); // => 4n
 
 ## See Also
 
-`floorDivide`, `quotient`, `trunc`, and `round`.
+[`floorDivide`](../../arith-dispatch/a-l/floorDivide.md), [`quotient`](../p-s/quotient.md), [`trunc`](../t-v/trunc.md), and [`round`](../../arith-dispatch/m-s/round.md).

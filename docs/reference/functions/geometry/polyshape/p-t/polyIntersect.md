@@ -40,4 +40,4 @@ polyIntersect(sq, translate(sq, 2, 1)).area(); // => 4
 
 ## See Also
 
-`booleanPolygonOp` is the raw-ring engine; `overlaps` answers the boolean question only.
+[`booleanPolygonOp`](../a-o/booleanPolygonOp.md) is the raw-ring engine; [`overlaps`](../a-o/overlaps.md) answers the boolean question only.

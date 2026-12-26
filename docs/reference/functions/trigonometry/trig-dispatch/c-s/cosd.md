@@ -50,4 +50,4 @@ cosd(-60) === cosd(60); // => true
 
 ## See Also
 
-`sind`, `tand`, and the radian-based `cos`.
+[`sind`](sind.md), [`tand`](../t/tand.md), and the radian-based [`cos`](cos.md).

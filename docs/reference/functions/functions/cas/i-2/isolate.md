@@ -36,4 +36,4 @@ isolate('2*x + 3 = 7', 'x'); // => 'x = 2'
 
 ## See Also
 
-`solve`, [`Solve`](../s-1/Solve.md), [`finverse`](../f-2/finverse.md)
+[`solve`](../s-1/solve-2.md), [`Solve`](../s-1/Solve.md), [`finverse`](../f-2/finverse.md)

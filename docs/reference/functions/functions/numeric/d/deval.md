@@ -53,4 +53,4 @@ const r = Adams(1, 0, 1, 4, (t, y) => y);
 
 ## See Also
 
-[`bvp4c`(../b-2/bvp4c.md), [`ddesd`](ddesd.md) and `solveIvp` produce the solutions this reads.
+[`bvp4c`(../b-2/bvp4c.md), [`ddesd`](ddesd.md) and [`solveIvp`](../s-2/solveIvp.md) produce the solutions this reads.

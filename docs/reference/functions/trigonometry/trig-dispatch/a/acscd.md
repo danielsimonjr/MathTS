@@ -49,4 +49,4 @@ acscd(Infinity); // => 0
 
 ## See Also
 
-`asecd`, `acotd`, and the radian-based `acsc`.
+[`asecd`](asecd.md), [`acotd`](acotd.md), and the radian-based [`acsc`](acsc.md).

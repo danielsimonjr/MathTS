@@ -56,4 +56,4 @@ cot(0); // => Infinity
 
 ## See Also
 
-`tan`, `csc`, `sec`, and the degree-based variant `cotd`.
+[`tan`](../t/tan.md), [`csc`](csc.md), [`sec`](sec.md), and the degree-based variant [`cotd`](cotd.md).

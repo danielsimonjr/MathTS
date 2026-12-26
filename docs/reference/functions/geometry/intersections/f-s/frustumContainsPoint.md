@@ -49,4 +49,4 @@ Behind the camera (`+z`) the point is outside the frustum.
 
 ## See Also
 
-`frustumIntersectsSphere` and `frustumIntersectsAabb` test volumes; `frustumFromMatrix` builds the planes.
+[`frustumIntersectsSphere`](frustumIntersectsSphere.md) and [`frustumIntersectsAabb`](frustumIntersectsAabb.md) test volumes; [`frustumFromMatrix`](frustumFromMatrix.md) builds the planes.

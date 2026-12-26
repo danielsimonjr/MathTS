@@ -41,4 +41,4 @@ isUndefined(0); // => false
 
 ## See Also
 
-`isNull`, `isBoolean`, and `isString`.
+[`isNull`](../i-1/isNull.md), [`isBoolean`](../i-1/isBoolean.md), and [`isString`](isString.md).

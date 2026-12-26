@@ -16,7 +16,7 @@ imsubtract(a: NDImage, b: NDImage | number, options?: ImageArithmeticOptions): N
 imsubtract(a: number, b: NDImage, options?: ImageArithmeticOptions): NDImage
 ```
 
-**See Also:** [`imabsdiff`](../i-1/imabsdiff.md) · [`imadd`](../i-1/imadd.md) · [`imapplymatrix`](../i-3/imapplymatrix.md) · [`imcomplement`](../i-3/imcomplement.md) · [`imdivide`](../i-3/imdivide.md) · [`imlincomb`](../i-4/imlincomb.md) · [`immultiply`](../i-4/immultiply.md) · [`intlut`](intlut.md)
+**See Also:** [`imabsdiff`](../i-1/imabsdiff.md) · [`imadd`](../i-1/imadd.md) · [`imapplymatrix`](../i-3/imapplymatrix.md) · [`imcomplement`](../i-3/imcomplement.md) · [`imdivide`](../i-4/imdivide.md) · [`imlincomb`](../i-4/imlincomb.md) · [`immultiply`](../i-4/immultiply.md) · [`intlut`](intlut.md)
 <!-- END GENERATED -->
 
 Subtracts two images (or a scalar from an image) elementwise (MATLAB `imsubtract`).

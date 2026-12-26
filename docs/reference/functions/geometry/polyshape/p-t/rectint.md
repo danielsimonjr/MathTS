@@ -54,4 +54,4 @@ rectint(
 
 ## See Also
 
-`overlaps` answers the boolean question for polyshapes; `polyIntersect` computes the polygon intersection itself.
+[`overlaps`](../a-o/overlaps.md) answers the boolean question for polyshapes; [`polyIntersect`](polyIntersect.md) computes the polygon intersection itself.

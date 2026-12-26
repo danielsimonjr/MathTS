@@ -31,4 +31,4 @@ Factory that builds the `createUnit` typed function for a given function scope.
 
 ## See Also
 
-`isUnit`, `unitInfo`, and `createCreateUnit`'s consumers in the compat factory wiring.
+[`isUnit`](isUnit.md), [`unitInfo`](../../types/s-v/unitInfo.md), and [`createCreateUnit`](createCreateUnit.md)'s consumers in the compat factory wiring.

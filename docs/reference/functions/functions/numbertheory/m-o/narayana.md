@@ -49,4 +49,4 @@ narayana(3, 0); // => 0
 
 ## See Also
 
-`catalan` for the row sum, `binomial` for the factors, and [`eulerianNumber`](../c-e/eulerianNumber.md) for another refined count.
+[`catalan`](../../typed/c-1/catalan.md) for the row sum, `binomial` for the factors, and [`eulerianNumber`](../c-e/eulerianNumber.md) for another refined count.

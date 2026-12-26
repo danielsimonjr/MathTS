@@ -31,10 +31,9 @@ Parallel Pearson correlation of two paired samples.
 
 ### Basic Examples
 
-In a caller that awaits the promise:
-
 ```ts
-// const r = await parallelStatCorr([1, 2, 3], [2, 4, 6]);
+const r = await parallelStatCorr([1, 2, 3], [2, 4, 6]);
+r; // => 1
 ```
 
 That pair correlates with r = 1.

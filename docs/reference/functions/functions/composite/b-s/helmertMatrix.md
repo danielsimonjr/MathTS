@@ -34,4 +34,4 @@ helmertMatrix(3); // => [[0.7071067811865475, -0.7071067811865475, 0], [0.408248
 
 ## See Also
 
-`hadamardMatrix`, `dftMatrix`, and `leslieMatrix`.
+[`hadamardMatrix`](hadamardMatrix-2.md), [`dftMatrix`](dftMatrix.md), and [`leslieMatrix`](leslieMatrix.md).

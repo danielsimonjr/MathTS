@@ -55,4 +55,4 @@ nanmean([NaN, NaN]); // => NaN
 
 ## See Also
 
-`mean`, `nanvariance`, `nanstd`, and `nansum`.
+[`mean`](mean.md), [`nanvariance`](nanvariance.md), [`nanstd`](nanstd.md), and [`nansum`](../../../functions/typed/n-1/nansum.md).

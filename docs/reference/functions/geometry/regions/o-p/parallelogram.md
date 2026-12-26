@@ -46,4 +46,4 @@ parallelogram().measure(); // => 1
 
 ## See Also
 
-`rectangle`, `parallelepiped`, and `affineSpace`.
+[`rectangle`](../r-1/rectangle.md), [`parallelepiped`](parallelepiped.md), and [`affineSpace`](../a-b/affineSpace.md).

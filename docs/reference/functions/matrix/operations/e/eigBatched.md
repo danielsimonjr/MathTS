@@ -43,4 +43,4 @@ eigBatched([
 
 ## See Also
 
-[`svdBatched`](../s-2/svdBatched.md), [`choleskyBatched`](../c-1/choleskyBatched.md), and [`detBatched`](../d/detBatched.md) batch other decompositions, and `eig` is the single-page entry.
+[`svdBatched`](../s-2/svdBatched.md), [`choleskyBatched`](../c-1/choleskyBatched.md), and [`detBatched`](../d/detBatched.md) batch other decompositions, and [`eig`](eig.md) is the single-page entry.

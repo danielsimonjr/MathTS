@@ -58,4 +58,4 @@ Both triangles of the unit square share the center circumcenter.
 
 ## See Also
 
-`incenter` gives the inscribed counterparts; `circumcircle` (polygons-predicates) exposes the raw 2-D circle.
+[`incenter`](incenter.md) gives the inscribed counterparts; [`circumcircle`](../../polygons-predicates/a-p/circumcircle.md) (polygons-predicates) exposes the raw 2-D circle.

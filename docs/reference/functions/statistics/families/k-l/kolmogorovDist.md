@@ -34,4 +34,4 @@ kolmogorovDist().mean; // => 0.8687311606361585
 
 ## See Also
 
-[`ksTwoSidedDist`](../k-l/ksTwoSidedDist.md), [`ksOneSidedDist`](../k-l/ksOneSidedDist.md), `kolmogorovSmirnovTest`, and `andersonDarlingTest`.
+[`ksTwoSidedDist`](../k-l/ksTwoSidedDist.md), [`ksOneSidedDist`](../k-l/ksOneSidedDist.md), [`kolmogorovSmirnovTest`](../../tests-of-significance/a-p/kolmogorovSmirnovTest.md), and [`andersonDarlingTest`](../../tests-of-significance/a-p/andersonDarlingTest.md).

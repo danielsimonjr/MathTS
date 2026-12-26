@@ -42,4 +42,4 @@ isBigInt(BigInt(10)); // => true
 
 ## See Also
 
-`isNumber`, `isBigNumber`, and `inexactNumberQ`.
+[`isNumber`](../../../functions/shared/i/isNumber.md), [`isBigNumber`](../../factory-substrate/c-r/isBigNumber.md), and [`inexactNumberQ`](../../numeric/a-r/inexactNumberQ.md).

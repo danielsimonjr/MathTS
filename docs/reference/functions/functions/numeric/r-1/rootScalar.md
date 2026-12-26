@@ -36,4 +36,4 @@ rootScalar((x) => x * x - 2, { bracket: [1, 2] }).root; // => 1.4142135623731364
 
 ## See Also
 
-`rootResult` is the system-vector dispatcher, `fzero` the MATLAB-shaped one, and `bisect`/`brenth` the fixed methods.
+[`rootResult`](rootResult.md) is the system-vector dispatcher, [`fzero`](../f-2/fzero.md) the MATLAB-shaped one, and [`bisect`](../b-1/bisect.md)/[`brenth`](../b-1/brenth.md) the fixed methods.

@@ -70,4 +70,4 @@ solidAngle(
 
 ## See Also
 
-`polyhedronAngle`, `dihedralAngle`, and `spherical`.
+[`polyhedronAngle`](polyhedronAngle.md), [`dihedralAngle`](../a-e/dihedralAngle.md), and `spherical`.

@@ -45,4 +45,4 @@ prepareSurfaceData(
 
 ## See Also
 
-`prepareCurveData` is the 1-D form, and [`fitSurface`](../f-1/fitSurface.md) consumes the points.
+[`prepareCurveData`](prepareCurveData.md) is the 1-D form, and [`fitSurface`](../f-1/fitSurface.md) consumes the points.

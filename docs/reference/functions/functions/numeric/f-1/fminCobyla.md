@@ -14,7 +14,7 @@
 fminCobyla(func: (x: number[]) => number, x0: readonly number[], opts: FminCobylaOptions = {}): OptimizeResult
 ```
 
-**See Also:** [`fminSlsqp`](fminSlsqp.md) · [`fmincon`](fmincon.md) · [`fseminf`](../f-2/fseminf.md)
+**See Also:** [`fminSlsqp`](fminSlsqp.md) · [`fmincon`](../f-2/fmincon.md) · [`fseminf`](../f-2/fseminf.md)
 <!-- END GENERATED -->
 
 Derivative-free constrained minimization by COBYLA (SciPy `fmin_cobyla`).
@@ -41,4 +41,4 @@ r.success; // => true
 
 ## See Also
 
-[`fmincon`](fmincon.md) and [`fminSlsqp`](fminSlsqp.md) use gradients and smoother models, and `fminPowell` is the unconstrained derivative-free alternative.
+[`fmincon`](../f-2/fmincon.md) and [`fminSlsqp`](fminSlsqp.md) use gradients and smoother models, and [`fminPowell`](fminPowell.md) is the unconstrained derivative-free alternative.

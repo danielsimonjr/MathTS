@@ -28,4 +28,4 @@ Remove a user-defined unit from the unit registry.
 
 ## See Also
 
-`newUnitSystem`, `unitInfo`, and `createCreateUnit`.
+[`newUnitSystem`](newUnitSystem.md), [`unitInfo`](../s-v/unitInfo.md), and [`createCreateUnit`](../../factory-substrate/c-r/createCreateUnit.md).

@@ -35,4 +35,4 @@ polyfitc([0, 1, 2, 3], [0, 1, 4, 9], 2)[2].coefficient; // => 1.0000000000000009
 
 ## See Also
 
-[`polyfitstat`](polyfitstat.md) adds the ANOVA and diagnostics, and `linfit` is the free-basis form.
+[`polyfitstat`](polyfitstat.md) adds the ANOVA and diagnostics, and [`linfit`](../l-1/linfit.md) is the free-basis form.

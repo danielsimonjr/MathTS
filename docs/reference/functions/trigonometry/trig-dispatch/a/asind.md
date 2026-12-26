@@ -49,4 +49,4 @@ asind(-0.5) === -asind(0.5); // => true
 
 ## See Also
 
-`acosd`, `atand`, and the radian-based `asin`.
+[`acosd`](acosd.md), [`atand`](atand.md), and the radian-based [`asin`](asin.md).

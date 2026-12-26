@@ -38,4 +38,4 @@ fittype('poly2').coefficients; // => ['p1', 'p2', 'p3']
 
 ## See Also
 
-[`fitCurve`](fitCurve.md) fits the type to data, `cfit` instantiates it at given coefficients, and `sfit` is the surface object class.
+[`fitCurve`](fitCurve.md) fits the type to data, [`cfit`](../c-1/cfit.md) instantiates it at given coefficients, and [`sfit`](../s-1/sfit.md) is the surface object class.

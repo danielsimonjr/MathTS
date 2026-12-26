@@ -62,4 +62,4 @@ pow(4, 0.5); // => 2
 
 ## See Also
 
-`sqrt`, `nthRoot`, `multiply`, and `matrixPower`.
+[`sqrt`](sqrt.md), [`nthRoot`](nthRoot.md), [`multiply`](multiply.md), and [`matrixPower`](../../../functions/typed/m-1/matrixPower.md).

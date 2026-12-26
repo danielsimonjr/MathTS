@@ -49,4 +49,4 @@ The interior diagonal `[0, 2]` does not appear — two simplices use it.
 
 ## See Also
 
-`edges` lists every edge including interior ones; `featureEdges` filters by sharpness in 3-D.
+[`edges`](edges.md) lists every edge including interior ones; [`featureEdges`](featureEdges.md) filters by sharpness in 3-D.

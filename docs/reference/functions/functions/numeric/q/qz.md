@@ -47,4 +47,4 @@ r.BB[1][0]; // => 0
 
 ## See Also
 
-`generalizedEig` answers in eigenpairs, and the matrix package's `eig` handles the ordinary problem.
+[`generalizedEig`](../g-h/generalizedEig.md) answers in eigenpairs, and the matrix package's [`eig`](../../../matrix/operations/e/eig.md) handles the ordinary problem.

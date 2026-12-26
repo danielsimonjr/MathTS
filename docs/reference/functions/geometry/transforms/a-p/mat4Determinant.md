@@ -44,4 +44,4 @@ mat4Determinant(m); // => 0
 
 ## See Also
 
-`mat4Invert` divides by this determinant; `mat4Determinant` pairs with `mat4Decompose` when checking a composed matrix.
+[`mat4Invert`](mat4Invert.md) divides by this determinant; [`mat4Determinant`](mat4Determinant.md) pairs with [`mat4Decompose`](mat4Decompose.md) when checking a composed matrix.

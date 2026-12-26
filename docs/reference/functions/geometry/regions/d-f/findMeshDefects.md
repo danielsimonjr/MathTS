@@ -35,4 +35,4 @@ Object.keys(findMeshDefects(boundaryDiscretizeRegion(cuboid([0, 0, 0], [1, 1, 1]
 
 ## See Also
 
-`repairMesh`, `eulerCharacteristic`, and `connectedMeshComponents`.
+[`repairMesh`](../r-2/repairMesh.md), [`eulerCharacteristic`](eulerCharacteristic.md), and [`connectedMeshComponents`](../c/connectedMeshComponents.md).

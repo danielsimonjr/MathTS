@@ -29,14 +29,11 @@ Computes the standard deviation of a `Float64Array`.
 
 ### Basic Examples
 
-The doc-test does not await promises, so this page carries no `ts` example. In a caller that awaits:
-
 ```ts
-// const sd = await parallelStd(Float64Array.from([2, 4, 4, 4, 5, 5, 7, 9]));
-// sd.result
-// expected: 2
+const sd = await parallelStd(Float64Array.from([2, 4, 4, 4, 5, 5, 7, 9]));
+sd.result; // => 2
 ```
 
 ## See Also
 
-[`parallelVariance`](parallelVariance.md) reports mean, variance and `std` together, and [`parallelMean`](../p-1/parallelMean.md) the mean alone.
+[`parallelVariance`](parallelVariance.md) reports mean, variance and [`std`](../../../arithmetic/arith-dispatch/m-s/std.md) together, and [`parallelMean`](../p-1/parallelMean.md) the mean alone.

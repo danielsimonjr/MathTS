@@ -48,4 +48,4 @@ angleVector([1, 2], [3, Math.PI / 2]); // => [1.0000000000000002, 5]
 
 ## See Also
 
-`fromPolarCoordinates`, `anglePath`, and `angle`.
+[`fromPolarCoordinates`](../f-n/fromPolarCoordinates.md), [`anglePath`](anglePath.md), and [`angle`](angle.md).

@@ -49,4 +49,4 @@ asinh(1); // => 0.881373587019543
 
 ## See Also
 
-`asinh`, `createSinh`, `createAcosh`, and `createAtanh`.
+[`asinh`](../../trig-dispatch/a/asinh.md), [`createSinh`](createSinh.md), [`createAcosh`](createAcosh.md), and [`createAtanh`](createAtanh.md).

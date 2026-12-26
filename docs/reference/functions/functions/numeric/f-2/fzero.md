@@ -47,4 +47,4 @@ fzero((x) => x * x - 2, [1, 2]); // => 1.4142135623731364
 
 ## See Also
 
-[`bisect`](../b-1/bisect.md) and [`brenth`](../b-1/brenth.md) run the bracketed algorithms bare, and `rootScalar` dispatches the whole family.
+[`bisect`](../b-1/bisect.md) and [`brenth`](../b-1/brenth.md) run the bracketed algorithms bare, and [`rootScalar`](../r-1/rootScalar.md) dispatches the whole family.

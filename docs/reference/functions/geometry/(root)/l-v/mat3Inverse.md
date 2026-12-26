@@ -65,4 +65,4 @@ mat3Inverse([0, 0, 0, 0, 0, 0, 0, 0, 0], [1, 2, 3, 2, 4, 6, 7, 8, 10])[0]; // =>
 
 ## See Also
 
-`mat3Multiply` and `mat3Transpose` use the same flat column-major layout; `mat4Invert` inverts 4x4 matrices.
+[`mat3Multiply`](mat3Multiply.md) and [`mat3Transpose`](mat3Transpose.md) use the same flat column-major layout; [`mat4Invert`](../../transforms/a-p/mat4Invert.md) inverts 4x4 matrices.

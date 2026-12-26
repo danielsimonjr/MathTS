@@ -39,4 +39,4 @@ compileExpr('x^2 + y').evaluate({ x: 2, y: 1 }); // => 5
 
 ## See Also
 
-`evaluate`, `parse`, and `parser`.
+[`evaluate`](evaluate.md), [`parse`](parse.md), and [`parser`](parser.md).

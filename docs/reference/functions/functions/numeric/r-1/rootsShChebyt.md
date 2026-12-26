@@ -33,4 +33,4 @@ rootsShChebyt(3).nodes; // => [0.06698729810778065, 0.5, 0.9330127018922194]
 
 ## See Also
 
-`rootsChebyshevT` is the unshifted variant, and `rootsShChebyu` the second kind.
+[`rootsChebyshevT`](rootsChebyshevT.md) is the unshifted variant, and [`rootsShChebyu`](../r-2/rootsShChebyu.md) the second kind.

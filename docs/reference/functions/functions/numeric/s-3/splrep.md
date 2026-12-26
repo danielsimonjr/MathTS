@@ -37,4 +37,4 @@ splrep([0, 1, 2, 3], [0, 1, 4, 9], { s: 0 }).t; // => [0, 0, 0, 0, 3, 3, 3, 3]
 
 ## See Also
 
-[`make_splrep`](../m/make_splrep.md) is the SciPy-1.18 sibling, [`splev`](../s-2/splev.md) evaluates, and `spap2` fits fixed knots.
+[`make_splrep`](../m/make_splrep.md) is the SciPy-1.18 sibling, [`splev`](../s-2/splev.md) evaluates, and [`spap2`](../s-2/spap2.md) fits fixed knots.

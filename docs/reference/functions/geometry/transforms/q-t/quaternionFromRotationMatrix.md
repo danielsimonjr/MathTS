@@ -49,4 +49,4 @@ quaternionFromRotationMatrix(rz90); // => [0.7071067811865476, 0, 0, 0.707106781
 
 ## See Also
 
-`quaternionToRotationMatrix` inverts the conversion; `mat3ToQuat` is the kernel form over column-major arrays.
+[`quaternionToRotationMatrix`](quaternionToRotationMatrix.md) inverts the conversion; [`mat3ToQuat`](../a-p/mat3ToQuat.md) is the kernel form over column-major arrays.

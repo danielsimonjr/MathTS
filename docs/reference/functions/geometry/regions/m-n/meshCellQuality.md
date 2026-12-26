@@ -36,4 +36,4 @@ meshCellQuality(boundaryDiscretizeRegion(ellipsoid([0, 0, 0], [1, 1, 1])), [2, 0
 
 ## See Also
 
-`meshQualityGoal`, `findMeshDefects`, and `meshCellMeasure`.
+[`meshQualityGoal`](meshQualityGoal.md), [`findMeshDefects`](../d-f/findMeshDefects.md), and [`meshCellMeasure`](meshCellMeasure.md).

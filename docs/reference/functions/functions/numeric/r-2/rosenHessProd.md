@@ -33,4 +33,4 @@ rosenHessProd([1, 2], [3, 4]); // => [-394, -400]
 
 ## See Also
 
-`rosenHess` forms the matrix, and `fminNcg`-style methods consume `hessp` callbacks.
+[`rosenHess`](rosenHess.md) forms the matrix, and [`fminNcg`](../f-1/fminNcg.md)-style methods consume `hessp` callbacks.

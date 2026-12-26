@@ -37,4 +37,4 @@ normalize([1, 2, 3, 4], 'range', [0, 10]); // => [0, 3.333333333333333, 6.666666
 
 ## See Also
 
-[`zscore`](../w-z/zscore.md) is the plain z-score, and `rescale` the MATLAB rescaler.
+[`zscore`](../w-z/zscore.md) is the plain z-score, and [`rescale`](../../../arithmetic/ufuncs/p-s/rescale.md) the MATLAB rescaler.

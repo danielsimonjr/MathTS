@@ -27,6 +27,7 @@ import {
   pagePairIndex,
   pagePath,
   renderIndex,
+  linkSeeAlso,
   loadInventory,
   loadPackageRootPagedNames,
   loadPublicApiNames,
@@ -127,7 +128,7 @@ const EXPECTED_PER_CATEGORY = {
   'functions/pde': 114,
   'functions/signal': 590,
   'functions/typed': 767,
-  'functions/numeric': 419,
+  'functions/numeric': 420,
   'plot/charts': 17,
   'plot/three': 3,
   'plot/render': 1,
@@ -159,7 +160,8 @@ const EXPECTED_PER_CATEGORY = {
   'statistics/process-distributions': 3,
   'statistics/smoothed-densities': 2,
   'statistics/learned-distributions': 1,
-  'functions/image': 368,
+  'algebra/(root)': 10,
+  'functions/image': 373,
   'functions/cas': 418,
   'functions/factories': 117,
   'functions/gpu-kernels': 6,
@@ -794,6 +796,7 @@ test('a public-API-only category pages the functions-export surface only', () =>
   // joined in the core lane; core/factory-substrate, core/numeric and core/types already
   // sat in the list from their earlier waves.
   deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES].sort(), [
+    'algebra/(root)',
     'assembly/(root)',
     'assembly/array-kernels',
     'assembly/matrix-kernels',
@@ -1262,25 +1265,10 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
   const outside = selected.filter(
     (r) => !PUBLIC_API_ONLY_CATEGORIES.has(`${r.package}/${r.category}`)
   );
-  // 4486 under the pre-stats-a CATEGORIES alone; typed (767), matrix/operations (286) and
-  // the leftovers categories (143) sit outside the public-only set. The stats-a categories
-  // (366 pages) sit inside it, so they add nothing here; wave 7 adds the 32 package-root
-  // pages of the expression pairs outside the set, the wave-7 gpu merge (#3086) adds
-  // gpu/(root)'s 18 package-root pages and core's 73, the matrix lane adds 85 (42
-  // `matrix/(root)` + 14 `matrix/backends` + 27 `matrix/operations` + 2 `matrix/types`),
-  // the parallel lane adds 74 (84 pages minus the 10 names an earlier selection already
-  // pages, the name-unique pass-2 skip), the wave-7 plot pairs add 21, the typed-function
-  // package root adds 19 remaining pages (`create` and `typed` keep their core/typed-function
-  // pages, so 2 of its 21 stay there), wave 7 adds the 5 `autograd/(root)` pages outside the
-  // public-only set (the two-pass skips the autograd `derivative` and `jacobian` names, which
-  // the functions pages already page), the two re-exported create* builders sit outside it,
-  // the AS package-root wave adds the 286 package-root pages of assembly outside the set, the
-  // expression lane adds the 32 package-root pages of its five pairs outside the set, and the
-  // statistics kernels lane adds the 4 kernels pages of `descriptive-measures` (the 22
-  // `statistics/(root)` records sit inside the public-only set), and the workbook lane adds
-  // the 22 package-root pages of the four wave-7 workbook categories outside the set:
-  // 4486 + 767 + 286 + 143 + 32 + 18 + 73 + 85 + 74 + 21 + 19 + 5 + 2 + 286 + 4 + 22 = 6323.
-  equal(outside.length, 6323);
+  const expectedOutside = Object.entries(EXPECTED_PER_CATEGORY)
+    .filter(([category]) => !PUBLIC_API_ONLY_CATEGORIES.has(category))
+    .reduce((sum, [, count]) => sum + count, 0);
+  equal(outside.length, expectedOutside);
 });
 
 test('selectedFunctions pages the 24 listed workerpool names and the two pool-lifecycle re-exports stay out', () => {
@@ -1662,4 +1650,15 @@ test('writePage builds a fresh page without prose when no stale page carries one
   equal(carriedFrom, null);
   equal(parsePageProse(readFileSync(join(root, pagePath(rec, ctx)), 'utf8')).prose, '');
   rmSync(root, { recursive: true, force: true });
+});
+
+test('See Also links exact names across packages and preserves existing links and prose', () => {
+  const targets = new Map([['foo', 'a/b/foo-2.md']]);
+  const missing = new Set();
+  const before =
+    '# demo\n\n`foo`\n\n## See Also\n\n`foo`, [`foo`](manual.md), `Foo`, `bar`\n\n## Notes\n`foo`';
+  const after = linkSeeAlso(before, 'c/demo.md', targets, missing);
+  equal(after, before.replace('`foo`,', '[`foo`](../a/b/foo-2.md),'));
+  deepEqual([...missing], ['foo']);
+  equal(linkSeeAlso(after, 'c/demo.md', targets), after);
 });

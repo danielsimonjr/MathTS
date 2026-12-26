@@ -57,4 +57,4 @@ AroundReplace((x, y) => x + y, VectorAround([1, 2], [0.1, 0.2])).uncertainty;
 
 ## See Also
 
-`Around`, `AroundReplace`, and `isVectorAround`.
+[`Around`](../a-f/Around.md), [`AroundReplace`](../a-f/AroundReplace.md), and [`isVectorAround`](../g-m/isVectorAround.md).

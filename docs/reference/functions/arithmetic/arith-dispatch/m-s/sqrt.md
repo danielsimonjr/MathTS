@@ -54,4 +54,4 @@ sqrt(-4).im; // => 2
 
 ## See Also
 
-`square`, `cbrt`, `nthRoot`, and `pow`.
+[`square`](square.md), [`cbrt`](../a-l/cbrt.md), [`nthRoot`](nthRoot.md), and [`pow`](pow.md).

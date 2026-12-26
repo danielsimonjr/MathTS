@@ -34,12 +34,9 @@ Transposes a row-major matrix in parallel form.
 
 ### Basic Examples
 
-The doc-test does not await promises, so this page carries no `ts` example. In a caller that awaits:
-
 ```ts
-// const t = await parallelTranspose(Float64Array.from([1, 2, 3, 4, 5, 6]), 2, 3);
-// Array.from(t.result)
-// expected: [1, 4, 2, 5, 3, 6]
+const t = await parallelTranspose(Float64Array.from([1, 2, 3, 4, 5, 6]), 2, 3);
+Array.from(t.result); // => [1, 4, 2, 5, 3, 6]
 ```
 
 ## See Also

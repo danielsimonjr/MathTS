@@ -34,4 +34,4 @@ mnpdf([1, 3, 4], [0.3, 0.2, 0.5]); // => 0.042
 
 ## See Also
 
-[`multinomialDist`](../m/multinomialDist.md), [`mnrnd`](../m/mnrnd.md), `multinomial`, and [`mvncdf`](../m/mvncdf.md).
+[`multinomialDist`](../m/multinomialDist.md), [`mnrnd`](../m/mnrnd.md), [`multinomial`](../../counting/b-s/multinomial.md), and [`mvncdf`](../m/mvncdf.md).

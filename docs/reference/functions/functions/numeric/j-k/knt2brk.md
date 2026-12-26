@@ -33,4 +33,4 @@ knt2brk([0, 0, 0, 1, 2, 2, 2]); // => { breaks: [0, 1, 2], mults: [3, 1, 3] }
 
 ## See Also
 
-`brk2knt` re-expands what this reports, and [`knt2mlt`](knt2mlt.md) reads the multiplicities in place.
+[`brk2knt`](../b-1/brk2knt.md) re-expands what this reports, and [`knt2mlt`](knt2mlt.md) reads the multiplicities in place.

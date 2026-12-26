@@ -42,4 +42,4 @@ erosion(
 
 ## See Also
 
-[`dilation`](dilation.md) is the paired maximum, and [`imerode`](../i-3/imerode.md) is the MATLAB surface.
+[`dilation`](dilation.md) is the paired maximum, and [`imerode`](../i-4/imerode.md) is the MATLAB surface.

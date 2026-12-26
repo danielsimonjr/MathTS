@@ -43,4 +43,4 @@ digits(prev); // restores it
 
 ## See Also
 
-`setPrecision`, `precision`, and `machinePrecision`.
+[`setPrecision`](../s/setPrecision.md), [`precision`](precision.md), and `machinePrecision`.

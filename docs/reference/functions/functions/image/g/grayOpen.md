@@ -14,7 +14,7 @@
 grayOpen(M: Image2D, element: Image2D, options?: ElementOriginOptions): number[][]
 ```
 
-**See Also:** [`grayClose`](grayClose.md) · [`grayDilate`](grayDilate.md) · [`grayErode`](grayErode.md) · [`imageClose`](../i-1/imageClose.md) · [`imageDilate`](../i-1/imageDilate.md) · [`imageErode`](../i-2/imageErode.md) · [`imageOpen`](../i-2/imageOpen.md) · [`imageSkeleton`](../i-2/imageSkeleton.md)
+**See Also:** [`grayClose`](grayClose.md) · [`grayDilate`](grayDilate.md) · [`grayErode`](grayErode.md) · [`imageClose`](../i-1/imageClose.md) · [`imageDilate`](../i-1/imageDilate.md) · [`imageErode`](../i-2/imageErode.md) · [`imageOpen`](../i-2/imageOpen.md) · [`imageSkeleton`](../i-3/imageSkeleton.md)
 <!-- END GENERATED -->
 
 Greyscale opening (Mathcad `gray_open`): erosion, then dilation.

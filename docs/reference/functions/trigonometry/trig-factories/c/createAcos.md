@@ -49,4 +49,4 @@ acos(1); // => 0
 
 ## See Also
 
-`acos`, `createCos`, `createAsin`, and `createAtan`.
+[`acos`](../../trig-dispatch/a/acos.md), [`createCos`](createCos.md), [`createAsin`](createAsin.md), and [`createAtan`](createAtan.md).

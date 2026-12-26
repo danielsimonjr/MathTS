@@ -37,4 +37,4 @@ nelderMead((x) => (x[0] - 1) ** 2 + (x[1] + 2) ** 2, [0, 0]).x; // => [0.9999999
 
 ## See Also
 
-`fminsearch` is the MATLAB-named version, `fminPowell` the direction-set alternative.
+[`fminsearch`](../f-2/fminsearch.md) is the MATLAB-named version, [`fminPowell`](../f-1/fminPowell.md) the direction-set alternative.

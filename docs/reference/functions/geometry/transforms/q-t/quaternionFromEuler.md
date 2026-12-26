@@ -45,4 +45,4 @@ quaternionToEuler(quaternionFromEuler([0.1, 0.2, 0.3]));
 
 ## See Also
 
-`quaternionToEuler` inverts the conversion; `rollPitchYawAngles` reads fixed-axis angles from a matrix.
+[`quaternionToEuler`](quaternionToEuler.md) inverts the conversion; [`rollPitchYawAngles`](rollPitchYawAngles.md) reads fixed-axis angles from a matrix.

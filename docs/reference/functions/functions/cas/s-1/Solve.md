@@ -36,4 +36,4 @@ Solve(['x + y = 3', 'x - y = 1'], ['x', 'y']); // => [{ x: 2, y: 1 }]
 
 ## See Also
 
-`solve`, [`solveExact`](solveExact.md), [`SolveValues`](SolveValues.md), [`NSolve`](../n-o/NSolve.md), [`Roots`](../r/Roots.md).
+[`solve`](solve-2.md), [`solveExact`](solveExact.md), [`SolveValues`](SolveValues.md), [`NSolve`](../n-o/NSolve.md), [`Roots`](../r/Roots.md).

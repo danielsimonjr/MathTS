@@ -49,4 +49,4 @@ binaryErosion(
 
 ## See Also
 
-[`binaryDilation`](binaryDilation.md) is the paired dilation, and [`imerode`](../i-3/imerode.md) is the grey MATLAB surface.
+[`binaryDilation`](binaryDilation.md) is the paired dilation, and [`imerode`](../i-4/imerode.md) is the grey MATLAB surface.

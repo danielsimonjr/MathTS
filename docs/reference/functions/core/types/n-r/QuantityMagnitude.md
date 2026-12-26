@@ -48,4 +48,4 @@ QuantityMagnitude(MixedMagnitude([5, 11])); // => [5, 11]
 
 ## See Also
 
-`Quantity`, `QuantityUnit`, and `prepareUnitAxis`.
+[`Quantity`](Quantity.md), [`QuantityUnit`](QuantityUnit.md), and [`prepareUnitAxis`](prepareUnitAxis.md).

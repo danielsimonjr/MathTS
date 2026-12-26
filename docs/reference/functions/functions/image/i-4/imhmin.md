@@ -14,7 +14,7 @@
 imhmin(image: NDImage, h: number, conn?: ImageConnectivity): NDImage
 ```
 
-**See Also:** [`imclearborder`](../i-3/imclearborder.md) · [`imextendedmax`](../i-3/imextendedmax.md) · [`imextendedmin`](imextendedmin.md) · [`imfill`](imfill.md) · [`imhmax`](imhmax.md) · [`imimposemin`](imimposemin.md) · [`imkeepborder`](imkeepborder.md) · [`imreconstruct`](imreconstruct.md)
+**See Also:** [`imclearborder`](../i-3/imclearborder.md) · [`imextendedmax`](imextendedmax.md) · [`imextendedmin`](imextendedmin.md) · [`imfill`](imfill.md) · [`imhmax`](imhmax.md) · [`imimposemin`](imimposemin.md) · [`imkeepborder`](imkeepborder.md) · [`imreconstruct`](../i-5/imreconstruct.md)
 <!-- END GENERATED -->
 
 H-minima transform: fills minima shallower than `h` (MATLAB `imhmin`).

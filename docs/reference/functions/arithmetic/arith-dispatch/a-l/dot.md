@@ -48,4 +48,4 @@ dot([1, 0], [0, 1]); // => 0
 
 ## See Also
 
-`multiply`, `outer`, `norm`, and `sum`.
+[`multiply`](../m-s/multiply.md), [`outer`](../m-s/outer.md), [`norm`](../m-s/norm.md), and [`sum`](../m-s/sum.md).

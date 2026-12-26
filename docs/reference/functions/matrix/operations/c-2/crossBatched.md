@@ -38,4 +38,4 @@ crossBatched([[1, 0, 0]], [[0, 1, 0]]); // => [[0, 0, 1]]
 
 ## See Also
 
-`cross` in the `functions` package computes one cross product, and [`matmulBatched`](../m/matmulBatched.md) batches the matrix product.
+[`cross`](../../../functions/factories/a-c/cross.md) in the `functions` package computes one cross product, and [`matmulBatched`](../m/matmulBatched.md) batches the matrix product.

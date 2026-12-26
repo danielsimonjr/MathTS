@@ -46,4 +46,4 @@ isAccessorNode(null); // => false
 
 ## See Also
 
-`isNode`, `isIndexNode`, and `isSymbolNode`.
+[`isNode`](isNode.md), [`isIndexNode`](isIndexNode.md), and [`isSymbolNode`](../i-2/isSymbolNode.md).

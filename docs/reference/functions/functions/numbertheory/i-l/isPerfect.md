@@ -43,4 +43,4 @@ isPerfect(1); // => false
 
 ## See Also
 
-[`divisorSum`](../c-e/divisorSum.md) and [`DivisorSigma`](../c-e/DivisorSigma.md) for divisor sums, `isPrime` for primes, and [`isPerfectPower`](isPerfectPower.md) for powers.
+[`divisorSum`](../c-e/divisorSum.md) and [`DivisorSigma`](../c-e/DivisorSigma.md) for divisor sums, [`isPrime`](../../typed/i-1/isPrime.md) for primes, and [`isPerfectPower`](isPerfectPower.md) for powers.

@@ -49,4 +49,4 @@ cos(0); // => 1
 
 ## See Also
 
-`cos`, `createSin`, `createTan`, and `createAcos`.
+[`cos`](../../trig-dispatch/c-s/cos.md), [`createSin`](createSin.md), [`createTan`](createTan.md), and [`createAcos`](createAcos.md).

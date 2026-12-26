@@ -44,4 +44,4 @@ canonicalizePolygon([
 
 ## See Also
 
-`canonicalizeRegion`, `canonicalizePolyhedron`, and `simplePolygonQ`.
+[`canonicalizeRegion`](canonicalizeRegion.md), [`canonicalizePolyhedron`](canonicalizePolyhedron.md), and [`simplePolygonQ`](../s/simplePolygonQ.md).

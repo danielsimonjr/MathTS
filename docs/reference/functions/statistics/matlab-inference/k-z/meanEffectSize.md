@@ -37,4 +37,4 @@ g.value; // => 2.691341356821502
 
 ## See Also
 
-`cohensD` without the Hedges factor is a different name without a page; [`somersd`](../../correlation-measures/p-x/somersd.md) reads ordinal association; [`bootstrapCI`](../../tests-of-significance/a-p/bootstrapCI.md) resamples the interval.
+[`cohensD`](../../statistical-inference/a-e/cohensD.md) without the Hedges factor is a different name without a page; [`somersd`](../../correlation-measures/p-x/somersd.md) reads ordinal association; [`bootstrapCI`](../../tests-of-significance/a-p/bootstrapCI.md) resamples the interval.

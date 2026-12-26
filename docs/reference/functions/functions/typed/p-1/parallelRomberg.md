@@ -35,7 +35,7 @@ Romberg integration with optional worker fan-out; the async entry point.
 ### Basic Examples
 
 ```ts
-// `await parallelRomberg((x) => Math.sin(x), 0, Math.PI, 1e-12, { workerCount: 4 })` gives about 2.
+await parallelRomberg((x) => x * x, 0, 3); // => 9
 ```
 
 ## See Also

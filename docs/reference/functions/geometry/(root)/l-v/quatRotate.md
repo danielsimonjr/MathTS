@@ -58,4 +58,4 @@ vec3Length(quatRotate([0, 0, 0], qz, [1, 0, 0])); // => 1.0000000000000002
 
 ## See Also
 
-`quatMultiply` composes rotations; `quatIntegrate` steps one over time; `quaternionRotate` in `transforms` is the plain-function counterpart.
+[`quatMultiply`](quatMultiply.md) composes rotations; [`quatIntegrate`](quatIntegrate.md) steps one over time; [`quaternionRotate`](../../transforms/q-t/quaternionRotate.md) in `transforms` is the plain-function counterpart.

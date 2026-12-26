@@ -37,4 +37,4 @@ newtonCotes(2, 6, { rn: 4 }); // => { weights: [0.3333333333333333, 1.3333333333
 
 ## See Also
 
-[`cumulativeSimpson`](../c-2/cumulativeSimpson.md) applies the Simpson weights cumulatively, and `romb` refines on samples.
+[`cumulativeSimpson`](../c-2/cumulativeSimpson.md) applies the Simpson weights cumulatively, and [`romb`](../r-1/romb.md) refines on samples.

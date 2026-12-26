@@ -36,4 +36,4 @@ distanceTransform([1, 1, 0, 1]); // => [2, 1, 0, 1]
 
 ## See Also
 
-`geodesicDilation`, `geometricMeanFilter`, and `regionDistanceFunction`.
+[`geodesicDilation`](../g-h/geodesicDilation.md), [`geometricMeanFilter`](../g-h/geometricMeanFilter.md), and [`regionDistanceFunction`](../r-1/regionDistanceFunction.md).

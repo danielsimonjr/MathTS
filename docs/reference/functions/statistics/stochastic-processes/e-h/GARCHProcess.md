@@ -36,4 +36,4 @@ const p = GARCHProcess(0.1, [0.7], [0.2]);
 
 ## See Also
 
-[`ARCHProcess`](../a-d/ARCHProcess.md) is the case with an empty `beta`.
+[`ARCHProcess`](../a-d/ARCHProcess.md) is the case with an empty [`beta`](../../probability-laws/b-w/beta.md).

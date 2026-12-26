@@ -42,4 +42,4 @@ isCurrencyAmount(null); // => false
 
 ## See Also
 
-`money`, `CurrencyConvert`, and `InflationAdjust`.
+[`money`](money.md), [`CurrencyConvert`](../a-f/CurrencyConvert.md), and [`InflationAdjust`](InflationAdjust.md).

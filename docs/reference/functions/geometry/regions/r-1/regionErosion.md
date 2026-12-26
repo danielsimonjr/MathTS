@@ -35,4 +35,4 @@ regionErosion(Disk([0, 0], 1), 0.5).measure(); // => 0.7853981633974483
 
 ## See Also
 
-`regionDilation`, `regionBoundary`, and `geodesicErosion`.
+[`regionDilation`](regionDilation.md), [`regionBoundary`](regionBoundary.md), and [`geodesicErosion`](../g-h/geodesicErosion.md).

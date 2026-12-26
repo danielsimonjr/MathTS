@@ -34,4 +34,4 @@ typeof systemTime(); // => 'number'
 
 ## See Also
 
-`formatClockTime`, `parseClockTime`, and `config`.
+[`formatClockTime`](formatClockTime.md), [`parseClockTime`](parseClockTime.md), and [`config`](config.md).

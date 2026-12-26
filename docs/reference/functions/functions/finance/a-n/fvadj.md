@@ -34,4 +34,4 @@ fvadj(1000, [0.05, 0.06, 0.04]); // => 1157.52
 
 ## See Also
 
-`fvc`, `fv`, and `eff`.
+[`fvc`](fvc.md), [`fv`](fv.md), and [`eff`](eff.md).

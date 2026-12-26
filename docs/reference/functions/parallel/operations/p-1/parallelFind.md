@@ -34,12 +34,9 @@ Finds the first element a predicate accepts, in parallel form.
 
 ### Basic Examples
 
-The doc-test does not await promises, so this page carries no `ts` example. In a caller that awaits:
-
 ```ts
-// const hit = await parallelFind([1, 2, 3, 4, 5], (x) => x > 3);
-// hit.result
-// expected: { found: true, value: 4, index: 3 }
+const hit = await parallelFind([1, 2, 3, 4, 5], (x) => x > 3);
+hit.result; // => { found: true, value: 4, index: 3 }
 ```
 
 ## See Also

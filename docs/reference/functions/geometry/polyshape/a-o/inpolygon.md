@@ -61,4 +61,4 @@ inpolygon(
 
 ## See Also
 
-`isinterior` is the polyshape-typed form; `pointInRingsStatus` is the per-ring primitive underneath.
+[`isinterior`](isinterior-2.md) is the polyshape-typed form; [`pointInRingsStatus`](../p-t/pointInRingsStatus.md) is the per-ring primitive underneath.

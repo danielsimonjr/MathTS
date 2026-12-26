@@ -47,4 +47,4 @@ String(setAccuracy(123.456, 1)); // => "123.5"
 
 ## See Also
 
-`setPrecision`, `accuracy`, and `digits`.
+[`setPrecision`](setPrecision.md), [`accuracy`](../a-r/accuracy.md), and [`digits`](../a-r/digits.md).

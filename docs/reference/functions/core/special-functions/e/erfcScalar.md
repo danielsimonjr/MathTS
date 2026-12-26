@@ -50,4 +50,4 @@ erfcScalar(-Infinity); // => 2
 
 ## See Also
 
-`lgamma`, and the statistics distributions that build on the normal CDF.
+[`lgamma`](../../../statistics/probability-laws/b-w/lgamma.md), and the statistics distributions that build on the normal CDF.

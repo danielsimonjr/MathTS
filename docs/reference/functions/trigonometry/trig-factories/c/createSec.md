@@ -49,4 +49,4 @@ sec(1) === 1 / Math.cos(1); // => true
 
 ## See Also
 
-`sec`, `createCos`, `createCsc`, and `createAsec`.
+[`sec`](../../trig-dispatch/c-s/sec.md), [`createCos`](createCos.md), [`createCsc`](createCsc.md), and [`createAsec`](createAsec.md).

@@ -35,4 +35,4 @@ canonicalWarpingDistance([0, 1, 2, 3], [0, 1, 2, 3]) < 1e-9; // => true
 
 ## See Also
 
-`damerauLevenshteinDistance`, `featureDistance`, and `distanceTransform`.
+[`damerauLevenshteinDistance`](../d-f/damerauLevenshteinDistance.md), [`featureDistance`](../d-f/featureDistance.md), and [`distanceTransform`](../d-f/distanceTransform.md).

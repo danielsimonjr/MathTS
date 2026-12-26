@@ -44,4 +44,4 @@ rmholes(withHole).area(); // => 12
 
 ## See Also
 
-`holes` extracts the holes as solids first; `rmboundary` removes one ring at a time.
+[`holes`](../a-o/holes.md) extracts the holes as solids first; [`rmboundary`](rmboundary.md) removes one ring at a time.

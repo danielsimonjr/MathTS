@@ -56,4 +56,4 @@ A point on the segment returns `0`.
 
 ## See Also
 
-`intersectSegments2D` finds the crossing point itself; `pointToSegmentDist2D` (`polyshape`) is the MATLAB-parity sibling.
+[`intersectSegments2D`](intersectSegments2D.md) finds the crossing point itself; [`pointToSegmentDist2D`](../../polyshape/p-t/pointToSegmentDist2D.md) ([`polyshape`](../../polyshape/p-t/polyshape.md)) is the MATLAB-parity sibling.

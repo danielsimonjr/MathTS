@@ -32,12 +32,9 @@ Gives the tangents of a `Float64Array`, in parallel form.
 
 ### Basic Examples
 
-The doc-test does not await promises, so this page carries no `ts` example. In a caller that awaits:
-
 ```ts
-// const r = await parallelTan(Float64Array.from([0, Math.PI / 4]));
-// Array.from(r.result)
-// expected: [0, 0.9999999999999999]
+const r = await parallelTan(Float64Array.from([0, Math.PI / 4]));
+Array.from(r.result); // => [0, 0.9999999999999999]
 ```
 
 The tangent of π/4 is the double just below 1.

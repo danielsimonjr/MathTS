@@ -46,4 +46,4 @@ out; // => [1, 2, 3]
 
 ## See Also
 
-`mat3Multiply` composes matrices; `mat3Inverse` and `mat3Transpose` share the column-major flat layout.
+[`mat3Multiply`](mat3Multiply.md) composes matrices; [`mat3Inverse`](mat3Inverse.md) and [`mat3Transpose`](mat3Transpose.md) share the column-major flat layout.

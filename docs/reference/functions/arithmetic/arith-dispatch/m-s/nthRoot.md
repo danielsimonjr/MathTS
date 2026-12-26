@@ -55,4 +55,4 @@ nthRoot(16, 4); // => 2
 
 ## See Also
 
-`sqrt`, `cbrt`, `nthRoots`, and `pow`.
+[`sqrt`](sqrt.md), [`cbrt`](../a-l/cbrt.md), [`nthRoots`](../../../functions/factories/m-r/nthRoots.md), and [`pow`](pow.md).

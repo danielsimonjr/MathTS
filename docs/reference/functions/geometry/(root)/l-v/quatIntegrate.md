@@ -51,4 +51,4 @@ quatIntegrate([0, 0, 0, 0], [1, 0, 0, 0], [0, 0, 0], 0.016); // no motion
 
 ## See Also
 
-`quatRotate` applies one rotation; `quatMultiply` composes two; `slerp` in `transforms` interpolates between two.
+[`quatRotate`](quatRotate.md) applies one rotation; [`quatMultiply`](quatMultiply.md) composes two; [`slerp`](../../transforms/q-t/slerp.md) in `transforms` interpolates between two.

@@ -48,4 +48,4 @@ Simplex([[0], [3]]).measure(); // => 3
 
 ## See Also
 
-`Triangle` and `triangulateMesh`.
+[`Triangle`](../t-y/Triangle.md) and [`triangulateMesh`](../t-y/triangulateMesh.md).

@@ -44,4 +44,4 @@ xyz2cyl(3, 0, 7); // => [3, 0, 7]
 
 ## See Also
 
-`cyl2xyz` inverts the conversion; `xyz2sph` reaches for the full 3-D polar form.
+[`cyl2xyz`](../a-n/cyl2xyz.md) inverts the conversion; [`xyz2sph`](xyz2sph.md) reaches for the full 3-D polar form.

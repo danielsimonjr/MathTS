@@ -43,4 +43,4 @@ dilation(
 
 ## See Also
 
-[`erosion`](erosion.md) is the paired minimum, and [`imdilate`](../i-3/imdilate.md) is the MATLAB surface.
+[`erosion`](erosion.md) is the paired minimum, and [`imdilate`](../i-4/imdilate.md) is the MATLAB surface.

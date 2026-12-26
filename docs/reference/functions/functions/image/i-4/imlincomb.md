@@ -14,7 +14,7 @@
 imlincomb(terms: readonly LinearCombTerm[], offset?: number, options?: ImageArithmeticOptions): NDImage
 ```
 
-**See Also:** [`imabsdiff`](../i-1/imabsdiff.md) · [`imadd`](../i-1/imadd.md) · [`imapplymatrix`](../i-3/imapplymatrix.md) · [`imcomplement`](../i-3/imcomplement.md) · [`imdivide`](../i-3/imdivide.md) · [`immultiply`](immultiply.md) · [`imsubtract`](../i-5/imsubtract.md) · [`intlut`](../i-5/intlut.md)
+**See Also:** [`imabsdiff`](../i-1/imabsdiff.md) · [`imadd`](../i-1/imadd.md) · [`imapplymatrix`](../i-3/imapplymatrix.md) · [`imcomplement`](../i-3/imcomplement.md) · [`imdivide`](imdivide.md) · [`immultiply`](immultiply.md) · [`imsubtract`](../i-5/imsubtract.md) · [`intlut`](../i-5/intlut.md)
 <!-- END GENERATED -->
 
 Linear combination of images with one final rounding and saturation (MATLAB `imlincomb`).

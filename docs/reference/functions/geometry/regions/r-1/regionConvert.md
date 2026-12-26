@@ -37,4 +37,4 @@ regionConvert(rectangle([0, 0], [1, 1]), 'Implicit').kind; // => "derived"
 
 ## See Also
 
-`parametricRegion`, `canonicalizeRegion`, and `regionResize`.
+[`parametricRegion`](../o-p/parametricRegion.md), [`canonicalizeRegion`](../c/canonicalizeRegion.md), and [`regionResize`](../r-2/regionResize.md).

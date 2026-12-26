@@ -36,4 +36,4 @@ meshCellCount(discretizeRegion(cuboid([0, 0, 0], [1, 1, 1]))); // => [8, 12, 6, 
 
 ## See Also
 
-`boundaryDiscretizeRegion`, `refineMesh`, and `remesh`.
+[`boundaryDiscretizeRegion`](../a-b/boundaryDiscretizeRegion.md), [`refineMesh`](../r-1/refineMesh.md), and [`remesh`](../r-2/remesh.md).

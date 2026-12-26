@@ -36,4 +36,4 @@ surrogateopt((x) => (x[0] - 1) ** 2, [0], [3], {}).x; // => [0.9999989786229788]
 
 ## See Also
 
-[`packfcn`](../p/packfcn.md) formats the constrained callback, and `fminsearch` is the local workhorse behind the polish.
+[`packfcn`](../p/packfcn.md) formats the constrained callback, and [`fminsearch`](../f-2/fminsearch.md) is the local workhorse behind the polish.

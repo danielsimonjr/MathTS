@@ -35,4 +35,4 @@ diceDissimilarity([1, 0, 1], [1, 1, 0]); // => 0.5
 
 ## See Also
 
-`jaccardDissimilarity`, `binaryDistance`, and `sokalSneathDissimilarity`.
+[`jaccardDissimilarity`](../i-l/jaccardDissimilarity.md), [`binaryDistance`](../a-b/binaryDistance.md), and [`sokalSneathDissimilarity`](../s/sokalSneathDissimilarity.md).

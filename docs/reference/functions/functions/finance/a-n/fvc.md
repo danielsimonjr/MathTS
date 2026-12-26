@@ -34,4 +34,4 @@ fvc(0.05, [100, 100, 100]); // => 315.25
 
 ## See Also
 
-`npv`, `fv`, and `fvadj`.
+[`npv`](npv.md), [`fv`](fv.md), and [`fvadj`](fvadj.md).

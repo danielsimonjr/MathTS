@@ -52,4 +52,4 @@ exp2(10) === 2 ** 10; // => true
 
 ## See Also
 
-`exp`, `log2`, `pow`, and `logaddexp2` for the logarithm of a sum of base-2 powers.
+[`exp`](../../arith-dispatch/a-l/exp.md), [`log2`](../../arith-dispatch/a-l/log2.md), [`pow`](../../arith-dispatch/m-s/pow.md), and [`logaddexp2`](../f-n/logaddexp2.md) for the logarithm of a sum of base-2 powers.

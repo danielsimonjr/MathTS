@@ -47,4 +47,4 @@ findConstant(null).length > 100; // => true
 
 ## See Also
 
-`constantValue`, `constantUnit` and `constantPrecision` read the entry a key from this list names.
+`constantValue`, [`constantUnit`](constantUnit.md) and [`constantPrecision`](constantPrecision.md) read the entry a key from this list names.

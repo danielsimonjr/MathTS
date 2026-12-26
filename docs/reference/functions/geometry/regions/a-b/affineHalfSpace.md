@@ -44,4 +44,4 @@ hs.contains([0, -1]); // => false
 
 ## See Also
 
-`affineSpace`, `halfPlane`, and `hyperplane`.
+[`affineSpace`](affineSpace.md), [`halfPlane`](../g-h/halfPlane.md), and [`hyperplane`](../g-h/hyperplane.md).

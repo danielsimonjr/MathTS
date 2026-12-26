@@ -106,6 +106,7 @@ const END = '<!-- END GENERATED -->';
  * joined to this list, whose records carry the package-root surface only (#3020).
  */
 export const CATEGORIES = [
+  'algebra/(root)',
   'trigonometry/trig-dispatch',
   'geometry/regions',
   'core/types',
@@ -365,6 +366,7 @@ export const PLOT_PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
 ]);
 
 export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
+  'algebra/(root)',
   'expression/scalar-tree',
   'expression/compiler',
   'expression/evaluator',
@@ -1177,7 +1179,7 @@ export function renderIndex(ctx) {
  * Builds the shared context that drives both generation and checking: one independent
  * context per covered category. Every category gets its own buckets (so a large category
  * splits by first letter without counting the other categories' names) and its own
- * See-Also set (a page never cites a function from another category).
+ * generated See Also siblings. Authored references can link across categories.
  *
  * @param {object} inventory - The parsed inventory document.
  * @returns {object} The context: the selected function records, the `package/category`
@@ -1210,7 +1212,39 @@ export function buildContext(inventory) {
       stemBy,
     });
   }
+  // Only infer unambiguous targets. An author must choose between same-named exports.
+  const targets = new Map();
+  for (const category of categoryContexts.values()) {
+    for (const record of category.functions) {
+      targets.set(record.name, targets.has(record.name) ? null : pagePath(record, category));
+    }
+  }
+  for (const category of categoryContexts.values()) category.targets = targets;
   return { inventory, functions, categories, contexts: categoryContexts };
+}
+
+/**
+ * Link inline function names in authored See Also sections. Leave existing links,
+ * surrounding prose, and names without pages alone. The same transformation powers
+ * generation and the drift check.
+ *
+ * @param {string} text - Page Markdown.
+ * @param {string} source - Page path relative to the reference tree.
+ * @param {Map<string, string | null>} targets - Public names mapped to page paths.
+ * @param {Set<string>} missing - Unlinked names found during this pass.
+ * @returns {string} Markdown with relative links.
+ */
+export function linkSeeAlso(text, source, targets, missing = new Set()) {
+  return text.replace(/^## See Also[ \t]*\r?\n[\s\S]*?(?=^#{1,2} |(?![\s\S]))/gm, (section) =>
+    section.replace(/(?<!\[)`([\w$]+)`/g, (code, name) => {
+      const target = targets.get(name);
+      if (!target) return code;
+      missing.add(name);
+      const link = relativeLink(dirname(source), target);
+      // Match Prettier's angle brackets around the (root) path segment.
+      return `[${code}](${link.includes('(') ? `<${link}>` : link})`;
+    })
+  );
 }
 
 /**
@@ -1401,6 +1435,7 @@ export async function writePage(record, ctx, { root = PAGES_ROOT, index = null }
     }
   }
   mkdirSync(dirname(path), { recursive: true });
+  if (ctx.targets) content = linkSeeAlso(content, pagePath(record, ctx), ctx.targets);
   writeFileSync(path, await formatMarkdown(content, path));
   if (carriedFrom !== null) rmSync(carriedFrom, { force: true });
   return { carriedFrom };
@@ -1501,6 +1536,9 @@ export async function checkPages() {
         problems.push(`missing page: ${rel}`);
         continue;
       }
+      const missing = new Set();
+      linkSeeAlso(readFileSync(abs, 'utf8'), rel, catCtx.targets, missing);
+      for (const name of missing) problems.push(`unlinked See Also: ${rel} -> ${name}`);
       const current = readGeneratedBlock(abs);
       const want = await renderedPageBlock(abs, record, catCtx);
       if (current !== want) problems.push(`stale block: ${rel}`);

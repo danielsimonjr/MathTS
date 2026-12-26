@@ -36,4 +36,4 @@ regionDisjoint(Disk([0, 0], 1), Disk([2, 0], 1)); // => false
 
 ## See Also
 
-`regionWithin`, `regionEqual`, and `regionHausdorffDistance`.
+[`regionWithin`](../r-2/regionWithin.md), [`regionEqual`](regionEqual.md), and [`regionHausdorffDistance`](../r-2/regionHausdorffDistance.md).

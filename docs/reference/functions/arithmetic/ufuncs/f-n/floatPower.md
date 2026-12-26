@@ -55,4 +55,4 @@ floatPower(2, -1); // => 0.5
 
 ## See Also
 
-`pow`, `realpow`, and `floatPower`.
+[`pow`](../../arith-dispatch/m-s/pow.md), [`realpow`](../p-s/realpow.md), and [`floatPower`](floatPower.md).

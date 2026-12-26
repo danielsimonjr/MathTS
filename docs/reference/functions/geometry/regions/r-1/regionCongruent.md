@@ -34,4 +34,4 @@ regionCongruent(rectangle([0, 0], [1, 2]), rectangle([0, 0], [1, 2])); // => tru
 
 ## See Also
 
-`regionSimilar`, `regionEqual`, and `TransformedRegion`.
+[`regionSimilar`](../r-2/regionSimilar.md), [`regionEqual`](regionEqual.md), and [`TransformedRegion`](../t-y/TransformedRegion.md).

@@ -43,6 +43,10 @@
     "source": 0,
     "tests": 0
   },
+  "lean": {
+    "source": 0,
+    "tests": 0
+  },
   "linalg": {
     "source": 0,
     "tests": 0
@@ -96,6 +100,10 @@
     "tests": 0
   },
   "root": {
+    "source": 0,
+    "tests": 0
+  },
+  "algebra": {
     "source": 0,
     "tests": 0
   }

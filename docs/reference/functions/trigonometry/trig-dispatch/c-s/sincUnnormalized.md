@@ -51,4 +51,4 @@ sincUnnormalized(Infinity); // => 0
 
 ## See Also
 
-`sin`, `haversineFn`, and the normalized `sinc` in the signal package.
+[`sin`](sin.md), [`haversineFn`](haversineFn.md), and the normalized [`sinc`](../../../functions/signal/s-1/sinc.md) in the signal package.

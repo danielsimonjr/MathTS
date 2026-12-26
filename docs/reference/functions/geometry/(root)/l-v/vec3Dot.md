@@ -48,4 +48,4 @@ vec3Dot(v, v); // equals vec3Length(v) squared: 49
 
 ## See Also
 
-`vec2Dot` is the 2-D counterpart; `vec3Length` squares through the same sum; `vec3Cross` produces a vector perpendicular to both inputs.
+[`vec2Dot`](vec2Dot.md) is the 2-D counterpart; [`vec3Length`](vec3Length.md) squares through the same sum; [`vec3Cross`](vec3Cross.md) produces a vector perpendicular to both inputs.

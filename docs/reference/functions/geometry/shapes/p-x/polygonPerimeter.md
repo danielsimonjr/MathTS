@@ -53,4 +53,4 @@ Two points close back and forth: `2 · 5 = 10`.
 
 ## See Also
 
-`polygonArea` is the enclosed surface; `distance2D` measures each edge.
+[`polygonArea`](polygonArea.md) is the enclosed surface; [`distance2D`](../a-n/distance2D.md) measures each edge.

@@ -49,4 +49,4 @@ lcm(6, 21, 5); // => 210
 
 ## See Also
 
-`lcm`, `createGcd`, and `createXgcd`.
+[`lcm`](../../arith-dispatch/a-l/lcm.md), [`createGcd`](createGcd.md), and [`createXgcd`](../c-2/createXgcd.md).

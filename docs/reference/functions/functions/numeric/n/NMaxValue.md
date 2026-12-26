@@ -37,4 +37,4 @@ NMaxValue(([x]) => Math.sin(x), [[0, 3]]); // => 1
 
 ## See Also
 
-`NArgMax` reports the point, and the SciPy-named solvers `fminCg`, `fminunc` minimize instead.
+[`NArgMax`](NArgMax.md) reports the point, and the SciPy-named solvers [`fminCg`](../f-1/fminCg.md), [`fminunc`](../f-2/fminunc.md) minimize instead.

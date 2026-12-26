@@ -62,4 +62,4 @@ A looser epsilon drops `[2, 0]` and keeps the bend at `[1, 1]`.
 
 ## See Also
 
-`arcLength` and `curvature` measure the curve the simplification approximates; `frechetDistance` compares two polylines.
+[`arcLength`](arcLength.md) and [`curvature`](curvature.md) measure the curve the simplification approximates; [`frechetDistance`](frechetDistance.md) compares two polylines.

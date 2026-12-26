@@ -27,8 +27,19 @@ All-pairs Euclidean distance matrix of a point set.
 
 ## Examples
 
-For points `[0, 0]`, `[3, 0]`, `[0, 4]` the awaited result is `[[0, 3, 4], [3, 0, 5], [4, 5, 0]]`. Because the function is async, an example block would need a synchronous wrapper and none is provided here; keep values in prose.
+### Basic Examples
+
+Compute the distances between the vertices of a right triangle.
+
+```ts
+const distances = await distanceMatrix([
+  [0, 0],
+  [3, 0],
+  [0, 4],
+]);
+distances; // => [[0, 3, 4], [3, 0, 5], [4, 5, 0]]
+```
 
 ## See Also
 
-`distanceND` computes one pair; `nearestNeighbor` and `kdTreeKNN` trade the full matrix for nearest-point queries.
+[`distanceND`](distanceND.md) computes one pair; [`nearestNeighbor`](nearestNeighbor.md) and [`kdTreeKNN`](../../hulls-tessellation/a-v/kdTreeKNN.md) trade the full matrix for nearest-point queries.

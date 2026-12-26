@@ -61,4 +61,4 @@ variance(
 
 ## See Also
 
-`std`, `mean`, `nanvariance`, and `sum`.
+[`std`](../m-s/std.md), [`mean`](../m-s/mean.md), [`nanvariance`](../m-s/nanvariance.md), and [`sum`](../m-s/sum.md).

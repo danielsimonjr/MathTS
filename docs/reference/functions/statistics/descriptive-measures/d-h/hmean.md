@@ -38,4 +38,4 @@ hmean([1, 2, 4]); // => 1.7142857142857142
 
 ## See Also
 
-[`gmean`](gmean.md) and `mean`.
+[`gmean`](gmean.md) and [`mean`](../../../arithmetic/arith-dispatch/m-s/mean.md).

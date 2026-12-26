@@ -62,4 +62,4 @@ Zero distance sorts first; `k` beyond the point count returns everything.
 
 ## See Also
 
-`nearestNeighbor` (shapes) wraps the same idea around a k-d tree; `kdTreeRadius` selects by distance instead of count.
+[`nearestNeighbor`](../../shapes/a-n/nearestNeighbor.md) (shapes) wraps the same idea around a k-d tree; [`kdTreeRadius`](kdTreeRadius.md) selects by distance instead of count.

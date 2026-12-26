@@ -38,4 +38,4 @@ signm([
 
 ## See Also
 
-`fractionalMatrixPower`, `subspaceAngles`, and `matrixSqrtm`.
+[`fractionalMatrixPower`](fractionalMatrixPower.md), [`subspaceAngles`](subspaceAngles.md), and [`matrixSqrtm`](../../typed/m-1/matrixSqrtm.md).

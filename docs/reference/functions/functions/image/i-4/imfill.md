@@ -14,7 +14,7 @@
 imfill(image: NDImage, locations?: 'holes' | readonly (readonly number[])[], conn?: ImageConnectivity): NDImage
 ```
 
-**See Also:** [`imclearborder`](../i-3/imclearborder.md) · [`imextendedmax`](../i-3/imextendedmax.md) · [`imextendedmin`](imextendedmin.md) · [`imhmax`](imhmax.md) · [`imhmin`](imhmin.md) · [`imimposemin`](imimposemin.md) · [`imkeepborder`](imkeepborder.md) · [`imreconstruct`](imreconstruct.md)
+**See Also:** [`imclearborder`](../i-3/imclearborder.md) · [`imextendedmax`](imextendedmax.md) · [`imextendedmin`](imextendedmin.md) · [`imhmax`](imhmax.md) · [`imhmin`](imhmin.md) · [`imimposemin`](imimposemin.md) · [`imkeepborder`](imkeepborder.md) · [`imreconstruct`](../i-5/imreconstruct.md)
 <!-- END GENERATED -->
 
 Fills image holes (`holes` mode) from the border, or fills up to given locations (MATLAB `imfill`).
@@ -43,4 +43,4 @@ imfill(
 
 ## See Also
 
-[`binaryFillHoles`](../b-1/binaryFillHoles.md) is the SciPy binary form, and [`imreconstruct`](imreconstruct.md) is the engine inside.
+[`binaryFillHoles`](../b-1/binaryFillHoles.md) is the SciPy binary form, and [`imreconstruct`](../i-5/imreconstruct.md) is the engine inside.

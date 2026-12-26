@@ -39,4 +39,4 @@ positivelyOrientedPoints([
 
 ## See Also
 
-`negativelyOrientedPoints`, `windingCount`, and `crossingCount`.
+[`negativelyOrientedPoints`](../m-n/negativelyOrientedPoints.md), [`windingCount`](../t-y/windingCount.md), and [`crossingCount`](../c/crossingCount.md).

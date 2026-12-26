@@ -29,11 +29,16 @@ Eigenvalues-only eigendecomposition (async wrapper over the JS kernel).
 
 ## Examples
 
-Basic Examples
+### Basic Examples
 
 ```ts
-// const values = await eigvalsWasm(parallelMatrix([[2, 0], [0, 3]]));
-// values; // [{ re: 2, im: 0 }, { re: 3, im: 0 }]
+const values = await eigvalsWasm(
+  parallelMatrix([
+    [2, 0],
+    [0, 3],
+  ])
+);
+values.map((v) => v.re).sort(); // => [2, 3]
 ```
 
 ## See Also

@@ -43,4 +43,4 @@ pr.measure(); // => 0.5
 
 ## See Also
 
-`pyramid`, `Polyhedron`, and `convexPolyhedronQ`.
+[`pyramid`](pyramid.md), [`Polyhedron`](Polyhedron.md), and [`convexPolyhedronQ`](../c/convexPolyhedronQ.md).

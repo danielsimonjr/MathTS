@@ -37,4 +37,4 @@ r.success; // => true
 
 ## See Also
 
-`fminsearch` runs Nelder-Mead instead, `fminLbfgsB` uses gradients on boxes, and [`fminbnd`](fminbnd.md) is the one-direction case.
+[`fminsearch`](../f-2/fminsearch.md) runs Nelder-Mead instead, [`fminLbfgsB`](fminLbfgsB.md) uses gradients on boxes, and [`fminbnd`](fminbnd.md) is the one-direction case.

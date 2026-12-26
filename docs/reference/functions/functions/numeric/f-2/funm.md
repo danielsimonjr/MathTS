@@ -46,4 +46,4 @@ funm(
 
 ## See Also
 
-[`cosm`](../c-1/cosm.md) and `sinm` wire this with the trig kernels, and `sqrtm` handles the principal real branch.
+[`cosm`](../c-1/cosm.md) and [`sinm`](../s-2/sinm.md) wire this with the trig kernels, and [`sqrtm`](../../factories/s-t/sqrtm.md) handles the principal real branch.

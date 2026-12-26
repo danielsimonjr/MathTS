@@ -34,15 +34,11 @@ Sorts an array with the pool's merge sort.
 
 ### Basic Examples
 
-The doc-test does not await promises, so this page carries no `ts` example. In a caller that awaits:
-
 ```ts
-// const asc = await parallelSort([3, 1, 4, 1, 5, 9, 2, 6]);
-// asc.result
-// expected: [1, 1, 2, 3, 4, 5, 6, 9]
-// const desc = await parallelSort([3, 1, 2], (a, b) => b - a);
-// desc.result
-// expected: [3, 2, 1]
+const asc = await parallelSort([3, 1, 4, 1, 5, 9, 2, 6]);
+asc.result; // => [1, 1, 2, 3, 4, 5, 6, 9]
+const desc = await parallelSort([3, 1, 2], (a, b) => b - a);
+desc.result; // => [3, 2, 1]
 ```
 
 ## See Also

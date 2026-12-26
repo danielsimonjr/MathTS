@@ -41,4 +41,4 @@ issimplified(sq); // => true
 
 ## See Also
 
-`polyshape` documents the `{ simplify }` option; `sortboundaries` preserves the flag on reorder.
+[`polyshape`](../p-t/polyshape.md) documents the `{ simplify }` option; [`sortboundaries`](../p-t/sortboundaries.md) preserves the flag on reorder.

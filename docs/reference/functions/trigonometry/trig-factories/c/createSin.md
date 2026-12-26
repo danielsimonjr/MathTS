@@ -49,4 +49,4 @@ sin(0); // => 0
 
 ## See Also
 
-`sin`, `createCos`, `createTan`, and `createAsin`.
+[`sin`](../../trig-dispatch/c-s/sin.md), [`createCos`](createCos.md), [`createTan`](createTan.md), and [`createAsin`](createAsin.md).

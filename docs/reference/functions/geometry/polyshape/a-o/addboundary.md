@@ -48,4 +48,4 @@ two.numRegions; // => 2
 
 ## See Also
 
-`polyshape` starts the object; `rmboundary` removes boundary rings again.
+[`polyshape`](../p-t/polyshape.md) starts the object; [`rmboundary`](../p-t/rmboundary.md) removes boundary rings again.

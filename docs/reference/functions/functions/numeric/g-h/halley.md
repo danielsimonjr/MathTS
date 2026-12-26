@@ -41,4 +41,4 @@ halley((x) => x ** 3 - 2, 1); // => 1.2599210498948732
 
 ## See Also
 
-`newton` is the quadratic-order form, `secant` the derivative-free one, and [`bisect`](../b-1/bisect.md) the bracketing fallback.
+[`newton`](../n/newton.md) is the quadratic-order form, [`secant`](../s-1/secant.md) the derivative-free one, and [`bisect`](../b-1/bisect.md) the bracketing fallback.

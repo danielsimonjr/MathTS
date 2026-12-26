@@ -48,4 +48,4 @@ Collinear, non-overlapping segments cross nowhere.
 
 ## See Also
 
-`intersectLines2D` drops the segment clipping; `polygonClip` (polygons-predicates) clips polygons against half-planes.
+[`intersectLines2D`](intersectLines2D.md) drops the segment clipping; [`polygonClip`](../../polygons-predicates/a-p/polygonClip.md) (polygons-predicates) clips polygons against half-planes.

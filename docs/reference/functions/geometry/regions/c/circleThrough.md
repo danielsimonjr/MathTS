@@ -50,4 +50,4 @@ circleThrough([[1, 0]], [0, 0]).radius; // => 1
 
 ## See Also
 
-`circumscribedBall`, `circumsphere`, and `Circle`.
+[`circumscribedBall`](circumscribedBall.md), [`circumsphere`](circumsphere.md), and [`Circle`](Circle.md).

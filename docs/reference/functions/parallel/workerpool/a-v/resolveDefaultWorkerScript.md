@@ -29,11 +29,9 @@ Resolves the path of the built worker script (`dist/worker.js`).
 
 ### Basic Examples
 
-In a caller that awaits the promise:
-
 ```ts
-// const script = await resolveDefaultWorkerScript();
-// a string path or URL when the worker bundle exists, undefined otherwise.
+const script = await resolveDefaultWorkerScript();
+script === undefined || typeof script === 'string' || script instanceof URL; // => true
 ```
 
 ## See Also

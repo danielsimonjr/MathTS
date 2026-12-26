@@ -36,4 +36,4 @@ spmak([0, 0, 0, 1, 1, 1], [1, 2, 3]); // => { form: 'B-', knots: [0, 0, 0, 1, 1,
 
 ## See Also
 
-`unmkpp` and `fnbrk` read forms back, and `brk2knt` expands the knots.
+[`unmkpp`](../t-w/unmkpp.md) and [`fnbrk`](../f-2/fnbrk.md) read forms back, and [`brk2knt`](../b-1/brk2knt.md) expands the knots.

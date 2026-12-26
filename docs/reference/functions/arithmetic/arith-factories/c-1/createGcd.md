@@ -79,4 +79,4 @@ gcd(25, 15, -10); // => 5
 
 ## See Also
 
-`gcd`, `createLcm`, and `createXgcd`.
+[`gcd`](../../arith-dispatch/a-l/gcd.md), [`createLcm`](createLcm.md), and [`createXgcd`](../c-2/createXgcd.md).

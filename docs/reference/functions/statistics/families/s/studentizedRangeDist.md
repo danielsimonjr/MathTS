@@ -33,4 +33,4 @@ studentizedRangeDist(3, 10).quantile(0.95); // => 3.876776750013183
 
 ## See Also
 
-[`normalDist`](../n-o/normalDist.md), [`chiSquaredDist`](../c-d/chiSquaredDist.md), [`tDist`](../t-v/tDist.md), and `tukeyHSD`.
+[`normalDist`](../n-o/normalDist.md), [`chiSquaredDist`](../c-d/chiSquaredDist.md), [`tDist`](../t-v/tDist.md), and [`tukeyHSD`](../../statistical-inference/r-w/tukeyHSD.md).

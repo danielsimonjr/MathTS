@@ -45,4 +45,4 @@ xyz2sph(0, 0, 0); // => [0, 0, 0]
 
 ## See Also
 
-`sph2xyz` inverts the conversion; `coordinateTransform` does any-pair system conversion.
+[`sph2xyz`](sph2xyz.md) inverts the conversion; [`coordinateTransform`](../a-n/coordinateTransform.md) does any-pair system conversion.

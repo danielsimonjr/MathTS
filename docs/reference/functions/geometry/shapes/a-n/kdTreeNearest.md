@@ -47,4 +47,4 @@ kdTreeNearest(null, [0, 0]); // => null
 
 ## See Also
 
-`kdTree` builds the tree; `nearestNeighbor` wraps both steps; `kdTreeRadius` (hulls-tessellation) finds all points within a radius.
+[`kdTree`](kdTree.md) builds the tree; [`nearestNeighbor`](nearestNeighbor.md) wraps both steps; [`kdTreeRadius`](../../hulls-tessellation/a-v/kdTreeRadius.md) (hulls-tessellation) finds all points within a radius.

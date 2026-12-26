@@ -47,4 +47,4 @@ IndependentPhysicalQuantity('Duty', 'W').dimensions;
 
 ## See Also
 
-`IndependentUnitDimension`, `QuantityVariable`, and `isIndependentPhysicalQuantity`.
+[`IndependentUnitDimension`](IndependentUnitDimension.md), [`QuantityVariable`](../n-r/QuantityVariable.md), and [`isIndependentPhysicalQuantity`](isIndependentPhysicalQuantity.md).

@@ -49,4 +49,4 @@ isElementOf(new Complex(3, 0), 'Reals'); // => true
 
 ## See Also
 
-[`oddQ`](../m-o/oddQ.md) and [`evenQ`](../c-e/evenQ.md) for parity predicates, `isPrime` for primality, and [`algebraicIntegerQ`](../a-b/algebraicIntegerQ.md) for algebraic integers.
+[`oddQ`](../m-o/oddQ.md) and [`evenQ`](../c-e/evenQ.md) for parity predicates, [`isPrime`](../../typed/i-1/isPrime.md) for primality, and [`algebraicIntegerQ`](../a-b/algebraicIntegerQ.md) for algebraic integers.

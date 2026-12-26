@@ -48,4 +48,4 @@ atan(1 / 1) === acot(1); // => true
 
 ## See Also
 
-`cot`, `acsc`, `asec`, and the degree-based variant `acotd`.
+[`cot`](../c-s/cot.md), [`acsc`](acsc.md), [`asec`](asec.md), and the degree-based variant [`acotd`](acotd.md).

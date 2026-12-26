@@ -51,4 +51,4 @@ log2(0.5); // => -1
 
 ## See Also
 
-`log`, `log10`, `log1p`, and `exp2`.
+[`log`](<../../../matrix/(root)/d-l/log.md>), [`log10`](log10.md), [`log1p`](log1p.md), and [`exp2`](../../ufuncs/a-e/exp2.md).

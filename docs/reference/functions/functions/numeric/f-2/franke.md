@@ -39,4 +39,4 @@ franke(0.5, 0.5); // => 0.3257620892806842
 
 ## See Also
 
-`griddatan` and `Bicubic2D` interpolate scattered and gridded surfaces such as this one.
+[`griddatan`](../g-h/griddatan.md) and [`Bicubic2D`](../b-1/Bicubic2D.md) interpolate scattered and gridded surfaces such as this one.

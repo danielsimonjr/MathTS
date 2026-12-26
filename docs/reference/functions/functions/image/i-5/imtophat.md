@@ -14,7 +14,7 @@
 imtophat(image: NDImage, se: StrelInput): NDImage
 ```
 
-**See Also:** [`bwhitmiss`](../b-1/bwhitmiss.md) · [`imbothat`](../i-3/imbothat.md) · [`imclose`](../i-3/imclose.md) · [`imdilate`](../i-3/imdilate.md) · [`imerode`](../i-3/imerode.md) · [`imopen`](../i-4/imopen.md)
+**See Also:** [`bwhitmiss`](../b-1/bwhitmiss.md) · [`imbothat`](../i-3/imbothat.md) · [`imclose`](../i-3/imclose.md) · [`imdilate`](../i-4/imdilate.md) · [`imerode`](../i-4/imerode.md) · [`imopen`](imopen.md)
 <!-- END GENERATED -->
 
 Top-hat: the image minus its opening (MATLAB `imtophat`).

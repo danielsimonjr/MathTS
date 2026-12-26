@@ -54,4 +54,4 @@ trunc(new Complex(1.9, -1.9)).toString(); // => '1 - i'
 
 ## See Also
 
-`fix`, `integerPart`, `floor`, and `ceil`.
+[`fix`](../../arith-dispatch/a-l/fix.md), [`integerPart`](../f-n/integerPart.md), [`floor`](../../arith-dispatch/a-l/floor.md), and [`ceil`](../../arith-dispatch/a-l/ceil.md).

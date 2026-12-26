@@ -37,4 +37,4 @@ ode15i((t, y, yp) => [yp[0] - y[0]], [0, 1], [1], [1]).y.at(-1)[0]; // => 2.7205
 
 ## See Also
 
-[`decic`](../d/decic.md) makes the start consistent, and the `ode15i` residual form also covers `Rosenbrock`-family options of the module.
+[`decic`](../d/decic.md) makes the start consistent, and the [`ode15i`](ode15i.md) residual form also covers `Rosenbrock`-family options of the module.

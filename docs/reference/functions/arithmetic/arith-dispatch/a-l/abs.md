@@ -55,4 +55,4 @@ abs(new Fraction(-3, 4)).toString(); // => '0.75'
 
 ## See Also
 
-`sign`, `realAbs`, `fabs`, and `norm`.
+[`sign`](../m-s/sign.md), [`realAbs`](../../ufuncs/p-s/realAbs.md), [`fabs`](../../ufuncs/f-n/fabs.md), and [`norm`](../m-s/norm.md).

@@ -44,4 +44,4 @@ r.x; // => [0.5]
 
 ## See Also
 
-[`convexOptimization`](../c-1/convexOptimization.md) solves the certain problem, and `parametricConvexOptimization` maps parameters instead of hedging them.
+[`convexOptimization`](../c-1/convexOptimization.md) solves the certain problem, and [`parametricConvexOptimization`](../p/parametricConvexOptimization.md) maps parameters instead of hedging them.

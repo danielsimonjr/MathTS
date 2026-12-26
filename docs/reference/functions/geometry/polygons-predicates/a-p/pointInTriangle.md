@@ -43,4 +43,4 @@ Beyond the hypotenuse `x + y = 1` the test rejects.
 
 ## See Also
 
-`barycentricCoordinates` localizes the point inside the simplex; `pointInPolygon` (shapes) is the polygon-level test.
+[`barycentricCoordinates`](barycentricCoordinates.md) localizes the point inside the simplex; [`pointInPolygon`](../../shapes/p-x/pointInPolygon.md) (shapes) is the polygon-level test.

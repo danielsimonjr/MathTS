@@ -2,36 +2,37 @@
   "schemaVersion": 1,
   "note": "One record per (name, sourceFile, canonicalName) on any user surface. signatures holds at most 8 rendered call/constructor signatures (each capped at 240 chars); a constant has none. sourceFile is null when the checker cannot tie a name to a declaration (the kind then comes from runtime typeof). surfaces.packageRoot is true when a public entry point that docs/api/README.md lists exports the name. Classification: function = a callable whose surface name is its own declaration name; alias = a re-export of a differently named declaration; helper = a class, constant or unresolved name.",
   "summary": {
-    "records": 8981,
+    "records": 8997,
     "surfaces": {
-      "functionsExport": 6998,
+      "functionsExport": 7004,
       "expressionScope": 1441,
       "compatAll": 402,
-      "packageRoot": 8226
+      "packageRoot": 8242
     },
     "byClassification": {
-      "function": 7506,
+      "function": 7522,
       "alias": 461,
       "helper": 1014
     },
     "byKind": {
-      "function": 7754,
+      "function": 7770,
       "class": 334,
       "constant": 770,
       "type-guard": 123
     },
     "byPackage": {
       "(unresolved)": 27,
+      "algebra": 10,
       "arithmetic": 172,
       "assembly": 335,
       "autograd": 10,
       "compat": 792,
       "core": 346,
       "expression": 84,
-      "functions": 3426,
+      "functions": 3427,
       "geometry": 440,
       "gpu": 30,
-      "image": 367,
+      "image": 372,
       "matrix": 474,
       "parallel": 98,
       "plot": 25,
@@ -51,6 +52,16 @@
           "function": 13,
           "alias": 0,
           "helper": 14
+        }
+      },
+      {
+        "package": "algebra",
+        "category": "(root)",
+        "total": 10,
+        "byClassification": {
+          "function": 10,
+          "alias": 0,
+          "helper": 0
         }
       },
       {
@@ -626,9 +637,9 @@
       {
         "package": "functions",
         "category": "numeric",
-        "total": 489,
+        "total": 490,
         "byClassification": {
-          "function": 400,
+          "function": 401,
           "alias": 9,
           "helper": 80
         }
@@ -946,9 +957,9 @@
       {
         "package": "image",
         "category": "img-objects",
-        "total": 58,
+        "total": 63,
         "byClassification": {
-          "function": 58,
+          "function": 63,
           "alias": 0,
           "helper": 0
         }
@@ -35008,6 +35019,25 @@
       "classification": "function"
     },
     {
+      "name": "addLaurent",
+      "package": "algebra",
+      "category": "(root)",
+      "sourceFile": "algebra/src/index.ts",
+      "kind": "function",
+      "canonicalName": "addLaurent",
+      "aliasOf": null,
+      "signatures": [
+        "(a: LaurentPolynomial, b: LaurentPolynomial): LaurentPolynomial"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "addNode",
       "package": "functions",
       "category": "scalar",
@@ -62783,6 +62813,25 @@
       "classification": "function"
     },
     {
+      "name": "currentImage",
+      "package": "image",
+      "category": "img-objects",
+      "sourceFile": "image/src/img-objects/providers.ts",
+      "kind": "function",
+      "canonicalName": "currentImage",
+      "aliasOf": null,
+      "signatures": [
+        "(capture: ImageProviders['capture']): Promise<RasterImage>"
+      ],
+      "surfaces": {
+        "functionsExport": true,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "curvature",
       "package": "geometry",
       "category": "polygons-predicates",
@@ -67954,6 +68003,25 @@
       "aliasOf": null,
       "signatures": [
         "(a: ExactScale, b: ExactScale): ExactScale"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "divideLaurentExact",
+      "package": "algebra",
+      "category": "(root)",
+      "sourceFile": "algebra/src/index.ts",
+      "kind": "function",
+      "canonicalName": "divideLaurentExact",
+      "aliasOf": null,
+      "signatures": [
+        "(a: LaurentPolynomial, b: LaurentPolynomial, ring?: 'Z' | 'Q'): LaurentPolynomial"
       ],
       "surfaces": {
         "functionsExport": false,
@@ -73138,6 +73206,25 @@
       "classification": "function"
     },
     {
+      "name": "evaluateLaurent",
+      "package": "algebra",
+      "category": "(root)",
+      "sourceFile": "algebra/src/index.ts",
+      "kind": "function",
+      "canonicalName": "evaluateLaurent",
+      "aliasOf": null,
+      "signatures": [
+        "(a: LaurentPolynomial, values: readonly (bigint | Fraction)[]): Fraction"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "evaluateOptimExpr",
       "package": "functions",
       "category": "numeric",
@@ -77885,6 +77972,25 @@
       "classification": "function"
     },
     {
+      "name": "finiteTimeLyapunovExponent",
+      "package": "functions",
+      "category": "numeric",
+      "sourceFile": "functions/src/numeric/ode-1634/dynamical-systems.ts",
+      "kind": "function",
+      "canonicalName": "finiteTimeLyapunovExponent",
+      "aliasOf": null,
+      "signatures": [
+        "(map: (x: number) => number, derivative: (x: number) => number, initial: number, steps: number, burnIn = 0): number"
+      ],
+      "surfaces": {
+        "functionsExport": true,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "finverse",
       "package": "functions",
       "category": "cas",
@@ -80727,6 +80833,25 @@
       ],
       "surfaces": {
         "functionsExport": true,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "formatLaurent",
+      "package": "algebra",
+      "category": "(root)",
+      "sourceFile": "algebra/src/index.ts",
+      "kind": "function",
+      "canonicalName": "formatLaurent",
+      "aliasOf": null,
+      "signatures": [
+        "(a: LaurentPolynomial): string"
+      ],
+      "surfaces": {
+        "functionsExport": false,
         "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
@@ -95102,6 +95227,25 @@
       "classification": "function"
     },
     {
+      "name": "imageCases",
+      "package": "image",
+      "category": "img-objects",
+      "sourceFile": "image/src/img-objects/providers.ts",
+      "kind": "function",
+      "canonicalName": "imageCases",
+      "aliasOf": null,
+      "signatures": [
+        "<T extends RasterImage>(image: T, label: string, detect: ImageProviders['detect']): Promise<T[]>"
+      ],
+      "surfaces": {
+        "functionsExport": true,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "imageClip",
       "package": "image",
       "category": "img-objects",
@@ -95149,6 +95293,25 @@
       "aliasOf": null,
       "signatures": [
         "<T extends RasterImage>(image: T, overlay: RasterImage, options?: ImageComposeOptions): T"
+      ],
+      "surfaces": {
+        "functionsExport": true,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "imageContents",
+      "package": "image",
+      "category": "img-objects",
+      "sourceFile": "image/src/img-objects/providers.ts",
+      "kind": "function",
+      "canonicalName": "imageContents",
+      "aliasOf": null,
+      "signatures": [
+        "(image: RasterImage, detect: ImageProviders['detect']): Promise<ImageDetection[]>"
       ],
       "surfaces": {
         "functionsExport": true,
@@ -95396,6 +95559,25 @@
       "aliasOf": null,
       "signatures": [
         "<T extends RasterImage>(image: T, map: PositionMap, options?: ForwardTransformationOptions): T"
+      ],
+      "surfaces": {
+        "functionsExport": true,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "imageIdentify",
+      "package": "image",
+      "category": "img-objects",
+      "sourceFile": "image/src/img-objects/providers.ts",
+      "kind": "function",
+      "canonicalName": "imageIdentify",
+      "aliasOf": null,
+      "signatures": [
+        "(image: RasterImage, classify: ImageProviders['classify']): Promise<ImagePrediction[]>"
       ],
       "surfaces": {
         "functionsExport": true,
@@ -95777,6 +95959,25 @@
       "aliasOf": null,
       "signatures": [
         "(img: RasterImage, ...others: readonly (number | readonly number[] | RasterImage)[]): RasterImage"
+      ],
+      "surfaces": {
+        "functionsExport": true,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "imageSynthesize",
+      "package": "image",
+      "category": "img-objects",
+      "sourceFile": "image/src/img-objects/providers.ts",
+      "kind": "function",
+      "canonicalName": "imageSynthesize",
+      "aliasOf": null,
+      "signatures": [
+        "(prompt: string, generate: ImageProviders['generate']): Promise<RasterImage>"
       ],
       "surfaces": {
         "functionsExport": true,
@@ -111179,6 +111380,25 @@
       "classification": "function"
     },
     {
+      "name": "laurent",
+      "package": "algebra",
+      "category": "(root)",
+      "sourceFile": "algebra/src/index.ts",
+      "kind": "function",
+      "canonicalName": "laurent",
+      "aliasOf": null,
+      "signatures": [
+        "(variables: readonly string[], terms: Iterable<LaurentTerm>): LaurentPolynomial"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "lcm",
       "package": "arithmetic",
       "category": "arith-dispatch",
@@ -125648,6 +125868,25 @@
       "aliasOf": null,
       "signatures": [
         "(...factors: readonly ExactScale[]): ExactScale"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "multiplyLaurent",
+      "package": "algebra",
+      "category": "(root)",
+      "sourceFile": "algebra/src/index.ts",
+      "kind": "function",
+      "canonicalName": "multiplyLaurent",
+      "aliasOf": null,
+      "signatures": [
+        "(a: LaurentPolynomial, b: LaurentPolynomial): LaurentPolynomial"
       ],
       "surfaces": {
         "functionsExport": false,
@@ -145211,6 +145450,63 @@
       ],
       "surfaces": {
         "functionsExport": true,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "quantumBinomial",
+      "package": "algebra",
+      "category": "(root)",
+      "sourceFile": "algebra/src/index.ts",
+      "kind": "function",
+      "canonicalName": "quantumBinomial",
+      "aliasOf": null,
+      "signatures": [
+        "(n: number, k: number): LaurentPolynomial"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "quantumFactorial",
+      "package": "algebra",
+      "category": "(root)",
+      "sourceFile": "algebra/src/index.ts",
+      "kind": "function",
+      "canonicalName": "quantumFactorial",
+      "aliasOf": null,
+      "signatures": [
+        "(n: number): LaurentPolynomial"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "quantumInteger",
+      "package": "algebra",
+      "category": "(root)",
+      "sourceFile": "algebra/src/index.ts",
+      "kind": "function",
+      "canonicalName": "quantumInteger",
+      "aliasOf": null,
+      "signatures": [
+        "(n: number): LaurentPolynomial"
+      ],
+      "surfaces": {
+        "functionsExport": false,
         "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
@@ -165340,6 +165636,25 @@
         "packageRoot": true
       },
       "classification": "helper"
+    },
+    {
+      "name": "subtractLaurent",
+      "package": "algebra",
+      "category": "(root)",
+      "sourceFile": "algebra/src/index.ts",
+      "kind": "function",
+      "canonicalName": "subtractLaurent",
+      "aliasOf": null,
+      "signatures": [
+        "(a: LaurentPolynomial, b: LaurentPolynomial): LaurentPolynomial"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
     },
     {
       "name": "subtractScalar",

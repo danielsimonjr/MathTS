@@ -56,4 +56,4 @@ fmod(-7n, 3n); // => -1n
 
 ## See Also
 
-`rem`, `mod`, `divmod`, and `quotient`.
+[`rem`](../p-s/rem.md), [`mod`](../../arith-dispatch/m-s/mod.md), [`divmod`](../a-e/divmod.md), and [`quotient`](../p-s/quotient.md).

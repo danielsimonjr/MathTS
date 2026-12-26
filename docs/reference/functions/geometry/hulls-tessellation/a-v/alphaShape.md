@@ -62,4 +62,4 @@ The cap `1 / 1.5` drops every triangle; the alpha radius used is `2/3`.
 
 ## See Also
 
-`convexHull` is the `alpha → 0` limit; `alphaTriangulation` (triangulation) is the structured-class form.
+[`convexHull`](convexHull.md) is the `alpha → 0` limit; [`alphaTriangulation`](../../triangulation/a-v/alphaTriangulation.md) (triangulation) is the structured-class form.

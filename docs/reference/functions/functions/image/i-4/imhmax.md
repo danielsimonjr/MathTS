@@ -14,7 +14,7 @@
 imhmax(image: NDImage, h: number, conn?: ImageConnectivity): NDImage
 ```
 
-**See Also:** [`imclearborder`](../i-3/imclearborder.md) · [`imextendedmax`](../i-3/imextendedmax.md) · [`imextendedmin`](imextendedmin.md) · [`imfill`](imfill.md) · [`imhmin`](imhmin.md) · [`imimposemin`](imimposemin.md) · [`imkeepborder`](imkeepborder.md) · [`imreconstruct`](imreconstruct.md)
+**See Also:** [`imclearborder`](../i-3/imclearborder.md) · [`imextendedmax`](imextendedmax.md) · [`imextendedmin`](imextendedmin.md) · [`imfill`](imfill.md) · [`imhmin`](imhmin.md) · [`imimposemin`](imimposemin.md) · [`imkeepborder`](imkeepborder.md) · [`imreconstruct`](../i-5/imreconstruct.md)
 <!-- END GENERATED -->
 
 H-maxima transform: suppresses maxima shallower than `h` (MATLAB `imhmax`).
@@ -42,4 +42,4 @@ imhmax(
 
 ## See Also
 
-[`imhmin`](imhmin.md) is the dual, and [`imextendedmax`](../i-3/imextendedmax.md) marks the surviving maxima.
+[`imhmin`](imhmin.md) is the dual, and [`imextendedmax`](imextendedmax.md) marks the surviving maxima.

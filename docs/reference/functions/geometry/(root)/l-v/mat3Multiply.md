@@ -58,4 +58,4 @@ prod.map(Math.round); // => [1, 0, 0, 0, 1, 0, 0, 0, 1]
 
 ## See Also
 
-`mat3MulVec` applies the product to a vector; `mat3Inverse` and `mat3Transpose` share the layout.
+[`mat3MulVec`](mat3MulVec.md) applies the product to a vector; [`mat3Inverse`](mat3Inverse.md) and [`mat3Transpose`](mat3Transpose.md) share the layout.

@@ -48,4 +48,4 @@ vectorAngle([1, 0], [1, 0]); // => 0
 
 ## See Also
 
-`planarAngle`, `angle`, and `dot`.
+[`planarAngle`](../p-s/planarAngle.md), [`angle`](../a-e/angle.md), and [`dot`](../../arith-dispatch/a-l/dot.md).

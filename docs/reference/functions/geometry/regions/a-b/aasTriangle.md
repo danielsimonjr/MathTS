@@ -35,4 +35,4 @@ aasTriangle(1, 0.5, 2).measure(); // => 1.1366394797720025
 
 ## See Also
 
-`asaTriangle`, `Triangle`, and `triangleCenter`.
+[`asaTriangle`](asaTriangle.md), [`Triangle`](../t-y/Triangle.md), and [`triangleCenter`](../t-y/triangleCenter.md).

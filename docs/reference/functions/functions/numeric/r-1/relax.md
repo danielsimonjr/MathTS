@@ -51,4 +51,4 @@ relax(
 
 ## See Also
 
-`multigrid` accelerates the same problems by V-cycles, and `solveParabolicPDE` advances in time.
+[`multigrid`](../m/multigrid.md) accelerates the same problems by V-cycles, and [`solveParabolicPDE`](../s-2/solveParabolicPDE.md) advances in time.

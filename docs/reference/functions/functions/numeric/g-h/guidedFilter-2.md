@@ -39,4 +39,4 @@ guidedFilter([1, 2, 3, 4, 5], { radius: 1 }).map((v) => Math.round(v * 1000) / 1
 
 ## See Also
 
-`guidedFilter` is the same function at the SciPy-named spelling, and the spline smoothers [`csaps`](../c-1/csaps.md) and [`spaps`(../s-2/spaps.md) trade edges for smoothness.
+[`guidedFilter`](guidedFilter-2.md) is the same function at the SciPy-named spelling, and the spline smoothers [`csaps`](../c-1/csaps.md) and [`spaps`(../s-2/spaps.md) trade edges for smoothness.

@@ -34,4 +34,4 @@ rate(60, -193.3280152942811, 10000); // => 0.005
 
 ## See Also
 
-`nper`, `pmt`, `cnper`, and `crate`.
+[`nper`](../a-n/nper.md), [`pmt`](pmt.md), [`cnper`](../a-n/cnper.md), and [`crate`](../a-n/crate.md).

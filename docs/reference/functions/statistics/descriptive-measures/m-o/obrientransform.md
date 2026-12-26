@@ -36,4 +36,4 @@ obrientransform([1, 2, 3, 4], [5, 6, 7, 8])[1]; // => [3.3333333333333335, 0, 0,
 
 ## See Also
 
-Apply an ANOVA to the transformed samples: see `variance` and the inference functions of the statistics package.
+Apply an ANOVA to the transformed samples: see [`variance`](../../../arithmetic/arith-dispatch/t-v/variance.md) and the inference functions of the statistics package.

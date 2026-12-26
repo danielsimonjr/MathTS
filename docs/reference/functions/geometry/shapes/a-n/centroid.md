@@ -57,4 +57,4 @@ For a triangle this is the average of the three vertices.
 
 ## See Also
 
-`polygonArea` computes the area the centroid divides; `massProperties` extends both to moments of inertia.
+[`polygonArea`](../p-x/polygonArea.md) computes the area the centroid divides; [`massProperties`](../../polygons-predicates/a-p/massProperties.md) extends both to moments of inertia.

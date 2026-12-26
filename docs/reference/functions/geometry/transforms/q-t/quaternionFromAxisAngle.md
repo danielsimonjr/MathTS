@@ -44,4 +44,4 @@ The axis length does not change the rotation.
 
 ## See Also
 
-`quaternionToAxisAngle` inverts the conversion; `quatRotate` and `quaternionRotate` apply the result.
+[`quaternionToAxisAngle`](quaternionToAxisAngle.md) inverts the conversion; [`quatRotate`](<../../(root)/l-v/quatRotate.md>) and [`quaternionRotate`](quaternionRotate.md) apply the result.

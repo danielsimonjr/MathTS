@@ -59,4 +59,4 @@ h.simplices; // => [[0, 1], [1, 2], [2, 3], [3, 0]]
 
 ## See Also
 
-`alphaShape` relaxes the hull to concave shapes; `convhulln` (spatial) is the N-D MATLAB-parity wrapper.
+[`alphaShape`](alphaShape.md) relaxes the hull to concave shapes; [`convhulln`](../../spatial/b-v/convhulln.md) (spatial) is the N-D MATLAB-parity wrapper.

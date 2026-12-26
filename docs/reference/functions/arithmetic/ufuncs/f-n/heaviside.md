@@ -56,4 +56,4 @@ heaviside(new Fraction(-1), new Fraction(1, 2)).toString(); // => '0'
 
 ## See Also
 
-`unitize`, `boole`, and `sign`.
+[`unitize`](../t-v/unitize.md), [`boole`](../a-e/boole.md), and [`sign`](../../arith-dispatch/m-s/sign.md).

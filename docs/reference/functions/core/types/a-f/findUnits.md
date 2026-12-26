@@ -43,4 +43,4 @@ findUnits('*').length > 20; // => true
 
 ## See Also
 
-`unitInfo`, `getUnitDef`, and `unitSystems`.
+[`unitInfo`](../s-v/unitInfo.md), [`getUnitDef`](../g-m/getUnitDef.md), and [`unitSystems`](../s-v/unitSystems.md).

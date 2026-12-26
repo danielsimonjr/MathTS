@@ -39,4 +39,4 @@ closestPair([
 
 ## See Also
 
-`kdTreeKNN` (hulls-tessellation) generalizes to the k nearest with a query point; `nearestNeighbor` (shapes) wraps the tree-based search.
+[`kdTreeKNN`](../../hulls-tessellation/a-v/kdTreeKNN.md) (hulls-tessellation) generalizes to the k nearest with a query point; [`nearestNeighbor`](../../shapes/a-n/nearestNeighbor.md) (shapes) wraps the tree-based search.

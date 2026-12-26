@@ -43,4 +43,4 @@ isCarmichael(1105); // => true
 
 ## See Also
 
-`isPrime` for the primality test, [`factorInteger`](../f-h/factorInteger.md) for the squarefree factorization, and [`modPow`](../m-o/modPow.md) for the Fermat congruence behind the criterion.
+[`isPrime`](../../typed/i-1/isPrime.md) for the primality test, [`factorInteger`](../f-h/factorInteger.md) for the squarefree factorization, and [`modPow`](../m-o/modPow.md) for the Fermat congruence behind the criterion.

@@ -44,4 +44,4 @@ r.D; // => [[4, 0], [0, 2]]
 
 ## See Also
 
-`chol` requires positive definiteness, and [`bunchKaufman`](../a-b/bunchKaufman.md) handles the indefinite case with 2 × 2 blocks.
+[`chol`](../c-1/chol.md) requires positive definiteness, and [`bunchKaufman`](../a-b/bunchKaufman.md) handles the indefinite case with 2 × 2 blocks.

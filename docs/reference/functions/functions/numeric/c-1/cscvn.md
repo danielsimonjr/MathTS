@@ -52,4 +52,4 @@ fnval(curve, curve.breaks[1]); // => [1, 1]
 
 ## See Also
 
-`fnval` evaluates the returned form, [`csapi`](csapi.md) interpolates scalar data, and `rsmak` builds rational shape splines.
+[`fnval`](../f-2/fnval.md) evaluates the returned form, [`csapi`](csapi.md) interpolates scalar data, and [`rsmak`](../r-2/rsmak.md) builds rational shape splines.

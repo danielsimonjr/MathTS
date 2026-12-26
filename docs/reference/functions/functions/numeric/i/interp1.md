@@ -47,4 +47,4 @@ interp1([0, 1, 2, 3], [0, 1, 4, 9], 3.5, 'linear', 'extrap'); // => 11.5
 
 ## See Also
 
-[`interp`](interp.md) is the NumPy form, and `csapi` packages the spline method in object form.
+[`interp`](interp.md) is the NumPy form, and [`csapi`](../c-1/csapi.md) packages the spline method in object form.

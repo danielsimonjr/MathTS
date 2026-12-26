@@ -49,4 +49,4 @@ cantorStaircase(0.25); // => 0.3333333333333333
 
 ## See Also
 
-`rescale`, `heaviside`, and `unitize`.
+[`rescale`](../p-s/rescale.md), [`heaviside`](../f-n/heaviside.md), and [`unitize`](../t-v/unitize.md).

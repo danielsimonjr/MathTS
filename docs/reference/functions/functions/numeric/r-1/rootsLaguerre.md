@@ -35,4 +35,4 @@ rootsLaguerre(3).nodes; // => [0.4157745567834791, 2.294280360279042, 6.28994508
 
 ## See Also
 
-[`gaussLaguerreIntegrate`](../g-h/gaussLaguerreIntegrate.md) applies them, and `rootsGenlaguerre` adds the `x^alpha` weight.
+[`gaussLaguerreIntegrate`](../g-h/gaussLaguerreIntegrate.md) applies them, and [`rootsGenlaguerre`](rootsGenlaguerre.md) adds the `x^alpha` weight.

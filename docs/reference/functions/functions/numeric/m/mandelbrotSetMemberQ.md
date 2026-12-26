@@ -14,7 +14,7 @@
 mandelbrotSetMemberQ(c: OdeComplexInput, maxIter = 1000): boolean
 ```
 
-**See Also:** [`dFixedPoints`](../d/dFixedPoints.md) · [`dStabilityConditions`](../d/dStabilityConditions.md) · [`fixedPointList`](../f-1/fixedPointList.md) · [`juliaSetBoettcher`](../j-k/juliaSetBoettcher.md) · [`juliaSetIterationCount`](../j-k/juliaSetIterationCount.md) · [`juliaSetPoints`](../j-k/juliaSetPoints.md) · [`mandelbrotSetBoettcher`](mandelbrotSetBoettcher.md) · [`mandelbrotSetDistance`](mandelbrotSetDistance.md)
+**See Also:** [`dFixedPoints`](../d/dFixedPoints.md) · [`dStabilityConditions`](../d/dStabilityConditions.md) · [`finiteTimeLyapunovExponent`](../f-1/finiteTimeLyapunovExponent.md) · [`fixedPointList`](../f-1/fixedPointList.md) · [`juliaSetBoettcher`](../j-k/juliaSetBoettcher.md) · [`juliaSetIterationCount`](../j-k/juliaSetIterationCount.md) · [`juliaSetPoints`](../j-k/juliaSetPoints.md) · [`mandelbrotSetBoettcher`](mandelbrotSetBoettcher.md)
 <!-- END GENERATED -->
 
 Membership in the Mandelbrot set.
@@ -36,4 +36,4 @@ mandelbrotSetMemberQ(new Complex(-0.7, 0.2)); // => true
 
 ## See Also
 
-`mandelbrotSetIterationCount` answers in steps, and `mandelbrotSetDistance` measures how far outside.
+[`mandelbrotSetIterationCount`](mandelbrotSetIterationCount.md) answers in steps, and [`mandelbrotSetDistance`](mandelbrotSetDistance.md) measures how far outside.

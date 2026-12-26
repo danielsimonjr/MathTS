@@ -36,4 +36,4 @@ featureDistance('a', 'b'); // => 1
 
 ## See Also
 
-`damerauLevenshteinDistance`, `binaryDistance`, and `squaredEuclideanDistance`.
+[`damerauLevenshteinDistance`](damerauLevenshteinDistance.md), [`binaryDistance`](../a-b/binaryDistance.md), and [`squaredEuclideanDistance`](../s/squaredEuclideanDistance.md).

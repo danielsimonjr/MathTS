@@ -55,4 +55,4 @@ quotient(17n, 5n, 3n); // => 2n
 
 ## See Also
 
-`floorDivide`, `idivide`, `divmod`, and `gcd`.
+[`floorDivide`](../../arith-dispatch/a-l/floorDivide.md), [`idivide`](../f-n/idivide.md), [`divmod`](../a-e/divmod.md), and [`gcd`](../../arith-dispatch/a-l/gcd.md).

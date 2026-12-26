@@ -36,4 +36,4 @@ const p = HardcorePointProcess(1, 0.1);
 
 ## See Also
 
-[`StraussPointProcess`](../q-s/StraussPointProcess.md) softens the rejection into a `gamma` penalty.
+[`StraussPointProcess`](../q-s/StraussPointProcess.md) softens the rejection into a [`gamma`](../../api-bindings/b-s/gamma.md) penalty.

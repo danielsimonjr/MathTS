@@ -54,4 +54,4 @@ HalfLine([
 
 ## See Also
 
-`InfiniteLine`, `hyperplane`, and `halfPlane`.
+[`InfiniteLine`](../i-l/InfiniteLine.md), [`hyperplane`](hyperplane.md), and [`halfPlane`](halfPlane.md).

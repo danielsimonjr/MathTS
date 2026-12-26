@@ -40,4 +40,4 @@ r.maxfval; // => 1
 
 ## See Also
 
-[`fgoalattain`](../f-1/fgoalattain.md) balances against goals instead of the worst case, and [`fmincon`](../f-1/fmincon.md) carries one objective.
+[`fgoalattain`](../f-1/fgoalattain.md) balances against goals instead of the worst case, and [`fmincon`](fmincon.md) carries one objective.

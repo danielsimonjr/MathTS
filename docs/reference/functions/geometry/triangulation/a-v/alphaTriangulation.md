@@ -41,4 +41,4 @@ alphaTriangulation(sp); // => [[0, 1, 2], [0, 2, 3]]
 
 ## See Also
 
-`alphaShape` (hulls-tessellation) builds the shape; `boundaryFacets` gives the kept boundary.
+[`alphaShape`](../../hulls-tessellation/a-v/alphaShape.md) (hulls-tessellation) builds the shape; [`boundaryFacets`](boundaryFacets.md) gives the kept boundary.

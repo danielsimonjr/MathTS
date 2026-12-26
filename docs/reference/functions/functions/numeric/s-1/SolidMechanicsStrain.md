@@ -37,4 +37,4 @@ SolidMechanicsStrain((x) => [0.01 * x[0], 0], [0.5, 0.5]).voigt.map((v) => +v.to
 
 ## See Also
 
-`SolidMechanicsStress` applies the constitutive law, and `VonMisesStress` reduces the result.
+[`SolidMechanicsStress`](SolidMechanicsStress.md) applies the constitutive law, and [`VonMisesStress`](../t-w/VonMisesStress.md) reduces the result.

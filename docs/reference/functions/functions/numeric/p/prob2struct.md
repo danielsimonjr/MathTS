@@ -38,4 +38,4 @@ s.solver; // => 'linprog'
 
 ## See Also
 
-[`findiis`](../f-1/findiis.md) reads the compiled rows, and `solveOptimProblem` solves the uncompiled form.
+[`findiis`](../f-1/findiis.md) reads the compiled rows, and [`solveOptimProblem`](../s-2/solveOptimProblem.md) solves the uncompiled form.

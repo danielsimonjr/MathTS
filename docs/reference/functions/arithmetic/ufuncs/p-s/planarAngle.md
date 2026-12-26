@@ -48,4 +48,4 @@ planarAngle([0, 0], [1, 0], [1, 0], 'counterclockwise'); // => 0
 
 ## See Also
 
-`vectorAngle`, `polygonAngle`, and `angleBisector`.
+[`vectorAngle`](../t-v/vectorAngle.md), [`polygonAngle`](polygonAngle.md), and [`angleBisector`](../a-e/angleBisector.md).

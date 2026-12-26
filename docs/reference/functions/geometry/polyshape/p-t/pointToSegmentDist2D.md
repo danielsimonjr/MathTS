@@ -41,4 +41,4 @@ Past the segment end the distance measures to the endpoint `[4, 0]`.
 
 ## See Also
 
-`distancePointToLine2D` (shapes) is the typed-dispatch sibling; `pointOnSegment2D` answers the zero-distance case.
+[`distancePointToLine2D`](../../shapes/a-n/distancePointToLine2D.md) (shapes) is the typed-dispatch sibling; [`pointOnSegment2D`](pointOnSegment2D.md) answers the zero-distance case.

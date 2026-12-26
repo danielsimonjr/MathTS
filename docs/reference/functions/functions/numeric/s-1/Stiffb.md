@@ -39,4 +39,4 @@ Stiffb([-0.5], 0, 1, 4, (t, y) => [-1000 * y[0]]).y[1].length; // => 1
 
 ## See Also
 
-`Stiffr` runs the Rosenbrock variant, and `AdamsBDF` switches automatically.
+[`Stiffr`](Stiffr.md) runs the Rosenbrock variant, and [`AdamsBDF`](../a/AdamsBDF.md) switches automatically.

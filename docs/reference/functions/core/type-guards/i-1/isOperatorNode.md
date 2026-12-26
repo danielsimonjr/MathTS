@@ -48,4 +48,4 @@ isOperatorNode(1 + 1); // => false
 
 ## See Also
 
-`isFunctionNode`, `isRelationalNode`, and `isNode`.
+[`isFunctionNode`](isFunctionNode.md), [`isRelationalNode`](../i-2/isRelationalNode.md), and [`isNode`](isNode.md).

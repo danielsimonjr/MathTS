@@ -37,4 +37,4 @@ f.b.length; // => 11
 
 ## See Also
 
-`gammatone` designs the auditory filter next door.
+[`gammatone`](../g-h/gammatone.md) designs the auditory filter next door.

@@ -48,4 +48,4 @@ r.length === 3 && r[0].length === 3; // => true
 
 ## See Also
 
-`eulerMatrix`, `rotationMatrix`, and `anglePath3D`.
+[`eulerMatrix`](../a-e/eulerMatrix.md), [`rotationMatrix`](../../../functions/factories/m-r/rotationMatrix.md), and [`anglePath3D`](../a-e/anglePath3D.md).

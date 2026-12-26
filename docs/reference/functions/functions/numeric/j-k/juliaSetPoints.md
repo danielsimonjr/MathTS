@@ -14,7 +14,7 @@
 juliaSetPoints(c: OdeComplexInput, options: JuliaPointsOptions = {}): Array<[number, number]> | Complex[]
 ```
 
-**See Also:** [`dFixedPoints`](../d/dFixedPoints.md) · [`dStabilityConditions`](../d/dStabilityConditions.md) · [`fixedPointList`](../f-1/fixedPointList.md) · [`juliaSetBoettcher`](juliaSetBoettcher.md) · [`juliaSetIterationCount`](juliaSetIterationCount.md) · [`mandelbrotSetBoettcher`](../m/mandelbrotSetBoettcher.md) · [`mandelbrotSetDistance`](../m/mandelbrotSetDistance.md) · [`mandelbrotSetIterationCount`](../m/mandelbrotSetIterationCount.md)
+**See Also:** [`dFixedPoints`](../d/dFixedPoints.md) · [`dStabilityConditions`](../d/dStabilityConditions.md) · [`finiteTimeLyapunovExponent`](../f-1/finiteTimeLyapunovExponent.md) · [`fixedPointList`](../f-1/fixedPointList.md) · [`juliaSetBoettcher`](juliaSetBoettcher.md) · [`juliaSetIterationCount`](juliaSetIterationCount.md) · [`mandelbrotSetBoettcher`](../m/mandelbrotSetBoettcher.md) · [`mandelbrotSetDistance`](../m/mandelbrotSetDistance.md)
 <!-- END GENERATED -->
 
 Boundary sample points of a Julia set by inverse iteration.
@@ -37,4 +37,4 @@ juliaSetPoints(new Complex(-0.8, 0.156), { numPoints: 3 }).length; // => 3
 
 ## See Also
 
-[`juliaSetIterationCount`](juliaSetIterationCount.md) probes interior points, and `mandelbrotSetMemberQ` filters the parameter plane.
+[`juliaSetIterationCount`](juliaSetIterationCount.md) probes interior points, and [`mandelbrotSetMemberQ`](../m/mandelbrotSetMemberQ.md) filters the parameter plane.

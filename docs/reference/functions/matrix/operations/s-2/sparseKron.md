@@ -43,4 +43,4 @@ sparseKron(
 
 ## See Also
 
-[`sparseKronsum`](sparseKronsum.md) adds the complementary term, and `kron` in the `functions` package is the dense entry.
+[`sparseKronsum`](sparseKronsum.md) adds the complementary term, and [`kron`](../../../functions/factories/i-l/kron.md) in the `functions` package is the dense entry.

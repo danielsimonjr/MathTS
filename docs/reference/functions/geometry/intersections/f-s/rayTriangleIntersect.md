@@ -45,4 +45,4 @@ rayTriangleIntersect([2, 0.25, -1], [0, 0, 1], [0, 0, 0], [1, 0, 0], [0, 1, 0]);
 
 ## See Also
 
-`rayPlaneIntersect` drops the triangle bounds; `segmentSegmentClosest` handles segment pairs.
+[`rayPlaneIntersect`](rayPlaneIntersect.md) drops the triangle bounds; [`segmentSegmentClosest`](segmentSegmentClosest.md) handles segment pairs.

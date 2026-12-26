@@ -16,7 +16,7 @@ immultiply(a: NDImage, b: NDImage | number, options?: ImageArithmeticOptions): N
 immultiply(a: number, b: NDImage, options?: ImageArithmeticOptions): NDImage
 ```
 
-**See Also:** [`imabsdiff`](../i-1/imabsdiff.md) · [`imadd`](../i-1/imadd.md) · [`imapplymatrix`](../i-3/imapplymatrix.md) · [`imcomplement`](../i-3/imcomplement.md) · [`imdivide`](../i-3/imdivide.md) · [`imlincomb`](imlincomb.md) · [`imsubtract`](../i-5/imsubtract.md) · [`intlut`](../i-5/intlut.md)
+**See Also:** [`imabsdiff`](../i-1/imabsdiff.md) · [`imadd`](../i-1/imadd.md) · [`imapplymatrix`](../i-3/imapplymatrix.md) · [`imcomplement`](../i-3/imcomplement.md) · [`imdivide`](imdivide.md) · [`imlincomb`](imlincomb.md) · [`imsubtract`](../i-5/imsubtract.md) · [`intlut`](../i-5/intlut.md)
 <!-- END GENERATED -->
 
 Multiplies two images (or scales an image) elementwise (MATLAB `immultiply`).
@@ -49,4 +49,4 @@ immultiply([[100, 200]], [[3, 3]], { dtype: 'uint8' }); // => [[255,255]]
 
 ## See Also
 
-[`imdivide`](../i-3/imdivide.md) is the reciprocal operation, and [`imlincomb`](../i-4/imlincomb.md) sums many weighted images with one final saturation.
+[`imdivide`](imdivide.md) is the reciprocal operation, and [`imlincomb`](../i-4/imlincomb.md) sums many weighted images with one final saturation.

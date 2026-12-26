@@ -43,4 +43,4 @@ r.voigt[0]; // => 219780219.7802198
 
 ## See Also
 
-[`SolidMechanicsStrain`](SolidMechanicsStrain.md) builds the input, and `VonMisesStress` reduces the output.
+[`SolidMechanicsStrain`](SolidMechanicsStrain.md) builds the input, and [`VonMisesStress`](../t-w/VonMisesStress.md) reduces the output.

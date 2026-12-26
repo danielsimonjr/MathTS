@@ -47,4 +47,4 @@ The rectangle triangulates into two triangles, indices into the input.
 
 ## See Also
 
-`delaunayTriangulation` (shapes) triangulates a point set instead; `triangulation` (triangulation) consumes the connectivity.
+[`delaunayTriangulation`](../../shapes/a-n/delaunayTriangulation.md) (shapes) triangulates a point set instead; [`triangulation`](../../triangulation/a-v/triangulation.md) (triangulation) consumes the connectivity.

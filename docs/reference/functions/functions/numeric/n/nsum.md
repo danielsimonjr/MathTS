@@ -43,4 +43,4 @@ nsum((k) => 1 / (k * (k + 1)), 1, 100).sum; // => 0.9900990099009901
 
 ## See Also
 
-`definiteIntegral` integrates instead of summing, and `quadgk` carries the tail integral this composes.
+[`definiteIntegral`](../d/definiteIntegral.md) integrates instead of summing, and [`quadgk`](../q/quadgk.md) carries the tail integral this composes.

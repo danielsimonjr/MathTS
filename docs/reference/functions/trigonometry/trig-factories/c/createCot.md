@@ -49,4 +49,4 @@ cot(1) === 1 / Math.tan(1); // => true
 
 ## See Also
 
-`cot`, `createTan`, `createSec`, and `createAcot`.
+[`cot`](../../trig-dispatch/c-s/cot.md), [`createTan`](createTan.md), [`createSec`](createSec.md), and [`createAcot`](createAcot.md).

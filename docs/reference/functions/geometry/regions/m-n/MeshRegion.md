@@ -73,4 +73,4 @@ m.boundaryMeasure(); // => 4
 
 ## See Also
 
-`discretizeRegion`, `meshCells`, and `boundaryMesh`.
+[`discretizeRegion`](../d-f/discretizeRegion.md), [`meshCells`](meshCells.md), and [`boundaryMesh`](../a-b/boundaryMesh.md).

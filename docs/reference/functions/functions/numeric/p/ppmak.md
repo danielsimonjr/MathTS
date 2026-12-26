@@ -37,4 +37,4 @@ ppmak([0, 1, 2], [1, 0, 0, 1, 0, 1], 3); // => { form: 'pp', breaks: [0, 1, 2], 
 
 ## See Also
 
-`unmkpp` reads the form back, and `mkpp` is the plain-matrix builder.
+[`unmkpp`](../t-w/unmkpp.md) reads the form back, and [`mkpp`](../m/mkpp.md) is the plain-matrix builder.

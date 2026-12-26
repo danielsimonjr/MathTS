@@ -40,4 +40,4 @@ polyXor(sq, translate(sq, 2, 1)).area(); // => 16
 
 ## See Also
 
-`polyUnion` and `polyIntersect` compose to the same value; `polySubtract` keeps one side only.
+[`polyUnion`](polyUnion.md) and [`polyIntersect`](polyIntersect.md) compose to the same value; [`polySubtract`](polySubtract.md) keeps one side only.

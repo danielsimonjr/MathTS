@@ -42,4 +42,4 @@ isIndex(true); // => false
 
 ## See Also
 
-`isRange`, `isMatrix`, and `isIndexNode`.
+[`isRange`](isRange.md), [`isMatrix`](../../../functions/matrix-functions/i-t/isMatrix.md), and [`isIndexNode`](../../type-guards/i-1/isIndexNode.md).

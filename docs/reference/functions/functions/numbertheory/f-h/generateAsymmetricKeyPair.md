@@ -31,9 +31,9 @@ Generate an ECDSA or RSA asymmetric key pair with Web Crypto.
 
 ### Basic Examples
 
-```text
+```ts
 const ecdsa = await generateAsymmetricKeyPair({ algorithm: 'ECDSA', curve: 'P-256' });
-ecdsa.publicKey.type; // 'PublicKey'
+ecdsa.publicKey.type; // => 'PublicKey'
 const rsa = await generateAsymmetricKeyPair({ algorithm: 'RSA-OAEP', modulusLength: 2048 });
 ```
 

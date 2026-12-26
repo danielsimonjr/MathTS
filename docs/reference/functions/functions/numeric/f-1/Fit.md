@@ -48,4 +48,4 @@ f.coefficients; // => [0.6783919597989955, -0.2663316582914575, 0.19095477386934
 
 ## See Also
 
-`LeastSquaresFit` takes a design matrix directly, [`fitCurve`](fitCurve.md) fits named MATLAB models, and `confidence` bounds the coefficients.
+[`LeastSquaresFit`](../l-1/LeastSquaresFit.md) takes a design matrix directly, [`fitCurve`](fitCurve.md) fits named MATLAB models, and [`confidence`](../c-1/confidence.md) bounds the coefficients.

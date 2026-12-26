@@ -35,4 +35,4 @@ hull(g).kind; // => 'DiscreteGeometry'
 
 ## See Also
 
-[`geometryArea`](geometryArea.md) measures the result, and `concaveHullMesh` (geometry) is the concave counterpart.
+[`geometryArea`](geometryArea.md) measures the result, and [`concaveHullMesh`](../../../geometry/regions/c/concaveHullMesh.md) (geometry) is the concave counterpart.

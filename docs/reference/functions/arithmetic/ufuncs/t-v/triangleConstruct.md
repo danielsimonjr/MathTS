@@ -76,4 +76,4 @@ triangleConstruct(
 
 ## See Also
 
-`angleBisector`, `polygonAngle`, and `circumcircle`.
+[`angleBisector`](../a-e/angleBisector.md), [`polygonAngle`](../p-s/polygonAngle.md), and [`circumcircle`](../../../geometry/polygons-predicates/a-p/circumcircle.md).

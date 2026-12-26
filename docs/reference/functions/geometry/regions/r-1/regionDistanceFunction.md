@@ -35,4 +35,4 @@ df([2, 0]); // => 1
 
 ## See Also
 
-`regionNearestFunction`, `regionFarthestDistance`, and `SignedRegionDistance`.
+[`regionNearestFunction`](../r-2/regionNearestFunction.md), [`regionFarthestDistance`](regionFarthestDistance.md), and [`SignedRegionDistance`](../s/SignedRegionDistance.md).

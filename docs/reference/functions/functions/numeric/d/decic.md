@@ -48,4 +48,4 @@ decic((t, y, yp) => [yp[0] + y[1], yp[1] - y[0]], 0, [0, 1], [1, 0], [0, 0], [0,
 
 ## See Also
 
-[`ode15i`](../o/ode15i.md) integrates the implicit DAE this prepares, and `solveOptimProblem` solves the Newton system differently.
+[`ode15i`](../o/ode15i.md) integrates the implicit DAE this prepares, and [`solveOptimProblem`](../s-2/solveOptimProblem.md) solves the Newton system differently.

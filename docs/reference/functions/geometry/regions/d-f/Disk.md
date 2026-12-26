@@ -49,4 +49,4 @@ surfaceArea(Disk()); // => 3.141592653589793
 
 ## See Also
 
-`Circle`, `Ball`, and `diskSegment`.
+[`Circle`](../c/Circle.md), [`Ball`](../a-b/Ball.md), and [`diskSegment`](diskSegment.md).

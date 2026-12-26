@@ -49,4 +49,4 @@ The shared diagonal attaches to both simplices.
 
 ## See Also
 
-`vertexAttachments` is the per-vertex counterpart; `edges` lists every edge first.
+[`vertexAttachments`](vertexAttachments.md) is the per-vertex counterpart; [`edges`](edges.md) lists every edge first.

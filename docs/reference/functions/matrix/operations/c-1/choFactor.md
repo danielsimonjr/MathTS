@@ -54,4 +54,4 @@ choFactor(
 
 ## See Also
 
-[`choSolve`](choSolve.md) solves with the factor, [`cho_factor`](cho_factor.md) is the snake-case spelling, and `chol` in the matrix/bridge category is the full-decomposition entry.
+[`choSolve`](choSolve.md) solves with the factor, [`cho_factor`](cho_factor.md) is the snake-case spelling, and [`chol`](chol.md) in the matrix/bridge category is the full-decomposition entry.

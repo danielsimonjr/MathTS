@@ -39,4 +39,4 @@ incompleteCholesky([
 
 ## See Also
 
-`incompleteLU` factors nonsymmetric matrices, and [`cg`](../c-1/cg.md) consumes the `'ic'` preconditioner it backs.
+[`incompleteLU`](incompleteLU.md) factors nonsymmetric matrices, and [`cg`](../c-1/cg.md) consumes the `'ic'` preconditioner it backs.

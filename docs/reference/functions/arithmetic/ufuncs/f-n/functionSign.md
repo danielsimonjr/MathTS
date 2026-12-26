@@ -49,4 +49,4 @@ functionSign(() => NaN, [0, 1]); // => null
 
 ## See Also
 
-`functionInjective`, `realSign`, and `sign`.
+[`functionInjective`](functionInjective.md), [`realSign`](../p-s/realSign.md), and [`sign`](../../arith-dispatch/m-s/sign.md).

@@ -26,11 +26,16 @@ Thin (economy) SVD as a Promise wrapper over the JS kernel.
 
 ## Examples
 
-Basic Examples
+### Basic Examples
 
 ```ts
-// const r = await svdWasm(parallelMatrix([[3, 0], [0, 4]]));
-// r.S; // [4, 3]
+const r = await svdWasm(
+  parallelMatrix([
+    [3, 0],
+    [0, 4],
+  ])
+);
+Array.from(r.S); // => [4, 3]
 ```
 
 ## See Also

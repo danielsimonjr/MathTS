@@ -34,4 +34,4 @@ rootsShLegendre(3).nodes; // => [0.1127016653792583, 0.5, 0.8872983346207417]
 
 ## See Also
 
-`rootsLegendre` is the [-1, 1] rule, and `rootsShJacobi` adds the edge weights.
+[`rootsLegendre`](../r-1/rootsLegendre.md) is the [-1, 1] rule, and [`rootsShJacobi`](rootsShJacobi.md) adds the edge weights.

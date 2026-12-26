@@ -1,6 +1,6 @@
 # MathTS API Reference
 
-Hand-maintained aggregate API reference for all 25 public workspace packages. Signatures
+Hand-maintained aggregate API reference for all 27 workspace packages. Signatures
 below are verified against the built `dist/*.d.ts` declarations (or, for the
 AssemblyScript `assembly/` package, against `src/index.ts`). WASM loads go through
 the functions `WasmLoader` and matrix `WASMBackend`. Both use SHA-384 verification from `core/src/platform/wasm-loader.ts`.
@@ -1238,3 +1238,7 @@ Regenerate: `repo-tools map . --out=<dir>` · Check: `repo-tools check . --docs=
 | Claim        | Value | Source                                                                                                       |
 | ------------ | ----- | ------------------------------------------------------------------------------------------------------------ |
 | totalModules | 6     | `repo-tools map . --out=<tmp>`, `statistics` of its dependency-graph.json; `repo-tools check` fails on drift |
+
+## Algebra
+
+The [algebra package](../api/algebra.md) exposes ten functions for exact Laurent arithmetic and symmetric quantum numbers. Import it directly from `@danielsimonjr/mathts-algebra`.

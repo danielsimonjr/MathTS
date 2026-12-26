@@ -45,4 +45,4 @@ sinc(0.5, { normalized: false }); // => 0.958851077208406
 
 ## See Also
 
-The `trigonometry` package has `sincUnnormalized` behind the `{ normalized: false }` option.
+The `trigonometry` package has [`sincUnnormalized`](../../../trigonometry/trig-dispatch/c-s/sincUnnormalized.md) behind the `{ normalized: false }` option.

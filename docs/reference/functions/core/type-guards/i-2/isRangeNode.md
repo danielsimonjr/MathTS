@@ -46,4 +46,4 @@ isRangeNode(new Range(1, 5)); // => false
 
 ## See Also
 
-`isIndexNode`, `isRange`, and `isNode`.
+[`isIndexNode`](../i-1/isIndexNode.md), [`isRange`](../../factory-substrate/c-r/isRange.md), and [`isNode`](../i-1/isNode.md).

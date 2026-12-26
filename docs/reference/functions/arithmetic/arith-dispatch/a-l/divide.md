@@ -54,4 +54,4 @@ divide(3n, 2n).toString(); // => '1.5'
 
 ## See Also
 
-`multiply`, `floorDivide`, `inv`, and `quotient`.
+[`multiply`](../m-s/multiply.md), [`floorDivide`](floorDivide.md), [`inv`](../../../functions/factories/i-l/inv.md), and [`quotient`](../../ufuncs/p-s/quotient.md).

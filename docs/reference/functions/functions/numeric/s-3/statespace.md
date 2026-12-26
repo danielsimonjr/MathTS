@@ -49,4 +49,4 @@ r.t.at(-1); // => 1
 
 ## See Also
 
-`matrixExpm`-style kernels ride under this, and `stiffb` treats nonlinear stiff systems.
+[`matrixExpm`](../../typed/m-1/matrixExpm.md)-style kernels ride under this, and `stiffb` treats nonlinear stiff systems.

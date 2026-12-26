@@ -38,4 +38,4 @@ secant((x) => x * x - 2, 1, 2); // => 1.4142135623730954
 
 ## See Also
 
-`newton` uses one start plus a derivative, `halley` the second derivative, and `rootScalar` dispatches the family.
+[`newton`](../n/newton.md) uses one start plus a derivative, [`halley`](../g-h/halley.md) the second derivative, and [`rootScalar`](../r-1/rootScalar.md) dispatches the family.

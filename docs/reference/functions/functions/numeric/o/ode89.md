@@ -34,4 +34,4 @@ ode89((t, y) => y, [0, 1], [1]).y.at(-1)[0]; // => 2.718281828456557
 
 ## See Also
 
-`ode78` trades an order for speed, and `dop853` exposes the kernel in the SciPy style.
+[`ode78`](ode78.md) trades an order for speed, and [`dop853`](../d/dop853.md) exposes the kernel in the SciPy style.

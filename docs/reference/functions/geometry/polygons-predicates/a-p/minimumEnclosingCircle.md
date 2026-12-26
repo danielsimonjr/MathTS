@@ -39,4 +39,4 @@ minimumEnclosingCircle([
 
 ## See Also
 
-`circumcircle` is the 2-or-3-point special case; `boundingBox` (hulls-tessellation) gives the axis-aligned counterpart.
+[`circumcircle`](circumcircle.md) is the 2-or-3-point special case; [`boundingBox`](../../hulls-tessellation/a-v/boundingBox.md) (hulls-tessellation) gives the axis-aligned counterpart.

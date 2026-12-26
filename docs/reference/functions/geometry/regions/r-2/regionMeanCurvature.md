@@ -34,4 +34,4 @@ regionMeanCurvature(sphere([0, 0, 0], 1), [1, 0, 0]); // => 1
 
 ## See Also
 
-`regionGaussianCurvature`, `regionMaxCurvature`, and `regionMinCurvature`.
+[`regionGaussianCurvature`](../r-1/regionGaussianCurvature.md), [`regionMaxCurvature`](regionMaxCurvature.md), and [`regionMinCurvature`](regionMinCurvature.md).

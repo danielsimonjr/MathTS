@@ -57,4 +57,4 @@ back; // => [1, 2, 3, 4, 5, 6, 7, 8, 10]
 
 ## See Also
 
-`mat3Multiply` consumes the transpose to apply `mᵀ · v`; `mat4Invert` computes a full 4x4 inverse.
+[`mat3Multiply`](mat3Multiply.md) consumes the transpose to apply `mᵀ · v`; [`mat4Invert`](../../transforms/a-p/mat4Invert.md) computes a full 4x4 inverse.

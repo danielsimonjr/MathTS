@@ -35,4 +35,4 @@ astroAngularSeparation([0, 0], [0, 90]); // => 90
 
 ## See Also
 
-`astroPosition`, `geoDirection`, and `geoPosition`.
+[`astroPosition`](astroPosition.md), [`geoDirection`](../g-h/geoDirection.md), and [`geoPosition`](../g-h/geoPosition.md).

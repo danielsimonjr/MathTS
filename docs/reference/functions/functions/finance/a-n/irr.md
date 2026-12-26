@@ -34,4 +34,4 @@ irr([-1000, 400, 400, 400]); // => 0.0970102574032728
 
 ## See Also
 
-`mirr`, `npv`, and `rate`.
+[`mirr`](mirr.md), [`npv`](npv.md), and [`rate`](../p-t/rate.md).

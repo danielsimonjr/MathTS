@@ -46,4 +46,4 @@ del2([
 
 ## See Also
 
-The finite-difference family `differentiateHessian` computes continuous-domain second derivatives, and `gradient-nd` builds the first derivatives of the same arrays.
+The finite-difference family [`differentiateHessian`](differentiateHessian.md) computes continuous-domain second derivatives, and `gradient-nd` builds the first derivatives of the same arrays.

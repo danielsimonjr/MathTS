@@ -49,4 +49,4 @@ asec(1); // => 0
 
 ## See Also
 
-`asec`, `createSec`, `createAcos`, and `createAcsc`.
+[`asec`](../../trig-dispatch/a/asec.md), [`createSec`](createSec.md), [`createAcos`](createAcos.md), and [`createAcsc`](createAcsc.md).

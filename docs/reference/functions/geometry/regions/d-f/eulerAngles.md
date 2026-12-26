@@ -39,4 +39,4 @@ eulerAngles([
 
 ## See Also
 
-`quaternionToEuler`, `triangleCenter`, and the transform family (`Rotation`).
+[`quaternionToEuler`](../../transforms/q-t/quaternionToEuler.md), [`triangleCenter`](../t-y/triangleCenter.md), and the transform family (`Rotation`).

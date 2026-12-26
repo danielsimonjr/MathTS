@@ -42,4 +42,4 @@ Object.isFrozen(getExchangeRates()); // => true
 
 ## See Also
 
-`setExchangeRates`, `resetExchangeRates`, and `CurrencyConvert`.
+[`setExchangeRates`](../s-v/setExchangeRates.md), [`resetExchangeRates`](../n-r/resetExchangeRates.md), and [`CurrencyConvert`](../a-f/CurrencyConvert.md).

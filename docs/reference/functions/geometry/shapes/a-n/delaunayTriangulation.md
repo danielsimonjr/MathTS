@@ -53,4 +53,4 @@ Fewer than three points triangulate to nothing.
 
 ## See Also
 
-`voronoiDiagram` is the dual diagram; `delaunayn` (`spatial`) is the MATLAB-parity wrapper; `delaunay` (hulls-tessellation) is the structured engine.
+[`voronoiDiagram`](../p-x/voronoiDiagram.md) is the dual diagram; [`delaunayn`](../../spatial/b-v/delaunayn.md) (`spatial`) is the MATLAB-parity wrapper; [`delaunay`](../../hulls-tessellation/a-v/delaunay.md) (hulls-tessellation) is the structured engine.

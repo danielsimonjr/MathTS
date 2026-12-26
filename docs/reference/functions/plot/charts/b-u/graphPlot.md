@@ -47,4 +47,4 @@ graphPlot([
 
 ## See Also
 
-Graph construction, layout and presentation live in `@danielsimonjr/mathts-functions`: `vertexAdd` builds a graph object from an adjacency matrix, and `graphLayout` places the vertices the `layout` option uses.
+Graph construction, layout and presentation live in `@danielsimonjr/mathts-functions`: [`vertexAdd`](../../../functions/graph/v-1/vertexAdd.md) builds a graph object from an adjacency matrix, and [`graphLayout`](../../../functions/graph/g-1/graphLayout.md) places the vertices the `layout` option uses.

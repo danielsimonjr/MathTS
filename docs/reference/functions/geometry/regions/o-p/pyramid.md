@@ -42,4 +42,4 @@ py.measure(); // => 2.6666666666666665
 
 ## See Also
 
-`prism`, `tetrahedron`, and `convexPolyhedronQ`.
+[`prism`](prism.md), [`tetrahedron`](../t-y/tetrahedron.md), and [`convexPolyhedronQ`](../c/convexPolyhedronQ.md).

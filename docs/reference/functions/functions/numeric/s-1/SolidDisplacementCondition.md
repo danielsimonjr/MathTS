@@ -38,4 +38,4 @@ c.evaluate([0, 3]); // => [0, null]
 
 ## See Also
 
-`SolidFixedCondition` clamps every component, and the FE assembly reads the same descriptors.
+[`SolidFixedCondition`](SolidFixedCondition.md) clamps every component, and the FE assembly reads the same descriptors.

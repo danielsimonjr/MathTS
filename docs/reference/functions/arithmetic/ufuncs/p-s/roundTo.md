@@ -55,4 +55,4 @@ roundTo(-5.7, 0.5); // => -5.5
 
 ## See Also
 
-`floorTo`, `ceilTo`, `truncTo`, and `round`.
+[`floorTo`](../f-n/floorTo.md), [`ceilTo`](../a-e/ceilTo.md), [`truncTo`](../t-v/truncTo.md), and [`round`](../../arith-dispatch/m-s/round.md).

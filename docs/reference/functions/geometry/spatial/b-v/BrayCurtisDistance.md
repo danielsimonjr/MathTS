@@ -44,4 +44,4 @@ BrayCurtisDistance([1, 2], [-1, -2]); // => Infinity
 
 ## See Also
 
-`CanberraDistance` and `CosineDistance` are the other dissimilarities of the category.
+[`CanberraDistance`](CanberraDistance.md) and [`CosineDistance`](CosineDistance.md) are the other dissimilarities of the category.

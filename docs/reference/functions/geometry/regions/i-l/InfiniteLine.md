@@ -50,4 +50,4 @@ InfiniteLine([0, 0], [1, 1]).contains([5, 6]); // => false
 
 ## See Also
 
-`HalfLine`, `hyperplane`, and `infinitePlane`.
+[`HalfLine`](../g-h/HalfLine.md), [`hyperplane`](../g-h/hyperplane.md), and [`infinitePlane`](infinitePlane.md).

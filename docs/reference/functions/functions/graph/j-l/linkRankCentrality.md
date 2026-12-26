@@ -28,7 +28,11 @@ Link-rank centrality: the rate at which a random surfer follows each edge.
 
 ## Examples
 
-For `cycleGraph(4)` with the default options, the result is `[0.25, 0.25, 0.25, 0.25]`: every edge of a symmetric cycle carries the same value.
+### Basic Examples
+
+```ts
+await linkRankCentrality(cycleGraph(4)); // => [0.25, 0.25, 0.25, 0.25]
+```
 
 ## See Also
 

@@ -35,4 +35,4 @@ nf([2, 0]); // => [1, 0]
 
 ## See Also
 
-`regionDistanceFunction`, `nearestFunction`, and `nearestMeshCells`.
+[`regionDistanceFunction`](../r-1/regionDistanceFunction.md), [`nearestFunction`](../m-n/nearestFunction.md), and [`nearestMeshCells`](../m-n/nearestMeshCells.md).

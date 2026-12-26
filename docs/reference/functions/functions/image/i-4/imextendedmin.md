@@ -14,7 +14,7 @@
 imextendedmin(image: NDImage, h: number, conn?: ImageConnectivity): NDImage
 ```
 
-**See Also:** [`imclearborder`](../i-3/imclearborder.md) · [`imextendedmax`](../i-3/imextendedmax.md) · [`imfill`](imfill.md) · [`imhmax`](imhmax.md) · [`imhmin`](imhmin.md) · [`imimposemin`](imimposemin.md) · [`imkeepborder`](imkeepborder.md) · [`imreconstruct`](imreconstruct.md)
+**See Also:** [`imclearborder`](../i-3/imclearborder.md) · [`imextendedmax`](imextendedmax.md) · [`imfill`](imfill.md) · [`imhmax`](imhmax.md) · [`imhmin`](imhmin.md) · [`imimposemin`](imimposemin.md) · [`imkeepborder`](imkeepborder.md) · [`imreconstruct`](../i-5/imreconstruct.md)
 <!-- END GENERATED -->
 
 Extended minima: the regional minima of the h-minima transform (MATLAB `imextendedmin`).
@@ -42,4 +42,4 @@ imextendedmin(
 
 ## See Also
 
-[`imextendedmax`](../i-3/imextendedmax.md) is the dual, and [`imhmin`](../i-4/imhmin.md) is the transform inside.
+[`imextendedmax`](imextendedmax.md) is the dual, and [`imhmin`](../i-4/imhmin.md) is the transform inside.

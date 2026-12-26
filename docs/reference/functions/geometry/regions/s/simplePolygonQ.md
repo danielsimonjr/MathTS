@@ -45,4 +45,4 @@ simplePolygonQ([
 
 ## See Also
 
-`simplePolyhedronQ`, `canonicalizePolygon`, and `crossingPolygon`.
+[`simplePolyhedronQ`](simplePolyhedronQ.md), [`canonicalizePolygon`](../c/canonicalizePolygon.md), and [`crossingPolygon`](../c/crossingPolygon.md).

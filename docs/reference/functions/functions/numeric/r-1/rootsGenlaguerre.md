@@ -35,4 +35,4 @@ rootsGenlaguerre(3, 1).nodes; // => [0.9358222275240878, 3.305407289332279, 7.75
 
 ## See Also
 
-`rootsLaguerre` is the plain case, and `gaussLaguerreIntegrate` applies the nodes directly.
+[`rootsLaguerre`](rootsLaguerre.md) is the plain case, and [`gaussLaguerreIntegrate`](../g-h/gaussLaguerreIntegrate.md) applies the nodes directly.

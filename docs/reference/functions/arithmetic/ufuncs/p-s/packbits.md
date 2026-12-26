@@ -47,4 +47,4 @@ packbits([[1, 0]], { axis: 1 }); // => [[128]]
 
 ## See Also
 
-`unpackbits`, `bitwiseCount`, and `bitget`.
+[`unpackbits`](../t-v/unpackbits.md), [`bitwiseCount`](../a-e/bitwiseCount.md), and [`bitget`](../a-e/bitget.md).

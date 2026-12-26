@@ -42,4 +42,4 @@ momentOfInertia(cuboid([0, 0, 0], [1, 1, 1]))[0][0]; // => 0.16666666666666655
 
 ## See Also
 
-`regionMoment`, `volume`, and `surfaceArea`.
+[`regionMoment`](../r-2/regionMoment.md), [`volume`](../t-y/volume.md), and [`surfaceArea`](../s/surfaceArea.md).

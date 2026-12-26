@@ -33,4 +33,4 @@ rosenHess([1, 2]); // => [[402, -400], [-400, 200]]
 
 ## See Also
 
-[`rosen`](rosen.md) evaluates the function, and `rosenHessProd` carries the matrix-free product.
+[`rosen`](rosen.md) evaluates the function, and [`rosenHessProd`](rosenHessProd.md) carries the matrix-free product.

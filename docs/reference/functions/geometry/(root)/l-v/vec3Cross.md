@@ -58,4 +58,4 @@ vec3Length(vec3Cross([0, 0, 0], [1, 0, 0], [2, 0, 0])); // => 0
 
 ## See Also
 
-`vec3Dot` measures the angle between vectors; `quatRotate` rotates a vector by a quaternion.
+[`vec3Dot`](vec3Dot.md) measures the angle between vectors; [`quatRotate`](quatRotate.md) rotates a vector by a quaternion.

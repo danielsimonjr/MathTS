@@ -50,4 +50,4 @@ floor(3.288, 2); // => 3.28
 
 ## See Also
 
-`floor`, `createCeil`, `createFix`, and `createRound`.
+[`floor`](../../arith-dispatch/a-l/floor.md), [`createCeil`](createCeil.md), [`createFix`](createFix.md), and [`createRound`](createRound.md).

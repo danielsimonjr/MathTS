@@ -41,4 +41,4 @@ triangulateMesh([
 
 ## See Also
 
-`reconstructionMesh`, `refineMesh`, and `polyhedronDecomposition`.
+[`reconstructionMesh`](../r-1/reconstructionMesh.md), [`refineMesh`](../r-1/refineMesh.md), and [`polyhedronDecomposition`](../o-p/polyhedronDecomposition.md).

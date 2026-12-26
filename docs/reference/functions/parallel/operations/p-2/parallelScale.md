@@ -33,12 +33,9 @@ Multiplies every element by a scalar, in parallel form.
 
 ### Basic Examples
 
-The doc-test does not await promises, so this page carries no `ts` example. In a caller that awaits:
-
 ```ts
-// const s = await parallelScale(Float64Array.from([1, 2, 3]), 2);
-// Array.from(s.result)
-// expected: [2, 4, 6]
+const s = await parallelScale(Float64Array.from([1, 2, 3]), 2);
+Array.from(s.result); // => [2, 4, 6]
 ```
 
 ## See Also

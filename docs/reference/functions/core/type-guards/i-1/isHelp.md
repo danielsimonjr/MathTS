@@ -41,4 +41,4 @@ isHelp({ isHelp: true }); // => false
 
 ## See Also
 
-`isChain`, `isResultSet`, and `isFunction`.
+[`isChain`](isChain.md), [`isResultSet`](../i-2/isResultSet.md), and [`isFunction`](isFunction.md).

@@ -55,4 +55,4 @@ unaryPlus(true); // => 1
 
 ## See Also
 
-`unaryMinus`, `number`, and `add`.
+[`unaryMinus`](unaryMinus.md), [`number`](../../../functions/factories/m-r/number.md), and [`add`](../a-l/add.md).

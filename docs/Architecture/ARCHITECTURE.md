@@ -2,7 +2,7 @@
 
 ## System Overview
 
-MathTS is an npm workspaces monorepo with **25 public packages**, all ESM-only (ES2022).
+MathTS is an npm workspaces monorepo with **27 workspace packages**, all ESM-only (ES2022).
 Turborepo orchestrates builds across the workspace. tsdown bundles each package
 (`functions` emits its `.d.ts` tree via `tsc`). AssemblyScript (`assembly/`,
 the `@danielsimonjr/mathts-wasm` package) is the **sole WASM backend**.
@@ -14,7 +14,7 @@ The figures in this section come from `docs/Architecture/dependency-graph.json` 
 - **41,138 total exports** (25,069 re-exports) — 310 classes, 4,088 interfaces, 13,481 functions, 501 type guards, 3,280 constants, 1 enum and 1,494 type-only imports
 - Test-coverage figures are in the generated `TEST_COVERAGE.md`
 - **1 runtime circular dependency** and **1 type-only circular dependency** in the dependency-graph `statistics`; `repo-tools map` counts 1 runtime and 2 type-only (see the Verification table)
-- All 25 packages have a `build` script. 24 packages have a `typecheck` script. Each one runs `tsc --noEmit`, then `tsc -p tsconfig.test.json`. `assembly` has no `typecheck` script.
+- All 27 packages have a `build` script. 26 packages have a `typecheck` script. Each one runs `tsc --noEmit`, then `tsc -p tsconfig.test.json`. `assembly` has no `typecheck` script.
 - The CI workflow (`.github/workflows/ci.yml`) runs `bun run build` and `bun run typecheck`.
 - `tsconfig.base.json` sets `strict: true`. The six packages `ast`, `evaluator`, `linalg`, `numbers`, `parser` and `units` set `strict: false` in their own `tsconfig.json`; the other TypeScript packages inherit or set `strict: true`.
 - `assembly` is AssemblyScript. Its `asbuild` script runs `asc`.
@@ -26,6 +26,7 @@ The figures in this section come from `docs/Architecture/dependency-graph.json` 
 typed-function (workspace) --> core
 workerpool (npm alias) --> parallel --> core
 gpu, parallel --> matrix
+core --> algebra
 core --> expression
 core, matrix --> trigonometry --> geometry
 core, matrix, parallel --> arithmetic

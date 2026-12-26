@@ -14,7 +14,7 @@
 imageAlign<T extends RasterImage>(reference: RasterImage, image: T, options?: ImageAlignOptions): T
 ```
 
-**See Also:** [`imageCorrespondingPoints`](imageCorrespondingPoints.md) · [`imageStitch`](../i-2/imageStitch.md)
+**See Also:** [`imageCorrespondingPoints`](imageCorrespondingPoints.md) · [`imageStitch`](../i-3/imageStitch.md)
 <!-- END GENERATED -->
 
 Registers one image onto a reference (Wolfram `ImageAlign`).
@@ -32,4 +32,4 @@ The registration needs at least the minimum pairs of the chosen transformation m
 
 ## See Also
 
-[`imageCorrespondingPoints`](imageCorrespondingPoints.md) reports the match quality, and [`imageStitch`](../i-2/imageStitch.md) aligns a whole list.
+[`imageCorrespondingPoints`](imageCorrespondingPoints.md) reports the match quality, and [`imageStitch`](../i-3/imageStitch.md) aligns a whole list.

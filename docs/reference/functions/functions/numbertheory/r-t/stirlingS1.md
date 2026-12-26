@@ -43,4 +43,4 @@ stirlingS1(3, 5); // => 0
 
 ## See Also
 
-`stirlingS2` for the unsigned companion counting set partitions, and `unsignedStirlingS1`, when present, for the absolute value.
+[`stirlingS2`](../../typed/s-2/stirlingS2.md) for the unsigned companion counting set partitions, and `unsignedStirlingS1`, when present, for the absolute value.

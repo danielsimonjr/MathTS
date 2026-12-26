@@ -65,4 +65,4 @@ polygonArea([
 
 ## See Also
 
-`polygonPerimeter` is the boundary length; `centroid` and `area` build on the same shoelace decomposition.
+[`polygonPerimeter`](polygonPerimeter.md) is the boundary length; [`centroid`](../a-n/centroid.md) and [`area`](../a-n/area.md) build on the same shoelace decomposition.

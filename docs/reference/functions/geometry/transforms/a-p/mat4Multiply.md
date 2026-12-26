@@ -38,4 +38,4 @@ p; // => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
 
 ## See Also
 
-`mat4Compose` builds one transform from position, quaternion and scale; `mat3Multiply` is the 3x3 counterpart.
+[`mat4Compose`](mat4Compose.md) builds one transform from position, quaternion and scale; [`mat3Multiply`](<../../(root)/l-v/mat3Multiply.md>) is the 3x3 counterpart.

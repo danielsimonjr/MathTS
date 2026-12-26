@@ -37,4 +37,4 @@ StepMonitor((t, y) => [y[0]], 0).kind; // => 'StepMonitor'
 
 ## See Also
 
-`evaluationMonitor` is the recording variant, and the solver option sets name where the handle goes.
+[`evaluationMonitor`](../e/evaluationMonitor.md) is the recording variant, and the solver option sets name where the handle goes.

@@ -49,4 +49,4 @@ lahNumber(3, 4); // => 0
 
 ## See Also
 
-[`stirlingS1`](../r-t/stirlingS1.md) and `stirlingS2` for related set-partition coefficients and `factorial` for the factorials in the formula.
+[`stirlingS1`](../r-t/stirlingS1.md) and [`stirlingS2`](../../typed/s-2/stirlingS2.md) for related set-partition coefficients and [`factorial`](../../../statistics/counting/b-s/factorial.md) for the factorials in the formula.

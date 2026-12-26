@@ -36,4 +36,4 @@ solveOptimProblem(optimproblem({ objective: optimvar('x').power(2) }), { x: 5 })
 
 ## See Also
 
-`optimproblem` and `eqnproblem` build the problems, `prob2struct` compiles them, and `solvers` reads the valid set.
+[`optimproblem`](../o/optimproblem.md) and [`eqnproblem`](../e/eqnproblem.md) build the problems, [`prob2struct`](../p/prob2struct.md) compiles them, and [`solvers`](solvers.md) reads the valid set.

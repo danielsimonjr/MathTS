@@ -39,4 +39,4 @@ newtonKrylov((x) => [x[0] + x[1] - 3, x[0] + 2 * x[1] - 5], [1, 1], { fTol: 1e-1
 
 ## See Also
 
-`broyden1` stores rank-1 approximations instead, and `fsolve` forms the full Jacobian.
+[`broyden1`](../b-1/broyden1.md) stores rank-1 approximations instead, and [`fsolve`](../f-2/fsolve.md) forms the full Jacobian.

@@ -45,4 +45,4 @@ evaluate('e0', undefined, { physics: true, charge: 'scalar' }); // => 1.60217663
 
 ## See Also
 
-`compileExpr`, `parse`, and `parser`.
+[`compileExpr`](compileExpr.md), [`parse`](parse.md), and [`parser`](parser.md).

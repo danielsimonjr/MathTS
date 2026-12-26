@@ -36,4 +36,4 @@ sel.length; // => 1
 
 ## See Also
 
-`spatialObservationRegionQ`, `RandomPointConfiguration`, and `ripleyRassonRegion`.
+[`spatialObservationRegionQ`](spatialObservationRegionQ.md), [`RandomPointConfiguration`](../r-1/RandomPointConfiguration.md), and [`ripleyRassonRegion`](../r-2/ripleyRassonRegion.md).

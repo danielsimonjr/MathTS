@@ -41,4 +41,4 @@ hadamardMatrix(2, { normalized: true }); // => [[0.7071067811865475, 0.707106781
 
 ## See Also
 
-`HadamardMatrix`, `dftMatrix`, and `helmertMatrix`.
+[`HadamardMatrix`](HadamardMatrix.md), [`dftMatrix`](dftMatrix.md), and [`helmertMatrix`](helmertMatrix.md).

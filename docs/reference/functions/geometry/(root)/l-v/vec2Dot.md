@@ -50,4 +50,4 @@ vec2Dot(v, v); // equals vec2Length(v) squared
 
 ## See Also
 
-`vec3Dot` is the 3-D counterpart; `vec2Length` squares through the same sum.
+[`vec3Dot`](vec3Dot.md) is the 3-D counterpart; [`vec2Length`](vec2Length.md) squares through the same sum.

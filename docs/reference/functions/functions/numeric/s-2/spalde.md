@@ -39,4 +39,4 @@ spalde(0.5, { t: [0, 0, 0, 1, 1, 1], c: [0, 0, 1], k: 2 }); // => [0.25, 1, 2]
 
 ## See Also
 
-`fntlr` is the MATLAB-named variant, and `splev` evaluates values and single derivatives.
+[`fntlr`](../f-2/fntlr.md) is the MATLAB-named variant, and [`splev`](splev.md) evaluates values and single derivatives.

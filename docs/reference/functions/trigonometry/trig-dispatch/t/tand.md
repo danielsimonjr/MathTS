@@ -50,4 +50,4 @@ tand(-90); // => -Infinity
 
 ## See Also
 
-`sind`, `cosd`, and the radian-based `tan`.
+[`sind`](../c-s/sind.md), [`cosd`](../c-s/cosd.md), and the radian-based [`tan`](tan.md).

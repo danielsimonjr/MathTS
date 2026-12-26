@@ -50,4 +50,4 @@ cotd(180); // => -Infinity
 
 ## See Also
 
-`tand`, `cscd`, and the radian-based `cot`.
+[`tand`](../t/tand.md), [`cscd`](cscd.md), and the radian-based [`cot`](cot.md).

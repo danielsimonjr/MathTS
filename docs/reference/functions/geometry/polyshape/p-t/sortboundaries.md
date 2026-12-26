@@ -48,7 +48,7 @@ Sorting re-orders the rings (hole last, being the smaller area) without changing
 
 ## See Also
 
-`sortregions` orders the split regions instead; `boundary` reads the rings in the stored order.
+[`sortregions`](sortregions.md) orders the split regions instead; [`boundary`](../a-o/boundary.md) reads the rings in the stored order.
 
 ## Possible Issues
 

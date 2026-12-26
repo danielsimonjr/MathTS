@@ -34,12 +34,9 @@ Tests whether at least one element passes a predicate.
 
 ### Basic Examples
 
-The doc-test does not await promises, so this page carries no `ts` example. In a caller that awaits:
-
 ```ts
-// const any = await parallelSome([1, 2, 3], (x) => x > 2);
-// any.result
-// expected: true
+const any = await parallelSome([1, 2, 3], (x) => x > 2);
+any.result; // => true
 ```
 
 ## See Also

@@ -68,4 +68,4 @@ interp2(
 
 ## See Also
 
-[`interp3`](interp3.md) extends to a third axis, [`interpn`](interpn.md) to N, and `griddatan` to scattered points.
+[`interp3`](interp3.md) extends to a third axis, [`interpn`](interpn.md) to N, and [`griddatan`](../g-h/griddatan.md) to scattered points.

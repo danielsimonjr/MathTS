@@ -55,4 +55,4 @@ The converged `v1` is `2 / cos(1)`, the exact amplitude of `y = 2 sin(x) / cos(1
 
 ## See Also
 
-[`bvp4c`](bvp4c.md) and [`bvp5c`](bvp5c.md) collocate instead of shooting, and [`solveIvp`(../s-2/solveIvp.md) runs the single IVPs `bvalfit` composes.
+[`bvp4c`](bvp4c.md) and [`bvp5c`](bvp5c.md) collocate instead of shooting, and [`solveIvp`(../s-2/solveIvp.md) runs the single IVPs [`bvalfit`](bvalfit.md) composes.

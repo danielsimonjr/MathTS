@@ -46,4 +46,4 @@ Scaling about the point `[1, 1]` leaves that point fixed.
 
 ## See Also
 
-`AffineTransform` holds the general form; `RescalingTransform` maps boxes to boxes; `TranslationTransform` shifts without scaling.
+[`AffineTransform`](../a-p/AffineTransform.md) holds the general form; [`RescalingTransform`](RescalingTransform.md) maps boxes to boxes; [`TranslationTransform`](TranslationTransform.md) shifts without scaling.

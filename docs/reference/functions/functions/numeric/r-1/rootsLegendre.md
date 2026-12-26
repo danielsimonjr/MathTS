@@ -32,4 +32,4 @@ rootsLegendre(4); // => { nodes: [-0.8611363115940526, -0.3399810435848563, 0.33
 
 ## See Also
 
-`rootsJacobi` generalizes the alpha-beta weights, `rootsChebyshevT` is the Chebyshev case, and `fixedQuad` consumes a rule.
+[`rootsJacobi`](rootsJacobi.md) generalizes the alpha-beta weights, [`rootsChebyshevT`](rootsChebyshevT.md) is the Chebyshev case, and [`fixedQuad`](../f-1/fixedQuad.md) consumes a rule.

@@ -34,4 +34,4 @@ pv(0.05 / 12, 120, -100); // => 9428.135032823498
 
 ## See Also
 
-`fv`, `pmt`, and `nper`.
+[`fv`](../a-n/fv.md), [`pmt`](pmt.md), and [`nper`](../a-n/nper.md).

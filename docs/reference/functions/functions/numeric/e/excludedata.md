@@ -43,4 +43,4 @@ excludedata([1, 2, 3, 4], [1, 4, 9, 16], { indices: [3] }); // => [false, false,
 
 ## See Also
 
-`fitCurve` consumes the mask, and [`LeastSquaresFit`](../l-1/LeastSquaresFit.md) weights points to the same end.
+[`fitCurve`](../f-1/fitCurve.md) consumes the mask, and [`LeastSquaresFit`](../l-1/LeastSquaresFit.md) weights points to the same end.

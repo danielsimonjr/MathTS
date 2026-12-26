@@ -34,4 +34,4 @@ patternsearch((x) => (x[0] - 2) ** 2, [0], { lb: [0], ub: [3] }).x; // => [2]
 
 ## See Also
 
-`fminsearch` simplex-walks instead, [`paretosearch`](paretosearch.md) fronts vector objectives, and [`direct`](../d/direct.md) partitions the box deterministically.
+[`fminsearch`](../f-2/fminsearch.md) simplex-walks instead, [`paretosearch`](paretosearch.md) fronts vector objectives, and [`direct`](../d/direct.md) partitions the box deterministically.

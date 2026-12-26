@@ -40,4 +40,4 @@ intlinprog([1], integerConstraint({ semiContinuous: [0] }), {
 
 ## See Also
 
-[`intlinprog`](intlinprog.md) consumes the object, and `milp` shares the mixed-integer engine.
+[`intlinprog`](intlinprog.md) consumes the object, and [`milp`](../m/milp.md) shares the mixed-integer engine.

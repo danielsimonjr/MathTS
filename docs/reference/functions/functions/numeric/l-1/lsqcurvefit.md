@@ -36,4 +36,4 @@ lsqcurvefit((x, p) => p[0] * x + p[1], [0, 0], [0, 1, 2, 3], [0, 1, 4, 9]).x; //
 
 ## See Also
 
-[`lsqnonlin`(../l-2/lsqnonlin.md) takes residual functions directly, and `curveFit` returns the SciPy-shaped output.
+[`lsqnonlin`(../l-2/lsqnonlin.md) takes residual functions directly, and [`curveFit`](../c-2/curveFit.md) returns the SciPy-shaped output.

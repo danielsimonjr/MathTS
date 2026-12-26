@@ -40,4 +40,4 @@ meshRegionQ(Disk()); // => false
 
 ## See Also
 
-`boundaryMeshRegionQ`, `regionQ`, and `discretizeRegion`.
+[`boundaryMeshRegionQ`](../a-b/boundaryMeshRegionQ.md), [`regionQ`](../r-2/regionQ.md), and [`discretizeRegion`](../d-f/discretizeRegion.md).

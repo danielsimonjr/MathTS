@@ -36,15 +36,11 @@ Bins values into a histogram.
 
 ### Basic Examples
 
-The doc-test does not await promises, so this page carries no `ts` example. In a caller that awaits:
-
 ```ts
-// const auto = await parallelHistogram(Float64Array.from([-3, -1, -0.5, 0.5, 1, 3]), 2);
-// auto.result
-// expected: [3, 3]
-// const fixed = await parallelHistogram(Float64Array.from([1, 2, 3, 4]), 4, 0.5, 4.5);
-// fixed.result
-// expected: [1, 1, 1, 1]
+const auto = await parallelHistogram(Float64Array.from([-3, -1, -0.5, 0.5, 1, 3]), 2);
+auto.result; // => [3, 3]
+const fixed = await parallelHistogram(Float64Array.from([1, 2, 3, 4]), 4, 0.5, 4.5);
+fixed.result; // => [1, 1, 1, 1]
 ```
 
 ## See Also

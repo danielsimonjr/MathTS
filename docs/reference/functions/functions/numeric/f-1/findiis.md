@@ -39,4 +39,4 @@ r.members.map((m) => m.name); // => ['A[0]', 'A[1]']
 
 ## See Also
 
-`intlinprog` solves feasible integer programs, and `prob2struct` compiles a problem into the row form `findiis` reads.
+[`intlinprog`](../i/intlinprog.md) solves feasible integer programs, and [`prob2struct`](../p/prob2struct.md) compiles a problem into the row form [`findiis`](findiis.md) reads.

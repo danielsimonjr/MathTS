@@ -52,4 +52,4 @@ volume(Ball([0, 0, 0], 1)); // => 4.188790204786391
 
 ## See Also
 
-`Disk`, `Circle`, and `sphere`.
+[`Disk`](../d-f/Disk.md), [`Circle`](../c/Circle.md), and [`sphere`](../s/sphere.md).

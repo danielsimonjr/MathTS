@@ -33,7 +33,14 @@ PageRank scores per node.
 ### Basic Examples
 
 ```ts
-// `await pageRank([[0, 1], [1, 0]])` resolves to a score near 0.5 for each node.
+Array.from(
+  (
+    await pageRank([
+      [0, 1],
+      [1, 0],
+    ])
+  ).ranks
+); // => [0.5, 0.5]
 ```
 
 ## See Also

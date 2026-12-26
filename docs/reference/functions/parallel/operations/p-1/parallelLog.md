@@ -32,12 +32,9 @@ Gives the natural logarithm of every element of a `Float64Array`.
 
 ### Basic Examples
 
-The doc-test does not await promises, so this page carries no `ts` example. In a caller that awaits:
-
 ```ts
-// const r = await parallelLog(Float64Array.from([Math.E, 1]));
-// Array.from(r.result)
-// expected: [1, 0]
+const r = await parallelLog(Float64Array.from([Math.E, 1]));
+Array.from(r.result); // => [1, 0]
 ```
 
 ## See Also

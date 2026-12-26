@@ -40,4 +40,4 @@ dimensionalMeshComponents(
 
 ## See Also
 
-`connectedMeshComponents`, `meshCells`, and `meshCellCount`.
+[`connectedMeshComponents`](../c/connectedMeshComponents.md), [`meshCells`](../m-n/meshCells.md), and [`meshCellCount`](../m-n/meshCellCount.md).

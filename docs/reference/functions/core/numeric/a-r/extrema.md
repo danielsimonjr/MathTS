@@ -49,4 +49,4 @@ range.max; // => 8
 
 ## See Also
 
-[`pairwiseSum`](pairwiseSum.md) and [`pairwiseDot`](pairwiseDot.md) reduce with summation trees, and `norm2` is the scaled 2-norm.
+[`pairwiseSum`](pairwiseSum.md) and [`pairwiseDot`](pairwiseDot.md) reduce with summation trees, and [`norm2`](../../../functions/typed/n-1/norm2.md) is the scaled 2-norm.

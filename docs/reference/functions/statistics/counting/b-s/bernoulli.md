@@ -40,4 +40,4 @@ bernoulli(7); // => 0
 
 ## See Also
 
-`bernoulliNumbers` (the array form) is not public; [`doubleFactorial`](doubleFactorial.md) is the neighboring sequence.
+[`bernoulliNumbers`](bernoulliNumbers.md) (the array form) is not public; [`doubleFactorial`](doubleFactorial.md) is the neighboring sequence.

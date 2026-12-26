@@ -32,12 +32,9 @@ Gives the minimum and maximum of a `Float64Array` with their indices.
 
 ### Basic Examples
 
-The doc-test does not await promises, so this page carries no `ts` example. In a caller that awaits:
-
 ```ts
-// const extrema = await parallelMinMax(Float64Array.from([5, -1, 7, 3]));
-// extrema.result
-// expected: { min: -1, max: 7, minIdx: 1, maxIdx: 2 }
+const extrema = await parallelMinMax(Float64Array.from([5, -1, 7, 3]));
+extrema.result; // => { min: -1, max: 7, minIdx: 1, maxIdx: 2 }
 ```
 
 ## See Also

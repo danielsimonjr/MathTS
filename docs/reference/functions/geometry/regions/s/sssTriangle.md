@@ -34,4 +34,4 @@ sssTriangle(3, 4, 5).measure(); // => 6
 
 ## See Also
 
-`asaTriangle`, `aasTriangle`, and `triangleCenter`.
+[`asaTriangle`](../a-b/asaTriangle.md), [`aasTriangle`](../a-b/aasTriangle.md), and [`triangleCenter`](../t-y/triangleCenter.md).

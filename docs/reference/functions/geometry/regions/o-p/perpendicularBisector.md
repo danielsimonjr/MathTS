@@ -43,4 +43,4 @@ pb.contains([2, 5]); // => false
 
 ## See Also
 
-`midpoint`, `hyperplane`, and `nearestFunction`.
+[`midpoint`](../m-n/midpoint.md), [`hyperplane`](../g-h/hyperplane.md), and [`nearestFunction`](../m-n/nearestFunction.md).

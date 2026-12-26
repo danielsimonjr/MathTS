@@ -51,4 +51,4 @@ rescale(5, [5, 5], [2, 6]); // => 4
 
 ## See Also
 
-`unitize`, `normalize`, and `lerp`.
+[`unitize`](../t-v/unitize.md), [`normalize`](../../../statistics/descriptive-measures/m-o/normalize.md), and `lerp`.

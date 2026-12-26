@@ -35,4 +35,4 @@ listStartPoints(new CustomStartPointSet([[0], [1]])).length; // => 2
 
 ## See Also
 
-`brute` and `direct` grid the box instead of sampling starts.
+[`brute`](../b-1/brute.md) and [`direct`](../d/direct.md) grid the box instead of sampling starts.

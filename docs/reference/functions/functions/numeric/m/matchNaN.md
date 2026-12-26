@@ -36,4 +36,4 @@ matchNaN([1, NaN, 3]); // => [1]
 
 ## See Also
 
-[`markNaN`](markNaN.md) writes the positions this reads, and `filterNaN` removes them.
+[`markNaN`](markNaN.md) writes the positions this reads, and [`filterNaN`](../f-1/filterNaN.md) removes them.

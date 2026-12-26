@@ -63,4 +63,4 @@ r.measure(); // => 4
 
 ## See Also
 
-`TransformedRegion`, `linearFractionalTransform`, and `transformationFunction`.
+[`TransformedRegion`](../t-y/TransformedRegion.md), [`linearFractionalTransform`](../i-l/linearFractionalTransform.md), and [`transformationFunction`](../t-y/transformationFunction.md).

@@ -34,4 +34,4 @@ unitTable({ t: { unit: 's', values: [1, 2] }, d: { unit: 'm', values: [3, 8] } }
 
 ## See Also
 
-`formatUnitTable`, `writeCsv`, and `writePrn`.
+[`formatUnitTable`](formatUnitTable.md), [`writeCsv`](writeCsv.md), and [`writePrn`](writePrn.md).

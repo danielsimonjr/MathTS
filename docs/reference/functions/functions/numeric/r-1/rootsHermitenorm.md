@@ -35,4 +35,4 @@ rootsHermitenorm(3).nodes; // => [-1.7320508075688772, 0, 1.7320508075688772]
 
 ## See Also
 
-`rootsHermite` uses the physicists' weight, and `gaussHermiteIntegrate` applies the nodes.
+[`rootsHermite`](rootsHermite.md) uses the physicists' weight, and [`gaussHermiteIntegrate`](../g-h/gaussHermiteIntegrate.md) applies the nodes.

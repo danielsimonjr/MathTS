@@ -40,4 +40,4 @@ svds(
 
 ## See Also
 
-`eigsh` reads symmetric spectra, `orth` builds orthonormal ranges, and the matrix package's `svd` is the dense full call.
+[`eigsh`](../e/eigsh.md) reads symmetric spectra, [`orth`](../o/orth.md) builds orthonormal ranges, and the matrix package's [`svd`](../../../matrix/operations/s-2/svd.md) is the dense full call.

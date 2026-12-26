@@ -48,4 +48,4 @@ x.length; // => 2
 
 ## See Also
 
-[`lstsq`](lstsq.md) reports the rank, and `pinv` gives the pseudoinverse route.
+[`lstsq`](lstsq.md) reports the rank, and [`pinv`](../../../functions/typed/p-1/pinv.md) gives the pseudoinverse route.

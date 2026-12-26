@@ -47,4 +47,4 @@ OrthogonalMatrix([
 
 ## See Also
 
-[`OrthogonalMatrixQ`](OrthogonalMatrixQ.md) tests the property, and `qr` exposes the factorization itself.
+[`OrthogonalMatrixQ`](OrthogonalMatrixQ.md) tests the property, and [`qr`](../../../functions/factories/m-r/qr.md) exposes the factorization itself.

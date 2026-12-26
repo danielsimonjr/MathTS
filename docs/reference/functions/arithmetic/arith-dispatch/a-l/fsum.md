@@ -48,4 +48,4 @@ fsum([1, 2, 3]); // => 6
 
 ## See Also
 
-`sum`, `mean`, and `add`.
+[`sum`](../m-s/sum.md), [`mean`](../m-s/mean.md), and [`add`](add.md).

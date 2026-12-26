@@ -45,4 +45,4 @@ convert_temperature([100, 200], 'C', 'K'); // => [373.15, 473.15]
 
 ## See Also
 
-`Quantity`, `toSI`, and `lambda2nu`.
+[`Quantity`](../n-r/Quantity.md), [`toSI`](../s-v/toSI.md), and [`lambda2nu`](../g-m/lambda2nu.md).

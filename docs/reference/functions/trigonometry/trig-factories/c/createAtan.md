@@ -49,4 +49,4 @@ atan(0); // => 0
 
 ## See Also
 
-`atan`, `createTan`, `createAtan2`, and `createAsin`.
+[`atan`](../../trig-dispatch/a/atan.md), [`createTan`](createTan.md), [`createAtan2`](createAtan2.md), and [`createAsin`](createAsin.md).

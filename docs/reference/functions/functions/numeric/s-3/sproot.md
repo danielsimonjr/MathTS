@@ -39,4 +39,4 @@ sproot(r); // => [1.570767568995818]
 
 ## See Also
 
-`fnzeros` is the MATLAB-named counterpart, and `fnmin` locates extrema.
+[`fnzeros`](../f-2/fnzeros.md) is the MATLAB-named counterpart, and [`fnmin`](../f-2/fnmin.md) locates extrema.

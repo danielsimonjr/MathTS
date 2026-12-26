@@ -33,4 +33,4 @@ solveExact('sin(x) = 1/2', 'x').period; // => '2*pi'
 
 ## See Also
 
-`solve`, [`Solve`](Solve.md), [`ToRadicals`](../t-z/ToRadicals.md)
+[`solve`](solve-2.md), [`Solve`](Solve.md), [`ToRadicals`](../t-z/ToRadicals.md)

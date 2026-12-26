@@ -35,4 +35,4 @@ betaPDF(0.5, 2, 2); // => 1.5
 
 ## See Also
 
-`betainc` is the incomplete form; [`betafit`](../../matlab-fitting/b-w/betafit.md) fits the shapes.
+[`betainc`](../../probability-laws/b-w/betainc.md) is the incomplete form; [`betafit`](../../matlab-fitting/b-w/betafit.md) fits the shapes.

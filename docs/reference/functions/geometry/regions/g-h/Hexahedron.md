@@ -47,4 +47,4 @@ Hexahedron().contains([0.4, 0.4, 0.4]); // => true
 
 ## See Also
 
-`Polyhedron`, `cuboid`, and `parallelepiped`.
+[`Polyhedron`](../o-p/Polyhedron.md), [`cuboid`](../c/cuboid.md), and [`parallelepiped`](../o-p/parallelepiped.md).

@@ -55,4 +55,4 @@ around(2.5) === rint(2.5); // => true
 
 ## See Also
 
-`rint`, `round`, `floor`, and `ceil`.
+[`rint`](../p-s/rint.md), [`round`](../../arith-dispatch/m-s/round.md), [`floor`](../../arith-dispatch/a-l/floor.md), and [`ceil`](../../arith-dispatch/a-l/ceil.md).

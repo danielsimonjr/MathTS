@@ -52,4 +52,4 @@ Both triangles of the rectangle share the center `[2, 1.5]`, so two vertices coi
 
 ## See Also
 
-`delaunayTriangulation` computes the dual triangulation; `voronoi` (hulls-tessellation) and `voronoin` (`spatial`) are the structured and MATLAB-parity forms.
+[`delaunayTriangulation`](../a-n/delaunayTriangulation.md) computes the dual triangulation; [`voronoi`](../../hulls-tessellation/a-v/voronoi.md) (hulls-tessellation) and [`voronoin`](../../spatial/b-v/voronoin.md) (`spatial`) are the structured and MATLAB-parity forms.

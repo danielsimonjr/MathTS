@@ -37,17 +37,15 @@ Multiplies two row-major matrices, dispatching by threshold.
 
 ### Basic Examples
 
-The doc-test does not await promises, so this page carries no `ts` example. In a caller that awaits:
-
 ```ts
-// const ab = await parallelMatmul(
-//   Float64Array.from([1, 2, 3, 4, 5, 6]),
-//   2, 3,
-//   Float64Array.from([7, 8, 9, 10, 11, 12]),
-//   2
-// );
-// Array.from(ab.result)
-// expected: [58, 64, 139, 154]
+const ab = await parallelMatmul(
+  Float64Array.from([1, 2, 3, 4, 5, 6]),
+  2,
+  3,
+  Float64Array.from([7, 8, 9, 10, 11, 12]),
+  2
+);
+Array.from(ab.result); // => [58, 64, 139, 154]
 ```
 
 ## See Also

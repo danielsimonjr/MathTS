@@ -51,4 +51,4 @@ The `1` block yields the repeated eigenvalue `1` plus `3`.
 
 ## See Also
 
-`rotateTensor` and `parallelAxis` consume the eigenform for inertia-tensor work; the general (unsymmetric) decomposition is `eigs` in the matrix package.
+[`rotateTensor`](../q-t/rotateTensor.md) and [`parallelAxis`](parallelAxis.md) consume the eigenform for inertia-tensor work; the general (unsymmetric) decomposition is [`eigs`](../../../functions/factories/d-h/eigs.md) in the matrix package.

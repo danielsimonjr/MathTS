@@ -40,4 +40,4 @@ The midpoint of the opposite edge carries all weight on `b` and `c`.
 
 ## See Also
 
-`pointLocation` (triangulation) extends the same coordinates over a full triangulation; `pointInTriangle` answers the inside question only.
+[`pointLocation`](../../triangulation/a-v/pointLocation.md) (triangulation) extends the same coordinates over a full triangulation; [`pointInTriangle`](pointInTriangle.md) answers the inside question only.

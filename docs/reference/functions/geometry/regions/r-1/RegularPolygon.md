@@ -37,4 +37,4 @@ RegularPolygon(4).dimension; // => 2
 
 ## See Also
 
-`Polygon`, `Triangle`, and `randomPolygon`.
+[`Polygon`](../o-p/Polygon.md), [`Triangle`](../t-y/Triangle.md), and [`randomPolygon`](randomPolygon.md).

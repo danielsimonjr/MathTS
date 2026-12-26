@@ -45,4 +45,4 @@ OrthogonalMatrixQ([
 
 ## See Also
 
-[`NormalMatrixQ`](NormalMatrixQ.md) covers the general normal family, and `qr` builds orthonormal factors.
+[`NormalMatrixQ`](NormalMatrixQ.md) covers the general normal family, and [`qr`](../../../functions/factories/m-r/qr.md) builds orthonormal factors.

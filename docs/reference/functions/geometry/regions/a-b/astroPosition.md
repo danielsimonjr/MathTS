@@ -35,4 +35,4 @@ astroPosition([0, 0]).frame; // => "ICRS"
 
 ## See Also
 
-`astroAngularSeparation`, `geoPosition`, and `eulerAngles`.
+[`astroAngularSeparation`](astroAngularSeparation.md), [`geoPosition`](../g-h/geoPosition.md), and [`eulerAngles`](../d-f/eulerAngles.md).

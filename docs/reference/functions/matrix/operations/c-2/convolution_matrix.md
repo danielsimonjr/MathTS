@@ -45,4 +45,4 @@ convolution_matrix([3, 4], 2, 'same'); // => [[3, 0], [4, 3]]
 
 ## See Also
 
-[`convolutionMatrix`](convolutionMatrix.md) is the camel-case spelling, and `conv` computes the convolution sequence itself.
+[`convolutionMatrix`](convolutionMatrix.md) is the camel-case spelling, and [`conv`](../../../functions/typed/c-3/conv.md) computes the convolution sequence itself.

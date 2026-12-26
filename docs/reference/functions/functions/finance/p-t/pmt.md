@@ -34,4 +34,4 @@ pmt(0.06 / 12, 60, 10000); // => -193.3280152942792
 
 ## See Also
 
-`ipmt`, `ppmt`, `pv`, and `fv`.
+[`ipmt`](../a-n/ipmt.md), [`ppmt`](ppmt.md), [`pv`](pv.md), and [`fv`](../a-n/fv.md).

@@ -43,4 +43,4 @@ slu(
 
 ## See Also
 
-[`csLu`](../a-c/csLu.md) is the numeric core `slu` drives, and [`lup`](../i-l/lup.md) is the dense variant of the same decomposition.
+[`csLu`](../a-c/csLu.md) is the numeric core [`slu`](slu.md) drives, and [`lup`](../i-l/lup.md) is the dense variant of the same decomposition.

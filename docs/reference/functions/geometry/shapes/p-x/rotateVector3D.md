@@ -53,4 +53,4 @@ rotateVector3D([7, 8, 9], [0, 0, 0], 1); // => [7, 8, 9]
 
 ## See Also
 
-`rotateVector2D` is the planar case; `quaternionFromAxisAngle` plus `quatRotate` express the same rotation with quaternions.
+[`rotateVector2D`](rotateVector2D.md) is the planar case; [`quaternionFromAxisAngle`](../../transforms/q-t/quaternionFromAxisAngle.md) plus [`quatRotate`](<../../(root)/l-v/quatRotate.md>) express the same rotation with quaternions.

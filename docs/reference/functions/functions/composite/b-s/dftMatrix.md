@@ -35,4 +35,4 @@ dftMatrix(2)[1][1].re; // => -1
 
 ## See Also
 
-`hadamardMatrix`, `helmertMatrix`, and `hankelMatrix`.
+[`hadamardMatrix`](hadamardMatrix-2.md), [`helmertMatrix`](helmertMatrix.md), and [`hankelMatrix`](hankelMatrix.md).

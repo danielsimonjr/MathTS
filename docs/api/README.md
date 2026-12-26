@@ -1,6 +1,6 @@
 # MathTS API Reference
 
-Per-package **markdown** API indexes for all 25 public MathTS packages (maintained in this repo on
+Per-package **markdown** API indexes for all 26 public MathTS packages (maintained in this repo on
 `main`). There is no generated TypeDoc site: `danielsimonjr.com/MathTS` is a searchable
 **functions** landing page (`bun run docs:site`). The published index at `/api/` lists these
 pages and links each one to GitHub. Browse the `docs/api/*.md` files on GitHub or in a clone for
@@ -28,6 +28,7 @@ CI (`--check`). This README stays the maintainer's package map.
 | `@danielsimonjr/mathts-typed-function`         | typed-function helpers for runtime dispatch         | [API Reference](./typed-function.md)      |
 | `@danielsimonjr/mathts-parallel` (worker pool) | MathWorkerPool and worker helpers                   | [API Reference](./parallel-workerpool.md) |
 | `@danielsimonjr/mathts-wasm`                   | AssemblyScript WASM backend                         | [API Reference](./wasm.md)                |
+| `@danielsimonjr/mathts-algebra`                | Exact Laurent polynomials and quantum integers      | [API Reference](./algebra.md)             |
 | `@danielsimonjr/mathts-arithmetic`             | Typed arithmetic functions                          | [API Reference](./arithmetic.md)          |
 | `@danielsimonjr/mathts-trigonometry`           | Typed trigonometric functions                       | [API Reference](./trigonometry.md)        |
 | `@danielsimonjr/mathts-geometry`               | Geometry, spatial queries and transforms            | [API Reference](./geometry.md)            |

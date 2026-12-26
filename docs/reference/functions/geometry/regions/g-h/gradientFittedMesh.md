@@ -45,4 +45,4 @@ gradientFittedMesh(
 
 ## See Also
 
-`reconstructionMesh`, `concaveHullMesh`, and `smoothMesh`.
+[`reconstructionMesh`](../r-1/reconstructionMesh.md), [`concaveHullMesh`](../c/concaveHullMesh.md), and [`smoothMesh`](../s/smoothMesh.md).

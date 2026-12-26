@@ -34,4 +34,4 @@ torus([0, 0, 0], [0.5, 1]).measure(); // => 7.4022033008170185
 
 ## See Also
 
-`filledTorus`, `sphere`, and `sphericalShell`.
+[`filledTorus`](../d-f/filledTorus.md), [`sphere`](../s/sphere.md), and [`sphericalShell`](../s/sphericalShell.md).

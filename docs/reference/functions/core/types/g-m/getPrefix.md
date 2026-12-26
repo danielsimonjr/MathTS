@@ -40,4 +40,4 @@ getPrefix('zz') === undefined; // => true
 
 ## See Also
 
-[`getUnitPrefix`](getUnitPrefix.md) asks which prefixes a given unit takes, and `toBest`-style selection uses the [`getUnitRow`](getUnitRow.md) table.
+[`getUnitPrefix`](getUnitPrefix.md) asks which prefixes a given unit takes, and [`toBest`](../../../functions/typed/t-1/toBest.md)-style selection uses the [`getUnitRow`](getUnitRow.md) table.

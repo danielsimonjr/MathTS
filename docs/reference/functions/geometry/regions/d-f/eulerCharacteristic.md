@@ -35,4 +35,4 @@ eulerCharacteristic(boundaryDiscretizeRegion(ellipsoid([0, 0, 0], [1, 1, 1]))); 
 
 ## See Also
 
-`polyhedronGenus`, `meshCellCount`, and `findMeshDefects`.
+[`polyhedronGenus`](../o-p/polyhedronGenus.md), [`meshCellCount`](../m-n/meshCellCount.md), and [`findMeshDefects`](findMeshDefects.md).

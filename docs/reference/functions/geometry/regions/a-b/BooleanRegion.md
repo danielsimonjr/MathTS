@@ -37,4 +37,4 @@ b.contains([-0.8, 0]); // => false
 
 ## See Also
 
-`RegionUnion`, `RegionDifference`, and `csgRegion`.
+[`RegionUnion`](../r-1/RegionUnion.md), [`RegionDifference`](../r-1/RegionDifference.md), and [`csgRegion`](../c/csgRegion.md).

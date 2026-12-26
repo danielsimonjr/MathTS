@@ -41,4 +41,4 @@ atan2xy(1, 2) === atan2(2, 1); // => true
 
 ## See Also
 
-`atan2` for the conventional `(y, x)` argument order.
+[`atan2`](atan2.md) for the conventional `(y, x)` argument order.

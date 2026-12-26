@@ -44,4 +44,4 @@ polygonCoordinates(rectangle([1, 2], [3, 4])); // => [[1, 2], [3, 2], [3, 4], [1
 
 ## See Also
 
-`polyhedronCoordinates`, `canonicalizePolygon`, and `outerPolygon`.
+[`polyhedronCoordinates`](polyhedronCoordinates.md), [`canonicalizePolygon`](../c/canonicalizePolygon.md), and [`outerPolygon`](outerPolygon.md).

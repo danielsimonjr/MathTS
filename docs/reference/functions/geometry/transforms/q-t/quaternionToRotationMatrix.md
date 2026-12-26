@@ -43,4 +43,4 @@ quaternionToRotationMatrix([1, 0, 0, 0]); // => [[1, 0, 0], [0, 1, 0], [0, 0, 1]
 
 ## See Also
 
-`quaternionFromRotationMatrix` inverts the conversion; `mat3ToQuat` (transform kernels) reads a column-major flat array instead.
+[`quaternionFromRotationMatrix`](quaternionFromRotationMatrix.md) inverts the conversion; [`mat3ToQuat`](../a-p/mat3ToQuat.md) (transform kernels) reads a column-major flat array instead.

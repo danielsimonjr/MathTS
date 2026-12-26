@@ -35,4 +35,4 @@ geoDestination(geoPosition(0, 0), 100000, 45, { model: 'sphere' }).latitude; // 
 
 ## See Also
 
-`geoDisplacement`, `geoDirection`, and `travelTime`.
+[`geoDisplacement`](geoDisplacement.md), [`geoDirection`](geoDirection.md), and [`travelTime`](../t-y/travelTime.md).

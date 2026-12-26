@@ -39,4 +39,4 @@ r.x; // => [1]
 
 ## See Also
 
-`fminimax` minimizes the worst objective instead of the attainment factor, and `fmincon` handles a single-objective program.
+[`fminimax`](../f-2/fminimax.md) minimizes the worst objective instead of the attainment factor, and [`fmincon`](../f-2/fmincon.md) handles a single-objective program.

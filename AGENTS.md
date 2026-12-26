@@ -8,7 +8,7 @@
 
 MathTS is a TypeScript rewrite of mathjs with WASM / WebGPU / WebWorker
 acceleration, plus a reactive `.mtsw` Scientific Workbook. npm-workspaces
-monorepo (25 packages) orchestrated by Turborepo. All packages are ESM-only,
+monorepo (27 packages) orchestrated by Turborepo. All packages are ESM-only,
 target ES2022, bundle with `tsdown`, test with `vitest`. See `README.md` for the
 human-facing overview.
 
@@ -20,7 +20,7 @@ human-facing overview.
 | ------------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Install       | `bun install`                                            | Bun is the package manager (`bun.lock`) and script runtime; Node is not needed for development                                                       |
 | Build all     | `bun run build`                                          | turbo, respects dep graph                                                                                                                            |
-| Typecheck all | `bun run typecheck`                                      | turbo; **green baseline = 49/49, 0 errors** (includes the builds it waits for)                                                                       |
+| Typecheck all | `bun run typecheck`                                      | turbo; **green baseline = 53/53, 0 errors** (includes the builds it waits for)                                                                       |
 | Test all      | `bun run test`                                           | turbo runs each package's own runner (`bun test`, or vitest in `functions`), then root vitest                                                        |
 | Lint / format | `bun run lint` · `bun run format`                        | oxlint (`--deny-warnings`: a warning fails) + prettier                                                                                               |
 | Coverage      | `bun run test:coverage`                                  | measurement scoped to an include-list in vitest.config.ts; now also runs the root vitest suites (same suites as `bun run test`, once, with coverage) |
@@ -276,6 +276,9 @@ amortises the upload more slowly). A shared threshold is convenient and wrong.
 - **Re-export packages** (`parser/`, `ast/`, `evaluator/`, `units/`, `numbers/`,
   `linalg/`) contain
   **no implementation** — edit the source package they re-export, not these.
+- **Laurent and quantum arithmetic** lives in `algebra/src/`. Keep the existing functions algebra factories in place.
+- **Lean integration** lives in `lean/`. Keep processes behind `./node` and run
+  `bun run lean:build` only with the pinned toolchain installed.
 - **Image processing** lives in `image/src/`. Add new operators to `image/src/index.ts` and
   their tests to `image/tests/`. The functions package re-exports the image entry.
 - **Signal processing** lives in `signal/src/signal/`. The functions package re-exports the domain

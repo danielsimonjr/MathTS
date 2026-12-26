@@ -54,4 +54,4 @@ truncTo(5.7) === Math.trunc(5.7); // => true
 
 ## See Also
 
-`roundTo`, `floorTo`, `ceilTo`, and `fix`.
+[`roundTo`](../p-s/roundTo.md), [`floorTo`](../f-n/floorTo.md), [`ceilTo`](../a-e/ceilTo.md), and [`fix`](../../arith-dispatch/a-l/fix.md).

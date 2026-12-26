@@ -50,4 +50,4 @@ xgcd(0, 0); // => [0, 0, 0]
 
 ## See Also
 
-`xgcd`, `createGcd`, and `createLcm`.
+[`xgcd`](../x/xgcd.md), [`createGcd`](../c-1/createGcd.md), and [`createLcm`](../c-1/createLcm.md).

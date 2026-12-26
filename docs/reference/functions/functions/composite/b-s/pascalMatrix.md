@@ -39,4 +39,4 @@ pascalMatrix(3, 'lower'); // => [[1, 0, 0], [1, 1, 0], [1, 2, 1]]
 
 ## See Also
 
-`hilbertMatrix`, `hadamardMatrix`, and `fiedlerMatrix`.
+[`hilbertMatrix`](hilbertMatrix.md), [`hadamardMatrix`](hadamardMatrix-2.md), and [`fiedlerMatrix`](fiedlerMatrix.md).

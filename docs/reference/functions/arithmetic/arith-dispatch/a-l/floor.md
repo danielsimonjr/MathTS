@@ -56,4 +56,4 @@ floor(3.288, 2); // => 3.28
 
 ## See Also
 
-`ceil`, `fix`, `round`, and `floorTo`.
+[`ceil`](ceil.md), [`fix`](fix.md), [`round`](../m-s/round.md), and [`floorTo`](../../ufuncs/f-n/floorTo.md).

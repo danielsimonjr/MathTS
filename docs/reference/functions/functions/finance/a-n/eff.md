@@ -34,4 +34,4 @@ eff(0.06, 12); // => 0.06167781186449957
 
 ## See Also
 
-`nom`, `EffectiveInterest`, and `crate`.
+[`nom`](nom.md), [`EffectiveInterest`](EffectiveInterest.md), and [`crate`](crate.md).

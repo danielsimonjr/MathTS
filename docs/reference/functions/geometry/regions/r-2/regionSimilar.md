@@ -34,4 +34,4 @@ regionSimilar(rectangle([0, 0], [1, 2]), rectangle([0, 0], [2, 4])); // => true
 
 ## See Also
 
-`regionCongruent`, `regionEqual`, and `regionResize`.
+[`regionCongruent`](../r-1/regionCongruent.md), [`regionEqual`](../r-1/regionEqual.md), and [`regionResize`](regionResize.md).

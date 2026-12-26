@@ -42,4 +42,4 @@ distance3D(a, a); // => 0
 
 ## See Also
 
-`distance2D` and `distanceND` are the other direct forms; `dot3D`, `cross3D` and `angle3D` complete the vector algebra.
+[`distance2D`](distance2D.md) and [`distanceND`](distanceND.md) are the other direct forms; [`dot3D`](dot3D.md), [`cross3D`](cross3D.md) and [`angle3D`](angle3D.md) complete the vector algebra.

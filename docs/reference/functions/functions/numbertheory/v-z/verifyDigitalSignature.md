@@ -34,11 +34,11 @@ Verify a digital signature against the original data and a public key.
 
 ### Basic Examples
 
-```text
+```ts
 const { publicKey, privateKey } = await generateAsymmetricKeyPair();
 const sig = await digitalSignature(privateKey, 'payload');
-await verifyDigitalSignature(publicKey, 'payload', sig); // true
-await verifyDigitalSignature(publicKey, 'tampered', sig); // false
+await verifyDigitalSignature(publicKey, 'payload', sig); // => true
+await verifyDigitalSignature(publicKey, 'tampered', sig); // => false
 ```
 
 ## See Also

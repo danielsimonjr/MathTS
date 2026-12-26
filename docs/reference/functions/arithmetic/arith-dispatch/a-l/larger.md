@@ -55,4 +55,4 @@ larger(1 + 1e-13, 1); // => false
 
 ## See Also
 
-`smaller`, `largerEq`, `compare`, and `equal`.
+[`smaller`](../m-s/smaller.md), [`largerEq`](largerEq.md), [`compare`](compare.md), and [`equal`](equal.md).

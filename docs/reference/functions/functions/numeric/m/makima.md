@@ -37,4 +37,4 @@ makima([0, 1, 2, 3], [0, 1, 4, 9], [0.5, 2.5]); // => [0.3125, 6.239583333333333
 
 ## See Also
 
-[`interp1`](../i/interp1.md) exposes it as one method, `pchip` is the cousin without the fifth-neighbor correction, and `spline` over-smooths by comparison.
+[`interp1`](../i/interp1.md) exposes it as one method, [`pchip`](../../typed/p-1/pchip.md) is the cousin without the fifth-neighbor correction, and [`spline`](../s-2/spline.md) over-smooths by comparison.

@@ -33,7 +33,8 @@ FFT power spectrum `|X|^2` computed across workers.
 ### Basic Examples
 
 ```ts
-// `await parallelFFTPower(re, im)` gives the squared magnitude of each bin.
+const power = await parallelFFTPower(Float64Array.of(3), Float64Array.of(4));
+Array.from(power); // => [25]
 ```
 
 ## See Also

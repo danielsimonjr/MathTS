@@ -14,7 +14,7 @@
 mandelbrotSetDistance(c: OdeComplexInput, maxIter = 1000): number
 ```
 
-**See Also:** [`dFixedPoints`](../d/dFixedPoints.md) · [`dStabilityConditions`](../d/dStabilityConditions.md) · [`fixedPointList`](../f-1/fixedPointList.md) · [`juliaSetBoettcher`](../j-k/juliaSetBoettcher.md) · [`juliaSetIterationCount`](../j-k/juliaSetIterationCount.md) · [`juliaSetPoints`](../j-k/juliaSetPoints.md) · [`mandelbrotSetBoettcher`](mandelbrotSetBoettcher.md) · [`mandelbrotSetIterationCount`](mandelbrotSetIterationCount.md)
+**See Also:** [`dFixedPoints`](../d/dFixedPoints.md) · [`dStabilityConditions`](../d/dStabilityConditions.md) · [`finiteTimeLyapunovExponent`](../f-1/finiteTimeLyapunovExponent.md) · [`fixedPointList`](../f-1/fixedPointList.md) · [`juliaSetBoettcher`](../j-k/juliaSetBoettcher.md) · [`juliaSetIterationCount`](../j-k/juliaSetIterationCount.md) · [`juliaSetPoints`](../j-k/juliaSetPoints.md) · [`mandelbrotSetBoettcher`](mandelbrotSetBoettcher.md)
 <!-- END GENERATED -->
 
 Distance estimate to the Mandelbrot set.
@@ -36,4 +36,4 @@ mandelbrotSetDistance(new Complex(-0.7, 0.5)); // => 0.022175638321610267
 
 ## See Also
 
-`mandelbrotSetMemberQ` tests inside/outside, and `mandelbrotSetIterationCount` counts the escape time.
+[`mandelbrotSetMemberQ`](mandelbrotSetMemberQ.md) tests inside/outside, and [`mandelbrotSetIterationCount`](mandelbrotSetIterationCount.md) counts the escape time.

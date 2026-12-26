@@ -35,4 +35,4 @@ ode23tb((t, y) => y, [0, 1], [1]).y.at(-1)[0]; // => 2.724432490292419
 
 ## See Also
 
-`ode23t` is the undamped trapezoidal form, and `ode15i` solves the fully implicit DAE.
+[`ode23t`](ode23t.md) is the undamped trapezoidal form, and [`ode15i`](ode15i.md) solves the fully implicit DAE.

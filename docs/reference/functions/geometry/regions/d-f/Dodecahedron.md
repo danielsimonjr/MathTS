@@ -42,4 +42,4 @@ Dodecahedron().contains([0, 0, 0]); // => true
 
 ## See Also
 
-`Icosahedron`, `Hexahedron`, and `uniformPolyhedron`.
+[`Icosahedron`](../i-l/Icosahedron.md), [`Hexahedron`](../g-h/Hexahedron.md), and [`uniformPolyhedron`](../t-y/uniformPolyhedron.md).

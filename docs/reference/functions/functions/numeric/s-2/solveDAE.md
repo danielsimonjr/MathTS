@@ -42,4 +42,4 @@ sol.y.at(-1); // => 0.9502172793471466
 
 ## See Also
 
-`ode15i` solves the fully implicit form, and `decic` makes implicit starts consistent.
+[`ode15i`](../o/ode15i.md) solves the fully implicit form, and [`decic`](../d/decic.md) makes implicit starts consistent.

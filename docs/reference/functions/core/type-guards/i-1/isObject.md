@@ -47,4 +47,4 @@ isObject(2.5); // => false
 
 ## See Also
 
-`isArray`, `isMap`, and `isDate`.
+[`isArray`](isArray.md), [`isMap`](isMap.md), and [`isDate`](isDate.md).

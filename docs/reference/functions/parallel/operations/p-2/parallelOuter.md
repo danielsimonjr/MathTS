@@ -33,12 +33,9 @@ Computes the outer product of two vectors.
 
 ### Basic Examples
 
-The doc-test does not await promises, so this page carries no `ts` example. In a caller that awaits:
-
 ```ts
-// const ab = await parallelOuter(Float64Array.from([1, 2]), Float64Array.from([3, 4, 5]));
-// Array.from(ab.result)
-// expected: [3, 4, 5, 6, 8, 10]
+const ab = await parallelOuter(Float64Array.from([1, 2]), Float64Array.from([3, 4, 5]));
+Array.from(ab.result); // => [3, 4, 5, 6, 8, 10]
 ```
 
 ## See Also

@@ -52,4 +52,4 @@ DrazinInverse([
 
 ## See Also
 
-[`coreNilpotentDecomposition`](../c-2/coreNilpotentDecomposition-2.md) exposes the split, and `inv` in the bridge category requires invertibility.
+[`coreNilpotentDecomposition`](../c-2/coreNilpotentDecomposition-2.md) exposes the split, and [`inv`](../../../functions/factories/i-l/inv.md) in the bridge category requires invertibility.

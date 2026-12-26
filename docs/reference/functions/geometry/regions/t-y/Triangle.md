@@ -54,4 +54,4 @@ Triangle([
 
 ## See Also
 
-`SASTriangle`, `sssTriangle`, and `simplePolygonQ`.
+[`SASTriangle`](../s/SASTriangle.md), [`sssTriangle`](../s/sssTriangle.md), and [`simplePolygonQ`](../s/simplePolygonQ.md).

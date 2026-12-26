@@ -40,4 +40,4 @@ f([1.5]); // => [2.5]
 
 ## See Also
 
-[`interp1`](interp1.md) is the stateless MATLAB-style call, and `csapi` builds splines in object form.
+[`interp1`](interp1.md) is the stateless MATLAB-style call, and [`csapi`](../c-1/csapi.md) builds splines in object form.

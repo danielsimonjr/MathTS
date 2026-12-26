@@ -44,4 +44,4 @@ r.fval; // => 0
 
 ## See Also
 
-[`fminCg`](../f-1/fminCg.md) and `fminNcg` run this search inside their iterations, and `bracket` is the bracketing first pass.
+[`fminCg`](../f-1/fminCg.md) and [`fminNcg`](../f-1/fminNcg.md) run this search inside their iterations, and [`bracket`](../b-1/bracket.md) is the bracketing first pass.

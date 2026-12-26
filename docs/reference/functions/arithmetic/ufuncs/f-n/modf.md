@@ -51,4 +51,4 @@ f + i; // => 3.75
 
 ## See Also
 
-`fractionalPart`, `integerPart`, and `mixedFractionParts`.
+[`fractionalPart`](fractionalPart.md), [`integerPart`](integerPart.md), and [`mixedFractionParts`](mixedFractionParts.md).

@@ -47,4 +47,4 @@ out; // => [9, 9, 4, 6]
 
 ## See Also
 
-`vec2Sub`, `vec2Scale`, `vec2ScaleAndAdd` share the out-first kernel pattern.
+[`vec2Sub`](vec2Sub.md), [`vec2Scale`](vec2Scale.md), [`vec2ScaleAndAdd`](vec2ScaleAndAdd.md) share the out-first kernel pattern.

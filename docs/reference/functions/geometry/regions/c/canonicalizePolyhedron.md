@@ -36,4 +36,4 @@ canonicalizePolyhedron(Icosahedron()).faces.length; // => 20
 
 ## See Also
 
-`canonicalizeRegion`, `canonicalizePolygon`, and `convexPolyhedronQ`.
+[`canonicalizeRegion`](canonicalizeRegion.md), [`canonicalizePolygon`](canonicalizePolygon.md), and [`convexPolyhedronQ`](convexPolyhedronQ.md).

@@ -47,4 +47,4 @@ frustumIntersectsAabb(planes, [50, 50, 50], [60, 60, 60]); // => false
 
 ## See Also
 
-`frustumIntersectsSphere` is the sphere counterpart; `frustumContainsPoint` the point test.
+[`frustumIntersectsSphere`](frustumIntersectsSphere.md) is the sphere counterpart; [`frustumContainsPoint`](frustumContainsPoint.md) the point test.

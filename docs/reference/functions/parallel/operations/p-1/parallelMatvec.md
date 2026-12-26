@@ -35,16 +35,9 @@ Multiplies a matrix by a vector, dispatching by threshold.
 
 ### Basic Examples
 
-The doc-test does not await promises, so this page carries no `ts` example. In a caller that awaits:
-
 ```ts
-// const y = await parallelMatvec(
-//   Float64Array.from([1, 2, 3, 4]),
-//   2, 2,
-//   Float64Array.from([5, 6])
-// );
-// Array.from(y.result)
-// expected: [17, 39]
+const y = await parallelMatvec(Float64Array.from([1, 2, 3, 4]), 2, 2, Float64Array.from([5, 6]));
+Array.from(y.result); // => [17, 39]
 ```
 
 ## See Also

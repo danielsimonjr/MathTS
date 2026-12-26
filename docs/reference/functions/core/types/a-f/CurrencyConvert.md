@@ -38,4 +38,4 @@ String(CurrencyConvert(money(100, 'USD'), 'EUR')); // => "92 EUR"
 
 ## See Also
 
-`money`, `setExchangeRates`, and `InflationAdjust`.
+[`money`](../g-m/money.md), [`setExchangeRates`](../s-v/setExchangeRates.md), and [`InflationAdjust`](../g-m/InflationAdjust.md).

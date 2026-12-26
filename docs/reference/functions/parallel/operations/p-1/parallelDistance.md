@@ -34,12 +34,9 @@ Computes the Euclidean distance between two vectors.
 
 ### Basic Examples
 
-The doc-test does not await promises, so this page carries no `ts` example. In a caller that awaits:
-
 ```ts
-// const d = await parallelDistance(Float64Array.from([1, 0]), Float64Array.from([0, 1]));
-// d.result
-// expected: 1.4142135623730951
+const d = await parallelDistance(Float64Array.from([1, 0]), Float64Array.from([0, 1]));
+d.result; // => 1.4142135623730951
 ```
 
 ## See Also

@@ -35,4 +35,4 @@ splitUnit(unit(1, 'h'), ['min', 's']).toString(); // => "60 min,0 s"
 
 ## See Also
 
-[`unit`](../u-z/unit.md) builds the unit this one splits, and `to` converts a unit into exactly one other unit.
+[`unit`](../u-z/unit.md) builds the unit this one splits, and [`to`](../../typed/t-1/to.md) converts a unit into exactly one other unit.

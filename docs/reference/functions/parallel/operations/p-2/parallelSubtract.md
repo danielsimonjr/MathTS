@@ -33,12 +33,9 @@ Subtracts two arrays element-wise, in parallel form.
 
 ### Basic Examples
 
-The doc-test does not await promises, so this page carries no `ts` example. In a caller that awaits:
-
 ```ts
-// const c = await parallelSubtract(Float64Array.from([5, 7]), Float64Array.from([2, 4]));
-// Array.from(c.result)
-// expected: [3, 3]
+const c = await parallelSubtract(Float64Array.from([5, 7]), Float64Array.from([2, 4]));
+Array.from(c.result); // => [3, 3]
 ```
 
 ## See Also

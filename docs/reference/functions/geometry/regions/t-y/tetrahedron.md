@@ -40,4 +40,4 @@ tetrahedron([
 
 ## See Also
 
-`pyramid`, `Simplex`, and `uniformPolyhedron`.
+[`pyramid`](../o-p/pyramid.md), [`Simplex`](../s/Simplex.md), and [`uniformPolyhedron`](uniformPolyhedron.md).

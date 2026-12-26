@@ -43,4 +43,4 @@ primorial(1); // => 1n
 
 ## See Also
 
-[`factorInteger`](../f-h/factorInteger.md) for the primes of one integer, [`primes`](primes.md) for a list of primes, and `factorial` for the product of all integers up to n.
+[`factorInteger`](../f-h/factorInteger.md) for the primes of one integer, [`primes`](primes.md) for a list of primes, and [`factorial`](../../../statistics/counting/b-s/factorial.md) for the product of all integers up to n.

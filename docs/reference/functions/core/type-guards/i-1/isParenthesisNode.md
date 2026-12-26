@@ -46,4 +46,4 @@ isParenthesisNode(null); // => false
 
 ## See Also
 
-`isNode`, `isOperatorNode`, and `isConditionalNode`.
+[`isNode`](isNode.md), [`isOperatorNode`](isOperatorNode.md), and [`isConditionalNode`](isConditionalNode.md).

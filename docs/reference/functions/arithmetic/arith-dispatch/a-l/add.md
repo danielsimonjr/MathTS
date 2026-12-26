@@ -56,4 +56,4 @@ add(1, 2, 3, 4); // => 10
 
 ## See Also
 
-`subtract`, `sum`, `multiply`, and `unaryPlus`.
+[`subtract`](../m-s/subtract.md), [`sum`](../m-s/sum.md), [`multiply`](../m-s/multiply.md), and [`unaryPlus`](../t-v/unaryPlus.md).

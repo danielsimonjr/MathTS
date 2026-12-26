@@ -42,4 +42,4 @@ isArray(new Float64Array(2)); // => false
 
 ## See Also
 
-`isObject`, `isMap`, and `inexactNumberQ`.
+[`isObject`](isObject.md), [`isMap`](isMap.md), and [`inexactNumberQ`](../../numeric/a-r/inexactNumberQ.md).

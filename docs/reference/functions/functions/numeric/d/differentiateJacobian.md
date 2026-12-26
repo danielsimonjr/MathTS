@@ -36,4 +36,4 @@ differentiateJacobian((x) => [x[0] * x[1], x[0] + x[1]], [1, 2]).df; // => [[2, 
 
 ## See Also
 
-[`differentiateHessian`](differentiateHessian.md) stacks second derivatives, and `differentiate` is the scalar entry point.
+[`differentiateHessian`](differentiateHessian.md) stacks second derivatives, and [`differentiate`](differentiate.md) is the scalar entry point.

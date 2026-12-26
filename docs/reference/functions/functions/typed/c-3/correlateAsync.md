@@ -46,7 +46,7 @@ Asynchronous cross-correlation with opt-in WebGPU FFT acceleration.
 ### Basic Examples
 
 ```ts
-// `await correlateAsync([1, 2], [1, 1])` gives [1, 3, 2].
+await correlateAsync([1, 2], [1, 1]); // => [1, 3, 2]
 ```
 
 ## See Also

@@ -58,4 +58,4 @@ kdTreeNearest(root, [6.5, 7.5]).index; // => 3
 
 ## See Also
 
-`kdTreeNearest` queries the tree; `kdTreeKNN` (hulls-tessellation) returns the k nearest; `nearestNeighbor` is the one-shot form.
+[`kdTreeNearest`](kdTreeNearest.md) queries the tree; [`kdTreeKNN`](../../hulls-tessellation/a-v/kdTreeKNN.md) (hulls-tessellation) returns the k nearest; [`nearestNeighbor`](nearestNeighbor.md) is the one-shot form.

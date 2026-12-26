@@ -47,4 +47,4 @@ Array.from(unpackbits(packbits([1, 0, 1]))); // => [1, 0, 1, 0, 0, 0, 0, 0]
 
 ## See Also
 
-`packbits`, `bitwiseCount`, and `bitget`.
+[`packbits`](../p-s/packbits.md), [`bitwiseCount`](../a-e/bitwiseCount.md), and [`bitget`](../a-e/bitget.md).

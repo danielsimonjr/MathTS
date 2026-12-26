@@ -14,7 +14,7 @@
 imapplymatrix(M: Image2D, image: Image3D | Image2D, C?: number | readonly number[], options?: ImageArithmeticOptions): Image3D | Image2D | number[]
 ```
 
-**See Also:** [`imabsdiff`](../i-1/imabsdiff.md) · [`imadd`](../i-1/imadd.md) · [`imcomplement`](imcomplement.md) · [`imdivide`](imdivide.md) · [`imlincomb`](../i-4/imlincomb.md) · [`immultiply`](../i-4/immultiply.md) · [`imsubtract`](../i-5/imsubtract.md) · [`intlut`](../i-5/intlut.md)
+**See Also:** [`imabsdiff`](../i-1/imabsdiff.md) · [`imadd`](../i-1/imadd.md) · [`imcomplement`](imcomplement.md) · [`imdivide`](../i-4/imdivide.md) · [`imlincomb`](../i-4/imlincomb.md) · [`immultiply`](../i-4/immultiply.md) · [`imsubtract`](../i-5/imsubtract.md) · [`intlut`](../i-5/intlut.md)
 <!-- END GENERATED -->
 
 Applies a linear channel transformation `M * X + C` to a multi-channel image (MATLAB `imapplymatrix`).

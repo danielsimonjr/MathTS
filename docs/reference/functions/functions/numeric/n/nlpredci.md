@@ -38,4 +38,4 @@ nlpredci((b, x) => b[0] * x + b[1], [1.5], r.beta, r.R, { covar: r.CovB, predOpt
 
 ## See Also
 
-[`nlparci`](nlparci.md) bounds the coefficients, and `nlinfit` produces the inputs.
+[`nlparci`](nlparci.md) bounds the coefficients, and [`nlinfit`](nlinfit.md) produces the inputs.

@@ -44,4 +44,4 @@ The translation column carries `−eye` for an eye of `[0, 0, -5]`.
 
 ## See Also
 
-`mat4Perspective` and `mat4Orthographic` build the projection that this matrix pairs with; `mat4Multiply` applies them together.
+[`mat4Perspective`](mat4Perspective.md) and [`mat4Orthographic`](mat4Orthographic.md) build the projection that this matrix pairs with; [`mat4Multiply`](mat4Multiply.md) applies them together.

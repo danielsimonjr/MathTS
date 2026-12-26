@@ -49,4 +49,4 @@ asecd(Infinity); // => 90
 
 ## See Also
 
-`acscd`, `acotd`, and the radian-based `asec`.
+[`acscd`](acscd.md), [`acotd`](acotd.md), and the radian-based [`asec`](asec.md).

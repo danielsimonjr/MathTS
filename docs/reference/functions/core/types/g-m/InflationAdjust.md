@@ -45,4 +45,4 @@ String(InflationAdjust(money(100, 'USD'), 1950, 2000)); // => "714.5228215767635
 
 ## See Also
 
-`money`, `CurrencyConvert`, and `value`.
+[`money`](money.md), [`CurrencyConvert`](../a-f/CurrencyConvert.md), and [`value`](../s-v/value.md).

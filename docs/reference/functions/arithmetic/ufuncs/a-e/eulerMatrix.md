@@ -47,4 +47,4 @@ eulerMatrix([0.1, 0.2, 0.3], [3, 2, 1]).length; // => 3
 
 ## See Also
 
-`rollPitchYawMatrix`, `rotationMatrix`, and `anglePath3D`.
+[`rollPitchYawMatrix`](../p-s/rollPitchYawMatrix.md), [`rotationMatrix`](../../../functions/factories/m-r/rotationMatrix.md), and [`anglePath3D`](anglePath3D.md).

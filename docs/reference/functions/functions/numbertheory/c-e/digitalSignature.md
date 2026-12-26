@@ -33,10 +33,10 @@ Sign data with an ECDSA or RSA private key using Web Crypto.
 
 ### Basic Examples
 
-```text
+```ts
 const { publicKey, privateKey } = await generateAsymmetricKeyPair();
 const sig = await digitalSignature(privateKey, 'important message');
-await verifyDigitalSignature(publicKey, 'important message', sig); // true
+await verifyDigitalSignature(publicKey, 'important message', sig); // => true
 ```
 
 ## See Also

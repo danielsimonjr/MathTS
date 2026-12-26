@@ -58,4 +58,4 @@ area({
 
 ## See Also
 
-`polygonArea` and `triangleArea` are the direct numeric forms; `polygonPerimeter` is the boundary length.
+[`polygonArea`](../p-x/polygonArea.md) and [`triangleArea`](../p-x/triangleArea.md) are the direct numeric forms; [`polygonPerimeter`](../p-x/polygonPerimeter.md) is the boundary length.

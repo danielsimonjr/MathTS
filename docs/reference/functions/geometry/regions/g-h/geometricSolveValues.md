@@ -44,4 +44,4 @@ solved[1]; // => 1.7320508075689651
 
 ## See Also
 
-`GeometricScene`, `geometricStep`, and `geometricTest`.
+[`GeometricScene`](GeometricScene.md), [`geometricStep`](geometricStep.md), and [`geometricTest`](geometricTest.md).

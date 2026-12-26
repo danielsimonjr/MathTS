@@ -50,4 +50,4 @@ erf(new Complex(0, 1)).im; // => 1.6504257587975428
 
 ## See Also
 
-[`erfc`](erfc.md) is the companion real transform; [`erfinv`](erfinv.md) inverts `erf`; [`wofz`](wofz.md) evaluates the Faddeeva function that carries `erfi`.
+[`erfc`](erfc.md) is the companion real transform; [`erfinv`](erfinv.md) inverts [`erf`](../../../functions/factories/d-h/erf.md); [`wofz`](wofz.md) evaluates the Faddeeva function that carries [`erfi`](erfi.md).

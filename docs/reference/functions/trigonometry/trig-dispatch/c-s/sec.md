@@ -56,4 +56,4 @@ sec(Math.PI / 2); // => 16331239353195370
 
 ## See Also
 
-`cos`, `csc`, `cot`, and the degree-based variant `secd`.
+[`cos`](cos.md), [`csc`](csc.md), [`cot`](cot.md), and the degree-based variant [`secd`](secd.md).

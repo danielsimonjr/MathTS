@@ -40,4 +40,4 @@ c._index; // => [0]
 
 ## See Also
 
-[`csChol`](csChol.md) is the consumer that symmetrizes with a permutation, and [`csSqr`](csSqr.md) produces the `pinv` it reads.
+[`csChol`](csChol.md) is the consumer that symmetrizes with a permutation, and [`csSqr`](csSqr.md) produces the [`pinv`](../../typed/p-1/pinv.md) it reads.

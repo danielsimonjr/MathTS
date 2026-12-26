@@ -32,12 +32,9 @@ Gives the absolute values of a `Float64Array`, in parallel form.
 
 ### Basic Examples
 
-The doc-test does not await promises, so this page carries no `ts` example. In a caller that awaits:
-
 ```ts
-// const a = await parallelAbs(Float64Array.from([-1, 2, -3]));
-// Array.from(a.result)
-// expected: [1, 2, 3]
+const a = await parallelAbs(Float64Array.from([-1, 2, -3]));
+Array.from(a.result); // => [1, 2, 3]
 ```
 
 ## See Also

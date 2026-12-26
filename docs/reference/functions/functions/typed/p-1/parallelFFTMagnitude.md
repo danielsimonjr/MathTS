@@ -33,7 +33,8 @@ FFT magnitude spectrum computed across workers.
 ### Basic Examples
 
 ```ts
-// `await parallelFFTMagnitude(re, im)` gives the magnitude of each bin.
+const magnitude = await parallelFFTMagnitude(Float64Array.of(3), Float64Array.of(4));
+Array.from(magnitude); // => [5]
 ```
 
 ## See Also

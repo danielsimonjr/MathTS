@@ -35,4 +35,4 @@ truncatedPolyhedron(Icosahedron()).faces.length; // => 32
 
 ## See Also
 
-`augmentedPolyhedron`, `beveledPolyhedron`, and `dualPolyhedron`.
+[`augmentedPolyhedron`](../a-b/augmentedPolyhedron.md), [`beveledPolyhedron`](../a-b/beveledPolyhedron.md), and [`dualPolyhedron`](../d-f/dualPolyhedron.md).

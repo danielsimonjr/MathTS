@@ -1475,29 +1475,31 @@ function categorizeFiles(files: ParsedFile[], isMonorepo: boolean = false): Modu
 function buildDependencyMatrix(files: ParsedFile[]): DependencyMatrix {
   const matrix: DependencyMatrix = {};
 
-  for (const file of files) {
-    const importedFrom = new Set<string>();
-    const exportsTo = new Set<string>();
-
-    // Find what this file imports from
-    for (const dep of file.internalDependencies) {
-      importedFrom.add(dep.file);
+  // Index both spellings once. Resolving every edge for each file made the
+  // reference inventory quadratic. Keep file order and deduplicate importers.
+  const targets = new Map<string, Set<string>>();
+  const importers = new Map<string, Set<string>>();
+  for (const { path } of files) {
+    importers.set(path, new Set());
+    for (const key of [path, path.replace('.ts', '')]) {
+      const paths = targets.get(key) ?? new Set<string>();
+      paths.add(path);
+      targets.set(key, paths);
     }
-
-    // Find what files export to this file
-    for (const other of files) {
-      if (other.path === file.path) continue;
-      for (const dep of other.internalDependencies) {
-        const resolvedPath = resolvePath(other.path, dep.file);
-        if (resolvedPath === file.path || resolvedPath === file.path.replace('.ts', '')) {
-          exportsTo.add(other.path);
-        }
+  }
+  for (const file of files) {
+    for (const dep of file.internalDependencies) {
+      const matches = targets.get(resolvePath(file.path, dep.file));
+      if (!matches) continue;
+      for (const target of matches) {
+        if (target !== file.path) importers.get(target)?.add(file.path);
       }
     }
-
+  }
+  for (const file of files) {
     matrix[file.path] = {
-      importsFrom: [...importedFrom],
-      exportsTo: [...exportsTo],
+      importsFrom: [...new Set(file.internalDependencies.map((dep) => dep.file))],
+      exportsTo: [...(importers.get(file.path) ?? [])],
     };
   }
 
@@ -2470,16 +2472,17 @@ function generateCompactSummary(
   }
 
   // Find hot paths (files with highest connectivity)
+  // Count each importing file once per target, including self-imports.
+  const counts = new Map<string, number>();
+  for (const file of files) {
+    const targets = new Set(file.internalDependencies.map((d) => resolvePath(file.path, d.file)));
+    for (const target of targets) counts.set(target, (counts.get(target) ?? 0) + 1);
+  }
   const connectivity = files
     .map((f) => ({
       p: f.path.split('/').slice(-2).join('/'),
       i: f.internalDependencies.length,
-      o: files.filter((other) =>
-        other.internalDependencies.some((d) => {
-          const resolved = resolvePath(other.path, d.file);
-          return resolved === f.path;
-        })
-      ).length,
+      o: counts.get(f.path) ?? 0,
     }))
     .sort((a, b) => b.i + b.o - (a.i + a.o));
 

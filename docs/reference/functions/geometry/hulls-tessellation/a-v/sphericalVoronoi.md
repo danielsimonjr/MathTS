@@ -57,4 +57,4 @@ The four cells cover the unit sphere: `4π ≈ 12.566`.
 
 ## See Also
 
-`convexHull` supplies the hull the diagram consumes; `voronoi` (hulls-tessellation) is the planar 2-D form.
+[`convexHull`](convexHull.md) supplies the hull the diagram consumes; [`voronoi`](voronoi.md) (hulls-tessellation) is the planar 2-D form.

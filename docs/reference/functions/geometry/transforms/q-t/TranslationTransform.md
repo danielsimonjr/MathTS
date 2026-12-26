@@ -47,4 +47,4 @@ Composing a translation with itself doubles the displacement; the inverse undoes
 
 ## See Also
 
-`AffineTransform` holds the general form this specializes; `ScalingTransform` composes with it.
+[`AffineTransform`](../a-p/AffineTransform.md) holds the general form this specializes; [`ScalingTransform`](ScalingTransform.md) composes with it.

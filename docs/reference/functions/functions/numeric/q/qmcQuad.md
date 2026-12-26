@@ -35,4 +35,4 @@ qmcQuad((x) => x[0] * x[0] + x[1] * x[1], [0, 0], [1, 1], { seed: 42 }).integral
 
 ## See Also
 
-`monteCarloIntegrate` is the pseudo-random sibling, and `cubature` adapts deterministically.
+[`monteCarloIntegrate`](../m/monteCarloIntegrate.md) is the pseudo-random sibling, and [`cubature`](../c-2/cubature.md) adapts deterministically.

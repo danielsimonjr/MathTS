@@ -48,4 +48,4 @@ The two triangles share edge `[0, 2]`, so it appears once.
 
 ## See Also
 
-`freeBoundary` keeps only the boundary edges; `featureEdges` filters 3-D edges by dihedral angle.
+[`freeBoundary`](freeBoundary.md) keeps only the boundary edges; [`featureEdges`](featureEdges.md) filters 3-D edges by dihedral angle.

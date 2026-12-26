@@ -51,4 +51,4 @@ realExponent(1); // => 0
 
 ## See Also
 
-`numeratorDenominator`, `accuracy`, and `precision`.
+[`numeratorDenominator`](numeratorDenominator.md), [`accuracy`](accuracy.md), and [`precision`](precision.md).

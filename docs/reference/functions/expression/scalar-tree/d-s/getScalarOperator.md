@@ -37,4 +37,4 @@ getScalarOperator('unknown'); // => undefined
 
 ## See Also
 
-`getScalarBinaryOperator`, `getScalarUnaryOperator`, and `getScalarNaryOperator`.
+[`getScalarBinaryOperator`](getScalarBinaryOperator.md), [`getScalarUnaryOperator`](getScalarUnaryOperator.md), and [`getScalarNaryOperator`](getScalarNaryOperator.md).

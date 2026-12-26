@@ -35,4 +35,4 @@ hasScalarUnaryOperator('ln'); // => false
 
 ## See Also
 
-`getScalarUnaryOperator`, `hasScalarBinaryOperator`, and `hasScalarNaryOperator`.
+[`getScalarUnaryOperator`](getScalarUnaryOperator.md), [`hasScalarBinaryOperator`](hasScalarBinaryOperator.md), and [`hasScalarNaryOperator`](hasScalarNaryOperator.md).

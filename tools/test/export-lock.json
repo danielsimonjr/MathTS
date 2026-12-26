@@ -13988,6 +13988,9 @@
       "ImageDeconvolveOptions": {
         "kind": "type"
       },
+      "ImageDetection": {
+        "kind": "type"
+      },
       "ImageDisplacementsOptions": {
         "kind": "type"
       },
@@ -14043,6 +14046,12 @@
         "kind": "type"
       },
       "ImagePeriodogramOptions": {
+        "kind": "type"
+      },
+      "ImagePrediction": {
+        "kind": "type"
+      },
+      "ImageProviders": {
         "kind": "type"
       },
       "ImageResizeMethod": {
@@ -26762,6 +26771,9 @@
       "curl": {
         "kind": "function"
       },
+      "currentImage": {
+        "kind": "function"
+      },
       "curvature": {
         "kind": "function"
       },
@@ -28632,6 +28644,9 @@
         "kind": "function"
       },
       "finiteGroupCount": {
+        "kind": "function"
+      },
+      "finiteTimeLyapunovExponent": {
         "kind": "function"
       },
       "finverse": {
@@ -30938,6 +30953,9 @@
       "imageBinarize": {
         "kind": "function"
       },
+      "imageCases": {
+        "kind": "function"
+      },
       "imageClip": {
         "kind": "function"
       },
@@ -30945,6 +30963,9 @@
         "kind": "function"
       },
       "imageCompose": {
+        "kind": "function"
+      },
+      "imageContents": {
         "kind": "function"
       },
       "imageCorners": {
@@ -30984,6 +31005,9 @@
         "kind": "function"
       },
       "imageForwardTransformation": {
+        "kind": "function"
+      },
+      "imageIdentify": {
         "kind": "function"
       },
       "imageKeypoints": {
@@ -31044,6 +31068,9 @@
         "kind": "function"
       },
       "imageSubtract": {
+        "kind": "function"
+      },
+      "imageSynthesize": {
         "kind": "function"
       },
       "imageTake": {
@@ -73070,6 +73097,9 @@
       "ImageDeconvolveOptions": {
         "kind": "type"
       },
+      "ImageDetection": {
+        "kind": "type"
+      },
       "ImageDisplacementsOptions": {
         "kind": "type"
       },
@@ -73125,6 +73155,12 @@
         "kind": "type"
       },
       "ImagePeriodogramOptions": {
+        "kind": "type"
+      },
+      "ImagePrediction": {
+        "kind": "type"
+      },
+      "ImageProviders": {
         "kind": "type"
       },
       "ImageResizeMethod": {
@@ -73592,6 +73628,9 @@
       "correlateND": {
         "kind": "function"
       },
+      "currentImage": {
+        "kind": "function"
+      },
       "curvatureFlowFilter": {
         "kind": "function"
       },
@@ -73862,6 +73901,9 @@
       "imageBinarize": {
         "kind": "function"
       },
+      "imageCases": {
+        "kind": "function"
+      },
       "imageClip": {
         "kind": "function"
       },
@@ -73869,6 +73911,9 @@
         "kind": "function"
       },
       "imageCompose": {
+        "kind": "function"
+      },
+      "imageContents": {
         "kind": "function"
       },
       "imageCorners": {
@@ -73908,6 +73953,9 @@
         "kind": "function"
       },
       "imageForwardTransformation": {
+        "kind": "function"
+      },
+      "imageIdentify": {
         "kind": "function"
       },
       "imageKeypoints": {
@@ -73968,6 +74016,9 @@
         "kind": "function"
       },
       "imageSubtract": {
+        "kind": "function"
+      },
+      "imageSynthesize": {
         "kind": "function"
       },
       "imageTake": {
@@ -74544,6 +74595,46 @@
         "kind": "function"
       },
       "yiqToRgb": {
+        "kind": "function"
+      }
+    }
+  },
+  "@danielsimonjr/mathts-algebra": {
+    ".": {
+      "LaurentPolynomial": {
+        "kind": "type"
+      },
+      "LaurentTerm": {
+        "kind": "type"
+      },
+      "addLaurent": {
+        "kind": "function"
+      },
+      "divideLaurentExact": {
+        "kind": "function"
+      },
+      "evaluateLaurent": {
+        "kind": "function"
+      },
+      "formatLaurent": {
+        "kind": "function"
+      },
+      "laurent": {
+        "kind": "function"
+      },
+      "multiplyLaurent": {
+        "kind": "function"
+      },
+      "quantumBinomial": {
+        "kind": "function"
+      },
+      "quantumFactorial": {
+        "kind": "function"
+      },
+      "quantumInteger": {
+        "kind": "function"
+      },
+      "subtractLaurent": {
         "kind": "function"
       }
     }

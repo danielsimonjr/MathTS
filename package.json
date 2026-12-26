@@ -27,6 +27,8 @@
     "statistics",
     "signal",
     "image",
+    "lean",
+    "algebra",
     "parallel",
     "workbook",
     "assembly",
@@ -38,6 +40,8 @@
     "bun": ">=1.4.2"
   },
   "scripts": {
+    "lean:build": "bun lean/tools/local.ts build",
+    "lean:test": "bun lean/tools/local.ts test",
     "build": "turbo run build",
     "build:wasm": "bun run --filter @danielsimonjr/mathts-wasm asbuild",
     "dev": "turbo run dev",

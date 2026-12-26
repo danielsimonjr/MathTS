@@ -34,4 +34,4 @@ greyDilation([3, 1, 4, 1, 5], { size: 3 }); // => [3,4,4,5,5]
 
 ## See Also
 
-[`greyErosion`](greyErosion.md) is the paired minimum, and [`imdilate`](../i-3/imdilate.md) is the MATLAB surface for strel objects.
+[`greyErosion`](greyErosion.md) is the paired minimum, and [`imdilate`](../i-4/imdilate.md) is the MATLAB surface for strel objects.

@@ -34,4 +34,4 @@ rationalfitnp([0, 1, 2, 3], [1, 1.5, 1.8, 2], 0.95, 1, 1).map((row) => row[0]); 
 
 ## See Also
 
-[`rationalfit`](rationalfit.md) is the base fit, and `rationalint` integrates the result.
+[`rationalfit`](rationalfit.md) is the base fit, and [`rationalint`](rationalint.md) integrates the result.

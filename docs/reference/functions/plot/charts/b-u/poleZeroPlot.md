@@ -41,4 +41,4 @@ poleZeroPlot(tf([1, 3], [1, 2, 5]), { poleZeroMarkers: ['dot', 'none'] }).starts
 
 ## See Also
 
-[`bodePlot`](bodePlot.md), [`nyquistPlot`](nyquistPlot.md) and [`nicholsPlot`](nicholsPlot.md) plot the response of the same models, and `pole` and `zero` compute the placements this plot draws.
+[`bodePlot`](bodePlot.md), [`nyquistPlot`](nyquistPlot.md) and [`nicholsPlot`](nicholsPlot.md) plot the response of the same models, and [`pole`](../../../functions/control/p-r/pole.md) and [`zero`](../../../functions/control/t-z/zero.md) compute the placements this plot draws.

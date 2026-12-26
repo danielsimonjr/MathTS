@@ -76,4 +76,4 @@ t.compose(TranslationTransform([1, -1])).apply([0, 0]); // => [3, -3]
 
 ## See Also
 
-`ScalingTransform` and `TranslationTransform` are the specialized constructors; `ReflectionTransform` and `ShearingTransform` build affine maps from geometric intent.
+[`ScalingTransform`](../q-t/ScalingTransform.md) and [`TranslationTransform`](../q-t/TranslationTransform.md) are the specialized constructors; [`ReflectionTransform`](../q-t/ReflectionTransform.md) and [`ShearingTransform`](../q-t/ShearingTransform.md) build affine maps from geometric intent.

@@ -34,4 +34,4 @@ dot([2, 4, 1], [2, 2, 3]); // => 15
 
 ## See Also
 
-[`multiply`](../../../arithmetic/arith-dispatch/m-s/multiply.md), `cross`, and [`createCtranspose`](createCtranspose.md).
+[`multiply`](../../../arithmetic/arith-dispatch/m-s/multiply.md), [`cross`](../../../functions/factories/a-c/cross.md), and [`createCtranspose`](createCtranspose.md).

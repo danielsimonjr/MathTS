@@ -34,7 +34,7 @@ Apply an operation chain and reduce to a single number, with the reduction on th
 ### Basic Examples
 
 ```ts
-// `await fuseUnaryChainReduceAsync(['sin', 'exp'], xs)` gives sum(exp(sin(x))), one scalar.
+await fuseUnaryChainReduceAsync(['sin', 'exp'], Float64Array.of(0)); // => 1
 ```
 
 ## See Also

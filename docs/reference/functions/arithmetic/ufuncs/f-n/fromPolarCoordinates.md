@@ -51,4 +51,4 @@ toPolarCoordinates(p); // => [2, 1]
 
 ## See Also
 
-`toPolarCoordinates`, `fromSphericalCoordinates`, and `angleVector`.
+[`toPolarCoordinates`](../t-v/toPolarCoordinates.md), [`fromSphericalCoordinates`](fromSphericalCoordinates.md), and [`angleVector`](../a-e/angleVector.md).

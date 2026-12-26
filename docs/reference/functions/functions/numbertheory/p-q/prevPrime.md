@@ -42,4 +42,4 @@ prevPrime(100); // => 97
 
 ## See Also
 
-`nextPrime` for the next prime above a value and `isPrime` for the primality test.
+[`nextPrime`](../../typed/n-1/nextPrime.md) for the next prime above a value and [`isPrime`](../../typed/i-1/isPrime.md) for the primality test.

@@ -48,4 +48,4 @@ acotd(Infinity); // => 0
 
 ## See Also
 
-`atand`, `acscd`, and the radian-based `acot`.
+[`atand`](atand.md), [`acscd`](acscd.md), and the radian-based [`acot`](acot.md).

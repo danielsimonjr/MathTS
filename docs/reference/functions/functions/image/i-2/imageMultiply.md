@@ -33,4 +33,4 @@ imageMultiply([[0.5, 0.9]], 2); // => [[1,1.8]]
 
 ## See Also
 
-[`imageAdd`](../i-1/imageAdd.md) and [`imageSubtract`](imageSubtract.md) run the other arithmetic.
+[`imageAdd`](../i-1/imageAdd.md) and [`imageSubtract`](../i-3/imageSubtract.md) run the other arithmetic.

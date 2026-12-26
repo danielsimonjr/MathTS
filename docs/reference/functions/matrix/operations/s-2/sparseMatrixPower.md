@@ -43,4 +43,4 @@ sparseMatrixPower(
 
 ## See Also
 
-[`sparseInv`](sparseInv.md) inverts the base, and `mpower`-style dense powers live in the bridge category.
+[`sparseInv`](sparseInv.md) inverts the base, and [`mpower`](../m/mpower.md)-style dense powers live in the bridge category.

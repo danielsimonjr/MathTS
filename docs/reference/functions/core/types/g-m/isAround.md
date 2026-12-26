@@ -43,4 +43,4 @@ isAround(null); // => false
 
 ## See Also
 
-`Around`, `isVectorAround`, and `MeanAround`.
+[`Around`](../a-f/Around.md), [`isVectorAround`](isVectorAround.md), and [`MeanAround`](MeanAround.md).

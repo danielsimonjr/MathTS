@@ -55,4 +55,4 @@ fix(3.212, 2); // => 3.21
 
 ## See Also
 
-`floor`, `ceil`, `round`, and `trunc`.
+[`floor`](floor.md), [`ceil`](ceil.md), [`round`](../m-s/round.md), and [`trunc`](../../ufuncs/t-v/trunc.md).

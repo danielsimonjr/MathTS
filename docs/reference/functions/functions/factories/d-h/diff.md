@@ -40,4 +40,4 @@ diff([
 
 ## See Also
 
-[`cumsum`](../a-c/cumsum.md) is the operation `diff` undoes, and [`mapSlices`](../m-r/mapSlices.md) applies any reduction along a dimension.
+[`cumsum`](../a-c/cumsum.md) is the operation [`diff`](diff.md) undoes, and [`mapSlices`](../m-r/mapSlices.md) applies any reduction along a dimension.

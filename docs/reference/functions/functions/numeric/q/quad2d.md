@@ -36,4 +36,4 @@ quad2d((x, y) => x + y, 0, 1, 0, 1).value; // => 0.999999999999994
 
 ## See Also
 
-`integral2` adds variable inner limits, `dblquad` is the SciPy-ordered form, and `cubature` subdivides N-D boxes directly.
+[`integral2`](../i/integral2.md) adds variable inner limits, [`dblquad`](../d/dblquad.md) is the SciPy-ordered form, and [`cubature`](../c-2/cubature.md) subdivides N-D boxes directly.

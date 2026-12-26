@@ -55,4 +55,4 @@ Math.acos(0.5) === acos(0.5); // => true
 
 ## See Also
 
-`cos`, `asin`, `atan`, and the degree-based variant `acosd`.
+[`cos`](../c-s/cos.md), [`asin`](asin.md), [`atan`](atan.md), and the degree-based variant [`acosd`](acosd.md).

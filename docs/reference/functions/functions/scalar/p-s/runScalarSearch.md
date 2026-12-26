@@ -33,11 +33,17 @@ Drives the scalar symbolic regression to its final result in one awaited call.
 
 ### Basic Examples
 
-In a caller that awaits the promise (the doc-test does not await yet, so this page carries no `ts` example):
-
 ```ts
-// const result = await runScalarSearch(problem, options);
-// String(result.expressions?.at(-1));
+const x = Float64Array.of(1, 2, 3);
+const result = await runScalarSearch(
+  { variables: ['x'], columns: [x], observed: x.map((v) => v * v) },
+  {
+    grammar: { variables: ['x'], binary: ['*'], unary: [], literals: [1], maxSize: 5 },
+    seed: 1,
+    maxEvaluations: 200,
+  }
+);
+result.front.at(-1).loss; // => 0
 ```
 
 ## See Also

@@ -45,4 +45,4 @@ tpaps(
 
 ## See Also
 
-`stmak` constructs the form, and `griddatan` interpolates without smoothing.
+[`stmak`](../s-3/stmak.md) constructs the form, and [`griddatan`](../g-h/griddatan.md) interpolates without smoothing.

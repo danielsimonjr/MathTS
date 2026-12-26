@@ -47,4 +47,4 @@ The inner rectangle `[1, 1]–[3, 2]` surfaces as a solid shape of area 2.
 
 ## See Also
 
-`rmholes` drops the holes instead; `ishole` classifies the boundaries.
+[`rmholes`](../p-t/rmholes.md) drops the holes instead; [`ishole`](ishole.md) classifies the boundaries.

@@ -63,4 +63,4 @@ min([5, 1, 4]); // => 1
 
 ## See Also
 
-`max`, `mean`, `median`, and `argmin`.
+[`max`](max.md), [`mean`](mean.md), [`median`](../../../statistics/api-bindings/b-s/median.md), and [`argmin`](../../../functions/typed/a-1/argmin.md).

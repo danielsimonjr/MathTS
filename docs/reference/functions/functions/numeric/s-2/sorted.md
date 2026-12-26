@@ -33,4 +33,4 @@ sorted([0, 1, 2], [0.5, 1.5]); // => [1, 2]
 
 ## See Also
 
-`spap2` and the knot builders are its consumers.
+[`spap2`](spap2.md) and the knot builders are its consumers.

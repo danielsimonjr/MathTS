@@ -34,4 +34,4 @@ readPrn('1 2 3\n4 5 6'); // => [[1, 2, 3], [4, 5, 6]]
 
 ## See Also
 
-`writePrn`, `readCsv`, and `writeCsv`.
+[`writePrn`](writePrn.md), [`readCsv`](readCsv.md), and [`writeCsv`](writeCsv.md).

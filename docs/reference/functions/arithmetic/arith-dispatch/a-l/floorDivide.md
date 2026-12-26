@@ -56,4 +56,4 @@ floorDivide(7n, 2n); // => 3n
 
 ## See Also
 
-`idivide`, `mod`, `quotient`, and `divide`.
+[`idivide`](../../ufuncs/f-n/idivide.md), [`mod`](../m-s/mod.md), [`quotient`](../../ufuncs/p-s/quotient.md), and [`divide`](divide.md).

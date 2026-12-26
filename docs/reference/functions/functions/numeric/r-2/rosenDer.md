@@ -33,4 +33,4 @@ rosenDer([1, 2]); // => [-400, 200]
 
 ## See Also
 
-[`rosen`](rosen.md) evaluates the function, `rosenHess` stacks second derivatives, and `gradientDescent` consumes gradients.
+[`rosen`](rosen.md) evaluates the function, [`rosenHess`](rosenHess.md) stacks second derivatives, and [`gradientDescent`](../g-h/gradientDescent.md) consumes gradients.

@@ -36,4 +36,4 @@ spap2(2, 3, [0, 1, 2, 3], [0, 1, 4, 9]).coefs; // => [2.7585815150877294e-17, -1
 
 ## See Also
 
-`spapi` interpolates instead, [`make_splrep`](../m/make_splrep.md) searches knots, and `fnbrk` reads the fit.
+[`spapi`](spapi.md) interpolates instead, [`make_splrep`](../m/make_splrep.md) searches knots, and [`fnbrk`](../f-2/fnbrk.md) reads the fit.

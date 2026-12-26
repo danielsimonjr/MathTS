@@ -40,4 +40,4 @@ boundedRegionQ(hyperplane([1, 0], 0)); // => false
 
 ## See Also
 
-`constantRegionQ`, `convexRegionQ`, and `halfPlane`.
+[`constantRegionQ`](../c/constantRegionQ.md), [`convexRegionQ`](../c/convexRegionQ.md), and [`halfPlane`](../g-h/halfPlane.md).

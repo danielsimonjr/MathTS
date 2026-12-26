@@ -34,4 +34,4 @@ weightedMedian([1, 2, 3, 4], [1, 1, 1, 1]); // => 2
 
 ## See Also
 
-[`weightedQuantile`](weightedQuantile.md) generalizes to any probability, and `median` is the unweighted form.
+[`weightedQuantile`](weightedQuantile.md) generalizes to any probability, and [`median`](../../api-bindings/b-s/median.md) is the unweighted form.

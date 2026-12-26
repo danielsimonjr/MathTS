@@ -38,4 +38,4 @@ scalarToEquationString(simplifyConstants(b.op('+', [b.symbol('x'), b.number(1)])
 
 ## See Also
 
-[`mutateConstant`](../g-n/mutateConstant.md) for the stochastic counterpart, and `evaluateScalar` for the folding evaluation itself.
+[`mutateConstant`](../g-n/mutateConstant.md) for the stochastic counterpart, and [`evaluateScalar`](../a-f/evaluateScalar.md) for the folding evaluation itself.

@@ -56,4 +56,4 @@ csc(0); // => Infinity
 
 ## See Also
 
-`sin`, `sec`, `cot`, and the degree-based variant `cscd`.
+[`sin`](sin.md), [`sec`](sec.md), [`cot`](cot.md), and the degree-based variant [`cscd`](cscd.md).

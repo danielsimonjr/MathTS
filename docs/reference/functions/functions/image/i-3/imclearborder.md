@@ -14,7 +14,7 @@
 imclearborder(image: NDImage, options?: BorderOptions): NDImage
 ```
 
-**See Also:** [`imextendedmax`](imextendedmax.md) · [`imextendedmin`](../i-4/imextendedmin.md) · [`imfill`](../i-4/imfill.md) · [`imhmax`](../i-4/imhmax.md) · [`imhmin`](../i-4/imhmin.md) · [`imimposemin`](../i-4/imimposemin.md) · [`imkeepborder`](../i-4/imkeepborder.md) · [`imreconstruct`](../i-4/imreconstruct.md)
+**See Also:** [`imextendedmax`](../i-4/imextendedmax.md) · [`imextendedmin`](../i-4/imextendedmin.md) · [`imfill`](../i-4/imfill.md) · [`imhmax`](../i-4/imhmax.md) · [`imhmin`](../i-4/imhmin.md) · [`imimposemin`](../i-4/imimposemin.md) · [`imkeepborder`](../i-4/imkeepborder.md) · [`imreconstruct`](../i-5/imreconstruct.md)
 <!-- END GENERATED -->
 
 Clears the structures that touch the image border (MATLAB `imclearborder`).

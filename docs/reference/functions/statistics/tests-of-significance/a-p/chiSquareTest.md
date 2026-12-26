@@ -36,13 +36,10 @@ Chi-square test of a count vector, or of the independence of a contingency table
 
 ### Basic Examples
 
-In a caller that awaits the promise:
-
 ```ts
-// const r = await chiSquareTest([10, 20, 30], [20, 20, 20]);
+const r = await chiSquareTest([10, 20, 30], [20, 20, 20]);
+r.statistic; // => 10
 ```
-
-That table gives `{ statistic: 10, pValue: 0.006737946999085475, degreesOfFreedom: 2 }`, and the 2D table [[10, 20], [30, 40]] runs the independence form.
 
 ## See Also
 

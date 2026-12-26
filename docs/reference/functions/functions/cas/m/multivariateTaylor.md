@@ -33,4 +33,4 @@ multivariateTaylor('x*y', ['x', 'y'], [1, 1], 1); // => '1 + 1*(x - 1) + 1*(y - 
 
 ## See Also
 
-[`taylor`](../t-z/taylor.md), `series`, [`AsymptoticDSolveValue`](../a-1/AsymptoticDSolveValue.md)
+[`taylor`](../t-z/taylor.md), [`series`](../s-1/series-2.md), [`AsymptoticDSolveValue`](../a-1/AsymptoticDSolveValue.md)

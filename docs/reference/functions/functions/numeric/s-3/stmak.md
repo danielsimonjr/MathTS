@@ -45,4 +45,4 @@ stmak(
 
 ## See Also
 
-`tpaps` of the same module fits this form to scattered data.
+[`tpaps`](../t-w/tpaps.md) of the same module fits this form to scattered data.

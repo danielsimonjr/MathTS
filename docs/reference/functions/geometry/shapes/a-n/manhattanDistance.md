@@ -42,4 +42,4 @@ minkowskiDistance(a, [4, 1, 8], 1); // equals manhattanDistance: 13
 
 ## See Also
 
-`minkowskiDistance` with `p = 1` reduces here; `chebyshevDistance` is the L∞ bound.
+[`minkowskiDistance`](minkowskiDistance.md) with `p = 1` reduces here; [`chebyshevDistance`](chebyshevDistance.md) is the L∞ bound.

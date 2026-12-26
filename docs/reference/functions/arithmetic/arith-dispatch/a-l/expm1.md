@@ -52,4 +52,4 @@ expm1(0); // => 0
 
 ## See Also
 
-`exp`, `log1p`, and `pow`.
+[`exp`](exp.md), [`log1p`](log1p.md), and [`pow`](../m-s/pow.md).

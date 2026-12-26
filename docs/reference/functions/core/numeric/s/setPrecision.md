@@ -50,4 +50,4 @@ numeratorDenominator(setPrecision(0.75, 4)); // => [3n, 4n]
 
 ## See Also
 
-`setAccuracy`, `precision`, and `digits`.
+[`setAccuracy`](setAccuracy.md), [`precision`](../a-r/precision.md), and [`digits`](../a-r/digits.md).

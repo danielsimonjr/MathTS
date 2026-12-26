@@ -36,4 +36,4 @@ rootResult((x) => [x[0] + x[1] - 3, x[0] + 2 * x[1] - 5], [1, 1]).x; // => [0.99
 
 ## See Also
 
-`fsolve` is the Mathcad dispatcher, `rootScalar` the scalar form, and the quasi-Newton solvers `broyden1`/`anderson` run bare.
+[`fsolve`](../f-2/fsolve.md) is the Mathcad dispatcher, [`rootScalar`](rootScalar.md) the scalar form, and the quasi-Newton solvers [`broyden1`](../b-1/broyden1.md)/[`anderson`](../a/anderson.md) run bare.

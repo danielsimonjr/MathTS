@@ -43,4 +43,4 @@ dirichletCharacter(5, 3, 4).re; // => 1
 
 ## See Also
 
-[`dirichletL`](dirichletL.md) for the associated L-function, `eulerPhi` for the number of characters, and [`primitiveRoot`](../p-q/primitiveRoot.md) for the cyclic structure used by the characters.
+[`dirichletL`](dirichletL.md) for the associated L-function, [`eulerPhi`](../../typed/e-1/eulerPhi.md) for the number of characters, and [`primitiveRoot`](../p-q/primitiveRoot.md) for the cyclic structure used by the characters.

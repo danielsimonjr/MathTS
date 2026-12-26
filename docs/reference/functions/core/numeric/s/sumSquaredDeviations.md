@@ -42,4 +42,4 @@ sumSquaredDeviations([5]); // => 0
 
 ## See Also
 
-[`stdFromSquaredDeviations`](stdFromSquaredDeviations.md) scales the root of this sum, [`sumSquaredDeviationsChecked`](sumSquaredDeviationsChecked.md) is the checked form, and `scaleForVariance` picks the exact power-of-2 scale for the caller.
+[`stdFromSquaredDeviations`](stdFromSquaredDeviations.md) scales the root of this sum, [`sumSquaredDeviationsChecked`](sumSquaredDeviationsChecked.md) is the checked form, and [`scaleForVariance`](scaleForVariance.md) picks the exact power-of-2 scale for the caller.

@@ -36,4 +36,4 @@ s.evaluate(3.5); // => 12.266071428571426
 
 ## See Also
 
-[`Binterp`](../b-1/Binterp.md) runs the same selection over a B-spline, [`DWS`](../d/DWS.md) reads the statistic, and `lspline` is the plain natural spline.
+[`Binterp`](../b-1/Binterp.md) runs the same selection over a B-spline, [`DWS`](../d/DWS.md) reads the statistic, and [`lspline`](../l-1/lspline.md) is the plain natural spline.

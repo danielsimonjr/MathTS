@@ -21,7 +21,7 @@ Terminates the worker pool the parallel statistics functions run on.
 
 ## Details
 
-- Waiting on `terminateStatistics()` stops the pool workers and frees their resources; the functions re-create the pool transparently on the next call.
+- Waiting on `terminateStatistics()` stops the pool workers and frees their resources; call `initializeStatistics()` before dispatching more work.
 - It returns `Promise<void>`.
 - The matching setup is [`initializeStatistics`](../i-p/initializeStatistics.md).
 
@@ -30,7 +30,8 @@ Terminates the worker pool the parallel statistics functions run on.
 ### Basic Examples
 
 ```ts
-initializeStatistics().then(() => terminateStatistics());
+await initializeStatistics();
+await terminateStatistics();
 ```
 
 ## See Also

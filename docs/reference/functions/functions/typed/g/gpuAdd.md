@@ -31,7 +31,8 @@ Matrix addition on the WebGPU backend, falling back to the CPU when no device or
 ```ts
 const A = new DenseMatrix([[1, 2]]);
 const B = new DenseMatrix([[3, 4]]);
-// `await gpuAdd(A, B)` gives a DenseMatrix of [[4, 6]].
+const result = await gpuAdd(A, B);
+result.toArray(); // => [[4,6]]
 ```
 
 ## See Also

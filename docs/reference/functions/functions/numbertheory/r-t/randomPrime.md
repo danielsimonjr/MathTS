@@ -46,4 +46,4 @@ randomPrime([20, 30], { seed: 3 }); // => 29
 
 ## See Also
 
-[`primes`](../p-q/primes.md) for all primes in a range, `isPrime` for the primality test, and `nextPrime` for a deterministic next prime.
+[`primes`](../p-q/primes.md) for all primes in a range, [`isPrime`](../../typed/i-1/isPrime.md) for the primality test, and [`nextPrime`](../../typed/n-1/nextPrime.md) for a deterministic next prime.

@@ -49,4 +49,4 @@ boole([true, true, false]).reduce((a, b) => a + b, 0); // => 2
 
 ## See Also
 
-`unitize`, `heaviside`, and `boolean`.
+[`unitize`](../t-v/unitize.md), [`heaviside`](../f-n/heaviside.md), and [`boolean`](../../../functions/factories/a-c/boolean.md).

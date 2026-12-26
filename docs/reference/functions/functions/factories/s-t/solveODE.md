@@ -43,4 +43,4 @@ In a caller that reads the returned object directly:
 
 ## See Also
 
-[`diff`](../d-h/diff.md) is the discrete difference the step control replaces, and `linsolve` closes the linear systems inside the implicit variants.
+[`diff`](../d-h/diff.md) is the discrete difference the step control replaces, and [`linsolve`](../../typed/l-3/linsolve.md) closes the linear systems inside the implicit variants.

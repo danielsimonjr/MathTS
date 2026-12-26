@@ -49,4 +49,4 @@ nthRoot(16, 4); // => 2
 
 ## See Also
 
-`nthRoot`, `createSqrt`, `createCbrt`, and `createPow`.
+[`nthRoot`](../../arith-dispatch/m-s/nthRoot.md), [`createSqrt`](createSqrt.md), [`createCbrt`](createCbrt.md), and [`createPow`](createPow.md).

@@ -45,4 +45,4 @@ dot3D(c, [0, 1, 0]); // => 0
 
 ## See Also
 
-`dot3D` measures the angle; `vec3Cross` (root category) is the out-first kernel form.
+[`dot3D`](dot3D.md) measures the angle; [`vec3Cross`](<../../(root)/l-v/vec3Cross.md>) (root category) is the out-first kernel form.

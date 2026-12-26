@@ -51,4 +51,4 @@ realsqrt(2) ** 2; // => 2.0000000000000004
 
 ## See Also
 
-`sqrt`, `realpow`, and `reallog`.
+[`sqrt`](../../arith-dispatch/m-s/sqrt.md), [`realpow`](realpow.md), and [`reallog`](reallog.md).

@@ -50,4 +50,4 @@ semidefiniteOptimization(
 
 ## See Also
 
-[`conicOptimization`](../c-1/conicOptimization.md) names the cones in Wolfram style, and `secondOrderConeOptimization` carries the quadratic-cone front end.
+[`conicOptimization`](../c-1/conicOptimization.md) names the cones in Wolfram style, and [`secondOrderConeOptimization`](secondOrderConeOptimization.md) carries the quadratic-cone front end.

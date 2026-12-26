@@ -36,4 +36,4 @@ frontToLatexTable([{ complexity: 1, loss: 0.5, score: 0, item: scalar.symbol('x'
 
 ## See Also
 
-`frontToJson`, `scalar`, and `unitTable`.
+[`frontToJson`](frontToJson.md), `scalar`, and [`unitTable`](unitTable.md).

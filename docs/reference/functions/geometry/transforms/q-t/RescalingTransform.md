@@ -56,4 +56,4 @@ Omitting `to` maps straight onto the unit box.
 
 ## See Also
 
-`ScalingTransform` scales about a point without offset; `AffineTransform` is the general form.
+[`ScalingTransform`](ScalingTransform.md) scales about a point without offset; [`AffineTransform`](../a-p/AffineTransform.md) is the general form.

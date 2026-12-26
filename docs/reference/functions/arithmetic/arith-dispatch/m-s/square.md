@@ -53,4 +53,4 @@ square(5n); // => 25n
 
 ## See Also
 
-`sqrt`, `cube`, `multiply`, and `pow`.
+[`sqrt`](sqrt.md), [`cube`](../a-l/cube.md), [`multiply`](multiply.md), and [`pow`](pow.md).

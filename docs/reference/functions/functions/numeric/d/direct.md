@@ -48,4 +48,4 @@ direct((x) => (x[0] - 1.5) * (x[0] - 1.5) + 1, [[-5, 5]]).x; // => [1.4999407271
 
 ## See Also
 
-[`basinhopping`](../b-1/basinhopping.md) is the stochastic counterpart, and `shgo` runs simplicial homotopies over the same boxes.
+[`basinhopping`](../b-1/basinhopping.md) is the stochastic counterpart, and [`shgo`](../s-1/shgo.md) runs simplicial homotopies over the same boxes.

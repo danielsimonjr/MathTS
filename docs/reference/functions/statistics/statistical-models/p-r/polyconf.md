@@ -35,4 +35,4 @@ const r = polyconf([1, 2], 3);
 
 ## See Also
 
-`polyfit` (functions-root records) produce the `S` structure.
+[`polyfit`](../../../functions/typed/p-2/polyfit-2.md) (functions-root records) produce the `S` structure.

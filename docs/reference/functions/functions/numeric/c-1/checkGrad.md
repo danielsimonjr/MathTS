@@ -50,4 +50,4 @@ checkGrad(
 
 ## See Also
 
-[`checkGradients`](checkGradients.md) reports a structured per-entry comparison, and [`checkGrad`]'s consumers `fminunc` and `bfgs` both accept analytic gradients.
+[`checkGradients`](checkGradients.md) reports a structured per-entry comparison, and [`checkGrad`]'s consumers [`fminunc`](../f-2/fminunc.md) and [`bfgs`](../b-1/bfgs.md) both accept analytic gradients.

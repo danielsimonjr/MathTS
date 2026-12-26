@@ -45,4 +45,4 @@ standardize([
 
 ## See Also
 
-`zscore` standardizes with the population standard deviation.
+[`zscore`](../../../statistics/descriptive-measures/w-z/zscore.md) standardizes with the population standard deviation.

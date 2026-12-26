@@ -36,4 +36,4 @@ optimeq(2).size; // => [2]
 
 ## See Also
 
-`optimvar` builds the variables the constraints compare, and `optimproblem` collects the array into a program.
+[`optimvar`](optimvar.md) builds the variables the constraints compare, and [`optimproblem`](optimproblem.md) collects the array into a program.

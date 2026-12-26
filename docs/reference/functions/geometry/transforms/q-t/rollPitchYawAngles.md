@@ -47,4 +47,4 @@ rollPitchYawAngles([
 
 ## See Also
 
-`quaternionToEuler` extracts body-fixed ZYX angles; `quaternionFromRotationMatrix` recovers a quaternion.
+[`quaternionToEuler`](quaternionToEuler.md) extracts body-fixed ZYX angles; [`quaternionFromRotationMatrix`](quaternionFromRotationMatrix.md) recovers a quaternion.

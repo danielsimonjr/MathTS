@@ -33,7 +33,11 @@ Eigenvector centrality scores per node.
 ### Basic Examples
 
 ```ts
-// `await eigenvectorCentrality([[0, 1], [1, 0]])` resolves to the dominant-eigenvector scores.
+const scores = await eigenvectorCentrality([
+  [0, 1],
+  [1, 0],
+]);
+Array.from(scores.centrality); // => [0.7071067811865476, 0.7071067811865476]
 ```
 
 ## See Also

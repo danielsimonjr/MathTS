@@ -44,4 +44,4 @@ confint(fitCurve([0, 1, 2, 3], [0, 1, 4, 9], 'poly2'))[0].length; // => 3
 
 ## See Also
 
-[`predint`](../p/predint.md) bounds the next observation, [`confidence`](confidence.md) is the Mathcad form over raw parameters, and `sfit` holds a surface fit object.
+[`predint`](../p/predint.md) bounds the next observation, [`confidence`](confidence.md) is the Mathcad form over raw parameters, and [`sfit`](../s-1/sfit.md) holds a surface fit object.

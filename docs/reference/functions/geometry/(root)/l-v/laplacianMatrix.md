@@ -66,4 +66,4 @@ Every row of a Laplacian sums to `0`; the all-ones vector is an eigenvector with
 
 ## See Also
 
-Eigen-analysis of the result uses the `eigs` of `@danielsimonjr/mathts-matrix`.
+Eigen-analysis of the result uses the [`eigs`](../../../functions/factories/d-h/eigs.md) of `@danielsimonjr/mathts-matrix`.

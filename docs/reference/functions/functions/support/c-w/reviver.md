@@ -34,4 +34,4 @@ JSON.parse(JSON.stringify(parse('2 + x')), reviver).evaluate({ x: 3 }); // => 5
 
 ## See Also
 
-`parse`, `evaluate`, and `frontToJson`.
+[`parse`](parse.md), [`evaluate`](evaluate.md), and [`frontToJson`](frontToJson.md).

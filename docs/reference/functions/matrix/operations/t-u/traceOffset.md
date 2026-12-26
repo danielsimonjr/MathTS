@@ -53,4 +53,4 @@ traceOffset(
 
 ## See Also
 
-`trace` in the bridge category is the main-diagonal entry, and [`diagsvd`](../d/diagsvd.md)-style routines build the diagonals it reads.
+[`trace`](../../../functions/factories/s-t/trace.md) in the bridge category is the main-diagonal entry, and [`diagsvd`](../d/diagsvd.md)-style routines build the diagonals it reads.

@@ -45,4 +45,4 @@ boundingBox([[1, 1]]); // => { min: [1, 1], max: [1, 1] }
 
 ## See Also
 
-`convexHull` bounds the points more tightly; `boundingBox`-style queries on meshes go through `regionBounds` (regions).
+[`convexHull`](convexHull.md) bounds the points more tightly; [`boundingBox`](boundingBox.md)-style queries on meshes go through [`regionBounds`](../../regions/r-1/regionBounds.md) (regions).

@@ -37,4 +37,4 @@ lsqBounded([[1], [2], [1]], [3, 5, 4], [2], [1]); // => { x: [1], residual: 4.69
 
 ## See Also
 
-[`lsqLinear`](lsqLinear.md) is the trust-region variant with the same constraints, and `nnls` drops the upper bounds.
+[`lsqLinear`](lsqLinear.md) is the trust-region variant with the same constraints, and [`nnls`](../n/nnls.md) drops the upper bounds.

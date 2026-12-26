@@ -37,4 +37,4 @@ Grubbs([199.31, 199.53, 200.19, 200.82, 201.92, 201.95, 202.18, 245.57]); // => 
 
 ## See Also
 
-`GrubbsClassic` tests one point, [`ThreeSigma`](../t-w/ThreeSigma.md) applies the cruder sigma rule, and the `statistics` package computes the t quantiles it uses.
+[`GrubbsClassic`](GrubbsClassic.md) tests one point, [`ThreeSigma`](../t-w/ThreeSigma.md) applies the cruder sigma rule, and the `statistics` package computes the t quantiles it uses.

@@ -26,16 +26,15 @@ Parallel async sibling of the Theil-Sen slope estimator.
 ## Details
 
 - The pairwise slopes of all point pairs dispatch in bands through the pool once the length reaches the threshold; their median is the slope, and the result is bit-identical with the synchronous estimator.
-- The result is a promise for a number (or `NaN` on degenerate input).
+- The result is a promise for an object containing the slope and intercept.
 
 ## Examples
 
 ### Basic Examples
 
-In a caller that awaits the promise:
-
 ```ts
-// const slope = await parallelTheilSen([1, 2, 3], [2, 4, 6]);
+const slope = await parallelTheilSen([1, 2, 3], [2, 4, 6]);
+slope; // => { slope: 2, intercept: 0 }
 ```
 
 All pairwise slopes of that line are 2, so the median slope is 2.

@@ -43,4 +43,4 @@ h.area; // => 8
 
 ## See Also
 
-`delaunayn` and `voronoin` are the other MATLAB-parity wrappers; `ConvexHull` (class, no page) and `convexHull` (hulls-tessellation) are the structured engines.
+[`delaunayn`](delaunayn.md) and [`voronoin`](voronoin.md) are the other MATLAB-parity wrappers; `ConvexHull` (class, no page) and [`convexHull`](../../hulls-tessellation/a-v/convexHull.md) (hulls-tessellation) are the structured engines.

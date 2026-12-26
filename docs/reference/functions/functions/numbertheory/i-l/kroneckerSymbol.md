@@ -43,4 +43,4 @@ kroneckerSymbol(-1, -1); // => -1
 
 ## See Also
 
-[`legendreSymbol`](legendreSymbol.md) for prime moduli, `jacobiSymbol` for positive odd moduli, and [`sqrtMod`](../r-t/sqrtMod.md) for square roots modulo a prime.
+[`legendreSymbol`](legendreSymbol.md) for prime moduli, [`jacobiSymbol`](../../typed/j/jacobiSymbol.md) for positive odd moduli, and [`sqrtMod`](../r-t/sqrtMod.md) for square roots modulo a prime.

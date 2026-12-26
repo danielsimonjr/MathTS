@@ -39,4 +39,4 @@ crossingPolygon([
 
 ## See Also
 
-`Polygon`, `windingPolygon`, and `crossingCount`.
+[`Polygon`](../o-p/Polygon.md), [`windingPolygon`](../t-y/windingPolygon.md), and [`crossingCount`](crossingCount.md).

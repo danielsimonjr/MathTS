@@ -54,4 +54,4 @@ vec(1, 2, 9); // => [1, 3, 5, 7, 9]
 
 ## See Also
 
-[`Span`](../s-1/Span.md) slices existing lists, and `range`-style helpers in `functions` count steps differently.
+[`Span`](../s-1/Span.md) slices existing lists, and [`range`](../../../functions/factories/m-r/range.md)-style helpers in `functions` count steps differently.

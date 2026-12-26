@@ -42,4 +42,4 @@ isFraction({ numerator: 1n, denominator: 2n }); // => false
 
 ## See Also
 
-`isBigNumber`, `isComplex`, and `numeratorDenominator`.
+[`isBigNumber`](../../factory-substrate/c-r/isBigNumber.md), [`isComplex`](../../../functions/shared/i/isComplex.md), and [`numeratorDenominator`](../../numeric/a-r/numeratorDenominator.md).

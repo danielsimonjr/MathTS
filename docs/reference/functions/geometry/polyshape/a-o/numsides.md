@@ -47,4 +47,4 @@ numsides(hex); // => 6
 
 ## See Also
 
-`numboundaries` counts boundaries, not sides; `boundary` returns each boundary's vertex cycle.
+[`numboundaries`](numboundaries.md) counts boundaries, not sides; [`boundary`](boundary.md) returns each boundary's vertex cycle.

@@ -41,4 +41,4 @@ isQuantityVariable(Quantity(1, 'm')); // => false
 
 ## See Also
 
-`QuantityVariable`, `MixedMagnitude`, and `symbolicUnits`.
+[`QuantityVariable`](../n-r/QuantityVariable.md), [`MixedMagnitude`](MixedMagnitude.md), and [`symbolicUnits`](../s-v/symbolicUnits.md).

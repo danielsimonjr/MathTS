@@ -44,4 +44,4 @@ finiteDifferenceCoefficients(2, [0, 1, 2]); // => [1, -2, 1]
 
 ## See Also
 
-`gradient-nd` and the `differentiate` family are the consumers of these weights, and `newtonCotes` builds quadrature instead of differentiation weights.
+`gradient-nd` and the [`differentiate`](../d/differentiate.md) family are the consumers of these weights, and [`newtonCotes`](../n/newtonCotes.md) builds quadrature instead of differentiation weights.

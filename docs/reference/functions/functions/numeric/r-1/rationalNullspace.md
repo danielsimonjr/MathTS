@@ -40,4 +40,4 @@ r.rank; // => 1
 
 ## See Also
 
-The matrix package's `nullspace` runs in floats, and `Fraction` of the core carries the exact type these vectors use.
+The matrix package's [`nullspace`](../../typed/n-2/nullspace.md) runs in floats, and `Fraction` of the core carries the exact type these vectors use.

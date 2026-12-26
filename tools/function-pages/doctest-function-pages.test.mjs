@@ -22,6 +22,7 @@ import * as trig from '@danielsimonjr/mathts-trigonometry';
 import * as trigInternal from '@danielsimonjr/mathts-trigonometry/internal';
 import * as geo from '@danielsimonjr/mathts-geometry';
 import * as geoInternal from '@danielsimonjr/mathts-geometry/internal';
+import * as algebra from '@danielsimonjr/mathts-algebra';
 import * as arithmetic from '@danielsimonjr/mathts-arithmetic';
 import * as autograd from '@danielsimonjr/mathts-autograd';
 import { Tensor } from '@danielsimonjr/mathts-tensor';
@@ -236,11 +237,10 @@ function pageScopeFor(rel) {
  * names its declaring package, and that package's root exports win over the base scope, so
  * two packages that export the same name (geometry's shape `area`, the control `step` and
  * the plot `step`; the statistics `histogram` and the plot `histogram`) each keep working
- * examples. Only the plot surface overrides today: its wave-7 pages are the first pages of
- * names a base-scope surface already exports, and the earlier pages stay written against
- * the base scope.
+ * examples. Algebra adds its own package-only exports, and plot overrides names that
+ * other packages export in the base scope.
  */
-const packageSurfaces = { plot };
+const packageSurfaces = { algebra, plot };
 
 /**
  * The example scope of one page: the page's base scope (the workbook scope for a workbook
@@ -415,7 +415,7 @@ function endsIncomplete(text) {
  * @param {string} label - The page path for error messages.
  * @param {string[]} failures - Accumulated failure strings.
  */
-export function runBlock(block, label, failures, pageScope = scope) {
+export async function runBlock(block, label, failures, pageScope = scope) {
   // Prettier wraps a method chain with the `.` on the next line. Join that continuation to
   // the statement before it, as with a bracket-wrapped call.
   const lines = [];
@@ -455,8 +455,9 @@ export function runBlock(block, label, failures, pageScope = scope) {
     throw new SyntaxError(`${label}: example statement starting at line ${startLine} is left open`);
   }
 
-  const runner = new Function('__scope', '__check', `with (__scope) {\n${body.join('\n')}\n}`);
-  runner(pageScope, (actual, expectedLiteral, loc) => {
+  const AsyncFunction = Object.getPrototypeOf(async () => {}).constructor;
+  const runner = new AsyncFunction('__scope', '__check', `with (__scope) {\n${body.join('\n')}\n}`);
+  await runner(pageScope, (actual, expectedLiteral, loc) => {
     const expected = parseExpected(expectedLiteral);
     if (!approxEqual(actual, expected)) {
       failures.push(`${loc}: ${format(actual)} !== ${format(expected)}`);
@@ -464,15 +465,36 @@ export function runBlock(block, label, failures, pageScope = scope) {
   });
 }
 
-test('every function-page example matches its // => value', () => {
+test('every function-page example matches its // => value', async () => {
   const pages = discoverPages(PAGES_ROOT);
   assert.ok(pages.length > 0, 'no function pages found under docs/reference/functions');
 
   const failures = [];
+  // These examples deliberately shut down the shared pool. Run them last so
+  // subsequent dispatch examples still see a fresh, lazily initialized pool.
+  const lifecycle = [];
   for (const page of pages) {
     const md = readFileSync(page, 'utf8');
     const rel = relative(PAGES_ROOT, page).replace(/\\/g, '/');
-    for (const block of extractTsBlocks(md)) runBlock(block, rel, failures, scopeFor(rel));
+    const blocks = extractTsBlocks(md);
+    if (/\):\s*Promise</.test(md.split(END, 1)[0])) {
+      const name = md.split('\n', 1)[0].slice(2).trim();
+      const call = new RegExp(`\\bawait\\s+${name}\\s*\\(`);
+      assert.ok(
+        blocks.some((block) => call.test(block.replace(/\/\/.*$/gm, ''))),
+        `${rel}: expected a runnable example awaiting ${name}`
+      );
+    }
+    for (const block of blocks) {
+      if (/await terminate(?:Statistics|Signal|ParallelMatrix|Pool)\(/.test(block)) {
+        lifecycle.push({ block, rel });
+      } else {
+        await runBlock(block, rel, failures, scopeFor(rel));
+      }
+    }
+  }
+  for (const { block, rel } of lifecycle) {
+    await runBlock(block, rel, failures, scopeFor(rel));
   }
 
   assert.deepEqual(failures, [], `${failures.length} doc-test failure(s)`);
@@ -546,9 +568,10 @@ test('every relative Markdown link inside a page resolves with exact case', () =
   for (const page of discoverPages(PAGES_ROOT)) {
     const md = readFileSync(page, 'utf8');
     const rel = relative(PAGES_ROOT, page).replace(/\\/g, '/');
-    for (const match of md.matchAll(/\]\(([^)#]+\.md)\)/g)) {
-      if (!targetExistsExactCase(dirname(page), match[1])) {
-        failures.push(`${rel} -> ${match[1]}`);
+    for (const match of md.matchAll(/\]\((?:<([^>\n#]+\.md)>|([^\n)#]+\.md))\)/g)) {
+      const target = match[1] ?? match[2];
+      if (!targetExistsExactCase(dirname(page), target)) {
+        failures.push(`${rel} -> ${target}`);
       }
     }
   }
@@ -572,8 +595,24 @@ test('the exact-case link check rejects a case-only mismatch', () => {
   assert.ok(!targetExistsExactCase(pageDir, '../..//no-such-page.md'), 'missing page is rejected');
 });
 
-test('a Prettier-wrapped operator continues on the next line', () => {
+test('a Prettier-wrapped operator continues on the next line', async () => {
   const failures = [];
-  runBlock('const x = [1, 2];\nx[0] + x[1] ===\n  3; // => true', 'wrap-test', failures);
+  await runBlock('const x = [1, 2];\nx[0] + x[1] ===\n  3; // => true', 'wrap-test', failures);
   assert.deepEqual(failures, []);
+});
+
+test('async examples await setup and check the resolved value', async () => {
+  const failures = [];
+  await runBlock(
+    'const x = await Promise.resolve(2);\nawait Promise.resolve(x + 1); // => 3',
+    'await',
+    failures
+  );
+  assert.deepEqual(failures, []);
+  await runBlock('await Promise.resolve(2); // => 4', 'await', failures);
+  assert.deepEqual(failures, ['await:1: 2 !== 4']);
+  await assert.rejects(
+    runBlock("await Promise.reject(new Error('bad example'));", 'await', failures),
+    /bad example/
+  );
 });

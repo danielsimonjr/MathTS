@@ -16,7 +16,7 @@ imadd(a: NDImage, b: NDImage | number, options?: ImageArithmeticOptions): NDImag
 imadd(a: number, b: NDImage, options?: ImageArithmeticOptions): NDImage
 ```
 
-**See Also:** [`imabsdiff`](imabsdiff.md) · [`imapplymatrix`](../i-3/imapplymatrix.md) · [`imcomplement`](../i-3/imcomplement.md) · [`imdivide`](../i-3/imdivide.md) · [`imlincomb`](../i-4/imlincomb.md) · [`immultiply`](../i-4/immultiply.md) · [`imsubtract`](../i-5/imsubtract.md) · [`intlut`](../i-5/intlut.md)
+**See Also:** [`imabsdiff`](imabsdiff.md) · [`imapplymatrix`](../i-3/imapplymatrix.md) · [`imcomplement`](../i-3/imcomplement.md) · [`imdivide`](../i-4/imdivide.md) · [`imlincomb`](../i-4/imlincomb.md) · [`immultiply`](../i-4/immultiply.md) · [`imsubtract`](../i-5/imsubtract.md) · [`intlut`](../i-5/intlut.md)
 <!-- END GENERATED -->
 
 Adds two images (or an image and a scalar) elementwise (MATLAB `imadd`).
@@ -54,4 +54,4 @@ imadd([[250, 250]], [[10, 10]], { dtype: 'uint8' }); // => [[255,255]]
 
 ## See Also
 
-[`imsubtract`](../i-5/imsubtract.md), [`immultiply`](../i-4/immultiply.md), [`imdivide`](../i-3/imdivide.md), and the multi-term [`imlincomb`](../i-4/imlincomb.md) run the same saturation rules.
+[`imsubtract`](../i-5/imsubtract.md), [`immultiply`](../i-4/immultiply.md), [`imdivide`](../i-4/imdivide.md), and the multi-term [`imlincomb`](../i-4/imlincomb.md) run the same saturation rules.

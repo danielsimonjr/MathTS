@@ -36,4 +36,4 @@ meshCellCount(cantorMesh(2)); // => [8, 4]
 
 ## See Also
 
-`mengerMesh`, `sierpinskiMesh`, and `kochCurve`.
+[`mengerMesh`](../m-n/mengerMesh.md), [`sierpinskiMesh`](../s/sierpinskiMesh.md), and [`kochCurve`](../i-l/kochCurve.md).

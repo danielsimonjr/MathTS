@@ -42,4 +42,4 @@ m; // => [2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0, 1, 2, 3, 1]
 
 ## See Also
 
-`mat4Decompose` splits a matrix back into position, quaternion and scale; `mat4Multiply` composes two matrices.
+[`mat4Decompose`](mat4Decompose.md) splits a matrix back into position, quaternion and scale; [`mat4Multiply`](mat4Multiply.md) composes two matrices.

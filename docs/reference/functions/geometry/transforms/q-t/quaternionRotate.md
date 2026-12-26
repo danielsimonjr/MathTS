@@ -49,4 +49,4 @@ Rotation preserves length.
 
 ## See Also
 
-`quatRotate` (root category) is the in-place kernel form; `rotateVector3D` (shapes) is the axis-angle form.
+[`quatRotate`](<../../(root)/l-v/quatRotate.md>) (root category) is the in-place kernel form; [`rotateVector3D`](../../shapes/p-x/rotateVector3D.md) (shapes) is the axis-angle form.

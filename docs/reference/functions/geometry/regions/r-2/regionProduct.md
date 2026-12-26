@@ -36,4 +36,4 @@ rp.measure(); // => 3.1415926535897927
 
 ## See Also
 
-`parametricRegion`, `regionConvert`, and `parallelepiped`.
+[`parametricRegion`](../o-p/parametricRegion.md), [`regionConvert`](../r-1/regionConvert.md), and [`parallelepiped`](../o-p/parallelepiped.md).

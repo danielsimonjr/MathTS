@@ -52,4 +52,4 @@ hypotElementwise(1e200, 1e200) / 1e200; // => 1.4142135623730951
 
 ## See Also
 
-`hypot`, `norm`, and `sqrt`.
+[`hypot`](../../../trigonometry/trig-dispatch/c-s/hypot.md), [`norm`](../../arith-dispatch/m-s/norm.md), and [`sqrt`](../../arith-dispatch/m-s/sqrt.md).

@@ -76,4 +76,4 @@ divide(5, 2); // => 2.5
 
 ## See Also
 
-`divide`, `createMultiply`, and `createInv`.
+[`divide`](../../arith-dispatch/a-l/divide.md), `createMultiply`, and `createInv`.

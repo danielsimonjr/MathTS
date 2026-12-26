@@ -35,4 +35,4 @@ rootsJacobi(3, 0.5, 0.5).nodes; // => [-0.7071067811865477, -1.348317467665882e-
 
 ## See Also
 
-`rootsLegendre` is the plain case, and `rootsGegenbauer` fixes `alpha = beta`.
+[`rootsLegendre`](rootsLegendre.md) is the plain case, and [`rootsGegenbauer`](rootsGegenbauer.md) fixes `alpha = beta`.

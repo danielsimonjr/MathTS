@@ -129,6 +129,7 @@ Generated index of every function in this category. See
 - [`findiis`](f-1/findiis.md)
 - [`findindex`](f-1/findindex.md)
 - [`finiteDifferenceCoefficients`](f-1/finiteDifferenceCoefficients.md)
+- [`finiteTimeLyapunovExponent`](f-1/finiteTimeLyapunovExponent.md)
 - [`fitCurve`](f-1/fitCurve.md)
 - [`fitSurface`](f-1/fitSurface.md)
 - [`fitnlm`](f-1/fitnlm.md)
@@ -144,10 +145,10 @@ Generated index of every function in this category. See
 - [`fminSlsqp`](f-1/fminSlsqp.md)
 - [`fminTnc`](f-1/fminTnc.md)
 - [`fminbnd`](f-1/fminbnd.md)
-- [`fmincon`](f-1/fmincon.md)
 
 ## f-2
 
+- [`fmincon`](f-2/fmincon.md)
 - [`fminimax`](f-2/fminimax.md)
 - [`fminsearch`](f-2/fminsearch.md)
 - [`fminunc`](f-2/fminunc.md)

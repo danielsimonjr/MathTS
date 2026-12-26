@@ -40,4 +40,4 @@ r.spl.evaluate(1.5); // => [0.49889097642417646, -1.2367904529940854]
 
 ## See Also
 
-[`make_splrep`](make_splrep.md) fits scalar data, and `splprep` of the same module exposes the FITPACK naming.
+[`make_splrep`](make_splrep.md) fits scalar data, and [`splprep`](../s-3/splprep.md) of the same module exposes the FITPACK naming.

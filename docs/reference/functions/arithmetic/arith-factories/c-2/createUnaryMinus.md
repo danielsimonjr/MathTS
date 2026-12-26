@@ -50,4 +50,4 @@ unaryMinus(true); // => -1
 
 ## See Also
 
-`unaryMinus`, `createUnaryPlus`, `createSubtract`, and `createSign`.
+[`unaryMinus`](../../arith-dispatch/t-v/unaryMinus.md), [`createUnaryPlus`](createUnaryPlus.md), [`createSubtract`](../c-1/createSubtract.md), and [`createSign`](../c-1/createSign.md).

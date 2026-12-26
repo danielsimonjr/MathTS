@@ -46,4 +46,4 @@ checkUnits('m / s == km').reason;
 
 ## See Also
 
-`symbolicUnits`, `separateUnits`, and `unitInfo`.
+[`symbolicUnits`](../s-v/symbolicUnits.md), [`separateUnits`](../s-v/separateUnits.md), and [`unitInfo`](../s-v/unitInfo.md).

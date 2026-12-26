@@ -53,4 +53,4 @@ equal(new Fraction(1, 2), new Fraction(2, 4)); // => true
 
 ## See Also
 
-`compare`, `smallerEq`, `largerEq`, and `unequal`.
+[`compare`](compare.md), [`smallerEq`](../m-s/smallerEq.md), [`largerEq`](largerEq.md), and [`unequal`](../../../functions/typed/u-v/unequal.md).

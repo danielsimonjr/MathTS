@@ -43,4 +43,4 @@ solve(0, 1).x; // => [0]
 
 ## See Also
 
-[`convexOptimization`](../c-1/convexOptimization.md) solves one member, and `robustConvexOptimization` hedges the parameters instead.
+[`convexOptimization`](../c-1/convexOptimization.md) solves one member, and [`robustConvexOptimization`](../r-1/robustConvexOptimization.md) hedges the parameters instead.

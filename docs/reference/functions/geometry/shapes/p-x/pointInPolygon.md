@@ -59,4 +59,4 @@ pointInPolygon([1, 1.5], notch); // => true
 
 ## See Also
 
-`inpolygon` (polyshape) is the MATLAB-parity point query with boundary status; `polygonIsConvex` classifies the outline.
+[`inpolygon`](../../polyshape/a-o/inpolygon.md) (polyshape) is the MATLAB-parity point query with boundary status; [`polygonIsConvex`](../../polygons-predicates/a-p/polygonIsConvex.md) classifies the outline.

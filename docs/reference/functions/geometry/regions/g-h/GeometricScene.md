@@ -60,4 +60,4 @@ Math.abs(
 
 ## See Also
 
-`FindGeometricConjectures`, `geometricStep`, and `geometricTest`.
+[`FindGeometricConjectures`](../d-f/FindGeometricConjectures.md), [`geometricStep`](geometricStep.md), and [`geometricTest`](geometricTest.md).

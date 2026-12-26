@@ -44,4 +44,4 @@ For this unit quaternion the inverse is exactly the conjugate.
 
 ## See Also
 
-`quaternionNormalize` and `quaternionConjugate` compose into the same arithmetic for unit inputs; `quatConjugate` (root category) is the out-first kernel form.
+[`quaternionNormalize`](quaternionNormalize.md) and [`quaternionConjugate`](quaternionConjugate.md) compose into the same arithmetic for unit inputs; [`quatConjugate`](<../../(root)/l-v/quatConjugate.md>) (root category) is the out-first kernel form.

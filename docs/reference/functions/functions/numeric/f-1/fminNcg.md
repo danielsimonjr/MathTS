@@ -41,4 +41,4 @@ r.x; // => [2.000000000010439, -0.9999999999868854]
 
 ## See Also
 
-[`fminCg`](fminCg.md) drops the Hessian, [`bfgs`](../b-1/bfgs.md) approximates it, and `fmincon` adds constraints.
+[`fminCg`](fminCg.md) drops the Hessian, [`bfgs`](../b-1/bfgs.md) approximates it, and [`fmincon`](../f-2/fmincon.md) adds constraints.

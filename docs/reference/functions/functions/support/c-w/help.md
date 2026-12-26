@@ -33,4 +33,4 @@ help('sin').toString().includes('Name: sin'); // => true
 
 ## See Also
 
-`evaluate`, `config`, and `parse`.
+[`evaluate`](evaluate.md), [`config`](config.md), and [`parse`](parse.md).

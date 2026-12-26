@@ -37,4 +37,4 @@ w.wvd[0].length; // => 4
 
 ## See Also
 
-[`xwvd`](xwvd.md) cross-correlates two signals in the same form, [`hht`](../g-h/hht.md) accumulates the analytic-signal energy in a spectrum, and `pspectrum` is the smoothed form.
+[`xwvd`](xwvd.md) cross-correlates two signals in the same form, [`hht`](../g-h/hht.md) accumulates the analytic-signal energy in a spectrum, and [`pspectrum`](../p-2/pspectrum.md) is the smoothed form.

@@ -33,4 +33,4 @@ solvers(optimproblem({ objective: optimvar('x').power(2) })).default; // => 'qua
 
 ## See Also
 
-`solveOptimProblem` dispatches to the default, and `prob2struct` compiles for a chosen solver.
+[`solveOptimProblem`](solveOptimProblem.md) dispatches to the default, and [`prob2struct`](../p/prob2struct.md) compiles for a chosen solver.

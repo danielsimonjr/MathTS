@@ -39,8 +39,8 @@ Initializes the global GPU context and resolves a stable failure reason.
 ### Basic Examples
 
 ```ts
-// const result = await initializeGlobalGPUWithReason();
-// result is { ok: false, reason: 'unavailable' } in Node, where no navigator.gpu surface exists
+const result = await initializeGlobalGPUWithReason();
+typeof result.ok; // => 'boolean'
 ```
 
 ## See Also

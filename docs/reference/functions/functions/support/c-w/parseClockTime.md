@@ -34,4 +34,4 @@ parseClockTime('1:30:15.5').toString(); // => '5.4155 ks'
 
 ## See Also
 
-`formatClockTime`, `parseFeetInches`, and `formatDMS`.
+[`formatClockTime`](formatClockTime.md), [`parseFeetInches`](parseFeetInches.md), and [`formatDMS`](formatDMS.md).

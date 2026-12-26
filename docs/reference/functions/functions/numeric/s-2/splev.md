@@ -38,4 +38,4 @@ splev(0.5, { t: [0, 0, 0, 0, 1, 1, 1, 1], c: [0, 0, 0, 0.3333333333333333], k: 3
 
 ## See Also
 
-`bsplineEval` runs the same tuple with the arguments swapped, and `spalde` gives the full derivative list.
+[`bsplineEval`](../b-1/bsplineEval.md) runs the same tuple with the arguments swapped, and [`spalde`](spalde.md) gives the full derivative list.

@@ -50,4 +50,4 @@ atanh(0); // => 0
 
 ## See Also
 
-`atanh`, `createTanh`, `createAcosh`, and `createAsinh`.
+[`atanh`](../../trig-dispatch/a/atanh.md), [`createTanh`](createTanh.md), [`createAcosh`](createAcosh.md), and [`createAsinh`](createAsinh.md).

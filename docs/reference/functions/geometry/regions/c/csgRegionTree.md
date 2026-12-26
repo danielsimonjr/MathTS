@@ -49,4 +49,4 @@ tree.nodeCount; // => 3
 
 ## See Also
 
-`csgRegion`, `csgRegionQ`, and `regionQ`.
+[`csgRegion`](csgRegion.md), [`csgRegionQ`](csgRegionQ.md), and [`regionQ`](../r-2/regionQ.md).

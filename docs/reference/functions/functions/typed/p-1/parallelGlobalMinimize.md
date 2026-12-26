@@ -49,7 +49,11 @@ Global minimization with multi-start Nelder-Mead restarts fanned across workers.
 ### Basic Examples
 
 ```ts
-// `await parallelGlobalMinimize((x) => (x[0] - 1) ** 2 + (x[1] + 2) ** 2, [[-5, 5], [-5, 5]], { nHops: 16, workerCount: 4, seed: 42 })` resolves near [1, -2].
+const best = await parallelGlobalMinimize((x) => (x[0] - 1) ** 2, [[-5, 5]], {
+  nHops: 16,
+  seed: 42,
+});
+Math.abs(best[0] - 1) < 0.001; // => true
 ```
 
 ## See Also

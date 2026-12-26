@@ -36,4 +36,4 @@ optimvalues(prob, [{ x: 0 }, { x: 2 }]).at(1).objective; // => 4
 
 ## See Also
 
-[`infeasibility`](../i/infeasibility.md) reports the violations one point at a time, and `evaluateOptimExpr` evaluates expressions directly.
+[`infeasibility`](../i/infeasibility.md) reports the violations one point at a time, and [`evaluateOptimExpr`](../e/evaluateOptimExpr.md) evaluates expressions directly.

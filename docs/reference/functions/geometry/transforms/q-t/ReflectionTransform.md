@@ -44,4 +44,4 @@ The mirror through `[2, 0]` maps `[3, 0]` back two units.
 
 ## See Also
 
-`ShearingTransform` and `RescalingTransform` are the other Mathematica-parity constructors; `reflectVector` (shapes) reflects a single vector.
+[`ShearingTransform`](ShearingTransform.md) and [`RescalingTransform`](RescalingTransform.md) are the other Mathematica-parity constructors; [`reflectVector`](../../shapes/p-x/reflectVector.md) (shapes) reflects a single vector.

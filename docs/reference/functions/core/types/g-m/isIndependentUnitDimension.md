@@ -41,4 +41,4 @@ isIndependentUnitDimension({ dimensions: [] }); // => false
 
 ## See Also
 
-`IndependentUnitDimension`, `IndependentPhysicalQuantity`, and `isQuantityVariable`.
+[`IndependentUnitDimension`](IndependentUnitDimension.md), [`IndependentPhysicalQuantity`](IndependentPhysicalQuantity.md), and [`isQuantityVariable`](isQuantityVariable.md).

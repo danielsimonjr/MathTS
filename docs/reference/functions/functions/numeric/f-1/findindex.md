@@ -44,4 +44,4 @@ findindex(optimvar('x', ['north', 'south']), 'south'); // => 1
 
 ## See Also
 
-`optimvar` declares the named dimensions, and `evaluateOptimExpr` evaluates the result at such points.
+[`optimvar`](../o/optimvar.md) declares the named dimensions, and [`evaluateOptimExpr`](../e/evaluateOptimExpr.md) evaluates the result at such points.

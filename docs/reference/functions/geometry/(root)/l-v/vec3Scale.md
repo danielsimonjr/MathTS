@@ -45,4 +45,4 @@ Scaling by `s` multiplies the length by `|s|` (here `2 · 7 = 14`).
 
 ## See Also
 
-`vec3Normalize` divides by the length; `vec3ScaleAndAdd` accumulates; `vec2Scale` is the 2-D counterpart.
+[`vec3Normalize`](vec3Normalize.md) divides by the length; [`vec3ScaleAndAdd`](vec3ScaleAndAdd.md) accumulates; [`vec2Scale`](vec2Scale.md) is the 2-D counterpart.

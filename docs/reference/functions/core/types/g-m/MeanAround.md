@@ -45,4 +45,4 @@ MeanAround([Around(10, 1), Around(10, 3)]).uncertainty; // => 0.9486832980505138
 
 ## See Also
 
-`Around`, `AroundReplace`, and `isAround`.
+[`Around`](../a-f/Around.md), [`AroundReplace`](../a-f/AroundReplace.md), and [`isAround`](isAround.md).

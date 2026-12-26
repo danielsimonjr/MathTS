@@ -15,7 +15,7 @@ imresize(image: Image2D, size: number | readonly [number, number], options?: Res
 imresize(image: Image3D, size: number | readonly [number, number], options?: ResizeOptions): Image3D
 ```
 
-**See Also:** [`impyramid`](../i-4/impyramid.md) · [`imresize3`](imresize3.md)
+**See Also:** [`impyramid`](impyramid.md) · [`imresize3`](imresize3.md)
 <!-- END GENERATED -->
 
 Resizes a 2-D or color image by scale or to a target size (MATLAB `imresize`).
@@ -57,4 +57,4 @@ imresize(
 
 ## See Also
 
-[`imresize3`](imresize3.md) resizes volumes, [`impyramid`](../i-4/impyramid.md) halves or doubles with a pyramid step, and [`ndZoom`](../n-q/ndZoom.md) is the SciPy surface.
+[`imresize3`](imresize3.md) resizes volumes, [`impyramid`](impyramid.md) halves or doubles with a pyramid step, and [`ndZoom`](../n-q/ndZoom.md) is the SciPy surface.

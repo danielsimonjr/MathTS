@@ -54,4 +54,4 @@ bitget(13n, 3n); // => 1n
 
 ## See Also
 
-`bitset`, `bitwiseCount`, and `bitAnd`.
+[`bitset`](bitset.md), [`bitwiseCount`](bitwiseCount.md), and [`bitAnd`](../../../functions/typed/b-1/bitAnd.md).

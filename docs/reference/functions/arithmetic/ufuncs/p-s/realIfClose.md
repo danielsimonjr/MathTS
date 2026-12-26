@@ -51,4 +51,4 @@ realIfClose(new Complex(1, 0.1)).im; // => 0.1
 
 ## See Also
 
-`realAbs`, `complex`, and `abs`.
+[`realAbs`](realAbs.md), [`complex`](../../../functions/factories/a-c/complex.md), and [`abs`](../../arith-dispatch/a-l/abs.md).

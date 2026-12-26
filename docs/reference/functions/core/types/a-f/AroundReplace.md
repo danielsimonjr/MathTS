@@ -50,4 +50,4 @@ AroundReplace('x^2 * sin(y)', { x: Around(2, 0.1), y: Around(1, 0.05) }).uncerta
 
 ## See Also
 
-`Around`, `VectorAround`, and `MeanAround`.
+[`Around`](Around.md), [`VectorAround`](../s-v/VectorAround.md), and [`MeanAround`](../g-m/MeanAround.md).

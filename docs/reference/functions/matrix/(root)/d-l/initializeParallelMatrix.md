@@ -27,11 +27,11 @@ Initialize the shared worker pool behind the parallel matrix operations.
 
 ## Examples
 
-In a caller that awaits the promise (the doc-test does not await yet, so this page carries no `ts` example):
+### Basic Examples
 
 ```ts
-// await initializeParallelMatrix();
-// await terminateParallelMatrix(); // pair the two, one per worker lifetime
+await initializeParallelMatrix();
+await terminateParallelMatrix();
 ```
 
 ## See Also

@@ -40,4 +40,4 @@ The 45° shear moves the point one unit up in height parallel to `x`.
 
 ## See Also
 
-`ReflectionTransform` mirrors; `RescalingTransform` maps box ranges to box ranges; `AffineTransform` is the general form.
+[`ReflectionTransform`](ReflectionTransform.md) mirrors; [`RescalingTransform`](RescalingTransform.md) maps box ranges to box ranges; [`AffineTransform`](../a-p/AffineTransform.md) is the general form.

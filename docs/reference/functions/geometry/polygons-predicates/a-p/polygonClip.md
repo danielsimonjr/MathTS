@@ -72,4 +72,4 @@ polygonClip(
 
 ## See Also
 
-`polyIntersect` (polyshape) intersects two polyshape surfaces; `intersectSegments2D` (shapes) clips segments.
+[`polyIntersect`](../../polyshape/p-t/polyIntersect.md) (polyshape) intersects two polyshape surfaces; [`intersectSegments2D`](../../shapes/a-n/intersectSegments2D.md) (shapes) clips segments.

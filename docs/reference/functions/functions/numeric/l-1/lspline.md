@@ -41,4 +41,4 @@ lspline([0, 1, 2], [0, 1, 4])(1.5); // => 2.3125
 
 ## See Also
 
-[`interp`](../i/interp.md) reads it in the Mathcad form, and `cspline`/`pspline` are the smoother Mathcad siblings.
+[`interp`](../i/interp.md) reads it in the Mathcad form, and [`cspline`](../../typed/c-4/cspline.md)/[`pspline`](../p/pspline.md) are the smoother Mathcad siblings.

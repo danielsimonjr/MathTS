@@ -36,4 +36,4 @@ toms748((x) => x * x - 2, 0, 2); // => 1.4142135623730951
 
 ## See Also
 
-`bisect` and `brenth` are the simpler bracketed methods, and `fzero` dispatches with automatic bracketing.
+[`bisect`](../b-1/bisect.md) and [`brenth`](../b-1/brenth.md) are the simpler bracketed methods, and [`fzero`](../f-2/fzero.md) dispatches with automatic bracketing.

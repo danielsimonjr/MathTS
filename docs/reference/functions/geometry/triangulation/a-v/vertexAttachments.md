@@ -67,4 +67,4 @@ Vertex 0 belongs to both simplices.
 
 ## See Also
 
-`edgeAttachments` is the per-edge counterpart; `triangulationIsConnected` tests vertex adjacency.
+[`edgeAttachments`](edgeAttachments.md) is the per-edge counterpart; [`triangulationIsConnected`](triangulationIsConnected.md) tests vertex adjacency.

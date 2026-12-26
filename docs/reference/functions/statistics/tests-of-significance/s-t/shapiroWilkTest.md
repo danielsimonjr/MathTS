@@ -33,13 +33,10 @@ Shapiro-Wilk test of normality with the simplified W statistic (sizes 3 to 5,000
 
 ### Basic Examples
 
-In a caller that awaits the promise:
-
 ```ts
-// const r = await shapiroWilkTest([1, 2, 3, 4, 5]);
+const r = await shapiroWilkTest([1, 2, 3, 4, 5]);
+Math.round(r.statistic * 100); // => 99
 ```
-
-That sample gives the W statistic about 0.9868 with p about 0.967.
 
 ## See Also
 

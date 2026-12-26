@@ -53,4 +53,4 @@ polygonalNumber(4n, 5n); // => 25n
 
 ## See Also
 
-`factorial` for another figurate-related product and [`narayana`](../m-o/narayana.md) for polygonal-style coefficient identities.
+[`factorial`](../../../statistics/counting/b-s/factorial.md) for another figurate-related product and [`narayana`](../m-o/narayana.md) for polygonal-style coefficient identities.

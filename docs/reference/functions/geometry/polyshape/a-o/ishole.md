@@ -63,4 +63,4 @@ ishole(withHole, 1); // => true
 
 ## See Also
 
-`holes` returns the hole regions; `signedRingArea` is the orientation the flag reads.
+[`holes`](holes.md) returns the hole regions; [`signedRingArea`](../p-t/signedRingArea.md) is the orientation the flag reads.

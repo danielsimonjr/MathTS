@@ -36,4 +36,4 @@ VonMisesStress([100, -40, 60, 0, 0, 0]); // => 124.89995996796796
 
 ## See Also
 
-`SolidMechanicsStress` builds the tensor from strain, and the mechanics strain pages carry the invariants.
+[`SolidMechanicsStress`](../s-1/SolidMechanicsStress.md) builds the tensor from strain, and the mechanics strain pages carry the invariants.

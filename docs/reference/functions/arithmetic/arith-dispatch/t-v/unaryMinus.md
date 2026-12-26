@@ -52,4 +52,4 @@ unaryMinus(new Complex(1, -2)).toString(); // => '-1 + 2i'
 
 ## See Also
 
-`unaryPlus`, `subtract`, and `sign`.
+[`unaryPlus`](unaryPlus.md), [`subtract`](../m-s/subtract.md), and [`sign`](../m-s/sign.md).

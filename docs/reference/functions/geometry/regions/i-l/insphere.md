@@ -50,4 +50,4 @@ insphere([
 
 ## See Also
 
-`inscribedBall`, `circumsphere`, and `inscribedBall` (the solid form).
+[`inscribedBall`](inscribedBall.md), [`circumsphere`](../c/circumsphere.md), and [`inscribedBall`](inscribedBall.md) (the solid form).

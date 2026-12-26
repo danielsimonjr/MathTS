@@ -32,11 +32,12 @@ Differentiate an expression (CAS batch entry).
 
 ```ts
 casDerivative('x^3 + x', 'x'); // => '3 * x ^ 2 + 1'
+await casDerivative(['x^3 + x'], 'x'); // => ['3 * x ^ 2 + 1']
 ```
 
 ### Properties & Relations
 
-The list form returns a Promise and its values stay in prose: `casDerivative(['x^2', 'x^3'], 'x')` gives `['2*x', '3*x^2']`.
+The list form resolves to an array of expressions.
 
 ## See Also
 

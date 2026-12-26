@@ -37,4 +37,4 @@ isCustomScalarOperator('sin'); // => false
 
 ## See Also
 
-`defineScalarOperator`, `removeScalarOperator`, and `listCustomScalarOperators`.
+[`defineScalarOperator`](defineScalarOperator.md), [`removeScalarOperator`](removeScalarOperator.md), and [`listCustomScalarOperators`](listCustomScalarOperators.md).

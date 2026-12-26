@@ -45,4 +45,4 @@ Nipals(
 
 ## See Also
 
-`loadings` and `scores` read the result, [`PCAvariance`](../p/PCAvariance.md) reports the shares, and [`Nipals2`](Nipals2.md) extends the analysis.
+[`loadings`](../l-1/loadings.md) and [`scores`](../s-1/scores.md) read the result, [`PCAvariance`](../p/PCAvariance.md) reports the shares, and [`Nipals2`](Nipals2.md) extends the analysis.

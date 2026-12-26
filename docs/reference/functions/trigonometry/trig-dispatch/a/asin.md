@@ -61,4 +61,4 @@ asin(2).re; // => 1.5707963267948966
 
 ## See Also
 
-`sin`, `acos`, `atan`, and the degree-based variant `asind`.
+[`sin`](../c-s/sin.md), [`acos`](acos.md), [`atan`](atan.md), and the degree-based variant [`asind`](asind.md).

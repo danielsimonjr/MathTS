@@ -66,4 +66,4 @@ edges(tr); // => [[0, 1], [0, 2], [0, 3], [1, 2], [2, 3]]
 
 ## See Also
 
-`delaunayn` (spatial) produces the connectivity this consumes; `pointLocation` and `tsearchn` locate points in it.
+[`delaunayn`](../../spatial/b-v/delaunayn.md) (spatial) produces the connectivity this consumes; [`pointLocation`](pointLocation.md) and [`tsearchn`](tsearchn.md) locate points in it.

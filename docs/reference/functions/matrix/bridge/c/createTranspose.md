@@ -36,4 +36,4 @@ transpose([
 
 ## See Also
 
-[`createCtranspose`](createCtranspose.md), `diag`, and `inv`.
+[`createCtranspose`](createCtranspose.md), [`diag`](../../../functions/factories/d-h/diag.md), and [`inv`](../../../functions/factories/i-l/inv.md).

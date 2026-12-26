@@ -51,4 +51,4 @@ outerPolygon([
 
 ## See Also
 
-`innerPolygon`, `polygonCoordinates`, and `simplePolygonQ`.
+[`innerPolygon`](../i-l/innerPolygon.md), [`polygonCoordinates`](polygonCoordinates.md), and [`simplePolygonQ`](../s/simplePolygonQ.md).

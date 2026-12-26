@@ -44,4 +44,4 @@ RegionDifference(Disk([0, 0], 2), Disk([0, 0], 1)).contains([0, 2]); // => true
 
 ## See Also
 
-`RegionUnion`, `BooleanRegion`, and `regionSymmetricDifference`.
+[`RegionUnion`](RegionUnion.md), [`BooleanRegion`](../a-b/BooleanRegion.md), and [`regionSymmetricDifference`](../r-2/regionSymmetricDifference.md).

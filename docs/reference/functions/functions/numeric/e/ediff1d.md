@@ -46,4 +46,4 @@ ediff1d(
 
 ## See Also
 
-The finite-difference grids of `del2` and `differentiate` reuse the same difference idea on fields.
+The finite-difference grids of [`del2`](../d/del2.md) and [`differentiate`](../d/differentiate.md) reuse the same difference idea on fields.

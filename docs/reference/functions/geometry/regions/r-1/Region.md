@@ -40,4 +40,4 @@ r.measure(); // => 3.141592653589793
 
 ## See Also
 
-`isRegionObject`, `RegionDimension`, and `Polyshape` helpers (`regionQ`).
+[`isRegionObject`](../i-l/isRegionObject.md), [`RegionDimension`](RegionDimension.md), and `Polyshape` helpers ([`regionQ`](../r-2/regionQ.md)).

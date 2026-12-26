@@ -40,4 +40,4 @@ Rotating about `z` swaps the two in-plane diagonal entries and leaves the `z` ax
 
 ## See Also
 
-`parallelAxis` shifts the tensor to another point; `eigSym3` gives the principal axes.
+[`parallelAxis`](../a-p/parallelAxis.md) shifts the tensor to another point; [`eigSym3`](../a-p/eigSym3.md) gives the principal axes.

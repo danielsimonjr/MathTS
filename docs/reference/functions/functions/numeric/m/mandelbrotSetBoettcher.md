@@ -14,7 +14,7 @@
 mandelbrotSetBoettcher(c: OdeComplexInput, maxIter = 200): Complex
 ```
 
-**See Also:** [`dFixedPoints`](../d/dFixedPoints.md) · [`dStabilityConditions`](../d/dStabilityConditions.md) · [`fixedPointList`](../f-1/fixedPointList.md) · [`juliaSetBoettcher`](../j-k/juliaSetBoettcher.md) · [`juliaSetIterationCount`](../j-k/juliaSetIterationCount.md) · [`juliaSetPoints`](../j-k/juliaSetPoints.md) · [`mandelbrotSetDistance`](mandelbrotSetDistance.md) · [`mandelbrotSetIterationCount`](mandelbrotSetIterationCount.md)
+**See Also:** [`dFixedPoints`](../d/dFixedPoints.md) · [`dStabilityConditions`](../d/dStabilityConditions.md) · [`finiteTimeLyapunovExponent`](../f-1/finiteTimeLyapunovExponent.md) · [`fixedPointList`](../f-1/fixedPointList.md) · [`juliaSetBoettcher`](../j-k/juliaSetBoettcher.md) · [`juliaSetIterationCount`](../j-k/juliaSetIterationCount.md) · [`juliaSetPoints`](../j-k/juliaSetPoints.md) · [`mandelbrotSetDistance`](mandelbrotSetDistance.md)
 <!-- END GENERATED -->
 
 Boettcher coordinate of a point outside the Mandelbrot set.
@@ -36,4 +36,4 @@ mandelbrotSetBoettcher(new Complex(3, 0)).re; // => 3.4820649692451933
 
 ## See Also
 
-[`juliaSetBoettcher`](../j-k/juliaSetBoettcher.md) maps the orbit plane, and `mandelbrotSetDistance` reads the geometric distance instead.
+[`juliaSetBoettcher`](../j-k/juliaSetBoettcher.md) maps the orbit plane, and [`mandelbrotSetDistance`](mandelbrotSetDistance.md) reads the geometric distance instead.

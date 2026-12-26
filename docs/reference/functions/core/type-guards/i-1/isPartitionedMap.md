@@ -43,4 +43,4 @@ isPartitionedMap(new Map()); // => false
 
 ## See Also
 
-`isMap`, `isObjectWrappingMap`, and `isResultSet`.
+[`isMap`](isMap.md), [`isObjectWrappingMap`](../../collections/i/isObjectWrappingMap.md), and [`isResultSet`](../i-2/isResultSet.md).

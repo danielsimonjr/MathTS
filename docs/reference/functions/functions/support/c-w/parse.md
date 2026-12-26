@@ -37,4 +37,4 @@ parse('2 + x').type; // => 'OperatorNode'
 
 ## See Also
 
-`evaluate`, `compileExpr`, and `reviver`.
+[`evaluate`](evaluate.md), [`compileExpr`](compileExpr.md), and [`reviver`](reviver.md).

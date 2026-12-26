@@ -41,4 +41,4 @@ isDate({}); // => false
 
 ## See Also
 
-`isObject`, `isRegExp`, and `isFunction`.
+[`isObject`](isObject.md), [`isRegExp`](../i-2/isRegExp.md), and [`isFunction`](isFunction.md).

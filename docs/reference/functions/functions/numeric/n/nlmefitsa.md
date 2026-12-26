@@ -47,4 +47,4 @@ fit.beta; // => [1.2809596805230787, 0.8410604792153857]
 
 ## See Also
 
-[`nlmefit`](nlmefit.md) is the deterministic counterpart, and `nlinfit` ignores the grouping.
+[`nlmefit`](nlmefit.md) is the deterministic counterpart, and [`nlinfit`](nlinfit.md) ignores the grouping.

@@ -34,4 +34,4 @@ regionEqual(Disk([0, 0], 1), Disk([0, 0], 1)); // => true
 
 ## See Also
 
-`regionDisjoint`, `regionWithin`, and `regionCongruent`.
+[`regionDisjoint`](regionDisjoint.md), [`regionWithin`](../r-2/regionWithin.md), and [`regionCongruent`](regionCongruent.md).

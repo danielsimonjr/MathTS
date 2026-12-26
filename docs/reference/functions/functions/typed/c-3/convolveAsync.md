@@ -46,7 +46,7 @@ Asynchronous 1-D convolution with opt-in WebGPU FFT acceleration for large input
 ### Basic Examples
 
 ```ts
-// `await convolveAsync([1, 2], [1, 1])` gives [1, 3, 2], equal to the synchronous result.
+await convolveAsync([1, 2], [1, 1]); // => [1, 3, 2]
 ```
 
 ## See Also

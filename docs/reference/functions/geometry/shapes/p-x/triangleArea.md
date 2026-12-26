@@ -47,4 +47,4 @@ polygonArea([
 
 ## See Also
 
-`polygonArea` generalizes to any ordered outline; `area` dispatches a shape descriptor here.
+[`polygonArea`](polygonArea.md) generalizes to any ordered outline; [`area`](../a-n/area.md) dispatches a shape descriptor here.

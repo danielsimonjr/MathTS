@@ -36,4 +36,4 @@ QuantityVariableCanonicalUnit(QuantityVariable('F', 'Force')); // => "N"
 
 ## See Also
 
-`QuantityVariable`, `QuantityUnit`, and `QuantityVariableDimensions`.
+[`QuantityVariable`](QuantityVariable.md), [`QuantityUnit`](QuantityUnit.md), and [`QuantityVariableDimensions`](QuantityVariableDimensions.md).

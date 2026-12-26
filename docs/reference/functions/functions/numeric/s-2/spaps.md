@@ -37,4 +37,4 @@ r.rho; // => 39.118805463962794
 
 ## See Also
 
-`csaps` trades by a parameter instead, `smooth` smooths series, and `spap2` fits fixed knots.
+[`csaps`](../c-1/csaps.md) trades by a parameter instead, [`smooth`](smooth.md) smooths series, and [`spap2`](spap2.md) fits fixed knots.

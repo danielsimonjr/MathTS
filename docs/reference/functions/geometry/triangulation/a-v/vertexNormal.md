@@ -45,4 +45,4 @@ Every vertex of a flat face carries the face's normal.
 
 ## See Also
 
-`faceNormal` gives the per-face plain normal; `featureEdges` detects where normals disagree across an edge.
+[`faceNormal`](faceNormal.md) gives the per-face plain normal; [`featureEdges`](featureEdges.md) detects where normals disagree across an edge.

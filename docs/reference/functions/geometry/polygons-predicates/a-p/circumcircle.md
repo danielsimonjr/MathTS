@@ -44,4 +44,4 @@ circumcircle([0, 0], [1, 0], [2, 0]); // => null
 
 ## See Also
 
-`circumcenter` (triangulation) wraps this into the radius-bearing shape; `minimumEnclosingCircle` solves the set-level covering problem.
+[`circumcenter`](../../triangulation/a-v/circumcenter.md) (triangulation) wraps this into the radius-bearing shape; [`minimumEnclosingCircle`](minimumEnclosingCircle.md) solves the set-level covering problem.

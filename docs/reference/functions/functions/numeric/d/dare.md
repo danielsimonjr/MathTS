@@ -49,4 +49,4 @@ dare(
 
 ## See Also
 
-[`care`](../c-1/care.md) solves the continuous equation, `dlyap` the discrete Lyapunov one, and `icare` the generalized Riccati with gain output.
+[`care`](../c-1/care.md) solves the continuous equation, [`dlyap`](dlyap.md) the discrete Lyapunov one, and [`icare`](../../control/i-k/icare.md) the generalized Riccati with gain output.

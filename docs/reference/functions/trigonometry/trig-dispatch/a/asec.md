@@ -48,4 +48,4 @@ acos(1 / 2) === asec(2); // => true
 
 ## See Also
 
-`sec`, `acsc`, `acot`, and the degree-based variant `asecd`.
+[`sec`](../c-s/sec.md), [`acsc`](acsc.md), [`acot`](acot.md), and the degree-based variant [`asecd`](asecd.md).

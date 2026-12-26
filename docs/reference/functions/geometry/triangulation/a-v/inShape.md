@@ -60,4 +60,4 @@ inShape(sp, [
 
 ## See Also
 
-`alphaTriangulation` returns the simplices the membership test walks; `inpolygon` (polyshape) is the 2-D polygon form.
+[`alphaTriangulation`](alphaTriangulation.md) returns the simplices the membership test walks; [`inpolygon`](../../polyshape/a-o/inpolygon.md) (polyshape) is the 2-D polygon form.

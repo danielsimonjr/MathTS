@@ -32,8 +32,8 @@ Detect the WebAssembly features of this runtime and cache the result.
 ```ts
 clearFeatureCache();
 getCachedFeatures() === null; // => true
-// const features = await detectWasmFeatures();
-// features.webAssembly; // true in every WebAssembly-capable runtime
+const features = await detectWasmFeatures();
+features.webAssembly; // => true
 ```
 
 ## See Also

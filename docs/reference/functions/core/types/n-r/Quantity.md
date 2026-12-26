@@ -49,4 +49,4 @@ QuantityMagnitude(Quantity('5 km'), 'm'); // => 5000
 
 ## See Also
 
-`QuantityArray`, `QuantityMagnitude`, and `isUnit`.
+[`QuantityArray`](QuantityArray.md), [`QuantityMagnitude`](QuantityMagnitude.md), and [`isUnit`](../../factory-substrate/c-r/isUnit.md).

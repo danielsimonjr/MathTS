@@ -43,4 +43,4 @@ toSI([Quantity(1, 'm'), '5 min']).length; // => 2
 
 ## See Also
 
-`toUnitSystem`, `QuantityMagnitude`, and `separateUnits`.
+[`toUnitSystem`](toUnitSystem.md), [`QuantityMagnitude`](../n-r/QuantityMagnitude.md), and [`separateUnits`](separateUnits.md).

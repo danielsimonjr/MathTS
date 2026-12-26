@@ -54,4 +54,4 @@ realSign(-3n); // => -1n
 
 ## See Also
 
-`sign`, `realAbs`, and `unitize`.
+[`sign`](../../arith-dispatch/m-s/sign.md), [`realAbs`](realAbs.md), and [`unitize`](../t-v/unitize.md).

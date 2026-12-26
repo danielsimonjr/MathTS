@@ -15,7 +15,7 @@ locallapfilt(image: Image2D, sigma: number, alpha: number, beta?: number, option
 locallapfilt(image: Image3D, sigma: number, alpha: number, beta?: number, options?: LocallapfiltOptions): Image3D
 ```
 
-**See Also:** [`imlocalbrighten`](../i-4/imlocalbrighten.md) · [`imreducehaze`](../i-4/imreducehaze.md) · [`localcontrast`](localcontrast.md) · [`localtonemap`](localtonemap.md)
+**See Also:** [`imlocalbrighten`](../i-4/imlocalbrighten.md) · [`imreducehaze`](../i-5/imreducehaze.md) · [`localcontrast`](localcontrast.md) · [`localtonemap`](localtonemap.md)
 <!-- END GENERATED -->
 
 Fast edge-aware Local Laplacian Filtering (Paris, Hasinoff & Kautz 2011, MATLAB `locallapfilt`).

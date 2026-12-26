@@ -56,4 +56,4 @@ transpose([
 
 ## See Also
 
-`matmul`, `multiply`, `reshape`, and `ctranspose`.
+[`matmul`](../m-s/matmul.md), [`multiply`](../m-s/multiply.md), [`reshape`](../../../functions/factories/m-r/reshape.md), and [`ctranspose`](../../../functions/factories/a-c/ctranspose.md).

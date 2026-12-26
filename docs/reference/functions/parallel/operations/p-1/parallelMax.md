@@ -29,12 +29,9 @@ Gives the maximum of a `Float64Array`.
 
 ### Basic Examples
 
-The doc-test does not await promises, so this page carries no `ts` example. In a caller that awaits:
-
 ```ts
-// const hi = await parallelMax(Float64Array.from([3, 1, 2]));
-// hi.result
-// expected: 3
+const hi = await parallelMax(Float64Array.from([3, 1, 2]));
+hi.result; // => 3
 ```
 
 ## See Also

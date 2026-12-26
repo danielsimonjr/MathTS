@@ -45,4 +45,4 @@ The uniform parameterization lands on the same point for straight inputs.
 
 ## See Also
 
-`arcLength` and `curvature` measure the resulting path; `kochCurve` and `hilbertCurve` (regions) are the fractal generators.
+[`arcLength`](arcLength.md) and [`curvature`](curvature.md) measure the resulting path; [`kochCurve`](../../regions/i-l/kochCurve.md) and [`hilbertCurve`](../../regions/g-h/hilbertCurve.md) (regions) are the fractal generators.

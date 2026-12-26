@@ -44,4 +44,4 @@ String(money(100, 'USD').to('EUR')); // => "92 EUR"
 
 ## See Also
 
-`CurrencyConvert`, `isCurrencyAmount`, and `InflationAdjust`.
+[`CurrencyConvert`](../a-f/CurrencyConvert.md), [`isCurrencyAmount`](isCurrencyAmount.md), and [`InflationAdjust`](InflationAdjust.md).

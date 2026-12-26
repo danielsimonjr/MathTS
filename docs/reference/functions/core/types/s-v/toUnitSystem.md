@@ -42,4 +42,4 @@ String(toUnitSystem('1 mi', 'si')); // => "1609.344 m"
 
 ## See Also
 
-`toSI`, `setUnitSystem`, and `unitInfo`.
+[`toSI`](toSI.md), [`setUnitSystem`](setUnitSystem.md), and [`unitInfo`](unitInfo.md).

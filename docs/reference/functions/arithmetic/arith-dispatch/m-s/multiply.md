@@ -64,4 +64,4 @@ multiply(
 
 ## See Also
 
-`divide`, `matmul`, `dotMultiply`, and `dot`.
+[`divide`](../a-l/divide.md), [`matmul`](matmul.md), [`dotMultiply`](../../../functions/factories/d-h/dotMultiply.md), and [`dot`](../a-l/dot.md).

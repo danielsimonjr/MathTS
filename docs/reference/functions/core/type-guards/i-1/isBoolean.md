@@ -42,4 +42,4 @@ isBoolean('true'); // => false
 
 ## See Also
 
-`isNumber`, `isString`, and `isNull`.
+[`isNumber`](../../../functions/shared/i/isNumber.md), [`isString`](../i-2/isString.md), and [`isNull`](isNull.md).

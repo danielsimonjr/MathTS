@@ -52,4 +52,4 @@ innerPolygon([
 
 ## See Also
 
-`outerPolygon`, `Polygon`, and `simplePolygonQ`.
+[`outerPolygon`](../o-p/outerPolygon.md), [`Polygon`](../o-p/Polygon.md), and [`simplePolygonQ`](../s/simplePolygonQ.md).

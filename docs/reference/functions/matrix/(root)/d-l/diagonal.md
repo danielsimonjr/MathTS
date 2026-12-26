@@ -59,4 +59,4 @@ diagonal(
 
 ## See Also
 
-`trace`, `diag`, and `identity`.
+[`trace`](../../../functions/factories/s-t/trace.md), [`diag`](../../../functions/factories/d-h/diag.md), and [`identity`](../../../functions/factories/i-l/identity.md).

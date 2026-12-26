@@ -43,4 +43,4 @@ TimeValue(Cashflow([-1000, 600, 600]), 0.08, 0); // => 69.95884773662556
 
 ## See Also
 
-`Annuity`, `AnnuityDue`, `Cashflow`, and `pv`.
+[`Annuity`](../a-n/Annuity.md), [`AnnuityDue`](../a-n/AnnuityDue.md), [`Cashflow`](../a-n/Cashflow.md), and [`pv`](pv.md).

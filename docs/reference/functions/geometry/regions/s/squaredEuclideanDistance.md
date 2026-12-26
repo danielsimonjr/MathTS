@@ -34,4 +34,4 @@ squaredEuclideanDistance([0, 0], [3, 4]); // => 25
 
 ## See Also
 
-`featureDistance`, `binaryDistance`, and `distanceTransform`.
+[`featureDistance`](../d-f/featureDistance.md), [`binaryDistance`](../a-b/binaryDistance.md), and [`distanceTransform`](../d-f/distanceTransform.md).

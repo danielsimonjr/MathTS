@@ -44,4 +44,4 @@ intlinprog([8, 1], [1], {
 
 ## See Also
 
-[`milp`](../m/milp.md) is the Wolfram-named form, and `intcon`'s `integerConstraint` carries the semicontinuous variables.
+[`milp`](../m/milp.md) is the Wolfram-named form, and `intcon`'s [`integerConstraint`](integerConstraint.md) carries the semicontinuous variables.

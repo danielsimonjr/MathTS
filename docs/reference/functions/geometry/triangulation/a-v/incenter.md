@@ -62,4 +62,4 @@ incenter(tr, [0]); // => { centers: [[0.7071067811865475, 0.2928932188134525]], 
 
 ## See Also
 
-`circumcenter` gives the circumscribed counterparts; `pointLocation` locates points by simplex ID.
+[`circumcenter`](circumcenter.md) gives the circumscribed counterparts; [`pointLocation`](pointLocation.md) locates points by simplex ID.

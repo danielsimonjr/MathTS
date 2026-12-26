@@ -52,4 +52,4 @@ gcd(8n, 12n); // => 4n
 
 ## See Also
 
-`lcm`, `xgcd`, `mod`, and `quotient`.
+[`lcm`](lcm.md), [`xgcd`](../../arith-factories/x/xgcd.md), [`mod`](../m-s/mod.md), and [`quotient`](../../ufuncs/p-s/quotient.md).

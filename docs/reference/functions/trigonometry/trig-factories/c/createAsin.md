@@ -49,4 +49,4 @@ asin(1); // => 1.5707963267948966
 
 ## See Also
 
-`asin`, `createSin`, `createAcos`, and `createAtan`.
+[`asin`](../../trig-dispatch/a/asin.md), [`createSin`](createSin.md), [`createAcos`](createAcos.md), and [`createAtan`](createAtan.md).

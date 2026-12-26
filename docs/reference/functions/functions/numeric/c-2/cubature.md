@@ -45,4 +45,4 @@ cubature((x) => Math.cos(x[0]) + Math.cos(x[1]), [0, 0], [1, 1]).converged; // =
 
 ## See Also
 
-[`dblquad`](../d/dblquad.md) integrates one inner and one outer variable, `tplquad` extends to three, and [`quadgk`](../q/quadgk.md) is the 1-D adaptive rule.
+[`dblquad`](../d/dblquad.md) integrates one inner and one outer variable, [`tplquad`](../t-w/tplquad.md) extends to three, and [`quadgk`](../q/quadgk.md) is the 1-D adaptive rule.

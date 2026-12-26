@@ -46,4 +46,4 @@ coordinateTransform([2, Math.PI / 2], 'polar', 'cartesian'); // => [1.2246467991
 
 ## See Also
 
-`xy2pol`, `xyz2sph`, `xyz2cyl`, `pol2xy`, `sph2xyz`, `cyl2xyz` are the single-pair converters.
+[`xy2pol`](../p-x/xy2pol.md), [`xyz2sph`](../p-x/xyz2sph.md), [`xyz2cyl`](../p-x/xyz2cyl.md), [`pol2xy`](../p-x/pol2xy.md), [`sph2xyz`](../p-x/sph2xyz.md), [`cyl2xyz`](cyl2xyz.md) are the single-pair converters.

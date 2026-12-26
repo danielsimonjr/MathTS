@@ -38,4 +38,4 @@ TensorWedge([1, 0], [0, 1]).rules; // => [{ index: [0, 1], value: 1 }]
 
 ## See Also
 
-[`Symmetrize`](../s-1/Symmetrize.md) projects to any class, and `cross`-style products in `functions` are the `3`-dimensional special case.
+[`Symmetrize`](../s-1/Symmetrize.md) projects to any class, and [`cross`](../../../functions/factories/a-c/cross.md)-style products in `functions` are the `3`-dimensional special case.

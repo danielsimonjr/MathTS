@@ -35,4 +35,4 @@ damerauLevenshteinDistance('kitten', 'sitting'); // => 3
 
 ## See Also
 
-`featureDistance`, `canonicalWarpingDistance`, and `diceDissimilarity`.
+[`featureDistance`](featureDistance.md), [`canonicalWarpingDistance`](../c/canonicalWarpingDistance.md), and [`diceDissimilarity`](diceDissimilarity.md).

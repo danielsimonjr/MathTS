@@ -38,4 +38,4 @@ trapezoid([0, 1, 4, 9]); // => 9.5
 
 ## See Also
 
-`romb` extrapolates and `simpsonSamples` raises the order; `integral` adapts on functions.
+[`romb`](../r-1/romb.md) extrapolates and [`simpsonSamples`](../s-1/simpsonSamples.md) raises the order; [`integral`](../i/integral.md) adapts on functions.

@@ -38,4 +38,4 @@ tensorinv([[4]]); // => [[0.25]]
 
 ## See Also
 
-[`tensorsolve`](tensorsolve.md) solves one system, and `inv`-style dense inverses live in the bridge category.
+[`tensorsolve`](tensorsolve.md) solves one system, and [`inv`](../../../functions/factories/i-l/inv.md)-style dense inverses live in the bridge category.

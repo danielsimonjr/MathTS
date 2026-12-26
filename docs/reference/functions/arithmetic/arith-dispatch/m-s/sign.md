@@ -56,4 +56,4 @@ const z = sign(new Complex(3, 4));
 
 ## See Also
 
-`abs`, `realSign`, and `unitize`.
+[`abs`](../a-l/abs.md), [`realSign`](../../ufuncs/p-s/realSign.md), and [`unitize`](../../ufuncs/t-v/unitize.md).

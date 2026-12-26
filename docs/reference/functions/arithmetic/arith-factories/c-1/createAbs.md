@@ -49,4 +49,4 @@ abs(new Complex(3, 4)); // => 5
 
 ## See Also
 
-`abs`, `sign`, and `createSign`.
+[`abs`](../../arith-dispatch/a-l/abs.md), [`sign`](../../arith-dispatch/m-s/sign.md), and [`createSign`](createSign.md).

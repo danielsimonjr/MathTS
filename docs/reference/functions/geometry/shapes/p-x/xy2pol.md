@@ -46,4 +46,4 @@ The negative `x`-axis maps to `theta = π` and the positive `x`-axis to `theta =
 
 ## See Also
 
-`pol2xy` inverts the conversion; `xyz2cyl` extends polar to 3-D.
+[`pol2xy`](pol2xy.md) inverts the conversion; [`xyz2cyl`](xyz2cyl.md) extends polar to 3-D.

@@ -32,10 +32,10 @@ Decrypt an EncryptedObject and verify its authentication tag.
 
 ### Basic Examples
 
-```text
+```ts
 const enc = await encrypt('correct-horse-battery-staple', 'secret');
-await decrypt('correct-horse-battery-staple', enc); // 'secret'
-await decrypt('wrong-password', enc); // rejects
+await decrypt('correct-horse-battery-staple', enc); // => 'secret'
+await decrypt('wrong-password', enc).catch(() => 'rejected'); // => 'rejected'
 ```
 
 ## See Also

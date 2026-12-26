@@ -28,10 +28,9 @@ Parallel mean absolute deviation.
 
 ### Basic Examples
 
-In a caller that awaits the promise:
-
 ```ts
-// const meanAD = await parallelStatMeanAD([1, 2, 3, 4]);
+const meanAD = await parallelStatMeanAD([1, 2, 3, 4]);
+meanAD; // => 1
 ```
 
 The deviations from the mean of 2.5 average to 1.

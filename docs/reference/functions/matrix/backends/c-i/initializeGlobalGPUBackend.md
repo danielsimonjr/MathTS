@@ -29,8 +29,8 @@ Initialize the process-global GPU backend and tell whether it got a device.
 ### Basic Examples
 
 ```ts
-// const ready = await initializeGlobalGPUBackend();
-// ready === false; // a Node process: no WebGPU adapter
+const ready = await initializeGlobalGPUBackend();
+typeof ready; // => 'boolean'
 ```
 
 ## See Also

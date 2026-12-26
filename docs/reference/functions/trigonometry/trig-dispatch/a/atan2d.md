@@ -56,4 +56,4 @@ atan2d(1, 1) === atan2(1, 1) * (180 / Math.PI); // => true
 
 ## See Also
 
-`atand`, `atan2`, and `atan2xy` for the reversed argument order.
+[`atand`](atand.md), [`atan2`](atan2.md), and [`atan2xy`](atan2xy.md) for the reversed argument order.

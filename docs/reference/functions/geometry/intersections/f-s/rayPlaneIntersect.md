@@ -44,4 +44,4 @@ rayPlaneIntersect([0, 0, -1], [1, 0, 0], [0, 0, 0], [0, 0, 1]); // => null
 
 ## See Also
 
-`rayTriangleIntersect` adds the triangle bounds; `frustumFromMatrix` extracts the six planes at once.
+[`rayTriangleIntersect`](rayTriangleIntersect.md) adds the triangle bounds; [`frustumFromMatrix`](frustumFromMatrix.md) extracts the six planes at once.

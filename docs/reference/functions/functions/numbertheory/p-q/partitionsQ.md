@@ -45,4 +45,4 @@ partitionsQ(100n); // => 444793n
 
 ## See Also
 
-[`integerPartitionsGen`](../i-l/integerPartitionsGen.md) for listing all partitions and `partitions` for the unrestricted count.
+[`integerPartitionsGen`](../i-l/integerPartitionsGen.md) for listing all partitions and [`partitions`](../../typed/p-1/partitions.md) for the unrestricted count.

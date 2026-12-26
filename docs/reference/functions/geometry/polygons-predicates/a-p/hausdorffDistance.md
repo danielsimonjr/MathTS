@@ -46,4 +46,4 @@ Two parallel unit segments one unit apart.
 
 ## See Also
 
-`frechetDistance` walks the two curves in order instead of comparing free point pairs; `regionHausdorffDistance` (regions) extends the idea to regions.
+[`frechetDistance`](frechetDistance.md) walks the two curves in order instead of comparing free point pairs; [`regionHausdorffDistance`](../../regions/r-2/regionHausdorffDistance.md) (regions) extends the idea to regions.

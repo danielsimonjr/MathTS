@@ -37,4 +37,4 @@ profileLikelihood(mdl, 0).CI; // => [7.078238663007564, 7.6581947434326505]
 
 ## See Also
 
-[`fitnlm`](../f-1/fitnlm.md) produces the model, and `nlparci` reads the Wald bands off the same fit.
+[`fitnlm`](../f-1/fitnlm.md) produces the model, and [`nlparci`](../n/nlparci.md) reads the Wald bands off the same fit.

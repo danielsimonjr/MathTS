@@ -40,4 +40,4 @@ sprank([
 
 ## See Also
 
-[`dmperm`](../d/dmperm.md) exposes the matching itself, and `rank`-style numeric ranks come from SVD.
+[`dmperm`](../d/dmperm.md) exposes the matching itself, and [`rank`](../../../functions/typed/r-1/rank.md)-style numeric ranks come from SVD.

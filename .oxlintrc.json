@@ -9,6 +9,7 @@
   },
   "ignorePatterns": [
     "**/node_modules/**",
+    "lean/lake/.lake/**",
     "**/dist/**",
     "**/build/**",
     "**/coverage/**",

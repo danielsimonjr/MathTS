@@ -36,4 +36,4 @@ surfaceArea(Disk()); // => 3.141592653589793
 
 ## See Also
 
-`volume`, `regionBounds`, and `boundaryMesh`.
+[`volume`](../t-y/volume.md), [`regionBounds`](../r-1/regionBounds.md), and [`boundaryMesh`](../a-b/boundaryMesh.md).

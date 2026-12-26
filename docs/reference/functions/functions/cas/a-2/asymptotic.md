@@ -34,4 +34,4 @@ asymptotic('(x^2 + 1) / x', 'x', Infinity); // => { leadingTerm: '1*x', order: 1
 
 ## See Also
 
-[`AsymptoticSum`](../a-1/AsymptoticSum.md), [`AsymptoticIntegrate`](../a-1/AsymptoticIntegrate.md), `series`, [`taylor`](../t-z/taylor.md).
+[`AsymptoticSum`](../a-1/AsymptoticSum.md), [`AsymptoticIntegrate`](../a-1/AsymptoticIntegrate.md), [`series`](../s-1/series-2.md), [`taylor`](../t-z/taylor.md).

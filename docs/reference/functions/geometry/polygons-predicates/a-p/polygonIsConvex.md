@@ -55,4 +55,4 @@ The notched polygon has one reflex turn.
 
 ## See Also
 
-`convexHull2D` (shapes) hulls the non-convex case; `pointInPolygon` (shapes) tests membership either way.
+[`convexHull2D`](../../shapes/a-n/convexHull2D.md) (shapes) hulls the non-convex case; [`pointInPolygon`](../../shapes/p-x/pointInPolygon.md) (shapes) tests membership either way.

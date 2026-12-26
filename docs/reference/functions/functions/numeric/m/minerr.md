@@ -36,4 +36,4 @@ minerr([(x) => x[0] - 1, (x) => x[0] - 3], [0]).x; // => [1.999999999926035]
 
 ## See Also
 
-[`minimizeConstrained`](minimizeConstrained.md) optimizes objectives instead of residuals, and `find` is the strict system solver of the same block.
+[`minimizeConstrained`](minimizeConstrained.md) optimizes objectives instead of residuals, and [`find`](../../../core/types/a-f/find.md) is the strict system solver of the same block.

@@ -49,4 +49,4 @@ cylinder(
 
 ## See Also
 
-`cone`, `tube`, and `sphere`.
+[`cone`](cone.md), [`tube`](../t-y/tube.md), and [`sphere`](../s/sphere.md).

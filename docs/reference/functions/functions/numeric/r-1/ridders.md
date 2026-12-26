@@ -34,4 +34,4 @@ ridders((x) => x * x - 4, 0, 10); // => 2
 
 ## See Also
 
-`riddersDerivative` uses the same sweep idea on derivatives, and `bisect` is the plain bracketing baseline.
+[`riddersDerivative`](riddersDerivative.md) uses the same sweep idea on derivatives, and [`bisect`](../b-1/bisect.md) is the plain bracketing baseline.

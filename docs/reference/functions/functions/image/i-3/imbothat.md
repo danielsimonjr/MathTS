@@ -14,7 +14,7 @@
 imbothat(image: NDImage, se: StrelInput): NDImage
 ```
 
-**See Also:** [`bwhitmiss`](../b-1/bwhitmiss.md) · [`imclose`](imclose.md) · [`imdilate`](imdilate.md) · [`imerode`](imerode.md) · [`imopen`](../i-4/imopen.md) · [`imtophat`](../i-5/imtophat.md)
+**See Also:** [`bwhitmiss`](../b-1/bwhitmiss.md) · [`imclose`](imclose.md) · [`imdilate`](../i-4/imdilate.md) · [`imerode`](../i-4/imerode.md) · [`imopen`](../i-5/imopen.md) · [`imtophat`](../i-5/imtophat.md)
 <!-- END GENERATED -->
 
 Bottom-hat: the closing minus the image (MATLAB `imbothat`).

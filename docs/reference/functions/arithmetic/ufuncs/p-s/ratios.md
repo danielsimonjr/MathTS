@@ -48,4 +48,4 @@ ratios([5]); // => []
 
 ## See Also
 
-`differences`, `quotient`, and `divide`.
+[`differences`](../../../functions/typed/d-1/differences.md), [`quotient`](quotient.md), and [`divide`](../../arith-dispatch/a-l/divide.md).

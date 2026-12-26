@@ -32,12 +32,9 @@ Gives the sines of a `Float64Array`, in parallel form.
 
 ### Basic Examples
 
-The doc-test does not await promises, so this page carries no `ts` example. In a caller that awaits:
-
 ```ts
-// const r = await parallelSin(Float64Array.from([0, Math.PI / 2]));
-// Array.from(r.result)
-// expected: [0, 1]
+const r = await parallelSin(Float64Array.from([0, Math.PI / 2]));
+Array.from(r.result); // => [0, 1]
 ```
 
 ## See Also

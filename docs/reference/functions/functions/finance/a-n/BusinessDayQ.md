@@ -36,4 +36,4 @@ BusinessDayQ([2024, 7, 6]); // => false
 
 ## See Also
 
-`DayCount`.
+[`DayCount`](DayCount.md).

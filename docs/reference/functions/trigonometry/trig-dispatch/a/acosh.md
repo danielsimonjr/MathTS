@@ -56,4 +56,4 @@ Math.acosh(2) === acosh(2); // => true
 
 ## See Also
 
-`asinh`, `atanh`, and the `gudermannian` family.
+[`asinh`](asinh.md), [`atanh`](atanh.md), and the [`gudermannian`](../c-s/gudermannian.md) family.

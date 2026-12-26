@@ -31,10 +31,9 @@ Parallel sum with the pool's compensated summation.
 
 ### Basic Examples
 
-In a caller that awaits the promise:
-
 ```ts
-// const total = await parallelStatSum([1, 2, 3]);
+const total = await parallelStatSum([1, 2, 3]);
+total; // => 6
 ```
 
 The total of that sample is 6.

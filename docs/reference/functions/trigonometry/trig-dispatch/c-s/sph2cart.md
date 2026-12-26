@@ -47,4 +47,4 @@ sph2cart(0, 0, 2).x; // => 2
 
 ## See Also
 
-`cart2sph`, `pol2cart`, and `cart2pol`.
+[`cart2sph`](cart2sph.md), [`pol2cart`](pol2cart.md), and [`cart2pol`](cart2pol.md).

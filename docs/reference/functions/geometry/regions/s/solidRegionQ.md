@@ -35,4 +35,4 @@ solidRegionQ(Disk()); // => false
 
 ## See Also
 
-`regionQ`, `boundedRegionQ`, and `boundaryMeshRegionQ`.
+[`regionQ`](../r-2/regionQ.md), [`boundedRegionQ`](../a-b/boundedRegionQ.md), and [`boundaryMeshRegionQ`](../a-b/boundaryMeshRegionQ.md).

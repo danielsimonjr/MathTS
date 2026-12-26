@@ -34,4 +34,4 @@ particleswarm((x) => (x[0] - 2) ** 2, 1, { lb: [0], ub: [3] }).x; // => [2.00000
 
 ## See Also
 
-`patternsearch` is derivative-free without swarms, `differentialEvolution` the SciPy-named competitor, and [`gamultiobj`](../g-h/gamultiobj.md) the vector-objective form.
+[`patternsearch`](patternsearch.md) is derivative-free without swarms, [`differentialEvolution`](../d/differentialEvolution.md) the SciPy-named competitor, and [`gamultiobj`](../g-h/gamultiobj.md) the vector-objective form.

@@ -35,4 +35,4 @@ geoBounds([geoPosition(10, 20), geoPosition(30, 40)]); // => [[10, 30], [20, 40]
 
 ## See Also
 
-`geoBoundingBox`, `geoPosition`, and `regionBounds`.
+[`geoBoundingBox`](geoBoundingBox.md), [`geoPosition`](geoPosition.md), and [`regionBounds`](../r-1/regionBounds.md).

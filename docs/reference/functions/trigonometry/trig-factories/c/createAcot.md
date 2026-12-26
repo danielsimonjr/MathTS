@@ -50,4 +50,4 @@ acot(1) === Math.PI / 4; // => true
 
 ## See Also
 
-`acot`, `createCot`, `createAtan`, and `createAcsc`.
+[`acot`](../../trig-dispatch/a/acot.md), [`createCot`](createCot.md), [`createAtan`](createAtan.md), and [`createAcsc`](createAcsc.md).

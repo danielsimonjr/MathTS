@@ -35,4 +35,4 @@ rootsHermite(3).nodes; // => [-1.224744871391589, 0, 1.224744871391589]
 
 ## See Also
 
-[`gaussHermiteIntegrate`](../g-h/gaussHermiteIntegrate.md) applies these nodes to a function directly, and `rootsLaguerre` is the half-line counterpart.
+[`gaussHermiteIntegrate`](../g-h/gaussHermiteIntegrate.md) applies these nodes to a function directly, and [`rootsLaguerre`](rootsLaguerre.md) is the half-line counterpart.

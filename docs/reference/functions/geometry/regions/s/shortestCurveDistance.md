@@ -34,4 +34,4 @@ shortestCurveDistance(Disk([0, 0], 1), [1, 0], [-1, 0]); // => 2
 
 ## See Also
 
-`regionErosion`, `regionDistanceFunction`, and `surfaceArea`.
+[`regionErosion`](../r-1/regionErosion.md), [`regionDistanceFunction`](../r-1/regionDistanceFunction.md), and [`surfaceArea`](surfaceArea.md).

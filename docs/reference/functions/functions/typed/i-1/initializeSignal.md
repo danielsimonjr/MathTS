@@ -28,7 +28,8 @@ Initialize the signal-processing worker pool.
 ### Basic Examples
 
 ```ts
-// `await initializeSignal()` warms the pool; terminateSignal() releases it.
+await initializeSignal();
+await terminateSignal();
 ```
 
 ## See Also

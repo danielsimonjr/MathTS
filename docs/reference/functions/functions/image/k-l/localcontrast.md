@@ -15,7 +15,7 @@ localcontrast(image: Image2D, edgeThreshold?: number, amount?: number): Image2D
 localcontrast(image: Image3D, edgeThreshold?: number, amount?: number): Image3D
 ```
 
-**See Also:** [`imlocalbrighten`](../i-4/imlocalbrighten.md) · [`imreducehaze`](../i-4/imreducehaze.md) · [`locallapfilt`](locallapfilt.md) · [`localtonemap`](localtonemap.md)
+**See Also:** [`imlocalbrighten`](../i-4/imlocalbrighten.md) · [`imreducehaze`](../i-5/imreducehaze.md) · [`locallapfilt`](locallapfilt.md) · [`localtonemap`](localtonemap.md)
 <!-- END GENERATED -->
 
 Edge-aware local contrast enhancement (MATLAB `localcontrast`).
@@ -42,4 +42,4 @@ A small `edgeThreshold` treats most of the image as "edges" and leaves flat regi
 
 ## See Also
 
-[`locallapfilt`](locallapfilt.md) gives finer control over detail vs. edges with its `alpha`/`beta` knobs, and [`imsharpen`](../i-5/imsharpen.md) sharpens with an unsharp mask.
+[`locallapfilt`](locallapfilt.md) gives finer control over detail vs. edges with its `alpha`/[`beta`](../../../statistics/probability-laws/b-w/beta.md) knobs, and [`imsharpen`](../i-5/imsharpen.md) sharpens with an unsharp mask.

@@ -30,10 +30,9 @@ Parallel standard deviation, scaling the pool's population value instead of root
 
 ### Basic Examples
 
-In a caller that awaits the promise:
-
 ```ts
-// const std = await parallelStatStd([1, 2, 3, 4]);
+const std = await parallelStatStd([1, 2, 3, 4]);
+std; // => 1.2909944487358056
 ```
 
 The default gives the sample standard deviation about 1.29 of that sample.

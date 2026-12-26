@@ -54,4 +54,4 @@ bitset(9n, 3n); // => 13n
 
 ## See Also
 
-`bitget`, `bitwiseCount`, and `bitOr`.
+[`bitget`](bitget.md), [`bitwiseCount`](bitwiseCount.md), and [`bitOr`](../../../functions/typed/b-2/bitOr.md).

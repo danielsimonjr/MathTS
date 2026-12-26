@@ -39,4 +39,4 @@ minimizeScalar((x) => (x - 2) ** 2, { bracket: [0, 4] }).x; // => 2
 
 ## See Also
 
-[`fminbnd`](../f-1/fminbnd.md) is the MATLAB form, `golden` the fixed rule, and `findMinimum` the elementwise batch.
+[`fminbnd`](../f-1/fminbnd.md) is the MATLAB form, [`golden`](../g-h/golden.md) the fixed rule, and [`findMinimum`](../f-1/findMinimum.md) the elementwise batch.

@@ -40,4 +40,4 @@ QuantityVariablePhysicalQuantity(QuantityVariable('F', 'Force')); // => "Force"
 
 ## See Also
 
-`QuantityVariable`, `QuantityVariableIdentifier`, and `QuantityVariableDimensions`.
+[`QuantityVariable`](QuantityVariable.md), [`QuantityVariableIdentifier`](QuantityVariableIdentifier.md), and [`QuantityVariableDimensions`](QuantityVariableDimensions.md).

@@ -53,4 +53,4 @@ The `'zero-to-one'` convention moves the depth mapping.
 
 ## See Also
 
-`mat4Orthographic` is the parallel projection; `mat4LookAt` gives the view matrix of a real camera.
+[`mat4Orthographic`](mat4Orthographic.md) is the parallel projection; [`mat4LookAt`](mat4LookAt.md) gives the view matrix of a real camera.

@@ -14,7 +14,7 @@
 juliaSetBoettcher(c: OdeComplexInput, z: OdeComplexInput, maxIter = 200): Complex
 ```
 
-**See Also:** [`dFixedPoints`](../d/dFixedPoints.md) · [`dStabilityConditions`](../d/dStabilityConditions.md) · [`fixedPointList`](../f-1/fixedPointList.md) · [`juliaSetIterationCount`](juliaSetIterationCount.md) · [`juliaSetPoints`](juliaSetPoints.md) · [`mandelbrotSetBoettcher`](../m/mandelbrotSetBoettcher.md) · [`mandelbrotSetDistance`](../m/mandelbrotSetDistance.md) · [`mandelbrotSetIterationCount`](../m/mandelbrotSetIterationCount.md)
+**See Also:** [`dFixedPoints`](../d/dFixedPoints.md) · [`dStabilityConditions`](../d/dStabilityConditions.md) · [`finiteTimeLyapunovExponent`](../f-1/finiteTimeLyapunovExponent.md) · [`fixedPointList`](../f-1/fixedPointList.md) · [`juliaSetIterationCount`](juliaSetIterationCount.md) · [`juliaSetPoints`](juliaSetPoints.md) · [`mandelbrotSetBoettcher`](../m/mandelbrotSetBoettcher.md) · [`mandelbrotSetDistance`](../m/mandelbrotSetDistance.md)
 <!-- END GENERATED -->
 
 Boettcher coordinate of a point outside a Julia set.
@@ -36,4 +36,4 @@ juliaSetBoettcher(new Complex(-0.8, 0.156), new Complex(3, 0)).re; // => 2.85513
 
 ## See Also
 
-`juliaSetIterationCount` measures escape in iterations instead of continuous coordinates, and `mandelbrotSetBoettcher` is the parameter-plane twin.
+[`juliaSetIterationCount`](juliaSetIterationCount.md) measures escape in iterations instead of continuous coordinates, and [`mandelbrotSetBoettcher`](../m/mandelbrotSetBoettcher.md) is the parameter-plane twin.

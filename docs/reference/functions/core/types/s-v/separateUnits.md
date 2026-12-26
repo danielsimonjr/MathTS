@@ -42,4 +42,4 @@ separateUnits(2.5).value; // => 2.5
 
 ## See Also
 
-`Quantity`, `QuantityUnit`, and `QuantityArray`.
+[`Quantity`](../n-r/Quantity.md), [`QuantityUnit`](../n-r/QuantityUnit.md), and [`QuantityArray`](../n-r/QuantityArray.md).

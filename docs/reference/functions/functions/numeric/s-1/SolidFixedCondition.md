@@ -37,4 +37,4 @@ f.evaluate([0, 3]); // => [0, 0]
 
 ## See Also
 
-`SolidDisplacementCondition` prescribes selected components instead.
+[`SolidDisplacementCondition`](SolidDisplacementCondition.md) prescribes selected components instead.

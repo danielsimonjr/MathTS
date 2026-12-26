@@ -35,4 +35,4 @@ kaiserBeta(65); // => 6.20426
 
 ## See Also
 
-[`kaiserWindow`](kaiserWindow.md) takes the `beta` as its shape parameter.
+[`kaiserWindow`](kaiserWindow.md) takes the [`beta`](../../../statistics/probability-laws/b-w/beta.md) as its shape parameter.

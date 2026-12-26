@@ -42,4 +42,4 @@ codataUncertainty('notAConstant'); // => undefined
 
 ## See Also
 
-`unitInfo` for unit metadata, and the CODATA constant factories for the values themselves.
+[`unitInfo`](../../types/s-v/unitInfo.md) for unit metadata, and the CODATA constant factories for the values themselves.

@@ -35,4 +35,4 @@ geoBoundingBox([geoPosition(10, 20), geoPosition(30, 40)]).ne.longitude; // => 4
 
 ## See Also
 
-`geoBounds`, `geoPosition`, and `regionBounds`.
+[`geoBounds`](geoBounds.md), [`geoPosition`](geoPosition.md), and [`regionBounds`](../r-1/regionBounds.md).

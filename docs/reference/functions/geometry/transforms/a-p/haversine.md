@@ -43,4 +43,4 @@ haversine(0, 0, 0, 1, 1); // one degree of longitude on a unit sphere, the angle
 
 ## See Also
 
-`slerp` interpolates two directions; `geoDistance`-style helpers live in the `regions` category for the full geodesy surface.
+[`slerp`](../q-t/slerp.md) interpolates two directions; `geoDistance`-style helpers live in the [`regions`](../../polyshape/p-t/regions.md) category for the full geodesy surface.

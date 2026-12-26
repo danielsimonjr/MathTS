@@ -34,4 +34,4 @@ ipmt(0.06 / 12, 1, 60, 10000); // => -50
 
 ## See Also
 
-`ppmt`, `pmt`, and `cumint`.
+[`ppmt`](../p-t/ppmt.md), [`pmt`](../p-t/pmt.md), and [`cumint`](cumint.md).

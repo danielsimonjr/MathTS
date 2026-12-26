@@ -35,4 +35,4 @@ prepareCurveData([0, 1, 2], [1, 4, 9]); // => { x: [0, 1, 2], y: [1, 4, 9] }
 
 ## See Also
 
-`prepareSurfaceData` is the 2-D form, and [`fitCurve`](../f-1/fitCurve.md) consumes the pair.
+[`prepareSurfaceData`](prepareSurfaceData.md) is the 2-D form, and [`fitCurve`](../f-1/fitCurve.md) consumes the pair.

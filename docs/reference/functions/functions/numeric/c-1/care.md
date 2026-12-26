@@ -50,4 +50,4 @@ care(
 
 ## See Also
 
-`dare` solves the discrete counterpart, `dlyap` the discrete Lyapunov equation, and `icare` also returns the gain and closed-loop eigenvalues.
+[`dare`](../d/dare.md) solves the discrete counterpart, [`dlyap`](../d/dlyap.md) the discrete Lyapunov equation, and [`icare`](../../control/i-k/icare.md) also returns the gain and closed-loop eigenvalues.

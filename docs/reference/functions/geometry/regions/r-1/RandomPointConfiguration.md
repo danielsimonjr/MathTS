@@ -41,4 +41,4 @@ RandomPointConfiguration({ type: 'binomial', count: 5 }, Disk(), { seed: 1 }).pr
 
 ## See Also
 
-`RandomPoint`, `regionQ`, and `ripleyRassonRegion`.
+[`RandomPoint`](RandomPoint.md), [`regionQ`](../r-2/regionQ.md), and [`ripleyRassonRegion`](../r-2/ripleyRassonRegion.md).

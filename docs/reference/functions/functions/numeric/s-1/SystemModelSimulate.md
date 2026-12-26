@@ -36,4 +36,4 @@ r.y.at(-1)[0]; // => 0.36787944196067457
 
 ## See Also
 
-`solveIvp` runs the bare system, and `WorkingPrecision`-style options carry the tolerances.
+[`solveIvp`](../s-2/solveIvp.md) runs the bare system, and [`WorkingPrecision`](../t-w/WorkingPrecision.md)-style options carry the tolerances.

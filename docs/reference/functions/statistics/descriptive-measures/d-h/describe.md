@@ -48,4 +48,4 @@ r.q50; // => 4.5
 
 ## See Also
 
-[`iqr`](../i-l/iqr.md), [`zscore`](../w-z/zscore.md), and `skewness` / `kurtosis`.
+[`iqr`](../i-l/iqr.md), [`zscore`](../w-z/zscore.md), and [`skewness`](../s/skewness.md) / [`kurtosis`](../i-l/kurtosis.md).

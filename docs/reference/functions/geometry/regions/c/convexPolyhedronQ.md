@@ -59,4 +59,4 @@ convexPolyhedronQ(nc); // => false
 
 ## See Also
 
-`convexRegionQ`, `canonicalizePolyhedron`, and `simplePolyhedronQ`.
+[`convexRegionQ`](convexRegionQ.md), [`canonicalizePolyhedron`](canonicalizePolyhedron.md), and [`simplePolyhedronQ`](../s/simplePolyhedronQ.md).

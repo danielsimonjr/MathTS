@@ -55,4 +55,4 @@ choleskyBanded(
 
 ## See Also
 
-[`choSolveBanded`](choSolveBanded.md) solves with the factor, and `chol` factors unstructured matrices.
+[`choSolveBanded`](choSolveBanded.md) solves with the factor, and [`chol`](chol.md) factors unstructured matrices.

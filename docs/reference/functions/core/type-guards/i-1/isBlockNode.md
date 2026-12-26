@@ -46,4 +46,4 @@ isBlockNode(0); // => false
 
 ## See Also
 
-`isNode`, `isResultSet`, and `isAssignmentNode`.
+[`isNode`](isNode.md), [`isResultSet`](../i-2/isResultSet.md), and [`isAssignmentNode`](isAssignmentNode.md).

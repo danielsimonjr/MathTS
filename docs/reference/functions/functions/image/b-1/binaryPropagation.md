@@ -50,4 +50,4 @@ binaryPropagation(
 
 ## See Also
 
-[`binaryFillHoles`](binaryFillHoles.md) floods the background instead, and [`imreconstruct`](../i-4/imreconstruct.md) is the grey reconstruction.
+[`binaryFillHoles`](binaryFillHoles.md) floods the background instead, and [`imreconstruct`](../i-5/imreconstruct.md) is the grey reconstruction.

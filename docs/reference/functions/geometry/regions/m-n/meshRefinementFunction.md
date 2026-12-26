@@ -37,4 +37,4 @@ meshRefinementFunction(
 
 ## See Also
 
-`refineMesh`, `meshQualityGoal`, and `meshCellMeasure`.
+[`refineMesh`](../r-1/refineMesh.md), [`meshQualityGoal`](meshQualityGoal.md), and [`meshCellMeasure`](meshCellMeasure.md).

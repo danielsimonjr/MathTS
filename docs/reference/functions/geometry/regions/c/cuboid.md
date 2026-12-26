@@ -42,4 +42,4 @@ cuboid().bounds(); // => [[0, 1], [0, 1], [0, 1]]
 
 ## See Also
 
-`Hexahedron`, `parallelepiped`, and `csgRegion`.
+[`Hexahedron`](../g-h/Hexahedron.md), [`parallelepiped`](../o-p/parallelepiped.md), and [`csgRegion`](csgRegion.md).

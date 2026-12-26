@@ -50,4 +50,4 @@ fix(3.212, 2); // => 3.21
 
 ## See Also
 
-`fix`, `createFloor`, `createCeil`, and `createRound`.
+[`fix`](../../arith-dispatch/a-l/fix.md), [`createFloor`](createFloor.md), [`createCeil`](createCeil.md), and [`createRound`](createRound.md).

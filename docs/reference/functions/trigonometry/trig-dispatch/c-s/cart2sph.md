@@ -48,4 +48,4 @@ cart2sph(0, 0, 1).elevation; // => 1.5707963267948966
 
 ## See Also
 
-`sph2cart`, `cart2pol`, and `pol2cart`.
+[`sph2cart`](sph2cart.md), [`cart2pol`](cart2pol.md), and [`pol2cart`](pol2cart.md).

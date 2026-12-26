@@ -42,4 +42,4 @@ isQuantityArray([1, 2, 3]); // => false
 
 ## See Also
 
-`QuantityArray`, `isQuantityVariable`, and `prepareUnitAxis`.
+[`QuantityArray`](../n-r/QuantityArray.md), [`isQuantityVariable`](isQuantityVariable.md), and [`prepareUnitAxis`](../n-r/prepareUnitAxis.md).

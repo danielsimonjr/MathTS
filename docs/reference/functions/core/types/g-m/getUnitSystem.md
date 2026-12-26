@@ -44,4 +44,4 @@ getUnitSystem(); // => "auto"
 
 ## See Also
 
-`setUnitSystem`, `unitSystems`, and `toUnitSystem`.
+[`setUnitSystem`](../s-v/setUnitSystem.md), [`unitSystems`](../s-v/unitSystems.md), and [`toUnitSystem`](../s-v/toUnitSystem.md).

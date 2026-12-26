@@ -36,4 +36,4 @@ markNaN([1, 99, 3], [1])[1]; // => NaN
 
 ## See Also
 
-`filterNaN` removes the marks, `matchNaN` lists the positions, and [`excludedata`](../e/excludedata.md) masks by rule.
+[`filterNaN`](../f-1/filterNaN.md) removes the marks, [`matchNaN`](matchNaN.md) lists the positions, and [`excludedata`](../e/excludedata.md) masks by rule.

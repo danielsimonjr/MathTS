@@ -38,4 +38,4 @@ handle.differentiable; // => true
 
 ## See Also
 
-[`scalarOperatorSet`](../p-s/../p-s/scalarOperatorSet.md) turns formula keys into grammar fields, and `listCustomScalarOperators` reads the registry back.
+[`scalarOperatorSet`](../p-s/../p-s/scalarOperatorSet.md) turns formula keys into grammar fields, and [`listCustomScalarOperators`](../../../expression/scalar-tree/d-s/listCustomScalarOperators.md) reads the registry back.

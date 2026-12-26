@@ -31,6 +31,7 @@ Factor an expression (CAS batch entry).
 
 ```ts
 casFactor('x^2 - y^2'); // => '(x - y)*(x + y)'
+await casFactor(['x^2 - y^2']); // => ['(x - y)*(x + y)']
 ```
 
 ## See Also

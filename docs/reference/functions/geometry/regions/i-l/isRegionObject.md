@@ -36,4 +36,4 @@ isRegionObject(42); // => false
 
 ## See Also
 
-`Region`, `regionQ`, and `solidRegionQ`.
+[`Region`](../r-1/Region.md), [`regionQ`](../r-2/regionQ.md), and [`solidRegionQ`](../s/solidRegionQ.md).

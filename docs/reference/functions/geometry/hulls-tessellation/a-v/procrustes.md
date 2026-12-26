@@ -52,4 +52,4 @@ The `B` set is `A` rotated by 90°, so the fit is exact.
 
 ## See Also
 
-`ReflectionTransform` (transforms) applies a fixed reflection instead of fitting one; `rotateTensor` (transforms) applies a known rotation to a tensor.
+[`ReflectionTransform`](../../transforms/q-t/ReflectionTransform.md) (transforms) applies a fixed reflection instead of fitting one; [`rotateTensor`](../../transforms/q-t/rotateTensor.md) (transforms) applies a known rotation to a tensor.

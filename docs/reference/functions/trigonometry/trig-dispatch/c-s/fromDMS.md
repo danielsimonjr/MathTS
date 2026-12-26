@@ -44,4 +44,4 @@ fromDMS(12.5); // => 12.5
 
 ## See Also
 
-`dmsList` for the inverse conversion.
+[`dmsList`](dmsList.md) for the inverse conversion.

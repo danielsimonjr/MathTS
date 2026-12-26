@@ -60,4 +60,4 @@ numRegions(two); // => 2
 
 ## See Also
 
-`numboundaries` adds the hole count; `sortregions` orders the regions this counts.
+[`numboundaries`](numboundaries.md) adds the hole count; [`sortregions`](../p-t/sortregions.md) orders the regions this counts.

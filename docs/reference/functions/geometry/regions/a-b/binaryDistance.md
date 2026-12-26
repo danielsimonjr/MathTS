@@ -36,4 +36,4 @@ binaryDistance('a', 'b'); // => 1
 
 ## See Also
 
-`diceDissimilarity`, `jaccardDissimilarity`, and `featureDistance`.
+[`diceDissimilarity`](../d-f/diceDissimilarity.md), [`jaccardDissimilarity`](../i-l/jaccardDissimilarity.md), and [`featureDistance`](../d-f/featureDistance.md).

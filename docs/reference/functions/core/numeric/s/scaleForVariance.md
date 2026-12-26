@@ -41,4 +41,4 @@ scaleForVariance(1e300, [1, 2, 3]); // => 2
 
 ## See Also
 
-`powerOfTwoScaleOf` is the fallback scale, and `powerOfTwoBelow` is the single-number form.
+[`powerOfTwoScaleOf`](../a-r/powerOfTwoScaleOf.md) is the fallback scale, and [`powerOfTwoBelow`](../a-r/powerOfTwoBelow.md) is the single-number form.

@@ -49,4 +49,4 @@ Collinear same-direction vectors give `0`; the angle never exceeds `π`.
 
 ## See Also
 
-`angle3D` is the 3-D counterpart; `rotateVector2D` applies a rotation of this size.
+[`angle3D`](angle3D.md) is the 3-D counterpart; [`rotateVector2D`](../p-x/rotateVector2D.md) applies a rotation of this size.

@@ -37,4 +37,4 @@ optimvar('y', 2).size; // => [2]
 
 ## See Also
 
-`optimproblem` assembles expressions into programs, `evaluateOptimExpr` evaluates them, and `eqnproblem` builds systems.
+[`optimproblem`](optimproblem.md) assembles expressions into programs, [`evaluateOptimExpr`](../e/evaluateOptimExpr.md) evaluates them, and [`eqnproblem`](../e/eqnproblem.md) builds systems.

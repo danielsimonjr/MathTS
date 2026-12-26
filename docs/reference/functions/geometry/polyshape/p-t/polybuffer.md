@@ -58,4 +58,4 @@ Mitered corners reach the sharp offset corners: exactly the `5 × 4` box.
 
 ## See Also
 
-`minkowskiSum` (polygons-predicates) dilates by a convex polygon instead of a distance; `polyScale` scales about a point without offsetting.
+[`minkowskiSum`](../../polygons-predicates/a-p/minkowskiSum.md) (polygons-predicates) dilates by a convex polygon instead of a distance; [`polyScale`](polyScale.md) scales about a point without offsetting.

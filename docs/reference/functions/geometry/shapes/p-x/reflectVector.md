@@ -55,4 +55,4 @@ reflectVector(reflectVector([3, 4], [1, 0]), [1, 0]); // => [3, 4]
 
 ## See Also
 
-`projectVector` supplies the internal projection; `ReflectionTransform` (transforms) is the matrix form.
+[`projectVector`](projectVector.md) supplies the internal projection; [`ReflectionTransform`](../../transforms/q-t/ReflectionTransform.md) (transforms) is the matrix form.

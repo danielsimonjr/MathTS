@@ -97,4 +97,4 @@ norm(
 
 ## See Also
 
-`norm`, `createAbs`, `createHypot`, and `createSqrt`.
+[`norm`](../../arith-dispatch/m-s/norm.md), [`createAbs`](createAbs.md), [`createHypot`](createHypot.md), and [`createSqrt`](createSqrt.md).

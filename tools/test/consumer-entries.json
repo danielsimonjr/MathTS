@@ -1,6 +1,7 @@
 {
   "note": "Entry-point policy of the packed-consumer checks (consumer-typecheck.mjs, consumer-typecheck-no-node.mjs, browser-bundle-neutral.mjs). A specifier is a package name, or a package name plus a subpath. Each entry carries its reason.",
   "nodeOnly": {
+    "@danielsimonjr/mathts-lean/node": "Runs an installed Lean toolchain through Node child processes.",
     "@danielsimonjr/mathts-workbook": "Headless notebook runtime and the mtsw CLI: reads files, so its declarations may use Node types.",
     "@danielsimonjr/mathts-plot/render": "Writes PNG and PDF files and takes Buffer: a Node entry."
   },
@@ -12,6 +13,7 @@
     "@danielsimonjr/mathts-wasm/debug.js": "The glue of the debug build: it awaits WebAssembly.instantiate at the top level, as the package entry does, so require() reports ERR_REQUIRE_ASYNC_MODULE. Use import()."
   },
   "notBrowserFacing": {
+    "@danielsimonjr/mathts-lean/node": "Runs an installed Lean toolchain through Node child processes.",
     "@danielsimonjr/mathts-workbook": "Node runtime.",
     "@danielsimonjr/mathts-plot/render": "Node entry.",
     "@danielsimonjr/mathts-parallel/worker": "Worker script, bundled as its own entry by the app.",

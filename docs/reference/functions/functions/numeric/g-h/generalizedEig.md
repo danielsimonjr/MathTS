@@ -63,4 +63,4 @@ generalizedEig(
 
 ## See Also
 
-The `eig` of the matrix package handles the ordinary problem, and `svds` reads singular values of the same operators.
+The [`eig`](../../../matrix/operations/e/eig.md) of the matrix package handles the ordinary problem, and [`svds`](../s-3/svds.md) reads singular values of the same operators.

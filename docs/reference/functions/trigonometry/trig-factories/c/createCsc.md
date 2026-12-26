@@ -49,4 +49,4 @@ csc(1) === 1 / Math.sin(1); // => true
 
 ## See Also
 
-`csc`, `createSin`, `createSec`, and `createAcsc`.
+[`csc`](../../trig-dispatch/c-s/csc.md), [`createSin`](createSin.md), [`createSec`](createSec.md), and [`createAcsc`](createAcsc.md).

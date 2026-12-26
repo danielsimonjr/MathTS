@@ -37,4 +37,4 @@ e.evaluate({ x: [3, 4] }); // => 5
 
 ## See Also
 
-`optimvar` declares the inputs, and `optimproblem` assembles the expressions into a program.
+[`optimvar`](../o/optimvar.md) declares the inputs, and [`optimproblem`](../o/optimproblem.md) assembles the expressions into a program.

@@ -45,4 +45,4 @@ f([0, 0]); // => -1
 
 ## See Also
 
-`Disk`, `Circle`, and `regionDistanceFunction`.
+[`Disk`](../d-f/Disk.md), [`Circle`](../c/Circle.md), and [`regionDistanceFunction`](../r-1/regionDistanceFunction.md).

@@ -65,4 +65,4 @@ The diagonal coupling of antiparallel walks distances farther than the parallel 
 
 ## See Also
 
-`hausdorffDistance` drops the traversal order; `canonicalWarpingDistance` (regions) aligns series by warping instead.
+[`hausdorffDistance`](hausdorffDistance.md) drops the traversal order; [`canonicalWarpingDistance`](../../regions/c/canonicalWarpingDistance.md) (regions) aligns series by warping instead.
