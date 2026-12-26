@@ -10,10 +10,7 @@
  *
  * @packageDocumentation
  */
-import {
-  nativeMatrixRows,
-  type NativeMatrixInput,
-} from '@danielsimonjr/mathts-geometry/internal';
+import { nativeMatrixRows, type NativeMatrixInput } from '@danielsimonjr/mathts-geometry/internal';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import {
   matrixVector,

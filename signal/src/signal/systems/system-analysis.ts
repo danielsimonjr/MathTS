@@ -19,10 +19,7 @@ import {
   vectorMatrixEntries,
   type VectorMatrix,
 } from '@danielsimonjr/mathts-matrix/internal';
-import {
-  nativeMatrixRows,
-  type NativeMatrixInput,
-} from '@danielsimonjr/mathts-geometry/internal';
+import { nativeMatrixRows, type NativeMatrixInput } from '@danielsimonjr/mathts-geometry/internal';
 import { assertLoopOrder } from '../../shared/limits.js';
 import { matrixVector } from '@danielsimonjr/mathts-geometry/internal';
 import { lfilter } from '../filters/filter-design.js';

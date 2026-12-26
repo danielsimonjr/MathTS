@@ -5,10 +5,7 @@
  * @packageDocumentation
  */
 import type { Complex } from '@danielsimonjr/mathts-core';
-import {
-  nativeMatrixRows,
-  type NativeMatrixInput,
-} from '@danielsimonjr/mathts-geometry/internal';
+import { nativeMatrixRows, type NativeMatrixInput } from '@danielsimonjr/mathts-geometry/internal';
 import type { VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 import { DigitalFilter } from '../filters/filter-objects.js';
 import { polyRootsAberth, type RealVec } from '../filters/filter-transforms.js';

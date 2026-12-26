@@ -1,10 +1,10 @@
-import { signalVectorFunction, unaryVectorTransform } from '@danielsimonjr/mathts-geometry/internal';
+import {
+  signalVectorFunction,
+  unaryVectorTransform,
+} from '@danielsimonjr/mathts-geometry/internal';
 import { vectorCoordinates, type ScientificVector } from '@danielsimonjr/mathts-matrix/internal';
 import { nextPowerOf2, resolvePsdFrameLength } from './helpers.js';
-import {
-  nativeMatrixRows,
-  type NativeMatrixInput,
-} from '@danielsimonjr/mathts-geometry/internal';
+import { nativeMatrixRows, type NativeMatrixInput } from '@danielsimonjr/mathts-geometry/internal';
 import { Complex, mathTyped } from '@danielsimonjr/mathts-core';
 import { toSamples } from '@danielsimonjr/mathts-core/factory-substrate';
 import { fftCoreFloat64, fftExactFloat64 } from '../../signal/transforms/fft-core-f64.js';

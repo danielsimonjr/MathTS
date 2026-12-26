@@ -9,10 +9,16 @@ function read(path: string, section: string): unknown {
 
 /** One section of the reference values for spectra, linear prediction and measurements. */
 export function spectralReference<T>(section: string): T {
-  return read('../../../functions/tests/fixtures/signal-spectral-1698/signal-spectral-1698-ref.json', section) as T;
+  return read(
+    '../../../functions/tests/fixtures/signal-spectral-1698/signal-spectral-1698-ref.json',
+    section
+  ) as T;
 }
 
 /** One section of the reference values for wavelets. */
 export function waveletReference<T>(section: string): T {
-  return read('../../../functions/tests/fixtures/signal-wavelets-1699/signal-wavelets-1699-ref.json', section) as T;
+  return read(
+    '../../../functions/tests/fixtures/signal-wavelets-1699/signal-wavelets-1699-ref.json',
+    section
+  ) as T;
 }

@@ -6,7 +6,11 @@
  * Parks-McClellan / Remez exchange — see `./remez-exchange.ts`).
  */
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { matrixVector, vectorResult, type OutputMatrix } from '@danielsimonjr/mathts-geometry/internal';
+import {
+  matrixVector,
+  vectorResult,
+  type OutputMatrix,
+} from '@danielsimonjr/mathts-geometry/internal';
 import {
   assertAllocSize,
   numberVector,

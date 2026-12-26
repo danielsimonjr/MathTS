@@ -1,5 +1,9 @@
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { matrixVector, vectorResult, type OutputMatrix } from '@danielsimonjr/mathts-geometry/internal';
+import {
+  matrixVector,
+  vectorResult,
+  type OutputMatrix,
+} from '@danielsimonjr/mathts-geometry/internal';
 import {
   numberVector,
   vectorMatrixEntries,

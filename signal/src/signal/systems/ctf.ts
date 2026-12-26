@@ -9,10 +9,7 @@
  */
 import { Complex } from '@danielsimonjr/mathts-core';
 import { numberVector } from '@danielsimonjr/mathts-matrix/internal';
-import {
-  nativeMatrixRows,
-  type NativeMatrixInput,
-} from '@danielsimonjr/mathts-geometry/internal';
+import { nativeMatrixRows, type NativeMatrixInput } from '@danielsimonjr/mathts-geometry/internal';
 import { DigitalFilter } from '../filters/filter-objects.js';
 import { lfilter, type Vec } from '../filters/filter-design.js';
 import {

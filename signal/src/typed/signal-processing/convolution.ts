@@ -1,4 +1,7 @@
-import { unaryVectorTransform, binaryVectorTransform } from '@danielsimonjr/mathts-geometry/internal';
+import {
+  unaryVectorTransform,
+  binaryVectorTransform,
+} from '@danielsimonjr/mathts-geometry/internal';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { toSamples } from '@danielsimonjr/mathts-core/factory-substrate';
 import { fftCoreFloat64 } from '../../signal/transforms/fft-core-f64.js';

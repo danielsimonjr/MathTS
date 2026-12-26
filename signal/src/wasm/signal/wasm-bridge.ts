@@ -352,14 +352,38 @@ export function tridiagSolveJS(
 
 // Keep the standalone package usable without a WASM loader.
 const fallback = {
- applyWindowDispatch(samples: Float64Array, window: string) { applyWindowJS(samples,windowTypeCode(window)) },
- welchPSDDispatch(samples: Float64Array,length: number, overlap: number, window: string,options?: Parameters<typeof welchPSDJS>[4]) {return welchPSDJS(samples,length,overlap,windowTypeCode(window),options)},
- bartlettPSDDispatch: bartlettPSDJS,
- goertzelDispatch: goertzelJS,
- chirpZTransformDispatch: chirpZTransformJS,
- tridiagSolveDispatch: tridiagSolveJS
+  applyWindowDispatch(samples: Float64Array, window: string) {
+    applyWindowJS(samples, windowTypeCode(window));
+  },
+  welchPSDDispatch(
+    samples: Float64Array,
+    length: number,
+    overlap: number,
+    window: string,
+    options?: Parameters<typeof welchPSDJS>[4]
+  ) {
+    return welchPSDJS(samples, length, overlap, windowTypeCode(window), options);
+  },
+  bartlettPSDDispatch: bartlettPSDJS,
+  goertzelDispatch: goertzelJS,
+  chirpZTransformDispatch: chirpZTransformJS,
+  tridiagSolveDispatch: tridiagSolveJS,
 };
-export let {applyWindowDispatch,welchPSDDispatch,bartlettPSDDispatch,goertzelDispatch,chirpZTransformDispatch,tridiagSolveDispatch}=fallback;
-export function registerSignalAcceleration(ops: typeof fallback):void {
- ({applyWindowDispatch,welchPSDDispatch,bartlettPSDDispatch,goertzelDispatch,chirpZTransformDispatch,tridiagSolveDispatch}=ops)
+export let {
+  applyWindowDispatch,
+  welchPSDDispatch,
+  bartlettPSDDispatch,
+  goertzelDispatch,
+  chirpZTransformDispatch,
+  tridiagSolveDispatch,
+} = fallback;
+export function registerSignalAcceleration(ops: typeof fallback): void {
+  ({
+    applyWindowDispatch,
+    welchPSDDispatch,
+    bartlettPSDDispatch,
+    goertzelDispatch,
+    chirpZTransformDispatch,
+    tridiagSolveDispatch,
+  } = ops);
 }

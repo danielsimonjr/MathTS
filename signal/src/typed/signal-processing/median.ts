@@ -1,4 +1,8 @@
-import { matrixVector, vectorResult, type OutputMatrix } from '@danielsimonjr/mathts-geometry/internal';
+import {
+  matrixVector,
+  vectorResult,
+  type OutputMatrix,
+} from '@danielsimonjr/mathts-geometry/internal';
 import { vectorMatrixEntries, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { toSamples } from '@danielsimonjr/mathts-core/factory-substrate';

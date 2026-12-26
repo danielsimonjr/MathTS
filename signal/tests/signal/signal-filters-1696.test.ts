@@ -230,7 +230,10 @@ interface Fixture {
 
 const fixture: Fixture = JSON.parse(
   readFileSync(
-    new URL('../../../functions/tests/fixtures/signal-filters-1696/signal-filters-1696-ref.json', import.meta.url),
+    new URL(
+      '../../../functions/tests/fixtures/signal-filters-1696/signal-filters-1696-ref.json',
+      import.meta.url
+    ),
     'utf8'
   )
 ) as Fixture;

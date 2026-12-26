@@ -12,6 +12,7 @@
  */
 
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import { typedSignal } from '../../src/typed/signal.js';
 import { wasmLoader } from '../../src/wasm/WasmLoader.js';
 import {
   WASM_SIGNAL_THRESHOLD,
@@ -57,6 +58,17 @@ describeIfAS('signal bridge — AssemblyScript managed dispatch (Phase 3b)', () 
 
   afterAll(() => {
     wasmLoader.reset();
+  });
+
+  it('routes the public signal binding through the installed WASM bridge', () => {
+    const sig = signal();
+    const got = Float64Array.from(sig);
+    const { counts } = countExportCalls(['apply_window_f64'], () =>
+      typedSignal.applyWindow(got, 'hann')
+    );
+    expect(counts.apply_window_f64).toBeGreaterThan(0);
+    applyWindowJS(sig, 0);
+    expect(maxAbsDiff(got, sig)).toBeLessThan(1e-12);
   });
 
   it('applyWindowDispatch executes the AS kernel and matches JS (in-place)', () => {

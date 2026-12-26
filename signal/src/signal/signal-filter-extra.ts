@@ -23,10 +23,7 @@ import {
   type VectorMatrix,
 } from '@danielsimonjr/mathts-matrix/internal';
 import { arithmeticFactories } from '@danielsimonjr/mathts-arithmetic/internal';
-import {
-  nativeMatrixRows,
-  type NativeMatrixInput,
-} from '@danielsimonjr/mathts-geometry/internal';
+import { nativeMatrixRows, type NativeMatrixInput } from '@danielsimonjr/mathts-geometry/internal';
 
 import { butter, firwin, lfilterState, padCoeffs, type Vec } from './filters/filter-design.js';
 import { cheby1, sosfiltState, sosfiltZi } from './filters/iir-design.js';
@@ -49,7 +46,10 @@ function lfilterZiValue(b: Vec, a: Vec): number[] {
   if (n < 2) return [];
   // Form I − Aᵀ directly from the normalized companion coefficients.
   const M = Array.from({ length: n - 1 }, (_, i) =>
-    Array.from({ length: n - 1 }, (_, j) => (i === j ? 1 : 0) + (j === 0 ? aa[i + 1] / aa[0] : j === i + 1 ? -1 : 0))
+    Array.from(
+      { length: n - 1 },
+      (_, j) => (i === j ? 1 : 0) + (j === 0 ? aa[i + 1] / aa[0] : j === i + 1 ? -1 : 0)
+    )
   );
   const B = Array.from({ length: n - 1 }, (_, i) => bb[i + 1] - aa[i + 1] * bb[0]);
   let inverse: unknown;

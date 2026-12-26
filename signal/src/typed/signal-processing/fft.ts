@@ -1,6 +1,6 @@
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { toSamples } from '@danielsimonjr/mathts-core/factory-substrate';
-import type {PublicParallelFFT} from '../../overloads.generated.js';
+import type { PublicParallelFFT } from '../../overloads.generated.js';
 import { fftCoreFloat64, fftRealCoreFloat64 } from '../../signal/transforms/fft-core-f64.js';
 import { fftGpuDispatch, implicitGpuAllowed } from '../../gpu.js';
 import { computePool } from '@danielsimonjr/mathts-parallel';

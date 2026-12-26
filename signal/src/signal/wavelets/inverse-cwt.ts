@@ -19,11 +19,12 @@ import {
   type ScientificVector,
   type VectorMatrix,
 } from '@danielsimonjr/mathts-matrix/internal';
+import { nativeMatrixRows, type NativeMatrixInput } from '@danielsimonjr/mathts-geometry/internal';
 import {
-  nativeMatrixRows,
-  type NativeMatrixInput,
+  matrixVector,
+  vectorResult,
+  type OutputMatrix,
 } from '@danielsimonjr/mathts-geometry/internal';
-import { matrixVector, vectorResult, type OutputMatrix } from '@danielsimonjr/mathts-geometry/internal';
 import { sampledWavelet } from './wavelet-transforms.js';
 
 /** One scale: the samples of its wavelet, the offset of the `same` convolution and the weight. */

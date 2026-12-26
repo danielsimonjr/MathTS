@@ -1,4 +1,8 @@
-import { matrixVector, vectorResult, type OutputMatrix } from '@danielsimonjr/mathts-geometry/internal';
+import {
+  matrixVector,
+  vectorResult,
+  type OutputMatrix,
+} from '@danielsimonjr/mathts-geometry/internal';
 import {
   vectorCoordinates,
   type ScientificVector,

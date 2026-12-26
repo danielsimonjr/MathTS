@@ -13,8 +13,10 @@ export {
 
 const files = {
   filters: '../../../functions/tests/fixtures/signal-filters-1701/signal-filters-1701-ref.json',
-  timeScale: '../../../functions/tests/fixtures/signal-time-scale-1701/signal-time-scale-1701-ref.json',
-  vibration: '../../../functions/tests/fixtures/signal-vibration-1701/signal-vibration-1701-ref.json',
+  timeScale:
+    '../../../functions/tests/fixtures/signal-time-scale-1701/signal-time-scale-1701-ref.json',
+  vibration:
+    '../../../functions/tests/fixtures/signal-vibration-1701/signal-vibration-1701-ref.json',
 };
 
 /** One section of a reference file. */

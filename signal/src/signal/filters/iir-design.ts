@@ -9,10 +9,7 @@
  * @packageDocumentation
  */
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
-import {
-  nativeMatrixRows,
-  type NativeMatrixInput,
-} from '@danielsimonjr/mathts-geometry/internal';
+import { nativeMatrixRows, type NativeMatrixInput } from '@danielsimonjr/mathts-geometry/internal';
 import { mathTyped, Complex, isComplex } from '@danielsimonjr/mathts-core';
 import { lfilter, lfilterState } from './filter-design.js';
 import {

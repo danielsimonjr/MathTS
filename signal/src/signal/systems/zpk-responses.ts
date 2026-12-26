@@ -7,10 +7,7 @@
  */
 import { Complex } from '@danielsimonjr/mathts-core';
 import { numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
-import {
-  nativeMatrixRows,
-  type NativeMatrixInput,
-} from '@danielsimonjr/mathts-geometry/internal';
+import { nativeMatrixRows, type NativeMatrixInput } from '@danielsimonjr/mathts-geometry/internal';
 import { assertAllocSize } from '../../shared/limits.js';
 import {
   cDiv,

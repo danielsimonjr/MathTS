@@ -25,10 +25,7 @@ import {
   type ScientificVector,
   type VectorMatrix,
 } from '@danielsimonjr/mathts-matrix/internal';
-import {
-  nativeMatrixRows,
-  type NativeMatrixInput,
-} from '@danielsimonjr/mathts-geometry/internal';
+import { nativeMatrixRows, type NativeMatrixInput } from '@danielsimonjr/mathts-geometry/internal';
 import { dwt } from '../../typed/signal.js';
 import { idwtPeriodization } from './wavelet-filters.js';
 import { convDirect } from '../correlation/conv.js';

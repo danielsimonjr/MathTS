@@ -6,10 +6,7 @@
  * @packageDocumentation
  */
 import { numberVector } from '@danielsimonjr/mathts-matrix/internal';
-import {
-  nativeMatrixRows,
-  type NativeMatrixInput,
-} from '@danielsimonjr/mathts-geometry/internal';
+import { nativeMatrixRows, type NativeMatrixInput } from '@danielsimonjr/mathts-geometry/internal';
 import { butter, firwin, lfilter, type Vec } from './filter-design.js';
 import {
   buttord,

@@ -124,7 +124,10 @@ interface SmoothingFixture {
 
 const fixture: SmoothingFixture = JSON.parse(
   readFileSync(
-    new URL('../../../functions/tests/fixtures/windows-waveforms-1700/windows-waveforms-1700-ref.json', import.meta.url),
+    new URL(
+      '../../../functions/tests/fixtures/windows-waveforms-1700/windows-waveforms-1700-ref.json',
+      import.meta.url
+    ),
     'utf8'
   )
 );

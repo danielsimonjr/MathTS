@@ -7,10 +7,7 @@
  * @packageDocumentation
  */
 
-import {
-  nativeMatrixRows,
-  type NativeMatrixInput,
-} from '@danielsimonjr/mathts-geometry/internal';
+import { nativeMatrixRows, type NativeMatrixInput } from '@danielsimonjr/mathts-geometry/internal';
 import { lfilter, realPolyMul } from '../filters/filter-design.js';
 import type { ComplexNumber } from '../transforms/fft.js';
 import {
