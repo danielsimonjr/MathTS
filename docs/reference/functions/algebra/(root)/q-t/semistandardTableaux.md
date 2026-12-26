@@ -14,7 +14,7 @@
 semistandardTableaux(shape: readonly number[], alphabet: number): number[][][]
 ```
 
-**See Also:** [`hookLengths`](hookLengths.md) · [`inverseRsk`](inverseRsk.md) · [`kostkaNumber`](kostkaNumber.md) · [`littlewoodRichardson`](littlewoodRichardson.md) · [`rsk`](rsk.md) · [`schurPolynomial`](schurPolynomial.md) · [`standardTableauCount`](standardTableauCount.md) · [`standardTableaux`](standardTableaux.md)
+**See Also:** [`hookLengths`](../a-p/hookLengths.md) · [`inverseRsk`](../a-p/inverseRsk.md) · [`kostkaNumber`](../a-p/kostkaNumber.md) · [`littlewoodRichardson`](../a-p/littlewoodRichardson.md) · [`rsk`](rsk.md) · [`schurPolynomial`](schurPolynomial.md) · [`standardTableauCount`](standardTableauCount.md) · [`standardTableaux`](standardTableaux.md)
 <!-- END GENERATED -->
 
 Enumerate semistandard Young tableaux with a bounded alphabet.
@@ -34,4 +34,4 @@ semistandardTableaux([1, 1, 1], 2); // => []
 
 ### Properties and Relations
 
-A column of three cells requires at least three distinct letters. To count fillings with a prescribed multiplicity of each letter, use [`kostkaNumber`](kostkaNumber.md).
+A column of three cells requires at least three distinct letters. To count fillings with a prescribed multiplicity of each letter, use [`kostkaNumber`](../a-p/kostkaNumber.md).

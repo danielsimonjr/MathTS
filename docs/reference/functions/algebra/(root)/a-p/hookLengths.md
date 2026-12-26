@@ -14,7 +14,7 @@
 hookLengths(shape: readonly number[]): number[][]
 ```
 
-**See Also:** [`inverseRsk`](inverseRsk.md) · [`kostkaNumber`](kostkaNumber.md) · [`littlewoodRichardson`](littlewoodRichardson.md) · [`rsk`](rsk.md) · [`schurPolynomial`](schurPolynomial.md) · [`semistandardTableaux`](semistandardTableaux.md) · [`standardTableauCount`](standardTableauCount.md) · [`standardTableaux`](standardTableaux.md)
+**See Also:** [`inverseRsk`](inverseRsk.md) · [`kostkaNumber`](kostkaNumber.md) · [`littlewoodRichardson`](littlewoodRichardson.md) · [`rsk`](../q-t/rsk.md) · [`schurPolynomial`](../q-t/schurPolynomial.md) · [`semistandardTableaux`](../q-t/semistandardTableaux.md) · [`standardTableauCount`](../q-t/standardTableauCount.md) · [`standardTableaux`](../q-t/standardTableaux.md)
 <!-- END GENERATED -->
 
 Compute the hook length at every cell of a Young diagram.
@@ -34,4 +34,4 @@ hookLengths([]); // => []
 
 ### Properties and Relations
 
-For shape `[3, 2]`, the product of the hooks is 24. Dividing 5! by 24 gives the five fillings counted by [`standardTableauCount`](standardTableauCount.md).
+For shape `[3, 2]`, the product of the hooks is 24. Dividing 5! by 24 gives the five fillings counted by [`standardTableauCount`](../q-t/standardTableauCount.md).

@@ -14,7 +14,7 @@
 quantumInteger(n: number): LaurentPolynomial
 ```
 
-**See Also:** [`addLaurent`](addLaurent.md) · [`divideLaurentExact`](divideLaurentExact.md) · [`evaluateLaurent`](evaluateLaurent.md) · [`formatLaurent`](formatLaurent.md) · [`laurent`](laurent.md) · [`multiplyLaurent`](multiplyLaurent.md) · [`quantumBinomial`](quantumBinomial.md) · [`quantumFactorial`](quantumFactorial.md)
+**See Also:** [`addLaurent`](../a-p/addLaurent.md) · [`divideLaurentExact`](../a-p/divideLaurentExact.md) · [`evaluateLaurent`](../a-p/evaluateLaurent.md) · [`formatLaurent`](../a-p/formatLaurent.md) · [`laurent`](../a-p/laurent.md) · [`multiplyLaurent`](../a-p/multiplyLaurent.md) · [`quantumBinomial`](quantumBinomial.md) · [`quantumFactorial`](quantumFactorial.md)
 <!-- END GENERATED -->
 
 Compute the symmetric quantum integer in q.

@@ -544,4 +544,4 @@ Regenerate: `repo-tools map . --out=<dir>` · Check: `repo-tools check . --docs=
 
 ## Exact algebra and combinatorics
 
-`@danielsimonjr/mathts-algebra` depends only on core for Fraction. Schur functions use sparse Laurent polynomials. Young tableaux and finite orders need no external dependencies. The existing functions factories stay in their own package. See the [API](../api/algebra.md).
+`@danielsimonjr/mathts-algebra` uses core for Fraction and matrix for exact Hermite and Smith forms. Group abelianization uses integer cokernels. Character tables use the cyclotomic field operations. Diagram and Hecke products use exact Laurent coefficients. Schur functions use sparse Laurent polynomials. Young tableaux and finite orders need no external dependencies. The existing functions factories stay in their own package. See the [API](../api/algebra.md).

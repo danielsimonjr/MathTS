@@ -14,7 +14,7 @@
 schurPolynomial(shape: readonly number[], variables: readonly string[]): LaurentPolynomial
 ```
 
-**See Also:** [`hookLengths`](hookLengths.md) · [`inverseRsk`](inverseRsk.md) · [`kostkaNumber`](kostkaNumber.md) · [`littlewoodRichardson`](littlewoodRichardson.md) · [`rsk`](rsk.md) · [`semistandardTableaux`](semistandardTableaux.md) · [`standardTableauCount`](standardTableauCount.md) · [`standardTableaux`](standardTableaux.md)
+**See Also:** [`hookLengths`](../a-p/hookLengths.md) · [`inverseRsk`](../a-p/inverseRsk.md) · [`kostkaNumber`](../a-p/kostkaNumber.md) · [`littlewoodRichardson`](../a-p/littlewoodRichardson.md) · [`rsk`](rsk.md) · [`semistandardTableaux`](semistandardTableaux.md) · [`standardTableauCount`](standardTableauCount.md) · [`standardTableaux`](standardTableaux.md)
 <!-- END GENERATED -->
 
 Expand a Schur polynomial in a specified list of variables.

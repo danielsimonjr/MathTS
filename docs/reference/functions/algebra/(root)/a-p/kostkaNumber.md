@@ -14,7 +14,7 @@
 kostkaNumber(shape: readonly number[], weight: readonly number[]): bigint
 ```
 
-**See Also:** [`hookLengths`](hookLengths.md) · [`inverseRsk`](inverseRsk.md) · [`littlewoodRichardson`](littlewoodRichardson.md) · [`rsk`](rsk.md) · [`schurPolynomial`](schurPolynomial.md) · [`semistandardTableaux`](semistandardTableaux.md) · [`standardTableauCount`](standardTableauCount.md) · [`standardTableaux`](standardTableaux.md)
+**See Also:** [`hookLengths`](hookLengths.md) · [`inverseRsk`](inverseRsk.md) · [`littlewoodRichardson`](littlewoodRichardson.md) · [`rsk`](../q-t/rsk.md) · [`schurPolynomial`](../q-t/schurPolynomial.md) · [`semistandardTableaux`](../q-t/semistandardTableaux.md) · [`standardTableauCount`](../q-t/standardTableauCount.md) · [`standardTableaux`](../q-t/standardTableaux.md)
 <!-- END GENERATED -->
 
 Count semistandard tableaux with prescribed letter multiplicities.
@@ -35,4 +35,4 @@ kostkaNumber([2, 1], [1, 1]); // => 0n
 
 ### Properties and Relations
 
-The weight `[2, 1]` gives the coefficient of `x^2*y` in [`schurPolynomial`](schurPolynomial.md) for shape `[2, 1]` and variables `x` and `y`.
+The weight `[2, 1]` gives the coefficient of `x^2*y` in [`schurPolynomial`](../q-t/schurPolynomial.md) for shape `[2, 1]` and variables `x` and `y`.

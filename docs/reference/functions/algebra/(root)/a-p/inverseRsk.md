@@ -14,7 +14,7 @@
 inverseRsk(insertion: YoungTableau, recording: YoungTableau): { top: number[]; bottom: number[]; }
 ```
 
-**See Also:** [`hookLengths`](hookLengths.md) · [`kostkaNumber`](kostkaNumber.md) · [`littlewoodRichardson`](littlewoodRichardson.md) · [`rsk`](rsk.md) · [`schurPolynomial`](schurPolynomial.md) · [`semistandardTableaux`](semistandardTableaux.md) · [`standardTableauCount`](standardTableauCount.md) · [`standardTableaux`](standardTableaux.md)
+**See Also:** [`hookLengths`](hookLengths.md) · [`kostkaNumber`](kostkaNumber.md) · [`littlewoodRichardson`](littlewoodRichardson.md) · [`rsk`](../q-t/rsk.md) · [`schurPolynomial`](../q-t/schurPolynomial.md) · [`semistandardTableaux`](../q-t/semistandardTableaux.md) · [`standardTableauCount`](../q-t/standardTableauCount.md) · [`standardTableaux`](../q-t/standardTableaux.md)
 <!-- END GENERATED -->
 
 Recover a sorted biword from insertion and recording tableaux.
@@ -35,7 +35,7 @@ result.bottom; // => [3, 1, 2]
 
 ### Properties and Relations
 
-Recover both rows after applying [`rsk`](rsk.md) to a sorted biword.
+Recover both rows after applying [`rsk`](../q-t/rsk.md) to a sorted biword.
 
 ```ts
 const pair = rsk([1, 1, 2], [1, 2, 1]);
