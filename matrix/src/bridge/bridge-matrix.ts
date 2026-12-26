@@ -44,70 +44,74 @@ export interface BridgeMatrix extends BridgeMatrixValue {
 
 // Public matrix contract historically exposed by functions. Keep it separate from
 // the smaller BridgeMatrix implementation interface used by internal algorithms.
-type MathGeneric = number | BigNumber | bigint | Fraction | Complex;
+type MathGeneric = number | BigNumber | bigint | Fraction | PublicComplex;
 type MathArray<T = MathGeneric> = T[] | Array<MathArray<T>>;
-type MathCollection = MathArray | Matrix;
+type MathCollection = MathArray | PublicMatrix;
 
-export interface Matrix<T = MathGeneric> {
+/** Structural matrix accepted by the public boxed operations and signal factories. */
+export interface PublicMatrix<T = MathGeneric> {
   type: string;
   storage(): string;
   datatype(): string;
   create(data: MathArray, datatype?: string): void;
   density(): number;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  subset(index: Index, replacement?: any, defaultValue?: any): Matrix;
+  subset(index: PublicIndex, replacement?: any, defaultValue?: any): PublicMatrix;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   get(index: number[]): any;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  set(index: number[], value: any, defaultValue?: number | string): Matrix;
-  resize(size: MathCollection, defaultValue?: number | string): Matrix;
-  clone(): Matrix<T>;
+  set(index: number[], value: any, defaultValue?: number | string): PublicMatrix;
+  resize(size: MathCollection, defaultValue?: number | string): PublicMatrix;
+  clone(): PublicMatrix<T>;
   size(): number[];
   map(
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    callback: (a: any, b: number[], c: Matrix) => any,
+    callback: (a: any, b: number[], c: PublicMatrix) => any,
     skipZeros?: boolean
-  ): Matrix;
+  ): PublicMatrix;
   forEach(
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    callback: (a: any, b: number[], c: Matrix) => void,
+    callback: (a: any, b: number[], c: PublicMatrix) => void,
     skipZeros?: boolean
   ): void;
   toArray(): MathArray<T>;
   valueOf(): MathArray<T>;
   format(
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    options?: FormatOptions | number | BigNumber | ((value: any) => string)
+    options?: PublicFormatOptions | number | BigNumber | ((value: any) => string)
   ): string;
   toString(): string;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   toJSON(): any;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   diagonal(k?: number | BigNumber): any[];
-  swapRows(i: number, j: number): Matrix<T>;
+  swapRows(i: number, j: number): PublicMatrix<T>;
 }
 
-export interface Complex {
+/** Structural complex number returned by the public signal factories. */
+export interface PublicComplex {
   re: number;
   im: number;
-  clone(): Complex;
-  equals(other: Complex): boolean;
+  clone(): PublicComplex;
+  equals(other: PublicComplex): boolean;
   format(precision?: number): string;
-  fromJSON(json: object): Complex;
-  fromPolar(polar: object): Complex;
-  fromPolar(r: number, phi: number): Complex;
+  fromJSON(json: object): PublicComplex;
+  fromPolar(polar: object): PublicComplex;
+  fromPolar(r: number, phi: number): PublicComplex;
   toJSON(): object;
-  toPolar(): PolarCoordinates;
+  toPolar(): PublicPolarCoordinates;
   toString(): string;
-  compare(a: Complex, b: Complex): number;
+  compare(a: PublicComplex, b: PublicComplex): number;
 }
 
-export interface PolarCoordinates {
+/** Magnitude and phase returned by a complex value in polar form. */
+export interface PublicPolarCoordinates {
   r: number;
   phi: number;
 }
 
-export interface FormatOptions {
+/** Number formatting options accepted by the public matrix contract. */
+export interface PublicFormatOptions {
   /**
    * Number notation. Choose from: 'fixed' Always use regular number
    * notation. For example '123.40' and '14000000' 'exponential' Always
@@ -158,4 +162,5 @@ export interface FormatOptions {
 }
 
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface Index {}
+/** Index accepted by the public matrix subset operations. */
+export interface PublicIndex {}

@@ -1,30 +1,30 @@
 {
-  "note": "Record of bun run build output, before build:prod: each exports[].import file plus the files it statically imports. Byte ceilings are not enforced; check-bundle-budget.mjs prints the measured sizes. The entries record still fails on a tree-shake flip or a returning sentinel.",
+  "note": "Per-entry byte ceilings of bun run build output, before build:prod: each exports[].import file plus the files it statically imports. A growth past a ceiling updates this file in the same PR; ordinary size wiggle changes no line (see ceilingFor).",
   "files": {
     "packages/typed-function/dist/index.js": 77824,
     "packages/typed-function/package.json": 2304,
     "core/dist/index.js": 516096,
     "core/dist/special.js": 151552,
     "core/dist/internal.js": 360448,
-    "core/dist/factory-substrate.js": 270336,
+    "core/dist/factory-substrate.js": 274432,
     "core/dist/types/decimal-fields.js": 3584,
     "core/package.json": 2304,
     "matrix/dist/index.js": 868352,
     "matrix/dist/sparse-elementwise-binary.js": 2048,
-    "matrix/dist/internal.js": 1081344,
+    "matrix/dist/internal.js": 1114112,
     "matrix/package.json": 2816,
     "matrix/dist/wasm/mathts-as.wasm": 79872,
     "tensor/dist/index.js": 311296,
     "tensor/package.json": 2304,
     "autograd/dist/index.js": 75776,
     "autograd/package.json": 2304,
-    "functions/dist/index.js": 9961472,
-    "functions/dist/subpath-evaluate.js": 3211264,
+    "functions/dist/index.js": 8650752,
+    "functions/dist/subpath-evaluate.js": 2686976,
     "functions/dist/dot.js": 256,
-    "functions/dist/factories/internal.js": 983040,
-    "functions/dist/matrix/kron-arrays.js": 768,
+    "functions/dist/factories/internal.js": 917504,
+    "functions/dist/matrix/kron-arrays.js": 256,
     "functions/dist/statistics/ordered-reductions.js": 256,
-    "functions/package.json": 4096,
+    "functions/package.json": 4352,
     "functions/dist/wasm/mathts-as.wasm": 79872,
     "expression/dist/index.js": 499712,
     "expression/dist/internal.js": 4608,
@@ -32,7 +32,8 @@
     "parser/dist/index.js": 768,
     "parser/package.json": 2560,
     "units/dist/index.js": 2560,
-    "units/package.json": 2304,
+    "units/package.json": 2560,
+    "units/dist/internal.js": 1536,
     "numbers/dist/index.js": 768,
     "numbers/dist/internal.js": 11520,
     "numbers/package.json": 2304,
@@ -46,18 +47,20 @@
     "arithmetic/dist/internal.js": 303104,
     "arithmetic/package.json": 2304,
     "trigonometry/dist/index.js": 512,
-    "trigonometry/dist/internal.js": 51200,
+    "trigonometry/dist/internal.js": 52224,
     "trigonometry/package.json": 2048,
     "geometry/dist/index.js": 917504,
     "geometry/dist/internal.js": 27648,
     "geometry/package.json": 2304,
-    "statistics/dist/index.js": 36864,
-    "statistics/package.json": 2816,
-    "statistics/dist/internal.js": 25088,
-    "statistics/dist/native.js": 131072,
+    "statistics/dist/index.js": 172032,
+    "statistics/package.json": 2560,
+    "statistics/dist/internal.js": 120832,
     "statistics/dist/analysis.js": 3473408,
-    "signal/dist/index.js": 7424,
-    "signal/package.json": 2304,
+    "signal/dist/index.js": 1245184,
+    "signal/package.json": 3072,
+    "signal/dist/internal.js": 442368,
+    "signal/dist/typed.js": 176128,
+    "signal/dist/domain.js": 1212416,
     "parallel/dist/index.js": 122880,
     "parallel/dist/worker.js": 35328,
     "parallel/package.json": 2816,
@@ -70,9 +73,10 @@
     "assembly/package.json": 3584,
     "compat/dist/index.js": 884736,
     "compat/package.json": 2560,
-    "gpu/dist/index.js": 19968,
+    "gpu/dist/index.js": 20992,
     "gpu/dist/webgl/index.js": 33792,
-    "gpu/package.json": 2304,
+    "gpu/package.json": 2560,
+    "gpu/dist/internal.js": 55296,
     "plot/dist/index.js": 90112,
     "plot/dist/render-file.js": 6656,
     "plot/package.json": 2560
@@ -164,6 +168,10 @@
       "export": "Around",
       "treeShake": true
     },
+    "units/dist/internal.js": {
+      "export": "createCompatToBest",
+      "treeShake": true
+    },
     "numbers/dist/index.js": {
       "export": "BigNumber",
       "treeShake": true
@@ -216,15 +224,23 @@
       "export": "bindCompatQuantile",
       "treeShake": true
     },
-    "statistics/dist/native.js": {
-      "export": "_kendallTauCore",
-      "treeShake": true
-    },
     "statistics/dist/analysis.js": {
       "export": "ARCHProcess",
       "treeShake": true
     },
     "signal/dist/index.js": {
+      "export": "BattleLemarieWavelet",
+      "treeShake": true
+    },
+    "signal/dist/internal.js": {
+      "export": "Akima1DInterpolator",
+      "treeShake": true
+    },
+    "signal/dist/typed.js": {
+      "export": "autoCorrelation",
+      "treeShake": true
+    },
+    "signal/dist/domain.js": {
       "export": "BattleLemarieWavelet",
       "treeShake": true
     },
@@ -256,6 +272,10 @@
       "export": "WebGL2Backend",
       "treeShake": true
     },
+    "gpu/dist/internal.js": {
+      "export": "createGpuDispatch",
+      "treeShake": true
+    },
     "plot/dist/index.js": {
       "export": "area",
       "treeShake": true
@@ -282,7 +302,7 @@
       "label": "functions barrel evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions';",
       "platform": "node",
-      "maxBytes": 3342336
+      "maxBytes": 3407872
     },
     {
       "label": "expression evaluate",

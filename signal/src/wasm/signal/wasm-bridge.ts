@@ -313,6 +313,7 @@ export function chirpZTransformJS(
   return { re: outRe, im: outIm };
 }
 
+/** Solve the spline tridiagonal system when no accelerated solver is installed. */
 export function tridiagSolveJS(
   diag: Float64Array,
   lower: Float64Array,
@@ -377,6 +378,7 @@ export let {
   chirpZTransformDispatch,
   tridiagSolveDispatch,
 } = fallback;
+/** Install the host dispatchers for spectral kernels and spline interpolation. */
 export function registerSignalAcceleration(ops: typeof fallback): void {
   ({
     applyWindowDispatch,

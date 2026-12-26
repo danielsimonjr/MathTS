@@ -1,11 +1,14 @@
 import type {
-  PublicMatrix as Matrix,
+  PublicMatrix,
   PublicComplex as Complex,
   PublicPolarCoordinates as PolarCoordinates,
   PublicFormatOptions as FormatOptions,
   PublicIndex as Index,
 } from '@danielsimonjr/mathts-matrix/internal';
-export type { Matrix, Complex, PolarCoordinates, FormatOptions, Index };
+export type { Complex, PolarCoordinates, FormatOptions, Index };
+
+/** Keep the generic matrix interface merged with the public constructor. */
+export interface Matrix<T = MathGeneric> extends PublicMatrix<T> {}
 import type { BigNumber as CoreBigNumber } from '@danielsimonjr/mathts-core';
 import { Fraction } from '@danielsimonjr/mathts-core';
 

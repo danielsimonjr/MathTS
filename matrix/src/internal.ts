@@ -9,11 +9,11 @@ export type * from './bridge/elementwise-types.js';
 export type {
   BridgeMatrix,
   BridgeMatrixValue as MatrixValue,
-  Matrix as PublicMatrix,
-  Complex as PublicComplex,
-  PolarCoordinates as PublicPolarCoordinates,
-  FormatOptions as PublicFormatOptions,
-  Index as PublicIndex,
+  PublicMatrix,
+  PublicComplex,
+  PublicPolarCoordinates,
+  PublicFormatOptions,
+  PublicIndex,
 } from './bridge/bridge-matrix.js';
 export { createCtranspose } from './bridge/matrix-factories/ctranspose.js';
 export { createDet, unscaledDet } from './bridge/matrix-factories/det.js';

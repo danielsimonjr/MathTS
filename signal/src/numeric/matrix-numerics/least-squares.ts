@@ -1,6 +1,7 @@
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { solvePivoted } from './solve-pivoted.js';
 const LEAST_SQUARES_PIVOT_TOL = 1e-13;
+/** Solve a least-squares system after scaling the columns of the design matrix. */
 export function solveLeastSquaresRows(A: number[][], b: readonly number[]): number[] {
   const m = A.length;
   const n = A[0].length;

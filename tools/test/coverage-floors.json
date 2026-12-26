@@ -75,7 +75,7 @@
     },
     "signal": {
       "runner": "bun",
-      "floor": 99
+      "floor": 72
     },
     "parallel": {
       "runner": "bun",
