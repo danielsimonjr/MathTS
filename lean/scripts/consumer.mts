@@ -44,6 +44,8 @@ assert.ok(reader.toText(name).includes(name));
 assert.throws(() => reader.toText('absent'), RangeError);
 assert.throws(() => api.readLean(JSON.stringify({ ...JSON.parse(json), schemaVersion: 2 })));
 const options = { source: '.', module: 'TranslationFixture', decl: name };
-// @ts-expect-error External code requires explicit consent, including in the packed declarations.
-await assert.rejects(extractLean(options), /consent/);
+// Verify the declaration as well as the JavaScript boundary.
+const needsConsent: typeof options extends Parameters<typeof extractLean>[0] ? false : true = true;
+assert.ok(needsConsent);
+await assert.rejects(Reflect.apply(extractLean, undefined, [options]), /consent/);
 await assert.rejects(extractLean({ ...options, allowExternalCode: true }), /LEAN_SYSROOT/);
