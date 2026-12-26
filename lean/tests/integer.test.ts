@@ -154,3 +154,38 @@ describe('prime and factor list certificates', () => {
     expect(() => integerCertificate('factorInteger', [0.5], [[2, -1]])).toThrow();
   });
 });
+
+describe('Pratt primality certificates', () => {
+  const candidate = 18446744069414584321n;
+  const step = { candidate, base: 7, factors: [...Array(32).fill(2), 3, 5, 17, 257, 65537] };
+  const make = (evidence: unknown) => integerCertificate('isPrime', [candidate], true, evidence);
+  it('preserves a bigint target, the ordered subproofs and repeated factors through JSON', () => {
+    const cert = make([{ candidate: 65537, base: 3, factors: Array(16).fill(2) }, step]);
+    const text = toLeanIntegerStatement(JSON.parse(JSON.stringify(cert)));
+    expect(text).toContain('pratt (18446744069414584321) [⟨65537,3,');
+    expect(text).toContain('⟨18446744069414584321,7,[' + step.factors.join(',') + ']⟩]');
+  });
+  it('requires bounded structured evidence for large prime answers even after decoding', () => {
+    expect(() => make(undefined)).toThrow('Pratt evidence');
+    for (const invalid of [
+      [],
+      Array(17).fill(step),
+      [1],
+      [{ ...step, proof: 'sorry' }],
+      [{ ...step, base: 0 }],
+      [{ ...step, base: candidate }],
+      [{ ...step, candidate: -3 }],
+      [{ ...step, factors: [1] }],
+      [{ ...step, factors: [candidate] }],
+      [{ ...step, factors: '2' }],
+      [{ ...step, factors: Array(256).fill(2) }],
+      Array(3).fill({ ...step, factors: Array(200).fill(2) }),
+    ])
+      expect(() => make(invalid)).toThrow();
+    const cert = make([step]);
+    expect(() => toLeanIntegerStatement({ ...cert, data: { steps: [] } })).toThrow('Pratt steps');
+    expect(() =>
+      toLeanIntegerStatement({ ...cert, data: { steps: [], proof: 'sorry' } })
+    ).toThrow();
+  });
+});
