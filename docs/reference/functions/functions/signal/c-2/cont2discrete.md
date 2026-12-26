@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/systems/system-response.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/systems/system-response.ts)
+**Source:** [`signal/src/signal/systems/system-response.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/systems/system-response.ts)
 
 **Surfaces:** functions export · expression scope
 
 **Usage**
 
 ```ts
-cont2discrete(sys: { [Key in keyof StateSpace]: NativeMatrixInput<StateSpace[Key]> }, dt: number, method: DiscretizeMethod = 'zoh'): StateSpace
+cont2discrete(sys: { [Key in keyof StateSpace]: NativeMatrixInput<StateSpace[Key]>; }, dt: number, method?: DiscretizeMethod): StateSpace
 ```
 
 **See Also:** [`iirNotch`](../i-1/iirNotch.md) · [`iirPeak`](../i-1/iirPeak.md) · [`impulseResponse`](../i-3/impulseResponse.md) · [`sos2tf`](../s-1/sos2tf.md) · [`ss2tf`](../s-2/ss2tf.md) · [`stepResponse`](../s-2/stepResponse.md) · [`tf2ss`](../t/tf2ss.md) · [`tf2zpk`](../t/tf2zpk.md)

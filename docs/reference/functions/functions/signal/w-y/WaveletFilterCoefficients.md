@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/wavelets/wavelet-filter-coefficients.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/wavelets/wavelet-filter-coefficients.ts)
+**Source:** [`signal/src/signal/wavelets/wavelet-filter-coefficients.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/wavelets/wavelet-filter-coefficients.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-WaveletFilterCoefficients(wave: WaveletSpec, filter: WaveletFilterType = 'PrimalLowpass'): [index: number, value: number][]
+WaveletFilterCoefficients(wave: WaveletSpec, filter?: WaveletFilterType): [index: number, value: number][]
 ```
 
 <!-- END GENERATED -->

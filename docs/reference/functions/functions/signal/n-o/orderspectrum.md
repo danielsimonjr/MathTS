@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/vibration/order-analysis.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/vibration/order-analysis.ts)
+**Source:** [`signal/src/signal/vibration/order-analysis.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/vibration/order-analysis.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-orderspectrum(x: SignalInput, fs: number, rpm: SignalInput | number, opts?: RpmMapOptions): { spectrum: number[]; orders: number[] }
+orderspectrum(x: SignalInput, fs: number, rpm: SignalInput | number, opts?: RpmMapOptions): { spectrum: number[]; orders: number[]; }
 ```
 
 **See Also:** [`ordertrack`](ordertrack.md) · [`rpmfreqmap`](../r-1/rpmfreqmap.md) · [`rpmordermap`](../r-1/rpmordermap.md)

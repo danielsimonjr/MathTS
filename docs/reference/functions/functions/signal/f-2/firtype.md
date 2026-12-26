@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/filters/fir-design-extra.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/fir-design-extra.ts)
+**Source:** [`signal/src/signal/filters/fir-design-extra.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/fir-design-extra.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-firtype(b: RealVec, tol = 1e-12): 1 | 2 | 3 | 4
+firtype(b: RealVec, tol?: number): 1 | 2 | 3 | 4
 ```
 
 **See Also:** [`cfirpm`](../c-1/cfirpm.md) · [`fir1`](fir1.md) · [`fir2`](fir2.md) · [`fircls`](fircls.md) · [`fircls1`](fircls1.md) · [`firpm`](firpm.md) · [`firpmord`](firpmord.md) · [`firwin2`](firwin2.md)

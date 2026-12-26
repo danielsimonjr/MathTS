@@ -218,6 +218,27 @@ test('selectedFunctions covers every category with the committed inventory count
   );
 });
 
+test('#3094 moved implementations keep their functions page and link to the owner', () => {
+  const pages = selectedFunctions(loadInventory());
+  for (const [name, category, prefix] of [
+    ['argrelmin', 'signal', 'signal/src/signal/'],
+    ['parallelFFT', 'typed', 'signal/src/typed/'],
+    ['interpft', 'numeric', 'signal/src/numeric/'],
+    ['jacobiAM', 'special', 'signal/src/special/'],
+    ['padarray', 'image', 'signal/src/image/'],
+    ['resetGpuFft', 'gpu-kernels', 'gpu/src/dispatch/'],
+    ['RankedMin', 'statistics', 'statistics/src/descriptive-measures/'],
+  ]) {
+    const matches = pages.filter((r) => r.name === name);
+    equal(matches.length, 1, name);
+    const [page] = matches;
+    equal(page.package, 'functions', name);
+    equal(page.category, category, name);
+    ok(page.sourceFile.startsWith(prefix), name);
+    ok(existsSync(join(REPO, page.sourceFile)), name);
+  }
+});
+
 test('selectedFunctions excludes every non-public name of a wave-6 statistics category', () => {
   const inventory = loadInventory();
   const statistics = selectedFunctions(inventory).filter((r) => r.package === 'statistics');

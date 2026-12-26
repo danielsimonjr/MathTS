@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/windows-waveforms/overlap-mls.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/windows-waveforms/overlap-mls.ts)
+**Source:** [`signal/src/signal/windows-waveforms/overlap-mls.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/windows-waveforms/overlap-mls.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-checkNOLA(window: OverlapWindow, nperseg: number, noverlap: number, tol: number = 1e-10): boolean
+checkNOLA(window: OverlapWindow, nperseg: number, noverlap: number, tol?: number): boolean
 ```
 
 **See Also:** [`KaiserBesselWindow`](../k/KaiserBesselWindow.md) · [`checkCOLA`](checkCOLA.md) · [`maxLenSeq`](../m-1/maxLenSeq.md)

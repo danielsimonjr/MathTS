@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/equiripple/firgr.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/equiripple/firgr.ts)
+**Source:** [`signal/src/signal/equiripple/firgr.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/equiripple/firgr.ts)
 
 **Surfaces:** functions export
 

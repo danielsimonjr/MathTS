@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/systems/partial-fractions.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/systems/partial-fractions.ts)
+**Source:** [`signal/src/signal/systems/partial-fractions.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/systems/partial-fractions.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-invresz(r: readonly ComplexRootInput[] | Float64Array, p: readonly ComplexRootInput[] | Float64Array, k: readonly ComplexRootInput[] | Float64Array = [], tolOrOpts?: number | RootGroupOptions, rtype?: RootReduction): InvresResult
+invresz(r: readonly ComplexRootInput[] | Float64Array, p: readonly ComplexRootInput[] | Float64Array, k?: readonly ComplexRootInput[] | Float64Array, tolOrOpts?: number | RootGroupOptions, rtype?: RootReduction): InvresResult
 ```
 
 **See Also:** [`invres`](invres.md) · [`normalizeTransferFunction`](../n-o/normalizeTransferFunction.md) · [`uniqueRoots`](../u-v/uniqueRoots.md)

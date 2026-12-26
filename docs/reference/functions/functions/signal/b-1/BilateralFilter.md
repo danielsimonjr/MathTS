@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/filters/image-spatial-filters.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/image-spatial-filters.ts)
+**Source:** [`signal/src/signal/filters/image-spatial-filters.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/image-spatial-filters.ts)
 
 **Surfaces:** functions export
 
@@ -13,7 +13,6 @@
 ```ts
 BilateralFilter(data: readonly number[] | Float64Array, r: number, mu: number, opts?: BilateralFilterOptions): number[]
 BilateralFilter(data: readonly (readonly number[])[], r: number, mu: number, opts?: BilateralFilterOptions): number[][]
-BilateralFilter(data: SpatialData, r: number, mu: number, opts?: BilateralFilterOptions): number[] | number[][]
 ```
 
 **See Also:** [`GradientFilter`](../g-h/GradientFilter.md) · [`LaplacianFilter`](../l/LaplacianFilter.md) · [`MeanShiftFilter`](../m-1/MeanShiftFilter.md) · [`TotalVariationFilter`](../t/TotalVariationFilter.md)

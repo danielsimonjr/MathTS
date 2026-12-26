@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/measurements/decibels.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/measurements/decibels.ts)
+**Source:** [`signal/src/signal/measurements/decibels.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/measurements/decibels.ts)
 
 **Surfaces:** functions export
 

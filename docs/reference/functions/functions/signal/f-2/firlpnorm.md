@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/iir-optimization/lp-norm-designs.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/iir-optimization/lp-norm-designs.ts)
+**Source:** [`signal/src/signal/iir-optimization/lp-norm-designs.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/iir-optimization/lp-norm-designs.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-firlpnorm(n: number, f: SignalInput, edges: SignalInput, a: SignalInput, w?: SignalInput, opts?: FirLpNormOptions): { b: number[]; error: number }
+firlpnorm(n: number, f: SignalInput, edges: SignalInput, a: SignalInput, w?: SignalInput, opts?: FirLpNormOptions): { b: number[]; error: number; }
 ```
 
 **See Also:** [`iirgrpdelay`](../i-2/iirgrpdelay.md) · [`iirlpnorm`](../i-2/iirlpnorm.md) · [`iirlpnormc`](../i-2/iirlpnormc.md) · [`iirls`](../i-2/iirls.md)

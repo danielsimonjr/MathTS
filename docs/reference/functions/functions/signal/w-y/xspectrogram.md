@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/time-frequency.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/time-frequency.ts)
+**Source:** [`signal/src/signal/time-frequency.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/time-frequency.ts)
 
 **Surfaces:** functions export
 

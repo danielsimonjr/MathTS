@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/wavelets/wavelet-shrinkage.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/wavelets/wavelet-shrinkage.ts)
+**Source:** [`signal/src/signal/wavelets/wavelet-shrinkage.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/wavelets/wavelet-shrinkage.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-WaveletThreshold(data: WaveletData, threshold: WaveletThresholdSpec = 'Universal', indices?: readonly WaveletIndex[]): WaveletData
+WaveletThreshold(data: WaveletData, threshold?: WaveletThresholdSpec, indices?: readonly WaveletIndex[]): WaveletData
 ```
 
 **See Also:** [`WaveletBestBasis`](WaveletBestBasis.md) · [`WaveletMapIndexed`](WaveletMapIndexed.md)

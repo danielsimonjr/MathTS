@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/measurements/envelopes.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/measurements/envelopes.ts)
+**Source:** [`signal/src/signal/measurements/envelopes.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/measurements/envelopes.ts)
 
 **Surfaces:** functions export
 

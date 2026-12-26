@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/vibration/rotation-speed.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/vibration/rotation-speed.ts)
+**Source:** [`signal/src/signal/vibration/rotation-speed.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/vibration/rotation-speed.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-rpmtrack(x: SignalInput, fs: number, order: number, points: readonly (readonly [number, number])[], opts?: RpmtrackOptions): { rpm: number[]; t: number[] }
+rpmtrack(x: SignalInput, fs: number, order: number, points: readonly (readonly [number, number])[], opts?: RpmtrackOptions): { rpm: number[]; t: number[]; }
 ```
 
 **See Also:** [`tachorpm`](../t/tachorpm.md)

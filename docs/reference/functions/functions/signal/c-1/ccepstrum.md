@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/cepstrum.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/cepstrum.ts)
+**Source:** [`signal/src/signal/cepstrum.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/cepstrum.ts)
 
 **Surfaces:** functions export
 
@@ -13,7 +13,6 @@
 ```ts
 ccepstrum(A: readonly number[] | Float64Array): number[]
 ccepstrum(A: readonly (readonly number[])[]): number[][]
-ccepstrum(A: unknown): number[] | number[][]
 ```
 
 **See Also:** [`cceps`](cceps.md) · [`cepstrogramArray`](cepstrogramArray.md) · [`cepstrum`](cepstrum.md) · [`cepstrumArray`](cepstrumArray.md) · [`icceps`](../i-1/icceps.md) · [`rceps`](../r-1/rceps.md)

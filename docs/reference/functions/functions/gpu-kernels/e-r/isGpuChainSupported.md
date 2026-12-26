@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/gpu-kernels/elementwise-gpu.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/gpu-kernels/elementwise-gpu.ts)
+**Source:** [`gpu/src/dispatch/elementwise-gpu.ts`](https://github.com/danielsimonjr/MathTS/blob/main/gpu/src/dispatch/elementwise-gpu.ts)
 
 **Surfaces:** functions export
 
@@ -14,7 +14,7 @@
 isGpuChainSupported(ops: readonly string[]): ops is readonly GpuElementwiseOp[]
 ```
 
-**See Also:** [`elementwiseChainGpuDispatch`](elementwiseChainGpuDispatch.md) · [`elementwiseChainReduceGpuDispatch`](elementwiseChainReduceGpuDispatch.md) · [`resetGpuElementwise`](resetGpuElementwise.md)
+**See Also:** [`resetGpuElementwise`](resetGpuElementwise.md)
 <!-- END GENERATED -->
 
 Type guard: whether every op of the chain has a WebGPU element-wise kernel.

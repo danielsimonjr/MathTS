@@ -4,15 +4,15 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/windows-waveforms/waveforms.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/windows-waveforms/waveforms.ts)
+**Source:** [`signal/src/signal/windows-waveforms/waveforms.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/windows-waveforms/waveforms.ts)
 
 **Surfaces:** functions export · expression scope
 
 **Usage**
 
 ```ts
-gaussPulse(samples: Vec, fc: number, bw?: number, bwr?: number): number[]
-gaussPulse(samples: VectorMatrix, fc: number, bw?: number, bwr?: number): OutputMatrix
+gaussPulse(samples: Vec, fc: number, bw?: number | undefined, bwr?: number | undefined): number[]
+gaussPulse(samples: VectorMatrix, fc: number, bw?: number | undefined, bwr?: number | undefined): OutputMatrix
 ```
 
 **See Also:** [`chirp`](../c-1/chirp.md) · [`sawtooth`](../s-1/sawtooth.md) · [`squareWave`](../s-2/squareWave.md) · [`sweepPoly`](../s-2/sweepPoly.md) · [`unitImpulse`](../u-v/unitImpulse.md)

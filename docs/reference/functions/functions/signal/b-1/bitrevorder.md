@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/transforms-extra.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/transforms-extra.ts)
+**Source:** [`signal/src/signal/transforms-extra.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/transforms-extra.ts)
 
 **Surfaces:** functions export
 
@@ -12,7 +12,6 @@
 
 ```ts
 bitrevorder<T>(x: readonly T[]): T[]
-bitrevorder(x: unknown): unknown[]
 bitrevorder(x: unknown): unknown[]
 ```
 

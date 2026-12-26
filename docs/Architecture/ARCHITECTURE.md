@@ -30,30 +30,31 @@ core --> expression
 core, matrix --> trigonometry --> geometry
 core, matrix, parallel --> arithmetic
 arithmetic, core (including /special), geometry, matrix, parallel --> statistics
-core, matrix, expression, parallel, gpu, arithmetic, trigonometry, geometry, statistics --> functions
+core --> units
+core, matrix, parallel, gpu, arithmetic, trigonometry, geometry, statistics --> signal
+core, matrix, expression, parallel, gpu, arithmetic, trigonometry, geometry, statistics, signal, units --> functions
 matrix --> tensor --> autograd
 core, expression, functions --> plot
 core, expression, functions, plot --> workbook
 core, expression, functions, geometry, matrix, numbers, parallel, statistics --> compat
 
-Focused re-export packages (leaf; each re-exports from one parent package):
-               core       --> numbers (root re-exports core types; ./internal owns decimal kernels), units
+Other focused packages
+               core       --> numbers (root re-exports core types; ./internal owns decimal kernels)
                expression --> parser, ast, evaluator
                matrix     --> linalg
-               functions  --> signal
 ```
 
 Arithmetic and trigonometry own typed operations and share their factory
 creators with functions through their internal entries. `geometry` owns the native geometry
 kernels, and `statistics` owns the native statistics kernels that functions and
-statistics use (exported as `@danielsimonjr/mathts-statistics/kernels`). `statistics` owns the reduction factories, descriptive measures and selection
+statistics use through the statistics package root. `statistics` owns the reduction factories, descriptive measures and selection
 algorithms. Its `./internal/analysis` entry supplies distributions, hypothesis tests,
 regression and probability to both public barrels. The scalar kernels use
 `@danielsimonjr/mathts-core/special`. The core root does not import this entry.
 The workspace dependency check includes peer and development dependencies. `numbers` re-exports the
 core numeric types at its root and owns the decimal power and trigonometric kernels that compat
-calls through `@danielsimonjr/mathts-numbers/internal`. The six focused re-export packages
-(`parser`, `ast`, `evaluator`, `units`, `linalg`, `signal`) remain leaves. Run `bun run docs:deps` for the full cross-package import table in
+calls through `@danielsimonjr/mathts-numbers/internal`. The four focused re-export packages
+(`parser`, `ast`, `evaluator`, `linalg`) remain leaves. See [functions ownership](./FUNCTIONS_OWNERSHIP.md) for the signal, GPU, matrix, statistics and units adapters. Run `bun run docs:deps` for the full cross-package import table in
 `DEPENDENCY_GRAPH.md`.
 
 ### Circular Dependencies
@@ -65,7 +66,7 @@ The module boundaries below keep the file-level graph free of these cycles.
 
 | Modules                                                                                       | Boundary                                                                                                                                                                                                                                                                                                       |
 | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `functions/src/shared/is.ts` and `functions/src/matrix-functions/iteration/map.ts`            | Functions defines hot-loop guards locally. Matrix supplies the shared map and ordering factories. `isObjectWrappingMap` comes from `@danielsimonjr/mathts-core/internal` (`functions/src/support/native-chain.ts`, `functions/src/support/index.ts`), so the type guards and the map helpers stay independent. |
+| `functions/src/shared/is.ts` and `matrix/src/bridge/matrix-factories/collection-ops/map.ts`   | Functions defines hot-loop guards locally. Matrix supplies the shared map and ordering factories. `isObjectWrappingMap` comes from `@danielsimonjr/mathts-core/internal` (`functions/src/support/native-chain.ts`, `functions/src/support/index.ts`), so the type guards and the map helpers stay independent. |
 | `expression/src/guards/is.ts`                                                                 | `expression/src/guards/is.ts` imports no map module, so the expression guards and map helpers stay independent.                                                                                                                                                                                                |
 | `functions/src/support/evaluate.ts`, `functions/src/typed/index.ts`, `functions/src/cas/`     | The package entry `functions/src/index.ts` re-exports the CAS barrel. `functions/src/typed/index.ts` does not re-export `cas`, so `typed/index.ts` and `cas` have no edge between them.                                                                                                                        |
 | `matrix/src/types/DenseMatrix.ts` and `matrix/src/types/SparseMatrix.ts`                      | `DenseMatrix` has no import of `SparseMatrix`. `toSparse()` returns the `Matrix` base type, and `SparseMatrix` registers itself with `DenseMatrix` at module load.                                                                                                                                             |
@@ -129,7 +130,7 @@ Each tier reads the shared scope after the previous tier updates it.
 `conversions.ts`, `aliases.ts`, and `expression-transforms.ts` run after tier 19.
 The functions build combines these modules in the same order to preserve the registry namespace and chunk bindings.
 Matrix and unit factories live in
-`functions/src/matrix-functions/` and `functions/src/unit-functions/`.
+`matrix/src/bridge/matrix-factories/` and `units/src/conversion/`.
 Core adapts typed-function in `core/src/typed-function/`. The expression
 package exports `createParser` from `expression/src/parsing/parser-factory.ts`.
 

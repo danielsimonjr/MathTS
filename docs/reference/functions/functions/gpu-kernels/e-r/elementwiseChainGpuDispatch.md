@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/gpu-kernels/elementwise-gpu.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/gpu-kernels/elementwise-gpu.ts)
+**Source:** [`functions/src/gpu-kernels/index.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/gpu-kernels/index.ts)
 
 **Surfaces:** functions export
 
@@ -13,12 +13,12 @@
 ```ts
 function elementwiseChainGpuDispatch(
   ops: readonly string[],
-  xs: Float64Array | Float32Array,
-  options?: GpuChainOptions
-): Promise<Float32Array | null>;
+  xs: Float32Array<ArrayBufferLike> | Float64Array<ArrayBufferLike>,
+  options?: GpuChainOptions | undefined
+): Promise<Float32Array<ArrayBufferLike> | null>;
 ```
 
-**See Also:** [`elementwiseChainReduceGpuDispatch`](elementwiseChainReduceGpuDispatch.md) · [`isGpuChainSupported`](isGpuChainSupported.md) · [`resetGpuElementwise`](resetGpuElementwise.md)
+**See Also:** [`elementwiseChainReduceGpuDispatch`](elementwiseChainReduceGpuDispatch.md) · [`fftGpuDispatch`](fftGpuDispatch.md)
 <!-- END GENERATED -->
 
 Run a fused element-wise chain on the WebGPU compute path, or return `null` for the caller to fall back to a CPU tier.

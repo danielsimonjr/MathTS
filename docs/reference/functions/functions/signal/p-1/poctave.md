@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/spectral/octave-bands.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/spectral/octave-bands.ts)
+**Source:** [`signal/src/signal/spectral/octave-bands.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/spectral/octave-bands.ts)
 
 **Surfaces:** functions export
 

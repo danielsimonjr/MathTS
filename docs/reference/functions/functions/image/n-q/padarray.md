@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-core/boundary.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-core/boundary.ts)
+**Source:** [`signal/src/image/img-core/boundary.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/image/img-core/boundary.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-padarray(input: NDImage, padsize: number | readonly number[], padval: PadValue = 0, direction: PadDirection = 'both'): NDImage
+padarray(input: NDImage, padsize: number | readonly number[], padval?: PadValue, direction?: PadDirection): NDImage
 ```
 
 <!-- END GENERATED -->

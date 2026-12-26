@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/spectral/short-time-fft.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/spectral/short-time-fft.ts)
+**Source:** [`signal/src/signal/spectral/short-time-fft.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/spectral/short-time-fft.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-closestStftDualWindow(win: unknown, hop: number, desiredDual?: unknown, opts?: { scaled?: boolean }): ClosestDualWindowResult
+closestStftDualWindow(win: unknown, hop: number, desiredDual?: unknown, opts?: { scaled?: boolean; }): ClosestDualWindowResult
 ```
 
 <!-- END GENERATED -->

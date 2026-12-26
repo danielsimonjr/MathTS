@@ -4,22 +4,17 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/gpu-kernels/fft-gpu.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/gpu-kernels/fft-gpu.ts)
+**Source:** [`functions/src/gpu-kernels/index.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/gpu-kernels/index.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-function fftGpuDispatch(
-  real: Float64Array,
-  imag: Float64Array,
-  inverse = false,
-  options?: GpuFftOptions
-): Promise<GpuFftResult | null>;
+function fftGpuDispatch(real: Float64Array<ArrayBufferLike>, imag: Float64Array<ArrayBufferLike>, inverse?: boolean | undefined, options?: GpuFftOptions | undefined): Promise<import("@danielsimonjr/mathts-gpu/intern...;
 ```
 
-**See Also:** [`resetGpuFft`](resetGpuFft.md)
+**See Also:** [`elementwiseChainGpuDispatch`](elementwiseChainGpuDispatch.md) · [`elementwiseChainReduceGpuDispatch`](elementwiseChainReduceGpuDispatch.md)
 <!-- END GENERATED -->
 
 Run an in-place-form FFT of real and imaginary parts on the GPU, returning both parts, or `null` to fall back.

@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/fft-helpers.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/fft-helpers.ts)
+**Source:** [`signal/src/signal/fft-helpers.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/fft-helpers.ts)
 
 **Surfaces:** functions export
 
@@ -12,7 +12,6 @@
 
 ```ts
 hfft(x: number[] | ComplexSplit<number[]>, nOrOpts?: number | Fft1DOptions, axisOrOpts?: number | Fft1DOptions, norm?: FftNorm): number[]
-hfft(x: unknown, nOrOpts?: number | Fft1DOptions, axisOrOpts?: number | Fft1DOptions, norm?: FftNorm): unknown
 hfft(x: unknown, nOrOpts?: number | Fft1DOptions, axisOrOpts?: number | Fft1DOptions, norm?: FftNorm): unknown
 ```
 

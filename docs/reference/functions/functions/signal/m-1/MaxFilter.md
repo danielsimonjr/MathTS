@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/filters/wolfram-neighborhood-filters.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/wolfram-neighborhood-filters.ts)
+**Source:** [`signal/src/signal/filters/wolfram-neighborhood-filters.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/wolfram-neighborhood-filters.ts)
 
 **Surfaces:** functions export
 
@@ -13,7 +13,6 @@
 ```ts
 MaxFilter(data: readonly number[] | Float64Array, r: NeighborhoodRadius): number[]
 MaxFilter(data: readonly (readonly number[])[], r: NeighborhoodRadius): number[][]
-MaxFilter(data: unknown, r: NeighborhoodRadius): unknown
 MaxFilter(data: unknown, r: NeighborhoodRadius): unknown
 ```
 

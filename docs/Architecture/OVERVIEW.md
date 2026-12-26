@@ -63,7 +63,7 @@ toolchain. The Active Files column counts the `src/` files of each package, per
 | `@danielsimonjr/mathts-statistics`     | `statistics/`              | Statistics, probability, distributions, inference and regression                 | 133          |
 | `@danielsimonjr/mathts-numbers`        | `numbers/`                 | Complex, Fraction, BigNumber; owns the decimal power and trig kernels for compat | 5            |
 | `@danielsimonjr/mathts-linalg`         | `linalg/`                  | Focused re-export of matrix decompositions                                       | 1            |
-| `@danielsimonjr/mathts-signal`         | `signal/`                  | Focused re-export of the signal domain                                           | 1            |
+| `@danielsimonjr/mathts-signal`         | `signal/`                  | Signal processing, transforms and filters                                        | 1            |
 | `@danielsimonjr/mathts-units`          | `units/`                   | Focused re-export of the core unit system                                        | 1            |
 | `@danielsimonjr/mathts-parser`         | `parser/`                  | Focused re-export of the expression parser                                       | 1            |
 | `@danielsimonjr/mathts-ast`            | `ast/`                     | Focused re-export of the AST node constructors                                   | 1            |
@@ -80,7 +80,7 @@ The mathjs-derived factories are wired into the graph via
 `functions/src/factories/index.ts`. Highlights:
 
 - **3 numeric types**: Complex (83 methods), Fraction (61 methods), BigNumber (96 methods including 22 math functions)
-- **`@danielsimonjr/mathts-functions`**: the typed-dispatch source dir (`functions/src/typed/`) includes `factorization/`. Its barrels re-export arithmetic, trigonometry and statistics. Local modules span signal, special, geometry, algebra, CAS, numeric/optimization, bitwise, relational, and set domains.
+- **`@danielsimonjr/mathts-functions`**: the typed-dispatch source dir (`functions/src/typed/`) includes `factorization/`. Its barrels re-export arithmetic, trigonometry, geometry, signal and statistics. Local modules span special, algebra, CAS, numeric/optimization, bitwise, relational, and set domains.
 - **mathjs factory layer**: the mathjs-derived factory functions are wired into the graph via `functions/src/factories/index.ts` (reachable from `functions/src/index.ts`).
 - **Matrix system**: DenseMatrix / SparseMatrix methods and public `lu`/`qr`/`cholesky` stay JS; WASM GEMM is `backendManager` (GPU is opt-in, not registered)
 - **Parallel**: ComputePool with 40+ parallel operations

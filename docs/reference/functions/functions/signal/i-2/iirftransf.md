@@ -4,16 +4,15 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/frequency-transforms/iir-transforms.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/frequency-transforms/iir-transforms.ts)
+**Source:** [`signal/src/signal/frequency-transforms/iir-transforms.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/frequency-transforms/iir-transforms.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-iirftransf(b: RealVec, a: RealVec, ftfNum: RealVec, ftfDen: RealVec): { b: number[]; a: number[] }
-iirftransf(b: CoefficientInput, a: CoefficientInput, ftfNum: CoefficientInput, ftfDen: CoefficientInput): { b: number[] | Complex[]; a: number[] | Complex[] }
-iirftransf(b: CoefficientInput, a: CoefficientInput, ftfNum: CoefficientInput, ftfDen: CoefficientInput): { b: number[] | Complex[]; a: number[] | Complex[] }
+iirftransf(b: RealVec, a: RealVec, ftfNum: RealVec, ftfDen: RealVec): { b: number[]; a: number[]; }
+iirftransf(b: CoefficientInput, a: CoefficientInput, ftfNum: CoefficientInput, ftfDen: CoefficientInput): { b: number[] | Complex[]; a: number[] | Complex[]; }
 ```
 
 **See Also:** [`iirbpc2bpc`](../i-1/iirbpc2bpc.md) · [`iirlp2bp`](iirlp2bp.md) · [`iirlp2bpc`](iirlp2bpc.md) · [`iirlp2bs`](iirlp2bs.md) · [`iirlp2bsc`](iirlp2bsc.md) · [`iirlp2hp`](iirlp2hp.md) · [`iirlp2lp`](iirlp2lp.md) · [`iirlp2mb`](iirlp2mb.md)

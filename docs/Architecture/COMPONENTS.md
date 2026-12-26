@@ -51,7 +51,7 @@ AssemblyScript WASM backend where SIMD wins, and an experimental WebGPU tier —
    (parenthesised numbers are src/*.ts file counts)
 
    Focused re-export surfaces (1 file each): parser · ast · evaluator · units ·
-   linalg · signal
+   linalg
 ```
 
 ---
@@ -293,8 +293,8 @@ special functions. The host imports arithmetic, trigonometry and geometry from t
 
 // Representative domains (each a src subtree under functions/src/):
 //   numeric/     fsolve · minimize · quad · bspline · krylov · eigsh · interpn · monte · hermiteCubic …
-//   signal/      internal fft (conv) · fir · iir · spectral · wavelets
-// Public fft: factory matrix-functions/spectral/fft.ts; parallelFFT in typed/signal-processing/fft.ts; shared fft-core-f64.ts; AS kernel assembly/src/ops/fft.ts
+//   signal/      re-exports from signal, with host adapters
+// Public fft: factory matrix-functions/spectral/fft.ts; parallelFFT in signal/src/typed/signal-processing/fft.ts; shared fft-core-f64.ts; AS kernel assembly/src/ops/fft.ts
 //   statistics/  re-exports and optional WASM dispatcher registration
 //   ml/          ols · glm · logistic · kde · dbscan · regularized
 //   graph/       traversal · community · optimization
@@ -462,17 +462,14 @@ trigonometric kernels built on `core/src/decimal/`, which `compat` calls.
 
 ## Focused Re-export Packages
 
-Single-file entry points (1 src file each) that re-export a curated slice of a parent package's surface —
-no duplicated implementation. They let consumers install a focused domain.
+These entry points expose a subset of a parent package. Signal and units also own implementation code. See [functions ownership](./FUNCTIONS_OWNERSHIP.md).
 
-| Package                           | Re-exports from | Surface                       |
-| --------------------------------- | --------------- | ----------------------------- |
-| `@danielsimonjr/mathts-parser`    | `expression`    | expression parser             |
-| `@danielsimonjr/mathts-ast`       | `expression`    | AST node constructors         |
-| `@danielsimonjr/mathts-evaluator` | `expression`    | compile / evaluate            |
-| `@danielsimonjr/mathts-units`     | `core`          | `Unit` / dimensional analysis |
-| `@danielsimonjr/mathts-linalg`    | `matrix`        | matrix decompositions         |
-| `@danielsimonjr/mathts-signal`    | `functions`     | signal-processing domain      |
+| Package                           | Re-exports from | Surface               |
+| --------------------------------- | --------------- | --------------------- |
+| `@danielsimonjr/mathts-parser`    | `expression`    | expression parser     |
+| `@danielsimonjr/mathts-ast`       | `expression`    | AST node constructors |
+| `@danielsimonjr/mathts-evaluator` | `expression`    | compile / evaluate    |
+| `@danielsimonjr/mathts-linalg`    | `matrix`        | matrix decompositions |
 
 ---
 
@@ -498,9 +495,9 @@ core
     │     ├── arithmetic ── parallel
     │     └── trigonometry ── geometry ── parallel
     │             └── statistics ── arithmetic · core/special · geometry · matrix · parallel
+    ├── signal ── arithmetic · geometry · gpu · matrix · parallel · statistics · trigonometry
     ├── functions ── arithmetic · trigonometry · geometry · statistics
-    │     │            · matrix · parallel · expression · gpu
-    │     ├── signal              (re-exports functions)
+    │     │            · matrix · parallel · expression · gpu · signal · units
     │     ├── plot ── expression ── (also → core)
     │     └── workbook ── expression · plot ── (also → core)
     ├── numbers · units          (numbers re-exports core types; ./internal owns decimal kernels)

@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/typed/signal-processing/registry.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/signal-processing/registry.ts)
+**Source:** [`signal/src/typed/signal-processing/registry.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/typed/signal-processing/registry.ts)
 
 **Surfaces:** functions export
 

@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/statistics/ranked-extremes.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/statistics/ranked-extremes.ts)
+**Source:** [`statistics/src/descriptive-measures/ranked-extremes.ts`](https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/ranked-extremes.ts)
 
 **Surfaces:** functions export
 

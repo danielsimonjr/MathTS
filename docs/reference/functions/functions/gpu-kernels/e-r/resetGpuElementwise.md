@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/gpu-kernels/elementwise-gpu.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/gpu-kernels/elementwise-gpu.ts)
+**Source:** [`gpu/src/dispatch/elementwise-gpu.ts`](https://github.com/danielsimonjr/MathTS/blob/main/gpu/src/dispatch/elementwise-gpu.ts)
 
 **Surfaces:** functions export
 
@@ -14,7 +14,7 @@
 resetGpuElementwise(): void
 ```
 
-**See Also:** [`elementwiseChainGpuDispatch`](elementwiseChainGpuDispatch.md) · [`elementwiseChainReduceGpuDispatch`](elementwiseChainReduceGpuDispatch.md) · [`isGpuChainSupported`](isGpuChainSupported.md)
+**See Also:** [`isGpuChainSupported`](isGpuChainSupported.md)
 <!-- END GENERATED -->
 
 Drop the cached GPU device resources of the element-wise chain path.

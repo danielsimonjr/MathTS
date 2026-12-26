@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/multirate/upfirdn.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/multirate/upfirdn.ts)
+**Source:** [`signal/src/signal/multirate/upfirdn.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/multirate/upfirdn.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-downsample<T>(x: ArrayLike<T>, n: number, phase = 0): T[]
+downsample<T>(x: ArrayLike<T>, n: number, phase?: number): T[]
 ```
 
 **See Also:** [`upfirdn`](../u-v/upfirdn.md)

@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/windows-waveforms/modulation-pulses.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/windows-waveforms/modulation-pulses.ts)
+**Source:** [`signal/src/signal/windows-waveforms/modulation-pulses.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/windows-waveforms/modulation-pulses.ts)
 
 **Surfaces:** functions export
 
@@ -13,7 +13,6 @@
 ```ts
 gauspuls(t: 'cutoff', fc?: number, bw?: number, bwr?: number, tprOrOpts?: number | GauspulsOptions): number
 gauspuls(t: number | RealSeq, fc?: number, bw?: number, bwr?: number, tprOrOpts?: GauspulsOptions): number[] | GauspulsResult
-gauspuls(t: 'cutoff' | number | RealSeq, fc: number = 1000, bw: number = 0.5, bwr: number = -6, tprOrOpts?: number | GauspulsOptions): number | number[] | GauspulsResult
 ```
 
 **See Also:** [`demod`](../d-1/demod.md) · [`diric`](../d-2/diric.md) · [`gmonopuls`](gmonopuls.md) · [`marcumq`](../m-1/marcumq.md) · [`modulate`](../m-1/modulate.md) · [`pulstran`](../p-2/pulstran.md) · [`rectpuls`](../r-1/rectpuls.md) · [`sawtoothWave`](../s-1/sawtoothWave.md)

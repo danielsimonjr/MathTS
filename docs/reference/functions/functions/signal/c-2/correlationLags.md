@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/correlation/correlate-2d.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/correlation/correlate-2d.ts)
+**Source:** [`signal/src/signal/correlation/correlate-2d.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/correlation/correlate-2d.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-correlationLags(in1Len: number, in2Len: number, mode: ConvMode = 'full'): number[]
+correlationLags(in1Len: number, in2Len: number, mode?: ConvMode): number[]
 ```
 
 **See Also:** [`correlate2d`](correlate2d.md) · [`orderFilter`](../n-o/orderFilter.md) · [`sepfir2d`](../s-1/sepfir2d.md)

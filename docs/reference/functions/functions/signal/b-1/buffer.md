@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/windows-waveforms/framing-quantize.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/windows-waveforms/framing-quantize.ts)
+**Source:** [`signal/src/signal/windows-waveforms/framing-quantize.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/windows-waveforms/framing-quantize.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-buffer(x: RealSeq, n: number, p: number = 0, opt?: 'nodelay' | RealSeq | number): BufferResult
+buffer(x: RealSeq, n: number, p?: number, opt?: 'nodelay' | RealSeq | number): BufferResult
 ```
 
 **See Also:** [`framesig`](../f-3/framesig.md) · [`gaussn`](../g-h/gaussn.md) · [`lcorr`](../l/lcorr.md) · [`onefn`](../n-o/onefn.md) · [`plcorr`](../p-1/plcorr.md) · [`quantize`](../q/quantize.md) · [`shiftdata`](../s-1/shiftdata.md) · [`standardize`](../s-2/standardize.md)

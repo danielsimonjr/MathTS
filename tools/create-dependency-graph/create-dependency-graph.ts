@@ -3342,6 +3342,8 @@ function analyzeWebGPUPairing(rootDir: string): WebGPUPairing | null {
   const standaloneDirs = [
     join(rootDir, 'functions', 'src', 'typed'),
     join(rootDir, 'functions', 'src', 'gpu-kernels'),
+    join(rootDir, 'gpu', 'src', 'dispatch'),
+    join(rootDir, 'signal', 'src', 'typed'),
   ].filter((d) => existsSync(d));
 
   // Match BOTH exported and private functions: a public function often reaches the
@@ -3350,7 +3352,7 @@ function analyzeWebGPUPairing(rootDir: string): WebGPUPairing | null {
   // exported body would miss it and under-report — which is exactly what happened.
   const anyFnRe = /(export\s+)?(?:async\s+)?function\s+(\w+)/g;
   for (const dir of standaloneDirs) {
-    const rel = relative(join(rootDir, 'functions', 'src'), dir).replace(/\\/g, '/');
+    const rel = relative(rootDir, dir).replace(/\\/g, '/');
     for (const path of tsFilesUnder(dir)) {
       const fname = relative(dir, path).replace(/\\/g, '/');
       const src = readFileSync(path, 'utf-8');
@@ -3825,7 +3827,7 @@ function generateParallelPairingMarkdown(p: ParallelPairing): string {
  * one name across packages/files" problem — three `fft`s; `sum`/`distance`/
  * `cumsum`/`variance` duplicated across the typed/factory/compat layers;
  * `fftshift`/`ifftshift` defined independently in both
- * `functions/src/signal/transforms/fft.ts` (generic `<T>`) and
+ * `signal/src/signal/transforms/fft.ts` (generic `<T>`) and
  * `functions/src/composite/fft-helpers.ts` (`number[]`). This is the measurement
  * that scopes a consolidation campaign — later it can gate CI directly.
  *
@@ -4141,7 +4143,7 @@ function collectOwnDefiners(
  * by a wildcard `export *` chain from a package root) OR its specific name is
  * in `publicSurface.publicNamed` (`${file}::${name}`, a NAMED re-export chain
  * to a root). This is what correctly resolves cases like `fftshift`, which is
- * OWN-defined in both `functions/src/signal/transforms/fft.ts` and
+ * OWN-defined in both `signal/src/signal/transforms/fft.ts` and
  * `functions/src/composite/fft-helpers.ts` — only the latter is named-re-exported
  * by `functions/src/index.ts`, so only it is flagged public; a coarser "is the
  * NAME present anywhere in the package's export surface" check would wrongly
@@ -4199,7 +4201,7 @@ function finalizeDuplicateEntry(
  * by a wildcard `export *` chain from a package root) OR its specific name is
  * in `publicSurface.publicNamed` (`${file}::${name}`, a NAMED re-export chain
  * to a root). This is what correctly resolves cases like `fftshift`, which is
- * OWN-defined in both `functions/src/signal/transforms/fft.ts` and
+ * OWN-defined in both `signal/src/signal/transforms/fft.ts` and
  * `functions/src/composite/fft-helpers.ts` — only the latter is named-re-exported
  * by `functions/src/index.ts`, so only it is flagged public; a coarser "is the
  * NAME present anywhere in the package's export surface" check would wrongly
@@ -5098,7 +5100,7 @@ async function main(): Promise<void> {
   // subpaths, `bin`, or build-script entries). The file-granularity analog of
   // the unused-export list. Split into:
   //   - test-only: reachable from a test file (exercised but ships nothing —
-  //     e.g. functions/src/signal/transforms/fft.ts, kept for its direct test)
+  //     e.g. signal/src/signal/transforms/fft.ts, kept for its direct test)
   //   - orphaned: reachable from nothing at all — the true delete/wire candidates.
   const testReachable = dormantSet
     ? findReachableFiles(

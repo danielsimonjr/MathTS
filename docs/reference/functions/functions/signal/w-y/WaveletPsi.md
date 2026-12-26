@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/wavelets/scaling-and-wavelet-functions.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/wavelets/scaling-and-wavelet-functions.ts)
+**Source:** [`signal/src/signal/wavelets/scaling-and-wavelet-functions.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/wavelets/scaling-and-wavelet-functions.ts)
 
 **Surfaces:** functions export
 
@@ -13,7 +13,6 @@
 ```ts
 WaveletPsi(wave: WaveletSpec, x: number, opts?: WaveletFunctionOptions): number | Complex
 WaveletPsi(wave: WaveletSpec, x: SignalInput, opts?: WaveletFunctionOptions): (number | Complex)[]
-WaveletPsi(wave: WaveletSpec, x: number | SignalInput, opts?: WaveletFunctionOptions): number | Complex | (number | Complex)[]
 ```
 
 **See Also:** [`WaveletPhi`](WaveletPhi.md)

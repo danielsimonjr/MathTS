@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/filters/iir-advanced.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/iir-advanced.ts)
+**Source:** [`signal/src/signal/filters/iir-advanced.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/iir-advanced.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-impinvar(b: RealVec, a: RealVec, fs = 1, tol = 1e-3): BaFilter
+impinvar(b: RealVec, a: RealVec, fs?: number, tol?: number): BaFilter
 ```
 
 **See Also:** [`BesselFilterModel`](../b-1/BesselFilterModel.md) · [`bessel`](../b-1/bessel.md) · [`besselap`](../b-1/besselap.md) · [`besself`](../b-1/besself.md) · [`iirdesign`](../i-1/iirdesign.md) · [`iirfilter`](../i-1/iirfilter.md)

@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/spectral/peak-analysis.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/spectral/peak-analysis.ts)
+**Source:** [`signal/src/signal/spectral/peak-analysis.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/spectral/peak-analysis.ts)
 
 **Surfaces:** functions export
 
@@ -12,7 +12,6 @@
 
 ```ts
 argrelmax(data: SignalInput, opts?: ArgrelOptions): number[]
-argrelmax(data: unknown, opts?: ArgrelOptions): number[] | [number[], number[]]
 argrelmax(data: unknown, opts?: ArgrelOptions): number[] | [number[], number[]]
 ```
 

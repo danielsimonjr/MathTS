@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/numeric/optimizers/minimize-scalar.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/optimizers/minimize-scalar.ts)
+**Source:** [`signal/src/numeric/optimizers/minimize-scalar.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/numeric/optimizers/minimize-scalar.ts)
 
 **Surfaces:** functions export
 
@@ -18,7 +18,6 @@ minimizeScalar(f: (x: UnitInstance) => NumericOrUnit, a: UnitInstance, b: UnitIn
 minimizeScalar(f: (x: f64) => UnitInstance, opts?: { bracket?: [f64, f64]; bounds?: [f64, f64]; method?: 'bounded' | 'brent' | 'golden'; tol?: f64; maxIter?: i32; }): UnitMinimizeScalarResult
 minimizeScalar(f: (x: f64) => UnitInstance, a: f64, b: f64, opts?: Omit<MinimizeScalarOptions, 'bracket'>): UnitMinimizeScalarResult
 minimizeScalar(f: (x: NumericOrUnit) => NumericOrUnit, optsOrA?: MinimizeScalarOptions | NumericOrUnit, b?: NumericOrUnit, opts?: MinimizeScalarOptions): MinimizeScalarResult | UnitMinimizeScalarResult
-minimizeScalar(f: (x: never) => unknown, optsOrA?: MinimizeScalarOptions | NumericOrUnit, b?: NumericOrUnit, opts?: MinimizeScalarOptions): MinimizeScalarResult | UnitMinimizeScalarResult
 ```
 
 <!-- END GENERATED -->

@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/typed/signal-processing/transforms.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/signal-processing/transforms.ts)
+**Source:** [`signal/src/typed/signal-processing/transforms.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/typed/signal-processing/transforms.ts)
 
 **Surfaces:** functions export · expression scope
 

@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/spectral/cepstrogram.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/spectral/cepstrogram.ts)
+**Source:** [`signal/src/signal/spectral/cepstrogram.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/spectral/cepstrogram.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-Cepstrogram(data: unknown, options: CepstrogramPlotOptions = {}): CepstrogramResult
+Cepstrogram(data: unknown, options?: CepstrogramPlotOptions): CepstrogramResult
 ```
 
 <!-- END GENERATED -->

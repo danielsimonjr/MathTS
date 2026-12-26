@@ -15,8 +15,8 @@ stirlingS2(args_0: bigint, args_1: bigint): bigint
 stirlingS2(args_0: Fraction, args_1: BigNumber): never
 stirlingS2(args_0: BigNumber, args_1: Fraction): never
 stirlingS2(args_0: bigint, args_1: Fraction): Fraction
-stirlingS2(args_0: number, args_1: bigint): bigint
 stirlingS2(args_0: bigint, args_1: number): bigint
+stirlingS2(args_0: number, args_1: bigint): bigint
 stirlingS2(args_0: Fraction, args_1: bigint | Fraction): Fraction
 stirlingS2(...args: unknown[]): unknown
 ```

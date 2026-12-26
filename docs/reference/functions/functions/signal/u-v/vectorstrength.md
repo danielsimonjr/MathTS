@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/measurements/decibels.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/measurements/decibels.ts)
+**Source:** [`signal/src/signal/measurements/decibels.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/measurements/decibels.ts)
 
 **Surfaces:** functions export
 
@@ -13,7 +13,6 @@
 ```ts
 vectorstrength(events: SignalInput, period: number): VectorStrengthResult<number>
 vectorstrength(events: SignalInput, period: SignalInput): VectorStrengthResult<number[]>
-vectorstrength(events: SignalInput, period: number | SignalInput): VectorStrengthResult<number> | VectorStrengthResult<number[]>
 ```
 
 **See Also:** [`db`](../d-1/db.md) · [`db2pow`](../d-1/db2pow.md) · [`enbw`](../e/enbw.md) · [`peak2rms`](../p-1/peak2rms.md) · [`pow2db`](../p-2/pow2db.md) · [`rssq`](../r-2/rssq.md)

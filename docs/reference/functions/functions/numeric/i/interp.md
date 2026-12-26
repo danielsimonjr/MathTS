@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/numeric/splines-and-interpolation/interp1d.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/interp1d.ts)
+**Source:** [`signal/src/numeric/splines-and-interpolation/interp1d.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/numeric/splines-and-interpolation/interp1d.ts)
 
 **Surfaces:** functions export
 
@@ -18,7 +18,6 @@ interp(vs: MathcadSplineEvaluator | PPoly | PPForm, vx: SplineVectorInput, vy: S
 interp(x: NumericOrUnit, xp: NumericOrUnitVector, fp: NumericOrUnitVector, opts?: UnitInterpOptions): NumericOrUnit
 interp(x: NumericOrUnitVector, xp: NumericOrUnitVector, fp: NumericOrUnitVector, opts?: UnitInterpOptions): NumericOrUnit[]
 interp(vs: UnitSplineEvaluator, vx: NumericOrUnitVector, vy: NumericOrUnitVector, x: NumericOrUnit): NumericOrUnit
-interp(xOrVs: | number | NumericOrUnit | NumericOrUnitVector | UnitSplineEvaluator | SplineVectorInput | MathcadSplineEvaluator | PPoly | PPForm, xpInput: SplineVectorInput | NumericOrUnitVector, fpInput: SplineVectorInput | NumericOrUnitVecto...
 ```
 
 **See Also:** [`interp1`](interp1.md) · [`interp1d`](interp1d.md) · [`interpft`](interpft.md) · [`linterp`](../l-1/linterp.md)

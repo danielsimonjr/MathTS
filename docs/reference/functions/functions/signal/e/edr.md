@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/correlation/edit-distance.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/correlation/edit-distance.ts)
+**Source:** [`signal/src/signal/correlation/edit-distance.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/correlation/edit-distance.ts)
 
 **Surfaces:** functions export
 

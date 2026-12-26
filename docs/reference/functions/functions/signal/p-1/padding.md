@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/windows-waveforms/mathematica-signal-helpers.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/windows-waveforms/mathematica-signal-helpers.ts)
+**Source:** [`signal/src/signal/windows-waveforms/mathematica-signal-helpers.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/windows-waveforms/mathematica-signal-helpers.ts)
 
 **Surfaces:** functions export
 
@@ -12,8 +12,7 @@
 
 ```ts
 padding(data: RealSeq, padWidth: number | readonly [number, number], mode?: PaddingMode): number[]
-padding(data: readonly (readonly number[])[], padWidth: | number | readonly [number, number] | readonly [readonly [number, number], readonly [number, number]], mode?: PaddingMode): number[][]
-padding(data: RealSeq | readonly (readonly number[])[], padWidth: | number | readonly [number, number] | readonly [readonly [number, number], readonly [number, number]], mode: PaddingMode = 0): number[] | number[][]
+padding(data: readonly (readonly number[])[], padWidth: number | readonly [number, number] | readonly [readonly [number, number], readonly [number, number]], mode?: PaddingMode): number[][]
 ```
 
 **See Also:** [`binaryReadList`](../b-1/binaryReadList.md) · [`contourDetect`](../c-2/contourDetect.md) · [`crossingDetect`](../c-2/crossingDetect.md) · [`deleteAnomalies`](../d-1/deleteAnomalies.md) · [`deleteMissing`](../d-1/deleteMissing.md) · [`findAnomalies`](../f-1/findAnomalies.md) · [`findFaces`](../f-1/findFaces.md) · [`maxDetect`](../m-1/maxDetect.md)

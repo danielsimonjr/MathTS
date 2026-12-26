@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/image/img-rank/minmax.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-rank/minmax.ts)
+**Source:** [`signal/src/image/img-rank/minmax.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/image/img-rank/minmax.ts)
 
 **Surfaces:** functions export
 

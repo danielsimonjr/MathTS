@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/filters/wolfram-filter-design.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/wolfram-filter-design.ts)
+**Source:** [`signal/src/signal/filters/wolfram-filter-design.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/wolfram-filter-design.ts)
 
 **Surfaces:** functions export
 
@@ -13,7 +13,6 @@
 ```ts
 DifferentiatorFilter(data: readonly number[] | Float64Array, cutoff: number | readonly number[], n?: number, window?: FilterWindow): number[]
 DifferentiatorFilter(data: readonly (readonly number[])[], cutoff: number | readonly number[], n?: number, window?: FilterWindow): number[][]
-DifferentiatorFilter(data: unknown, cutoff: number | readonly number[], n?: number, window?: FilterWindow): unknown
 DifferentiatorFilter(data: unknown, cutoff: number | readonly number[], n?: number, window?: FilterWindow): unknown
 ```
 

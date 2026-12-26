@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/filters/filter-transforms.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/filter-transforms.ts)
+**Source:** [`signal/src/signal/filters/filter-transforms.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/filter-transforms.ts)
 
 **Surfaces:** functions export
 
@@ -12,9 +12,8 @@
 
 ```ts
 lp2bp(b: RealVec, a: RealVec, wo?: number, bw?: number): BaFilter
-lp2bp(proto: { z: readonly ComplexRootInput[]; p: readonly ComplexRootInput[]; k: number }, wo?: number, bw?: number): ZpkFilter
+lp2bp(proto: { z: readonly ComplexRootInput[]; p: readonly ComplexRootInput[]; k: number; }, wo?: number, bw?: number): ZpkFilter
 lp2bp(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo?: number, bw?: number): ZpkFilter
-lp2bp(arg1: | RealVec | readonly ComplexRootInput[] | { z: readonly ComplexRootInput[]; p: readonly ComplexRootInput[]; k: number }, arg2?: RealVec | readonly ComplexRootInput[] | number, arg3?: number, arg4?: number, arg5?: number): BaFilter...
 ```
 
 **See Also:** [`bilinearZpk`](../b-1/bilinearZpk.md) · [`cplxpair`](../c-2/cplxpair.md) · [`lp2bpZpk`](lp2bpZpk.md) · [`lp2bs`](lp2bs.md) · [`lp2bsZpk`](lp2bsZpk.md) · [`lp2hp`](lp2hp.md) · [`lp2hpZpk`](lp2hpZpk.md) · [`lp2lp`](lp2lp.md)

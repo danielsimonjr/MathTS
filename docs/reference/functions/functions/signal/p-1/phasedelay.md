@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/systems/system-analysis.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/systems/system-analysis.ts)
+**Source:** [`signal/src/signal/systems/system-analysis.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/systems/system-analysis.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-phasedelay(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], worN: number | RealVec = 512, opts?: DigitalResponseOptions): PhaseResponseResult
+phasedelay(b: RealVec | VectorMatrix, a?: RealVec | VectorMatrix, worN?: number | RealVec, opts?: DigitalResponseOptions): PhaseResponseResult
 ```
 
 **See Also:** [`eqtflength`](../e/eqtflength.md) · [`filternorm`](../f-1/filternorm.md) · [`freqs`](../f-3/freqs.md) · [`freqz_sos`](../f-3/freqz_sos.md) · [`impz`](../i-3/impz.md) · [`impzlength`](../i-3/impzlength.md) · [`isallpass`](../i-3/isallpass.md) · [`isfir`](../i-3/isfir.md)

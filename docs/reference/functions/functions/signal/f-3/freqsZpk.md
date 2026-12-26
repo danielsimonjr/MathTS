@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/systems/zpk-responses.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/systems/zpk-responses.ts)
+**Source:** [`signal/src/signal/systems/zpk-responses.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/systems/zpk-responses.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-freqsZpk(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, worN: number | RealVec | VectorMatrix = 200): SystemFreqResponse
+freqsZpk(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, worN?: number | RealVec | VectorMatrix): SystemFreqResponse
 ```
 
 **See Also:** [`findfreqs`](../f-1/findfreqs.md) · [`freqzZpk`](freqzZpk.md) · [`sos2zpk`](../s-2/sos2zpk.md)

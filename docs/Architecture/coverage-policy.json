@@ -19,10 +19,8 @@
         "functions/src/signal/",
         "functions/src/combinatorics/",
         "functions/src/complex/",
-        "functions/src/probability/",
         "functions/src/string/",
         "functions/src/geometry/",
-        "functions/src/unit-functions/",
         "functions/src/numeric/"
       ],
       "exactPaths": [

@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/transforms-extra.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/transforms-extra.ts)
+**Source:** [`signal/src/signal/transforms-extra.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/transforms-extra.ts)
 
 **Surfaces:** functions export
 
@@ -13,7 +13,6 @@
 ```ts
 nextpow2(n: number): number
 nextpow2(n: readonly number[]): number[]
-nextpow2(n: unknown): unknown
 nextpow2(n: unknown): unknown
 ```
 

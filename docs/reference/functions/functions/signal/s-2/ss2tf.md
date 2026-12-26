@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/systems/system-response.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/systems/system-response.ts)
+**Source:** [`signal/src/signal/systems/system-response.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/systems/system-response.ts)
 
 **Surfaces:** functions export · expression scope
 
 **Usage**
 
 ```ts
-ss2tf(AInput: NativeMatrixInput<number[][]>, BInput: NativeMatrixInput<number[][]>, CInput: NativeMatrixInput<number[][]>, DInput: NativeMatrixInput<number[][]>): { num: number[]; den: number[] }
+ss2tf(AInput: NativeMatrixInput<number[][]>, BInput: NativeMatrixInput<number[][]>, CInput: NativeMatrixInput<number[][]>, DInput: NativeMatrixInput<number[][]>): { num: number[]; den: number[]; }
 ```
 
 **See Also:** [`cont2discrete`](../c-2/cont2discrete.md) · [`iirNotch`](../i-1/iirNotch.md) · [`iirPeak`](../i-1/iirPeak.md) · [`impulseResponse`](../i-3/impulseResponse.md) · [`sos2tf`](../s-1/sos2tf.md) · [`stepResponse`](stepResponse.md) · [`tf2ss`](../t/tf2ss.md) · [`tf2zpk`](../t/tf2zpk.md)

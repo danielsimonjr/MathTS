@@ -4,18 +4,17 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/filters/filter-objects.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/filter-objects.ts)
+**Source:** [`signal/src/signal/filters/filter-objects.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/filter-objects.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-bandpass(x: Vec, fpass: readonly [number, number], fs?: number, opts?: Omit<BandFilterOptions, 'returnFilter'> & { returnFilter?: false }): number[]
-bandpass(x: Vec, fpass: readonly [number, number], opts: Omit<BandFilterOptions, 'returnFilter'> & { returnFilter?: false }): number[]
-bandpass(x: Vec, fpass: readonly [number, number], fs: number, opts: BandFilterOptions & { returnFilter: true }): BandFilterWithDesignResult
-bandpass(x: Vec, fpass: readonly [number, number], opts: BandFilterOptions & { returnFilter: true }): BandFilterWithDesignResult
-bandpass(x: Vec, fpass: readonly [number, number], fsOrOpts?: number | BandFilterOptions, opts?: BandFilterOptions): number[] | BandFilterWithDesignResult
+bandpass(x: Vec, fpass: readonly [number, number], fs?: number, opts?: Omit<BandFilterOptions, 'returnFilter'> & { returnFilter?: false; }): number[]
+bandpass(x: Vec, fpass: readonly [number, number], opts: Omit<BandFilterOptions, 'returnFilter'> & { returnFilter?: false; }): number[]
+bandpass(x: Vec, fpass: readonly [number, number], fs: number, opts: BandFilterOptions & { returnFilter: true; }): BandFilterWithDesignResult
+bandpass(x: Vec, fpass: readonly [number, number], opts: BandFilterOptions & { returnFilter: true; }): BandFilterWithDesignResult
 ```
 
 **See Also:** [`bandstop`](bandstop.md) · [`designfilt`](../d-2/designfilt.md) · [`digitalFilter`](../d-2/digitalFilter.md) · [`filtord`](../f-1/filtord.md) · [`highpass`](../g-h/highpass.md) · [`lowpass`](../l/lowpass.md)

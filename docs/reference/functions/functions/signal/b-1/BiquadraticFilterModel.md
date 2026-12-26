@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/filters/wolfram-filter-design.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/wolfram-filter-design.ts)
+**Source:** [`signal/src/signal/filters/wolfram-filter-design.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/wolfram-filter-design.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-BiquadraticFilterModel(spec: | readonly [omega: number, q: number] | readonly [type: BiquadraticType, params: readonly [number, number]] | readonly [type: BiquadraticGainType, params: readonly [number, number], gain: number]): BiquadraticFilterModelResult
+BiquadraticFilterModel(spec: readonly [omega: number, q: number] | readonly [type: BiquadraticType, params: readonly [number, number]] | readonly [type: BiquadraticGainType, params: readonly [number, number], gain: number]): BiquadraticFilterModelResult
 ```
 
 **See Also:** [`DifferentiatorFilter`](../d-1/DifferentiatorFilter.md) · [`EquirippleFilterKernel`](../e/EquirippleFilterKernel.md) · [`FrequencySamplingFilterKernel`](../f-1/FrequencySamplingFilterKernel.md) · [`HilbertFilter`](../g-h/HilbertFilter.md)

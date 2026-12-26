@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/systems/ctf.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/systems/ctf.ts)
+**Source:** [`signal/src/signal/systems/ctf.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/systems/ctf.ts)
 
 **Surfaces:** functions export
 

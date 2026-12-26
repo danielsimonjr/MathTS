@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/transforms-extra.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/transforms-extra.ts)
+**Source:** [`signal/src/signal/transforms-extra.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/transforms-extra.ts)
 
 **Surfaces:** functions export
 
@@ -14,7 +14,6 @@
 fht(a: number[], dln: number, mu: number, offset?: number, bias?: number): number[]
 fht(a: number[][], dln: number, mu: number, offset?: number, bias?: number): number[][]
 fht(a: unknown, dln: number, mu: number, offset?: number, bias?: number): unknown
-fht(a: unknown, dln: number, mu: number, offset: number = 0, bias: number = 0): unknown
 ```
 
 **See Also:** [`bitrevorder`](../b-1/bitrevorder.md) · [`dht`](../d-2/dht.md) · [`digitrevorder`](../d-2/digitrevorder.md) · [`fhtoffset`](fhtoffset.md) · [`fourierParameters`](../f-3/fourierParameters.md) · [`fwht`](../f-3/fwht.md) · [`idht`](../i-1/idht.md) · [`ifht`](../i-1/ifht.md)

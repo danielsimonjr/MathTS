@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/filters/smoothing-extra.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/smoothing-extra.ts)
+**Source:** [`signal/src/signal/filters/smoothing-extra.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/smoothing-extra.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-medfilt2d(input: readonly (readonly number[])[], kernelSize: number | readonly [number, number] = 3): number[][]
+medfilt2d(input: readonly (readonly number[])[], kernelSize?: number | readonly [number, number]): number[][]
 ```
 
 **See Also:** [`hampel`](../g-h/hampel.md) · [`medfilt1`](medfilt1.md) · [`multirate`](multirate.md) · [`phase`](../p-1/phase.md) · [`phasecor`](../p-1/phasecor.md) · [`resamplePoly`](../r-1/resamplePoly.md) · [`savgolCoeffs`](../s-1/savgolCoeffs.md) · [`savgolFilter`](../s-1/savgolFilter.md)

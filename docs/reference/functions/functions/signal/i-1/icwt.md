@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/wavelets/inverse-cwt.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/wavelets/inverse-cwt.ts)
+**Source:** [`signal/src/signal/wavelets/inverse-cwt.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/wavelets/inverse-cwt.ts)
 
 **Surfaces:** functions export · expression scope
 

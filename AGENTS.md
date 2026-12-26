@@ -59,17 +59,17 @@ What remains in `functions/src/` is **all reachable from
   `parse`, backed by the `expression` package)
 
 A few legacy synced files were intentionally KEPT because direct tests exercise
-them: `functions/src/signal/{fft,conv}.ts` and `core/src/decimal/engine/decimal.ts`.
+them: `signal/src/signal/transforms/fft.ts`, `signal/src/signal/correlation/conv.ts` and `core/src/decimal/engine/decimal.ts`.
 
 > ⚠️ **There are THREE different `fft`s in this repo. Know which one you are touching.**
 >
 > | symbol                     | where                                                             | who reaches it                                                                  |
 > | -------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 > | `fft` (**the public one**) | `functions/src/matrix-functions/spectral/fft.ts` (mathjs factory) | `import { fft } from '@danielsimonjr/mathts-functions'`                         |
-> | `parallelFFT`              | `functions/src/typed/signal-processing/fft.ts`                    | exported as `parallelFFT`; Float64Array in/out; routes to the GPU when opted in |
-> | `fft` (**not exported**)   | `functions/src/signal/transforms/fft.ts`                          | internal — backs `conv.ts` only                                                 |
+> | `parallelFFT`              | `signal/src/typed/signal-processing/fft.ts`                       | exported as `parallelFFT`; Float64Array in/out; routes to the GPU when opted in |
+> | `fft` (**not exported**)   | `signal/src/signal/transforms/fft.ts`                             | internal — backs `conv.ts` only                                                 |
 >
-> All three now share one core: **`functions/src/signal/transforms/fft-core-f64.ts`**. Optimising the wrong
+> All three now share one core: **`signal/src/signal/transforms/fft-core-f64.ts`**. Optimising the wrong
 > one and publishing a claim about it is a mistake that has already been made here — verify with
 > `import * as F from '@danielsimonjr/mathts-functions'; F.fft === F.parallelFFT` (it is `false`).
 > (The vestigial pre-migration AssemblyScript-source-as-`.ts` under `functions/src/wasm/`

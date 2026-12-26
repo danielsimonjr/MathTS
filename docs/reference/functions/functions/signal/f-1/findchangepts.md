@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/measurements/change-detection.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/measurements/change-detection.ts)
+**Source:** [`signal/src/signal/measurements/change-detection.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/measurements/change-detection.ts)
 
 **Surfaces:** functions export
 

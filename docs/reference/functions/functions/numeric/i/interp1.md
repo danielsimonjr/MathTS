@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/numeric/splines-and-interpolation/interp1d.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/splines-and-interpolation/interp1d.ts)
+**Source:** [`signal/src/numeric/splines-and-interpolation/interp1d.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/numeric/splines-and-interpolation/interp1d.ts)
 
 **Surfaces:** functions export
 
@@ -15,7 +15,6 @@ interp1(x: SplineVectorInput, v: SplineVectorInput, xq: number, method?: Interp1
 interp1(x: SplineVectorInput, v: SplineVectorInput, xq: SplineVectorInput, method?: Interp1Method, extrap?: 'extrap' | number): number[]
 interp1(x: NumericOrUnitVector, v: NumericOrUnitVector, xq: NumericOrUnit, method?: Interp1Method, extrap?: 'extrap' | NumericOrUnit): NumericOrUnit
 interp1(x: NumericOrUnitVector, v: NumericOrUnitVector, xq: NumericOrUnitVector, method?: Interp1Method, extrap?: 'extrap' | NumericOrUnit): NumericOrUnit[]
-interp1(x: SplineVectorInput | NumericOrUnitVector, v: SplineVectorInput | NumericOrUnitVector, xq: number | SplineVectorInput | NumericOrUnit | NumericOrUnitVector, method: Interp1Method = 'linear', extrap?: 'extrap' | NumericOrUnit): number |...
 ```
 
 **See Also:** [`interp`](interp.md) · [`interp1d`](interp1d.md) · [`interpft`](interpft.md) · [`linterp`](../l-1/linterp.md)

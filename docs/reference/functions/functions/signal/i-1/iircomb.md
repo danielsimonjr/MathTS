@@ -4,14 +4,14 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/filters/iir-comb-gammatone.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/filters/iir-comb-gammatone.ts)
+**Source:** [`signal/src/signal/filters/iir-comb-gammatone.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/filters/iir-comb-gammatone.ts)
 
 **Surfaces:** functions export
 
 **Usage**
 
 ```ts
-iircomb(w0: number, Q: number, ftypeOrOpts?: 'notch' | 'peak' | IircombOptions, fs?: number, opts?: { passZero?: boolean }): BaFilter
+iircomb(w0: number, Q: number, ftypeOrOpts?: 'notch' | 'peak' | IircombOptions, fs?: number, opts?: { passZero?: boolean; }): BaFilter
 ```
 
 **See Also:** [`bandStopObj`](../b-1/bandStopObj.md) · [`gammatone`](../g-h/gammatone.md)

@@ -14,7 +14,7 @@
 checkGradients(f: (x: number[]) => number | number[], grad: (x: number[]) => number[] | number[][], x0: readonly number[], opts: CheckGradientsOptions = {}): CheckGradientsResult
 ```
 
-**See Also:** [`bracket`](../b-1/bracket.md) · [`checkGrad`](checkGrad.md) · [`lineSearch`](../l-1/lineSearch.md)
+**See Also:** [`checkGrad`](checkGrad.md) · [`lineSearch`](../l-1/lineSearch.md)
 <!-- END GENERATED -->
 
 Structured analytic-versus-finite-difference gradient comparison (MATLAB `checkGradients`).

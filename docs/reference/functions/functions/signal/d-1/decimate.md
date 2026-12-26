@@ -4,15 +4,15 @@
 
 **Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
 
-**Source:** [`functions/src/signal/signal-filter-extra.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/signal/signal-filter-extra.ts)
+**Source:** [`signal/src/signal/signal-filter-extra.ts`](https://github.com/danielsimonjr/MathTS/blob/main/signal/src/signal/signal-filter-extra.ts)
 
 **Surfaces:** functions export · expression scope
 
 **Usage**
 
 ```ts
-decimate(samples: readonly number[], q: number, options?: DecimateOptions): number[]
-decimate(samples: VectorMatrix, q: number, options?: DecimateOptions): OutputMatrix
+decimate(samples: readonly number[], q: number, options?: DecimateOptions | undefined): number[]
+decimate(samples: VectorMatrix, q: number, options?: DecimateOptions | undefined): OutputMatrix
 ```
 
 **See Also:** [`filtfilt`](../f-1/filtfilt.md) · [`hilbert`](../g-h/hilbert.md) · [`lfilterZi`](../l/lfilterZi.md) · [`sosfiltfilt`](../s-2/sosfiltfilt.md)

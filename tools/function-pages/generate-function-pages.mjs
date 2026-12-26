@@ -654,6 +654,30 @@ export function pagePairIndex(pagesRoot = PAGES_ROOT) {
 }
 
 /**
+ * Keep published functions URLs and example imports stable after #3094. The
+ * inventory still identifies the implementation package, and the page links
+ * directly to its source. Only a functions export can use these public routes.
+ */
+function functionsPage(record) {
+  if (!record.surfaces?.functionsExport) return record;
+  const owner = record.package;
+  const category = record.category;
+  if (owner === 'signal' && ['signal', 'typed', 'numeric', 'special', 'image'].includes(category)) {
+    return { ...record, package: 'functions' };
+  }
+  if (owner === 'gpu' && category === 'dispatch') {
+    return { ...record, package: 'functions', category: 'gpu-kernels' };
+  }
+  if (
+    owner === 'statistics' &&
+    record.sourceFile === 'statistics/src/descriptive-measures/ranked-extremes.ts'
+  ) {
+    return { ...record, package: 'functions', category: 'statistics' };
+  }
+  return record;
+}
+
+/**
  * Returns the inventory records that the generator writes pages for: classification
  * `function`, a `package/category` pair listed in {@link CATEGORIES}, a surface that can page
  * it — `surfaces.functionsExport`, or `surfaces.packageRoot` when the pair is in
@@ -764,7 +788,9 @@ export function selectedFunctions(
     /^create[A-Z]/.test(r.name) &&
     CREATE_FACTORY_EXCLUDED_CATEGORIES.has(pairOf(r)) &&
     !listedAnywhere.has(r.name);
-  const resolved = inventory.records.map((r) => resolveUnresolvedRecord(r, publicApiNames));
+  const resolved = inventory.records.map((r) =>
+    functionsPage(resolveUnresolvedRecord(r, publicApiNames))
+  );
 
   // Pass 1: the functions-export coverage of every earlier wave, unchanged. The wave-6
   // statistics pairs keep their listed-name gate (the wave-7 fix: the listing gate reads their
