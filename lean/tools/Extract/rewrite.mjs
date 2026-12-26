@@ -22,8 +22,11 @@ export function reviewNatRule(json, source) {
   const ids = new Set();
   const conditions = [];
   while (type.tag === 'forall') {
-    if (type.hypothesis) conditions.push(type.domain.args.slice(2).map((x) => x.id));
-    else ids.add(type.id);
+    if (type.hypothesis) {
+      if (type.domain.name !== 'LT.lt' || type.domain.args.slice(2).some((x) => x.tag !== 'var'))
+        throw new Error('Expected a strict order on variables');
+      conditions.push(type.domain.args.slice(2).map((x) => x.id));
+    } else ids.add(type.id);
     type = type.body;
   }
   const [, left, right] = type.args;

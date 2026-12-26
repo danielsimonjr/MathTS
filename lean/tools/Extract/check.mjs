@@ -16,6 +16,12 @@ const cases = [
     'natSub,natDiv,natMod,intDiv,intMod,intArithmetic,boolAnd,natGuard,ratDiv,ratArithmetic,finAdd,finSub,finMul,tri,natSwap',
     false,
   ],
+  [
+    'lean-branches',
+    'TranslationFixture',
+    'clampI,natDistance,natSafe,descending,guardedDiv,piecewise,ratWhen,qInt,earlier,mismatch,natGuarded',
+    false,
+  ],
   ['lean-unproved', 'UnprovedFixture', 'unproved', true],
 ];
 for (const [fixture, module, names, inspect] of cases) {
@@ -50,4 +56,4 @@ assert.deepEqual(
     )
   )
 );
-console.log('Matched four compiled extraction fixtures and rejected an unproved theorem.');
+console.log('Matched five compiled extraction fixtures and rejected an unproved theorem.');
