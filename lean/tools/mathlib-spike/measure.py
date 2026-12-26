@@ -18,6 +18,7 @@ TARGETS = Path(__file__).with_name("Targets.lean")
 
 
 def inputs(source):
+    """Validate the ten named statements and return their explicit Mathlib imports."""
     names = re.findall(r"^theorem (\w+)", source, re.M)
     if names != [f"target{i:02d}" for i in range(1, 11)]:
         raise ValueError("Expected exactly the ten audit targets")
@@ -28,12 +29,14 @@ def inputs(source):
 
 
 def size(directory):
+    """Return allocated disk bytes, or zero for an absent directory."""
     if not directory.is_dir():
         return 0
     return int(subprocess.check_output(["du", "-s", "-B1", directory]).split()[0])
 
 
 def measure(metrics, temp, full):
+    """Measure checkout, cache retrieval and proof checks in a disposable workspace."""
     source = TARGETS.read_text()
     modules = inputs(source)
     metrics["modules"] = modules
@@ -49,6 +52,7 @@ def measure(metrics, temp, full):
     env.pop("LEAN_PATH", None)
 
     def check_space():
+        """Track the minimum free space and stop before exhausting runner storage."""
         free = shutil.disk_usage(temp).free
         metrics["min_free_bytes"] = min(metrics.get("min_free_bytes", free), free)
         if free < GIB:
@@ -56,6 +60,7 @@ def measure(metrics, temp, full):
         return free
 
     def run(name, command, cwd=repo):
+        """Time a command and terminate its process group if disk space runs low."""
         metrics["stage"] = name
         print("+", *command, flush=True)
         start = time.monotonic()
@@ -115,6 +120,7 @@ def measure(metrics, temp, full):
 
 
 def main():
+    """Select the cache scope and publish metrics even when the trial fails."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--full", action="store_true", help="get the full Mathlib cache")
     full = parser.parse_args().full

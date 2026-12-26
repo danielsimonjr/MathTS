@@ -11,6 +11,7 @@ import {
 import { toLeanIdeal } from '../src/write/ideal.ts';
 import { replay } from './replay.mjs';
 
+/** Replay a bounded batch of polynomial reduction and ideal membership certificates. */
 export function checkIdeals(records) {
   if (!Array.isArray(records) || !records.length || records.length > 128)
     throw new RangeError('Expected 1 to 128 ideal certificates');

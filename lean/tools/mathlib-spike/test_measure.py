@@ -11,7 +11,9 @@ import measure
 
 
 class Spike(unittest.TestCase):
+    """Exercise the target selection and measurement lifecycle without a network."""
     def test_targets(self):
+        """Require the ten audit statements and a restricted import list."""
         source = measure.TARGETS.read_text()
         modules = measure.inputs(source)
         self.assertIn("Mathlib.Analysis.SpecialFunctions.Pow.Real", modules)
@@ -20,22 +22,28 @@ class Spike(unittest.TestCase):
             measure.inputs(source.replace("theorem target05", "theorem omitted"))
 
     def test_disposable_run(self):
+        """Check the report, process order, cleanup and full-cache space guard."""
         commands = []
 
         class FakeProcess:
+            """Simulate a successful checkout, cache download or Lean invocation."""
             def __init__(self, command, cwd, env, **kwargs):
+                """Record the command and its isolated working environment."""
                 self.command = command
                 commands.append(command)
                 self.cwd = cwd
                 self.env = env
 
             def __enter__(self):
+                """Expose the simulated process to the measurement routine."""
                 return self
 
             def __exit__(self, *args):
+                """Leave the simulated process context without suppressing errors."""
                 pass
 
             def wait(self, timeout):
+                """Create the expected fixture files or validate the Lean source path."""
                 if self.command[0] == "git":
                     repo = Path(self.command[-1])
                     repo.mkdir()
@@ -47,10 +55,12 @@ class Spike(unittest.TestCase):
                 return 0
 
             def assert_input(self):
+                """Require the requested probe to exist before simulating a successful check."""
                 if not (self.cwd / self.command[-1]).is_file():
                     raise ValueError("Lean input missing")
 
         def output(cmd, **kwargs):
+            """Return deterministic revision, disk and toolchain probe results."""
             if cmd[0] == "git":
                 return measure.REVISION
             if cmd[0] == "du":
