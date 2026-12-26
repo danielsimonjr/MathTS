@@ -9,6 +9,563 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Moved `typed-function/` to the workspace root. It now owns the MathTS dispatch and conversion implementation. Core supplies its numeric types and keeps the same public exports.
+
+### Added
+
+- The algebra workspace enumerates Young tableaux, implements RSK and its inverse, and computes hook lengths, Kostka numbers, Schur polynomials and Littlewood–Richardson coefficients (#3050).
+- Finite posets expose Hasse diagrams, interval Möbius values, meet, join, ranks and bounded linear extension enumeration (#3050).
+
+### Changed
+
+- Removed the forwarding modules under `functions/src/signal/`. The functions package now imports signal operations directly from the signal workspace.
+
+### Added
+
+- Finite complexes, homology and persistence in `@danielsimonjr/mathts-topology` (#3051).
+- Root systems and exact Lie characters in `@danielsimonjr/mathts-lie` (#3052).
+- Oriented diagrams and link polynomials in `@danielsimonjr/mathts-knots` (#3053).
+- Fusion rings, modular data and invariants in `@danielsimonjr/mathts-fusion` (#3054).
+
+### Added
+
+- Added a private Lean workspace with an offline toolchain check, a pinned core Lean project and a sandboxed model verification workflow (#3026, #3027).
+
+### Added
+
+- Added `@danielsimonjr/mathts-image` for standalone image processing. The functions package re-exports the same image operations and types.
+
+### Added
+
+- Pass application-owned camera and model callbacks to five image operations for frame capture, detection, cropping, classification and synthesis (#2980).
+
+### Added
+
+- Algebra supports cyclotomic numbers, integer module bases and cokernels, presented groups and ordinary irreducible character tables for small finite groups (#3050).
+
+### Changed
+
+- The GPU package owns convolution, elementwise chains, reductions, FFT dispatch and the WebGL2 fallback. Implicit calls still honor deterministic mode and explicit GPU operations remain available (#3104).
+- Moved matrix builders, shape and iteration factories, and boxed linear algebra into the matrix package. The functions and compat APIs keep their existing imports, including the dot and Kronecker product helpers (#3102).
+- **Standalone signal processing (#3101)**. `mathts-signal` implements transforms, filters, correlation and related operations. `mathts-functions` re-exports them and registers its WebAssembly bridges. The signal package keeps `fft` and `ifft` as aliases for the parallel transforms.
+- Consolidated native kernels into the statistics root. Remove `/kernels` from statistics imports. Moved ranked extrema and random sampling factories into statistics while preserving the functions API and scoped seeds (#3106, #3110).
+- The units package now owns the conversion factories behind `to` and `toBest`. The functions and compat entry points keep their existing default offsets (#3105).
+
+### Changed
+
+- Run asynchronous function reference examples against built packages and check their results. Link documented function names across See Also sections and flag missing links during reference checks (#3020).
+
+### Added
+
+- Algebra provides Temperley–Lieb diagram products and Jones–Wenzl projectors, signed Hecke words, permutation basis products and a symbolic Ocneanu trace (#3050).
+
+### Added
+
+- The new algebra workspace supports sparse Laurent polynomials with exact rational coefficients, exact division and symmetric quantum integers, factorials and binomials (#3050).
+- `finiteTimeLyapunovExponent` estimates growth along a real scalar orbit with an optional transient period (#3137).
+
+---
+'@danielsimonjr/mathts': minor
+---
+
+Fixed the public API index link resolution so a wave-7 parallel page shadowing an
+older function page does not redirect cross-package rows to the package overview:
+the index now tries the record-package key before the plain-name fallback, and an
+ambiguous plain name indexes the page of the one package whose record carries the
+functions-export surface. The merged generator also keeps main's canonical
+functions-export fallback (`pageHref`'s resolution context), so both resolution
+layers survive the merge and regeneration drops no detail link from either parent.
+
+### Fixed
+
+- The wave-7 re-bucketing of the statistics categories (the `api-bindings`, `parallel-summaries`, `probability-laws` and `statistical-inference` letter buckets split 25/25) dropped the hand-written prose after the `<!-- END GENERATED -->` marker of 69 moved pages. Every page's prose is restored verbatim from the pre-split commit, with the relative links inside the restored prose recomputed to the moved link targets. The generator now preserves hand-written prose across page moves between buckets: `writePage` looks for a stale page of the same function elsewhere under the pages root, carries its prose into the new page, and removes the stale page, so a regeneration never re-drops the prose (pinned by two unit tests).
+
+### Added
+
+- **Wave 7 function reference pages for the workbook package (#3020):** the page generator now covers the four `workbook` categories `(root)`, `document`, `execution` and `render` — the first categories whose records carry the package-root surface only, paged through the new `PACKAGE_ROOT_PAGED_CATEGORIES` set (23 pages under `docs/reference/functions/workbook/`, including `topologicalSort`, a public workbook export). Every page carries a specific Details section, run-checked Examples (`// =>` values checked by the doc-test against the built packages), prose `## See Also` sections, and the doctest's per-page scope now resolves the workbook package's exports so a name that two packages declare (`addCell`, a functions/pde export and a workbook export) runs the declaration the page documents, with unit tests. The per-category unit test pins the four per-category counts (`workbook/(root)`: 1, `workbook/document`: 17, `workbook/execution`: 2, `workbook/render`: 3), the public API index regenerates with the new page links, and `tools/test/layout-allowlist.json` accepts the new directories with reasons.
+- **Merge with the wave-7 wasm lane (origin/main `c7b1a97d0`, PR #3092):** `PACKAGE_ROOT_PAGED_CATEGORIES` now holds the five `assembly` package-root pairs beside the four `workbook`, four `matrix`, `gpu`, seven `core`, three `plot` and `autograd/(root)` pairs; the committed `PACKAGE_ROOT_PAGED_NAMES_FILE` gate and `resolveUnresolvedRecord` stand, the two-pass `selectedFunctions` both parents share rules the whole pages root, and the generator doc comments describe the whole wave-7 set. `docs/api/API.md` keeps every detail link of both parents (0 lost from either side), the layout allowlist is de-duplicated to one entry per letter bucket with both sides' paths, the `workbook/document` count pin reconciles to 16 (`topologicalSort` is paged by `functions/typed`), and the outside-the-public-set pin is 6,194. bun.lock unchanged at blob `57f50cd93847030113214cf4a04418e160e25894`.
+- **Merge with the wave-7 matrix lane (origin/main `d8acc34fa`, PR #3089):** `PACKAGE_ROOT_PAGED_CATEGORIES` now holds all four `matrix` package-root pairs beside `gpu/(root)`, the seven `core` pairs and the four `workbook` pairs; main's two-pass `selectedFunctions` selection, `pagePairIndex` still-unlinked gate and `writePage` prose-carry behavior stand, and the generator doc comments describe the whole wave-7 set. The layout allowlist keeps the single `a-t` entry with the three bucket paths (statistics, matrix/types, workbook/document) instead of two shadowing duplicate keys, and the per-category test pins keep main's `matrix/operations` 313 beside the workbook counts.
+- **Merge with the wave-7 expression lane (origin/main `9a26d944f`, PR #3096, which carries the parallel pages of PRs #3093 and #3095):** a union merge on `docs/function-pages-wave7-workbook`. `CATEGORIES` and `PACKAGE_ROOT_PAGED_CATEGORIES` now hold the five `expression` pairs and the four `parallel` pairs beside the four `workbook`, five `assembly`, four `matrix`, seven `core`, three `plot` pairs and `autograd/(root)`; main's two-pass `selectedFunctions`, the statistics listed-name gate, the prose-carry `writePage`, the `pagePairIndex` gate, the committed `PACKAGE_ROOT_PAGED_NAMES_FILE` gate and `resolveUnresolvedRecord` stand, and the generator doc comments describe the whole wave-7 set. The 11 scalar-tree pages keep their `d-s` letter buckets with their hand-written prose, and `parallel/(root)/r` and `workbook/(root)/r` share the `r` bucket entry in the layout allowlist alongside the shared `(root)` package-root entry. `docs/api/API.md` keeps every detail link of both parents (0 of main's 6,942 unique detail paths lost; the merged index has 6,963), the outside-the-public-set pin is 6,300 (main's 6,278 + the 22 workbook pages), and the API index holds 12,435 entries. bun.lock unchanged at blob `57f50cd93847030113214cf4a04418e160e25894`.
+- **Merge with the wave-7 statistics-kernels lane (origin/main `950432782`, PR #3097):** a union merge on `docs/function-pages-wave7-workbook` of the 26 statistics-kernels pages — the 22 `statistics/(root)` kernels pages, the four new `descriptive-measures` cores (`_kendallTauCore`, `centralMoment`, `kendallPExact`, `kendallShouldUseExact`) and the `a-c` → `_-c` re-bucketing of the descriptive-measures pages — onto the workbook branch. `PACKAGE_ROOT_PAGED_CATEGORIES` now holds the two `statistics` pairs beside the four `workbook`, five `assembly`, five `expression`, four `parallel`, four `matrix`, seven `core`, three `plot` pairs and `autograd/(root)`; main's two-pass `selectedFunctions`, `PACKAGE_ROOT_PAGED_NAMES_FILE` gate, `resolveUnresolvedRecord`, the listed-name gates (base section, documented subpath sections, and the functions-export listing), `pagePairIndex` gate, `PLOT_PACKAGE_ROOT_PAGED_CATEGORIES` guard, prose-carry `writePage` and canonical-record API-index fallback all stand. The `outside.length` pin recomputes at 6,304 (main's 6,282 + the 22 workbook package-root pages); the layout allowlist unions the `(root)` entry to eight packages and the `a-t` entry to four bucket paths (matlab-procedures, matrix/types, workbook/document, statistics/(root)) with no duplicate JSON keys, and the stale `descriptive-measures/a-c` path stays gone. `docs/api/API.md` keeps every detail link of main (0 of main's 6,953 unique detail links lost against origin/main after regeneration) and adds this branch's 22 workbook detail links (6,975 total). The 25 workbook detail pages keep their hand-written prose after `<!-- END GENERATED -->`; the 22 workbook rows and the four workbook pairs stand. bun.lock unchanged at blob `57f50cd93847030113214cf4a04418e160e25894`; `CHANGELOG.md` equals origin/main's blob.
+
+### Added
+
+- Wave 7 of the Mathematica-style function reference (#3020): reference pages for the 287
+  package-root function names of `@danielsimonjr/mathts-wasm` that the public API index left
+  unlinked — the AssemblyScript ops, array-kernel, matrix-kernel, types and runtime helpers —
+  each with a generated facts block plus hand-written Details, Examples and See Also prose, and
+  the generator plus doc-test extended to page the package-root surface. The branch also
+  carries the merge with the wave-7 matrix lane: the generator keeps both the committed
+  package-root name-list gate (`PACKAGE_ROOT_PAGED_NAMES_FILE`) and the still-unlinked
+  `pagePairIndex` gate, and `docs/api/API.md` keeps every detail link both sides added. The
+  merge with the autograd wave (`fcf714d29`) is the same union: the generator keeps the
+  assembly pairs, the committed name-list gate and the unresolved-record resolver, and adds
+  main's `autograd/(root)` pair to `CATEGORIES` and `PACKAGE_ROOT_PAGED_CATEGORIES`; the
+  doc-test scope spreads the wasm namespace first and keeps the autograd namespace plus the
+  `Tensor` type; `docs/api/API.md` keeps every detail link of both parents (0 of main's
+  10,394 detail rows lost) and keeps the 287 assembly detail rows this branch added; the
+  layout allowlist is the union of both sides' entries with the `(root)` reason naming all
+  five `(root)` directories.
+- The merge with the plot wave (`849be35fd`) is the same union: the generator keeps the
+  assembly pairs, the committed name-list gate, the unresolved-record resolver and the
+  `listedAnywhere` create* exception of the plot lane, adds the three plot pairs to
+  `CATEGORIES` and the exported `PLOT_PACKAGE_ROOT_PAGED_CATEGORIES` guard to
+  `PACKAGE_ROOT_PAGED_CATEGORIES`, and the two-pass `selectedFunctions` now walks the
+  resolved records so the assembly runtime names keep their pages. The layout-allowlist
+  merge had produced 95 duplicate JSON keys whose last-wins parse silently dropped the
+  assembly bucket paths (7 layout errors); the file is de-duplicated to one entry per key,
+  the `c-s` key keeps the plot/three path, and the `flatDirectoryExceptions` duplicate pair
+  the autograd merge had introduced is removed, so the layout pin passes again.
+  `docs/api/API.md` keeps every detail link of both parents (0 of main's 6,565
+  reference/functions links lost, 277 assembly links gained) with the two `numeric` pages
+  main moved between letter buckets carrying their hand-written prose; the outside-count pin
+  is 6,172 (5,886 + the 286 assembly pages).
+
+### Added
+
+- **Wave 7 function reference pages for the typed-function package root (#3020):** the page generator pages the `packages/typed-function/(root)` pair through the package-root surface: `PACKAGE_ROOT_PAGED_CATEGORIES` holds the pair, `CATEGORIES` lists it, and the public names `docs/api/API.md` lists for `@danielsimonjr/mathts-typed-function` each hold a hand-written page under `docs/reference/functions/packages/typed-function/(root)/b-p/` with a specific Details section, Examples whose `// =>` values the doc-test checks against the built packages, and a `## See Also` section with exact-case relative links. The pair skips records a functions-export surface of another package already pages, so the committed pages of `core/type-guards`, `functions/factories`, `functions/shared` and `core/typed-function` keep their API-index links; the public API index regenerates with the 19 new page links; the doc-test scope gains the typed-function package's exports under a core-wins collision rule; the layout allowlist adds the `(root)` and `typed-function` paths and the second `packages` directory.
+- **The still-unlinked page gate reads nested package pairs correctly.** `pagePairIndex` derived a page's pair from the first two path segments, so a page under a nested package (`packages/typed-function/(root)`) read as the package-level pair and the gate skipped every record of the first nested pair. The index now takes every directory before the bucket, which reproduces the full `package/category` path of a top-level and a nested pair alike; main's matrix pairs keep their behavior.
+
+### Changed
+
+- **Merge of the wave 7 workbook lane (`083512253`, PR #3130)** (branch merge, not a release): the branch merged `origin/main` a ninth time and carries the workbook pages beside the typed-function pages. Every conflict resolved as a union: `CATEGORIES` and `PACKAGE_ROOT_PAGED_CATEGORIES` hold `packages/typed-function/(root)` beside the four workbook pairs, the two-pass `selectedFunctions`, the committed `package-root-paged-names.json` gate, `resolveUnresolvedRecord`, the listed-name gates, `pagePairIndex`, `PLOT_PACKAGE_ROOT_PAGED_CATEGORIES`, the prose-carry `writePage` and the docs-only runner pin stay, and the outside-length pin reconciles at 6,323 (main's 6,304 + the 19 typed-function pages). The layout allowlist resolves one entry per key with 257 keys: the `(root)` entry now documents nine packages (geometry, matrix, gpu, parallel, workbook, assembly, autograd, statistics, packages/typed-function), the branch's `packages` and `typed-function` entries stay, main's `a-t`/`d-l`/`r`/`render`/`document`/`execution`/`workbook` entries join, `flatDirectoryExceptions` stays an array (2 entries) and `forbiddenPaths`/`baseline` keep their shape. `docs/api/API.md` keeps every detail link of both parents (0 of main's 7,095 unique `reference/functions/` links lost, 19 typed-function links added, 7,114 unique). `CHANGELOG.md` stays byte-equal to `origin/main` (blob `34d1efe76`); `bun.lock` stays at blob `57f50cd93847030113214cf4a04418e160e25894`. Gates: generator `--check`, generator suite 46/46, doc-test 6/6, API index `--check` (12,435 entries), layout 0 errors, runner pin, `docs:code-check` 0 MUST, prettier clean on every changed tools file.
+
+- **Merge of the wave 7 statistics-kernels lane (`950432782`, PR #3097)** (branch merge, not a release): the branch merged `origin/main` an eighth time and carries the statistics-kernels, expression, parallel, parallel-workerpool, plot, autograd, matrix, core, functions and gpu pages beside the typed-function pages. Every conflict resolved as a union: `CATEGORIES` and `PACKAGE_ROOT_PAGED_CATEGORIES` hold `packages/typed-function/(root)` beside all of main's pairs, the two-pass `selectedFunctions`, the listed-name gate with the `@danielsimonjr/mathts-functions` listing exception, the prose-carry `writePage`, `pagePairIndex`, `resolveUnresolvedRecord` and the docs-only runner pin stay, and the outside-length pin reconciles at 6301 (main's 6282 + the 19 typed-function pages). The layout allowlist's `(root)` entry documents eight packages (geometry, matrix, gpu, parallel, assembly, autograd, statistics, packages/typed-function). Main's moved pages stay moved — the 11 `expression/scalar-tree` pages at `d-s` and the descriptive-measures pages at `_-c`, each still carrying its hand-written prose after `<!-- END GENERATED -->` — and the stale `d-r` and `a-c` paths are gone. `docs/api/API.md` keeps every detail link of both parents (0 of main's 7,073 `reference/functions/` links lost, 19 typed-function links added, 7,092 unique; `CHANGELOG.md` byte-equal to origin/main). `bun.lock` stays at blob `57f50cd93847030113214cf4a04418e160e25894`. Gates: generator `--check`, generator suite 46/46, doc-test 5/5, API index `--check` (12,435 entries) + 20/20 tests, layout 0 errors, runner pin pass, `docs:code-check` 0 MUST, prettier clean on every changed tools file.
+
+- **Merge of the wave 7 wasm lane (`c7b1a97d0`, PR #3092)** (branch merge, not a release): the branch merged `origin/main` a fourth time and carries the assembly pages beside the typed-function pages. Every conflict resolved as a union: `CATEGORIES` and `PACKAGE_ROOT_PAGED_CATEGORIES` hold `packages/typed-function/(root)` beside the five assembly pairs, the committed `package-root-paged-names.json` gate, `resolveUnresolvedRecord` and its tests and the docs-only runner pin stay, and the outside-length pin reconciles at 6191 (main's 6172 + the 19 typed-function pages). The layout allowlist's `(root)` entry documents six packages (geometry, matrix, gpu, autograd, assembly, packages/typed-function) and keeps the branch's `packages` and `typed-function` entries; 0 duplicate keys. `docs/api/API.md` keeps every detail link of both parents (0 of main's 6,942 `reference/functions/` links lost, 19 typed-function links added). `bun.lock` stays at blob `57f50cd93847030113214cf4a04418e160e25894`. Gates: generator `--check`, generator suite 38/38, doc-test 5/5, API index `--check` (12,435 entries), layout 0 errors + pin 32/32, runner pin 18/18, `docs:code-check` 0 MUST, prettier clean on every changed tools file.
+
+- **Merge of the wave 7 plot lane (`849be35fd`, PR #3091)** (branch merge, not a release): the branch merged `origin/main` a third time and carries the plot, autograd, matrix, functions, core and gpu pages beside the typed-function pages. Every conflict resolved as a union: `PACKAGE_ROOT_PAGED_CATEGORIES` holds `packages/typed-function/(root)` beside the three plot pairs, `autograd/(root)` and the four matrix pairs, the outside-length pin reconciles at 5905 (main's 5886 + the 19 typed-function pages), and the API index keeps every detail link of both parents — only the 19 lines of the typed-function section of `docs/api/API.md` differ from `origin/main` (each `typed-function.md` fallback link replaced by its detail link; 0 of main's `reference/functions/` links lost). The layout allowlist keeps main's plot and `c-2` entries beside the branch's `(root)`, `packages` and `typed-function` entries. `bun.lock` stays at blob `57f50cd93847030113214cf4a04418e160e25894`.
+
+- **Merge of the wave 7 matrix lane** (branch merge, not a release): the branch merged `origin/main` and carries both lanes' pages. The merged tree pages the four `matrix` package-root pairs beside the `packages/typed-function` pair, and `docs/api/API.md` loses none of its 10,389 detail links to `reference/functions/` while adding 19 typed-function `b-p` links.
+- **Merge of the wave 7 autograd lane (`fcf714d29`, PR #3090)** (branch merge, not a release): the branch merged `origin/main` again and carries the matrix, autograd, functions, core and gpu pages beside the typed-function pages. Every conflict resolved as a union: the generator sets hold `packages/typed-function/(root)` and `autograd/(root)`, the layout allowlist documents five `(root)` packages, and the API index keeps every detail link of both parents — 0 of main's 10,394 `reference/functions/` link lines lost, 19 typed-function links added (10,413 total).
+
+### Documented
+
+- **Merged origin/main (the wave-7 expression pages of PR #3096, `9a26d944f`) into the lane:** resolved as a union on both conflicts — TODO.md (union of rows) and the generator test (main's duplicate-name skip test beside this lane's subpath-listing and `listedForPackage` tests, the `PUBLIC_API_ONLY_CATEGORIES` JSDoc pair list naming the expression pairs, the `outside.length` pin recomputed at 6,282 = 6,250 + the 32 package-root pages of the five expression pairs). The generator holds the statistics, expression, parallel, plot, matrix, assembly, gpu, core and autograd pairs; main's two-pass `selectedFunctions`, `PACKAGE_ROOT_PAGED_NAMES_FILE` gate, `resolveUnresolvedRecord`, listed-name gates, `pagePairIndex` gate, `PLOT_PACKAGE_ROOT_PAGED_CATEGORIES` guard, prose-carry `writePage` and canonical-record API-index fallback stay. The 11 moved scalar-tree pages sit at their `d-s` paths with hand-written prose; the 23 `descriptive-measures` links main had under `a-c` point at this lane's `_-c` paths (0 of main's 6,948 unique detail links lost, 28 gained). Gates: generator `--check`, generator suite 44/44, doc-test 5/5, API index `--check` (12,435 entries) and 20/20 tests, docs-only-runner tests 18/18, layout 0 errors + pin 32/32, `docs:code-check` 0 MUST, prettier clean.
+
+- **Reference pages for the public statistics kernels re-exports (#3020):** wave 7 adds the 26 per-function reference pages of the `@danielsimonjr/mathts-statistics/kernels` subpath re-exports — the 22 `statistics/(root)` quantile and numeric kernels (`quantilePlan`, `quantileOfSorted`, `quantileOfUnsorted`, `harrellDavisQuantile`, `blendNumber`, the leaf-reduction and flat-data helpers, `partitionSelectInPlace`, `reduceExtreme`, `rejectMisusedIndexedSum`), the four `descriptive-measures` cores (`centralMoment`, `_kendallTauCore`, `kendallPExact`, `kendallShouldUseExact`) — plus its generator support: the `listedForPackage` subpath listing rule (a name listed only in a documented subpath section of its own package pages the package-root record), a package-root listed-gate branch scoped to `PACKAGE_ROOT_PAGED_CATEGORIES` whose functions-export records may also consult the functions-package section (the committed `clamp`/`sigmoid`/`weightedMean` pages keep their coverage), and the two new pairs in `PACKAGE_ROOT_PAGED_CATEGORIES`.
+
+- **Merged origin/main (the wave-7 matrix pages) into the lane:** resolved as a union — the generator keeps the subpath-listing gate beside main's still-unlinked page gate and the matrix package-root pairs; the API index keeps every detail link of both sides (0 link names lost against origin/main and the pre-merge tip); the letter-bucket allowlist entry `a-t` holds its three paths. Gates after the regeneration: generator `--check`, generator suite 36/36, doc-test 5/5, API index `--check` (12,435 entries), layout 0 errors, code-docs 0 MUST, prettier clean.
+
+- **Merged origin/main (the wave-7 plot pages) into the lane:** resolved as a union — the generator keeps the subpath-listing gate beside main's two-pass `selectedFunctions`, listed-name gate, `pagePairIndex` gate and prose-carry `writePage`; `CATEGORIES` and `PACKAGE_ROOT_PAGED_CATEGORIES` hold the plot pairs, autograd and the statistics pairs together, and main's exported `PLOT_PACKAGE_ROOT_PAGED_CATEGORIES` index guard stays. The API index keeps every detail link of both parents (name-keyed comparison: 0 lost from either parent, 23 link paths re-targeted by the lane's descriptive-measures `a-c` → `_-c` bucket move, 4 kernels names gained). Gates after the regeneration: generator `--check`, generator suite 39/39, doc-test 5/5, API index `--check` (12,435 entries), layout 0 errors, `docs:code-check` 0 MUST, prettier clean.
+
+- **Merged origin/main (the wave-7 wasm pages, PR #3092) into the lane:** resolved as a union — the generator keeps the subpath-listing gate and the two statistics pairs beside main's five assembly pairs in `CATEGORIES` and `PACKAGE_ROOT_PAGED_CATEGORIES`, main's `PACKAGE_ROOT_PAGED_NAMES_FILE` gate, `resolveUnresolvedRecord` and its tests, main's two-pass `selectedFunctions` (pass 1 walks the `resolveUnresolvedRecord` output), the exported `PLOT_PACKAGE_ROOT_PAGED_CATEGORIES` guard, the listed-name gate that also accepts a statistics record whose public listing sits under `@danielsimonjr/mathts-functions`, the prose-carry `writePage`, main's matrix generator rules and the layout allowlist entries of both parents; the merge keeps main's assembly pages, the committed `package-root-paged-names.json` and the docs-only runner pin. `docs/api/API.md` keeps every detail link of both parents (name-keyed against origin/main: 0 link names lost, 4 gained — the `descriptive-measures` kernels; unique-path against the pre-merge branch tip: 0 lost, 276 assembly paths gained; the 22 `statistics/(root)` links this lane added stay). Regeneration re-bucketed the two `descriptive-measures` `a-c` pages, so the stale `a-c` path left the layout allowlist (`(root)` documents six packages, `a-t` three paths; check-layout 0 errors, layout pin 32/32). Gates after regeneration: generator `--check`, generator suite 41/41, doc-test 5/5, API index `--check` (12,435 entries), docs-only-runner tests 18/18, `docs:code-check` 0 MUST, prettier clean on every changed `tools/` file; `bun.lock` stays at blob `57f50cd93847030113214cf4a04418e160e25894`; CHANGELOG.md equals origin/main's. The stale `a-c` path landed in the merge commit unstaged and a follow-up commit drops it from `tools/test/layout-allowlist.json`.
+
+- **Merged origin/main (the workerpool pages of PR #3093 and the parallel pages of PR #3095) into the lane:** resolved as a union — the generator keeps the two statistics pairs beside main's four parallel pairs, main's `PACKAGE_ROOT_PAGED_NAMES_FILE` gate, `resolveUnresolvedRecord`, the two-pass `selectedFunctions`, both listed-name gates, the exported `PLOT_PACKAGE_ROOT_PAGED_CATEGORIES` guard, the canonical-record API-index fallback and the prose-carry `writePage`; the 24 `parallel/workerpool` pages keep their hand-written prose (0 generated-only). The generator suite takes both lanes' tests: 43/43, and its `outside.length` pin recomputes to 6,250 (main's 6,246 + the 4 kernels pages). `docs/api/API.md` keeps every detail link of main (6,916 unique targets, 0 lost; 28 gained — the 23 re-targeted `a-c` → `_-c` paths plus the 4 kernels links). Gates: generator `--check`, generator suite 43/43, doc-test 5/5, API index `--check` (12,435 entries) and 20/20 tests, layout 0 errors, `docs:code-check` 0 MUST, prettier clean; `bun.lock` stays at blob `57f50cd93847030113214cf4a04418e160e25894`; CHANGELOG.md equals origin/main's.
+
+### Fixed
+
+- **Moved function-reference pages keep their hand-written prose (#3020):** this wave's bucket change (`a-c` → `_-c`) recreated the 23 existing `descriptive-measures` pages of `@danielsimonjr/mathts-statistics` without their prose, so the summary, Details, Examples and See Also sections vanished. All 23 pages (for example `bounds`, `boxplot`, `bayes_mvs`, `binned_statistic`, `boxcox`) got their prose back from the wave base 9039043db, and the generator now carries prose across a bucket move: `writePage` composes the new page from the prose collected before generation, and `pruneMovedPages` removes the stale source page once its prose is carried; a page whose prose was not consumed is never pruned. Unit tests pin the carry-over and the pruning.
+
+### Reference pages
+
+- Wave 7 of #3020: Mathematica-style reference pages for the package-root surface of `@danielsimonjr/mathts-plot` — 24 pages under `docs/reference/functions/plot/` (charts 20, three 3, render 1) plus the two `create*` builders the plot root re-exports (`createMesh` / `createSpace` in `docs/reference/functions/functions/numeric/`). The three plot pairs join `CATEGORIES` and `PACKAGE_ROOT_PAGED_CATEGORIES`; a `create*` name the public API index lists for some package root no longer pages nothing. `docs/api/API.md` links all 23 listed names.
+- Wave 7 plot merge5 with origin/main (`fcf714d29`, the autograd wave): union merge —
+  `CATEGORIES` and `PACKAGE_ROOT_PAGED_CATEGORIES` hold the autograd pair beside the three
+  plot pairs, and `pageHref` unites the plot package-root guard and the multi-page
+  `PageIndexMap` rule with main's canonical functions-export fallback. `docs/api/API.md`
+  keeps every detail link of both parents (6,542 unique links on main; 0 lost; two page
+  paths moved `c-1` → `c-2` on this branch with their prose kept; 23 plot links gained).
+
+### Reference pages
+
+- Kept every `docs/api/API.md` detail link that `main` serves: the API-index generator's package-root guard now covers only the wave-7 plot pairs (`plot/charts`, `plot/three`, `plot/render`, exported as `PLOT_PACKAGE_ROOT_PAGED_CATEGORIES`), so the core package-root pages (for example `core/types` `find`/`dim` and the exact-scale names, `core/typed-function` `create`/`typed`, `core/factory-substrate` `factory`/`isIndex`/`isRange`/`isUnit`/`replacer`) link their rows again instead of falling back to the package docs page. The previous guard filtered every package-root pair, which dropped 42 links `main` already had. The plot-pair logic is unchanged for the plot rows: the 23 existing plot pages stay linked, and the plot-section `area`, `step` and `histogram` rows keep the other-package detail links they already had.
+
+### Reference pages
+
+- Restored the `docs/api/API.md` detail links the wave-7 plot pages displaced: the functions-section `area` and `histogram` rows re-link the geometry and statistics pages (as on `main`), the tensor `scatter` row keeps `tensor.md` instead of plot's page, and the public-API-index generator now decides same-name page collisions without stealing an existing detail link — prefer the record's own package's page, then the single non-package-root page, and fall back to the package docs page.
+
+### Added
+
+- Wave 7 (#3020) of the per-function reference pages: 84 Mathematica-style pages for the package-root surface of `@danielsimonjr/mathts-parallel` under `docs/reference/functions/parallel/`, covering the new `(root)`, `operations`, `strategies` and `workerpool` categories. The generator lists the four pairs in `CATEGORIES` and `PACKAGE_ROOT_PAGED_CATEGORIES`, so a package-root record pages only when `docs/api/API.md` lists the name for the root entry. All 74 unlinked parallel functions and type guards now have a detail page linked from the API index; the ten cross-package re-exports (`bitAnd`, `bitNot`, `bitOr`, `bitXor`, `leftShift`, `rightArithShift`, `rightLogShift`, `shouldParallelize`, `initializePool`, `terminatePool`) gain their own parallel pages. The doc-test scope imports the parallel package, with the earlier-wave bindings winning the ten shared names.
+- Wave 7 (#3020), the parallel branch's merges of origin/main: the merged `pageHref` keeps both resolution layers (the record-package key for a cross-package row, then main's canonical functions-export fallback for an ambiguous plain name), so `docs/api/API.md` keeps every detail link of both parents — main's core, gpu, functions, matrix and autograd links, and this branch's parallel links, none dropped at regeneration (`--check` passes at 12,435 entries).
+- Wave 7 (#3020), merge 6 with origin/main (`849be35fd`, the plot wave): the plot pages land beside the parallel pages, with the API-index generator uniting both lanes' resolution layers — the record-package key, main's canonical functions-export fallback, the plot package-root guard and the multi-page `PageIndexMap` rule in one `pageHref` (both calling conventions kept; both lanes' unit tests pass on the union, 20/20). `docs/api/API.md` links all main detail rows and all 73 parallel rows (`--check` passes at 12,435 entries; 6,561 main links preserved, 0 lost).
+- Wave 7 (#3020), merge 7 with origin/main (`c7b1a97d0`, the wasm wave, PR #3092): the assembly pages land beside the parallel pages. The union keeps both lanes' generator rules — the four parallel pairs, the five assembly pairs, the committed `package-root-paged-names.json` gate, `resolveUnresolvedRecord` and the docs-only runner pin — and the layout allowlist is one entry per key with the union of both parents' paths (818 paths, 0 lost). `docs/api/API.md` links all main detail rows and all 73 parallel rows (`--check` passes at 12,435 entries; 6,837 main links preserved, 0 lost).
+- Wave 7 (#3020), merge 8 with origin/main (`1e0796edd`, the workerpool prose wave, PR #3093): the 24 parallel/workerpool detail pages and the index take main's side, whose hand-written prose after <!-- END GENERATED --> survives regeneration unchanged on all 25 pages; the branch keeps its four parallel pairs beside `parallel/workerpool` in `PACKAGE_ROOT_PAGED_CATEGORIES` and its layout-allowlist entries (the `workerpool` reason unites both sides' texts). `docs/api/API.md` is unchanged and keeps every detail link of both parents (0 of main's 6,861 reference/functions targets lost).
+
+### Changed
+
+- **Wave 7 merge7 of origin/main (`c7b1a97d0`, the wasm pages #3092) into the parallel-worker branch:** the union resolution keeps this branch's `parallel/workerpool` pair, pages, tests, TODO rows and layout allowlist entries beside everything main added through the wasm merge (the five `assembly` pairs and their 286 package-root pages, the committed `package-root-paged-names.json` `PACKAGE_ROOT_PAGED_NAMES_FILE` gate, `resolveUnresolvedRecord` and its tests, the docs-only runner pin that maps `package-root-paged-names.json` to the generator test, plus main's matrix, autograd, functions, core, gpu and plot pages and links). Per-package counts pin `parallel/workerpool: 24` beside the five assembly pairs; `outside.length` recomputes to 6,196 (main's 6,172 + workerpool's 24). `docs/api/API.md` keeps every main detail link (0 of 6,837 lost) beside the 24 parallel-worker links (6,861 unique). bun.lock stays at blob `57f50cd93847030113214cf4a04418e160e25894`. Gates: generator `--check`, generator suite 38/38, doc-test 5/5, API index `--check` (12,435 entries), layout 0 errors, `docs:code-check` 0 MUST, prettier clean on every changed tools file.
+- **Wave 7 merge6 of origin/main (`849be35fd`, the plot pages #3091) into the parallel-worker branch:** the union resolution keeps this branch's `parallel/workerpool` pair, pages, tests and layout allowlist entries beside everything main added through the plot merge (the three plot pairs `plot/charts`, `plot/three` and `plot/render`, the `functions/numeric` `createMesh`/`createSpace` pages, the exported `PLOT_PACKAGE_ROOT_PAGED_CATEGORIES` guard, the re-exported `create*` exception in `selectedFunctions` for the two `create*` names a package root lists, and the plot layout allowlist entries). The two-pass `selectedFunctions`, the statistics listed-name gate, the prose-carry `writePage`, the `pagePairIndex` committed-tree skip gate and the API-index canonical-record fallback stay. Per-package counts pin `plot/charts: 17`, `plot/three: 3`, `plot/render: 1`, `functions/numeric: 419`, `autograd/(root): 5` and `parallel/workerpool: 24`; `outside.length` recomputes to 5,910 (main's 5,886 + workerpool's 24). `docs/api/API.md` keeps every main detail link (0 lost) beside the 48 parallel-worker detail-link rows (24 names over the two `worker` sections); the two `functions/numeric` pages main moved `c-1` → `c-2` keep their hand-written prose. bun.lock stays at blob `57f50cd93847030113214cf4a04418e160e25894`. Gates: generator `--check`, generator suite 36/36, doc-test 5/5, API index `--check` (12,435 entries), API-index suite 17/17, layout 0 errors, `docs:code-check` 0 MUST, prettier clean on every changed tools file.
+- **Wave 7 merge5 of origin/main (`fcf714d29`, the autograd pages #3090) into the parallel-worker branch:** the union resolution keeps this branch's `parallel/workerpool` pair, pages, tests and layout allowlist entries beside everything main added through the autograd merge (`gpu/(root)`, the core pairs, the four matrix pairs, `autograd/(root)`, the two-pass `selectedFunctions`, the statistics listed-name gate, the prose-carry `writePage`, the `pagePairIndex` committed-tree skip gate, and the API-index canonical-record fallback). Per-package counts pin `autograd/(root): 5` beside `parallel/workerpool: 24`, and `outside.length` recomputes to 5,887 (main's 5,863 + workerpool's 24). `docs/api/API.md` keeps every main detail link (autograd's five AD links included) beside the 24 parallel-worker links. The doc-test scope spreads the autograd exports beside the parallel-worker names.
+- **Wave 7 merge of origin/main (the wave-7 matrix pages, #3089) into the parallel-worker branch:** the union resolution keeps this branch's `parallel/workerpool` pair, pages, tests and layout allowlist entries beside everything main added (`matrix/(root)`, `matrix/backends`, `matrix/operations`, `matrix/types`, the two-pass `selectedFunctions`, the statistics listed-name gate, the prose-carry `writePage`, the `pagePairIndex` committed-tree skip gate). `docs/api/API.md` keeps every main detail link (6,501 unique leaf targets, 0 lost) and adds the 24 parallel-worker links (6,525 total). A follow-up test change pins the sorted pair-set expectation and rewrites the `initializePool` skip test for the merged gate (suite 33/33).
+- **Wave 7 function pages for the parallel worker-pool surface (#3020):** `parallel/workerpool` joins `CATEGORIES` together with `PACKAGE_ROOT_PAGED_CATEGORIES`, so the 24 package-root-only function and type-guard records of `@danielsimonjr/mathts-parallel/worker` take their Mathematica-style pages under `docs/reference/functions/parallel/workerpool/a-v/` (24 pages + the generated category `index.md`). A package-root record whose name another covered package already pages through a functions-export record adds no second page — the public name keeps linking the owner's page, so `initializePool` and `terminatePool` stay on their arithmetic `arith-dispatch` pages and their API.md rows keep those links. The wave-7 pair is the first entry of `PACKAGE_ROOT_PAGED_CATEGORIES`. `docs/api/API.md` regenerated: all 24 names link from the `@danielsimonjr/mathts-parallel/worker` section into `reference/functions/`. The doc-test scope reads the 24 names from `@danielsimonjr/mathts-parallel` as one object so no `bitAnd`/`shouldParallelize` shadowing of an earlier-wave page can occur. `tools/test/layout-allowlist.json` gains the `docs/reference/functions/parallel`, `parallel/workerpool` and `a-v` wave-7 paths. `bun.lock` carries 0 diff against main.
+
+### Added
+
+- **Mathematica-style per-function reference pages (#3020, wave 7, matrix):** extended
+  `tools/function-pages/generate-function-pages.mjs` to the wave-7 package-root surface — the
+  five pairs `matrix/(root)` (42 new), `matrix/backends` (14), `matrix/operations` (27 new of
+  the pair's 313) and `matrix/types` (2 new) plus the `gpu/(root)` residue (18) — 103 pages,
+  under `docs/reference/functions/`. The new `PACKAGE_ROOT_PAGED_CATEGORIES` rule pages a
+  record only when `docs/api/API.md` lists its name for the record's package and the name has
+  no detail page yet (`detailLinkedNames`), so the 44 matrix names whose package-root rows
+  already link another package's page page nothing and no second page duplicates them, and no
+  committed detail link is removed. The five `create*` backend constructors page because the
+  API index keeps them (`CREATE_FACTORY_KEEP`) — they are public builders, not injected
+  factories. The doc-test scope gained the `gpu` exports. The 110 pages whose first-letter
+  buckets moved with the new names moved with their prose, and the prose's stale sibling links
+  were rewritten to the new buckets; the layout allowlist gained the new bucket keys, dropped
+  six stale paths and one stale key (`i-t`), and documents the `backends` page/source folder
+  pair. Every page's Details is grounded in the real implementation, and every `// =>` value
+  was computed against the built packages and checked by the doc-test at 1e-12 tolerance.
+
+### Added
+
+- Mathematica-style reference pages for the 18 package-root functions of `@danielsimonjr/mathts-gpu` (`gpu/(root)`, 21 pages total) under `docs/reference/functions/gpu/(root)/`. The generator gained the `PACKAGE_ROOT_PAGED_CATEGORIES` wave-7 entry `gpu/(root)`: its records are package-root-only — the gpu package ships no `functions` export — so they paged nothing before. The doc-test scope gained the gpu package exports. Every `// =>` value was computed against the built packages and checked by the doc-test at 1e-12 tolerance; the three wave-6 pages (disableGpu, enableGpu, isGpuEnabled) moved from `d-i` to the new single `d-s` bucket with their prose intact.
+
+### Documented
+
+- **Function reference pages for the statistics functions the earlier waves left unlinked (#3020, wave 7):** 58 hand-written Mathematica-style pages under `docs/reference/functions/statistics/` — the probability-laws specials (`betainc`, `erfc`, `erfinv`, `gammainc`, `loggamma`, `wofz` and their siblings), the `api-bindings` wrapper `logSoftmax`, the parallel-summary pool lifecycle (`initializeStatistics`/`terminateStatistics`), the correlation measures (`kendallTauTest`, `mutualInformation`, `energyDistance`, `wassersteinDistance`), the counting helper `bernoulliNumbers`, the 26 `statistical-inference` tests and effect sizes, and the time-series diagnostics plus robust estimators of `statistical-models`. The generator's listed-name gate for the public-API-only categories now checks the functions-export set the categories were authored for, not the record's own package alone, so a statistics record whose public listing sits under `@danielsimonjr/mathts-functions` takes its page (pinned by a unit test). Every `// =>` value was computed against the built packages and is checked by the doc-test at 1e-12 tolerance.
+
+---
+'@danielsimonjr/mathts-expression': minor
+---
+
+Wave 7 of the function reference (#3020): added the 32 hand-written pages for the public
+function and type-guard names of `@danielsimonjr/mathts-expression` whose only surface is the
+package root (`expression/compiler`, `expression/evaluator`, `expression/node`,
+`expression/scalar-tree` package-root names and `expression/worksheet`), with the
+package-root paging rule in the page generator, the duplicate-name rule that skips a name
+another package's functions-export page already documents, the unit tests for both, the
+page layout allowlist entries, and the regenerated public API index. The lane merged
+`origin/main` eight times across the nine lanes that landed on main (core, functions
+(statistics), gpu, matrix, autograd, plot, wasm (assembly), parallel-worker and parallel;
+`8c770defe`, `c7497ee06`,
+`fe057c0a1`, `d8acc34fa`, `fcf714d29`, `849be35fd`, `c7b1a97d0`, `1e0796edd`,
+`104e003d0`, the last merge catching up the two parallel commits): each merge kept both lanes' generator rules, pages
+and allowlist entries, the final merge reconciles the package-root pair set (five
+expression pairs beside the four matrix pairs, the five assembly pairs, the four
+parallel pairs, the three plot
+pairs and `autograd/(root)`), reconciles the outside-length pin at
+6,278 (6,172 + the 32 expression pages + the 74 parallel pages), de-duplicates nothing in the merged layout allowlist (the
+union already held one entry per key; the stale `d-r` entry dropped in the follow-up
+allowlist commit after the scalar-tree bucket rename made it single-path), and every merge kept every parent's
+`reference/functions/` detail link in the regenerated API index (11 scalar-tree links sit
+at the moved `d-s` paths with their hand-written prose intact). bun.lock stays at blob
+`57f50cd93847030113214cf4a04418e160e25894`.
+
+### Fixed
+
+- The wave 7 merge joined the expression scalar-tree `d-s` bucket with the gpu
+  `(root)` `d-s` bucket, so `node tools/test/check-layout.mjs` reported one
+  new duplicate-directory error. `tools/test/layout-allowlist.json` documents
+  the pair the same way the other letter-bucket duplicates are documented,
+  and the checker reports 0 errors again (#3020).
+
+### Added
+
+- **Wave 7 per-function reference pages for the package-root exports of `@danielsimonjr/mathts-core` (#3020):** the generator's `CATEGORIES` gained the four pairs `core/config`, `core/error`, `core/function-registry` and `core/typed-function`, and the seven core pairs carry the package-root coverage in `PACKAGE_ROOT_PAGED_CATEGORIES`. The selection is two-pass: the functions-export coverage of the earlier waves first (so the five unlisted `core/factory-substrate` pages stay), then package-root records gated on the `docs/api/API.md` listing for the `@danielsimonjr/mathts-core` root, on the create*-factory exclusion, and on name uniqueness across the whole pages root (a name already paged anywhere — the `core/typed-function` type guards, or `norm2` from `functions/typed` — keeps its one page and its API-index link). 73 pages under `docs/reference/functions/core/` carry hand-written one-line summaries, Details and Options, Examples (each `// =>` computed against the built packages and checked by the doc-test at 1e-12; the Promise-returning `initTypedWasm` keeps its example values in prose) and See Also with exact-case relative links. The three categories whose letter buckets moved (`core/numeric`, `core/types` and their re-bucketed pages, plus the functions/typed pages linking into `core/types`) are relinked, and the layout allowlist documents the new category and bucket directories. `docs/api/API.md` links all 73 names from the `@danielsimonjr/mathts-core` section to the pages.
+
+### Fixed
+
+- Formatting of the merged generator test file (`tools/function-pages/generate-function-pages.test.mjs`) after combining the gpu lane merge with the core package-root count pins.
+
+### Added
+
+- **Autograd branch merges the matrix wave (`#3020`, wave 7, merge 4):** union merge of
+  origin/main `d8acc34fa` (the matrix function pages) onto `docs/function-pages-wave7-autograd`.
+  The shared generator keeps both sides: `CATEGORIES` holds `matrix/backends` beside
+  `autograd/(root)`, and `PACKAGE_ROOT_PAGED_CATEGORIES` holds the four `matrix` pairs, the
+  gpu root, the seven `core` pairs and the autograd root. Main's `pagePairIndex` gate and the
+  prose-carry `writePage` are kept; the per-category counts pins reconcile (`matrix/operations`
+  313, `autograd/(root)` 5, the outside-count assertion 5,863). `docs/api/API.md` keeps every
+  detail link of both parents; the regeneration is byte-equal after the union resolution.
+- **Function pages cover the autograd package root (#3020, wave 7):** 5 reference pages for the autograd packageRoot-only entry points (`forwardDiagonalGrad`, `forwardGrad`, `grad`, `reverseGrad`, `valueAndGrad`) under `docs/reference/functions/autograd/(root)/f-v/`. The `autograd/(root)` pair joins `CATEGORIES` and `PACKAGE_ROOT_PAGED_CATEGORIES`: the inventory records of the package carry the `packageRoot` surface only, so the pair pages a name only when `docs/api/API.md` lists it under the `## @danielsimonjr/mathts-autograd` section, and the generator's listed-name gate binds it as it binds the wave-6 statistics pairs. The wave-7 list of unlinked names (all 5 above) now links from the autograd section; `derivative` and `jacobian` keep their functions-package pages, because the package-root selection is two-pass and the pages root stays name-unique — the autograd records of both names page nothing, and their autograd section rows link the functions pages through the index's canonical-record fallback. The doc-test scope gains the autograd namespace and the `Tensor` type (the two same-named `derivative`/`jacobian` exports keep resolving to the functions package, and the autograd pages disambiguate through the namespace object). The layout allowlist's `(root)` entry gains the autograd path (`f-v` is a unique bucket name and needs no entry). Every page's `// =>` value was computed against the built packages and is checked by the doc-test at 1e-12 tolerance.
+
+### Fixed
+
+- **The public API index keeps a detail link when a name is paged under two packages (#3020):** wave 7 paged `derivative` under both `functions` and `autograd`, so the index's plain-name lookup (uniqueness-based) missed, and the compat section's `derivative` alias row dropped its `reference/functions/` link to `compat.md`. `pageHref` now falls back to the page of the name's canonical functions-export record when the plain-name lookup misses on an ambiguous name. The compat `derivative` row links `../reference/functions/functions/factories/d-h/derivative.md` again. Pinned by a unit test in `tools/test/generate-public-api-index.test.mjs`.
+
+### Fixed
+
+- **The dependency-graph CLI guard no longer uses `require`:** `tools/create-dependency-graph/create-dependency-graph.ts` is an ES module, so `require.main === module` threw `ReferenceError: require is not defined` the moment a test imported it — `node --test tools/create-dependency-graph/` failed all 3 suites that import the module, while `bun test` passed because Bun defines `require`. The guard now compares the resolved file URL of the module with `process.argv[1]`, the idiom of `tools/generate-public-api-index.mjs`, so importing the module still skips `main()` and the CLI still runs it (verified with `bun tools/create-dependency-graph/create-dependency-graph.ts --check-census --root=.`: census 6,089 files, exit 0). `node --test tools/create-dependency-graph/` reports 24/24.
+
+### Changed
+
+- **Wave 7 inventory branch merged with the wave 6 statistics and typed pages (#3020):** `PUBLIC_API_ONLY_CATEGORIES` holds the 26 wave-6 statistics categories and keeps main's rule (a listed name with the functions-export surface is the only one that pages); the wave-7 package-root rule moves to its own empty `PACKAGE_ROOT_PAGED_CATEGORIES`, so the merge adds no page to the 5,726 under `docs/reference/functions/`. `loadPublicApiNames` stays the single reader of `docs/api/API.md` and reproduces main's `apiListedNames` sets for all 24 root sections (a name listed only under `@danielsimonjr/mathts-statistics/kernels` is not a root export). Two `functions/typed` pages gain their `**Aliases:**` line, which the branch's declaring-file alias rule resolves and the wave-6 pages predate. `bun.lock` carries 0 diff against main.
+
+### Added
+
+- **Function inventory covers every public package root (#3020, wave 7):** the inventory gained a fourth surface, `surfaces.packageRoot`, read at runtime from every public entry point that `docs/api/README.md` lists (the 24 public workspace packages plus the documented `./kernels` and worker-pool subpaths), and resolved per entry from that entry's built `.d.ts`. 905 public API functions that no earlier surface reached now carry a record with their declaring package, source category, signatures and surface flag (records: 7,472 → 8,988). `tools/function-pages/generate-function-pages.mjs` reads the new flag through `PUBLIC_API_ONLY_CATEGORIES` and adds no pair, so no page appears or changes; a package-root record is paged only when its category is listed there and `docs/api/API.md` lists the name for the package. The public API index links a name to its page for every package: a record's workspace directory and an index row's directory basename now resolve to the same key, and a multi-segment workspace (`packages/typed-function`) indexes its pages. A page's Aliases line matches an alias by declaring file, not by name alone, so matrix's `transposeNestedArray` is no longer claimed by the arithmetic `transpose` page.
+
+### Fixed
+
+- **Docs-only CI test selection pins `tools/function-pages/package-root-paged-names.json` (#3092):** a change to that non-`.mjs` tool file previously matched no `tools/test/*.test.mjs` source in the mention scan, so the docs-only runner fail-closed to every such node:test — including the `repo-tools`-driven code-docs gate the Node 22 test job does not install (`spawnSync repo-tools ENOENT`), and the job failed. The runner now selects `tools/function-pages/generate-function-pages.test.mjs` for it.
+
+### Changed
+
+- **Site styling:** the function reference site and the API index now use the default TypeDoc theme colors, fonts, borders and radii, matching the fourJS API site. Pages are light by default and follow the reader's dark-mode preference. The shared palette lives in `tools/site-theme.mjs`.
+
+### Added
+
+- **Per-function reference pages on the site (#3020):** `tools/generate-landing-site.mjs` now renders every Markdown page under `docs/reference/functions/` to `site/reference/functions/` (same relative path, `.html`), using a small renderer in `tools/site-function-pages.mjs` for headings, paragraphs, lists, tables, fenced code, inline code, links, bold and italic with HTML escaping. Relative `.md` links between pages become `.html`, each page links back to the site home and its category index, and a category page now links a function name to its reference page when one exists. The Site deploy workflow's allowlist and its copy step onto gh-pages now accept and publish `reference/functions/`, and `tools/test/site-workflow.test.mjs` checks that the real generator output, including those pages, deploys.
+
+### Added
+
+- The public API index: `docs/api/API.md` lists every export reachable from the
+  `.` entry point of each public package (24 packages plus the two documented
+  public subpath rows of `statistics/kernels` and the parallel worker pool),
+  grouped by package and category, with each name linked to its per-function
+  reference page when one exists. `--check` enforcement runs in the docs-only CI
+  manifest (`docs:api-index:check`), and the Site workflow publishes the same
+  data as `API.html` at the site root. The landing site, the `/api/` page and the
+  docs navigation now link `API.html` / `API.md` instead of the maintainer
+  function inventory, which stays generated and reachable as
+  `docs/reference/functions.md`.
+- The landing site (`site/index.html` and `site/functions/*.html`) is now
+  generated from the public API index data itself — one card and page per
+  indexed surface, entries grouped by package and category, counts from the
+  index totals — instead of from the domain tables and export index of
+  `docs/reference/functions.md`, which listed internal names and `create*` DI
+  factories. The curated reference tables still supply descriptions, types and
+  acceleration when they carry a name.
+- The site publishes only the per-function pages the API index links
+  (1,308 of 1,396) plus the ancestor category indexes those pages'
+  breadcrumbs need (31). Maintainer internals — the `create*` DI factory
+  pages, unrooted helpers and the like — stay committed under
+  `docs/reference/functions/` but are no longer deployed.
+
+### Fixed
+
+- The Site workflow's artifact checks in `tools/test/site-workflow.test.mjs`
+  now include the `API.html` the workflow copies to gh-pages, and the
+  real-generators test runs the API-index HTML step too; three deploy-step
+  tests had failed since the copy step began carrying `API.html`.
+- The subpath headings of the index (`@danielsimonjr/mathts-parallel/worker`,
+  `@danielsimonjr/mathts-statistics/kernels`) no longer carry a doubled slash:
+  the exports key keeps its own slash, so the dot strip must not add one.
+- The subpath import specifier is built with the exports-key slash, so the
+  `statistics/kernels` surface lists the kernels entry's own exports (51
+  entries, 19 `create*` bridge factories excluded) instead of silently falling
+  back to its base package's documented overlap. The doc-page fallback keeps
+  the documented names and warns when a documented name has no runtime value.
+- `docs/reference/index.md` carried the Functions row twice; the duplicate is
+  gone and the remaining row is labelled as the maintainer inventory.
+
+### Fixed
+
+- **`Interval` contains the true result when an endpoint overflows (#3025)**: `[1e308, 1e308]` added to itself gave
+  `[Infinity, Infinity]`, which contains no real number. The finite side is now at most `Number.MAX_VALUE`.
+  `[0, 1] * [0, Infinity]` no longer throws, and `mid()` no longer overflows.
+- **`CenteredInterval.fromInterval` rounds the radius up (#3025)**: the centered form of `[-1e-20, 1]` did not contain
+  `-1e-20`. A centered operation that overflows throws a `RangeError`, because one side has no bound.
+
+### Documented
+
+- **Wave 6 reference pages, the `functions/typed` category (#3020):** the generator's `CATEGORIES` gains `functions/typed`, so every one of the 767 public functions of the category gets a Mathematica-style reference page under `docs/reference/functions/functions/typed/` (per-first-letter buckets at or under 25 files, plus a generated index). Each page carries the generated facts block (package, source, surfaces, usage lines, generated See-Also siblings) and hand-written prose: a one-line summary, `Details`, examples verified against the built packages in the doc-test with the `// =>` convention, and prose `See Also` links. `docs/api/API.md` links the new pages from the `@danielsimonjr/mathts-functions` `typed` sections, and `tools/test/layout-allowlist.json` documents the new first-letter buckets and the `typed` directory name next to the `functions/src/typed` and `functions/tests/typed` sources.
+
+### Added
+
+- **Wave 6 per-function reference pages for 26 statistics categories (#3020):** the generator's `CATEGORIES` gained the 26 remaining `statistics` pairs (named-distributions through learned-distributions), and every page of a wave-6 category is restricted to the names `docs/api/API.md` lists for the package root entry point: a record of a category in the new `PUBLIC_API_ONLY_CATEGORIES` set whose name the api index does not list gets no page (pinned by unit tests), so the six `create*` DI factories of `statistics/(root)`, the wrapper `logSoftmax`, four correlation measures, two parallel-summary lifecycle helpers, `bernoulliNumbers` and the fifteen probability-laws specials that only the functions root exports stay out. 404 pages under `docs/reference/functions/statistics/` carry hand-written one-line summaries, Details, Examples (each `// =>` computed against the built packages and checked by the doc-test at 1e-12; promise-returning functions keep examples in prose) and See Also with exact-case relative links, and `docs/api/API.md` links the statistics sections to the pages.
+
+### Fixed
+
+- The 665 `{name@category}` placeholders of the wave-6 statistics pages are real Markdown now: 661 resolve to exact-case relative links to the paged function, and 4 stay inline code because no page exists (`ClassifierFunction`, `betainc`, `cumprod`) or the reference is the page itself (`covarianceFunction`).
+- The `ppcc_max` reference example is platform-stable: it prints the golden-section search result rounded (`Math.round(... * 1e6) / 1e6`), because the last digits of the raw value differ between Linux and Windows beyond the 1e-12 doc-test tolerance.
+
+### Added
+
+- **Function-pages wave 6 (stats-a): statistics reference pages (#3020):** the page generator now covers `statistics/statistical-models` (160 pages), `statistics/stochastic-processes` (103), `statistics/statistical-inference` (42) and `statistics/spatial-clustering` (61), 366 pages under `docs/reference/functions/statistics/`, letter-bucketed. The generator gained a public-API-only filter for these four categories: a selected record takes a page only when `docs/api/API.md` also lists the name for the package's root entry, which drops 35 stale inventory records (9 statistical-models, 26 statistical-inference) whose names the compiled statistics root does not export, pinned by unit tests. Every page's Details section is grounded in the function's real implementation, and every `// =>` example value in the `ts` fences was computed against the built packages and is checked by the doc-test at 1e-12 tolerance. The layout allowlist gained the four category folders and their letter-bucket directories, and the generated API index links the new pages.
+
+### Added
+
+- **Function reference pages for `matrix/operations` (#3020 wave 6):** the generator's `CATEGORIES` list adds the `matrix/operations` pair, and the 286 public functions of the category (the helper-classified names `LaplacianNd`, `LinAlgError`, `LinearOperator`, `MatrixDecomposition` and `SuperLU` stay pageless, as in every covered category) each hold a hand-written page with specific Details, Options, run-checked Examples and a `## See Also` section; the 8 case-only sibling pairs (`adjugate`/`Adjugate`, `minors`/`Minors`, `permanent`/`Permanent`, `jordanDecomposition`/`JordanDecomposition`, `coreNilpotentDecomposition`/`CoreNilpotentDecomposition`, `qrdelete`/`qrDelete`, `qrinsert`/`qrInsert`, `qrupdate`/`qrUpdate`) keep both spellings with a `-2` stem for the later one; the 17 new bucket folders live under the category; the 15 whose names collide with other categories' buckets join the allowlist entries with no stale path (the unique `g-i` and `v-w` need no entry), so the layout check reports 0 errors and the per-path sweep reports 0 dropped; the per-category unit test pins the expected count `matrix/operations: 286`; and the regenerated public API index links the pages. The authored `## See Also` sections of the wave-6 matrix-ops pages now carry real relative Markdown links for every named function that has a page under `docs/reference/functions/`, with path case exact to the file on disk and names without pages left as inline code.
+
+### Added
+
+- **Wave 6 function reference pages for the leftover categories (#3020):** the per-function page generator now covers `functions/factories` (117 pages, with the `create*` factory exclusion pinning `createUnit` out at the root cause, unit-tested), `functions/gpu-kernels`, `functions/matrix-functions`, `functions/ml`, `functions/statistics`, `functions/shared`, `functions/wasm` and the `gpu` package root (26 more, 143 hand-written pages in all). Every page carries a specific Details section, verified Examples (`// =>` values checked by the doc-test against the built packages) and real relative See-Also links; the unit tests pin the new per-category counts, the public API index regenerates with the new page links, and `tools/test/layout-allowlist.json` accepts the new bucket directories with reasons.
+
+### Added
+
+- **Per-function reference pages for `functions/special` (#3020 wave 5):** the category joins
+  the generator's `CATEGORIES`, adding 390 pages under
+  `docs/reference/functions/functions/special/` (25 first-letter buckets plus an index). Every
+  page's Details is grounded in the real implementation of the function it describes, the
+  public-only surface filter is unchanged (390 of 395 special records are public API entries),
+  and every `// =>` example value was computed against the built packages and checked by the
+  doc-test at 1e-12 tolerance. Two names that differ only by case keep both pages
+  (`MeijerG` and `meijerG` → the `-2` suffix). The API index now links these pages under the
+  `functions` root entry point.
+
+### Fixed
+
+- **Page links now resolve by exact filename case:** the doc-test link check compares every
+  link segment against the exact-case directory listing instead of `existsSync`, so a
+  case-only mismatch such as `MeijerG.md -> meijerG.md` fails on any file system, including
+  Windows where `existsSync` accepted it. A unit test pins the rejection. The wave 5 pages'
+  `MeijerG.md` prose links now point at `meijerG-2.md`, and `tools/test/layout-allowlist.json`
+  documents the ten new special-bucket folder names (7 new accepted entries, 3 extended).
+
+### Documented
+
+- **Wave 5 reference pages, the `functions/signal` category (#3020):** the generator's `CATEGORIES` gains `functions/signal`, so every one of the 594 public functions of the category gets a Mathematica-style reference page under `docs/reference/functions/functions/signal/` (per-first-letter buckets at or under 25 files, plus a generated index). Each page carries the generated facts block (package, source, surfaces, usage lines, generated See-Also siblings) and hand-written prose: a one-line summary, `Details`, `Options` where the function has them, examples verified against the built packages in the doc-test with the `// =>` convention, and prose `See Also` links. `docs/api/API.md` links the new pages from the `@danielsimonjr/mathts-functions` `signal` sections, and `tools/test/layout-allowlist.json` documents the new first-letter buckets next to their existing categories.
+
+### Added
+
+- **Function-pages wave 5: `functions/numeric` reference pages (#3020):** the page generator now covers the `functions/numeric` category (417 pages under `docs/reference/functions/functions/numeric/`, letter-bucketed into 24 directories) and excludes the category's three `create*` DI-factory records (`createMesh`, `createOptimProblem`, `createSpace`) at selection time, pinned by unit tests, so the emitted pages stay the public API set the API index lists. Every page's Details section is grounded in the function's real implementation, and every `// =>` example value in the `ts` fences was computed against the built packages and is checked by the doc-test at 1e-12 tolerance. The layout allowlist gained the numeric `i`-letter bucket path, and the generated API index links the new pages.
+
+### Documented
+
+- **Wave 5 numeric fix-up (#3020):** the `bracket` page gained its Details, Examples and See Also sections, the four `bayesianMinimization` cross-links point at the exact-case target `bayesianMinimization-2.md`, and the branch merged origin/main so the special, graph and control pages ship with it.
+
+### Added
+
+- **Function reference pages for the image category (#3020 wave 5):** `tools/function-pages/generate-function-pages.mjs` covers `functions/image` — 368 one-page-per-function references under `docs/reference/functions/functions/image/` in 19 letter buckets plus a generated index, each with a one-line summary, implementation-grounded Details, Examples whose `// =>` values the doc-test computes against the built packages, and See-Also links to every named function's page. `tools/generate-public-api-index.mjs` links the 368 public image exports to their new pages. `tools/test/layout-allowlist.json` documents the shared letter buckets (`a`, `c`, `g`, `i-1`, `i-2`, `k-l`, `m`, `n-q`, `r`), the `image` area triplet, and per-category page counts stay pinned in the generator test.
+
+- **PR prep for the image branch (#3020):** the branch merges `origin/main` (the special, graph and control pages) keeping both sides' categories, counts, tracker entries and allowlist keys, and carries no `bun.lock` change — the workspace dependency-range rewrite the branch had picked up is restored to main's version, matching every earlier wave-5 PR. The merged tree documents two additional shared buckets in `tools/test/layout-allowlist.json` (`h`, `w-y`, each shared by `functions/graph` and `functions/image`).
+
+### Added
+
+- **Mathematica-style per-function reference pages (#3020, wave 5):** the generator (`tools/function-pages/generate-function-pages.mjs`) now covers the two control-and-graph categories of the functions package (`functions/graph` 291, `functions/control` 181 — 472 new pages, 1,008 in the `functions` package and 2,303 in the whole reference tree). Both categories exceed 25 names, so each splits into first-letter buckets, and the buckets that exceed 25 names of one letter are chunked (`graph/f-1`, `graph/i-1`, `graph/v-1`, `control/s-1`). Every page's `Details` is specific to the function's implementation, and every `// =>` value was computed against the built packages and is checked by the doc-test at 1e-12 tolerance. Aliases keep their own page and state the relation, as `isZeroExact` does for `possibleZeroQ`. The layout allowlist documents `graph`, `control`, and the shared buckets `a-b`, `a-c`, `c`, `d`, `e`, `i-1`, `i-2`, `l-m`, `m-o`, `n-o`, `p-r`, `s`, `t-z`.
+
+---
+'@danielsimonjr/mathts-functions': patch
+'@danielsimonjr/mathts-core': patch
+---
+
+### Added
+
+- Function reference pages for the `functions/cas` category (#3020 wave 5): 418 pages under `docs/reference/functions/functions/cas/`, each with hand-written Details, Options, Examples and See Also around the generated facts block, with every example verified by the page doc-test.
+
+### Fixed
+
+- The See Also sections of all 418 wave 5 `functions/cas` pages now render
+  like the earlier waves (#3020): a `## See Also` heading on its own line, a
+  blank line, then the same links as real Markdown links that render
+  clickable. 308 glued single-line sections, 86 code-span-wrapped link lists
+  and 20 heading level bumps are corrected; 4 malformed pages (duplicated
+  heading and link list inside a stray fenced code block) and 1 page with two
+  stray fenced blocks are repaired. On Collect, Limit, Solve and symChol a
+  bare first entry (`Expand`, `limit`, `solve`, `chol`) stays a code-span
+  reference because no page exists to link. Zero pages match `^### See Also`,
+  zero links remain wrapped in code spans, and every link target resolves
+  with exact filename case (doc-test gate).
+
+### Changed
+
+- **Merge the wave 5 image pages into the wave 5 cas branch (#3020):** `docs/function-pages-wave5-cas` merged `origin/main` (`99332837`, #3076) — 368 image pages under `docs/reference/functions/functions/image/` — keeping both categories in the generator category list and its per-category count test (`functions/image` 368, `functions/cas` 418). The layout allowlist was merged per key with no path from main dropped: the duplicate `"m"` and `"r"` baseline keys became single entries covering `functions/cas`, `functions/image` and `statistics/families`, and the `i-1`/`i-2` reasons name all five categories. `docs/api/API.md` regenerated (12,435 entries). No page content changed.
+
+### Fixed
+
+- The wave 5 `functions/cas` page branch now merges with the waves that landed
+  as #3073, #3074 and #3075 (#3020): the generator category list, its
+  per-category counts and the public API index keep both sides' categories
+  (`cas` alongside `graph`, `control` and `special`), and the reference tree
+  holds the four categories together (12,435 API-index entries).
+- The branch's layout check had been run on a pre-commit tree, so the
+  committed cas pages reported 18 duplicate-directory errors the lane report
+  had shown as zero. `tools/test/layout-allowlist.json` now documents every
+  cas collision: 10 new entries (`b`, `c-1`, `c-2`, `cas`, `f-1`, `f-2`,
+  `g-h`, `j-l`, `m`, `r`) and 8 extensions (`e`, `i-1`, `i-2`, `n-o`, `p-q`,
+  `s-1`, `s-2`, `t-z`), so `node tools/test/check-layout.mjs` reports 0
+  errors on the committed tree.
+
+### Added
+
+- **Mathematica-style per-function reference pages (#3020, wave 4):** the generator (`tools/function-pages/generate-function-pages.mjs`) now covers the `statistics/families` category (241 new pages, 621 in total). Every page's `Details` is specific to the function's implementation, and every `// =>` value is computed against the built packages and checked by the doc-test at 1e-12 tolerance. The doc-test scope now covers the statistics package (root export, including `Unit` and the stochastic-process helpers), so every families example runs against the built `@danielsimonjr/mathts-statistics`. The layout allowlist documents the new reference paths (`statistics`, `families`) and the first-letter buckets `a-b`, `s` and `t-v` shared with the geometry and core categories. The wave is merged with the wave 3 work from `main` (#3060, #3061): the generator's `CATEGORIES` and the allowlist hold the union of both waves, and the doc-test scope covers every page package of both.
+
+### Added
+
+- Statistics function reference pages: 268 hand-written Mathematica-style per-function pages
+  under `docs/reference/functions/statistics/` for the `statistics/descriptive-measures` and
+  `statistics/distribution-functions` categories with generated fact blocks and category indexes.
+- The function-page generator disambiguates names that differ only by case with a `-2`-style
+  file-stem suffix (`fileStems`), so a colliding pair cannot overwrite one another on a
+  case-insensitive file system; the doc-test now also covers every documented name in its
+  scope, validates every relative page link, and injects the `*Dist` distribution objects.
+- This branch was merged with the waves 3 and `statistics/families` pages from `main`, so
+  `docs/reference/functions/` now holds the whole #3020 surface (waves 1 to 4).
+
+### Added
+
+- **Mathematica-style per-function reference pages (#3020, wave 4):** the generator (`tools/function-pages/generate-function-pages.mjs`) now covers the two functions-package categories (`functions/scalar` 81, `functions/pde` 114 — 195 new pages, 575 in total, bucketed `a-f/g-n/p-s/t-z` and `a-d/e-f/g-l/m-n/p-r/s-w`). Every page's `Details` is specific to the function's implementation, and every `// =>` value is computed against the built packages and checked by the doc-test at 1e-12 tolerance. The generator ports `fileStems` (case-collision-suffixing, no collisions in these categories) and writes Promise-returning usage lines as `function name(...): Promise<T>;` declarations so the async-sample scanner does not flag the usage fence; `checkPages` compares generated blocks with whitespace normalized, since Prettier wraps the long declaration lines. The doc-test scope gains the `functions` and `expression` packages (the root `functions` surface wins name collisions; three wave-2 examples renamed locals that now shadow package exports `hull`, `lft` and `tf`). The layout allowlist documents `functions`, `pde`, `scalar` and the multi-category bucket `m-n`. Merged `origin/main` (`9a497fed8`): the pages carry the wave 3 and wave 4 statistics, `functions/finance`–`matrix/(root)`, `expression/scalar-tree`, the arithmetic and trig-factory categories and `functions/numbertheory` + `functions/combinatorics`; the stale check is again byte-equal through the generator's own Prettier pass.
+
+### Added
+
+- **Mathematica-style per-function reference pages (#3020, wave 4):** the generator (`tools/function-pages/generate-function-pages.mjs`) now covers `functions/numbertheory` (144) and `functions/combinatorics` (128): 272 new pages, 652 in total. Every page's `Details` is grounded in the real implementation and tests, and every `// =>` value is computed against the built packages and checked by the doc-test at 1e-12 tolerance. The doc-test scope now includes `@danielsimonjr/mathts-functions`; a page-local declaration shadows a same-named export, and Prettier-wrapped method chains are joined before evaluation. Promise-returning functions get a `function name(...): Promise<T>;` Usage line and prose-only examples, so the async-samples scan stays clean. The layout allowlist documents the new reference paths (`functions`, `combinatorics`, `numbertheory`) and the shared first-letter buckets `a-b`, `c-e`, and `i-l`.
+
+### Added
+
+- **Mathematica-style per-function reference pages (#3020, wave 3):** extended the generator's
+  `CATEGORIES` from 2 to 11 `package/category` pairs, adding the nine remaining geometry
+  categories — `(root)` (25), `hulls-tessellation` (9), `intersections` (8),
+  `polygons-predicates` (19), `polyshape` (38), `shapes` (38), `spatial` (8), `transforms` (36)
+  and `triangulation` (20 — 201 pages total). The case-only pair (`geometry`'s `isInterior` and `isinterior`) keeps both
+  pages: `fileStems` stores the second spelling as `isinterior-2.md`, so both pages exist on
+  Windows and macOS file systems; `fileStems` is pinned by unit tests. The layout allowlist gains the nine reference-page
+  directory names (and the `transforms` entry grows the docs path). `laplacianMatrix` is exported from
+  `geometry/internal` only, so the doc-test loads geometry's internal entry instead of
+  widening the public `geometry` export. Each page carries the generated facts block with
+  hand-written Details, Options and Examples outside it, every example verified by the doc-test
+  at 1e-12 tolerance.
+
+- **Function pages show a Promise-returning Usage line as a declaration (#3020):** the generator writes`n  `function name(...): Promise<T>;` so the Usage fence does not read as an unawaited call to an async`n export, which `tests/docs/async-samples.test.ts` rejects. A unit test pins the rule.
+
+- **Merge of main (#3020):** the branch carries main's core, finance, support, matrix and expression reference pages beside this branch's geometry pages. The generator keeps main's case-collision `fileStems` and this branch's Promise-declaration `usageLines`; the unit and doc-tests hold both sides' tests and scopes; the layout allowlist gains the three cross-wave directory-name collisions the union creates (`(root)`, `a-n`, `p-t`).
+
+- **Merge of main again (#3020):** this branch now also carries main's arithmetic/ufuncs, arithmetic/arith-dispatch, arithmetic/arith-factories and trigonometry/trig-factories reference pages from #3060. The generator's `CATEGORIES` holds both sides (main's categories first, then the nine geometry categories), and the doc-test scope holds both sides' namespaces.
+
+### Added
+
+- **Mathematica-style per-function reference pages (#3020, wave 3):** extended the generator (`tools/function-pages/generate-function-pages.mjs`) to seven more `package/category` pairs — `functions/finance` (28), `functions/composite` (17), `functions/support` (24), `matrix/types` (9), `matrix/bridge` (8), `matrix/(root)` (1) and `expression/scalar-tree` (11), 98 pages total. File stems now disambiguate names that differ only by case (the composite `HadamardMatrix` and `hadamardMatrix` write `HadamardMatrix.md` and `hadamardMatrix-2.md` instead of colliding on a case-insensitive filesystem). The doc-test scope grew to the functions, matrix and expression exports and now runs examples inside a `with` scope, so a local `const` in an example shadows a same-named export rather than colliding with an injected parameter. The layout allowlist gains the reference-page paths for the new categories plus the shared first-letter bucket `c`.
+
+### Added
+
+- **Mathematica-style per-function reference pages (#3020, wave 3):** the generator (`tools/function-pages/generate-function-pages.mjs`) now covers the seven core categories (`core/types` 57, `core/type-guards` 32, `core/numeric` 10, `core/factory-substrate` 7, `core/special-functions` 1, `core/decimal` 1, `core/collections` 1 — 109 new pages, 380 in total). Every page's `Details` is specific to the function's implementation, and every `// =>` value is computed against the built packages and checked by the doc-test at 1e-12 tolerance. The doc-test scope now covers the four core surfaces, with the root core surface winning name collisions (the `/internal` `digits(value)` differs from the root `digits(n)`). The layout allowlist documents the new reference paths (`core`, `types`, `numeric`, `collections`, `type-guards`, `factory-substrate`, `special-functions`, `decimal`) and the first-letter bucket `i` shared by two core categories.
+
+### Added
+
+- **Mathematica-style per-function reference pages (#3020, wave 3):** extended `tools/function-pages/generate-function-pages.mjs` to `arithmetic/ufuncs` (73), `arithmetic/arith-dispatch` (55), `arithmetic/arith-factories` (29) and `trigonometry/trig-factories` (19), so the reference now covers 447 functions across six categories. Each new page carries hand-written Details and `// =>` examples verified against the built packages at 1e-12 tolerance, including factory pages that instantiate a function from its dependency scope. The doc-test now selects each page's package scope, so a shared name (`sin`, `sum`, `matrix`) comes from the page's own package, and it joins a statement Prettier broke after an operator, with a regression test. The layout allowlist gains the arithmetic reference-page paths.
+
+- **Function pages show a Promise-returning Usage line as a declaration (#3020):** the generator writes the declaration `function name(...): Promise<T>;` so the Usage fence does not read as an unawaited call to an async export, which `tests/docs/async-samples.test.ts` rejects. A unit test pins the rule.
+
+- **Merged origin/main** into the wave-3 arithmetic branch: the generator now covers the seven core categories, the finance/composite/support functions, the matrix categories and the expression scalar tree beside the arithmetic and trig-factory categories; the doc-test runs every example in one shared `with` scope; and the layout allowlist documents the now-shared letter buckets (`a-l`, `c`, `m-s`, `t-v`) across the merged reference tree.
+
+- **Site test reads the unlinked-name example from the page inventory (#3020):** the category-page test picked `cosh` as its unpaged example, which wave 3 paged, so the test failed. It now takes the unlinked name from the rendered page and cross-checks every linked name against the page inventory, so a page a later wave adds cannot break the assertion.
+
+### Added
+
+- **Mathematica-style per-function reference pages (#3020, wave 2):** extended the generator (`tools/function-pages/generate-function-pages.mjs`) to more than one `package/category` pair — page buckets, category indexes and See-Also links are now computed per category, so `geometry/regions` (225 functions) gains pages beside `trigonometry/trig-dispatch` (46; 271 total). A single first letter that alone exceeds the 25-file cap now splits into numbered buckets (`r-1`, `r-2`), keeping the per-directory limit. Each page carries the generated facts block with hand-written Details and Examples outside it, every example verified by the doc-test at 1e-12 tolerance; the doc-test now joins statements Prettier wrapped across lines (bracket-aware) instead of failing them. The layout allowlist gains the `regions` and `geometry` reference-page paths.
+
+### Added
+
+- **Mathematica-style per-function reference pages (#3020, wave 1):** added `tools/function-pages/generate-function-pages.mjs` (scripts `docs:function-pages` / `docs:function-pages:check`) which writes a `docs/reference/functions/<package>/<category>/<name>.md` page for every public function, splitting large categories into first-letter sub-folders so no directory exceeds 25 direct files. Each page carries a generated facts block (package, source, surfaces, usage signatures, aliases, see-also) with hand-written prose outside it surviving regeneration, plus a generated per-category `index.md`. Wave 1 covers the `trigonometry/trig-dispatch` category (46 functions) with hand-written details and examples, a `node --test` doc-test (`tools/function-pages/doctest-function-pages.test.mjs`) that runs every `// =>` example against the built packages at 1e-12 tolerance, and generator unit tests.
+
+### Added
+
+- **Signal branch prep for the numeric merge (#3020):** the branch merges `origin/main` (the wave 5 numeric pages, #3078) keeping both sides: `CATEGORIES` and the per-category counts hold `functions/numeric: 417` beside the signal count (590) and every other main category; the layout allowlist is merged per key (161 keys, 507 path-like strings, no duplicates) and documents the one shared bucket the merge itself introduces (`q`, shared by `functions/numeric` and `functions/signal`); `TODO.md` keeps both sides' rows; the branch carries no `bun.lock` change (0 diff vs main). The regenerated public API index links both page sets (12,435 entries).
+
+### Added
+
+- **PR prep for the signal branch (#3020):** the branch merges `origin/main` (the image pages, #3076) keeping both sides: `CATEGORIES` and the per-category counts hold every main category (`functions/image: 368`) beside the signal, graph, control and special counts; the layout allowlist is merged per key (149 keys, 446 paths, no duplicates) and documents the three shared buckets the merge itself introduced (`b-1`, `b-2`, `i-3`, shared by `functions/signal` and `functions/image`); every tracker row from both sides stands; and the branch carries no `bun.lock` change (0 diff vs main). The regenerated public API index links both page sets.
+
+### Fixed
+
+- **`Fraction.toContinuedFraction` keeps negative fractions (#3062)**: the first term is the floor and every later term
+  is positive, so `-7/3` is `[-3; 1, 2]`. It was `[-2, 3]`, which `fromContinuedFraction` read as `-5/3`.
+  `toContinued` still expands the absolute value, as fraction.js does.
+- **Chunk plans have no empty chunk and no fractional index (#3063)**: `calculateOptimalChunks` returns at most one
+  chunk for each element, and a fractional `minChunkSize` is rounded up. A size below 1 gave empty chunks, and
+  `minChunkSize: 2.5` gave an `endIndex` of 2.5. A single-element array now comes back as the only chunk itself.
+
+### Changed
+
+- **CI keeps the docs-only fast path, with the function-pages gates on it (#3020 residue):** a pull request whose changed files are all documentation (`docs/**`, `changelog-fragments/**`, root `*.md` including `TODO.md`) already skips the Node-matrix, coverage, browser, benchmark and packaging jobs and runs the docs gates on the Test (22.x) leg, while `Compile & Lint`, `Test (22.x)`, `Test (24.x)`, `Coverage` and `Browser (WebGPU smoke)` still report. Every required check reports because the slow jobs stay in the plan with their heavy steps skipped, not because jobs are removed. The two function-pages gates now run on that fast path: `node tools/function-pages/generate-function-pages.mjs --check` (after `bun run docs:deps` writes the inventory) and `node --test tools/function-pages/doctest-function-pages.test.mjs` (after the build) joined the docs-only manifest, so a docs PR cannot break either gate (`tools/test/docs-only-ci-guard.test.mjs` still pins the manifest).
+- **Function-page PRs take the docs-only fast path (Daniel-approved, Dec 24 2026):** `tools/function-pages/**` and `tools/test/layout-allowlist.json` count as documentation for `pull_request` events (`FUNCTION_PAGES_DIRS` / `FUNCTION_PAGES_FILES` in `tools/ci/classify-pr-changes.mjs`), so a pull request whose changes are all documentation plus this tooling is non-code and runs the docs gates. The `Detect changes` tier step drops these two paths from the `full-suite-paths` regex test after the classifier calls the whole pull request non-code, fail-closed (an unreachable or negative classifier keeps the lines and the full suite runs; non-`pull_request` events are unchanged). Because the tooling can now ship through the fast path, every gate over it runs there: the docs-only manifest gains the generator's unit test (`tools/function-pages/generate-function-pages.test.mjs`, nodeTest; its inventory is committed) and a scoped `bunx oxlint --deny-warnings tools/function-pages` command — the repo-wide Lint step is skipped on non-code pull requests, and this scoped run covers the tooling that no other gate lints there. `tools/test/check-layout.mjs` (+ its test), prettier format check and the classifier/fragment guards already run on every PR.
+- **The fast path widens to all tooling under `tools/` except `tools/ci/`:** the classifier accepts any `tools/**` path that is not under `tools/ci/` as documentation for `pull_request` events (`isToolsTrackPath` in `tools/ci/classify-pr-changes.mjs`; `tools/ci/**` stays code, and `isCompatBundleBudgetFollowup` no longer accepts a tool change as its docs escape, so a tool change cannot ride a bundle-budget change into its focused lane). The `Detect changes` tier step generalizes its drop to those paths and restores the `tools/test/bundle-budget.json` compat-budget block that the function-pages edit had replaced, so the `compat_bundle_budget_only` lane reports again. Because tool code can now ship without the full suite, the docs-only runner (`tools/ci/run-docs-only-tests.mjs`) reads the changed-file list (the `BASE_SHA`/`HEAD_SHA` diff passed by the `Documentation gates` step, or `CHANGED_FILES`) and adds, beside the manifest gates: every changed `tools/`-relative `*.test.mjs` under `node --test`; for every other changed tool module, its node test beside it when one exists in the module's folder or in `tools/test/`; and scoped `prettier --check` + `oxlint --deny-warnings` passes over the changed `tools/` files. Fail-closed: an unreadable list runs every node:test file under `tools/test/` and lints all of `tools/`. The manifest also gains the `tools/test/site-generators.test.mjs` node test — it was otherwise skipped on non-code pull requests while tool generators can now ship there — and the guard pins the `nodeTest` entries on disk. The `full-suite-paths` regex keeps `tools/`, so an undropped tools line still forces the full suite (fail-closed at the regex layer, too).
+- **The docs-only runner gates changed non-`.mjs` tool files (#3020 residue):** `selectToolTests` previously selected tests only for `.mjs` files, so a changed JSON config, baseline or `.ts` benchmark under `tools/` selected nothing — a function-page pull request could land a broken or duplicate `tools/test/layout-allowlist.json` with no check, because its checker (`tools/test/check-layout.mjs` + `node --test tools/test/check-layout.test.mjs`) runs only in the full suite. The runner now selects, for every changed non-`.mjs` path under `tools/` except `tools/ci/`: the pinned gate when the basename has one (`layout-allowlist.json` selects `tools/test/check-layout.test.mjs`, and the runner also runs the CLI `node tools/test/check-layout.mjs`, which checks the committed file itself); else every `tools/test/*.test.mjs` whose source names the file's basename; else — fail-closed — every `tools/test/*.test.mjs`, so an uncovered file never results in fewer checks. Selection for `.mjs` files and the unreadable-change-list fallback are unchanged. The scoped `oxlint` pass covers code files only — it exits 1 with no report over a bare JSON path — so a JSON-only change runs `prettier --check` and its test/CLI selection but skips the oxlint pass; the fallback still lints all of `tools/`. The scoped lint passes quote their file lists with double quotes — a single-quoted path is a literal pattern under the runner's `shell: true` (cmd.exe) and prettier reports "No files matching the pattern" for it.
+
+### Added
+
+- **Function inventory columns in the functions reference (#3020, phase 2):** `tools/generate-functions-reference.mjs` now reads the committed `docs/Architecture/function-inventory.json` to render `docs/reference/functions.md` (and its `functions.html` mirror) with a per-export classification (function, alias of the canonical declaration, or helper), the surfaces the name reaches (functions, expression, compat), and its first signature, escaped for Markdown tables. The generated block now carries an inventory summary line and a section of expression-scope/compat names that are not functions exports. A missing or stale inventory fails `docs:functions:check` with a pointer to `bun run docs:deps`.
+
+### Added
+
+- **Per-function inventory in the dependency-graph tool (#3020, phase 1):** extended `tools/create-dependency-graph/` with `function-inventory.ts` to emit committed `docs/Architecture/function-inventory.json` and `docs/Architecture/FUNCTION_INVENTORY.md` covering every runtime name on `functionsExport`, `expressionScope` (`sandboxedNamespace()`), and `compatAll` (`create(all)`), resolved sequentially per surface layer with bounded memory (using prebuilt `dist/*.d.ts` declarations mapped back to `src/*.ts`, AST-first signatures, and capped `TypeFormatFlags.None` fallbacks). Includes per-package/category and classification counts, alias table, and surface/reference-doc gap lists, with unit tests in `tools/create-dependency-graph/function-inventory.test.mjs`.
+
+### Changed
+
 - **Workflow rules:** the mathjs oracle workflow names its actions by commit SHA and reads step outputs from the environment, and its issue text no longer ends its own template literal, so the drift issue can open. The Architecture docs job installs `repo-tools` with `--ignore-scripts`, Dependabot proposes an action release once it is a week old, and `tools/test/workflow-policy.test.mjs` holds these rules for every file under `.github`.
 
 ### Fixed

@@ -1,6 +1,6 @@
 {
   "name": "@danielsimonjr/mathts-topology",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Finite complexes, homology and persistence for MathTS",
   "author": "Daniel Simon Jr.",
   "license": "MIT",
@@ -34,9 +34,9 @@
     "build:prod": "tsdown --minify && tsc -p tsconfig.dts.json && node ../tools/ensure-js-sourcemaps.mjs"
   },
   "dependencies": {
-    "@danielsimonjr/mathts-algebra": "^0.1.0",
+    "@danielsimonjr/mathts-algebra": "^0.2.0",
     "@danielsimonjr/mathts-geometry": "^0.3.0",
-    "@danielsimonjr/mathts-matrix": "^0.16.0"
+    "@danielsimonjr/mathts-matrix": "^0.16.2"
   },
   "devDependencies": {
     "@types/node": "^26.4.0",

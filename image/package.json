@@ -1,6 +1,6 @@
 {
   "name": "@danielsimonjr/mathts-image",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Image processing, filtering, morphology and transforms for MathTS",
   "author": "Daniel Simon Jr.",
   "license": "MIT",
@@ -46,10 +46,10 @@
     "sourcemap": true
   },
   "dependencies": {
-    "@danielsimonjr/mathts-core": "^0.33.1",
+    "@danielsimonjr/mathts-core": "^0.33.2",
     "@danielsimonjr/mathts-geometry": "^0.3.0",
-    "@danielsimonjr/mathts-matrix": "^0.16.1",
-    "@danielsimonjr/mathts-signal": "^0.3.0"
+    "@danielsimonjr/mathts-matrix": "^0.16.2",
+    "@danielsimonjr/mathts-signal": "^0.3.1"
   },
   "devDependencies": {
     "@types/node": "^26.4.0",

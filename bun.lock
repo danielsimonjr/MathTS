@@ -26,7 +26,7 @@
     },
     "algebra": {
       "name": "@danielsimonjr/mathts-algebra",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "dependencies": {
         "@danielsimonjr/mathts-core": "^0.33.0",
         "@danielsimonjr/mathts-matrix": "^0.16.0",
@@ -92,7 +92,7 @@
     },
     "compat": {
       "name": "@danielsimonjr/mathts-compat",
-      "version": "0.8.3",
+      "version": "0.8.4",
       "dependencies": {
         "@danielsimonjr/mathts-core": "^0.33.0",
         "@danielsimonjr/mathts-expression": "^0.16.0",
@@ -116,7 +116,7 @@
     },
     "core": {
       "name": "@danielsimonjr/mathts-core",
-      "version": "0.33.1",
+      "version": "0.33.2",
       "dependencies": {
         "@danielsimonjr/mathts-typed-function": "^0.3.1",
       },
@@ -154,7 +154,7 @@
     },
     "functions": {
       "name": "@danielsimonjr/mathts-functions",
-      "version": "0.92.2",
+      "version": "0.93.0",
       "dependencies": {
         "@danielsimonjr/mathts-arithmetic": "^0.4.0",
         "@danielsimonjr/mathts-core": "^0.33.1",
@@ -180,7 +180,7 @@
     },
     "fusion": {
       "name": "@danielsimonjr/mathts-fusion",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "dependencies": {
         "@danielsimonjr/mathts-algebra": "^0.1.0",
       },
@@ -209,7 +209,7 @@
     },
     "gpu": {
       "name": "@danielsimonjr/mathts-gpu",
-      "version": "0.5.1",
+      "version": "0.5.2",
       "devDependencies": {
         "@types/node": "^26.4.0",
         "@webgpu/types": "^0.1.72",
@@ -220,7 +220,7 @@
     },
     "image": {
       "name": "@danielsimonjr/mathts-image",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "dependencies": {
         "@danielsimonjr/mathts-core": "^0.33.1",
         "@danielsimonjr/mathts-geometry": "^0.3.0",
@@ -236,7 +236,7 @@
     },
     "knots": {
       "name": "@danielsimonjr/mathts-knots",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "dependencies": {
         "@danielsimonjr/mathts-algebra": "^0.1.0",
         "@danielsimonjr/mathts-topology": "^0.1.0",
@@ -265,7 +265,7 @@
     },
     "lie": {
       "name": "@danielsimonjr/mathts-lie",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "dependencies": {
         "@danielsimonjr/mathts-algebra": "^0.1.0",
         "@danielsimonjr/mathts-core": "^0.33.1",
@@ -293,7 +293,7 @@
     },
     "matrix": {
       "name": "@danielsimonjr/mathts-matrix",
-      "version": "0.16.1",
+      "version": "0.16.2",
       "dependencies": {
         "@danielsimonjr/mathts-core": "^0.33.1",
         "@danielsimonjr/mathts-gpu": "^0.5.1",
@@ -323,7 +323,7 @@
     },
     "parallel": {
       "name": "@danielsimonjr/mathts-parallel",
-      "version": "0.14.1",
+      "version": "0.14.2",
       "dependencies": {
         "@danielsimonjr/mathts-core": "^0.33.1",
       },
@@ -350,7 +350,7 @@
     },
     "plot": {
       "name": "@danielsimonjr/mathts-plot",
-      "version": "0.6.0",
+      "version": "0.6.1",
       "dependencies": {
         "@danielsimonjr/mathts-core": "^0.33.0",
         "@danielsimonjr/mathts-expression": "^0.16.0",
@@ -373,7 +373,7 @@
     },
     "signal": {
       "name": "@danielsimonjr/mathts-signal",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "dependencies": {
         "@danielsimonjr/mathts-arithmetic": "^0.4.0",
         "@danielsimonjr/mathts-core": "^0.33.1",
@@ -393,7 +393,7 @@
     },
     "statistics": {
       "name": "@danielsimonjr/mathts-statistics",
-      "version": "0.8.1",
+      "version": "0.9.0",
       "dependencies": {
         "@danielsimonjr/mathts-arithmetic": "^0.4.0",
         "@danielsimonjr/mathts-core": "^0.33.1",
@@ -424,7 +424,7 @@
     },
     "topology": {
       "name": "@danielsimonjr/mathts-topology",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "dependencies": {
         "@danielsimonjr/mathts-algebra": "^0.1.0",
         "@danielsimonjr/mathts-geometry": "^0.3.0",
@@ -453,7 +453,7 @@
     },
     "typed-function": {
       "name": "@danielsimonjr/mathts-typed-function",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "devDependencies": {
         "tsdown": "^0.23.0",
         "typescript": "^7.0.2",
@@ -462,7 +462,7 @@
     },
     "units": {
       "name": "@danielsimonjr/mathts-units",
-      "version": "0.10.0",
+      "version": "0.10.1",
       "dependencies": {
         "@danielsimonjr/mathts-core": "^0.33.0",
       },
@@ -475,7 +475,7 @@
     },
     "workbook": {
       "name": "@danielsimonjr/mathts-workbook",
-      "version": "0.6.8",
+      "version": "0.6.9",
       "bin": {
         "mtsw": "dist/cli.js",
       },

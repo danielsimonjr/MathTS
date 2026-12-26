@@ -1,3 +1,0 @@
-### Added
-
-- **Function inventory columns in the functions reference (#3020, phase 2):** `tools/generate-functions-reference.mjs` now reads the committed `docs/Architecture/function-inventory.json` to render `docs/reference/functions.md` (and its `functions.html` mirror) with a per-export classification (function, alias of the canonical declaration, or helper), the surfaces the name reaches (functions, expression, compat), and its first signature, escaped for Markdown tables. The generated block now carries an inventory summary line and a section of expression-scope/compat names that are not functions exports. A missing or stale inventory fails `docs:functions:check` with a pointer to `bun run docs:deps`.

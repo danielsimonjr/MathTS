@@ -1,5 +1,11 @@
 # @danielsimonjr/mathts-gpu
 
+## 0.5.2
+
+### Patch Changes
+
+- ee84e28: Move implicit dispatch and WebGL2 fallback into the GPU package. Keep deterministic mode controlled by each caller.
+
 ## 0.5.1
 
 ### Patch Changes

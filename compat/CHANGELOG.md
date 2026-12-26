@@ -1,5 +1,28 @@
 # @danielsimonjr/mathts-compat
 
+## 0.8.4
+
+### Patch Changes
+
+- Updated dependencies [0513456]
+- Updated dependencies [ee84e28]
+- Updated dependencies [cf03d7a]
+- Updated dependencies [ee84e28]
+- Updated dependencies [cf03d7a]
+- Updated dependencies [ee84e28]
+- Updated dependencies [245220b]
+- Updated dependencies [cb88b95]
+- Updated dependencies [ee84e28]
+- Updated dependencies [ee84e28]
+- Updated dependencies [0513456]
+- Updated dependencies [dff26e9]
+- Updated dependencies [c76e912]
+  - @danielsimonjr/mathts-functions@0.93.0
+  - @danielsimonjr/mathts-core@0.33.2
+  - @danielsimonjr/mathts-matrix@0.16.2
+  - @danielsimonjr/mathts-parallel@0.14.2
+  - @danielsimonjr/mathts-statistics@0.9.0
+
 ## 0.8.3
 
 ### Patch Changes

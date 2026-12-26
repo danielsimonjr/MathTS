@@ -1,5 +1,11 @@
 # @danielsimonjr/mathts-typed-function
 
+## 0.3.2
+
+### Patch Changes
+
+- cb88b95: Move the typed-function workspace to the repository root and share its dispatch, conversion, and prototype registration code with core. Existing imports and numeric overloads are preserved.
+
 ## 0.3.1
 
 ### Patch Changes
