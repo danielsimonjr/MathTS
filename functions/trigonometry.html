@@ -47,7 +47,7 @@ h1 span { color: var(--accent); }
 .types { color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
 .accel { color: var(--orange); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
 .undocumented { color: var(--text2); font-style: italic; }
-.prose { color: var(--text2); }
+.func-name, .example { overflow-wrap: anywhere; }
 h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--border); }
 </style>
 </head>
@@ -56,6 +56,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
 <header>
   <div class="breadcrumb"><a href="../index.html">MathTS Reference</a> &rsaquo; @danielsimonjr/mathts-trigonometry</div>
   <h1><span>@danielsimonjr/mathts-trigonometry</span> (46)</h1>
+  <p><a href="../API.html">Public API index</a> · <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/trigonometry.md">Package guide</a></p>
   <p class="cat-desc">Typed trigonometric functions</p>
 </header>
 
@@ -63,393 +64,374 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
 <h2 class="cat-heading" id="cat-trig-dispatch">trig-dispatch <span class="cat-count">46</span></h2>
 <div class="func-card" id="acos" data-name="acos">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/a/acos.html">acos</a></div>
-  <div class="func-desc">Inverse sine, cosine, tangent</div>
+  <div class="func-desc">Inverse cosine (arc cosine) in radians.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">acos(x)
-acos</div>
+    <div class="example">acos(a: number): number | Complex</div>
   </div>
 </div>
 <div class="func-card" id="acosd" data-name="acosd">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/a/acosd.html">acosd</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-desc">Inverse cosine in degrees (MATLAB <code>acosd</code>).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">acosd</div>
+    <div class="example">acosd(x: number): number | Complex</div>
   </div>
 </div>
 <div class="func-card" id="acosh" data-name="acosh">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/a/acosh.html">acosh</a></div>
-  <div class="func-desc">Inverse hyperbolic sine, cosine</div>
+  <div class="func-desc">Inverse hyperbolic cosine in radians.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">acosh(x)
-acosh</div>
+    <div class="example">acosh(a: number): number | Complex</div>
   </div>
 </div>
 <div class="func-card" id="acot" data-name="acot">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/a/acot.html">acot</a></div>
-  <div class="func-desc">Inverse cosecant, secant, cotangent</div>
+  <div class="func-desc">Inverse cotangent (arc cotangent) in radians.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">acot(x)
-acot</div>
+    <div class="example">acot(a: number): number</div>
   </div>
 </div>
 <div class="func-card" id="acotd" data-name="acotd">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/a/acotd.html">acotd</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-desc">Inverse cotangent in degrees (MATLAB <code>acotd</code>).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">acotd</div>
+    <div class="example">acotd(x: number): number</div>
   </div>
 </div>
 <div class="func-card" id="acsc" data-name="acsc">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/a/acsc.html">acsc</a></div>
-  <div class="func-desc">Inverse cosecant, secant, cotangent</div>
+  <div class="func-desc">Inverse cosecant (arc cosecant) in radians.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">acsc(x)
-acsc</div>
+    <div class="example">acsc(a: number): number | Complex</div>
   </div>
 </div>
 <div class="func-card" id="acscd" data-name="acscd">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/a/acscd.html">acscd</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-desc">Inverse cosecant in degrees (MATLAB <code>acscd</code>).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">acscd</div>
+    <div class="example">acscd(x: number): number | Complex</div>
   </div>
 </div>
 <div class="func-card" id="asec" data-name="asec">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/a/asec.html">asec</a></div>
-  <div class="func-desc">Inverse cosecant, secant, cotangent</div>
+  <div class="func-desc">Inverse secant (arc secant) in radians.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">asec(x)
-asec</div>
+    <div class="example">asec(a: number): number | Complex</div>
   </div>
 </div>
 <div class="func-card" id="asecd" data-name="asecd">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/a/asecd.html">asecd</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-desc">Inverse secant in degrees (MATLAB <code>asecd</code>).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">asecd</div>
+    <div class="example">asecd(x: number): number | Complex</div>
   </div>
 </div>
 <div class="func-card" id="asin" data-name="asin">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/a/asin.html">asin</a></div>
-  <div class="func-desc">Inverse sine, cosine, tangent</div>
+  <div class="func-desc">Inverse sine (arc sine) in radians.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">asin(x)
-asin</div>
+    <div class="example">asin(a: number): number | Complex</div>
   </div>
 </div>
 <div class="func-card" id="asind" data-name="asind">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/a/asind.html">asind</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-desc">Inverse sine in degrees (MATLAB <code>asind</code>).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">asind</div>
+    <div class="example">asind(x: number): number | Complex</div>
   </div>
 </div>
 <div class="func-card" id="asinh" data-name="asinh">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/a/asinh.html">asinh</a></div>
-  <div class="func-desc">Inverse hyperbolic sine, cosine</div>
+  <div class="func-desc">Inverse hyperbolic sine in radians.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">asinh(x)
-asinh</div>
+    <div class="example">asinh(a: number): number</div>
   </div>
 </div>
 <div class="func-card" id="atan" data-name="atan">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/a/atan.html">atan</a></div>
-  <div class="func-desc">Inverse sine, cosine, tangent</div>
+  <div class="func-desc">Inverse tangent (arc tangent) in radians.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">atan(x)
-atan</div>
+    <div class="example">atan(a: number): number</div>
   </div>
 </div>
 <div class="func-card" id="atan2" data-name="atan2">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/a/atan2.html">atan2</a></div>
-  <div class="func-desc">Two-argument arctangent</div>
+  <div class="func-desc">Two-argument arc tangent <code>atan2(y, x)</code> in radians.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">atan2(y, x)
-atan2</div>
+    <div class="example">atan2(args_0: BigNumber, args_1: BigNumber): BigNumber</div>
   </div>
 </div>
 <div class="func-card" id="atan2d" data-name="atan2d">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/a/atan2d.html">atan2d</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-desc">Four-quadrant inverse tangent in degrees (MATLAB <code>atan2d</code>).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">atan2d</div>
+    <div class="example">atan2d(y: number, x: number): number</div>
   </div>
 </div>
 <div class="func-card" id="atan2xy" data-name="atan2xy">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/a/atan2xy.html">atan2xy</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-desc">Angle of the point <code>(x, y)</code> in <code>(-pi, pi]</code>, with the abscissa first.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">atan2xy</div>
+    <div class="example">atan2xy(...args: unknown[]): unknown</div>
   </div>
 </div>
 <div class="func-card" id="atand" data-name="atand">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/a/atand.html">atand</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-desc">Inverse tangent in degrees (MATLAB <code>atand</code>).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">atand</div>
+    <div class="example">atand(x: number): number</div>
   </div>
 </div>
 <div class="func-card" id="atanh" data-name="atanh">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/a/atanh.html">atanh</a></div>
-  <div class="func-desc">Inverse hyperbolic tangent</div>
+  <div class="func-desc">Inverse hyperbolic tangent in radians.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">atanh(x)
-atanh</div>
+    <div class="example">atanh(a: number): number | Complex</div>
   </div>
   <div class="meta"><span><span class="k">Accel</span><span class="accel">WASM (≥16384)</span></span></div>
 </div>
 <div class="func-card" id="cart2pol" data-name="cart2pol">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/cart2pol.html">cart2pol</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-desc">Convert Cartesian to polar (<code>cart2pol(x, y)</code>) or cylindrical (<code>cart2pol(x, y, z)</code>) coordinates.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cart2pol</div>
+    <div class="example">cart2pol(x: number, y: number): Polar2DCoordinates&lt;number&gt;</div>
   </div>
 </div>
 <div class="func-card" id="cart2sph" data-name="cart2sph">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/cart2sph.html">cart2sph</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-desc">Convert 3-D Cartesian <code>(x, y, z)</code> to spherical <code>{ azimuth, elevation, r }</code> coordinates.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cart2sph</div>
+    <div class="example">cart2sph(x: number, y: number, z: number): SphericalCoordinates&lt;number&gt;</div>
   </div>
 </div>
 <div class="func-card" id="cos" data-name="cos">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/cos.html">cos</a></div>
-  <div class="func-desc">Cosine</div>
+  <div class="func-desc">Cosine of an angle in radians.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cos(x)
-cos</div>
+    <div class="example">cos(a: number): number</div>
   </div>
   <div class="meta"><span><span class="k">Accel</span><span class="accel">WASM (≥16384)</span></span></div>
 </div>
 <div class="func-card" id="cosd" data-name="cosd">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/cosd.html">cosd</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-desc">Cosine of an angle in degrees (MATLAB <code>cosd</code>).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cosd</div>
+    <div class="example">cosd(x: number): number</div>
   </div>
 </div>
 <div class="func-card" id="cospi" data-name="cospi">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/cospi.html">cospi</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-desc"><code>cos(pi * x)</code> computed accurately near half-integers (MATLAB <code>cospi</code>).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cospi</div>
+    <div class="example">cospi(x: number): number</div>
   </div>
 </div>
 <div class="func-card" id="cot" data-name="cot">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/cot.html">cot</a></div>
-  <div class="func-desc">Cosecant, cotangent</div>
+  <div class="func-desc">Cotangent of an angle in radians, <code>1 / tan(x)</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cot(x)
-cot</div>
+    <div class="example">cot(a: number): number</div>
   </div>
 </div>
 <div class="func-card" id="cotd" data-name="cotd">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/cotd.html">cotd</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-desc">Cotangent of an angle in degrees (MATLAB <code>cotd</code>).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cotd</div>
+    <div class="example">cotd(x: number): number</div>
   </div>
 </div>
 <div class="func-card" id="csc" data-name="csc">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/csc.html">csc</a></div>
-  <div class="func-desc">Cosecant, cotangent</div>
+  <div class="func-desc">Cosecant of an angle in radians, <code>1 / sin(x)</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">csc(x)
-csc</div>
+    <div class="example">csc(a: number): number</div>
   </div>
 </div>
 <div class="func-card" id="cscd" data-name="cscd">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/cscd.html">cscd</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-desc">Cosecant of an angle in degrees (MATLAB <code>cscd</code>).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cscd</div>
+    <div class="example">cscd(x: number): number</div>
   </div>
 </div>
 <div class="func-card" id="dmsList" data-name="dmslist">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/dmsList.html">dmsList</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-desc">Convert decimal degrees to a <code>[degrees, minutes, seconds]</code> triple.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">dmsList</div>
+    <div class="example">dmsList(angle: number | string): DMSTriple</div>
   </div>
 </div>
 <div class="func-card" id="fromDMS" data-name="fromdms">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/fromDMS.html">fromDMS</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-desc">Convert a degrees-minutes-seconds representation to decimal degrees.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">fromDMS</div>
+    <div class="example">fromDMS(dms: DMSInput): number</div>
   </div>
 </div>
 <div class="func-card" id="gudermannian" data-name="gudermannian">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/gudermannian.html">gudermannian</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-desc">Gudermannian function <code>gd(x) = atan(sinh(x))</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">gudermannian</div>
+    <div class="example">gudermannian(x: number): number</div>
   </div>
 </div>
 <div class="func-card" id="haversineFn" data-name="haversinefn">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/haversineFn.html">haversineFn</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-desc">Trigonometric haversine <code>hav(z) = sin(z / 2)^2</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">haversineFn</div>
+    <div class="example">haversineFn(x: number): number</div>
   </div>
 </div>
 <div class="func-card" id="hypot" data-name="hypot">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/hypot.html">hypot</a></div>
-  <div class="func-desc">Hypotenuse <code>sqrt(Σ xᵢ²)</code></div>
+  <div class="func-desc">Hypotenuse <code>sqrt(a^2 + b^2)</code> without intermediate overflow.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">hypot(a, b, …)
-hypot</div>
+    <div class="example">hypot(args_0: BigNumber): BigNumber</div>
   </div>
 </div>
 <div class="func-card" id="inverseGudermannian" data-name="inversegudermannian">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/inverseGudermannian.html">inverseGudermannian</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-desc">Inverse Gudermannian function <code>gd^-1(x) = asinh(tan(x))</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">inverseGudermannian</div>
+    <div class="example">inverseGudermannian(x: number): number</div>
   </div>
 </div>
 <div class="func-card" id="inverseHaversine" data-name="inversehaversine">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/inverseHaversine.html">inverseHaversine</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-desc">Inverse trigonometric haversine <code>hav^-1(y) = 2 * asin(sqrt(y))</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">inverseHaversine</div>
+    <div class="example">inverseHaversine(x: number): number</div>
   </div>
 </div>
 <div class="func-card" id="pol2cart" data-name="pol2cart">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/pol2cart.html">pol2cart</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-desc">Convert polar (<code>pol2cart(theta, rho)</code>) or cylindrical (<code>pol2cart(theta, rho, z)</code>) coordinates to Cartesian.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pol2cart</div>
+    <div class="example">pol2cart(theta: number, rho: number): Cartesian2DCoordinates&lt;number&gt;</div>
   </div>
 </div>
 <div class="func-card" id="sec" data-name="sec">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/sec.html">sec</a></div>
-  <div class="func-desc">Secant</div>
+  <div class="func-desc">Secant of an angle in radians, <code>1 / cos(x)</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sec(x)
-sec</div>
+    <div class="example">sec(a: number): number</div>
   </div>
   <div class="meta"><span><span class="k">Accel</span><span class="accel">WASM ([16384, 1048576))</span></span></div>
 </div>
 <div class="func-card" id="secd" data-name="secd">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/secd.html">secd</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-desc">Secant of an angle in degrees (MATLAB <code>secd</code>).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">secd</div>
+    <div class="example">secd(x: number): number</div>
   </div>
 </div>
 <div class="func-card" id="sin" data-name="sin">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/sin.html">sin</a></div>
-  <div class="func-desc">Sine</div>
+  <div class="func-desc">Sine of an angle in radians.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sin(x)
-sin</div>
+    <div class="example">sin(a: number): number</div>
   </div>
   <div class="meta"><span><span class="k">Accel</span><span class="accel">WASM ([16384, 65536))</span></span></div>
 </div>
 <div class="func-card" id="sincUnnormalized" data-name="sincunnormalized">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/sincUnnormalized.html">sincUnnormalized</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-desc">Unnormalized cardinal sine <code>sin(x) / x</code> with <code>sincUnnormalized(0) = 1</code>.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sincUnnormalized</div>
+    <div class="example">sincUnnormalized(x: Complex): Complex</div>
   </div>
 </div>
 <div class="func-card" id="sind" data-name="sind">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/sind.html">sind</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-desc">Sine of an angle in degrees (MATLAB <code>sind</code>).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sind</div>
+    <div class="example">sind(x: number): number</div>
   </div>
 </div>
 <div class="func-card" id="sinpi" data-name="sinpi">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/sinpi.html">sinpi</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-desc"><code>sin(pi * x)</code> computed accurately near integers (MATLAB <code>sinpi</code>).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sinpi</div>
+    <div class="example">sinpi(x: number): number</div>
   </div>
 </div>
 <div class="func-card" id="sph2cart" data-name="sph2cart">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/sph2cart.html">sph2cart</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-desc">Convert 3-D spherical <code>(azimuth, elevation, r)</code> to Cartesian <code>{ x, y, z }</code> coordinates.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sph2cart</div>
+    <div class="example">sph2cart(azimuth: number, elevation: number, r: number): Cartesian3DCoordinates&lt;number&gt;</div>
   </div>
 </div>
 <div class="func-card" id="tan" data-name="tan">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/t/tan.html">tan</a></div>
-  <div class="func-desc">Tangent</div>
+  <div class="func-desc">Tangent of an angle in radians.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">tan(x)
-tan</div>
+    <div class="example">tan(a: number): number</div>
   </div>
 </div>
 <div class="func-card" id="tand" data-name="tand">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/t/tand.html">tand</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-desc">Tangent of an angle in degrees (MATLAB <code>tand</code>).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">tand</div>
+    <div class="example">tand(x: number): number</div>
   </div>
 </div>
 <div class="func-card" id="toDegrees" data-name="todegrees">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/t/toDegrees.html">toDegrees</a></div>
-  <div class="func-desc">Convert radians to degrees</div>
+  <div class="func-desc">Convert radians to degrees.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">toDegrees(rad)
-toDegrees</div>
+    <div class="example">toDegrees(x: number): number</div>
   </div>
 </div>
 <div class="func-card" id="toRadians" data-name="toradians">
   <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/t/toRadians.html">toRadians</a></div>
-  <div class="func-desc">Convert degrees to radians</div>
+  <div class="func-desc">Convert degrees to radians.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">toRadians(deg)
-toRadians</div>
+    <div class="example">toRadians(x: number): number</div>
   </div>
 </div>
 

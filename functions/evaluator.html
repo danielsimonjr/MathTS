@@ -47,7 +47,7 @@ h1 span { color: var(--accent); }
 .types { color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
 .accel { color: var(--orange); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
 .undocumented { color: var(--text2); font-style: italic; }
-.prose { color: var(--text2); }
+.func-name, .example { overflow-wrap: anywhere; }
 h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--border); }
 </style>
 </head>
@@ -56,6 +56,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
 <header>
   <div class="breadcrumb"><a href="../index.html">MathTS Reference</a> &rsaquo; @danielsimonjr/mathts-evaluator</div>
   <h1><span>@danielsimonjr/mathts-evaluator</span> (6)</h1>
+  <p><a href="../API.html">Public API index</a> · <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/evaluator.md">Package guide</a></p>
   <p class="cat-desc">Focused re-export of compile and evaluate</p>
 </header>
 
@@ -63,53 +64,51 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
 <h2 class="cat-heading" id="cat--root-">(root) <span class="cat-count">3</span></h2>
 <div class="func-card" id="compileExpression" data-name="compileexpression">
   <div class="func-name"><a href="../reference/functions/expression/evaluator/c-r/compileExpression.html">compileExpression</a></div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-desc">Compile expression text once and run it many times against the default scope.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">compileExpression(…)</div>
+    <div class="example">compileExpression(expr: string, options?: EvaluateOptions): CallableCompiledExpression</div>
   </div>
 </div>
 <div class="func-card" id="compileExpressionWithDeps" data-name="compileexpressionwithdeps">
   <div class="func-name"><a href="../reference/functions/expression/evaluator/c-r/compileExpressionWithDeps.html">compileExpressionWithDeps</a></div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-desc">Compile expression text against an explicit parse function and math scope.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">compileExpressionWithDeps(…)</div>
+    <div class="example">compileExpressionWithDeps(parseFn: (expr: string) =&gt; MathNode, mathScope: Record&lt;string, unknown&gt;, expr: string, options?: EvaluateOptions): CompiledExpression</div>
   </div>
 </div>
 <div class="func-card" id="createEvaluate" data-name="createevaluate">
-  <div class="func-name">createEvaluate</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/evaluator/exports/createEvaluate.html">createEvaluate</a></div>
+  <div class="func-desc">Creates an expression evaluator bound to a math scope and a parser. Both can be omitted to use the defaults.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">createEvaluate(…)</div>
+    <div class="example">createEvaluate(parseFn?: (expr: string) =&gt; MathNode, mathScope?: Record&lt;string, unknown&gt;, cacheKey?: () =&gt; string): EvaluateFunction</div>
   </div>
 </div>
 <h2 class="cat-heading" id="cat-support">support <span class="cat-count">3</span></h2>
 <div class="func-card" id="compile" data-name="compile">
   <div class="func-name"><a href="../reference/functions/expression/compiler/c/compile.html">compile</a></div>
-  <div class="func-desc">support</div>
+  <div class="func-desc">Compile a parsed expression tree against an explicit math scope.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">compile</div>
+    <div class="example">compile(node: MathNode, mathScope: Record&lt;string, unknown&gt;): CompiledExpression</div>
   </div>
 </div>
 <div class="func-card" id="evaluate" data-name="evaluate">
   <div class="func-name"><a href="../reference/functions/functions/support/c-w/evaluate.html">evaluate</a></div>
-  <div class="func-desc">Evaluate an expression string</div>
+  <div class="func-desc">Evaluate a math expression string against the full activated math scope.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">evaluate(expr[, scope])
-evaluate</div>
+    <div class="example">evaluate(expr: string, scope?: Record&lt;string, unknown&gt; | Scope, options?: PhysicsEvaluateOptions): number</div>
   </div>
 </div>
 <div class="func-card" id="parse" data-name="parse">
   <div class="func-name"><a href="../reference/functions/functions/support/c-w/parse.html">parse</a></div>
-  <div class="func-desc">Parse an expression into an AST node</div>
+  <div class="func-desc">Parse a math expression string into an AST node.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">parse(expr)
-parse</div>
+    <div class="example">parse(expr: string, options?: ParseOptions): activatedFactories.MathNode</div>
   </div>
 </div>
 

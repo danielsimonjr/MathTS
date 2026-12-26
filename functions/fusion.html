@@ -47,7 +47,7 @@ h1 span { color: var(--accent); }
 .types { color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
 .accel { color: var(--orange); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
 .undocumented { color: var(--text2); font-style: italic; }
-.prose { color: var(--text2); }
+.func-name, .example { overflow-wrap: anywhere; }
 h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--border); }
 </style>
 </head>
@@ -56,6 +56,7 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
 <header>
   <div class="breadcrumb"><a href="../index.html">MathTS Reference</a> &rsaquo; @danielsimonjr/mathts-fusion</div>
   <h1><span>@danielsimonjr/mathts-fusion</span> (19)</h1>
+  <p><a href="../API.html">Public API index</a> · <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/fusion.md">Package guide</a></p>
   <p class="cat-desc">Fusion rings, modular data and invariants</p>
 </header>
 
@@ -63,154 +64,154 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
 <h2 class="cat-heading" id="cat--root-">(root) <span class="cat-count">19</span></h2>
 <div class="func-card" id="braidRepresentation" data-name="braidrepresentation">
   <div class="func-name"><a href="../reference/functions/fusion/(root)/b-v/braidRepresentation.html">braidRepresentation</a></div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-desc">Compute a braid matrix for identical particles with fixed total charge.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(m: ModularCategory, particle: number, strands: number, total: number, word: readonly number[]): { paths: number[][]; matrix: C[][]; }</div>
+    <div class="example">braidRepresentation(m: ModularCategory, particle: number, strands: number, total: number, word: readonly number[]): { paths: number[][]; matrix: C[][]; }</div>
   </div>
 </div>
 <div class="func-card" id="centralCharge" data-name="centralcharge">
   <div class="func-name"><a href="../reference/functions/fusion/(root)/b-v/centralCharge.html">centralCharge</a></div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-desc">Read the topological central charge modulo eight.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(m: ModularCategory): { numerator: number; denominator: number; }</div>
+    <div class="example">centralCharge(m: ModularCategory): { numerator: number; denominator: number; }</div>
   </div>
 </div>
 <div class="func-card" id="centralChargePhase" data-name="centralchargephase">
   <div class="func-name"><a href="../reference/functions/fusion/(root)/b-v/centralChargePhase.html">centralChargePhase</a></div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-desc">Compute the normalized Gauss sum of a modular category.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(m: ModularCategory): C</div>
+    <div class="example">centralChargePhase(m: ModularCategory): C</div>
   </div>
 </div>
 <div class="func-card" id="checkHexagon" data-name="checkhexagon">
   <div class="func-name"><a href="../reference/functions/fusion/(root)/b-v/checkHexagon.html">checkHexagon</a></div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-desc">Verify the hexagon identities for a multiplicity-free braided category.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(m: ModularCategory): boolean</div>
+    <div class="example">checkHexagon(m: ModularCategory): boolean</div>
   </div>
 </div>
 <div class="func-card" id="checkModularData" data-name="checkmodulardata">
   <div class="func-name"><a href="../reference/functions/fusion/(root)/b-v/checkModularData.html">checkModularData</a></div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-desc">Check the modular relations of S and T using exact arithmetic.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(m: ModularCategory): boolean</div>
+    <div class="example">checkModularData(m: ModularCategory): boolean</div>
   </div>
 </div>
 <div class="func-card" id="checkPentagon" data-name="checkpentagon">
   <div class="func-name"><a href="../reference/functions/fusion/(root)/b-v/checkPentagon.html">checkPentagon</a></div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-desc">Verify associator invertibility and the pentagon identities exactly.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(m: ModularCategory): boolean</div>
+    <div class="example">checkPentagon(m: ModularCategory): boolean</div>
   </div>
 </div>
 <div class="func-card" id="cyclicCategory" data-name="cycliccategory">
   <div class="func-name"><a href="../reference/functions/fusion/(root)/b-v/cyclicCategory.html">cyclicCategory</a></div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-desc">Construct a pointed modular category on a cyclic group of order one through eight.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(n: number, m?: number): ModularCategory</div>
+    <div class="example">cyclicCategory(n: number, m?: number): ModularCategory</div>
   </div>
 </div>
 <div class="func-card" id="fibonacciCategory" data-name="fibonaccicategory">
   <div class="func-name"><a href="../reference/functions/fusion/(root)/b-v/fibonacciCategory.html">fibonacciCategory</a></div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-desc">Construct the even subcategory of SU(2) at level three.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(): ModularCategory</div>
+    <div class="example">fibonacciCategory(): ModularCategory</div>
   </div>
 </div>
 <div class="func-card" id="frobeniusPerronDimensions" data-name="frobeniusperrondimensions">
   <div class="func-name"><a href="../reference/functions/fusion/(root)/b-v/frobeniusPerronDimensions.html">frobeniusPerronDimensions</a></div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-desc">Approximate positive dimensions for all simple objects.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(ring: FusionRing, tolerance?: number): number[]</div>
+    <div class="example">frobeniusPerronDimensions(ring: FusionRing, tolerance?: number): number[]</div>
   </div>
 </div>
 <div class="func-card" id="fusionProduct" data-name="fusionproduct">
   <div class="func-name"><a href="../reference/functions/fusion/(root)/b-v/fusionProduct.html">fusionProduct</a></div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-desc">Multiply integral combinations of simple objects.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(ring: FusionRing, left: readonly bigint[], right: readonly bigint[]): bigint[]</div>
+    <div class="example">fusionProduct(ring: FusionRing, left: readonly bigint[], right: readonly bigint[]): bigint[]</div>
   </div>
 </div>
 <div class="func-card" id="fusionRing" data-name="fusionring">
   <div class="func-name"><a href="../reference/functions/fusion/(root)/b-v/fusionRing.html">fusionRing</a></div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-desc">Validate a finite table of simple-object products.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(N: FusionRing['N']): FusionRing</div>
+    <div class="example">fusionRing(N: FusionRing['N']): FusionRing</div>
   </div>
 </div>
 <div class="func-card" id="fusionRingProduct" data-name="fusionringproduct">
   <div class="func-name"><a href="../reference/functions/fusion/(root)/b-v/fusionRingProduct.html">fusionRingProduct</a></div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-desc">Construct a tensor product of based fusion rings.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(a: FusionRing, b: FusionRing): FusionRing</div>
+    <div class="example">fusionRingProduct(a: FusionRing, b: FusionRing): FusionRing</div>
   </div>
 </div>
 <div class="func-card" id="isingCategory" data-name="isingcategory">
   <div class="func-name"><a href="../reference/functions/fusion/(root)/b-v/isingCategory.html">isingCategory</a></div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-desc">Construct the Ising category with σ twist exp(πi/8).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(): ModularCategory</div>
+    <div class="example">isingCategory(): ModularCategory</div>
   </div>
 </div>
 <div class="func-card" id="lensSpaceWRT" data-name="lensspacewrt">
   <div class="func-name"><a href="../reference/functions/fusion/(root)/b-v/lensSpaceWRT.html">lensSpaceWRT</a></div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-desc">Compute the Witten–Reshetikhin–Turaev invariant of an oriented lens space.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(m: ModularCategory, p: number, q?: number): C</div>
+    <div class="example">lensSpaceWRT(m: ModularCategory, p: number, q?: number): C</div>
   </div>
 </div>
 <div class="func-card" id="pairedTuraevViro" data-name="pairedturaevviro">
   <div class="func-name"><a href="../reference/functions/fusion/(root)/b-v/pairedTuraevViro.html">pairedTuraevViro</a></div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-desc">Evaluate a Turaev–Viro sum on a validated branched triangulation.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(m: ModularCategory, triangulation: BranchedTriangulation, maxStates?: number): C</div>
+    <div class="example">pairedTuraevViro(m: ModularCategory, triangulation: BranchedTriangulation, maxStates?: number): C</div>
   </div>
 </div>
 <div class="func-card" id="su2Category" data-name="su2category">
   <div class="func-name"><a href="../reference/functions/fusion/(root)/b-v/su2Category.html">su2Category</a></div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-desc">Construct the SU(2) category at a positive level up to eight.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(level: number): ModularCategory</div>
+    <div class="example">su2Category(level: number): ModularCategory</div>
   </div>
 </div>
 <div class="func-card" id="turaevViro" data-name="turaevviro">
   <div class="func-name"><a href="../reference/functions/fusion/(root)/b-v/turaevViro.html">turaevViro</a></div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-desc">Evaluate a Turaev–Viro state sum from ordered tetrahedra.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(m: ModularCategory, tetrahedra: readonly Tet[], maxStates?: number): C</div>
+    <div class="example">turaevViro(m: ModularCategory, tetrahedra: readonly Tet[], maxStates?: number): C</div>
   </div>
 </div>
 <div class="func-card" id="universalGrading" data-name="universalgrading">
   <div class="func-name"><a href="../reference/functions/fusion/(root)/b-v/universalGrading.html">universalGrading</a></div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-desc">Find the largest group grading of a fusion ring.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(ring: FusionRing): { degrees: number[]; table: number[][]; }</div>
+    <div class="example">universalGrading(ring: FusionRing): { degrees: number[]; table: number[][]; }</div>
   </div>
 </div>
 <div class="func-card" id="verlindeDimension" data-name="verlindedimension">
   <div class="func-name"><a href="../reference/functions/fusion/(root)/b-v/verlindeDimension.html">verlindeDimension</a></div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-desc">Calculate the exact dimension of a surface state space.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(m: ModularCategory, genus: number, points?: readonly number[]): bigint</div>
+    <div class="example">verlindeDimension(m: ModularCategory, genus: number, points?: readonly number[]): bigint</div>
   </div>
 </div>
 

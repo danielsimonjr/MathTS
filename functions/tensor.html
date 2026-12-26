@@ -47,7 +47,7 @@ h1 span { color: var(--accent); }
 .types { color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
 .accel { color: var(--orange); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
 .undocumented { color: var(--text2); font-style: italic; }
-.prose { color: var(--text2); }
+.func-name, .example { overflow-wrap: anywhere; }
 h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--border); }
 </style>
 </head>
@@ -56,1154 +56,1155 @@ h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0
 <header>
   <div class="breadcrumb"><a href="../index.html">MathTS Reference</a> &rsaquo; @danielsimonjr/mathts-tensor</div>
   <h1><span>@danielsimonjr/mathts-tensor</span> (143)</h1>
+  <p><a href="../API.html">Public API index</a> · <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/api/tensor.md">Package guide</a></p>
   <p class="cat-desc">Rank-N dense tensors with einsum/contraction</p>
 </header>
 
 <input type="text" class="search-box" aria-label="Filter @danielsimonjr/mathts-tensor" placeholder="Filter @danielsimonjr/mathts-tensor..." oninput="filterFuncs(this.value)">
 <h2 class="cat-heading" id="cat--root-">(root) <span class="cat-count">48</span></h2>
 <div class="func-card" id="allfinite" data-name="allfinite">
-  <div class="func-name">allfinite</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/allfinite.html">allfinite</a></div>
+  <div class="func-desc">Tests whether every element is finite. Empty arrays and tensors pass this test.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(x: Tensor | DenseMatrix | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): boolean</div>
+    <div class="example">allfinite(x: Tensor | DenseMatrix | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): boolean</div>
   </div>
 </div>
 <div class="func-card" id="anynan" data-name="anynan">
-  <div class="func-name">anynan</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/anynan.html">anynan</a></div>
+  <div class="func-desc">Tests whether any element is NaN. Empty arrays and tensors return false.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(x: Tensor | DenseMatrix | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): boolean</div>
+    <div class="example">anynan(x: Tensor | DenseMatrix | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): boolean</div>
   </div>
 </div>
 <div class="func-card" id="bool" data-name="bool">
-  <div class="func-name">bool</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/bool.html">bool</a></div>
+  <div class="func-desc">Creates a tensor of Boolean values or specifies Boolean storage for a tensor operation.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
+    <div class="example">bool(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="canCast" data-name="cancast">
-  <div class="func-name">canCast</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/canCast.html">canCast</a></div>
+  <div class="func-desc">Checks whether a tensor or data type can be converted to a target type under a chosen casting rule. The default rule requires a safe conversion.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(fromDtype: TensorDtypeInput | Tensor, toDtype: TensorDtypeInput, casting?: CastingRule): boolean</div>
+    <div class="example">canCast(fromDtype: TensorDtypeInput | Tensor, toDtype: TensorDtypeInput, casting?: CastingRule): boolean</div>
   </div>
 </div>
 <div class="func-card" id="cast" data-name="cast">
-  <div class="func-name">cast</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/cast.html">cast</a></div>
+  <div class="func-desc">Converts values to a specified data type or to the type of a supplied example. Integer conversions can round and clamp values when saturation is enabled.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(x: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue, newType: TensorDtypeInput, options?: CastOptions): Tensor</div>
+    <div class="example">cast(x: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue, newType: TensorDtypeInput, options?: CastOptions): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="clongdouble" data-name="clongdouble">
-  <div class="func-name">clongdouble</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/clongdouble.html">clongdouble</a></div>
+  <div class="func-desc">An alias for complex128 that stores each complex value as two double-precision numbers.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
+    <div class="example">clongdouble(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="commonType" data-name="commontype">
-  <div class="func-name">commonType</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/commonType.html">commonType</a></div>
+  <div class="func-desc">Finds a floating-point or complex data type common to all the inputs.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(...inputs: ReadonlyArray&lt;Tensor | TensorDtypeInput | TensorTypedArray&gt;): TensorDtype</div>
+    <div class="example">commonType(...inputs: ReadonlyArray&lt;Tensor | TensorDtypeInput | TensorTypedArray&gt;): TensorDtype</div>
   </div>
 </div>
 <div class="func-card" id="complex128" data-name="complex128">
-  <div class="func-name">complex128</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/complex128.html">complex128</a></div>
+  <div class="func-desc">Creates a tensor of complex numbers with 64-bit real and imaginary parts. It also accepts a pair of numbers for a single complex value.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
+    <div class="example">complex128(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="complex64" data-name="complex64">
-  <div class="func-name">complex64</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/complex64.html">complex64</a></div>
+  <div class="func-desc">Creates a tensor of complex numbers with 32-bit real and imaginary parts. It also accepts a pair of numbers for a single complex value.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
+    <div class="example">complex64(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="contractNetwork" data-name="contractnetwork">
-  <div class="func-name">contractNetwork</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/contractNetwork.html">contractNetwork</a></div>
+  <div class="func-desc">Contracts a network of tensors along shared named indices. The result includes the chosen pairwise contraction order, operation count and intermediate sizes.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(tensors: ReadonlyArray&lt;Tensor&gt;, opts?: ContractNetworkOpts): ContractNetworkResult</div>
+    <div class="example">contractNetwork(tensors: ReadonlyArray&lt;Tensor&gt;, opts?: ContractNetworkOpts): ContractNetworkResult</div>
   </div>
 </div>
 <div class="func-card" id="double" data-name="double">
-  <div class="func-name">double</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/double.html">double</a></div>
+  <div class="func-desc">An alias for float64 that creates a tensor of double-precision values or specifies its data type.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
+    <div class="example">double(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="eps" data-name="eps">
-  <div class="func-name">eps</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/eps.html">eps</a></div>
+  <div class="func-desc">Returns the floating-point spacing at a value’s magnitude or the machine epsilon of a data type. With no argument it returns 2⁻⁵².</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(): number</div>
+    <div class="example">eps(): number</div>
   </div>
 </div>
 <div class="func-card" id="finfo" data-name="finfo">
-  <div class="func-name">finfo</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/finfo.html">finfo</a></div>
+  <div class="func-desc">Returns floating-point limits such as machine epsilon and the largest finite value. For complex inputs the limits apply to each component.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(dtype: TensorDtypeInput | Tensor): FloatInfo</div>
+    <div class="example">finfo(dtype: TensorDtypeInput | Tensor): FloatInfo</div>
   </div>
 </div>
 <div class="func-card" id="flintmax" data-name="flintmax">
-  <div class="func-name">flintmax</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/flintmax.html">flintmax</a></div>
+  <div class="func-desc">Returns the largest integer up to which a floating-point type represents every integer exactly. The default is 2⁵³ for float64.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(dtype?: TensorDtypeInput | Tensor): number</div>
+    <div class="example">flintmax(dtype?: TensorDtypeInput | Tensor): number</div>
   </div>
 </div>
 <div class="func-card" id="float16" data-name="float16">
-  <div class="func-name">float16</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/float16.html">float16</a></div>
+  <div class="func-desc">Creates or describes a tensor of 16-bit half-precision floating-point values. Conversion rounds to the nearest representable value, with ties going to even.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
+    <div class="example">float16(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="float32" data-name="float32">
-  <div class="func-name">float32</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/float32.html">float32</a></div>
+  <div class="func-desc">Creates a tensor of 32-bit single-precision floating-point values or specifies this data type for a tensor operation.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
+    <div class="example">float32(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="float64" data-name="float64">
-  <div class="func-name">float64</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/float64.html">float64</a></div>
+  <div class="func-desc">Creates a tensor of 64-bit double-precision floating-point values or specifies this data type for a tensor operation.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
+    <div class="example">float64(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="idivide" data-name="idivide">
-  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/f-n/idivide.html">idivide</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/idivide.html">idivide</a></div>
+  <div class="func-desc">Divide integer values using the requested rounding mode. The default rounds toward zero.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">idivide</div>
+    <div class="example">idivide(a: Tensor | number | bigint, b: Tensor | number | bigint, opt?: IdivideRounding): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="idx" data-name="idx">
-  <div class="func-name">idx</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/idx.html">idx</a></div>
+  <div class="func-desc">Creates a tensor axis index with a specified dimension, an optional name and optional tags.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(dim: number, name?: string, opts?: Omit&lt;IndexOpts, 'name'&gt;): Index</div>
+    <div class="example">idx(dim: number, name?: string, opts?: Omit&lt;IndexOpts, 'name'&gt;): Index</div>
   </div>
 </div>
 <div class="func-card" id="iinfo" data-name="iinfo">
-  <div class="func-name">iinfo</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/iinfo.html">iinfo</a></div>
+  <div class="func-desc">Returns the bit width and minimum and maximum values of an integer data type or integer tensor.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(dtype: TensorDtypeInput | Tensor): IntInfo</div>
+    <div class="example">iinfo(dtype: TensorDtypeInput | Tensor): IntInfo</div>
   </div>
 </div>
 <div class="func-card" id="Index" data-name="index">
-  <div class="func-name">Index</div>
-  <div class="func-desc">expression, compat</div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/Index-1.html">Index</a></div>
+  <div class="func-desc">Identifies a tensor axis by a unique symbol and dimension, with optional name, tags and prime level. Two newly created indices with the same name have distinct identities.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">Index</div>
+    <div class="example">new Index(dim: number, opts?: IndexOpts)</div>
   </div>
 </div>
 <div class="func-card" id="int16" data-name="int16">
-  <div class="func-name">int16</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/int16.html">int16</a></div>
+  <div class="func-desc">Creates a tensor of signed 16-bit integers or specifies this data type for a tensor operation.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
+    <div class="example">int16(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="int32" data-name="int32">
-  <div class="func-name">int32</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/int32.html">int32</a></div>
+  <div class="func-desc">Creates a tensor of signed 32-bit integers or specifies this data type for a tensor operation.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
+    <div class="example">int32(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="int64" data-name="int64">
-  <div class="func-name">int64</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/int64.html">int64</a></div>
+  <div class="func-desc">Creates a tensor of signed 64-bit integers or specifies this data type for a tensor operation.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
+    <div class="example">int64(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="int8" data-name="int8">
-  <div class="func-name">int8</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/int8.html">int8</a></div>
+  <div class="func-desc">Creates a tensor of signed 8-bit integers or specifies this data type for a tensor operation.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
+    <div class="example">int8(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="intmax" data-name="intmax">
-  <div class="func-name">intmax</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/intmax.html">intmax</a></div>
+  <div class="func-desc">Returns the largest representable value of an integer type, defaulting to int32. For 64-bit types the result is a bigint.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(dtype?: TensorDtypeInput | Tensor): number | bigint</div>
+    <div class="example">intmax(dtype?: TensorDtypeInput | Tensor): number | bigint</div>
   </div>
 </div>
 <div class="func-card" id="intmin" data-name="intmin">
-  <div class="func-name">intmin</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/intmin.html">intmin</a></div>
+  <div class="func-desc">Returns the smallest representable value of an integer type, defaulting to int32. For 64-bit types the result is a bigint.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(dtype?: TensorDtypeInput | Tensor): number | bigint</div>
+    <div class="example">intmin(dtype?: TensorDtypeInput | Tensor): number | bigint</div>
   </div>
 </div>
 <div class="func-card" id="intp" data-name="intp">
-  <div class="func-name">intp</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/intp.html">intp</a></div>
+  <div class="func-desc">The signed index type for tensor operations, implemented as a 64-bit integer. Calling it converts values to an int64 tensor.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
+    <div class="example">intp(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="isfloat" data-name="isfloat">
-  <div class="func-name">isfloat</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/isfloat.html">isfloat</a></div>
+  <div class="func-desc">Tests whether the input has a floating-point or complex type, including JavaScript numbers and floating-point tensors.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(x: unknown): boolean</div>
+    <div class="example">isfloat(x: unknown): boolean</div>
   </div>
 </div>
 <div class="func-card" id="isinf" data-name="isinf">
-  <div class="func-name"><a href="../reference/functions/functions/cas/i-2/isinf.html">isinf</a></div>
-  <div class="func-desc">cas</div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/isinf.html">isinf</a></div>
+  <div class="func-desc">Test for positive or negative infinity. Tensor input produces a tensor of Boolean results.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isinf</div>
+    <div class="example">isinf(x: Tensor): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="isinteger" data-name="isinteger">
-  <div class="func-name">isinteger</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/isinteger.html">isinteger</a></div>
+  <div class="func-desc">Tests whether the input has an integer data type. A JavaScript number such as 5 returns false, while a bigint returns true.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(x: unknown): boolean</div>
+    <div class="example">isinteger(x: unknown): boolean</div>
   </div>
 </div>
 <div class="func-card" id="isreal" data-name="isreal">
-  <div class="func-name"><a href="../reference/functions/functions/typed/i-2/isreal.html">isreal</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/isreal.html">isreal</a></div>
+  <div class="func-desc">Check whether a value is real. For a tensor, this test uses the element type.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isreal</div>
+    <div class="example">isreal(x: unknown): boolean</div>
   </div>
 </div>
 <div class="func-card" id="isscalar" data-name="isscalar">
-  <div class="func-name"><a href="../reference/functions/functions/typed/i-2/isscalar.html">isscalar</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/isscalar.html">isscalar</a></div>
+  <div class="func-desc">Test whether a value is a scalar. Even a rank-zero tensor counts as a tensor here.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">isscalar</div>
+    <div class="example">isscalar(x: unknown): boolean</div>
   </div>
 </div>
 <div class="func-card" id="longdouble" data-name="longdouble">
-  <div class="func-name">longdouble</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/longdouble.html">longdouble</a></div>
+  <div class="func-desc">An alias for float64 that uses JavaScript’s 64-bit double-precision representation.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
+    <div class="example">longdouble(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="ndim" data-name="ndim">
-  <div class="func-name">ndim</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/ndim.html">ndim</a></div>
+  <div class="func-desc">Returns the number of axes in a tensor, matrix or array. Scalars have zero axes.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(x: unknown): number</div>
+    <div class="example">ndim(x: unknown): number</div>
   </div>
 </div>
 <div class="func-card" id="promoteTypes" data-name="promotetypes">
-  <div class="func-name">promoteTypes</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/promoteTypes.html">promoteTypes</a></div>
+  <div class="func-desc">Returns the smallest common data type for two input types under the tensor promotion rules.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(a: TensorDtypeInput, b: TensorDtypeInput): TensorDtype</div>
+    <div class="example">promoteTypes(a: TensorDtypeInput, b: TensorDtypeInput): TensorDtype</div>
   </div>
 </div>
 <div class="func-card" id="realmax" data-name="realmax">
-  <div class="func-name">realmax</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/realmax.html">realmax</a></div>
+  <div class="func-desc">Returns the largest finite value representable by a floating-point type, defaulting to float64.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(dtype?: TensorDtypeInput | Tensor): number</div>
+    <div class="example">realmax(dtype?: TensorDtypeInput | Tensor): number</div>
   </div>
 </div>
 <div class="func-card" id="realmin" data-name="realmin">
-  <div class="func-name">realmin</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/realmin.html">realmin</a></div>
+  <div class="func-desc">Returns the smallest positive normal value of a floating-point type, defaulting to float64.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(dtype?: TensorDtypeInput | Tensor): number</div>
+    <div class="example">realmin(dtype?: TensorDtypeInput | Tensor): number</div>
   </div>
 </div>
 <div class="func-card" id="resultType" data-name="resulttype">
-  <div class="func-name">resultType</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/resultType.html">resultType</a></div>
+  <div class="func-desc">Determines the data type produced by combining tensors, typed arrays, scalar values and type descriptors under the promotion rules.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(...inputs: ResultTypeInput[]): TensorDtype</div>
+    <div class="example">resultType(...inputs: ResultTypeInput[]): TensorDtype</div>
   </div>
 </div>
 <div class="func-card" id="shape" data-name="shape">
-  <div class="func-name">shape</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/shape.html">shape</a></div>
+  <div class="func-desc">Returns the lengths of each axis in a tensor, matrix or rectangular array. Scalars yield an empty list, and ragged arrays raise a TypeError.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(x: unknown): number[]</div>
+    <div class="example">shape(x: unknown): number[]</div>
   </div>
 </div>
 <div class="func-card" id="single" data-name="single">
-  <div class="func-name"><a href="../reference/functions/statistics/spatial-clustering/r-y/single.html">single</a></div>
-  <div class="func-desc">statistics</div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/single.html">single</a></div>
+  <div class="func-desc">Construct a tensor with 32-bit floating-point elements.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">single</div>
+    <div class="example">single(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="Tensor" data-name="tensor">
-  <div class="func-name">Tensor</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/Tensor.html">Tensor</a></div>
+  <div class="func-desc">A dense multidimensional array with a shape, element type and optional axis labels. It supports Boolean, integer, floating-point and complex data.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">new (shape: ReadonlyArray&lt;number&gt;, data: TensorTypedArray, axisLabels?: ReadonlyArray&lt;Index&gt;, storage?: TensorStorage)</div>
+    <div class="example">new Tensor(shape: ReadonlyArray&lt;number&gt;, data: TensorTypedArray, axisLabels?: ReadonlyArray&lt;Index&gt;, storage?: TensorStorage)</div>
   </div>
 </div>
 <div class="func-card" id="typecast" data-name="typecast">
-  <div class="func-name">typecast</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/typecast.html">typecast</a></div>
+  <div class="func-desc">Reinterprets the input bytes as elements of another data type, preserving the original bit pattern.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(x: Tensor | TensorTypedArray | number | bigint, targetDtype: TensorDtypeInput): Tensor</div>
+    <div class="example">typecast(x: Tensor | TensorTypedArray | number | bigint, targetDtype: TensorDtypeInput): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="uint16" data-name="uint16">
-  <div class="func-name">uint16</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/uint16.html">uint16</a></div>
+  <div class="func-desc">Creates a tensor of unsigned 16-bit integers or specifies this data type for a tensor operation.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
+    <div class="example">uint16(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="uint32" data-name="uint32">
-  <div class="func-name">uint32</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/uint32.html">uint32</a></div>
+  <div class="func-desc">Creates a tensor of unsigned 32-bit integers or specifies this data type for a tensor operation.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
+    <div class="example">uint32(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="uint64" data-name="uint64">
-  <div class="func-name">uint64</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/uint64.html">uint64</a></div>
+  <div class="func-desc">Creates a tensor of unsigned 64-bit integers or specifies this data type for a tensor operation.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
+    <div class="example">uint64(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="uint8" data-name="uint8">
-  <div class="func-name">uint8</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/uint8.html">uint8</a></div>
+  <div class="func-desc">Creates a tensor of unsigned 8-bit integers or specifies this data type for a tensor operation.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
+    <div class="example">uint8(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="uintp" data-name="uintp">
-  <div class="func-name">uintp</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/uintp.html">uintp</a></div>
+  <div class="func-desc">The unsigned index type for tensor operations, implemented as a 64-bit integer. Calling it converts values to a uint64 tensor.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
+    <div class="example">uintp(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor</div>
   </div>
 </div>
 <h2 class="cat-heading" id="cat-operations">operations <span class="cat-count">95</span></h2>
 <div class="func-card" id="all" data-name="all">
-  <div class="func-name"><a href="../reference/functions/functions/cas/a-1/all.html">all</a></div>
-  <div class="func-desc">cas</div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/all.html">all</a></div>
+  <div class="func-desc">Reduce the selected axes to a Boolean tensor indicating whether every element is truthy.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">all</div>
+    <div class="example">all(t: Tensor, axis?: number | ReadonlyArray&lt;number&gt;, opts?: AxisReductionOptions): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="antihermitian" data-name="antihermitian">
-  <div class="func-name">antihermitian</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/antihermitian-2.html">antihermitian</a></div>
+  <div class="func-desc">Creates an Antihermitian descriptor for zero-based tensor slots. Swapping two specified slots negates and conjugates the component.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(slots: ReadonlyArray&lt;number&gt;): Antihermitian</div>
+    <div class="example">antihermitian(slots: ReadonlyArray&lt;number&gt;): Antihermitian</div>
   </div>
 </div>
 <div class="func-card" id="Antihermitian" data-name="antihermitian">
-  <div class="func-name">Antihermitian</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/Antihermitian.html">Antihermitian</a></div>
+  <div class="func-desc">Describes a tensor symmetry in which exchanging two specified slots gives the negative complex conjugate of the original component.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">new (slots: ReadonlyArray&lt;number&gt;)</div>
+    <div class="example">new Antihermitian(slots: ReadonlyArray&lt;number&gt;)</div>
   </div>
 </div>
 <div class="func-card" id="antisymmetric" data-name="antisymmetric">
-  <div class="func-name">antisymmetric</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/antisymmetric-2.html">antisymmetric</a></div>
+  <div class="func-desc">Creates an Antisymmetric descriptor for zero-based tensor slots. Swapping two specified slots reverses the component’s sign.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(slots: ReadonlyArray&lt;number&gt;): Antisymmetric</div>
+    <div class="example">antisymmetric(slots: ReadonlyArray&lt;number&gt;): Antisymmetric</div>
   </div>
 </div>
 <div class="func-card" id="Antisymmetric" data-name="antisymmetric">
-  <div class="func-name">Antisymmetric</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/Antisymmetric.html">Antisymmetric</a></div>
+  <div class="func-desc">Describes a tensor whose components change sign under odd permutations of the specified slots. A repeated index in those slots forces the component to zero.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">new (slots: ReadonlyArray&lt;number&gt;)</div>
+    <div class="example">new Antisymmetric(slots: ReadonlyArray&lt;number&gt;)</div>
   </div>
 </div>
 <div class="func-card" id="any" data-name="any">
-  <div class="func-name"><a href="../reference/functions/functions/cas/a-1/any.html">any</a></div>
-  <div class="func-desc">cas</div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/any.html">any</a></div>
+  <div class="func-desc">Reduce the selected axes to a Boolean tensor indicating whether at least one element is truthy.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">any</div>
+    <div class="example">any(t: Tensor, axis?: number | ReadonlyArray&lt;number&gt;, opts?: AxisReductionOptions): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="argmax" data-name="argmax">
-  <div class="func-name"><a href="../reference/functions/functions/typed/a-1/argmax.html">argmax</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/argmax.html">argmax</a></div>
+  <div class="func-desc">Return an int32 tensor of maximum positions along an axis or in the flattened input.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">argmax</div>
+    <div class="example">argmax(t: Tensor, axis?: number, opts?: AxisReductionOptions): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="argmin" data-name="argmin">
-  <div class="func-name"><a href="../reference/functions/functions/typed/a-1/argmin.html">argmin</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/argmin.html">argmin</a></div>
+  <div class="func-desc">Return an int32 tensor of minimum positions along an axis or in the flattened input.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">argmin</div>
+    <div class="example">argmin(t: Tensor, axis?: number, opts?: AxisReductionOptions): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="argpartition" data-name="argpartition">
-  <div class="func-name">argpartition</div>
-  <div class="func-desc">typed</div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/argpartition.html">argpartition</a></div>
+  <div class="func-desc">Returns the indices that place selected elements at their sorted positions along an axis. Elements on either side may remain unordered.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">argpartition</div>
+    <div class="example">argpartition(t: Tensor, kth: number | ReadonlyArray&lt;number&gt;, axis?: number | null): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="argsort" data-name="argsort">
-  <div class="func-name">argsort</div>
-  <div class="func-desc">typed</div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/argsort.html">argsort</a></div>
+  <div class="func-desc">Returns indices that stably sort values in ascending order along the selected axis, with NaN values last.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">argsort</div>
+    <div class="example">argsort(t: Tensor, axis?: number | null, opts?: SortOptions): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="arrayDepth" data-name="arraydepth">
-  <div class="func-name">arrayDepth</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/arrayDepth.html">arrayDepth</a></div>
+  <div class="func-desc">Returns the number of levels at which an array remains rectangular. For a ragged array it counts only the uniform outer levels.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(input: unknown): number</div>
+    <div class="example">arrayDepth(input: unknown): number</div>
   </div>
 </div>
 <div class="func-card" id="ArrayDot" data-name="arraydot">
   <div class="func-name"><a href="../reference/functions/matrix/operations/a-b/ArrayDot.html">ArrayDot</a></div>
-  <div class="func-desc">numeric</div>
+  <div class="func-desc">Contract the last <code>depth</code> axes of one array with the first <code>depth</code> axes of another.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ArrayDot</div>
+    <div class="example">ArrayDot(a: PageArrayInput, b: PageArrayInput, depth?: number): unknown</div>
   </div>
 </div>
 <div class="func-card" id="ArrayExpand" data-name="arrayexpand">
   <div class="func-name"><a href="../reference/functions/matrix/operations/a-b/ArrayExpand.html">ArrayExpand</a></div>
-  <div class="func-desc">numeric</div>
+  <div class="func-desc">Expand a symbolic array expression into distributive normal form.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ArrayExpand</div>
+    <div class="example">ArrayExpand(expr: SymbolicArrayExpr): SymbolicArrayExpr</div>
   </div>
 </div>
 <div class="func-card" id="ArrayFilter" data-name="arrayfilter">
   <div class="func-name"><a href="../reference/functions/matrix/operations/a-b/ArrayFilter.html">ArrayFilter</a></div>
-  <div class="func-desc">numeric</div>
+  <div class="func-desc">Apply a function to every centered neighborhood (patch) of an N-D array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ArrayFilter</div>
+    <div class="example">ArrayFilter(f: (patch: unknown) =&gt; number, array: PageArrayInput, radius: number | readonly number[], options?: ArrayFilterOptions | ArrayFilterPadding): unknown</div>
   </div>
 </div>
 <div class="func-card" id="arrayReduce" data-name="arrayreduce">
-  <div class="func-name">arrayReduce</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/arrayReduce.html">arrayReduce</a></div>
+  <div class="func-desc">Applies a built-in or custom reduction to slices of a tensor or nested array along one or more axes.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(fn: ArrayReducer, input: Tensor | NestedTensorValue, axes: number | ReadonlyArray&lt;number&gt;, opts?: ArrayReduceOptions): Tensor</div>
+    <div class="example">arrayReduce(fn: ArrayReducer, input: Tensor | NestedTensorValue, axes: number | ReadonlyArray&lt;number&gt;, opts?: ArrayReduceOptions): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="ArrayResample" data-name="arrayresample">
   <div class="func-name"><a href="../reference/functions/matrix/operations/a-b/ArrayResample.html">ArrayResample</a></div>
-  <div class="func-desc">numeric</div>
+  <div class="func-desc">Resize an N-D array along each axis with separable 1-D interpolation.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ArrayResample</div>
+    <div class="example">ArrayResample(array: PageArrayInput, targetDims: number | readonly number[], options?: ArrayResampleOptions): unknown</div>
   </div>
 </div>
 <div class="func-card" id="ArrayRules" data-name="arrayrules">
   <div class="func-name"><a href="../reference/functions/matrix/operations/a-b/ArrayRules.html">ArrayRules</a></div>
-  <div class="func-desc">numeric</div>
+  <div class="func-desc">List the index-value rules of the entries that differ from a default value.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ArrayRules</div>
+    <div class="example">ArrayRules&lt;T = number&gt;(array: PageArrayInput | readonly unknown[], defaultValue?: T, options?: ArrayRulesOptions): ArrayRulesResult&lt;T&gt;</div>
   </div>
 </div>
 <div class="func-card" id="Arrays" data-name="arrays">
   <div class="func-name"><a href="../reference/functions/matrix/operations/a-b/Arrays.html">Arrays</a></div>
-  <div class="func-desc">numeric</div>
+  <div class="func-desc">Build an array-domain descriptor with a membership test.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">Arrays</div>
+    <div class="example">Arrays(dims: readonly number[], domain?: ArrayDomainName, symmetry?: ArraySymmetryName): ArrayDomainSpec</div>
   </div>
 </div>
 <div class="func-card" id="ArraySimplify" data-name="arraysimplify">
   <div class="func-name"><a href="../reference/functions/matrix/operations/a-b/ArraySimplify.html">ArraySimplify</a></div>
-  <div class="func-desc">numeric</div>
+  <div class="func-desc">Expand a symbolic array expression and apply the symmetry rules.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ArraySimplify</div>
+    <div class="example">ArraySimplify(expr: SymbolicArrayExpr): SymbolicArrayExpr</div>
   </div>
 </div>
 <div class="func-card" id="ArraySymbol" data-name="arraysymbol">
   <div class="func-name"><a href="../reference/functions/matrix/operations/a-b/ArraySymbol.html">ArraySymbol</a></div>
-  <div class="func-desc">numeric</div>
+  <div class="func-desc">Build a named symbolic array expression node with domain and symmetry.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ArraySymbol</div>
+    <div class="example">ArraySymbol(name: string, dims: readonly number[], domain?: ArrayDomainName, symmetry?: ArraySymmetryName): ArraySymbolExpr</div>
   </div>
 </div>
 <div class="func-card" id="choleskyBatched" data-name="choleskybatched">
   <div class="func-name"><a href="../reference/functions/matrix/operations/c-1/choleskyBatched.html">choleskyBatched</a></div>
-  <div class="func-desc">numeric</div>
+  <div class="func-desc">Factor a stack of Hermitian positive-definite matrices page by page.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">choleskyBatched</div>
+    <div class="example">choleskyBatched&lt;T extends TensorBoxLike&gt;(A: T, options?: CholeskyModeOption): T</div>
   </div>
 </div>
 <div class="func-card" id="choose" data-name="choose">
-  <div class="func-name"><a href="../reference/functions/functions/typed/c-2/choose.html">choose</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/choose.html">choose</a></div>
+  <div class="func-desc">Use the entries of an index tensor to select elements from broadcastable choices.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">choose</div>
+    <div class="example">choose(t: Tensor, choices: Tensor | ReadonlyArray&lt;Tensor | NestedTensorValue&gt;, opts?: IndexModeOptions): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="clip" data-name="clip">
-  <div class="func-name"><a href="../reference/functions/functions/typed/c-2/clip.html">clip</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/clip.html">clip</a></div>
+  <div class="func-desc">Clamp tensor elements to scalar or broadcastable bounds, preserving NaN values.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">clip</div>
+    <div class="example">clip(t: Tensor, min?: Tensor | TensorScalarInput | null, max?: Tensor | TensorScalarInput | null): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="ComponentExpand" data-name="componentexpand">
   <div class="func-name"><a href="../reference/functions/matrix/operations/c-1/ComponentExpand.html">ComponentExpand</a></div>
-  <div class="func-desc">numeric</div>
+  <div class="func-desc">Evaluate a symbolic array expression into explicit nested arrays or indexed labels.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ComponentExpand</div>
+    <div class="example">ComponentExpand(expr: SymbolicArrayExpr, bindings?: Readonly&lt;Record&lt;string, PageArrayInput&gt;&gt;): unknown</div>
   </div>
 </div>
 <div class="func-card" id="compress" data-name="compress">
-  <div class="func-name"><a href="../reference/functions/functions/typed/c-3/compress.html">compress</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/compress.html">compress</a></div>
+  <div class="func-desc">Keep slices along an axis wherever the corresponding condition is truthy. Omit the axis to select from the flattened input.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">compress</div>
+    <div class="example">compress(t: Tensor, condition: ReadonlyArray&lt;boolean | number&gt; | Tensor, axis?: number): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="concatenate" data-name="concatenate">
-  <div class="func-name"><a href="../reference/functions/functions/typed/c-3/concatenate.html">concatenate</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/concatenate.html">concatenate</a></div>
+  <div class="func-desc">Join tensors along an existing axis. Their other dimensions must agree.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">concatenate</div>
+    <div class="example">concatenate(tensors: Tensor[], axis: number): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="conjugate" data-name="conjugate">
-  <div class="func-name">conjugate</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/conjugate.html">conjugate</a></div>
+  <div class="func-desc">Returns the complex conjugate of each tensor element. For a real tensor it returns a copy.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(t: Tensor): Tensor</div>
+    <div class="example">conjugate(t: Tensor): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="crossBatched" data-name="crossbatched">
   <div class="func-name"><a href="../reference/functions/matrix/operations/c-2/crossBatched.html">crossBatched</a></div>
-  <div class="func-desc">numeric</div>
+  <div class="func-desc">Compute cross products of batches of two- or three-component vectors.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">crossBatched</div>
+    <div class="example">crossBatched(a: PageArrayInput, b: PageArrayInput, options?: CrossBatchedOptions): unknown</div>
   </div>
 </div>
 <div class="func-card" id="detBatched" data-name="detbatched">
   <div class="func-name"><a href="../reference/functions/matrix/operations/d/detBatched.html">detBatched</a></div>
-  <div class="func-desc">numeric</div>
+  <div class="func-desc">Determinant of every matrix page in a stack.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">detBatched</div>
+    <div class="example">detBatched(A: PageArrayInput): unknown</div>
   </div>
 </div>
 <div class="func-card" id="eigBatched" data-name="eigbatched">
   <div class="func-name"><a href="../reference/functions/matrix/operations/e/eigBatched.html">eigBatched</a></div>
-  <div class="func-desc">numeric</div>
+  <div class="func-desc">Eigenvalues of every matrix page in a stack.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">eigBatched</div>
+    <div class="example">eigBatched(A: PageArrayInput, options?: PageEigOptions): PageEigResult</div>
   </div>
 </div>
 <div class="func-card" id="einsum" data-name="einsum">
-  <div class="func-name">einsum</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/einsum.html">einsum</a></div>
+  <div class="func-desc">Evaluates an Einstein summation specified by a subscript string or a structured expression, supporting products, permutations and contractions.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(spec: EinsumSpec, ...operands: Tensor[]): Tensor</div>
+    <div class="example">einsum(spec: EinsumSpec, ...operands: Tensor[]): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="einsumPath" data-name="einsumpath">
-  <div class="func-name">einsumPath</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/einsumPath.html">einsumPath</a></div>
+  <div class="func-desc">Plans the order of contractions for an Einstein summation and estimates the work required.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(subscripts: string, operands: ReadonlyArray&lt;Tensor | ReadonlyArray&lt;number&gt;&gt;, opts?: EinsumPathOptions): EinsumPathResult</div>
+    <div class="example">einsumPath(subscripts: string, operands: ReadonlyArray&lt;Tensor | ReadonlyArray&lt;number&gt;&gt;, opts?: EinsumPathOptions): EinsumPathResult</div>
   </div>
 </div>
 <div class="func-card" id="evaluateTensorExpr" data-name="evaluatetensorexpr">
-  <div class="func-name">evaluateTensorExpr</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/evaluateTensorExpr.html">evaluateTensorExpr</a></div>
+  <div class="func-desc">Evaluates a symbolic tensor expression by substituting concrete tensors for the named symbols.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(expr: TensorExpr, bindings: Readonly&lt;Record&lt;string, Tensor&gt;&gt;): Tensor</div>
+    <div class="example">evaluateTensorExpr(expr: TensorExpr, bindings: Readonly&lt;Record&lt;string, Tensor&gt;&gt;): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="flip" data-name="flip">
-  <div class="func-name"><a href="../reference/functions/functions/typed/f-1/flip.html">flip</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/flip.html">flip</a></div>
+  <div class="func-desc">Reverse the order of tensor elements along one or more axes.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">flip</div>
+    <div class="example">flip(t: Tensor, axes: number | readonly number[]): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="gather" data-name="gather">
-  <div class="func-name">gather</div>
-  <div class="func-desc">typed</div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/gather.html">gather</a></div>
+  <div class="func-desc">Selects slices at specified indices along one axis in the requested order. The length of that axis becomes the number of indices.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">gather</div>
+    <div class="example">gather(t: Tensor, axis: number, indices: readonly number[]): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="hermitian" data-name="hermitian">
-  <div class="func-name">hermitian</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/hermitian-2.html">hermitian</a></div>
+  <div class="func-desc">Creates a Hermitian descriptor for zero-based tensor slots. Swapping two specified slots conjugates the component.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(slots: ReadonlyArray&lt;number&gt;): Hermitian</div>
+    <div class="example">hermitian(slots: ReadonlyArray&lt;number&gt;): Hermitian</div>
   </div>
 </div>
 <div class="func-card" id="Hermitian" data-name="hermitian">
-  <div class="func-name">Hermitian</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/Hermitian.html">Hermitian</a></div>
+  <div class="func-desc">Describes a tensor symmetry in which exchanging two specified slots gives the complex conjugate of the original component.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">new (slots: ReadonlyArray&lt;number&gt;)</div>
+    <div class="example">new Hermitian(slots: ReadonlyArray&lt;number&gt;)</div>
   </div>
 </div>
 <div class="func-card" id="hodgeDual" data-name="hodgedual">
-  <div class="func-name">hodgeDual</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/hodgeDual.html">hodgeDual</a></div>
+  <div class="func-desc">Computes the Euclidean Hodge dual using the Levi-Civita tensor. In d dimensions a rank-r input gives a result of rank d − r.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(tensor: Tensor, d?: number): Tensor</div>
+    <div class="example">hodgeDual(tensor: Tensor, d?: number): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="inner" data-name="inner">
-  <div class="func-name">inner</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/inner.html">inner</a></div>
+  <div class="func-desc">Contracts the last axis of the first tensor with the first axis of the second. By default it multiplies matching values and sums the products.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(a: Tensor, b: Tensor): Tensor</div>
+    <div class="example">inner(a: Tensor, b: Tensor): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="invBatched" data-name="invbatched">
   <div class="func-name"><a href="../reference/functions/matrix/operations/i-j/invBatched.html">invBatched</a></div>
-  <div class="func-desc">numeric</div>
+  <div class="func-desc">Invert every matrix page in a stack.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">invBatched</div>
+    <div class="example">invBatched&lt;T extends TensorBoxLike&gt;(A: T): T</div>
   </div>
 </div>
 <div class="func-card" id="leviCivitaTensor" data-name="levicivitatensor">
-  <div class="func-name">leviCivitaTensor</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/leviCivitaTensor.html">leviCivitaTensor</a></div>
+  <div class="func-desc">Builds the totally antisymmetric tensor in d dimensions. Entries are +1 for even permutations, −1 for odd permutations and 0 for repeated indices.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(d: number, opts?: LeviCivitaOptions): Tensor</div>
+    <div class="example">leviCivitaTensor(d: number, opts?: LeviCivitaOptions): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="matmulBatched" data-name="matmulbatched">
   <div class="func-name"><a href="../reference/functions/matrix/operations/m/matmulBatched.html">matmulBatched</a></div>
-  <div class="func-desc">numeric</div>
+  <div class="func-desc">Batched matrix product over the last two axes of stacked arrays.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matmulBatched</div>
+    <div class="example">matmulBatched&lt;T extends TensorBoxLike&gt;(a: T, b: PageArrayInput): T</div>
   </div>
 </div>
 <div class="func-card" id="nonzero" data-name="nonzero">
-  <div class="func-name"><a href="../reference/functions/functions/typed/n-1/nonzero.html">nonzero</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/nonzero.html">nonzero</a></div>
+  <div class="func-desc">Return the coordinates of nonzero elements as one int32 tensor per axis, in row-major order.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">nonzero</div>
+    <div class="example">nonzero(t: Tensor): Tensor[]</div>
   </div>
 </div>
 <div class="func-card" id="pad" data-name="pad">
-  <div class="func-name"><a href="../reference/functions/functions/typed/p-1/pad.html">pad</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/pad.html">pad</a></div>
+  <div class="func-desc">Extend a tensor using the specified widths before and after each axis.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pad</div>
+    <div class="example">pad(t: Tensor, padWidths: readonly (readonly [number, number])[], opts?: PadOptions): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="pagectranspose" data-name="pagectranspose">
   <div class="func-name"><a href="../reference/functions/matrix/operations/p-1/pagectranspose.html">pagectranspose</a></div>
-  <div class="func-desc">numeric</div>
+  <div class="func-desc">Conjugate-transpose the 2-D pages of a stacked array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pagectranspose</div>
+    <div class="example">pagectranspose&lt;T extends TensorBoxLike&gt;(X: T, opts?: PageOrderOptions): T</div>
   </div>
 </div>
 <div class="func-card" id="pageeig" data-name="pageeig">
   <div class="func-name"><a href="../reference/functions/matrix/operations/p-1/pageeig.html">pageeig</a></div>
-  <div class="func-desc">numeric</div>
+  <div class="func-desc">Eigenvalues and eigenvectors of stacked square pages.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pageeig</div>
+    <div class="example">pageeig(X: PageArrayInput, opts?: PageEigOptions): PageEigResult</div>
   </div>
 </div>
 <div class="func-card" id="pageinv" data-name="pageinv">
   <div class="func-name"><a href="../reference/functions/matrix/operations/p-1/pageinv.html">pageinv</a></div>
-  <div class="func-desc">numeric</div>
+  <div class="func-desc">Invert the 2-D pages of a stacked array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pageinv</div>
+    <div class="example">pageinv&lt;T extends TensorBoxLike&gt;(X: T, opts?: PageOrderOptions): T</div>
   </div>
 </div>
 <div class="func-card" id="pagemldivide" data-name="pagemldivide">
   <div class="func-name"><a href="../reference/functions/matrix/operations/p-1/pagemldivide.html">pagemldivide</a></div>
-  <div class="func-desc">numeric</div>
+  <div class="func-desc">Solve <code>A·X = B</code> page by page (left division).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pagemldivide</div>
+    <div class="example">pagemldivide&lt;T extends TensorBoxLike&gt;(A: T, B: PageArrayInput, opts?: PageOrderOptions): T</div>
   </div>
 </div>
 <div class="func-card" id="pagemrdivide" data-name="pagemrdivide">
   <div class="func-name"><a href="../reference/functions/matrix/operations/p-1/pagemrdivide.html">pagemrdivide</a></div>
-  <div class="func-desc">numeric</div>
+  <div class="func-desc">Solve <code>X·B = A</code> page by page (right division).</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pagemrdivide</div>
+    <div class="example">pagemrdivide&lt;T extends TensorBoxLike&gt;(A: T, B: PageArrayInput, opts?: PageOrderOptions): T</div>
   </div>
 </div>
 <div class="func-card" id="pagenorm" data-name="pagenorm">
   <div class="func-name"><a href="../reference/functions/matrix/operations/p-1/pagenorm.html">pagenorm</a></div>
-  <div class="func-desc">numeric</div>
+  <div class="func-desc">Matrix norm of each 2-D page.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pagenorm</div>
+    <div class="example">pagenorm(X: PageArrayInput, pOrOpts?: MatrixNormOptions['ord'] | PageNormOptions, opts?: PageOrderOptions): unknown</div>
   </div>
 </div>
 <div class="func-card" id="pagesvd" data-name="pagesvd">
   <div class="func-name"><a href="../reference/functions/matrix/operations/p-1/pagesvd.html">pagesvd</a></div>
-  <div class="func-desc">numeric</div>
+  <div class="func-desc">SVD of each 2-D page.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pagesvd</div>
+    <div class="example">pagesvd(X: PageArrayInput, opts: PageSvdOptions &amp; ({ computeUv: false; } | { compute_uv: false; })): unknown</div>
   </div>
 </div>
 <div class="func-card" id="pagetranspose" data-name="pagetranspose">
   <div class="func-name"><a href="../reference/functions/matrix/operations/p-1/pagetranspose.html">pagetranspose</a></div>
-  <div class="func-desc">numeric</div>
+  <div class="func-desc">Transpose the 2-D pages of a stacked array.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pagetranspose</div>
+    <div class="example">pagetranspose&lt;T extends TensorBoxLike&gt;(X: T, opts?: PageOrderOptions): T</div>
   </div>
 </div>
 <div class="func-card" id="partition" data-name="partition">
-  <div class="func-name">partition</div>
-  <div class="func-desc">typed</div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/partition.html">partition</a></div>
+  <div class="func-desc">Returns a copy with selected elements in their sorted positions along an axis. Each side of a selected position can remain unsorted.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">partition</div>
+    <div class="example">partition(t: Tensor, kth: number | ReadonlyArray&lt;number&gt;, axis?: number | null): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="put" data-name="put">
-  <div class="func-name"><a href="../reference/functions/functions/typed/p-4/put.html">put</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/put.html">put</a></div>
+  <div class="func-desc">Write values in place at flat row-major indices, cycling through the supplied values when necessary.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">put</div>
+    <div class="example">put(t: Tensor, indices: number | Tensor | NestedTensorValue, values: Tensor | NestedTensorValue, mode?: IndexMode): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="randomTensor" data-name="randomtensor">
-  <div class="func-name">randomTensor</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/randomTensor.html">randomTensor</a></div>
+  <div class="func-desc">Creates a tensor of a specified shape with uniform or standard normal random entries. A matrix can also be generated with orthogonal columns.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(shape: ReadonlyArray&lt;number&gt;, opts?: RandomTensorOpts): Tensor</div>
+    <div class="example">randomTensor(shape: ReadonlyArray&lt;number&gt;, opts?: RandomTensorOpts): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="ravel" data-name="ravel">
-  <div class="func-name"><a href="../reference/functions/functions/typed/r-1/ravel.html">ravel</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/ravel.html">ravel</a></div>
+  <div class="func-desc">Flatten a tensor to one dimension. The result shares storage when the layout permits it.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ravel</div>
+    <div class="example">ravel(t: Tensor): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="repeat" data-name="repeat">
-  <div class="func-name"><a href="../reference/functions/functions/typed/r-1/repeat.html">repeat</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/repeat.html">repeat</a></div>
+  <div class="func-desc">Repeat tensor elements along an axis or in the flattened input, using one count or an array of counts.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">repeat</div>
+    <div class="example">repeat(t: Tensor, repeats: number | ReadonlyArray&lt;number&gt; | Tensor, axis?: number): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="roll" data-name="roll">
-  <div class="func-name"><a href="../reference/functions/functions/typed/r-2/roll.html">roll</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/roll.html">roll</a></div>
+  <div class="func-desc">Shift elements along the selected axes, wrapping values that cross a boundary to the opposite side.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">roll</div>
+    <div class="example">roll(t: Tensor, shifts: number | readonly number[], axes?: number | readonly number[]): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="scatter" data-name="scatter">
-  <div class="func-name">scatter</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/scatter.html">scatter</a></div>
+  <div class="func-desc">Writes updates at specified indices along one axis of a tensor and returns the modified copy.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(t: Tensor, axis: number, indices: readonly number[], updates: Tensor, opts?: ScatterOpts): Tensor</div>
+    <div class="example">scatter(t: Tensor, axis: number, indices: readonly number[], updates: Tensor, opts?: ScatterOpts): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="searchsorted" data-name="searchsorted">
-  <div class="func-name">searchsorted</div>
-  <div class="func-desc">typed</div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/searchsorted.html">searchsorted</a></div>
+  <div class="func-desc">Uses binary search to find where values can be inserted into a sorted one-dimensional tensor. The side option selects the boundary for equal values.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">searchsorted</div>
+    <div class="example">searchsorted(t: Tensor, v: Tensor | NestedTensorValue, side?: SearchSortedSide, sorter?: ReadonlyArray&lt;number&gt; | Tensor): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="slice" data-name="slice">
-  <div class="func-name">slice</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/slice.html">slice</a></div>
+  <div class="func-desc">Extracts a subtensor using a start, stop and step for each axis. A negative step traverses the axis in reverse.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(t: Tensor, ranges: (SliceRange | null)[]): Tensor</div>
+    <div class="example">slice(t: Tensor, ranges: (SliceRange | null)[]): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="solveBatched" data-name="solvebatched">
   <div class="func-name"><a href="../reference/functions/matrix/operations/s-1/solveBatched.html">solveBatched</a></div>
-  <div class="func-desc">numeric</div>
+  <div class="func-desc">Solve <code>A·x = b</code> for stacks of square matrices.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">solveBatched</div>
+    <div class="example">solveBatched&lt;T extends TensorBoxLike&gt;(A: T, b: PageArrayInput): T</div>
   </div>
 </div>
 <div class="func-card" id="stack" data-name="stack">
-  <div class="func-name"><a href="../reference/functions/functions/typed/s-2/stack.html">stack</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/stack.html">stack</a></div>
+  <div class="func-desc">Combine tensors of the same shape along a new axis.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">stack</div>
+    <div class="example">stack(tensors: Tensor[], axis?: number, opts?: StackOpts): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="svdBatched" data-name="svdbatched">
   <div class="func-name"><a href="../reference/functions/matrix/operations/s-2/svdBatched.html">svdBatched</a></div>
-  <div class="func-desc">numeric</div>
+  <div class="func-desc">SVD of stacked matrix pages.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">svdBatched</div>
+    <div class="example">svdBatched(A: PageArrayInput, options: PageSvdOptions &amp; ({ computeUv: false; } | { compute_uv: false; })): unknown</div>
   </div>
 </div>
 <div class="func-card" id="swapaxes" data-name="swapaxes">
-  <div class="func-name"><a href="../reference/functions/functions/typed/s-3/swapaxes.html">swapaxes</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/swapaxes.html">swapaxes</a></div>
+  <div class="func-desc">Interchange two axes by returning a view that shares the original storage.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">swapaxes</div>
+    <div class="example">swapaxes(t: Tensor, axis1: number, axis2: number): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="symmetric" data-name="symmetric">
-  <div class="func-name">symmetric</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/symmetric-2.html">symmetric</a></div>
+  <div class="func-desc">Creates a Symmetric descriptor for zero-based tensor slots whose permutations leave component values unchanged.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(slots: ReadonlyArray&lt;number&gt;): Symmetric</div>
+    <div class="example">symmetric(slots: ReadonlyArray&lt;number&gt;): Symmetric</div>
   </div>
 </div>
 <div class="func-card" id="Symmetric" data-name="symmetric">
-  <div class="func-name">Symmetric</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/Symmetric.html">Symmetric</a></div>
+  <div class="func-desc">Describes a tensor whose component values are unchanged by any permutation of the specified slots.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">new (slots: ReadonlyArray&lt;number&gt;)</div>
+    <div class="example">new Symmetric(slots: ReadonlyArray&lt;number&gt;)</div>
   </div>
 </div>
 <div class="func-card" id="symmetrizedArrayRules" data-name="symmetrizedarrayrules">
-  <div class="func-name">symmetrizedArrayRules</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/symmetrizedArrayRules.html">symmetrizedArrayRules</a></div>
+  <div class="func-desc">Returns the independent nonzero component positions and values needed to reconstruct a tensor under its supplied or detected symmetry.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(tensor: Tensor, sym?: TensorSymmetrySpec, opts?: TensorSymmetryOptions): SymmetrizedArrayRule[]</div>
+    <div class="example">symmetrizedArrayRules(tensor: Tensor, sym?: TensorSymmetrySpec, opts?: TensorSymmetryOptions): SymmetrizedArrayRule[]</div>
   </div>
 </div>
 <div class="func-card" id="symmetrizedDependentComponents" data-name="symmetrizeddependentcomponents">
-  <div class="func-name">symmetrizedDependentComponents</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/symmetrizedDependentComponents.html">symmetrizedDependentComponents</a></div>
+  <div class="func-desc">Lists component positions related to a given position by symmetry, including the sign and conjugation needed for each value.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(pos: ReadonlyArray&lt;number&gt;, sym: TensorSymmetrySpec, dims?: ReadonlyArray&lt;number&gt;): SymmetrizedDependentComponent[]</div>
+    <div class="example">symmetrizedDependentComponents(pos: ReadonlyArray&lt;number&gt;, sym: TensorSymmetrySpec, dims?: ReadonlyArray&lt;number&gt;): SymmetrizedDependentComponent[]</div>
   </div>
 </div>
 <div class="func-card" id="symmetrizedIndependentComponents" data-name="symmetrizedindependentcomponents">
-  <div class="func-name">symmetrizedIndependentComponents</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/symmetrizedIndependentComponents.html">symmetrizedIndependentComponents</a></div>
+  <div class="func-desc">Lists independent component positions for a tensor shape and symmetry in lexicographic order.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(dims: ReadonlyArray&lt;number&gt;, sym: TensorSymmetrySpec): number[][]</div>
+    <div class="example">symmetrizedIndependentComponents(dims: ReadonlyArray&lt;number&gt;, sym: TensorSymmetrySpec): number[][]</div>
   </div>
 </div>
 <div class="func-card" id="symmetrizedReplacePart" data-name="symmetrizedreplacepart">
-  <div class="func-name">symmetrizedReplacePart</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/symmetrizedReplacePart.html">symmetrizedReplacePart</a></div>
+  <div class="func-desc">Returns a copy with specified component replacements propagated to every position related by symmetry.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(tensor: Tensor, rules: SymmetrizedReplaceRule | ReadonlyArray&lt;SymmetrizedReplaceRule&gt;, sym?: TensorSymmetrySpec): Tensor</div>
+    <div class="example">symmetrizedReplacePart(tensor: Tensor, rules: SymmetrizedReplaceRule | ReadonlyArray&lt;SymmetrizedReplaceRule&gt;, sym?: TensorSymmetrySpec): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="take" data-name="take">
-  <div class="func-name"><a href="../reference/functions/functions/typed/t-1/take.html">take</a></div>
-  <div class="func-desc">typed</div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/take.html">take</a></div>
+  <div class="func-desc">Select tensor elements by index along one axis or from the flattened input.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">take</div>
+    <div class="example">take(t: Tensor, indices: number | Tensor | NestedTensorValue, axis?: number, opts?: IndexModeOptions): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="tensorAdd" data-name="tensoradd">
-  <div class="func-name">tensorAdd</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/tensorAdd.html">tensorAdd</a></div>
+  <div class="func-desc">Builds a symbolic sum of tensor expressions and checks that their dimensions agree.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(...terms: ReadonlyArray&lt;TensorExpr&gt;): TensorAddExpr</div>
+    <div class="example">tensorAdd(...terms: ReadonlyArray&lt;TensorExpr&gt;): TensorAddExpr</div>
   </div>
 </div>
 <div class="func-card" id="tensorCholesky" data-name="tensorcholesky">
-  <div class="func-name">tensorCholesky</div>
-  <div class="func-desc"><span class="prose"><code>det</code> and <code>inv</code> use LU factorisation with partial pivoting on a plain <code>number[][]</code> of side 8 or more; smaller inputs, <code>DenseMatrix</code> operands and non-number entries take the factory path (closed forms and Bareiss elimination for <code>det</code>, Gauss–Jordan for <code>inv</code>). <code>eigs</code> reduces to Hessenberg form and runs the Francis…</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/tensorCholesky.html">tensorCholesky</a></div>
+  <div class="func-desc">Computes a lower or upper triangular Cholesky factor after grouping tensor axes into a symmetric positive-definite matrix.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(t: Tensor, rowAxes: ReadonlyArray&lt;number&gt;, opts?: TensorCholeskyOpts): TensorCholeskyResult</div>
+    <div class="example">tensorCholesky(t: Tensor, rowAxes: ReadonlyArray&lt;number&gt;, opts?: TensorCholeskyOpts): TensorCholeskyResult</div>
   </div>
 </div>
 <div class="func-card" id="tensorContract" data-name="tensorcontract">
-  <div class="func-name">tensorContract</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/tensorContract.html">tensorContract</a></div>
+  <div class="func-desc">Sums over matching indices in specified pairs of axes of a concrete tensor or a symbolic tensor expression.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(input: Tensor, pairs: ReadonlyArray&lt;readonly [number, number]&gt;): Tensor</div>
+    <div class="example">tensorContract(input: Tensor, pairs: ReadonlyArray&lt;readonly [number, number]&gt;): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="tensorDimensions" data-name="tensordimensions">
-  <div class="func-name">tensorDimensions</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/tensorDimensions.html">tensorDimensions</a></div>
+  <div class="func-desc">Returns the axis lengths of a tensor, symbolic expression, matrix or rectangular array. A scalar has an empty dimension list.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(input: unknown): number[]</div>
+    <div class="example">tensorDimensions(input: unknown): number[]</div>
   </div>
 </div>
 <div class="func-card" id="tensorEig" data-name="tensoreig">
-  <div class="func-name">tensorEig</div>
-  <div class="func-desc"><span class="prose"><code>det</code> and <code>inv</code> use LU factorisation with partial pivoting on a plain <code>number[][]</code> of side 8 or more; smaller inputs, <code>DenseMatrix</code> operands and non-number entries take the factory path (closed forms and Bareiss elimination for <code>det</code>, Gauss–Jordan for <code>inv</code>). <code>eigs</code> reduces to Hessenberg form and runs the Francis…</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/tensorEig.html">tensorEig</a></div>
+  <div class="func-desc">Groups tensor axes into a square matrix and computes its eigenvalues and, optionally, eigenvectors.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(t: Tensor, rowAxes: ReadonlyArray&lt;number&gt;, opts?: TensorEigOpts): TensorEigResult</div>
+    <div class="example">tensorEig(t: Tensor, rowAxes: ReadonlyArray&lt;number&gt;, opts?: TensorEigOpts): TensorEigResult</div>
   </div>
 </div>
 <div class="func-card" id="tensorEigWasm" data-name="tensoreigwasm">
-  <div class="func-name">tensorEigWasm</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/tensorEigWasm.html">tensorEigWasm</a></div>
+  <div class="func-desc">Returns a promise for the eigenvalues and optional eigenvectors of a tensor reshaped as a square matrix. This compatibility entry point uses JavaScript.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(t: Tensor, rowAxes: ReadonlyArray&lt;number&gt;, opts?: TensorEigOpts): Promise&lt;TensorEigResult&gt;</div>
+    <div class="example">tensorEigWasm(t: Tensor, rowAxes: ReadonlyArray&lt;number&gt;, opts?: TensorEigOpts): Promise&lt;TensorEigResult&gt;</div>
   </div>
 </div>
 <div class="func-card" id="tensorExpand" data-name="tensorexpand">
-  <div class="func-name">tensorExpand</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/tensorExpand.html">tensorExpand</a></div>
+  <div class="func-desc">Distributes symbolic tensor products, contractions, transposes and scalar multiplication over sums.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(expr: Tensor): Tensor</div>
+    <div class="example">tensorExpand(expr: Tensor): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="tensorKron" data-name="tensorkron">
-  <div class="func-name">tensorKron</div>
-  <div class="func-desc"><span class="prose"><code>det</code> and <code>inv</code> use LU factorisation with partial pivoting on a plain <code>number[][]</code> of side 8 or more; smaller inputs, <code>DenseMatrix</code> operands and non-number entries take the factory path (closed forms and Bareiss elimination for <code>det</code>, Gauss–Jordan for <code>inv</code>). <code>eigs</code> reduces to Hessenberg form and runs the Francis…</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/tensorKron.html">tensorKron</a></div>
+  <div class="func-desc">Computes the Kronecker product of two tensors. Corresponding axis lengths multiply after the shapes are aligned from the right.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(a: Tensor, b: Tensor, opts?: TensorKronOpts): Tensor</div>
+    <div class="example">tensorKron(a: Tensor, b: Tensor, opts?: TensorKronOpts): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="tensorLU" data-name="tensorlu">
-  <div class="func-name">tensorLU</div>
-  <div class="func-desc"><span class="prose"><code>det</code> and <code>inv</code> use LU factorisation with partial pivoting on a plain <code>number[][]</code> of side 8 or more; smaller inputs, <code>DenseMatrix</code> operands and non-number entries take the factory path (closed forms and Bareiss elimination for <code>det</code>, Gauss–Jordan for <code>inv</code>). <code>eigs</code> reduces to Hessenberg form and runs the Francis…</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/tensorLU.html">tensorLU</a></div>
+  <div class="func-desc">Groups tensor axes into a square matrix and computes its lower and upper triangular factors with partial pivoting. The result includes the row permutation.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(t: Tensor, rowAxes: ReadonlyArray&lt;number&gt;, opts?: TensorLUOpts): TensorLUResult</div>
+    <div class="example">tensorLU(t: Tensor, rowAxes: ReadonlyArray&lt;number&gt;, opts?: TensorLUOpts): TensorLUResult</div>
   </div>
 </div>
 <div class="func-card" id="tensorPinv" data-name="tensorpinv">
-  <div class="func-name">tensorPinv</div>
-  <div class="func-desc"><span class="prose"><code>det</code> and <code>inv</code> use LU factorisation with partial pivoting on a plain <code>number[][]</code> of side 8 or more; smaller inputs, <code>DenseMatrix</code> operands and non-number entries take the factory path (closed forms and Bareiss elimination for <code>det</code>, Gauss–Jordan for <code>inv</code>). <code>eigs</code> reduces to Hessenberg form and runs the Francis…</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/tensorPinv.html">tensorPinv</a></div>
+  <div class="func-desc">Computes the Moore–Penrose pseudoinverse after grouping tensor axes into rows and columns.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(t: Tensor, rowAxes: ReadonlyArray&lt;number | Index&gt;, opts?: TensorPinvOpts): Tensor</div>
+    <div class="example">tensorPinv(t: Tensor, rowAxes: ReadonlyArray&lt;number | Index&gt;, opts?: TensorPinvOpts): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="tensorProduct" data-name="tensorproduct">
-  <div class="func-name">tensorProduct</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/tensorProduct.html">tensorProduct</a></div>
+  <div class="func-desc">Forms the symbolic outer product of one or more tensor expressions, retaining the axes of each factor.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(...factors: ReadonlyArray&lt;TensorExpr&gt;): TensorProductExpr</div>
+    <div class="example">tensorProduct(...factors: ReadonlyArray&lt;TensorExpr&gt;): TensorProductExpr</div>
   </div>
 </div>
 <div class="func-card" id="tensorQr" data-name="tensorqr">
-  <div class="func-name">tensorQr</div>
-  <div class="func-desc"><span class="prose"><code>det</code> and <code>inv</code> use LU factorisation with partial pivoting on a plain <code>number[][]</code> of side 8 or more; smaller inputs, <code>DenseMatrix</code> operands and non-number entries take the factory path (closed forms and Bareiss elimination for <code>det</code>, Gauss–Jordan for <code>inv</code>). <code>eigs</code> reduces to Hessenberg form and runs the Francis…</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/tensorQr.html">tensorQr</a></div>
+  <div class="func-desc">Groups tensor axes into rows and columns and returns a QR factorization with orthonormal columns in Q and an upper triangular R.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(t: Tensor, rowAxes: ReadonlyArray&lt;number&gt;, opts?: TensorQrOpts): TensorQrResult</div>
+    <div class="example">tensorQr(t: Tensor, rowAxes: ReadonlyArray&lt;number&gt;, opts?: TensorQrOpts): TensorQrResult</div>
   </div>
 </div>
 <div class="func-card" id="tensorRank" data-name="tensorrank">
-  <div class="func-name">tensorRank</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/tensorRank.html">tensorRank</a></div>
+  <div class="func-desc">Returns the number of axes of a concrete or symbolic tensor. Scalars have rank zero.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(input: unknown): number</div>
+    <div class="example">tensorRank(input: unknown): number</div>
   </div>
 </div>
 <div class="func-card" id="tensorReduce" data-name="tensorreduce">
-  <div class="func-name">tensorReduce</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/tensorReduce.html">tensorReduce</a></div>
+  <div class="func-desc">Simplifies symbolic tensor expressions by expanding terms, putting indices in canonical order and applying declared symmetries.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(expr: Tensor): Tensor</div>
+    <div class="example">tensorReduce(expr: Tensor): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="tensorScale" data-name="tensorscale">
-  <div class="func-name">tensorScale</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/tensorScale.html">tensorScale</a></div>
+  <div class="func-desc">Builds a symbolic expression for a scalar multiple of a tensor.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(factor: number, expr: TensorExpr): TensorScaleExpr</div>
+    <div class="example">tensorScale(factor: number, expr: TensorExpr): TensorScaleExpr</div>
   </div>
 </div>
 <div class="func-card" id="tensorSolve" data-name="tensorsolve">
-  <div class="func-name">tensorSolve</div>
-  <div class="func-desc"><span class="prose"><code>det</code> and <code>inv</code> use LU factorisation with partial pivoting on a plain <code>number[][]</code> of side 8 or more; smaller inputs, <code>DenseMatrix</code> operands and non-number entries take the factory path (closed forms and Bareiss elimination for <code>det</code>, Gauss–Jordan for <code>inv</code>). <code>eigs</code> reduces to Hessenberg form and runs the Francis…</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/tensorSolve.html">tensorSolve</a></div>
+  <div class="func-desc">Solves a tensor linear system by reshaping the coefficients into a square matrix and applying LU factorization. The result contains the solution tensor.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(A: Tensor, b: Tensor, opts?: TensorSolveOpts): TensorSolveResult</div>
+    <div class="example">tensorSolve(A: Tensor, b: Tensor, opts?: TensorSolveOpts): TensorSolveResult</div>
   </div>
 </div>
 <div class="func-card" id="tensorSvd" data-name="tensorsvd">
-  <div class="func-name">tensorSvd</div>
-  <div class="func-desc"><span class="prose"><code>det</code> and <code>inv</code> use LU factorisation with partial pivoting on a plain <code>number[][]</code> of side 8 or more; smaller inputs, <code>DenseMatrix</code> operands and non-number entries take the factory path (closed forms and Bareiss elimination for <code>det</code>, Gauss–Jordan for <code>inv</code>). <code>eigs</code> reduces to Hessenberg form and runs the Francis…</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/tensorSvd.html">tensorSvd</a></div>
+  <div class="func-desc">Computes the singular value decomposition after grouping tensor axes into rows and columns. Optional truncation retains a smaller set of singular values.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(t: Tensor, rowAxes: ReadonlyArray&lt;number&gt;, opts?: TensorSvdOpts): TensorSvdResult</div>
+    <div class="example">tensorSvd(t: Tensor, rowAxes: ReadonlyArray&lt;number&gt;, opts?: TensorSvdOpts): TensorSvdResult</div>
   </div>
 </div>
 <div class="func-card" id="tensorSvdWasm" data-name="tensorsvdwasm">
-  <div class="func-name">tensorSvdWasm</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/tensorSvdWasm.html">tensorSvdWasm</a></div>
+  <div class="func-desc">Returns a promise for a tensor singular value decomposition with optional truncation. This compatibility entry point uses JavaScript.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(t: Tensor, rowAxes: ReadonlyArray&lt;number&gt;, opts?: TensorSvdOpts): Promise&lt;TensorSvdResult&gt;</div>
+    <div class="example">tensorSvdWasm(t: Tensor, rowAxes: ReadonlyArray&lt;number&gt;, opts?: TensorSvdOpts): Promise&lt;TensorSvdResult&gt;</div>
   </div>
 </div>
 <div class="func-card" id="tensorSymbol" data-name="tensorsymbol">
-  <div class="func-name">tensorSymbol</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/tensorSymbol.html">tensorSymbol</a></div>
+  <div class="func-desc">Creates a named symbolic tensor with specified dimensions and an optional symmetry declaration.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(name: string, dims: ReadonlyArray&lt;number&gt;, symmetry?: TensorSymmetrySpec): TensorSymbolExpr</div>
+    <div class="example">tensorSymbol(name: string, dims: ReadonlyArray&lt;number&gt;, symmetry?: TensorSymmetrySpec): TensorSymbolExpr</div>
   </div>
 </div>
 <div class="func-card" id="tensorSymmetry" data-name="tensorsymmetry">
-  <div class="func-name">tensorSymmetry</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/tensorSymmetry.html">tensorSymmetry</a></div>
+  <div class="func-desc">Detects symmetries among a tensor’s slots or reads the symmetry declared by a symbolic tensor.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(input: Tensor | { readonly symmetry?: TensorSymmetrySpec; readonly kind?: string; }, opts?: TensorSymmetryOptions): TensorSymmetrySpec</div>
+    <div class="example">tensorSymmetry(input: Tensor | { readonly symmetry?: TensorSymmetrySpec; readonly kind?: string; }, opts?: TensorSymmetryOptions): TensorSymmetrySpec</div>
   </div>
 </div>
 <div class="func-card" id="tensorTranspose" data-name="tensortranspose">
-  <div class="func-name"><a href="../reference/functions/assembly/ops/n-v/tensorTranspose.html">tensorTranspose</a></div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/tensorTranspose.html">tensorTranspose</a></div>
+  <div class="func-desc">Permute the axes of a tensor according to the specified ordering.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(input: Tensor, perm?: ReadonlyArray&lt;number&gt;, opts?: TensorTransposeOptions): Tensor</div>
+    <div class="example">tensorTranspose(input: Tensor, perm?: ReadonlyArray&lt;number&gt;, opts?: TensorTransposeOptions): Tensor</div>
   </div>
 </div>
 <div class="func-card" id="zeroSymmetric" data-name="zerosymmetric">
-  <div class="func-name">zeroSymmetric</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/zeroSymmetric-2.html">zeroSymmetric</a></div>
+  <div class="func-desc">Creates a ZeroSymmetric descriptor declaring that every component of a tensor vanishes.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">(slots?: ReadonlyArray&lt;number&gt;): ZeroSymmetric</div>
+    <div class="example">zeroSymmetric(slots?: ReadonlyArray&lt;number&gt;): ZeroSymmetric</div>
   </div>
 </div>
 <div class="func-card" id="ZeroSymmetric" data-name="zerosymmetric">
-  <div class="func-name">ZeroSymmetric</div>
-  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/tensor/exports/ZeroSymmetric.html">ZeroSymmetric</a></div>
+  <div class="func-desc">Represents the symmetry condition that every tensor component is identically zero.</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">new (slots?: ReadonlyArray&lt;number&gt;)</div>
+    <div class="example">new ZeroSymmetric(slots?: ReadonlyArray&lt;number&gt;)</div>
   </div>
 </div>
 
