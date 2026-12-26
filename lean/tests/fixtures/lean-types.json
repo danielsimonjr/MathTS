@@ -1,0 +1,976 @@
+{
+  "schemaVersion": 1,
+  "leanVersion": "4.37.1",
+  "declarations": [
+    {
+      "type": {
+        "text": "Type",
+        "tag": "unsupported"
+      },
+      "status": "unchecked",
+      "position": {
+        "line": 3,
+        "column": 10
+      },
+      "name": "TypeFixture.Packet",
+      "module": "TypeFixture",
+      "kind": "structure",
+      "isInstance": false,
+      "fields": ["count", "delta", "scale", "name", "symbol", "active"],
+      "equations": null,
+      "equationReason": "no usable definition",
+      "doc": null,
+      "dependencies": ["TypeFixture.Packet.mk"],
+      "constructors": ["TypeFixture.Packet.mk"],
+      "computability": "unknown",
+      "axioms": []
+    },
+    {
+      "type": {
+        "tag": "forall",
+        "name": "count",
+        "implicit": false,
+        "id": 0,
+        "hypothesis": false,
+        "domain": {
+          "tag": "const",
+          "name": "Nat"
+        },
+        "body": {
+          "tag": "forall",
+          "name": "delta",
+          "implicit": false,
+          "id": 1,
+          "hypothesis": false,
+          "domain": {
+            "tag": "const",
+            "name": "Int"
+          },
+          "body": {
+            "tag": "forall",
+            "name": "scale",
+            "implicit": false,
+            "id": 2,
+            "hypothesis": false,
+            "domain": {
+              "tag": "const",
+              "name": "Rat"
+            },
+            "body": {
+              "tag": "forall",
+              "name": "name",
+              "implicit": false,
+              "id": 3,
+              "hypothesis": false,
+              "domain": {
+                "tag": "const",
+                "name": "String"
+              },
+              "body": {
+                "tag": "forall",
+                "name": "symbol",
+                "implicit": false,
+                "id": 4,
+                "hypothesis": false,
+                "domain": {
+                  "tag": "const",
+                  "name": "Char"
+                },
+                "body": {
+                  "tag": "forall",
+                  "name": "active",
+                  "implicit": false,
+                  "id": 5,
+                  "hypothesis": false,
+                  "domain": {
+                    "tag": "const",
+                    "name": "Bool"
+                  },
+                  "body": {
+                    "tag": "const",
+                    "name": "TypeFixture.Packet"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "status": "unchecked",
+      "position": {
+        "line": 3,
+        "column": 10
+      },
+      "name": "TypeFixture.Packet.mk",
+      "module": "TypeFixture",
+      "kind": "other",
+      "isInstance": false,
+      "fields": [],
+      "equations": null,
+      "equationReason": "no usable definition",
+      "doc": null,
+      "dependencies": [
+        "Bool",
+        "Char",
+        "Int",
+        "Nat",
+        "Rat",
+        "String",
+        "TypeFixture.Packet",
+        "TypeFixture.Packet.mk"
+      ],
+      "constructors": [],
+      "computability": "unknown",
+      "axioms": []
+    },
+    {
+      "type": {
+        "text": "Type",
+        "tag": "unsupported"
+      },
+      "status": "unchecked",
+      "position": {
+        "line": 11,
+        "column": 10
+      },
+      "name": "TypeFixture.Event",
+      "module": "TypeFixture",
+      "kind": "inductive",
+      "isInstance": false,
+      "fields": [],
+      "equations": null,
+      "equationReason": "no usable definition",
+      "doc": null,
+      "dependencies": [
+        "TypeFixture.Event.empty",
+        "TypeFixture.Event.packet",
+        "TypeFixture.Event.update"
+      ],
+      "constructors": [
+        "TypeFixture.Event.empty",
+        "TypeFixture.Event.packet",
+        "TypeFixture.Event.update"
+      ],
+      "computability": "unknown",
+      "axioms": []
+    },
+    {
+      "type": {
+        "tag": "const",
+        "name": "TypeFixture.Event"
+      },
+      "status": "unchecked",
+      "position": {
+        "line": 12,
+        "column": 4
+      },
+      "name": "TypeFixture.Event.empty",
+      "module": "TypeFixture",
+      "kind": "other",
+      "isInstance": false,
+      "fields": [],
+      "equations": null,
+      "equationReason": "no usable definition",
+      "doc": null,
+      "dependencies": ["TypeFixture.Event", "TypeFixture.Event.empty"],
+      "constructors": [],
+      "computability": "unknown",
+      "axioms": []
+    },
+    {
+      "type": {
+        "tag": "forall",
+        "name": "data",
+        "implicit": false,
+        "id": 6,
+        "hypothesis": false,
+        "domain": {
+          "tag": "const",
+          "name": "TypeFixture.Packet"
+        },
+        "body": {
+          "tag": "const",
+          "name": "TypeFixture.Event"
+        }
+      },
+      "status": "unchecked",
+      "position": {
+        "line": 13,
+        "column": 4
+      },
+      "name": "TypeFixture.Event.packet",
+      "module": "TypeFixture",
+      "kind": "other",
+      "isInstance": false,
+      "fields": [],
+      "equations": null,
+      "equationReason": "no usable definition",
+      "doc": null,
+      "dependencies": ["TypeFixture.Event", "TypeFixture.Packet", "TypeFixture.Event.packet"],
+      "constructors": [],
+      "computability": "unknown",
+      "axioms": []
+    },
+    {
+      "type": {
+        "tag": "forall",
+        "name": "index",
+        "implicit": false,
+        "id": 7,
+        "hypothesis": false,
+        "domain": {
+          "tag": "app",
+          "resultType": "Type",
+          "name": "Fin",
+          "implicit": [false],
+          "argumentTypes": ["Nat"],
+          "args": [
+            {
+              "tag": "app",
+              "resultType": "Nat",
+              "name": "OfNat.ofNat",
+              "implicit": [true, false, true],
+              "argumentTypes": ["Type", "Nat", "OfNat Nat 17"],
+              "args": [
+                {
+                  "tag": "const",
+                  "name": "Nat"
+                },
+                {
+                  "value": "17",
+                  "tag": "nat"
+                },
+                {
+                  "tag": "app",
+                  "resultType": "OfNat Nat 17",
+                  "name": "instOfNatNat",
+                  "implicit": [false],
+                  "argumentTypes": ["Nat"],
+                  "args": [
+                    {
+                      "value": "17",
+                      "tag": "nat"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "body": {
+          "tag": "forall",
+          "name": "word",
+          "implicit": false,
+          "id": 8,
+          "hypothesis": false,
+          "domain": {
+            "tag": "app",
+            "resultType": "Type",
+            "name": "BitVec",
+            "implicit": [false],
+            "argumentTypes": ["Nat"],
+            "args": [
+              {
+                "tag": "app",
+                "resultType": "Nat",
+                "name": "OfNat.ofNat",
+                "implicit": [true, false, true],
+                "argumentTypes": ["Type", "Nat", "OfNat Nat 9"],
+                "args": [
+                  {
+                    "tag": "const",
+                    "name": "Nat"
+                  },
+                  {
+                    "value": "9",
+                    "tag": "nat"
+                  },
+                  {
+                    "tag": "app",
+                    "resultType": "OfNat Nat 9",
+                    "name": "instOfNatNat",
+                    "implicit": [false],
+                    "argumentTypes": ["Nat"],
+                    "args": [
+                      {
+                        "value": "9",
+                        "tag": "nat"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "body": {
+            "tag": "const",
+            "name": "TypeFixture.Event"
+          }
+        }
+      },
+      "status": "unchecked",
+      "position": {
+        "line": 14,
+        "column": 4
+      },
+      "name": "TypeFixture.Event.update",
+      "module": "TypeFixture",
+      "kind": "other",
+      "isInstance": false,
+      "fields": [],
+      "equations": null,
+      "equationReason": "no usable definition",
+      "doc": null,
+      "dependencies": [
+        "BitVec",
+        "Fin",
+        "Nat",
+        "instOfNatNat",
+        "OfNat.ofNat",
+        "TypeFixture.Event",
+        "TypeFixture.Event.update"
+      ],
+      "constructors": [],
+      "computability": "unknown",
+      "axioms": []
+    },
+    {
+      "type": {
+        "tag": "app",
+        "resultType": "Type",
+        "name": "Option",
+        "implicit": [false],
+        "argumentTypes": ["Type"],
+        "args": [
+          {
+            "tag": "app",
+            "resultType": "Type",
+            "name": "List",
+            "implicit": [false],
+            "argumentTypes": ["Type"],
+            "args": [
+              {
+                "tag": "app",
+                "resultType": "Type",
+                "name": "Array",
+                "implicit": [false],
+                "argumentTypes": ["Type"],
+                "args": [
+                  {
+                    "tag": "app",
+                    "resultType": "Type",
+                    "name": "Prod",
+                    "implicit": [false, false],
+                    "argumentTypes": ["Type", "Type"],
+                    "args": [
+                      {
+                        "tag": "const",
+                        "name": "TypeFixture.Event"
+                      },
+                      {
+                        "tag": "const",
+                        "name": "UInt64"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "status": "unchecked",
+      "position": {
+        "line": 16,
+        "column": 7
+      },
+      "name": "TypeFixture.envelope",
+      "module": "TypeFixture",
+      "kind": "opaque",
+      "isInstance": false,
+      "fields": [],
+      "equations": null,
+      "equationReason": "opaque",
+      "doc": null,
+      "dependencies": [
+        "Array",
+        "List",
+        "Option",
+        "Prod",
+        "UInt64",
+        "Option.none",
+        "TypeFixture.Event"
+      ],
+      "constructors": [],
+      "computability": "opaque",
+      "axioms": []
+    },
+    {
+      "type": {
+        "tag": "app",
+        "resultType": "Type",
+        "name": "Prod",
+        "implicit": [false, false],
+        "argumentTypes": ["Type", "Type"],
+        "args": [
+          {
+            "tag": "const",
+            "name": "UInt8"
+          },
+          {
+            "tag": "app",
+            "resultType": "Type",
+            "name": "Prod",
+            "implicit": [false, false],
+            "argumentTypes": ["Type", "Type"],
+            "args": [
+              {
+                "tag": "const",
+                "name": "UInt16"
+              },
+              {
+                "tag": "app",
+                "resultType": "Type",
+                "name": "Prod",
+                "implicit": [false, false],
+                "argumentTypes": ["Type", "Type"],
+                "args": [
+                  {
+                    "tag": "const",
+                    "name": "UInt32"
+                  },
+                  {
+                    "tag": "const",
+                    "name": "UInt64"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "status": "unchecked",
+      "position": {
+        "line": 17,
+        "column": 7
+      },
+      "name": "TypeFixture.words",
+      "module": "TypeFixture",
+      "kind": "opaque",
+      "isInstance": false,
+      "fields": [],
+      "equations": null,
+      "equationReason": "opaque",
+      "doc": null,
+      "dependencies": [
+        "Prod",
+        "UInt16",
+        "UInt32",
+        "UInt64",
+        "UInt8",
+        "OfNat.ofNat",
+        "Prod.mk",
+        "UInt16.instOfNat",
+        "UInt32.instOfNat",
+        "UInt64.instOfNat",
+        "UInt8.instOfNat"
+      ],
+      "constructors": [],
+      "computability": "opaque",
+      "axioms": []
+    },
+    {
+      "type": {
+        "tag": "app",
+        "resultType": "Type",
+        "name": "Prod",
+        "implicit": [false, false],
+        "argumentTypes": ["Type", "Type"],
+        "args": [
+          {
+            "tag": "const",
+            "name": "Int8"
+          },
+          {
+            "tag": "app",
+            "resultType": "Type",
+            "name": "Prod",
+            "implicit": [false, false],
+            "argumentTypes": ["Type", "Type"],
+            "args": [
+              {
+                "tag": "const",
+                "name": "Int16"
+              },
+              {
+                "tag": "app",
+                "resultType": "Type",
+                "name": "Prod",
+                "implicit": [false, false],
+                "argumentTypes": ["Type", "Type"],
+                "args": [
+                  {
+                    "tag": "const",
+                    "name": "Int32"
+                  },
+                  {
+                    "tag": "const",
+                    "name": "Int64"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "status": "unchecked",
+      "position": {
+        "line": 18,
+        "column": 7
+      },
+      "name": "TypeFixture.signed",
+      "module": "TypeFixture",
+      "kind": "opaque",
+      "isInstance": false,
+      "fields": [],
+      "equations": null,
+      "equationReason": "opaque",
+      "doc": null,
+      "dependencies": [
+        "Int16",
+        "Int32",
+        "Int64",
+        "Int8",
+        "Prod",
+        "Int16.instOfNat",
+        "Int32.instOfNat",
+        "Int64.instOfNat",
+        "Int8.instOfNat",
+        "OfNat.ofNat",
+        "Prod.mk"
+      ],
+      "constructors": [],
+      "computability": "opaque",
+      "axioms": []
+    },
+    {
+      "type": {
+        "tag": "forall",
+        "name": "x",
+        "implicit": false,
+        "id": 9,
+        "hypothesis": false,
+        "domain": {
+          "tag": "app",
+          "resultType": "Type",
+          "name": "Subtype",
+          "implicit": [true, false],
+          "argumentTypes": ["Type", "Nat → Prop"],
+          "args": [
+            {
+              "tag": "const",
+              "name": "Nat"
+            },
+            {
+              "tag": "lambda",
+              "name": "n",
+              "implicit": false,
+              "id": 10,
+              "hypothesis": false,
+              "domain": {
+                "tag": "const",
+                "name": "Nat"
+              },
+              "body": {
+                "tag": "app",
+                "resultType": "Prop",
+                "name": "LT.lt",
+                "implicit": [true, true, false, false],
+                "argumentTypes": ["Type", "LT Nat", "Nat", "Nat"],
+                "args": [
+                  {
+                    "tag": "const",
+                    "name": "Nat"
+                  },
+                  {
+                    "tag": "const",
+                    "name": "instLTNat"
+                  },
+                  {
+                    "tag": "var",
+                    "id": 10
+                  },
+                  {
+                    "tag": "app",
+                    "resultType": "Nat",
+                    "name": "OfNat.ofNat",
+                    "implicit": [true, false, true],
+                    "argumentTypes": ["Type", "Nat", "OfNat Nat 8"],
+                    "args": [
+                      {
+                        "tag": "const",
+                        "name": "Nat"
+                      },
+                      {
+                        "value": "8",
+                        "tag": "nat"
+                      },
+                      {
+                        "tag": "app",
+                        "resultType": "OfNat Nat 8",
+                        "name": "instOfNatNat",
+                        "implicit": [false],
+                        "argumentTypes": ["Nat"],
+                        "args": [
+                          {
+                            "value": "8",
+                            "tag": "nat"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "body": {
+          "tag": "const",
+          "name": "Bool"
+        }
+      },
+      "status": "unchecked",
+      "position": {
+        "line": 19,
+        "column": 7
+      },
+      "name": "TypeFixture.restricted",
+      "module": "TypeFixture",
+      "kind": "opaque",
+      "isInstance": false,
+      "fields": [],
+      "equations": null,
+      "equationReason": "opaque",
+      "doc": null,
+      "dependencies": [
+        "Bool",
+        "Nat",
+        "Subtype",
+        "instBEqOfDecidableEq",
+        "instDecidableEqNat",
+        "instLTNat",
+        "instOfNatNat",
+        "BEq.beq",
+        "LT.lt",
+        "OfNat.ofNat",
+        "Subtype.val"
+      ],
+      "constructors": [],
+      "computability": "opaque",
+      "axioms": []
+    },
+    {
+      "type": {
+        "tag": "forall",
+        "name": "x",
+        "implicit": false,
+        "id": 11,
+        "hypothesis": false,
+        "domain": {
+          "tag": "app",
+          "resultType": "Type",
+          "name": "Fin",
+          "implicit": [false],
+          "argumentTypes": ["Nat"],
+          "args": [
+            {
+              "tag": "app",
+              "resultType": "Nat",
+              "name": "OfNat.ofNat",
+              "implicit": [true, false, true],
+              "argumentTypes": ["Type", "Nat", "OfNat Nat 0"],
+              "args": [
+                {
+                  "tag": "const",
+                  "name": "Nat"
+                },
+                {
+                  "value": "0",
+                  "tag": "nat"
+                },
+                {
+                  "tag": "app",
+                  "resultType": "OfNat Nat 0",
+                  "name": "instOfNatNat",
+                  "implicit": [false],
+                  "argumentTypes": ["Nat"],
+                  "args": [
+                    {
+                      "value": "0",
+                      "tag": "nat"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "body": {
+          "tag": "const",
+          "name": "Bool"
+        }
+      },
+      "status": "unchecked",
+      "position": {
+        "line": 20,
+        "column": 7
+      },
+      "name": "TypeFixture.impossible",
+      "module": "TypeFixture",
+      "kind": "opaque",
+      "isInstance": false,
+      "fields": [],
+      "equations": null,
+      "equationReason": "opaque",
+      "doc": null,
+      "dependencies": ["Bool", "Fin", "Nat", "instOfNatNat", "Bool.false", "OfNat.ofNat"],
+      "constructors": [],
+      "computability": "opaque",
+      "axioms": []
+    },
+    {
+      "type": {
+        "tag": "app",
+        "resultType": "Type",
+        "name": "BitVec",
+        "implicit": [false],
+        "argumentTypes": ["Nat"],
+        "args": [
+          {
+            "tag": "app",
+            "resultType": "Nat",
+            "name": "OfNat.ofNat",
+            "implicit": [true, false, true],
+            "argumentTypes": ["Type", "Nat", "OfNat Nat 0"],
+            "args": [
+              {
+                "tag": "const",
+                "name": "Nat"
+              },
+              {
+                "value": "0",
+                "tag": "nat"
+              },
+              {
+                "tag": "app",
+                "resultType": "OfNat Nat 0",
+                "name": "instOfNatNat",
+                "implicit": [false],
+                "argumentTypes": ["Nat"],
+                "args": [
+                  {
+                    "value": "0",
+                    "tag": "nat"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "status": "unchecked",
+      "position": {
+        "line": 21,
+        "column": 7
+      },
+      "name": "TypeFixture.zero",
+      "module": "TypeFixture",
+      "kind": "opaque",
+      "isInstance": false,
+      "fields": [],
+      "equations": null,
+      "equationReason": "opaque",
+      "doc": null,
+      "dependencies": ["BitVec", "Nat", "instOfNatNat", "BitVec.instOfNat", "OfNat.ofNat"],
+      "constructors": [],
+      "computability": "opaque",
+      "axioms": []
+    },
+    {
+      "type": {
+        "tag": "app",
+        "resultType": "Type",
+        "name": "Option",
+        "implicit": [false],
+        "argumentTypes": ["Type"],
+        "args": [
+          {
+            "tag": "app",
+            "resultType": "Type",
+            "name": "Option",
+            "implicit": [false],
+            "argumentTypes": ["Type"],
+            "args": [
+              {
+                "tag": "const",
+                "name": "Bool"
+              }
+            ]
+          }
+        ]
+      },
+      "status": "unchecked",
+      "position": {
+        "line": 22,
+        "column": 7
+      },
+      "name": "TypeFixture.nested",
+      "module": "TypeFixture",
+      "kind": "opaque",
+      "isInstance": false,
+      "fields": [],
+      "equations": null,
+      "equationReason": "opaque",
+      "doc": null,
+      "dependencies": ["Bool", "Option", "Option.none", "Option.some"],
+      "constructors": [],
+      "computability": "opaque",
+      "axioms": []
+    },
+    {
+      "type": {
+        "tag": "forall",
+        "name": "n",
+        "implicit": false,
+        "id": 12,
+        "hypothesis": false,
+        "domain": {
+          "tag": "const",
+          "name": "Nat"
+        },
+        "body": {
+          "tag": "forall",
+          "name": "x",
+          "implicit": false,
+          "id": 13,
+          "hypothesis": false,
+          "domain": {
+            "tag": "app",
+            "resultType": "Type",
+            "name": "Fin",
+            "implicit": [false],
+            "argumentTypes": ["Nat"],
+            "args": [
+              {
+                "tag": "var",
+                "id": 12
+              }
+            ]
+          },
+          "body": {
+            "tag": "const",
+            "name": "Nat"
+          }
+        }
+      },
+      "status": "unchecked",
+      "position": {
+        "line": 23,
+        "column": 7
+      },
+      "name": "TypeFixture.dependent",
+      "module": "TypeFixture",
+      "kind": "opaque",
+      "isInstance": false,
+      "fields": [],
+      "equations": null,
+      "equationReason": "opaque",
+      "doc": null,
+      "dependencies": ["Fin", "Nat", "Fin.val"],
+      "constructors": [],
+      "computability": "opaque",
+      "axioms": []
+    },
+    {
+      "type": {
+        "text": "Type",
+        "tag": "unsupported"
+      },
+      "status": "unchecked",
+      "position": {
+        "line": 24,
+        "column": 10
+      },
+      "name": "TypeFixture.Loop",
+      "module": "TypeFixture",
+      "kind": "inductive",
+      "isInstance": false,
+      "fields": [],
+      "equations": null,
+      "equationReason": "no usable definition",
+      "doc": null,
+      "dependencies": ["TypeFixture.Loop.next", "TypeFixture.Loop.stop"],
+      "constructors": ["TypeFixture.Loop.stop", "TypeFixture.Loop.next"],
+      "computability": "unknown",
+      "axioms": []
+    },
+    {
+      "type": {
+        "tag": "const",
+        "name": "TypeFixture.Loop"
+      },
+      "status": "unchecked",
+      "position": {
+        "line": 25,
+        "column": 4
+      },
+      "name": "TypeFixture.Loop.stop",
+      "module": "TypeFixture",
+      "kind": "other",
+      "isInstance": false,
+      "fields": [],
+      "equations": null,
+      "equationReason": "no usable definition",
+      "doc": null,
+      "dependencies": ["TypeFixture.Loop", "TypeFixture.Loop.stop"],
+      "constructors": [],
+      "computability": "unknown",
+      "axioms": []
+    },
+    {
+      "type": {
+        "tag": "forall",
+        "name": "prev",
+        "implicit": false,
+        "id": 14,
+        "hypothesis": false,
+        "domain": {
+          "tag": "const",
+          "name": "TypeFixture.Loop"
+        },
+        "body": {
+          "tag": "const",
+          "name": "TypeFixture.Loop"
+        }
+      },
+      "status": "unchecked",
+      "position": {
+        "line": 26,
+        "column": 4
+      },
+      "name": "TypeFixture.Loop.next",
+      "module": "TypeFixture",
+      "kind": "other",
+      "isInstance": false,
+      "fields": [],
+      "equations": null,
+      "equationReason": "no usable definition",
+      "doc": null,
+      "dependencies": ["TypeFixture.Loop", "TypeFixture.Loop.next"],
+      "constructors": [],
+      "computability": "unknown",
+      "axioms": []
+    }
+  ]
+}

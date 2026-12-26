@@ -11,7 +11,8 @@
  * center-radius round trip also assumes an exact subtraction residual.
  * The comparison hypotheses are tested on selected binary64 inputs.
  *
- * Enclosure for `exp`, `log` and integer `pow` requires the engine's
+ * For `exp`, `log` and nonzero integer `pow` the widening runs twice.
+ * Enclosure for these operations still requires the engine's
  * `Math.exp`, `Math.log` and `**` errors to fit inside those margins.
  * ECMAScript provides no such error bound.
  *
@@ -53,6 +54,12 @@ function outward(lo: number, hi: number): Interval {
   const loOut = Number.isNaN(lo) ? -Infinity : stepDown(Math.min(lo, Number.MAX_VALUE));
   const hiOut = Number.isNaN(hi) ? Infinity : stepUp(Math.max(hi, -Number.MAX_VALUE));
   return new Interval(loOut, hiOut);
+}
+
+/** Apply a second margin to library functions without an ECMAScript accuracy bound. */
+function outwardEngine(lo: number, hi: number): Interval {
+  const first = outward(lo, hi);
+  return new Interval(stepDown(first.lo), stepUp(first.hi));
 }
 
 /** Endpoint product. `0 * Infinity` is 0: every real number times 0 is 0. */
@@ -186,7 +193,7 @@ export class Interval {
 
   /** Exponential, monotonic-increasing over all reals. */
   exp(): Interval {
-    return outward(Math.exp(this.lo), Math.exp(this.hi));
+    return outwardEngine(Math.exp(this.lo), Math.exp(this.hi));
   }
 
   /**
@@ -197,7 +204,7 @@ export class Interval {
     if (this.lo <= 0) {
       throw new Error('Interval.log: interval must be strictly positive');
     }
-    return outward(Math.log(this.lo), Math.log(this.hi));
+    return outwardEngine(Math.log(this.lo), Math.log(this.hi));
   }
 
   /**
@@ -210,8 +217,8 @@ export class Interval {
    *   magnitude, toward zero), so `[hi^n, lo^n]`.
    * - `n` even, interval spans zero: the minimum is `0` (attained at `x=0`)
    *   and the maximum is `max(|lo|, |hi|)^n`.
-   * - `n` negative: computed as the reciprocal of `pow(-n)`; throws if that
-   *   positive-power interval contains zero (division by zero).
+   * - `n` negative: evaluate both endpoints directly and take their extrema.
+   *   Throws when the input interval contains zero.
    * - `n = 0`: `[1, 1]` for every interval.
    *
    * Throws if `n` is not an integer.
@@ -224,24 +231,26 @@ export class Interval {
       return outward(1, 1);
     }
     if (n < 0) {
-      const positivePow = this.pow(-n);
-      if (positivePow.contains(0)) {
+      if (this.contains(0)) {
         throw new Error('Interval.pow: cannot invert an interval containing zero');
       }
-      return outward(1 / positivePow.hi, 1 / positivePow.lo);
+      // An intermediate positive power may underflow and create a spurious zero.
+      const a = this.lo ** n;
+      const b = this.hi ** n;
+      return outwardEngine(Math.min(a, b), Math.max(a, b));
     }
     const isOdd = n % 2 !== 0;
     if (isOdd) {
-      return outward(this.lo ** n, this.hi ** n);
+      return outwardEngine(this.lo ** n, this.hi ** n);
     }
     if (this.lo >= 0) {
-      return outward(this.lo ** n, this.hi ** n);
+      return outwardEngine(this.lo ** n, this.hi ** n);
     }
     if (this.hi <= 0) {
-      return outward(this.hi ** n, this.lo ** n);
+      return outwardEngine(this.hi ** n, this.lo ** n);
     }
     const maxAbs = Math.max(Math.abs(this.lo), Math.abs(this.hi));
-    return outward(0, maxAbs ** n);
+    return outwardEngine(0, maxAbs ** n);
   }
 }
 

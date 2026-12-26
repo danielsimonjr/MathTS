@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 // A mismatch calls for review of the corresponding Lean model and comparisons.
 const files = {
   'functions/src/numeric/elementwise-and-fitting/interval.ts':
-    '9289830471499808d8d5655f7948975b8d5f350b5152fbc13f9182228671f062',
+    '938414ea756bc42deae55e6fde03cb8b370c0bbe7186b7098c5d74b5e8a43b6a',
   'core/src/numeric/stable.ts': 'b4739fb6a59292e579db19a8f10a16a4e5d6c3743eb7cc2647ad54afde79b531',
   'core/src/types/bigint-gcd.ts':
     '05b3d28a8b849620b3d882a98697daa30afa48be73ab34794d031613fecff2fe',

@@ -76,27 +76,36 @@ licences. This catalogue is independent of the fixture checks.
 
 `translateLeanDefinitions(json, { repository, commit, license })` returns
 TypeScript source and a map of exported names. Review the source before
-using it. The library never evaluates generated code. The 14 fixture functions
-are **translated and tested** against 161 results computed by Lean.
+using it. The library never evaluates generated code. The 25 fixture functions
+are **translated and tested** against 416 results computed by Lean.
+These comparisons establish agreement only on the sampled inputs.
 
 - Nat and Int use bigint, with saturating Nat subtraction, Euclidean Int
-  division and Lean's zero-divisor conventions. Boolean conjunction and
-  simple Nat comparisons between parameters are also supported.
+  division and Lean's zero-divisor conventions. Boolean conjunction is supported.
+- Nat and Int hypotheses can compare parameters and nonnegative literals
+  using `<`, `≤`, `=` or `≠`. A failed hypothesis throws before evaluation.
+  Ordinary `if` expressions support the first three relations with standard
+  decision procedures. Only the selected arm executes. For example, `clampI`
+  checks that the bounds are ordered before choosing a bound or the input.
+  Dependent conditionals and custom decision procedures are unsupported.
 - Rat uses `Fraction` from `@danielsimonjr/mathts-core` for addition,
   subtraction, multiplication and division. Generated division returns
   zero at a zero divisor. Direct `Fraction.divide` still throws there.
 - Fin with a literal bound uses bigint, rejects inputs outside the
   half-open interval from zero to that bound, and reduces sums, differences
   and products exactly. The guard for Fin 0 rejects every input.
-- For unary Nat recursion, the extractor must supply a zero equation and
+- For recursion over Nat, the extractor must supply a zero equation and
   a successor equation. Calls in the successor step must use the immediate
-  predecessor. The translation uses a loop with one accumulator. Runtime
+  predecessor. The supported signatures are `Nat → Nat` and `Rat → Nat → Rat`.
+  The latter must preserve the rational parameter at every step. For example,
+  `qInt` sums the first five powers starting at exponent zero for input
+  `(2/3, 5)`, giving exactly `211/81`. The translation uses a loop with one accumulator. Runtime
   grows with the input and the cost of each arithmetic step.
 
 For an extraction containing only Nat equality theorems, pass `'tests'`
 as the third argument to generate property checks. Each exported check
 draws 128 samples from seed 3046, discards those violating supported
-strict inequalities between Nat variables, and returns the checked and
+Nat comparisons, and returns the checked and
 discarded counts. It throws on a mismatch or an entirely discarded sample.
 The guarded commutativity fixture checks 65 inputs and discards 63 in
 both Lean and TypeScript. These samples give no general proof. No rewrite

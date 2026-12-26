@@ -93,3 +93,13 @@ nonempty and at most 128 by 128. The operation table handles selected
 instances only. General compiler instance selection and automatic
 translation of arbitrary Mathlib bodies remain unsupported. Callbacks
 must be trusted functions. No text in extraction data is executed.
+
+### Measured result
+
+The [hosted full-cache run](https://github.com/danielsimonjr/MathTS/actions/runs/51984683609/job/160728947738)
+took 64.629 seconds to retrieve the cache. Scratch allocation reached
+8,740,732,928 bytes. The reader stage took 4.706 seconds including the
+eight finite operation checks. The complete Polynomial document occupied
+11,312 bytes. The definition type took 482 bytes and its equations
+3,129 bytes when minified. The theorem type took 3,127 bytes and had no
+executable equations. These specific examples fit the 2 MiB output limit.

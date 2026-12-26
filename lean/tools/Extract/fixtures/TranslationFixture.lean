@@ -21,6 +21,39 @@ def tri : Nat → Nat
   | n + 1 => tri n + (n + 1)
 theorem natSwap (x y : Nat) (_h : x < y) : x + y = y + x := Nat.add_comm x y
 
+def clampI (lo hi x : Int) (_h : lo ≤ hi) : Int :=
+  if x < lo then lo else if hi < x then hi else x
+
+def natDistance (x y : Nat) : Nat := if x ≤ y then y - x else x - y
+
+def natSafe (x y : Nat) : Nat := if y = 0 then x else x / y
+
+def descending (x y : Int) (_h : y < x) : Int := x - y
+def guardedDiv (x y : Int) (_h : y ≠ 0) : Int := x / y
+
+def piecewise (x y : Int) : Bool := if x ≤ y then true else false
+
+def ratWhen (x y : Rat) (n : Nat) : Rat := if n = 0 then x else x / y
+
+def qInt (q : Rat) : Nat → Rat
+  | 0 => 0
+  | n + 1 => 1 + q * qInt q n
+
+def earlier (x y : Nat) : Bool := if x < y then true else false
+def mismatch (x y : Int) : Nat := if x = y then 0 else 1
+def natGuarded (x y : Nat) (_h : x ≤ y) : Nat := y - x
+
+theorem qInt_geom (q : Rat) (n : Nat) (hq : q ≠ 1) :
+    qInt q n = (q ^ n - 1) / (q - 1) := by
+  have h : qInt q n * (q - 1) = q ^ n - 1 := by
+    induction n with
+    | zero => simp [qInt]; grind
+    | succ n ih =>
+      rw [qInt, Rat.pow_succ]
+      grind
+  have hn : q - 1 ≠ 0 := by grind
+  rw [← h, Rat.mul_div_cancel hn]
+
 end LeanTranslation
 
 open Lean LeanTranslation
@@ -76,4 +109,35 @@ def main : IO Unit := do
       unless x + y == y + x do throw (IO.userError "swap failed")
       checked := checked + 1
   rows := rows.push (row "natSwap" "3046" "128" (toString checked ++ "/" ++ toString (128-checked)))
+  let mut rng : Nat := 3046
+  let mut pairs : Array (Int × Int) := #[(0,0), (-7,3), (7,-3), (-7,-3),
+    (9007199254741001,3), (-9007199254741001,0), (0,9007199254741001)]
+  for _ in [:14] do
+    rng := (1664525 * rng + 1013904223) % 4294967296
+    let x := Int.ofNat (rng % 101) - 50
+    rng := (1664525 * rng + 1013904223) % 4294967296
+    pairs := pairs.push (x, Int.ofNat (rng % 101) - 50)
+  for (x,y) in pairs do
+    let n := x.natAbs
+    let m := y.natAbs
+    rows := rows.push (row "natDistance" n m (natDistance n m))
+    rows := rows.push (row "natSafe" n m (natSafe n m))
+    rows := rows.push (row "earlier" (toString n) (toString m) (toString (earlier n m)))
+    rows := rows.push (row "mismatch" (toString x) (toString y) (toString (mismatch x y)))
+    if h : n ≤ m then rows := rows.push (row "natGuarded" n m (natGuarded n m h))
+    rows := rows.push (row "piecewise" (toString x) (toString y) (toString (piecewise x y)))
+    if h : y < x then rows := rows.push (row "descending" x y (descending x y h))
+    if h : y ≠ 0 then rows := rows.push (row "guardedDiv" x y (guardedDiv x y h))
+    if h : x ≤ y then
+      for z in [x-1,x,y,y+1,0] do
+        rows := rows.push (Json.mkObj [("name", toJson "LeanTranslation.clampI"),
+          ("args", toJson [toString x, toString y, toString z]),
+          ("value", toJson (toString (clampI x y z h)))])
+  let frac := fun (r : Rat) => toString r.num ++ "/" ++ toString r.den
+  for (x,y) in ([(2/3,-1/7), (1,1), (0,0), (-5/9,0), (9007199254740997/11,1)] : List (Rat × Rat)) do
+    for n in [0,1,2,5,12] do
+      rows := rows.push (Json.mkObj [("name", toJson "LeanTranslation.ratWhen"),
+        ("args", toJson [frac x, frac y, toString n]),
+        ("value", toJson (frac (ratWhen x y n)))])
+      rows := rows.push (row "qInt" (frac x) (toString n) (frac (qInt x n)))
   IO.println (Json.arr rows).compress

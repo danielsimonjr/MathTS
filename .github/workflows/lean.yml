@@ -147,6 +147,7 @@ jobs:
           node --test tools/test/simplify-rules.test.mjs
           node --test lean/scripts/check-private-consumer.mjs
           node lean/tools/mathlib-spike/check-finite.mjs
+          node lean/tools/quantum/verify.mjs
           bwrap --unshare-all --clearenv --die-with-parent --new-session \
             --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64 \
             --proc /proc --dev /dev --tmpfs /tmp --setenv HOME /tmp \
@@ -157,7 +158,7 @@ jobs:
               /bun lean/tools/check-structured.ts
               /bun lean/tools/check-chunk-model.ts
               mkdir -p /tmp/MathTS/Num
-              for module in Fraction Euclid FractionConversion Stable Interval IntervalRounding IntervalSpacing; do
+              for module in Fraction Euclid FractionConversion Stable Interval IntervalRounding IntervalSpacing IntervalProduct; do
                 (cd lean/lake && LEAN_PATH=/tmp lean -o "/tmp/MathTS/Num/$module.olean" "MathTS/Num/$module.lean")
               done
               LEAN_PATH=/tmp /bun lean/tools/check-fractions.ts
@@ -177,6 +178,7 @@ jobs:
           node lean/scripts/api.mjs
           node lean/tools/Extract/statements.mjs
           node lean/tools/Extract/check-rule.mjs
+          node lean/tools/Extract/check-types.mjs --live
           node lean/tools/Outline/check.mjs --live
       - name: Compare binary64 arithmetic with the logical Lean model
         env:

@@ -154,6 +154,28 @@ function unaryNat(e: LeanExpression, name: string) {
   return e.args[0];
 }
 
+function recursionIndex(e: LeanExpression, name: string, coefficient: number | undefined) {
+  if (coefficient === undefined) return unaryNat(e, name);
+  check(
+    e.tag === 'app' &&
+      e.name === name &&
+      e.resultType === 'Rat' &&
+      e.implicit.join() === 'false,false' &&
+      e.argumentTypes.join() === 'Rat,Nat' &&
+      e.args[0].tag === 'var' &&
+      e.args[0].id === coefficient,
+    'recursion must keep the Rat parameter'
+  );
+  return e.args[1];
+}
+
+const relations = new Map([
+  ['LT.lt', '<'],
+  ['LE.le', '<='],
+  ['Eq', '==='],
+  ['Ne', '!=='],
+]);
+
 function translate(
   d: LeanDeclaration,
   exportName: string,
@@ -161,7 +183,7 @@ function translate(
   tests: boolean
 ): string {
   let type = d.type;
-  let predecessor: number | undefined;
+  let recursion: { predecessor: number; coefficient?: number } | undefined;
   const scope = new Map<number, { name: string; type: Scalar }>();
   const params: string[] = [],
     body: string[] = [];
@@ -185,13 +207,49 @@ function translate(
       e.tag === 'app' || e.tag === 'const' ? e.name : e.tag
     );
     const a = e.args;
-    if (predecessor !== undefined && e.name === d.name) {
-      const x = unaryNat(e, d.name);
+    if (recursion && e.name === d.name) {
+      const x = recursionIndex(e, d.name, recursion.coefficient);
       check(
-        t === 'Nat' && x.tag === 'var' && x.id === predecessor,
+        t === (recursion.coefficient === undefined ? 'Nat' : 'Rat') &&
+          x.tag === 'var' &&
+          x.id === recursion.predecessor,
         'expected recursion on the predecessor'
       );
       return 'acc';
+    }
+    if (e.name === 'ite') {
+      check(
+        e.implicit.join() === 'true,false,true,false,false' &&
+          scalar(a[0]) === t &&
+          e.argumentTypes[1] === 'Prop' &&
+          e.argumentTypes[2] === (a[2].tag === 'app' ? a[2].resultType : '') &&
+          e.argumentTypes[3] === t &&
+          e.argumentTypes[4] === t,
+        'ill-typed conditional'
+      );
+      const condition = guard(a[1], a[2]);
+      const name = 'v' + next++;
+      // Generate the operations for each arm inside its branch. An inactive division
+      // or large multiplication must never run while computing the condition.
+      function branch(expr: LeanExpression): string[] {
+        const start = body.length;
+        const value = term(expr, t);
+        return [
+          ...body.splice(start).map((line) => '  ' + line),
+          '    ' + name + ' = ' + value + ';',
+        ];
+      }
+      const left = branch(a[3]),
+        right = branch(a[4]);
+      body.push(
+        '  let ' + name + ': ' + tsType(t) + ';',
+        '  if (' + condition + ') {',
+        ...left,
+        '  } else {',
+        ...right,
+        '  }'
+      );
+      return name;
     }
     if (e.name === 'OfNat.ofNat' && (t === 'Nat' || t === 'Rat' || t === 'Int')) {
       const literal = numeral(e, t) + 'n';
@@ -260,19 +318,52 @@ function translate(
     }
     return emit(x + ' ' + op + ' ' + y);
   }
-  function guard(e: LeanExpression): string {
+  function guard(e: LeanExpression, decision?: LeanExpression): string {
     check(
       e.tag === 'app' &&
-        e.name === 'LT.lt' &&
         e.resultType === 'Prop' &&
-        e.implicit.join() === 'true,true,false,false' &&
-        constant(e.args[0], 'Nat') &&
-        constant(e.args[1], 'instLTNat') &&
-        e.args[2].tag === 'var' &&
-        e.args[3].tag === 'var',
-      'expected Nat comparison'
+        e.args[0]?.tag === 'const' &&
+        (e.args[0].name === 'Nat' || e.args[0].name === 'Int'),
+      'expected Nat comparison or Int comparison'
     );
-    return term(e.args[2], 'Nat') + ' < ' + term(e.args[3], 'Nat');
+    const t = e.args[0].name;
+    const op = relations.get(e.name);
+    check(op, 'unsupported comparison ' + e.name);
+    const ordered = op === '<' || op === '<=';
+    if (ordered) {
+      const inst = 'inst' + e.name.slice(0, 2) + t;
+      check(
+        e.implicit.join() === 'true,true,false,false' &&
+          constant(e.args[1], t === 'Nat' ? inst : 'Int.' + inst),
+        'expected Nat comparison or Int comparison'
+      );
+    } else check(e.implicit.join() === 'true,false,false', 'invalid equality operands');
+    check(e.argumentTypes.slice(-2).join() === t + ',' + t, 'comparison operand type');
+    function operand(a: LeanExpression) {
+      if (a.tag === 'var') return term(a, t);
+      return numeral(a, t) + 'n';
+    }
+    const [left, right] = e.args.slice(-2).map(operand);
+    if (decision) {
+      // The printed proposition is only metadata. Verify the actual decision
+      // procedure and its operands, including binder identity.
+      const expected = ordered
+        ? t + (op === '<' ? '.decLt' : '.decLe')
+        : t === 'Nat'
+          ? 'instDecidableEqNat'
+          : 'Int.instDecidableEq';
+      check(
+        op !== '!==' &&
+          decision.tag === 'app' &&
+          decision.name === expected &&
+          decision.implicit.join() === 'false,false' &&
+          decision.argumentTypes.join() === t + ',' + t &&
+          operand(decision.args[0]) === left &&
+          operand(decision.args[1]) === right,
+        'nonstandard comparison decision'
+      );
+    }
+    return left + ' ' + op + ' ' + right;
   }
   check(d.status === 'unchecked', d.name + ' needs a computable equation or an unchecked theorem');
   if (tests) {
@@ -317,37 +408,67 @@ function translate(
     d.name + ' needs a computable equation'
   );
   if (d.equations.length === 2) {
-    const [base, step] = d.equations;
+    let [base, step] = d.equations;
+    let coefficient: number | undefined, baseCoefficient: number | undefined;
+    // q : Rat is fixed across a primitive Nat recursion. The two equation
+    // lemmas bind it separately, so check each application against its own ID.
+    if (type.tag === 'forall' && constant(type.domain, 'Rat')) {
+      check(
+        !type.hypothesis &&
+          !type.implicit &&
+          base.tag === 'forall' &&
+          step.tag === 'forall' &&
+          [base, step].every((b) => !b.implicit && !b.hypothesis && constant(b.domain, 'Rat')),
+        'expected explicit Rat parameter'
+      );
+      baseCoefficient = base.id;
+      coefficient = step.id;
+      for (const id of [baseCoefficient, coefficient]) scope.set(id, { name: 'x0', type: 'Rat' });
+      used.add('Fraction');
+      params.push('x0: Fraction');
+      body.push("  if (!(x0 instanceof Fraction)) throw new TypeError('Expected Fraction');");
+      type = type.body;
+      base = base.body;
+      step = step.body;
+    }
+    const result = coefficient === undefined ? 'Nat' : 'Rat';
     check(
       type.tag === 'forall' &&
         !type.implicit &&
         !type.hypothesis &&
         constant(type.domain, 'Nat') &&
-        constant(type.body, 'Nat') &&
+        constant(type.body, result) &&
         step.tag === 'forall' &&
         !step.implicit &&
         !step.hypothesis &&
         constant(step.domain, 'Nat'),
-      'expected unary Nat recursion'
+      'expected primitive Nat recursion'
     );
-    const [zero, initial] = equality(base, 'Nat');
-    const [succ, update] = equality(step.body, 'Nat');
-    check(numeral(unaryNat(zero, d.name), 'Nat') === '0', 'expected zero case');
-    const n = unaryNat(unaryNat(succ, d.name), 'Nat.succ');
+    const [zero, initial] = equality(base, result);
+    const [succ, update] = equality(step.body, result);
+    check(
+      numeral(recursionIndex(zero, d.name, baseCoefficient), 'Nat') === '0',
+      'expected zero case'
+    );
+    const n = unaryNat(recursionIndex(succ, d.name, coefficient), 'Nat.succ');
     check(n.tag === 'var' && n.id === step.id, 'expected successor case');
-    const start = term(initial, 'Nat');
+    const limit = 'x' + params.length;
+    params.push(limit + ': bigint');
+    body.push(
+      '  if (typeof ' + limit + " !== 'bigint') throw new TypeError('Expected bigint');",
+      '  if (' + limit + " < 0n) throw new RangeError('Expected Nat');"
+    );
+    const start = term(initial, result);
     const setup = body.splice(0);
-    predecessor = step.id;
+    recursion = { predecessor: step.id, coefficient };
     scope.set(step.id, { name: 'i', type: 'Nat' });
-    const value = term(update, 'Nat');
+    const value = term(update, result);
     return [
       ...metadata(d),
-      'export function ' + exportName + '(x0: bigint): bigint {',
-      "  if (typeof x0 !== 'bigint') throw new TypeError('Expected bigint');",
-      "  if (x0 < 0n) throw new RangeError('Expected Nat');",
+      'export function ' + exportName + '(' + params.join(', ') + '): ' + tsType(result) + ' {',
       ...setup,
       '  let acc = ' + start + ';',
-      '  for (let i = 0n; i < x0; i++) {',
+      '  for (let i = 0n; i < ' + limit + '; i++) {',
       ...body.map((line) => '  ' + line),
       '    acc = ' + value + ';',
       '  }',
