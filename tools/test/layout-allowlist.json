@@ -1,8 +1,9 @@
 {
   "accepted": {
     "(root)": {
-      "reason": "The generator's `(root)` pseudo-category holds a package's top-level reference pages, so it recurs under nine packages: docs/reference/functions/geometry/(root), docs/reference/functions/matrix/(root), docs/reference/functions/gpu/(root), docs/reference/functions/parallel/(root), docs/reference/functions/workbook/(root), docs/reference/functions/assembly/(root), docs/reference/functions/autograd/(root), docs/reference/functions/statistics/(root) and docs/reference/functions/packages/typed-function/(root) (#3020 waves 3, 6 and 7, the wave-7 wasm pages, the wave-7 workbook lane and the wave-7 statistics kernels lane).",
+      "reason": "The generator's `(root)` pseudo-category holds a package's top-level reference pages, so it recurs under ten packages, including docs/reference/functions/algebra/(root), docs/reference/functions/geometry/(root), docs/reference/functions/matrix/(root), docs/reference/functions/gpu/(root), docs/reference/functions/parallel/(root), docs/reference/functions/workbook/(root), docs/reference/functions/assembly/(root), docs/reference/functions/autograd/(root), docs/reference/functions/statistics/(root) and docs/reference/functions/packages/typed-function/(root) (#3020 waves 3, 6 and 7, the wave-7 wasm pages, the wave-7 workbook lane and the wave-7 statistics kernels lane).",
       "paths": [
+        "docs/reference/functions/algebra/(root)",
         "docs/reference/functions/geometry/(root)",
         "docs/reference/functions/matrix/(root)",
         "docs/reference/functions/gpu/(root)",
@@ -99,6 +100,13 @@
         "docs/reference/functions/statistics/tests-of-significance/a-p"
       ]
     },
+    "a-s": {
+      "reason": "The reference generator selects the same alphabetical range for algebra and survival analysis.",
+      "paths": [
+        "docs/reference/functions/algebra/(root)/a-s",
+        "docs/reference/functions/statistics/survival-analysis/a-s"
+      ]
+    },
     "a-t": {
       "reason": "First-letter bucket folders for four reference categories: docs/reference/functions/statistics/matlab-procedures/a-t, docs/reference/functions/matrix/types/a-t, docs/reference/functions/workbook/document/a-t and docs/reference/functions/statistics/(root)/a-t (the wave-7 statistics kernels bucket) hold the same letter range of different categories (#3020 waves 6 and 7). First-letter bucket folder shared by function-page categories: docs/reference/functions/statistics/matlab-procedures/a-t and docs/reference/functions/matrix/types/a-t hold the same letter range of different categories (#3020 waves 6 and 7). First-letter bucket folder shared by function-page categories: docs/reference/functions/statistics/matlab-procedures/a-t, docs/reference/functions/matrix/types/a-t and docs/reference/functions/statistics/(root)/a-t (the wave-7 statistics kernels bucket) hold the same letter range of different categories (#3020 waves 6 and 7).",
       "paths": [
@@ -120,6 +128,7 @@
       "reason": "The algebra workspace owns exact Laurent operations (#3050). Embedded help mirrors the algebra functions. Typed polynomial and symbolic operations sit apart from the algebra factories. Wave 6 adds `functions/tests/algebra` (#3020).",
       "paths": [
         "algebra",
+        "docs/reference/functions/algebra",
         "expression/src/embeddedDocs/function/algebra",
         "functions/src/algebra",
         "functions/src/typed/algebra",
