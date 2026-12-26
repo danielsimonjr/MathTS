@@ -63,11 +63,12 @@ import {
 } from '@danielsimonjr/mathts-parallel';
 import * as plot from '@danielsimonjr/mathts-plot';
 import * as gpu from '@danielsimonjr/mathts-gpu';
+import * as workbook from '@danielsimonjr/mathts-workbook';
 import { BigNumber, Complex, Fraction, mathTyped as typed } from '@danielsimonjr/mathts-core';
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 import * as wasm from '@danielsimonjr/mathts-wasm';
 
-import { CATEGORIES, loadInventory, selectedFunctions } from './generate-function-pages.mjs';
+import { loadInventory, selectedFunctions } from './generate-function-pages.mjs';
 
 /** The directory that holds this test file. */
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -204,10 +205,26 @@ const scope = {
   wasm, // own key: the assembly pages call wasm.<name> for names a JS package exports too
 };
 
-const wanted = new Set(CATEGORIES);
-const documentedNames = selectedFunctions(loadInventory())
-  .filter((r) => wanted.has(`${r.package}/${r.category}`))
-  .map((r) => r.name);
+/**
+ * The workbook page scope: the base scope extended with the workbook package's exports.
+ * The workbook functions sit on the package-root surface only, so the base scope has none
+ * of them — except `addCell`, which the functions/pde page documents the functions
+ * declaration of. A workbook page resolves each name through {@link workbookScope}, so its
+ * examples run the workbook declaration; a page of any other package keeps the base scope,
+ * so the functions/pde `addCell` example keeps running the functions declaration.
+ */
+const workbookScope = {
+  ...scope,
+  ...workbook,
+};
+
+/** Page-relative paths under the workbook package resolve their names through the workbook scope. */
+const WORKBOOK_PAGE_PREFIX = 'workbook/';
+
+/** A scope for the pages whose path is under a package: base scope plus the workbook exports. */
+function pageScopeFor(rel) {
+  return rel.startsWith(WORKBOOK_PAGE_PREFIX) ? workbookScope : scope;
+}
 
 /**
  * Per-package exports for the page-scoped example runner: the first path segment of a page
@@ -221,15 +238,17 @@ const documentedNames = selectedFunctions(loadInventory())
 const packageSurfaces = { plot };
 
 /**
- * The example scope of one page: the base scope with the page's own package root exports on
- * top. Pages outside a package directory (none today) run against the base scope.
+ * The example scope of one page: the page's base scope (the workbook scope for a workbook
+ * page, the base scope otherwise) with the page's own package root exports on top. Pages
+ * outside a package directory run against their base scope.
  *
  * @param {string} rel - The page path relative to the pages root.
  * @returns {object} The scope object for that page.
  */
 function scopeFor(rel) {
+  const base = pageScopeFor(rel);
   const extra = packageSurfaces[rel.split('/')[0]];
-  return extra ? { ...scope, ...extra } : scope;
+  return extra ? { ...base, ...extra } : base;
 }
 
 /**
@@ -455,12 +474,19 @@ test('every function-page example matches its // => value', () => {
 });
 
 test('every documented function name resolves in the doc-test scope', () => {
-  for (const name of documentedNames) {
+  for (const { name, package: pkg } of selectedFunctions(loadInventory())) {
+    const pageScope = scopeFor(`${pkg}/category/name.md`);
     assert.ok(
-      scope[name] !== undefined,
+      pageScope[name] !== undefined,
       `${name} is documented but missing from the doc-test scope`
     );
   }
+});
+
+test('a workbook page and a functions page resolve addCell to different declarations', () => {
+  assert.notStrictEqual(workbookScope.addCell, scope.addCell);
+  assert.strictEqual(workbookScope.addCell, workbook.addCell);
+  assert.strictEqual(scope.addCell, functions.addCell);
 });
 
 /**
