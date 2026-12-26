@@ -91,7 +91,18 @@ quotient and square root the original local comparisons still apply.
 The overflow thresholds, the center-radius residual and engine agreement for
 `Math.sqrt` remain assumptions. Enclosure for `exp`, `log` and integer
 powers separately assumes their errors fit inside the margins.
-ECMAScript supplies no such accuracy bound.
+ECMAScript supplies no such accuracy bound. MathTS now applies a second
+outward step on each side of these library results. The five modeled
+operations retain the original one-step path. No theorem about a library
+function follows from the extra margin.
+
+For a negative integer exponent the interval must exclude zero. On either
+side of zero the function is monotone. Evaluate both endpoint powers
+directly and take their minimum and maximum. For example, the reciprocal
+strategy would first compute the square of 10⁻²⁰⁰, which rounds to zero.
+The input itself excludes zero. Direct evaluation gives an overflowing
+positive result that the widening routine encloses with a finite lower
+bound and an unbounded upper side.
 
 ## Differential checks
 
