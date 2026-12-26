@@ -4,9 +4,42 @@ import MagicString, { Bundle } from 'magic-string';
 import { defineConfig } from 'tsdown';
 
 export default defineConfig({
-  // Separate chunks move the namespace initializer past activation and change
-  // shared bindings. Present one module to the bundler and map each source.
   plugins: [
+    {
+      name: 'signal-domain',
+      /**
+       * A runtime star over an external package prevents consumers from dropping
+       * unused code. Expand it from the signal barrel while leaving tsc to
+       * forward the original declaration, including types.
+       */
+      load(id) {
+        if (!id.replaceAll('\\', '/').endsWith('/functions/src/index.ts')) return;
+        const entry = new MagicString(readFileSync(id, 'utf8'), { filename: id });
+        const domain = '@danielsimonjr/mathts-signal/internal/domain';
+        for (const stmt of this.parse(entry.original, { lang: 'ts' }).body) {
+          if (stmt.type !== 'ExportAllDeclaration' || stmt.source.value !== domain) continue;
+          const barrel = resolve(dirname(id), '../../signal/src/signal/index.ts');
+          this.addWatchFile(barrel);
+          const names: string[] = [];
+          for (const node of this.parse(readFileSync(barrel, 'utf8'), { lang: 'ts' }).body) {
+            if (node.type !== 'ExportNamedDeclaration' || node.exportKind === 'type') continue;
+            for (const spec of node.specifiers) {
+              if (spec.exportKind === 'type') continue;
+              names.push(
+                spec.exported.type === 'Identifier' ? spec.exported.name : spec.exported.value
+              );
+            }
+          }
+          entry.overwrite(stmt.start, stmt.end, `export { ${names.join(', ')} } from '${domain}';`);
+        }
+        return {
+          code: entry.toString(),
+          map: entry.generateMap({ hires: true, includeContent: true }),
+        };
+      },
+    },
+    // Separate chunks move the namespace initializer past activation and change
+    // shared bindings. Present one module to the bundler and map each source.
     {
       name: 'factory-registry',
       /** Combine registry sources in activation order and track each file for watch builds. */

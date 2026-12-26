@@ -218,6 +218,25 @@ describe('packed consumer', () => {
     assert.deepEqual(loadProblems(consumer, specifiers(), policy), []);
   });
 
+  it('the functions bundle forwards every signal domain binding by identity', () => {
+    execFileSync(
+      process.execPath,
+      [
+        '--input-type=module',
+        '-e',
+        `
+      import assert from 'node:assert/strict';
+      import * as functions from '@danielsimonjr/mathts-functions';
+      import * as domain from '@danielsimonjr/mathts-signal/internal/domain';
+      for (const [name, operation] of Object.entries(domain)) {
+        assert.equal(functions[name], operation, name);
+      }
+    `,
+      ],
+      { cwd: consumer }
+    );
+  });
+
   it('#3101 signal loads from its packed runtime dependencies alone and preserves FFT aliases', () => {
     // Copy only the reachable packages. A consumer with every workspace installed
     // would also resolve an undeclared import of functions or a reverse dependency.
