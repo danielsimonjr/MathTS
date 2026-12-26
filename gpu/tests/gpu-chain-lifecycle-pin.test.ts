@@ -61,7 +61,7 @@ interface StubState {
   };
 }
 
-const state = vi.hoisted<StubState>(() => ({
+const state: StubState = {
   device: null,
   deviceCalls: 0,
   events: [],
@@ -84,11 +84,9 @@ const state = vi.hoisted<StubState>(() => ({
     maxStorageBufferBindingSize: 1 << 30,
     maxBufferSize: 1 << 30,
   },
-}));
+};
 
-vi.mock('@danielsimonjr/mathts-gpu', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@danielsimonjr/mathts-gpu')>();
-
+vi.mock('../src/index.js', async () => {
   const acquire = (kind: FakeBuffer['kind']) => (bytes: number, label: string) => {
     if (state.failAcquire === label) throw new Error(`out of memory acquiring ${label}`);
     const buffer: FakeBuffer = { label, bytes, kind };
@@ -126,7 +124,8 @@ vi.mock('@danielsimonjr/mathts-gpu', async (importOriginal) => {
   }
 
   return {
-    ...actual,
+    ...(await import('../src/serialize.js')),
+    ...(await import('../src/flag.js')),
     getGpuDevice: async () => {
       state.deviceCalls++;
       return state.device;
@@ -137,13 +136,11 @@ vi.mock('@danielsimonjr/mathts-gpu', async (importOriginal) => {
   };
 });
 
-import {
-  elementwiseChainGpuDispatch,
-  elementwiseChainReduceGpuDispatch,
-  resetGpuElementwise,
-  type GpuReduceOp,
-} from '../../src/gpu-kernels/elementwise-gpu.js';
-import { enableGpu, disableGpu, GPU_MIN_ELEMENTS } from '@danielsimonjr/mathts-gpu';
+import { stubGlobal, unstubAllGlobals } from './helpers/stub-global.js';
+import type { GpuReduceOp } from '../src/dispatch/elementwise-gpu.js';
+const { elementwiseChainGpuDispatch, elementwiseChainReduceGpuDispatch, resetGpuElementwise } =
+  await import('../src/dispatch/elementwise-gpu.js');
+import { enableGpu, disableGpu, GPU_MIN_ELEMENTS } from '../src/flag.js';
 
 const N = GPU_MIN_ELEMENTS;
 const BYTES = N * 4;
@@ -244,14 +241,14 @@ function expectPoolBalanced(): void {
 beforeEach(() => {
   reset();
   resetGpuElementwise();
-  vi.stubGlobal('GPUMapMode', { READ: 1, WRITE: 2 });
+  stubGlobal('GPUMapMode', { READ: 1, WRITE: 2 });
   enableGpu();
 });
 
 afterEach(() => {
   disableGpu();
   resetGpuElementwise();
-  vi.unstubAllGlobals();
+  unstubAllGlobals();
 });
 
 const dispatchers: Array<{

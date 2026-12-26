@@ -21,7 +21,7 @@ import {
   type GPUContextOptions,
   type GPUBuffer,
   type GPUDevice,
-} from '@danielsimonjr/mathts-gpu';
+} from '../index.js';
 import { implicitGpuAllowed } from './implicit.js';
 
 const WORKGROUP_SIZE = 64;

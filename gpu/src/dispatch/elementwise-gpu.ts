@@ -35,9 +35,9 @@ import {
   BufferPool,
   serializeGpu,
   type GPUContextOptions,
-} from '@danielsimonjr/mathts-gpu';
+} from '../index.js';
 import { implicitGpuAllowed } from './implicit.js';
-import type { GPUBuffer, GPUDevice, GPUCommandEncoder } from '@danielsimonjr/mathts-gpu';
+import type { GPUBuffer, GPUDevice, GPUCommandEncoder } from '../index.js';
 
 /**
  * IEEE bit patterns, constructed explicitly.

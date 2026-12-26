@@ -104,7 +104,7 @@ input-position param types). Trust the **export surface in
 | Matrix factories, solvers, bridge, input checks, sparse products and collection kernels    | `matrix/src/` via `@danielsimonjr/mathts-matrix/internal`                                       |
 | Dense/Sparse matrix, JS/WASM/GPU backends, BackendManager, decompositions                  | `matrix/src/`                                                                                   |
 | **Shared WebGPU foundation** (GPUContext, BufferPool, ShaderManager, `serializeGpu`, flag) | `gpu/src/` (`@danielsimonjr/mathts-gpu`)                                                        |
-| **GPU kernels** (element-wise chain, fused chain+reduce, FFT)                              | `functions/src/gpu-kernels/`                                                                    |
+| **GPU kernels** (element-wise chain, fused chain+reduce, FFT)                              | `gpu/src/dispatch/`                                                                             |
 | Rank-N Tensor (Float64Array)                                                               | `tensor/src/`                                                                                   |
 | Autodiff (forward DualTensor, reverse Tape)                                                | `autograd/src/`                                                                                 |
 | **Live** math functions (stats, signal, CAS, …)                                            | `functions/src/typed/`, `functions/src/factories/`                                              |

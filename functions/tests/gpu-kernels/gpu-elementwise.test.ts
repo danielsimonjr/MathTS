@@ -13,7 +13,7 @@ import {
   elementwiseChainGpuDispatch,
   isGpuChainSupported,
   GPU_ELEMENTWISE_OPS,
-} from '../../src/gpu-kernels/elementwise-gpu.js';
+} from '../../src/gpu-kernels/index.js';
 import { fuseUnaryChain, fuseUnaryChainAsync } from '../../src/typed/fast-paths/fused.js';
 import { enableGpu, disableGpu, isGpuEnabled, GPU_MIN_ELEMENTS } from '@danielsimonjr/mathts-gpu';
 

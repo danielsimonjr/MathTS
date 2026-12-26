@@ -12,9 +12,11 @@ import {
   wasmPolicyAllows,
 } from '../../src/wasm/policy.js';
 import { sortF64Dispatch } from '../../src/wasm/sort/wasm-bridge.js';
-import { implicitGpuAllowed } from '../../src/gpu-kernels/implicit.js';
-import { fftGpuDispatch } from '../../src/gpu-kernels/fft-gpu.js';
-import { elementwiseChainGpuDispatch } from '../../src/gpu-kernels/elementwise-gpu.js';
+import {
+  implicitGpuAllowed,
+  fftGpuDispatch,
+  elementwiseChainGpuDispatch,
+} from '../../src/gpu-kernels/index.js';
 import { GPU_MIN_ELEMENTS } from '@danielsimonjr/mathts-gpu';
 import { config } from '../../src/support/config-api.js';
 import { parallelGaussQuad, parallelRomberg } from '../../src/typed/integration.js';

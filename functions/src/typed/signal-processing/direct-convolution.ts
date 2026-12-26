@@ -8,7 +8,7 @@ import {
 import { crossCorrelationValues, nextPowerOf2 } from './helpers.js';
 import { fftCoreFloat64 } from '../../signal/transforms/fft-core-f64.js';
 import type { ConvMode } from '../../signal/correlation/conv.js';
-import { convolveGpuDispatch, type GpuConvolveOptions } from '../../gpu-kernels/convolution-gpu.js';
+import { convolveGpuDispatch, type GpuConvolveOptions } from '../../gpu-kernels/index.js';
 
 /**
  * Output slice of a full convolution or correlation for 'full', 'same' or 'valid'.

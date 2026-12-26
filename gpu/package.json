@@ -1,7 +1,7 @@
 {
   "name": "@danielsimonjr/mathts-gpu",
   "version": "0.5.1",
-  "description": "Shared WebGPU foundation for MathTS — device/context lifecycle, buffer pool, and a generic shader manager (no domain kernels)",
+  "description": "Shared WebGPU resources, WebGL2 fallback and GPU dispatch for MathTS",
   "author": "Daniel Simon Jr.",
   "license": "MIT",
   "type": "module",
@@ -19,7 +19,12 @@
       "types": "./dist/webgl/index.d.ts",
       "default": "./dist/webgl/index.js"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./internal": {
+      "import": "./dist/internal.js",
+      "types": "./dist/internal.d.ts",
+      "default": "./dist/internal.js"
+    }
   },
   "files": [
     "dist",

@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { wasmDispatchPolicy, type WasmBand } from '../../src/wasm/policy.js';
-import { GPU_ELEMENTWISE_OPS } from '../../src/gpu-kernels/elementwise-gpu.js';
+import { GPU_ELEMENTWISE_OPS } from '../../src/gpu-kernels/index.js';
 import { WASM_ELEMENTWISE_OPS } from '../../src/wasm/elementwise/wasm-bridge.js';
 import registry from '../tier-parity-registry.json' with { type: 'json' };
 

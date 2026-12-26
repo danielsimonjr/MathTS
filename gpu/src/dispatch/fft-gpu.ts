@@ -54,9 +54,9 @@ import {
   BufferPool,
   serializeGpu,
   type GPUContextOptions,
-} from '@danielsimonjr/mathts-gpu';
+} from '../index.js';
 import { implicitGpuAllowed } from './implicit.js';
-import type { GPUBuffer, GPUDevice } from '@danielsimonjr/mathts-gpu';
+import type { GPUBuffer, GPUDevice } from '../index.js';
 
 /** Threads per workgroup. Each thread owns one butterfly, so a pass covers n/2 threads. */
 const WORKGROUP_SIZE = 64;

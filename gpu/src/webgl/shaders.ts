@@ -20,7 +20,7 @@ int flatIndex() { ivec2 p = ivec2(gl_FragCoord.xy); return p.y * uFlatW + p.x; }
 `;
 
 /**
- * IEEE helpers, mirroring the WGSL kernels in functions/src/gpu-kernels/elementwise-gpu.ts.
+ * IEEE helpers, mirroring the WGSL kernels in gpu/src/dispatch/elementwise-gpu.ts.
  * GLSL leaves out-of-domain results unspecified, so the guards pin JS semantics.
  * NaN/Inf are built from bit patterns: a literal cannot spell them.
  */
@@ -262,7 +262,7 @@ void main() {
 
 /**
  * One Stockham radix-2 pass on RG32F textures, a direct port of the WGSL kernel in
- * functions/src/gpu-kernels/fft-gpu.ts. Texel i of the output is written by the fragment at
+ * gpu/src/dispatch/fft-gpu.ts. Texel i of the output is written by the fragment at
  * that texel: it finds which butterfly produces it. uNs doubles from 1 to n/2.
  */
 export const FFT_STOCKHAM_SHADER =

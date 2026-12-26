@@ -23,7 +23,7 @@ import {
 } from '../../signal/spectral/averaged-spectrum.js';
 import { checkOptions, oneOf } from '../../signal/spectral/spectral-options.js';
 import { unwrap } from '../../signal/filters/smoothing-extra.js';
-import { fft2dGpuDispatch, type GpuFftOptions } from '../../gpu-kernels/fft-gpu.js';
+import { fft2dGpuDispatch, type GpuFftOptions } from '../../gpu-kernels/index.js';
 
 /** 64-bit float (default for decimals) */
 type f64 = number;

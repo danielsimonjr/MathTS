@@ -12,10 +12,10 @@ import {
   elementwiseChainReduceGpuDispatch,
   GPU_ELEMENTWISE_OPS,
   type GpuElementwiseOp,
-} from '../../src/gpu-kernels/elementwise-gpu.js';
-import { fftGpuDispatch } from '../../src/gpu-kernels/fft-gpu.js';
-import { enableGpu, disableGpu, GPU_MIN_ELEMENTS } from '@danielsimonjr/mathts-gpu';
-import { hasWebGL2, setGpuBackendPreference } from '@danielsimonjr/mathts-gpu/webgl';
+} from '../src/dispatch/elementwise-gpu.js';
+import { fftGpuDispatch } from '../src/dispatch/fft-gpu.js';
+import { enableGpu, disableGpu, GPU_MIN_ELEMENTS } from '../src/index.js';
+import { hasWebGL2, setGpuBackendPreference } from '../src/webgl/index.js';
 
 declare const __MATHTS_CI__: boolean;
 const IS_CI = typeof __MATHTS_CI__ !== 'undefined' && __MATHTS_CI__;

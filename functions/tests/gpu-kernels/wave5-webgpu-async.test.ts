@@ -19,12 +19,13 @@ import {
   fft2d,
   fft2dAsync,
 } from '../../src/index.js';
-import { fft2dGpuDispatch, resetGpuFft } from '../../src/gpu-kernels/fft-gpu.js';
 import {
+  fft2dGpuDispatch,
+  resetGpuFft,
   CONVOLVE_GPU_MIN_ELEMENTS,
   convolveGpuDispatch,
   resetGpuConvolution,
-} from '../../src/gpu-kernels/convolution-gpu.js';
+} from '../../src/gpu-kernels/index.js';
 
 describe('Wave 5 WebGPU async signal surfaces (#1803)', () => {
   afterEach(() => {
