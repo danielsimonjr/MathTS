@@ -7,8 +7,13 @@ import re
 import shutil
 import signal
 import subprocess
+import sys
 import tempfile
 import time
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from isolated import sandbox
 
 TAG = "v4.37.1"
 REVISION = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
@@ -35,10 +40,27 @@ def size(directory):
     return int(subprocess.check_output(["du", "-s", "-B1", directory]).split()[0])
 
 
-def measure(metrics, temp, full):
+def probe(repo, root, downloads):
+    """Load only the pinned modules and measure a real Polynomial signature and equation."""
+    driver = repo.parent / "job"
+    driver.mkdir()
+    shutil.copy(HERE / "Probe.lean", driver)
+    shutil.copy(HERE.parent / "Extract/Main.lean", driver / "Extract.lean")
+    raw = sandbox(repo, root, driver, downloads, [
+        "lake", "env", "sh", "-ec",
+        "lean -R /job -o /tmp/Probe.olean /job/Probe.lean && "
+        'LEAN_PATH="/tmp:$LEAN_PATH" lean --run /job/Extract.lean Probe '
+        "ReaderProbe.twice,ReaderProbe.twice_def strict no ''",
+    ])
+    return json.loads(subprocess.check_output(["node", HERE / "probe.mjs"], input=raw))
+
+
+def measure(metrics, temp, full, reader=False):
     """Measure checkout, cache retrieval and proof checks in a disposable workspace."""
     source = TARGETS.read_text()
     modules = inputs(source)
+    if reader:
+        modules.append("Mathlib.Algebra.Polynomial.Basic")
     metrics["modules"] = modules
     repo = temp / "mathlib"
     downloads = temp / "downloads"
@@ -116,21 +138,29 @@ def measure(metrics, temp, full):
     (repo / "ProbeTargets.lean").write_text(source)
     for stage, filename in [("imports", "ProbeImports.lean"), ("ten_targets", "ProbeTargets.lean")]:
         run(stage, [lake, "env", "lean", "-DwarningAsError=true", filename])
-    metrics.update(stage="complete", targets_checked=10)
+    metrics["targets_checked"] = 10
+    if reader:
+        metrics["stage"] = "reader"
+        start = time.monotonic()
+        metrics["reader"] = probe(repo, root, downloads)
+        metrics["reader_seconds"] = round(time.monotonic() - start, 3)
+    metrics["stage"] = "complete"
 
 
 def main():
     """Select the cache scope and publish metrics even when the trial fails."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--full", action="store_true", help="get the full Mathlib cache")
-    full = parser.parse_args().full
+    parser.add_argument("--reader", action="store_true", help="measure Polynomial extraction")
+    args = parser.parse_args()
+    full = args.full
     base = Path(os.environ.get("RUNNER_TEMP", tempfile.gettempdir())).resolve()
     report = base / "mathlib-spike.json"
     metrics = {"tag": TAG, "revision": REVISION, "mode": "full" if full else "selected",
                "stage": "setup", "targets_checked": 0}
     try:
         with tempfile.TemporaryDirectory(dir=base, prefix="mathts-spike-") as path:
-            measure(metrics, Path(path), full)
+            measure(metrics, Path(path), full, args.reader)
     finally:
         text = json.dumps(metrics, indent=2) + "\n"
         report.write_text(text)

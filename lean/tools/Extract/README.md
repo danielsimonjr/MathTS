@@ -42,5 +42,9 @@ The type and equations are expression trees. Sorts and unsupported forms such
 as higher-order applications carry explicit printed text. Positions use Lean's
 one-based lines and zero-based columns. Partial and opaque declarations have
 no executable equations. This first version uses core-only standalone modules
-with ASCII module names. Project builds, Mathlib-scale measurements and
-Lean 4.33.1 compatibility remain open.
+with ASCII module names. Separate opt-in jobs exercise a
+[pinned Lean 4.33.1 project](../quantum/README.md) and a
+[Mathlib polynomial probe](../mathlib-spike/README.md). The older
+compiler regenerated three core records. Their structured content
+matches after trimming trailing whitespace in two doc comments. These
+specific experiments do not enable arbitrary project loading in the API.

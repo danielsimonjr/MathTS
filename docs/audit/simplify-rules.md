@@ -143,7 +143,7 @@ The [native factory](../../functions/src/algebra/symbolic/simplify/factory.ts) a
 
 ## Real-analysis targets for [#3040](https://github.com/danielsimonjr/MathTS/issues/3040)
 
-For real variables, the following are candidate statements for the separate Mathlib gate. The list does not authorize enabling the project. Keep domain hypotheses even where a theorem prover assigns values at singular points.
+The [separate Mathlib project](../../lean-mathlib/Targets.lean) checks entries 1–10. All ten passed on [Lean 4.37.1](https://github.com/danielsimonjr/MathTS/actions/runs/51980112402/job/160714385944). Entries 11 and 12 remain candidates outside the default rule table. Keep domain hypotheses even where a theorem prover assigns values at singular points.
 
 1. `log(exp(1)) = 1` for position 2, with the constant resolved to Euler's number.
 2. `sqrt(x²) = abs(x)` for every real x.

@@ -9,8 +9,10 @@ the pinned Linux toolchain alone expands to about 3.3 GB.
 
 ## Scope and evidence
 
-The project in `lean/lake` uses core Lean only. A future Mathlib project needs
-separate review (#3040). At publication, include the compiled TypeScript,
+The project in `lean/lake` uses core Lean only. The separate weekly and
+manual [Mathlib job](../../lean/tools/mathlib-spike/README.md) checks ten real
+identities and runs the polynomial reader probe. It keeps neither a
+cross-run cache nor a dependency in the core project (#3040). At publication, include the compiled TypeScript,
 toolchain pin and `MathTS/Cert` lemmas. Leave CI, model proofs, build products
 and the oracle out of the package.
 

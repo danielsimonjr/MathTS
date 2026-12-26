@@ -61,6 +61,14 @@ jobs:
         with:
           persist-credentials: false
       - run: bash lean/scripts/install-ci.sh
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v6.1.0
+        with:
+          node-version: 24.x
+      - name: Install reader sandbox
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes bubblewrap
+          bwrap --unshare-all --ro-bind / / -- true
       - name: Measure cache download and ten real certificates
         run: |
           set -euo pipefail
@@ -68,7 +76,7 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]] && (( $(df -B1 --output=avail "$RUNNER_TEMP" | tail -1) >= 24*1024*1024*1024 )); then
             args+=(--full)
           fi
-          python3 lean/tools/mathlib-spike/measure.py "${args[@]}"
+          python3 -B lean/tools/mathlib-spike/measure.py --reader "${args[@]}"
   paths:
     if: github.event_name != 'workflow_dispatch' || (!inputs.mathlib_spike && !inputs.quantum_spike)
     runs-on: ubuntu-latest
