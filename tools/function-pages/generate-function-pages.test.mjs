@@ -160,7 +160,7 @@ const EXPECTED_PER_CATEGORY = {
   'statistics/process-distributions': 3,
   'statistics/smoothed-densities': 2,
   'statistics/learned-distributions': 1,
-  'algebra/(root)': 36,
+  'algebra/(root)': 35,
   'functions/image': 373,
   'functions/cas': 418,
   'functions/factories': 117,

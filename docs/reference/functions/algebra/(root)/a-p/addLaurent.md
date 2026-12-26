@@ -14,7 +14,7 @@
 addLaurent(a: LaurentPolynomial, b: LaurentPolynomial): LaurentPolynomial
 ```
 
-**See Also:** [`divideLaurentExact`](divideLaurentExact.md) · [`evaluateLaurent`](evaluateLaurent.md) · [`formatLaurent`](formatLaurent.md) · [`laurent`](laurent.md) · [`multiplyLaurent`](multiplyLaurent.md) · [`quantumBinomial`](quantumBinomial.md) · [`quantumFactorial`](quantumFactorial.md) · [`quantumInteger`](quantumInteger.md)
+**See Also:** [`divideLaurentExact`](divideLaurentExact.md) · [`evaluateLaurent`](evaluateLaurent.md) · [`formatLaurent`](formatLaurent.md) · [`laurent`](laurent.md) · [`multiplyLaurent`](multiplyLaurent.md) · [`quantumBinomial`](../q-t/quantumBinomial.md) · [`quantumFactorial`](../q-t/quantumFactorial.md) · [`quantumInteger`](../q-t/quantumInteger.md)
 <!-- END GENERATED -->
 
 Add two Laurent polynomials.

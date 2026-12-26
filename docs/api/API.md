@@ -11,7 +11,7 @@
 > under docs/reference/functions when one exists, otherwise to the package docs
 > page.
 
-Totals: **12,818** entries across 27 indexed surfaces. Excluded: 546 `create*` DI factories, 24 namespace aggregates, 1 `default` re-exports.
+Totals: **12,834** entries across 27 indexed surfaces. Excluded: 546 `create*` DI factories, 24 namespace aggregates, 1 `default` re-exports.
 
 ## @danielsimonjr/mathts-core
 
@@ -9912,32 +9912,48 @@ Root exports: 341. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 
 ## @danielsimonjr/mathts-algebra
 
-Laurent arithmetic, tableaux and finite posets
+Exact algebra, tableaux, groups and posets
 
-Root exports: 20. Excluded here: 0 `create*` DI factories, 0 namespace aggregates, 0 `default` re-exports.
+Root exports: 36. Excluded here: 0 `create*` DI factories, 0 namespace aggregates, 0 `default` re-exports.
 
-### (root) (20)
+### (root) (36)
 
-- [`addLaurent`](<../reference/functions/algebra/(root)/a-s/addLaurent.md>) · function · `(a: LaurentPolynomial, b: LaurentPolynomial): LaurentPolynomial`
-- [`divideLaurentExact`](<../reference/functions/algebra/(root)/a-s/divideLaurentExact.md>) · function · `(a: LaurentPolynomial, b: LaurentPolynomial, ring?: 'Z' | 'Q'): LaurentPolynomial`
-- [`evaluateLaurent`](<../reference/functions/algebra/(root)/a-s/evaluateLaurent.md>) · function · `(a: LaurentPolynomial, values: readonly (bigint | Fraction)[]): Fraction`
-- [`finitePoset`](<../reference/functions/algebra/(root)/a-s/finitePoset.md>) · function · `(size: number, relations: readonly (readonly [number, number])[]): FinitePoset`
-- [`formatLaurent`](<../reference/functions/algebra/(root)/a-s/formatLaurent.md>) · function · `(a: LaurentPolynomial): string`
-- [`hookLengths`](<../reference/functions/algebra/(root)/a-s/hookLengths.md>) · function · `(shape: readonly number[]): number[][]`
-- [`inverseRsk`](<../reference/functions/algebra/(root)/a-s/inverseRsk.md>) · function · `(insertion: YoungTableau, recording: YoungTableau): { top: number[]; bottom: number[]; }`
-- [`kostkaNumber`](<../reference/functions/algebra/(root)/a-s/kostkaNumber.md>) · function · `(shape: readonly number[], weight: readonly number[]): bigint`
-- [`laurent`](<../reference/functions/algebra/(root)/a-s/laurent.md>) · function · `(variables: readonly string[], terms: Iterable<LaurentTerm>): LaurentPolynomial`
-- [`littlewoodRichardson`](<../reference/functions/algebra/(root)/a-s/littlewoodRichardson.md>) · function · `(left: readonly number[], right: readonly number[], outer: readonly number[]): bigint`
-- [`multiplyLaurent`](<../reference/functions/algebra/(root)/a-s/multiplyLaurent.md>) · function · `(a: LaurentPolynomial, b: LaurentPolynomial): LaurentPolynomial`
-- [`quantumBinomial`](<../reference/functions/algebra/(root)/a-s/quantumBinomial.md>) · function · `(n: number, k: number): LaurentPolynomial`
-- [`quantumFactorial`](<../reference/functions/algebra/(root)/a-s/quantumFactorial.md>) · function · `(n: number): LaurentPolynomial`
-- [`quantumInteger`](<../reference/functions/algebra/(root)/a-s/quantumInteger.md>) · function · `(n: number): LaurentPolynomial`
-- [`rsk`](<../reference/functions/algebra/(root)/a-s/rsk.md>) · function · `(first: readonly number[], second?: readonly number[]): { insertion: number[][]; recording: number[][]; }`
-- [`schurPolynomial`](<../reference/functions/algebra/(root)/a-s/schurPolynomial.md>) · function · `(shape: readonly number[], variables: readonly string[]): LaurentPolynomial`
-- [`semistandardTableaux`](<../reference/functions/algebra/(root)/a-s/semistandardTableaux.md>) · function · `(shape: readonly number[], alphabet: number): number[][][]`
-- [`standardTableauCount`](<../reference/functions/algebra/(root)/a-s/standardTableauCount.md>) · function · `(shape: readonly number[]): bigint`
-- [`standardTableaux`](<../reference/functions/algebra/(root)/a-s/standardTableaux.md>) · function · `(shape: readonly number[]): number[][][]`
-- [`subtractLaurent`](<../reference/functions/algebra/(root)/a-s/subtractLaurent.md>) · function · `(a: LaurentPolynomial, b: LaurentPolynomial): LaurentPolynomial`
+- [`abelianization`](<../reference/functions/algebra/(root)/a-p/abelianization.md>) · function · `(group: GroupPresentation): AbelianInvariants`
+- [`addLaurent`](<../reference/functions/algebra/(root)/a-p/addLaurent.md>) · function · `(a: LaurentPolynomial, b: LaurentPolynomial): LaurentPolynomial`
+- [`characterTable`](<../reference/functions/algebra/(root)/a-p/characterTable.md>) · function · `(table: Table): ExactCharacterTable`
+- [`CyclotomicNumber`](algebra.md) · class · `new (order: number, coefficients: readonly Scalar[])`
+- [`divideLaurentExact`](<../reference/functions/algebra/(root)/a-p/divideLaurentExact.md>) · function · `(a: LaurentPolynomial, b: LaurentPolynomial, ring?: 'Z' | 'Q'): LaurentPolynomial`
+- [`evaluateLaurent`](<../reference/functions/algebra/(root)/a-p/evaluateLaurent.md>) · function · `(a: LaurentPolynomial, values: readonly (bigint | Fraction)[]): Fraction`
+- [`finitePoset`](<../reference/functions/algebra/(root)/a-p/finitePoset.md>) · function · `(size: number, relations: readonly (readonly [number, number])[]): FinitePoset`
+- [`formatLaurent`](<../reference/functions/algebra/(root)/a-p/formatLaurent.md>) · function · `(a: LaurentPolynomial): string`
+- [`freeReduce`](<../reference/functions/algebra/(root)/a-p/freeReduce.md>) · function · `(word: GroupWord): number[]`
+- [`hecke`](<../reference/functions/algebra/(root)/a-p/hecke.md>) · function · `(strands: number, word?: readonly number[]): HeckeElement`
+- [`heckeBasis`](<../reference/functions/algebra/(root)/a-p/heckeBasis.md>) · function · `(strands: number): number[][]`
+- [`hookLengths`](<../reference/functions/algebra/(root)/a-p/hookLengths.md>) · function · `(shape: readonly number[]): number[][]`
+- [`integerModuleMap`](<../reference/functions/algebra/(root)/a-p/integerModuleMap.md>) · function · `(matrix: readonly (readonly (bigint | number)[])[], sourceRank?: number): IntegerModuleMap`
+- [`inverseRsk`](<../reference/functions/algebra/(root)/a-p/inverseRsk.md>) · function · `(insertion: YoungTableau, recording: YoungTableau): { top: number[]; bottom: number[]; }`
+- [`jonesWenzl`](<../reference/functions/algebra/(root)/a-p/jonesWenzl.md>) · function · `(strands: number): TemperleyLiebElement`
+- [`kostkaNumber`](<../reference/functions/algebra/(root)/a-p/kostkaNumber.md>) · function · `(shape: readonly number[], weight: readonly number[]): bigint`
+- [`laurent`](<../reference/functions/algebra/(root)/a-p/laurent.md>) · function · `(variables: readonly string[], terms: Iterable<LaurentTerm>): LaurentPolynomial`
+- [`littlewoodRichardson`](<../reference/functions/algebra/(root)/a-p/littlewoodRichardson.md>) · function · `(left: readonly number[], right: readonly number[], outer: readonly number[]): bigint`
+- [`lowIndexSubgroups`](<../reference/functions/algebra/(root)/a-p/lowIndexSubgroups.md>) · function · `(group: GroupPresentation, maxIndex: number): LowIndexSubgroup[]`
+- [`multiplyHecke`](<../reference/functions/algebra/(root)/a-p/multiplyHecke.md>) · function · `(a: HeckeElement, b: HeckeElement): HeckeElement`
+- [`multiplyLaurent`](<../reference/functions/algebra/(root)/a-p/multiplyLaurent.md>) · function · `(a: LaurentPolynomial, b: LaurentPolynomial): LaurentPolynomial`
+- [`multiplyTemperleyLieb`](<../reference/functions/algebra/(root)/a-p/multiplyTemperleyLieb.md>) · function · `(a: TemperleyLiebElement, b: TemperleyLiebElement): TemperleyLiebElement`
+- [`ocneanuTrace`](<../reference/functions/algebra/(root)/a-p/ocneanuTrace.md>) · function · `(element: HeckeElement): Poly`
+- [`presentedWordIdentity`](<../reference/functions/algebra/(root)/a-p/presentedWordIdentity.md>) · function · `(group: GroupPresentation, word: GroupWord, limit?: number): boolean | 'unknown'`
+- [`quantumBinomial`](<../reference/functions/algebra/(root)/q-t/quantumBinomial.md>) · function · `(n: number, k: number): LaurentPolynomial`
+- [`quantumFactorial`](<../reference/functions/algebra/(root)/q-t/quantumFactorial.md>) · function · `(n: number): LaurentPolynomial`
+- [`quantumInteger`](<../reference/functions/algebra/(root)/q-t/quantumInteger.md>) · function · `(n: number): LaurentPolynomial`
+- [`rsk`](<../reference/functions/algebra/(root)/q-t/rsk.md>) · function · `(first: readonly number[], second?: readonly number[]): { insertion: number[][]; recording: number[][]; }`
+- [`schurPolynomial`](<../reference/functions/algebra/(root)/q-t/schurPolynomial.md>) · function · `(shape: readonly number[], variables: readonly string[]): LaurentPolynomial`
+- [`semistandardTableaux`](<../reference/functions/algebra/(root)/q-t/semistandardTableaux.md>) · function · `(shape: readonly number[], alphabet: number): number[][][]`
+- [`standardTableauCount`](<../reference/functions/algebra/(root)/q-t/standardTableauCount.md>) · function · `(shape: readonly number[]): bigint`
+- [`standardTableaux`](<../reference/functions/algebra/(root)/q-t/standardTableaux.md>) · function · `(shape: readonly number[]): number[][][]`
+- [`subtractLaurent`](<../reference/functions/algebra/(root)/q-t/subtractLaurent.md>) · function · `(a: LaurentPolynomial, b: LaurentPolynomial): LaurentPolynomial`
+- [`temperleyLieb`](<../reference/functions/algebra/(root)/q-t/temperleyLieb.md>) · function · `(strands: number, word?: readonly number[]): TemperleyLiebElement`
+- [`temperleyLiebBasis`](<../reference/functions/algebra/(root)/q-t/temperleyLiebBasis.md>) · function · `(strands: number): number[][]`
+- [`toddCoxeter`](<../reference/functions/algebra/(root)/q-t/toddCoxeter.md>) · function · `(group: GroupPresentation, subgroup?: readonly GroupWord[], limit?: number): CosetAction`
 
 ## @danielsimonjr/mathts-arithmetic
 
