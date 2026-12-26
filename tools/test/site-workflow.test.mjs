@@ -26,7 +26,7 @@ import { delimiter, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { parse } from 'yaml';
-import { packageIdentity } from '../site-config.mjs';
+import { packageIdentity, repositoryUrl, DEFAULT_REPO_FILE, DEFAULT_REF } from '../site-config.mjs';
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const WORKFLOWS = join(REPO, '.github', 'workflows');
@@ -546,6 +546,56 @@ function referenceTree(root) {
   return out.sort((x, y) => (x < y ? -1 : x > y ? 1 : 0));
 }
 
+/**
+ * Walk the generated site from its entry point. The generators use double-quoted
+ * hrefs and ids. Resolve links under a project prefix to catch accidental links
+ * to the domain root, and compare decoded paths with on-disk names.
+ */
+function checkSiteLinks(root) {
+  const base = new URL('https://example.test/project/');
+  const repo = repositoryUrl(join(REPO, DEFAULT_REPO_FILE));
+  const blob = new URL(`${repo}/blob/${DEFAULT_REF}/`.toLowerCase());
+  const pages = new Map();
+  const files = readdirSync(root, { recursive: true })
+    .filter((file) => file.endsWith('.html'))
+    .map((file) => file.replaceAll('\\', '/'));
+  for (const file of files) {
+    const html = readFileSync(join(root, file), 'utf8');
+    const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
+    assert.equal(new Set(ids).size, ids.length, `duplicate fragment in ${file}`);
+    const links = [...html.matchAll(/\s(?:href|src)="([^"]*)"/g)].map((match) => match[1]);
+    pages.set(file, { ids: new Set(ids), links });
+  }
+  const visited = new Set(['index.html']);
+  const sources = new Set();
+  for (const file of visited) {
+    for (const href of pages.get(file).links) {
+      const url = new URL(href, base.href + file);
+      const context = `${file} -> ${href}`;
+      if (url.href.toLowerCase().startsWith(blob.href)) {
+        const path = decodeURIComponent(url.pathname.slice(blob.pathname.length));
+        if (!sources.has(path)) {
+          assert.ok(existsSync(join(REPO, path)), context);
+          sources.add(path);
+        }
+      }
+      if (url.origin !== base.origin) continue;
+      assert.ok(url.href.startsWith(base.href), context);
+      const path = decodeURIComponent(url.pathname.slice(base.pathname.length));
+      const target = path.endsWith('/') || !path ? path + 'index.html' : path;
+      assert.ok(pages.has(target), context);
+      if (url.hash)
+        assert.ok(pages.get(target).ids.has(decodeURIComponent(url.hash.slice(1))), context);
+      visited.add(target);
+    }
+  }
+  assert.deepEqual(
+    files.filter((file) => !visited.has(file)),
+    [],
+    'unreachable site pages'
+  );
+}
+
 bashTest('the deploy steps accept the output of the real generators', () => {
   const sb = sandbox();
   try {
@@ -563,6 +613,13 @@ bashTest('the deploy steps accept the output of the real generators', () => {
     assert.equal(gen('generate-public-api-index.mjs', [`--out=${root}`, '--html-only']).status, 0);
     const pages = readdirSync(join(root, 'functions')).sort();
     assert.ok(pages.length > 20, `only ${pages.length} function pages`);
+    assert.match(readFileSync(join(root, 'index.html'), 'utf8'), /href="api\/index\.html"/);
+    checkSiteLinks(root);
+    // The package search box must leave this fragment for the exported function.
+    assert.match(
+      readFileSync(join(root, 'functions/functions.html'), 'utf8'),
+      /class="func-card" id="search"/
+    );
 
     const allow = runStep(sb, runOf('deploy', ALLOW));
     assert.equal(allow.status, 0, allow.stdout + allow.stderr);

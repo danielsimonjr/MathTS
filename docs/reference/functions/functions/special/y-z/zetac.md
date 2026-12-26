@@ -37,11 +37,10 @@ zetac(0); // => -1.5
 
 ### Possible Issues
 
+```ts
 zetac(-0.5); // => -1.2078862249773599
-
 ```
 
 ## See Also
 
 [`riemannXi`](../q-r/riemannXi.md).
-```

@@ -36,4 +36,4 @@ alphaDist(2).mean; // => Infinity
 
 ## See Also
 
-[`normalDist`](../n-o/normalDist.md), [`chiDist`](../c-d/chiDist.md), [`inverseGaussianDist`](../h-j/invGaussDist.md), and [`reciprocalInverseGaussianDist`](../r/reciprocalInverseGaussianDist.md).
+[`normalDist`](../n-o/normalDist.md), [`chiDist`](../c-d/chiDist.md), [`invGaussDist`](../h-j/invGaussDist.md), and [`reciprocalInverseGaussianDist`](../r/reciprocalInverseGaussianDist.md).

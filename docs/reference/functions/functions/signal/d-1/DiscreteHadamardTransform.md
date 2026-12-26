@@ -35,4 +35,4 @@ DiscreteHadamardTransform([1, 2, 3, 4]); // => [5, -2, 0, -1]
 
 ## See Also
 
-[`Walsh`](../w-y/walsh.md) is the Mathcad form of the same basis.
+[`walsh`](../w-y/walsh.md) is the Mathcad form of the same basis.

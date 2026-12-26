@@ -21,7 +21,7 @@ Hedges' g: Cohen's d with the small-sample bias correction.
 
 ## Details
 
-- `hedgesG(a, b)` multiplies [`cohensD`](hedgesG.md)'s pooled d by `1 - 3 / (4 * (n1 + n2) - 9)`, which shrinks the estimate a little for small samples and approaches it for large ones.
+- `hedgesG(a, b)` multiplies [`cohensD`](../a-e/cohensD.md)'s pooled d by `1 - 3 / (4 * (n1 + n2) - 9)`, which shrinks the estimate a little for small samples and approaches it for large ones.
 - The pooled-standard-deviation rules of `cohensD` carry over.
 
 ## Examples
