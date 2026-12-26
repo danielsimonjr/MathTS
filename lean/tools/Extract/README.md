@@ -72,3 +72,7 @@ The review compared the source, Markdown, notes, ordered hypothesis IDs,
 LaTeX and MathML. It applies to the recorded golden file, not to arbitrary
 imports or proof status. The [English comparison](../quantum/english-comparison.md)
 documents additional gaps in the rendering of upstream statements.
+
+For compound, fixed-width and structured data, use the separate
+[type and guard review tool](type-map.md). Its output describes the
+data boundary. An opaque declaration does not supply an implementation.
