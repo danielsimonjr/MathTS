@@ -45,3 +45,17 @@ Crossing-free circles contribute no matrix rows.
 ```ts
 goeritzMatrix({ crossings: [], circles: 2 }).matrix; // => []
 ```
+
+### Applications
+
+For the figure-eight knot, the reduced Goeritz matrix presents the first
+homology of the double branched cover. Compute the cokernel with [`integerModuleMap`](../../../algebra/%28root%29/a-p/integerModuleMap.md)
+and compare its order with [`linkDeterminant`](linkDeterminant.md).
+
+```ts
+const knot = primeKnot('4_1');
+const h = integerModuleMap(goeritzMatrix(knot).matrix).cokernel;
+h.freeRank; // => 0
+h.torsion; // => [5n]
+linkDeterminant(knot); // => 5n
+```

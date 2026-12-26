@@ -46,3 +46,14 @@ Writhe normalization cancels the factor from a kink.
 const p = jonesPolynomial({ crossings: [[-1, -2, 2, 1]] });
 p.terms.map((t) => [t[0][0], t[1].numerator]); // => [[0, 1n]]
 ```
+
+### Neat Examples
+
+Mirroring replaces each power of T by its reciprocal. Use [`mirrorDiagram`](mirrorDiagram.md)
+on the trefoil and [`formatLaurent`](../../../algebra/%28root%29/a-p/formatLaurent.md) to inspect the exponents in both polynomials.
+
+```ts
+const knot = torusLink(2, 3);
+formatLaurent(jonesPolynomial(knot)); // => '-T^8 + T^6 + T^2'
+formatLaurent(jonesPolynomial(mirrorDiagram(knot))); // => 'T^-2 + T^-6 - T^-8'
+```

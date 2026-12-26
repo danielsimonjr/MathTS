@@ -5,7 +5,7 @@ or a prime field. A facet is an array of distinct nonnegative integer labels.
 Faces are oriented by increasing vertex order. The empty face is implicit.
 The closure includes all nonempty subfaces and removes duplicate facets.
 
-```ts
+```ts node
 import {
   classifySurface,
   projectivePlaneComplex,

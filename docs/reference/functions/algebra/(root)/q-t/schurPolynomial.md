@@ -41,3 +41,16 @@ const s = schurPolynomial([2, 1], ['x', 'y']);
 evaluateLaurent(s, [1n, 1n]).toFraction(); // => '2'
 semistandardTableaux([2, 1], 2).length; // => 2
 ```
+
+### Applications
+
+For the partition (2, 1, 0), subtract adjacent parts to obtain the A₂
+highest weight (1, 1). Compare the Schur polynomial at the identity with the
+dimension from [`weylDimension`](../../../lie/%28root%29/a-w/weylDimension.md).
+
+```ts
+const { weylDimension } = await import('@danielsimonjr/mathts-lie');
+const character = schurPolynomial([2, 1], ['x', 'y', 'z']);
+evaluateLaurent(character, [1n, 1n, 1n]).toFraction(); // => '8'
+weylDimension('A2', [1, 1]); // => 8n
+```

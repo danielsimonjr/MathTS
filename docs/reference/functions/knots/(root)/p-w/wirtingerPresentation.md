@@ -45,3 +45,16 @@ Each isolated circle contributes a free generator.
 ```ts
 wirtingerPresentation({ crossings: [], circles: 2 }); // => { generators: 2, relators: [] }
 ```
+
+### Applications
+
+Recover the component count from the link group. Under [`abelianization`](../../../algebra/%28root%29/a-p/abelianization.md),
+the crossing relations identify the meridians along each component. Compare
+a trefoil with a Hopf link built by [`torusLink`](torusLink.md).
+
+```ts
+const trefoil = wirtingerPresentation(torusLink(2, 3));
+const hopf = wirtingerPresentation(torusLink(2, 2));
+abelianization(trefoil).freeRank; // => 1
+abelianization(hopf).freeRank; // => 2
+```

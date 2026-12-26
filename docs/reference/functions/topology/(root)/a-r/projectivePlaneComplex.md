@@ -30,3 +30,14 @@ The ten triangles use labels 1 through 6. Each edge meets two triangles. The res
 ```ts
 projectivePlaneComplex().levels.map((level) => level.length); // => [6,15,10]
 ```
+
+### Applications
+
+Enumerate cosets of the trivial subgroup with [`toddCoxeter`](../../../algebra/%28root%29/q-t/toddCoxeter.md). The index is
+the order of the fundamental group, which counts the sheets in the universal
+cover of the projective plane.
+
+```ts
+const group = fundamentalPresentation(projectivePlaneComplex());
+toddCoxeter(group).index; // => 2
+```
