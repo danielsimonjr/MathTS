@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-algebra`](https://www.npmjs.com/package/@danielsimonjr/mathts-algebra)
 
-**Source:** [`algebra/src/index.ts`](https://github.com/danielsimonjr/MathTS/blob/main/algebra/src/index.ts)
+**Source:** [`algebra/src/laurent.ts`](https://github.com/danielsimonjr/MathTS/blob/main/algebra/src/laurent.ts)
 
 **Surfaces:** package root
 
@@ -14,7 +14,7 @@
 quantumBinomial(n: number, k: number): LaurentPolynomial
 ```
 
-**See Also:** [`addLaurent`](addLaurent.md) · [`divideLaurentExact`](divideLaurentExact.md) · [`evaluateLaurent`](evaluateLaurent.md) · [`formatLaurent`](formatLaurent.md) · [`laurent`](laurent.md) · [`multiplyLaurent`](multiplyLaurent.md) · [`quantumFactorial`](quantumFactorial.md) · [`quantumInteger`](quantumInteger.md)
+**See Also:** [`addLaurent`](../a-p/addLaurent.md) · [`divideLaurentExact`](../a-p/divideLaurentExact.md) · [`evaluateLaurent`](../a-p/evaluateLaurent.md) · [`formatLaurent`](../a-p/formatLaurent.md) · [`laurent`](../a-p/laurent.md) · [`multiplyLaurent`](../a-p/multiplyLaurent.md) · [`quantumFactorial`](quantumFactorial.md) · [`quantumInteger`](quantumInteger.md)
 <!-- END GENERATED -->
 
 Compute the symmetric quantum binomial coefficient.

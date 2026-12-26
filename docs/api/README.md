@@ -28,7 +28,7 @@ CI (`--check`). This README stays the maintainer's package map.
 | `@danielsimonjr/mathts-typed-function`         | typed-function helpers for runtime dispatch         | [API Reference](./typed-function.md)      |
 | `@danielsimonjr/mathts-parallel` (worker pool) | MathWorkerPool and worker helpers                   | [API Reference](./parallel-workerpool.md) |
 | `@danielsimonjr/mathts-wasm`                   | AssemblyScript WASM backend                         | [API Reference](./wasm.md)                |
-| `@danielsimonjr/mathts-algebra`                | Exact Laurent polynomials and quantum integers      | [API Reference](./algebra.md)             |
+| `@danielsimonjr/mathts-algebra`                | Exact algebra, tableaux, groups and posets          | [API Reference](./algebra.md)             |
 | `@danielsimonjr/mathts-arithmetic`             | Typed arithmetic functions                          | [API Reference](./arithmetic.md)          |
 | `@danielsimonjr/mathts-trigonometry`           | Typed trigonometric functions                       | [API Reference](./trigonometry.md)        |
 | `@danielsimonjr/mathts-geometry`               | Geometry, spatial queries and transforms            | [API Reference](./geometry.md)            |

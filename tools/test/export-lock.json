@@ -74601,13 +74601,58 @@
   },
   "@danielsimonjr/mathts-algebra": {
     ".": {
+      "AbelianInvariants": {
+        "kind": "type"
+      },
+      "AlgebraTerm": {
+        "kind": "type"
+      },
+      "CosetAction": {
+        "kind": "type"
+      },
+      "CyclotomicNumber": {
+        "kind": "function"
+      },
+      "ExactCharacterTable": {
+        "kind": "type"
+      },
+      "FinitePoset": {
+        "kind": "type"
+      },
+      "GroupPresentation": {
+        "kind": "type"
+      },
+      "GroupWord": {
+        "kind": "type"
+      },
+      "HeckeElement": {
+        "kind": "type"
+      },
+      "IntegerModuleMap": {
+        "kind": "type"
+      },
       "LaurentPolynomial": {
         "kind": "type"
       },
       "LaurentTerm": {
         "kind": "type"
       },
+      "LowIndexSubgroup": {
+        "kind": "type"
+      },
+      "TemperleyLiebElement": {
+        "kind": "type"
+      },
+      "YoungTableau": {
+        "kind": "type"
+      },
+      "abelianization": {
+        "kind": "function"
+      },
       "addLaurent": {
+        "kind": "function"
+      },
+      "characterTable": {
         "kind": "function"
       },
       "divideLaurentExact": {
@@ -74616,13 +74661,58 @@
       "evaluateLaurent": {
         "kind": "function"
       },
+      "finitePoset": {
+        "kind": "function"
+      },
       "formatLaurent": {
+        "kind": "function"
+      },
+      "freeReduce": {
+        "kind": "function"
+      },
+      "hecke": {
+        "kind": "function"
+      },
+      "heckeBasis": {
+        "kind": "function"
+      },
+      "hookLengths": {
+        "kind": "function"
+      },
+      "integerModuleMap": {
+        "kind": "function"
+      },
+      "inverseRsk": {
+        "kind": "function"
+      },
+      "jonesWenzl": {
+        "kind": "function"
+      },
+      "kostkaNumber": {
         "kind": "function"
       },
       "laurent": {
         "kind": "function"
       },
+      "littlewoodRichardson": {
+        "kind": "function"
+      },
+      "lowIndexSubgroups": {
+        "kind": "function"
+      },
+      "multiplyHecke": {
+        "kind": "function"
+      },
       "multiplyLaurent": {
+        "kind": "function"
+      },
+      "multiplyTemperleyLieb": {
+        "kind": "function"
+      },
+      "ocneanuTrace": {
+        "kind": "function"
+      },
+      "presentedWordIdentity": {
         "kind": "function"
       },
       "quantumBinomial": {
@@ -74634,7 +74724,31 @@
       "quantumInteger": {
         "kind": "function"
       },
+      "rsk": {
+        "kind": "function"
+      },
+      "schurPolynomial": {
+        "kind": "function"
+      },
+      "semistandardTableaux": {
+        "kind": "function"
+      },
+      "standardTableauCount": {
+        "kind": "function"
+      },
+      "standardTableaux": {
+        "kind": "function"
+      },
       "subtractLaurent": {
+        "kind": "function"
+      },
+      "temperleyLieb": {
+        "kind": "function"
+      },
+      "temperleyLiebBasis": {
+        "kind": "function"
+      },
+      "toddCoxeter": {
         "kind": "function"
       }
     }

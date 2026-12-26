@@ -26,7 +26,7 @@ The figures in this section come from `docs/Architecture/dependency-graph.json` 
 typed-function (workspace) --> core
 workerpool (npm alias) --> parallel --> core
 gpu, parallel --> matrix
-core --> algebra
+core, matrix --> algebra
 core --> expression
 core, matrix --> trigonometry --> geometry
 core, matrix, parallel --> arithmetic

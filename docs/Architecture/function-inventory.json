@@ -2,27 +2,27 @@
   "schemaVersion": 1,
   "note": "One record per (name, sourceFile, canonicalName) on any user surface. signatures holds at most 8 rendered call/constructor signatures (each capped at 240 chars); a constant has none. sourceFile is null when the checker cannot tie a name to a declaration (the kind then comes from runtime typeof). surfaces.packageRoot is true when a public entry point that docs/api/README.md lists exports the name. Classification: function = a callable whose surface name is its own declaration name; alias = a re-export of a differently named declaration; helper = a class, constant or unresolved name.",
   "summary": {
-    "records": 8997,
+    "records": 9023,
     "surfaces": {
       "functionsExport": 7004,
       "expressionScope": 1441,
       "compatAll": 402,
-      "packageRoot": 8242
+      "packageRoot": 8268
     },
     "byClassification": {
-      "function": 7522,
+      "function": 7547,
       "alias": 461,
-      "helper": 1014
+      "helper": 1015
     },
     "byKind": {
-      "function": 7770,
-      "class": 334,
+      "function": 7795,
+      "class": 335,
       "constant": 770,
       "type-guard": 123
     },
     "byPackage": {
       "(unresolved)": 27,
-      "algebra": 10,
+      "algebra": 36,
       "arithmetic": 172,
       "assembly": 335,
       "autograd": 10,
@@ -57,11 +57,11 @@
       {
         "package": "algebra",
         "category": "(root)",
-        "total": 10,
+        "total": 36,
         "byClassification": {
-          "function": 10,
+          "function": 35,
           "alias": 0,
-          "helper": 0
+          "helper": 1
         }
       },
       {
@@ -11972,6 +11972,25 @@
         "packageRoot": true
       },
       "classification": "function"
+    },
+    {
+      "name": "CyclotomicNumber",
+      "package": "algebra",
+      "category": "(root)",
+      "sourceFile": "algebra/src/cyclotomic.ts",
+      "kind": "class",
+      "canonicalName": "CyclotomicNumber",
+      "aliasOf": null,
+      "signatures": [
+        "new (order: number, coefficients: readonly Scalar[])"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "helper"
     },
     {
       "name": "CylindricalDecomposition",
@@ -33861,6 +33880,25 @@
       "classification": "function"
     },
     {
+      "name": "abelianization",
+      "package": "algebra",
+      "category": "(root)",
+      "sourceFile": "algebra/src/presentations.ts",
+      "kind": "function",
+      "canonicalName": "abelianization",
+      "aliasOf": null,
+      "signatures": [
+        "(group: GroupPresentation): AbelianInvariants"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "abort_column",
       "package": "assembly",
       "category": "(root)",
@@ -35022,7 +35060,7 @@
       "name": "addLaurent",
       "package": "algebra",
       "category": "(root)",
-      "sourceFile": "algebra/src/index.ts",
+      "sourceFile": "algebra/src/laurent.ts",
       "kind": "function",
       "canonicalName": "addLaurent",
       "aliasOf": null,
@@ -49344,6 +49382,25 @@
       ],
       "surfaces": {
         "functionsExport": true,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "characterTable",
+      "package": "algebra",
+      "category": "(root)",
+      "sourceFile": "algebra/src/characters.ts",
+      "kind": "function",
+      "canonicalName": "characterTable",
+      "aliasOf": null,
+      "signatures": [
+        "(table: Table): ExactCharacterTable"
+      ],
+      "surfaces": {
+        "functionsExport": false,
         "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
@@ -68016,7 +68073,7 @@
       "name": "divideLaurentExact",
       "package": "algebra",
       "category": "(root)",
-      "sourceFile": "algebra/src/index.ts",
+      "sourceFile": "algebra/src/laurent.ts",
       "kind": "function",
       "canonicalName": "divideLaurentExact",
       "aliasOf": null,
@@ -73209,7 +73266,7 @@
       "name": "evaluateLaurent",
       "package": "algebra",
       "category": "(root)",
-      "sourceFile": "algebra/src/index.ts",
+      "sourceFile": "algebra/src/laurent.ts",
       "kind": "function",
       "canonicalName": "evaluateLaurent",
       "aliasOf": null,
@@ -77972,6 +78029,25 @@
       "classification": "function"
     },
     {
+      "name": "finitePoset",
+      "package": "algebra",
+      "category": "(root)",
+      "sourceFile": "algebra/src/posets.ts",
+      "kind": "function",
+      "canonicalName": "finitePoset",
+      "aliasOf": null,
+      "signatures": [
+        "(size: number, relations: readonly (readonly [number, number])[]): FinitePoset"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "finiteTimeLyapunovExponent",
       "package": "functions",
       "category": "numeric",
@@ -80843,7 +80919,7 @@
       "name": "formatLaurent",
       "package": "algebra",
       "category": "(root)",
-      "sourceFile": "algebra/src/index.ts",
+      "sourceFile": "algebra/src/laurent.ts",
       "kind": "function",
       "canonicalName": "formatLaurent",
       "aliasOf": null,
@@ -81586,6 +81662,25 @@
       "surfaces": {
         "functionsExport": true,
         "expressionScope": true,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "freeReduce",
+      "package": "algebra",
+      "category": "(root)",
+      "sourceFile": "algebra/src/presentations.ts",
+      "kind": "function",
+      "canonicalName": "freeReduce",
+      "aliasOf": null,
+      "signatures": [
+        "(word: GroupWord): number[]"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
       },
@@ -90401,6 +90496,44 @@
       "classification": "function"
     },
     {
+      "name": "hecke",
+      "package": "algebra",
+      "category": "(root)",
+      "sourceFile": "algebra/src/diagram-algebras.ts",
+      "kind": "function",
+      "canonicalName": "hecke",
+      "aliasOf": null,
+      "signatures": [
+        "(strands: number, word?: readonly number[]): HeckeElement"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "heckeBasis",
+      "package": "algebra",
+      "category": "(root)",
+      "sourceFile": "algebra/src/diagram-algebras.ts",
+      "kind": "function",
+      "canonicalName": "heckeBasis",
+      "aliasOf": null,
+      "signatures": [
+        "(strands: number): number[][]"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "hecto",
       "package": "core",
       "category": "types",
@@ -92656,6 +92789,25 @@
       ],
       "surfaces": {
         "functionsExport": true,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "hookLengths",
+      "package": "algebra",
+      "category": "(root)",
+      "sourceFile": "algebra/src/tableaux.ts",
+      "kind": "function",
+      "canonicalName": "hookLengths",
+      "aliasOf": null,
+      "signatures": [
+        "(shape: readonly number[]): number[][]"
+      ],
+      "surfaces": {
+        "functionsExport": false,
         "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
@@ -98569,6 +98721,25 @@
       "classification": "function"
     },
     {
+      "name": "integerModuleMap",
+      "package": "algebra",
+      "category": "(root)",
+      "sourceFile": "algebra/src/integer-modules.ts",
+      "kind": "function",
+      "canonicalName": "integerModuleMap",
+      "aliasOf": null,
+      "signatures": [
+        "(matrix: readonly (readonly (bigint | number)[])[], sourceRank?: number): IntegerModuleMap"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "integerName",
       "package": "functions",
       "category": "numbertheory",
@@ -99950,6 +100121,25 @@
       "surfaces": {
         "functionsExport": true,
         "expressionScope": true,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "inverseRsk",
+      "package": "algebra",
+      "category": "(root)",
+      "sourceFile": "algebra/src/tableaux.ts",
+      "kind": "function",
+      "canonicalName": "inverseRsk",
+      "aliasOf": null,
+      "signatures": [
+        "(insertion: YoungTableau, recording: YoungTableau): { top: number[]; bottom: number[]; }"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
       },
@@ -107532,6 +107722,25 @@
       "classification": "function"
     },
     {
+      "name": "jonesWenzl",
+      "package": "algebra",
+      "category": "(root)",
+      "sourceFile": "algebra/src/diagram-algebras.ts",
+      "kind": "function",
+      "canonicalName": "jonesWenzl",
+      "aliasOf": null,
+      "signatures": [
+        "(strands: number): TemperleyLiebElement"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "jordan",
       "package": "functions",
       "category": "cas",
@@ -109357,6 +109566,25 @@
       "surfaces": {
         "functionsExport": true,
         "expressionScope": true,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "kostkaNumber",
+      "package": "algebra",
+      "category": "(root)",
+      "sourceFile": "algebra/src/tableaux.ts",
+      "kind": "function",
+      "canonicalName": "kostkaNumber",
+      "aliasOf": null,
+      "signatures": [
+        "(shape: readonly number[], weight: readonly number[]): bigint"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
       },
@@ -111383,7 +111611,7 @@
       "name": "laurent",
       "package": "algebra",
       "category": "(root)",
-      "sourceFile": "algebra/src/index.ts",
+      "sourceFile": "algebra/src/laurent.ts",
       "kind": "function",
       "canonicalName": "laurent",
       "aliasOf": null,
@@ -113800,6 +114028,25 @@
       "classification": "function"
     },
     {
+      "name": "littlewoodRichardson",
+      "package": "algebra",
+      "category": "(root)",
+      "sourceFile": "algebra/src/tableaux.ts",
+      "kind": "function",
+      "canonicalName": "littlewoodRichardson",
+      "aliasOf": null,
+      "signatures": [
+        "(left: readonly number[], right: readonly number[], outer: readonly number[]): bigint"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "ljungBox",
       "package": "statistics",
       "category": "statistical-models",
@@ -115691,6 +115938,25 @@
       "surfaces": {
         "functionsExport": true,
         "expressionScope": true,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "lowIndexSubgroups",
+      "package": "algebra",
+      "category": "(root)",
+      "sourceFile": "algebra/src/presentations.ts",
+      "kind": "function",
+      "canonicalName": "lowIndexSubgroups",
+      "aliasOf": null,
+      "signatures": [
+        "(group: GroupPresentation, maxIndex: number): LowIndexSubgroup[]"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
       },
@@ -125878,10 +126144,29 @@
       "classification": "function"
     },
     {
+      "name": "multiplyHecke",
+      "package": "algebra",
+      "category": "(root)",
+      "sourceFile": "algebra/src/diagram-algebras.ts",
+      "kind": "function",
+      "canonicalName": "multiplyHecke",
+      "aliasOf": null,
+      "signatures": [
+        "(a: HeckeElement, b: HeckeElement): HeckeElement"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "multiplyLaurent",
       "package": "algebra",
       "category": "(root)",
-      "sourceFile": "algebra/src/index.ts",
+      "sourceFile": "algebra/src/laurent.ts",
       "kind": "function",
       "canonicalName": "multiplyLaurent",
       "aliasOf": null,
@@ -125985,6 +126270,25 @@
       ],
       "surfaces": {
         "functionsExport": true,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "multiplyTemperleyLieb",
+      "package": "algebra",
+      "category": "(root)",
+      "sourceFile": "algebra/src/diagram-algebras.ts",
+      "kind": "function",
+      "canonicalName": "multiplyTemperleyLieb",
+      "aliasOf": null,
+      "signatures": [
+        "(a: TemperleyLiebElement, b: TemperleyLiebElement): TemperleyLiebElement"
+      ],
+      "surfaces": {
+        "functionsExport": false,
         "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
@@ -131387,6 +131691,25 @@
       ],
       "surfaces": {
         "functionsExport": true,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "ocneanuTrace",
+      "package": "algebra",
+      "category": "(root)",
+      "sourceFile": "algebra/src/diagram-algebras.ts",
+      "kind": "function",
+      "canonicalName": "ocneanuTrace",
+      "aliasOf": null,
+      "signatures": [
+        "(element: HeckeElement): Poly"
+      ],
+      "surfaces": {
+        "functionsExport": false,
         "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
@@ -143201,6 +143524,25 @@
       "classification": "function"
     },
     {
+      "name": "presentedWordIdentity",
+      "package": "algebra",
+      "category": "(root)",
+      "sourceFile": "algebra/src/presentations.ts",
+      "kind": "function",
+      "canonicalName": "presentedWordIdentity",
+      "aliasOf": null,
+      "signatures": [
+        "(group: GroupPresentation, word: GroupWord, limit?: number): boolean | 'unknown'"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "prevFastLen",
       "package": "signal",
       "category": "signal",
@@ -145460,7 +145802,7 @@
       "name": "quantumBinomial",
       "package": "algebra",
       "category": "(root)",
-      "sourceFile": "algebra/src/index.ts",
+      "sourceFile": "algebra/src/laurent.ts",
       "kind": "function",
       "canonicalName": "quantumBinomial",
       "aliasOf": null,
@@ -145479,7 +145821,7 @@
       "name": "quantumFactorial",
       "package": "algebra",
       "category": "(root)",
-      "sourceFile": "algebra/src/index.ts",
+      "sourceFile": "algebra/src/laurent.ts",
       "kind": "function",
       "canonicalName": "quantumFactorial",
       "aliasOf": null,
@@ -145498,7 +145840,7 @@
       "name": "quantumInteger",
       "package": "algebra",
       "category": "(root)",
-      "sourceFile": "algebra/src/index.ts",
+      "sourceFile": "algebra/src/laurent.ts",
       "kind": "function",
       "canonicalName": "quantumInteger",
       "aliasOf": null,
@@ -153736,6 +154078,25 @@
       "classification": "function"
     },
     {
+      "name": "rsk",
+      "package": "algebra",
+      "category": "(root)",
+      "sourceFile": "algebra/src/tableaux.ts",
+      "kind": "function",
+      "canonicalName": "rsk",
+      "aliasOf": null,
+      "signatures": [
+        "(first: readonly number[], second?: readonly number[]): { insertion: number[][]; recording: number[][]; }"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "rsmak",
       "package": "functions",
       "category": "numeric",
@@ -154947,6 +155308,25 @@
       "classification": "helper"
     },
     {
+      "name": "schurPolynomial",
+      "package": "algebra",
+      "category": "(root)",
+      "sourceFile": "algebra/src/tableaux.ts",
+      "kind": "function",
+      "canonicalName": "schurPolynomial",
+      "aliasOf": null,
+      "signatures": [
+        "(shape: readonly number[], variables: readonly string[]): LaurentPolynomial"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "schurrc",
       "package": "signal",
       "category": "signal",
@@ -155577,6 +155957,25 @@
       ],
       "surfaces": {
         "functionsExport": true,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "semistandardTableaux",
+      "package": "algebra",
+      "category": "(root)",
+      "sourceFile": "algebra/src/tableaux.ts",
+      "kind": "function",
+      "canonicalName": "semistandardTableaux",
+      "aliasOf": null,
+      "signatures": [
+        "(shape: readonly number[], alphabet: number): number[][][]"
+      ],
+      "surfaces": {
+        "functionsExport": false,
         "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
@@ -163662,6 +164061,44 @@
       "classification": "function"
     },
     {
+      "name": "standardTableauCount",
+      "package": "algebra",
+      "category": "(root)",
+      "sourceFile": "algebra/src/tableaux.ts",
+      "kind": "function",
+      "canonicalName": "standardTableauCount",
+      "aliasOf": null,
+      "signatures": [
+        "(shape: readonly number[]): bigint"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "standardTableaux",
+      "package": "algebra",
+      "category": "(root)",
+      "sourceFile": "algebra/src/tableaux.ts",
+      "kind": "function",
+      "canonicalName": "standardTableaux",
+      "aliasOf": null,
+      "signatures": [
+        "(shape: readonly number[]): number[][][]"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "standardize",
       "package": "signal",
       "category": "signal",
@@ -165641,7 +166078,7 @@
       "name": "subtractLaurent",
       "package": "algebra",
       "category": "(root)",
-      "sourceFile": "algebra/src/index.ts",
+      "sourceFile": "algebra/src/laurent.ts",
       "kind": "function",
       "canonicalName": "subtractLaurent",
       "aliasOf": null,
@@ -169108,6 +169545,44 @@
       "classification": "helper"
     },
     {
+      "name": "temperleyLieb",
+      "package": "algebra",
+      "category": "(root)",
+      "sourceFile": "algebra/src/diagram-algebras.ts",
+      "kind": "function",
+      "canonicalName": "temperleyLieb",
+      "aliasOf": null,
+      "signatures": [
+        "(strands: number, word?: readonly number[]): TemperleyLiebElement"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "temperleyLiebBasis",
+      "package": "algebra",
+      "category": "(root)",
+      "sourceFile": "algebra/src/diagram-algebras.ts",
+      "kind": "function",
+      "canonicalName": "temperleyLiebBasis",
+      "aliasOf": null,
+      "signatures": [
+        "(strands: number): number[][]"
+      ],
+      "surfaces": {
+        "functionsExport": false,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
       "name": "templateSpec",
       "package": "functions",
       "category": "scalar",
@@ -171194,6 +171669,25 @@
       ],
       "surfaces": {
         "functionsExport": true,
+        "expressionScope": false,
+        "compatAll": false,
+        "packageRoot": true
+      },
+      "classification": "function"
+    },
+    {
+      "name": "toddCoxeter",
+      "package": "algebra",
+      "category": "(root)",
+      "sourceFile": "algebra/src/presentations.ts",
+      "kind": "function",
+      "canonicalName": "toddCoxeter",
+      "aliasOf": null,
+      "signatures": [
+        "(group: GroupPresentation, subgroup?: readonly GroupWord[], limit?: number): CosetAction"
+      ],
+      "surfaces": {
+        "functionsExport": false,
         "expressionScope": false,
         "compatAll": false,
         "packageRoot": true
