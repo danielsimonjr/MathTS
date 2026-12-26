@@ -53,3 +53,15 @@ and examples together. Verify the downloaded bytes before extraction.
 Regenerate the manifest, inspect all changed statements, rerun clean builds,
 sandboxed checks including paranoid replay and negative fixtures, then review
 the dependency graph. Each additional platform requires its own digest.
+
+## Verification
+
+Adding the optional Lean workspace must preserve the repository's existing
+runtime cycle count. Check the dependency graph with
+`repo-tools check . --docs=docs/Architecture`. The separate
+`bun run check:browser-safety` check ensures that the Lean browser entry
+cannot reach the Node process runner.
+
+| Claim               | Value | Source                                                              |
+| ------------------- | ----- | ------------------------------------------------------------------- |
+| runtimeCircularDeps | 1     | `repo-tools map . --out=<tmp>`, statistics in dependency-graph.json |
