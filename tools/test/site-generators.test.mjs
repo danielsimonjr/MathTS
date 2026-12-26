@@ -723,7 +723,7 @@ test('the site publishes only public function pages, category indexes and linked
       const path = html.match(
         /\/blob\/main\/(docs\/reference\/exports\/[^"]+)">Page source \(Markdown\)<\/a>/
       )?.[1];
-      assert.ok(path?.startsWith('docs/reference/exports/' + slug + '/'), file);
+      assert.ok(path?.startsWith('docs/reference/exports/' + slug + '-api/'), file);
       assert.ok(path.endsWith('/' + page.replace(/\.html$/, '.md')), file);
       const md = readFileSync(join(REPO, path), 'utf8');
       assert.equal(md.split('\n')[0].trim(), '# ' + name, file);

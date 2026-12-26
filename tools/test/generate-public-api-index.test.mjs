@@ -511,7 +511,7 @@ test('renderMarkdown output is deterministic and carries the header counts', () 
   assert.match(a, /do not edit by hand/);
   assert.match(a, /\*\*2\*\* entries across 1 indexed surfaces/);
   assert.match(a, /create\*`? DI factor/, 'the totals line states the create* DI exclusion');
-  assert.ok(a.includes('[`PI`](../reference/exports/beta/PI.md)'));
+  assert.ok(a.includes('[`PI`](../reference/exports/beta-api/PI.md)'));
   assert.ok(a.includes('[`sin`](../reference/functions/beta/trig/s/sin.md)'));
   assert.doesNotMatch(a, /\]\(beta\.md\)/);
   assert.ok(!a.includes('3.141592653589793'), 'literal values stay on their own pages');
@@ -545,7 +545,10 @@ test('the HTML and Markdown indexes link every export to its matching reference'
   }
   for (const [i, href] of links.entries()) {
     assert.match(href, /^reference\/functions\/.+\.html$/);
-    const path = href.replace(/^reference\/functions\/([^/]+)\/exports\//, 'reference/exports/$1/');
+    const path = href.replace(
+      /^reference\/functions\/([^/]+)\/exports\//,
+      'reference/exports/$1-api/'
+    );
     const flat = sources[i].replace(/^(\.\.\/reference\/exports\/[^/]+\/)[^/]+\//, '$1');
     assert.equal(flat, '../' + path.replace(/\.html$/, '.md'));
   }
@@ -554,7 +557,7 @@ test('the HTML and Markdown indexes link every export to its matching reference'
   const get = (key, name) => entries(key).find((n) => n.name === name);
   const scatter = get('tensor', 'scatter');
   assert.equal(scatter.href, 'tensor.md', 'the original function lookup stays unchanged');
-  assert.match(markdownHref(scatter), /\/exports\/tensor\/[^/]+\/scatter\.md$/);
+  assert.match(markdownHref(scatter), /\/exports\/tensor-api\/tensor-[^/]+\/scatter\.md$/);
   assert.equal(scatter.htmlHref, 'reference/functions/tensor/exports/scatter.html');
   assert.equal(scatter.record.sourceFile, 'tensor/src/operations/scatter.ts');
   assert.match(get('plot', 'scatter').htmlHref, /^reference\/functions\/plot\/charts\//);
@@ -567,7 +570,7 @@ test('the HTML and Markdown indexes link every export to its matching reference'
   assert.match(get('functions', 'addCell').htmlHref, /\/functions\/exports\/addCell\.html$/);
   assert.match(
     markdownHref(get('functions', 'addCell')),
-    /\/exports\/functions\/[^/]+\/addCell\.md$/
+    /\/exports\/functions-api\/functions-[^/]+\/addCell\.md$/
   );
   assert.match(get('workbook', 'addCell').htmlHref, /\/workbook\/document\//);
   assert.equal(get('linalg', 'DenseMatrix').record.sourceFile, 'matrix/src/types/DenseMatrix.ts');
@@ -631,14 +634,14 @@ test('the API generator checks missing, stale, orphaned and case-colliding expor
     const entry = pkg.categories[0].names[0];
     entry.detail.description = 'Ratio of circumference to diameter.';
     pkg.categories = [{ names: [entry] }];
-    const file = join(dir, 'reference', 'exports', 'beta', 'PI.md');
+    const file = join(dir, 'reference', 'exports', 'beta-api', 'PI.md');
     await assert.rejects(syncExportSources(data, dir, true), /missing or stale: .*PI.md/);
     assert.equal(await syncExportSources(data, dir, false), 1);
     assert.equal(await syncExportSources(data, dir, true), 1);
     writeFileSync(file, '# Wrong name\n');
     await assert.rejects(syncExportSources(data, dir, true), /missing or stale: .*PI.md/);
     await syncExportSources(data, dir, false);
-    writeFileSync(join(dir, 'reference', 'exports', 'beta', 'removed.md'), '# Removed\n');
+    writeFileSync(join(dir, 'reference', 'exports', 'beta-api', 'removed.md'), '# Removed\n');
     await assert.rejects(syncExportSources(data, dir, true), /orphan: .*removed.md/);
     pkg.categories[0].names.push({ ...entry, htmlHref: entry.htmlHref.replace('PI.', 'pi.') });
     await assert.rejects(syncExportSources(data, dir, true), /Duplicate export page/);

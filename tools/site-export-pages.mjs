@@ -111,7 +111,14 @@ export function exportSourcePath({ htmlHref, sourceBucket = '' }) {
   if (!match) throw new Error(`Invalid export page path: ${htmlHref}`);
   if (sourceBucket && !/^[a-z_0-9-]+$/.test(sourceBucket))
     throw new Error('Invalid export source folder');
-  return posix.join('reference/exports', match[1], sourceBucket, match[2] + '.md');
+  // The tracked layout requires unique folder names across the repository.
+  const [, slug, stem] = match;
+  return posix.join(
+    'reference/exports',
+    slug + '-api',
+    sourceBucket ? slug + '-' + sourceBucket : '',
+    stem + '.md'
+  );
 }
 
 // Keep names, imports, dependency links and overloads identical in both formats.
