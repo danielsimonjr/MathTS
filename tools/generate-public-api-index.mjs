@@ -27,8 +27,8 @@
  * - `typed<Capital>` namespace aggregates (namespace objects whose members are already
  *   listed as individual exports).
  *
- * Each export links to its per-function page under docs/reference/functions/ when the
- * function-pages tooling generated one, otherwise to the package's docs/api page. A name's
+ * The Markdown index links each export to a function page or its package guide.
+ * On the site, exports without matching function pages get local detail pages. A name's
  * category, kind and first signature come from the committed inventory
  * (docs/Architecture/function-inventory.json) when it holds the name, otherwise from the
  * runtime value.
@@ -41,6 +41,7 @@ import { basename, dirname, join, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_REF, DEFAULT_REPO_FILE, packageLink, repositoryUrl } from './site-config.mjs';
+import { exportPagePath, exportUsage, surfaceSlug } from './site-export-pages.mjs';
 import {
   PLOT_PACKAGE_ROOT_PAGED_CATEGORIES,
   simplifyType,
@@ -650,6 +651,97 @@ export function dispatchRecord(pkgKey, records) {
   if (source) return { ...source, category: 'typed-function' };
 }
 
+// These focused entry points re-export declarations from the listed workspace.
+// For example, linalg.DenseMatrix is matrix's class, even though compat and the
+// expression evaluator expose other constructors with the same name.
+const declarationPackages = new Map([
+  ['numbers', 'core'],
+  ['units', 'core'],
+  ['linalg', 'matrix'],
+  ['parser', 'expression'],
+  ['evaluator', 'expression'],
+  ['ast', 'expression'],
+]);
+
+/** Pick the declaration of the public export, ignoring expression-only aliases. */
+export function exportRecord(pkgKey, records, fallback) {
+  const dispatch = dispatchRecord(pkgKey, records);
+  if (dispatch) return dispatch;
+  const roots = records.filter((r) => r.surfaces?.packageRoot);
+  const owner = declarationPackages.get(pkgKey) ?? pkgKey;
+  return (
+    roots.find((r) => basename(r.package) === owner) ??
+    (pkgKey === 'functions' ? records.find((r) => r.surfaces?.functionsExport) : undefined) ??
+    (roots.length === 1 ? roots[0] : fallback)
+  );
+}
+
+// These packages implement a separate API even when an identically named
+// function has a reference page elsewhere (e.g. an in-place WASM transform,
+// a tensor reduction, or a chart that renders a histogram).
+const separateApis = new Set(['assembly', 'autograd', 'parallel', 'plot', 'tensor', 'workbook']);
+const distinctExports = new Set([
+  'compat/all',
+  'compat/compile',
+  'compat/create',
+  'functions/addCell',
+  'functions/compile',
+  'matrix/random',
+  'matrix/transpose',
+  'typed-function/create',
+  'typed-function/typed',
+]);
+
+const functionPrefix = '../reference/functions/';
+
+/** Keep the Markdown destination intact while giving each site entry a local detail page. */
+function useExportPage(pkgKey, name, href, record) {
+  if (!href.startsWith(functionPrefix)) return true;
+  const path = href.slice(functionPrefix.length).replace(/^packages\//, '');
+  if (path.startsWith(`${pkgKey}/`)) return false;
+  return (
+    (separateApis.has(pkgKey) && record?.package === pkgKey) ||
+    distinctExports.has(`${pkgKey}/${name}`)
+  );
+}
+
+// AssemblyScript types describe the kernel. The generated JS bindings expose
+// numbers and typed arrays to package consumers, including for integer inputs.
+let wasmSignatures;
+function wasmSignature(name) {
+  if (!wasmSignatures) {
+    const declarations = readFileSync(join(REPO, 'assembly/build/mathts.d.ts'), 'utf8');
+    wasmSignatures = new Map(
+      [...declarations.matchAll(/^export declare function (\w+)(.*);$/gm)].map(
+        ([, key, signature]) => [key, signature]
+      )
+    );
+  }
+  const signature = wasmSignatures.get(name);
+  if (!signature) throw new Error(`Missing WebAssembly declaration for ${name}`);
+  return name + signature.replace(/__Internref\d+/g, 'WebAssembly reference');
+}
+
+/** Keep only display data, never the module's live functions or nested objects. */
+export function exportDetail(pkgKey, name, value) {
+  if (pkgKey === 'assembly') {
+    if (typeof value === 'function') return { usage: wasmSignature(name) };
+    if (value instanceof WebAssembly.Global) return { global: true, value: String(value.value) };
+  }
+  if (typeof value === 'string') return { value: JSON.stringify(value) };
+  if (typeof value === 'bigint') return { value: `${value}n` };
+  if (typeof value === 'number') return { value: Object.is(value, -0) ? '-0' : String(value) };
+  if (typeof value === 'boolean' || value === null) return { value: String(value) };
+  if (pkgKey === 'compat' && name.endsWith('Dependencies') && typeof value === 'object') {
+    return { keys: Object.keys(value).sort() };
+  }
+  if (typeof value === 'function' && value.signatures && typeof value.signatures === 'object') {
+    const dispatch = Object.keys(value.signatures);
+    if (dispatch.length) return { dispatch };
+  }
+  return {};
+}
+
 /**
  * Build the assembled data object both renderers consume. Deterministic: every list is
  * sorted and every fact comes from the built namespaces, the manifests, the committed
@@ -685,24 +777,30 @@ async function buildData({ rows, npmNameToKey, pageIndex, inventory, mods, ref, 
       const candidates = inventory.fallback.get(name) ?? [];
       const record = dispatchRecord(pkgKey, candidates) ?? direct ?? pickRecord(candidates, pkgKey);
       const { category, kind, summary } = classifyEntry(pkgKey, name, value, record);
+      const href = pageHref(
+        pkgKey,
+        category,
+        name,
+        pageIndex,
+        row.docPage,
+        record ? basename(record.package) : null,
+        { pagesByName, canonicalPackage: canonicalPackage.get(name) ?? null, record }
+      );
+      let declaration = exportRecord(pkgKey, candidates, record);
+      // A callable alias can be stored as a constant in the compact inventory.
+      if (declaration?.kind === 'constant' && typeof value === 'function') {
+        declaration = { ...declaration, kind: 'function' };
+      }
       if (!byCategory.has(category)) byCategory.set(category, []);
       byCategory.get(category).push({
         name,
         kind,
         summary,
-        href: pageHref(
-          pkgKey,
-          category,
-          name,
-          pageIndex,
-          row.docPage,
-          record ? basename(record.package) : null,
-          {
-            pagesByName,
-            canonicalPackage: canonicalPackage.get(name) ?? null,
-            record,
-          }
-        ),
+        href,
+        record: declaration,
+        ...(useExportPage(pkgKey, name, href, declaration)
+          ? { detail: exportDetail(pkgKey, name, value) }
+          : {}),
       });
     }
     const categories = [...byCategory.entries()]
@@ -718,7 +816,10 @@ async function buildData({ rows, npmNameToKey, pageIndex, inventory, mods, ref, 
       subpath: row.subpath ?? null,
       description: row.description,
       docPage: row.docPage,
-      surface: { method, specifier: row.subpath ? `${row.base}${row.subpath}` : row.base },
+      surface: {
+        method,
+        specifier: method === 'doc-page' ? row.base : row.base + (row.subpath?.slice(1) ?? ''),
+      },
       entryCount: categories.reduce((s, c) => s + c.names.length, 0),
       excluded,
       categories,
@@ -844,6 +945,17 @@ export function renderMarkdown(data) {
   return `${lines.join('\n').replace(/\s+$/, '')}\n`;
 }
 
+/** Use the same public declaration and dispatch types as the linked export page. */
+function renderHtmlEntry(n) {
+  const kind = n.detail && n.record ? kindOf(n.record) : n.kind;
+  const summary = n.detail ? exportUsage(n)[0] : n.summary;
+  return `        <div class="entry-row" data-name="${esc(n.name.toLowerCase())}"><a href="${esc(
+    n.htmlHref
+  )}" class="entry-name"><code>${esc(n.name)}</code></a><span class="kind kind-${esc(
+    kind
+  )}">${esc(kind)}</span>${summary ? `<span class="sig">${esc(summary)}</span>` : ''}</div>`;
+}
+
 /** Render the assembled data as API.html with the shared site theme. */
 export function renderHtml(data, { themeCss }) {
   const { totals, packages, repoUrl, ref } = data;
@@ -859,23 +971,14 @@ export function renderHtml(data, { themeCss }) {
             cat
           ) => `      <h3>${esc(cat.label)} <span class="cat-count">${cat.names.length}</span></h3>
       <div class="cat-rows">
-${cat.names
-  .map(
-    (n) =>
-      `        <div class="entry-row" data-name="${esc(n.name.toLowerCase())}"><a href="${esc(
-        n.htmlHref
-      )}" class="entry-name"><code>${esc(n.name)}</code></a><span class="kind kind-${esc(
-        n.kind
-      )}">${esc(n.kind)}</span>${n.summary ? `<span class="sig">${esc(n.summary)}</span>` : ''}</div>`
-  )
-  .join('\n')}
+${cat.names.map(renderHtmlEntry).join('\n')}
       </div>`
         )
         .join('\n\n');
       return `  <section class="pkg" id="${sectionId}">
     <h2>${esc(heading)} <span class="pkg-count">${pkg.entryCount}</span></h2>
     ${pkg.description ? `<p class="pkg-desc">${esc(pkg.description)}</p>` : ''}
-    <p class="pkg-meta"><a href="${esc(home.href)}">${home.label}</a> · <a href="${esc(
+    <p class="pkg-meta"><a href="functions/${surfaceSlug(pkg)}.html">Browse descriptions</a> · <a href="${esc(home.href)}">${home.label}</a> · <a href="${esc(
       repoUrl
     )}/blob/${esc(ref)}/docs/api/${esc(pkg.docPage ?? '')}">docs page</a> · ${
       pkg.surface.method === 'doc-page' ? 'documented worker surface' : 'runtime root namespace'
@@ -1054,9 +1157,9 @@ export async function assembleData(flags) {
   for (const pkg of data.packages) {
     for (const cat of pkg.categories) {
       for (const n of cat.names) {
-        n.htmlHref = n.href.startsWith('../reference/functions/')
-          ? `reference/functions/${n.href.slice('../reference/functions/'.length).replace(/\.md$/, '.html')}`
-          : `${data.repoUrl}/blob/${data.ref}/docs/api/${pkg.docPage ?? ''}`;
+        n.htmlHref = n.detail
+          ? exportPagePath(pkg, n.name)
+          : n.href.replace(/^\.\.\//, '').replace(/\.md$/, '.html');
       }
     }
   }

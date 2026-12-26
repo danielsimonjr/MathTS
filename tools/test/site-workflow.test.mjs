@@ -567,6 +567,37 @@ function checkSiteLinks(root) {
     const links = [...html.matchAll(/\s(?:href|src)="([^"]*)"/g)].map((match) => match[1]);
     pages.set(file, { ids: new Set(ids), links });
   }
+  // A crawl alone cannot detect an absent link. Every name must be clickable
+  // in both views, the destinations must agree and each card needs real prose.
+  const index = readFileSync(join(root, 'API.html'), 'utf8');
+  const apiLinks = [
+    ...index.matchAll(
+      /<a href="(reference\/functions\/[^"]+)" class="entry-name"><code>([^<]+)<\/code><\/a>/g
+    ),
+  ].map(([, href, name]) => name + '|' + href);
+  assert.equal(apiLinks.length, (index.match(/class="entry-row"/g) ?? []).length);
+  const cardLinks = [];
+  const guides = readFileSync(join(root, 'api/index.html'), 'utf8');
+  for (const file of files.filter((file) => file.startsWith('functions/'))) {
+    assert.ok(guides.includes(`href="../${file}"`), file);
+    const html = readFileSync(join(root, file), 'utf8');
+    const cards = [
+      ...html.matchAll(
+        /class="func-name"><a href="\.\.\/(reference\/functions\/[^"]+)">([^<]+)<\/a><\/div>\s*<div class="func-desc">(.+?)<\/div>/g
+      ),
+    ];
+    assert.equal(cards.length, (html.match(/class="func-card"/g) ?? []).length, file);
+    for (const [, href, name, description] of cards) {
+      assert.doesNotMatch(
+        description,
+        /undocumented|^helper$|^typed$|^compat$|^alias$|^function$/,
+        name
+      );
+      cardLinks.push(name + '|' + href);
+    }
+  }
+  assert.deepEqual(cardLinks.sort(), apiLinks.sort(), 'API and package links differ');
+
   const visited = new Set(['index.html']);
   const sources = new Set();
   for (const file of visited) {

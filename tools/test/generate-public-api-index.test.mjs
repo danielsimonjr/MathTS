@@ -7,11 +7,14 @@ import {
   CREATE_FACTORY_KEEP,
   ROOT_CATEGORY,
   PageIndexMap,
+  assembleData,
   buildPageIndexMap,
   classifyEntry,
   collectEntry,
   dispatchRecord,
   docPageFallbackNames,
+  exportDetail,
+  exportRecord,
   isCreateFactory,
   pageHref,
   parseApiReadmeRows,
@@ -19,6 +22,45 @@ import {
   renderMarkdown,
   resolveRowSpecifier,
 } from '../generate-public-api-index.mjs';
+
+test('site declarations prefer public package records over expression aliases and namesakes', () => {
+  const alias = { package: 'matrix', surfaces: { expressionScope: true } };
+  const compat = { package: 'compat', surfaces: { packageRoot: true } };
+  const matrix = { package: 'matrix', surfaces: { packageRoot: true } };
+  const records = [alias, compat, matrix];
+  assert.equal(exportRecord('matrix', records, alias), matrix);
+  assert.equal(exportRecord('linalg', records, alias), matrix);
+  assert.equal(exportRecord('compat', records, alias), compat);
+  assert.equal(exportRecord('other', [alias, matrix], null), matrix);
+});
+
+test('export details preserve literal values, dispatch types and only direct dependency names', () => {
+  for (const [value, literal] of [
+    ['quoted "text"', '"quoted \\"text\\""'],
+    [null, 'null'],
+    [false, 'false'],
+    [123n, '123n'],
+    [0, '0'],
+    [-0, '-0'],
+    [NaN, 'NaN'],
+    [Infinity, 'Infinity'],
+    [-Infinity, '-Infinity'],
+  ]) {
+    assert.deepEqual(exportDetail('core', 'constant', value), { value: literal });
+  }
+  const bundle = { z: { nested: true }, a: () => {} };
+  assert.deepEqual(exportDetail('compat', 'addDependencies', bundle), { keys: ['a', 'z'] });
+  assert.deepEqual(exportDetail('compat', 'all', bundle), {});
+  assert.deepEqual(exportDetail('other', 'addDependencies', bundle), {});
+  const fn = Object.assign(() => {}, {
+    signatures: { 'Array,number': () => {}, Matrix: () => {} },
+  });
+  assert.deepEqual(exportDetail('functions', 'apply', fn), {
+    dispatch: ['Array,number', 'Matrix'],
+  });
+  fn.signatures = {};
+  assert.deepEqual(exportDetail('functions', 'apply', fn), {});
+});
 
 test('core keeps its own dispatch signatures when the same name has several owners', () => {
   const raw = { sourceFile: 'typed-function/src/index.ts', category: '(root)' };
@@ -426,7 +468,7 @@ function onePackageData() {
               {
                 name: 'PI',
                 href: 'beta.md',
-                htmlHref: 'beta.html.md',
+                htmlHref: 'reference/functions/beta/exports/PI.html',
                 kind: 'constant',
                 summary: '',
               },
@@ -445,7 +487,7 @@ function onePackageData() {
               {
                 name: 'cosh',
                 href: 'beta.md',
-                htmlHref: 'beta.html.md',
+                htmlHref: 'reference/functions/beta/exports/cosh.html',
                 kind: 'function',
                 summary: '',
               },
@@ -473,8 +515,35 @@ test('renderHtml output is deterministic and links per-function pages', () => {
   const b = renderHtml(data, { themeCss: '#theme' });
   assert.equal(a, b, 'two renders of the same data are byte-equal');
   assert.match(a, /reference\/functions\/beta\/trig\/s\/sin\.html/);
+  assert.match(a, /reference\/functions\/beta\/exports\/PI\.html/);
   assert.match(a, /<title>MathTS API<\/title>/);
   assert.match(a, /href="https:\/\/example\.test\/org\/repo\/blob\/main\/docs\/api\/beta\.md"/);
+});
+
+test('each public API entry links to a local page for the correct export', async () => {
+  const data = await assembleData({});
+  const html = renderHtml(data, { themeCss: '' });
+  const links = [...html.matchAll(/<a href="([^"]+)" class="entry-name">/g)].map((m) => m[1]);
+  assert.equal(links.length, data.totals.entries);
+  for (const href of links) assert.match(href, /^reference\/functions\/.+\.html$/);
+  const entries = (key) =>
+    data.packages.find((p) => p.key === key).categories.flatMap((c) => c.names);
+  const get = (key, name) => entries(key).find((n) => n.name === name);
+  const scatter = get('tensor', 'scatter');
+  assert.equal(scatter.href, 'tensor.md');
+  assert.equal(scatter.htmlHref, 'reference/functions/tensor/exports/scatter.html');
+  assert.equal(scatter.record.sourceFile, 'tensor/src/operations/scatter.ts');
+  assert.match(get('plot', 'scatter').htmlHref, /^reference\/functions\/plot\/charts\//);
+  assert.equal(
+    get('plot', 'histogram').htmlHref,
+    'reference/functions/plot/exports/histogram.html'
+  );
+  assert.match(get('statistics', 'histogram').htmlHref, /^reference\/functions\/statistics\//);
+  assert.equal(get('functions', 'addCell').record.aliasOf, 'addGeometryCell');
+  assert.match(get('functions', 'addCell').htmlHref, /\/functions\/exports\/addCell\.html$/);
+  assert.match(get('workbook', 'addCell').htmlHref, /\/workbook\/document\//);
+  assert.equal(get('linalg', 'DenseMatrix').record.sourceFile, 'matrix/src/types/DenseMatrix.ts');
+  assert.ok(get('functions', 'apply').detail.dispatch.includes('Array,number,function'));
 });
 
 test('workspace links lead to the configured source ref before the first npm release', () => {
